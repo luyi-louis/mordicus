@@ -10,7 +10,7 @@
   \foreach \k in {1,...,10} {\pgfmathsetmacro{\t}{\s+1/(\k*\k)}\xdef\s{\t}\pgfmathsetmacro{\v}{\s+1/\k}\xdef\bas{\bas(\k,\s)}\xdef\haut{\haut(\k,\v)}}
   \pgfmathsetmacro{\l}{3.14159*3.14159/6}
   \begin{axis}[graphetechnique, xmin=0, xmax=10.5, ymin=0.8, ymax=2.2, xtick={0,2,4,6,8,10}, ytick={1,1.5,2}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
-    minor x tick num=1, minor y tick num=4, xlabel={Rang $n$ [--]}, ylabel={Terme [--]}, legend pos=south east]
+    minor x tick num=1, minor y tick num=4, xlabel={Rang $n$}, ylabel={Terme}, legend pos=south east]
     \draw[thick, dashed] (axis cs:0,\l) -- (axis cs:10.5,\l); \node[font=\small, fill=white, inner sep=1.5pt, anchor=south west] at (axis cs:0.2,\l+0.03) {$\ell$};
     % point-virgule hors du \edef : il est actif avec babel
     \edef\trace{\noexpand\addplot[only marks, mark=square*, mark size=1.5pt, dzDeux] coordinates {\haut}}\trace;

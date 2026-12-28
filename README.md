@@ -40,7 +40,7 @@ GRADLE_FLAGS= tools/build-android.sh   # la première fois, Gradle télécharge 
 tools/build-android.sh                 # ensuite
 ```
 
-Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `python3 -B sheets/outils/compiler.py --livre`. Un chapitre seul : son fichier `.tex` à la place de `--livre`. Résultat dans `sheets/pdf/`.
+Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `python3 -B sheets/outils/compiler.py --livre`. Un chapitre seul : son fichier `.tex` à la place de `--livre`. Résultat dans `sheets/pdf/`, un dossier par matière.
 
 | Dossier | Contenu |
 |---|---|

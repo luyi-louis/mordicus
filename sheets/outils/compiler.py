@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 """Compile les formulaires : python3 -B outils/compiler.py [un/fichier.tex ...] ; sans argument, chaque formulaire puis le livre ; --livre : le livre seul
-(tous les chapitres, par matière et par niveau). pdf/ pour les documents, aux/ pour le reste ; aux/<nom>-1.png, -2.png... pour regarder les pages."""
+(tous les chapitres, par matière et par niveau). pdf/<matière>/<chapitre>.pdf, le livre à la racine de pdf/ ; aux/ pour le reste ; aux/<nom>-1.png, -2.png... pour regarder les pages."""
 # SPDX-License-Identifier: Apache-2.0
 import hashlib, json, re, subprocess, sys, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-def tex(nom, corps, img=True, reglages=""):
-    (R / "aux").mkdir(exist_ok=True); (R / "pdf").mkdir(exist_ok=True); s = re.sub(r"[^\w-]+", "_", nom); f = R / "aux" / f"{s}.tex"
+def tex(nom, corps, img=True, reglages="", sous=None):
+    cible = R / "pdf" / f"{sous or nom}.pdf"; (R / "aux").mkdir(exist_ok=True); cible.parent.mkdir(parents=True, exist_ok=True); s = re.sub(r"[^\w-]+", "_", nom); f = R / "aux" / f"{s}.tex"
     f.write_text("\\documentclass[10pt]{article}\n\\input{Settings/Fiches}\n" + reglages + "\\begin{document}\n" + corps + "\n\\end{document}\n", encoding="utf-8")
     for _ in range(3):
         r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-output-directory=aux", f"aux/{s}.tex"], cwd=R, capture_output=True, text=True, errors="replace")
         l = (R / "aux" / f"{s}.log").read_text(encoding="utf-8", errors="replace")
         if "Rerun" not in l and "undefined references" not in l: break
     e = re.findall(r"(?m)^! .*(?:\n.*){0,3}", l); o = [x for x in re.findall(r"Overfull .hbox \(([\d.]+)pt", l) if float(x) > 2]; p = R / "aux" / f"{s}.pdf"
-    if p.exists() and not e: (R / "pdf" / f"{nom}.pdf").write_bytes(p.read_bytes())
+    if p.exists() and not e: cible.write_bytes(p.read_bytes())
     if p.exists() and img:
         for v in (R / "aux").glob(f"{s}-*.png"): v.unlink()
         subprocess.run(["pdftoppm", "-r", "80", "-png", str(p), str(R / "aux" / s)])
     n = re.search(r"Output written on .*?\((\d+) page", l.replace("\n", ""))
     return f"{nom} : {'ÉCHEC' if e or not n else n[1] + ' pages'} ; débordements {o}" + "".join("\n   " + x.replace("\n", "\n   ") for x in e[:4]), not e and bool(n)
 def un(f):
-    f = Path(f).resolve(); return tex(f"{f.parent.name} - {f.stem}", f"\\input{{{f.relative_to(R).with_suffix('')}}}" if " " not in str(f.relative_to(R)) else f"\\input{{\"{f.relative_to(R).with_suffix('')}\"}}")
+    f = Path(f).resolve(); return tex(f"{f.parent.name} - {f.stem}", f"\\input{{{f.relative_to(R).with_suffix('')}}}" if " " not in str(f.relative_to(R)) else f"\\input{{\"{f.relative_to(R).with_suffix('')}\"}}", sous=f"{f.parent.name}/{f.stem}")
 def dessins():
     """Compile une fois chaque dessin, par paquets en parallèle, dans aux/dessins/ ; rend les lignes \\dessinfait que le livre lit."""
     D = R / "aux/dessins"; D.mkdir(parents=True, exist_ok=True); style = "".join((R / "Settings" / f"{x}.tex").read_text(encoding="utf-8") for x in ("Fiches", "1_Dessins", "Notations"))

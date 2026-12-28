@@ -11,7 +11,7 @@
   \foreach \k in {1,...,8} {\pgfmathsetmacro{\v}{(4-\u)/(4+\u)}\xdef\chemin{\chemin(\u,\v)(\v,\v)}\xdef\u{\v}}
   \pgfmathsetmacro{\l}{(sqrt(41)-5)/2}
   \begin{axis}[graphetechnique, xmin=0, xmax=4, ymin=0, ymax=1.5, xtick={0,1,2,3,4}, ytick={0,0.5,1,1.5}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
-    minor x tick num=4, minor y tick num=4, xlabel={$x$ [--]}, ylabel={$y$ [--]}, legend pos=north east]
+    minor x tick num=4, minor y tick num=4, xlabel={$x$}, ylabel={$y$}, legend pos=north east]
     \addplot[black, thick, domain=0:4, samples=81] {(4-x)/(4+x)};
     \addplot[dzUn, thick, dash pattern=on 7pt off 3pt, domain=0:1.5, samples=2] {x};
     \edef\trace{\noexpand\addplot[dzDeux, thick] coordinates {\chemin}}\trace; % point-virgule hors du \edef : il est actif avec babel

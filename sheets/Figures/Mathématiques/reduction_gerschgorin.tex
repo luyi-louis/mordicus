@@ -5,7 +5,7 @@
   \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
     major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
     label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
-    trig format plots=deg, scale only axis, xlabel={$\operatorname{Re}z$ [--]}, ylabel={$\operatorname{Im}z$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-2mm},
+    trig format plots=deg, scale only axis, xlabel={$\operatorname{Re}z$}, ylabel={$\operatorname{Im}z$}, xlabel style={yshift=1mm}, ylabel style={yshift=-2mm},
     width=4.85cm, height=3.00cm, xmin=-2.5, xmax=6.5, ymin=-3, ymax=3, xtick distance=2, ytick={-2,0,2}, minor x tick num=3, minor y tick num=3]
     \addplot[dzUn, line width=1.2pt, domain=0:360, samples=73] ({2*cos(x)},{2*sin(x)});
     \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=0:360, samples=73] ({1+2*cos(x)},{2*sin(x)});

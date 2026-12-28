@@ -8,7 +8,7 @@
     /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\small}, legend cell align=left}}
   \pgfmathsetmacro{\l}{2}\pgfmathsetmacro{\eps}{0.3}
   \begin{axis}[graphetechnique, xmin=0, xmax=20.5, ymin=0.8, ymax=3.2, xtick={0,5,10,15,20}, ytick={1,2,3}, yticklabels={,$\ell$,}, minor x tick num=4, minor y tick num=4,
-    xlabel={Rang $n$ [--]}, ylabel={Terme $u_n$ [--]}]
+    xlabel={Rang $n$}, ylabel={Terme $u_n$}]
     \fill[dzUn!12] (axis cs:0,\l-\eps) rectangle (axis cs:20.5,\l+\eps);
     \draw[thin, dashed, dzUn] (axis cs:0,\l+\eps) -- (axis cs:20.5,\l+\eps) (axis cs:0,\l-\eps) -- (axis cs:20.5,\l-\eps);
     \draw[thin] (axis cs:0,\l) -- (axis cs:20.5,\l);

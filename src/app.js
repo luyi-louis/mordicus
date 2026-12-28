@@ -270,6 +270,7 @@ const BOOKS = [ // the two files every published version carries, under these ex
   ["Confessions d’un taupin", "Télécharger le guide : ce qu’est une prépa, les concours, les écoles.", "Confessions-d-un-taupin.pdf"]];
 const OTHERS = [ // « Du même auteur »: name, what it is, its public page if it has one; MainActivity.kt opens these addresses and no other
   ["Lab in Pocket", "Calculs d’optique et de photonique : fibres, lasers, impulsions, faisceaux. Android.", "lab-in-pocket"],
+  ["Conduite agentique", "Le manuel qui a servi à faire tout cela : travailler avec des agents de code. Livre.", "conduite-agentique"],
   ["Fibre Simulators", "La lumière dans les fibres : propagation, amplification, impulsions brèves. Ordinateur, en anglais.", "fibre-simulators"],
   ["Literature Search", "Chercher dans tous ses PDF à la fois. Ordinateur, en anglais.", "literature-search"],
   ["Observatoire", "Cours de l’or, de l’argent, du cuivre et du pétrole, en graphes. Navigateur.", "observatoire"],

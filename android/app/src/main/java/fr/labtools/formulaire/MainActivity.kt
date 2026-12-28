@@ -121,7 +121,7 @@ class MainActivity : Activity() {
     private companion object {
         const val PROJECT = "https://github.com/luyi-louis/mordicus"
         val BOOKS = setOf("Mordicus.pdf", "Confessions-d-un-taupin.pdf").map { "$PROJECT/releases/latest/download/$it" } // GitHub leads them to the latest version: every release carries both files under these names
-        val OTHERS = setOf("lab-in-pocket", "fibre-simulators", "literature-search", "observatoire", "tikz-drawing-bank").map { "https://github.com/luyi-louis/$it" } // the list of the settings, OTHERS in app.js
+        val OTHERS = setOf("lab-in-pocket", "conduite-agentique", "fibre-simulators", "literature-search", "observatoire", "tikz-drawing-bank").map { "https://github.com/luyi-louis/$it" } // the list of the settings, OTHERS in app.js
         val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2")
     }
 }

@@ -9,7 +9,7 @@
   \xdef\pts{}\xdef\s{0}
   \foreach \k in {0,...,12} {\pgfmathsetmacro{\t}{\s+(1-2*mod(\k,2))/(\k+1)}\xdef\s{\t}\xdef\pts{\pts(\k,\s)}}
   \pgfmathsetmacro{\l}{ln(2)}
-  \begin{axis}[graphetechnique, xmin=0, xmax=12.5, ymin=0.4, ymax=1.1, xtick={0,2,4,6,8,10,12}, ytick={0.4,0.6,0.8,1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, minor x tick num=1, minor y tick num=3, xlabel={Rang $n$ [--]}, ylabel={Somme partielle $S_n$ [--]}]
+  \begin{axis}[graphetechnique, xmin=0, xmax=12.5, ymin=0.4, ymax=1.1, xtick={0,2,4,6,8,10,12}, ytick={0.4,0.6,0.8,1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, minor x tick num=1, minor y tick num=3, xlabel={Rang $n$}, ylabel={Somme partielle $S_n$}]
     \draw[thick, dashed, dzUn] (axis cs:0,\l) -- (axis cs:12.5,\l);
     \edef\trace{\noexpand\addplot[thin, black, mark=*, mark size=1.4pt] coordinates {\pts}}\trace; % point-virgule hors du \edef : il est actif avec babel
     \node[font=\small, fill=white, inner sep=1.5pt, anchor=south] at (axis cs:9.6,0.86) {$S=\ln2$}; \draw[thin, ->] (axis cs:9.6,0.86) -- (axis cs:9.6,\l+0.01);

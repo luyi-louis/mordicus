@@ -5,7 +5,7 @@
   \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both, axis on top=false,
     major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
     label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
-    scale only axis, xlabel={$\operatorname{tr}M$ [--]}, ylabel={$\det M$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-2mm},
+    scale only axis, xlabel={$\operatorname{tr}M$}, ylabel={$\det M$}, xlabel style={yshift=1mm}, ylabel style={yshift=-2mm},
     width=7.12cm, height=4.40cm, xmin=-4, xmax=4, ymin=-3, ymax=5, xtick distance=2, ytick={-2,0,2,4}, minor x tick num=3, minor y tick num=3]
     \draw[black, line width=0.6pt] (axis cs:-4,0) -- (axis cs:4,0) (axis cs:0,-3) -- (axis cs:0,5);
     \addplot[dzUn, line width=1.2pt, domain=-4:4, samples=81] {x^2/4};

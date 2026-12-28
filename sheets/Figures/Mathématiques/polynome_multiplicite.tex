@@ -6,7 +6,7 @@
     major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
     label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
     title style={font=\small, yshift=-1.5mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}}}
-  \begin{axis}[graphetechnique, width=5.99cm, height=3.70cm, xmin=-2, xmax=2.5, ymin=-1.5, ymax=1.5, xtick={-2,-1,0,1,2}, ytick={-1.5,-1,-0.5,0,0.5,1,1.5}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, minor x tick num=4, minor y tick num=4, xlabel={$x$ [--]}, ylabel={$P(x)$ [--]}, restrict y to domain=-12:12]
+  \begin{axis}[graphetechnique, width=5.99cm, height=3.70cm, xmin=-2, xmax=2.5, ymin=-1.5, ymax=1.5, xtick={-2,-1,0,1,2}, ytick={-1.5,-1,-0.5,0,0.5,1,1.5}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, minor x tick num=4, minor y tick num=4, xlabel={$x$}, ylabel={$P(x)$}, restrict y to domain=-12:12]
     \draw[thin, black!75] (axis cs:-2,0) -- (axis cs:2.5,0);
     \addplot[dzUn, line width=1.1pt, domain=-1.75:2.3, samples=141] {0.4*(x+1.5)*x^2*(x-1.5)^3};
     \addplot[only marks, mark=*, mark size=1.7pt, dzTrois] coordinates {(-1.5,0) (0,0) (1.5,0)};
