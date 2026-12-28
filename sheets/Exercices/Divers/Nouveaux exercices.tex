@@ -1,0 +1,129 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md ; plan : docs/programme-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% Section d'essai : les cinq types nouveaux, à juger sur le téléphone. Les exercices rejoindront ensuite leurs sections ; les réponses gardées les suivent.
+\Exercices{Divers}{Nouveaux exercices}{Constantes et ordres de grandeur}{L1, L2, L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{transfert-contact}{1}{sens}
+  \enonce{Du métal et du bois sont depuis des heures dans une pièce à 20 °C. On pose la main sur l'un, puis sur l'autre. Le métal paraît plus froid. Pourquoi ?}
+  \juste{Il prend plus vite la chaleur de la main.}
+  \faux{Avant le contact, il était plus froid que le bois.}{Tous deux étaient à 20 °C. La main sent la température de sa propre peau, et le métal la refroidit davantage.}
+  \faux{Il isole la main de l'air tiède.}{Une main isolée garderait sa chaleur : on aurait chaud.}
+  \faux{Il envoie du froid dans la main.}{Le froid ne se déplace pas. C'est la chaleur qui va du chaud vers le froid.}
+\end{exercice}
+\begin{exercice}{point-analogie-electrique}{1}{analogie}
+  \enonce{Masse et ressort d'un côté, circuit $RLC$ série de l'autre. La position $x$ répond à la charge $q$. À quoi répond la masse $m$ ?}
+  \juste{À l'inductance $L$}
+  \faux{À la capacité $C$}{$C$ répond à l'inverse de la raideur, $1/k$.}
+  \faux{À la résistance $R$}{$R$ répond au frottement : l'une et l'autre dissipent.}
+  \faux{À l'intensité $i$}{$i=\dot q$ répond à la vitesse $\dot x$.}
+\end{exercice}
+\begin{exercice}{transfert-equation-chaleur}{1}{equation}
+  \enonce{Équation de la chaleur, sans source, $D>0$. On y remplace $t$ par $-t$.}
+  \formule{\frac{\dpar T}{\dpar t}=D\,\lap T}
+  \juste{Elle change : la diffusion est irréversible.}
+  \faux{Elle ne change pas : la diffusion est réversible.}{Une seule dérivée en temps : le membre de gauche change de signe, pas celui de droite. Pour l'équation des ondes, à deux dérivées en temps, ce serait vrai.}
+  \faux{Elle change, comme si l'on remplaçait $x$ par $-x$.}{Deux dérivées en espace : les deux signes se compensent. Remplacer $x$ par $-x$ ne change rien.}
+  \faux{Elle ne change pas : $T$ ne dépend pas de $t$.}{Seulement en régime permanent.}
+\end{exercice}
+\begin{exercice}{polynome-nombre-de-racines}{1}{phrase}
+  \enonce{$P$ est un polynôme réel de degré $n\geq1$.}
+  \juste{$P$ a au plus $n$ racines réelles.}
+  \faux{$P$ a $n$ racines réelles.}{$X^2+1$ n'en a aucune.}
+  \faux{$P$ a au moins $n$ racines réelles.}{Jamais plus de $n$, et parfois aucune : $X^2+1$.}
+  \faux{$P$ a au moins une racine réelle.}{Vrai si $n$ est impair. $X^2+1$ n'en a aucune.}
+\end{exercice}
+\begin{exercice}{graphe-tracer}{1}{graphe}
+  \enonce{Tension aux bornes d'une résistance selon l'intensité : huit mesures, incertitude-type de $0{,}2$ V sur chacune.}
+  \juste{gr_ohm_bon}
+  \faux{gr_ohm_sans_unite}{Les axes n'ont pas d'unité : des volts, des millivolts ? La pente ne vaut rien.}
+  \faux{gr_ohm_brise}{Les points sont reliés un à un. La loi est une droite : on trace la droite, et les points autour.}
+  \faux{gr_ohm_sans_barres}{L'incertitude est connue et n'est pas tracée. Impossible de dire si la droite passe assez près des points.}
+  \faux{gr_ohm_coin}{Les mesures tiennent dans un coin. Les axes se règlent sur elles.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{laser-gain}{2}{sens}
+  \enonce{Milieu amplificateur très court, à quatre niveaux. Ni signal, ni miroirs, ni échauffement. On pompe toujours plus fort : le gain finit par plafonner. Pourquoi ?}
+  \juste{Le nombre d'atomes est fini : une fois presque tous excités, il n'en reste guère à pomper.}
+  \faux{L'émission stimulée vide le niveau du haut de la transition laser.}{Vrai dans un amplificateur traversé par un signal fort. Ici, pas de signal.}
+  \faux{Le gain est bloqué à la valeur des pertes.}{Vrai dans un laser qui oscille. Ici, pas de miroirs.}
+  \faux{L'énergie d'un photon de pompe ne suffit plus.}{Elle dépend de la longueur d'onde, pas de la puissance.}
+\end{exercice}
+\begin{exercice}{thermochimie-le-chatelier}{2}{sens}
+  \enonce{$\mathrm{N_2+3\,H_2=2\,NH_3}$, à l'équilibre, gaz parfaits. On ajoute de l'argon, à température et volume constants. Que devient l'équilibre ?}
+  \juste{Il ne bouge pas : les pressions partielles des trois autres gaz n'ont pas changé.}
+  \faux{Il se forme $\mathrm{NH_3}$, car la pression totale augmente.}{Vrai si l'on réduit le volume. Ici, seule la pression de l'argon s'ajoute.}
+  \faux{$\mathrm{NH_3}$ se décompose, car l'argon dilue le mélange.}{Vrai à pression constante : le volume augmente alors.}
+  \faux{Il est rompu, puis revient, plus lentement.}{Les concentrations n'ont pas bougé : il n'a jamais été rompu.}
+\end{exercice}
+\begin{exercice}{quantique-courant}{2}{analogie}
+  \enonce{Charge électrique : densité $\rho$, courant $\rho\,\vv v$. En mécanique quantique, la densité de probabilité est $\abs\psi^2$. Quel est le courant de l'onde plane $\psi=A\,\e^{\ii(\vv k\cdot\vv r-\omega t)}$ d'une particule libre de masse $m$ ?}
+  \juste{$\abs A^2\,\dfrac{\hbar\,\vv k}{m}$}
+  \faux{$\abs A^2\,\hbar\,\vv k$}{$\hbar\,\vv k$ est la quantité de mouvement. La vitesse est $\hbar\,\vv k/m$.}
+  \faux{$A\,\dfrac{\hbar\,\vv k}{m}$}{La densité est $\abs\psi^2=\abs A^2$, pas l'amplitude.}
+  \faux{$\abs A^2\,\dfrac{\omega}{k^2}\,\vv k$}{$\omega/k$ est la vitesse de phase : la moitié de la vitesse de la particule.}
+\end{exercice}
+\begin{exercice}{transfert-duree-diffusion}{2}{equation}
+  \enonce{La chaleur met une certaine durée à se faire nettement sentir à la distance $L$. Et à la distance $2L$ ?}
+  \formule{\frac{\dpar T}{\dpar t}=D\,\lap T}
+  \juste{Quatre fois plus : la durée varie comme $L^2/D$}
+  \faux{Deux fois plus : la durée varie comme $L/D$}{$L/D$ n'est pas une durée. Deux fois plus de temps, c'est une onde, à vitesse constante.}
+  \faux{$\sqrt2$ fois plus : la durée varie comme $\sqrt{L/D}$}{C'est l'inverse : en deux fois plus de temps, elle va $\sqrt2$ fois plus loin.}
+  \faux{Autant : la diffusion est instantanée}{Un effet infime est immédiat partout. Pour qu'il se sente nettement, il faut une durée de l'ordre de $L^2/D$.}
+\end{exercice}
+\begin{exercice}{mesure-comparer}{2}{phrase}
+  \enonce{On mesure $g=9{,}79\pm0{,}12\ \mathrm{m\cdot s^{-2}}$. La valeur de référence est $9{,}81\ \mathrm{m\cdot s^{-2}}$.}
+  \juste{La mesure est compatible avec la référence.}
+  \faux{La mesure prouve la valeur de référence.}{Elle est tout aussi compatible avec $9{,}75$ ou $9{,}85$. Une mesure n'est pas une preuve.}
+  \faux{La mesure contredit la référence, de $0{,}02\ \mathrm{m\cdot s^{-2}}$.}{L'écart est six fois plus petit que l'incertitude : il ne contredit rien.}
+  \faux{$g$ vaut exactement $9{,}79\ \mathrm{m\cdot s^{-2}}$.}{Aucune mesure n'est exacte. Celle-ci est donnée à $0{,}12$ près.}
+\end{exercice}
+\begin{exercice}{graphe-tracer}{2}{graphe}
+  \enonce{Puissance d'une diode laser selon le courant : dix mesures, incertitude plus petite que les points. On cherche le courant de seuil.}
+  \juste{gr_laser_bon}
+  \faux{gr_laser_une_droite}{Une seule droite pour deux régimes. Elle manque presque tous les points et place le seuil à 16 mA au lieu de 20.}
+  \faux{gr_laser_polynome}{Un polynôme de degré 9 passe par les dix points et ondule entre eux : vers 42 mA, il retombe à 3 mW, puis il sort du cadre. Il ne dit rien du seuil.}
+  \faux{gr_laser_point_perdu}{Dix mesures annoncées, neuf tracées : il manque celle de 38 mA. Un point écarté se montre, et se justifie.}
+  \faux{gr_laser_sans_unite}{Les axes n'ont pas d'unité : le seuil lu ne vaut rien.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{laser-gain}{3}{sens}
+  \enonce{Des atomes à deux niveaux, de même dégénérescence, éclairés à la fréquence de leur transition, en régime permanent. La lumière est aussi intense que l'on veut. Qu'obtient-on ?}
+  \juste{Un milieu transparent : au mieux, presque autant d'atomes en haut qu'en bas}
+  \faux{Une inversion de population, au-delà d'un seuil}{Vrai à trois ou quatre niveaux. Ici, la lumière fait redescendre un atome aussi bien qu'elle le fait monter.}
+  \faux{Un gain maximal : tous les atomes en haut}{Dès que les deux niveaux sont également peuplés, elle en fait redescendre autant qu'elle en fait monter.}
+  \faux{Un milieu qui absorbe toujours la même fraction de la lumière}{L'absorption suit $N_1-N_2$, qui tend vers $0$.}
+\end{exercice}
+\begin{exercice}{cinetique-langmuir}{3}{analogie}
+  \enonce{Milieu à quatre niveaux, régime permanent : les atomes sont pompés, avec la probabilité $W_p$ par unité de temps, et retombent seuls en une durée moyenne $\tau$. La part d'atomes excités est $\frac{W_p\tau}{1+W_p\tau}$. Les molécules d'un gaz se fixent sur une surface, une par site, puis repartent seules ; sites équivalents, sans interaction. $K$ est la constante d'adsorption, $p=K\,P/P^\circ$. À l'équilibre, quelle est la part de sites occupés ?}
+  \juste{$\dfrac{p}{1+p}$}
+  \faux{$p$}{Vrai à basse pression seulement. Au-delà, elle dépasserait $1$.}
+  \faux{$1-\e^{-p}$}{Elle tend aussi vers $1$, mais ne vérifie pas le bilan $p\,(1-\theta)=\theta$.}
+  \faux{$\dfrac{1}{1+p}$}{C'est la part de sites libres.}
+  \memo{Même bilan partout où la place est comptée : atomes, sites, enzymes.}
+\end{exercice}
+\begin{exercice}{edp-lineaires}{3}{equation}
+  \enonce{Équation d'une particule libre. Est-elle réversible, elle qui ressemble à celle de la chaleur ?}
+  \formule{\ii\hbar\,\frac{\dpar\psi}{\dpar t}=-\frac{\hbar^2}{2m}\,\lap\psi}
+  \juste{Oui : $t\to-t$ se compense en prenant le conjugué.}
+  \faux{Non : première en temps, seconde en espace.}{Ce serait vrai avec un coefficient réel. Ici, il est imaginaire.}
+  \faux{Non : le paquet d'onde s'étale.}{Il s'étale, mais rien ne se perd. L'évolution inverse le resserre.}
+  \faux{Oui : elle ne change pas par $t\to-t$.}{Le membre de gauche change de signe. Il faut aussi prendre le conjugué.}
+\end{exercice}
+\begin{exercice}{equadiff-usuelles}{3}{phrase}
+  \enonce{Sur $\R$, on cherche les fonctions dérivables telles que $y'=y$.}
+  \juste{$x\mapsto\e^x$ est une solution.}
+  \faux{$x\mapsto\e^x$ est la solution.}{« La » : $x\mapsto2\,\e^x$ en est une autre. Il manque une condition initiale.}
+  \faux{$x\mapsto\e^x$ est la solution générale.}{Elle s'écrit $x\mapsto C\,\e^x$, avec $C$ réel quelconque.}
+  \faux{$x\mapsto\e^x$ est la solution positive.}{« La » encore : $x\mapsto2\,\e^x$ est positive aussi.}
+\end{exercice}
+\begin{exercice}{graphe-tracer}{3}{graphe}
+  \enonce{Courant d'une diode en fonction de la tension : douze mesures, incertitude plus petite que les points. Le graphe doit montrer que le courant est exponentiel, sur cinq décades.}
+  \juste{gr_diode_bon}
+  \faux{gr_diode_lineaire}{L'échelle linéaire écrase quatre décades sur l'axe : on ne voit ni leurs valeurs, ni la loi.}
+  \faux{gr_diode_axes}{« Courant en fonction de la tension » : la tension va en abscisse. Ici, c'est l'inverse.}
+  \faux{gr_diode_log_unite}{Un courant de $-4$ ampères ? C'est son logarithme qui est gradué, et l'axe ne le dit pas.}
+  \faux{gr_diode_log_log}{Avec deux axes logarithmiques, c'est une loi de puissance qui donne une droite, pas une exponentielle.}
+\end{exercice}

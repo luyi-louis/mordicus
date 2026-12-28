@@ -8,6 +8,12 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PageRange
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintManager
 import android.view.View
 import android.view.WindowInsets
 import android.webkit.WebChromeClient
@@ -26,6 +32,7 @@ private const val ORIGIN = "https://formulaire.invalid/"
 class MainActivity : Activity() {
     private lateinit var page: WebView
     private lateinit var frame: FrameLayout
+    private var paper = Color.WHITE
 
     @SuppressLint("SetJavaScriptEnabled") // Only the packaged page runs, without any bridge to the native side.
     override fun onCreate(state: Bundle?) {
@@ -68,8 +75,21 @@ class MainActivity : Activity() {
 
     private fun goBack() { if (page.canGoBack()) page.goBack() else finish() }
 
+    /** The course questions on paper, or kept as a PDF: Android's own print screen, which needs no permission. */
+    private fun print() {
+        val sheet = PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build(); val shown = page.createPrintDocumentAdapter("questions-de-cours.pdf")
+        // The view's own colour would fill the margins of the paper: white for as long as the print screen is open.
+        val white = object : PrintDocumentAdapter() {
+            override fun onStart() { page.setBackgroundColor(Color.WHITE); shown.onStart() }
+            override fun onLayout(old: PrintAttributes?, new: PrintAttributes?, stop: CancellationSignal?, done: LayoutResultCallback?, extras: Bundle?) = shown.onLayout(old, new, stop, done, extras)
+            override fun onWrite(pages: Array<out PageRange>?, to: ParcelFileDescriptor?, stop: CancellationSignal?, done: WriteResultCallback?) = shown.onWrite(pages, to, stop, done)
+            override fun onFinish() { shown.onFinish(); page.setBackgroundColor(paper) }
+        }
+        getSystemService(PrintManager::class.java)?.print("Questions de cours", white, sheet)
+    }
+
     private fun paintBars(dark: Boolean) {
-        val paper = Color.parseColor(if (dark) "#121614" else "#f4f0e5")
+        paper = Color.parseColor(if (dark) "#121614" else "#f4f0e5")
         frame.setBackgroundColor(paper); page.setBackgroundColor(paper)
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
@@ -86,11 +106,12 @@ class MainActivity : Activity() {
             return WebResourceResponse("text/plain", "utf-8", 404, "Not packaged", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
 
-        // Nothing outside the package is loaded here. The project's own page, when touched, goes to the phone's browser.
+        // Nothing outside the package is loaded here. The project's own page and the book, when touched, go to the phone's browser, which downloads the book.
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url.toString()
+            if (url == ORIGIN + "print") { if (request.hasGesture()) print(); return true }
             if (url.startsWith(ORIGIN)) return false
-            if (url == PROJECT && request.hasGesture()) try {
+            if ((url == PROJECT || url == BOOK) && request.hasGesture()) try {
                 startActivity(Intent(Intent.ACTION_VIEW, request.url))
             } catch (_: ActivityNotFoundException) { /* no browser on this phone */ }
             return true
@@ -99,6 +120,7 @@ class MainActivity : Activity() {
 
     private companion object {
         const val PROJECT = "https://github.com/luyi-louis/mordicus"
+        const val BOOK = "$PROJECT/releases/latest/download/Mordicus.pdf" // GitHub leads it to the latest version: the file keeps this name in every release
         val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2")
     }
 }

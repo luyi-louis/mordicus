@@ -1,0 +1,303 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Lasers et fibres}{Lasers et amplificateurs à fibre}
+
+\Rubrique{Fibre dopée}
+
+\begin{fiche}{fibre-dopee-ions}{Ions des fibres dopées}
+  \nature{formule}
+  \formule{\begin{array}{c|cccc}&\text{Pompe}&\text{Émission}&\tau&\eta_{\max}\\ \hline \text{Ytterbium}&915,\ 976&1000\text{ à }1100&0{,}8\ \mathrm{ms}&92\,\%\\ \text{Erbium}&980,\ 1480&1530\text{ à }1610&10\ \mathrm{ms}&63\,\%\\ \text{Er-Yb}&915,\ 976&1535\text{ à }1565&10\ \mathrm{ms}&63\,\%\\ \text{Thulium}&793&1850\text{ à }2050&0{,}5\ \mathrm{ms}&81\,\%\end{array}}
+  \texte{Pompe et émission en nanomètres. Er-Yb : l'ytterbium absorbe la pompe et passe son énergie à l'erbium. Thulium : un ion excité à $793\ \mathrm{nm}$ partage son énergie avec un voisin, deux ions excités pour un photon de pompe.}
+  \avec{$\tau$ durée de vie de l'état excité ; $\eta_{\max}=\frac{\lambda_p}{\lambda_s}$ limite quantique, pour $976\to1064$, $980\to1550$, et deux fois $793\to1950\ \mathrm{nm}$. Durées de vie dans la silice ; elles changent avec le verre : ytterbium, $0{,}83\ \mathrm{ms}$ avec aluminium, $1{,}45\ \mathrm{ms}$ avec phosphore.}
+  \voir{laser-types, ytterbium-sections, ampli-chaleur}
+  \motscles{terres rares, Yb, Er, Tm, EDFA, relaxation croisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ytterbium-sections}{Sections efficaces de l'ytterbium}
+  \nature{formule}
+  \formule{\begin{array}{c|ccc}\lambda\text{, en nm}&\sigma_a\text{, en }\mathrm{pm^2}&\sigma_e\text{, en }\mathrm{pm^2}&\text{Transparence}\\ \hline 915&0{,}65&0{,}027&96\,\%\\ 940&0{,}32&0{,}053&86\,\%\\ 976&2{,}7&3{,}0&48\,\%\\ 1030&0{,}043&0{,}62&6{,}5\,\%\\ 1064&0{,}0046&0{,}30&1{,}5\,\%\end{array}}
+  \texte{Transparence : part d'ions excités pour laquelle la fibre n'absorbe ni n'amplifie.}
+  \formule{x_t=\frac{\sigma_a}{\sigma_a+\sigma_e}}
+  \texte{Pompe à $976\ \mathrm{nm}$ : absorption forte, mais raie étroite, diode à stabiliser, et jamais plus de $48\,\%$ d'ions excités. À $915\ \mathrm{nm}$ : quatre fois plus de fibre, diode tolérante.}
+  \avec{$1\ \mathrm{pm^2}=10^{-24}\ \mathrm{m^2}$ ; $\sigma_a$ absorption, $\sigma_e$ émission. Silice à l'aluminium, d'après Melkumov et coll. ; avec phosphore, la raie de $976\ \mathrm{nm}$ est deux fois plus faible.}
+  \dessin{Physique/ytterbium_sections}
+  \voir{laser-section-efficace, fibre-dopee-mccumber, fibre-dopee-gain}
+  \motscles{Yb, absorption, émission, quasi-trois niveaux, 976, 1030, 1064}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dopee-mccumber}{Relation de McCumber}
+  \nature{loi}
+  \texte{L'émission se déduit de l'absorption, sans la mesurer :}
+  \formule{\frac{\sigma_e(\lambda)}{\sigma_a(\lambda)}=\exp\left[\frac{hc}{k_BT}\left(\frac{1}{\lambda_0}-\frac1\lambda\right)\right]}
+  \texte{Au-dessus de $\lambda_0$, l'émission l'emporte ; au-dessous, l'absorption. Ytterbium, $\lambda_0=975{,}5\ \mathrm{nm}$ : rapport 14 à $1030\ \mathrm{nm}$, mesuré 14.}
+  \condition{équilibre thermique à l'intérieur de chaque niveau, ce qui est vrai en moins de $1\ \mathrm{ns}$.}
+  \avec{$\lambda_0$ longueur d'onde où les deux sections sont égales.}
+  \voir{ytterbium-sections, laser-einstein}
+  \motscles{sections efficaces, équilibre, Boltzmann, erbium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dopee-absorption}{Absorption, simple et double gaine}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Absorption, ions au repos}{}{\alpha=N\,\Gamma\,\sigma_a}{En décibels : $4{,}34\,\alpha$}
+  \ligne{Recouvrement du mode}{}{\Gamma\approx1-\e^{-2a^2/w^2}}{Cœur entièrement dopé}
+  \ligne{Pompe dans la gaine}{}{\Gamma_p=\left(\frac{d_{\text{cœur}}}{d_{\text{gaine}}}\right)^2}{Pompe répartie partout}
+  \ligne{Densité d'ions}{}{N=\frac{\alpha_{\mathrm{dB}}}{4{,}34\,\Gamma\,\sigma_a}}{À partir de la notice}
+  \texte{$N=10^{26}\ \mathrm{m^{-3}}$ d'ytterbium, cœur de $10\ \mu\mathrm m$, gaine de $125\ \mu\mathrm m$, $976\ \mathrm{nm}$ : $1170\ \mathrm{dB\cdot m^{-1}}$ dans le cœur, $7{,}5\ \mathrm{dB\cdot m^{-1}}$ dans la gaine.}
+  \avec{$a$ rayon du cœur, $w$ rayon du mode ; $\sigma_a$ en $\mathrm{m^2}$. Gaine non circulaire : sinon, des rayons de pompe tournent autour du cœur sans jamais le croiser.}
+  \dessin{Physique/fibre_double_gaine}
+  \voir{fibre-mode-gaussien, ytterbium-sections}
+  \motscles{pompage par la gaine, recouvrement, concentration, dopage, LMA}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fibre-dopee-equations}{Équations d'une fibre dopée}
+  \nature{formule}
+  \texte{Chaque onde $k$, pompe, signal ou bruit, dans son sens de propagation :}
+  \formule{\pm\frac{\dd P_k}{\dd z}=\left[(\alpha_k+g_k)\,x-\alpha_k-\ell_k\right]P_k+2\,h\nu_k\,\Delta\nu_k\,g_k\,x}
+  \texte{Part $x$ d'ions excités, en régime permanent :}
+  \formule{x=\frac{\displaystyle\sum_k\frac{\alpha_k\,P_k}{h\nu_k\,\zeta}}{\displaystyle1+\sum_k\frac{(\alpha_k+g_k)\,P_k}{h\nu_k\,\zeta}}\qquad\zeta=\frac{S_d\,N}{\tau}}
+  \texte{Dernier terme : émission spontanée, sur les deux polarisations, pour les seules ondes de bruit. À résoudre sur ordinateur dès que la pompe et le signal vont en sens contraires.}
+  \condition{ions à deux niveaux, tous semblables, sans échange entre voisins.}
+  \avec{$\alpha_k=N\Gamma_k\sigma_a$, $g_k=N\Gamma_k\sigma_e$ ; $\ell_k$ pertes de fond ; $S_d$ section dopée ; $\tau$ durée de vie ; $\Delta\nu_k$ largeur de la tranche de bruit.}
+  \voir{fibre-dopee-absorption, fibre-dopee-saturation, laser-equations-cinetiques}
+  \motscles{Giles et Desurvire, modèle, simulation, inversion, propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dopee-gain}{Gain selon l'inversion}
+  \nature{formule}
+  \formule{g_{\mathrm{net}}=N\,\Gamma\left[x\,\sigma_e-(1-x)\,\sigma_a\right]-\ell}
+  \texte{Toute la fibre : seule compte l'inversion moyenne $\overline x$.}
+  \formule{G_{\mathrm{dB}}=4{,}34\,g_{\mathrm{net}}(\overline x)\,L}
+  \texte{Ytterbium peu inversé : le gain se déplace vers $1060$ à $1080\ \mathrm{nm}$. Très inversé : vers $1030\ \mathrm{nm}$. Fibre trop longue ou mal pompée : elle réabsorbe à $1030\ \mathrm{nm}$.}
+  \avec{$x$ part d'ions excités, $\ell$ pertes de fond. Dessin : $N=10^{26}\ \mathrm{m^{-3}}$, $\Gamma=0{,}85$, $x=5$, $10$ et $20\,\%$.}
+  \dessin{Physique/ytterbium_gain}
+  \voir{ytterbium-sections, laser-gain}
+  \motscles{gain net, réabsorption, inversion moyenne, longueur optimale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dopee-saturation}{Puissance et énergie de saturation}
+  \nature{formule}
+  \formule{P_{\mathrm{sat}}=\frac{h\nu\,S_d}{\Gamma\,\tau\,(\sigma_a+\sigma_e)}}
+  \formule{E_{\mathrm{sat}}=\tau\,P_{\mathrm{sat}}=\frac{h\nu\,S_d}{\Gamma\,(\sigma_a+\sigma_e)}}
+  \colonnes{Ytterbium, cœur de $10\ \mu\mathrm m$}{$P_{\mathrm{sat}}$, puis $E_{\mathrm{sat}}$}{}
+  \ligne{$1030\ \mathrm{nm}$}{}{32\ \mathrm{mW}\qquad27\ \mu\mathrm J}{}
+  \ligne{$1064\ \mathrm{nm}$}{}{68\ \mathrm{mW}\qquad57\ \mu\mathrm J}{}
+  \texte{Signal bien au-dessus de $P_{\mathrm{sat}}$ : il prend presque toute la pompe. Impulsion bien au-dessous de $E_{\mathrm{sat}}$ : elle est amplifiée sans se déformer.}
+  \avec{$S_d$ section dopée, $\Gamma=0{,}85$, $\tau=0{,}83\ \mathrm{ms}$.}
+  \voir{laser-saturation, ampli-impulsion}
+  \motscles{saturation, énergie stockée, fluence de saturation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Amplifier}
+
+\begin{fiche}{ampli-impulsion}{Impulsion qui vide l'amplificateur}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Énergie de sortie}{}{E_s=E_{\mathrm{sat}}\,\ln\left[1+G_0\left(\e^{E_e/E_{\mathrm{sat}}}-1\right)\right]}{}
+  \ligne{Gain au cours de l'impulsion}{}{G(t)=\frac{1}{1-\left(1-\frac{1}{G_0}\right)\e^{-E_e(t)/E_{\mathrm{sat}}}}}{De $G_0$ vers 1}
+  \ligne{Énergie disponible, au plus}{}{E_{\mathrm{sat}}\,\ln G_0}{}
+  \texte{Le front avant prend le gain, l'arrière n'a plus rien : l'impulsion se déforme et semble avancer. Remède : partir d'une impulsion qui monte lentement.}
+  \texte{$E_{\mathrm{sat}}=57\ \mu\mathrm J$, $G_0=30\ \mathrm{dB}$ : $0{,}4\ \mathrm{mJ}$ au plus.}
+  \condition{impulsion bien plus courte que $\tau$ ; ni pompe ni pertes pendant son passage.}
+  \avec{$E_e(t)$ énergie déjà entrée à l'instant $t$ ; $G_0$ gain avant l'impulsion.}
+  \dessin{Physique/ampli_impulsion}
+  \voir{fibre-dopee-saturation, onl-absorbant}
+  \motscles{Frantz-Nodvik, énergie extraite, déformation, saturation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ampli-emission-spontanee}{Émission spontanée amplifiée, facteur de bruit}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Facteur d'inversion}{}{n_{sp}=\frac{x\,\sigma_e}{x\,\sigma_e-(1-x)\,\sigma_a}}{$\geq1$}
+  \ligne{Puissance de bruit}{}{P_{\mathrm{ASE}}=2\,n_{sp}\,h\nu\,\Delta\nu\,(G-1)}{Deux polarisations}
+  \ligne{Facteur de bruit}{}{F=\frac{2\,n_{sp}\,(G-1)+1}{G}}{Vers $2\,n_{sp}$ : $3\ \mathrm{dB}$ au mieux}
+  \ligne{Rapport signal à bruit optique}{}{\mathrm{OSNR}=\frac{P_s}{P_{\mathrm{ASE}}}}{Dans $0{,}1\ \mathrm{nm}$}
+  \texte{$G=30\ \mathrm{dB}$ à $1550\ \mathrm{nm}$, $n_{sp}=1$, $0{,}1\ \mathrm{nm}$ : $-25\ \mathrm{dBm}$. Gain de plus de $30$ à $40\ \mathrm{dB}$ dans un étage : le bruit prend la pompe, ou la fibre se met à osciller. Couper en deux étages, avec isolateur et filtre.}
+  \condition{inversion uniforme le long de la fibre pour $n_{sp}$.}
+  \avec{$\Delta\nu$ bande optique ; $x$ part d'ions excités.}
+  \voir{fibre-dopee-gain, onl-reconnaitre}
+  \motscles{ASE, OSNR, n sp, bruit quantique, préamplificateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ampli-longueur-efficace}{Longueur efficace, intégrale B}
+  \nature{formule}
+  \texte{La puissance croît le long de la fibre : seule la fin compte.}
+  \formule{L_{\mathrm{eff}}=\frac{1}{P(L)}\int_0^LP(z)\,\dd z}
+  \formule{B=\gamma\int_0^LP(z)\,\dd z=\gamma\,P(L)\,L_{\mathrm{eff}}}
+  \texte{Gain exponentiel, $G$ sur la longueur $L$ :}
+  \formule{L_{\mathrm{eff}}=\frac{L}{\ln G}\left(1-\frac1G\right)}
+  \texte{$20\ \mathrm{dB}$ sur $3\ \mathrm m$ : $0{,}65\ \mathrm m$. Ajouter toute la fibre passive qui suit, en entier : c'est souvent elle qui domine.}
+  \texte{$B<1\ \mathrm{rad}$ : impulsion intacte. Au-delà de $\pi$ : spectre et recompression abîmés.}
+  \avec{$P$ puissance de crête ; $L_{\mathrm{eff}}$ est celle des seuils Raman et Brillouin.}
+  \voir{nls-automodulation, onl-raman-seuil, onl-brillouin-seuil, onl-kerr}
+  \motscles{phase non linéaire, B, pompage contrapropagatif, fibre de sortie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ampli-chaleur}{Limite quantique et chaleur}
+  \nature{formule}
+  \texte{Un photon de pompe donne au plus un photon de signal ; le reste chauffe la fibre.}
+  \formule{\eta_{\max}=\frac{\lambda_p}{\lambda_s}\qquad\text{part de chaleur}=1-\frac{\lambda_p}{\lambda_s}}
+  \colonnes{Pompe, puis signal}{Part de chaleur}{}
+  \ligne{$976\to1030\ \mathrm{nm}$}{}{5{,}2\,\%}{}
+  \ligne{$976\to1064\ \mathrm{nm}$}{}{8{,}3\,\%}{}
+  \ligne{$915\to1064\ \mathrm{nm}$}{}{14\,\%}{}
+  \texte{Chaleur par mètre, la plus forte là où entre la pompe :}
+  \formule{q=\left(1-\frac{\lambda_p}{\lambda_s}\right)\abs{\frac{\dd P_p}{\dd z}}}
+  \avec{$P_p$ puissance de pompe. Pertes de fond et photonoircissement chauffent en plus.}
+  \voir{laser-puissance, limite-temperature, limite-instabilites-modales}
+  \motscles{défaut quantique, rendement, charge thermique, watts par mètre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ce qui limite la puissance}
+
+\begin{fiche}[large]{limite-bilan}{Les limites, côte à côte}
+  \nature{formule}
+  \colonnes{Limite}{Seuil}{Exemple}
+  \ligne{Brillouin, raie fine}{}{\frac{21\,A_{\mathrm{eff}}}{g_B\,L_{\mathrm{eff}}}}{$210\ \mathrm W$}
+  \ligne{Raman}{}{\frac{16\,A_{\mathrm{eff}}}{g_R\,L_{\mathrm{eff}}}}{$85\ \mathrm{kW}$}
+  \ligne{Phase non linéaire}{}{\frac{B\,\lambda\,A_{\mathrm{eff}}}{2\pi\,n_2\,L_{\mathrm{eff}}}}{$3\ \mathrm{kW}$ pour $B=1$}
+  \ligne{Dommage de la face, $1\ \mathrm{ns}$}{}{\frac{J_d\,A_{\mathrm{eff}}}{2\,\tau_p}}{$100\ \mathrm{kW}$}
+  \ligne{Autofocalisation}{}{0{,}15\,\frac{\lambda^2}{n_0\,n_2}}{$4\ \mathrm{MW}$, quel que soit le cœur}
+  \ligne{Instabilités modales}{}{q\approx34\ \mathrm{W\cdot m^{-1}}}{Puissance moyenne}
+  \texte{Les quatre premières reculent avec un gros cœur ; les trois premières aussi avec une fibre courte. Un gros cœur guide plusieurs modes, et la dernière avance.}
+  \avec{$J_d$ fluence de dommage, $\tau_p$ durée de l'impulsion, $q$ chaleur par mètre. Exemple : $A_{\mathrm{eff}}=500\ \mu\mathrm{m^2}$, $L_{\mathrm{eff}}=1\ \mathrm m$, $1064\ \mathrm{nm}$.}
+  \voir{onl-raman-seuil, onl-brillouin-seuil, onl-kerr, limite-facette, limite-instabilites-modales}
+  \motscles{montée en puissance, dimensionner, puissance de crête, LMA}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-facette}{Dommage de la face de sortie, embout}
+  \nature{formule}
+  \texte{Fluence sur l'axe d'un faisceau gaussien, et seuil de la silice en régime nanoseconde :}
+  \formule{J=\frac{2\,E}{\pi\,w^2}\qquad J_d(\tau_p)=J_d(\tau_0)\,\sqrt{\frac{\tau_p}{\tau_0}}}
+  \texte{Environ $40\ \mathrm{J\cdot cm^{-2}}$ à $1\ \mathrm{ns}$ et $1\ \mu\mathrm m$. Donc $E_{\max}\propto A_{\mathrm{eff}}\sqrt{\tau_p}$ et $P_{\max}\propto A_{\mathrm{eff}}/\sqrt{\tau_p}$. Fibre monomode, $30\ \mu\mathrm{m^2}$, $1\ \mathrm{ns}$ : $6\ \mu\mathrm J$, $6\ \mathrm{kW}$ de crête.}
+  \texte{Embout sans cœur : le faisceau s'élargit avant la surface, plus fragile que le volume.}
+  \formule{w(\ell)=w_0\,\sqrt{1+\left(\frac{\lambda\,\ell}{\pi\,n\,w_0^2}\right)^2}}
+  \condition{face propre et bien clivée ; une poussière divise le seuil. Garder une marge.}
+  \avec{$E$ énergie, $\tau_p$ durée ; $\ell$ longueur de l'embout, $w_0$ rayon du mode ; le faisceau ne doit pas en toucher le bord.}
+  \dessin{Physique/fibre_embout}
+  \voir{gaussien-puissance, gaussien-dimensions, limite-bilan}
+  \motscles{LIDT, end cap, claquage, fluence, clivage en biais}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-photonoircissement}{Photonoircissement}
+  \nature{loi}
+  \texte{Une fibre à ytterbium s'obscurcit à l'usage : des centres colorés se forment, et les pertes montent puis plafonnent.}
+  \formule{\alpha(t)=\alpha_\infty\left[1-\e^{-(t/\tau)^\beta}\right]}
+  \colonnes{Grandeur}{Loi mesurée}{Remarque}
+  \ligne{Vitesse}{}{\frac1\tau\propto(x\,N)^7}{Exposant de 2 à 7 selon les verres et les auteurs}
+  \ligne{Pertes finales}{}{\alpha_\infty\propto x\,N^2}{}
+  \texte{L'absorption est bien plus forte dans le visible, on la suit à $633\ \mathrm{nm}$. À $1\ \mu\mathrm m$, $7\,\%$ de puissance perdue suffisent à doubler la chaleur, donc à avancer les instabilités modales.}
+  \texte{Contre elle : moins d'ions excités (signal près de $1030\ \mathrm{nm}$, saturation forte), moins d'ytterbium et plus de fibre, verre au phosphore ou au cérium.}
+  \avec{$N$ ions par unité de volume, $x$ part excitée. Lois empiriques : $\beta<1$ et $\tau$ se mesurent sur chaque fibre. Dessin, pour l'allure : $\beta=0{,}5$, $\tau=10\ \mathrm h$ à $x=60\,\%$, vitesse en $x^7$ ; pertes rapportées au plafond à $60\,\%$.}
+  \dessin{Physique/photonoircissement}
+  \voir{ampli-chaleur, limite-instabilites-modales}
+  \motscles{photodarkening, centres colorés, vieillissement, ytterbium, exponentielle étirée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-temperature}{Température du cœur}
+  \nature{formule}
+  \texte{Chaleur $q$ par mètre, née dans le cœur :}
+  \colonnes{Écart de température}{Expression}{$q=34\ \mathrm{W\cdot m^{-1}}$}
+  \ligne{Du centre au bord du verre}{}{\frac{q}{4\pi\,k}\left(1+2\,\ln\frac ba\right)}{$14\ \mathrm K$}
+  \ligne{Du bord à l'extérieur}{}{\frac{q}{2\pi\,b\,h}}{$27\ \mathrm K$}
+  \texte{Le refroidissement de la surface décide. Limites : la gaine en polymère, vers $120\,^\circ\mathrm C$, bien avant le verre.}
+  \texte{Le verre chaud a un indice plus grand, $\frac{\dd n}{\dd T}\approx1{,}2\cdot10^{-5}\ \mathrm{K^{-1}}$ : le cœur guide davantage, une fibre monomode peut cesser de l'être.}
+  \condition{régime permanent, chaleur uniforme dans le cœur, verre nu.}
+  \avec{$a$ rayon du cœur ($10\ \mu\mathrm m$), $b$ de la fibre ($200\ \mu\mathrm m$), $k=1{,}38\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$, $h$ coefficient d'échange ($1000\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$, contact avec un métal).}
+  \voir{ampli-chaleur, limite-instabilites-modales}
+  \motscles{échauffement, lentille thermique, refroidissement, polymère, conduction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-instabilites-modales}{Instabilités modales}
+  \nature{propriété}
+  \texte{Au-delà d'une puissance moyenne, le faisceau se met soudain à danser. Deux modes battent ; là où la lumière est forte, le verre chauffe ; l'indice y monte et dessine un réseau, juste au bon pas pour vider le mode fondamental dans l'autre.}
+  \formule{L_b=\frac{\lambda}{n_{01}-n_{11}}}
+  \colonnes{Repère}{Valeur}{Remarque}
+  \ligne{Seuil, premier ordre de grandeur}{}{q\approx30\text{ à }34\ \mathrm{W\cdot m^{-1}}}{Chaleur moyenne}
+  \ligne{Fréquence}{}{f\sim\frac{D}{d^2}}{$0{,}1$ à quelques $\mathrm{kHz}$}
+  \texte{Reculer le seuil : moins de chaleur (pompe et signal proches, pas de photonoircissement), pertes sur les modes d'ordre supérieur (fibre enroulée), bonne injection, gain saturé, fibre plus longue.}
+  \condition{fibre à très gros cœur, d'environ $1\ \mathrm m$ : le seuil y est étalonné. Ailleurs, prudence. Rien à voir avec l'instabilité de modulation.}
+  \avec{$n_{01}$, $n_{11}$ indices effectifs des modes ; $d$ diamètre du cœur ; $D=8{,}5\cdot10^{-7}\ \mathrm{m^2\cdot s^{-1}}$ diffusivité de la silice. Zone chaude en retard sur la lumière : c'est ce décalage qui transfère l'énergie.}
+  \dessin{Physique/instabilites_modales}
+  \voir{ampli-chaleur, limite-photonoircissement, fibre-modes-lp, nls-instabilite}
+  \motscles{TMI, mode supérieur, qualité de faisceau, M2, réseau thermique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Étirer, comprimer}
+
+\begin{fiche}{cpa-reseaux}{Compresseur à deux réseaux}
+  \nature{formule}
+  \texte{Le rouge fait un plus long chemin que le bleu : une impulsion étirée, rouge devant, se referme.}
+  \formule{\sin\theta_d=\frac\lambda\Lambda-\sin\theta_i}
+  \formule{\mathrm{GDD}=-\frac{p\,\lambda^3\,s}{2\pi\,c^2\,\Lambda^2\,\cos^3\theta_d}}
+  \formule{\mathrm{TOD}=-\frac{3\,\lambda}{2\pi\,c}\,\mathrm{GDD}\left(1+\frac{\lambda\,\sin\theta_d}{\Lambda\,\cos^2\theta_d}\right)}
+  \texte{Rendement le meilleur près de Littrow, $\sin\theta_i=\frac{\lambda}{2\Lambda}$. $1740$ traits par millimètre, $1030\ \mathrm{nm}$, $s=10\ \mathrm{cm}$, aller-retour : $63{,}7^\circ$, $-13{,}4\ \mathrm{ps^2}$, $+0{,}20\ \mathrm{ps^3}$.}
+  \condition{réseaux parallèles, premier ordre.}
+  \avec{$s$ distance entre réseaux, perpendiculaire aux réseaux ; $p$ nombre de passages dans la paire, 2 pour un aller-retour ; $\Lambda$ pas du réseau.}
+  \dessin{Physique/cpa_reseaux}
+  \voir{cpa-principe, onde-em-etalement}
+  \motscles{Treacy, GDD, TOD, dispersion anormale, Littrow, recompression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cpa-autocorrelation}{Lire une autocorrélation}
+  \nature{formule}
+  \texte{L'autocorrélateur donne $\Delta\tau$, pas la durée $\Delta t$ : il faut supposer la forme.}
+  \formule{\begin{array}{c|cc}\text{Forme}&\Delta\tau/\Delta t&\Delta t\,\Delta\nu\text{ au mieux}\\ \hline \text{Gaussienne}&1{,}414&0{,}441\\ 1/\ch^2&1{,}543&0{,}315\end{array}}
+  \texte{Qualité de la recompression, rapport de Strehl : pic obtenu sur pic qu'aurait le même spectre à phase plate.}
+  \formule{S=\frac{\widehat P}{\widehat P_{\text{phase plate}}}}
+  \texte{Un pied large sous le pic : énergie perdue hors de l'impulsion. L'autocorrélation est toujours symétrique, l'impulsion ne l'est pas forcément.}
+  \avec{$\Delta\tau$, $\Delta t$, $\Delta\nu$ largeurs à mi-hauteur, en puissance ; $\widehat P$ puissance de crête.}
+  \voir{fourier-duree-largeur, fourier-autocorrelation}
+  \motscles{durée d'impulsion, facteur de forme, limite de Fourier, FROG, femtoseconde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cpa-principe}{Amplification à dérive de fréquence}
+  \nature{méthode}
+  \texte{Étirer l'impulsion pour baisser sa crête, l'amplifier, puis la refermer hors de la fibre : l'énergie sans les effets non linéaires.}
+  \formule{\Delta t_{\text{étirée}}\approx\abs{\mathrm{GDD}}\,\Delta\omega=\abs{\mathrm{GDD}}\,\frac{2\pi c\,\Delta\lambda}{\lambda^2}}
+  \texte{$10\ \mathrm{nm}$ à $1030\ \mathrm{nm}$, étirés à $300\ \mathrm{ps}$ : $17\ \mathrm{ps^2}$. La somme des dispersions de la chaîne doit être nulle à tous les ordres :}
+  \formule{\mathrm{GDD}_{\text{étireur}}+\beta_2L+\mathrm{GDD}_{\text{compresseur}}=0\qquad\mathrm{TOD}_{\text{étireur}}+\beta_3L+\mathrm{TOD}_{\text{compresseur}}=0}
+  \texte{Un étireur en simple fibre annule le deuxième ordre mais ajoute au troisième ; d'où les réseaux de Bragg à pas variable, dessinés pour le compresseur.}
+  \condition{impulsion étirée bien plus longue qu'au départ ; $B$ de quelques radians au plus.}
+  \avec{$\Delta\omega$, $\Delta\lambda$ largeurs à mi-hauteur du spectre ; $L$ longueur totale de fibre.}
+  \dessin{Physique/cpa_chaine}
+  \voir{cpa-reseaux, ampli-longueur-efficace, fibre-reseau-bragg}
+  \motscles{CPA, Strickland, Mourou, étireur, chirp, femtoseconde}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}[large]{ampli-dimensionner}{Dimensionner un étage}
+  \nature{méthode}
+  \colonnes{Étape}{Calcul}{Exemple}
+  \ligne{1. Longueur, pour absorber la pompe}{}{L=\frac{10\text{ à }13\ \mathrm{dB}}{\alpha_{\text{gaine}}}}{$7{,}5\ \mathrm{dB\cdot m^{-1}}$ : $1{,}5\ \mathrm m$}
+  \ligne{2. Puissance de sortie}{}{P_s\approx P_e+\eta\,P_{\text{abs}}}{$\eta\approx0{,}75$, au plus $0{,}92$}
+  \ligne{3. Signal d'entrée}{}{P_e\gg P_{\mathrm{sat}},\quad G\leq20\text{ à }30\ \mathrm{dB}}{Sinon, bruit amplifié}
+  \ligne{4. Crête et phase}{}{\widehat P=\frac{P_s}{f\,\tau_p}\qquad B=\gamma\,\widehat P\,L_{\mathrm{eff}}}{Fibre de sortie comprise}
+  \ligne{5. Seuils}{}{\widehat P<\text{Raman, Brillouin, dommage}}{Garder un facteur 2}
+  \ligne{6. Chaleur}{}{q_{\max}=\left(1-\frac{\lambda_p}{\lambda_s}\right)\alpha_{\text{gaine}}\,P_p}{À l'entrée de la pompe}
+  \texte{Un seuil dépassé : grossir le cœur, raccourcir la fibre en dopant davantage, pomper par la sortie, ou étirer l'impulsion. Puis recommencer à l'étape 1.}
+  \avec{$P_e$ signal d'entrée ; $f$ cadence, $\tau_p$ durée ; $\alpha_{\text{gaine}}$ en $\mathrm{m^{-1}}$ à l'étape 6, soit les décibels divisés par $4{,}34$. Exemple : ytterbium $10/125$, $976\to1064\ \mathrm{nm}$.}
+  \voir{fibre-dopee-absorption, fibre-dopee-saturation, ampli-longueur-efficace, limite-bilan}
+  \motscles{MOPA, concevoir, longueur de fibre, pompage, chaîne d'amplification}
+  \ajout
+\end{fiche}

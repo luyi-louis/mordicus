@@ -2,7 +2,7 @@
 #
 #   cas | réplique
 #
-# Cas : erreur (formule mal corrigée), trou (mal complétée), homogène, ordre (ordre de grandeur), dessin (courbe, schéma, cristal), mot (vocabulaire, écriture), indice (faute après avoir demandé l'indice), série (trois fautes de suite), juste (une bonne réponse sur quatre).
+# Cas : erreur (formule mal corrigée), trou (mal complétée), homogène, ordre (ordre de grandeur), dessin (courbe, schéma, cristal), mot (vocabulaire, écriture), sens (phénomène mal compris), analogie, équation (mal lue), phrase (à un mot près), graphe (refusé), indice (faute après avoir demandé l'indice), série (trois fautes de suite), juste (une bonne réponse sur quatre).
 # Tirage au sort, sans répétition tant qu'il en reste. Vouvoiement de rigueur, bienveillance interdite.
 
 erreur   | Cette formule n'a qu'un défaut : elle est fausse.
@@ -52,6 +52,36 @@ mot      | Vous parlez couramment l'à-peu-près.
 mot      | Écrivez comme cela à votre banquier, et dites-moi ce qu'il en pense.
 mot      | Ce n'est pas du vocabulaire, c'est une rumeur.
 mot      | On vous a compris. C'est bien le problème.
+
+sens     | La nature n'a pas lu votre copie. Elle continue comme avant.
+sens     | C'est vrai quelque part. Pas ici.
+sens     | Vous avez une explication. Il vous manque le phénomène.
+sens     | Avec cette physique-là, les ponts tiennent par politesse.
+sens     | Bel effort. La réalité vous remercie de votre participation.
+
+analogie | Comparaison n'est pas raison. La vôtre n'est même pas comparaison.
+analogie | Des choux, des carottes, et vous au milieu.
+analogie | Un dictionnaire, c'est dans les deux sens. Vous avez pris la sortie.
+analogie | Le cœur est une pompe, dit-on. Le cerveau aussi, parfois : à vide.
+analogie | Tout ressemble à tout, quand on regarde de très loin.
+
+équation | Vous avez regardé l'équation. Elle ne vous a pas rendu la politesse.
+équation | Il y a des d ronds partout, et vous êtes resté carré.
+équation | Une équation, ça se lit. De préférence avant de répondre.
+équation | Le temps ne revient pas en arrière. Dommage pour votre note.
+équation | Vous savez la réciter. Le perroquet aussi.
+
+phrase   | À un mot près. C'est aussi ce qu'on dit des contrats.
+phrase   | Vous lisez comme on signe : sans lire.
+phrase   | La phrase était piégée. Vous étiez le gibier.
+phrase   | Un article de trois lettres vient de vous battre.
+phrase   | Presque. C'est un mot qu'on n'emploie pas en sciences.
+
+graphe   | Vous rendez cela en TP ? Laissez la salle propre en sortant.
+graphe   | Une image vaut mille mots. Celle-ci en vaut deux : à refaire.
+graphe   | Même le papier millimétré a demandé sa mutation.
+graphe   | Avec ce graphe, on peut tout démontrer. Surtout votre distraction.
+graphe   | Les axes étaient là pour vous aider. Personne ne les a consultés.
 
 indice   | Avec le dessin. Je précise, pour le procès-verbal.
 indice   | On vous a fait un dessin. Au sens propre.

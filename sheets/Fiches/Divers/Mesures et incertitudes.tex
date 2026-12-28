@@ -1,0 +1,154 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Divers}{Laboratoire}{Mesures et incertitudes}
+
+\Rubrique{Série de mesures}
+
+\begin{fiche}{mesure-serie}{Statistiques d'une série}
+  \nature{formule}
+  \texte{$n$ mesures $x_1,\dots,x_n$ de la même grandeur.}
+  \colonnes{Quantité}{Expression}{Ce qu'elle dit}
+  \ligne{Moyenne}{}{\overline{x}=\frac1n\sum_{i=1}^{n}x_i}{le résultat}
+  \ligne{Écart-type}{}{s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\overline{x})^2}}{dispersion d'une mesure}
+  \ligne{Écart-type de la moyenne}{}{\frac{s}{\sqrt n}}{incertitude-type sur $\overline{x}$, appareil parfait}
+  \ligne{Écart-type relatif}{}{\frac{s}{\abs{\overline{x}}}}{en \%, si $\overline{x}\neq0$}
+  \ligne{Étendue}{}{x_{\max}-x_{\min}}{grandit avec $n$}
+  \texte{Exemple : $10{,}50$ ; $10{,}52$ ; $10{,}53$ ; $10{,}54$ ; $10{,}55\ \Omega$. Moyenne $10{,}528\ \Omega$, $s=19\ \mathrm{m\Omega}$, $s/\sqrt5=8{,}6\ \mathrm{m\Omega}$, écart-type relatif $0{,}18\ \%$.}
+  \condition{les mesures sont indépendantes et de même loi, pour $s/\sqrt n$.}
+  \voir{mesure-moyenner, mesure-rms, estimation-intervalle}
+  \motscles{moyenne, écart type expérimental, dispersion, type A, coefficient de variation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-rms}{Valeur RMS : deux sens}
+  \nature{formule}
+  \colonnes{Ce qu'on appelle RMS}{Expression}{Ce que c'est}
+  \ligne{Valeur efficace du signal}{}{x_{\mathrm{eff}}=\sqrt{\frac1n\sum_{i=1}^{n}x_i^2}}{la moyenne comprise}
+  \ligne{RMS des écarts à la moyenne}{}{\sigma=\sqrt{\frac1n\sum_{i=1}^{n}(x_i-\overline{x})^2}}{l'écart-type}
+  \ligne{Stabilité, en \% RMS}{}{\frac{\sigma}{\abs{\overline{x}}}}{l'écart-type relatif}
+  \formule{x_{\mathrm{eff}}^2=\overline{x}^2+\sigma^2}
+  \texte{Moyenne nulle : $x_{\mathrm{eff}}=\sigma$. Laser « stable à $0{,}5\ \%$ RMS » : l'écart-type de sa puissance vaut $0{,}5\ \%$ de la moyenne. Donner aussi la durée et la cadence des mesures.}
+  \texte{Diviser par $n$ ou par $n-1$ : $0{,}5\ \%$ d'écart pour $100$ mesures, $12\ \%$ pour $5$.}
+  \voir{mesure-serie, elec-valeur-efficace}
+  \motscles{RMS, rms, valeur efficace, stabilité, laser, root mean square}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-etendue}{Valeurs minimale et maximale}
+  \nature{formule}
+  \texte{L'étendue grandit avec le nombre de mesures. Loi normale d'écart-type $\sigma$ :}
+  \colonnes{Nombre de mesures}{Étendue, en moyenne}{}
+  \ligne{$5$}{}{2{,}3\,\sigma}{}
+  \ligne{$10$}{}{3{,}1\,\sigma}{}
+  \ligne{$100$}{}{5{,}0\,\sigma}{}
+  \ligne{$1\,000$}{}{6{,}5\,\sigma}{}
+  \texte{Donner le nombre de mesures avec le minimum et le maximum. Une seule valeur aberrante suffit à les fixer.}
+  \voir{loi-normale-probabilites, mesure-serie}
+  \motscles{min max, crête à crête, pic à pic, étendue, tolérance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-moyenner}{Moyenner : ce qu'on gagne}
+  \nature{formule}
+  \colonnes{Appareil}{Incertitude-type sur la moyenne}{Quand $n$ grandit}
+  \ligne{Parfait}{}{\frac{s}{\sqrt n}}{tend vers $0$}
+  \ligne{Limité}{}{\sqrt{\frac{s^2}{n}+u_{\mathrm{app}}^2}}{jamais sous $u_{\mathrm{app}}$}
+  \texte{Gagner un facteur $10$ sur $s/\sqrt n$ : cent fois plus de mesures. Les deux parts sont égales pour $n=(s/u_{\mathrm{app}})^2$ ; bien au-delà, presque rien à gagner.}
+  \dessin{Physique/mesure_moyenner}
+  \texte{Affichage figé, toujours la même valeur : la dispersion est cachée par la résolution $q$, moyenner n'apprend rien.}
+  \condition{les mesures sont indépendantes, de même loi, de variance finie, sans dérive. La loi n'a pas à être normale.}
+  \avec{$s$ écart-type des mesures ; $u_{\mathrm{app}}$ incertitude-type de l'appareil, commune à toutes les mesures (étalonnage). Dessin : $u_{\mathrm{app}}=s/10$.}
+  \voir{mesure-type-b, mesure-serie}
+  \motscles{racine de n, moyennage, étalonnage, résolution, répétabilité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Propagation des incertitudes}
+
+\begin{fiche}{incertitude-propagation}{Propagation : forme générale}
+  \nature{formule}
+  \texte{$y=f(x_1,\dots,x_p)$, chaque $x_k$ d'incertitude-type $u(x_k)$.}
+  \colonnes{Cas}{Incertitude sur $y$}{Remarque}
+  \ligne{Grandeurs indépendantes}{}{u(y)=\sqrt{\sum_{k=1}^{p}\left(\frac{\dpar f}{\dpar x_k}\right)^2u(x_k)^2}}{}
+  \ligne{Grandeurs liées}{}{\begin{aligned}u(y)^2&=\sum_{k=1}^{p}\left(\frac{\dpar f}{\dpar x_k}\right)^2u(x_k)^2\\&\quad+2\sum_{i<j}\frac{\dpar f}{\dpar x_i}\,\frac{\dpar f}{\dpar x_j}\,\cov(x_i,x_j)\end{aligned}}{}
+  \ligne{Pire des cas}{}{\Delta y=\sum_{k=1}^{p}\abs{\frac{\dpar f}{\dpar x_k}}\,\Delta x_k}{$\Delta$ écart maximal}
+  \condition{les incertitudes sont petites : $f$ presque affine à leur échelle (premier ordre).}
+  \voir{incertitude-usuelles, incertitude-bilan, variables-incertitude}
+  \motscles{propagation des erreurs, dérivées partielles, somme quadratique, covariance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{incertitude-usuelles}{Propagation : opérations usuelles}
+  \nature{formule}
+  \texte{Grandeurs indépendantes.}
+  \colonnes{Opération}{Incertitude-type}{Remarque}
+  \ligne{Somme, différence}{y=\sum_{k=1}^{p}a_k\,x_k}{u(y)=\sqrt{\sum_{k=1}^{p}a_k^2\,u(x_k)^2}}{}
+  \ligne{Produit, quotient, puissance}{y=C\prod_{k=1}^{p}x_k^{\alpha_k}}{\frac{u(y)}{\abs y}=\sqrt{\sum_{k=1}^{p}\alpha_k^2\left(\frac{u(x_k)}{x_k}\right)^2}}{}
+  \ligne{Logarithme}{y=\ln x}{u(y)=\frac{u(x)}{x}}{}
+  \ligne{Exponentielle}{y=\e^{a\,x}}{\frac{u(y)}{y}=\abs a\,u(x)}{}
+  \ligne{Décibels}{y=10\log_{10}\frac{P}{P_0}}{u(y)=4{,}34\,\frac{u(P)}{P}}{en dB ; $1\ \%$ donne $0{,}04$ dB}
+  \texte{Somme : les incertitudes absolues. Produit : les incertitudes relatives, chacune multipliée par son exposant.}
+  \voir{incertitude-propagation}
+  \motscles{somme, produit, quotient, puissance, décibel, incertitude relative}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{incertitude-bilan}{Quelle grandeur domine ?}
+  \nature{méthode}
+  \texte{Calculer chaque terme $\abs{\frac{\dpar f}{\dpar x_k}}\,u(x_k)$ et améliorer d'abord le plus grand. Un terme trois fois plus petit qu'un autre n'ajoute que $5\ \%$. Puissance $P=U^2/R$, $U$ et $R$ à $1\ \%$ :}
+  \formule{\frac{u(P)}{P}=\sqrt{(2\times1\ \%)^2+(1\ \%)^2}=2{,}2\ \%}
+  \texte{$U$ deux fois mieux connue : $1{,}4\ \%$. $R$ deux fois mieux connue : $2{,}1\ \%$.}
+  \texte{\textbf{Différence de deux valeurs proches} : $100\pm1$ moins $95\pm1$ donne $5{,}0\pm1{,}4$, soit $28\ \%$. Mesurer plutôt l'écart lui-même.}
+  \texte{\textbf{Rapport de deux mesures du même appareil} : une erreur d'étalonnage commune se simplifie.}
+  \voir{incertitude-usuelles, variables-incertitude}
+  \motscles{bilan d'incertitude, terme dominant, différence, transmission}
+  \ajout
+\end{fiche}
+
+\Rubrique{Donner un résultat}
+
+\begin{fiche}{mesure-type-b}{Incertitude d'une mesure unique}
+  \nature{méthode}
+  \texte{Une seule mesure : traduire la notice en incertitude-type $u$ (évaluation de type B).}
+  \colonnes{Information}{Incertitude-type}{Loi supposée}
+  \ligne{Tolérance $\pm a$}{}{u=\frac{a}{\sqrt3}}{uniforme}
+  \ligne{Graduation ou dernier chiffre $q$}{}{u=\frac{q}{\sqrt{12}}}{uniforme, de largeur $q$}
+  \ligne{Plusieurs causes indépendantes}{}{u=\sqrt{\sum_{k=1}^{n}u_k^2}}{}
+  \texte{Exemple : pied à coulisse au $\frac{1}{50}$ de mm : $u=0{,}006$ mm.}
+  \voir{mesure-moyenner, incertitude-propagation}
+  \motscles{type B, tolérance, résolution, incertitude-type, notice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-ecrire}{Écrire un résultat}
+  \nature{méthode}
+  \texte{\textbf{1.} Arrondir l'incertitude : deux chiffres significatifs si le premier est $1$ ou $2$ ; sinon, un seul suffit. \textbf{2.} Arrondir le résultat au même rang. \textbf{3.} Une seule unité, une seule puissance de dix.}
+  \formule{R=10{,}528\pm0{,}009\ \Omega=(1{,}0528\pm0{,}0009)\cdot10^{1}\ \Omega}
+  \texte{\textbf{4.} Dire ce que vaut le $\pm$ : écart-type des mesures, écart-type de la moyenne, minimum et maximum ; et le nombre de mesures.}
+  \texte{Pourquoi si peu de chiffres : l'écart-type est lui-même mal connu, à $1/\sqrt{2(n-1)}$ près environ, soit $35\ \%$ pour $5$ mesures et $10\ \%$ pour $50$.}
+  \voir{mesure-serie, mesure-comparer}
+  \motscles{chiffres significatifs, arrondi, écriture scientifique, notation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-comparer}{Comparer deux résultats}
+  \nature{méthode}
+  \texte{Deux mesures $x_1$ et $x_2$ de la même grandeur, d'incertitudes-types $u_1$ et $u_2$. Calculer l'écart normalisé :}
+  \formule{z=\frac{\abs{x_1-x_2}}{\sqrt{u_1^2+u_2^2}}}
+  \texte{$z\leq2$ : compatibles. Sinon, chercher une erreur systématique ou une incertitude sous-estimée. Comparer à une valeur de référence : $u_2$ est la sienne, souvent négligeable.}
+  \texte{Exemple : $g=9{,}79\pm0{,}12\ \mathrm{m\cdot s^{-2}}$ contre $9{,}81$ : $z=0{,}2$, compatibles.}
+  \voir{mesure-ecrire, mesure-justesse}
+  \motscles{écart normalisé, z-score, compatibilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-justesse}{Justesse et fidélité}
+  \nature{définition}
+  \texte{\textbf{Fidèle} : les mesures sont groupées, l'écart-type est petit. \textbf{Juste} : leur moyenne est proche de la vraie valeur.}
+  \dessin{Physique/mesure_justesse}
+  \texte{\textbf{Erreur aléatoire} : change d'une mesure à l'autre ; moyenner la réduit. \textbf{Erreur systématique} : la même à chaque fois ; moyenner n'y fait rien, il faut étalonner.}
+  \texte{L'erreur est l'écart à la vraie valeur, inconnue. L'incertitude dit de combien on peut se tromper.}
+  \voir{mesure-moyenner, mesure-comparer}
+  \motscles{précision, exactitude, biais, erreur systématique, erreur aléatoire, répétabilité}
+  \ajout
+\end{fiche}

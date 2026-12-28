@@ -62,6 +62,7 @@ def fiches(t, f, M):
             elif y[1] == "colonnes": blocs.append({"type": "colonnes", "titres": a})
             elif y[1] == "ligne":
                 if not any(b["type"] == "colonnes" for b in blocs): fautes.append(f"{ou} : \\ligne sans \\colonnes avant")
+                if a[3].strip() and not next((b["titres"][2].strip() for b in reversed(blocs) if b["type"] == "colonnes"), "-"): fautes.append(f"{ou} : troisième colonne sans titre, sa remarque « {a[3][:30]} » ne s'imprime pas")
                 blocs.append(dict(type="ligne", nom=a[0], gauche=a[1], droite=a[2], condition=a[3])); [controle(z, ou, M) for z in [a[1], a[2], *re.findall(r"\$([^$]*)\$", a[3])]]
             elif y[1] == "correction": d["corrections"].append({"ancien": a[0], "raison": a[1]})
             elif y[1] == "dessin":
@@ -72,6 +73,8 @@ def fiches(t, f, M):
                 blocs.append({"type": y[1], "tex": a[0]})
                 for z in ([a[0]] if y[1] == "formule" else re.findall(r"\$([^$]*)\$", a[0])): controle(z, ou, M)
                 if y[1] != "formule" and (w := [z for z in re.findall(r"\\([A-Za-z]+)", re.sub(r"\$[^$]*\$", "", a[0])) if z not in ("textbf", "textit", "emph", "og", "fg")]): fautes.append(f"{ou} : commande de texte non permise {w[:3]}")
+        if re.search(r"\\mathrm\{[^{}]*\\mu\b", c): fautes.append(f"{ou} : µ perdu à l'impression ; écrire \\mu\\mathrm m")
+        if any("°" in re.sub(r"\\text\{[^{}]*\}", "", z) for b in blocs for z in [b.get("tex", "") if b["type"] == "formule" else "", b.get("gauche", ""), b.get("droite", ""), *re.findall(r"(?<!\\)\$([^$]*)(?<!\\)\$", b.get("tex", "") if b["type"] == "texte" else "")]): fautes.append(f"{ou} : degré perdu à l'impression ; écrire ^\\circ")
         if not d["motscles"]: fautes.append(f"{ou} : mots-clés absents")
         if d["nature"] not in NATURES: fautes.append(f"{ou} : \\nature absente ou inconnue ({', '.join(NATURES)}) ; {REGLE}")
         if d["niveau"] not in NIVEAUX["niveaux"]: fautes.append(f"{ou} : niveau absent ou inconnu ({', '.join(NIVEAUX['niveaux'])}) ; le donner au formulaire dans docs/niveaux.json, ou à la fiche par \\niveau")

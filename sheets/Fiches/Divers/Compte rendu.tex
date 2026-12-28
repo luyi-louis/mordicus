@@ -1,0 +1,178 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Divers}{Laboratoire}{Compte rendu}
+
+\Rubrique{Construire}
+
+\begin{fiche}{rapport-plan}{Plan d'un compte rendu}
+  \nature{méthode}
+  \colonnes{Partie}{La question}{Le contenu}
+  \ligne{Introduction}{}{\text{Que cherche-t-on ?}}{Le but, la méthode en une phrase.}
+  \ligne{Principe}{}{\text{Quelle loi ?}}{Le modèle, ses hypothèses, la formule qui servira. Pas un cours.}
+  \ligne{Montage et protocole}{}{\text{Comment a-t-on mesuré ?}}{Schéma légendé, appareils, réglages. Un autre doit pouvoir refaire.}
+  \ligne{Résultats}{}{\text{Qu'a-t-on trouvé ?}}{Tableaux, graphes, valeurs avec incertitude et unité. Des faits.}
+  \ligne{Discussion}{}{\text{Qu'en penser ?}}{Écart à la référence, causes chiffrées, limites.}
+  \ligne{Conclusion}{}{\text{Quelle réponse ?}}{La valeur finale, une limite, une suite.}
+  \ligne{Annexes}{}{\text{Où est le reste ?}}{Données brutes, calculs longs, programmes.}
+  \texte{Introduction et conclusion ne se numérotent pas.}
+  \voir{rapport-introduction, rapport-discussion}
+  \motscles{rapport, TP, structure, parties, rédiger}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-introduction}{Introduction et conclusion}
+  \nature{méthode}
+  \texte{\textbf{Introduction} : le sujet en une phrase, la question, la méthode. Dix lignes suffisent.}
+  \texte{\textbf{Conclusion} : elle répond à la question de l'introduction, avec la valeur, son incertitude et son unité. Aucun résultat nouveau. Puis la limite principale, et ce qu'on ferait pour la lever.}
+  \texte{Test : lues seules, l'une après l'autre, elles racontent le travail.}
+  \texte{Les écrire en dernier.}
+  \voir{rapport-plan, mesure-ecrire}
+  \motscles{problématique, ouverture, résumé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-discussion}{Résultats, puis discussion}
+  \nature{méthode}
+  \texte{\textbf{Résultats} : ce qu'on a mesuré. « La pente vaut $3{,}97\pm0{,}10\ \mathrm{s^2\cdot m^{-1}}$, soit $g=9{,}94\pm0{,}24\ \mathrm{m\cdot s^{-2}}$. »}
+  \texte{\textbf{Discussion} : ce qu'on en pense. D'abord l'écart à la référence, rapporté à l'incertitude :}
+  \formule{z=\frac{\abs{9{,}94-9{,}81}}{0{,}24}=0{,}5\qquad\text{compatible}}
+  \texte{Écart trop grand : chercher une cause, et vérifier son \textbf{sens} et sa \textbf{taille}. Longueur du pendule toujours trop grande de $1$ cm ? L'ordonnée à l'origine bouge, pas la pente : ce n'est pas la cause.}
+  \texte{Jamais agrandir l'incertitude pour que cela passe.}
+  \voir{mesure-comparer, rapport-phrases, graphe-tracer}
+  \motscles{interprétation, analyse, écart, erreur systématique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-phrases}{Phrases à bannir}
+  \nature{méthode}
+  \colonnes{Au lieu de}{Écrire}{Pourquoi}
+  \ligne{«~Erreur humaine~»}{}{\text{« Temps de réaction : $0{,}2$ s »}}{Nommer la cause, la chiffrer.}
+  \ligne{«~Les résultats sont bons~»}{}{\text{« Écart normalisé : $0{,}5$ »}}{Un nombre, pas un jugement.}
+  \ligne{«~La loi est prouvée~»}{}{\text{« Mesures compatibles avec la loi »}}{Et dans quel domaine. Une mesure ne prouve pas, elle peut contredire.}
+  \ligne{«~On voit bien que~»}{}{\text{« La figure 2 montre »}}{Dire où regarder.}
+  \ligne{«~Très précis~»}{}{\text{« À $0{,}5\ \%$ près »}}{Précis par rapport à quoi ?}
+  \ligne{«~Environ~$10$~»}{}{10{,}5\pm0{,}2\ \Omega}{Le lecteur veut l'incertitude et l'unité.}
+  \voir{rapport-discussion, mesure-justesse}
+  \motscles{erreur humaine, formulation, style, jury}
+  \ajout
+\end{fiche}
+
+\Rubrique{Figures, tableaux, équations}
+
+\begin{fiche}{rapport-figures}{Figures et tableaux}
+  \nature{méthode}
+  \texte{\textbf{Un numéro et une légende} : sous une figure, au-dessus d'un tableau. La légende dit les deux grandeurs et les conditions, jamais la conclusion.}
+  \texte{\textbf{Citée dans le texte}, avant d'apparaître : « La figure 2 montre… ». Une figure jamais citée ne sert à rien : l'enlever.}
+  \texte{\textbf{Se comprend seule}, sans le texte.}
+  \texte{\textbf{Lisible imprimée} : lettres aussi grandes que celles du texte.}
+  \texte{\textbf{Prise ailleurs} : la source, dans la légende.}
+  \voir{graphe-tracer, rapport-tableau, rapport-sources}
+  \motscles{légende, numéroter, renvoi, schéma, image}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-tableau}{Paramètres : un tableau, pas une phrase}
+  \nature{méthode}
+  \texte{Quatre valeurs ou plus dans une phrase : personne ne les retrouve. Exemple, une ligne à fibre optique :}
+  \formule{\begin{array}{lccr}\text{Grandeur}&\text{Symbole}&\text{Unité}&\text{Valeur}\\ \hline\text{Longueur}&L&[\mathrm{km}]&100\\\text{Atténuation}&\alpha&[\mathrm{dB/km}]&0{,}22\\\text{Dispersion}&D&[\mathrm{ps/(nm\cdot km)}]&16{,}7\\\text{Non-linéarité}&\gamma&[\mathrm{W^{-1}\cdot km^{-1}}]&1{,}31\end{array}}
+  \texte{L'unité a sa colonne, ou se met en tête de colonne, jamais dans chaque case. Une même grandeur sur toute une colonne : nombres alignés à droite, même nombre de décimales.}
+  \voir{rapport-figures, rapport-unites}
+  \motscles{table, colonnes, liste, données}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-equations}{Équations et calculs}
+  \nature{méthode}
+  \texte{\textbf{Définir chaque symbole} juste avant ou juste après, avec son unité. \textbf{Numéroter} l'équation à laquelle on renvoie. \textbf{Lettres d'abord}, valeurs à la fin :}
+  \formule{P(L)=P_0\,10^{-\alpha L/10}=1{,}0\ \mathrm{mW}\times10^{-0{,}22\times100/10}=6{,}3\ \mu\mathrm W}
+  \texte{Grandeurs en italique, unités et fonctions droites : $U\sin(\omega t)$, $5\ \mathrm V$. Calcul long : en annexe.}
+  \texte{Vérifier l'homogénéité avant de recopier.}
+  \voir{analyse-homogeneite, rapport-unites}
+  \motscles{formule, symboles, application numérique, italique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Écrire}
+
+\begin{fiche}{rapport-style}{Phrases, temps, sigles}
+  \nature{méthode}
+  \texte{\textbf{Phrases courtes}, une idée chacune. La première d'un paragraphe dit de quoi il parle.}
+  \texte{\textbf{Temps} : passé composé pour ce qu'on a fait, présent pour ce qui est vrai. « On a mesuré dix périodes. La figure 1 montre une droite. »}
+  \texte{\textbf{Liste} plutôt qu'énumération dans la phrase, dès trois éléments.}
+  \texte{\textbf{Sigle} : en toutes lettres la première fois, « diode électroluminescente (DEL) ».}
+  \texte{\textbf{Un seul mot par objet}, un seul symbole par grandeur, du début à la fin. Répéter n'est pas une faute ici.}
+  \voir{rapport-typographie, rapport-phrases}
+  \motscles{style, rédaction, acronyme, répétition, clarté}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-typographie}{Typographie française}
+  \nature{méthode}
+  \colonnes{Signe}{Règle}{Exemple ou détail}
+  \ligne{Point, virgule}{}{\text{collés au mot}}{Une espace après.}
+  \ligne{: ; ! ?}{}{\text{espace insécable avant}}{Et une espace après. En anglais, rien avant.}
+  \ligne{Guillemets}{}{\text{« ainsi »}}{Espaces insécables à l'intérieur.}
+  \ligne{Nombre et unité}{}{\text{espace insécable}}{$10$ km, $25$ °C, $5$ \%}
+  \ligne{Décimales}{}{\text{virgule}}{$3{,}14$ ; point en anglais}
+  \ligne{Milliers}{}{\text{espace fine}}{$10\,000$}
+  \ligne{Et cetera}{}{\text{« etc. »}}{Jamais « etc... » : l'un ou l'autre.}
+  \ligne{Titre}{}{\text{pas de point final}}{}
+  \texte{Insécable : la ligne ne se coupe pas là. En LaTeX, le tilde ; avec babel en français, l'espace avant : ; ! ? est automatique.}
+  \voir{rapport-unites, rapport-style}
+  \motscles{ponctuation, espace insécable, guillemets, LaTeX}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-unites}{Écrire une valeur et son unité}
+  \nature{méthode}
+  \colonnes{Au lieu de}{Écrire}{Pourquoi}
+  \ligne{$10\ \mathrm{Km}$}{}{10\ \mathrm{km}}{Kilo : un $\mathrm k$ minuscule.}
+  \ligne{$5\ \mathrm{secs}$}{}{5\ \mathrm{s}}{Un symbole n'a ni pluriel ni point.}
+  \ligne{$298\ ^\circ\mathrm K$}{}{298\ \mathrm K}{Le kelvin n'a pas de degré.}
+  \ligne{$0{,}6\ \mathrm{W/m/K}$}{}{0{,}6\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}{Deux barres de suite : ambigu.}
+  \ligne{$3\cdot10^{-6}\ \mathrm m$}{}{3\ \mu\mathrm m}{Le préfixe adapté.}
+  \ligne{$10\ kg$}{}{10\ \mathrm{kg}}{Unité droite ; l'italique est pour les grandeurs.}
+  \voir{unites-prefixes, unites-derivees, mesure-ecrire}
+  \motscles{symbole, unité, préfixe, notation, SI}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-sources}{Citer ses sources}
+  \nature{méthode}
+  \texte{Dans le texte, un numéro $[3]$ ; à la fin, la liste.}
+  \colonnes{Source}{Ce qu'il faut}{Remarque}
+  \ligne{Livre}{}{\text{auteur, titre, éditeur, année}}{et la page}
+  \ligne{Article}{}{\text{auteurs, titre, revue, année}}{volume, pages, DOI}
+  \ligne{Page web}{}{\text{auteur, titre, adresse}}{et la date de consultation}
+  \ligne{Notice}{}{\text{fabricant, modèle, version}}{}
+  \texte{Une valeur de référence a une source, comme une figure ou une phrase reprise. Copier sans le dire est un plagiat.}
+  \voir{rapport-figures}
+  \motscles{bibliographie, référence, plagiat, notes}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rendre et présenter}
+
+\begin{fiche}{rapport-relire}{Avant de rendre}
+  \nature{méthode}
+  \texte{\textbf{Chaque valeur} a son unité et son incertitude ; son ordre de grandeur est plausible.}
+  \texte{\textbf{Chaque axe} a son nom et son unité.}
+  \texte{\textbf{Chaque figure} a un numéro, une légende, un renvoi dans le texte.}
+  \texte{\textbf{Chaque symbole}, chaque sigle est défini à sa première apparition.}
+  \texte{\textbf{La conclusion} répond à l'introduction.}
+  \texte{Relire à voix haute, puis faire relire par quelqu'un qui n'a pas fait le TP.}
+  \voir{graphe-fautes, rapport-phrases}
+  \motscles{relecture, contrôle, liste, vérifier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rapport-oral}{Présenter un TP à l'oral}
+  \nature{méthode}
+  \texte{\textbf{1.} La question, en une phrase. \textbf{2.} Le montage : du signal à la mesure, dans l'ordre où il circule. \textbf{3.} Une mesure devant le jury. \textbf{4.} Le résultat : valeur, incertitude, unité. \textbf{5.} La critique : ce qui limite, ce qu'on améliorerait.}
+  \texte{Devant un graphe : d'abord les axes, ensuite la courbe.}
+  \texte{Questions à préparer : d'où vient cette incertitude ? pourquoi ces échelles ? pourquoi cet appareil, ce calibre ? que se passe-t-il si l'on double cette grandeur ?}
+  \texte{Réponse inconnue : le dire, puis dire comment on la trouverait.}
+  \voir{rapport-discussion, graphe-tracer, incertitude-bilan}
+  \motscles{oral, jury, soutenance, concours, questions}
+  \ajout
+\end{fiche}

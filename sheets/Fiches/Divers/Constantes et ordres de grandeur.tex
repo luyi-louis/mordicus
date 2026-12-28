@@ -1,6 +1,6 @@
 % Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
-\Formulaire{Physique}{Outils et constantes}{Constantes et ordres de grandeur}
+\Formulaire{Divers}{Outils et constantes}{Constantes et ordres de grandeur}
 
 \Rubrique{Constantes}
 
@@ -355,28 +355,5 @@
   \nature{méthode}
   \texte{\textbf{Homogénéité} : mêmes dimensions des deux côtés ; l'argument d'un $\exp$, d'un $\ln$, d'un $\sin$ est sans dimension. \textbf{Cas limites} : faire tendre une grandeur vers $0$ ou l'infini. \textbf{Signe et sens} : si $m$ augmente, le résultat doit-il augmenter ? \textbf{Symétrie} : échanger les deux corps ne doit pas changer le résultat. \textbf{Ordre de grandeur} : comparer à une valeur connue.}
   \motscles{vérification, erreur de calcul, dimension, cas limite}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{mesure-type-b}{Incertitude d'une mesure unique}
-  \nature{méthode}
-  \texte{Une seule mesure : traduire la notice en incertitude-type $u$ (évaluation de type B).}
-  \colonnes{Information}{Incertitude-type}{Loi supposée}
-  \ligne{Tolérance $\pm a$}{}{u=\frac{a}{\sqrt3}}{uniforme}
-  \ligne{Graduation ou dernier chiffre $q$}{}{u=\frac{q}{\sqrt{12}}}{uniforme, de largeur $q$}
-  \ligne{Plusieurs causes indépendantes}{}{u=\sqrt{\sum_{k=1}^{n}u_k^2}}{}
-  \texte{Exemple : pied à coulisse au $\frac{1}{50}$ de mm : $u=0{,}006$ mm.}
-  \voir{estimation-intervalle, variables-incertitude}
-  \motscles{type B, tolérance, résolution, incertitude-type, notice}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{mesure-comparer}{Comparer deux résultats}
-  \nature{méthode}
-  \texte{Deux mesures $x_1$ et $x_2$ de la même grandeur, d'incertitudes-types $u_1$ et $u_2$. Calculer l'écart normalisé :}
-  \formule{z=\frac{\abs{x_1-x_2}}{\sqrt{u_1^2+u_2^2}}}
-  \texte{$z\leq2$ : compatibles. Sinon, chercher une erreur systématique ou une incertitude sous-estimée. Comparer à une valeur de référence : $u_2$ est la sienne, souvent négligeable.}
-  \texte{Écriture : $u$ avec deux chiffres significatifs, le résultat arrondi au même rang : $g=9{,}79\pm0{,}12\ \mathrm{m\cdot s^{-2}}$.}
-  \motscles{écart normalisé, z-score, compatibilité, chiffres significatifs}
   \ajout
 \end{fiche}

@@ -9,8 +9,9 @@ import collections, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extraire as E
-TYPES = ("erreur", "trou", "ordre", "homogene", "dessin", "nom", "mot", "ecriture"); CHAMPS = {"enonce": 1, "formule": 1, "dessin": 1, "juste": 1, "faux": 2, "memo": 1, "replique": 1, "gag": 1, "indice": 1}
-CAS = {"erreur": "erreur", "trou": "trou", "homogène": "homogene", "ordre": "ordre", "dessin": "dessin", "mot": "mot", "indice": "indice", "série": "serie", "juste": "juste"}
+TYPES = ("erreur", "trou", "ordre", "homogene", "dessin", "nom", "mot", "ecriture", "sens", "analogie", "equation", "phrase", "graphe"); IMAGES = ("dessin", "graphe"); MOTS = ("nom", "mot", "sens", "analogie", "equation", "phrase")   # réponses en images, en mots ; les autres en formules
+CHAMPS = {"enonce": 1, "formule": 1, "dessin": 1, "juste": 1, "faux": 2, "memo": 1, "replique": 1, "gag": 1, "indice": 1}
+CAS = {"erreur": "erreur", "trou": "trou", "homogène": "homogene", "ordre": "ordre", "dessin": "dessin", "mot": "mot", "indice": "indice", "série": "serie", "juste": "juste", "sens": "sens", "analogie": "analogie", "équation": "equation", "phrase": "phrase", "graphe": "graphe"}
 def propre(t): return re.sub(r" ([?!:;»])", "\u00a0\\1", t.replace("« ", "«\u00a0").replace("'", "’"))   # typographie des phrases qui ne passent pas par LaTeX
 serre = lambda t: re.sub(r"\\[,;:!]|\s", "", t)
 
@@ -39,22 +40,23 @@ def lire(f, fiches, M):
         if len(set(toutes)) < len(toutes): faute(f"{ou} : deux versions identiques")
         if any(not v[1] for v in x["faux"]): faute(f"{ou} : raison d'une version fausse absente")
         if (type_ == "trou") != (x.get("formule", "").count("\\trou") == 1): faute(f"{ou} : un \\trou, et un seul, pour ce type seulement")
+        if (type_ in ("trou", "equation")) != ("formule" in x): faute(f"{ou} : un champ formule, pour les types trou et equation seulement")
         if type_ == "ordre" and not x.get("memo"): faute(f"{ou} : memo absent, il donne le calcul ou la valeur exacte")
         deux = [v for v in x["faux"] if v[2] == 2]
         if deux and (x["niveau"] == 1 or type_ not in ("erreur", "homogene")): faute(f"{ou} : deux erreurs, seulement aux niveaux 2 et 3, pour une formule entière")
         if any(v[2] not in (1, 2) for v in x["faux"]): faute(f"{ou} : une ou deux erreurs, pas plus")
         versions = [x["juste"], *(v[0] for v in x["faux"])]
-        for image in versions if type_ == "dessin" else [x.get("dessin", "")] if type_ == "nom" else []:
+        for image in versions if type_ in IMAGES else [x["dessin"]] if x.get("dessin") else []:
             if not (E.R / "Figures/Exercices" / f"{image}.tex").is_file(): faute(f"{ou} : dessin absent, {image!r}")
-        if x.get("indice") and type_ in ("dessin", "nom"): faute(f"{ou} : un indice est un dessin, la question en a déjà un")
+        if x.get("indice") and (type_ in IMAGES or "dessin" in x): faute(f"{ou} : un indice est un dessin, la question en a déjà un")
         if x.get("indice"):
             x["indice"] = x["indice"] if "/" in x["indice"] else f"Exercices/{x['indice']}"
             if not (E.R / "Figures" / f"{x['indice']}.tex").is_file(): faute(f"{ou} : dessin d'indice absent, {x['indice']!r}")
         if x.get("gag") and not (E.R / "Figures/Exercices" / f"{x['gag']}.tex").is_file(): faute(f"{ou} : gag absent, {x['gag']!r}")
         if x.get("gag") and x.get("replique"): faute(f"{ou} : un gag ou une réplique, pas les deux")
-        if (type_ == "nom") != ("dessin" in x): faute(f"{ou} : un champ dessin, pour le type nom seulement")
-        maths = [x.get("formule", "").replace("\\trou", ""), *(versions if type_ not in ("dessin", "nom", "mot") else [])]
-        for prose in (x["enonce"], x.get("memo", ""), *(v[1] for v in x["faux"]), *(versions if type_ in ("nom", "mot") else [])):
+        if (type_ == "nom" and "dessin" not in x) or ("dessin" in x and type_ not in ("nom", "sens")): faute(f"{ou} : un champ dessin, obligatoire pour le type nom, permis pour sens")
+        maths = [x.get("formule", "").replace("\\trou", ""), *(versions if type_ not in IMAGES + MOTS else [])]
+        for prose in (x["enonce"], x.get("memo", ""), *(v[1] for v in x["faux"]), *(versions if type_ in MOTS else [])):
             p = re.split(r"(?<!\\)\$", prose); maths += p[1::2]
             if len(p) % 2 == 0: faute(f"{ou} : $ non fermé, {prose[:50]}")
         for v in maths: E.controle(v, ou, M)

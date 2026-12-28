@@ -12,13 +12,13 @@
   "Fluides",
   "Thermodynamique",
   "Optique",
+  "Lasers et fibres",
   "Électronique",
   "Automatique",
   "Conversion d'énergie",
   "Électromagnétisme",
   "Relativité",
-  "Quantique et atomes",
-  "Outils et constantes"
+  "Quantique et atomes"
  ],
  "Chimie": [
   "Structure de la matière",
@@ -31,5 +31,9 @@
   "Matériaux",
   "Conception",
   "Procédés de fabrication"
+ ],
+ "Divers": [
+  "Laboratoire",
+  "Outils et constantes"
  ]
 }

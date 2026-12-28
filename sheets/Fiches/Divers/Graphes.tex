@@ -1,0 +1,170 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Divers}{Laboratoire}{Graphes}
+
+\Rubrique{Tracer}
+
+\begin{fiche}{graphe-tracer}{Un graphe recevable}
+  \nature{méthode}
+  \dessin{Divers/graphe_modele}
+  \texte{Figure 1. Carré de la période d'un pendule en fonction de sa longueur. Amplitude de $5^\circ$, dix oscillations chronométrées. Barres : $\pm$ un écart-type.}
+  \texte{\textbf{Axes} : la grandeur et son unité. « $y$ en fonction de $x$ » : $x$ en abscisse.}
+  \texte{\textbf{Mesures} : des points, tous, avec leurs barres d'incertitude. Jamais reliés un à un.}
+  \texte{\textbf{Modèle} : un trait, là où il vaut. Il passe près des points, pas par tous.}
+  \texte{\textbf{Légende} : dans le cadre, sur aucune courbe. \textbf{Conditions} : sous la figure.}
+  \voir{graphe-axes, graphe-points, graphe-suivre, graphe-fautes}
+  \motscles{graphique, courbe, tracer, figure, TP}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-axes}{Axes, unités, graduations}
+  \nature{méthode}
+  \colonnes{Élément}{Règle}{Détail}
+  \ligne{Nom de l'axe}{}{\text{grandeur [unité]}}{$U\ [\mathrm V]$}
+  \ligne{Grandeur sans unité}{}{\text{grandeur }[-]}{$n\ [-]$ pour un indice.}
+  \ligne{Abscisse}{}{\text{ce que l'on règle}}{En ordonnée, ce que l'on mesure.}
+  \ligne{Préfixe}{}{\text{adapté aux valeurs}}{$[\mathrm{mW}]$, pas $10^{-3}\ \mathrm W$}
+  \ligne{Graduations}{}{\text{de $1$, $2$ ou $5\times10^n$}}{Cinq à sept par axe, avec le même nombre de décimales.}
+  \ligne{Bornes}{}{\text{réglées sur les mesures}}{Le zéro s'il a un sens ; toujours pour des barres.}
+  \ligne{Cadre}{}{\text{fermé}}{Environ $1{,}6$ fois plus large que haut. Quadrillage gris clair, sous les courbes.}
+  \texte{$[-]$ surprend au début. Mais si rien ne suit le nom, le lecteur ne peut pas savoir : pas d'unité, ou unité oubliée ? S'obliger à écrire les crochets lève le doute, et oblige à se poser la question : cette grandeur a-t-elle une unité ?}
+  \texte{Crochets : autour d'une unité, $U\ [\mathrm V]$, ils la distinguent d'une incise ; autour d'une grandeur, $[U]$ est sa dimension. On rencontre aussi $U\ (\mathrm V)$ et $U/\mathrm V$.}
+  \voir{unites-prefixes, graphe-echelles}
+  \motscles{axes, unité, crochets, sans unité, sans dimension, tiret, graduation, quadrillage, bornes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-mesures}{Points, barres, traits}
+  \nature{méthode}
+  \colonnes{Ce qu'on trace}{Comment}{Détail}
+  \ligne{Mesures une à une}{}{\text{des points}}{Assez gros pour se voir, jamais reliés.}
+  \ligne{Incertitude}{}{\text{une barre, $\pm$ un écart-type}}{Dire lequel. Trop petite pour se voir : l'écrire.}
+  \ligne{Modèle, théorie}{}{\text{un trait lisse, sans points}}{Seulement là où il vaut.}
+  \ligne{Enregistrement dense}{}{\text{un trait, sans points}}{Spectre, oscillogramme.}
+  \ligne{Mesure absente}{}{\text{un trou}}{Ni reliée, ni inventée.}
+  \ligne{Point écarté}{}{\text{montré, et dit}}{Avec la raison. Le taire est une faute.}
+  \voir{mesure-moyenner, graphe-ajuster}
+  \motscles{barres d'erreur, point aberrant, marqueur, nuage de points}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-points}{Où prendre ses points}
+  \nature{méthode}
+  \texte{Serrés là où la courbe tourne, espacés là où elle est droite. Un pas constant gaspille des mesures d'un côté et en manque de l'autre.}
+  \colonnes{Laser, $P(I)$}{Points}{Pourquoi}
+  \ligne{Avant le seuil}{}{\text{$1$ ou $2$, au plus}}{Il ne s'y passe presque rien.}
+  \ligne{Autour du seuil}{}{\text{$3$ au moins, serrés}}{Pour voir le coude.}
+  \ligne{Partie droite}{}{\text{$3$ ou $4$, espacés}}{Assez pour vérifier qu'elle est droite.}
+  \ligne{Vers le courant maximal}{}{\text{resserrés, si $P$ sature}}{La courbe quitte la droite.}
+  \dessin{Divers/graphe_pas}
+  \texte{Le lecteur voit que l'on savait à quoi s'attendre, et que l'on a réfléchi à ce que l'on mesurait. Allure inconnue : un premier passage à grands pas, puis on resserre où la courbe tourne.}
+  \avec{$P$ puissance, $I$ courant. Dessin : seuil à $3\ \mathrm A$, saturation à partir de $7{,}5\ \mathrm A$ ; mesures fabriquées.}
+  \voir{graphe-suivre, graphe-mesures, laser-gain}
+  \motscles{pas de mesure, échantillonnage, seuil, courbure, coude, saturation, laser, caractéristique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-suivre}{Tracer pendant la mesure}
+  \nature{méthode}
+  \texte{L'allure attendue d'abord, puis chaque point dès qu'il est pris. Un problème se voit tout de suite, pas le soir en rédigeant.}
+  \dessin{Divers/graphe_suivi}
+  \texte{Laser de seuil $1\ \mathrm A$, prévu jusqu'à $10\ \mathrm A$. À $6\ \mathrm A$, il ne donne que la puissance attendue à $4\ \mathrm A$ : quelque chose ne va pas. On s'arrête et on cherche. Continuer jusqu'à $10\ \mathrm A$ peut l'abîmer.}
+  \texte{On repère aussi : le point faux, à reprendre pendant que le montage est là ; le calibre dépassé ; la dérive ; l'endroit où resserrer les points.}
+  \texte{Au lycée et en prépa, peu de danger : au pire, un amplificateur opérationnel (ALI, AOP) sature, et il est fait pour le supporter. L'habitude se prend là.}
+  \avec{$P$ puissance, $I$ courant. Dessin : $1\ \mathrm{W\cdot A^{-1}}$ attendu au-dessus du seuil ; mesures fabriquées.}
+  \voir{graphe-points, graphe-ajuster}
+  \motscles{en direct, au fur et à mesure, contrôle, dérive, panne, endommager, ALI, AOP, saturation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-plusieurs}{Plusieurs courbes}
+  \nature{méthode}
+  \texte{\textbf{Se distinguer sans la couleur} : à chaque courbe sa couleur \textbf{et} son tireté, ou son marqueur. Un compte rendu s'imprime en noir et blanc.}
+  \texte{\textbf{Légende} : un nom court par courbe, dans le cadre, sur aucune courbe.}
+  \texte{\textbf{Même objet, même couleur}, d'un graphe à l'autre.}
+  \texte{\textbf{Une seule échelle verticale.} Deux grandeurs : deux graphes l'un sous l'autre, même abscisse.}
+  \texte{\textbf{Modèle et mesures} : l'écart ne se voit pas ? Le tracer dessous, dans son unité.}
+  \voir{graphe-ajuster}
+  \motscles{légende, tireté, noir et blanc, daltonien, double échelle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Faire parler les mesures}
+
+\begin{fiche}{graphe-echelles}{Choisir ses échelles}
+  \nature{méthode}
+  \texte{Chercher les axes où la loi attendue est une droite : l'œil juge une droite, pas une courbe.}
+  \colonnes{Loi}{Axes où elle est une droite}{On y lit}
+  \ligne{Affine, $y=a\,x+b$}{}{x,\ y}{Pente $a$}
+  \ligne{Exponentielle, $y=y_0\,\e^{x/x_0}$}{}{x,\ \ln y}{Pente $1/x_0$}
+  \ligne{Puissance, $y=C\,x^n$}{}{\ln x,\ \ln y}{Pente $n$}
+  \ligne{Inverse, $y=a/x$}{}{1/x,\ y}{Pente $a$}
+  \dessin{Divers/graphe_echelles}
+  \texte{Même décroissance, $\tau=2\ \mathrm s$. Plusieurs décades : échelle logarithmique, sans zéro ni valeur négative. Avec $\log_{10}y$, la pente vaut $\frac{1}{x_0\,\ln10}$.}
+  \voir{graphe-log-lobes, graphe-log-pentes, graphe-ajuster, covariance-regression}
+  \motscles{échelle logarithmique, semi-log, log-log, linéariser, décade}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-log-lobes}{Échelle logarithmique : voir les petits}
+  \nature{méthode}
+  \texte{Diffraction par une fente. En linéaire, une bosse et presque rien autour. Les mêmes valeurs en logarithmique : les lobes secondaires sortent, et leur hauteur se lit.}
+  \dessin{Divers/graphe_log_lobes}
+  \colonnes{Lobe secondaire}{$\operatorname{sinc}^2$}{Sans le carré}
+  \ligne{Premier}{}{4{,}7\ \%\quad(-13\ \mathrm{dB})}{$|\operatorname{sinc}|=22\ \%$}
+  \ligne{Deuxième}{}{1{,}6\ \%\quad(-18\ \mathrm{dB})}{$|\operatorname{sinc}|=13\ \%$}
+  \ligne{Troisième}{}{0{,}8\ \%\quad(-21\ \mathrm{dB})}{$|\operatorname{sinc}|=9\ \%$}
+  \texte{Élever au carré écrase les lobes : l'échelle logarithmique est alors presque obligatoire. Elle montre la \textbf{dynamique}, le rapport entre la plus grande valeur et la plus petite que l'on distingue.}
+  \texte{Le prix : ni zéro ni valeur négative (pour $\operatorname{sinc}$, tracer sa valeur absolue), et le bruit de fond grossit aussi. Écrire « échelle logarithmique » : un lobe à $5\ \%$ y paraît haut.}
+  \avec{$I/I_0=\operatorname{sinc}^2(\pi x)$, $x=\frac{a\,\sin\theta}{\lambda_0}$, fente de largeur $a$.}
+  \voir{diffraction-fente, sinus-cardinal, elec-decibels}
+  \motscles{sinus cardinal, lobes secondaires, dynamique, décibel, log, diffraction, spectre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-log-pentes}{Échelle logarithmique : une exponentielle, ou plusieurs ?}
+  \nature{méthode}
+  \texte{Trafic mondial d'Internet, $1997$ à $2017$. En linéaire, on croit voir une seule exponentielle. En logarithmique, une exponentielle est une droite : ici, la pente diminue.}
+  \dessin{Divers/graphe_log_pentes}
+  \texte{Le trafic augmente toujours, et toujours très vite, mais moins qu'avant : il doublait en neuf mois vers $2000$, en un peu plus de trois ans vers $2015$. La courbe du haut ne le dit pas.}
+  \colonnes{En logarithmique}{Ce que c'est}{Détail}
+  \ligne{Une droite}{}{\text{une exponentielle}}{Même facteur chaque année.}
+  \ligne{Une pente qui diminue}{}{\text{une croissance qui ralentit}}{Le facteur baisse, pas la grandeur.}
+  \ligne{Descente, coude, descente plus douce}{}{\text{deux exponentielles}}{Elles s'ajoutent ; la plus lente reste seule à la fin.}
+  \ligne{Descente, puis plateau}{}{\text{un fond constant}}{Le soustraire avant d'ajuster.}
+  \avec{$1\ \text{Eo}=10^{18}$ octets. Estimations de Cisco (\emph{Visual Networking Index}), reprises par Wikipédia, « Internet traffic ». Tirets : ajustements sur $1997$ à $2002$ et $2012$ à $2017$.}
+  \voir{graphe-echelles, graphe-ajuster}
+  \motscles{exponentielle, croissance, doublement, trafic, Internet, semi-log, pente, coude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-ajuster}{Ajuster un modèle}
+  \nature{méthode}
+  \texte{\textbf{1.} Choisir le domaine où la loi vaut, et le dire. \textbf{2.} Bien moins de paramètres que de points. \textbf{3.} Tracer les écarts entre mesures et modèle. \textbf{4.} Donner chaque coefficient avec son incertitude et son unité.}
+  \dessin{Divers/graphe_residus}
+  \texte{Ici $R^2=0{,}991$, et pourtant les écarts dessinent une arche : la loi n'est pas affine. De bons écarts n'ont pas de forme, et deux sur trois environ sont plus petits que l'incertitude-type.}
+  \formule{\chi^2_{\mathrm r}=\frac{1}{n-p}\sum_{i=1}^{n}\left(\frac{y_i-f(x_i)}{u_i}\right)^2\approx1}
+  \texte{Bien plus que $1$ : modèle faux ou incertitudes sous-estimées. Bien moins : incertitudes surestimées.}
+  \avec{$n$ mesures $y_i$, d'incertitudes-types $u_i$ ; $f$ modèle à $p$ paramètres.}
+  \voir{covariance-regression, mesure-comparer}
+  \motscles{régression, résidus, R², khi-deux réduit, coefficient de détermination}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-fautes}{Les fautes que relève un jury}
+  \nature{méthode}
+  \colonnes{Faute}{Remède}{Pourquoi}
+  \ligne{Axe sans unité}{}{\text{l'écrire, ou }[-]}{La pente n'a plus de valeur.}
+  \ligne{Points reliés un à un}{}{\text{tracer le modèle}}{La ligne brisée suit le bruit.}
+  \ligne{Polynôme par tous les points}{}{\text{la loi attendue}}{Il ondule entre les points.}
+  \ligne{Modèle hors des mesures}{}{\text{s'arrêter, ou le dire}}{Rien ne le vérifie là-bas.}
+  \ligne{Pas de barres}{}{\text{les tracer}}{On ne sait pas si l'écart compte.}
+  \ligne{Point retiré en silence}{}{\text{le montrer, le justifier}}{C'est trier ses résultats.}
+  \ligne{Même pas partout}{}{\text{serrer dans les courbures}}{Le coude est manqué.}
+  \ligne{Mesures dans un coin}{}{\text{resserrer les bornes}}{On ne voit plus rien.}
+  \ligne{Cinq décades en linéaire}{}{\text{axe logarithmique}}{Quatre sont écrasées sur l'axe.}
+  \ligne{Axes échangés}{}{\text{$y$ en fonction de $x$}}{La pente est inversée.}
+  \voir{graphe-tracer}
+  \motscles{erreurs, faute, points perdus, contrôle, relire}
+  \ajout
+\end{fiche}

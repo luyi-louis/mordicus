@@ -71,7 +71,7 @@
 
 \begin{fiche}{gaussien-focalisation}{Image du col par une lentille}
   \nature{formule}
-  \colonnes{Nouveau col}{Expression}{}
+  \colonnes{Nouveau col}{Expression}{Remarque}
   \ligne{Rayon, faisceau large et collimaté}{}{w_0'\approx\frac{\lambda\,f'}{\pi\,w}}{$z_R\gg f'$, col près de la lentille}
   \ligne{Rayon, cas général}{}{w_0'=\frac{w_0\,f'}{\sqrt{(s-f')^2+z_R^2}}}{}
   \ligne{Distance à la lentille}{}{s'=f'+\frac{f'^2\,(s-f')}{(s-f')^2+z_R^2}}{}
@@ -188,7 +188,7 @@
 
 \begin{fiche}{laser-einstein}{Coefficients d'Einstein}
   \nature{loi}
-  \colonnes{Relation}{Expression}{}
+  \colonnes{Relation}{Expression}{Remarque}
   \ligne{Population du haut}{}{\frac{\dd N_2}{\dd t}=-A_{21}\,N_2-B_{21}\,u_\nu\,N_2+B_{12}\,u_\nu\,N_1}{}
   \ligne{Spontanée et stimulée}{}{\frac{A_{21}}{B_{21}}=\frac{8\pi\,h\,\nu^3}{c^3}}{}
   \ligne{Absorption et stimulée}{}{g_1\,B_{12}=g_2\,B_{21}}{}
@@ -212,14 +212,15 @@
 
 \begin{fiche}{laser-gain}{Gain et inversion de population}
   \nature{formule}
-  \colonnes{Grandeur}{Expression}{}
+  \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Gain linéique}{}{g=\sigma\,(N_2-N_1)}{}
   \ligne{Amplification}{}{\frac{\dd I}{\dd z}=(g-\alpha)\,I}{}
   \ligne{Gain en décibels, longueur $\ell$}{}{4{,}34\,g\,\ell}{}
   \ligne{Équilibre thermique}{}{\frac{N_2}{N_1}=\e^{-(E_2-E_1)/k_BT}}{Toujours $N_2<N_1$}
-  \texte{$g>0$ : inversion de population, la lumière est amplifiée. L'équilibre thermique ne la donne jamais.}
+  \ligne{Pompage, quatre niveaux, sans signal}{}{N_2=N\,\frac{W_p\,\tau}{1+W_p\,\tau}}{Gain d'au plus $\sigma\,N$}
+  \texte{$g>0$ : inversion de population, la lumière est amplifiée. L'équilibre thermique ne la donne jamais, ni l'éclairement permanent d'atomes à deux niveaux : au mieux $N_2=N_1$, milieu transparent.}
   \condition{même dégénérescence des deux niveaux ; sinon, $N_1$ est à multiplier par la dégénérescence du niveau 2 divisée par celle du niveau 1.}
-  \avec{$g$ gain linéique en $\mathrm{m^{-1}}$, $\sigma$ section efficace d'émission, $\alpha$ pertes linéiques.}
+  \avec{$g$ gain linéique en $\mathrm{m^{-1}}$, $\sigma$ section efficace d'émission, $\alpha$ pertes linéiques ; $N$ atomes par unité de volume, $W_p$ probabilité de pompage par atome et par unité de temps, $\tau$ durée de vie du niveau du haut.}
   \voir{laser-section-efficace, laser-saturation}
   \motscles{amplification, inversion, Boltzmann, gain linéique, décibel}
   \ajout
@@ -227,7 +228,7 @@
 
 \begin{fiche}{laser-saturation}{Saturation du gain}
   \nature{formule}
-  \colonnes{Grandeur}{Expression}{}
+  \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Gain linéique saturé}{}{g=\frac{g_0}{1+I/I_{\mathrm{sat}}}}{}
   \ligne{Éclairement de saturation}{}{I_{\mathrm{sat}}=\frac{h\,\nu}{\sigma\,\tau}}{}
   \ligne{Gain d'un amplificateur}{}{\ln\frac{G_0}{G}=(G-1)\,\frac{I_e}{I_{\mathrm{sat}}}}{Sans pertes}
@@ -286,7 +287,7 @@
 \begin{fiche}{laser-equations-cinetiques}{Équations cinétiques}
   \nature{formule}
   \niveau{M}
-  \colonnes{Grandeur}{Équation}{}
+  \colonnes{Grandeur}{Équation}{Remarque}
   \ligne{Population}{}{\frac{\dd N}{\dd t}=W-\frac N\tau-\sigma\,v\,\Phi\,N}{}
   \ligne{Photons}{}{\frac{\dd\Phi}{\dd t}=\sigma\,v\,N\,\Phi-\frac{\Phi}{\tau_c}}{}
   \ligne{Population au seuil}{}{N_s=\frac{1}{\sigma\,v\,\tau_c}}{Gardée au-dessus}

@@ -1,0 +1,207 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% Deux familles, demandées par Louis : appareil parfait (seule la dispersion compte), appareil limité (étalonnage ou notice). Pas de loi de Student : au laboratoire, on donne des écarts-types.
+\Exercices{Divers}{Laboratoire}{Mesures et incertitudes}{L1, L2, L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{mesure-serie}{1}{trou}
+  \enonce{Appareil parfait, $n$ mesures indépendantes, d'écart-type $s$. Incertitude-type sur leur moyenne.}
+  \formule{u(\overline x)=\frac{s}{\trou}}
+  \juste{\sqrt n}
+  \faux{n}{Trop beau : quatre fois plus de mesures ne gagnent qu'un facteur $2$.}
+  \faux{\sqrt{n-1}}{Le $n-1$ est déjà dans le calcul de $s$.}
+  \faux{n-1}{Il sert à calculer $s$, sous la racine. Ici, on divise par $\sqrt n$.}
+\end{exercice}
+\begin{exercice}{mesure-serie}{1}{sens}
+  \enonce{Appareil parfait. On passe de $10$ à $1\,000$ mesures, dans les mêmes conditions. Que devient l'écart-type $s$ des mesures ?}
+  \juste{Il ne change guère : il décrit la dispersion d'une mesure.}
+  \faux{Il est divisé par $10$.}{C'est l'écart-type de la moyenne, $s/\sqrt n$, qui l'est.}
+  \faux{Il est divisé par $100$.}{Cent fois plus de mesures ne resserrent aucune d'elles.}
+  \faux{Il est multiplié par $10$.}{$s$ est une moyenne d'écarts, pas leur somme.}
+\end{exercice}
+\begin{exercice}{mesure-rms}{1}{phrase}
+  \enonce{Un laser émet $100$ mW en moyenne. Sa puissance est stable à $0{,}5\ \%$ RMS.}
+  \juste{L'écart-type de la puissance vaut $0{,}5$ mW.}
+  \faux{La puissance reste toujours entre $99{,}5$ et $100{,}5$ mW.}{C'est un écart-type, pas une borne. Bruit gaussien : une mesure sur trois en sort.}
+  \faux{La valeur efficace de la puissance vaut $0{,}5$ mW.}{La valeur efficace contient la moyenne : elle vaut $100$ mW, à très peu près.}
+  \faux{La puissance moyenne est connue à $0{,}5$ mW près.}{Stable ne veut pas dire juste : un appareil mal étalonné lit très régulièrement une valeur fausse.}
+\end{exercice}
+\begin{exercice}{incertitude-propagation}{1}{erreur}
+  \enonce{$y=f(x_1,\dots,x_p)$, grandeurs indépendantes, petites incertitudes-types.}
+  \juste{u(y)=\sqrt{\sum_{k=1}^{p}\left(\frac{\dpar f}{\dpar x_k}\right)^2u(x_k)^2}}
+  \faux{u(y)=\sqrt{\sum_{k=1}^{p}\frac{\dpar f}{\dpar x_k}\,u(x_k)}}{Il manque les carrés : la racine n'a plus la dimension de $y$.}
+  \faux{u(y)=\sum_{k=1}^{p}\left(\frac{\dpar f}{\dpar x_k}\right)^2u(x_k)^2}{Il manque la racine : c'est $u(y)^2$.}
+  \faux{u(y)=\abs{\sum_{k=1}^{p}\frac{\dpar f}{\dpar x_k}\,u(x_k)}}{Des termes de signes contraires se compenseraient : pour $x_1-x_2$, à incertitudes égales, on trouverait zéro.}
+\end{exercice}
+\begin{exercice}{mesure-ecrire}{1}{ecriture}
+  \enonce{Résistance : moyenne $10{,}528\ \Omega$, incertitude-type $8{,}6\ \mathrm{m\Omega}$.}
+  \juste{R=10{,}528\pm0{,}009\ \Omega}
+  \faux{R=10{,}53\pm0{,}009\ \Omega}{Le résultat s'arrête au centième, l'incertitude au millième. Même rang pour les deux.}
+  \faux{R=10{,}528\,00\pm0{,}008\,60\ \Omega}{Trois chiffres à l'incertitude, qui n'en mérite pas tant.}
+  \faux{R=10{,}528\pm0{,}009}{Pas d'unité : des ohms, des kilomètres, des vaches ?}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{mesure-moyenner}{2}{sens}
+  \enonce{Appareil limité : son étalonnage n'est garanti qu'à $1\ \%$. On moyenne de plus en plus de mesures, sans dérive. Que devient l'incertitude sur la moyenne ?}
+  \juste{Elle baisse, puis bute sur l'étalonnage.}
+  \faux{Elle tend vers zéro.}{Vrai d'un appareil parfait. L'erreur d'étalonnage est la même à chaque mesure : elle ne se moyenne pas.}
+  \faux{Elle ne baisse pas du tout.}{La part due à la dispersion baisse, en $1/\sqrt n$.}
+  \faux{Elle baisse, puis remonte.}{Il faudrait une dérive, et l'énoncé l'exclut.}
+\end{exercice}
+\begin{exercice}{mesure-etendue}{2}{sens}
+  \enonce{Même bruit gaussien, même appareil. L'un prend $10$ points, l'autre $1\,000$. Chacun donne l'étendue, maximum moins minimum. Que trouve le second, en moyenne ?}
+  \juste{Environ deux fois plus}
+  \faux{La même chose}{C'est l'écart-type qui ne dépend pas du nombre de points. Plus on tire, plus on croise de valeurs rares.}
+  \faux{Dix fois moins}{C'est l'écart-type de la moyenne qui est divisé par $10$.}
+  \faux{Cent fois plus}{L'étendue grandit très lentement : $3{,}1\,\sigma$ pour $10$ points, $6{,}5\,\sigma$ pour $1\,000$.}
+\end{exercice}
+\begin{exercice}{mesure-rms}{2}{erreur}
+  \enonce{Valeur efficace d'un signal de moyenne $\overline x$ et d'écart-type $\sigma$.}
+  \juste{x_{\mathrm{eff}}=\sqrt{\overline x^2+\sigma^2}}
+  \faux{x_{\mathrm{eff}}=\overline x+\sigma}{Ce sont les carrés qui s'ajoutent.}
+  \faux{x_{\mathrm{eff}}=\sqrt{\overline x^2-\sigma^2}}{Le bruit augmente la puissance, il ne la réduit pas.}
+  \faux{x_{\mathrm{eff}}=\frac{\sigma}{\overline x}}{C'est l'écart-type relatif, les « \% RMS » d'une notice de laser. Il n'a pas de dimension.}
+\end{exercice}
+\begin{exercice}{incertitude-bilan}{2}{trou}
+  \enonce{$P=U^2/R$. $U$ et $R$ sont connues à $1\ \%$ près chacune, en incertitude-type, et indépendantes.}
+  \formule{\frac{u(P)}{P}=\trou}
+  \juste{2{,}2\ \%}
+  \faux{3\ \%}{$2+1$ : c'est le pire des cas. Indépendantes, elles s'ajoutent en carrés.}
+  \faux{1{,}4\ \%}{$U$ est au carré : son terme compte double.}
+  \faux{1\ \%}{Les incertitudes ne se moyennent pas, elles s'ajoutent.}
+  \memo{$\sqrt{2^2+1^2}=2{,}2$}
+\end{exercice}
+\begin{exercice}{mesure-type-b}{2}{trou}
+  \enonce{Appareil limité : la notice garantit $\pm a$, sans rien dire d'autre. Incertitude-type d'une lecture.}
+  \formule{u=\frac{a}{\trou}}
+  \juste{\sqrt3}
+  \faux{\sqrt{12}}{$\sqrt{12}$ va avec la largeur entière, $2a$. $a$ n'en est que la moitié.}
+  \faux{3}{Ce serait lire $a$ comme trois écarts-types d'une gaussienne. La notice ne le dit pas : loi uniforme.}
+  \faux{2}{Ce serait lire $a$ comme deux écarts-types. La notice ne le dit pas : loi uniforme.}
+\end{exercice}
+\begin{exercice}{incertitude-bilan}{2}{ordre}
+  \enonce{Puissance perdue : $100\pm1$ mW à l'entrée, $95\pm1$ mW à la sortie, mesures indépendantes. Incertitude relative sur la perte.}
+  \juste{28\ \%}
+  \faux{1\ \%}{C'est celle de chaque puissance. La différence est vingt fois plus petite, pas son incertitude.}
+  \faux{1{,}4\ \%}{$1{,}4$ mW est l'incertitude absolue. La perte ne vaut que $5$ mW.}
+  \faux{0{,}7\ \%}{$1{,}4$ mW se compare à la différence, $5$ mW, pas à la somme.}
+  \memo{$\frac{\sqrt{1^2+1^2}}{5}=0{,}28$. Mieux vaut mesurer la perte elle-même.}
+\end{exercice}
+\begin{exercice}{mesure-serie}{2}{trou}
+  \enonce{Appareil parfait. Cinq mesures d'une résistance : moyenne $10{,}528\ \Omega$, écart-type $s=19\ \mathrm{m\Omega}$.}
+  \formule{u(\overline R)=\trou}
+  \juste{8{,}5\ \mathrm{m\Omega}}
+  \faux{19\ \mathrm{m\Omega}}{C'est la dispersion d'une mesure, pas l'incertitude sur la moyenne.}
+  \faux{3{,}8\ \mathrm{m\Omega}}{Divisé par $5$ : c'est par $\sqrt5$.}
+  \faux{42\ \mathrm{m\Omega}}{Multiplié par $\sqrt5$ : moyenner n'aggrave rien.}
+  \memo{$19/\sqrt5=8{,}5$}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{mesure-moyenner}{3}{trou}
+  \enonce{Appareil limité. Cinq mesures d'une résistance, écart-type $s=19\ \mathrm{m\Omega}$ ; la notice garantit $\pm73\ \mathrm{m\Omega}$, sans autre précision.}
+  \formule{u(\overline R)=\trou}
+  \juste{43\ \mathrm{m\Omega}}
+  \faux{8{,}5\ \mathrm{m\Omega}}{Vrai si l'appareil était parfait. Ici, la notice domine tout.}
+  \faux{21\ \mathrm{m\Omega}}{L'erreur de l'appareil est commune aux cinq mesures : elle ne se divise pas par $\sqrt5$.}
+  \faux{73\ \mathrm{m\Omega}}{C'est une borne, pas une incertitude-type : la diviser par $\sqrt3$.}
+  \memo{$\sqrt{\left(19/\sqrt5\right)^2+\left(73/\sqrt3\right)^2}=\sqrt{8{,}5^2+42^2}=43$}
+\end{exercice}
+\begin{exercice}{mesure-moyenner}{3}{ordre}
+  \enonce{Appareil limité : dispersion $s=1$ mW, étalonnage $u_{\mathrm{app}}=0{,}1$ mW. Nombre de mesures au-delà duquel l'étalonnage domine.}
+  \juste{100}
+  \faux{10}{À $10$ mesures, la dispersion compte encore pour $0{,}3$ mW.}
+  \faux{1\,000}{À $1\,000$ mesures, il ne reste que $0{,}03$ mW de dispersion : on a dépassé le but.}
+  \faux{10\,000}{Dix mille mesures pour $0{,}01$ mW, dix fois sous l'étalonnage. De la patience perdue.}
+  \memo{$\frac{s}{\sqrt n}=u_{\mathrm{app}}$ pour $n=\left(\frac{1}{0{,}1}\right)^2=100$.}
+\end{exercice}
+\begin{exercice}{incertitude-bilan}{3}{sens}
+  \enonce{Transmission $T=P_2/P_1$ : deux puissances lues coup sur coup avec le même appareil, linéaire, même calibre, même longueur d'onde. Son étalonnage est faux d'un facteur inconnu, à $3\ \%$ près. Quelle part en reste dans $T$ ?}
+  \juste{Aucune : le même facteur se simplifie.}
+  \faux{$4{,}2\ \%$ : deux fois $3\ \%$, en somme quadratique.}{Il faudrait deux erreurs indépendantes, donc deux appareils.}
+  \faux{$6\ \%$ : les deux erreurs s'ajoutent.}{Le facteur est au numérateur et au dénominateur : il ne s'ajoute pas, il s'en va.}
+  \faux{$3\ \%$ : celle de l'appareil.}{Chaque puissance la porte. Leur rapport, non.}
+\end{exercice}
+\begin{exercice}{incertitude-propagation}{3}{erreur}
+  \enonce{$y=x_1-x_2$, grandeurs liées.}
+  \juste{u(y)^2=u(x_1)^2+u(x_2)^2-2\,\cov(x_1,x_2)}
+  \faux{u(y)^2=u(x_1)^2+u(x_2)^2+2\,\cov(x_1,x_2)}{C'est celle de la somme. Ici, les dérivées valent $1$ et $-1$ : leur produit est négatif.}
+  \faux{u(y)^2=u(x_1)^2-u(x_2)^2-2\,\cov(x_1,x_2)}{Les carrés s'ajoutent toujours, même pour une différence.}
+  \faux{u(y)^2=u(x_1)^2+u(x_2)^2-\cov(x_1,x_2)}{Il manque le facteur $2$ : la paire compte dans les deux ordres.}
+\end{exercice}
+\begin{exercice}{incertitude-usuelles}{3}{ordre}
+  \enonce{Une puissance est connue à $1\ \%$ près. Son incertitude, en décibels.}
+  \juste{0{,}04\ \mathrm{dB}}
+  \faux{0{,}01\ \mathrm{dB}}{Un pour cent n'est pas un centième de décibel : il y a un facteur $4{,}34$.}
+  \faux{0{,}4\ \mathrm{dB}}{C'est $10\ \%$.}
+  \faux{1\ \mathrm{dB}}{C'est $26\ \%$.}
+  \memo{$\frac{10}{\ln10}\times0{,}01=0{,}043$ dB.}
+\end{exercice}
+\begin{exercice}{mesure-serie}{3}{phrase}
+  \enonce{Appareil parfait, bruit gaussien. Cent mesures d'une tension : moyenne $5{,}00$ V, écart-type $0{,}10$ V.}
+  \juste{La moyenne est connue à $0{,}01$ V près, en incertitude-type.}
+  \faux{La moyenne est connue à $0{,}10$ V près, en incertitude-type.}{C'est la dispersion d'une mesure. Pour la moyenne de cent, dix fois moins.}
+  \faux{La prochaine mesure sera à $0{,}01$ V près de $5{,}00$ V, en écart-type.}{La prochaine mesure se disperse comme les autres : $0{,}10$ V.}
+  \faux{Toutes les mesures sont entre $4{,}90$ et $5{,}10$ V.}{Deux sur trois environ. Les autres sont dehors, et c'est normal.}
+\end{exercice}
+
+% ---------- graphes et compte rendu
+\begin{exercice}{rapport-plan}{1}{sens}
+  \enonce{« La pente vaut $3{,}97\pm0{,}10\ \mathrm{s^2\cdot m^{-1}}$. » Dans quelle partie du compte rendu ?}
+  \juste{Les résultats}
+  \faux{La discussion}{Elle dit ce qu'on en pense. Ceci est un fait mesuré.}
+  \faux{Le principe}{Il donne la loi, pas ce qu'on a trouvé.}
+  \faux{Le protocole}{Il dit comment on a mesuré, pas ce qu'on a trouvé.}
+\end{exercice}
+\begin{exercice}{rapport-unites}{1}{ecriture}
+  \enonce{Une distance de dix kilomètres.}
+  \juste{10\ \mathrm{km}}
+  \faux{10\ \mathrm{Km}}{Kilo prend un $\mathrm k$ minuscule. Le $\mathrm K$, c'est le kelvin.}
+  \faux{10\ km}{En italique, $k$ et $m$ sont des grandeurs : dix fois une raideur fois une masse.}
+  \faux{10\mathrm{km}}{Une espace entre le nombre et l'unité.}
+\end{exercice}
+\begin{exercice}{graphe-plusieurs}{1}{sens}
+  \enonce{Quatre courbes à comparer, compte rendu imprimé en noir et blanc. Comment les distinguer ?}
+  \juste{Un tireté ou un marqueur propre à chacune}
+  \faux{Quatre couleurs bien choisies}{En noir et blanc, ce sont quatre gris.}
+  \faux{Quatre épaisseurs de trait}{Au-delà de deux, l'œil ne les trie plus.}
+  \faux{Un graphe pour chacune}{On ne peut plus les comparer.}
+\end{exercice}
+\begin{exercice}{graphe-ajuster}{2}{sens}
+  \enonce{Ajustement affine : $R^2=0{,}991$. Mais les écarts, bien plus grands que les incertitudes, dessinent une arche. Que conclure ?}
+  \juste{La loi n'est pas affine.}
+  \faux{Le modèle est bon : $R^2$ est proche de $1$.}{$R^2$ dit que $y$ grandit avec $x$, guère plus. Ce sont les écarts qui jugent.}
+  \faux{Les mesures sont trop bruitées.}{Du bruit n'a pas de forme. Une arche en a une.}
+  \faux{Il faut retirer les deux points extrêmes.}{Ils sont dans l'arche comme les autres. Les retirer, c'est trier ses résultats.}
+\end{exercice}
+\begin{exercice}{graphe-echelles}{2}{trou}
+  \enonce{On trace $\ln y$ en fonction de $t$, pour $y=y_0\,\e^{-t/\tau}$.}
+  \formule{\text{pente}=\trou}
+  \juste{-\frac1\tau}
+  \faux{-\tau}{Une pente de $\ln y$ selon $t$ est l'inverse d'un temps.}
+  \faux{\frac1\tau}{$y$ décroît : la pente est négative.}
+  \faux{-\frac{y_0}{\tau}}{C'est la pente de $y$ à l'origine, en échelles linéaires. $\ln y_0$ est l'ordonnée à l'origine.}
+\end{exercice}
+\begin{exercice}{rapport-phrases}{2}{phrase}
+  \enonce{Mesure : $g=9{,}94\pm0{,}24\ \mathrm{m\cdot s^{-2}}$, incertitude-type. Référence : $9{,}81$. Phrase de la discussion.}
+  \juste{La mesure est compatible avec la référence : écart normalisé de $0{,}5$.}
+  \faux{La mesure prouve que $g$ vaut $9{,}81\ \mathrm{m\cdot s^{-2}}$.}{Elle est aussi compatible avec $10{,}0$. Une mesure ne prouve pas, elle peut contredire.}
+  \faux{L'écart de $0{,}13\ \mathrm{m\cdot s^{-2}}$ est dû à l'erreur humaine.}{L'incertitude suffit à l'expliquer. Et « erreur humaine » ne nomme aucune cause.}
+  \faux{La mesure est incompatible avec la référence : elle s'en écarte de $0{,}13\ \mathrm{m\cdot s^{-2}}$.}{L'écart est la moitié de l'incertitude-type : il est normal.}
+\end{exercice}
+\begin{exercice}{graphe-echelles}{3}{trou}
+  \enonce{On trace $\log_{10}y$ en fonction de $t$, pour $y=y_0\,\e^{-t/\tau}$.}
+  \formule{\text{pente}=\trou}
+  \juste{-\frac{1}{\tau\,\ln10}}
+  \faux{-\frac1\tau}{Ce serait avec $\ln y$.}
+  \faux{-\frac{\ln10}{\tau}}{$\log_{10}y=\frac{\ln y}{\ln10}$ : on divise.}
+  \faux{-\frac{1}{10\,\tau}}{Changer de base divise par $\ln10$, soit $2{,}3$, pas par $10$.}
+\end{exercice}
+\begin{exercice}{rapport-discussion}{3}{sens}
+  \enonce{Pendule : on trace $T^2$ en fonction de la longueur mesurée, toujours trop grande de $1$ cm. Effet sur la droite ?}
+  \juste{L'ordonnée à l'origine change, pas la pente.}
+  \faux{La pente augmente, donc $g$ est trop petit.}{Tous les points glissent d'autant vers la droite : la pente reste la même.}
+  \faux{La pente diminue, donc $g$ est trop grand.}{Vrai si l'on calculait $g$ avec un seul point. La droite, elle, garde sa pente.}
+  \faux{Les points se dispersent autour de la droite.}{L'erreur est la même partout : systématique, elle décale sans disperser.}
+\end{exercice}

@@ -35,6 +35,17 @@ def dessins():
             if not m or int(m[1]) != len(p) or re.search(r"(?m)^! ", r.stdout): (D / f"{k}.pdf").unlink(missing_ok=True); print("dessins refusés :", k, p[0], m and m[1], len(p)); return []
         return [f"\\dessinfait{{{n}}}{{aux/dessins/{k}.pdf}}{{{i}}}" for i, n in enumerate(p, 1)]
     with ThreadPoolExecutor(6) as ex: return [l for p in ex.map(un_paquet, paquets) for l in p]
+def licence():
+    """Le texte de ../LICENSE, mot pour mot : ses paragraphes, sans ses fins de ligne."""
+    P = re.split(r"\n[ \t]*\n", (R.parent / "LICENSE").read_text(encoding="utf-8").strip("\n")); r = []
+    sur = lambda s: re.sub(r"[&%$#_{}]", r"\\\g<0>", s).replace('"', "\\textquotedbl{}")
+    for i, p in enumerate(P):
+        t = sur(" ".join(p.split()))
+        if i == 0: t = "{\\centering " + "\\\\".join(sur(l.strip()) for l in p.split("\n")) + "\\par}"
+        elif re.match(r"\([a-z]\) ", t): t = "\\hangindent=1.6em\\hangafter=1 " + t
+        else: t = re.sub(r"^(\d+\. [A-Z][^.]*\.|[A-Z ,]{12,}$|APPENDIX: .*)", r"\\textbf{\1}", t)
+        r.append(t)
+    return "\n\n".join(r)
 def livre():
     F, S, N, E = (json.loads((R / p).read_text(encoding="utf-8")) for p in ("donnees/formulaires.json", "docs/sections.json", "docs/niveaux.json", "donnees/exercices.json"))
     version = re.search(r'versionName = "(.*)"', (R.parent / "android/app/build.gradle.kts").read_text())[1]; mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
@@ -49,12 +60,16 @@ def livre():
         c.append(f"\\Matiere{{{matiere}}}")
         for n, sens in N["niveaux"].items():
             if (matiere, n) in T: c += [f"\\Niveau{{{'Master' if n == 'M' else n}}}{{{'' if n == 'M' else sens}}}"] + [f"\\input{{\"{f.relative_to(R).with_suffix('')}\"}}" for _, _, f in sorted(T[matiere, n])]
-    noms = sorted(F, key=lambda d: cle(d["nom"])); lettre = None; c.append("\\Page{Index des fiches}{\\footnotesize\\raggedright\\begin{multicols}{3}")
-    for d in noms:
-        l = (cle(d["nom"]) or "#")[0].upper(); l = l if l.isalpha() else "#"
-        if l != lettre: c.append(f"\\par\\addvspace{{2mm}}\\textbf{{\\color{{ftitre}}{'0-9' if l == '#' else l}}}"); lettre = l
-        c.append(f"\\entree{{{d['id']}}}{{{d['nom']}}}")
-    return tex("Mordicus", "\n".join(c + ["\\end{multicols}}\\Application\\Licence"]), False, r + "\\input{Settings/Livre}\n" + "\n".join(dessins()) + "\n")
+    c.append("\\Index")  # une partie par matière, par lettre ; « Divers » en fait deux, par chapitre
+    for titre, garde in [(m, lambda d, m=m: d["matiere"] == m) for m in S if m != "Divers"] + [(t, lambda d, s=s: d["matiere"] == "Divers" and d["section"] == s) for s, t in (("Laboratoire", "Méthodologie, graphes et laboratoire"), ("Outils et constantes", "Outils et constantes"))]:
+        repere = None; c.append(f"\\IndexPartie{{{titre}}}{{\\footnotesize\\raggedright\\begin{{multicols}}{{3}}\\raggedcolumns")
+        for d in sorted(filter(garde, F), key=lambda d: (ordre.index(d["formulaire"]) if d["matiere"] == "Divers" else 0, cle(d["nom"]))):
+            l = (cle(d["nom"]) or "#")[0].upper(); l = d["formulaire"] if d["matiere"] == "Divers" else l if l.isalpha() else "0-9"
+            if l != repere: c.append(f"\\IndexRepere{{{l}}}"); repere = l
+            c.append(f"\\entree{{{d['id']}}}{{{d['nom']}}}")
+        c.append("\\end{multicols}}")
+    assert sum(l.startswith("\\entree") for l in c) == len(F), "index : des fiches manquent"
+    return tex("Mordicus", "\n".join(c + [f"\\Application\\Licence{{{licence()}}}\\Quatrieme"]), False, r + "\\input{Settings/Livre}\n" + "\n".join(dessins()) + "\n")
 cle = lambda s: re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", re.sub(r"\\[a-zA-Z]+", "", s)).replace("œ", "oe").replace("’", " ").replace("'", " ").lower()).strip()
 if __name__ == "__main__":
     if sys.argv[1:] == ["--livre"]: s, bon = livre(); print(s); sys.exit(not bon)

@@ -92,6 +92,16 @@ def colour(m, name):
     return "#" + h
 stray = set()
 
+def fitted(key):
+    """dvisvgm counts letters where TeX sets them, not where TikZ moves them: some boxes come out far too large. The TeX page then gives the size."""
+    svg, dvi = CACHE / f"{key}.svg", CACHE / f"{key}.dvi"; page = re.search(rb"papersize=([\d.]+)pt,([\d.]+)pt", dvi.read_bytes()) if dvi.exists() else None
+    if not page: return svg
+    top = svg.read_text(encoding="utf-8")[:600]; sizes = [float(re.search(rf"\b{x}=['\"]([\d.]+)", top)[1]) for x in ("width", "height")]
+    if all(a <= 1.12 * float(b) for a, b in zip(sizes, page.groups())): return svg
+    best = CACHE / f"{key}-page.svg"
+    if not best.exists(): subprocess.run(["dvisvgm", "--no-fonts", "--bbox=papersize", "--optimize=all", "--precision=2", "-o", str(best), str(dvi)], capture_output=True)
+    return best if best.exists() else svg
+
 def draw(job):
     source, name = job; f = source / "Figures" / f"{name}.tex"
     if not f.exists(): return name, None, "not drawn yet"
@@ -103,20 +113,21 @@ def draw(job):
         if "\n! " in r.stdout: return name, None, r.stdout[r.stdout.index("\n! "):][:200]
         subprocess.run(["dvisvgm", "--no-fonts", "--bbox=2pt", "--optimize=all", "--precision=2", "-o", str(svg), str(CACHE / f"{key}.dvi")], capture_output=True)
         if not svg.exists(): return name, None, "dvisvgm wrote nothing"
-    t = svg.read_text(encoding="utf-8"); t = t[t.index("<svg"):]; p = "d" + key[:5]
+    t = fitted(key).read_text(encoding="utf-8"); t = t[t.index("<svg"):]; p = "d" + key[:5]
     t = re.sub(r"\bid=(['\"])", rf"id=\1{p}", t); t = re.sub(r"((?:xlink:)?href=['\"])#", rf"\1#{p}", t); t = t.replace("url(#", f"url(#{p}"); t = re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?=['\";\s])", lambda m: colour(m, name), t)
     w, tall = (float(re.search(rf"\b{x}=['\"]([\d.]+)", t)[1]) for x in ("width", "height")); t = re.sub(r"\s(?:width|height)=['\"][\d.]+pt['\"]", "", t, count=2)
     return name, {"w": round(w), "h": round(tall), "p": "\n% éclairement\n" in f.read_text(encoding="utf-8"), "s": t.replace("<svg", "<svg fill='currentColor' role='img'", 1).replace("\n", "")}, ""
 
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()).strip("-")
 
+PICTURED, WORDED = ("dessin", "graphe"), ("mot", "nom", "sens", "analogie", "equation", "phrase")  # kinds of exercises answered by a picture, by words; the others by a formula
 def lessons(source, sheets):
     """The learning mode: Exercices/ of the sheets project, read by its own tool, which refuses what the page could not show."""
     if not (source / "outils/extraire_exercices.py").exists(): return []
     r = subprocess.run([sys.executable, "-B", str(source / "outils/extraire_exercices.py")], capture_output=True, text=True)
     if r.returncode: faults.append("exercises: " + "; ".join(r.stdout.splitlines()[-4:])); return []
     where, e, found = {s["f"]: s["s"] for s in sheets}, lambda t: html.escape(t, quote=False), []
-    put = lambda kind, t, w: "Exercices/" + t if kind == "dessin" else rich(t, w) if kind in ("mot", "nom") else e(t)  # an answer: a drawing, words, or a formula
+    put = lambda kind, t, w: "Exercices/" + t if kind in PICTURED else rich(t, w) if kind in WORDED else e(t)  # an answer: a drawing, words, or a formula
     for d in json.loads((source / "donnees/exercices.json").read_text(encoding="utf-8")):
         w = f"exercises/{d['nom']}"
         found.append({"n": d["nom"], "m": d["matiere"], "s": where[d["formulaire"]], "f": d["formulaire"], "l": d["niveaux"], "c": rich(d["rappel"], w), "x": [
@@ -153,7 +164,7 @@ def main():
     known = {s["id"] for s in out}; pending = sorted({v for s in out for v in s["v"]} - known)
     if pending: print("references to sheets not written yet, left out:", ", ".join(pending))
     for s in out: s["v"] = [v for v in s["v"] if v in known]
-    learning = lessons(source, out); shown = {n: f"Exercices, {l['n']}" for l in learning for x in l["x"] for n in [x[k] for k in "hg" if k in x] + ([x["d"]] if "d" in x else [x["r"], *(v[0] for v in x["w"])] if x["t"] == "dessin" else [])}; names += shown
+    learning = lessons(source, out); shown = {n: f"Exercices, {l['n']}" for l in learning for x in l["x"] for n in [x[k] for k in "hgd" if k in x] + ([x["r"], *(v[0] for v in x["w"])] if x["t"] in PICTURED else [])}; names += shown
     with ThreadPoolExecutor(4) as pool: done = list(pool.map(draw, [(source, n) for n in dict.fromkeys(names)]))
     drawings = {n: d for n, d, _ in done if d}; faults.extend(f"drawing {n}: {e}" for n, d, e in done if not d)
     if stray: faults.append(f"colours outside the style, kept as they are: {sorted(stray)}")

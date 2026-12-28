@@ -114,12 +114,18 @@ const KINDS = [["méthode", "Techniques de calcul"], ["théorème", "Théorèmes
 /* Levels: one at a time, or all; a filter on the lists, never on the search nor on a sheet reached by a link */
 const LEVELS = [["", "Tout"], ["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["M", "Master"]].filter(([v]) => !v || DATA.sheets.some(s => s.lv === v));
 const level = () => LEVELS.some(([v]) => v === store.get("level", "")) ? store.get("level", "") : "";
-const listed = () => { const v = level(); return v ? DATA.sheets.filter(s => s.lv === v) : DATA.sheets; };
+const levelled = () => { const v = level(); return v ? DATA.sheets.filter(s => s.lv === v) : DATA.sheets; };
+/* Sections struck off by the reader leave the lists, never the search, the favourites nor a sheet opened by a link. What is struck off is kept, so that a new section comes in by itself. */
+const shelf = (m, s) => m + "/" + s, listed = () => { const off = struck("noShelves"); return off.size ? levelled().filter(s => !off.has(shelf(s.m, s.s))) : levelled(); }, opened = new Set(); // opened: the panels of the home screen, until the application closes
 const levels = () => LEVELS.length < 3 ? "" : `<div class="levels" role="group" aria-label="Niveau">${LEVELS.map(([v, l]) => `<button data-level="${v}" aria-pressed="${v === level()}">${l}</button>`).join("")}</div>`;
 
 /* Learning: one section, one level, short series. A formula is shown right or wrong, drawn at random from its versions; nothing is computed. */
 const LESSONS = DATA.lessons ?? [], EFFORT = [["1", "Cours", "Les grandes formules, strictement. Zéro ou une erreur par formule."], ["2", "Approfondi", "Cas moins courants, valeurs à connaître. Zéro, une ou deux erreurs."], ["3", "Expert", "Résultats pointus. Zéro, une ou deux erreurs."]];
-const EXERCISES = [["mix", "Mélange"], ["erreur", "Corriger une formule"], ["trou", "Compléter une formule"], ["dessin", "Courbes et schémas"], ["mot", "Le mot juste, la bonne écriture"], ["homogene", "Vérifier l’homogénéité"], ["ordre", "Ordres de grandeur"]];
+const EXERCISES = [["mix", "Mélange"], ["erreur", "Corriger une formule"], ["trou", "Compléter une formule"], ["dessin", "Courbes et schémas"], ["mot", "Le mot juste, la bonne écriture"], ["homogene", "Vérifier l’homogénéité"], ["ordre", "Ordres de grandeur"],
+  ["sens", "Comprendre le phénomène"], ["analogie", "Analogies"], ["equation", "Lire une équation"], ["phrase", "La phrase exacte"], ["graphe", "Le graphe recevable"]];
+const WORDED = new Set(["mot", "nom", "sens", "analogie", "equation", "phrase"]), PICTURED = new Set(["dessin", "graphe"]); // answered by words, by a picture; the others by a formula
+const JUDGED = { dessin: ["Juste", "Faux"], graphe: ["Recevable", "Non recevable"] }, NONE = { homogene: "Homogène, rien à changer", phrase: "Exacte, rien à changer" }, unchanged = x => NONE[x.t] ?? "Pas d’erreur";
+const written = (x, tex) => x.t === "phrase" ? `<p class="given">«\u00a0${tex}\u00a0»</p>` : `<div class="formula given"><span>${maths(tex)}</span></div>`; // what is shown to be corrected or read
 const FAMILY = { nom: "dessin", ecriture: "mot" }, family = x => FAMILY[x.t] ?? x.t; // two kinds told apart only by the form of their answers
 const effort = () => EFFORT.some(([v]) => v === store.get("effort", "1")) ? store.get("effort", "1") : "1";
 const pool = (lesson, n, kind) => lesson.x.filter(x => String(x.n) === n && (kind === "mix" || family(x) === kind));
@@ -130,7 +136,7 @@ let question = null; // the one on the screen
 const CONTEST = "*", SCHOOLS = DATA.schools ?? [], owner = new Map(LESSONS.flatMap(l => l.x.map(x => [x, l]))), results = new Set(SCHOOLS.flatMap(r => r.names));
 /* Its composition: what was struck off is kept, not what was chosen, so that a new section comes in by itself. */
 const GRADES = [["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["M", "Master"]], grade = x => byId.get(x.f)?.lv ?? "", graded = new Set(LESSONS.flatMap(l => l.x.map(grade)));
-const struck = k => new Set(store.get(k, [])), strike = (k, names, off) => { const s = struck(k); for (const n of names) off ? s.add(n) : s.delete(n); store.set(k, [...s]); };
+const struck = k => new Set(store.get(k, k === "noNatures" ? ["méthode"] : [])), strike = (k, names, off) => { const s = struck(k); for (const n of names) off ? s.add(n) : s.delete(n); store.set(k, [...s]); };
 const eligible = (l, n) => { const g = struck("noGrades"); return pool(l, n, "mix").filter(x => !g.has(grade(x))); };
 const chosen = n => { const s = struck("noSections"); return LESSONS.filter(l => !s.has(l.n)).map(l => eligible(l, n)).filter(x => x.length); };
 const signature = () => [...LESSONS.map(l => l.n).filter(n => struck("noSections").has(n)), ...[...struck("noGrades")].filter(g => graded.has(g)).sort()].join("+"); // a best score holds for one composition
@@ -141,7 +147,34 @@ function paper(n) { // each section in turn, down to the last question or to twe
 }
 /* The examiner: one line after each fault, drawn without repeating as long as some are left. Louis's wish: biting, never kind. */
 const REMARKS = DATA.remarks ?? {}, CASES = { nom: "dessin", ecriture: "mot" }, bags = {}; let last = "";
-function remark(k) { let b = bags[k]; if (!b?.length) { b = bags[k] = shuffled(REMARKS[k] ?? []); if (b.length > 1 && b.at(-1) === last) b.reverse(); } return last = b.pop() ?? ""; }
+/* The lines the student heard in orals, typed on the phone and kept there: one fault out of two. What is typed is text, never code nor a formula. */
+const heard = () => store.get("lines", []), safe = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`).replace(/\\/g, "\\\u2060"), quote = l => typeof l === "string" ? `«\u00a0${l}\u00a0»` : `«\u00a0${safe(l.t)}\u00a0»${l.w ? `<small>${safe(l.w)}</small>` : ""}`;
+function remark(k) {
+  if (k !== "juste" && k !== "heard" && heard().length && Math.random() < .5) return remark("heard");
+  let b = bags[k]; if (!b?.length) { b = bags[k] = shuffled(k === "heard" ? heard() : REMARKS[k] ?? []); if (b.length > 1 && (b.at(-1).t ?? b.at(-1)) === (last.t ?? last)) b.reverse(); } return last = b.pop() ?? "";
+}
+/* The reader, pupil or teacher: asked once, with the level and the subjects. A teacher also gets every line of the examiner, sorted by what went wrong, and the course questions. */
+const teacher = () => store.get("role", "pupil") === "teacher", WHO = [["pupil", "Élève"], ["teacher", "Prof"]];
+const FAULTS = [["erreur", "Formule fausse"], ["trou", "Formule mal complétée"], ["homogene", "Pas homogène"], ["ordre", "Ordre de grandeur"], ["dessin", "Courbe ou schéma"], ["mot", "Le mauvais mot"], ["sens", "Phénomène mal compris"], ["analogie", "Analogie ratée"], ["equation", "Équation mal lue"], ["phrase", "À un mot près"], ["graphe", "Graphe refusé"], ["indice", "Faux, malgré un indice"], ["serie", "Trois fautes de suite"], ["juste", "Réponse juste"]];
+const anyLine = () => { if (!bags.any?.length) bags.any = shuffled([...heard(), ...Object.values(REMARKS).flat()]); return bags.any.pop(); };
+const typed = all => `<form class="say"><textarea id="said" rows="3" maxlength="200" placeholder="Ce qui a été dit" aria-label="La phrase"></textarea><input id="who" maxlength="40" placeholder="Par qui, si on ose" aria-label="Auteur" autocomplete="off"><button class="go">Ajouter</button></form>${all.map((l, i) => `<div class="heard"><p class="remark">${quote(l)}</p><button data-unsay="${i}">Retirer</button></div>`).reverse().join("")}<p class="note">${all.length ? "Une faute sur deux, au hasard. " : ""}Sur ce téléphone, nulle part ailleurs.</p>`; // the lines typed on this phone, and where to type them
+const keepLine = view => { view.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const said = view.querySelector("#said").value.trim().replace(/\s+/g, " ").replace(/^[«"“]\s*|\s*[»"”]$/g, ""), who = view.querySelector("#who").value.trim(); if (said) { store.set("lines", [...heard(), { t: said, w: who }].slice(-300)); delete bags.heard; delete bags.any; show(); } }); };
+/* Course questions: drawn from the sheets of the chapters ticked, each chapter in turn. A sheet is asked by its name; a table of three lines or more, by one of its lines. The address of the screen holds the draw. */
+const NATURES = [["définition", "Définitions", "Définition"], ["théorème", "Théorèmes", "Énoncé et hypothèses"], ["propriété", "Propriétés", "Énoncé"], ["loi", "Lois", "Énoncé"], ["formule", "Formules", "Formule"], ["méthode", "Techniques", "Méthode"]], SIZES = [3, 5, 10, 20];
+const chapter = s => [s.m, s.s, s.f].join("/"), tableOf = s => s.b.filter(b => b[0] === "l"), wanted = () => { const n = store.get("asked", 5); return SIZES.includes(n) ? n : 5; };
+const askable = () => { const no = struck("noNatures"), own = struck("chapters"); return listed().filter(s => own.has(chapter(s)) && !no.has(s.t)); };
+const asked = s => { const n = tableOf(s).length; return n > 2 ? `${s.id}~${Math.floor(Math.random() * n)}` : s.id; };
+function course(n, without = []) {
+  const decks = shuffled([...group(askable().filter(s => !without.includes(s.id)), "f").values()]).map(shuffled), list = [];
+  while (list.length < n && decks.some(d => d.length)) for (const d of decks) if (d.length && list.length < n) list.push(asked(d.pop()));
+  return list;
+}
+function posed(key) { // what is asked, and the blocks that answer it
+  const [id, line] = key.split("~"), s = byId.get(id), l = s && line !== undefined && tableOf(s)[line]; if (!s) return null;
+  if (l) { const head = s.b.slice(0, s.b.indexOf(l)).filter(b => b[0] === "h").at(-1); return { key, s, name: `${s.n}\u00a0: ${l[2] ? `\\(\\displaystyle ${l[2]}\\)` : l[1]}`, wants: head[2], b: [head, l] }; }
+  const has = k => s.b.some(b => b[0] === k), many = s.b.filter(b => b[0] === "f").length > 1;
+  return { key, s, name: s.n, wants: [NATURES.find(n => n[0] === s.t)[2] + (s.t === "formule" && many ? "s" : ""), has("c") && s.t !== "théorème" && "conditions", has("a") && s.t === "formule" && "sens des lettres", has("d") && "schéma"].filter(Boolean).join(", "), b: s.b };
+}
 const points = n => String(n).replace(".", ","); // a hint costs half a mark
 const marks = (list, missed, helped = []) => LESSONS.map(l => { const own = list.filter(x => owner.get(x) === l); return { name: l.n, asked: own.length, good: own.reduce((n, x) => n + (missed.includes(x) ? 0 : helped.includes(x) ? .5 : 1), 0) }; }).filter(m => m.asked);
 function school(marks) { // strong: four right out of five at least; weak: two out of five at most
@@ -162,37 +195,38 @@ function profile(asked, missed, helped) {
 }
 const lines = (text, most) => text.split(" ").reduce((all, w) => { const last = all.at(-1); if (last && (last + " " + w).length <= most) all[all.length - 1] = last + " " + w; else all.push(w); return all; }, []);
 function surface({ axes }) { // the centre is zero, the edge everything right
-  const n = axes.length, R = n === 3 ? 108 : 92, C = 180, at = (i, r) => { const a = 2 * Math.PI * i / n - Math.PI / 2; return [C + R * r * Math.cos(a), R * r * Math.sin(a)]; }, path = f => axes.map((a, i) => at(i, f(a)).map(v => v.toFixed(1)).join(",")).join(" "), part = a => a.good / a.asked; let top = 0, bottom = 0;
+  const n = axes.length, R = n === 3 ? 108 : 92, C = 180, at = (i, r) => { const a = 2 * Math.PI * i / n - Math.PI / 2; return [C + R * r * Math.cos(a), R * r * Math.sin(a)]; }, path = f => axes.map((a, i) => at(i, f(a)).map(v => v.toFixed(1)).join(",")).join(" "), part = a => a.good / a.asked; let top = 0, bottom = 0, wide = 190; // half of the width: more when a long name stands at a side
   const names = axes.map((a, i) => { const [x, y] = at(i, 1.1), side = Math.abs(x - C) < 20 ? "middle" : x > C ? "start" : "end", rows = [...lines(a.name, side === "middle" ? 26 : 15), `${points(a.good)} sur ${a.asked}`], tall = 15 * (rows.length - 1), first = side === "middle" ? (y < 0 ? y - tall - 2 : y + 12) : y + 4 - tall / 2 + (tall / 2 + 4) * y / R;
-    top = Math.min(top, first - 13); bottom = Math.max(bottom, first + 15 * (rows.length - 1) + 6); return `<text text-anchor="${side}">${rows.map((w, k) => `<tspan x="${x.toFixed(1)}" y="${(first + 15 * k).toFixed(1)}"${k === rows.length - 1 ? ' class="mark"' : ""}>${w}</tspan>`).join("")}</text>`; }).join("");
-  return `<svg class="surface" viewBox="-10 ${top.toFixed(1)} 380 ${(bottom - top).toFixed(1)}" role="img" aria-label="${axes.map(a => `${a.name}, ${points(a.good)} sur ${a.asked}`).join(" ; ")}">${[.25, .5, .75, 1].map(r => `<polygon class="${r === 1 ? "edge" : "ring"}" points="${path(() => r)}"/>`).join("")}${axes.map((a, i) => { const [x, y] = at(i, 1); return `<path class="ring" d="M${C} 0L${x.toFixed(1)} ${y.toFixed(1)}"/>`; }).join("")}<polygon class="reached" points="${path(part)}"/>${axes.map((a, i) => { const [x, y] = at(i, part(a)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`; }).join("")}${names}</svg>`;
+    if (side !== "middle") wide = Math.max(wide, Math.abs(x - C) + 7.2 * Math.max(...rows.map(w => w.length)) + 4); top = Math.min(top, first - 13); bottom = Math.max(bottom, first + 15 * (rows.length - 1) + 6); return `<text text-anchor="${side}">${rows.map((w, k) => `<tspan x="${x.toFixed(1)}" y="${(first + 15 * k).toFixed(1)}"${k === rows.length - 1 ? ' class="mark"' : ""}>${w}</tspan>`).join("")}</text>`; }).join("");
+  return `<svg class="surface" viewBox="${(C - wide).toFixed(1)} ${top.toFixed(1)} ${(2 * wide).toFixed(1)} ${(bottom - top).toFixed(1)}" role="img" aria-label="${axes.map(a => `${a.name}, ${points(a.good)} sur ${a.asked}`).join(" ; ")}">${[.25, .5, .75, 1].map(r => `<polygon class="${r === 1 ? "edge" : "ring"}" points="${path(() => r)}"/>`).join("")}${axes.map((a, i) => { const [x, y] = at(i, 1); return `<path class="ring" d="M${C} 0L${x.toFixed(1)} ${y.toFixed(1)}"/>`; }).join("")}<polygon class="reached" points="${path(part)}"/>${axes.map((a, i) => { const [x, y] = at(i, part(a)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`; }).join("")}${names}</svg>`;
 }
 function ask(x) { // x: { f sheet, n level, t kind, q statement, s formula with its hole, d drawing, r right version, w wrong versions [formula, why, number of errors], m note, h drawing given as a hint, p remark of its own, g cartoon shown after the answer }
   const right = { tex: x.r, ok: true }, wrong = x.w.map(([tex, why, errors]) => ({ tex, why, errors }));
-  if (x.t === "dessin" && Math.random() < .5) { const shown = Math.random() < .5 ? right : pick(wrong); return { x, shown, judged: true, options: [{ said: "Juste", ok: shown === right }, { said: "Faux", ok: shown !== right }] }; } // one drawing, right or wrong
-  if (x.t !== "erreur" && x.t !== "homogene") return { x, shown: null, options: shuffled([right, ...shuffled(wrong).slice(0, 3)]) };
+  if (PICTURED.has(x.t) && Math.random() < .5) { const shown = Math.random() < .5 ? right : pick(wrong); return { x, shown, judged: true, options: JUDGED[x.t].map((said, i) => ({ said, yes: !i, ok: (shown === right) === !i })) }; } // one drawing, right or wrong
+  if (!["erreur", "homogene", "phrase"].includes(x.t)) return { x, shown: null, options: shuffled([right, ...shuffled(wrong).slice(0, 3)]) };
   const errors = pick([0, 1, ...(wrong.some(w => w.errors === 2) ? [2] : [])]), shown = errors ? pick(wrong.filter(w => w.errors === errors)) : right, others = shuffled(wrong.filter(w => w !== shown));
   return { x, shown, options: [...(errors ? shuffled([right, ...others.slice(0, 2)]) : others.slice(0, 3)), { none: true, ok: !errors }] };
 }
 const ORDERS = { erreur: x => `${x.n > 1 ? "Zéro, une ou deux erreurs" : "Zéro ou une erreur"}. Quelle est la bonne formule ?`, homogene: () => "Cette écriture est-elle homogène ? Sinon, laquelle l’est ?", trou: () => "Que mettre dans le cadre ?", ordre: () => "Quel ordre de grandeur ?",
-  dessin: (x, judged) => judged ? "Ce dessin est-il juste ?" : "Quel est le bon dessin ?", nom: () => "Qu’est-ce que c’est ?", mot: () => "Quel est le mot juste ?", ecriture: () => "Quelle est la bonne écriture ?" };
+  dessin: (x, judged) => judged ? "Ce dessin est-il juste ?" : "Quel est le bon dessin ?", nom: () => "Qu’est-ce que c’est ?", mot: () => "Quel est le mot juste ?", ecriture: () => "Quelle est la bonne écriture ?",
+  sens: () => "Quelle est la bonne réponse ?", analogie: () => "Quelle est la bonne correspondance ?", equation: () => "Que dit cette équation ?", phrase: () => "Zéro ou une erreur. Quelle est la phrase exacte ?", graphe: (x, judged) => judged ? "Ce graphe est-il recevable ?" : "Quel graphe est recevable ?" };
 const MARK = { yes: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>`, no: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>` };
 const hint = x => `<button class="drawing" aria-label="Agrandir le dessin">${framed(x.h, 2)}</button>`;
 function questionPage(q, at, total, note) {
-  const { x, shown, judged, options } = q, pictures = x.t === "dessin" && !judged, picture = judged ? shown.tex : x.d, formula = judged ? "" : shown ? shown.tex : x.s?.replace("\\trou", HOLE);
-  const answer = o => o.none ? (x.t === "homogene" ? "Homogène, rien à changer" : "Pas d’erreur") : o.said ?? (x.t === "mot" || x.t === "nom" ? o.tex : maths(o.tex));
+  const { x, shown, judged, options } = q, pictures = PICTURED.has(x.t) && !judged, look = pictures && x.t === "graphe", picture = judged ? shown.tex : x.d, formula = judged ? "" : shown ? shown.tex : x.s?.replace("\\trou", HOLE);
+  const answer = o => o.none ? unchanged(x) : o.said ?? (WORDED.has(x.t) ? o.tex : maths(o.tex));
   return `<div class="progress" role="img" aria-label="Question ${at} sur ${total}"><i style="width:${100 * at / total}%"></i></div><p class="note turn">${at} sur ${total}</p>
-<div class="quiz" data-math><p>${x.q}</p>${note ? `<p class="cond">${note}</p>` : ""}${formula ? `<div class="formula given"><span>${maths(formula)}</span></div>` : ""}${picture ? `<button class="drawing" aria-label="Agrandir le dessin">${framed(picture, 2.3)}</button>` : ""}${x.h ? `<div class="hint">${q.helped ? hint(x) : `<button data-hint>Un indice, contre un demi-point</button>`}</div>` : ""}<p class="order">${ORDERS[x.t](x, judged)}</p>
-<div role="group" aria-label="Réponses"${pictures ? ' class="pictures"' : judged ? ' class="two"' : ""}>${options.map((o, i) => `<button class="option" data-answer="${i}"${pictures ? ` aria-label="Dessin ${i + 1}"` : ""}><span class="cell">${pictures ? framed(o.tex, 2.3) : `<span>${answer(o)}</span>`}</span></button>`).join("")}</div>
+<div class="quiz" data-math><p>${x.q}</p>${note ? `<p class="cond">${note}</p>` : ""}${formula ? written(x, formula) : ""}${picture ? `<button class="drawing" aria-label="Agrandir le dessin">${framed(picture, 2.3)}</button>` : ""}${x.h ? `<div class="hint">${q.helped ? hint(x) : `<button data-hint>Un indice, contre un demi-point</button>`}</div>` : ""}<p class="order">${ORDERS[x.t](x, judged)}</p>
+<div role="group" aria-label="Réponses"${pictures ? ' class="pictures"' : judged ? ' class="two"' : ""}>${options.map((o, i) => `<button class="option" data-answer="${i}"${look ? ` data-look aria-label="Agrandir le graphe ${i + 1}"` : pictures ? ` aria-label="Dessin ${i + 1}"` : ""}><span class="cell">${pictures ? framed(o.tex, 2.3) : `<span>${answer(o)}</span>`}</span></button>`).join("")}</div>
 <div class="verdict" role="status"></div></div>`;
 }
 function verdict(q, chosen, line) {
   const { x, shown, judged, options } = q, o = options[chosen], bad = shown && !shown.ok, said = [];
-  if (judged) said.push(bad ? `<p><b>Le dessin montré est faux.</b> ${shown.why}</p><p>Le bon :</p><div class="drawing">${framed(x.r, 2.3)}</div>` : `<p><b>Le dessin montré est juste.</b></p>`);
-  else if (bad) said.push(`<p><b>${shown.errors > 1 ? "Deux erreurs" : "Une erreur"}.</b> ${shown.why}</p>`); else if (shown) said.push(`<p><b>${x.t === "homogene" ? "L’écriture montrée est homogène" : "La formule montrée est juste"}.</b></p>`);
+  if (judged) said.push(bad ? `<p><b>${x.t === "graphe" ? "Le graphe montré n’est pas recevable" : "Le dessin montré est faux"}.</b> ${shown.why}</p><p>Le bon :</p><div class="drawing">${framed(x.r, 2.3)}</div>` : `<p><b>${x.t === "graphe" ? "Le graphe montré est recevable" : "Le dessin montré est juste"}.</b></p>`);
+  else if (bad) said.push(`<p><b>${shown.errors > 1 ? "Deux erreurs" : "Une erreur"}.</b> ${shown.why}</p>`); else if (shown) said.push(`<p><b>${{ homogene: "L’écriture montrée est homogène", phrase: "La phrase montrée est exacte" }[x.t] ?? "La formule montrée est juste"}.</b></p>`);
   if (o.why) said.push(`<p>${shown ? "<b>Ta réponse.</b> " : ""}${o.why}</p>`);
   if (x.m) said.push(`<p>${x.m}</p>`);
-  return `<p class="result" data-ok="${!!o.ok}">${o.ok ? (q.helped ? "Juste, un demi-point" : "Juste") : "Faux"}</p>${x.g ? `<button class="drawing gag" aria-label="Agrandir le dessin">${framed(x.g, 2.3)}</button>` : line ? `<p class="remark">«\u00a0${line}\u00a0»</p>` : ""}${said.join("")}<p class="see"><a href="${link("x", x.f)}">Voir la fiche : ${byId.get(x.f)?.n ?? ""}</a></p><button class="go" data-next>Suivant</button>`;
+  return `<p class="result" data-ok="${!!o.ok}">${o.ok ? (q.helped ? "Juste, un demi-point" : "Juste") : "Faux"}</p>${x.g ? `<button class="drawing gag" aria-label="Agrandir le dessin">${framed(x.g, 2.3)}</button>` : line ? `<p class="remark">${quote(line)}</p>` : ""}${said.join("")}<p class="see"><a href="${link("x", x.f)}">Voir la fiche : ${byId.get(x.f)?.n ?? ""}</a></p><button class="go" data-next>Suivant</button>`;
 }
 function series(view, lesson, n, kind, drill) { // ten questions at most, each exercise once; twenty for a contest, where lesson is null; drill: { first, draw, again }, exercises already chosen
   const mark = lesson ? "" : signature(), key = `${lesson?.n ?? CONTEST}/${n}/${kind}${mark && "/" + mark}`; let list, at, missed, helped, contest, own, sitting, streak = 0; // own: its question, another series may be waiting in another tab; streak: faults on end
@@ -217,34 +251,62 @@ function series(view, lesson, n, kind, drill) { // ten questions at most, each e
     if (e.target.closest("[data-next]")) { next(); return; }
     const asked = e.target.closest("[data-hint]"); if (asked) { own.helped = true; asked.parentNode.innerHTML = hint(own.x); waiting.add(view.querySelector(".quiz")); flush(); return; }
     const b = e.target.closest("[data-answer]"); if (!b || b.disabled) return;
-    const chosen = Number(b.dataset.answer), q = own, buttons = [...view.querySelectorAll("[data-answer]")], good = q.options[chosen].ok; if (!good) missed.push(q.x); else if (q.helped) helped.push(q.x); sitting.a.push(PAST.answer(q, chosen)); PAST.write(sitting); view.querySelector("[data-hint]")?.remove();
+    const buttons = [...view.querySelectorAll("[data-answer]")]; if ("look" in b.dataset) { browse(buttons.map(o => o.querySelector("svg")), buttons.indexOf(b), view.querySelector(".result") ? null : i => reply(i, buttons)); return; } // a graph is read full size, then chosen
+    reply(Number(b.dataset.answer), buttons);
+  });
+  const reply = (chosen, buttons) => {
+    const q = own, good = q.options[chosen].ok; if (!good) missed.push(q.x); else if (q.helped) helped.push(q.x); sitting.a.push(PAST.answer(q, chosen)); PAST.write(sitting); view.querySelector("[data-hint]")?.remove();
     streak = good ? 0 : streak + 1; const line = good ? (Math.random() < .25 ? remark("juste") : "") : q.x.p ?? remark(q.helped ? "indice" : streak % 3 ? CASES[q.x.t] ?? q.x.t : "serie");
-    buttons.forEach((c, i) => { c.disabled = true; const ok = q.options[i].ok; if (ok || i === chosen) { c.dataset.state = ok ? "right" : "wrong"; c.insertAdjacentHTML("beforeend", ok ? MARK.yes : MARK.no); c.setAttribute("aria-label", ok ? "Bonne réponse" : "Ta réponse, fausse"); } });
+    buttons.forEach((c, i) => { c.disabled = !("look" in c.dataset); const ok = q.options[i].ok; if (ok || i === chosen) { c.dataset.state = ok ? "right" : "wrong"; c.insertAdjacentHTML("beforeend", ok ? MARK.yes : MARK.no); c.setAttribute("aria-label", ok ? "Bonne réponse" : "Ta réponse, fausse"); } });
     if (q.x.s?.includes("\\trou")) { const g = view.querySelector(".given>span"); g.innerHTML = maths(q.x.s.replace("\\trou", `{${q.x.r}}`)); }
     const said = view.querySelector(".verdict"); said.innerHTML = verdict(q, chosen, line); waiting.add(view.querySelector(".quiz")); flush().then(() => { if (said.isConnected) said.querySelector("[data-next]").scrollIntoView({ block: "nearest" }); }); said.querySelector("[data-next]").focus({ preventScroll: true });
-  });
+  };
   start();
 }
 
 /* Screens: address → title and content */
 const screens = {
   ""() {
-    let html = levels() + row("#/favourites", "Favoris", "", favourites.size || "0");
-    for (const [subject, sections] of Object.entries(DATA.sections)) {
-      const rows = sections.map(x => { const n = listed().filter(s => s.m === subject && s.s === x).length; return n ? row(link("s", subject, x), x, "", n) : ""; }).join("");
-      if (rows) html += `<h2>${subject}</h2>${rows}`;
-    }
-    const kinds = KINDS.map(([kind, name]) => { const n = listed().filter(s => s.t === kind).length; return n ? row(link("n", kind), name, "", n) : ""; }).join("");
-    if (kinds) html += `<h2>Par nature</h2>${kinds}`;
+    let html = levels(); const all = listed(), off = struck("noShelves").size;
+    const parts = Object.entries(DATA.sections).map(([subject, sections]) => [subject, all.filter(s => s.m === subject).length, sections.map(x => { const n = all.filter(s => s.m === subject && s.s === x).length; return n ? row(link("s", subject, x), x, "", n) : ""; }).join("")]);
+    parts.push(["Par nature", all.filter(s => KINDS.some(([kind]) => kind === s.t)).length, KINDS.map(([kind, name]) => { const n = all.filter(s => s.t === kind).length; return n ? row(link("n", kind), name, "", n) : ""; }).join("")]);
+    html += fold(parts.filter(p => p[1]), false) + row("#/shelves", "Ce qui s’affiche", "", off ? many(off, "masquée") : ""); // one panel per subject, folded
     if (!DATA.sheets.length) html += `<p class="note">Aucune fiche : le contenu n’a pas été construit.</p>`;
-    return { title: "Formulaire", html };
+    return { title: "Mordicus", html, ready(view) { const name = p => p.querySelector("h2").textContent; view.querySelectorAll(".part").forEach(p => { p.open = opened.has(name(p)); }); view.addEventListener("toggle", e => { if (e.target.matches(".part")) e.target.open ? opened.add(name(e.target)) : opened.delete(name(e.target)); }, true); } };
+  },
+  shelves() {
+    const off = struck("noShelves"), size = (m, s) => DATA.sheets.filter(x => x.m === m && (!s || x.s === s)).length, some = Object.entries(DATA.sections).filter(([m]) => size(m));
+    return { title: "Ce qui s’affiche", ready(view) { view.querySelectorAll("[data-some]").forEach(i => { i.indeterminate = true; }); }, html: `<div class="folding"><button data-shelves="${off.size ? "all" : "none"}">${off.size ? "Tout cocher" : "Tout décocher"}</button></div>${some.map(([m, list]) => { const on = list.filter(s => !off.has(shelf(m, s))).length; return `<div class="picks" role="group" aria-label="${m}"><label class="choice subject"><input type="checkbox" data-shelved="${m}"${on === list.length ? " checked" : on ? " data-some" : ""}><span>${m}</span></label>${list.map(s => `<label class="choice"><input type="checkbox" data-shelf="${shelf(m, s)}"${off.has(shelf(m, s)) ? "" : " checked"}><span>${s}</span><span class="count">${size(m, s)}</span></label>`).join("")}</div>`; }).join("")}<p class="note">La recherche et les favoris trouvent tout.</p>` };
+  },
+  start() { // the first screen of all, then « Profil » in the settings
+    const met = store.get("met", false), who = teacher() ? "teacher" : "pupil", off = struck("noShelves"), some = Object.entries(DATA.sections).filter(([m]) => DATA.sheets.some(s => s.m === m));
+    return { title: met ? "Profil" : "Mordicus", ready(view) { view.querySelectorAll("[data-some]").forEach(i => { i.indeterminate = true; }); }, html: `<h2>Je suis</h2><div class="levels" role="group" aria-label="Je suis">${WHO.map(([v, l]) => `<button data-role="${v}" aria-pressed="${v === who}">${l}</button>`).join("")}</div>${teacher() ? `<p class="note">Répliques et questions de cours : onglet Concours.</p>` : ""}
+<h2>Niveau</h2>${levels()}<h2>Matières</h2><div class="picks" role="group" aria-label="Matières">${some.map(([m, list]) => { const on = list.filter(s => !off.has(shelf(m, s))).length; return `<label class="choice subject"><input type="checkbox" data-shelved="${m}"${on === list.length ? " checked" : on ? " data-some" : ""}><span>${m}</span></label>`; }).join("")}</div>${met ? row("#/shelves", "Section par section") : `<button class="go" data-met>Commencer</button><p class="note">Tout se change dans Paramètres.</p>`}` };
+  },
+  course() {
+    const own = struck("chapters"), no = struck("noNatures"), n = wanted(), all = listed().filter(s => !no.has(s.t)), size = Math.min(n, askable().length);
+    const tree = Object.entries(DATA.sections).map(([m, sections]) => [m, all.filter(s => s.m === m).length, sections.map(x => [x, all.filter(s => s.m === m && s.s === x)]).filter(([, l]) => l.length).map(([x, l]) => { const parts = [...group(l, "f")], on = parts.filter(([, p]) => own.has(chapter(p[0]))).length; return `<div class="picks" role="group" aria-label="${x}"><label class="choice subject"><input type="checkbox" data-chapters="${shelf(m, x)}"${on === parts.length ? " checked" : on ? " data-some" : ""}><span>${x}</span></label>${parts.map(([f, p]) => `<label class="choice"><input type="checkbox" data-chapter="${chapter(p[0])}"${own.has(chapter(p[0])) ? " checked" : ""}><span>${f}</span><span class="count">${p.length}</span></label>`).join("")}</div>`; }).join("")]).filter(p => p[1]);
+    return { title: "Questions de cours", html: `${levels()}<p class="note">Combien de questions</p><div class="levels" role="group" aria-label="Combien de questions">${SIZES.map(v => `<button data-asked="${v}" aria-pressed="${v === n}">${v}</button>`).join("")}</div><fieldset><legend>Quoi demander</legend>${NATURES.map(([v, l]) => `<label class="choice"><input type="checkbox" data-ask="${v}"${no.has(v) ? "" : " checked"}>${l}</label>`).join("")}</fieldset>${fold(tree, false)}<div class="begin">${size ? `<button class="go" data-draw>Tirer ${many(size, "question")}</button>` : `<p class="note" role="status">Cocher au moins un chapitre.</p>`}</div>`,
+      ready(view) { view.querySelectorAll("[data-some]").forEach(i => { i.indeterminate = true; }); const name = p => "course/" + p.querySelector("h2").textContent; view.querySelectorAll(".part").forEach(p => { p.open = opened.has(name(p)) || !!p.querySelector("input:checked"); }); view.addEventListener("toggle", e => { if (e.target.matches(".part")) e.target.open ? opened.add(name(e.target)) : opened.delete(name(e.target)); }, true); } };
+  },
+  questions(keys = "") {
+    const list = keys.split(",").map(posed).filter(Boolean); if (!list.length) return screens.course();
+    return { title: "Questions de cours", html: `<p class="printed">Nom\u00a0:</p><ol class="asked">${list.map((q, i) => `<li><div data-math><p>${q.name}<small>${q.wants}</small></p><button data-other="${i}">Changer</button></div></li>`).join("")}</ol>
+<div class="ends"><a class="go" href="print" data-print>Imprimer ou garder en PDF</a><button class="go" data-draw>Autre tirage</button></div>
+<details class="part key"><summary><h2>Corrigé</h2></summary><ol class="answers">${list.map(q => `<li class="sheet" data-math><h3>${q.name}</h3><div class="body">${body({ ...q.s, b: q.b, v: [] })}</div><a class="where" href="${link("x", q.s.id)}">Voir la fiche</a></li>`).join("")}</ol></details>`,
+      ready(view) { view.querySelectorAll("[data-math]").forEach(n => waiting.add(n)); flush(); } }; // everything drawn at once: the paper has no screen to come near
+  },
+  lines() {
+    const all = heard();
+    if (teacher()) return { title: "Répliques", html: `<div class="heard"><p class="remark" role="status">${quote(anyLine())}</p></div><button class="go" data-line>Une autre</button>${fold(FAULTS.filter(([k]) => REMARKS[k]?.length).map(([k, name]) => [name, REMARKS[k].length, REMARKS[k].map(l => `<div class="heard"><p class="remark">${quote(l)}</p></div>`).join("")]), false)}<h2>Les miennes</h2>${typed(all)}`, ready: keepLine };
+    return { title: "Punchlines de profs", html: typed(all), ready: keepLine };
   },
   s(subject, section) {
-    const html = [...group(listed().filter(s => s.m === subject && s.s === section), "f")].map(([f, list]) => row(link("f", subject, section, f), f, [...group(list, "r").keys()].filter(Boolean).slice(0, 4).join(", "), list.length)).join("");
+    const html = [...group(levelled().filter(s => s.m === subject && s.s === section), "f")].map(([f, list]) => row(link("f", subject, section, f), f, [...group(list, "r").keys()].filter(Boolean).slice(0, 4).join(", "), list.length)).join("");
     return { title: section, html };
   },
   f(subject, section, name, id) { // id: the sheet one comes from, shown in its unfolded part
-    const from = id && level() && byId.get(id)?.lv !== level() ? DATA.sheets : listed(), parts = [...group(from.filter(s => s.m === subject && s.s === section && s.f === name), "r")]; let first = true;
+    const from = id && level() && byId.get(id)?.lv !== level() ? DATA.sheets : levelled(), parts = [...group(from.filter(s => s.m === subject && s.s === section && s.f === name), "r")]; let first = true;
     return { title: name, study: true, html: fold(parts.map(([r, l]) => [r, l.length, l.map(sheet).join("")])), shown(view) { const s = first && id && view.querySelector("#s-" + id); first = false; if (s) { s.closest("details")?.setAttribute("open", ""); s.scrollIntoView(); } } };
   },
   x(id, line) {
@@ -278,7 +340,7 @@ const screens = {
       const grades = `<div class="levels" role="group" aria-label="Niveau">${GRADES.map(([v, l]) => `<button data-grade="${v}" aria-pressed="${graded.has(v) && !noG.has(v)}"${graded.has(v) ? "" : " disabled"}>${l}</button>`).join("")}</div>`;
       const picks = [...group(LESSONS, "m")].map(([m, list]) => { const on = list.filter(l => !noS.has(l.n)).length; return `<div class="picks" role="group" aria-label="${m}"><label class="choice subject"><input type="checkbox" data-subject="${m}"${on === list.length ? " checked" : on ? " data-some" : ""}><span>${m}</span></label>${list.map(l => `<label class="choice"><input type="checkbox" data-section="${l.n}"${noS.has(l.n) ? "" : " checked"}><span>${l.n}</span><span class="count">${eligible(l, n).length}</span></label>`).join("")}</div>`; }).join("");
       const list = contests(), old = won.filter(name => !list.some(s => s.g === name)); // schools won before the answers were kept
-      return { title: "Concours", ready(view) { view.querySelectorAll("[data-some]").forEach(i => { i.indeterminate = true; }); }, html: `${row("#/learn", "Une section à la fois", "Séries de dix questions, par type d’exercice")}${difficulty}${grades}${picks}<div class="begin">${size ? `${b ? `<p class="note">Meilleur score, ${points(b[0])} sur ${b[1]}</p>` : ""}<a class="go" href="${link("lesson", CONTEST, n, "mix")}">Commencer, ${many(size, "question")}</a>` : `<p class="note" role="status">Aucune question. C’est aussi une stratégie.</p>`}</div><h2>Résultats</h2><p class="note">${many(won.length, "orientation")} sur ${results.size}</p>${list.slice(0, 5).map(pastRow).join("")}${list.length > 5 ? row("#/past", "Tous les concours", "", list.length) : ""}${old.map(s => `<div class="row"><span>${s}<small>Avant la version 0.08, sans détail</small></span></div>`).join("")}` };
+      return { title: "Concours", ready(view) { view.querySelectorAll("[data-some]").forEach(i => { i.indeterminate = true; }); }, html: `${row("#/learn", "Une section à la fois", "Séries de dix questions, par type d’exercice")}${teacher() ? row("#/course", "Questions de cours", "Tirées au sort, à imprimer avec le corrigé") + row("#/lines", "Répliques", "Si l’inspiration manque", Object.values(REMARKS).flat().length + heard().length) : row("#/lines", "Punchlines de profs", "Les vraies, entendues en khôlle", heard().length || "")}${difficulty}${grades}${picks}<div class="begin">${size ? `${b ? `<p class="note">Meilleur score, ${points(b[0])} sur ${b[1]}</p>` : ""}<a class="go" href="${link("lesson", CONTEST, n, "mix")}">Commencer, ${many(size, "question")}</a>` : `<p class="note" role="status">Aucune question. C’est aussi une stratégie.</p>`}</div><h2>Résultats</h2><p class="note">${many(won.length, "orientation")} sur ${results.size}</p>${list.slice(0, 5).map(pastRow).join("")}${list.length > 5 ? row("#/past", "Tous les concours", "", list.length) : ""}${old.map(s => `<div class="row"><span>${s}<small>Avant la version 0.08, sans détail</small></span></div>`).join("")}` };
     }
     if (!lesson) return { title: "Apprentissage", html: [...group(LESSONS, "m")].map(([m, list]) => `<h2>${m}</h2>${list.map(l => row(link("learn", l.n), l.n, l.l, l.x.length)).join("")}`).join("") };
     const families = new Set(pool(lesson, n, "mix").map(family)), kinds = EXERCISES.filter(([k]) => k !== "mix" || families.size > 1).map(([k, label]) => { const size = Math.min(10, pool(lesson, n, k).length), b = best[`${name}/${n}/${k}`]; return size ? row(link("lesson", name, n, k), label, many(size, "question"), b ? `${points(b[0])} sur ${b[1]}` : "") : ""; }).join("");
@@ -292,9 +354,10 @@ const screens = {
     const choice = (name, legend, options) => `<fieldset><legend>${legend}</legend>${options.map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"${String(store.get(name, options[0][2])) === String(v) ? " checked" : ""}>${l}</label>`).join("")}</fieldset>`;
     const count = PAST.all().reduce((n, s) => n + s.a.length, 0);
     return { title: "Paramètres", html: `<div style="height:16px"></div>` + choice("theme", "Thème", [["auto", "Système", "auto"], ["light", "Clair"], ["dark", "Sombre"]]) + choice("size", "Taille du texte", [[1, "Normale", 1], [1.15, "Grande"], [1.3, "Très grande"]])
+      + `<h2>Profil</h2>${row("#/start", WHO.find(([v]) => v === (teacher() ? "teacher" : "pupil"))[1], `${LEVELS.find(([v]) => v === level())[1].replace("Tout", "Tous niveaux")}, ${many(Object.entries(DATA.sections).filter(([m, l]) => l.some(s => !struck("noShelves").has(shelf(m, s)))).length, "matière")}`)}`
       + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
       + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`
-      + `<h2>Autour de la prépa</h2><p>Le livre, gratuit.</p><a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
+      + `<h2>Autour de la prépa</h2><p>Le livre, gratuit.</p><a class="where" href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf">Télécharger le PDF, dernière version</a><a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
       ready(view) { view.addEventListener("change", e => { store.set(e.target.name, e.target.name === "size" ? Number(e.target.value) : e.target.value); applyTheme(); if (e.target.name === "size") refit(); });
         view.addEventListener("click", e => { const b = e.target.closest("[data-erase]"); if (!b) return; // two taps
           if (!b.dataset.erase) { b.dataset.erase = "sure"; b.textContent = "Toucher encore : scores, orientations et erreurs effacés"; return; }
@@ -303,16 +366,24 @@ const screens = {
   ...HISTORY,
 };
 
+function met() { // the end of the first screen: the contest starts from the same choices, unless it has already been composed
+  const off = struck("noShelves"), last = GRADES.findIndex(([v]) => v === level());
+  if (!store.get("noSections", null)) strike("noSections", LESSONS.filter(l => DATA.sections[l.m]?.every(s => off.has(shelf(l.m, s)))).map(l => l.n), true);
+  if (!store.get("noGrades", null) && last >= 0) strike("noGrades", GRADES.slice(last + 1).map(([v]) => v), true);
+  store.set("role", teacher() ? "teacher" : "pupil"); store.set("met", true); Object.assign(visited, ROOT); location.replace("#/");
+}
+
 /* Navigation: a screen left forwards is kept, so that coming back finds it as it was. */
 const kept = new Map(); let current = null;
-/* Four tabs at the bottom, as in Vers sans blason. A tab comes back where it was left, a series half-way included; touched again, it returns to its first screen. A sheet, a chapter's formulas, a drill belong to the tab they were opened from. */
-const HOME = { "": "sheets", s: "sheets", n: "sheets", favourites: "sheets", search: "sheets", learn: "contest", lesson: "contest", analysis: "analysis", settings: "settings" }, ROOT = { sheets: "", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets";
+/* Five tabs at the bottom, as in Vers sans blason. A tab comes back where it was left, a series half-way included; touched again, it returns to its first screen. A sheet, a chapter's formulas, a drill belong to the tab they were opened from. */
+const HOME = { "": "sheets", s: "sheets", n: "sheets", favourites: "favourites", search: "sheets", learn: "contest", lesson: "contest", lines: "contest", course: "contest", questions: "contest", start: "settings", analysis: "analysis", settings: "settings" }, ROOT = { sheets: "", favourites: "favourites", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets";
 const refit = () => kept.forEach(k => { k.width = 0; if (k === current) settle(k); });
 function settle(k) { if (k.width !== k.node.clientWidth) { k.width = k.node.clientWidth; k.node.querySelectorAll(FITTED).forEach(fit); } } // a screen kept while the phone was turned
 function show() {
   const address = location.hash.replace(/^#\/?/, ""), [name, ...parts] = address.split("/").map(decodeURIComponent);
   if (current) { current.top = current.node.scrollTop; current.node.hidden = true; }
-  const live = ["", "favourites", "learn", "analysis", "settings"].includes(name) || address === "past"; let view = live ? null : kept.get(address);
+  document.body.classList.toggle("meeting", name === "start" && !store.get("met", false));
+  const live = ["", "start", "course", "shelves", "lines", "favourites", "learn", "analysis", "settings"].includes(name) || address === "past"; let view = live ? null : kept.get(address);
   if (!view) {
     const top = kept.get(address)?.top ?? 0; kept.get(address)?.node.remove();
     const screen = (Object.hasOwn(screens, name) ? screens[name] : screens[""])(...parts), node = document.createElement("div");
@@ -323,7 +394,7 @@ function show() {
   tab = view.tab = HOME[name] ?? view.tab ?? tab; visited[tab] = address; $("tabs").querySelectorAll("a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   view.node.hidden = false; settle(view); view.node.scrollTop = view.top; current = view;
   view.node.querySelectorAll("[data-star]").forEach(b => b.setAttribute("aria-pressed", favourites.has(b.dataset.star)));
-  $("title").textContent = view.screen.title; $("back").hidden = address === ROOT[tab]; $("search").hidden = name === "search" || tab !== "sheets"; $("hide").hidden = !view.screen.study;
+  $("title").textContent = view.screen.title; $("back").hidden = address === ROOT[tab] || document.body.classList.contains("meeting"); $("search").hidden = name === "search" || tab !== "sheets"; $("hide").hidden = !view.screen.study;
   $("hide").setAttribute("aria-pressed", view.node.classList.contains("hiding"));
   view.screen.shown?.(view.node);
 }
@@ -337,11 +408,20 @@ $("hide").onclick = () => { const on = current.node.classList.toggle("hiding"); 
 views.addEventListener("click", e => {
   const starred = e.target.closest("[data-star]");
   if (starred) { const id = starred.dataset.star, on = !favourites.has(id); on ? favourites.add(id) : favourites.delete(id); starred.setAttribute("aria-pressed", on); store.set("favourites", [...favourites]); return; }
+  const pr = e.target.closest("[data-print]"); if (pr) { current.node.querySelector(".key").open = true; if (location.hostname !== "formulaire.invalid") { e.preventDefault(); print(); } return; } // in the application, the Android side answers this address
   const a = e.target.closest("a"); if (a) { const to = a.getAttribute("href").replace(/^#\/?/, ""); const k = kept.get(to); if (k) k.tab = k.resumed = undefined; if (/^(lesson|drill)\//.test(to) && k) { k.node.remove(); kept.delete(to); } return; } // a new series each time
   const ef = e.target.closest("[data-effort]"); if (ef) { store.set("effort", ef.dataset.effort); show(); views.querySelector(`.view:not([hidden]) [data-effort="${effort()}"]`)?.focus(); return; }
   const gr = e.target.closest("[data-grade]"); if (gr) { strike("noGrades", [gr.dataset.grade], gr.getAttribute("aria-pressed") === "true"); show(); current.node.querySelector(`[data-grade="${gr.dataset.grade}"]`)?.focus(); return; }
   const sp = e.target.closest("[data-span]"); if (sp) { store.set("span", sp.dataset.span); show(); current.node.querySelector(`[data-span="${span()}"]`)?.focus(); return; }
   const lv = e.target.closest("[data-level]"); if (lv) { store.set("level", lv.dataset.level); for (const [a, k] of [...kept]) if (!/^(lesson|drill)\//.test(a)) { k.node.remove(); kept.delete(a); } current = null; show(); views.querySelector(`[data-level="${level()}"]`)?.focus(); return; }
+  const un = e.target.closest("[data-unsay]"); if (un) { if (!un.dataset.sure) { un.dataset.sure = 1; un.textContent = "Toucher encore"; return; } store.set("lines", heard().filter((l, i) => i !== Number(un.dataset.unsay))); delete bags.heard; delete bags.any; show(); return; }
+  const sh = e.target.closest("[data-shelves]"); if (sh) { store.set("noShelves", sh.dataset.shelves === "all" ? [] : Object.entries(DATA.sections).flatMap(([m, list]) => list.map(s => shelf(m, s)))); show(); return; }
+  const ro = e.target.closest("[data-role]"); if (ro) { store.set("role", ro.dataset.role); show(); current.node.querySelector(`[data-role="${ro.dataset.role}"]`)?.focus(); return; }
+  if (e.target.closest("[data-met]")) { met(); return; }
+  if (e.target.closest("[data-line]")) { current.node.querySelector("[role=status]").innerHTML = quote(anyLine()); return; }
+  const as = e.target.closest("[data-asked]"); if (as) { store.set("asked", Number(as.dataset.asked)); show(); current.node.querySelector(`[data-asked="${wanted()}"]`)?.focus(); return; }
+  if (e.target.closest("[data-draw]")) { const to = link("questions", course(wanted()).join(",")), again = location.hash.startsWith("#/questions"); again ? location.replace(to) : location.hash = to; return; }
+  const ot = e.target.closest("[data-other]"); if (ot) { const keys = decodeURIComponent(location.hash).split("/")[2].split(","), [other] = course(1, keys.map(k => k.split("~")[0])); if (!other) { ot.textContent = "Rien d’autre"; ot.disabled = true; return; } keys[ot.dataset.other] = other; location.replace(link("questions", keys.join(","))); return; }
   const all = e.target.closest("[data-fold]"); if (all) { const parts = [...current.node.querySelectorAll(".part")], open = !parts.every(p => p.open); parts.forEach(p => { p.open = open; }); return; }
   const cell = e.target.closest(".hiding .lines tr:not(.shown)"); if (cell) { cell.classList.add("shown"); return; }
   const covered = e.target.closest(".hiding .sheet:not(.shown):not(:has(.lines))>.body"); if (covered) { covered.parentNode.classList.add("shown"); return; }
@@ -349,39 +429,47 @@ views.addEventListener("click", e => {
 });
 
 views.addEventListener("change", e => { // the contest's sections, one by one or a whole subject
-  const { section, subject } = e.target.dataset; if (!section && !subject) return;
+  const { section, subject, shelf: one, shelved, chapter: single, chapters, ask: kind } = e.target.dataset, on = e.target.checked;
+  if (single || chapters || kind) { kind ? strike("noNatures", [kind], !on) : strike("chapters", single ? [single] : [...e.target.closest(".picks").querySelectorAll("[data-chapter]")].map(i => i.dataset.chapter), on); show(); [...current.node.querySelectorAll("[data-chapter],[data-chapters],[data-ask]")].find(i => single ? i.dataset.chapter === single : chapters ? i.dataset.chapters === chapters : i.dataset.ask === kind)?.focus({ preventScroll: true }); return; }
+  if (one || shelved) { strike("noShelves", one ? [one] : DATA.sections[shelved].map(s => shelf(shelved, s)), !e.target.checked); show(); [...current.node.querySelectorAll("[data-shelf],[data-shelved]")].find(i => one ? i.dataset.shelf === one : i.dataset.shelved === shelved)?.focus({ preventScroll: true }); return; }
+  if (!section && !subject) return;
   strike("noSections", section ? [section] : LESSONS.filter(l => l.m === subject).map(l => l.n), !e.target.checked); show();
   [...current.node.querySelectorAll("[data-section],[data-subject]")].find(i => section ? i.dataset.section === section : i.dataset.subject === subject)?.focus({ preventScroll: true });
 });
 views.addEventListener("toggle", e => {
-  const part = e.target, view = part.closest(".view"), button = view?.querySelector("[data-fold]"); if (!button) return;
-  button.textContent = [...view.querySelectorAll(".part")].every(p => p.open) ? "Tout replier" : "Tout déplier";
+  const part = e.target, view = part.closest(".view"), button = view?.querySelector("[data-fold]"); if (!view) return;
+  if (button) button.textContent = [...view.querySelectorAll(".part")].every(p => p.open) ? "Tout replier" : "Tout déplier";
   if (part.open) part.querySelectorAll(FITTED).forEach(fit); else if (part.getBoundingClientRect().top < view.getBoundingClientRect().top) part.scrollIntoView(); // folded from its title held at the top
 }, true);
 
 /* Enlarging a drawing or a long formula: two fingers or the wheel, one finger to move; two taps to fill the screen around the finger, two more to see it whole. */
-const zoomed = $("zoomed"), fingers = new Map(); let place = { x: 0, y: 0, k: 1 }, home = place, natural = [1, 1], size = [1, 1], tap = null, opener = null;
+const zoomed = $("zoomed"), fingers = new Map(); let place = { x: 0, y: 0, k: 1 }, home = place, natural = [1, 1], size = [1, 1], tap = null, opener = null, album = null, decided = null; // album: the graphs of a question, one after the other
 const setPlace = p => { place = p; zoomed.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.k})`; };
 function whole() { // the drawing whole, as large as the screen allows, upright or on its side
-  const W = innerWidth, H = innerHeight, [w, h] = natural, k = Math.min((W - 32) / w, (H - (W > H ? 24 : 120)) / h, 4); size = [w * k, h * k];
+  const W = innerWidth, H = innerHeight - $("album").offsetHeight, [w, h] = natural, k = Math.min((W - 32) / w, (H - (W > H ? 24 : 120)) / h, 4); size = [w * k, h * k];
   zoomed.firstElementChild.style.cssText = `width:${size[0]}px;height:${size[1]}px;max-height:none`; home = { x: (W - size[0]) / 2, y: (H - size[1]) / 2, k: 1 }; tap = null; setPlace(home);
 }
-function openZoom(svg) {
+function placeCopy(svg) {
   opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = [r.width, r.height];
-  copy.classList.toggle("paper", !!svg.closest(".paper")); zoomed.replaceChildren(copy); $("zoom").hidden = false; whole(); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, "");
+  copy.classList.toggle("paper", !!svg.closest(".paper")); zoomed.replaceChildren(copy); whole();
 }
+function openZoom(svg) { $("zoom").hidden = false; $("album").hidden = !album; placeCopy(svg); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, ""); }
+function browse(all, at, choose) { album = { all, at, choose }; openZoom(all[at]); leaf(0); }
+function leaf(step) { const { all, choose } = album, at = album.at = (album.at + step + all.length) % all.length; if (step) placeCopy(all[at]); $("which").textContent = `Graphe ${at + 1} sur ${all.length}`; $("choose").hidden = !choose; }
+$("before").onclick = () => leaf(-1); $("after").onclick = () => leaf(1);
+$("choose").onclick = () => { const { at, choose } = album; decided = () => choose(at); history.back(); }; // answered once the drawing is closed
 addEventListener("resize", () => { if (!$("zoom").hidden) whole(); });
-function closeZoom() { $("zoom").hidden = true; zoomed.replaceChildren(); fingers.clear(); opener?.focus({ preventScroll: true }); }
+function closeZoom() { $("zoom").hidden = true; zoomed.replaceChildren(); fingers.clear(); album = null; opener?.focus({ preventScroll: true }); const then = decided; decided = null; then?.(); }
 addEventListener("popstate", () => { if (!$("zoom").hidden) closeZoom(); });
 $("close").onclick = () => history.back();
-addEventListener("keydown", e => { if (e.key === "Escape" && !$("zoom").hidden) history.back(); });
+addEventListener("keydown", e => { if ($("zoom").hidden) return; if (e.key === "Escape") history.back(); else if (album && /^Arrow(Left|Right)$/.test(e.key)) leaf(e.key === "ArrowLeft" ? -1 : 1); });
 const scaleAt = (x, y, f) => { const k = Math.min(8, Math.max(.5, place.k * f)), g = k / place.k; setPlace({ x: x - (x - place.x) * g, y: y - (y - place.y) * g, k }); };
 function filled(x, y) { // the drawing covers the screen, the point touched staying under the finger as far as its edges allow
   const W = innerWidth, H = innerHeight, k = Math.min(6, Math.max(1.8, W / size[0], H / size[1])), hold = (at, start, room, length) => length < room ? (room - length) / 2 : Math.min(0, Math.max(room - length, at - (at - start) * k));
   return { x: hold(x, home.x, W, size[0] * k), y: hold(y, home.y, H, size[1] * k), k };
 }
 function glide(p) { zoomed.classList.add("gliding"); setPlace(p); setTimeout(() => zoomed.classList.remove("gliding"), 220); }
-$("zoom").addEventListener("pointerdown", e => { if (e.target.closest("#close")) return; $("zoom").setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); 
+$("zoom").addEventListener("pointerdown", e => { if (e.target.closest("button")) return; $("zoom").setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); 
   if (fingers.size > 1) { tap = null; return; }
   const twice = tap && e.timeStamp - tap.at < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40; tap = twice ? null : { at: e.timeStamp, x: e.clientX, y: e.clientY };
   if (twice) glide(place.k === 1 && Math.hypot(place.x - home.x, place.y - home.y) < 12 ? filled(e.clientX, e.clientY) : home); });
@@ -394,4 +482,5 @@ $("zoom").addEventListener("pointermove", e => {
 });
 for (const t of ["pointerup", "pointercancel"]) $("zoom").addEventListener(t, e => fingers.delete(e.pointerId));
 $("zoom").addEventListener("wheel", e => scaleAt(e.clientX, e.clientY, Math.exp(-e.deltaY / 400)), { passive: true });
+if (!store.get("met", false) && !location.hash.replace(/^#\/?/, "")) history.replaceState(null, "", "#/start"); // the very first time
 show();

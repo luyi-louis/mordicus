@@ -13,7 +13,7 @@ const PAST = {
   keep(list) { let n = list.reduce((n, s) => n + s.a.length, 0); while (list.length > 1 && n > PAST.most) n -= list.shift().a.length; store.set("past", list); },
   open(kind, n, planned) { return { d: Date.now(), k: kind, e: n, q: planned, a: [] }; },
   write(sitting) { PAST.keep([...PAST.all().filter(s => s.d !== sitting.d), sitting]); }, // after every answer: a contest left half-way still counts
-  code: o => !o ? "" : o.none ? "none" : o.said ? (o.said === "Juste" ? "yes" : "no") : o.ok ? "=" : PAST.print(o.tex),
+  code: o => !o ? "" : o.none ? "none" : o.said ? (o.yes ? "yes" : "no") : o.ok ? "=" : PAST.print(o.tex),
   answer(q, chosen) { const o = q.options[chosen], mark = o.ok ? (q.helped ? .5 : 1) : 0; return mark ? [PAST.name(q.x), mark] : [PAST.name(q.x), 0, PAST.code(q.shown), PAST.code(o)]; },
 };
 const when = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + ", " + new Date(d).toLocaleTimeString("fr-FR", { hour: "numeric", minute: "2-digit" }).replace(":", "\u00a0h\u00a0");
@@ -44,13 +44,13 @@ function drill(what, a, b) {
 }
 
 /* Pieces of page */
-const version = (x, tex) => x.t === "dessin" ? `<span class="drawing">${framed(tex, 1.6)}</span>` : x.t === "mot" || x.t === "nom" ? `<span>${tex}</span>` : `<span class="formula"><span>${maths(tex)}</span></span>`;
+const version = (x, tex) => PICTURED.has(x.t) ? `<span class="drawing">${framed(tex, 1.6)}</span>` : WORDED.has(x.t) ? `<span>${tex}</span>` : `<span class="formula"><span>${maths(tex)}</span></span>`;
 function fault({ x, shown, said }) { // the question again, what was answered, the right answer, and why
   const wrong = c => x.w.find(w => PAST.print(w[0]) === c), judged = said === "yes" || said === "no", bad = shown && shown !== "=" ? wrong(shown) : null, w = wrong(said);
-  const theirs = judged ? (said === "yes" ? "Juste" : "Faux") : said === "none" ? (x.t === "homogene" ? "Homogène, rien à changer" : "Pas d’erreur") : w ? version(x, w[0]) : "";
+  const theirs = judged ? JUDGED[x.t][said === "yes" ? 0 : 1] : said === "none" ? unchanged(x) : w ? version(x, w[0]) : "";
   const seen = shown === "=" ? x.r : bad?.[0], given = judged ? (seen ? framed(seen, 1.6) : "") : x.d ? framed(x.d, 1.6) : "", formula = !judged && shown ? seen : x.s?.replace("\\trou", HOLE); // a version rewritten since is not shown
-  return `<article class="fault" data-math><p>${x.q}</p>${given ? `<div class="drawing">${given}</div>` : ""}${formula ? `<div class="formula given"><span>${maths(formula)}</span></div>` : ""}
-${theirs ? `<div class="said" data-state="wrong">${MARK.no}<div><small>Répondu</small>${theirs}</div></div>` : ""}<div class="said" data-state="right">${MARK.yes}<div><small>La bonne réponse</small>${judged ? (bad ? `Faux${version(x, x.r)}` : "Juste") : shown === "=" ? (x.t === "homogene" ? "Homogène, rien à changer" : "Pas d’erreur") : version(x, x.r)}</div></div>
+  return `<article class="fault" data-math><p>${x.q}</p>${given ? `<div class="drawing">${given}</div>` : ""}${formula ? written(x, formula) : ""}
+${theirs ? `<div class="said" data-state="wrong">${MARK.no}<div><small>Répondu</small>${theirs}</div></div>` : ""}<div class="said" data-state="right">${MARK.yes}<div><small>La bonne réponse</small>${judged ? (bad ? `${JUDGED[x.t][1]}${version(x, x.r)}` : JUDGED[x.t][0]) : shown === "=" ? unchanged(x) : version(x, x.r)}</div></div>
 ${[...new Set([bad?.[1], w?.[1], x.m].filter(Boolean))].map(t => `<p>${t}</p>`).join("")}<p class="see"><a href="${link("x", x.f)}">${byId.get(x.f)?.n ?? ""}</a></p></article>`;
 }
 const faultsBy = list => { const m = split(list, x => owner.get(x).n); return LESSONS.filter(l => m.has(l.n)).map(l => [l.n, m.get(l.n).length, m.get(l.n).map(fault).join("")]); };
