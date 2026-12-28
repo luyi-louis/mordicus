@@ -1,4 +1,4 @@
-# Le mot du colleur, après une réponse. Une ligne par réplique :
+# Le mot du khôlleur, après une réponse. Une ligne par réplique :
 #
 #   cas | réplique
 #
@@ -63,7 +63,7 @@ série    | Trois de suite. À ce stade, c'est une méthode.
 série    | Le hasard est passé avant vous. Il a eu huit.
 série    | Donnez-moi un nombre entre zéro et vingt. Non, plus petit.
 série    | Respirez. Moi, j'ai cessé d'espérer.
-série    | Continuez, la colle suivante m'écoute et prend confiance.
+série    | Continuez, la khôlle suivante m'écoute et prend confiance.
 
 juste    | Juste. Qui vous a soufflé ?
 juste    | Même une horloge arrêtée a raison deux fois par jour.

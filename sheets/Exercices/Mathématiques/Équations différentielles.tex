@@ -4,7 +4,7 @@
 
 % ---------- niveau 1 : le cours, les grandes formules
 \begin{exercice}{equadiff-usuelles}{1}{erreur}
-  \enonce{Solutions de $y'+a\,y=0$, avec $a$ et $\lambda$ constantes, $a\neq0$.}
+  \enonce{Solutions de $y'+a\,y=0$, avec $a>0$, $\lambda$ constante.}
   \juste{y(t)=\lambda\,\e^{-at}}
   \faux{y(t)=\lambda\,\e^{at}}{En dérivant, $y'=a\,y$ : c'est la solution de $y'-a\,y=0$.}
   \faux{y(t)=\lambda+\e^{-at}}{La constante multiplie l'exponentielle. Ici, $y'+a\,y=a\,\lambda$, qui n'est pas nul en général.}
@@ -44,11 +44,11 @@
 \end{exercice}
 \begin{exercice}{equadiff-usuelles}{1}{trou}
   \enonce{Solutions de $y''-k^2\,y=0$, avec $k>0$.}
-  \formule{y(t)=\lambda_1\,\e^{kt}+\lambda_2\,\trou}
-  \juste{\e^{-kt}}
-  \faux{\e^{kt}}{Deux fois la même solution : il n'en reste qu'une, et il en faut deux.}
-  \faux{\e^{-k^2t}}{Les racines de $r^2-k^2=0$ sont $\pm k$, pas $\pm k^2$.}
-  \faux{t\,\e^{kt}}{Le facteur $t$ vient d'une racine double ; ici les racines sont distinctes.}
+  \formule{y(x)=\lambda_1\,\e^{kx}+\lambda_2\,\trou}
+  \juste{\e^{-kx}}
+  \faux{\e^{kx}}{Deux fois la même solution : il n'en reste qu'une, et il en faut deux.}
+  \faux{\e^{-k^2x}}{Les racines de $r^2-k^2=0$ sont $\pm k$, pas $\pm k^2$.}
+  \faux{x\,\e^{kx}}{Le facteur $x$ vient d'une racine double ; ici les racines sont distinctes.}
   \indice{eqd_hyper_ch}
 \end{exercice}
 \begin{exercice}{equadiff-premier-ordre-constant}{1}{trou}
@@ -58,7 +58,6 @@
   \faux{0{,}50}{La moitié est atteinte plus tôt, à $t=\tau\ln2\approx0{,}69\,\tau$.}
   \faux{0{,}37}{$\e^{-1}\approx0{,}37$ : c'est ce qui reste à parcourir.}
   \faux{0{,}95}{C'est la valeur à $t=3\,\tau$.}
-  \indice{eqd_charge_bonne}
 \end{exercice}
 \begin{exercice}{equadiff-usuelles}{1}{trou}
   \enonce{Solutions de $y'+f(t)\,y=0$, où $F$ est une primitive de $f$.}
@@ -164,10 +163,10 @@
   \faux[2]{a\,r(r+1)+b+c=0}{Il faut $r-1$, pas $r+1$, et $b\,r$, pas $b$.}
 \end{exercice}
 \begin{exercice}{equadiff-second-membre}{2}{trou}
-  \enonce{Solution particulière à la résonance : $y''+\omega_0^2\,y=\cos(\omega_0t)$, avec $\omega_0>0$.}
-  \formule{y_p(t)=\frac{\trou}{2\,\omega_0}\,\sin(\omega_0t)}
+  \enonce{Solution particulière à la résonance : $y''+\omega_0^2\,y=A\cos(\omega_0t)$, avec $\omega_0>0$.}
+  \formule{y_p(t)=\frac{A\,\trou}{2\,\omega_0}\,\sin(\omega_0t)}
   \juste{t}
-  \faux{1}{Sans facteur $t$, c'est une solution de l'équation homogène : elle donne $0$, pas $\cos(\omega_0t)$.}
+  \faux{1}{Sans facteur $t$, c'est une solution de l'équation homogène : elle donne $0$, pas $A\cos(\omega_0t)$.}
   \faux{t^2}{Le facteur $t^2$ vient d'une racine double ; ici, $\ii\,\omega_0$ est racine simple.}
   \faux{\e^t}{Le second membre n'est pas amorti ni amplifié : l'amplitude croît comme $t$.}
   \indice{eqd_resonance_lineaire}
@@ -452,7 +451,7 @@
   \enonce{Une équation linéaire sans second membre est dite}
   \juste{homogène}
   \faux{autonome}{Autonome : la variable $t$ n'apparaît pas explicitement.}
-  \faux{à variables séparables}{Séparable : $y'=f(t)\,g(y)$.}
+  \faux{à variables séparables}{Séparable : $y'=f(t)\,g(y)$. C'est vrai à l'ordre $1$, mais ce n'est pas le nom.}
   \faux{à coefficients constants}{Les coefficients peuvent dépendre de $t$ : cela ne dit rien du second membre.}
 \end{exercice}
 \begin{exercice}{equadiff-structure}{1}{mot}

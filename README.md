@@ -7,10 +7,14 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 ![Une fiche, le résultat d'un concours, l'analyse, le thème sombre](docs/images/ecrans.png)
 
 - **3 947 fiches**, 11 667 formules, 2 206 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
-- **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des colleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 267 exercices, cinq chapitres.
+- **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 267 exercices, cinq chapitres.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
 - **Un livre** : les mêmes fiches en PDF, classées par matière puis par niveau, avec sommaire et index. À télécharger dans [Releases](https://github.com/luyi-louis/mordicus/releases), avec l'application.
 - **Tous les dessins en LaTeX** (TikZ), un fichier par dessin, dans [`sheets/Figures`](sheets/Figures). Ils peuvent être repris et modifiés, y compris dans un cadre commercial, à condition de joindre la licence. Ils sont aussi réunis, avec d'autres dessins d'optique et d'électronique, dans une banque à part : [tikz-drawing-bank](https://github.com/luyi-louis/tikz-drawing-bank).
+
+## Pourquoi c'est gratuit
+
+Quand j'étais en classe préparatoire, j'aurais aimé que beaucoup plus d'outils soient gratuits. Je n'aurais alors eu aucune excuse pour ne pas comprendre, ni pour ne pas m'y mettre. C'est pour cette raison que Mordicus est gratuit : chacun peut le prendre, le copier, le corriger et le partager. Il ne reste plus qu'à s'y mettre.
 
 ## Avertissement
 
@@ -18,6 +22,8 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 
 - 783 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 164 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
 - Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'IA. Mon domaine est l'optique, et je n'ai relu qu'une partie des fiches.
+
+Le guide, lui, est écrit en grande partie de mémoire. Il ne prétend pas à l'exhaustivité, et certaines prises de position y sont assumées.
 
 Avant un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.
 
@@ -47,6 +53,6 @@ Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `pyth
 
 ## Licence
 
-Tout est sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis : l'application, les fiches, le livre et les dessins. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
+L'application, les fiches, le livre et les dessins sont sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
 
 Les écoles citées par le concours le sont pour rire ; aucune n'est liée à ce projet.

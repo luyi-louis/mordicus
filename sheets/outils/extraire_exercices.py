@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lit Exercices/<matière>/<section>.tex et écrit donnees/exercices.json pour le mode apprentissage de l'application.
 Lit aussi Exercices/Écoles.txt, le résultat du concours, et écrit donnees/ecoles.json : chaque note de 0 à 20 doit mener quelque part.
-Lit aussi Exercices/Colleurs.txt, les répliques après une réponse, et écrit donnees/colleurs.json.
+Lit aussi Exercices/Khôlleurs.txt, les répliques après une réponse, et écrit donnees/colleurs.json.
 Refuse : fiche inconnue, moins de trois versions fausses, version en double, trou absent, macro inconnue de l'application.
 Usage : python3 -B outils/extraire_exercices.py [--verifier]   (--verifier : contrôle seul, n'écrit rien). Format : docs/consignes-exercices.md"""
 # SPDX-License-Identifier: Apache-2.0
@@ -81,7 +81,7 @@ def ecoles(f, sections):
     return out
 
 def repliques(f):
-    """Une ligne : cas | réplique du colleur."""
+    """Une ligne : cas | réplique du khôlleur."""
     out = {v: [] for v in CAS.values()}
     for n, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not l.strip() or l.lstrip().startswith("#"): continue
@@ -95,12 +95,12 @@ def main():
     fiches = {m for f in (E.R / "Fiches").rglob("*.tex") for m in re.findall(r"\\begin\{fiche\}(?:\[\w+\])?\{([^}]*)\}", f.read_text(encoding="utf-8"))}
     M = E.macros(); out = [lire(f, fiches, M) for m in E.SECTIONS for f in sorted((E.R / "Exercices" / m).glob("*.tex"))]
     liste = E.R / "Exercices/Écoles.txt"; prix = ecoles(liste, {d["nom"] for d in out}) if liste.exists() else []
-    mots = E.R / "Exercices/Colleurs.txt"; dits = repliques(mots) if mots.exists() else {}
+    mots = E.R / "Exercices/Khôlleurs.txt"; dits = repliques(mots) if mots.exists() else {}
     if not E.fautes and "--verifier" not in sys.argv: (E.R / "donnees/colleurs.json").write_text(json.dumps(dits, ensure_ascii=False, indent=1), encoding="utf-8")
     if not E.fautes and "--verifier" not in sys.argv: (E.R / "donnees").mkdir(exist_ok=True); (E.R / "donnees/ecoles.json").write_text(json.dumps(prix, ensure_ascii=False, indent=1), encoding="utf-8")
     if not E.fautes and "--verifier" not in sys.argv: (E.R / "donnees").mkdir(exist_ok=True); (E.R / "donnees/exercices.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for d in out: print(f"{d['nom']} : {len(d['exercices'])} exercices", dict(sorted(collections.Counter((x["niveau"], x["type"]) for x in d["exercices"]).items())))
-    print(f"Concours : {len(prix)} lignes, {len({e for r in prix for e in r['ecoles']})} résultats ; colleurs : {sum(map(len, dits.values()))} répliques")
+    print(f"Concours : {len(prix)} lignes, {len({e for r in prix for e in r['ecoles']})} résultats ; khôlleurs : {sum(map(len, dits.values()))} répliques")
     for x in E.fautes: print("FAUTE", x)
     print(len(E.fautes), "fautes"); return bool(E.fautes)
 if __name__ == "__main__": sys.exit(main())

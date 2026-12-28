@@ -56,7 +56,7 @@
   \enonce{Force de l'eau sur un barrage vertical de largeur $L$, eau sur la hauteur $h$, air de l'autre côté.}
   \formule{F=\trou\ \rho\,g\,L\,h^2}
   \juste{\frac12}
-  \faux{1}{La pression va de $0$ à $\rho\,g\,h$ : c'est sa moyenne qui compte.}
+  \faux{1}{La surpression va de $0$ à $\rho\,g\,h$ : c'est sa moyenne qui compte.}
   \faux{\frac13}{$\frac h3$ est la hauteur du centre de poussée au-dessus du fond.}
   \faux{2}{La force dépasserait celle d'une pression maximale partout.}
   \indice{fl_barrage_bon}
@@ -82,7 +82,7 @@
 \begin{exercice}{fluides-forces}{1}{ordre}
   \enonce{Pression atmosphérique au niveau de la mer.}
   \juste{10^5\ \mathrm{Pa}}
-  \faux{10^3\ \mathrm{Pa}}{C'est la pression sous dix centimètres d'eau.}
+  \faux{10^3\ \mathrm{Pa}}{C'est ce qu'ajoutent dix centimètres d'eau.}
   \faux{10^7\ \mathrm{Pa}}{C'est la pression à un kilomètre de fond.}
   \faux{10^2\ \mathrm{Pa}}{C'est un hectopascal ; l'atmosphère en fait $1\,013$.}
   \memo{$1\ \mathrm{atm}=101\,325\ \mathrm{Pa}$, soit $1{,}013\ \mathrm{bar}$.}
@@ -94,7 +94,7 @@
   \faux{100\ \mathrm m}{Cent mètres d'eau : $10$ bar.}
   \faux{1\ \mathrm{km}}{Un kilomètre d'eau : $100$ bar.}
   \memo{$\frac{10^5}{1\,000\times9{,}8}=10{,}2\ \mathrm m$.}
-  \indice{fl_profondeur_bonne}
+  \indice{ind_profondeur}
 \end{exercice}
 \begin{exercice}{fluides-valeurs}{1}{ordre}
   \enonce{Masse volumique de l'air ambiant.}
@@ -120,7 +120,6 @@
   \faux{50\ \%}{La glace serait deux fois moins dense que l'eau de mer.}
   \faux{99\ \%}{La glace serait presque aussi dense que l'eau de mer.}
   \memo{$\frac{\rho_s}{\rho_f}=\frac{917}{1\,025}=0{,}89$.}
-  \indice{fl_glace_bon}
 \end{exercice}
 
 % ---------- niveau 2 : approfondir, zéro, une ou deux erreurs
@@ -154,7 +153,7 @@
 \begin{exercice}{fluides-paroi}{2}{erreur}
   \enonce{Force sur une paroi plane immergée, d'aire $S$, dont le centre d'inertie est à la profondeur $h_G$. Air de l'autre côté.}
   \juste{F=\rho\,g\,h_G\,S}
-  \faux{F=\frac12\,\rho\,g\,h_G\,S}{La moyenne est déjà faite : $\rho\,g\,h_G$ est la pression moyenne.}
+  \faux{F=\frac12\,\rho\,g\,h_G\,S}{La moyenne est déjà faite : $\rho\,g\,h_G$ est la surpression moyenne.}
   \faux{F=\rho\,g\,h_G^2\,S}{Une pression fois une surface : un seul $h_G$.}
   \faux{F=\rho\,h_G\,S}{$\rho\,h_G\,S$ est une masse : il manque $g$.}
   \faux[2]{F=\frac12\,\rho\,h_G\,S}{Il manque $g$, et le facteur $\frac12$ est de trop.}
@@ -170,7 +169,7 @@
   \indice{ind_rotation}
 \end{exercice}
 \begin{exercice}{fluides-paroi}{2}{trou}
-  \enonce{Barrage vertical, eau sur la hauteur $h$. Hauteur du centre de poussée au-dessus du fond :}
+  \enonce{Barrage vertical rectangulaire, eau sur la hauteur $h$, air de l'autre côté. Hauteur du centre de poussée au-dessus du fond :}
   \formule{z_C=\trou}
   \juste{\frac h3}
   \faux{\frac h2}{La pression est plus forte en bas : le point d'application descend.}
@@ -219,7 +218,6 @@
   \faux{80\ \mathrm{km}}{Le sommet de l'Everest aurait presque la pression du sol.}
   \faux{800\ \mathrm{km}}{C'est l'altitude de satellites d'observation.}
   \memo{$H=\frac{R\,T}{M\,g}=8{,}4\ \mathrm{km}$ pour l'air à $15\ ^\circ\mathrm C$.}
-  \indice{fl_altitude_bonne}
 \end{exercice}
 \begin{exercice}{fluides-tension-superficielle}{2}{ordre}
   \enonce{Tension superficielle de l'eau, à température ambiante.}
@@ -284,7 +282,7 @@
   \faux[2]{\Delta p=\frac{2\,\gamma}{R_1+R_2}}{Ce sont les courbures qui s'ajoutent, sans facteur $2$.}
 \end{exercice}
 \begin{exercice}{fluides-menisque}{3}{erreur}
-  \enonce{Montée d'un liquide contre une paroi verticale, angle de contact $\theta<90^\circ$.}
+  \enonce{Montée d'un liquide contre une paroi verticale, angle de contact $\theta<90^\circ$, avec $\ell_c=\sqrt{\frac{\gamma}{\rho\,g}}$.}
   \juste{h=\sqrt2\;\ell_c\,\sqrt{1-\sin\theta}}
   \faux{h=\sqrt2\;\ell_c\,\sqrt{1+\sin\theta}}{À $\theta=90^\circ$, la surface reste plate : $h$ doit s'annuler.}
   \faux{h=\sqrt2\;\ell_c\,(1-\sin\theta)}{Le bilan donne $h^2=2\,\ell_c^2\,(1-\sin\theta)$ : garder la racine.}
@@ -293,7 +291,7 @@
   \indice{ind_menisque}
 \end{exercice}
 \begin{exercice}{fluides-menisque}{3}{trou}
-  \enonce{Épaisseur d'une grande flaque posée, angle de contact $\theta$.}
+  \enonce{Épaisseur d'une grande flaque posée, angle de contact $\theta$, avec $\ell_c=\sqrt{\frac{\gamma}{\rho\,g}}$.}
   \formule{e=\trou\;\sin\frac\theta2}
   \juste{2\,\ell_c}
   \faux{\ell_c}{Le bilan donne $\frac12\,\rho\,g\,e^2=\gamma\,(1-\cos\theta)$, soit $e=2\,\ell_c\sin\frac\theta2$.}
@@ -437,7 +435,7 @@
   \faux{viscosité}{Elle mesure le frottement interne.}
 \end{exercice}
 \begin{exercice}{fluides-archimede}{1}{mot}
-  \enonce{La poussée d'Archimède est opposée au poids}
+  \enonce{La poussée d'Archimède est égale et opposée au poids}
   \juste{du fluide déplacé}
   \faux{du corps immergé}{Seulement si le corps flotte, à l'équilibre.}
   \faux{du fluide restant}{Une piscine pousserait plus fort qu'un seau.}
