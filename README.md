@@ -6,7 +6,7 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 
 ![Une fiche, le résultat d'un concours, l'analyse, le thème sombre](docs/images/ecrans.png)
 
-- **4 010 fiches**, 11 867 formules, 2 243 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
+- **4 041 fiches**, 11 987 formules, 2 280 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
 - **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 309 exercices, sept chapitres.
 - **Pour les profs et les khôlleurs** : des questions de cours tirées au sort, par niveau et par chapitre, à imprimer avec leur corrigé.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
@@ -21,7 +21,7 @@ Quand j'étais en classe préparatoire, j'aurais aimé que beaucoup plus d'outil
 
 **Les formules n'ont pas toutes été vérifiées une à une. Des erreurs peuvent subsister.**
 
-- 783 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 227 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
+- 783 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 258 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
 - Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'IA. Mon domaine est l'optique, et je n'ai relu qu'une partie des fiches.
 
 Avant un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.

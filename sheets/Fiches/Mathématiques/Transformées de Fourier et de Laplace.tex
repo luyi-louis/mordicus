@@ -696,6 +696,7 @@
   \ligne{Bobines couplées}{L_1,\ M}{U_1=L_1\,p\,I_1+M\,p\,I_2-L_1\,i_1(0)-M\,i_2(0)}{}
   \texte{Avec des conditions initiales nulles, les lois du régime sinusoïdal s'écrivent telles quelles, $\ii\omega$ remplacé par $p$ : associations, ponts diviseurs, Thévenin, Millman.}
   \avec{$u(0)$ et $i(0)$ valeurs à $t=0$, continues pour le condensateur et la bobine.}
+  \dessin{Mathématiques/laplace_dipoles}
   \voir{elec-impedances, elec-continuite, laplace-reponses}
   \motscles{impédance opérationnelle, transitoire, RLC, condition initiale}
   \ajout
@@ -843,6 +844,44 @@
   \dessin{Mathématiques/z_plan}
   \voir{echantillonnage-spectre, laplace-poles}
   \motscles{Tustin, bilinéaire, Euler, discrétisation, cercle unité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{z-laplace-table}{De la table de Laplace à celle en $z$}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Transformée en $z$ des échantillons $f(nT_e)$, à partir de $F(p)$ :}
+  \formule{X(z)=\sum_{k}\operatorname{Res}\left(\frac{F(p)}{1-\e^{pT_e}\,z^{-1}},\,p_k\right)}
+  \colonnes{$F(p)$}{$X(z)$}{Original, $t\geq0$}
+  \ligne{Échelon}{\frac1p}{\frac{z}{z-1}}{$f(t)=1$}
+  \ligne{Rampe}{\frac{1}{p^2}}{\frac{T_e\,z}{(z-1)^2}}{$f(t)=t$}
+  \ligne{Parabole}{\frac{1}{p^3}}{\frac{T_e^2\,z\,(z+1)}{2\,(z-1)^3}}{$f(t)=\dfrac{t^2}{2}$}
+  \ligne{Exponentielle}{\frac{1}{p+a}}{\frac{z}{z-\alpha}}{$f(t)=\e^{-at}$}
+  \ligne{Pôle double}{\frac{1}{(p+a)^2}}{\frac{T_e\,\alpha\,z}{(z-\alpha)^2}}{$f(t)=t\,\e^{-at}$}
+  \ligne{Montée du premier ordre}{\frac{a}{p\,(p+a)}}{\frac{(1-\alpha)\,z}{(z-1)(z-\alpha)}}{$f(t)=1-\e^{-at}$}
+  \ligne{Sinus amorti}{\frac{\omega}{(p+a)^2+\omega^2}}{\frac{\alpha\,z\sin\theta}{z^2-2\,\alpha\,z\cos\theta+\alpha^2}}{$f(t)=\e^{-at}\sin(\omega t)$}
+  \ligne{Cosinus amorti}{\frac{p+a}{(p+a)^2+\omega^2}}{\frac{z\,(z-\alpha\cos\theta)}{z^2-2\,\alpha\,z\cos\theta+\alpha^2}}{$f(t)=\e^{-at}\cos(\omega t)$}
+  \texte{Un pôle $p_k$ de $F$ donne le pôle $\e^{p_kT_e}$ de $X$. Les zéros, eux, ne suivent aucune règle simple.}
+  \condition{$p_k$ pôles de $F$, $F$ fraction de degré du numérateur inférieur d'au moins $2$ à celui du dénominateur ; à $1$ près, la formule reste juste avec $f(0)=f(0^+)$.}
+  \avec{$\alpha=\e^{-aT_e}$, $\theta=\omega T_e$, $T_e$ période d'échantillonnage. Ce n'est pas la transformée du procédé suivi d'un bloqueur.}
+  \voir{z-table, laplace-table-fractions, auto-bloqueur, z-laplace}
+  \motscles{table, échantillonner, résidus, correspondance p z}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{z-integrateurs}{Intégrateurs numériques}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Méthode}{Récurrence, puis $H(z)$}{Rapport à l'intégrateur exact}
+  \ligne{Euler, en avant}{}{s_n=s_{n-1}+T_e\,e_{n-1}\qquad\frac{T_e\,z^{-1}}{1-z^{-1}}}{$\ii\omega H=\dfrac{x}{\sin x}\,\e^{-\ii x}$}
+  \ligne{Euler, en arrière}{}{s_n=s_{n-1}+T_e\,e_n\qquad\frac{T_e}{1-z^{-1}}}{$\ii\omega H=\dfrac{x}{\sin x}\,\e^{\ii x}$}
+  \ligne{Tustin, trapèzes}{}{s_n=s_{n-1}+\frac{T_e}{2}(e_n+e_{n-1})\qquad\frac{T_e}{2}\,\frac{1+z^{-1}}{1-z^{-1}}}{$\ii\omega H=\dfrac{x}{\tan x}$}
+  \texte{Tustin n'a aucune erreur de phase. Les deux autres se trompent d'une demi-période, l'une en retard, l'autre en avance.}
+  \texte{À $1\ \%$ près sur le gain : $f<0{,}08\,f_e$ pour Euler, $0{,}055\,f_e$ pour Tustin.}
+  \avec{$x=\frac{\omega T_e}{2}=\pi\frac{f}{f_e}$, $e_n$ entrée, $s_n$ sortie.}
+  \dessin{Mathématiques/z_integrateurs}
+  \voir{z-laplace, filtre-commute-integrateur, auto-pid-numerique}
+  \motscles{rectangles, trapèzes, somme, accumulateur, erreur de phase}
   \ajout
 \end{fiche}
 
@@ -1066,5 +1105,45 @@
   \dessin{Mathématiques/z_filtre}
   \voir{z-table, z-regles, elec-filtres-ordre-1}
   \motscles{filtre numérique, moyenne glissante exponentielle, récurrence, RC}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-z-inverse}{Revenir de $X(z)$ à la suite}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Trois chemins, sur le même exemple :}
+  \formule{X(z)=\frac{z}{z^2-\frac32z+\frac12}=\frac{z}{(z-1)\left(z-\frac12\right)}}
+  \texte{1. \textbf{Éléments simples} de $\frac{X(z)}{z}$, puis table :}
+  \formule{\frac{X(z)}{z}=\frac{2}{z-1}-\frac{2}{z-\frac12}\implies x_n=2-2\left(\frac12\right)^n}
+  \texte{2. \textbf{Récurrence}, ou division suivant $z^{-1}$ : lire $X$ comme la réponse d'un filtre à une impulsion.}
+  \formule{x_n=\frac32\,x_{n-1}-\frac12\,x_{n-2}\qquad x_0=0,\ x_1=1}
+  \formule{X(z)=z^{-1}+\frac32z^{-2}+\frac74z^{-3}+\cdots}
+  \texte{3. \textbf{Résidus} de $X(z)\,z^{n-1}$ en chaque pôle :}
+  \formule{x_n=\left.\frac{z^n}{z-\frac12}\right|_{z=1}+\left.\frac{z^n}{z-1}\right|_{z=\frac12}=2-2\left(\frac12\right)^n}
+  \texte{Vérifier : $x_0=\lim_{z\to\infty}X=0$ ; $x_\infty=\lim_{z\to1}(z-1)X=2$.}
+  \texte{Diviser par $z$ avant de décomposer : la table donne $\frac{z}{z-a}$, pas $\frac{1}{z-a}$.}
+  \voir{z-definition, z-table, z-regles, laplace-elements-simples}
+  \motscles{transformée inverse, division, éléments simples, résidus, original}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-z-bilineaire}{Numériser un filtre du second ordre}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Butterworth d'ordre $2$, coupure $f_c=10$ kHz, échantillonné à $f_e=48$ kHz.}
+  \texte{1. \textbf{Prédistorsion}. Choisir la constante pour que la coupure tombe juste :}
+  \formule{\frac{p}{\omega_c}=\frac1\kappa\,\frac{1-z^{-1}}{1+z^{-1}}\qquad\kappa=\tan\frac{\pi f_c}{f_e}=0{,}767}
+  \texte{2. \textbf{Remplacer} dans le filtre analogique, puis poser $D=1+\sqrt2\,\kappa+\kappa^2$ :}
+  \formule{H(p)=\frac{1}{1+\sqrt2\,\frac{p}{\omega_c}+\left(\frac{p}{\omega_c}\right)^2}}
+  \formule{H(z)=b_0\,\frac{1+2z^{-1}+z^{-2}}{1+a_1z^{-1}+a_2z^{-2}}}
+  \formule{b_0=\frac{\kappa^2}{D}\qquad a_1=\frac{2(\kappa^2-1)}{D}}
+  \formule{a_2=\frac{1-\sqrt2\,\kappa+\kappa^2}{D}}
+  \texte{Soit $b_0=0{,}2202$, $a_1=-0{,}3076$, $a_2=0{,}1883$.}
+  \texte{3. \textbf{Programmer} : $s_n=b_0(e_n+2e_{n-1}+e_{n-2})-a_1s_{n-1}-a_2s_{n-2}$.}
+  \texte{Sans prédistorsion, la coupure tombe à $8{,}85$ kHz. Le zéro double en $f_e/2$ raidit la chute.}
+  \avec{autre filtre d'ordre $2$ : $\sqrt2$ devient $\frac1Q$.}
+  \dessin{Mathématiques/z_bilineaire}
+  \voir{z-laplace, technique-z-filtre, filtre-butterworth, z-stabilite}
+  \motscles{Tustin, bilinéaire, prewarping, RII, biquad, récurrence}
   \ajout
 \end{fiche}

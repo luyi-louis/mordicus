@@ -30,9 +30,10 @@ def dessins():
     def un_paquet(p):
         k = hashlib.sha256((style + "".join(n + (R / "Figures" / f"{n}.tex").read_text(encoding="utf-8") for n in p)).encode()).hexdigest()[:16]
         if not (D / f"{k}.pdf").exists():
-            (D / f"{k}.tex").write_text("\\documentclass[10pt]{article}\n\\input{Settings/Fiches}\n\\usepackage[active,tightpage]{preview}\\setlength{\\PreviewBorder}{0pt}\n\\begin{document}\n" + "\n".join(f"\\begin{{preview}}\\input{{Figures/{n}}}\\end{{preview}}\\clearpage" for n in p) + "\n\\end{document}\n", encoding="utf-8")
-            r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-output-directory=aux/dessins", f"aux/dessins/{k}.tex"], cwd=R, capture_output=True, text=True, errors="replace"); m = re.search(r"\((\d+) page", r.stdout.replace("\n", ""))
-            if not m or int(m[1]) != len(p) or re.search(r"(?m)^! ", r.stdout): (D / f"{k}.pdf").unlink(missing_ok=True); print("dessins refusés :", k, p[0], m and m[1], len(p)); return []
+            (D / f"{k}-essai.tex").write_text("\\documentclass[10pt]{article}\n\\input{Settings/Fiches}\n\\usepackage[active,tightpage]{preview}\\setlength{\\PreviewBorder}{0pt}\n\\begin{document}\n" + "\n".join(f"\\begin{{preview}}\\input{{Figures/{n}}}\\end{{preview}}\\clearpage" for n in p) + "\n\\end{document}\n", encoding="utf-8")
+            r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-output-directory=aux/dessins", f"aux/dessins/{k}-essai.tex"], cwd=R, capture_output=True, text=True, errors="replace"); m = re.search(r"\((\d+) page", r.stdout.replace("\n", ""))
+            if not m or int(m[1]) != len(p) or re.search(r"(?m)^! ", r.stdout): (D / f"{k}-essai.pdf").unlink(missing_ok=True); print("dessins refusés :", k, p[0], m and m[1], len(p)); return []
+            (D / f"{k}-essai.pdf").rename(D / f"{k}.pdf")  # sous son nom une fois entier : un arrêt en route ne laisse pas un paquet tronqué
         return [f"\\dessinfait{{{n}}}{{aux/dessins/{k}.pdf}}{{{i}}}" for i, n in enumerate(p, 1)]
     with ThreadPoolExecutor(6) as ex: return [l for p in ex.map(un_paquet, paquets) for l in p]
 def licence():

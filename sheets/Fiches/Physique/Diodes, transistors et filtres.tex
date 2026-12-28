@@ -234,6 +234,7 @@
   \texte{Grille isolée : courant de grille nul en continu, charge à fournir à chaque commutation.}
   \avec{NMOS ; PMOS : tout de signe contraire. $K=\mu\,C_{ox}\,\frac{W}{L}$, avec $W$ largeur, $L$ longueur du canal, $C_{ox}$ capacité de l'oxyde par unité d'aire, $\mu$ mobilité ; $\lambda$ de $0{,}01$ à $0{,}1\ \mathrm{V^{-1}}$. Dessin : $V_t=1$ V, $K=2\ \mathrm{mA\cdot V^{-2}}$.}
   \dessin{Physique/transistor_mos}
+  \dessin{Physique/transistor_mos_modeles}
   \voir{transistor-types, transistor-regimes, interrupteur-mos-igbt}
   \motscles{NMOS, tension de seuil, pincement, triode, résistance à l'état passant}
   \ajout
@@ -285,6 +286,122 @@
   \dessin{Physique/transistor_montages}
   \voir{transistor-petits-signaux, cascade-effet-de-charge, transistor-amplificateur}
   \motscles{émetteur commun, suiveur, impédance d'entrée, impédance de sortie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-source-commune}{Source commune : caractéristique et gain}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Zone}{Tension de sortie}{Condition}
+  \ligne{Bloqué}{}{V_s=V_{DD}}{si $V_e<V_t$}
+  \ligne{Saturé, amplifie}{}{V_s=V_{DD}-\frac{K\,R_D}{2}\,(V_e-V_t)^2}{si $V_e-V_t<u_\ell$}
+  \ligne{Ohmique}{}{V_s\approx\frac{V_{DD}}{1+K\,R_D\,(V_e-V_t)}}{si $V_e-V_t\gg u_\ell$}
+  \formule{u_\ell=\frac{\sqrt{1+2\,K\,R_D\,V_{DD}}-1}{K\,R_D}}
+  \texte{Gain au point de repos $M_0$, pente de la tangente :}
+  \formule{A=-g_m\,R_D=-K\,R_D\,(V_{e0}-V_t)=-\frac{2\,R_D\,I_D}{V_{e0}-V_t}}
+  \texte{Placer $M_0$ au milieu de la zone saturée laisse la plus grande excursion. À $R_DI_D$ fixé, plus de gain demande un $V_{e0}-V_t$ plus petit, donc une entrée plus étroite.}
+  \avec{transistor NMOS, $K$ et $V_t$ de la fiche « Transistor MOS », $\lambda=0$, sortie à vide. Dessin : $V_{DD}=5$ V, $K=2\ \mathrm{mA\cdot V^{-2}}$, $V_t=1$ V, $R_D=2$ k$\Omega$ ; $u_\ell=1{,}35$ V, gain $-4$ en $V_{e0}=2$ V.}
+  \dessin{Physique/ampli_mos_schema}
+  \dessin{Physique/ampli_mos_caracteristique}
+  \voir{transistor-mos, transistor-petits-signaux, transistor-gain-bande, transistor-distorsion}
+  \motscles{point de repos, grand signal, dynamique, amplificateur MOS, source commune}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-gain-bande}{Gain et bande d'un étage chargé}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\underline A(f)=\frac{-g_m\,R}{1+\jj\frac{f}{f_c}}\qquad f_c=\frac{1}{2\pi RC}}
+  \texte{Le produit du gain par la bande ne dépend pas de $R$ :}
+  \formule{g_mR\times f_c=\frac{g_m}{2\pi C}=f_T}
+  \texte{$R$ échange du gain contre de la bande. Pour gagner sur les deux : plus de courant, donc plus de $g_m$, ou moins de capacité.}
+  \texte{$g_m=2$ mS et $C=1$ pF : $f_T=318$ MHz ; gain de $40$, $30$, $20$ dB jusqu'à $3{,}2$, $10$, $32$ MHz.}
+  \condition{un seul pôle, celui de la sortie.}
+  \avec{$R=R_D\parallel r_o$, $C$ capacité à la sortie ; ce $f_T$ est celui de l'étage, pas du transistor seul.}
+  \dessin{Physique/ampli_gain_bande}
+  \voir{transistor-source-commune, transistor-miller, transistor-transition, cascade-bande, elec-ali-gain-bande}
+  \motscles{produit gain-bande, fréquence de gain unité, coupure, consommation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-distorsion}{Distorsion harmonique d'un étage}
+  \nature{formule}
+  \niveau{L3}
+  \formule{v_s=\sum_{k\geq1}a_k\,v_e^k\qquad v_e=\hat v\cos(\omega t)}
+  \formule{d_2=\frac{\abs{a_2}\,\hat v}{2\,\abs{a_1}}\qquad d_3=\frac{\abs{a_3}\,\hat v^2}{4\,\abs{a_1}}\qquad\text{THD}=\sqrt{\sum_{k\geq2}d_k^2}}
+  \colonnes{Étage}{$d_2$, puis $d_3$}{}
+  \ligne{MOS saturé}{}{\frac{\hat v}{4\,(V_{GS}-V_t)}\qquad0}{}
+  \ligne{Bipolaire}{}{\frac{\hat v}{4\,V_T}\qquad\frac{\hat v^2}{24\,V_T^2}}{}
+  \ligne{Paire MOS}{}{0\qquad\frac{\hat v^2}{32\,(V_{GS}-V_t)^2}}{}
+  \ligne{Paire bipolaire}{}{0\qquad\frac{\hat v^2}{48\,V_T^2}}{}
+  \texte{Une paire symétrique rend une fonction impaire : plus d'harmonique paire. Amplitude doublée : $+6$ dB sur $d_2$, $+12$ dB sur $d_3$.}
+  \texte{Bipolaire, $d_2=1\ \%$ dès $\hat v=1$ mV.}
+  \condition{$\hat v$ petite ; sources de courant et transistors idéaux.}
+  \avec{$d_k$ amplitude de l'harmonique $k$ rapportée au fondamental ; pour une paire, $\hat v$ amplitude de la tension différentielle.}
+  \dessin{Physique/ampli_distorsion}
+  \voir{transistor-paire-differentielle, transistor-contre-reaction, can-spectre}
+  \motscles{THD, harmoniques, non-linéarité, différentiel, taux de distorsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-contre-reaction}{Ce que change une contre-réaction}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Une part $r$ de la tension de sortie est retranchée à l'entrée. Tout se règle sur $1+r\,A$ :}
+  \colonnes{Grandeur}{Bouclé}{Exemple}
+  \ligne{Gain}{}{G=\frac{A}{1+r\,A}\approx\frac1r}{$1000$ devient $9{,}9$}
+  \ligne{Sensibilité}{}{\frac{\dd G}{G}=\frac{1}{1+r\,A}\,\frac{\dd A}{A}}{$20\ \%$ deviennent $0{,}2\ \%$}
+  \ligne{Coupure haute}{}{f_c\,(1+r\,A)}{$10$ kHz deviennent $1$ MHz}
+  \ligne{Distorsion, à même sortie}{}{\frac{d}{1+r\,A}}{$5\ \%$ deviennent $0{,}05\ \%$}
+  \ligne{Impédance d'entrée}{}{Z_e\,(1+r\,A)}{$10$ k$\Omega$ deviennent $1$ M$\Omega$}
+  \ligne{Impédance de sortie}{}{\frac{Z_s}{1+r\,A}}{$100\ \Omega$ deviennent $1\ \Omega$}
+  \texte{Le rapport signal sur bruit, lui, ne s'améliore pas. Aucun remède non plus contre la saturation.}
+  \condition{$r$ réel, un seul pôle, retour qui ne charge pas la sortie ; tension prélevée, tension retranchée. Prélever un courant monte $Z_s$, retrancher un courant baisse $Z_e$.}
+  \avec{$A$ gain sans boucle. Exemple : $A=1000$, $r=\frac1{10}$, $1+rA=101$. Dessin : sortie qui sature à $10$ V, gain de $10$ dans les deux cas.}
+  \dessin{Physique/ampli_linearisation}
+  \voir{auto-boucle-fermee, transistor-deux-etages, elec-ali-gain-bande, transistor-distorsion}
+  \motscles{rétroaction négative, taux de contre-réaction, linéarité, bouclage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-deux-etages}{Suiveur à deux étages : marge de phase}
+  \nature{formule}
+  \niveau{L3}
+  \formule{A(p)=\frac{A_0}{(1+\tau_1p)(1+\tau_2p)}}
+  \formule{A_0=g_1R_1\,g_2R_2\qquad\tau_1=R_1C_1\qquad\tau_2=R_2C_2}
+  \texte{Bouclé en suiveur, $A_0\gg1$ et $\tau_1\gg\tau_2$ : second ordre,}
+  \formule{\omega_0=\sqrt{\frac{A_0}{\tau_1\tau_2}}\qquad\xi=\frac12\sqrt{\frac{\tau_1}{A_0\,\tau_2}}}
+  \formule{M_\varphi=\arctan\frac{1}{\omega_T\,\tau_2}}
+  \colonnes{Marge}{$1/(\omega_T\tau_2)$, puis $\xi$}{Réponse à un échelon}
+  \ligne{30°}{}{0{,}58\qquad0{,}27}{dépassement de $42\ \%$}
+  \ligne{45°}{}{1\qquad0{,}42}{dépassement de $23\ \%$}
+  \ligne{60°}{}{1{,}73\qquad0{,}61}{dépassement de $9\ \%$}
+  \ligne{75°}{}{3{,}73\qquad0{,}95}{aucun dépassement}
+  \texte{Un étage : toujours stable, mais peu de gain. Deux : le gain se multiplie, à condition d'écarter les pôles. Repousser le second coûte du courant ; on vise $60^\circ$.}
+  \avec{$\omega_T$ pulsation où $\abs{A}=1$. Un suiveur est le cas le plus dur : tout le signal revient à l'entrée.}
+  \dessin{Physique/ampli_deux_etages}
+  \dessin{Physique/ampli_marge_phase}
+  \voir{auto-marges, auto-marge-amortissement, auto-second-ordre, transistor-contre-reaction}
+  \motscles{compensation, pôle dominant, amplificateur opérationnel, stabilité, dépassement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-porte-transmission}{Interrupteur analogique, porte de transmission}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Interrupteur fermé}{Conductance}{Domaine}
+  \ligne{NMOS seul}{}{G_n=K_n\,(V_{DD}-v-V_{tn})}{conduit si $v<V_{DD}-V_{tn}$}
+  \ligne{PMOS seul}{}{G_p=K_p\,(v-\abs{V_{tp}})}{conduit si $v>\abs{V_{tp}}$}
+  \ligne{Les deux en parallèle}{}{R_{\text{on}}=\frac{1}{G_n+G_p}}{conduit de $0$ à $V_{DD}$}
+  \texte{Si $K_n=K_p=K$, $R_{\text{on}}$ est constante au milieu, donc ne déforme pas le signal :}
+  \formule{R_{\text{on}}=\frac{1}{K\,(V_{DD}-V_{tn}-\abs{V_{tp}})}}
+  \texte{Transistor plus large : $R_{\text{on}}$ plus faible, mais capacités parasites et charge injectée à l'ouverture plus grandes.}
+  \condition{faible tension entre les deux bornes ; une conductance négative compte pour $0$.}
+  \avec{$v$ tension transmise ; grille du NMOS à $V_{DD}$, celle du PMOS à la masse. Dessin : $3{,}3$ V, seuils de $0{,}7$ V, $K=2\ \mathrm{mA\cdot V^{-2}}$ ; $263\ \Omega$ au milieu.}
+  \dessin{Physique/transistor_porte}
+  \dessin{Physique/transistor_porte_graphe}
+  \voir{transistor-mos, can-echantillonneur, filtre-capacites-commutees}
+  \motscles{commutateur, CMOS, résistance à l'état passant, injection de charge}
   \ajout
 \end{fiche}
 
@@ -1010,6 +1127,57 @@
   \dessin{Physique/filtre_capacite_commutee}
   \voir{elec-shannon, elec-ali-integrateur, bruit-sources}
   \motscles{horloge, circuit intégré, résistance équivalente, transfert de charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-commute-passe-bas}{Passe-bas à capacité commutée}
+  \nature{formule}
+  \niveau{L3}
+  \texte{$\varphi_1$ : $C_1$ se charge sous $v_e$. $\varphi_2$ : $C_1$ et $C_2$ partagent leur charge, qui se conserve :}
+  \formule{(C_1+C_2)\,v_s[n]=C_1\,v_e[n]+C_2\,v_s[n-1]}
+  \formule{H(z)=\frac{1}{1+\frac{C_2}{C_1}\,(1-z^{-1})}}
+  \formule{\sin\frac{\pi f_c}{f_h}=\frac{1}{2\sqrt{\frac{C_2}{C_1}\left(\frac{C_2}{C_1}+1\right)}}}
+  \texte{Pour $f\ll f_h$, c'est un circuit $RC$ avec $R=\frac{1}{C_1f_h}$ :}
+  \formule{f_c\approx\frac{f_h}{2\pi}\,\frac{C_1}{C_2}}
+  \texte{Le gain est périodique : autour de $f_h$, $2f_h$…, tout repasse. Filtre anti-repliement obligatoire.}
+  \condition{commutations instantanées, horloges jamais hautes ensemble.}
+  \avec{$v_e[n]$ valeur à la fin de $\varphi_1$, $v_s[n]$ à la fin de $\varphi_2$ qui suit ; $f_h=\frac{1}{T_h}$ horloge. Dessin : $C_2=10\,C_1$ ; $f_c=0{,}0152\,f_h$, contre $0{,}0159$ pour $RC$.}
+  \dessin{Physique/filtre_commute_passe_bas}
+  \dessin{Physique/filtre_commute_reponse}
+  \voir{filtre-capacites-commutees, technique-z-filtre, z-regles, transistor-porte-transmission}
+  \motscles{conservation de la charge, temps discret, équation aux différences, horloges sans recouvrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-commute-integrateur}{Intégrateur à capacité commutée}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Horloges}{Fonction de transfert}{Signe, retard}
+  \ligne{Celles du dessin}{}{H(z)=\frac{C_1}{C_2}\,\frac{z^{-1}}{1-z^{-1}}}{signe $+$, retard d'une période}
+  \ligne{Deux de gauche échangées}{}{H(z)=-\frac{C_1}{C_2}\,\frac{1}{1-z^{-1}}}{signe $-$, sans retard}
+  \texte{Pour $f\ll f_h$, dans les deux cas :}
+  \formule{\abs{H}\approx\frac{1}{\tau\,\omega}\qquad\tau=\frac{C_2}{C_1\,f_h}}
+  \texte{Insensible aux capacités parasites : chaque armature de $C_1$ va d'une source de tension à la masse, ou de la masse à la masse virtuelle. Leur charge ne passe jamais dans $C_2$.}
+  \texte{Deux intégrateurs bouclés, un de chaque sorte : pôles exactement sur le cercle unité, donc un oscillateur ; amorti, un filtre du second ordre.}
+  \condition{ALI idéal, établi avant la fin de chaque phase.}
+  \avec{$\varphi_1$ et $\varphi_2$ horloges sans recouvrement, de fréquence $f_h$.}
+  \dessin{Physique/filtre_commute_integrateur}
+  \voir{filtre-commute-passe-bas, elec-ali-integrateur, z-integrateurs, filtre-variable-etat}
+  \motscles{masse virtuelle, parasites, intégrateur sans retard, circuit intégré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-ampli-reel}{Sallen et Key avec un amplificateur réel}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Au-delà de sa bande, l'amplificateur n'impose plus rien. Le signal passe alors par le condensateur relié à la sortie :}
+  \formule{\abs{H}\to\frac{R_s}{R+R_s}}
+  \texte{Le gain cesse de tomber, puis remonte jusqu'à ce palier. Exemple, coupure à $10$ kHz : minimum de $-47$ dB vers $190$ kHz, palier à $-34$ dB.}
+  \texte{Remèdes : $R$ plus grande, amplificateur plus rapide, ou un simple circuit $RC$ derrière. La cellule de Rauch, dont le condensateur d'entrée va à la masse, remonte bien moins.}
+  \avec{$R_s$ résistance de sortie de l'amplificateur, sans boucle. Dessin : gain $1$, $R=5$ k$\Omega$, $4{,}5$ et $2{,}25$ nF, produit gain-bande $1$ MHz, $R_s=100\ \Omega$.}
+  \dessin{Physique/filtre_ampli_reel}
+  \voir{elec-ali-sallen-key, filtre-rauch, elec-ali-gain-bande, filtre-technique-dimensionner}
+  \motscles{réjection, haute fréquence, remontée, impédance de sortie}
   \ajout
 \end{fiche}
 

@@ -1,0 +1,292 @@
+\Formulaire{Physique}{Électronique}{Conversion analogique-numérique}
+
+\Rubrique{Précision}
+
+\begin{fiche}{can-caracteristique}{Caractéristique d'un convertisseur}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Pas de quantification}{}{q=\frac{U_{\max}-U_{\min}}{2^n}}{$0$ à $4$ V, $3$ bits : $0{,}5$ V}
+  \ligne{Code}{}{N=\left\lfloor\frac{u-U_{\min}}{q}\right\rfloor=\sum_{k=0}^{n-1}b_k\,2^k}{$2{,}7$ V : $N=5$, soit $101$}
+  \ligne{Tension représentée}{}{\hat u=U_{\min}+\left(N+\frac12\right)q}{$2{,}75$ V}
+  \ligne{Erreur}{}{\abs{u-\hat u}\leq\frac q2}{$-0{,}05$ V}
+  \texte{Le demi-pas ajouté place $\hat u$ au milieu de la marche : l'erreur est centrée. Sans lui, elle va de $0$ à $q$.}
+  \condition{$U_{\min}\leq u<U_{\max}$ ; au-delà, le code reste bloqué à $0$ ou $2^n-1$.}
+  \avec{$n$ nombre de bits, $U_{\max}-U_{\min}$ pleine échelle, $b_{n-1}$ bit de poids fort.}
+  \dessin{Physique/can_caracteristique}
+  \voir{elec-numerisation, elec-bruit-quantification, can-non-linearite}
+  \motscles{pas, quantum, code, pleine échelle, LSB, MSB}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-decalage-gain}{Erreurs de décalage et de gain}
+  \nature{formule}
+  \colonnes{Défaut}{Expression}{Effet}
+  \ligne{Décalage}{}{\frac{V_1-V_1^{\text{idéal}}}{q}}{Caractéristique translatée}
+  \ligne{Gain}{}{\frac{V_{2^n-1}-V_1}{(2^n-2)\,q}-1}{Pente changée}
+  \texte{Une droite les décrit toutes deux : deux tensions connues suffisent à les corriger par le calcul, $N'=a\,N+b$.}
+  \texte{La correction ne rend pas la plage perdue : les codes extrêmes ne servent plus.}
+  \avec{$V_k$ seuil d'entrée qui fait passer du code $k-1$ au code $k$. Dessin : droites par le milieu des marches ; décalage de $1{,}2\,q$, gain de $+20\ \%$.}
+  \dessin{Physique/can_decalage_gain}
+  \voir{can-caracteristique, can-non-linearite, elec-ali-defauts}
+  \motscles{offset, étalonnage, calibration, pente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-non-linearite}{Non-linéarités différentielle et intégrale}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression, en pas $q$}{Sens}
+  \ligne{Différentielle, DNL}{}{d_k=\frac{V_{k+1}-V_k}{q}-1}{Largeur de la marche $k$}
+  \ligne{Intégrale, INL}{}{D_k=\frac{V_k-V_1}{q}-(k-1)=\sum_{i=1}^{k-1}d_i}{Écart du seuil $k$ à la droite}
+  \ligne{Code absent}{}{d_k=-1}{Le code $k$ ne sort jamais}
+  \texte{Tous les codes existent si $\abs{D_k}<\frac12$ partout.}
+  \texte{L'INL déforme la sinusoïde, donc crée des harmoniques ; la DNL se comporte plutôt comme un bruit.}
+  \condition{décalage et gain corrigés d'abord ; $q$ est alors le pas moyen.}
+  \avec{$V_k$ seuil entre les codes $k-1$ et $k$. Dessin : DNL de $-1$ au code $5$, INL jusqu'à $\pm0{,}5$.}
+  \dessin{Physique/can_non_linearite}
+  \voir{can-decalage-gain, can-spectre, can-approximations}
+  \motscles{DNL, INL, code manquant, monotonie, linéarité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-spectre}{Lire la qualité d'un convertisseur sur un spectre}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression, en dB}{Sur le dessin}
+  \ligne{Signal sur bruit, SNR}{}{10\log\frac{P_1}{P_b}}{dessin : $62{,}0$ dB}
+  \ligne{Distorsion, THD}{}{10\log\frac{\sum_{h\geq2}P_h}{P_1}}{dessin : $-59{,}4$ dB}
+  \ligne{Signal sur bruit et distorsion, SNDR}{}{10\log\frac{P_1}{P_b+\sum_{h\geq2}P_h}}{dessin : $57{,}5$ dB}
+  \ligne{Raie parasite, SFDR}{}{10\log\frac{P_1}{\max P_{\text{autre raie}}}}{dessin : $60{,}0$ dB}
+  \ligne{Bits effectifs, ENOB}{}{\frac{\text{SNDR}-1{,}76}{6{,}02}}{dessin : $9{,}3$ bits sur $10$}
+  \texte{Le plancher lu n'est pas le bruit : il est $10\log\frac{N}{2}$ plus bas, car le bruit se partage entre $\frac{N}{2}$ raies.}
+  \condition{sinusoïde proche de la pleine échelle, nombre entier de périodes dans $N$ points.}
+  \avec{$P_1$ puissance du fondamental, $P_h$ de l'harmonique $h$, $P_b$ du bruit entre $0$ et $\frac{f_e}{2}$. Dessin : $10$ bits, $f_e=10$ MHz, $N=1024$.}
+  \dessin{Physique/can_spectre}
+  \voir{elec-bruit-quantification, can-budget-bruit, technique-fourier-lire-fft}
+  \motscles{SNR, SNDR, SINAD, THD, SFDR, ENOB, nombre de bits effectifs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-budget-bruit}{Budget de bruit d'un convertisseur}
+  \nature{formule}
+  \texte{Bruits indépendants : les variances s'ajoutent, pas les écarts types.}
+  \colonnes{Source}{Variance}{Exemple}
+  \ligne{Quantification}{}{\frac{q^2}{12}}{$19{,}9\cdot10^{-9}\ \mathrm{V^2}$}
+  \ligne{Échantillonnage}{}{\frac{k_BT}{C}}{$4{,}1\cdot10^{-9}\ \mathrm{V^2}$}
+  \ligne{Gigue de l'horloge}{}{\frac{(2\pi f\,A\,\sigma_t)^2}{2}}{$2{,}0\cdot10^{-9}\ \mathrm{V^2}$}
+  \ligne{Bruit blanc}{}{S_0\,(f_2-f_1)}{}
+  \ligne{Bruit en 1/f}{}{K_f\,\ln\frac{f_2}{f_1}}{}
+  \texte{Exemple : $72{,}8$ dB au lieu de $74$, soit $11{,}8$ bits effectifs sur $12$. Gigue seule : $\text{SNR}=-20\log(2\pi f\sigma_t)$, quelle que soit l'amplitude.}
+  \avec{$A$ amplitude, $f$ fréquence du signal, $\sigma_t$ écart type des instants ; densités $S_0$ et $\frac{K_f}{f}$ en $\mathrm{V^2\cdot Hz^{-1}}$. Exemple : $12$ bits, $A=1$ V, $2$ V de pleine échelle, $C=1$ pF, $300$ K, $10$ MHz, $1$ ps.}
+  \dessin{Physique/can_gigue}
+  \voir{elec-bruit-quantification, bruit-sources, can-spectre, can-echantillonneur}
+  \motscles{gigue, jitter, bruit thermique, kT/C, somme des variances}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-echantillonneur}{Échantillonneur-bloqueur}
+  \nature{formule}
+  \colonnes{Contrainte}{Expression}{Exemple}
+  \ligne{Bruit gardé par C}{}{\sigma=\sqrt{\frac{k_BT}{C}}}{$1$ pF : $64$ µV}
+  \ligne{Pas plus de bruit que l'arrondi}{}{C\geq\frac{12\,k_BT\,2^{2n}}{(\Delta U)^2}}{$12$ bits, $1$ V : $0{,}83$ pF}
+  \ligne{Établi à un demi-pas près}{}{t_s\geq(n+1)\ln2\;R_{\text{on}}C}{$12$ bits : $9{,}0\,R_{\text{on}}C$}
+  \ligne{Dérive pendant le blocage}{}{\frac{I_f\,t_b}{C}\leq\frac q2}{}
+  \texte{Un bit de plus : $C$ quatre fois plus grand. $16$ bits : $0{,}21$ nF.}
+  \texte{Le bruit $\frac{k_BT}{C}$ ne dépend pas de $R_{\text{on}}$ : plus de résistance, plus de bruit, mais moins de bande.}
+  \avec{$\Delta U$ pleine échelle, $t_s$ durée de suivi, $t_b$ de blocage, $I_f$ courant de fuite, $T=300$ K.}
+  \dessin{Physique/can_echantillonneur}
+  \dessin{Physique/can_echantillonneur_signaux}
+  \voir{can-budget-bruit, transistor-porte-transmission, elec-charge-rc}
+  \motscles{sample and hold, kT/C, temps d'établissement, bloqueur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Suréchantillonnage}
+
+\begin{fiche}{can-mise-en-forme}{Suréchantillonner et mettre en forme le bruit}
+  \nature{formule}
+  \texte{Le bruit de quantification s'étale jusqu'à $\frac{f_e}{2}$. Un bouclage d'ordre $L$ le repousse vers le haut :}
+  \formule{S(f)=\frac{q^2}{6\,f_e}\left(2\sin\frac{\pi f}{f_e}\right)^{2L}\qquad0\leq f\leq\frac{f_e}{2}}
+  \texte{Reste dans la bande, après filtrage numérique :}
+  \formule{\sigma_B^2\approx\frac{q^2}{12}\,\frac{\pi^{2L}}{2L+1}\,\frac{1}{M^{2L+1}}\qquad M=\frac{f_e}{2B}}
+  \colonnes{Ordre}{Doubler $f_e$ rapporte}{Rapport signal sur bruit}
+  \ligne{0, suréchantillonnage seul}{}{3\ \text{dB},\quad\tfrac12\ \text{bit}}{$1$ bit, $M=128$ : $28{,}9$ dB}
+  \ligne{1}{}{9\ \text{dB},\quad1{,}5\ \text{bit}}{$1$ bit, $M=128$ : $65{,}8$ dB}
+  \ligne{2}{}{15\ \text{dB},\quad2{,}5\ \text{bits}}{$1$ bit, $M=128$ : $100$ dB}
+  \ligne{3}{}{21\ \text{dB},\quad3{,}5\ \text{bits}}{$1$ bit, $M=128$ : $134$ dB}
+  \condition{$M\gg1$, erreur assimilée à un bruit blanc ; valeurs théoriques.}
+  \avec{$B$ bande du signal, $q$ pas du quantificateur. Densité tracée en dB, rapportée à $\frac{q^2}{6f_e}$ ; $M=32$.}
+  \dessin{Physique/can_mise_en_forme}
+  \dessin{Physique/can_surechantillonnage}
+  \voir{elec-bruit-quantification, can-sigma-delta}
+  \motscles{OSR, noise shaping, bruit de quantification, étalement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{can-sigma-delta}{Convertisseur sigma-delta}
+  \nature{formule}
+  \texte{L'intégrateur accumule l'écart entre l'entrée et la sortie à un bit ; la boucle force cet écart à rester nul en moyenne.}
+  \formule{Y(z)=z^{-1}\,X(z)+(1-z^{-1})\,E(z)}
+  \formule{y_n=x_{n-1}+e_n-e_{n-1}}
+  \texte{Le signal ressort intact, retardé ; l'erreur est dérivée, donc petite aux basses fréquences. Un passe-bas numérique l'ôte et réduit la cadence.}
+  \texte{Un bit : deux niveaux, toujours alignés, donc aucun défaut de linéarité. Ordre $3$ et plus : la boucle peut devenir instable.}
+  \condition{$\abs{x}<V_{\text{ref}}$.}
+  \avec{$e$ erreur d'arrondi, $X$, $Y$, $E$ transformées en $z$. Dessin : $0{,}8\,V_{\text{ref}}$, $96$ échantillons par période.}
+  \dessin{Physique/can_sigma_delta}
+  \dessin{Physique/can_sigma_delta_signal}
+  \voir{can-mise-en-forme, z-regles, elec-moyenne-glissante}
+  \motscles{delta-sigma, modulateur, décimation, un bit, boucle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Architectures}
+
+\begin{fiche}[large]{can-architectures}{Choisir une architecture de convertisseur}
+  \nature{formule}
+  \colonnes{Architecture}{Comparateurs, puis coups d'horloge}{Ce qui la limite}
+  \ligne{Parallèle, flash}{}{2^n-1\qquad1}{Surface, consommation : doublées à chaque bit}
+  \ligne{Pipeline}{}{\sum_{i}\left(2^{M_i}-1\right)\qquad1}{Précision du gain entre étages ; retard de quelques coups}
+  \ligne{Approximations successives}{}{1\qquad n+1}{Appariement des condensateurs}
+  \ligne{Sigma-delta, un bit}{}{1\qquad M=\frac{f_e}{2B}}{Horloge rapide, bande étroite}
+  \ligne{Double rampe}{}{1\qquad\text{jusqu'à }2^{n+1}}{Lenteur}
+  \texte{$12$ bits : $4095$ comparateurs en parallèle, $45$ en trois étages de $4$ bits, un seul en $13$ coups.}
+  \avec{$n$ nombre de bits, $M_i$ bits de l'étage $i$. Dessin : ordres de grandeur.}
+  \dessin{Physique/can_domaines}
+  \voir{elec-can, can-flash, can-pipeline, can-approximations, can-sigma-delta}
+  \motscles{comparaison, compromis, vitesse, résolution, consommation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-flash}{Convertisseur parallèle (flash)}
+  \nature{formule}
+  \texte{L'entrée est comparée à tous les seuils à la fois :}
+  \formule{V_k=k\,\frac{V_{\text{ref}}}{2^n}\qquad k=1,\dots,2^n-1}
+  \formule{N=\sum_{k=1}^{2^n-1}T_k}
+  \texte{$N$ : nombre de comparateurs à $1$, comme la hauteur d'un thermomètre ; le codeur l'écrit en binaire.}
+  \texte{Décalage permis à chaque comparateur : $\frac q2$. $8$ bits, $1$ V : $255$ comparateurs à moins de $2$ mV.}
+  \avec{$T_k=1$ si $u>V_k$, sinon $0$. Dessin : $n=2$.}
+  \dessin{Physique/can_flash}
+  \voir{can-architectures, elec-comparateur, can-pipeline}
+  \motscles{échelle de résistances, code thermomètre, comparateur, rapide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-approximations}{Approximations successives à condensateurs}
+  \nature{formule}
+  \texte{1. \textbf{Échantillonner} : interrupteur fermé, tous les condensateurs reliés à $u$. 2. \textbf{Isoler} le nœud commun : sa charge ne change plus. 3. \textbf{Essayer} chaque bit, du plus fort au plus faible : relier son condensateur à $V_{\text{ref}}$, les autres à la masse.}
+  \formule{v_X=-u+V_{\text{ref}}\sum_{k=0}^{n-1}\frac{b_k\,2^k}{2^n}}
+  \texte{Garder le bit si $v_X\leq0$, sinon le remettre à $0$. À la fin, $\abs{v_X}<q$.}
+  \texte{Les mêmes condensateurs servent d'échantillonneur et de convertisseur numérique analogique. Seuls comptent leurs rapports, justes à $0{,}1\ \%$ environ sur une puce.}
+  \condition{$0\leq u<V_{\text{ref}}$ ; aucune fuite pendant la conversion.}
+  \avec{condensateurs $C$, $2C$, $4C$… et un dernier $C$ qui complète la somme à $2^nC$. Dessin : $n=4$.}
+  \dessin{Physique/can_sar}
+  \voir{elec-can, elec-cna, can-echantillonneur, filtre-capacites-commutees}
+  \motscles{SAR, redistribution de charge, CNA capacitif, dichotomie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-pipeline}{Convertisseur pipeline}
+  \nature{formule}
+  \texte{Chaque étage code grossièrement, soustrait ce qu'il a codé et amplifie le reste :}
+  \formule{x_{i+1}=2^{M_i}\,(x_i-\hat x_i)}
+  \formule{\hat u=\hat x_1+\frac{\hat x_2}{2^{M_1}}+\frac{\hat x_3}{2^{M_1+M_2}}+\cdots}
+  \texte{Le code complet met bout à bout ceux des étages. Le gain $2^{M_i}$ ramène le reste à la pleine échelle.}
+  \texte{Exemple, deux étages de $2$ bits, $-1$ à $1$ V, $u=0{,}30$ V : code $10$, $\hat x_1=0{,}25$ V ; reste $x_2=0{,}20$ V, code $10$. Sortie $1010$, soit $0{,}3125$ V.}
+  \texte{Tous les étages travaillent en même temps, sur des échantillons successifs : un résultat par coup d'horloge.}
+  \avec{$M_i$ bits de l'étage $i$, $\hat x_i$ tension que représente son code. Graphe : $M_1=2$.}
+  \dessin{Physique/can_pipeline}
+  \dessin{Physique/can_residu}
+  \voir{can-architectures, can-flash, can-caracteristique}
+  \motscles{étages, résidu, latence, gain entre étages}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{can-facteur-merite}{Facteur de mérite}
+  \nature{formule}
+  \formule{F=\frac{P}{2^{\text{ENOB}}\,f_e}}
+  \formule{F_{\text{dB}}=\text{SNDR}+10\log\frac{B}{P}}
+  \texte{$F$, énergie par niveau distingué : plus il est petit, meilleur est le convertisseur. $5$ mW, $100$ MHz, $11$ bits effectifs : $24$ fJ.}
+  \texte{$F_{\text{dB}}$, plus il est grand, mieux c'est ; il convient aux fortes résolutions, où le bruit thermique fait payer quatre fois plus chaque bit.}
+  \avec{$P$ puissance consommée, en watts ; $B$ bande du signal, en hertz ; ENOB et SNDR mesurés, pas annoncés.}
+  \voir{can-spectre, can-architectures, technique-can-repartir}
+  \motscles{énergie par conversion, Walden, Schreier, consommation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{technique-can-repartir}{Répartir l'effort entre filtre et convertisseur}
+  \nature{méthode}
+  \texte{Besoin : $B=5$ MHz, $70$ dB de rapport signal sur bruit, repliement affaibli de $60$ dB, $1$ dB d'ondulation.}
+  \texte{1. \textbf{Gabarit}. La première fréquence repliée dans la bande est $f_e-B$.}
+  \texte{2. \textbf{Ordre du filtre}, Tchebychev :}
+  \formule{m\geq\frac{\operatorname{argch}\sqrt{\frac{10^{6}-1}{10^{0{,}1}-1}}}{\operatorname{argch}\frac{f_e-B}{B}}}
+  \texte{3. \textbf{Bits}, suréchantillonnage compris :}
+  \formule{n\geq\frac{70-1{,}76-10\log\frac{f_e}{2B}}{6{,}02}}
+  \texte{4. \textbf{Puissance}, ici $2$ mW par ordre et $F=50$ fJ : $P=2\,m+F\,2^nf_e$.}
+  \colonnes{$f_e$}{Ordre, bits}{Puissance}
+  \ligne{12 MHz}{}{m=10,\quad n=12}{$P=22{,}5$ mW}
+  \ligne{20 MHz}{}{m=5,\quad n=11}{$P=12{,}0$ mW}
+  \ligne{80 MHz}{}{m=3,\quad n=10}{$P=10{,}1$ mW}
+  \ligne{320 MHz}{}{m=2,\quad n=9}{$P=12{,}2$ mW}
+  \texte{Au plus juste, le filtre coûte cher ; trop vite, c'est le convertisseur.}
+  \voir{filtre-ordre, elec-bruit-quantification, can-facteur-merite}
+  \motscles{anti-repliement, dimensionner, compromis, exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-can-secteur}{Le secteur replié dans un signal lent}
+  \nature{méthode}
+  \texte{Un signal utile de $0$ à $20$ Hz traîne un reste de $50$ Hz. L'échantillonner à $60$ Hz respecte Shannon pour le signal, pas pour le parasite :}
+  \formule{f'=\abs{50-60}=10\ \text{Hz}}
+  \texte{Il tombe dans la bande utile : aucun filtre numérique ne l'ôtera sans abîmer le signal.}
+  \colonnes{$f_e$}{Le $50$ Hz devient}{Remède}
+  \ligne{50 Hz}{}{\text{une constante}}{Aucun : c'est un décalage}
+  \ligne{60 Hz}{}{10\ \text{Hz}}{Aucun}
+  \ligne{250 Hz}{}{50\ \text{Hz}}{Moyenne glissante sur $5$ points ; $-2{,}3$ dB à $20$ Hz}
+  \texte{Règle : passe-bas analogique, puis $f_e$ multiple de $50$ Hz et assez grande ; la moyenne sur $20$ ms efface alors le secteur et ses harmoniques.}
+  \avec{dessin : électrocardiogramme de synthèse, parasite de $0{,}1$ mV.}
+  \dessin{Physique/can_secteur}
+  \voir{elec-shannon, elec-moyenne-glissante, can-chaine}
+  \motscles{50 Hz, repliement, électrocardiogramme, parasite, anti-repliement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vocabulaire}
+
+\begin{fiche}{can-signaux}{Quatre natures de signaux}
+  \nature{définition}
+  \colonnes{Signal}{Temps, puis amplitude}{Où}
+  \ligne{Analogique}{}{\text{continu}\qquad\text{continue}}{Capteur}
+  \ligne{Échantillonné}{}{\text{discret}\qquad\text{continue}}{Capacités commutées}
+  \ligne{Quantifié}{}{\text{continu}\qquad\text{discrète}}{Sortie d'un comparateur, d'un CNA}
+  \ligne{Numérique}{}{\text{discret}\qquad\text{discrète}}{Calculateur}
+  \texte{Échantillonner ne perd rien si la fréquence suffit (Shannon). Quantifier perd toujours.}
+  \avec{CNA : convertisseur numérique analogique. Dessin : pas de $1$ V.}
+  \dessin{Physique/can_signaux}
+  \voir{elec-shannon, can-caracteristique, elec-bruit-quantification}
+  \motscles{temps discret, amplitude discrète, échantillonnage, quantification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{can-chaine}{Chaîne d'acquisition et de restitution}
+  \nature{définition}
+  \texte{\textbf{Gain} : amène le signal à la pleine échelle, sinon des bits ne servent pas. \textbf{Anti-repliement} : passe-bas analogique, coupe tout au-delà de $f_e-B$. \textbf{Échantillonneur-bloqueur} : fige la tension pendant la conversion.}
+  \texte{\textbf{CAN} : donne le code. \textbf{CNA bloqueur} : rend un escalier. \textbf{Lissage} : ôte les copies du spectre autour de $f_e$, $2f_e$…}
+  \avec{$f_e$ fréquence d'échantillonnage, $B$ bande du signal, $n$ nombre de bits ; CAN, CNA : convertisseurs analogique numérique et numérique analogique.}
+  \dessin{Physique/can_chaine}
+  \voir{elec-shannon, can-echantillonneur, echantillonnage-interpolation, technique-can-repartir}
+  \motscles{acquisition, restitution, anti-repliement, lissage, instrumentation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{can-recepteurs}{Récepteurs : hétérodyne, conversion directe}
+  \nature{définition}
+  \texte{\textbf{Hétérodyne} : un mélangeur ramène la porteuse $f_p$ à une fréquence intermédiaire fixe $f_i$, où le filtre est facile à faire. Une seconde fréquence y arrive aussi, l'image, à ôter avant le mélangeur :}
+  \formule{f_{\text{image}}=f_p-2f_i}
+  \texte{\textbf{Conversion directe} : mélanger par la porteuse elle-même, en phase et en quadrature. Deux passe-bas, deux convertisseurs, pas d'image ; mais décalages continus et bruit en $1/f$ tombent sur le signal.}
+  \formule{s(t)=I\cos(2\pi f_pt)-Q\sin(2\pi f_pt)\ \longrightarrow\ \frac I2,\ \frac Q2}
+  \avec{oscillateur local à $f_p-f_i$ ; à $f_p+f_i$, l'image est à $f_p+2f_i$. $I$ et $Q$ varient lentement devant $f_p$.}
+  \dessin{Physique/can_recepteurs}
+  \voir{elec-modulations-numeriques, elec-detection-synchrone, can-chaine}
+  \motscles{fréquence image, fréquence intermédiaire, IQ, quadrature, radio, zéro FI}
+  \ajout
+\end{fiche}
