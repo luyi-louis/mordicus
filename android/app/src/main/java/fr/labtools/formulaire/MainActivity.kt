@@ -3,6 +3,8 @@ package fr.labtools.formulaire
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -84,10 +86,19 @@ class MainActivity : Activity() {
             return WebResourceResponse("text/plain", "utf-8", 404, "Not packaged", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
 
-        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = !request.url.toString().startsWith(ORIGIN)
+        // Nothing outside the package is loaded here. The project's own page, when touched, goes to the phone's browser.
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            val url = request.url.toString()
+            if (url.startsWith(ORIGIN)) return false
+            if (url == PROJECT && request.hasGesture()) try {
+                startActivity(Intent(Intent.ACTION_VIEW, request.url))
+            } catch (_: ActivityNotFoundException) { /* no browser on this phone */ }
+            return true
+        }
     }
 
     private companion object {
+        const val PROJECT = "https://github.com/luyi-louis/mordicus"
         val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2")
     }
 }

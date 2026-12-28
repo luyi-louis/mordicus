@@ -293,7 +293,8 @@ const screens = {
     const count = PAST.all().reduce((n, s) => n + s.a.length, 0);
     return { title: "Paramètres", html: `<div style="height:16px"></div>` + choice("theme", "Thème", [["auto", "Système", "auto"], ["light", "Clair"], ["dark", "Sombre"]]) + choice("size", "Taille du texte", [[1, "Normale", 1], [1.15, "Grande"], [1.3, "Très grande"]])
       + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
-      + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`, // Louis's wording: version, first name, licence, nothing else; third-party licences travel in the package (vendor/, fonts/)
+      + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`
+      + `<h2>Autour de la prépa</h2><p>Le livre, gratuit.</p><a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
       ready(view) { view.addEventListener("change", e => { store.set(e.target.name, e.target.name === "size" ? Number(e.target.value) : e.target.value); applyTheme(); if (e.target.name === "size") refit(); });
         view.addEventListener("click", e => { const b = e.target.closest("[data-erase]"); if (!b) return; // two taps
           if (!b.dataset.erase) { b.dataset.erase = "sure"; b.textContent = "Toucher encore : scores, orientations et erreurs effacés"; return; }
