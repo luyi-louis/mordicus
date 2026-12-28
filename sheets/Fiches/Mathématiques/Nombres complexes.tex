@@ -1,0 +1,828 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Nombres complexes}
+
+\Rubrique{Écritures et opérations}
+
+\begin{fiche}{complexe-formes}{Formes algébrique, trigonométrique, exponentielle}
+  \nature{formule}
+  \colonnes{Forme}{Formule}{Précision}
+  \ligne{Algébrique}{}{z=x+\ii\,y}{$x=\operatorname{Re}z$ et $y=\operatorname{Im}z$, réels}
+  \ligne{Trigonométrique}{}{z=\rho\,(\cos\theta+\ii\sin\theta)}{$\rho>0$}
+  \ligne{Exponentielle}{}{z=\rho\,\e^{\ii\theta}}{$\rho>0$, $\theta$ en radians}
+  \ligne{Vers l'algébrique}{}{\begin{cases}x=\rho\cos\theta\\ y=\rho\sin\theta\end{cases}}{}
+  \ligne{Module}{}{\rho=\abs{z}=\sqrt{x^2+y^2}}{}
+  \ligne{Argument}{}{\begin{cases}\cos\theta=x/\rho\\ \sin\theta=y/\rho\end{cases}}{$z\neq0$ ; $\theta$ modulo $2\pi$}
+  \texte{$0$ n'a pas d'argument. Un module est positif : $-2\,\e^{\ii\theta}$ s'écrit $2\,\e^{\ii(\theta+\pi)}$.}
+  \dessin[6cm]{Mathématiques/nombre_complexe_formes}
+  \voir{trigo-euler, reciproque-argument-complexe, plan-polaire-cartesien, complexe-module-argument}
+  \motscles{module, argument, affixe, partie réelle, partie imaginaire, conversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-operations}{Somme, produit, quotient, puissance}
+  \nature{formule}
+  \colonnes{Opération}{Forme algébrique}{Forme exponentielle}
+  \ligne{Somme}{z+z'}{(x+x')+\ii\,(y+y')}{repasser en algébrique}
+  \ligne{Produit}{z\,z'}{(x\,x'-y\,y')+\ii\,(x\,y'+x'\,y)}{$\rho\,\rho'\,\e^{\ii(\theta+\theta')}$}
+  \ligne{Quotient}{\frac{z}{z'}}{\frac{x\,x'+y\,y'}{x'^2+y'^2}+\ii\,\frac{x'\,y-x\,y'}{x'^2+y'^2}}{$\dfrac{\rho}{\rho'}\,\e^{\ii(\theta-\theta')}$}
+  \ligne{Puissance}{z^n}{\sum_{k=0}^{n}\binom{n}{k}\,x^{n-k}\,(\ii\,y)^k}{$\rho^n\,\e^{\ii n\theta}$}
+  \texte{Additionner en algébrique, multiplier en exponentielle. Multiplier par $z'$, c'est tourner de $\arg z'$ et dilater de $\abs{z'}$.}
+  \condition{$z'\neq0$ pour le quotient ; $n\in\N$, et en exponentielle $n\in\Z$ si $z\neq0$.}
+  \dessin[12cm]{Mathématiques/nombre_complexe_somme_produit}
+  \voir{trigo-moivre, denombrement-binome-newton, plan-transformations, complexe-inverse}
+  \motscles{addition, multiplication, division, parallélogramme, rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-conjugue}{Conjugué}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Conjugué}{}{\overline z=x-\ii\,y=\rho\,\e^{-\ii\theta}}{}
+  \ligne{Partie réelle}{}{\operatorname{Re}z=\frac{z+\overline z}{2}}{}
+  \ligne{Partie imaginaire}{}{\operatorname{Im}z=\frac{z-\overline z}{2\,\ii}}{}
+  \ligne{Module}{}{z\,\overline z=\abs{z}^2=x^2+y^2}{}
+  \ligne{Somme}{}{\overline{\sum_{k=1}^{n}z_k}=\sum_{k=1}^{n}\overline{z_k}}{}
+  \ligne{Produit}{}{\overline{\prod_{k=1}^{n}z_k}=\prod_{k=1}^{n}\overline{z_k}}{}
+  \ligne{Quotient, $z'\neq0$}{}{\overline{\left(\frac{z}{z'}\right)}=\frac{\overline z}{\overline{z'}}}{}
+  \texte{Symétrie par rapport à l'axe réel.}
+  \dessin[6.5cm]{Mathématiques/nombre_complexe_conjugue}
+  \voir{trigo-euler, complexe-caracterisations}
+  \motscles{z barre, symétrie, demi-somme, formules d'Euler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-module}{Règles du module}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Conjugué, opposé}{}{\abs{\overline z}=\abs{-z}=\abs{z}}{}
+  \ligne{Produit}{}{\Bigl\lvert\prod_{k=1}^{n}z_k\Bigr\rvert=\prod_{k=1}^{n}\abs{z_k}}{}
+  \ligne{Quotient, $z'\neq0$}{}{\abs{\frac{z}{z'}}=\frac{\abs{z}}{\abs{z'}}}{}
+  \ligne{Puissance, $n\in\N$}{}{\abs{z^n}=\abs{z}^n}{}
+  \ligne{Produit de deux sommes de carrés}{}{(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2}{}
+  \avec{$a,b,c,d$ réels. La dernière formule est $\abs{(a+\ii b)(c+\ii d)}^2$.}
+  \voir{complexe-module-somme, complexe-inegalite-triangulaire, complexe-module-argument}
+  \motscles{module d'un produit, module d'un quotient, module d'une puissance, Lagrange}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-module-somme}{Module d'une somme, au carré}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Avec le conjugué}{}{\abs{z\pm z'}^2=\abs{z}^2+\abs{z'}^2\pm2\operatorname{Re}(z\,\overline{z'})}{}
+  \ligne{Avec l'angle}{}{\abs{z\pm z'}^2=\abs{z}^2+\abs{z'}^2\pm2\,\abs{z}\,\abs{z'}\cos\varphi}{}
+  \ligne{Parallélogramme}{}{\abs{z+z'}^2+\abs{z-z'}^2=2\,\abs{z}^2+2\,\abs{z'}^2}{}
+  \avec{$\varphi=\arg z-\arg z'$, avec $z$ et $z'$ non nuls.}
+  \texte{$\abs{z-z'}$ est la distance des deux points : avec le signe moins, c'est la loi des cosinus. Le terme en $\cos\varphi$ est celui des interférences.}
+  \dessin[6.5cm]{Mathématiques/nombre_complexe_diagonales}
+  \voir{complexe-inegalite-triangulaire, plan-triangle-quelconque, trigo-factorisation-angle-moitie}
+  \motscles{module d'une différence, identité du parallélogramme, Al-Kashi, distance, interférences}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-argument}{Règles de l'argument}
+  \nature{formule}
+  \colonnes{Nombre}{Argument, modulo $2\pi$}{}
+  \ligne{Produit}{}{\arg\Bigl(\prod_{k=1}^{n}z_k\Bigr)=\sum_{k=1}^{n}\arg z_k}{}
+  \ligne{Quotient}{}{\arg\frac{z}{z'}=\arg z-\arg z'}{}
+  \ligne{Puissance, $n\in\Z$}{}{\arg(z^n)=n\arg z}{}
+  \ligne{Conjugué, inverse}{}{\arg\overline z=\arg\frac1z=-\arg z}{}
+  \ligne{Opposé}{}{\arg(-z)=\arg z+\pi}{}
+  \ligne{Produit par $\ii$}{}{\arg(\ii\,z)=\arg z+\frac{\pi}{2}}{}
+  \ligne{Produit par $\lambda>0$}{}{\arg(\lambda\,z)=\arg z}{}
+  \condition{tous les nombres sont non nuls.}
+  \dessin[5cm]{Mathématiques/nombre_complexe_regles_argument}
+  \voir{complexe-module-argument, complexe-argument-principal}
+  \motscles{argument d'un produit, argument d'un quotient, somme des arguments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-inverse}{Inverse}
+  \nature{formule}
+  \formule{\frac1z=\frac{\overline z}{\abs{z}^2}=\frac{x-\ii\,y}{x^2+y^2}=\frac1\rho\,\e^{-\ii\theta}}
+  \texte{Module inversé, argument opposé : $\frac1z$ est sur la demi-droite qui porte $\overline z$. Ce qui est dans le cercle unité passe dehors, et inversement.}
+  \texte{Exemple : une impédance inductive, d'argument positif, a une admittance d'argument négatif.}
+  \condition{$z\neq0$.}
+  \dessin{Mathématiques/nombre_complexe_inverse}
+  \voir{complexe-inversion-image, complexe-technique-conjugue}
+  \motscles{un sur z, impédance, admittance, cercle unité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-puissances-de-i}{Puissances de $\ii$}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Carré}{}{\ii^2=-1}{}
+  \ligne{Inverse}{}{\frac1\ii=\ii^3=-\ii}{}
+  \ligne{Forme générale}{}{\ii^{\,4k+r}=\ii^{\,r},\quad\ii^{\,n}=\e^{\ii n\pi/2}}{}
+  \ligne{Quatre de suite}{}{\sum_{k=n}^{n+3}\ii^{\,k}=0}{}
+  \ligne{Carrés à retenir}{}{(1\pm\ii)^2=\pm2\,\ii}{}
+  \ligne{Quotient à retenir}{}{\frac{1+\ii}{1-\ii}=\ii}{}
+  \condition{$k$, $n$, $r$ entiers relatifs.}
+  \texte{Multiplier par $\ii$, c'est tourner d'un quart de tour dans le sens direct.}
+  \dessin[6cm]{Mathématiques/nombre_complexe_puissances_i}
+  \motscles{i au carré, un sur i, quart de tour, multiplier par i}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-valeurs-usuelles}{Formes exponentielles à connaître}
+  \nature{formule}
+  \colonnes{Nombre}{Forme exponentielle}{}
+  \ligne{Moins un}{-1}{\e^{\ii\pi}}{}
+  \ligne{i et moins i}{\pm\ii}{\e^{\pm\ii\pi/2}}{}
+  \ligne{Un plus ou moins i}{1\pm\ii}{\sqrt2\,\e^{\pm\ii\pi/4}}{}
+  \ligne{Moins un plus ou moins i}{-1\pm\ii}{\sqrt2\,\e^{\pm3\ii\pi/4}}{}
+  \ligne{Racine de trois plus ou moins i}{\sqrt3\pm\ii}{2\,\e^{\pm\ii\pi/6}}{}
+  \ligne{Un plus ou moins i racine de trois}{1\pm\ii\sqrt3}{2\,\e^{\pm\ii\pi/3}}{}
+  \ligne{Moins un plus ou moins i racine de trois}{-1\pm\ii\sqrt3}{2\,\e^{\pm2\ii\pi/3}}{}
+  \ligne{Moins racine de trois plus ou moins i}{-\sqrt3\pm\ii}{2\,\e^{\pm5\ii\pi/6}}{}
+  \texte{Dessin : le demi-plan supérieur.}
+  \dessin[9cm]{Mathématiques/nombre_complexe_valeurs}
+  \voir{trigo-valeurs-remarquables, complexe-technique-exponentielle}
+  \motscles{1 plus i, racine de 3 plus i, identité d'Euler, module et argument usuels}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-inegalite-triangulaire}{Module d'une somme : bornes et cas d'égalité}
+  \nature{théorème}
+  \colonnes{Nom}{Inégalité}{}
+  \ligne{Somme de $n$ nombres}{}{\Bigl\lvert\sum_{k=1}^{n}z_k\Bigr\rvert\leq\sum_{k=1}^{n}\abs{z_k}}{}
+  \ligne{Deux nombres}{}{\bigl\lvert\abs{z}-\abs{z'}\bigr\rvert\leq\abs{z+z'}\leq\abs{z}+\abs{z'}}{}
+  \ligne{Avec $x$ et $y$}{}{\max(\abs{x},\abs{y})\leq\abs{x+\ii\,y}\leq\abs{x}+\abs{y}}{}
+  \texte{Égalité à droite si et seulement si les nombres non nuls ont tous le même argument. Égalité à gauche, pour deux nombres, si et seulement si leurs arguments diffèrent de $\pi$, ou si l'un des deux est nul.}
+  \texte{Dessin : $\abs{z'}$ fixé, $z+z'$ décrit un cercle de centre $z$.}
+  \avec{$x$, $y$ réels ; arguments modulo $2\pi$.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_inegalite}
+  \voir{fonction-inegalite-triangulaire, complexe-module}
+  \motscles{inégalité triangulaire, cas d'égalité, minoration du module, encadrer un module}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-caracterisations}{Réel, imaginaire pur, de module 1}
+  \nature{propriété}
+  \colonnes{Nombre}{Avec le conjugué}{Avec l'argument, $z\neq0$}
+  \ligne{Réel}{z\in\R}{\overline z=z}{$\arg z=0$ modulo $\pi$}
+  \ligne{Imaginaire pur}{z\in\ii\,\R}{\overline z=-z}{$\arg z=\frac{\pi}{2}$ modulo $\pi$}
+  \ligne{Réel positif}{z\in\R_+}{z=\abs{z}}{$\arg z=0$ modulo $2\pi$}
+  \ligne{De module 1}{\abs{z}=1}{\overline z=\frac1z}{quelconque}
+  \texte{$0$ est à la fois réel et imaginaire pur.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_lieux_simples}
+  \voir{complexe-technique-reel, complexe-cercle-unite}
+  \motscles{montrer qu'un complexe est réel, imaginaire pur, z barre égale z}
+  \ajout
+\end{fiche}
+
+\Rubrique{Exponentielle et puissances}
+
+\begin{fiche}{complexe-exponentielle}{Exponentielle d'un complexe}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Série}{}{\e^z=\sum_{n=0}^{+\infty}\frac{z^n}{n!}}{}
+  \ligne{Calcul}{}{\e^{x+\ii y}=\e^x\,(\cos y+\ii\sin y)}{}
+  \ligne{Module}{}{\abs{\e^z}=\e^{\operatorname{Re}z}}{}
+  \ligne{Argument}{}{\arg(\e^z)=\operatorname{Im}z\quad\text{modulo }2\pi}{}
+  \ligne{Conjugué}{}{\overline{\e^z}=\e^{\overline z}}{}
+  \ligne{Somme}{}{\e^{z+z'}=\e^z\,\e^{z'}}{}
+  \ligne{Période}{}{\e^{z+2\ii\pi}=\e^z}{}
+  \ligne{Dérivée, $t$ réel}{}{\frac{\dd}{\dd t}\,\e^{zt}=z\,\e^{zt}}{}
+  \texte{$\e^z$ n'est jamais nul. Dessin : $x$ constant donne un cercle, $y$ constant une demi-droite.}
+  \dessin[11.5cm]{Mathématiques/nombre_complexe_exponentielle}
+  \voir{trigo-euler, primitive-exponentielle-complexe, elec-notation-complexe}
+  \motscles{exp z, module d'une exponentielle, périodicité, série entière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-equation-exponentielle}{Résoudre $\e^z=a$}
+  \nature{formule}
+  \colonnes{Équation}{Solutions, $k\in\Z$}{}
+  \ligne{Cas général}{\e^z=a}{z=\ln\abs{a}+\ii\,(\arg a+2k\pi)}{}
+  \ligne{Exponentielle égale à 1}{\e^z=1}{z=2\ii k\pi}{}
+  \ligne{Exponentielle égale à moins 1}{\e^z=-1}{z=\ii\,(2k+1)\,\pi}{}
+  \ligne{Exponentielle égale à i}{\e^z=\ii}{z=\ii\left(\frac{\pi}{2}+2k\pi\right)}{}
+  \ligne{Exponentielle égale à un réel négatif}{\e^z=-2}{z=\ln2+\ii\,(2k+1)\,\pi}{}
+  \texte{Une infinité de solutions, sur une verticale, tous les $2\pi$. Aucune si $a=0$.}
+  \condition{$a\in\C$, $a\neq0$.}
+  \dessin[5cm]{Mathématiques/nombre_complexe_solutions_exp}
+  \voir{complexe-exponentielle, holomorphe-logarithme}
+  \motscles{logarithme d'un complexe, exp z égale, détermination}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-petits-pas}{$\e^{\ii\theta}$ par petits pas}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Exponentielle}{}{\e^{\ii\theta}=\lim_{n\to+\infty}\left(1+\frac{\ii\,\theta}{n}\right)^{\!n}}{}
+  \ligne{Module, $n$ pas}{}{\left(1+\frac{\theta^2}{n^2}\right)^{\!n/2}\to1}{}
+  \ligne{Argument, $n$ pas}{}{n\arctan\frac\theta n\to\theta}{}
+  \texte{Multiplier par $1+\frac{\ii\theta}{n}$, c'est avancer d'un petit pas perpendiculaire au rayon : $n$ pas suivent presque le cercle, sur un arc $\theta$.}
+  \texte{Dessin : $\theta=\pi$, avec $4$, $10$ et $40$ pas ; l'arrivée tend vers $\e^{\ii\pi}=-1$.}
+  \condition{$\theta\in\R$.}
+  \dessin[7cm]{Mathématiques/nombre_complexe_petits_pas}
+  \voir{complexe-exponentielle, suite-limites-usuelles}
+  \motscles{identité d'Euler, e puissance i pi, limite de 1 plus z sur n}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-puissances}{Suite des puissances $z^n$}
+  \nature{formule}
+  \formule{\sum_{k=0}^{n}z^k=\frac{1-z^{n+1}}{1-z}\quad(z\neq1)}
+  \formule{\sum_{n=0}^{+\infty}z^n=\frac{1}{1-z}\quad(\abs{z}<1)}
+  \texte{$z^n=\rho^n\,\e^{\ii n\theta}$ : à chaque rang, on tourne de $\theta$. $\abs{z}<1$, spirale vers $0$ ; $\abs{z}=1$, on reste sur le cercle ; $\abs{z}>1$, on s'éloigne.}
+  \texte{Dessin : $\theta=30^\circ$, $\rho=0{,}88$, $1$ et $1{,}07$.}
+  \dessin{Mathématiques/nombre_complexe_spirales}
+  \voir{trigo-moivre, suite-usuelles, complexe-technique-puissance}
+  \motscles{spirale, somme géométrique, Moivre, convergence de z puissance n}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-suite-limite}{Limite d'une suite de complexes}
+  \nature{propriété}
+  \texte{$z_n\to\ell$ veut dire $\abs{z_n-\ell}\to0$. Il faut et il suffit que les deux parties convergent :}
+  \formule{\operatorname{Re}z_n\to\operatorname{Re}\ell\ \text{ et }\ \operatorname{Im}z_n\to\operatorname{Im}\ell}
+  \texte{La convergence du module ne suffit pas : $\abs{\ii^n}=1$, mais $\ii^n$ tourne sans fin. Sauf vers $0$ : $z_n\to0\iff\abs{z_n}\to0$.}
+  \texte{Dessin : à partir d'un certain rang, tous les points sont dans le disque de rayon $\varepsilon$.}
+  \dessin{Mathématiques/nombre_complexe_limite}
+  \voir{complexe-puissances, suite-limite}
+  \motscles{convergence, suite complexe, partie réelle et partie imaginaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Racines}
+
+\begin{fiche}{complexe-racines-carrees}{Racines carrées d'un complexe}
+  \nature{formule}
+  \texte{$z^2=a$, avec $a=\alpha+\ii\,\beta\neq0$ et $z=x+\ii\,y$.}
+  \colonnes{Voie}{Formule}{}
+  \ligne{Exponentielle}{}{z=\pm\sqrt{\abs{a}}\;\e^{\ii\arg(a)/2}}{}
+  \ligne{Algébrique}{}{\begin{cases}x^2+y^2=\abs{a}\\ x^2-y^2=\alpha\\ 2\,x\,y=\beta\end{cases}}{}
+  \ligne{Résultat}{}{x^2=\frac{\abs{a}+\alpha}{2},\quad y^2=\frac{\abs{a}-\alpha}{2}}{}
+  \ligne{$a=-r<0$}{}{z=\pm\ii\sqrt r}{}
+  \ligne{$a=\ii$}{}{z=\pm\frac{1+\ii}{\sqrt2}}{}
+  \texte{$x$ et $y$ de même signe si $\beta>0$, de signes contraires si $\beta<0$. Piège : écrire $\sqrt{-1}$ mène à $-1=\sqrt{-1}\sqrt{-1}=\sqrt{1}=1$.}
+  \dessin[6cm]{Mathématiques/nombre_complexe_racines_carrees}
+  \voir{complexe-technique-racine-carree, onde-em-technique-racine}
+  \motscles{racine d'un complexe, racine d'un nombre négatif, delta, argument moitié}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-racines-unite-sommes}{Racines de l'unité : sommes, produit, racines primitives}
+  \nature{formule}
+  \texte{Avec $\omega=\e^{2\ii\pi/n}$, les $n$ racines de $z^n=1$ sont $1,\omega,\omega^2,\dots,\omega^{n-1}$.}
+  \colonnes{Nom}{Formule}{Condition}
+  \ligne{Somme des puissances $p$-ièmes}{}{\sum_{k=0}^{n-1}\omega^{kp}=\begin{cases}n&\text{si }n\text{ divise }p\\0&\text{sinon}\end{cases}}{}
+  \ligne{Produit}{}{\prod_{k=0}^{n-1}\omega^k=(-1)^{n-1}}{}
+  \ligne{Conjugué, inverse}{}{\overline{\omega^k}=\frac{1}{\omega^k}=\omega^{n-k}}{}
+  \ligne{Puissances}{}{\omega^k\,\omega^l=\omega^{r}}{$r$ reste de $k+l$ modulo $n$}
+  \ligne{Racine primitive}{}{\omega^k\text{ engendre toutes les racines}}{si et seulement si $\operatorname{pgcd}(k,n)=1$}
+  \texte{Dessin : point plein, racine primitive.}
+  \avec{$n\in\N^*$ ; $k,l,p\in\Z$.}
+  \dessin[12.5cm]{Mathématiques/nombre_complexe_racines_unite}
+  \voir{plan-racines-de-l-unite, polynome-racines-unite, complexe-technique-racines-n-iemes, complexe-technique-un-sur-trois}
+  \motscles{racine n-ième, racine primitive, groupe cyclique, transformée de Fourier discrète}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-nombre-j}{Le nombre $\jj$, racine cubique de 1}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Valeur}{}{\jj=\e^{2\ii\pi/3}=-\frac12+\ii\,\frac{\sqrt3}{2}}{}
+  \ligne{Somme}{}{1+\jj+\jj^2=0}{}
+  \ligne{Puissances}{}{\jj^3=1,\quad\jj^2=\overline{\jj}=\frac1\jj}{}
+  \ligne{Sixième de tour}{}{1+\jj=-\jj^2=\e^{\ii\pi/3}}{}
+  \ligne{Différence de cubes}{}{a^3-b^3=(a-b)(a-\jj\,b)(a-\jj^2b)}{}
+  \ligne{Trois cubes}{}{a^3+b^3+c^3-3\,abc=(a+b+c)(a+\jj\,b+\jj^2c)(a+\jj^2b+\jj\,c)}{}
+  \avec{$a,b,c\in\C$. En électricité, où $\jj$ est l'unité imaginaire, ce nombre se note $a$ (triphasé).}
+  \dessin[6cm]{Mathématiques/nombre_complexe_j}
+  \voir{plan-affixe, polynome-identites-remarquables}
+  \motscles{racine cubique, 1 plus j plus j carré, triangle équilatéral, triphasé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-distances-polygone}{Distances aux sommets d'un polygone régulier}
+  \nature{formule}
+  \texte{Du point $M(z)$ aux $n$ racines de l'unité $\omega^k$, sommets du polygone :}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Produit des distances}{}{\prod_{k=0}^{n-1}\abs{z-\omega^k}=\abs{z^n-1}}{}
+  \ligne{Somme de leurs carrés}{}{\sum_{k=0}^{n-1}\abs{z-\omega^k}^2=n\,\bigl(\abs{z}^2+1\bigr)}{}
+  \ligne{Corde issue du sommet 1}{}{\abs{1-\omega^k}=2\sin\frac{k\pi}{n}}{}
+  \ligne{Produit des cordes}{}{\prod_{k=1}^{n-1}\abs{1-\omega^k}=n}{}
+  \avec{$\omega=\e^{2\ii\pi/n}$, $n\geq2$, $0\leq k\leq n-1$. Dessin : $n=7$, en bleu les cordes, en orange les distances à $M$.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_cordes}
+  \voir{polynome-racines-unite, technique-polynome-produit-sinus}
+  \motscles{corde, polygone régulier, théorème de Cotes, somme des carrés des distances}
+  \ajout
+\end{fiche}
+
+\Rubrique{Second degré}
+
+\begin{fiche}{complexe-second-degre}{Second degré, coefficients complexes}
+  \nature{formule}
+  \texte{Équation $a\,z^2+b\,z+c=0$, avec $a\neq0$.}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Discriminant}{}{\Delta=b^2-4\,a\,c}{}
+  \ligne{Solutions}{}{z_{1,2}=\frac{-b\pm\delta}{2\,a}\quad\text{où }\delta^2=\Delta}{}
+  \ligne{Double si $\Delta=0$}{}{z_1=z_2=-\frac{b}{2\,a}}{}
+  \ligne{Somme}{}{z_1+z_2=-\frac{b}{a}}{}
+  \ligne{Produit}{}{z_1\,z_2=\frac{c}{a}}{}
+  \ligne{Si $b=2\,b'$}{}{z_{1,2}=\frac{-b'\pm\delta'}{a}\quad\text{où }\delta'^2=b'^2-a\,c}{}
+  \texte{$\delta$ : une racine carrée de $\Delta$, au choix. Solutions symétriques par rapport à $-\frac{b}{2a}$.}
+  \dessin[6cm]{Mathématiques/nombre_complexe_second_degre}
+  \voir{polynome-second-degre, complexe-racines-carrees, complexe-technique-second-degre}
+  \motscles{delta, discriminant, trinôme, racines, discriminant réduit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-racines-sur-la-parabole}{Racines lues sur la parabole}
+  \nature{formule}
+  \texte{Trinôme à coefficients réels, de sommet $S(x_S\,;y_S)$ :}
+  \formule{a\,z^2+b\,z+c=a\,(z-x_S)^2+y_S}
+  \colonnes{Position du sommet}{Racines}{}
+  \ligne{La parabole coupe l'axe}{\frac{y_S}{a}<0}{x_S\pm\sqrt{-\frac{y_S}{a}}}{}
+  \ligne{Elle touche l'axe}{y_S=0}{x_S\ \text{ (double)}}{}
+  \ligne{Elle ne coupe pas l'axe}{\frac{y_S}{a}>0}{x_S\pm\ii\sqrt{\frac{y_S}{a}}}{}
+  \avec{$x_S=-\frac{b}{2a}$, $y_S=-\frac{\Delta}{4a}$.}
+  \texte{Pour $a>0$, monter la parabole rapproche les deux racines réelles ; elles se rejoignent, puis partent l'une vers le haut, l'autre vers le bas du plan complexe, conjuguées.}
+  \dessin[12cm]{Mathématiques/nombre_complexe_discriminants}
+  \voir{polynome-second-degre, polynome-racines-conjuguees, polynome-signe-trinome}
+  \motscles{sommet, discriminant négatif, racines conjuguées, voir les racines complexes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-lieu-des-racines}{Où vont les racines quand $b$ varie}
+  \nature{propriété}
+  \texte{Racines de $z^2+b\,z+c$, avec $c>0$ fixé et $b\geq0$ croissant :}
+  \formule{b<2\sqrt c\ \Rightarrow\ \abs{z_1}=\abs{z_2}=\sqrt c}
+  \texte{Elles partent de $\pm\ii\sqrt c$, suivent le cercle de rayon $\sqrt c$, se rejoignent en $-\sqrt c$ pour $b=2\sqrt c$, puis se séparent sur l'axe réel : l'une vers $0$, l'autre vers $-\infty$, de produit $c$.}
+  \texte{Oscillateur amorti : $b=\omega_0/Q$, $c=\omega_0^2$ ; régime critique au point de rencontre, $Q=\frac12$.}
+  \dessin{Mathématiques/nombre_complexe_lieu_racines}
+  \voir{laplace-poles, auto-second-ordre, auto-evans}
+  \motscles{amortissement, pôles, régime critique, facteur de qualité, RLC}
+  \ajout
+\end{fiche}
+
+\Rubrique{Géométrie}
+
+\begin{fiche}{complexe-milieu-parallelogramme}{Milieu, centre de gravité, parallélogramme}
+  \nature{formule}
+  \colonnes{Figure}{Avec les affixes}{}
+  \ligne{Barycentre}{}{g=\frac{\sum_{k=1}^{n}m_k\,z_k}{\sum_{k=1}^{n}m_k}}{}
+  \ligne{Milieu $I$ de $[AC]$}{}{\frac{a+c}{2}}{}
+  \ligne{Centre de gravité de $ABC$}{}{g=\frac{a+b+c}{3}}{}
+  \ligne{$ABCD$ parallélogramme}{}{a+c=b+d}{}
+  \ligne{$(AB)$ et $(CD)$ parallèles}{}{\frac{d-c}{b-a}\in\R}{}
+  \ligne{$(AB)$ et $(CD)$ perpendiculaires}{}{\frac{d-c}{b-a}\in\ii\,\R}{}
+  \avec{$a,b,c,d$ affixes de $A,B,C,D$ ; masses $m_k$ réelles, de somme non nulle.}
+  \condition{$A\neq B$ et $C\neq D$ pour les droites.}
+  \dessin[6cm]{Mathématiques/nombre_complexe_parallelogramme}
+  \voir{plan-barycentre, plan-affixe, complexe-ensembles-argument}
+  \motscles{affixe du milieu, isobarycentre, droites parallèles, droites perpendiculaires, diagonales}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-ensembles-module}{Ensembles de points : avec un module}
+  \nature{formule}
+  \colonnes{Équation}{Ensemble des points $M(z)$}{Précision}
+  \ligne{Cercle}{\abs{z-a}=r}{\text{cercle de centre }A}{rayon $r>0$ ; avec $<$, disque ouvert}
+  \ligne{Médiatrice}{\abs{z-a}=\abs{z-b}}{\text{médiatrice de }[AB]}{avec $<$, demi-plan côté $A$}
+  \ligne{Cercle d'Apollonius}{\abs{z-a}=k\,\abs{z-b}}{\text{centre }\frac{a-k^2\,b}{1-k^2},\ \text{rayon }\frac{k\,\abs{a-b}}{\abs{1-k^2}}}{cercle d'Apollonius, $k>0$, $k\neq1$}
+  \avec{$a$, $b$ affixes de $A$ et de $B$, distincts. $\abs{z-a}$ est la distance $AM$.}
+  \dessin[12cm]{Mathématiques/nombre_complexe_ensembles_module}
+  \voir{complexe-ensembles-argument, complexe-droite-et-cercle, plan-cercle-cartesien}
+  \motscles{lieu de points, module constant, distance, médiatrice, Apollonius}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-ensembles-argument}{Ensembles de points : avec un argument}
+  \nature{formule}
+  \colonnes{Équation}{Ensemble des points $M(z)$}{Précision}
+  \ligne{Demi-droite}{\arg(z-a)=\theta}{\text{demi-droite issue de }A}{$A$ exclu ; modulo $\pi$, droite privée de $A$}
+  \ligne{Droite}{\frac{z-a}{z-b}\in\R}{\text{droite }(AB)}{$B$ exclu}
+  \ligne{Cercle de diamètre AB}{\frac{z-a}{z-b}\in\ii\,\R}{\text{cercle de diamètre }[AB]}{$B$ exclu}
+  \ligne{Arc de cercle}{\arg\frac{z-b}{z-a}=\alpha}{\text{arc de }A\text{ à }B}{$A$ et $B$ exclus, $\alpha\neq0$ modulo $\pi$}
+  \avec{$a$, $b$ affixes de $A$ et de $B$, distincts ; arguments modulo $2\pi$. $\arg\frac{z-b}{z-a}$ est l'angle $(\vv{MA},\vv{MB})$.}
+  \dessin[12cm]{Mathématiques/nombre_complexe_ensembles_argument}
+  \voir{complexe-ensembles-module, plan-angle-inscrit, plan-cercle-diametre, complexe-technique-ensemble}
+  \motscles{lieu de points, argument constant, demi-droite, arc capable, angle droit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-triangle-quotient}{Nature d'un triangle sur le quotient $q$}
+  \nature{formule}
+  \formule{q=\frac{z_C-z_A}{z_B-z_A}=\frac{AC}{AB}\;\e^{\ii(\vv{AB},\vv{AC})}}
+  \formule{\begin{array}{c|cc}\text{Triangle }ABC&\text{rectangle}&\text{isocèle}\\ \hline
+    \text{en }A&\operatorname{Re}q=0&\abs{q}=1\\[4pt]
+    \text{en }B&\operatorname{Re}q=1&\abs{q-1}=1\\[4pt]
+    \text{en }C&\abs{q-\frac12}=\frac12&\operatorname{Re}q=\frac12\end{array}}
+  \texte{Rectangle isocèle en $A$ : $q=\pm\ii$. Équilatéral : $q=\e^{\pm\ii\pi/3}$.}
+  \condition{$q\notin\R$ ; sinon les trois points sont alignés.}
+  \texte{$q$ est la place de $C$ si $A$ est en $0$ et $B$ en $1$. Dessin : bleu, rectangles ; orange, isocèles ; noir, les deux ; magenta, équilatéraux ; $A$ et $B$ exclus.}
+  \dessin{Mathématiques/nombre_complexe_carte_triangle}
+  \voir{plan-affixe, complexe-similitude-proprietes}
+  \motscles{triangle rectangle, triangle isocèle, triangle équilatéral, angle, forme d'un triangle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-sommets-par-rotation}{Placer un sommet par rotation}
+  \nature{formule}
+  \colonnes{Figure de sens direct}{Affixes}{}
+  \ligne{$ABC$ équilatéral}{}{c=a+\e^{\ii\pi/3}\,(b-a)}{}
+  \ligne{$ABC$ rectangle isocèle en $A$}{}{c=a+\ii\,(b-a)}{}
+  \ligne{Carré $ABCD$}{}{c=b+\ii\,(b-a),\quad d=a+\ii\,(b-a)}{}
+  \ligne{Polygone régulier}{}{z_k=\omega+(z_0-\omega)\,\e^{2\ii k\pi/n}}{}
+  \ligne{Angle $\alpha$, rapport $\lambda$}{}{c=a+\lambda\,\e^{\ii\alpha}\,(b-a)}{}
+  \avec{$a,b,c,d$ affixes de $A,B,C,D$ ; $\omega$ centre du polygone, $k$ de $0$ à $n-1$. Sens indirect : changer $\ii$ en $-\ii$ dans les facteurs.}
+  \dessin[12cm]{Mathématiques/nombre_complexe_sommets}
+  \voir{plan-transformations, complexe-triangle-quotient}
+  \motscles{construire un carré, construire un triangle équilatéral, polygone régulier, quart de tour}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-projete}{Projeté et symétrique sur une droite}
+  \nature{formule}
+  \texte{Avec $q=\frac{m-a}{b-a}$, pour le point $M$ et la droite $(AB)$ :}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Projeté orthogonal $H$}{}{h=a+(b-a)\operatorname{Re}q}{}
+  \ligne{Symétrique $M'$}{}{m'=a+(b-a)\,\overline q}{}
+  \ligne{Distance à la droite}{}{MH=\abs{b-a}\,\abs{\operatorname{Im}q}}{}
+  \ligne{Aire du triangle $ABM$}{}{\frac12\,\bigl\lvert\operatorname{Im}\bigl(\overline{(b-a)}\,(m-a)\bigr)\bigr\rvert}{}
+  \avec{$a,b,m,h,m'$ affixes de $A,B,M,H,M'$ ; $A\neq B$.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_projete}
+  \voir{plan-transformations, plan-distance-point-droite}
+  \motscles{projection orthogonale, réflexion, distance point droite, aire d'un triangle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-droite-et-cercle}{Équation d'une droite, d'un cercle, avec $z$ et $\overline z$}
+  \nature{formule}
+  \colonnes{Objet}{Équation}{Précision}
+  \ligne{Droite de vecteur normal $u$}{}{\overline u\,z+u\,\overline z=c}{$c$ réel ; distance à $O$ : $\dfrac{\abs{c}}{2\,\abs{u}}$}
+  \ligne{Droite $(AB)$}{}{(\overline b-\overline a)(z-a)=(b-a)(\overline z-\overline a)}{$a\neq b$}
+  \ligne{Cercle de centre $a$, de rayon $r$}{}{z\,\overline z-\overline a\,z-a\,\overline z+\abs{a}^2-r^2=0}{}
+  \texte{Pour passer d'une équation en $x$, $y$ à une équation en $z$ : $x=\frac{z+\overline z}{2}$, $y=\frac{z-\overline z}{2\ii}$.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_droite}
+  \voir{plan-droite-cartesienne, plan-cercle-cartesien, complexe-ensembles-module, complexe-cercle-ou-droite}
+  \motscles{équation complexe d'une droite, équation complexe d'un cercle, vecteur normal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-cercle-ou-droite}{Droite ou cercle : forme commune, cercle circonscrit}
+  \nature{formule}
+  \formule{\alpha\,z\,\overline z+\overline\beta\,z+\beta\,\overline z+\gamma=0}
+  \condition{$\alpha$ et $\gamma$ réels, $\abs{\beta}^2>\alpha\gamma$. $\alpha=0$ : une droite. $\alpha\neq0$ : un cercle.}
+  \colonnes{Élément du cercle}{Affixe ou longueur}{}
+  \ligne{Centre}{}{-\frac{\beta}{\alpha}}{}
+  \ligne{Rayon}{}{\frac{\sqrt{\abs{\beta}^2-\alpha\gamma}}{\abs{\alpha}}}{}
+  \ligne{Centre du cercle circonscrit à $ABC$}{}{\frac{\abs{a}^2(b-c)+\abs{b}^2(c-a)+\abs{c}^2(a-b)}{\overline a\,(b-c)+\overline b\,(c-a)+\overline c\,(a-b)}}{}
+  \avec{$a,b,c$ affixes de $A,B,C$, non alignés.}
+  \dessin[4.2cm]{Mathématiques/nombre_complexe_circonscrit}
+  \voir{complexe-droite-et-cercle, plan-points-remarquables, complexe-inversion-image}
+  \motscles{cercle circonscrit, centre, rayon, cercle passant par trois points}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-similitude-deux-points}{Similitude directe qui envoie $A$ sur $A'$ et $B$ sur $B'$}
+  \nature{formule}
+  \texte{Une seule convient, $z'=a\,z+b$ :}
+  \colonnes{Élément}{Formule}{}
+  \ligne{Coefficient}{}{a=\frac{z_{B'}-z_{A'}}{z_B-z_A}}{}
+  \ligne{Rapport}{}{\abs{a}=\frac{A'B'}{AB}}{}
+  \ligne{Angle}{}{\arg a=(\vv{AB},\vv{A'B'})}{}
+  \ligne{Constante}{}{b=z_{A'}-a\,z_A}{}
+  \ligne{Centre}{}{\omega=\frac{b}{1-a}}{}
+  \condition{$A\neq B$ et $A'\neq B'$ ; $a\neq1$ pour le centre, sinon translation.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_similitude}
+  \voir{plan-similitude, plan-transformations}
+  \motscles{rapport, angle, centre, trouver une similitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-similitudes-composees}{Composer, inverser, répéter une similitude directe}
+  \nature{formule}
+  \texte{Avec $s:z\mapsto a\,z+b$ et $s':z\mapsto a'\,z+b'$ :}
+  \colonnes{Application}{Formule}{Rapport et angle}
+  \ligne{Composée}{s'\circ s}{z'=a'a\,z+a'b+b'}{rapports multipliés, angles ajoutés}
+  \ligne{Réciproque}{s^{-1}}{z'=\frac{z-b}{a}}{rapport $\dfrac{1}{\abs{a}}$, angle $-\arg a$}
+  \ligne{Avec le centre}{s}{z'-\omega=a\,(z-\omega)}{}
+  \ligne{Répétée $n$ fois}{s^n}{z_n=\omega+a^n\,(z_0-\omega)}{rapport $\abs{a}^n$, angle $n\arg a$}
+  \texte{Deux rotations d'angles $\alpha$ et $\beta$, de centres quelconques : rotation d'angle $\alpha+\beta$, ou translation si $\alpha+\beta$ est multiple de $2\pi$.}
+  \texte{Dessin : angle $15^\circ$, rapport $\frac{1}{\cos15^\circ+\sin15^\circ}\approx0{,}82$.}
+  \condition{$a\neq0$, $a'\neq0$ ; $a\neq1$ quand le centre $\omega$ intervient.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_iterations}
+  \voir{plan-composition-transformations, plan-similitude, suite-usuelles}
+  \motscles{composée de rotations, spirale, suite de points, similitude réciproque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-similitude-indirecte}{Similitude indirecte}
+  \nature{formule}
+  \formule{z'=a\,\overline z+b}
+  \texte{Rapport $\abs{a}$ ; les angles orientés changent de signe, la figure est retournée.}
+  \texte{$\abs{a}\neq1$ : un seul point fixe, et l'axe qui y passe fait l'angle $\frac{\arg a}{2}$ avec $(Ox)$.}
+  \formule{\omega=\frac{a\,\overline b+b}{1-\abs{a}^2}}
+  \texte{$\abs{a}=1$ : symétrie d'axe si $a\,\overline b+b=0$, sinon symétrie glissée, sans point fixe.}
+  \condition{$a\neq0$.}
+  \dessin{Mathématiques/nombre_complexe_similitude_indirecte}
+  \voir{plan-transformations, complexe-similitude-proprietes}
+  \motscles{antidéplacement, symétrie glissée, réflexion, retournement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-inversion-image}{Image d'une droite ou d'un cercle par $z\mapsto1/z$}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{array}{c|cc}\text{Départ}&\text{passe par }0&\text{ne passe pas par }0\\ \hline
+    \text{droite}&\text{droite par }0&\text{cercle par }0\\
+    \text{cercle}&\text{droite hors de }0&\text{cercle hors de }0\end{array}}
+  \colonnes{Départ}{Cercle image par $1/z$}{}
+  \ligne{Verticale}{\operatorname{Re}z=x_0}{\text{centre }\frac{1}{2x_0},\ \text{rayon }\frac{1}{2\abs{x_0}}}{}
+  \ligne{Horizontale}{\operatorname{Im}z=y_0}{\text{centre }-\frac{\ii}{2y_0},\ \text{rayon }\frac{1}{2\abs{y_0}}}{}
+  \condition{$0$ retiré partout ; $x_0\neq0$, $y_0\neq0$.}
+  \texte{Circuit $R$, $L$ série : $\underline Z=R+\jj L\omega$ décrit une demi-droite verticale, l'admittance un demi-cercle. En général, l'image du centre d'un cercle n'est pas le centre de l'image. Trait épais : $x_0=y_0=\frac12$.}
+  \dessin[11.5cm]{Mathématiques/nombre_complexe_inversion}
+  \voir{complexe-inverse, complexe-cercle-ou-droite, holomorphe-homographie, elec-notation-complexe}
+  \motscles{inversion, un sur z, admittance, diagramme circulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-cocycliques}{Quatre points sur un cercle}
+  \nature{théorème}
+  \texte{Quatre points distincts sont alignés ou sur un même cercle si et seulement si :}
+  \formule{\frac{c-a}{c-b}\times\frac{d-b}{d-a}\in\R}
+  \texte{Ce nombre, le birapport, est positif si $C$ et $D$ sont sur un même arc d'extrémités $A$ et $B$, négatif s'ils sont sur les deux arcs opposés.}
+  \avec{$a,b,c,d$ affixes de $A,B,C,D$.}
+  \dessin{Mathématiques/nombre_complexe_birapport}
+  \voir{plan-angle-inscrit}
+  \motscles{cocycliques, birapport, alignés, cercle passant par quatre points}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-similitude-proprietes}{Ce qu'une similitude conserve}
+  \nature{propriété}
+  \colonnes{Grandeur}{Effet d'une similitude de rapport $k$}{}
+  \ligne{Distances}{}{A'B'=k\,AB}{}
+  \ligne{Aires}{}{\mathcal{A}'=k^2\,\mathcal{A}}{}
+  \ligne{Angles, directe}{}{(\vv{A'B'},\vv{A'C'})=(\vv{AB},\vv{AC})}{}
+  \ligne{Angles, indirecte}{}{(\vv{A'B'},\vv{A'C'})=-(\vv{AB},\vv{AC})}{}
+  \ligne{Quotient $q$, directe}{}{\frac{z_{C'}-z_{A'}}{z_{B'}-z_{A'}}=\frac{z_C-z_A}{z_B-z_A}}{}
+  \texte{Alignement, parallélisme, barycentres sont conservés ; un cercle devient un cercle. Deux triangles sont semblables, dans le même sens, si et seulement si leurs quotients $q$ sont égaux ; en sens contraires, s'ils sont conjugués.}
+  \texte{Dessin : image directe en bleu, indirecte en orange ; $k=1{,}4$.}
+  \dessin[11cm]{Mathématiques/nombre_complexe_semblables}
+  \voir{complexe-triangle-quotient, plan-similitude, complexe-similitude-indirecte}
+  \motscles{triangles semblables, conservation des angles, rapport des aires, isométrie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{complexe-technique-conjugue}{Quotient sous forme algébrique}
+  \nature{méthode}
+  \texte{Multiplier haut et bas par le conjugué du dénominateur, qui devient réel.}
+  \formule{\frac{2+\ii}{3-4\,\ii}=\frac{(2+\ii)(3+4\,\ii)}{3^2+4^2}=\frac{2+11\,\ii}{25}}
+  \voir{complexe-inverse, complexe-operations}
+  \motscles{quantité conjuguée, dénominateur réel, partie réelle d'un quotient}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-exponentielle}{Trouver module et argument}
+  \nature{méthode}
+  \texte{Mettre le module en facteur, reconnaître un cosinus et un sinus. Une somme de deux exponentielles se factorise par l'angle moitié.}
+  \formule{1-\ii\sqrt3=2\left(\tfrac12-\ii\,\tfrac{\sqrt3}{2}\right)=2\,\e^{-\ii\pi/3}}
+  \formule{1+\e^{\ii\theta}=2\cos\tfrac\theta2\;\e^{\ii\theta/2}}
+  \texte{Pour $-\pi<\theta<\pi$, le cosinus est positif : module $2\cos\frac\theta2$, argument $\frac\theta2$. S'il est négatif : module $-2\cos\frac\theta2$, argument $\frac\theta2+\pi$.}
+  \voir{trigo-factorisation-angle-moitie, complexe-valeurs-usuelles}
+  \motscles{forme exponentielle, factoriser par le module, angle moitié}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-puissance}{Calculer $(1+\ii)^n$}
+  \nature{méthode}
+  \texte{Passer en exponentielle ; le binôme donne ensuite une somme.}
+  \formule{(1+\ii)^{10}=\bigl(\sqrt2\,\e^{\ii\pi/4}\bigr)^{10}=32\,\e^{5\ii\pi/2}=32\,\ii}
+  \formule{\sum_{0\leq2k\leq n}(-1)^k\binom{n}{2k}=\operatorname{Re}\,(1+\ii)^n=2^{n/2}\cos\frac{n\pi}{4}}
+  \texte{Chaque facteur tourne de $45^\circ$ et allonge de $\sqrt2$.}
+  \dessin{Mathématiques/nombre_complexe_puissances_un_plus_i}
+  \voir{trigo-moivre, denombrement-binomial-sommes, complexe-puissances}
+  \motscles{puissance d'un complexe, somme alternée, coefficients binomiaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-deux-formes}{Valeur exacte de $\cos\frac{\pi}{12}$}
+  \nature{méthode}
+  \texte{Écrire un même quotient sous les deux formes, puis identifier.}
+  \formule{\frac{1+\ii\sqrt3}{1+\ii}=\sqrt2\;\e^{\ii(\pi/3-\pi/4)}=\sqrt2\;\e^{\ii\pi/12}}
+  \formule{\frac{1+\ii\sqrt3}{1+\ii}=\frac{(\sqrt3+1)+\ii\,(\sqrt3-1)}{2}}
+  \formule{\cos\frac{\pi}{12}=\frac{\sqrt3+1}{2\sqrt2}=\frac{\sqrt6+\sqrt2}{4}}
+  \dessin{Mathématiques/nombre_complexe_deux_formes}
+  \voir{trigo-valeurs-remarquables, complexe-operations}
+  \motscles{cos pi sur 12, 15 degrés, identifier les parties réelles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-racine-carree}{Racines carrées de $-5+12\,\ii$}
+  \nature{méthode}
+  \texte{Poser $z=x+\ii\,y$ ; l'égalité des modules donne une troisième équation, qui rend le système immédiat.}
+  \formule{\begin{cases}x^2+y^2=13\\ x^2-y^2=-5\\ 2\,x\,y=12\end{cases}\ \Rightarrow\ \begin{cases}x^2=4\\ y^2=9\\ x\,y>0\end{cases}}
+  \formule{z=\pm(2+3\,\ii)}
+  \texte{Contrôler en élevant au carré : $4-9+12\,\ii$. Dessin : un cercle et deux hyperboles, deux points communs.}
+  \dessin{Mathématiques/nombre_complexe_hyperboles}
+  \voir{complexe-racines-carrees}
+  \motscles{racine d'un complexe, égalité des modules, forme algébrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-second-degre}{Résoudre $z^2-(3+4\,\ii)\,z-1+5\,\ii=0$}
+  \nature{méthode}
+  \texte{Discriminant, une racine carrée de ce discriminant, solutions, contrôle par la somme et le produit.}
+  \formule{\Delta=(3+4\,\ii)^2-4\,(-1+5\,\ii)=-3+4\,\ii=(1+2\,\ii)^2}
+  \formule{z=\frac{3+4\,\ii\pm(1+2\,\ii)}{2}\ \Rightarrow\ z_1=2+3\,\ii,\ z_2=1+\ii}
+  \texte{Somme $3+4\,\ii$, produit $-1+5\,\ii$ : juste. C'est le dessin de la fiche du second degré.}
+  \voir{complexe-second-degre, complexe-technique-racine-carree}
+  \motscles{delta complexe, coefficients complexes, équation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-racines-n-iemes}{Résoudre $z^3=8\,\ii$}
+  \nature{méthode}
+  \texte{Écrire les deux membres en exponentielle, égaler les modules, puis les arguments modulo $2\pi$.}
+  \formule{\rho^3\,\e^{3\ii\theta}=8\,\e^{\ii\pi/2}\iff\rho=2\ \text{ et }\ \theta=\frac{\pi}{6}+\frac{2k\pi}{3}}
+  \formule{z\in\left\{\sqrt3+\ii\,;\,-\sqrt3+\ii\,;\,-2\,\ii\right\}}
+  \texte{Une solution connue donne les autres : la multiplier par les racines cubiques de l'unité.}
+  \dessin{Mathématiques/nombre_complexe_racines_cubiques}
+  \voir{plan-racines-de-l-unite, complexe-racines-unite-sommes, complexe-nombre-j}
+  \motscles{racines cubiques, équation z puissance n égale a, racine n-ième}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-cotangentes}{Résoudre $(z+1)^n=(z-1)^n$}
+  \nature{méthode}
+  \texte{Se ramener à une racine de l'unité, $\frac{z+1}{z-1}=\e^{2\ii k\pi/n}$, puis angle moitié en haut et en bas. $k=0$ est exclu : le quotient ne vaut jamais $1$.}
+  \formule{z_k=\frac{\e^{2\ii k\pi/n}+1}{\e^{2\ii k\pi/n}-1}=-\ii\cotan\frac{k\pi}{n},\quad 1\leq k\leq n-1}
+  \texte{Contrôle : $\abs{z+1}=\abs{z-1}$, toutes les solutions sont sur la médiatrice de $-1$ et $1$, l'axe imaginaire. Dessin : $n=5$.}
+  \condition{$n\geq2$.}
+  \dessin{Mathématiques/nombre_complexe_cotangentes}
+  \voir{complexe-ensembles-module, trigo-factorisation-angle-moitie}
+  \motscles{racines de l'unité, cotangente, angle moitié, équation de degré n}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-equation-conjugue}{Équation qui contient $z$ et $\overline z$}
+  \nature{méthode}
+  \texte{Équation du premier degré : poser $z=x+\ii\,y$ et séparer parties réelle et imaginaire.}
+  \formule{z+2\,\overline z=3-\ii\iff3x-\ii\,y=3-\ii\iff z=1+\ii}
+  \texte{Avec des puissances : prendre d'abord les modules.}
+  \formule{z^2=\overline z\ \Rightarrow\ \abs{z}\in\{0\,;1\}\ \Rightarrow\ z=0\ \text{ ou }\ z^3=z\,\overline z=1}
+  \formule{z\in\{0\,;1\,;\jj\,;\jj^2\}}
+  \avec{$\jj=\e^{2\ii\pi/3}$.}
+  \voir{complexe-conjugue, complexe-nombre-j}
+  \motscles{z barre, séparer réel et imaginaire, identification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-pentagone}{Valeur exacte de $\cos\frac{2\pi}{5}$}
+  \nature{méthode}
+  \texte{La somme des cinq racines de l'unité est nulle. En regroupant les conjuguées, avec $c=\cos\frac{2\pi}{5}$ et $\cos\frac{4\pi}{5}=2c^2-1$ :}
+  \formule{1+2\cos\frac{2\pi}{5}+2\cos\frac{4\pi}{5}=0\iff4\,c^2+2\,c-1=0}
+  \formule{\cos\frac{2\pi}{5}=\frac{\sqrt5-1}{4}\approx0{,}309}
+  \texte{La racine négative, $-\frac{\sqrt5+1}{4}$, est $\cos\frac{4\pi}{5}$.}
+  \dessin{Mathématiques/nombre_complexe_pentagone}
+  \voir{complexe-racines-unite-sommes, trigo-duplication, suite-fibonacci}
+  \motscles{pentagone régulier, 72 degrés, nombre d'or, constructible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-binome-cosinus}{Calculer $\sum\binom{n}{k}\cos kx$}
+  \nature{méthode}
+  \texte{Reconnaître la partie réelle d'un binôme, puis factoriser par l'angle moitié.}
+  \formule{\sum_{k=0}^{n}\binom{n}{k}\,\e^{\ii kx}=(1+\e^{\ii x})^n=2^n\cos^n\frac x2\;\e^{\ii nx/2}}
+  \formule{\sum_{k=0}^{n}\binom{n}{k}\cos kx=2^n\cos^n\frac x2\,\cos\frac{nx}{2}}
+  \texte{La partie imaginaire donne la somme des $\binom{n}{k}\sin kx$.}
+  \voir{denombrement-binome-newton, trigo-somme-par-exponentielle}
+  \motscles{somme de cosinus, binôme de Newton, partie réelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-un-sur-trois}{Garder un terme sur trois : $\sum\binom{n}{3k}$}
+  \nature{méthode}
+  \texte{$1+\jj^p+\jj^{2p}$ vaut $3$ si $3$ divise $p$, et $0$ sinon : additionner le binôme en $1$, $\jj$ et $\jj^2$ ne laisse que les rangs multiples de $3$.}
+  \formule{\sum_{0\leq3k\leq n}\binom{n}{3k}=\frac{2^n+(1+\jj)^n+(1+\jj^2)^n}{3}=\frac{2^n+2\cos\frac{n\pi}{3}}{3}}
+  \texte{Pour $n=6$ : $1+20+1=\frac{64+2}{3}=22$. Un terme sur $m$ : les racines $m$-ièmes de l'unité.}
+  \avec{$\jj=\e^{2\ii\pi/3}$ ; $1+\jj=\e^{\ii\pi/3}$.}
+  \voir{complexe-racines-unite-sommes, complexe-nombre-j, denombrement-binomial-sommes}
+  \motscles{filtre par les racines de l'unité, coefficients binomiaux, somme lacunaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-reel}{Montrer qu'un nombre est réel}
+  \nature{méthode}
+  \texte{Calculer son conjugué et retomber sur lui. Pour un nombre de module $1$, remplacer $\overline z$ par $\frac1z$.}
+  \formule{\abs{z}=\abs{w}=1:\quad\overline{\left(\frac{z+w}{1+z\,w}\right)}=\frac{\frac1z+\frac1w}{1+\frac{1}{z\,w}}=\frac{z+w}{1+z\,w}}
+  \condition{$z\,w\neq-1$.}
+  \texte{Imaginaire pur : trouver l'opposé du conjugué. Autre voie : $u+\overline u$ est réel, $u-\overline u$ imaginaire pur.}
+  \voir{complexe-caracterisations, complexe-conjugue}
+  \motscles{z égale z barre, module 1, imaginaire pur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-ensemble}{Points $M(z)$ tels que $\frac{z-\ii}{z+1}$ soit imaginaire pur}
+  \nature{méthode}
+  \texte{Lire la géométrie : avec $A(\ii)$ et $B(-1)$, le quotient a pour argument $(\vv{BM},\vv{AM})$, un angle droit en $M$. C'est le cercle de diamètre $[AB]$, sans $B$.}
+  \texte{Ou calculer, avec $z=x+\ii\,y$ :}
+  \formule{\operatorname{Re}\frac{z-\ii}{z+1}=\frac{x\,(x+1)+y\,(y-1)}{(x+1)^2+y^2}=0}
+  \formule{\left(x+\tfrac12\right)^2+\left(y-\tfrac12\right)^2=\tfrac12}
+  \dessin{Mathématiques/nombre_complexe_lieu_angle_droit}
+  \voir{complexe-ensembles-argument, plan-cercle-diametre}
+  \motscles{lieu géométrique, angle droit, cercle de diamètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-technique-napoleon}{Prouver qu'un triangle est équilatéral : théorème de Napoléon}
+  \nature{méthode}
+  \texte{Sur les côtés d'un triangle $ABC$ direct, trois triangles équilatéraux tournés vers l'extérieur, de centres $P$, $Q$, $R$. Écrire chaque centre par rotation :}
+  \formule{p=b+\lambda\,(c-b)\qquad\lambda=\frac{\e^{-\ii\pi/6}}{\sqrt3}}
+  \texte{De même $q$ (côté $[CA]$) et $r$ (côté $[AB]$). Comme $\lambda\,(1-\jj)=-\jj$, tout se simplifie :}
+  \formule{p+\jj\,q+\jj^2\,r=0}
+  \texte{$PQR$ est donc équilatéral direct, quel que soit $ABC$.}
+  \avec{minuscules : affixes ; $\jj=\e^{2\ii\pi/3}$.}
+  \dessin{Mathématiques/nombre_complexe_napoleon}
+  \voir{plan-affixe, complexe-sommets-par-rotation, complexe-nombre-j}
+  \motscles{triangle équilatéral, géométrie par les complexes, démonstration}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions et structure}
+
+\begin{fiche}{complexe-definition}{Nombre complexe, affixe}
+  \nature{définition}
+  \texte{Un nombre $z=x+\ii\,y$, avec $x$ et $y$ réels et $\ii^2=-1$. $x$ est sa partie réelle, $y$ sa partie imaginaire : un réel, sans le $\ii$.}
+  \formule{x+\ii\,y=x'+\ii\,y'\iff x=x'\ \text{ et }\ y=y'}
+  \texte{$z$ est l'affixe du point $M(x\,;y)$ et du vecteur de coordonnées $(x\,;y)$.}
+  \texte{Un réel est un complexe de partie imaginaire nulle : $\R\subset\C$.}
+  \dessin{Mathématiques/nombre_complexe_emboites}
+  \voir{complexe-formes, complexe-ordre, plan-affixe}
+  \motscles{i au carré égale moins 1, plan complexe, partie imaginaire, égalité de deux complexes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-module-argument}{Module et argument}
+  \nature{définition}
+  \texte{Module : la distance $OM$. Argument, si $z\neq0$ : une mesure de l'angle entre l'axe réel positif et $\vv{OM}$, connue à $2\pi$ près.}
+  \formule{\abs{z}=OM\qquad\arg z=(\vv{u},\vv{OM})\ \text{ modulo }2\pi}
+  \texte{Argument principal : le seul qui soit dans $\left]-\pi\,;\pi\right]$, négatif sous l'axe réel.}
+  \avec{$\vv{u}$ vecteur unitaire de l'axe réel ; repère orthonormé direct.}
+  \dessin{Mathématiques/nombre_complexe_arguments}
+  \voir{reciproque-argument-complexe, complexe-argument, plan-angle-de-deux-vecteurs}
+  \motscles{argument principal, phase, distance à l'origine, modulo 2 pi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-ordre}{$\C$ : un corps, sans ordre}
+  \nature{propriété}
+  \texte{$\C$ est un corps commutatif : somme, produit et quotient par un nombre non nul suivent les règles de $\R$. Un produit est nul si et seulement si l'un des facteurs est nul.}
+  \texte{Mais aucun ordre n'est compatible avec ces règles : un carré y serait positif, or $\ii^2=-1$. Écrire $z<z'$ n'a de sens qu'entre réels ; on compare des modules.}
+  \formule{\abs{z'}<\abs{z}}
+  \texte{Dessin : $z'$ est dans le disque de rayon $\abs{z}$ ; $z''$ a le même module que $z$, sans lui être égal.}
+  \dessin{Mathématiques/nombre_complexe_ordre}
+  \voir{complexe-definition, complexe-module, polynome-alembert-gauss}
+  \motscles{comparer deux complexes, corps commutatif, produit nul, relation d'ordre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-argument-principal}{Argument principal : le saut de $2\pi$}
+  \nature{propriété}
+  \texte{Pris dans $\left]-\pi\,;\pi\right]$, l'argument saute de $2\pi$ quand on traverse le demi-axe réel négatif : les règles de calcul ne valent plus qu'à $2\pi$ près.}
+  \formule{z=\e^{3\ii\pi/4}\ \Rightarrow\ \arg(z^2)=-\frac{\pi}{2}\ \text{ et non }\ \frac{3\pi}{2}}
+  \texte{Une phase mesurée ou calculée fait les mêmes sauts : la dérouler, en ajoutant $\pm2\pi$ à chaque saut, avant de la tracer ou de la dériver.}
+  \dessin{Mathématiques/nombre_complexe_argument_saut}
+  \voir{complexe-argument, reciproque-argument-complexe}
+  \motscles{déroulement de phase, saut de phase, atan2, détermination principale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-cercle-unite}{Nombres de module 1}
+  \nature{propriété}
+  \formule{\abs{z}=1\iff\overline z=\frac1z\iff z=\e^{\ii\theta},\ \theta\in\R}
+  \texte{Produits, quotients et inverses restent de module $1$ : c'est le groupe $\mathbb{U}$ des rotations. Sans exponentielle, tous sauf $-1$ :}
+  \formule{z=\frac{1+\ii\,t}{1-\ii\,t}\qquad t=\tan\frac\theta2\in\R}
+  \texte{Dessin : la droite de pente $t$ issue de $-1$ recoupe le cercle en $M$.}
+  \dessin{Mathématiques/nombre_complexe_cercle_rationnel}
+  \voir{trigo-angle-moitie, trigo-cercle, plan-angle-inscrit}
+  \motscles{cercle unité, groupe U, paramétrage rationnel, phase pure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{complexe-matrice}{Complexe et matrice de rotation}
+  \nature{propriété}
+  \colonnes{Nombre}{Matrice}{}
+  \ligne{$z=x+\ii\,y$}{}{M(z)=\begin{pmatrix}x&-y\\ y&x\end{pmatrix}}{}
+  \ligne{$z=\rho\,\e^{\ii\theta}$}{}{M(z)=\rho\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}}{}
+  \ligne{Somme}{}{M(z+z')=M(z)+M(z')}{}
+  \ligne{Produit}{}{M(z\,z')=M(z)\,M(z')}{}
+  \ligne{Conjugué}{}{M(\overline z)={}^{t}\!M(z)}{}
+  \ligne{Module}{}{\det M(z)=\abs{z}^2}{}
+  \ligne{Partie réelle}{}{\tr M(z)=2\operatorname{Re}z}{}
+  \texte{C'est la matrice de $w\mapsto z\,w$ dans la base $(1\,;\ii)$ : ses colonnes sont $z$ et $\ii\,z$. Valeurs propres : $z$ et $\overline z$.}
+  \dessin[5.5cm]{Mathématiques/nombre_complexe_matrice}
+  \voir{plan-transformations, reduction-matrice-2x2, determinant-volume}
+  \motscles{matrice de similitude, isomorphisme, rotation}
+  \ajout
+\end{fiche}

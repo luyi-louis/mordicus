@@ -1,0 +1,783 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Polynômes et fractions rationnelles}
+
+\Rubrique{Équations et factorisations}
+
+\begin{fiche}{polynome-second-degre}{Équation du second degré}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\Delta=b^2-4ac}
+  \formule{a\,X^2+b\,X+c=a\left(\left(X+\frac{b}{2a}\right)^{\!2}-\frac{\Delta}{4a^2}\right)}
+  \colonnes{Cas}{Racines}{Factorisation}
+  \ligne{Discriminant positif, deux racines réelles}{\Delta>0}{x_{1,2}=\frac{-b\pm\sqrt\Delta}{2a}}{$a\,(X-x_1)(X-x_2)$}
+  \ligne{Discriminant nul, racine double}{\Delta=0}{x_0=-\frac{b}{2a}}{$a\,(X-x_0)^2$}
+  \ligne{Discriminant négatif, racines conjuguées}{\Delta<0}{x_{1,2}=\frac{-b\pm\ii\sqrt{-\Delta}}{2a}}{$a\,(X-x_1)(X-x_2)$ dans $\C$ ; rien dans $\R$}
+  \ligne{Discriminant réduit, b pair}{b=2\,b'}{x_{1,2}=\frac{-b'\pm\sqrt{\Delta'}}{a}}{$\Delta'=b'^2-ac$}
+  \condition{$a,b,c\in\R$, $a\neq0$. Coefficients complexes : remplacer $\sqrt\Delta$ par un $\delta$ tel que $\delta^2=\Delta$.}
+  \dessin[6cm]{Mathématiques/polynome_trinome}
+  \voir{complexe-second-degre, polynome-signe-trinome, polynome-racines-coefficients, primitive-forme-canonique}
+  \motscles{discriminant, delta, trinôme, forme canonique, racine double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-racines-ecartees}{Second degré, racines très écartées}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Racine}{Valeur}{Pourquoi}
+  \ligne{La grande}{}{x_1\approx-\frac ba}{$c$ est négligé}
+  \ligne{La petite}{}{x_2\approx-\frac cb}{$a$ est négligé}
+  \ligne{La petite, à la machine}{}{x_2=\frac{c}{a\,x_1}=-\frac{2c}{b+\sqrt\Delta}}{$b>0$ ; $-b+\sqrt\Delta$ perdrait ses chiffres}
+  \condition{$\abs{ac}\ll b^2$ ; erreur relative de l'ordre de $\frac{\abs{ac}}{b^2}$.}
+  \dessin[6cm]{Mathématiques/polynome_racines_ecartees}
+  \voir{polynome-second-degre}
+  \motscles{pôle dominant, régime très amorti, approximation, perte de chiffres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-identites-remarquables}{Factoriser $a^n-b^n$ et $a^n+b^n$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Expression}{Factorisation}{Condition}
+  \ligne{Différence de puissances n-ièmes}{a^n-b^n}{(a-b)\sum_{k=0}^{n-1}a^{n-1-k}\,b^{k}}{$n\in\N^*$}
+  \ligne{Somme de puissances impaires}{a^n+b^n}{(a+b)\sum_{k=0}^{n-1}(-1)^k\,a^{n-1-k}\,b^{k}}{$n$ impair}
+  \ligne{Différence de deux carrés}{a^2-b^2}{(a-b)(a+b)}{}
+  \ligne{Différence de deux cubes}{a^3-b^3}{(a-b)(a^2+ab+b^2)}{}
+  \ligne{Somme de deux cubes}{a^3+b^3}{(a+b)(a^2-ab+b^2)}{}
+  \ligne{Somme de deux carrés}{a^2+b^2}{(a+\ii\,b)(a-\ii\,b)}{dans $\C$}
+  \ligne{Somme de deux puissances quatrièmes}{a^4+b^4}{(a^2+\sqrt2\,ab+b^2)(a^2-\sqrt2\,ab+b^2)}{dans $\R$}
+  \ligne{Identité de Sophie Germain}{a^4+4\,b^4}{(a^2+2ab+2b^2)(a^2-2ab+2b^2)}{}
+  \ligne{Trois cubes}{a^3+b^3+c^3-3abc}{(a+b+c)(a^2+b^2+c^2-ab-bc-ca)}{}
+  \texte{En volume : le grand cube, privé du petit, se coupe en trois dalles d'épaisseur $a-b$.}
+  \dessin[11cm]{Mathématiques/polynome_difference_cubes}
+  \voir{denombrement-binome-newton}
+  \motscles{identités remarquables, Bernoulli, différence de cubes, Sophie Germain}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-racines-unite}{Factoriser $X^n-1$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Polynôme}{Factorisation}{Où}
+  \ligne{Racines n-ièmes de l'unité}{X^n-1}{\prod_{k=0}^{n-1}\left(X-\e^{2\ii k\pi/n}\right)}{dans $\C$}
+  \ligne{Exposant pair}{X^{2p}-1}{(X-1)(X+1)\prod_{k=1}^{p-1}\left(X^2-2X\cos\frac{k\pi}{p}+1\right)}{dans $\R$}
+  \ligne{Exposant impair}{X^{2p+1}-1}{(X-1)\prod_{k=1}^{p}\left(X^2-2X\cos\frac{2k\pi}{2p+1}+1\right)}{dans $\R$}
+  \ligne{Somme de puissances}{\sum_{k=0}^{n-1}X^k}{\prod_{k=1}^{n-1}\left(X-\e^{2\ii k\pi/n}\right)}{dans $\C$}
+  \ligne{X puissance n plus un}{X^n+1}{\prod_{k=0}^{n-1}\left(X-\e^{\ii(2k+1)\pi/n}\right)}{dans $\C$}
+  \ligne{Trinôme en X puissance n}{X^{2n}-2X^n\cos\theta+1}{\prod_{k=0}^{n-1}\left(X^2-2X\cos\frac{\theta+2k\pi}{n}+1\right)}{dans $\R$, $\theta\in\R$}
+  \texte{Une paire conjuguée $\e^{\pm\ii\alpha}$ donne le facteur réel $X^2-2X\cos\alpha+1$.}
+  \dessin[10cm]{Mathématiques/polynome_racines_unite}
+  \voir{plan-racines-de-l-unite, complexe-racines-unite-sommes, fraction-usuelles}
+  \motscles{racines de l'unité, polygone, facteurs réels, cyclotomique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-troisieme-degre-nombre}{Troisième degré : combien de racines réelles}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\Delta=-4\,p^3-27\,q^2}
+  \colonnes{Signe}{Racines de $x^3+p\,x+q$}{}
+  \ligne{Trois racines réelles}{\Delta>0}{\text{trois réelles distinctes}}{}
+  \ligne{Racine multiple}{\Delta=0}{\text{double }-\frac{3q}{2p},\ \text{simple }\frac{3q}{p}\quad(p\neq0)}{}
+  \ligne{Une racine réelle}{\Delta<0}{\text{une réelle, deux conjuguées}}{}
+  \condition{$p,q\in\R$. $p=q=0$ : $0$ est racine triple.}
+  \dessin[6cm]{Mathématiques/polynome_troisieme_degre}
+  \voir{polynome-troisieme-degre, polynome-resultant}
+  \motscles{cubique, discriminant, degré 3, nombre de solutions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-troisieme-degre}{Équation du troisième degré, Cardan}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Étape}{Formule}{}
+  \ligne{Équation}{}{a\,x^3+b\,x^2+c\,x+d=0}{}
+  \ligne{Poser}{}{x=t-\frac{b}{3a}\ \Longrightarrow\ t^3+p\,t+q=0}{}
+  \ligne{Coefficient $p$}{}{p=\frac{3ac-b^2}{3a^2}}{}
+  \ligne{Coefficient $q$}{}{q=\frac{2b^3-9abc+27a^2d}{27a^3}}{}
+  \ligne{Une réelle (Cardan)}{}{t=\sqrt[3]{-\frac q2+\sqrt{\frac{q^2}{4}+\frac{p^3}{27}}}+\sqrt[3]{-\frac q2-\sqrt{\frac{q^2}{4}+\frac{p^3}{27}}}}{}
+  \ligne{Trois réelles (Viète)}{}{t_k=2\sqrt{-\frac p3}\,\cos\left(\frac13\arccos\left(\frac{3q}{2p}\sqrt{-\frac3p}\right)-\frac{2k\pi}{3}\right),\ k=0,1,2}{}
+  \condition{$a,b,c,d\in\R$, $a\neq0$ ; racines cubiques réelles. Cardan si $4p^3+27q^2\geq0$ (si nul, c'est la racine simple), Viète si $4p^3+27q^2<0$.}
+  \texte{Exemple : $t^3-3t+1=0$ donne $t_k=2\cos\left(\frac{2\pi}{9}-\frac{2k\pi}{3}\right)$, soit $1{,}532$ ; $0{,}347$ ; $-1{,}879$.}
+  \voir{polynome-troisieme-degre-nombre}
+  \motscles{Cardan, Viète, cubique, degré 3, van der Waals}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-signe-trinome}{Signe d'un trinôme}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Du signe de $a$, sauf entre les racines.}
+  \formule{\begin{array}{c|ccc}x&\left]-\infty\,;x_1\right[&\left]x_1\,;x_2\right[&\left]x_2\,;+\infty\right[\\ \hline ax^2+bx+c&\text{signe de }a&\text{signe de }-a&\text{signe de }a\end{array}}
+  \condition{$x_1<x_2$, donc $\Delta>0$. Si $\Delta\leq0$ : signe de $a$ partout, nul seulement en $-\frac{b}{2a}$ quand $\Delta=0$.}
+  \texte{Un trinôme toujours positif ou nul a donc $\Delta\leq0$ : c'est la preuve usuelle de l'inégalité de Cauchy-Schwarz.}
+  \voir{polynome-second-degre, integrale-cauchy-schwarz}
+  \motscles{tableau de signes, inéquation du second degré}
+  \ajout
+\end{fiche}
+
+\Rubrique{Racines et coefficients}
+
+\begin{fiche}{polynome-racines-coefficients}{Relations entre coefficients et racines}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Polynôme}{Relation}{Nom}
+  \ligne{Forme générale, relations de Viète}{\sum_{k=0}^{n}a_k\,X^k}{\sum_{1\leq i_1<\cdots<i_k\leq n}x_{i_1}\cdots x_{i_k}=(-1)^k\,\frac{a_{n-k}}{a_n}}{$\sigma_k$, $1\leq k\leq n$}
+  \ligne{Somme}{}{\sum_{i=1}^{n}x_i=-\frac{a_{n-1}}{a_n}}{$\sigma_1$}
+  \ligne{Produit}{}{\prod_{i=1}^{n}x_i=(-1)^n\,\frac{a_0}{a_n}}{$\sigma_n$}
+  \ligne{$aX^2+bX+c$, somme}{}{x_1+x_2=-\frac ba}{$\sigma_1$}
+  \ligne{$aX^2+bX+c$, produit}{}{x_1\,x_2=\frac ca}{$\sigma_2$}
+  \ligne{$aX^3+bX^2+cX+d$, somme}{}{x_1+x_2+x_3=-\frac ba}{$\sigma_1$}
+  \ligne{Degré 3, produits deux à deux}{}{x_1x_2+x_2x_3+x_3x_1=\frac ca}{$\sigma_2$}
+  \ligne{Degré 3, produit}{}{x_1\,x_2\,x_3=-\frac da}{$\sigma_3$}
+  \condition{$a_n\neq0$ ; $x_1,\dots,x_n$ racines dans $\C$, chacune répétée selon sa multiplicité.}
+  \voir{polynome-sommes-de-newton, technique-polynome-somme-produit, reduction-trace-determinant}
+  \motscles{Viète, fonctions symétriques élémentaires, somme et produit des racines}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-sommes-de-newton}{Sommes des puissances des racines}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$S_k=\sum_{i=1}^{n}x_i^k$, sans calculer les racines :}
+  \colonnes{Somme}{Formule}{Condition}
+  \ligne{Formules de Newton, petit ordre}{S_k}{\sum_{j=1}^{k-1}(-1)^{j-1}\,\sigma_j\,S_{k-j}+(-1)^{k-1}\,k\,\sigma_k}{$1\leq k\leq n$}
+  \ligne{Formules de Newton, grand ordre}{S_k}{\sum_{j=1}^{n}(-1)^{j-1}\,\sigma_j\,S_{k-j}}{$k>n$}
+  \ligne{Somme}{S_1}{\sigma_1}{}
+  \ligne{Somme des carrés}{S_2}{\sigma_1^2-2\,\sigma_2}{}
+  \ligne{Somme des cubes}{S_3}{\sigma_1^3-3\,\sigma_1\sigma_2+3\,\sigma_3}{$\sigma_3=0$ si $n=2$}
+  \ligne{Somme des inverses}{\sum_{i=1}^{n}\frac{1}{x_i}}{\frac{\sigma_{n-1}}{\sigma_n}}{racines non nulles}
+  \avec{$\sigma_k$ : fonctions symétriques élémentaires des racines.}
+  \voir{polynome-racines-coefficients}
+  \motscles{Newton, Girard, somme des carrés des racines, somme des cubes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-resultant}{Résultant et discriminant}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Résultant}{}{\operatorname{Res}(P,Q)=a^m\,b^n\prod_{i=1}^{n}\prod_{j=1}^{m}(x_i-y_j)=a^m\prod_{i=1}^{n}Q(x_i)}{}
+  \ligne{Racine commune dans $\C$}{}{\operatorname{Res}(P,Q)=0}{}
+  \ligne{Discriminant}{}{\operatorname{Disc}(P)=a^{2n-2}\prod_{i<j}(x_i-x_j)^2=\frac{(-1)^{n(n-1)/2}}{a}\,\operatorname{Res}(P,P')}{}
+  \ligne{Racine multiple dans $\C$}{}{\operatorname{Disc}(P)=0}{}
+  \ligne{Degré 2}{}{\operatorname{Disc}(aX^2+bX+c)=b^2-4ac}{}
+  \ligne{Degré 3 réduit}{}{\operatorname{Disc}(X^3+pX+q)=-4p^3-27q^2}{}
+  \avec{$P$ de degré $n\geq1$, coefficient dominant $a$, racines $x_i$ ; $Q$ de degré $m\geq1$, coefficient dominant $b$, racines $y_j$.}
+  \texte{Sans les racines : $\operatorname{Res}(P,Q)$ est le déterminant de Sylvester, d'ordre $n+m$, dont les lignes sont les coefficients de $P$ décalés $m$ fois, puis ceux de $Q$ décalés $n$ fois.}
+  \motscles{Sylvester, élimination, racine commune, racine multiple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-taylor}{Formule de Taylor d'un polynôme}
+  \nature{formule}
+  \niveau{L1}
+  \formule{P(X)=\sum_{k=0}^{n}\frac{P^{(k)}(a)}{k!}\,(X-a)^k}
+  \condition{$n\geq\operatorname{deg} P$, $a\in\K$. Égalité exacte, sans reste.}
+  \texte{La somme arrêtée à $k=m-1$ est le reste de la division de $P$ par $(X-a)^m$.}
+  \dessin{Mathématiques/polynome_taylor}
+  \voir{base-decompositions, dl-taylor-young}
+  \motscles{développer en puissances de X moins a, dérivées successives}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-racine-divisible}{Racine et facteur $X-a$}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{P(a)=0\iff(X-a)\mid P}
+  \texte{Plusieurs racines distinctes $a_1,\dots,a_r$ : le produit entier se factorise.}
+  \formule{P=Q\,\prod_{i=1}^{r}(X-a_i)}
+  \voir{polynome-restes, technique-polynome-horner}
+  \motscles{factoriser, divisible, facteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-multiplicite-derivees}{Multiplicité et dérivées}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{$a$ est racine de $P$ d'ordre exactement $m$ si et seulement si}
+  \formule{P(a)=P'(a)=\cdots=P^{(m-1)}(a)=0}
+  \formule{P^{(m)}(a)\neq0}
+  \texte{$a$ est alors racine de $P'$ d'ordre $m-1$. Le graphe coupe l'axe si $m$ est impair, le touche sans le couper si $m$ est pair ; dès $m\geq2$, tangente horizontale.}
+  \dessin{Mathématiques/polynome_multiplicite}
+  \voir{polynome-multiplicite, polynome-taylor}
+  \motscles{racine double, racine triple, ordre, tangente horizontale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-nombre-de-racines}{Au plus $n$ racines}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Un polynôme non nul de degré $n$ a au plus $n$ racines, comptées avec leur multiplicité. Donc, pour $P$ et $Q$ de degré au plus $n$ :}
+  \colonnes{Constat}{Conclusion}{}
+  \ligne{$n+1$ racines}{}{P=0}{}
+  \ligne{$P(x)=Q(x)$ en $n+1$ points}{}{P=Q}{}
+  \ligne{Une infinité de racines}{}{P=0}{}
+  \ligne{Fonction périodique}{}{P=P(0),\ \text{constant}}{}
+  \avec{Racines et points distincts, ou racines comptées avec leur multiplicité.}
+  \voir{technique-interpolation}
+  \motscles{rigidité, polynôme nul, égalité de deux polynômes, infinité de racines}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-alembert-gauss}{Théorème de d'Alembert-Gauss}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Tout polynôme non constant de $\C[X]$ a une racine dans $\C$. De degré $n$, il en a donc exactement $n$, multiplicités comprises : il est scindé.}
+  \formule{P=a_n\prod_{i=1}^{n}(X-x_i)}
+  \texte{Dans $\R$, c'est faux : $X^2+1$.}
+  \dessin{Mathématiques/polynome_module}
+  \voir{polynome-irreductibles}
+  \motscles{théorème fondamental de l'algèbre, scindé, corps algébriquement clos}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-racines-conjuguees}{Racines d'un polynôme réel}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{P(z)=0\iff P(\overline z)=0}
+  \condition{$P\in\R[X]$ ; $z$ et $\overline z$ ont la même multiplicité.}
+  \formule{(X-z)(X-\overline z)=X^2-2\operatorname{Re}(z)\,X+\abs z^2}
+  \texte{Degré impair : au moins une racine réelle.}
+  \dessin{Mathématiques/polynome_racines_conjuguees}
+  \motscles{conjugué, coefficients réels, degré impair}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-racines-rationnelles}{Racines rationnelles}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{P\left(\frac pq\right)=0\implies p\mid a_0\ \text{ et }\ q\mid a_n}
+  \condition{$P=\sum_{k=0}^{n}a_k\,X^k$ à coefficients entiers, $a_0\,a_n\neq0$, $\frac pq$ irréductible.}
+  \texte{Si $a_n=\pm1$, toute racine rationnelle est un entier qui divise $a_0$.}
+  \voir{technique-polynome-racine-evidente, technique-arithmetique-irrationnel}
+  \motscles{racine évidente, coefficients entiers, diviseurs du terme constant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-localisation-racines}{Où sont les racines}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Toute racine complexe $x$ de $P=\sum_{k=0}^{n}a_k\,X^k$ vérifie}
+  \formule{\abs x\leq1+\max_{0\leq k<n}\abs{\frac{a_k}{a_n}}}
+  \formule{\abs x\leq\max\left(1,\ \sum_{k=0}^{n-1}\abs{\frac{a_k}{a_n}}\right)}
+  \condition{$a_n\neq0$, $n\geq1$.}
+  \texte{\textbf{Règle de Descartes}, $P$ réel : le nombre de racines réelles strictement positives, multiplicités comprises, vaut le nombre de changements de signe de la suite des coefficients non nuls, ou ce nombre diminué d'un entier pair.}
+  \texte{Dessin : $X^5+X^4-X^3+\frac32X^2+X-2$, rayon $3$.}
+  \dessin[4.6cm]{Mathématiques/polynome_borne}
+  \voir{reduction-gerschgorin}
+  \motscles{borne de Cauchy, Descartes, majorer les racines, règle des signes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-gauss-lucas}{Racines de la dérivée}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{\textbf{Gauss-Lucas} : les racines de $P'$ sont dans l'enveloppe convexe des racines de $P$, avec le même centre de gravité $G$.}
+  \texte{\textbf{Sur $\R$} : si $P$ est scindé, $P'$ l'est aussi ; entre deux racines voisines de $P$, une racine de $P'$ (Rolle).}
+  \condition{$P$ de degré au moins $2$.}
+  \texte{Degré $3$, racines non alignées : celles de $P'$ sont les foyers de l'ellipse tangente aux trois côtés en leurs milieux.}
+  \dessin{Mathématiques/polynome_gauss_lucas}
+  \voir{fraction-derivee-logarithmique, derivation-rolle}
+  \motscles{Lucas, Rolle, enveloppe convexe, ellipse de Steiner, scindé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-multiplicite}{Racine, ordre de multiplicité}
+  \nature{définition}
+  \niveau{L1}
+  \texte{$a$ est racine de $P$ si $P(a)=0$. Son ordre $m$ est la plus grande puissance de $X-a$ qui divise $P\neq0$ :}
+  \formule{P=(X-a)^m\,Q\qquad Q(a)\neq0}
+  \texte{$m=1$ : racine simple ; $m=2$ : double. $P$ est \textbf{scindé} si $\sum m_i=\operatorname{deg} P$ : produit de facteurs du premier degré.}
+  \motscles{zéro, racine simple, scindé, scindé à racines simples}
+  \ajout
+\end{fiche}
+
+\Rubrique{Degré, division, pgcd}
+
+\begin{fiche}{polynome-operations}{Opérations et degré}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Opération}{Coefficients}{Degré}
+  \ligne{Somme}{P+Q}{\sum_{k}(a_k+b_k)\,X^k}{$\leq\max(\operatorname{deg} P,\operatorname{deg} Q)$ ; égal si $\operatorname{deg} P\neq\operatorname{deg} Q$}
+  \ligne{Produit}{P\,Q}{\sum_{k}\left(\sum_{i=0}^{k}a_i\,b_{k-i}\right)X^k}{$\operatorname{deg} P+\operatorname{deg} Q$}
+  \ligne{Composée}{P\circ Q}{\sum_{k}a_k\,Q^k}{$\operatorname{deg} P\times\operatorname{deg} Q$, $Q$ non constant}
+  \ligne{Dérivée}{P'}{\sum_{k\geq1}k\,a_k\,X^{k-1}}{$\operatorname{deg} P-1$, $P$ non constant}
+  \ligne{Dérivée d'ordre m}{P^{(m)}}{\sum_{k\geq m}\frac{k!}{(k-m)!}\,a_k\,X^{k-m}}{$\operatorname{deg} P-m$ si $m\leq\operatorname{deg} P$ ; sinon $P^{(m)}=0$}
+  \avec{$P=\sum a_k\,X^k$ et $Q=\sum b_k\,X^k$ ; $\operatorname{deg}0=-\infty$ par convention.}
+  \voir{derivation-leibniz, denombrement-binome-newton}
+  \motscles{produit de Cauchy, degré d'un produit, degré d'une somme, dérivée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-restes}{Reste sans poser la division}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Diviseur}{Reste de $P$}{Condition}
+  \ligne{Un facteur du premier degré}{X-a}{P(a)}{}
+  \ligne{Deux facteurs distincts}{(X-a)(X-b)}{\frac{P(b)-P(a)}{b-a}\,(X-a)+P(a)}{$a\neq b$}
+  \ligne{Facteur double}{(X-a)^2}{P'(a)\,(X-a)+P(a)}{}
+  \ligne{Facteur d'ordre m}{(X-a)^m}{\sum_{k=0}^{m-1}\frac{P^{(k)}(a)}{k!}\,(X-a)^k}{}
+  \ligne{Facteurs simples, interpolation}{\prod_{i=1}^{r}(X-a_i)}{\sum_{i=1}^{r}P(a_i)\prod_{j\neq i}\frac{X-a_j}{a_i-a_j}}{$a_i$ distincts}
+  \ligne{Facteur X carré plus un}{X^2+1}{\operatorname{Im}(P(\ii))\,X+\operatorname{Re}(P(\ii))}{$P\in\R[X]$}
+  \texte{Principe : écrire $P=B\,Q+R$, puis donner à $X$ les racines de $B$ ; racine multiple, dériver aussi.}
+  \voir{polynome-division-euclidienne, technique-polynome-reste-puissance, base-decompositions}
+  \motscles{reste de la division euclidienne, interpolation, valeur en a}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-pgcd-regles}{Pgcd de polynômes, règles de calcul}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Règle}{Formule}{Condition}
+  \ligne{Un pas d'Euclide}{}{A\wedge B=B\wedge R}{$A=BQ+R$}
+  \ligne{Facteur commun}{}{(CA)\wedge(CB)=C\,(A\wedge B)}{$C$ unitaire}
+  \ligne{Formes factorisées}{}{A\wedge B=\prod_{i}P_i^{\min(\alpha_i,\beta_i)}}{$A=a\prod P_i^{\alpha_i}$, $B=b\prod P_i^{\beta_i}$}
+  \ligne{Pgcd et ppcm}{}{(A\wedge B)(A\vee B)=\frac{A\,B}{a\,b}}{$a,b$ coefficients dominants}
+  \ligne{$X^m-1$ et $X^n-1$}{}{(X^m-1)\wedge(X^n-1)=X^{m\wedge n}-1}{$m,n\in\N^*$}
+  \avec{$A\wedge B$ pgcd et $A\vee B$ ppcm, unitaires ; $P_i$ irréductibles unitaires distincts ; $A$ et $B$ non nuls.}
+  \voir{polynome-pgcd, arithmetique-pgcd-regles, technique-polynome-euclide}
+  \motscles{plus grand commun diviseur, algorithme d'Euclide, ppcm}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-division-euclidienne}{Division euclidienne}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Un seul couple $(Q,R)$ de $\K[X]$ vérifie}
+  \formule{A=B\,Q+R\qquad\operatorname{deg} R<\operatorname{deg} B}
+  \condition{$A,B\in\K[X]$, $B\neq0$.}
+  \texte{$Q$ quotient, $R$ reste. $B$ divise $A$ si et seulement si $R=0$.}
+  \voir{technique-polynome-division-posee, polynome-restes, arithmetique-division-euclidienne}
+  \motscles{quotient, reste, diviser un polynôme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-bezout-gauss}{Bézout et Gauss pour les polynômes}
+  \nature{théorème}
+  \niveau{L1}
+  \colonnes{Nom}{Énoncé}{}
+  \ligne{Bézout}{}{A\wedge B=1\iff\exists\,U,V\in\K[X],\ AU+BV=1}{}
+  \ligne{Pgcd quelconque}{}{\exists\,U,V\in\K[X],\ AU+BV=A\wedge B}{}
+  \ligne{Gauss}{}{A\mid BC\ \text{ et }\ A\wedge B=1\implies A\mid C}{}
+  \ligne{Produit}{}{A\mid C,\ B\mid C\ \text{ et }\ A\wedge B=1\implies AB\mid C}{}
+  \ligne{Racines dans $\C$}{}{A\wedge B=1\iff A\ \text{et}\ B\ \text{sans racine commune}}{}
+  \condition{$A$ et $B$ non tous deux nuls.}
+  \voir{arithmetique-bezout, arithmetique-gauss, reduction-lemme-noyaux}
+  \motscles{premiers entre eux, relation de Bézout, lemme de Gauss}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-irreductibles}{Factorisation en irréductibles}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Une seule écriture, à l'ordre des facteurs près. Dans $\C[X]$, irréductible veut dire du premier degré :}
+  \formule{P=\lambda\prod_{i=1}^{r}(X-x_i)^{m_i}}
+  \texte{Dans $\R[X]$, du premier degré, ou du second avec $\Delta<0$ :}
+  \formule{P=\lambda\prod_{i=1}^{r}(X-x_i)^{m_i}\prod_{j=1}^{s}\left(X^2+p_j\,X+q_j\right)^{n_j}}
+  \condition{$P\neq0$ ; $\lambda$ coefficient dominant ; $x_i$ distincts, facteurs du second degré distincts, $p_j^2<4\,q_j$.}
+  \texte{Sans racine réelle ne veut pas dire irréductible : $X^4+1$ se factorise dans $\R[X]$.}
+  \voir{polynome-identites-remarquables, polynome-racines-conjuguees}
+  \motscles{irréductible, décomposition, facteurs premiers, premier degré, second degré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-racines-multiples-pgcd}{Racines multiples par $P\wedge P'$}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{P\wedge P'=\prod_{i}(X-x_i)^{m_i-1}}
+  \condition{$P=\lambda\prod_i(X-x_i)^{m_i}$ dans $\C[X]$, non constant.}
+  \texte{$P$ n'a que des racines simples si et seulement si $P\wedge P'=1$. Sinon $\frac{P}{P\wedge P'}$ a les mêmes racines, toutes simples.}
+  \voir{polynome-multiplicite-derivees, reduction-polynome-annulateur-critere}
+  \motscles{sans facteur carré, racine double, pgcd avec la dérivée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-analogie-entiers}{Polynômes et entiers, la même arithmétique}
+  \nature{propriété}
+  \niveau{L1}
+  \colonnes{Dans $\Z$}{Dans $\K[X]$}{Rôle}
+  \ligne{Valeur absolue et degré}{\abs n}{\operatorname{deg} P}{Taille du reste}
+  \ligne{Inversibles}{\pm1}{\text{constantes non nulles}}{Unités}
+  \ligne{Choix du signe, du coefficient}{n>0}{\text{coefficient dominant }1}{Rend le pgcd unique}
+  \ligne{Premiers et irréductibles}{p\ \text{premier}}{\text{irréductible}}{Briques}
+  \ligne{Exposant et multiplicité}{v_p(n)}{\text{ordre de multiplicité}}{Exposant}
+  \ligne{Fraction}{\mathbb{Q}}{\K(X)}{Quotients}
+  \texte{Division euclidienne, donc Euclide, Bézout, Gauss et la factorisation unique, avec les mêmes preuves.}
+  \voir{arithmetique-decomposition, polynome-bezout-gauss}
+  \motscles{anneau euclidien, comparaison, analogie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-parite}{Polynôme pair, polynôme impair}
+  \nature{propriété}
+  \niveau{L1}
+  \colonnes{Parité}{Écriture}{Coefficients}
+  \ligne{Pair}{P(-X)=P(X)}{P=\sum_{k}a_{2k}\,X^{2k}=Q(X^2)}{ceux d'indice impair sont nuls}
+  \ligne{Impair}{P(-X)=-P(X)}{P=\sum_{k}a_{2k+1}\,X^{2k+1}=X\,Q(X^2)}{ceux d'indice pair sont nuls}
+  \texte{Racines deux à deux opposées, avec la même multiplicité ; impair : $0$ est racine.}
+  \condition{$\K=\R$ ou $\C$, $P\neq0$.}
+  \voir{technique-polynome-bicarre, technique-fraction-parite}
+  \motscles{pair, impair, puissances paires, symétrie des racines}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-definition}{Polynôme}
+  \nature{définition}
+  \niveau{L1}
+  \formule{P=\sum_{k=0}^{n}a_k\,X^k=a_0+a_1\,X+\cdots+a_n\,X^n}
+  \condition{$a_k\in\K$. Si $a_n\neq0$ : degré $n$, coefficient dominant $a_n$ ; $P$ est \textbf{unitaire} si $a_n=1$.}
+  \texte{Deux polynômes sont égaux si et seulement si tous leurs coefficients le sont : c'est ce qui permet d'identifier.}
+  \motscles{coefficient, degré, coefficient dominant, unitaire, identification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-pgcd}{Divisibilité, pgcd, ppcm}
+  \nature{définition}
+  \niveau{L1}
+  \texte{$B$ divise $A$, noté $B\mid A$, s'il existe $Q\in\K[X]$ tel que $A=B\,Q$. $A$ et $B$ sont associés s'ils se divisent l'un l'autre : $A=\lambda B$, $\lambda\in\K^*$.}
+  \texte{\textbf{Pgcd} $A\wedge B$ : le diviseur commun unitaire de plus haut degré. \textbf{Ppcm} $A\vee B$ : le multiple commun unitaire de plus bas degré. Premiers entre eux : $A\wedge B=1$.}
+  \condition{$A$ et $B$ non tous deux nuls ; non nuls pour le ppcm.}
+  \voir{polynome-pgcd-regles}
+  \motscles{diviseur, multiple, associés, premiers entre eux}
+  \ajout
+\end{fiche}
+
+\Rubrique{Interpolation}
+
+\begin{fiche}{polynome-interpolation-ecart}{Écart d'interpolation}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$P$, de degré au plus $n$, prend les valeurs de $f$ en $x_0,\dots,x_n$. Ailleurs, il existe $c$ tel que}
+  \formule{f(x)-P(x)=\frac{f^{(n+1)}(c)}{(n+1)!}\prod_{i=0}^{n}(x-x_i)}
+  \condition{$f$ réelle de classe $\mathcal{C}^{n+1}$ sur $[a\,;b]$, qui contient $x$ et les $x_i$, distincts ; $c\in\left]a\,;b\right[$ dépend de $x$.}
+  \texte{Dessin : quatre points, les quatre termes $y_i\,L_i$ de Lagrange et leur somme $P$.}
+  \dessin{Mathématiques/polynome_interpolation}
+  \voir{base-decompositions, technique-interpolation, tchebychev-points}
+  \motscles{Lagrange, erreur d'interpolation, polynôme interpolateur, noeuds}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynome-differences-divisees}{Interpolation de Newton}
+  \nature{formule}
+  \niveau{L2}
+  \formule{P(X)=\sum_{k=0}^{n}y[x_0,\dots,x_k]\prod_{i=0}^{k-1}(X-x_i)}
+  \formule{y[x_i,\dots,x_j]=\frac{y[x_{i+1},\dots,x_j]-y[x_i,\dots,x_{j-1}]}{x_j-x_i}}
+  \avec{$y[x_i]=y_i$ ; différences divisées, $x_i$ distincts.}
+  \texte{Ajouter un point n'ajoute qu'un terme. Dessin, trois points : $P=1-X+2X(X-1)$.}
+  \dessin{Mathématiques/polynome_differences_divisees}
+  \voir{technique-interpolation}
+  \motscles{différences divisées, Newton, tableau, ajouter un point}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fractions rationnelles}
+
+\begin{fiche}{fraction-usuelles}{Décompositions usuelles}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Fraction}{Éléments simples}{Condition}
+  \ligne{Produit de n plus un facteurs consécutifs}{\prod_{k=0}^{n}\frac{1}{X+k}}{\frac{1}{n!}\sum_{k=0}^{n}(-1)^k\,\binom nk\,\frac{1}{X+k}}{}
+  \ligne{Racines de l'unité}{\frac{1}{X^n-1}}{\frac1n\sum_{k=0}^{n-1}\frac{\omega_k}{X-\omega_k}}{$\omega_k=\e^{2\ii k\pi/n}$}
+  \ligne{Deux pôles simples}{\frac{1}{(X-a)(X-b)}}{\frac{1}{a-b}\left(\frac{1}{X-a}-\frac{1}{X-b}\right)}{$a\neq b$}
+  \ligne{Deux facteurs consécutifs}{\frac{1}{X(X+1)}}{\frac1X-\frac{1}{X+1}}{}
+  \ligne{Trois facteurs consécutifs}{\frac{1}{X(X+1)(X+2)}}{\frac{1}{2X}-\frac{1}{X+1}+\frac{1}{2(X+2)}}{}
+  \ligne{Différence de carrés}{\frac{1}{X^2-a^2}}{\frac{1}{2a}\left(\frac{1}{X-a}-\frac{1}{X+a}\right)}{$a\neq0$}
+  \ligne{X carré plus un, dans C}{\frac{1}{X^2+1}}{\frac{1}{2\ii}\left(\frac{1}{X-\ii}-\frac{1}{X+\ii}\right)}{dans $\C$}
+  \ligne{Pôle double en zéro}{\frac{1}{X^2(X+1)}}{\frac{1}{X^2}-\frac1X+\frac{1}{X+1}}{}
+  \ligne{Pôle et facteur X carré plus un}{\frac{1}{X(X^2+1)}}{\frac1X-\frac{X}{X^2+1}}{}
+  \ligne{X cube moins un}{\frac{1}{X^3-1}}{\frac13\left(\frac{1}{X-1}-\frac{X+2}{X^2+X+1}\right)}{}
+  \ligne{X cube plus un}{\frac{1}{X^3+1}}{\frac13\left(\frac{1}{X+1}-\frac{X-2}{X^2-X+1}\right)}{}
+  \ligne{X quatre moins un}{\frac{1}{X^4-1}}{\frac14\left(\frac{1}{X-1}-\frac{1}{X+1}\right)-\frac{1}{2(X^2+1)}}{}
+  \voir{fraction-elements-simples, primitive-trinome}
+  \motscles{éléments simples, tableau, télescopage, 1/(x(x+1))}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fraction-coefficients}{Coefficients des éléments simples}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Coefficient $A_j$ de $\frac{1}{(X-a)^j}$ dans $F=\frac ND$, forme irréductible.}
+  \colonnes{Cas}{Coefficient}{Notations}
+  \ligne{Pôle simple}{}{A_1=\Bigl[(X-a)\,F\Bigr]_{X=a}=\frac{N(a)}{D'(a)}}{}
+  \ligne{Pôle d'ordre $m$}{}{A_j=\frac{G^{(m-j)}(a)}{(m-j)!}}{$G=(X-a)^m\,F$, $1\leq j\leq m$}
+  \ligne{Pôle double, $A_2$}{}{A_2=G(a)}{$G=(X-a)^2\,F$}
+  \ligne{Pôle double, $A_1$}{}{A_1=G'(a)}{même $G$}
+  \ligne{Facteur réel du second degré}{X^2+pX+q}{B\,z+C=\Bigl[(X^2+pX+q)\,F\Bigr]_{X=z}}{Terme $\frac{BX+C}{X^2+pX+q}$, $z$ racine non réelle, d'ordre $1$}
+  \ligne{Pôle conjugué $\overline a$}{}{\overline{A_j}}{$F\in\R(X)$}
+  \ligne{Pôle $-a$, $F$ paire}{}{(-1)^j\,A_j}{$F(-X)=F(X)$}
+  \ligne{Pôle $-a$, $F$ impaire}{}{(-1)^{j+1}\,A_j}{$F(-X)=-F(X)$}
+  \ligne{Limite à l'infini}{}{\sum A_1+\sum B=\lim_{x\to+\infty}x\,\bigl(F(x)-E(x)\bigr)}{$E$ partie entière ; termes d'exposant $1$, dont $\frac{BX+C}{X^2+pX+q}$}
+  \voir{technique-fraction-pas-a-pas, laplace-elements-simples}
+  \motscles{résidu, cacher le facteur, pôle multiple, identification, parité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fraction-derivee-logarithmique}{Décomposition de $P'/P$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Décomposition}{}{\frac{P'}{P}=\sum_{i=1}^{r}\frac{m_i}{X-x_i}}{}
+  \ligne{Somme sur les racines}{}{\sum_{i=1}^{r}\frac{m_i}{a-x_i}=\frac{P'(a)}{P(a)}}{}
+  \ligne{Cas $P=X^n-1$}{}{\sum_{k=0}^{n-1}\frac{1}{X-\e^{2\ii k\pi/n}}=\frac{n\,X^{n-1}}{X^n-1}}{}
+  \condition{$P=\lambda\prod_{i=1}^{r}(X-x_i)^{m_i}$, $x_i$ distincts ; $a$ n'est pas racine.}
+  \voir{polynome-gauss-lucas, derivation-logarithmique}
+  \motscles{dérivée logarithmique, somme sur les racines, multiplicité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fraction-elements-simples}{Décomposition en éléments simples}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Écriture unique. Dans $\C(X)$, autant de termes par pôle que son ordre :}
+  \formule{\frac ND=E+\sum_{i=1}^{r}\sum_{j=1}^{m_i}\frac{A_{ij}}{(X-x_i)^j}}
+  \texte{Dans $\R(X)$, s'ajoutent les facteurs du second degré sans racine réelle :}
+  \formule{\frac ND=E+\sum_{i=1}^{r}\sum_{j=1}^{m_i}\frac{A_{ij}}{(X-x_i)^j}+\sum_{i=1}^{s}\sum_{j=1}^{n_i}\frac{B_{ij}\,X+C_{ij}}{(X^2+p_i\,X+q_i)^j}}
+  \condition{$\frac ND$ irréductible ; $D=\lambda\prod_i(X-x_i)^{m_i}$, avec $\prod_i(X^2+p_iX+q_i)^{n_i}$ en plus dans $\R[X]$, $p_i^2<4q_i$.}
+  \avec{$E$ partie entière : quotient de $N$ par $D$, nulle si $\operatorname{deg} N<\operatorname{deg} D$.}
+  \voir{fraction-coefficients, technique-fraction-pas-a-pas, integrale-fraction-rationnelle, laplace-elements-simples}
+  \motscles{DES, élément simple, partie polaire, partie entière, pôle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fraction-graphe}{Lire une fraction rationnelle}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{\textbf{Zéros} : racines de $N$. \textbf{Pôles} : racines de $D$. Un pôle réel donne une asymptote verticale ; $F$ y change de signe si l'ordre est impair, le garde s'il est pair.}
+  \texte{\textbf{À l'infini} : $F$ se comporte comme sa partie entière $E$. $E$ constante ou nulle : asymptote horizontale ; $\operatorname{deg} E=1$ : asymptote oblique $y=E(x)$.}
+  \formule{\frac{X^2-1}{X-2}=X+2+\frac{3}{X-2}}
+  \condition{$F=\frac ND$ irréductible, réelle.}
+  \dessin{Mathématiques/fraction_graphe}
+  \voir{limite-fraction-rationnelle, courbe-asymptotes}
+  \motscles{asymptote oblique, asymptote verticale, zéro, pôle, graphe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fraction-definition}{Fraction rationnelle, zéros, pôles}
+  \nature{définition}
+  \niveau{L1}
+  \formule{F=\frac ND\qquad N,D\in\K[X],\ D\neq0}
+  \texte{$\frac{N_1}{D_1}=\frac{N_2}{D_2}$ si $N_1D_2=N_2D_1$. Forme \textbf{irréductible} : $N\wedge D=1$ ; à écrire avant de parler de zéros (racines de $N$) et de pôles (racines de $D$), chacun avec son ordre.}
+  \formule{\operatorname{deg} F=\operatorname{deg} N-\operatorname{deg} D}
+  \texte{Ensemble des fractions : le corps $\K(X)$. $\operatorname{deg} F$ ne dépend pas de l'écriture ; il peut être négatif.}
+  \motscles{quotient de polynômes, forme irréductible, degré, corps des fractions}
+  \ajout
+\end{fiche}
+
+\Rubrique{Décomposer en éléments simples, pas à pas}
+
+\begin{fiche}{technique-fraction-pas-a-pas}{La démarche en six étapes}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{\textbf{1. Simplifier et diviser.} Forme irréductible $\frac ND$. Si $\operatorname{deg} N\geq\operatorname{deg} D$, division euclidienne : le quotient est $E$, on continue avec $\frac RD$.}
+  \texte{\textbf{2. Factoriser $D$} dans $\C$, ou dans $\R$ en facteurs du premier degré et du second sans racine réelle.}
+  \texte{\textbf{3. Écrire la forme complète} avec des lettres : pour un facteur d'ordre $m$, tous les exposants de $1$ à $m$. Compte juste : autant d'inconnues que $\operatorname{deg} D$.}
+  \texte{\textbf{4. Cacher.} Multiplier par $(X-a)^m$, puis poser $X=a$ : cela donne le coefficient de $\frac{1}{(X-a)^m}$, et lui seul. Facteur du second degré d'ordre $n$ : multiplier par sa puissance $n$, puis poser $X=z$, sa racine complexe ; cela donne les deux coefficients du terme d'exposant $n$.}
+  \texte{\textbf{5. Finir} sans grand système : parité, conjugaison, limite de $x\,\frac{R(x)}{D(x)}$ en $+\infty$, valeur en $0$ ou en un point commode.}
+  \texte{\textbf{6. Contrôler} avec une valeur de $X$ pas encore utilisée.}
+  \voir{technique-fraction-exemple, fraction-coefficients, fraction-elements-simples}
+  \motscles{éléments simples, démarche, cacher le facteur, étapes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{technique-fraction-exemple}{Exemple complet : pôle double et facteur $X^2+1$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{\textbf{1 à 3.} Degrés égaux, quotient $E=1$. Dénominateur déjà factorisé dans $\R$ :}
+  \formule{F=\frac{X^4+1}{(X-1)^2(X^2+1)}=1+\frac{A}{X-1}+\frac{B}{(X-1)^2}+\frac{CX+D}{X^2+1}}
+  \texte{\textbf{4.} Multiplier par $(X-1)^2$, puis $X=1$ ; multiplier par $X^2+1$, puis $X=\ii$ :}
+  \formule{B=\frac{1+1}{1+1}=1}
+  \formule{C\,\ii+D=\frac{\ii^4+1}{(\ii-1)^2}=\frac{2}{-2\ii}=\ii\ \Longrightarrow\ C=1,\ D=0}
+  \texte{\textbf{5.} Limite de $x\,(F(x)-1)$ en $+\infty$ : le numérateur de $F-1$ commence par $2X^3$, donc $A+C=2$ et $A=1$.}
+  \formule{F=1+\frac{1}{X-1}+\frac{1}{(X-1)^2}+\frac{X}{X^2+1}}
+  \texte{\textbf{6.} En $X=0$ : $F(0)=1$, et $1-1+1+0=1$. Juste.}
+  \dessin[8cm]{Mathématiques/fraction_somme}
+  \voir{technique-fraction-pas-a-pas, integrale-fraction-rationnelle}
+  \motscles{éléments simples, exemple, pôle double, facteur du second degré, partie entière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fraction-cacher}{Pôles simples : cacher le facteur}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Cacher le facteur nul du dénominateur, donner à $X$ la valeur du pôle dans ce qui reste.}
+  \formule{\frac{6}{X(X-1)(X+2)}=\frac AX+\frac{B}{X-1}+\frac{C}{X+2}}
+  \colonnes{On cache}{Coefficient}{Pôle}
+  \ligne{Facteur X}{X}{A=\frac{6}{(-1)(2)}=-3}{$X=0$}
+  \ligne{Facteur X moins un}{X-1}{B=\frac{6}{(1)(3)}=2}{$X=1$}
+  \ligne{Facteur X plus deux}{X+2}{C=\frac{6}{(-2)(-3)}=1}{$X=-2$}
+  \texte{Contrôle : $x\,F(x)\to0$, donc $A+B+C=0$. Juste.}
+  \texte{$D$ non factorisé, mais racines connues : $\frac{N(a)}{D'(a)}$.}
+  \voir{fraction-coefficients}
+  \motscles{Heaviside, pôle simple, masquer, résidu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fraction-pole-multiple}{Pôle multiple : poser $h=X-a$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Tout le pôle d'un coup : poser $h=X-a$, développer le reste en puissances de $h$ jusqu'à $h^{m-1}$, diviser par $h^m$.}
+  \formule{\frac{X+2}{X(X-1)^3}=\frac{1}{h^3}\,\frac{3+h}{1+h}\qquad h=X-1}
+  \formule{\frac{3+h}{1+h}=3-2h+2h^2+\ordre{h^2}}
+  \formule{\frac{X+2}{X(X-1)^3}=\frac{3}{(X-1)^3}-\frac{2}{(X-1)^2}+\frac{2}{X-1}-\frac2X}
+  \texte{Le pôle $0$ se cache : $\frac{2}{(-1)^3}=-2$. Contrôle : $2-2=0$, limite de $x\,F(x)$.}
+  \voir{dl-usuels, technique-laplace-pole-double}
+  \motscles{puissances croissantes, développement limité, pôle triple, pôle double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fraction-parite}{Fraction paire ou impaire}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{$F$ paire : changer $X$ en $-X$ et identifier divise par deux le nombre d'inconnues.}
+  \formule{\frac{1}{(X^2-1)^2}=\frac{A}{(X-1)^2}+\frac{B}{X-1}+\frac{A}{(X+1)^2}-\frac{B}{X+1}}
+  \formule{A=\frac{1}{(1+1)^2}=\frac14}
+  \formule{F(0)=1=2A-2B\ \Longrightarrow\ B=-\frac14}
+  \formule{\frac{1}{(X^2-1)^2}=\frac14\left(\frac{1}{(X-1)^2}-\frac{1}{X-1}+\frac{1}{(X+1)^2}+\frac{1}{X+1}\right)}
+  \voir{fraction-coefficients}
+  \motscles{parité, symétrie, moins d'inconnues}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fraction-reelle}{Décomposer $\frac{1}{X^4+1}$ dans $\R$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Compléter le carré, puis différence de deux carrés :}
+  \formule{X^4+1=(X^2+1)^2-2X^2=(X^2+\sqrt2X+1)(X^2-\sqrt2X+1)}
+  \texte{$F$ paire : les numérateurs sont $AX+B$ et $-AX+B$. $F(0)=1$ donne $B=\frac12$ ; les termes en $X^2$ du numérateur, $2B-2\sqrt2\,A=0$, donnent $A=\frac{\sqrt2}{4}$.}
+  \formule{\frac{1}{X^4+1}=\frac{\sqrt2}{4}\left(\frac{X+\sqrt2}{X^2+\sqrt2X+1}-\frac{X-\sqrt2}{X^2-\sqrt2X+1}\right)}
+  \voir{polynome-identites-remarquables, primitive-trinome}
+  \motscles{1/(x^4+1), bicarré, éléments simples réels}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}[large]{technique-polynome-division-posee}{Poser la division euclidienne}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Ranger par puissances décroissantes, avec un $0$ pour chaque puissance absente. Diviser le terme de tête par celui du diviseur, multiplier, soustraire, recommencer ; s'arrêter dès que le degré passe sous celui du diviseur.}
+  \dessin[12cm]{Mathématiques/polynome_division}
+  \formule{2X^4-3X^3+X-5=(X^2-X+1)(2X^2-X-3)-X-2}
+  \voir{polynome-division-euclidienne}
+  \motscles{potence, quotient, reste, division posée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-horner}{Schéma de Horner}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{$P(a)$ en $n$ multiplications, et du même coup le quotient par $X-a$ :}
+  \formule{q_{n-1}=a_n\qquad q_{k-1}=a_k+a\,q_k}
+  \formule{P(a)=a_0+a\,q_0}
+  \formule{P=(X-a)\sum_{k=0}^{n-1}q_k\,X^k+P(a)}
+  \texte{Exemple : $2X^3-3X^2-3X+2$ en $a=2$ vaut $0$ et se factorise en $(X-2)(2X^2+X-1)$.}
+  \dessin{Mathématiques/polynome_horner}
+  \voir{polynome-racine-divisible}
+  \motscles{évaluer un polynôme, factoriser par X moins a, division synthétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-racine-evidente}{Factoriser par une racine évidente}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Essayer $\pm1$, $\pm2$, puis les $\frac pq$ avec $p\mid a_0$ et $q\mid a_n$. Somme des coefficients nulle : $1$ est racine ; somme alternée nulle : $-1$. Diviser, recommencer.}
+  \formule{2X^3-3X^2-3X+2=(X+1)(2X^2-5X+2)=(X+1)(X-2)(2X-1)}
+  \texte{Contrôle : produit des racines, $(-1)\cdot2\cdot\frac12=-1=-\frac{a_0}{a_3}$. Juste.}
+  \voir{polynome-racines-rationnelles, technique-polynome-horner}
+  \motscles{degré 3, racine évidente, somme des coefficients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-somme-produit}{Deux nombres de somme et produit donnés}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{$x+y=s$ et $x\,y=p$ : $x$ et $y$ sont les racines de $X^2-s\,X+p$. Réels si $s^2\geq4p$.}
+  \formule{x+y=5,\ xy=6\ :\quad X^2-5X+6=(X-2)(X-3)}
+  \texte{Trois inconnues : racines de $X^3-\sigma_1X^2+\sigma_2X-\sigma_3$. Si l'on donne $x^2+y^2$, passer par $xy=\frac{s^2-(x^2+y^2)}{2}$.}
+  \dessin{Mathématiques/polynome_somme_produit}
+  \voir{polynome-racines-coefficients, polynome-sommes-de-newton}
+  \motscles{système symétrique, somme et produit, Viète}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-bicarre}{Équation bicarrée}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Seulement des puissances paires : poser $Y=X^2$.}
+  \formule{X^4-5X^2+4=(X^2-1)(X^2-4)=(X-1)(X+1)(X-2)(X+2)}
+  \texte{Si $Y$ n'a pas de racine réelle, faire apparaître une différence de deux carrés :}
+  \formule{X^4+X^2+1=(X^2+1)^2-X^2=(X^2+X+1)(X^2-X+1)}
+  \voir{technique-fraction-reelle}
+  \motscles{degré 4, changement d'inconnue, X carré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-reciproque}{Coefficients symétriques : $Y=X+\frac1X$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Coefficients qui se lisent pareil dans les deux sens : diviser par $X^2$, puis $X^2+\frac{1}{X^2}=Y^2-2$.}
+  \formule{X^4-5X^3+8X^2-5X+1=X^2\,(Y^2-5Y+6)=X^2\,(Y-2)(Y-3)}
+  \texte{Revenir à $X$ : $Y=y$ donne $X^2-y\,X+1=0$.}
+  \formule{X^4-5X^3+8X^2-5X+1=(X-1)^2(X^2-3X+1)}
+  \texte{Degré impair : $-1$ est racine, factoriser d'abord par $X+1$.}
+  \motscles{polynôme réciproque, palindrome, degré 4}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-reste-puissance}{Reste de $X^n$ par $(X-1)^2(X-2)$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Reste de degré au plus $2$, à écrire en puissances de $X-1$, la racine double :}
+  \formule{X^n=(X-1)^2(X-2)\,Q+a+b\,(X-1)+c\,(X-1)^2}
+  \texte{$X=1$, puis la dérivée en $1$, puis $X=2$ :}
+  \formule{a=1,\quad b=n,\quad a+b+c=2^n}
+  \formule{R=1+n\,(X-1)+(2^n-1-n)\,(X-1)^2}
+  \texte{Sert à calculer $M^n$ quand $(M-I)^2(M-2I)=0$.}
+  \voir{polynome-restes, reduction-technique-puissances-reste}
+  \motscles{reste de X puissance n, puissance de matrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-euclide}{Pgcd et Bézout par Euclide}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Diviser, puis diviser le diviseur par le reste. Le dernier reste non nul, rendu unitaire, est le pgcd ; remonter donne $U$ et $V$.}
+  \formule{X^3+1=X\,(X^2+1)+(1-X)}
+  \formule{X^2+1=(1-X)(-X-1)+2}
+  \texte{Reste constant non nul : premiers entre eux. En remontant :}
+  \formule{2=(X^2+1)+(X+1)\bigl((X^3+1)-X(X^2+1)\bigr)}
+  \formule{1=\frac{X+1}{2}\,(X^3+1)+\frac{1-X-X^2}{2}\,(X^2+1)}
+  \voir{polynome-bezout-gauss, technique-arithmetique-euclide-etendu}
+  \motscles{algorithme d'Euclide, relation de Bézout, premiers entre eux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-produit-sinus}{Produit des $\sin\frac{k\pi}{n}$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Écrire $\sum_{k=0}^{n-1}X^k$ de deux façons, puis poser $X=1$ :}
+  \formule{\prod_{k=1}^{n-1}\left(1-\e^{2\ii k\pi/n}\right)=n}
+  \texte{Module de chaque facteur, par l'angle moitié : $2\sin\frac{k\pi}{n}$.}
+  \formule{\prod_{k=1}^{n-1}\sin\frac{k\pi}{n}=\frac{n}{2^{n-1}}}
+  \condition{$n\geq2$.}
+  \texte{Dessin : dans un polygone régulier à $n$ côtés, de rayon $1$, le produit des longueurs des côtés et diagonales issus d'un sommet vaut $n$.}
+  \dessin{Mathématiques/polynome_cordes_polygone}
+  \voir{polynome-racines-unite, trigo-factorisation-angle-moitie}
+  \motscles{racines de l'unité, produit de sinus, valeur en 1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polynome-degre-inconnu}{Chercher un polynôme : le degré d'abord}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Comparer les degrés des deux membres, puis les coefficients dominants, enfin identifier. Exemple, $(P')^2=4P$ :}
+  \formule{2\,(n-1)=n\ \Longrightarrow\ n=2}
+  \formule{4a^2=4a\ \Longrightarrow\ a=1}
+  \formule{(2X+b)^2=4X^2+4bX+4c\ \Longrightarrow\ c=\frac{b^2}{4}}
+  \formule{P=\left(X+\frac b2\right)^{\!2}\quad\text{ou}\quad P=0}
+  \texte{Les constantes se traitent à part : seule $0$ convient.}
+  \voir{polynome-operations}
+  \motscles{équation polynomiale, équation fonctionnelle, identification}
+  \ajout
+\end{fiche}

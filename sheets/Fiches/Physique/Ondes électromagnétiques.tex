@@ -1,0 +1,941 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Électromagnétisme}{Ondes électromagnétiques}
+
+\Rubrique{Équation d'onde et solutions}
+
+\begin{fiche}{onde-em-equation}{Équations de propagation et de diffusion}
+  \nature{formule}
+  \colonnes{Milieu}{Équation}{}
+  \ligne{Vide, champ électrique}{}{\lap\vv E=\frac{1}{c^2}\,\frac{\dpar^2\vv E}{\dpar t^2}}{}
+  \ligne{Vide, champ magnétique}{}{\lap\vv B=\frac{1}{c^2}\,\frac{\dpar^2\vv B}{\dpar t^2}}{}
+  \ligne{Vide, potentiel vecteur}{}{\lap\vv A=\frac{1}{c^2}\,\frac{\dpar^2\vv A}{\dpar t^2}}{}
+  \ligne{Célérité}{}{c=\frac{1}{\sqrt{\varepsilon_0\,\mu_0}}\simeq2{,}998\cdot10^8\ \mathrm{m\cdot s^{-1}}}{}
+  \ligne{Isolant transparent d'indice n}{}{\lap\vv E=\frac{n^2}{c^2}\,\frac{\dpar^2\vv E}{\dpar t^2}\qquad n=\sqrt{\varepsilon_r\,\mu_r}}{}
+  \ligne{Conducteur, diffusion}{}{\lap\vv E=\mu_0\,\gamma\,\frac{\dpar\vv E}{\dpar t}}{}
+  \condition{ni charge ni courant dans le vide et l'isolant ; $\vv A$ en jauge de Lorenz ; conducteur ohmique, $\varepsilon_0\omega\ll\gamma$.}
+  \texte{Propagation : distance $\propto t$. Diffusion : distance $\propto\sqrt t$, coefficient $D=\frac{1}{\mu_0\gamma}$ en $\mathrm{m^2\cdot s^{-1}}$.}
+  \voir{maxwell-technique-equation-de-propagation}
+  \motscles{d'Alembert, équation d'onde, diffusion, célérité, vide}
+\end{fiche}
+
+\begin{fiche}{onde-em-solutions}{Solutions en ondes planes et sphériques}
+  \nature{formule}
+  \colonnes{Onde}{Forme}{}
+  \ligne{Plane progressive}{}{f(\vv r,t)=g(\vv n\cdot\vv r-c\,t)}{}
+  \ligne{Plane, solution générale}{}{f(\vv r,t)=g(\vv n\cdot\vv r-c\,t)+h(\vv n\cdot\vv r+c\,t)}{}
+  \ligne{Plane progressive harmonique}{}{f(\vv r,t)=A\cos\left(\omega\,t-\vv k\cdot\vv r+\varphi\right)}{}
+  \ligne{Stationnaire}{}{f(\vv r,t)=g(\vv r)\,h(t)}{}
+  \ligne{Stationnaire harmonique}{}{A\cos(k x+\psi)\cos(\omega t+\varphi)}{}
+  \ligne{Sphérique}{}{f(r,t)=\frac1r\,g(r-c\,t)+\frac1r\,h(r+c\,t)}{}
+  \avec{$\vv n$ unitaire, direction de propagation ; $\vv k=k\,\vv n$ vecteur d'onde ; $\varphi$ phase à l'origine ; $g$ avance selon $+\vv n$, $h$ selon $-\vv n$.}
+  \texte{Progressive : espace et temps couplés. Stationnaire : découplés, l'onde ne se propage pas, elle a des nœuds fixes. Une onde stationnaire est la somme de deux progressives opposées.}
+  \dessin{Physique/onde_progressive_stationnaire}
+  \motscles{progressive, stationnaire, harmonique, sphérique, onde plane}
+\end{fiche}
+
+\begin{fiche}{onde-em-spherique}{Onde sphérique, source isotrope}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ}{}{E(r,t)=\frac Ar\,\cos(\omega t-kr+\varphi)}{}
+  \ligne{Intensité}{}{I(r)=\frac{\mathcal P}{4\pi\,r^2}}{}
+  \ligne{Amplitude du champ, dans le vide}{}{E_0(r)=\frac1r\,\sqrt{\frac{Z_0\,\mathcal P}{2\pi}}\simeq\frac{\sqrt{60\,\mathcal P}}{r}}{}
+  \ligne{Affaiblissement de 1 à 2}{}{20\,\log\frac{r_2}{r_1}\ \text{dB}}{}
+  \ligne{Onde plane sur une largeur d}{}{\frac{d^2}{8\,r}\ll\lambda}{}
+  \texte{La puissance se conserve sur une surface en $r^2$ : l'amplitude décroît en $\frac1r$, soit $6\ \mathrm{dB}$ quand $r$ double. Émetteur de $100\ \mathrm{kW}$ à $10\ \mathrm{km}$ : $I=80\ \mu\mathrm{W\cdot m^{-2}}$, $E_0=0{,}24\ \mathrm{V\cdot m^{-1}}$.}
+  \condition{$r\gg\lambda$, milieu sans absorption. Une onde électromagnétique n'est jamais tout à fait isotrope : multiplier $I$ par le gain de l'antenne.}
+  \avec{$\mathcal P$ puissance moyenne, en W ; $Z_0\simeq377\ \mathrm{\Omega}$ ; $E_0$ en $\mathrm{V\cdot m^{-1}}$, $r$ en m.}
+  \dessin{Physique/onde_spherique}
+  \voir{onde-em-energie, onde-em-friis}
+  \motscles{source ponctuelle, décroissance en 1/r, portée, sphère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-periodicite}{Double périodicité}
+  \nature{formule}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Période}{}{T=\frac{2\pi}{\omega}=\frac1f}{}
+  \ligne{Longueur d'onde}{}{\lambda=\frac{2\pi}{k}=v_\varphi\,T}{}
+  \ligne{Nombre d'onde spectroscopique}{}{\sigma=\frac1\lambda}{}
+  \ligne{Dans un milieu d'indice n}{}{\lambda=\frac{\lambda_0}{n}}{}
+  \avec{$\omega$ en $\mathrm{rad\cdot s^{-1}}$, $k$ en $\mathrm{rad\cdot m^{-1}}$ ; $v_\varphi$ vitesse de phase ($c$ dans le vide) ; $\lambda_0$ longueur d'onde dans le vide. La fréquence ne change pas d'un milieu à l'autre.}
+  \motscles{période temporelle, période spatiale, fréquence, pulsation}
+\end{fiche}
+
+\begin{fiche}[large]{onde-em-spectre}{Spectre électromagnétique}
+  \nature{formule}
+  \colonnes{Domaine}{Longueur d'onde dans le vide}{Fréquence}
+  \ligne{Rayons gamma}{}{\lambda<10\ \mathrm{pm}}{$>3\cdot10^{19}\ \mathrm{Hz}$}
+  \ligne{Rayons X}{}{10\ \mathrm{pm}\ \text{à}\ 10\ \mathrm{nm}}{$3\cdot10^{16}$ à $3\cdot10^{19}\ \mathrm{Hz}$}
+  \ligne{Ultraviolet}{}{10\ \mathrm{nm}\ \text{à}\ 400\ \mathrm{nm}}{$7{,}5\cdot10^{14}$ à $3\cdot10^{16}\ \mathrm{Hz}$}
+  \ligne{Visible}{}{400\ \mathrm{nm}\ \text{à}\ 750\ \mathrm{nm}}{$400$ à $750\ \mathrm{THz}$}
+  \ligne{Infrarouge}{}{750\ \mathrm{nm}\ \text{à}\ 1\ \mathrm{mm}}{$300\ \mathrm{GHz}$ à $400\ \mathrm{THz}$}
+  \ligne{Micro-ondes}{}{1\ \mathrm{mm}\ \text{à}\ 1\ \mathrm m}{$300\ \mathrm{MHz}$ à $300\ \mathrm{GHz}$}
+  \ligne{Ondes radio}{}{\lambda>1\ \mathrm m}{$<300\ \mathrm{MHz}$}
+  \texte{Limites de convention, variables d'un auteur à l'autre.}
+  \dessin{Physique/onde_spectre}
+  \motscles{gamma, X, ultraviolet, visible, infrarouge, micro-ondes, radio}
+  \ajout
+\end{fiche}
+
+\Rubrique{Onde plane progressive harmonique}
+
+\begin{fiche}{onde-em-complexe}{Notation complexe}
+  \nature{formule}
+  \colonnes{Opération}{Devient}{}
+  \ligne{Champ}{}{\underline{\vv E}=\underline{\vv{E_0}}\;\e^{\jj(\omega t-\vv k\cdot\vv r)}\qquad\vv E=\operatorname{Re}\underline{\vv E}}{}
+  \ligne{Dérivée en temps}{\frac{\dpar}{\dpar t}}{\times\,\jj\,\omega}{}
+  \ligne{Gradient}{\grad}{\times\left(-\jj\,\vv k\right)}{}
+  \ligne{Divergence}{\dive}{-\jj\,\vv k\cdot{}}{}
+  \ligne{Rotationnel}{\rot}{-\jj\,\vv k\wedge{}}{}
+  \ligne{Laplacien}{\lap}{\times\left(-k^2\right)}{}
+  \ligne{Moyenne d'un produit}{\left\langle a\,b\right\rangle}{\frac12\operatorname{Re}\left(\underline a\,\underline b^*\right)}{}
+  \texte{Avec la convention opposée $\e^{\jj(\vv k\cdot\vv r-\omega t)}$, tous les $\jj$ changent de signe : un milieu absorbant a alors $\operatorname{Im}\underline k>0$ au lieu de $\operatorname{Im}\underline k<0$.}
+  \motscles{complexe, opérateurs, nabla, moyenne temporelle, convention}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-structure}{Relation de structure}
+  \nature{formule}
+  \formule{\vv B=\frac{\vv k\wedge\vv E}{\omega}}
+  \formule{\text{Vide : }\ \vv B=\frac{\vv n\wedge\vv E}{c}\qquad\vv E=c\,\vv B\wedge\vv n\qquad B=\frac Ec}
+  \texte{$(\vv E,\vv B,\vv k)$ trièdre direct ; dans le vide, $\vv E$ et $\vv B$ sont en phase.}
+  \condition{onde plane progressive harmonique. La forme avec $\vv n$ et $c$ vaut pour toute onde plane progressive dans le vide, jamais pour une onde stationnaire.}
+  \dessin{Physique/onde_structure}
+  \motscles{trièdre direct, champ magnétique d'une onde, Maxwell-Faraday}
+\end{fiche}
+
+\begin{fiche}{onde-em-dispersion}{Dispersion et vitesses}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Relation de dispersion}{}{\omega=f(k)}{}
+  \ligne{Dans le vide}{}{\omega=k\,c}{}
+  \ligne{Vitesse de phase}{}{v_\varphi=\frac{\omega}{\operatorname{Re}\underline k}}{}
+  \ligne{Vitesse de groupe}{}{v_g=\frac{\dd\omega}{\dd k}}{}
+  \ligne{Vitesse de l'énergie}{}{v_e=\frac{\left\langle\Pi\right\rangle}{\left\langle u_{em}\right\rangle}}{}
+  \ligne{Indice}{}{n=\frac{c}{v_\varphi}}{}
+  \ligne{Indice de groupe}{}{n_g=\frac{c}{v_g}=n+\omega\,\frac{\dd n}{\dd\omega}}{}
+  \ligne{Lien des deux vitesses}{}{v_g=v_\varphi+k\,\frac{\dd v_\varphi}{\dd k}}{}
+  \texte{Vide : les trois vitesses valent $c$. Milieu dispersif : $v_\varphi$ dépend de $\omega$, un paquet d'ondes avance à $v_g$ et s'étale. $v_\varphi$ peut dépasser $c$, elle ne porte pas d'information.}
+  \avec{$\left\langle u_{em}\right\rangle$ énergie volumique moyenne ; $\operatorname{Re}$ prise pour $\vv k$ réel ou complexe, de direction fixe.}
+  \dessin{Physique/onde_paquet}
+  \motscles{vitesse de phase, vitesse de groupe, paquet d'ondes, milieu dispersif}
+\end{fiche}
+
+\begin{fiche}{onde-em-battements}{Somme de deux ondes voisines}
+  \nature{formule}
+  \formule{\cos(\omega_1t-k_1z)+\cos(\omega_2t-k_2z)}
+  \formule{=2\,\cos\frac{\delta\omega\,t-\delta k\,z}{2}\ \cos(\omega_mt-k_mz)}
+  \formule{v_\varphi=\frac{\omega_m}{k_m}\qquad v_g=\frac{\delta\omega}{\delta k}\to\frac{\dd\omega}{\dd k}}
+  \texte{L'oscillation rapide avance à $v_\varphi$, l'enveloppe à $v_g$. L'intensité bat à la pulsation $\delta\omega$.}
+  \avec{$\delta\omega=\omega_1-\omega_2$, $\delta k=k_1-k_2$ ; $\omega_m$, $k_m$ moyennes.}
+  \dessin{Physique/onde_battements}
+  \motscles{battements, enveloppe, modulation, vitesse de groupe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-paquet}{Paquet d'ondes}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Superposition d'ondes planes}{}{\underline E(z,t)=\frac{1}{2\pi}\int_0^{+\infty}\underline A(\omega)\;\e^{\jj\left(\omega t-k(\omega)z\right)}\,\dd\omega}{}
+  \ligne{Développement du vecteur d'onde}{}{k(\omega)=\sum_{n=0}^{+\infty}\frac{k_n}{n!}\,(\omega-\omega_0)^n\qquad k_n=\left(\frac{\dd^nk}{\dd\omega^n}\right)_{\omega_0}}{}
+  \ligne{Ordre 0, vitesse de phase}{}{k_0=\frac{\omega_0}{v_\varphi}}{}
+  \ligne{Ordre 1, vitesse de groupe}{}{k_1=\frac{1}{v_g}}{}
+  \ligne{Ordre 2, étalement}{}{k_2=\frac{\dd}{\dd\omega}\left(\frac{1}{v_g}\right)}{}
+  \ligne{Enveloppe, si k est affine}{}{a(z,t)=a\left(0,\,t-\frac{z}{v_g}\right)}{}
+  \ligne{Durée et largeur spectrale}{}{\sigma_t\,\sigma_\omega\geq\frac12}{}
+  \texte{Un paquet court a un spectre large. Tant que $k(\omega)$ est affine sur ce spectre, l'enveloppe se translate à $v_g$ sans se déformer ; $k_2\neq0$ l'étale.}
+  \avec{$\sigma_t$, $\sigma_\omega$ écarts types de l'intensité en temps et en pulsation ; égalité pour une gaussienne sans dérive de fréquence.}
+  \condition{spectre étroit autour de $\omega_0$ ; $k$ réel, milieu sans absorption.}
+  \voir{onde-em-dispersion, quantique-heisenberg}
+  \motscles{impulsion, train d'onde, Fourier, enveloppe, largeur spectrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-etalement}{Étalement d'une impulsion}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Dispersion de la vitesse de groupe}{}{k_2=\frac{\dd^2k}{\dd\omega^2}}{}
+  \ligne{Retard entre deux composantes}{}{\Delta t=\abs{k_2}\,z\,\Delta\omega}{}
+  \ligne{Longueur de dispersion}{}{L_D=\frac{2\,\sigma_0^2}{\abs{k_2}}}{}
+  \ligne{Durée, impulsion gaussienne}{}{\sigma(z)=\sigma_0\,\sqrt{1+\left(\frac{z}{L_D}\right)^2}}{}
+  \ligne{Intensité au centre}{}{I(z)=\frac{I_0}{\sqrt{1+(z/L_D)^2}}}{}
+  \ligne{Paramètre des fibres}{}{D=-\frac{2\pi\,c}{\lambda^2}\,k_2}{}
+  \texte{Fibre standard à $1{,}55\ \mu\mathrm m$, $k_2=-22\ \mathrm{ps^2\cdot km^{-1}}$ : une impulsion de $\sigma_0=10\ \mathrm{ps}$ a $L_D=9\ \mathrm{km}$. Plus elle est courte, plus elle s'étale vite, en $\frac{1}{\sigma_0^2}$.}
+  \avec{$\sigma$ écart type de l'intensité ; largeur à mi-hauteur : $2{,}355\,\sigma$ ; $k_2$, noté aussi $\beta_2$, en $\mathrm{s^2\cdot m^{-1}}$ ; $\lambda$ dans le vide.}
+  \condition{impulsion gaussienne sans dérive de fréquence en $z=0$ ; termes d'ordre $3$ et plus négligés.}
+  \dessin{Physique/onde_etalement}
+  \voir{fibre-dispersion-chromatique}
+  \motscles{GVD, dispersion chromatique, gaussienne, durée, longueur de dispersion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-energie}{Énergie transportée dans le vide}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Énergie volumique}{}{u_{em}=\varepsilon_0\,E^2=\frac{B^2}{\mu_0}}{}
+  \ligne{Énergie volumique moyenne}{}{\left\langle u_{em}\right\rangle=\frac{\varepsilon_0\,E_0^2}{2}}{}
+  \ligne{Vecteur de Poynting}{}{\vv\Pi=c\,u_{em}\,\vv n=\varepsilon_0\,c\,E^2\,\vv n}{}
+  \ligne{Intensité}{}{I=\left\langle\Pi\right\rangle=\frac{\varepsilon_0\,c\,E_0^2}{2}=\frac{E_0^2}{2\,Z_0}}{}
+  \ligne{Impédance du vide}{}{Z_0=\mu_0\,c=\sqrt{\frac{\mu_0}{\varepsilon_0}}\simeq376{,}7\ \mathrm{\Omega}}{}
+  \ligne{Flux de photons}{}{\frac{I}{h\,f}}{}
+  \ligne{Pression sur un absorbant}{}{p=\frac Ic}{}
+  \ligne{Pression sur un miroir}{}{p=\frac{2\,I}{c}}{}
+  \condition{onde plane progressive harmonique, polarisation rectiligne d'amplitude $E_0$ ; pressions en incidence normale.}
+  \avec{Soleil au sol, $I\simeq1\ \mathrm{kW\cdot m^{-2}}$ : $E_0\simeq870\ \mathrm{V\cdot m^{-1}}$, $B_0\simeq2{,}9\ \mu\mathrm{T}$, $p\simeq3{,}3\ \mu\mathrm{Pa}$. Photons par $\mathrm{m^2}$ et par seconde.}
+  \voir{maxwell-poynting, maxwell-densite-energie, onde-em-pression}
+  \motscles{intensité, éclairement, impédance, pression de radiation, photons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-pression}{Pression de radiation}
+  \nature{formule}
+  \colonnes{Situation}{Expression}{}
+  \ligne{Quantité de mouvement par unité de volume}{}{\vv g=\frac{\vv\Pi}{c^2}}{}
+  \ligne{Surface opaque, facteur de réflexion R}{}{p=(1+R)\,\frac Ic}{}
+  \ligne{La même, sous l'incidence i}{}{p=(1+R)\,\frac Ic\,\cos^2i}{}
+  \ligne{Force d'un faisceau sur un miroir}{}{F=\frac{2\,\mathcal P}{c}\,\cos i}{}
+  \ligne{Rayonnement isotrope}{}{p=\frac u3}{}
+  \texte{$R=0$ : absorbant ; $R=1$ : miroir parfait. Soleil au niveau de la Terre, $1361\ \mathrm{W\cdot m^{-2}}$ : $9{,}1\ \mu\mathrm{Pa}$ sur un miroir, soit $1{,}8\ \mathrm{mN}$ sur une voile de $200\ \mathrm{m^2}$. Laser de $1\ \mathrm W$ sur un miroir : $6{,}7\ \mathrm{nN}$.}
+  \avec{$I$ intensité moyenne dans le vide, comptée sur une section droite du faisceau ; $\mathcal P$ puissance du faisceau, en W ; $u$ densité d'énergie, en $\mathrm{J\cdot m^{-3}}$.}
+  \condition{surface plane, réflexion en miroir ; $p$ est la force normale par unité de surface.}
+  \dessin{Physique/onde_pression}
+  \voir{onde-em-energie, quantique-flux-photons, rayonnement-photons}
+  \motscles{voile solaire, quantité de mouvement, photons, force d'un laser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-transversalite}{Transversalité}
+  \nature{propriété}
+  \formule{\vv k\cdot\vv E=0\qquad\vv k\cdot\vv B=0}
+  \texte{Onde \textbf{transverse} : champ perpendiculaire à la propagation. \textbf{Longitudinale} : parallèle (le son dans un fluide). Une onde plane électromagnétique est transverse : Maxwell-Gauss sans charge pour $\vv E$, Maxwell-Thomson pour $\vv B$.}
+  \condition{onde plane, milieu sans charge ($\rho=0$). $\vv B$ est toujours transverse ; $\vv E$ peut être longitudinal dans un plasma à $\omega=\omega_p$. Onde guidée : pas plane, une composante longitudinale est possible.}
+  \motscles{transverse, longitudinale, TEM, Maxwell-Gauss}
+\end{fiche}
+
+\begin{fiche}{onde-em-onde-plane}{Onde plane}
+  \nature{définition}
+  \texte{Onde qui a, à chaque instant, la même valeur en tout point d'un plan perpendiculaire à une direction fixe $\vv n$ : elle ne dépend que de $\vv n\cdot\vv r$ et de $t$.}
+  \texte{Modèle : son énergie totale serait infinie. Bonne approximation loin d'une source, ou dans un faisceau large devant $\lambda$.}
+  \dessin{Physique/onde_plans}
+  \motscles{surface d'onde, front d'onde, plan d'onde}
+\end{fiche}
+
+\Rubrique{Polarisation}
+
+\begin{fiche}[large]{onde-em-polarisation}{États de polarisation}
+  \nature{formule}
+  \colonnes{État}{Condition}{Ce que décrit $\vv E$}
+  \ligne{Champ général}{}{\vv E=\begin{pmatrix}E_{0x}\cos(\omega t-kz)\\ E_{0y}\cos(\omega t-kz-\varphi)\\ 0\end{pmatrix}}{}
+  \ligne{Elliptique}{}{\varphi\ \text{quelconque}}{ellipse, dans un rectangle de côtés $2E_{0x}$ et $2E_{0y}$}
+  \ligne{Rectiligne}{}{\varphi=0\ \text{ou}\ \pi,\ \ \text{ou}\ E_{0x}E_{0y}=0}{un segment}
+  \ligne{Circulaire}{}{E_{0x}=E_{0y}\ \ \text{et}\ \ \varphi=\pm\frac{\pi}{2}}{un cercle}
+  \ligne{Gauche}{}{0<\varphi<\pi}{sens trigonométrique, vu par qui reçoit l'onde}
+  \ligne{Droite}{}{-\pi<\varphi<0}{sens horaire, vu par qui reçoit l'onde}
+  \ligne{Ellipse}{}{\frac{E_x^2}{E_{0x}^2}+\frac{E_y^2}{E_{0y}^2}-\frac{2E_xE_y}{E_{0x}E_{0y}}\cos\varphi=\sin^2\varphi}{}
+  \texte{Polarisation : direction de $\vv E$ dans le plan d'onde. Lumière naturelle : direction aléatoire, $\varphi$ change sans cesse. Une circulaire est la somme de deux rectilignes en quadrature ; une rectiligne, celle de deux circulaires opposées.}
+  \avec{$\varphi$ retard de $E_y$ sur $E_x$ ; propagation selon $+\vv{u_z}$, convention de l'optique pour gauche et droite.}
+  \dessin{Physique/onde_polarisations}
+  \motscles{rectiligne, circulaire, elliptique, gauche, droite, lumière naturelle}
+\end{fiche}
+
+\begin{fiche}{onde-em-loi-de-malus}{Loi de Malus, lames}
+  \nature{loi}
+  \colonnes{Élément}{Effet}{}
+  \ligne{Polariseur, lumière polarisée}{}{I=I_0\cos^2\alpha}{}
+  \ligne{Polariseur, lumière naturelle}{}{I=\frac{I_0}{2}}{}
+  \ligne{Lame biréfringente}{}{\Delta\varphi=\frac{2\pi}{\lambda_0}\,(n_l-n_r)\,e}{}
+  \ligne{Lame quart d'onde}{}{\Delta\varphi=\frac\pi2\ \text{(modulo}\ \pi)}{}
+  \ligne{Lame demi-onde}{}{\Delta\varphi=\pi\ \text{(modulo}\ 2\pi)}{}
+  \texte{Demi-onde : symétrie de la polarisation par rapport à l'axe, un angle $\alpha$ tourne de $2\alpha$. Quart d'onde : rectiligne à $45^\circ$ des axes en circulaire, et inversement.}
+  \avec{$\alpha$ angle entre la polarisation et l'axe du polariseur ; $e$ épaisseur ; $n_l>n_r$ indices des axes lent et rapide.}
+  \motscles{polariseur, analyseur, quart d'onde, demi-onde, biréfringence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réflexion sur un conducteur parfait}
+
+\begin{fiche}{onde-em-conducteur-parfait}{Onde stationnaire devant un miroir}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression, pour $z\leq0$}{}
+  \ligne{Onde incidente}{}{\vv{E_i}=E_0\cos(\omega t-kz)\,\vv{u_x}}{}
+  \ligne{Onde réfléchie}{}{\vv{E_r}=-E_0\cos(\omega t+kz)\,\vv{u_x}}{}
+  \ligne{Champ électrique total}{}{\vv E=2\,E_0\sin(\omega t)\sin(kz)\,\vv{u_x}}{}
+  \ligne{Champ magnétique total}{}{\vv B=\frac{2\,E_0}{c}\cos(\omega t)\cos(kz)\,\vv{u_y}}{}
+  \ligne{Vecteur de Poynting}{}{\vv\Pi=\frac{E_0^2}{\mu_0\,c}\sin(2\omega t)\sin(2kz)\,\vv{u_z}}{}
+  \ligne{Sa moyenne}{}{\left\langle\vv\Pi\right\rangle=\vv 0}{}
+  \ligne{Courant de surface}{}{\vv{j_s}=\frac{2\,E_0}{\mu_0\,c}\cos(\omega t)\,\vv{u_x}}{}
+  \ligne{Charge de surface}{}{\sigma=0}{}
+  \condition{incidence normale, polarisation rectiligne ; conducteur parfait en $z\geq0$, où $\vv E=\vv B=\vv 0$.}
+  \dessin{Physique/onde_stationnaire}
+  \voir{maxwell-passage, onde-em-noeuds}
+  \motscles{réflexion, miroir, champs réfléchis, métal, onde stationnaire}
+\end{fiche}
+
+\begin{fiche}{onde-em-reflexion-oblique}{Lois de la réflexion}
+  \nature{loi}
+  \formule{\omega'=\omega\qquad\vv{k'}_{\!\parallel}=\vv{k}_{\parallel}\qquad k'_z=-k_z}
+  \texte{La condition à la surface doit tenir à tout instant et en tout point du plan $z=0$ : même pulsation, même composante de $\vv k$ le long de la surface. D'où $i'=i$, et la réflexion dans le plan d'incidence.}
+  \avec{$\parallel$ : composante dans le plan de la surface ; $z$ : normale.}
+  \dessin{Physique/onde_reflexion}
+  \motscles{Descartes, incidence, continuité, phase, conducteur parfait}
+\end{fiche}
+
+\begin{fiche}{onde-em-noeuds}{Plans nodaux}
+  \nature{formule}
+  \colonnes{Grandeur nulle}{Position des nœuds}{Écart entre nœuds}
+  \ligne{Champ électrique}{}{z=-n\,\frac\lambda2}{$\frac\lambda2$, le premier sur le métal}
+  \ligne{Champ magnétique}{}{z=-\frac\lambda4-n\,\frac\lambda2}{$\frac\lambda2$, le premier à $\frac\lambda4$}
+  \ligne{Vecteur de Poynting}{}{z=-n\,\frac\lambda4}{$\frac\lambda4$, le premier sur le métal}
+  \texte{Un nœud de $\vv E$ est un ventre de $\vv B$, et inversement : les deux ondes sont en quadrature, dans l'espace et dans le temps.}
+  \avec{$n\in\N$ ; conducteur en $z=0$.}
+  \motscles{nœud, ventre, lambda sur deux, onde stationnaire}
+\end{fiche}
+
+\begin{fiche}{onde-em-cavite}{Cavité à une dimension}
+  \nature{formule}
+  \formule{L=n\,\frac\lambda2\qquad f_n=\frac{n\,c}{2\,L}}
+  \texte{Entre deux miroirs parfaits, seuls subsistent les modes nuls aux deux bouts ; intervalle entre modes $\frac{c}{2L}$. Boîte de côtés $a$, $b$, $d$ :}
+  \formule{f_{mnp}=\frac c2\,\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}+\frac{p^2}{d^2}}}
+  \avec{$n\geq1$ ; pour la boîte, $m,n,p\in\N$, un au plus est nul.}
+  \dessin{Physique/onde_cavite}
+  \voir{guide-cavite, guide-cavite-modes}
+  \motscles{modes propres, résonance, laser, intervalle spectral libre, four}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-guide}{Guide d'onde entre deux plans métalliques}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ, mode TE d'ordre n}{}{\vv E=E_0\sin\left(\frac{n\pi x}{a}\right)\cos(\omega t-k_gz)\,\vv{u_y}}{}
+  \ligne{Dispersion}{}{k_g^2=\frac{\omega^2}{c^2}-\frac{n^2\pi^2}{a^2}}{}
+  \ligne{Fréquence de coupure}{}{f_n=\frac{n\,c}{2\,a}}{}
+  \ligne{Vitesse de phase}{}{v_\varphi=\frac{c}{\sqrt{1-(f_n/f)^2}}>c}{}
+  \ligne{Vitesse de groupe}{}{v_g=c\,\sqrt{1-(f_n/f)^2}<c}{}
+  \ligne{Produit}{}{v_\varphi\,v_g=c^2}{}
+  \ligne{Longueur d'onde dans le guide}{}{\lambda_g=\frac{\lambda_0}{\sqrt{1-(f_n/f)^2}}}{}
+  \condition{plans en $x=0$ et $x=a$, conducteurs parfaits, vide entre eux ; $f>f_n$, sinon onde évanescente. Guide rectangulaire : même mode TE$_{n0}$, $a$ grand côté.}
+  \texte{Le mode est la somme de deux ondes planes qui rebondissent, d'angle $\sin i=\frac{k_gc}{\omega}$ avec la normale aux plans.}
+  \dessin{Physique/onde_guide}
+  \voir{guide-rectangulaire, guide-te10}
+  \motscles{mode TE, coupure, hyperfréquences, guide rectangulaire, évanescente}
+  \ajout
+\end{fiche}
+
+\Rubrique{Propagation dans un milieu}
+
+\begin{fiche}{onde-em-isolant}{Onde plane dans un isolant transparent}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Indice}{}{n=\sqrt{\varepsilon_r}}{}
+  \ligne{Relation de dispersion}{}{k=\frac{n\,\omega}{c}}{}
+  \ligne{Structure}{}{\vv B=\frac nc\;\vv u\wedge\vv E}{}
+  \ligne{Impédance}{}{Z=\frac{\mu_0\,E}{B}=\frac{Z_0}{n}}{}
+  \ligne{Énergie volumique}{}{u_{em}=\varepsilon_0\,n^2\,E^2}{}
+  \ligne{Intensité}{}{I=\frac{n\,\varepsilon_0\,c\,E_0^2}{2}}{}
+  \texte{Tout se passe comme dans le vide avec $c$ remplacée par $\frac cn$. $\vv E$ et $\vv B$ restent en phase.}
+  \condition{milieu linéaire, homogène, isotrope, non magnétique, sans perte ; énergie volumique : milieu peu dispersif.}
+  \avec{$\vv u$ unitaire, sens de propagation ; $Z_0=\mu_0c\simeq377\ \mathrm{\Omega}$.}
+  \voir{onde-em-structure, electrostatique-dielectriques, optique-intensite}
+  \motscles{diélectrique, verre, indice, impédance d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-effet-de-peau}{Conducteur ohmique, effet de peau}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Relation de dispersion}{}{\underline k^2=-\jj\,\omega\,\mu_0\,\gamma}{}
+  \ligne{Vecteur d'onde}{}{\underline k=\pm\frac{1-\jj}{\delta}}{}
+  \ligne{Épaisseur de peau}{}{\delta=\sqrt{\frac{2}{\omega\,\mu_0\,\gamma}}}{}
+  \ligne{Champ dans le métal}{}{\vv E=E_0\,\e^{-z/\delta}\cos\left(\omega t-\frac z\delta\right)\vv{u_x}}{}
+  \ligne{Vitesse de phase}{}{v_\varphi=\omega\,\delta}{}
+  \ligne{Vitesse de groupe}{}{v_g=2\,\omega\,\delta}{}
+  \ligne{Résistance de surface}{}{R_s=\frac{1}{\gamma\,\delta}}{}
+  \condition{$\gamma\gg\varepsilon_0\omega$ et $\omega\tau\ll1$ ; onde vers les $z>0$, convention $\e^{+\jj\omega t}$, signe $+$ devant $\frac{1-\jj}{\delta}$.}
+  \avec{Cuivre, $\gamma=6{,}0\cdot10^7\ \mathrm{S\cdot m^{-1}}$ : $\delta=9{,}2\ \mathrm{mm}$ à $50\ \mathrm{Hz}$, $65\ \mu\mathrm{m}$ à $1\ \mathrm{MHz}$, $2{,}1\ \mu\mathrm{m}$ à $1\ \mathrm{GHz}$. $\mu_r$ dans un fer : $\delta$ divisée par $\sqrt{\mu_r}$.}
+  \dessin{Physique/onde_peau}
+  \voir{maxwell-ohm-local, onde-em-equation}
+  \motscles{conducteur non parfait, pénétration, blindage, atténuation, métal}
+\end{fiche}
+
+\begin{fiche}{onde-em-absorption}{Milieu absorbant, vecteur d'onde complexe}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vecteur d'onde}{}{\underline k=k'-\jj\,k''}{}
+  \ligne{Champ}{}{\vv E=\vv{E_0}\,\e^{-k''z}\cos(\omega t-k'z)}{}
+  \ligne{Intensité, Beer-Lambert}{}{I(z)=I_0\,\e^{-\alpha z}\qquad\alpha=2\,k''}{}
+  \ligne{Affaiblissement en décibels}{}{\alpha_{\mathrm{dB}}=\frac{10}{\ln 10}\,\alpha\simeq4{,}34\,\alpha}{}
+  \ligne{Indice complexe}{}{\underline n=\frac{\underline k\,c}{\omega}=\sqrt{\underline{\varepsilon_r}}}{}
+  \texte{$k'$ : propagation et dispersion. $k''$ : atténuation. $k'=0$ : onde évanescente. Convention $\e^{+\jj(\omega t-kz)}$.}
+  \avec{$\alpha$ en $\mathrm{m^{-1}}$ ; $\alpha_{\mathrm{dB}}$ en dB par mètre.}
+  \voir{onde-em-lorentz-permittivite}
+  \motscles{atténuation, Beer-Lambert, absorption, décibel, indice complexe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-lorentz}{Électron élastiquement lié, modèle de Lorentz}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation du mouvement}{}{m\left(\ddot x+\Gamma\,\dot x+\omega_0^2\,x\right)=-e\,E}{}
+  \ligne{Réponse}{}{\underline x=\frac{-e/m}{\omega_0^2-\omega^2+\jj\,\Gamma\,\omega}\;\underline E}{}
+  \ligne{Polarisation du milieu}{}{\underline P=-n_e\,e\,\underline x=\varepsilon_0\,\underline\chi\,\underline E}{}
+  \ligne{Susceptibilité}{}{\underline\chi=\frac{\omega_p^2}{\omega_0^2-\omega^2+\jj\,\Gamma\,\omega}\qquad\omega_p^2=\frac{n_e\,e^2}{\varepsilon_0\,m}}{}
+  \texte{L'électron est tenu par un ressort et freiné par un frottement : un oscillateur forcé par le champ de l'onde. $\omega_0$ tombe dans l'ultraviolet pour un isolant transparent.}
+  \avec{$n_e$ électrons liés par $\mathrm{m^3}$ ; $\Gamma$ amortissement, en $\mathrm{s^{-1}}$. Convention $\e^{+\jj\omega t}$.}
+  \condition{noyaux immobiles, $\lambda$ grande devant l'atome, $v\ll c$ ; milieu dilué, le champ local est le champ moyen.}
+  \dessin{Physique/onde_lorentz_modele}
+  \voir{onde-em-lorentz-permittivite, onde-em-rayleigh}
+  \motscles{diélectrique, résonance, ressort, susceptibilité, oscillateur forcé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-lorentz-permittivite}{Permittivité et indice près d'une résonance}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Permittivité relative}{}{\underline{\varepsilon_r}=1+\frac{\omega_p^2}{\omega_0^2-\omega^2+\jj\,\Gamma\,\omega}}{}
+  \ligne{Plusieurs résonances}{}{\underline{\varepsilon_r}=1+\sum_{j}\frac{f_j\,\omega_p^2}{\omega_j^2-\omega^2+\jj\,\Gamma_j\,\omega}}{}
+  \ligne{Indice complexe}{}{\underline n=n'-\jj\,n''=\sqrt{\underline{\varepsilon_r}}}{}
+  \ligne{Coefficient d'absorption}{}{\alpha=\frac{2\,\omega\,n''}{c}}{}
+  \texte{$\omega\ll\omega_0$ : isolant transparent, $\varepsilon_r=1+\frac{\omega_p^2}{\omega_0^2}$. $\omega\simeq\omega_0$ : absorption, raie de largeur $\Gamma$ à mi-hauteur. $\omega\gg\omega_0$ : plasma. $\omega_0=0$ : métal, modèle de Drude.}
+  \avec{$f_j$ forces d'oscillateur, de somme $1$ si $\omega_p$ compte tous les électrons. Dessin : $\omega_p=0{,}35\,\omega_0$, $\Gamma=0{,}12\,\omega_0$ ; en gris, dispersion anormale.}
+  \condition{milieu dilué, linéaire et isotrope ; convention $\e^{+\jj\omega t}$.}
+  \dessin{Physique/onde_lorentz_indice}
+  \voir{onde-em-lorentz, onde-em-absorption, onde-em-dispersion-normale, onde-em-metal-optique}
+  \motscles{indice complexe, raie d'absorption, force d'oscillateur, dispersion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-lorentz-lorenz}{Indice et densité, Lorentz-Lorenz}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Clausius-Mossotti}{}{\frac{\varepsilon_r-1}{\varepsilon_r+2}=\sum_i\frac{N_i\,\alpha_i}{3\,\varepsilon_0}}{}
+  \ligne{Lorentz-Lorenz}{}{\frac{n^2-1}{n^2+2}=\frac{N\,\alpha}{3\,\varepsilon_0}}{}
+  \ligne{Gaz}{}{n-1\simeq\frac{N\,\alpha}{2\,\varepsilon_0}\propto\frac pT}{}
+  \texte{Chaque molécule subit, en plus du champ moyen, celui de ses voisines : $\vv{E_{\mathrm{loc}}}=\vv E+\frac{\vv P}{3\varepsilon_0}$. L'indice monte avec la densité : air, $n-1=2{,}8\cdot10^{-4}$ à $1\ \mathrm{atm}$ et $15\ ^\circ\mathrm C$.}
+  \avec{$N_i$ molécules de type $i$ par $\mathrm{m^3}$, $\alpha_i$ polarisabilité, en $\mathrm{C\cdot m^2\cdot V^{-1}}$.}
+  \condition{milieu isotrope, molécules sans moment permanent, hors résonance.}
+  \voir{onde-em-lorentz, indice-valeurs}
+  \motscles{Clausius-Mossotti, champ local, polarisabilité, réfraction molaire, air}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-sellmeier}{Formule de Sellmeier, indice de groupe}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Sellmeier}{}{n^2(\lambda)=1+\sum_{i}\frac{B_i\,\lambda^2}{\lambda^2-\lambda_i^2}}{}
+  \ligne{Cauchy, loin des résonances}{}{n(\lambda)=\sum_{k=0}^{+\infty}\frac{A_k}{\lambda^{2k}}\simeq A+\frac{B}{\lambda^2}}{}
+  \ligne{Indice de groupe}{}{n_g=n-\lambda\,\frac{\dd n}{\dd\lambda}}{}
+  \ligne{Dispersion du matériau}{}{D_m=-\frac{\lambda}{c}\,\frac{\dd^2n}{\dd\lambda^2}}{}
+  \texte{Coefficients, $\lambda_i$ en $\mu\mathrm m$ :}
+  \formule{\begin{array}{c|cc|cc} & B_i\ \text{silice} & \lambda_i\ \text{silice} & B_i\ \text{N-BK7} & \lambda_i\ \text{N-BK7}\\ \hline 1 & 0{,}69617 & 0{,}068404 & 1{,}03961 & 0{,}077464\\ 2 & 0{,}40794 & 0{,}11624 & 0{,}231792 & 0{,}14148\\ 3 & 0{,}89748 & 9{,}8962 & 1{,}01047 & 10{,}176 \end{array}}
+  \texte{Silice à $1{,}55\ \mu\mathrm m$ : $n=1{,}444$, $n_g=1{,}463$. Son indice de groupe est minimal, et sa dispersion nulle, à $1{,}27\ \mu\mathrm m$.}
+  \avec{$\lambda$ longueur d'onde dans le vide ; $\lambda_i$ résonances, dans l'ultraviolet et l'infrarouge. Le catalogue des verres donne souvent $C_i=\lambda_i^2$.}
+  \condition{milieu transparent, entre deux résonances.}
+  \dessin{Physique/onde_silice}
+  \voir{indice-cauchy, indice-valeurs, onde-em-lorentz}
+  \motscles{indice de la silice, verre, dispersion, vitesse de groupe, catalogue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-metal-optique}{Métal, du continu à l'ultraviolet}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Domaine}{Permittivité relative}{Comportement}
+  \ligne{Cas général, Drude}{}{\underline{\varepsilon_r}=1-\frac{\omega_p^2}{\omega^2-\jj\,\omega/\tau}}{électrons libres, chocs tous les $\tau$}
+  \ligne{Basse fréquence}{}{\underline{\varepsilon_r}\simeq-\jj\,\frac{\gamma}{\varepsilon_0\,\omega}}{$\omega\ll\frac1\tau$ : effet de peau}
+  \ligne{Infrarouge et visible}{}{\varepsilon_r\simeq1-\frac{\omega_p^2}{\omega^2}<0}{$\frac1\tau\ll\omega<\omega_p$ : miroir, pénétration $\frac{c}{\sqrt{\omega_p^2-\omega^2}}$}
+  \ligne{Ultraviolet}{}{\varepsilon_r\simeq1-\frac{\omega_p^2}{\omega^2}>0}{$\omega>\omega_p$ : transparent}
+  \texte{Longueur d'onde plasma $\frac{2\pi c}{\omega_p}$ : sodium $205\ \mathrm{nm}$, aluminium $78\ \mathrm{nm}$. Cuivre et or : les électrons liés absorbent le bleu et une partie du vert, d'où leur couleur.}
+  \avec{$\tau$ voisin de $10^{-14}\ \mathrm s$ ; $\omega_p=\sqrt{\frac{n_e\,e^2}{\varepsilon_0\,m}}$ avec les électrons de conduction.}
+  \dessin{Physique/onde_drude}
+  \voir{maxwell-ohm-local, onde-em-effet-de-peau, onde-em-plasma}
+  \motscles{Drude, reflet métallique, miroir, transparence ultraviolette, couleur de l'or}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-kramers-kronig}{Relations de Kramers-Kronig}
+  \nature{formule}
+  \niveau{M}
+  \formule{\varepsilon'(\omega)-1=\frac2\pi\;\mathcal P\!\int_0^{+\infty}\frac{\omega'\,\varepsilon''(\omega')}{\omega'^2-\omega^2}\,\dd\omega'}
+  \formule{\varepsilon''(\omega)=-\frac{2\,\omega}{\pi}\;\mathcal P\!\int_0^{+\infty}\frac{\varepsilon'(\omega')-1}{\omega'^2-\omega^2}\,\dd\omega'}
+  \texte{L'effet ne précède pas la cause : dispersion et absorption sont liées. Un milieu qui n'absorbe à aucune fréquence n'est pas dispersif.}
+  \avec{$\underline{\varepsilon_r}=\varepsilon'-\jj\,\varepsilon''$ ; $\mathcal P$ valeur principale.}
+  \condition{milieu linéaire et causal ; isolant (un conducteur ajoute à $\varepsilon''$ le terme $\frac{\gamma}{\varepsilon_0\omega}$).}
+  \motscles{causalité, absorption, dispersion, valeur principale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-dispersion-normale}{Dispersion normale, dispersion anormale}
+  \nature{propriété}
+  \formule{\frac{\dd n}{\dd\omega}>0\ \Rightarrow\ v_g<v_\varphi}
+  \texte{\textbf{Normale} : $n$ croît avec $\omega$, donc du rouge au bleu. C'est le cas partout où le milieu est transparent.}
+  \texte{\textbf{Anormale} : $n$ décroît avec $\omega$, seulement dans une bande d'absorption. $v_g$ peut y dépasser $c$ ou devenir négative : elle n'est plus la vitesse de l'énergie, et aucun signal ne dépasse $c$.}
+  \texte{Piège : pour une impulsion ou une fibre, « anormale » veut dire $k_2=\frac{\dd^2k}{\dd\omega^2}<0$, même si $n$ croît avec $\omega$.}
+  \voir{onde-em-lorentz-permittivite, onde-em-dispersion, onde-em-etalement, indice-cauchy}
+  \motscles{arc-en-ciel, prisme, résonance, absorption}
+  \ajout
+\end{fiche}
+
+\Rubrique{Plasma}
+
+\begin{fiche}{onde-em-plasma}{Plasma}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation du mouvement}{}{m\,\frac{\dd\vv v}{\dd t}=q\,\vv E}{}
+  \ligne{Conductivité}{}{\underline\gamma=-\jj\,\frac{n_e\,e^2}{m\,\omega}}{}
+  \ligne{Relation de dispersion}{}{k^2=\frac{\omega^2}{c^2}-\frac{\mu_0\,n_e\,e^2}{m}=\frac{\omega^2}{c^2}\left(1-\frac{\omega_p^2}{\omega^2}\right)}{}
+  \ligne{Pulsation plasma}{}{\omega_p=\sqrt{\frac{n_e\,e^2}{\varepsilon_0\,m}}}{}
+  \ligne{Fréquence plasma}{}{f_p\simeq8{,}98\,\sqrt{n_e}}{}
+  \ligne{Vitesse de phase, au-dessus de la coupure}{}{v_\varphi=\frac{c}{\sqrt{1-\omega_p^2/\omega^2}}}{}
+  \ligne{Vitesse de groupe, au-dessus de la coupure}{}{v_g=c\,\sqrt{1-\frac{\omega_p^2}{\omega^2}}=\frac{c^2}{v_\varphi}}{}
+  \ligne{Distance de pénétration, sous la coupure}{}{\delta=\frac{c}{\sqrt{\omega_p^2-\omega^2}}}{}
+  \texte{$\omega>\omega_p$ : l'onde passe. $\omega<\omega_p$ : onde évanescente, $\left\langle\vv\Pi\right\rangle=\vv 0$, réflexion totale. Ionosphère, $n_e\simeq10^{12}\ \mathrm{m^{-3}}$ : $f_p\simeq9\ \mathrm{MHz}$.}
+  \condition{plasma dilué et neutre, ions immobiles, ni chocs ni agitation thermique, $v\ll c$ : la force magnétique est négligée.}
+  \avec{$n_e$ électrons par $\mathrm{m^3}$ ; $m$ masse de l'électron ; $f_p$ en Hz.}
+  \dessin{Physique/onde_plasma}
+  \voir{onde-em-plasma-permittivite, onde-em-ionosphere}
+  \motscles{ionosphère, coupure, pulsation plasma, évanescente, électrons libres}
+\end{fiche}
+
+\begin{fiche}{onde-em-plasma-permittivite}{Permittivité et indice d'un plasma}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Permittivité, sans chocs}{}{\varepsilon_r=1-\frac{\omega_p^2}{\omega^2}}{}
+  \ligne{Indice, au-dessus de la coupure}{}{n=\sqrt{1-\frac{\omega_p^2}{\omega^2}}<1}{}
+  \ligne{Permittivité, avec chocs}{}{\underline{\varepsilon_r}=1-\frac{\omega_p^2}{\omega\,(\omega-\jj\,\nu)}}{}
+  \ligne{Absorption, loin au-dessus de la coupure}{}{\alpha\simeq\frac{\nu}{c}\,\frac{\omega_p^2}{\omega^2}}{}
+  \ligne{Densité critique}{}{n_c=\frac{\varepsilon_0\,m\,\omega^2}{e^2}\simeq\frac{1{,}11\cdot10^{15}}{\lambda^2}}{}
+  \texte{Indice plus petit que $1$ : depuis le vide, le rayon s'écarte de la normale, et la réflexion est totale dès que $\sin i>n$. L'onde ne pénètre pas là où $n_e>n_c$.}
+  \avec{$\nu$ fréquence des chocs, en $\mathrm{s^{-1}}$ ; $\alpha$ pour l'intensité, en $\mathrm{m^{-1}}$, si $\nu\ll\omega$ ; $n_c$ en $\mathrm{m^{-3}}$, $\lambda$ en m.}
+  \voir{onde-em-plasma, onde-em-ionosphere}
+  \motscles{constante diélectrique, collisions, densité critique, indice inférieur à 1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-debye}{Longueur de Debye}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Longueur de Debye}{}{\lambda_D=\sqrt{\frac{\varepsilon_0\,k_{\mathrm B}T}{n_e\,e^2}}\simeq69\,\sqrt{\frac{T}{n_e}}}{}
+  \ligne{Potentiel d'une charge q}{}{V(r)=\frac{q}{4\pi\varepsilon_0\,r}\;\e^{-r/\lambda_D}}{}
+  \ligne{Lien avec la pulsation plasma}{}{\lambda_D\,\omega_p=\sqrt{\frac{k_{\mathrm B}T}{m}}}{}
+  \texte{Les électrons entourent une charge et la masquent au-delà de $\lambda_D$. Un gaz ionisé est un plasma si sa taille est grande devant $\lambda_D$ et si $\frac43\pi\,\lambda_D^3\,n_e\gg1$.}
+  \avec{$\lambda_D$ en m, $T$ température des électrons en K, $n_e$ en $\mathrm{m^{-3}}$.}
+  \condition{ions immobiles, $\abs{eV}\ll k_{\mathrm B}T$.}
+  \dessin{Physique/onde_debye}
+  \voir{solution-debye-huckel, onde-em-plasmas-usuels}
+  \motscles{écrantage, gaine, quasi-neutralité, Yukawa}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-plasmas-usuels}{Plasmas usuels}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|cccc} \text{Plasma} & n_e\ (\mathrm{m^{-3}}) & T\ (\mathrm K) & f_p & \lambda_D\\ \hline \text{Ionosphère} & 10^{12} & 10^3 & 9\ \mathrm{MHz} & 2\ \mathrm{mm}\\ \text{Couronne solaire} & 10^{15} & 10^6 & 280\ \mathrm{MHz} & 2\ \mathrm{mm}\\ \text{Tube fluorescent} & 10^{17} & 10^4 & 2{,}8\ \mathrm{GHz} & 20\ \mu\mathrm m\\ \text{Tokamak} & 10^{20} & 10^8 & 90\ \mathrm{GHz} & 70\ \mu\mathrm m\\ \text{Sodium métallique} & 2{,}7\cdot10^{28} & - & 1{,}5\ \mathrm{PHz} & - \end{array}}
+  \avec{ordres de grandeur ; $T$ température des électrons. Métal : électrons dégénérés, $\lambda_D$ n'y a pas de sens.}
+  \voir{onde-em-plasma, onde-em-debye}
+  \motscles{ordres de grandeur, tokamak, néon, soleil, densité électronique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-ionosphere}{Ionosphère et ondes radio}
+  \nature{formule}
+  \colonnes{Ondes}{Fréquence}{Effet de l'ionosphère}
+  \ligne{Grandes ondes}{}{150\ \text{à}\ 285\ \mathrm{kHz}}{réfléchies ; suivent aussi le sol}
+  \ligne{Ondes moyennes}{}{0{,}5\ \text{à}\ 1{,}6\ \mathrm{MHz}}{absorbées le jour par la couche basse, réfléchies la nuit}
+  \ligne{Ondes courtes}{}{3\ \text{à}\ 30\ \mathrm{MHz}}{réfléchies par la couche haute, portée de milliers de km}
+  \ligne{Radio FM}{}{88\ \text{à}\ 108\ \mathrm{MHz}}{traversent : portée à vue}
+  \ligne{Satellites, GPS}{}{1{,}2\ \text{à}\ 1{,}6\ \mathrm{GHz}}{traversent, avec un retard}
+  \texte{Réflexion sous l'incidence $i$ :}
+  \formule{f<\frac{f_p}{\cos i}}
+  \texte{Retard d'un signal qui traverse à la verticale :}
+  \formule{\Delta t=\frac{40{,}3}{c\,f^2}\int n_e\,\dd z}
+  \avec{$f_p\simeq8{,}98\sqrt{n_e}$ au maximum de densité, $3$ à $10\ \mathrm{MHz}$ vers $300\ \mathrm{km}$ d'altitude ; unités SI. Terre supposée plane pour la première formule.}
+  \dessin{Physique/onde_ionosphere}
+  \voir{onde-em-plasma}
+  \motscles{propagation radio, ondes courtes, GPS, fréquence critique, portée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-plasma-magnetise}{Plasma dans un champ magnétique}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Onde}{Relation}{}
+  \ligne{Pulsation cyclotron}{}{\omega_c=\frac{e\,B}{m}}{}
+  \ligne{Le long de B, circulaire R}{}{n^2=1-\frac{\omega_p^2}{\omega\,(\omega-\omega_c)}}{}
+  \ligne{Le long de B, circulaire L}{}{n^2=1-\frac{\omega_p^2}{\omega\,(\omega+\omega_c)}}{}
+  \ligne{Coupures de R (signe plus) et de L (moins)}{}{\omega_{R,L}=\frac{\sqrt{\omega_c^2+4\,\omega_p^2}\pm\omega_c}{2}}{}
+  \ligne{Perpendiculaire à B, E parallèle à B}{}{n^2=1-\frac{\omega_p^2}{\omega^2}}{}
+  \ligne{Perpendiculaire à B, E perpendiculaire à B}{}{n^2=1-\frac{\omega_p^2}{\omega^2}\;\frac{\omega^2-\omega_p^2}{\omega^2-\omega_p^2-\omega_c^2}}{}
+  \ligne{Rotation Faraday, haute fréquence}{}{\theta=\frac{e^3\,\lambda^2}{8\pi^2\varepsilon_0\,m^2\,c^3}\int n_e\,B_\parallel\,\dd z}{}
+  \texte{R : $\vv E$ tourne autour de $\vv B$ comme les électrons, d'où la résonance à $\omega_c$. Sous $\omega_c$, R se propage même si $\omega<\omega_p$ : sifflements radio émis par les éclairs.}
+  \avec{$\omega_c>0$, soit $28\ \mathrm{GHz}$ par tesla ; $\theta=2{,}63\cdot10^{-13}\,\lambda^2\int n_eB_\parallel\dd z$ en rad, unités SI. Dessin : $\omega_p=1{,}2\,\omega_c$, points aux coupures.}
+  \condition{ions immobiles, électrons froids, sans chocs ; Faraday : $\omega\gg\omega_p$ et $\omega\gg\omega_c$.}
+  \dessin{Physique/onde_plasma_magnetise}
+  \voir{particule-chargee-cyclotron}
+  \motscles{magnétoplasma, résonance cyclotron, effet Faraday, sifflements, tokamak}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réflexion et transmission}
+
+\begin{fiche}{onde-em-dioptre}{Réflexion et transmission entre deux isolants}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Réflexion en amplitude}{}{r=\frac{n_1-n_2}{n_1+n_2}}{}
+  \ligne{Transmission en amplitude}{}{t=\frac{2\,n_1}{n_1+n_2}=1+r}{}
+  \ligne{Réflexion en puissance}{}{R=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2}{}
+  \ligne{Transmission en puissance}{}{T=\frac{4\,n_1\,n_2}{(n_1+n_2)^2}\qquad R+T=1}{}
+  \condition{incidence normale ; isolants transparents non magnétiques ; $r$ et $t$ pour le champ $\vv E$.}
+  \texte{$n_2>n_1$ : $r<0$, déphasage de $\pi$ à la réflexion. Air et verre $1{,}5$ : $R=4\,\%$.}
+  \avec{Onde de $1$ vers $2$.}
+  \voir{polarisation-brewster, onde-em-fresnel-amplitude}
+  \motscles{Fresnel, coefficient de réflexion, Brewster, dioptre, verre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-fresnel-amplitude}{Coefficients de Fresnel, en amplitude}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Coefficient}{Expression}{}
+  \ligne{Réflexion, polarisation s}{r_s}{\frac{n_1\cos i_1-n_2\cos i_2}{n_1\cos i_1+n_2\cos i_2}=-\frac{\sin(i_1-i_2)}{\sin(i_1+i_2)}}{}
+  \ligne{Transmission, polarisation s}{t_s}{\frac{2\,n_1\cos i_1}{n_1\cos i_1+n_2\cos i_2}=1+r_s}{}
+  \ligne{Réflexion, polarisation p}{r_p}{\frac{n_1\cos i_2-n_2\cos i_1}{n_1\cos i_2+n_2\cos i_1}=-\frac{\tan(i_1-i_2)}{\tan(i_1+i_2)}}{}
+  \ligne{Transmission, polarisation p}{t_p}{\frac{2\,n_1\cos i_1}{n_1\cos i_2+n_2\cos i_1}}{}
+  \texte{$r_p=0$ à l'incidence de Brewster. Incidence normale : $r_s=r_p=\frac{n_1-n_2}{n_1+n_2}$. Dessin : de l'air au verre $1{,}5$.}
+  \condition{isolants non magnétiques, linéaires et isotropes ; $n_1\sin i_1=n_2\sin i_2$. Indices complexes permis.}
+  \avec{rapports de $\vv E$ ; sens positifs : le long de la surface, les trois champs $\vv E$ vont du même côté. D'autres livres retournent $\vv{E_r}$ en polarisation p : $r_p$ change alors de signe.}
+  \dessin{Physique/onde_fresnel_amplitude}
+  \voir{onde-em-polarisations-s-p, onde-em-fresnel-energie, polarisation-brewster, refraction-snell-descartes}
+  \motscles{TE, TM, réflexion oblique, plan d'incidence, polarisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{onde-em-fresnel-energie}{Coefficients de Fresnel, en énergie}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Facteurs de réflexion}{}{R_s=\abs{r_s}^2\qquad R_p=\abs{r_p}^2}{}
+  \ligne{Facteurs de transmission}{}{T_{s,p}=\frac{n_2\cos i_2}{n_1\cos i_1}\;\abs{t_{s,p}}^2}{}
+  \ligne{Conservation de l'énergie}{}{R_s+T_s=1\qquad R_p+T_p=1}{}
+  \ligne{Lumière naturelle}{}{R=\frac{R_s+R_p}{2}}{}
+  \texte{De l'air au verre $1{,}5$, premier dessin : $4\,\%$ en incidence normale ; à $45^\circ$, $R_s=9{,}2\,\%$ et $R_p=0{,}85\,\%$ ; à Brewster, $R_s=14{,}8\,\%$ et $R_p=0$ ; $100\,\%$ en incidence rasante. Second dessin : du verre à l'air.}
+  \condition{milieux transparents. $\frac{n_2\cos i_2}{n_1\cos i_1}$ : la section du faisceau et la vitesse changent.}
+  \dessin{Physique/onde_fresnel_energie}
+  \dessin{Physique/onde_fresnel_interne}
+  \voir{onde-em-dioptre, onde-em-reflexion-totale, polarisation-brewster}
+  \motscles{réflectance, transmittance, vitre, reflet, incidence rasante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-reflexion-totale}{Réflexion totale, onde évanescente}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Condition}{}{\sin i_1>N=\frac{n_2}{n_1}}{}
+  \ligne{Onde dans le second milieu}{}{\underline E\propto\e^{-z/\delta}\;\e^{\jj(\omega t-k_xx)}\qquad k_x=\frac{n_1\omega}{c}\sin i_1}{}
+  \ligne{Profondeur de pénétration}{}{\delta=\frac{\lambda_0}{2\pi\,\sqrt{n_1^2\sin^2i_1-n_2^2}}}{}
+  \ligne{Coefficients de réflexion}{}{\underline{r_s}=\e^{\jj\varphi_s}\qquad\underline{r_p}=\e^{\jj\varphi_p}\qquad R=1}{}
+  \ligne{Déphasage, polarisation s}{}{\varphi_s=2\,\arctan\frac{\sqrt{\sin^2i_1-N^2}}{\cos i_1}}{}
+  \ligne{Déphasage, polarisation p}{}{\varphi_p=\pi+2\,\arctan\frac{\sqrt{\sin^2i_1-N^2}}{N^2\cos i_1}}{}
+  \ligne{Décalage de Goos-Hänchen, polarisation s}{}{L=2\,\delta\,\tan i_1}{}
+  \texte{L'onde évanescente court le long de la surface et ne transporte aucune puissance moyenne vers le second milieu. Du verre $1{,}5$ à l'air : $\delta=0{,}45\,\lambda_0$ à $45^\circ$, $0{,}28\,\lambda_0$ à $50^\circ$.}
+  \avec{$z$ normale, vers le second milieu ; $\delta$ pour l'amplitude, moitié moins pour l'intensité. Déphasages : convention $\e^{+\jj\omega t}$, sens positifs de la fiche des coefficients en amplitude.}
+  \dessin{Physique/onde_evanescente}
+  \voir{refraction-angle-limite, onde-em-fresnel-amplitude, guide-plan-dielectrique}
+  \motscles{évanescente, Goos-Hänchen, angle critique, pénétration, déphasage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-reflexion-frustree}{Réflexion totale frustrée}
+  \nature{formule}
+  \niveau{L3}
+  \formule{T=\frac{1}{1+\left(\dfrac{q^2+\kappa^2}{2\,q\,\kappa}\right)^2\sh^2(\kappa\,e)}}
+  \formule{\kappa e\gg1\ :\quad T\simeq\frac{16\,q^2\kappa^2}{(q^2+\kappa^2)^2}\;\e^{-2\kappa e}}
+  \texte{Deux prismes séparés d'une lame d'air plus mince que $\lambda_0$ : l'onde évanescente atteint le second et la lumière passe. Même loi que l'effet tunnel. Usages : cube séparateur, coupleur, lecteur d'empreintes.}
+  \avec{$e$ épaisseur ; $q=\frac{2\pi}{\lambda_0}n_1\cos i_1$ ; $\kappa=\frac1\delta$, $\delta$ profondeur de pénétration. Dessin : verre $1{,}5$, $i_1=45^\circ$.}
+  \condition{deux prismes identiques, polarisation s. Polarisation p : $q$ divisé par $n_1^2$ et $\kappa$ par $n_2^2$ dans la fraction.}
+  \dessin{Physique/onde_frustree}
+  \voir{onde-em-reflexion-totale, quantique-tunnel}
+  \motscles{effet tunnel optique, prisme, coupleur, empreinte digitale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-bragg}{Miroir de Bragg}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Épaisseur des couches}{}{n_H\,e_H=n_L\,e_L=\frac{\lambda_0}{4}}{}
+  \ligne{Épaisseurs quelconques, m-ième bande}{}{n_H\,e_H+n_L\,e_L=m\,\frac{\lambda_0}{2}}{}
+  \ligne{Réflexion au centre, N paires}{}{R=\left(\frac{n_0\,n_L^{2N}-n_s\,n_H^{2N}}{n_0\,n_L^{2N}+n_s\,n_H^{2N}}\right)^2}{}
+  \ligne{Largeur de la bande réfléchie}{}{\frac{\Delta\omega}{\omega_0}=\frac4\pi\,\arcsin\frac{n_H-n_L}{n_H+n_L}}{}
+  \texte{Chaque interface réfléchit peu, mais toutes en phase. $\mathrm{TiO_2/SiO_2}$ ($2{,}35$ et $1{,}46$) : $97{,}8\,\%$ pour $5$ paires, $99{,}98\,\%$ pour $10$, bande relative de $30\,\%$. À $550\ \mathrm{nm}$ : couches de $59$ et $94\ \mathrm{nm}$.}
+  \avec{$n_0$ milieu d'entrée, $n_s$ support, couche $n_H$ la première rencontrée ; $m\geq1$ entier.}
+  \condition{incidence normale, couches sans absorption. Incidence oblique : la bande glisse vers le bleu.}
+  \dessin{Physique/onde_bragg}
+  \dessin{Physique/onde_bragg_spectre}
+  \voir{antireflet, onde-em-couches, fibre-reseau-bragg}
+  \motscles{miroir diélectrique, quart d'onde, multicouche, laser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-couches}{Matrice d'une couche mince}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Matrice de la couche j}{}{M_j=\begin{pmatrix}\cos\varphi_j&\dfrac{\jj}{\eta_j}\sin\varphi_j\\[6pt] \jj\,\eta_j\sin\varphi_j&\cos\varphi_j\end{pmatrix}}{}
+  \ligne{Phase traversée}{}{\varphi_j=\frac{2\pi}{\lambda_0}\,n_j\,e_j\cos i_j}{}
+  \ligne{Empilement de N couches}{}{M=\prod_{j=1}^{N}M_j=\begin{pmatrix}m_{11}&m_{12}\\ m_{21}&m_{22}\end{pmatrix}}{}
+  \ligne{Réflexion}{}{\underline r=\frac{\eta_0(m_{11}+\eta_sm_{12})-(m_{21}+\eta_sm_{22})}{\eta_0(m_{11}+\eta_sm_{12})+(m_{21}+\eta_sm_{22})}}{}
+  \ligne{Admittance, polarisation s}{}{\eta_j=n_j\cos i_j}{}
+  \ligne{Admittance, polarisation p}{}{\eta_j=\frac{n_j}{\cos i_j}}{}
+  \texte{La matrice lie les champs tangentiels $E$ et $Z_0H$ d'une face à l'autre. Couche quart d'onde : $\varphi=\frac\pi2$, l'admittance $\eta_s$ vue à travers devient $\frac{\eta^2}{\eta_s}$.}
+  \avec{indices $0$ milieu d'entrée, $s$ support ; produit dans l'ordre où la lumière rencontre les couches ; $n_j\sin i_j=n_0\sin i_0$ ; $\underline r$ pour le champ tangentiel.}
+  \voir{onde-em-bragg, antireflet, fabry-perot}
+  \motscles{matrice caractéristique, Abelès, multicouche, filtre interférentiel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-reflexion-metal}{Réflexion sur un métal réel}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Facteur de réflexion}{}{R=\frac{(n'-1)^2+n''^2}{(n'+1)^2+n''^2}}{}
+  \ligne{Bon conducteur, Hagen-Rubens}{}{1-R\simeq\frac{2\,\omega\,\delta}{c}=2\,\sqrt{\frac{2\,\varepsilon_0\,\omega}{\gamma}}}{}
+  \ligne{Impédance de surface}{}{\underline{Z_s}=\frac{1+\jj}{\gamma\,\delta}}{}
+  \ligne{Puissance absorbée par unité de surface}{}{\mathcal P_S=\frac{H_0^2}{2\,\gamma\,\delta}}{}
+  \texte{Cuivre : il manque $0{,}03\,\%$ à $10\ \mathrm{GHz}$, $0{,}3\,\%$ à $1\ \mathrm{THz}$. $R$ élevé vient d'un grand $n''$ : un milieu très absorbant réfléchit bien.}
+  \avec{$\underline n=n'-\jj n''$ ; $\delta$ épaisseur de peau ; $H_0=\frac{B_0}{\mu_0}$ amplitude du champ tangentiel à la surface, en $\mathrm{A\cdot m^{-1}}$, soit $\frac{2E_0}{Z_0}$ pour une onde incidente d'amplitude $E_0$.}
+  \condition{incidence normale depuis le vide ; Hagen-Rubens : $\omega\tau\ll1$ et $\gamma\gg\varepsilon_0\omega$.}
+  \voir{onde-em-effet-de-peau, onde-em-conducteur-parfait, onde-em-metal-optique}
+  \motscles{pertes d'un miroir, Hagen-Rubens, résistance de surface, cuivre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{onde-em-polarisations-s-p}{Polarisations s et p}
+  \nature{définition}
+  \niveau{L3}
+  \texte{Plan d'incidence : il contient le rayon et la normale à la surface.}
+  \texte{\textbf{s}, ou TE : $\vv E$ perpendiculaire à ce plan. \textbf{p}, ou TM : $\vv E$ dans ce plan. Toute onde est la somme des deux, et chacune garde sa polarisation à la réflexion.}
+  \avec{s, de l'allemand « senkrecht », perpendiculaire ; p, parallèle. Flèches : sens positifs des coefficients de Fresnel.}
+  \condition{milieux isotropes.}
+  \dessin{Physique/onde_fresnel_champs}
+  \voir{onde-em-fresnel-amplitude, polarisation-brewster}
+  \motscles{TE, TM, plan d'incidence, perpendiculaire, parallèle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rayonnement}
+
+\begin{fiche}{onde-em-rayonnement-dipolaire}{Rayonnement d'un dipôle oscillant}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ électrique}{}{\vv E=\frac{\mu_0\,\sin\theta}{4\pi\,r}\;\ddot p\left(t-\frac rc\right)\vv{u_\theta}}{}
+  \ligne{Champ magnétique}{}{\vv B=\frac{\vv{u_r}\wedge\vv E}{c}}{}
+  \ligne{Puissance, Larmor}{}{\mathcal P=\frac{\mu_0\,\ddot p^2}{6\pi\,c}=\frac{q^2\,a^2}{6\pi\varepsilon_0\,c^3}}{}
+  \ligne{Puissance moyenne, dipôle sinusoïdal}{}{\left\langle\mathcal P\right\rangle=\frac{\mu_0\,p_0^2\,\omega^4}{12\pi\,c}}{}
+  \ligne{Répartition}{}{\left\langle\Pi\right\rangle\propto\frac{\sin^2\theta}{r^2}}{}
+  \condition{$a_0\ll\lambda\ll r$ : dipôle petit, vu de loin ; charges non relativistes.}
+  \avec{$p(t)=p_0\cos\omega t$ selon $\vv{u_z}$, $a$ accélération de la charge, $a_0$ taille du dipôle, $\theta$ angle avec l'axe.}
+  \texte{Rien selon l'axe, maximum dans le plan perpendiculaire. En $\omega^4$ : diffusion de Rayleigh, $\frac1{\lambda^4}$, d'où le bleu du ciel.}
+  \dessin{Physique/onde_dipole}
+  \voir{onde-em-dipole-zones, onde-em-rayleigh, onde-em-antenne-demi-onde}
+  \motscles{Larmor, antenne, Rayleigh, ciel bleu, zone de rayonnement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-dipole-zones}{Champ complet d'un dipôle oscillant}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Composante}{Expression, prise à l'instant $t-\frac rc$}{}
+  \ligne{Champ électrique radial}{E_r}{\frac{2\cos\theta}{4\pi\varepsilon_0}\left(\frac{p}{r^3}+\frac{\dot p}{c\,r^2}\right)}{}
+  \ligne{Champ électrique orthoradial}{E_\theta}{\frac{\sin\theta}{4\pi\varepsilon_0}\left(\frac{p}{r^3}+\frac{\dot p}{c\,r^2}+\frac{\ddot p}{c^2\,r}\right)}{}
+  \ligne{Champ magnétique}{B_\varphi}{\frac{\mu_0\sin\theta}{4\pi}\left(\frac{\dot p}{r^2}+\frac{\ddot p}{c\,r}\right)}{}
+  \texte{$r\ll\lambda$ : champ du dipôle statique, en $\frac{1}{r^3}$, l'énergie va et vient. $r\gg\lambda$ : seuls restent les termes en $\frac1r$, l'onde rayonnée. Passage vers $r=\frac{\lambda}{2\pi}$.}
+  \avec{$\vv p=p(t)\,\vv{u_z}$ ; coordonnées sphériques.}
+  \condition{taille du dipôle petite devant $r$ et devant $\lambda$ ; vide.}
+  \dessin{Physique/onde_dipole_lignes}
+  \voir{electrostatique-dipole, onde-em-rayonnement-dipolaire}
+  \motscles{Hertz, champ proche, champ lointain, potentiels retardés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-rayleigh}{Diffusion de Rayleigh et de Thomson}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Section efficace d'un électron lié}{}{\sigma=\frac{8\pi}{3}\,r_e^2\;\frac{\omega^4}{(\omega_0^2-\omega^2)^2+\Gamma^2\omega^2}}{}
+  \ligne{Rayon classique de l'électron}{}{r_e=\frac{e^2}{4\pi\varepsilon_0\,m\,c^2}\simeq2{,}82\cdot10^{-15}\ \mathrm m}{}
+  \ligne{Rayleigh, loin sous la résonance}{}{\sigma\simeq\frac{8\pi}{3}\,r_e^2\left(\frac{\omega}{\omega_0}\right)^4\propto\frac{1}{\lambda^4}}{}
+  \ligne{Thomson, électron libre}{}{\sigma_T=\frac{8\pi}{3}\,r_e^2\simeq6{,}65\cdot10^{-29}\ \mathrm{m^2}}{}
+  \ligne{Répartition, lumière naturelle}{}{\frac{\dd\sigma}{\dd\Omega}=\frac{3\,\sigma}{16\pi}\,(1+\cos^2\theta)}{}
+  \texte{L'onde fait osciller l'électron, qui rayonne à son tour comme un dipôle, à la même fréquence. Dessin : $\Gamma=0{,}1\,\omega_0$.}
+  \avec{$\sigma$ rapport de la puissance diffusée à l'intensité reçue, en $\mathrm{m^2}$ ; $\theta$ angle de diffusion.}
+  \condition{particule petite devant $\lambda$ ; Thomson : $\omega\gg\omega_0$ et $h\nu\ll m\,c^2$.}
+  \dessin{Physique/onde_diffusion_electron}
+  \voir{onde-em-rayonnement-dipolaire, onde-em-lorentz, onde-em-bleu-du-ciel, polarisation-diffusion}
+  \motscles{section efficace, électron lié, lambda puissance quatre, rayon classique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-bleu-du-ciel}{Bleu du ciel}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Section efficace d'une molécule, gaz d'indice n}{}{\sigma=\frac{8\pi^3}{3}\,\frac{(n^2-1)^2}{N^2\,\lambda^4}}{}
+  \ligne{Faisceau transmis}{}{I(z)=I_0\,\e^{-N\sigma z}}{}
+  \texte{Le bleu, $450\ \mathrm{nm}$, est diffusé $4{,}4$ fois plus que le rouge, $650\ \mathrm{nm}$ : ciel bleu, soleil couchant rouge. À $90^\circ$ du Soleil, la lumière du ciel est polarisée. Air au sol, $550\ \mathrm{nm}$ : $\sigma=4{,}3\cdot10^{-31}\ \mathrm{m^2}$, $\frac{1}{N\sigma}=91\ \mathrm{km}$.}
+  \avec{$N$ molécules par $\mathrm{m^3}$ ; $\lambda$ dans le vide.}
+  \condition{molécules réparties au hasard, une seule diffusion. Gouttes d'un nuage, plus grosses que $\lambda$ : toutes les couleurs, d'où le blanc.}
+  \dessin{Physique/onde_ciel}
+  \dessin{Physique/onde_rayleigh}
+  \voir{onde-em-rayleigh, polarisation-diffusion}
+  \motscles{ciel bleu, coucher de soleil, air, atmosphère, libre parcours}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-antenne-demi-onde}{Antenne demi-onde}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Longueur}{}{\ell=\frac\lambda2=\frac{c}{2f}}{}
+  \ligne{Courant}{}{i(z,t)=I_0\cos(kz)\cos(\omega t)}{}
+  \ligne{Amplitude du champ lointain}{}{E_0(r,\theta)=\frac{Z_0\,I_0}{2\pi\,r}\;\frac{\cos\left(\frac\pi2\cos\theta\right)}{\sin\theta}}{}
+  \ligne{Puissance rayonnée}{}{\left\langle\mathcal P\right\rangle=\frac{R_r\,I_0^2}{2}\qquad R_r\simeq73\ \mathrm{\Omega}}{}
+  \ligne{Gain}{}{G=1{,}64\ \ (2{,}15\ \mathrm{dBi})}{}
+  \texte{Radio FM, $100\ \mathrm{MHz}$ : $1{,}5\ \mathrm m$ ; $2{,}4\ \mathrm{GHz}$ : $6\ \mathrm{cm}$. On raccourcit de quelques pour cent pour annuler la réactance. Posée sur un sol conducteur, une tige de $\frac\lambda4$ suffit : le sol fait miroir.}
+  \avec{antenne selon $z$, centrée à l'origine ; $\theta$ angle avec l'axe ; $I_0$ amplitude au centre ; $R_r$ résistance de rayonnement.}
+  \condition{fil mince, conducteur parfait, $r\gg\lambda$.}
+  \dessin{Physique/onde_antenne}
+  \voir{onde-em-antennes, onde-em-rayonnement-dipolaire}
+  \motscles{dipôle, diagramme de rayonnement, résistance de rayonnement, FM}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-antennes}{Résistance de rayonnement et gain des antennes}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Antenne}{Résistance de rayonnement}{Gain}
+  \ligne{Dipôle court, courant uniforme}{}{80\pi^2\left(\frac\ell\lambda\right)^2\simeq790\left(\frac\ell\lambda\right)^2\ \mathrm{\Omega}}{$1{,}5$ ($1{,}8$ dBi)}
+  \ligne{Dipôle court alimenté au centre}{}{20\pi^2\left(\frac\ell\lambda\right)^2\simeq197\left(\frac\ell\lambda\right)^2\ \mathrm{\Omega}}{$1{,}5$ ($1{,}8$ dBi)}
+  \ligne{Demi-onde}{}{73\ \mathrm{\Omega}}{$1{,}64$ ($2{,}15$ dBi)}
+  \ligne{Quart d'onde sur un sol conducteur}{}{36{,}5\ \mathrm{\Omega}}{$3{,}3$ ($5{,}2$ dBi)}
+  \ligne{Petite boucle de surface S}{}{320\pi^4\left(\frac{S}{\lambda^2}\right)^2\ \mathrm{\Omega}}{$1{,}5$ ($1{,}8$ dBi)}
+  \ligne{Parabole de diamètre D}{}{-}{$\eta\left(\frac{\pi D}{\lambda}\right)^2$, $\eta$ de $0{,}5$ à $0{,}7$}
+  \texte{Une antenne petite devant $\lambda$ rayonne très mal : $\ell=\frac{\lambda}{100}$ donne $20\ \mathrm{m\Omega}$ si elle est alimentée au centre, moins que ses pertes Joule. Parabole de $60\ \mathrm{cm}$ à $12\ \mathrm{GHz}$ : $35\ \mathrm{dBi}$.}
+  \avec{puissance moyenne $\frac12R_rI_0^2$ ; dBi : décibels par rapport à une source isotrope, $10\log G$.}
+  \voir{onde-em-friis}
+  \motscles{directivité, dBi, boucle, parabole, monopôle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-friis}{Bilan d'une liaison radio, formule de Friis}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Puissance reçue}{}{P_r=P_e\,G_e\,G_r\left(\frac{\lambda}{4\pi\,d}\right)^2}{}
+  \ligne{Gain d'une antenne}{}{G=\frac{4\pi\,r^2\,I_{\max}}{P_e}}{}
+  \ligne{Aire effective}{}{A=\frac{G\,\lambda^2}{4\pi}}{}
+  \ligne{Affaiblissement de parcours}{}{20\,\log\frac{4\pi\,d}{\lambda}\ \text{dB}}{}
+  \texte{L'antenne de réception prend la puissance qui traverse son aire effective $A$. $100\ \mathrm{mW}$ à $2{,}4\ \mathrm{GHz}$, $G_e=G_r=1$, à $100\ \mathrm m$ : $1\ \mathrm{nW}$, soit $-60\ \mathrm{dBm}$.}
+  \avec{$G_e$, $G_r$ gains à l'émission et à la réception, sans unité ; $d$ distance, en m ; antennes sans perte.}
+  \condition{$d\gg\lambda$, espace libre, antennes face à face, même polarisation.}
+  \dessin{Physique/onde_friis}
+  \voir{onde-em-spherique, onde-em-antennes}
+  \motscles{aire effective, portée, Wi-Fi, satellite, dBm}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{onde-em-technique-b}{Trouver le champ magnétique d'une onde}
+  \nature{méthode}
+  \texte{Onde plane progressive : relation de structure. Somme d'ondes : la structure pour chacune, puis la somme. Sinon, Maxwell-Faraday, à intégrer en temps.}
+  \formule{E=2E_0\sin(\omega t)\sin(kz)\ \Rightarrow\ \frac{\dpar B}{\dpar t}=-\frac{\dpar E}{\dpar z}=-2kE_0\sin(\omega t)\cos(kz)}
+  \formule{B=\frac{2E_0}{c}\cos(\omega t)\cos(kz)}
+  \texte{La constante d'intégration est un champ permanent, étranger à l'onde : la prendre nulle.}
+  \avec{$\vv E=E\,\vv{u_x}$, $\vv B=B\,\vv{u_y}$.}
+  \motscles{Maxwell-Faraday, onde stationnaire, superposition, erreur classique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-dispersion}{Établir une relation de dispersion}
+  \nature{méthode}
+  \texte{\textbf{1.} Loi du milieu, $\underline{\vv j}=\underline\gamma\,\underline{\vv E}$. \textbf{2.} Maxwell, opérateurs remplacés par $\jj\omega$ et $-\jj\vv k$. \textbf{3.} Éliminer $\vv B$ par le double produit vectoriel.}
+  \formule{k^2=\frac{\omega^2}{c^2}-\jj\,\omega\,\mu_0\,\underline\gamma}
+  \texte{Vide : $\underline\gamma=0$. Métal : $\underline\gamma=\gamma$, second terme seul. Plasma : $\underline\gamma=-\jj\frac{n_ee^2}{m\omega}$. Puis discuter le signe de $k^2$, ou séparer $k'$ et $k''$.}
+  \condition{onde transverse, milieu localement neutre.}
+  \voir{onde-em-effet-de-peau, onde-em-plasma}
+  \motscles{conductivité complexe, Klein-Gordon, milieu dispersif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-groupe}{Vitesse de groupe sans isoler $\omega$}
+  \nature{méthode}
+  \texte{Différentier la relation de dispersion telle quelle, sans racine à dériver. Plasma et guide d'ondes :}
+  \formule{\omega^2=\omega_c^2+k^2c^2\ \Rightarrow\ 2\,\omega\,\dd\omega=2\,k\,c^2\,\dd k}
+  \formule{v_\varphi\,v_g=\frac\omega k\,\frac{\dd\omega}{\dd k}=c^2}
+  \avec{$\omega_c$ pulsation de coupure.}
+  \voir{onde-em-plasma, onde-em-guide}
+  \motscles{différentielle, produit des vitesses, Klein-Gordon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-racine}{Racine carrée d'un nombre imaginaire}
+  \nature{méthode}
+  \texte{Écrire $-\jj$ en exponentielle, ou retenir que $(1-\jj)^2=-2\,\jj$.}
+  \formule{\underline k^2=-\jj\,\omega\mu_0\gamma=\frac{(1-\jj)^2}{2}\,\omega\mu_0\gamma\ \Rightarrow\ \underline k=\pm(1-\jj)\sqrt{\frac{\omega\mu_0\gamma}{2}}}
+  \texte{Garder le signe qui fait décroître l'onde dans son sens de propagation.}
+  \motscles{effet de peau, complexe, choix du signe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-continuite}{Coefficients de réflexion par continuité des champs}
+  \nature{méthode}
+  \texte{\textbf{1.} Écrire les trois ondes. \textbf{2.} $\vv B$ de chacune par la structure, $B=\pm\frac{kE}{\omega}$. \textbf{3.} En $z=0$, $\vv E$ et $\vv B$ tangentiels sont continus.}
+  \formule{\begin{cases}1+\underline r=\underline t\\ \underline{k_1}\,(1-\underline r)=\underline{k_2}\,\underline t\end{cases}}
+  \formule{\underline r=\frac{\underline{k_1}-\underline{k_2}}{\underline{k_1}+\underline{k_2}}\qquad\underline t=\frac{2\,\underline{k_1}}{\underline{k_1}+\underline{k_2}}}
+  \texte{Vrai aussi si $\underline{k_2}$ est complexe. Isolants : $k=\frac{n\omega}{c}$. Plasma sous la coupure : $\underline{k_2}=-\frac{\jj}{\delta}$, donc $\abs{\underline r}=1$. Métal parfait : $\abs{\underline{k_2}}\to\infty$, $r=-1$.}
+  \condition{incidence normale, milieux non magnétiques, aucun courant de surface.}
+  \voir{maxwell-passage, onde-em-dioptre}
+  \motscles{relations de passage, interface, transmission, raccordement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-evanescente}{Une onde évanescente ne transporte pas d'énergie}
+  \nature{méthode}
+  \texte{$\vv E=E_0\,\e^{-z/\delta}\cos(\omega t)\,\vv{u_x}$ : Maxwell-Faraday donne $\vv B$, en quadrature.}
+  \formule{\frac{\dpar B}{\dpar t}=-\frac{\dpar E}{\dpar z}\ \Rightarrow\ B=\frac{E_0}{\omega\,\delta}\,\e^{-z/\delta}\sin(\omega t)}
+  \formule{\left\langle\Pi\right\rangle=\frac{E_0^2\,\e^{-2z/\delta}}{\mu_0\,\omega\,\delta}\,\left\langle\cos\omega t\,\sin\omega t\right\rangle=0}
+  \texte{En complexe : $\underline k$ imaginaire pur, donc $\underline E\,\underline B^*$ aussi, et sa partie réelle est nulle. Effet de peau : $\underline k$ a une partie réelle, la moyenne n'est pas nulle.}
+  \avec{$\vv B=B\,\vv{u_y}$.}
+  \motscles{Poynting, quadrature, plasma, coupure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-oscillation-plasma}{Oscillation de plasma}
+  \nature{méthode}
+  \texte{Déplacer tous les électrons de $x$ : deux faces chargées, $\pm n_e\,e\,x$, un condensateur plan. Puis loi de Newton pour un électron.}
+  \formule{E=\frac{n_e\,e\,x}{\varepsilon_0}\qquad m\,\ddot x=-e\,E}
+  \formule{\ddot x+\omega_p^2\,x=0\qquad\omega_p=\sqrt{\frac{n_e\,e^2}{\varepsilon_0\,m}}}
+  \texte{Oscillation longitudinale, sans champ magnétique, à $\omega_p$ quelle que soit la longueur d'onde.}
+  \condition{ions immobiles, électrons froids, tranche large devant son épaisseur.}
+  \dessin{Physique/onde_oscillation_plasma}
+  \voir{electrostatique-capacite, onde-em-plasma}
+  \motscles{pulsation plasma, plasmon, condensateur plan, onde longitudinale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-em-technique-pulsar}{Distance d'un pulsar par la dispersion}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Chaque éclair radio traverse un gaz ionisé très dilué : $v_g\simeq c\left(1-\frac{\omega_p^2}{2\omega^2}\right)$. Les basses fréquences arrivent en dernier.}
+  \formule{t_1-t_2=\frac{e^2}{8\pi^2\varepsilon_0\,m\,c}\left(\frac{1}{f_1^2}-\frac{1}{f_2^2}\right)\int n_e\,\dd z}
+  \texte{Mesurer le retard donne $\int n_e\,\dd z$ ; avec $n_e\simeq3\cdot10^4\ \mathrm{m^{-3}}$, on a la distance. Pulsar du Crabe : $1{,}5\ \mathrm s$ de retard à $400\ \mathrm{MHz}$ sur la lumière.}
+  \condition{$\omega\gg\omega_p$.}
+  \dessin{Physique/onde_pulsar}
+  \voir{onde-em-plasma}
+  \motscles{radioastronomie, milieu interstellaire, mesure de dispersion, Crabe}
+  \ajout
+\end{fiche}

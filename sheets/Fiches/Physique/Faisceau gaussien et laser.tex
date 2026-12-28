@@ -1,0 +1,471 @@
+\Formulaire{Physique}{Optique}{Faisceau gaussien et laser}
+
+\Rubrique{Faisceau gaussien}
+
+\begin{fiche}{gaussien-dimensions}{Rayon, courbure, divergence}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Repère}
+  \ligne{Longueur de Rayleigh}{}{z_R=\frac{\pi\,w_0^2}{\lambda}}{$w(z_R)=\sqrt2\,w_0$}
+  \ligne{Rayon du faisceau}{}{w(z)=w_0\sqrt{1+\frac{z^2}{z_R^2}}}{$w_0$ au col}
+  \ligne{Rayon de courbure}{}{R(z)=z+\frac{z_R^2}{z}}{Plan au col, minimum $2z_R$ en $z_R$}
+  \ligne{Demi-angle de divergence}{}{\theta=\frac{\lambda}{\pi\,w_0}}{Loin du col, $z\gg z_R$}
+  \ligne{Phase de Gouy}{}{\zeta(z)=\arctan\frac{z}{z_R}}{$\pi$ d'avance d'un côté à l'autre du col}
+  \texte{Produit fixe : $w_0\,\theta=\frac{\lambda}{\pi}$. Col étroit, grande divergence. $w_0=1\ \mathrm{mm}$ à 633 nm : $z_R=5{,}0\ \mathrm m$, $\theta=0{,}20\ \mathrm{mrad}$.}
+  \condition{$\theta\ll1\ \mathrm{rad}$, soit $w_0\gg\lambda$.}
+  \avec{$z$ distance au col, $\lambda$ longueur d'onde dans le milieu.}
+  \dessin{Physique/laser_faisceau}
+  \voir{gaussien-champ, gaussien-parametre-q}
+  \motscles{col, waist, longueur de Rayleigh, divergence, Gouy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-champ}{Champ d'un faisceau gaussien}
+  \nature{formule}
+  \formule{\underline{E}(r,z)=\underline{E}_0\,\frac{w_0}{w(z)}\,\e^{-\frac{r^2}{w^2(z)}}\,\e^{-\jj\frac{k\,r^2}{2\,R(z)}}\,\e^{-\jj\left(kz-\zeta(z)\right)}}
+  \texte{Dans l'ordre : amplitude au col, étalement, profil, front d'onde sphérique, propagation. C'est une solution de l'équation des petits angles :}
+  \formule{\frac{\dpar^2\underline{A}}{\dpar x^2}+\frac{\dpar^2\underline{A}}{\dpar y^2}-2\,\jj\,k\,\frac{\dpar\underline{A}}{\dpar z}=0}
+  \avec{$\underline{A}$ enveloppe, $\underline{E}=\underline{A}\,\e^{-\jj kz}$ ; $k=\frac{2\pi}{\lambda}$ ; onde en $\e^{\jj(\omega t-kz)}$ ; $r$ distance à l'axe.}
+  \voir{gaussien-dimensions}
+  \motscles{équation paraxiale, TEM00, front d'onde, enveloppe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-puissance}{Éclairement et puissance}
+  \nature{formule}
+  \formule{I(r)=I_0\,\e^{-2r^2/w^2}\qquad I_0=\frac{2\,P}{\pi\,w^2}}
+  \texte{Puissance à travers un trou centré de rayon $a$ :}
+  \formule{\frac{P(a)}{P}=1-\e^{-2a^2/w^2}}
+  \texte{$a=w$ : $86{,}5\,\%$. $a=1{,}5\,w$ : $98{,}9\,\%$. $a=2\,w$ : $99{,}97\,\%$. Largeur à mi-hauteur : $w\sqrt{2\ln2}=1{,}18\,w$.}
+  \avec{$P$ puissance totale, $I$ éclairement en $\mathrm{W\cdot m^{-2}}$, $w$ rayon où il tombe à $I_0/\e^2=13{,}5\,\%$ de $I_0$.}
+  \dessin{Physique/laser_profil}
+  \voir{gaussien-dimensions, technique-couteau}
+  \motscles{éclairement au centre, diaphragme, mi-hauteur, rayon du faisceau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-courbure}{Fronts d'onde près et loin du col}
+  \nature{formule}
+  \formule{z\ll z_R:\ R\approx\frac{z_R^2}{z}}
+  \formule{ z\gg z_R:\ R\approx z}
+  \texte{Près du col, onde presque plane. Loin, onde sphérique issue du col. La courbure est la plus forte en $z=z_R$, où $R=2\,z_R$.}
+  \dessin{Physique/laser_courbure}
+  \voir{gaussien-dimensions, cavite-stabilite}
+  \motscles{front d'onde, champ proche, champ lointain}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-parametre-q}{Paramètre complexe et loi ABCD}
+  \nature{formule}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Définition, col en $z=0$}{}{\underline{q}(z)=z+\jj\,z_R}{}
+  \ligne{Courbure et rayon}{}{\frac{1}{\underline{q}}=\frac1R-\jj\,\frac{\lambda}{\pi\,w^2}}{}
+  \ligne{Système de matrice $ABCD$}{}{\underline{q}_2=\frac{A\,\underline{q}_1+B}{C\,\underline{q}_1+D}}{}
+  \ligne{Propagation sur $L$}{}{\underline{q}_2=\underline{q}_1+L}{}
+  \ligne{Lentille mince}{}{\frac{1}{\underline{q}_2}=\frac{1}{\underline{q}_1}-\frac{1}{f'}}{}
+  \condition{lentilles et miroirs plus larges que le faisceau, sans aberration ; même milieu à l'entrée et à la sortie.}
+  \avec{$A$, $B$, $C$, $D$ éléments de la matrice de transfert des rayons.}
+  \voir{matrice-transfert, gaussien-focalisation}
+  \motscles{Kogelnik, matrice ABCD, rayon complexe, propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-focalisation}{Image du col par une lentille}
+  \nature{formule}
+  \colonnes{Nouveau col}{Expression}{}
+  \ligne{Rayon, faisceau large et collimaté}{}{w_0'\approx\frac{\lambda\,f'}{\pi\,w}}{$z_R\gg f'$, col près de la lentille}
+  \ligne{Rayon, cas général}{}{w_0'=\frac{w_0\,f'}{\sqrt{(s-f')^2+z_R^2}}}{}
+  \ligne{Distance à la lentille}{}{s'=f'+\frac{f'^2\,(s-f')}{(s-f')^2+z_R^2}}{}
+  \texte{Col au foyer objet : nouveau col au foyer image, là où l'optique géométrique donne l'infini. $1064\ \mathrm{nm}$, $w=5\ \mathrm{mm}$, $f'=100\ \mathrm{mm}$ : $w_0'=6{,}8\ \mu\mathrm m$.}
+  \avec{$s$ distance du col à la lentille, $s'$ de la lentille au nouveau col, $w$ rayon sur la lentille.}
+  \dessin{Physique/laser_focalisation}
+  \voir{gaussien-parametre-q, technique-elargir-faisceau}
+  \motscles{tache focale, lentille, col image, conjugaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-facteur-m2}{Facteur de qualité $M^2$}
+  \nature{formule}
+  \formule{w_0\,\theta=M^2\,\frac{\lambda}{\pi}\qquad M^2\geq1}
+  \formule{w^2(z)=w_0^2\left[1+\left(\frac{M^2\,\lambda\,z}{\pi\,w_0^2}\right)^2\right]}
+  \texte{$M^2=1$ : gaussien parfait. Un faisceau réel se focalise en une tache $M^2$ fois plus grande. Mode de Hermite-Gauss : $M_x^2=2m+1$, $M_y^2=2n+1$.}
+  \avec{$w_0$, $\theta$ : deux fois l'écart type du profil, au col et loin du col.}
+  \voir{gaussien-dimensions, technique-mesurer-m2}
+  \motscles{qualité de faisceau, BPP, faisceau réel, multimode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gaussien-hermite}{Modes de Hermite-Gauss}
+  \nature{formule}
+  \formule{I_{mn}\propto\left[H_m\left(\frac{\sqrt2\,x}{w}\right)H_n\left(\frac{\sqrt2\,y}{w}\right)\right]^2\e^{-2(x^2+y^2)/w^2}}
+  \texte{$m$ lignes noires verticales, $n$ horizontales. Même $w$, même $R$ que le gaussien ; phase de Gouy multipliée par $m+n+1$.}
+  \avec{polynômes de Hermite : $H_0=1$, $H_1=2u$, $H_2=4u^2-2$.}
+  \dessin{Physique/laser_modes_hermite}
+  \voir{gaussien-laguerre, cavite-frequences}
+  \motscles{TEM, mode transverse, lignes nodales, symétrie rectangulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gaussien-laguerre}{Modes de Laguerre-Gauss}
+  \nature{formule}
+  \niveau{M}
+  \formule{I_{pl}\propto\left(\frac{2\,r^2}{w^2}\right)^{\abs{l}}\left[L_p^{\abs{l}}\left(\frac{2\,r^2}{w^2}\right)\right]^2\e^{-2r^2/w^2}}
+  \texte{$p$ anneaux noirs ; centre noir si $l\neq0$. La phase tourne de $2\pi l$ autour de l'axe : chaque photon porte le moment cinétique orbital $l\,\hbar$, au signe de convention près. Phase de Gouy multipliée par $2p+\abs{l}+1$.}
+  \avec{polynômes de Laguerre : $L_0^{l}=1$, $L_1^{l}(u)=l+1-u$.}
+  \dessin{Physique/laser_modes_laguerre}
+  \voir{gaussien-hermite}
+  \motscles{vortex, moment orbital, anneaux, symétrie de révolution}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cavité}
+
+\begin{fiche}{cavite-stabilite}{Stabilité d'une cavité}
+  \nature{formule}
+  \formule{0<g_1\,g_2<1\qquad g_i=1-\frac{L}{R_i}}
+  \texte{Un rayon proche de l'axe reste enfermé, un mode gaussien existe : ses fronts d'onde épousent les miroirs. Avec des matrices, pour un aller-retour : $\abs{A+D}<2$.}
+  \avec{$L$ longueur, $R_i$ rayon d'un miroir, positif s'il est concave vers la cavité, infini s'il est plan. Zones grises : stables.}
+  \dessin{Physique/laser_stabilite}
+  \voir{cavite-mode, cavite-usuelles, technique-cavite-abcd}
+  \motscles{résonateur, miroirs, critère de stabilité, g1g2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cavite-mode}{Taille du mode d'une cavité}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Longueur de Rayleigh}{}{z_R=\frac{L\,\sqrt{g_1g_2\,(1-g_1g_2)}}{\abs{g_1+g_2-2\,g_1g_2}}}{}
+  \ligne{Rayon au col}{}{w_0^2=\frac{\lambda\,z_R}{\pi}}{}
+  \ligne{Rayon sur le miroir 1}{}{w_1^2=\frac{\lambda\,L}{\pi}\sqrt{\frac{g_2}{g_1\,(1-g_1g_2)}}}{}
+  \texte{Miroir plan et miroir de rayon $R$ : col sur le plan, $z_R=\sqrt{L\,(R-L)}$. Hélium-néon, $L=30\ \mathrm{cm}$, $R=50\ \mathrm{cm}$ : $w_0=0{,}22\ \mathrm{mm}$.}
+  \condition{cavité stable. Confocale : prendre la limite, $z_R=\frac L2$.}
+  \avec{$w_1$ rayon sur le miroir 1 ; échanger $g_1$ et $g_2$ pour l'autre.}
+  \voir{cavite-stabilite, gaussien-dimensions}
+  \motscles{col de cavité, rayon sur le miroir, plan-concave}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cavite-frequences}{Fréquences propres}
+  \nature{formule}
+  \formule{\nu_{qmn}=\Delta\nu_{\mathrm{ISL}}\left[q+(m+n+1)\,\frac{\arccos\left(\pm\sqrt{g_1g_2}\right)}{\pi}\right]}
+  \formule{\Delta\nu_{\mathrm{ISL}}=\frac{c}{2\,L_{\mathrm{opt}}}}
+  \texte{Nombre de modes sous la raie : $N\approx\Delta\nu_{\mathrm{gain}}/\Delta\nu_{\mathrm{ISL}}$.}
+  \texte{$L=30\ \mathrm{cm}$ : $\Delta\nu_{\mathrm{ISL}}=500\ \mathrm{MHz}$, trois modes sous la raie de $1{,}5\ \mathrm{GHz}$ de l'hélium-néon. Un seul mode : cavité courte, ou filtre dans la cavité.}
+  \avec{$q$ entier, ordre longitudinal ; $m$, $n$ ordres transverses ; $L_{\mathrm{opt}}$ longueur optique de la cavité, indice fois $L$ ; signe de $g_1$ et $g_2$ devant la racine ; $N$ nombre de modes, si le gain vaut deux fois les pertes et que chaque mode a son gain.}
+  \dessin{Physique/laser_modes_longitudinaux}
+  \voir{fabry-perot-finesse, gaussien-hermite, onde-em-cavite}
+  \motscles{modes longitudinaux, intervalle spectral libre, monomode, peigne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cavite-duree-de-vie}{Durée de vie du photon}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Durée de vie}{}{\frac{1}{\tau_c}=\frac{c}{2\,n\,L}\left[\ln\frac{1}{R_1R_2}+2\,\alpha\,L\right]}{}
+  \ligne{Largeur de la résonance}{}{\delta\nu_c=\frac{1}{2\pi\,\tau_c}}{}
+  \ligne{Facteur de qualité}{}{Q=2\pi\,\nu\,\tau_c=\frac{\nu}{\delta\nu_c}}{}
+  \texte{Sans source, l'énergie de la cavité décroît en $\e^{-t/\tau_c}$. $L=30\ \mathrm{cm}$, $R_1R_2=0{,}99$ : $\tau_c=0{,}20\ \mu\mathrm s$, $\delta\nu_c=0{,}80\ \mathrm{MHz}$, $Q=6\cdot10^8$.}
+  \avec{$R_1$, $R_2$ facteurs de réflexion en énergie, $\alpha$ pertes par unité de longueur, en $\mathrm{m^{-1}}$ ; $\delta\nu_c$ largeur à mi-hauteur de la résonance.}
+  \voir{fabry-perot-finesse, laser-equations-cinetiques}
+  \motscles{pertes, facteur de qualité, largeur de résonance, anneau de déclin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cavite-usuelles}{Cavités usuelles}
+  \nature{propriété}
+  \colonnes{Cavité}{Rayons}{Caractère}
+  \ligne{Plan-plan}{}{R_1=R_2=\infty,\quad g_1=g_2=1}{Limite, très sensible aux réglages}
+  \ligne{Confocale}{}{R_1=R_2=L,\quad g_1=g_2=0}{Petit mode, modes transverses confondus}
+  \ligne{Concentrique}{}{R_1=R_2=\frac L2,\quad g_1=g_2=-1}{Limite, col très petit au centre}
+  \ligne{Hémisphérique}{}{R_1=\infty,\ R_2=L,\quad g_1=1,\ g_2=0}{Limite, col très petit sur le miroir plan}
+  \avec{figure : cavités prises un peu à l'intérieur de la zone stable, faisceau élargi pour être vu.}
+  \dessin{Physique/laser_cavites}
+  \voir{cavite-stabilite, cavite-mode}
+  \motscles{confocale, concentrique, hémisphérique, plan-plan}
+  \ajout
+\end{fiche}
+
+\Rubrique{Amplification}
+
+\begin{fiche}{laser-einstein}{Coefficients d'Einstein}
+  \nature{loi}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Population du haut}{}{\frac{\dd N_2}{\dd t}=-A_{21}\,N_2-B_{21}\,u_\nu\,N_2+B_{12}\,u_\nu\,N_1}{}
+  \ligne{Spontanée et stimulée}{}{\frac{A_{21}}{B_{21}}=\frac{8\pi\,h\,\nu^3}{c^3}}{}
+  \ligne{Absorption et stimulée}{}{g_1\,B_{12}=g_2\,B_{21}}{}
+  \ligne{Stimulée sur spontanée}{}{\frac{B_{21}\,u_\nu}{A_{21}}=\frac{1}{\e^{h\nu/k_BT}-1}}{Équilibre thermique}
+  \texte{Émission stimulée sur spontanée, à 300 K : $2\cdot10^{-42}$ à 500 nm, $2\cdot10^3$ à $3\ \mathrm{GHz}$. D'où la difficulté des lasers visibles.}
+  \avec{$u_\nu$ densité spectrale d'énergie, en $\mathrm{J\cdot m^{-3}\cdot Hz^{-1}}$ ; $N_1$, $N_2$ populations par unité de volume ; $g_1$, $g_2$ dégénérescences ; $A_{21}=1/\tau$ si la seule désexcitation est radiative vers 1.}
+  \voir{quantique-transitions, rayonnement-planck}
+  \motscles{émission spontanée, émission stimulée, absorption, corps noir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-section-efficace}{Section efficace}
+  \nature{formule}
+  \formule{\sigma(\nu)=\frac{\lambda_0^2}{8\pi\,n^2}\,A_{21}\,\varphi(\nu)\qquad\int\varphi(\nu)\,\dd\nu=1}
+  \texte{Au centre de la raie : $\varphi(\nu_0)=\frac{2}{\pi\,\Delta\nu}$ pour une lorentzienne, $\frac{2}{\Delta\nu}\sqrt{\frac{\ln2}{\pi}}$ pour une gaussienne. Raie fine, grande section efficace. Hélium-néon à 633 nm : $3\cdot10^{-13}\ \mathrm{cm^2}$.}
+  \avec{$\varphi$ profil de raie, $\Delta\nu$ largeur à mi-hauteur, $n$ indice du milieu.}
+  \voir{laser-einstein, source-largeur-de-raie}
+  \motscles{profil de raie, Füchtbauer-Ladenburg, émission, absorption}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-gain}{Gain et inversion de population}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Gain linéique}{}{g=\sigma\,(N_2-N_1)}{}
+  \ligne{Amplification}{}{\frac{\dd I}{\dd z}=(g-\alpha)\,I}{}
+  \ligne{Gain en décibels, longueur $\ell$}{}{4{,}34\,g\,\ell}{}
+  \ligne{Équilibre thermique}{}{\frac{N_2}{N_1}=\e^{-(E_2-E_1)/k_BT}}{Toujours $N_2<N_1$}
+  \texte{$g>0$ : inversion de population, la lumière est amplifiée. L'équilibre thermique ne la donne jamais.}
+  \condition{même dégénérescence des deux niveaux ; sinon, $N_1$ est à multiplier par la dégénérescence du niveau 2 divisée par celle du niveau 1.}
+  \avec{$g$ gain linéique en $\mathrm{m^{-1}}$, $\sigma$ section efficace d'émission, $\alpha$ pertes linéiques.}
+  \voir{laser-section-efficace, laser-saturation}
+  \motscles{amplification, inversion, Boltzmann, gain linéique, décibel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-saturation}{Saturation du gain}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Gain linéique saturé}{}{g=\frac{g_0}{1+I/I_{\mathrm{sat}}}}{}
+  \ligne{Éclairement de saturation}{}{I_{\mathrm{sat}}=\frac{h\,\nu}{\sigma\,\tau}}{}
+  \ligne{Gain d'un amplificateur}{}{\ln\frac{G_0}{G}=(G-1)\,\frac{I_e}{I_{\mathrm{sat}}}}{Sans pertes}
+  \texte{Néodyme-YAG : $I_{\mathrm{sat}}\approx3\ \mathrm{kW\cdot cm^{-2}}$. Raie inhomogène, un trou par mode : $g=g_0/\sqrt{1+I/I_{\mathrm{sat}}}$.}
+  \condition{élargissement homogène, quatre niveaux. Trois niveaux : l'émission change deux fois l'inversion, $I_{\mathrm{sat}}$ est divisé par 2 pour un pompage faible.}
+  \avec{$\tau$ durée de vie du niveau du haut, $g_0$ gain linéique à faible signal ; $I_e$, $I_s$ entrée et sortie de l'amplificateur, de longueur $\ell$, $G=I_s/I_e$ son gain et $G_0=\e^{g_0\ell}$ à faible signal.}
+  \dessin{Physique/laser_saturation}
+  \voir{laser-gain, laser-puissance}
+  \motscles{intensité de saturation, Rigrod, homogène, inhomogène}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-niveaux}{Trois et quatre niveaux}
+  \nature{propriété}
+  \texte{\textbf{Trois niveaux} : le niveau du bas est le fondamental, il faut exciter plus de la moitié des atomes.}
+  \formule{\left(\frac PV\right)_{\min}=\frac{N\,h\,\nu_p}{2\,\tau}}
+  \texte{Rubis : $1\ \mathrm{kW\cdot cm^{-3}}$. \textbf{Quatre niveaux} : le niveau du bas se vide seul, l'inversion existe dès le premier atome excité.}
+  \condition{niveaux 3 et, à droite, 1 vidés très vite (tirets) ; même dégénérescence des niveaux du laser.}
+  \avec{$N$ atomes par unité de volume, $\nu_p$ fréquence de pompe, $\tau$ durée de vie du niveau 2.}
+  \dessin{Physique/laser_niveaux}
+  \voir{laser-gain, laser-types}
+  \motscles{pompage, rubis, néodyme, inversion de population}
+  \ajout
+\end{fiche}
+
+\Rubrique{Oscillation}
+
+\begin{fiche}{laser-seuil}{Seuil d'oscillation}
+  \nature{formule}
+  \formule{R_1\,R_2\,\e^{2(g-\alpha)\ell}=1\ \Rightarrow\ g_s=\alpha+\frac{1}{2\,\ell}\,\ln\frac{1}{R_1R_2}}
+  \texte{Un aller-retour doit rendre l'énergie perdue. Au-dessus du seuil, le gain reste bloqué à $g_s$ : la pompe en plus passe dans le faisceau. $\ell=30\ \mathrm{cm}$, $R_1R_2=0{,}99$ : $g_s=0{,}017\ \mathrm{m^{-1}}$. Diode, $\ell=0{,}3\ \mathrm{mm}$, faces clivées $R=0{,}31$ : $39\ \mathrm{cm^{-1}}$.}
+  \condition{exemples : $\alpha=0$.}
+  \avec{$\ell$ longueur du milieu amplificateur, $r$ pompage rapporté au seuil.}
+  \dessin{Physique/laser_seuil}
+  \voir{laser-principe, cavite-duree-de-vie}
+  \motscles{gain égal pertes, condition d'oscillation, blocage du gain}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-puissance}{Puissance de sortie}
+  \nature{formule}
+  \colonnes{Puissance}{Expression}{}
+  \ligne{Selon la pompe}{}{P_s=\eta\,(P_p-P_{\mathrm{seuil}})}{}
+  \ligne{Selon le miroir de sortie}{}{P_s=\frac{S\,I_{\mathrm{sat}}}{2}\,T\left(\frac{2\,g_0\ell}{T+a}-1\right)}{}
+  \ligne{Transmission optimale}{}{T_{\mathrm{opt}}=\sqrt{2\,g_0\ell\,a}-a}{}
+  \ligne{Puissance maximale}{}{P_{\max}=\frac{S\,I_{\mathrm{sat}}}{2}\left(\sqrt{2\,g_0\ell}-\sqrt a\right)^2}{}
+  \texte{Rendement différentiel : $\eta\leq\frac{\lambda_p}{\lambda_s}\,\frac{T}{T+a}$, au plus un photon émis par photon de pompe.}
+  \condition{quatre niveaux, raie homogène, cavité linéaire, $T\ll1$, $a\ll1$, interférences entre l'aller et le retour négligées.}
+  \avec{$T$ transmission du miroir de sortie, $a$ autres pertes sur un aller-retour, $S$ section du faisceau ; $P_p$ puissance de pompe absorbée, $\lambda_p$, $\lambda_s$ longueurs d'onde de pompe et de sortie. Figure : $2\,g_0\ell=10\,\%$ ; points : $T_{\mathrm{opt}}$.}
+  \dessin{Physique/laser_puissance_sortie}
+  \voir{laser-saturation, laser-seuil}
+  \motscles{rendement, coupleur optimal, défaut quantique, pente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-equations-cinetiques}{Équations cinétiques}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Équation}{}
+  \ligne{Population}{}{\frac{\dd N}{\dd t}=W-\frac N\tau-\sigma\,v\,\Phi\,N}{}
+  \ligne{Photons}{}{\frac{\dd\Phi}{\dd t}=\sigma\,v\,N\,\Phi-\frac{\Phi}{\tau_c}}{}
+  \ligne{Population au seuil}{}{N_s=\frac{1}{\sigma\,v\,\tau_c}}{Gardée au-dessus}
+  \ligne{Pompage rapporté au seuil}{}{r=\frac{W\,\tau}{N_s}}{}
+  \ligne{Photons, régime permanent}{}{\Phi_\infty=\frac{r-1}{\sigma\,v\,\tau}}{$r>1$}
+  \texte{Trois niveaux : même forme pour l'inversion, avec un facteur 2 devant $\sigma$ dans la première équation, car chaque émission la change de 2.}
+  \condition{quatre niveaux, un seul mode, milieu amplificateur remplissant la cavité, émission spontanée dans le mode négligée.}
+  \avec{$N$ population du niveau du haut et $\Phi$ photons, par unité de volume ; $W$ taux de pompage, $v$ vitesse de la lumière dans le milieu, $\tau_c$ durée de vie du photon.}
+  \voir{cavite-duree-de-vie, laser-relaxation}
+  \motscles{Statz-deMars, population, photons, taux de pompage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-relaxation}{Oscillations de relaxation}
+  \nature{formule}
+  \niveau{M}
+  \formule{\omega_r\approx\sqrt{\frac{r-1}{\tau\,\tau_c}}}
+  \formule{\tau_a=\frac{2\,\tau}{r}}
+  \texte{À l'allumage, ou après une perturbation, la puissance oscille puis se stabilise. Néodyme-YAG, $\tau=230\ \mu\mathrm s$, $\tau_c=10\ \mathrm{ns}$, $r=2$ : $105\ \mathrm{kHz}$. Si $\tau<\tau_c$, comme dans beaucoup de lasers à gaz : pas d'oscillation.}
+  \condition{$\tau_c\ll\tau$, petites oscillations.}
+  \avec{$r$ pompage rapporté au seuil, $\tau_a$ temps d'amortissement. Figure : $r=2$, $\tau_c=\tau/100$.}
+  \dessin{Physique/laser_relaxation}
+  \voir{laser-equations-cinetiques}
+  \motscles{démarrage, pics, amortissement, classe B}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-schawlow-townes}{Largeur de raie ultime}
+  \nature{formule}
+  \niveau{M}
+  \formule{\delta\nu_L=\frac{\pi\,h\,\nu\,(\delta\nu_c)^2}{P_s}}
+  \texte{L'émission spontanée fait dériver la phase au hasard. Hélium-néon de $1\ \mathrm{mW}$, $\delta\nu_c=0{,}8\ \mathrm{MHz}$ : moins de $1\ \mathrm{mHz}$. En pratique, les vibrations donnent bien plus. Diode : multiplier par $1+\alpha_H^2$, $\alpha_H\approx3$ à $6$.}
+  \condition{un seul mode, loin au-dessus du seuil, quatre niveaux, pertes par le seul miroir de sortie.}
+  \avec{$\delta\nu_L$ et $\delta\nu_c$ largeurs à mi-hauteur du laser et de la cavité froide ; $\alpha_H$ facteur de Henry.}
+  \voir{cavite-duree-de-vie, coherence-longueur}
+  \motscles{Schawlow-Townes, bruit de phase, facteur de Henry, cohérence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-principe}{Constitution d'un laser}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Un milieu amplificateur, une pompe qui excite ses atomes, une cavité qui renvoie la lumière. L'oscillation part de l'émission spontanée ; l'émission stimulée la fait croître, dans les seuls modes de la cavité.}
+  \texte{Lumière émise : directive, presque monochromatique, cohérente.}
+  \dessin{Physique/laser_schema}
+  \voir{quantique-transitions, laser-seuil}
+  \motscles{milieu amplificateur, pompage, cavité, miroir de sortie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Impulsions}
+
+\begin{fiche}{laser-puissance-crete}{Puissance crête}
+  \nature{formule}
+  \formule{E=\frac{\langle P\rangle}{f_{\mathrm{rep}}}}
+  \formule{ P_c\approx0{,}94\,\frac{E}{\Delta t}}
+  \texte{$1\ \mathrm W$ moyen, $80\ \mathrm{MHz}$, $100\ \mathrm{fs}$ : $12{,}5\ \mathrm{nJ}$ par impulsion, $117\ \mathrm{kW}$ crête.}
+  \condition{impulsion gaussienne. Sécante hyperbolique : $0{,}88$.}
+  \avec{$E$ énergie d'une impulsion, $f_{\mathrm{rep}}$ cadence, $\Delta t$ durée à mi-hauteur.}
+  \voir{fourier-duree-largeur, laser-verrouillage}
+  \motscles{énergie, cadence, puissance moyenne, femtoseconde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-verrouillage}{Verrouillage de modes}
+  \nature{formule}
+  \formule{\Delta t\approx\frac{T}{N}\approx\frac{1}{\Delta\nu}}
+  \formule{P_c=N\,\langle P\rangle}
+  \texte{$N$ modes en phase donnent une impulsion qui fait l'aller-retour dans la cavité en $T=\frac{2\,n\,L}{c}$. Phases au hasard : même puissance moyenne, sans impulsion. Saphir au titane : $L=1{,}9\ \mathrm m$, $80\ \mathrm{MHz}$, quelques femtosecondes au mieux.}
+  \condition{modes de même amplitude, $N\gg1$.}
+  \avec{$\Delta t$ durée et $P_c$ puissance de crête d'une impulsion, $\Delta\nu=N/T$ largeur du spectre. Figure : $N=8$.}
+  \dessin{Physique/laser_impulsions}
+  \voir{laser-puissance-crete, technique-n-ondes, fourier-duree-largeur}
+  \motscles{modes en phase, mode locking, peigne de fréquences, femtoseconde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-declenche}{Laser déclenché}
+  \nature{formule}
+  \niveau{M}
+  \texte{Pertes fortes pendant le pompage : l'énergie s'accumule. Pertes supprimées d'un coup : une impulsion géante, de quelques $\tau_c$.}
+  \formule{P_c=\frac{h\,\nu\,V\,N_s}{\tau_c}\,(\rho-1-\ln\rho)\qquad\rho=\frac{N_i}{N_s}}
+  \condition{quatre niveaux, ouverture instantanée, pertes par le seul miroir de sortie.}
+  \avec{$N_i$ population au déclenchement, $N_s$ population au seuil, pertes supprimées, $V$ volume du mode. Durée typique : 1 à $100\ \mathrm{ns}$. Figure : $\rho=4$.}
+  \dessin{Physique/laser_declenche}
+  \voir{laser-equations-cinetiques, laser-puissance-crete}
+  \motscles{Q-switch, impulsion géante, cellule de Pockels, nanoseconde}
+  \ajout
+\end{fiche}
+
+\Rubrique{Lasers usuels et sécurité}
+
+\begin{fiche}{laser-types}{Lasers usuels}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Laser}{Longueur d'onde}{Pompe et usage}
+  \ligne{Argon fluor, excimère}{}{193\ \mathrm{nm}}{Décharge ; lithographie, chirurgie de l'œil}
+  \ligne{Argon ionisé}{}{488\ \text{et}\ 514\ \mathrm{nm}}{Décharge ; laboratoire}
+  \ligne{Hélium-néon}{}{633\ \mathrm{nm}}{Décharge ; alignement, quelques milliwatts}
+  \ligne{Rubis}{}{694\ \mathrm{nm}}{Lampe flash ; premier laser, 1960}
+  \ligne{Saphir au titane}{}{700\ \text{à}\ 1000\ \mathrm{nm}}{Laser vert ; accordable, femtoseconde}
+  \ligne{Diodes}{}{0{,}4\ \text{à}\ 2\ \mu\mathrm m}{Courant ; télécoms, lecture optique, pompage}
+  \ligne{Néodyme-YAG}{}{1064\ \mathrm{nm}}{Diode ou lampe ; usinage, mesure}
+  \ligne{Fibre à l'ytterbium}{}{1030\ \text{à}\ 1080\ \mathrm{nm}}{Diode ; découpe, plusieurs kilowatts}
+  \ligne{Fibre à l'erbium}{}{1530\ \text{à}\ 1565\ \mathrm{nm}}{Diode ; télécoms}
+  \ligne{Dioxyde de carbone}{}{10{,}6\ \mu\mathrm m}{Décharge ; découpe}
+  \texte{Trois niveaux : rubis. Quatre : hélium-néon, néodyme. Entre les deux : erbium, ytterbium.}
+  \voir{source-raies-usuelles, laser-niveaux}
+  \motscles{hélium-néon, néodyme, diode, fibre dopée, excimère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laser-classes}{Classes de sécurité}
+  \nature{définition}
+  \niveau{L1}
+  \colonnes{Classe}{Limite, faisceau visible continu}{Danger}
+  \ligne{1}{}{0{,}39\ \mathrm{mW}}{Sans danger en usage normal}
+  \ligne{2}{}{1\ \mathrm{mW}}{Le réflexe de clignement, $0{,}25\ \mathrm s$, protège}
+  \ligne{3R}{}{5\ \mathrm{mW}}{Regard direct à éviter}
+  \ligne{3B}{}{500\ \mathrm{mW}}{Regard direct et reflets sur un miroir ou une vitre dangereux}
+  \ligne{4}{}{\text{au-delà}}{Reflets diffus dangereux, brûlures, incendie}
+  \texte{1M et 2M : comme 1 et 2, mais dangereux à travers une loupe ou des jumelles. L'œil concentre un faisceau sur la rétine : $1\ \mathrm{mW}$ sur $10\ \mu\mathrm m$ de rayon fait $3\ \mathrm{MW\cdot m^{-2}}$. Dès la classe 3B : lunettes adaptées à la longueur d'onde, et à la puissance.}
+  \avec{norme CEI 60825-1 ; limite de la classe 1 entre 500 et 700 nm environ, plus basse dans le bleu.}
+  \motscles{lunettes, rétine, danger, CEI 60825, clignement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{technique-couteau}{Mesurer un faisceau au couteau}
+  \nature{méthode}
+  \texte{Une lame coupe le faisceau, un puissance-mètre mesure ce qui passe :}
+  \formule{\frac{P(x)}{P_0}=\frac12\left[1-\operatorname{erf}\left(\frac{\sqrt2\,x}{w}\right)\right]}
+  \texte{Distance entre $84\,\%$ et $16\,\%$ : $w$. Entre $90\,\%$ et $10\,\%$ : $1{,}28\,w$.}
+  \avec{$x$ position de la lame depuis l'axe.}
+  \dessin{Physique/laser_couteau}
+  \voir{gaussien-puissance, technique-mesurer-m2}
+  \motscles{lame, fonction d'erreur, rayon, puissance-mètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesurer-m2}{Mesurer $M^2$ et la divergence}
+  \nature{méthode}
+  \texte{Focaliser le faisceau, relever $w$ en une dizaine de points, la moitié à moins de $z_R$ du col, les autres au-delà de $2z_R$. Ajuster une parabole :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Parabole ajustée}{}{w^2(z)=a+b\,z+c\,z^2}{}
+  \ligne{Facteur de qualité $M^2$}{}{M^2=\frac{\pi}{2\,\lambda}\sqrt{4\,a\,c-b^2}}{}
+  \ligne{Position du col}{}{z_0=-\frac{b}{2\,c}}{}
+  \ligne{Demi-angle de divergence}{}{\theta=\sqrt c}{}
+  \avec{$z_0$ position du col ; norme ISO 11146. Divergence seule : $\theta=w/f'$, avec $w$ mesuré au foyer d'une lentille.}
+  \voir{gaussien-facteur-m2, technique-couteau}
+  \motscles{caustique, ajustement, ISO 11146, divergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-cavite-abcd}{Trouver le mode d'une cavité}
+  \nature{méthode}
+  \niveau{M}
+  \texte{1. Écrire la matrice d'un aller-retour depuis un plan choisi. 2. Le mode s'y retrouve identique : $\underline{q}=\frac{A\underline{q}+B}{C\underline{q}+D}$. 3. Avec $AD-BC=1$ :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Paramètre complexe}{}{\frac{1}{\underline{q}}=\frac{D-A}{2\,B}-\jj\,\frac{\sqrt{1-\left(\frac{A+D}{2}\right)^2}}{\abs{B}}}{}
+  \ligne{Rayon de courbure}{}{R=\frac{2\,B}{D-A}}{}
+  \ligne{Rayon du faisceau}{}{w^2=\frac{\lambda}{\pi}\,\frac{\abs{B}}{\sqrt{1-\left(\frac{A+D}{2}\right)^2}}}{}
+  \texte{Racine réelle : cavité stable, $\abs{A+D}<2$.}
+  \avec{miroir de rayon $R_i$ concave : lentille de focale $R_i/2$ une fois le trajet déplié.}
+  \voir{gaussien-parametre-q, matrice-transfert, cavite-stabilite}
+  \motscles{aller-retour, mode propre, stabilité, matrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-elargir-faisceau}{Élargir ou collimater un faisceau}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Deux lentilles, foyers confondus :}
+  \formule{\frac{w_2}{w_1}=\abs{\frac{f_2'}{f_1'}}=\frac{\theta_1}{\theta_2}}
+  \formule{ d=f_1'+f_2'}
+  \texte{Élargir dix fois divise la divergence par dix. Galilée, $f_1'<0$ : court, sans foyer réel, sûr à forte puissance. Kepler, $f_1'>0$ : foyer réel, on y place un trou pour épurer. Pour focaliser fort, élargir d'abord.}
+  \dessin{Physique/laser_elargisseur}
+  \voir{gaussien-focalisation, technique-epurateur}
+  \motscles{afocal, Galilée, Kepler, collimation, télescope}
+  \ajout
+\end{fiche}

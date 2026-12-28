@@ -1,0 +1,877 @@
+\Formulaire{Physique}{Optique}{Optique ondulatoire}
+
+\Rubrique{Chemin optique et déphasage}
+
+\begin{fiche}{chemin-optique}{Chemin optique}
+  \nature{formule}
+  \formule{(AB)=\int_A^B n\,\dd s=c\,t_{AB}}
+  \texte{Milieu homogène : $(AB)=n\,AB$. C'est la distance parcourue dans le vide pendant le même temps.}
+  \avec{$s$ abscisse le long du rayon, $t_{AB}$ durée du trajet, $AB$ distance.}
+  \voir{chemin-difference-de-marche, optique-fermat}
+  \motscles{temps de parcours, indice, distance optique}
+\end{fiche}
+
+\begin{fiche}{chemin-difference-de-marche}{Différence de marche}
+  \nature{formule}
+  \formule{\delta_{2/1}(M)=(SM)_2-(SM)_1=-\delta_{1/2}(M)}
+  \avec{$(SM)_1$, $(SM)_2$ chemins optiques de la source $S$ au point $M$ par les voies 1 et 2, en m.}
+  \voir{chemin-reflexion, technique-perpendiculaire-malus}
+  \motscles{delta, chemin optique, deux voies}
+\end{fiche}
+
+\begin{fiche}{chemin-dephasage-rayon}{Déphasage le long d'un rayon}
+  \nature{formule}
+  \formule{\varphi_{AB}=\frac{2\pi}{\lambda_0}\,(AB)=\omega\,t_{AB}}
+  \formule{\underline{s}(B)=\underline{s}(A)\,\e^{-\jj\,\varphi_{AB}}}
+  \avec{$\varphi_{AB}$ retard de phase de $B$ sur $A$, en rad ; convention $\e^{+\jj\left(\omega t-\vv{k}\cdot\vv{r}\right)}$.}
+  \motscles{phase, retard, propagation}
+\end{fiche}
+
+\begin{fiche}{chemin-dephasage-ondes}{Déphasage entre deux ondes}
+  \nature{formule}
+  \formule{\varphi_{2/1}(M)=\frac{2\pi}{\lambda_0}\,\delta_{2/1}(M)}
+  \texte{Deux ondes planes :}
+  \formule{\varphi_{2/1}(M)=\varphi_{2/1}(O)+\left(\vv{k_2}-\vv{k_1}\right)\cdot\vv{OM}}
+  \avec{$\varphi_{2/1}$ retard de phase de l'onde 2 sur l'onde 1 ; ajouter $\pi$ par réflexion qui déphase.}
+  \voir{chemin-reflexion, interference-ondes-planes}
+  \motscles{différence de phase, ondes planes, vecteur d'onde}
+\end{fiche}
+
+\begin{fiche}{chemin-reflexion}{Déphasages supplémentaires}
+  \nature{formule}
+  \colonnes{Situation}{Déphasage}{Équivaut à}
+  \ligne{Réflexion vers un indice plus grand}{\text{Vers }n_2>n_1}{\pi}{$\delta_{\mathrm{sup}}=\dfrac{\lambda_0}{2}$}
+  \ligne{Réflexion vers un indice plus petit}{\text{Vers }n_2<n_1}{0}{$0$}
+  \ligne{Réflexion sur un miroir métallique}{}{\pi}{$\delta_{\mathrm{sup}}=\dfrac{\lambda_0}{2}$}
+  \ligne{Passage par un foyer}{}{\pi}{$\delta_{\mathrm{sup}}=\dfrac{\lambda_0}{2}$}
+  \ligne{Transmission par un dioptre}{}{0}{$0$}
+  \avec{réflexion du milieu $n_1$ sur le milieu $n_2$ sous incidence faible ; métal idéal. $\pi$ et $-\pi$ sont équivalents.}
+  \motscles{perte de demi-longueur d'onde, réflexion, lambda sur 2, phase de Gouy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{optique-fermat}{Principe de Fermat}
+  \nature{loi}
+  \texte{Entre $A$ et $B$, la lumière suit un trajet dont le chemin optique est \textbf{stationnaire} par rapport aux trajets infiniment voisins.}
+  \formule{\dbar(AB)=\dbar\int_A^B n\,\dd s=0}
+  \texte{Conséquences : ligne droite dans un milieu homogène, lois de Snell-Descartes, retour inverse de la lumière.}
+  \voir{refraction-snell-descartes, optique-retour-inverse}
+  \motscles{chemin stationnaire, moindre temps, extremum}
+\end{fiche}
+
+\begin{fiche}{optique-malus}{Théorème de Malus}
+  \nature{théorème}
+  \texte{Les rayons issus d'un même point source restent perpendiculaires aux surfaces d'onde, après un nombre quelconque de réflexions et de réfractions.}
+  \condition{milieux isotropes.}
+  \dessin{Physique/optique_surface_onde}
+  \voir{optique-surface-onde, technique-perpendiculaire-malus}
+  \motscles{Malus-Dupin, surface d'onde, rayons}
+\end{fiche}
+
+\begin{fiche}{chemin-points-conjugues}{Chemin optique entre points conjugués}
+  \nature{propriété}
+  \texte{Si un système est stigmatique pour $A$ et $A'$, le chemin optique $(AA')$ est le même pour tous les rayons. Une lentille n'ajoute donc aucune différence de marche entre les rayons qu'elle réunit.}
+  \avec{image virtuelle : compter négativement le chemin sur les prolongements.}
+  \voir{optique-stigmatisme}
+  \motscles{stigmatisme, lentille, chemins égaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{optique-surface-onde}{Surface d'onde}
+  \nature{définition}
+  \texte{Ensemble des points atteints par la lumière de $S$ au bout d'un même temps ; la phase y est la même.}
+  \formule{(\Sigma)=\left\{M,\ (SM)=\mathrm{cte}\right\}}
+  \texte{Sphères autour d'une source ponctuelle dans un milieu homogène ; plans si la source est à l'infini.}
+  \motscles{surface équiphase, front d'onde, onde plane, onde sphérique}
+\end{fiche}
+
+\Rubrique{Interférences à deux ondes}
+
+\begin{fiche}{interference-fresnel}{Formule de Fresnel}
+  \nature{formule}
+  \texte{Ondes cohérentes :}
+  \formule{\mathcal{E}=\mathcal{E}_1+\mathcal{E}_2+2\sqrt{\mathcal{E}_1\,\mathcal{E}_2}\,\cos\varphi_{2/1}}
+  \texte{Ondes incohérentes :}
+  \formule{\mathcal{E}=\mathcal{E}_1+\mathcal{E}_2}
+  \texte{Ondes de même éclairement $\mathcal{E}_1$ :}
+  \formule{\mathcal{E}=2\,\mathcal{E}_1\left(1+\cos\varphi_{2/1}\right)=4\,\mathcal{E}_1\cos^2\left(\frac{\varphi_{2/1}}{2}\right)}
+  \avec{$\mathcal{E}$ éclairement, $\mathcal{E}_1$ et $\mathcal{E}_2$ ceux de chaque onde seule ; $\varphi_{2/1}=\frac{2\pi}{\lambda_0}\delta_{2/1}$.}
+  \dessin{Physique/optique_eclairement_deux_ondes}
+  \voir{interference-conditions, technique-deux-ondes-complexes}
+  \motscles{éclairement, intensité, cohérentes, incohérentes}
+\end{fiche}
+
+\begin{fiche}{interference-franges}{Franges brillantes et sombres}
+  \nature{formule}
+  \colonnes{Frange}{Différence de marche}{Éclairement}
+  \ligne{Frange brillante, interférence constructive}{}{\delta=p\,\lambda_0\qquad\varphi=2p\,\pi}{$\left(\sqrt{\mathcal{E}_1}+\sqrt{\mathcal{E}_2}\right)^2$}
+  \ligne{Frange sombre, interférence destructive}{}{\delta=\left(p+\frac12\right)\lambda_0\qquad\varphi=(2p+1)\,\pi}{$\left(\sqrt{\mathcal{E}_1}-\sqrt{\mathcal{E}_2}\right)^2$}
+  \avec{$p\in\Z$, $\lambda_0$ longueur d'onde dans le vide ; $4\,\mathcal{E}_1$ et $0$ si les deux éclairements sont égaux.}
+  \motscles{constructive, destructive, maximum, minimum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-ordre}{Ordre d'interférence}
+  \nature{formule}
+  \formule{p=\frac{\delta}{\lambda_0}=\frac{\varphi}{2\pi}}
+  \texte{Entier : frange brillante. Demi-entier : frange sombre.}
+  \avec{$\delta$ différence des chemins optiques, $\lambda_0$ longueur d'onde dans le vide.}
+  \motscles{ordre entier, demi-entier, p}
+\end{fiche}
+
+\begin{fiche}{interference-interfrange}{Interfrange}
+  \nature{formule}
+  \formule{i=x_{p+1}-x_p=\lambda_0\,\abs{\frac{\dd x}{\dd\delta}}}
+  \texte{Distance entre deux franges brillantes voisines, ou deux sombres.}
+  \avec{$x$ position sur l'écran, perpendiculaire aux franges.}
+  \motscles{distance entre franges, période spatiale}
+\end{fiche}
+
+\begin{fiche}{interference-contraste}{Contraste}
+  \nature{formule}
+  \formule{\Gamma=\frac{\mathcal{E}_{\max}-\mathcal{E}_{\min}}{\mathcal{E}_{\max}+\mathcal{E}_{\min}}=\frac{2\sqrt{\mathcal{E}_1\,\mathcal{E}_2}}{\mathcal{E}_1+\mathcal{E}_2}}
+  \formule{\mathcal{E}=(\mathcal{E}_1+\mathcal{E}_2)\left(1+\Gamma\cos\varphi_{2/1}\right)}
+  \condition{pour l'expression avec $\mathcal{E}_1$ et $\mathcal{E}_2$ : ondes parfaitement cohérentes.}
+  \avec{$0\leq\Gamma\leq1$ ; $\Gamma=1$ si $\mathcal{E}_1=\mathcal{E}_2$.}
+  \motscles{visibilité, facteur de contraste, franges}
+\end{fiche}
+
+\begin{fiche}{interference-ondes-planes}{Deux ondes planes inclinées}
+  \nature{formule}
+  \formule{i=\frac{\lambda}{2\,\sin(\alpha/2)}\approx\frac{\lambda}{\alpha}}
+  \texte{Franges rectilignes, parallèles au plan bissecteur des deux directions et normales à $\vv{k_2}-\vv{k_1}$.}
+  \avec{$\alpha$ angle entre $\vv{k_1}$ et $\vv{k_2}$ ; $\lambda$ longueur d'onde dans le milieu.}
+  \dessin{Physique/optique_deux_ondes_planes}
+  \motscles{interfrange, holographie, faisceaux inclinés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-doublet}{Source à deux longueurs d'onde}
+  \nature{formule}
+  \formule{\Gamma=\abs{\cos\left(\frac{\pi\,\delta\,\Delta\lambda}{\lambda_1\,\lambda_2}\right)}}
+  \texte{Franges brouillées pour :}
+  \formule{\delta=\left(m+\frac12\right)\frac{\lambda_1\,\lambda_2}{\Delta\lambda}\qquad m\in\Z}
+  \condition{deux raies de même éclairement, $\Delta\lambda=\abs{\lambda_2-\lambda_1}\ll\lambda_1$.}
+  \texte{Doublet jaune du sodium, 589,0 et 589,6 nm : deux brouillages sont séparés de $\delta=0{,}58\ \mathrm{mm}$.}
+  \dessin{Physique/optique_doublet_contraste}
+  \voir{interference-brouillage, technique-doublet-michelson}
+  \motscles{doublet du sodium, battements, brouillage, contraste}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-source-etendue}{Source large}
+  \nature{formule}
+  \formule{\Gamma=\abs{\frac{\sin u}{u}}\qquad u=\frac{\pi\,a\,b}{\lambda_0\,\ell}}
+  \texte{Premier brouillage pour $b=\frac{\lambda_0\,\ell}{a}$ ; franges bien visibles si $b\ll\frac{\lambda_0\,\ell}{a}$.}
+  \condition{trous ou fentes d'Young distants de $a$ ; source fente monochromatique, incohérente et uniforme, de largeur $b$ parallèle à $a$, à la distance $\ell$.}
+  \dessin{Physique/optique_source_etendue}
+  \voir{coherence-spatiale, young-source-decalee}
+  \motscles{cohérence spatiale, largeur de source, Van Cittert-Zernike}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-lame-mince}{Lame mince}
+  \nature{formule}
+  \texte{Lumière réfléchie par les deux faces d'une lame d'indice $n$ dans l'air :}
+  \formule{\delta=2\,n\,e\,\cos r+\frac{\lambda_0}{2}}
+  \texte{Bulle de savon au moment d'éclater : $e\to0$, elle paraît noire par réflexion.}
+  \avec{$e$ épaisseur, $r$ angle dans la lame. Le $\lambda_0/2$ vient de la seule face avant.}
+  \voir{chemin-reflexion, antireflet}
+  \motscles{bulle de savon, couleurs des lames minces, irisation, film}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-anneaux-de-newton}{Anneaux de Newton}
+  \nature{formule}
+  \formule{e(r)=\frac{r^2}{2R}\qquad r_k=\sqrt{k\,\lambda_0\,R}}
+  \texte{En réflexion : centre noir ($k=0$), puis $r_k$ rayon du $k$-ième anneau sombre.}
+  \condition{lentille de rayon de courbure $R$ posée sur un plan de verre, lame d'air entre les deux, $r\ll R$.}
+  \motscles{égale épaisseur, contrôle de surface, rayon de courbure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-brouillage}{Brouillage}
+  \nature{propriété}
+  \texte{Deux systèmes de franges de même éclairement et de même contraste, additionnés, s'effacent là où leurs ordres diffèrent d'un demi-entier.}
+  \formule{\Gamma=0\ \Leftrightarrow\ \Delta p=p_b-p_a=\frac12+m\qquad m\in\Z}
+  \condition{deux points sources incohérents entre eux, ou deux longueurs d'onde.}
+  \avec{$p_a$, $p_b$ ordres au même point $M$ pour chacune des deux sources.}
+  \voir{technique-critere-demi-ordre, interference-doublet}
+  \motscles{disparition des franges, contraste nul, demi-ordre}
+\end{fiche}
+
+\begin{fiche}{interference-conditions}{Conditions d'interférence}
+  \nature{propriété}
+  \texte{Deux ondes interfèrent si elles sont \textbf{cohérentes} :}
+  \texte{même pulsation ; même source ponctuelle, donc déphasage constant dans le temps ; différence de marche inférieure à la longueur de cohérence, $\abs{\delta}<\ell_c$ ; polarisations non perpendiculaires.}
+  \texte{On les obtient en divisant le front d'onde (trous d'Young, réseau) ou l'amplitude (Michelson, lame mince).}
+  \voir{coherence-longueur, interference-fresnel}
+  \motscles{ondes cohérentes, division du front d'onde, division d'amplitude}
+\end{fiche}
+
+\Rubrique{Trous et fentes d'Young}
+
+\begin{fiche}{young-difference-de-marche}{Trous et fentes d'Young}
+  \nature{formule}
+  \texte{Division du front d'onde, franges non localisées, rectilignes, perpendiculaires à $S_1S_2$.}
+  \formule{\delta_{2/1}=S_2M-S_1M=\frac{a\,x}{D}\qquad i=\frac{\lambda_0\,D}{a}}
+  \formule{\mathcal{E}(M)=\mathcal{E}_0\left[1+\cos\left(\frac{2\pi}{\lambda_0}\,\frac{a\,x}{D}\right)\right]}
+  \condition{dans l'air, $a\ll D$, $\abs{x}\ll D$, source à égale distance des trous.}
+  \avec{$a$ distance des trous, $D$ distance à l'écran, $x$ position comptée du côté de $S_1$ ; $\mathcal{E}_0=2\,\mathcal{E}_1$ éclairement moyen.}
+  \dessin{Physique/optique_young}
+  \voir{young-eclairement, young-lentille}
+  \motscles{interfrange, deux trous, deux fentes, bifentes}
+\end{fiche}
+
+\begin{fiche}{young-eclairement}{Franges et diffraction par les trous}
+  \nature{formule}
+  \texte{Les franges d'Young sont enfermées dans la figure de diffraction d'un trou.}
+  \formule{\mathcal{E}=\mathcal{E}_0\left[1+\cos\left(\frac{2\pi\,a\,x}{\lambda_0\,D}\right)\right]\left[\frac{2\,J_1(u)}{u}\right]^2}
+  \texte{Fentes de largeur $w$ : le second crochet devient $\frac{\sin v}{v}$.}
+  \avec{$u=\frac{\pi\,d\,\rho}{\lambda_0\,D}$, $d$ diamètre des trous, $\rho$ distance au centre de la figure ; $v=\frac{\pi\,w\,x}{\lambda_0\,D}$ ; $J_1$ fonction de Bessel. Figure : $\lambda_0=633\ \mathrm{nm}$, $a=0{,}6\ \mathrm{mm}$, $d=0{,}2\ \mathrm{mm}$, $D=2\ \mathrm{m}$, teinte proportionnelle à $\sqrt{\mathcal{E}}$.}
+  \dessin{Physique/optique_young_trous}
+  \voir{diffraction-figures}
+  \motscles{tache d'Airy, enveloppe, trous, fentes}
+\end{fiche}
+
+\begin{fiche}{young-source-decalee}{Source décalée}
+  \nature{formule}
+  \formule{\delta_{2/1}=\frac{a\,b}{\ell}+\frac{a\,x}{D}\qquad x_{p=0}=-\frac{b\,D}{\ell}}
+  \texte{La figure glisse en sens inverse de la source, l'interfrange ne change pas.}
+  \condition{$a$, $\abs{b}\ll\ell$ ; $a$, $\abs{x}\ll D$.}
+  \avec{$b$ décalage de la source, compté dans le même sens que $x$ ; $\ell$ distance de la source au plan des trous.}
+  \dessin{Physique/optique_young_source_decalee}
+  \voir{interference-source-etendue}
+  \motscles{translation des franges, frange centrale, source hors de l'axe}
+\end{fiche}
+
+\begin{fiche}{young-lentille}{Écran dans le plan focal d'une lentille}
+  \nature{formule}
+  \formule{\delta_{2/1}=a\,\sin\theta\approx\frac{a\,x}{f'}\qquad i=\frac{\lambda_0\,f'}{a}}
+  \texte{Source et observation à l'infini, montage de Fraunhofer : $\delta=a\,\sin\theta$ est exact.}
+  \avec{$\theta$ angle avec l'axe, $x=f'\tan\theta$, $\theta$ petit pour la seconde forme.}
+  \motscles{Fraunhofer, plan focal, observation à l'infini}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{young-lame}{Lame devant un trou}
+  \nature{formule}
+  \formule{\delta_{2/1}=\frac{a\,x}{D}-(n-1)\,e\qquad x_{p=0}=\frac{(n-1)\,e\,D}{a}}
+  \texte{La frange d'ordre zéro se déplace du côté de la lame.}
+  \avec{lame d'indice $n$ et d'épaisseur $e$ devant $S_1$, situé du côté des $x$ positifs, sous incidence presque normale.}
+  \motscles{translation des franges, mesure d'épaisseur, mesure d'indice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{young-dispositifs}{Dispositifs équivalents aux trous d'Young}
+  \nature{formule}
+  \colonnes{Dispositif}{Distance des sources}{Sources}
+  \ligne{Miroirs de Fresnel}{}{a=2\,d\,\sin\alpha\approx2\,\alpha\,d}{virtuelles ; $\alpha$ angle des miroirs}
+  \ligne{Biprisme de Fresnel}{}{a=2\,(n-1)\,A\,d}{virtuelles ; $A$ petit angle}
+  \ligne{Miroir de Lloyd}{}{a=2\,h}{frange sombre au ras du miroir}
+  \ligne{Bilentilles de Billet}{}{a=\varepsilon\,(1-\gamma)}{réelles ; $\varepsilon$ écart des centres, $\gamma$ grandissement}
+  \avec{$d$ distance de la source à l'arête, $h$ hauteur de la source au-dessus du miroir. Ensuite $i=\frac{\lambda_0\,D}{a}$, $D$ comptée depuis les sources.}
+  \motscles{miroirs de Fresnel, biprisme, Lloyd, Billet, division du front d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{young-lumiere-blanche}{Franges d'Young en lumière blanche}
+  \nature{propriété}
+  \texte{L'interfrange est proportionnel à $\lambda_0$ : seule la frange $\delta=0$ est commune à toutes les couleurs. Elle est blanche ; ses voisines sont irisées, bleues vers le centre, rouges au dehors ; au-delà de deux ou trois franges, blanc d'ordre supérieur.}
+  \avec{figure : $a=0{,}5\ \mathrm{mm}$, $D=1\ \mathrm m$.}
+  \dessin{Physique/optique_young_lumiere_blanche}
+  \voir{michelson-spectre-cannele}
+  \motscles{frange centrale blanche, irisation, fentes, couleurs}
+\end{fiche}
+
+\Rubrique{Interféromètre de Michelson}
+
+\begin{fiche}{michelson-reglages}{Réglages du Michelson}
+  \nature{formule}
+  \colonnes{Réglage}{Différence de marche}{Franges, source large}
+  \ligne{Lame d'air}{}{\delta=2\,e\,\cos i}{anneaux, à l'infini}
+  \ligne{Coin d'air}{}{\delta=2\,e(M)=2\,\alpha\,x}{droites, sur les miroirs}
+  \ligne{Contact optique}{}{\delta=0}{teinte plate}
+  \avec{$e$ écart entre le miroir $M_1$ et l'image $M_2'$ de l'autre miroir par la séparatrice, $\alpha$ leur angle, $i$ angle d'incidence.}
+  \voir{michelson-lame-air, michelson-coin-air, michelson-localisation}
+  \motscles{anneaux, franges d'égale épaisseur, franges d'égale inclinaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{michelson-lame-air}{Lame d'air}
+  \nature{formule}
+  \formule{\delta_{2/1}=2\,e\,\cos i\qquad p_0=\frac{2\,e}{\lambda_0}}
+  \texte{Franges d'égale inclinaison : anneaux dans le plan focal image d'une lentille.}
+  \condition{miroirs $M_1$ et $M_2'$ parallèles ; séparatrice compensée, sans déphasage propre.}
+  \avec{$p_0$ ordre au centre, le plus grand de la figure.}
+  \dessin{Physique/optique_lame_air}
+  \voir{michelson-anneaux}
+  \motscles{égale inclinaison, ordre au centre, miroirs parallèles}
+\end{fiche}
+
+\begin{fiche}{michelson-anneaux}{Rayon des anneaux}
+  \nature{formule}
+  \texte{Centre brillant ($p_0$ entier), $k$-ième anneau brillant :}
+  \formule{p_k=p_0-k}
+  \formule{r_k\approx f'\sqrt{2\left(1-\frac{p_k}{p_0}\right)}=f'\sqrt{\frac{k\,\lambda_0}{e}}=r_1\sqrt{k}}
+  \texte{Centre non brillant, $\varepsilon=p_0-\lfloor p_0\rfloor$ :}
+  \formule{r_k\approx f'\sqrt{\frac{(k-1+\varepsilon)\,\lambda_0}{e}}}
+  \texte{Si $e$ croît, $p_0$ croît, les anneaux sont plus nombreux et plus serrés. Vers le contact optique, ils rentrent au centre.}
+  \condition{$r_k\ll f'$.}
+  \avec{$f'$ focale de la lentille de projection. Figure : $\lambda_0=589{,}3\ \mathrm{nm}$, $e\approx1\ \mathrm{mm}$, $f'=1\ \mathrm m$, $r_1=24{,}3\ \mathrm{mm}$.}
+  \dessin{Physique/optique_anneaux}
+  \motscles{anneaux d'égale inclinaison, racine de k, centre brillant}
+\end{fiche}
+
+\begin{fiche}{michelson-coin-air}{Coin d'air}
+  \nature{formule}
+  \formule{\delta_{2/1}\approx2\,e(M)\approx2\,\alpha\,x\qquad i=\frac{\lambda_0}{2\,\alpha}}
+  \texte{Franges d'égale épaisseur, rectilignes, parallèles à l'arête du coin.}
+  \condition{$\alpha$ petit, incidence presque normale.}
+  \avec{$\alpha$ angle entre $M_1$ et $M_2'$, en rad ; $x$ distance à l'arête ; $i$ interfrange sur les miroirs. Seconde figure : $\lambda_0=589{,}3\ \mathrm{nm}$, $\alpha=0{,}1\ \mathrm{mrad}$, $i=2{,}9\ \mathrm{mm}$, miroir de 25 mm.}
+  \dessin{Physique/optique_coin_air}
+  \dessin{Physique/optique_coin_air_franges}
+  \voir{michelson-localisation, michelson-coin-lumiere-blanche}
+  \motscles{égale épaisseur, interfrange, miroirs inclinés, arête}
+\end{fiche}
+
+\begin{fiche}[large]{michelson-spectre-cannele}{Blanc d'ordre supérieur, spectre cannelé}
+  \nature{formule}
+  \texte{En lumière blanche, $\abs{\delta}$ de quelques micromètres : l'œil voit du blanc, mais il manque à son spectre les longueurs d'onde éteintes, les cannelures.}
+  \formule{\lambda_m=\frac{\delta}{m+\frac12}\qquad\delta=\frac{q\,\lambda_a\,\lambda_b}{\lambda_a-\lambda_b}}
+  \condition{$\abs{\delta}>\ell_c\approx1\ \mu\mathrm{m}$, longueur de cohérence de la lumière blanche.}
+  \avec{$m$ entier ; $\lambda_a>\lambda_b$ deux cannelures séparées par $q$ intervalles. Figure : $\delta=4\ \mu\mathrm{m}$, cinq cannelures, d'ordres écrits en magenta.}
+  \dessin{Physique/optique_spectre_cannele}
+  \voir{technique-cannelures}
+  \motscles{cannelures, lumière blanche, spectroscope, longueurs d'onde éteintes}
+\end{fiche}
+
+\begin{fiche}{michelson-chariotage}{Déplacement d'un miroir}
+  \nature{formule}
+  \formule{\Delta\delta=2\,\Delta e=N\,\lambda_0}
+  \texte{$N$ franges défilent quand le miroir avance de $\Delta e$ : mesure de $\lambda_0$, ou d'un déplacement à une fraction de micromètre.}
+  \motscles{défilement, comptage de franges, mesure de longueur d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{michelson-lame-de-verre}{Lame dans un bras}
+  \nature{formule}
+  \formule{\delta_{\mathrm{sup}}=2\,(n-1)\,\ell}
+  \texte{Traversée deux fois. Compensation par un recul du miroir de l'autre bras de $(n-1)\,\ell$.}
+  \avec{lame d'indice $n$, d'épaisseur $\ell$, sous incidence normale.}
+  \motscles{mesure d'indice, mesure d'épaisseur, mica, gaz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{michelson-spectroscopie-fourier}{Spectroscopie par transformée de Fourier}
+  \nature{formule}
+  \formule{\mathcal{E}(\delta)=\frac12\int_0^{+\infty}B(\sigma)\left[1+\cos(2\pi\,\sigma\,\delta)\right]\dd\sigma}
+  \texte{La transformée de Fourier de l'interférogramme rend le spectre. Plus petit écart séparé :}
+  \formule{\Delta\sigma\approx\frac{1}{\delta_{\max}}}
+  \avec{$\sigma=\frac{1}{\lambda_0}$ nombre d'onde, $B(\sigma)$ densité spectrale de l'éclairement reçu à $\delta=0$ ; lame d'air, au centre des anneaux.}
+  \motscles{interférogramme, spectre, FTIR, nombre d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{michelson-coin-lumiere-blanche}{Coin d'air en lumière blanche}
+  \nature{propriété}
+  \texte{La frange $\delta=0$, sur l'arête, est commune à toutes les couleurs : elle repère le contact optique. Quelques franges irisées autour, puis blanc d'ordre supérieur.}
+  \avec{figure : $\alpha=0{,}2\ \mathrm{mrad}$, $x$ distance à l'arête.}
+  \dessin{Physique/optique_coin_air_couleurs}
+  \voir{young-lumiere-blanche, michelson-contact-optique}
+  \motscles{teintes de Newton, frange blanche, irisation, égale épaisseur}
+\end{fiche}
+
+\begin{fiche}{michelson-localisation}{Localisation des franges}
+  \nature{propriété}
+  \texte{\textbf{Source ponctuelle} : franges non localisées, visibles partout où les faisceaux se recouvrent.}
+  \texte{\textbf{Source large, lame d'air} : franges à l'infini ; les observer dans le plan focal image d'une lentille. Élargir la source éclaire davantage sans brouiller.}
+  \texte{\textbf{Source large, coin d'air} : franges au voisinage des miroirs ; projeter les miroirs sur l'écran avec une lentille convergente, de focale 20 à 30 cm par exemple.}
+  \motscles{source étendue, projection, plan focal, franges localisées}
+\end{fiche}
+
+\begin{fiche}[large]{michelson-description}{Description du Michelson}
+  \nature{définition}
+  \texte{Interféromètre à division d'amplitude. La \textbf{séparatrice}, lame semi-réfléchissante, partage la lumière incidente entre deux bras, puis réunit les faisceaux réfléchis par $M_1$ et $M_2$.}
+  \texte{La \textbf{compensatrice}, lame de même verre et de même épaisseur, parallèle à la séparatrice, fait traverser aux deux faisceaux la même longueur de verre, quelle que soit la longueur d'onde.}
+  \texte{Vu de l'observateur, tout se passe entre $M_1$ et $M_2'$, image de $M_2$ par la séparatrice.}
+  \dessin{Physique/optique_michelson}
+  \voir{michelson-reglages, technique-depliage-michelson}
+  \motscles{séparatrice, compensatrice, division d'amplitude, interféromètre}
+\end{fiche}
+
+\begin{fiche}{michelson-contact-optique}{Contact optique}
+  \nature{définition}
+  \texte{$M_1$ et $M_2'$ confondus : $e=0$ et $\alpha=0$. $\delta=0$ partout, l'éclairement est uniforme : teinte plate.}
+  \motscles{teinte plate, différence de marche nulle, réglage}
+\end{fiche}
+
+\Rubrique{Réseaux}
+
+\begin{fiche}{reseau-formule}{Formule des réseaux}
+  \nature{formule}
+  \texte{Maxima principaux d'ordre $p$, division du front d'onde :}
+  \formule{\delta_{2/1}=a\,(\sin\theta_p-\sin\theta_0)=p\,\lambda_0\qquad p\in\Z}
+  \condition{réseau dans l'air, source et observation à l'infini.}
+  \avec{$a=\frac1n$ pas, $n$ nombre de traits par mètre ; $\theta_0$ incidence, $\theta_p$ direction diffractée, algébriques, comptés depuis la normale dans le même sens.}
+  \dessin{Physique/optique_reseau_marche}
+  \voir{reseau-reflexion, reseau-ordres}
+  \motscles{pas du réseau, traits par millimètre, ordre, maxima principaux}
+\end{fiche}
+
+\begin{fiche}[large]{reseau-transmission}{Réseau en transmission, spectre dans le plan focal}
+  \nature{formule}
+  \formule{x_p=f'\,\tan\theta_p\qquad x_{p+1}-x_p\approx\frac{\lambda_0\,f'}{a}}
+  \texte{Plus le pas est grand, plus les ordres sont serrés. L'ordre $0$ n'est pas dispersé : $\theta=\theta_0$ pour toutes les longueurs d'onde.}
+  \condition{pour l'écart des ordres : petits angles.}
+  \dessin{Physique/optique_reseau_transmission}
+  \motscles{pas et interfrange, lentille, spectroscope, plan focal}
+\end{fiche}
+
+\begin{fiche}{reseau-reflexion}{Réseau en réflexion}
+  \nature{formule}
+  \formule{a\,(\sin\theta_p+\sin i)=p\,\lambda_0}
+  \texte{Ordre $0$ : $\theta=-i$, réflexion comme sur un miroir. Montage de Littrow, $\theta=i$ : $2\,a\,\sin i=p\,\lambda_0$, la lumière revient sur elle-même.}
+  \avec{$i$ et $\theta_p$ comptés depuis la normale, positifs du même côté. C'est la formule en transmission avec $\theta_0=\pi+i$.}
+  \dessin{Physique/optique_reseau_reflexion}
+  \voir{reseau-formule}
+  \motscles{réseau réflecteur, Littrow, CD, blaze}
+\end{fiche}
+
+\begin{fiche}{reseau-ordres}{Ordres observables}
+  \nature{formule}
+  \formule{-\frac{a}{\lambda_0}\,(1+\sin\theta_0)\leq p\leq\frac{a}{\lambda_0}\,(1-\sin\theta_0)}
+  \formule{\abs{p}\leq\frac{2\,a}{\lambda_0}}
+  \texte{Nombre fini d'ordres, car $\abs{\sin\theta_p}\leq1$. Hors de l'incidence normale, l'ordre $p$ peut exister sans l'ordre $-p$.}
+  \motscles{nombre d'ordres, limite, ordre maximal}
+\end{fiche}
+
+\begin{fiche}{reseau-deviation-minimale}{Minimum de déviation d'un réseau}
+  \nature{formule}
+  \formule{\theta_p=-\theta_0\qquad\sin\left(\frac{D_{\min}}{2}\right)=\frac{p\,\lambda_0}{2\,a}}
+  \texte{Trajet symétrique par rapport au plan du réseau. Mesurer $D_{\min}$ donne $\lambda_0$ ou $a$ sans connaître l'incidence.}
+  \avec{$D=\theta_p-\theta_0$ déviation dans l'ordre $p$, en valeur absolue.}
+  \voir{prisme-deviation-minimale}
+  \motscles{déviation minimale, goniomètre, mesure de longueur d'onde}
+\end{fiche}
+
+\begin{fiche}{reseau-dispersion}{Dispersion angulaire}
+  \nature{formule}
+  \formule{D_a=\frac{\dd\theta_p}{\dd\lambda_0}=\frac{p}{a\,\cos\theta_p}=\frac{n\,p}{\cos\theta_p}}
+  \texte{Elle croît avec le nombre $n$ de traits par mètre et avec l'ordre. Le rouge est plus dévié que le violet, à l'inverse du prisme.}
+  \avec{$D_a$ en $\mathrm{rad\cdot m^{-1}}$ ; incidence fixée.}
+  \voir{prisme-dispersion, technique-differentier-reseau}
+  \motscles{étalement du spectre, traits par millimètre, ordre}
+\end{fiche}
+
+\begin{fiche}{reseau-pouvoir-de-resolution}{Pouvoir de résolution}
+  \nature{formule}
+  \formule{\mathcal{R}=\frac{\lambda_0}{\Delta\lambda}=\abs{p}\,N}
+  \avec{$\Delta\lambda$ plus petit écart séparé, au sens de Rayleigh ; $N$ nombre de traits éclairés. Séparer le doublet du sodium demande $\mathcal{R}\approx1000$.}
+  \voir{diffraction-rayleigh}
+  \motscles{pouvoir séparateur, résolution spectrale, nombre de traits}
+\end{fiche}
+
+\begin{fiche}{reseau-recouvrement}{Recouvrement des ordres}
+  \nature{formule}
+  \formule{p\,\lambda_{\max}\geq(p+1)\,\lambda_{\min}\qquad\Delta\lambda_{\mathrm{libre}}=\frac{\lambda_{\min}}{p}}
+  \texte{À partir de cet ordre, le rouge d'un spectre recouvre le violet du suivant. Visible, 400 à 750 nm : dès les ordres 2 et 3. On les sépare par un filtre, ou par un prisme qui disperse perpendiculairement au réseau.}
+  \avec{$\Delta\lambda_{\mathrm{libre}}$ intervalle spectral sans recouvrement dans l'ordre $p$.}
+  \motscles{chevauchement, intervalle spectral libre, prisme croisé, réseau échelle}
+\end{fiche}
+
+\begin{fiche}{reseau-eclairement}{Éclairement donné par $N$ traits}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Éclairement}{}{\mathcal{E}=\mathcal{E}_1\left(\frac{\sin(N\,\varphi/2)}{\sin(\varphi/2)}\right)^2}{}
+  \ligne{Déphasage entre traits voisins}{}{\varphi=\frac{2\pi}{\lambda_0}\,a\,(\sin\theta-\sin\theta_0)}{}
+  \ligne{Maximum principal}{}{\mathcal{E}_{\max}=N^2\,\mathcal{E}_1}{}
+  \ligne{Du maximum au zéro voisin}{}{\Delta(\sin\theta)=\frac{\lambda_0}{N\,a}}{}
+  \texte{Entre deux maxima principaux : $N-1$ zéros et $N-2$ maxima secondaires.}
+  \avec{$\mathcal{E}_1$ éclairement d'un trait seul.}
+  \dessin{Physique/optique_reseau_eclairement}
+  \voir{technique-n-ondes}
+  \motscles{ondes multiples, finesse des pics, fonction réseau, maxima secondaires}
+  \ajout
+\end{fiche}
+
+\Rubrique{Diffraction}
+
+\begin{fiche}{diffraction-figures}{Figures de diffraction}
+  \nature{formule}
+  \colonnes{Ouverture}{Éclairement à l'infini}{Demi-angle central}
+  \ligne{Fente de largeur a}{\text{Fente, largeur }a}{\mathcal{E}_0\left(\frac{\sin u}{u}\right)^2\qquad u=\frac{\pi\,a\,\sin\theta}{\lambda_0}}{$\sin\theta=\dfrac{\lambda_0}{a}$}
+  \ligne{Ouverture rectangulaire}{\text{Rectangle }a\times b}{\mathcal{E}_0\left(\frac{\sin u}{u}\right)^2\left(\frac{\sin v}{v}\right)^2\qquad v=\frac{\pi\,b\,\sin\theta_y}{\lambda_0}}{$\dfrac{\lambda_0}{a}$ et $\dfrac{\lambda_0}{b}$}
+  \ligne{Trou circulaire, tache d'Airy}{\text{Trou, diamètre }d}{\mathcal{E}_0\left(\frac{2\,J_1(u)}{u}\right)^2\qquad u=\frac{\pi\,d\,\sin\theta}{\lambda_0}}{$\sin\theta=1{,}22\,\dfrac{\lambda_0}{d}$}
+  \ligne{Faisceau gaussien}{\text{Gaussien, col }w_0}{\mathcal{E}_0\,\exp\left(-\frac{2\,\theta^2}{\theta_0^2}\right)}{$\theta_0=\dfrac{\lambda_0}{\pi\,w_0}$, à $1/\e^2$}
+  \avec{incidence normale, dans l'air. Part de l'énergie dans la tache centrale : 90 \% pour la fente, 84 \% pour le trou. Premier maximum secondaire : 4,7 \% et 1,75 \%. Abscisse de la figure : $d$ largeur de la fente ou diamètre du trou.}
+  \dessin[6.5cm]{Physique/optique_diffraction_profils}
+  \voir{diffraction-airy, diffraction-fente}
+  \motscles{sinus cardinal, fente, trou, Bessel, laser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-airy}{Tache d'Airy}
+  \nature{formule}
+  \formule{\theta\approx1{,}22\,\frac{\lambda_0}{d}\qquad D=2\,L\,\tan\theta\approx2{,}44\,\frac{\lambda_0\,L}{d}}
+  \texte{Plus le trou est petit, plus la tache est grande.}
+  \condition{$d\gg\lambda_0$ ; écran loin, $L\gg d^2/\lambda_0$, ou dans le plan focal d'une lentille avec $L=f'$.}
+  \avec{$\theta$ demi-angle au centre, $D$ diamètre du premier anneau sombre. $1{,}22=3{,}832/\pi$, premier zéro de $J_1$.}
+  \dessin{Physique/optique_airy_schema}
+  \voir{diffraction-rayleigh}
+  \motscles{trou circulaire, diffraction, diamètre de la tache}
+\end{fiche}
+
+\begin{fiche}{diffraction-fente}{Diffraction par une fente}
+  \nature{formule}
+  \formule{\sin\theta_m=m\,\frac{\lambda_0}{a}\qquad m\in\Z^*}
+  \formule{\Delta x=\frac{2\,\lambda_0\,L}{a}}
+  \texte{Directions sombres, et largeur de la tache centrale : le double des taches secondaires.}
+  \condition{pour $\Delta x$ : petits angles, écran à la distance $L\gg a^2/\lambda_0$.}
+  \avec{$a$ largeur de la fente. Un fil de diamètre $a$ donne les mêmes franges.}
+  \voir{diffraction-babinet}
+  \motscles{fente fine, largeur de tache, cheveu, sinus cardinal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-rayleigh}{Critère de Rayleigh}
+  \nature{formule}
+  \formule{\Delta\theta_{\min}=1{,}22\,\frac{\lambda_0}{D}}
+  \texte{Deux points de même éclairement sont séparés si le centre de la tache de l'un tombe au moins sur le premier anneau sombre de l'autre. À la limite, le creux entre les deux descend à 74 \% du maximum.}
+  \avec{$D$ diamètre de la pupille d'entrée.}
+  \dessin{Physique/optique_rayleigh}
+  \voir{diffraction-pouvoir-separateur}
+  \motscles{pouvoir séparateur, résolution, limite de diffraction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-pouvoir-separateur}{Pouvoir séparateur des instruments}
+  \nature{formule}
+  \colonnes{Instrument}{Plus petit écart}{Exemple à 550 nm}
+  \ligne{Lunette, télescope}{}{\Delta\theta=1{,}22\,\frac{\lambda_0}{D}}{$0{,}7''$ pour $D=20\ \mathrm{cm}$}
+  \ligne{Œil}{}{\Delta\theta=1{,}22\,\frac{\lambda_0}{D}}{$2\cdot10^{-4}\ \mathrm{rad}$, pupille de 3 mm}
+  \ligne{Microscope}{}{\Delta x=0{,}61\,\frac{\lambda_0}{\mathrm{ON}}}{$0{,}24\ \mu\mathrm m$ pour $\mathrm{ON}=1{,}4$}
+  \ligne{Objectif photographique}{}{\rho=1{,}22\,\lambda_0\,N}{$5{,}4\ \mu\mathrm m$ pour $N=8$}
+  \avec{$D$ diamètre de la pupille ; $\mathrm{ON}=n\,\sin u$ ouverture numérique ; $N$ nombre d'ouverture, $\rho$ rayon de la tache d'Airy sur le capteur.}
+  \voir{diffraction-rayleigh, instrument-objectif-photo}
+  \motscles{résolution, microscope, télescope, œil, Abbe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-huygens-fresnel}{Principe de Huygens-Fresnel}
+  \nature{loi}
+  \texte{Chaque élément d'une surface atteinte par la lumière se comporte comme une source secondaire, de même phase que l'onde incidente ; toutes ces ondelettes interfèrent.}
+  \formule{\underline{s}(M)=K\iint_{\Sigma}\underline{t}(P)\,\underline{s}_{\,\mathrm{inc}}(P)\,\frac{\e^{-\jj\,k\,PM}}{PM}\,\dd S_P}
+  \avec{$\underline{t}$ transmittance de l'ouverture $\Sigma$, $K$ constante de proportionnalité ; petits angles.}
+  \voir{diffraction-fraunhofer}
+  \motscles{ondelettes, sources secondaires, transmittance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-fraunhofer}{Diffraction à l'infini}
+  \nature{formule}
+  \formule{\underline{s}(\alpha,\beta)=K\iint_{\Sigma}\underline{t}(x,y)\,\e^{+\jj\,\frac{2\pi}{\lambda_0}\,(\alpha x+\beta y)}\,\dd x\,\dd y}
+  \texte{L'amplitude diffractée est la transformée de Fourier de la transmittance, aux fréquences spatiales $\alpha/\lambda_0$ et $\beta/\lambda_0$. Translater l'ouverture ne change pas l'éclairement ; l'élargir rétrécit la figure.}
+  \condition{incidence normale ; écran dans le plan focal d'une lentille, ou à une distance $L\gg a^2/\lambda_0$ ($a=0{,}1\ \mathrm{mm}$ : 2 cm).}
+  \avec{$\alpha$, $\beta$ cosinus directeurs de la direction observée, suivant $x$ et $y$.}
+  \motscles{Fraunhofer, transformée de Fourier, champ lointain, fréquence spatiale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-babinet}{Théorème de Babinet}
+  \nature{théorème}
+  \texte{Deux écrans complémentaires, l'un opaque là où l'autre est transparent, donnent la même figure de diffraction à l'infini, sauf dans la direction de l'image géométrique de la source.}
+  \texte{Un cheveu diffracte comme une fente de même largeur.}
+  \motscles{écrans complémentaires, cheveu, fil}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ondes multiples et couches minces}
+
+\begin{fiche}{fabry-perot}{Interféromètre de Fabry-Perot}
+  \nature{formule}
+  \formule{T=\frac{1}{1+M\,\sin^2(\varphi/2)}\qquad M=\frac{4\,R}{(1-R)^2}}
+  \formule{\varphi=\frac{2\pi}{\lambda_0}\,2\,n\,e\,\cos r}
+  \texte{Pics de transmission totale pour $2\,n\,e\,\cos r=p\,\lambda_0$, d'autant plus fins que $R$ est proche de 1.}
+  \condition{deux miroirs identiques, plans et parallèles, sans absorption.}
+  \avec{$T$ transmission en énergie, $R$ facteur de réflexion en énergie d'un miroir, $e$ épaisseur, $n$ indice et $r$ angle dans la cavité.}
+  \dessin{Physique/optique_fabry_perot}
+  \voir{fabry-perot-finesse, technique-ondes-geometriques}
+  \motscles{cavité, fonction d'Airy, ondes multiples, étalon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fabry-perot-finesse}{Finesse d'une cavité}
+  \nature{formule}
+  \formule{\mathcal{F}=\frac{\Delta\nu_{\mathrm{ISL}}}{\delta\nu}=\frac{\pi\sqrt{R}}{1-R}\qquad\Delta\nu_{\mathrm{ISL}}=\frac{c}{2\,n\,e}}
+  \formule{\mathcal{R}=\frac{\lambda_0}{\delta\lambda}=p\,\mathcal{F}}
+  \condition{incidence normale, $R$ proche de 1.}
+  \avec{$\delta\nu$ largeur d'un pic à mi-hauteur, $\Delta\nu_{\mathrm{ISL}}$ écart entre deux pics. $R=0{,}95$ : $\mathcal{F}=61$.}
+  \motscles{intervalle spectral libre, largeur de raie, laser, résolution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{antireflet}{Couche antireflet}
+  \nature{formule}
+  \formule{n_c\,e=\frac{\lambda_0}{4}\qquad n_c=\sqrt{n_s}}
+  \texte{Les deux ondes réfléchies sont en opposition de phase et de même amplitude. Fluorure de magnésium ($n_c=1{,}38$) sur verre N-BK7 : la réflexion passe de 4,2 \% à 1,3 \%.}
+  \condition{incidence normale, dans l'air, à la longueur d'onde $\lambda_0$.}
+  \avec{$n_c$ indice et $e$ épaisseur de la couche, $n_s$ indice du verre.}
+  \voir{onde-em-dioptre, interference-lame-mince}
+  \motscles{quart d'onde, traitement antireflet, lunettes, couche mince}
+  \ajout
+\end{fiche}
+
+\Rubrique{Polarisation}
+
+\begin{fiche}{polarisation-biot}{Loi de Biot}
+  \nature{loi}
+  \formule{\alpha=\left[\alpha\right]\,\ell\,c}
+  \texte{Une solution optiquement active fait tourner une polarisation rectiligne. Plusieurs solutés : les rotations s'ajoutent.}
+  \avec{$\alpha$ angle de rotation en degrés, $\ell$ longueur en dm, $c$ concentration massique en $\mathrm{g\cdot mL^{-1}}$, $\left[\alpha\right]$ pouvoir rotatoire spécifique en $^\circ\cdot\mathrm{mL\cdot g^{-1}\cdot dm^{-1}}$.}
+  \voir{onde-em-polarisation}
+  \motscles{pouvoir rotatoire, polarimètre, sucre, saccharose}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-brewster}{Incidence de Brewster}
+  \nature{formule}
+  \formule{\tan i_B=\frac{n_2}{n_1}\qquad i_B+i_2=\frac{\pi}{2}}
+  \texte{L'onde réfléchie est polarisée perpendiculairement au plan d'incidence ; une onde polarisée dans ce plan n'est pas réfléchie. De l'air vers le verre d'indice 1,5 : $56{,}3^\circ$ ; vers l'eau : $53{,}1^\circ$.}
+  \dessin{Physique/optique_brewster}
+  \voir{onde-em-dioptre, onde-em-polarisation}
+  \motscles{angle de Brewster, polarisation par réflexion, reflets}
+  \ajout
+\end{fiche}
+
+\Rubrique{Lumière, sources et cohérence}
+
+\begin{fiche}{onde-signal-lumineux}{Signal lumineux}
+  \nature{formule}
+  \colonnes{Onde}{Signal complexe}{Remarque}
+  \ligne{Onde plane}{}{\underline{s}(M,t)=A\,\e^{\jj\left(\omega t-\vv{k}\cdot\vv{OM}\right)}}{amplitude uniforme}
+  \ligne{Onde sphérique divergente}{}{\underline{s}(M,t)=\frac{A_1}{r}\,\e^{\jj\left(\omega t-k\,r\right)}}{$r=SM$, éclairement en $1/r^2$}
+  \ligne{Onde quelconque}{}{\underline{s}(M,t)=A(M)\,\e^{\jj\left(\omega t-\varphi(M)\right)}}{$\varphi(M)=\dfrac{2\pi}{\lambda_0}\,(SM)$}
+  \avec{$A_1$ constante, en unité de $s$ multipliée par une longueur ; $s=\operatorname{Re}(\underline{s})$ composante du champ électrique, $\varphi(M)$ retard de phase sur la source.}
+  \voir{optique-eclairement}
+  \motscles{onde plane, onde sphérique, amplitude complexe, modèle scalaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{optique-eclairement}{Éclairement}
+  \nature{formule}
+  \formule{\mathcal{E}(M)=K\left\langle s^2(M,t)\right\rangle}
+  \texte{Onde monochromatique d'amplitude $A$ :}
+  \formule{\mathcal{E}=\frac12\,K\,A^2=\frac12\,K\,\abs{\underline{s}}^2}
+  \avec{$K$ constante de proportionnalité ; moyenne sur le temps de réponse du détecteur, très long devant la période (œil : $0{,}1\ \mathrm s$ ; période : $2\cdot10^{-15}\ \mathrm s$).}
+  \voir{optique-intensite}
+  \motscles{intensité, valeur moyenne, détecteur quadratique}
+\end{fiche}
+
+\begin{fiche}{optique-intensite}{Intensité lumineuse}
+  \nature{formule}
+  \texte{Puissance moyenne reçue par unité de surface, en $\mathrm{W\cdot m^{-2}}$ :}
+  \formule{I=\frac{\left\langle P\right\rangle}{S}=\frac1S\left\langle\iint_S\vv{\Pi}\cdot\dd\vv{S}\right\rangle}
+  \formule{I=\frac12\,n\,\varepsilon_0\,c\,E_0^2}
+  \condition{pour la seconde formule : onde plane progressive harmonique, normale à la surface, milieu transparent non magnétique.}
+  \avec{$\vv{\Pi}$ vecteur de Poynting, $E_0$ amplitude du champ électrique, en $\mathrm{V\cdot m^{-1}}$.}
+  \motscles{puissance surfacique, Poynting, éclairement}
+\end{fiche}
+
+\begin{fiche}[large]{emission-atomique}{Émission d'un train d'onde}
+  \nature{loi}
+  \formule{\omega_{fe}=\frac{E_e-E_f}{\hbar}\qquad\lambda_0=\frac{h\,c}{E_e-E_f}}
+  \texte{Un atome excité revient à l'état fondamental en émettant un train d'onde. $\lambda_0$ en nm vaut $1240$ divisé par l'écart d'énergie en eV.}
+  \avec{$E_e$ énergie de l'état excité, $E_f$ de l'état fondamental, en J.}
+  \dessin{Physique/optique_emission}
+  \motscles{photon, niveaux d'énergie, désexcitation, spectre de raies}
+\end{fiche}
+
+\begin{fiche}{coherence-longueur}{Durée et longueur de cohérence}
+  \nature{formule}
+  \formule{\Delta\nu\cdot\tau_c\approx1\qquad\ell_c=c\,\tau_c\approx\frac{\lambda_0^2}{\Delta\lambda}}
+  \texte{Raie fine : trains d'onde longs. Onde monochromatique : $\Delta\nu\to0$ et $\tau_c\to\infty$. Les interférences demandent $\abs{\delta}<\ell_c$.}
+  \avec{$\tau_c$ durée moyenne d'un train d'onde, $\ell_c$ sa longueur dans le vide ; $\Delta\nu$, $\Delta\lambda$ largeurs de la raie.}
+  \dessin{Physique/optique_train_onde}
+  \voir{source-largeur-de-raie, coherence-ordres-de-grandeur}
+  \motscles{train d'onde, longueur de cohérence temporelle, largeur spectrale}
+\end{fiche}
+
+\begin{fiche}{source-largeur-de-raie}{Largeur d'une raie}
+  \nature{formule}
+  \formule{\frac{\Delta\nu}{\nu_0}=\frac{\Delta\lambda}{\lambda_0}\qquad\Delta\lambda=\frac{\lambda_0^2}{c}\,\Delta\nu}
+  \texte{Aucune source n'est parfaitement monochromatique : durée de vie finie, chocs, effet Doppler élargissent la raie.}
+  \condition{$\Delta\nu\ll\nu_0$.}
+  \avec{$\Delta\nu$ largeur à mi-hauteur, en Hz.}
+  \dessin{Physique/optique_raie}
+  \motscles{source lumineuse, monochromatique, profil spectral, Doppler}
+\end{fiche}
+
+\begin{fiche}{coherence-ordres-de-grandeur}{Longueurs de cohérence usuelles}
+  \nature{formule}
+  \colonnes{Source}{Longueur de cohérence}{Largeur}
+  \ligne{Lumière blanche}{}{\ell_c\approx1\ \mu\mathrm m}{400 à 750 nm}
+  \ligne{Diode électroluminescente}{}{\ell_c\approx20\ \mu\mathrm m}{$\Delta\lambda=20\ \mathrm{nm}$}
+  \ligne{Lampe spectrale à basse pression}{}{\ell_c\approx0{,}3\ \mathrm m}{$\Delta\nu=1\ \mathrm{GHz}$, une raie}
+  \ligne{Laser hélium-néon courant}{}{\ell_c\approx0{,}2\ \mathrm m}{$\Delta\nu=1{,}5\ \mathrm{GHz}$, plusieurs modes}
+  \ligne{Laser monomode stabilisé}{}{\ell_c\approx300\ \mathrm m}{$\Delta\nu=1\ \mathrm{MHz}$}
+  \avec{$\ell_c=c/\Delta\nu$, ordres de grandeur.}
+  \voir{coherence-longueur}
+  \motscles{laser, lampe à vapeur, LED, ordre de grandeur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{optique-spectre-visible}{Spectre visible}
+  \nature{formule}
+  \colonnes{Couleur}{Longueur d'onde dans le vide}{Énergie du photon}
+  \ligne{Violet}{}{400\text{ à }450\ \mathrm{nm}}{3,10 à 2,76 eV}
+  \ligne{Bleu}{}{450\text{ à }490\ \mathrm{nm}}{2,76 à 2,53 eV}
+  \ligne{Vert}{}{490\text{ à }570\ \mathrm{nm}}{2,53 à 2,18 eV}
+  \ligne{Jaune}{}{570\text{ à }590\ \mathrm{nm}}{2,18 à 2,10 eV}
+  \ligne{Orange}{}{590\text{ à }620\ \mathrm{nm}}{2,10 à 2,00 eV}
+  \ligne{Rouge}{}{620\text{ à }750\ \mathrm{nm}}{2,00 à 1,65 eV}
+  \avec{limites conventionnelles. L'œil est le plus sensible à 555 nm, de jour.}
+  \voir{onde-em-spectre}
+  \motscles{couleurs, visible, infrarouge, ultraviolet, eV}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{source-raies-usuelles}{Raies et lasers usuels}
+  \nature{formule}
+  \colonnes{Source}{Longueur d'onde (nm)}{Couleur}
+  \ligne{Sodium, doublet D}{}{589{,}0\quad589{,}6}{jaune}
+  \ligne{Mercure}{}{404{,}7\quad435{,}8\quad546{,}1\quad577{,}0\quad579{,}1}{violet, bleu, vert, jaune}
+  \ligne{Hydrogène, série de Balmer}{}{656{,}3\quad486{,}1\quad434{,}0\quad410{,}2}{raies H$\alpha$, H$\beta$, H$\gamma$, H$\delta$}
+  \ligne{Laser hélium-néon}{}{632{,}8}{rouge}
+  \ligne{Laser Nd-YAG, doublé}{}{1064\quad532}{infrarouge ; vert, doublé en fréquence}
+  \ligne{Fenêtre des fibres optiques}{}{1550}{infrarouge}
+  \avec{longueurs d'onde dans l'air pour les lampes et l'hélium-néon.}
+  \motscles{lampe à vapeur, sodium, mercure, Balmer, laser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{coherence-temporelle}{Cohérence temporelle}
+  \nature{définition}
+  \texte{Aptitude d'une onde à interférer avec elle-même après un retard. Elle tient à la largeur spectrale de la source : plus la source est monochromatique, plus elle est cohérente dans le temps.}
+  \voir{coherence-longueur, interference-doublet}
+  \motscles{monochromatique, polychromatique, train d'onde}
+\end{fiche}
+
+\begin{fiche}{coherence-spatiale}{Cohérence spatiale}
+  \nature{définition}
+  \texte{Aptitude des ondes prises en deux points d'un faisceau à interférer. Elle tient à l'étendue de la source : une source ponctuelle est parfaitement cohérente, une source large additionne des franges décalées.}
+  \voir{interference-source-etendue}
+  \motscles{source étendue, source ponctuelle, largeur de source}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-deux-ondes-complexes}{Additionner deux ondes en complexe}
+  \nature{méthode}
+  \texte{Sommer les amplitudes complexes, factoriser par l'angle moitié, prendre le module au carré.}
+  \formule{\underline{s}=A\left(1+\e^{-\jj\varphi}\right)=2\,A\,\cos\left(\frac{\varphi}{2}\right)\e^{-\jj\varphi/2}}
+  \formule{\mathcal{E}=\frac K2\,\abs{\underline{s}}^2=4\,\mathcal{E}_1\,\cos^2\left(\frac{\varphi}{2}\right)}
+  \voir{interference-fresnel}
+  \motscles{angle moitié, module au carré, amplitude complexe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-n-ondes}{Additionner $N$ ondes déphasées de $\varphi$}
+  \nature{méthode}
+  \texte{Somme géométrique, puis angle moitié en haut et en bas.}
+  \formule{\sum_{k=0}^{N-1}\e^{-\jj k\varphi}=\frac{1-\e^{-\jj N\varphi}}{1-\e^{-\jj\varphi}}=\e^{-\jj(N-1)\varphi/2}\,\frac{\sin(N\varphi/2)}{\sin(\varphi/2)}}
+  \formule{\mathcal{E}=\mathcal{E}_1\left(\frac{\sin(N\varphi/2)}{\sin(\varphi/2)}\right)^2\ \to\ N^2\,\mathcal{E}_1\ \text{ quand }\varphi\to2p\pi}
+  \voir{reseau-eclairement}
+  \motscles{somme géométrique, réseau, interférences multiples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-ondes-geometriques}{Additionner des ondes qui décroissent}
+  \nature{méthode}
+  \texte{Chaque aller-retour multiplie l'amplitude par $R\,\e^{-\jj\varphi}$ : série géométrique, puis $1-\cos\varphi=2\sin^2(\varphi/2)$.}
+  \formule{\underline{t}=(1-R)\sum_{k=0}^{+\infty}R^k\,\e^{-\jj k\varphi}=\frac{1-R}{1-R\,\e^{-\jj\varphi}}}
+  \formule{\abs{1-R\,\e^{-\jj\varphi}}^2=(1-R)^2+4\,R\,\sin^2\left(\frac{\varphi}{2}\right)}
+  \voir{fabry-perot}
+  \motscles{série géométrique, Fabry-Perot, cavité, fonction d'Airy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-perpendiculaire-malus}{Calculer $\delta$ par une perpendiculaire}
+  \nature{méthode}
+  \texte{Observation à l'infini, ou au foyer d'une lentille : abaisser la perpendiculaire $KH$ aux rayons parallèles. Par le théorème de Malus et le retour inverse, les chemins sont égaux au-delà de $K$ et de $H$ ; il ne reste que l'écart avant.}
+  \formule{\delta=(IJ)+(JK)-(IH)}
+  \formule{\delta=\frac{2\,e}{\cos i}-2\,e\,\tan i\,\sin i=2\,e\,\cos i}
+  \dessin{Physique/optique_lame_air}
+  \voir{optique-malus, michelson-lame-air}
+  \motscles{différence de marche, lame d'air, plan d'onde, projeté}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-critere-demi-ordre}{Prévoir le brouillage par le demi-ordre}
+  \nature{méthode}
+  \texte{Comparer l'ordre donné par le centre de la source (ou de la raie) et celui donné par son bord. Franges visibles tant que l'écart reste sous un demi.}
+  \formule{\abs{p_{\mathrm{bord}}-p_{\mathrm{centre}}}<\frac12}
+  \texte{Source large, demi-largeur $b/2$ :}
+  \formule{\frac{a\,(b/2)}{\lambda_0\,\ell}<\frac12\ \Rightarrow\ b<\frac{\lambda_0\,\ell}{a}}
+  \texte{Raie de largeur $\Delta\lambda$ :}
+  \formule{\frac{\abs{\delta}\,(\Delta\lambda/2)}{\lambda_0^2}<\frac12\ \Rightarrow\ \abs{\delta}<\frac{\lambda_0^2}{\Delta\lambda}=\ell_c}
+  \voir{interference-brouillage, coherence-longueur}
+  \motscles{critère semi-quantitatif, visibilité, cohérence spatiale, cohérence temporelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-cannelures}{Compter les cannelures}
+  \nature{méthode}
+  \texte{Encadrer l'ordre entre ses valeurs aux deux bouts du spectre, compter les demi-entiers.}
+  \formule{\frac{\delta}{\lambda_{\max}}\leq m+\frac12\leq\frac{\delta}{\lambda_{\min}}}
+  \texte{$\delta=4\ \mu\mathrm m$, de 400 à 750 nm : $5{,}33\leq m+\frac12\leq10$, soit 5,5 ; 6,5 ; 7,5 ; 8,5 ; 9,5. Cinq cannelures : 727, 615, 533, 471 et 421 nm.}
+  \voir{michelson-spectre-cannele}
+  \motscles{spectre cannelé, encadrement, demi-entier, lumière blanche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-doublet-michelson}{Mesurer un doublet au Michelson}
+  \nature{méthode}
+  \texte{En lame d'air, déplacer le miroir de $\Delta e$ entre deux brouillages successifs : $\delta$ a varié d'une période du contraste.}
+  \formule{2\,\Delta e=\frac{\lambda_0^2}{\Delta\lambda}\ \Rightarrow\ \Delta\lambda=\frac{\lambda_0^2}{2\,\Delta e}}
+  \texte{Sodium : $\Delta e=0{,}29\ \mathrm{mm}$ donne $\Delta\lambda=0{,}60\ \mathrm{nm}$. Pointer plusieurs brouillages réduit l'incertitude.}
+  \voir{interference-doublet, michelson-lame-air}
+  \motscles{doublet du sodium, brouillage, chariotage, écart de longueur d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-depliage-michelson}{Déplier le Michelson}
+  \nature{méthode}
+  \texte{Remplacer la source et $M_2$ par leurs images dans la séparatrice : les deux bras se superposent. Il reste une source $S'$ devant deux miroirs $M_1$ et $M_2'$, donc deux sources images $S_1$ et $S_2$.}
+  \formule{S_1S_2=2\,e\quad\text{(lame d'air)}\qquad S_1S_2\approx2\,\alpha\,d\quad\text{(coin d'air)}}
+  \avec{$d$ distance de $S'$ à l'arête, pour $e=0$ sur l'arête.}
+  \voir{michelson-description, young-dispositifs}
+  \motscles{sources images, schéma équivalent, symétrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-polariseurs}{Traverser des polariseurs}
+  \nature{méthode}
+  \texte{À chaque polariseur, projeter le champ sur son axe : l'amplitude est multipliée par le cosinus de l'angle, l'éclairement par son carré, et la polarisation prend la direction de l'axe.}
+  \formule{E_{n+1}=E_n\,\cos\theta_n\qquad\mathcal{E}_{n+1}=\mathcal{E}_n\,\cos^2\theta_n}
+  \texte{Lumière naturelle $\mathcal{E}_0$, deux polariseurs croisés, un troisième à $45^\circ$ entre les deux : la lumière repasse.}
+  \formule{\frac{\mathcal{E}_0}{2}\,\cos^2 45^\circ\,\cos^2 45^\circ=\frac{\mathcal{E}_0}{8}}
+  \avec{$\theta_n$ angle entre la polarisation incidente et l'axe du polariseur suivant.}
+  \dessin{Physique/optique_malus_polariseur}
+  \voir{onde-em-loi-de-malus}
+  \motscles{analyseur, polariseurs croisés, projection, extinction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-differentier-reseau}{Différentier la formule des réseaux}
+  \nature{méthode}
+  \texte{Une dispersion ou un minimum s'obtient sans résoudre : différentier la relation, avec ce qui est fixé.}
+  \texte{Incidence fixée, dispersion :}
+  \formule{a\,\cos\theta\,\dd\theta=p\,\dd\lambda_0}
+  \texte{Longueur d'onde fixée, minimum de $D=\theta-\theta_0$ :}
+  \formule{\cos\theta\,\dd\theta=\cos\theta_0\,\dd\theta_0\ \text{ et }\ \dd\theta=\dd\theta_0\ \Rightarrow\ \theta=-\theta_0}
+  \avec{l'autre solution, $\theta=\theta_0$, est l'ordre $0$.}
+  \voir{reseau-dispersion, reseau-deviation-minimale}
+  \motscles{différentielle, dispersion, déviation minimale}
+  \ajout
+\end{fiche}

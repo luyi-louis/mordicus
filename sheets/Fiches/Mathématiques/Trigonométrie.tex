@@ -1,0 +1,350 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Géométrie}{Trigonométrie}
+
+\Rubrique{Formules usuelles}
+
+\begin{fiche}{trigo-relations-fondamentales}{Relations fondamentales}
+  \nature{formule}
+  \colonnes{Nom}{Relation}{Condition, $k\in\Z$}
+  \ligne{Pythagore}{}{\cos^2a+\sin^2a=1}{}
+  \ligne{Tangente}{}{\tan a=\frac{\sin a}{\cos a}}{$a\neq\frac{\pi}{2}+k\pi$}
+  \ligne{Cotangente}{}{\cotan a=\frac{\cos a}{\sin a}}{$a\neq k\pi$}
+  \ligne{Cosinus et tangente}{}{1+\tan^2a=\frac{1}{\cos^2a}}{$a\neq\frac{\pi}{2}+k\pi$}
+  \ligne{Sinus et cotangente}{}{1+\cotan^2a=\frac{1}{\sin^2a}}{$a\neq k\pi$}
+  \motscles{Pythagore, tangente, cotangente}
+\end{fiche}
+
+\begin{fiche}{trigo-valeurs-remarquables}{Valeurs remarquables}
+  \nature{formule}
+  \formule{\begin{array}{cc|ccc}a&&\cos a&\sin a&\tan a\\ \hline
+    0&0^\circ&1&0&0\\[4pt]
+    \frac{\pi}{12}&15^\circ&\frac{\sqrt6+\sqrt2}{4}&\frac{\sqrt6-\sqrt2}{4}&2-\sqrt3\\[4pt]
+    \frac{\pi}{8}&22{,}5^\circ&\frac{\sqrt{2+\sqrt2}}{2}&\frac{\sqrt{2-\sqrt2}}{2}&\sqrt2-1\\[4pt]
+    \frac{\pi}{6}&30^\circ&\frac{\sqrt3}{2}&\frac12&\frac{\sqrt3}{3}\\[4pt]
+    \frac{\pi}{4}&45^\circ&\frac{\sqrt2}{2}&\frac{\sqrt2}{2}&1\\[4pt]
+    \frac{\pi}{3}&60^\circ&\frac12&\frac{\sqrt3}{2}&\sqrt3\\[4pt]
+    \frac{\pi}{2}&90^\circ&0&1&\text{non définie}\end{array}}
+  \dessin{Mathématiques/trigo_valeurs}
+  \motscles{table, 30 degrés, 45 degrés, 60 degrés, pi sur 6}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-angles-associes}{Angles associés}
+  \nature{formule}
+  \formule{\begin{array}{c|ccc}x&\cos x&\sin x&\tan x\\ \hline
+    -a&\cos a&-\sin a&-\tan a\\
+    \pi-a&-\cos a&\sin a&-\tan a\\
+    \pi+a&-\cos a&-\sin a&\tan a\\[4pt]
+    \frac{\pi}{2}-a&\sin a&\cos a&\cotan a\\[4pt]
+    \frac{\pi}{2}+a&-\sin a&\cos a&-\cotan a\end{array}}
+  \texte{Avancer d'un quart de tour, c'est dériver : $\cos\left(a+\frac{\pi}{2}\right)=\cos'a$.}
+  \dessin{Mathématiques/trigo_angles_associes}
+  \motscles{parité, symétries, opposé, complémentaire, supplémentaire, quadrature}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-addition}{Formules d'addition}
+  \nature{formule}
+  \colonnes{Fonction}{Formule}{}
+  \ligne{Cosinus}{}{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}{}
+  \ligne{Sinus}{}{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{}
+  \ligne{Tangente}{}{\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}}{}
+  \condition{toutes les tangentes écrites existent.}
+  \motscles{somme, différence, cos de a plus b}
+\end{fiche}
+
+\begin{fiche}{trigo-duplication}{Angle double}
+  \nature{formule}
+  \colonnes{Fonction}{Formule}{}
+  \ligne{Cosinus}{}{\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a=\frac{1-\tan^2a}{1+\tan^2a}}{}
+  \ligne{Sinus}{}{\sin2a=2\sin a\cos a=\frac{2\tan a}{1+\tan^2a}}{}
+  \ligne{Tangente}{}{\tan2a=\frac{2\tan a}{1-\tan^2a}}{}
+  \condition{toutes les tangentes écrites existent.}
+  \motscles{duplication, cos 2a, sin 2a}
+\end{fiche}
+
+\begin{fiche}{trigo-somme-en-produit}{Somme en produit}
+  \nature{formule}
+  \colonnes{Somme}{Produit}{}
+  \ligne{Cosinus plus cosinus}{\cos a+\cos b}{2\cos\frac{a+b}{2}\cos\frac{a-b}{2}}{}
+  \ligne{Cosinus moins cosinus}{\cos a-\cos b}{-2\sin\frac{a+b}{2}\sin\frac{a-b}{2}}{}
+  \ligne{Sinus plus sinus}{\sin a+\sin b}{2\sin\frac{a+b}{2}\cos\frac{a-b}{2}}{}
+  \ligne{Sinus moins sinus}{\sin a-\sin b}{2\cos\frac{a+b}{2}\sin\frac{a-b}{2}}{}
+  \ligne{Tangente plus tangente}{\tan a+\tan b}{\frac{\sin(a+b)}{\cos a\cos b}}{}
+  \ligne{Tangente moins tangente}{\tan a-\tan b}{\frac{\sin(a-b)}{\cos a\cos b}}{}
+  \motscles{factorisation, Simpson, battements}
+\end{fiche}
+
+\begin{fiche}{trigo-produit-en-somme}{Produit en somme}
+  \nature{formule}
+  \colonnes{Produit}{Somme}{}
+  \ligne{Cosinus par cosinus}{\cos a\cos b}{\frac{\cos(a-b)+\cos(a+b)}{2}}{}
+  \ligne{Sinus par sinus}{\sin a\sin b}{\frac{\cos(a-b)-\cos(a+b)}{2}}{}
+  \ligne{Sinus par cosinus}{\sin a\cos b}{\frac{\sin(a+b)+\sin(a-b)}{2}}{}
+  \motscles{linéarisation, multiplication de signaux, modulation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-carres-et-cubes}{Carrés et cubes}
+  \nature{formule}
+  \colonnes{Puissance}{Forme linéarisée}{}
+  \ligne{Cosinus carré}{\cos^2a}{\frac{1+\cos2a}{2}}{}
+  \ligne{Sinus carré}{\sin^2a}{\frac{1-\cos2a}{2}}{}
+  \ligne{Cosinus cube}{\cos^3a}{\frac{3\cos a+\cos3a}{4}}{}
+  \ligne{Sinus cube}{\sin^3a}{\frac{3\sin a-\sin3a}{4}}{}
+  \ligne{Cosinus puissance 4}{\cos^4a}{\frac{3+4\cos2a+\cos4a}{8}}{}
+  \ligne{Sinus puissance 4}{\sin^4a}{\frac{3-4\cos2a+\cos4a}{8}}{}
+  \voir{trigo-linearisation}
+  \motscles{linéarisation, valeur moyenne, demi-angle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-angle-moitie}{Tangente de l'angle moitié}
+  \nature{formule}
+  \texte{Avec $t=\tan\frac{a}{2}$, tout devient rationnel :}
+  \colonnes{Fonction}{Formule}{Condition, $k\in\Z$}
+  \ligne{Cosinus}{}{\cos a=\frac{1-t^2}{1+t^2}}{$a\neq\pi+2k\pi$}
+  \ligne{Sinus}{}{\sin a=\frac{2t}{1+t^2}}{$a\neq\pi+2k\pi$}
+  \ligne{Tangente}{}{\tan a=\frac{2t}{1-t^2}}{et $t^2\neq1$}
+  \ligne{Retour}{}{\tan\frac{a}{2}=\frac{\sin a}{1+\cos a}=\frac{1-\cos a}{\sin a}}{$\sin a\neq0$ pour la seconde égalité}
+  \voir{integrale-changements-usuels, integrale-bioche}
+  \motscles{demi-angle, paramétrage rationnel, changement de variable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-triangle-rectangle}{Dans un triangle rectangle}
+  \nature{formule}
+  \colonnes{Fonction}{Rapport de côtés}{}
+  \ligne{Cosinus}{}{\cos a=\frac{\text{adjacent}}{\text{hypoténuse}}}{}
+  \ligne{Sinus}{}{\sin a=\frac{\text{opposé}}{\text{hypoténuse}}}{}
+  \ligne{Tangente}{}{\tan a=\frac{\text{opposé}}{\text{adjacent}}}{}
+  \condition{$0<a<\frac{\pi}{2}$.}
+  \dessin[6cm]{Mathématiques/trigo_triangle_rectangle}
+  \motscles{adjacent, opposé, hypoténuse, SOH CAH TOA}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équations}
+
+\begin{fiche}{trigo-equations}{Équations trigonométriques}
+  \nature{formule}
+  \colonnes{Équation}{Solutions, $k\in\Z$}{}
+  \ligne{Cosinus égaux}{\cos a=\cos b}{a=b+2k\pi\quad\text{ou}\quad a=-b+2k\pi}{}
+  \ligne{Sinus égaux}{\sin a=\sin b}{a=b+2k\pi\quad\text{ou}\quad a=\pi-b+2k\pi}{}
+  \ligne{Tangentes égales}{\tan a=\tan b}{a=b+k\pi}{}
+  \ligne{Cosinus nul}{\cos a=0}{a=\frac{\pi}{2}+k\pi}{}
+  \ligne{Sinus nul}{\sin a=0}{a=k\pi}{}
+  \dessin[11cm]{Mathématiques/trigo_equations}
+  \motscles{résoudre, solutions, modulo}
+\end{fiche}
+
+\Rubrique{Exponentielle complexe et sommes}
+
+\begin{fiche}{trigo-euler}{Formules d'Euler}
+  \nature{formule}
+  \colonnes{Fonction}{Formule}{}
+  \ligne{Cosinus}{}{\cos a=\frac{\e^{\ii a}+\e^{-\ii a}}{2}}{}
+  \ligne{Sinus}{}{\sin a=\frac{\e^{\ii a}-\e^{-\ii a}}{2\ii}}{}
+  \ligne{Exponentielle}{}{\e^{\ii a}=\cos a+\ii\sin a}{}
+  \dessin{Mathématiques/nombre_complexe_conjugue}
+  \motscles{exponentielle complexe, cosinus, sinus}
+\end{fiche}
+
+\begin{fiche}{trigo-moivre}{Formule de Moivre}
+  \nature{formule}
+  \formule{\prod_{k=1}^{n}(\cos a_k+\ii\sin a_k)=\cos\Bigl(\sum_{k=1}^{n}a_k\Bigr)+\ii\sin\Bigl(\sum_{k=1}^{n}a_k\Bigr)}
+  \formule{(\cos a+\ii\sin a)^n=\e^{\ii na}=\cos na+\ii\sin na}
+  \condition{angles réels ; la seconde vaut pour tout $n\in\Z$.}
+  \dessin{Mathématiques/nombre_complexe_spirales}
+  \motscles{puissance, exponentielle complexe}
+\end{fiche}
+
+\begin{fiche}{trigo-angle-multiple}{Angle multiple}
+  \nature{formule}
+  \colonnes{Fonction}{Formule}{}
+  \ligne{Cosinus, $n\in\N$}{}{\cos na=\sum_{0\leq2k\leq n}(-1)^k\binom{n}{2k}\cos^{n-2k}a\,\sin^{2k}a}{}
+  \ligne{Sinus, $n\in\N$}{}{\sin na=\sum_{0\leq2k+1\leq n}(-1)^k\binom{n}{2k+1}\cos^{n-2k-1}a\,\sin^{2k+1}a}{}
+  \ligne{Cosinus du triple}{}{\cos3a=4\cos^3a-3\cos a}{}
+  \ligne{Sinus du triple}{}{\sin3a=3\sin a-4\sin^3a}{}
+  \ligne{Tangente du triple}{}{\tan3a=\frac{3\tan a-\tan^3a}{1-3\tan^2a}}{}
+  \voir{denombrement-coefficient-binomial, trigo-tchebychev}
+  \motscles{cos 3a, sin 3a, cos na, triplication}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-puissances-linearisees}{Puissances de $\cos$ et de $\sin$}
+  \nature{formule}
+  \colonnes{Puissance}{Forme linéarisée, $n,p\in\N$}{}
+  \ligne{Cosinus}{}{\cos^na=\frac{1}{2^n}\sum_{k=0}^{n}\binom{n}{k}\cos\bigl((n-2k)\,a\bigr)}{}
+  \ligne{Sinus, puissance paire}{}{\sin^{2p}a=\frac{(-1)^p}{4^p}\sum_{k=0}^{2p}(-1)^k\binom{2p}{k}\cos\bigl((2p-2k)\,a\bigr)}{}
+  \ligne{Sinus, puissance impaire}{}{\sin^{2p+1}a=\frac{(-1)^p}{2^{2p+1}}\sum_{k=0}^{2p+1}(-1)^k\binom{2p+1}{k}\sin\bigl((2p+1-2k)\,a\bigr)}{}
+  \voir{denombrement-coefficient-binomial, trigo-linearisation}
+  \motscles{linéarisation, forme générale, puissances}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-sommes-en-progression}{Angles en progression arithmétique}
+  \nature{formule}
+  \colonnes{Termes}{Somme}{}
+  \ligne{Cosinus}{}{\sum_{k=0}^{n}\cos(a+k\,b)=\frac{\sin\frac{(n+1)\,b}{2}}{\sin\frac{b}{2}}\,\cos\left(a+\frac{n\,b}{2}\right)}{}
+  \ligne{Sinus}{}{\sum_{k=0}^{n}\sin(a+k\,b)=\frac{\sin\frac{(n+1)\,b}{2}}{\sin\frac{b}{2}}\,\sin\left(a+\frac{n\,b}{2}\right)}{}
+  \ligne{Noyau de Dirichlet}{}{1+2\sum_{k=1}^{n}\cos kx=\frac{\sin\left(n+\frac12\right)x}{\sin\frac{x}{2}}}{}
+  \ligne{$N$ ondes, réseau}{}{\Bigl\lvert\sum_{k=0}^{N-1}\e^{\ii k\varphi}\Bigr\rvert^2=\frac{\sin^2\frac{N\varphi}{2}}{\sin^2\frac{\varphi}{2}}}{}
+  \condition{$b$, $x$, $\varphi$ non multiples de $2\pi$ ; sinon tous les termes sont égaux, et la dernière somme vaut $N^2$.}
+  \motscles{noyau de Dirichlet, somme de cosinus, réseau, N ondes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-factorisation-angle-moitie}{Factoriser par l'angle moitié}
+  \nature{formule}
+  \colonnes{Expression}{Formule}{}
+  \ligne{Somme}{}{\e^{\ii a}+\e^{\ii b}=2\cos\frac{a-b}{2}\,\e^{\ii(a+b)/2}}{}
+  \ligne{Différence}{}{\e^{\ii a}-\e^{\ii b}=2\,\ii\,\sin\frac{a-b}{2}\,\e^{\ii(a+b)/2}}{}
+  \ligne{Deux ondes, module au carré}{}{\abs{1+\e^{\ii a}}^2=2\,(1+\cos a)=4\cos^2\frac{a}{2}}{}
+  \dessin[6cm]{Mathématiques/trigo_angle_moitie}
+  \motscles{module, argument, interférences, deux ondes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-amplitude-et-phase}{Amplitude et phase}
+  \nature{formule}
+  \colonnes{Expression}{Formule}{}
+  \ligne{Somme de même pulsation}{}{\sum_{k=1}^{n}A_k\cos(\omega t+\varphi_k)=C\cos(\omega t+\varphi)}{}
+  \ligne{Amplitude et phase}{}{C\,\e^{\ii\varphi}=\sum_{k=1}^{n}A_k\,\e^{\ii\varphi_k}}{}
+  \ligne{Cosinus et sinus}{}{A\cos a+B\sin a=\sqrt{A^2+B^2}\,\cos(a-\varphi)}{}
+  \ligne{Sa phase}{}{\e^{\ii\varphi}=\frac{A+\ii B}{\sqrt{A^2+B^2}}}{}
+  \condition{$(A\,;B)\neq(0\,;0)$. $\varphi=\arctan(B/A)$ seulement si $A>0$.}
+  \dessin[6cm]{Mathématiques/trigo_amplitude_phase}
+  \voir{reciproque-argument-complexe}
+  \motscles{Fresnel, déphasage, superposition, harmonique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dérivées, petits angles, arctangente}
+
+\begin{fiche}{trigo-derivees}{Dérivées}
+  \nature{formule}
+  \colonnes{Fonction}{Dérivée, $x$ en radians}{}
+  \ligne{Cosinus}{}{\cos^{(n)}(x)=\cos\left(x+n\,\frac{\pi}{2}\right)}{}
+  \ligne{Sinus}{}{\sin^{(n)}(x)=\sin\left(x+n\,\frac{\pi}{2}\right)}{}
+  \ligne{Tangente}{}{\tan'x=1+\tan^2x=\frac{1}{\cos^2x}}{}
+  \texte{Pour $n=1$ : $\cos'=-\sin$ et $\sin'=\cos$.}
+  \condition{$n\in\N$ ; $x\neq\frac{\pi}{2}+k\pi$, $k\in\Z$, pour $\tan$.}
+  \voir{derivee-usuelles, derivee-n-iemes-usuelles}
+  \motscles{dérivée n-ième, dérivées successives, tangente}
+\end{fiche}
+
+\begin{fiche}{trigo-petits-angles}{Petits angles}
+  \nature{formule}
+  \colonnes{Approximation}{Erreur relative inférieure à un centième}{En degrés}
+  \ligne{Sinus}{\sin x\simeq x}{\abs{x}<0{,}24\ \text{rad}}{$14^\circ$}
+  \ligne{Tangente}{\tan x\simeq x}{\abs{x}<0{,}17\ \text{rad}}{$9{,}9^\circ$}
+  \ligne{Cosinus, ordre 0}{\cos x\simeq1}{\abs{x}<0{,}14\ \text{rad}}{$8{,}1^\circ$}
+  \ligne{Cosinus, ordre 2}{\cos x\simeq1-\frac{x^2}{2}}{\abs{x}<0{,}66\ \text{rad}}{$38^\circ$}
+  \voir{limite-usuelles, dl-usuels}
+  \motscles{approximation, conditions de Gauss, sin x égale x}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-reciproques-symetries}{Arctangente de l'inverse}
+  \nature{formule}
+  \formule{\arctan x+\arctan\frac1x=\operatorname{sgn}(x)\,\frac{\pi}{2}}
+  \condition{$x\in\R$, $x\neq0$ ; $\operatorname{sgn}(x)=\pm1$, signe de $x$.}
+  \texte{Les autres règles d'$\arccos$, $\arcsin$ et $\arctan$ sont avec les fonctions d'une variable.}
+  \voir{reciproque-relations, reciproque-hors-intervalle, reciproque-somme-arctangentes}
+  \motscles{arccos, arcsin, arctan de 1 sur x, angles complémentaires}
+\end{fiche}
+
+\Rubrique{Fonctions hyperboliques}
+
+\begin{fiche}{trigo-hyperboliques-infini}{Équivalents à l'infini}
+  \nature{formule}
+  \colonnes{Fonction}{En $+\infty$}{En $-\infty$}
+  \ligne{Cosinus hyperbolique}{}{\ch x\underset{x\to+\infty}{\sim}\frac{\e^{x}}{2}}{$\ch x\underset{x\to-\infty}{\sim}\dfrac{\e^{-x}}{2}$}
+  \ligne{Sinus hyperbolique}{}{\sh x\underset{x\to+\infty}{\sim}\frac{\e^{x}}{2}}{$\sh x\underset{x\to-\infty}{\sim}-\dfrac{\e^{-x}}{2}$}
+  \ligne{Tangente hyperbolique}{}{\th x\underset{x\to+\infty}{\sim}1}{$\th x\underset{x\to-\infty}{\sim}-1$}
+  \ligne{Écart à la limite}{}{1-\th x\underset{x\to+\infty}{\sim}2\,\e^{-2x}}{$1+\th x\underset{x\to-\infty}{\sim}2\,\e^{2x}$}
+  \voir{hyperbolique-cosinus-sinus, hyperbolique-addition, technique-circulaire-hyperbolique}
+  \motscles{ch, sh, th, cosh, sinh, asymptote}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{trigo-linearisation}{Linéariser $\cos^4x$}
+  \nature{méthode}
+  \texte{Écrire Euler, développer par le binôme, regrouper les exponentielles conjuguées.}
+  \formule{\cos^4x=\frac{(\e^{\ii x}+\e^{-\ii x})^4}{16}=\frac{\e^{4\ii x}+4\,\e^{2\ii x}+6+4\,\e^{-2\ii x}+\e^{-4\ii x}}{16}=\frac{\cos4x+4\cos2x+3}{8}}
+  \formule{\int_0^{2\pi}\cos^4x\,\dd x=\frac{3\pi}{4}}
+  \voir{trigo-puissances-linearisees, integrale-produits-trigonometriques}
+  \motscles{Euler, binôme, primitive de cosinus puissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-equation-lineaire}{Résoudre $A\cos x+B\sin x=D$}
+  \nature{méthode}
+  \texte{Diviser par $\sqrt{A^2+B^2}$ pour n'avoir qu'un cosinus. Aucune solution si $\abs{D}>\sqrt{A^2+B^2}$.}
+  \formule{\cos x+\sqrt3\sin x=1\iff\cos\left(x-\frac{\pi}{3}\right)=\frac12\iff x=\frac{2\pi}{3}+2k\pi\ \text{ ou }\ x=2k\pi}
+  \voir{trigo-amplitude-et-phase, trigo-equations}
+  \motscles{équation linéaire, amplitude, déphasage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-somme-par-exponentielle}{Calculer $\sum\cos kx$}
+  \nature{méthode}
+  \texte{Partie réelle d'une somme géométrique, puis angle moitié en haut et en bas.}
+  \formule{\sum_{k=0}^{n}\e^{\ii kx}=\frac{1-\e^{\ii(n+1)x}}{1-\e^{\ii x}}=\e^{\ii nx/2}\,\frac{\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}}
+  \formule{\sum_{k=0}^{n}\cos kx=\cos\frac{nx}{2}\,\frac{\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}}
+  \condition{$x\neq2k\pi$, $k\in\Z$.}
+  \voir{trigo-sommes-en-progression, trigo-factorisation-angle-moitie}
+  \motscles{série géométrique, partie réelle, somme de cosinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-tchebychev}{Polynômes de Tchebychev}
+  \nature{méthode}
+  \texte{$\cos na$ est un polynôme en $\cos a$ : ajouter $\cos(n+1)a$ et $\cos(n-1)a$ donne la récurrence.}
+  \colonnes{Rang}{Polynôme $T_n$}{}
+  \ligne{Définition}{}{T_n(\cos a)=\cos na}{}
+  \ligne{Récurrence}{}{T_{n+1}=2X\,T_n-T_{n-1}}{}
+  \ligne{Premiers}{}{T_0=1,\quad T_1=X}{}
+  \ligne{Degré 2}{}{T_2=2X^2-1}{}
+  \ligne{Degré 3}{}{T_3=4X^3-3X}{}
+  \ligne{Degré 4}{}{T_4=8X^4-8X^2+1}{}
+  \motscles{polynôme, récurrence, cos na}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définition et propriétés}
+
+\begin{fiche}{trigo-cercle}{Cercle trigonométrique}
+  \nature{définition}
+  \texte{$M$ sur le cercle de centre $O$ et de rayon $1$, à l'angle $a$ de $(Ox)$ dans le sens direct : $\cos a$ est son abscisse, $\sin a$ son ordonnée. $\tan a$ se lit sur la tangente au cercle en $(1\,;0)$.}
+  \texte{Du degré au radian :}
+  \formule{\frac{a_{\text{rad}}}{\pi}=\frac{a_{\text{degrés}}}{180}}
+  \texte{$1$ rad vaut $57{,}30^\circ$.}
+  \dessin{Mathématiques/trigo_cercle}
+  \motscles{radian, degré, cosinus, sinus, tangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{trigo-courbes}{Période, parité, courbes}
+  \nature{propriété}
+  \colonnes{Fonction}{Période, $k\in\Z$}{Parité}
+  \ligne{Cosinus}{\cos}{\cos(x+2k\pi)=\cos x}{paire}
+  \ligne{Sinus}{\sin}{\sin(x+2k\pi)=\sin x}{impaire}
+  \ligne{Tangente}{\tan}{\tan(x+k\pi)=\tan x}{impaire, asymptote verticale en chaque $\frac{\pi}{2}+k\pi$}
+  \dessin[13cm]{Mathématiques/trigo_courbes}
+  \motscles{graphe, sinusoïde, périodicité, asymptote}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trigo-encadrements}{Encadrements}
+  \nature{propriété}
+  \formule{\sin x\leq x\leq\tan x}
+  \formule{\frac{2\,x}{\pi}\leq\sin x}
+  \condition{$0\leq x<\frac{\pi}{2}$ ; $\abs{\sin x}\leq\abs{x}$ pour tout $x$ réel.}
+  \dessin{Mathématiques/trigo_petits_angles}
+  \motscles{inégalité, Jordan, sin x inférieur à x}
+  \ajout
+\end{fiche}

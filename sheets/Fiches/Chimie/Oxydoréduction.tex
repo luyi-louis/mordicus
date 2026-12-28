@@ -1,0 +1,314 @@
+\Formulaire{Chimie}{Oxydoréduction et électrochimie}{Oxydoréduction}
+
+\Rubrique{Nombres d'oxydation et couples}
+
+\begin{fiche}{redox-nombre-oxydation}{Nombre d'oxydation}
+  \nature{formule}
+  \texte{Charge qu'aurait l'atome si chaque liaison donnait ses deux électrons au plus électronégatif. S'oxyder, c'est l'augmenter : $\mathrm{Red}\to\mathrm{Ox}$.}
+  \colonnes{Cas}{Nombre d'oxydation}{Exemple, exception}
+  \ligne{Corps simple}{}{0}{$\mathrm{H_2}$, $\mathrm{O_2}$, $\mathrm{Fe}$}
+  \ligne{Ion monoatomique}{}{\text{sa charge}}{$\mathrm{Fe^{3+}}$ : $+\mathrm{III}$}
+  \ligne{Alcalin : Li, Na, K}{}{+\mathrm{I}}{Dans un composé}
+  \ligne{Alcalino-terreux : Be, Mg, Ca}{}{+\mathrm{II}}{Dans un composé}
+  \ligne{Fluor}{}{-\mathrm{I}}{Dans un composé, toujours}
+  \ligne{Hydrogène}{}{+\mathrm{I}}{$-\mathrm{I}$ dans un hydrure, $\mathrm{NaH}$}
+  \ligne{Oxygène}{}{-\mathrm{II}}{$-\mathrm{I}$ dans un peroxyde, $\mathrm{H_2O_2}$}
+  \formule{\sum_i n_i\;\mathrm{n.o.}(\mathrm{A}_i)=z}
+  \avec{$z$ charge de l'édifice : $0$ pour une molécule. $\mathrm{MnO_4^-}$ : $x+4\times(-2)=-1$, donc $\mathrm{Mn}$ à $+\mathrm{VII}$.}
+  \motscles{degré d'oxydation, état d'oxydation, règles}
+\end{fiche}
+
+\begin{fiche}{redox-couple}{Couple oxydant-réducteur}
+  \nature{définition}
+  \formule{\alpha\,\mathrm{Ox}+n\,\e^-+m\,\mathrm{H^+}\rightleftharpoons\beta\,\mathrm{Red}+q\,\mathrm{H_2O}}
+  \texte{De gauche à droite, réduction : l'oxydant capte des électrons. De droite à gauche, oxydation : le réducteur en cède.}
+  \dessin{Chimie/redox_echange}
+  \voir{redox-equilibrer}
+  \motscles{oxydant, réducteur, demi-équation, oxydation, réduction}
+\end{fiche}
+
+\begin{fiche}{redox-dismutation}{Dismutation et médiamutation}
+  \nature{définition}
+  \texte{Dismutation : un même élément, à un seul nombre d'oxydation, passe à la fois à un plus haut et à un plus bas.}
+  \formule{\mathrm{3Cl_2+6HO^-\to5Cl^-+ClO_3^-+3H_2O}}
+  \texte{Médiamutation : la réaction inverse, deux nombres d'oxydation en donnent un seul, intermédiaire.}
+  \formule{\mathrm{2Fe^{3+}+Fe\to3Fe^{2+}}}
+  \texte{L'espèce intermédiaire $\mathrm{M}$ se dismute si $E^\circ(\mathrm{M/Red})>E^\circ(\mathrm{Ox/M})$.}
+  \voir{redox-diagonale-exemple, redox-frost}
+  \motscles{disproportionation, rétrodismutation, chlore, fer}
+\end{fiche}
+
+\Rubrique{Potentiels}
+
+\begin{fiche}{redox-nernst}{Loi de Nernst}
+  \nature{loi}
+  \formule{E=E^\circ+\frac{RT}{nF}\,\ln\frac{a(\mathrm{Ox})^\alpha\,h^m}{a(\mathrm{Red})^\beta}}
+  \texte{À $25\ ^\circ\mathrm{C}$ :}
+  \formule{E=E^\circ+\frac{0{,}059}{n}\,\log\frac{a(\mathrm{Ox})^\alpha}{a(\mathrm{Red})^\beta}-0{,}059\,\frac{m}{n}\,\mathrm{pH}}
+  \avec{demi-équation $\alpha\,\mathrm{Ox}+n\,\e^-+m\,\mathrm{H^+}\rightleftharpoons\beta\,\mathrm{Red}+\ldots$, écrite en milieu acide ; $h=a(\mathrm{H^+})$ ; $F=96\,485\ \mathrm{C\cdot mol^{-1}}$ ; $\frac{RT\ln10}{F}=0{,}0592$ V, souvent arrondi à $0{,}06$. $E^\circ$ : potentiel quand toutes les activités valent $1$.}
+  \voir{redox-nernst-exemples, thermochimie-activites}
+  \motscles{potentiel d'électrode, Nernst, 0,06, potentiel standard, faraday}
+\end{fiche}
+
+\begin{fiche}{redox-nernst-exemples}{Loi de Nernst, cas usuels}
+  \nature{formule}
+  \texte{À $25\ ^\circ\mathrm{C}$, concentrations en $\mathrm{mol\cdot L^{-1}}$, pressions en bar, $0{,}059$ arrondi à $0{,}06$ :}
+  \colonnes{Couple}{Potentiel}{Remarque}
+  \ligne{Métal et son ion, $\mathrm{Cu^{2+}/Cu}$}{}{E^\circ+0{,}03\log[\mathrm{Cu^{2+}}]}{Métal : activité $1$}
+  \ligne{Deux ions, $\mathrm{Fe^{3+}/Fe^{2+}}$}{}{E^\circ+0{,}06\log\frac{[\mathrm{Fe^{3+}}]}{[\mathrm{Fe^{2+}}]}}{}
+  \ligne{Gaz oxydant, $\mathrm{Cl_2/Cl^-}$}{}{E^\circ+0{,}03\log\frac{P_{\mathrm{Cl_2}}}{[\mathrm{Cl^-}]^2}}{}
+  \ligne{Oxydant oxygéné, $\mathrm{MnO_4^-/Mn^{2+}}$}{}{E^\circ+0{,}012\log\frac{[\mathrm{MnO_4^-}]}{[\mathrm{Mn^{2+}}]}-0{,}096\,\mathrm{pH}}{$n=5$, $m=8$}
+  \ligne{Eau oxydée, dioxygène, $\mathrm{O_2/H_2O}$}{}{1{,}23+0{,}015\log P_{\mathrm{O_2}}-0{,}06\,\mathrm{pH}}{$\mathrm{O_2+4H^++4e^-=2H_2O}$}
+  \ligne{Eau réduite, dihydrogène, $\mathrm{H^+/H_2}$}{}{-0{,}03\log P_{\mathrm{H_2}}-0{,}06\,\mathrm{pH}}{$\mathrm{2H^++2e^-=H_2}$}
+  \ligne{Sel peu soluble, $\mathrm{AgCl/Ag}$}{}{0{,}22-0{,}06\log[\mathrm{Cl^-}]}{Voir le calcul de $E^\circ$}
+  \voir{redox-potentiel-apparent}
+  \motscles{dioxygène, dihydrogène, permanganate, chlorure d'argent, couples de l'eau}
+\end{fiche}
+
+\begin{fiche}{redox-potentiels-standard}{Potentiels standard à $25\ ^\circ\mathrm{C}$}
+  \nature{formule}
+  \formule{\begin{array}{cc|cc} \text{Couple} & E^\circ\ (\mathrm{V}) & \text{Couple} & E^\circ\ (\mathrm{V})\\ \hline \mathrm{F_2/F^-} & 2{,}87 & \mathrm{Cu^{2+}/Cu} & 0{,}34\\ \mathrm{S_2O_8^{2-}/SO_4^{2-}} & 2{,}01 & \mathrm{AgCl/Ag} & 0{,}22\\ \mathrm{H_2O_2/H_2O} & 1{,}78 & \mathrm{S_4O_6^{2-}/S_2O_3^{2-}} & 0{,}08\\ \mathrm{Ce^{4+}/Ce^{3+}} & 1{,}72 & \mathrm{H^+/H_2} & 0\\ \mathrm{MnO_4^-/Mn^{2+}} & 1{,}51 & \mathrm{Pb^{2+}/Pb} & -0{,}13\\ \mathrm{Cl_2/Cl^-} & 1{,}36 & \mathrm{Ni^{2+}/Ni} & -0{,}26\\ \mathrm{Cr_2O_7^{2-}/Cr^{3+}} & 1{,}33 & \mathrm{Fe^{2+}/Fe} & -0{,}44\\ \mathrm{O_2/H_2O} & 1{,}23 & \mathrm{Zn^{2+}/Zn} & -0{,}76\\ \mathrm{Ag^+/Ag} & 0{,}80 & \mathrm{Al^{3+}/Al} & -1{,}66\\ \mathrm{Fe^{3+}/Fe^{2+}} & 0{,}77 & \mathrm{Mg^{2+}/Mg} & -2{,}37\\ \mathrm{O_2/H_2O_2} & 0{,}70 & \mathrm{Na^+/Na} & -2{,}71\\ \mathrm{I_2/I^-} & 0{,}54 & \mathrm{Li^+/Li} & -3{,}04 \end{array}}
+  \texte{Par rapport à l'électrode standard à hydrogène (ESH). Plus $E^\circ$ est haut, plus l'oxydant est fort ; plus il est bas, plus le réducteur est fort.}
+  \texte{Les tables divergent pour $\mathrm{Cr_2O_7^{2-}}$, de $1{,}23$ à $1{,}36\ \mathrm V$, et $\mathrm{Ce^{4+}}$, de $1{,}61$ à $1{,}72\ \mathrm V$ : prendre la valeur de l'énoncé.}
+  \dessin{Chimie/redox_echelle}
+  \motscles{table, échelle, oxydant fort, réducteur fort, classification électrochimique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-constante}{Constante d'équilibre d'une réaction d'oxydoréduction}
+  \nature{formule}
+  \texte{$n_2\,\mathrm{Ox_1}+n_1\,\mathrm{Red_2}\rightleftharpoons n_2\,\mathrm{Red_1}+n_1\,\mathrm{Ox_2}$, électrons échangés $n=n_1n_2$ :}
+  \formule{\log K^\circ=\frac{n\,(E_1^\circ-E_2^\circ)}{0{,}06}}
+  \texte{Le couple 1 est celui de l'oxydant qui réagit. Quasi totale si $K^\circ>10^4$, soit $E_1^\circ-E_2^\circ>\frac{0{,}24}{n}$ V ; presque nulle si $K^\circ<10^{-4}$.}
+  \avec{$25\ ^\circ\mathrm{C}$, $E^\circ$ en V ; si $n_1$ et $n_2$ ont un diviseur commun, simplifier l'équation et prendre $n$ égal à leur plus petit multiple commun.}
+  \dessin{Chimie/redox_gamma}
+  \voir{redox-enthalpie-libre}
+  \motscles{règle du gamma, réaction totale, quantitative, prévoir une réaction}
+\end{fiche}
+
+\begin{fiche}{redox-enthalpie-libre}{Enthalpie libre et potentiels}
+  \nature{formule}
+  \texte{Demi-équation écrite dans le sens de la réduction, puis réaction complète :}
+  \formule{\Delta_{\mathrm r}G_{1/2}^\circ=-n\,F\,E^\circ\qquad\Delta_{\mathrm r}G=-n\,F\,(E_1-E_2)=-n\,F\,e}
+  \texte{À $T$ et $P$ constantes, $\delta W_{\text{él}}$ travail électrique reçu :}
+  \formule{\Delta_{\mathrm r}G=\frac{\dbar W_{\text{él}}}{\dd\xi}-T\,\frac{\dbar S_c}{\dd\xi}}
+  \formule{\dbar S_c\geq0\ \Rightarrow\ \Delta_{\mathrm r}G\leq\frac{\dbar W_{\text{él}}}{\dd\xi}\quad(\dd\xi>0)}
+  \avec{$n$ électrons échangés dans l'équation écrite ; $e=E_1-E_2$ en V. $1$ V et $1$ mole d'électrons : $96{,}5$ kJ.}
+  \voir{thermochimie-entropie-creee, redox-temperature}
+  \motscles{travail électrique, énergie récupérable, delta rG, faraday}
+\end{fiche}
+
+\begin{fiche}{redox-diagonale}{Potentiel standard par combinaison}
+  \nature{formule}
+  \texte{Demi-équations 1, 2 et 3, avec $(3)=\mu\,(1)+\beta\,(2)$ : ce sont les enthalpies libres qui s'ajoutent, pas les potentiels.}
+  \formule{\Delta_{\mathrm r}G_3^\circ=\mu\,\Delta_{\mathrm r}G_1^\circ+\beta\,\Delta_{\mathrm r}G_2^\circ}
+  \formule{E_3^\circ=\frac{\mu\,n_1\,E_1^\circ+\beta\,n_2\,E_2^\circ}{n_3}}
+  \avec{$n_3=\mu\,n_1+\beta\,n_2$.}
+  \voir{redox-diagonale-exemple}
+  \motscles{règle de la diagonale, Latimer, potentiel inconnu, Luther}
+\end{fiche}
+
+\begin{fiche}{redox-potentiel-apparent}{Potentiel standard d'un sel ou d'un complexe}
+  \nature{formule}
+  \texte{L'ion oxydant $\mathrm{M}^{n+}$ est bloqué dans un précipité $\mathrm{MX}_n$ ou un complexe $\mathrm{ML}_q$ : le potentiel baisse.}
+  \formule{E^\circ(\mathrm{MX}_n/\mathrm{M})=E^\circ(\mathrm{M}^{n+}/\mathrm{M})-\frac{0{,}06}{n}\,\mathrm{p}K_s}
+  \formule{E^\circ(\mathrm{ML}_q/\mathrm{M})=E^\circ(\mathrm{M}^{n+}/\mathrm{M})-\frac{0{,}06}{n}\,\log\beta_q}
+  \texte{$\mathrm{AgCl/Ag}$ : $0{,}80-0{,}059\times9{,}75=0{,}22$ V. Si c'est le réducteur qu'on complexe, le potentiel monte.}
+  \motscles{chlorure d'argent, complexation, précipitation, stabilisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-frost}{Diagrammes de Latimer et de Frost}
+  \nature{formule}
+  \texte{Latimer : les espèces d'un élément par nombre d'oxydation décroissant, $E^\circ$ sur chaque flèche. Frost : en ordonnée, avec $n$ le nombre d'oxydation,}
+  \formule{y(n)=n\,E^\circ(\text{espèce}/\text{élément})=\frac{\Delta_{\mathrm f}G}{F}}
+  \texte{Pente d'un segment : $E^\circ$ du couple. Point au-dessus du segment qui joint deux espèces : il se dismute en elles. En dessous : elles réagissent pour le former. Point le plus bas : espèce la plus stable.}
+  \texte{Manganèse, pH $0$ : $\mathrm{Mn^{3+}}$ et $\mathrm{MnO_4^{2-}}$ se dismutent.}
+  \dessin{Chimie/redox_frost}
+  \niveau{L2}
+  \motscles{stabilité, dismutation, manganèse, enthalpie libre de formation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Piles}
+
+\begin{fiche}{redox-pile}{Pile Daniell}
+  \nature{formule}
+  \formule{(-)\ \mathrm{Zn\,|\,Zn^{2+}\,||\,Cu^{2+}\,|\,Cu}\ (+)}
+  \formule{\mathrm{Zn+Cu^{2+}\to Zn^{2+}+Cu}}
+  \formule{e=E_+-E_-=1{,}10+0{,}03\log\frac{[\mathrm{Cu^{2+}}]}{[\mathrm{Zn^{2+}}]}}
+  \texte{Anode : oxydation, ici le pôle $-$. Cathode : réduction, le pôle $+$. Dans le fil, les électrons vont du $-$ au $+$, le courant du $+$ au $-$.}
+  \texte{Pont salin : il ferme le circuit et garde les solutions neutres, par des ions qui ne réagissent avec rien ($\mathrm{K^+}$, $\mathrm{NO_3^-}$).}
+  \dessin{Chimie/redox_daniell}
+  \motscles{fem, anode, cathode, pont salin, zinc, cuivre}
+\end{fiche}
+
+\begin{fiche}{redox-fonctionnement}{Pile ou électrolyseur}
+  \nature{formule}
+  \texte{$U$ tension aux bornes, $e$ force électromotrice, dans le même sens ; $\xi$ avancement de la réaction spontanée :}
+  \formule{\Delta_{\mathrm r}G\,\dd\xi\leq-n\,F\,U\,\dd\xi\ \Rightarrow\ (e-U)\,\dd\xi\geq0}
+  \formule{\begin{array}{c|ccc} & U & \dd\xi & \text{Énergie électrique}\\ \hline \text{Pile} & 0\leq U<e & >0 & \text{fournie}\\ \text{Équilibre} & U=e & 0 & \text{aucune}\\ \text{Électrolyse} & U>e & <0 & \text{reçue} \end{array}}
+  \texte{$U$ n'est donnée par la loi de Nernst que si aucun courant ne circule : $U=e$.}
+  \dessin{Chimie/redox_cellule}
+  \voir{electrochimie-tension}
+  \motscles{générateur, récepteur, électrolyse, charge, décharge}
+\end{fiche}
+
+\begin{fiche}{redox-capacite}{Quantité d'électricité d'une pile}
+  \nature{formule}
+  \formule{Q=I\,\Delta t=n\,F\,\xi\qquad Q_{\max}=n\,F\,\xi_{\max}}
+  \avec{$Q$ en C ; $1\ \mathrm{A\cdot h}=3600$ C ; $n$ électrons échangés par équation.}
+  \texte{$1$ g de zinc : $\frac{2\times96\,485}{65{,}4}=2950\ \mathrm{C}=0{,}82\ \mathrm{A\cdot h}$.}
+  \voir{electrochimie-faraday}
+  \motscles{capacité, ampère-heure, durée de vie, avancement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-pile-concentration}{Pile de concentration}
+  \nature{formule}
+  \texte{Même couple $\mathrm{M}^{n+}/\mathrm{M}$ des deux côtés, concentrations $c_1>c_2$ :}
+  \formule{e=\frac{RT}{nF}\,\ln\frac{c_1}{c_2}=\frac{0{,}06}{n}\,\log\frac{c_1}{c_2}}
+  \texte{Pôle $+$ du côté le plus concentré. Elle s'arrête quand les concentrations sont égales. Même principe : électrode de verre, $0{,}059$ V par unité de pH ; potentiel d'une membrane cellulaire.}
+  \dessin{Chimie/redox_pile_concentration}
+  \motscles{électrode de verre, potentiel de membrane, concentration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-temperature}{Entropie et enthalpie par une pile}
+  \nature{formule}
+  \formule{\Delta_{\mathrm r}S^\circ=n\,F\,\frac{\dd e^\circ}{\dd T}\qquad\Delta_{\mathrm r}H^\circ=n\,F\left(T\,\frac{\dd e^\circ}{\dd T}-e^\circ\right)}
+  \texte{Mesurer $e^\circ$ à plusieurs températures donne donc les trois grandeurs de réaction. $\frac{\dd e^\circ}{\dd T}$ : quelques $0{,}1\ \mathrm{mV\cdot K^{-1}}$.}
+  \niveau{L2}
+  \motscles{coefficient de température, thermodynamique d'une pile}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-electrodes-reference}{Électrodes de référence}
+  \nature{formule}
+  \texte{À $25\ ^\circ\mathrm{C}$, par rapport à l'ESH :}
+  \colonnes{Électrode}{Potentiel, en V}{Constitution}
+  \ligne{Standard à hydrogène, ESH}{}{0\text{ par définition}}{$\mathrm{H^+/H_2}$, activités $1$ ; idéale, jamais réalisée}
+  \ligne{Argent et chlorure d'argent}{}{0{,}197}{$\mathrm{KCl}$ saturé}
+  \ligne{Calomel saturée, ECS}{}{0{,}241}{$\mathrm{Hg_2Cl_2/Hg}$, $\mathrm{KCl}$ saturé}
+  \ligne{Sulfate mercureux, ESM}{}{0{,}65}{$\mathrm{Hg_2SO_4/Hg}$, $\mathrm{K_2SO_4}$ saturé ; sans chlorure}
+  \formule{E_{/\mathrm{ESH}}=E_{/\mathrm{ECS}}+0{,}241\ \mathrm{V}}
+  \dessin[.42\linewidth]{Chimie/redox_esh}
+  \dessin[.42\linewidth]{Chimie/redox_ecs}
+  \motscles{ESH, ECS, calomel, chlorure d'argent, référence}
+\end{fiche}
+
+\begin{fiche}{redox-types-electrodes}{Trois espèces d'électrodes}
+  \nature{définition}
+  \texte{Première : métal dans une solution de ses ions, $\mathrm{Cu\,|\,Cu^{2+}}$. Deuxième : métal couvert d'un de ses sels peu solubles, $\mathrm{Ag\,|\,AgCl\,|\,Cl^-}$ ; son potentiel suit l'anion et reste stable, d'où son emploi en référence. Troisième : métal inerte qui échange les électrons, $\mathrm{Pt\,|\,Fe^{3+},Fe^{2+}}$.}
+  \dessin{Chimie/redox_types_electrodes}
+  \motscles{électrode de première espèce, électrode inerte, platine}
+  \ajout
+\end{fiche}
+
+\Rubrique{Diagrammes potentiel-pH}
+
+\begin{fiche}{redox-ph-eau}{Diagramme potentiel-pH de l'eau}
+  \nature{formule}
+  \texte{$\mathrm{O_2+4H^++4e^-=2H_2O}$ et $\mathrm{2H^++2e^-=H_2}$, gaz sous $1$ bar :}
+  \formule{E_{\mathrm{O_2/H_2O}}=1{,}23-0{,}06\,\mathrm{pH}}
+  \formule{E_{\mathrm{H^+/H_2}}=-0{,}06\,\mathrm{pH}}
+  \texte{Entre les deux droites, l'eau est stable. Un oxydant au-dessus oxyde l'eau en $\mathrm{O_2}$ ; un réducteur en dessous la réduit en $\mathrm{H_2}$ (souvent très lentement).}
+  \dessin{Chimie/redox_ph_eau}
+  \voir{electrochimie-mur-eau}
+  \motscles{Pourbaix, stabilité de l'eau, dioxygène, dihydrogène}
+\end{fiche}
+
+\begin{fiche}{redox-ph-frontieres}{Frontières d'un diagramme potentiel-pH}
+  \nature{formule}
+  \texte{Équilibre $\mathrm{Ox}+n\,\e^-+m\,\mathrm{H^+}\rightleftharpoons\mathrm{Red}+\ldots$ :}
+  \formule{\begin{array}{c|cc} \text{Échange} & \text{Frontière} & \text{Exemple}\\ \hline \e^-\text{ seuls} & \text{horizontale} & \mathrm{Fe^{3+}/Fe^{2+}}\\ \mathrm{H^+}\text{ seuls} & \text{verticale} & \mathrm{Fe(OH)_3/Fe^{3+}}\\ \text{Les deux} & \text{pente }-0{,}06\,\frac{m}{n} & \mathrm{Fe(OH)_3/Fe^{2+}} \end{array}}
+  \texte{En haut, les espèces les plus oxydées ; à droite, les plus basiques. Deux espèces sans domaine commun réagissent.}
+  \dessin{Chimie/redox_ph_fer}
+  \voir{redox-ph-methode}
+  \motscles{Pourbaix, pente, prédominance, existence, fer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-zones-corrosion}{Immunité, corrosion, passivité}
+  \nature{définition}
+  \texte{Immunité : le métal est stable. Corrosion : un ion dissous est stable. Passivité : un oxyde ou un hydroxyde solide est stable et peut protéger, s'il adhère et couvre bien.}
+  \texte{Convention de tracé pour la corrosion : $10^{-6}\ \mathrm{mol\cdot L^{-1}}$ d'ions dissous.}
+  \voir{electrochimie-corrosion}
+  \motscles{passivation, Pourbaix, oxyde protecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{redox-ph-zinc-cuivre}{Diagrammes du zinc et du cuivre}
+  \nature{propriété}
+  \texte{Concentration de tracé $0{,}01\ \mathrm{mol\cdot L^{-1}}$. En orange, les droites de l'eau. Verticales : pH $6{,}5$ et $13{,}75$ pour le zinc, $5$ pour le cuivre.}
+  \formule{\begin{array}{c|c||c|c} \text{Zinc} & E\ (\mathrm V) & \text{Cuivre} & E\ (\mathrm V)\\ \hline \mathrm{Zn^{2+}/Zn} & -0{,}82 & \mathrm{Cu^{2+}/Cu} & 0{,}28\\ \mathrm{Zn(OH)_2/Zn} & -0{,}43-0{,}06\,\mathrm{pH} & \mathrm{Cu^{2+}/Cu_2O} & 0{,}10+0{,}06\,\mathrm{pH}\\ \mathrm{[Zn(OH)_4]^{2-}/Zn} & 0{,}40-0{,}12\,\mathrm{pH} & \mathrm{Cu(OH)_2/Cu_2O} & 0{,}70-0{,}06\,\mathrm{pH}\\ & & \mathrm{Cu_2O/Cu} & 0{,}46-0{,}06\,\mathrm{pH} \end{array}}
+  \texte{Zinc : son domaine est tout entier sous celui de l'eau, il la réduit (lentement s'il est pur) ; amphotère, il se dissout aussi en milieu très basique. Cuivre : il coexiste avec l'eau, seul un oxydant comme $\mathrm{O_2}$ l'attaque ; $\mathrm{Cu^+}$ n'a pas de domaine, il se dismute, mais $\mathrm{Cu_2O}$ en a un au-dessus de pH $3$.}
+  \avec{$\mathrm{p}K_s$ : $\mathrm{Zn(OH)_2}$ $17$, $\mathrm{Cu(OH)_2}$ $20$ ; $\frac12\mathrm{Cu_2O}+\frac12\mathrm{H_2O}\rightleftharpoons\mathrm{Cu^++HO^-}$ $15$ ; $\log\beta_4(\mathrm{Zn})=15{,}5$.}
+  \dessin{Chimie/redox_ph_zinc_cuivre}
+  \voir{redox-ph-frontieres, redox-diagonale-exemple}
+  \motscles{Pourbaix, amphotère, zincate, oxyde de cuivre, stabilité}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dosages}
+
+\begin{fiche}{redox-dosage}{Dosage par oxydoréduction}
+  \nature{formule}
+  \texte{$n_2\,\mathrm{Ox_1}+n_1\,\mathrm{Red_2}\to\ldots$ ; à l'équivalence, autant d'électrons cédés que captés :}
+  \formule{n_1\,n(\mathrm{Ox_1})=n_2\,n(\mathrm{Red_2})}
+  \formule{E_{\mathrm{eq}}=\frac{n_1\,E_1^\circ+n_2\,E_2^\circ}{n_1+n_2}}
+  \texte{Demi-équivalence : $E=E_2^\circ$, couple titré ; double équivalence : $E=E_1^\circ$, couple titrant.}
+  \condition{$E_{\mathrm{eq}}$ : ni $\mathrm{H^+}$ ni polynucléaire dans les demi-équations.}
+  \avec{figure : $\mathrm{Fe^{2+}}$ titré par $\mathrm{Ce^{4+}}$ dans l'acide sulfurique, potentiels apparents $E_1=1{,}44$ V, $E_2=0{,}68$ V, $E_{\mathrm{eq}}=1{,}06$ V.}
+  \dessin{Chimie/redox_dosage}
+  \motscles{potentiométrie, manganimétrie, iodométrie, cérimétrie, équivalence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{redox-equilibrer}{Équilibrer une demi-équation}
+  \nature{méthode}
+  \texte{\textbf{1.} L'élément qui change. \textbf{2.} $\mathrm{O}$ avec $\mathrm{H_2O}$. \textbf{3.} $\mathrm{H}$ avec $\mathrm{H^+}$. \textbf{4.} La charge avec $\e^-$. \textbf{5.} Multiplier pour éliminer les électrons. En milieu basique, ajouter à la fin $\mathrm{HO^-}$ des deux côtés pour changer $\mathrm{H^+}$ en $\mathrm{H_2O}$.}
+  \formule{\mathrm{MnO_4^-+8H^++5e^-=Mn^{2+}+4H_2O}}
+  \formule{\mathrm{MnO_4^-+5Fe^{2+}+8H^+\to Mn^{2+}+5Fe^{3+}+4H_2O}}
+  \motscles{demi-équation, permanganate, étapes, milieu basique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-iodometrie}{Dosage iodométrique de l'eau de Javel}
+  \nature{méthode}
+  \texte{\textbf{1.} Excès d'iodure, en milieu acide : l'oxydant libère autant de diiode qu'il y a d'hypochlorite.}
+  \formule{\mathrm{ClO^-+2I^-+2H^+\to I_2+Cl^-+H_2O}}
+  \texte{\textbf{2.} Doser le diiode par le thiosulfate ; empois d'amidon près de la fin, le bleu disparaît.}
+  \formule{\mathrm{I_2+2S_2O_3^{2-}\to2I^-+S_4O_6^{2-}}}
+  \formule{n(\mathrm{ClO^-})=n(\mathrm{I_2})=\frac12\,n(\mathrm{S_2O_3^{2-}})}
+  \texte{$10{,}0$ mL de solution, $12{,}0$ mL de thiosulfate à $0{,}100\ \mathrm{mol\cdot L^{-1}}$ : $[\mathrm{ClO^-}]=0{,}060\ \mathrm{mol\cdot L^{-1}}$. Jamais d'acide sur l'eau de Javel sans iodure : elle dégage $\mathrm{Cl_2}$, toxique.}
+  \voir{solution-dosage-types, redox-dosage}
+  \motscles{diiode, thiosulfate, hypochlorite, amidon, titrage indirect}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-diagonale-exemple}{Potentiels du cuivre et dismutation de $\mathrm{Cu^+}$}
+  \nature{méthode}
+  \texte{$\mathrm{Cu^{2+}/Cu^+}$ : $0{,}16$ V ; $\mathrm{Cu^+/Cu}$ : $0{,}52$ V.}
+  \formule{E^\circ(\mathrm{Cu^{2+}/Cu})=\frac{1\times0{,}16+1\times0{,}52}{2}=0{,}34\ \mathrm{V}}
+  \formule{\mathrm{2Cu^+\rightleftharpoons Cu^{2+}+Cu}\qquad K^\circ=10^{\frac{0{,}52-0{,}16}{0{,}06}}=10^{6}}
+  \texte{$\mathrm{Cu^+}$ se dismute dans l'eau ; un précipité ($\mathrm{CuCl}$, $\mathrm{Cu_2O}$) ou un complexe le stabilise.}
+  \motscles{cuivre I, dismutation, combinaison, exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{redox-ph-methode}{Construire le diagramme du fer}
+  \nature{méthode}
+  \texte{Concentration de tracé $0{,}01\ \mathrm{mol\cdot L^{-1}}$, $\mathrm{p}K_s=15$ et $38$. \textbf{1.} Classer par nombre d'oxydation : $\mathrm{Fe}$ ; $\mathrm{Fe^{2+}}$, $\mathrm{Fe(OH)_2}$ ; $\mathrm{Fe^{3+}}$, $\mathrm{Fe(OH)_3}$. \textbf{2.} Verticales, début de précipitation : $\mathrm{pH}=2{,}0$ et $7{,}5$. \textbf{3.} Départ des droites à pH $0$ :}
+  \formule{E_{\mathrm{Fe^{3+}/Fe^{2+}}}=0{,}77\ \mathrm{V}\qquad E_{\mathrm{Fe^{2+}/Fe}}=-0{,}44+0{,}03\log0{,}01=-0{,}50\ \mathrm{V}}
+  \texte{\textbf{4.} Continuer avec les pentes, sans rupture aux verticales :}
+  \formule{\mathrm{Fe(OH)_3/Fe^{2+}}:\ E=0{,}77-0{,}18\,(\mathrm{pH}-2)}
+  \formule{\mathrm{Fe(OH)_3/Fe(OH)_2}:\ E=-0{,}22-0{,}06\,(\mathrm{pH}-7{,}5)}
+  \formule{\mathrm{Fe(OH)_2/Fe}:\ E=-0{,}50-0{,}06\,(\mathrm{pH}-7{,}5)}
+  \voir{solution-solubilite-ph}
+  \motscles{Pourbaix, étapes, fer, hydroxyde}
+  \ajout
+\end{fiche}

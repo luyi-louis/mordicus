@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' data:">
+<title>Mordicus</title>
+<link rel="stylesheet" href="app.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<header id="bar">
+  <button id="back" aria-label="Retour" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="title"></h1>
+  <button id="hide" aria-label="Réviser : masquer les formules" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20L20 4"/></svg></button>
+  <button id="search" aria-label="Chercher"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+</header>
+<main id="views"></main>
+<nav id="tabs" aria-label="Onglets">
+  <a href="#/" data-tab="sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg>Formulaire</a>
+  <a href="#/learn/*" data-tab="contest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5L1.5 9.5 12 14.5l10.5-5zM6 11.7v5c3.5 2.7 8.5 2.7 12 0v-5M22.5 9.5v6"/></svg>Concours</a>
+  <a href="#/analysis" data-tab="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17h17M8 17v-4M12.5 17V7.5M17 17v-7"/></svg>Analyse</a>
+  <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>Paramètres</a>
+</nav>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Agrandissement" hidden><div id="zoomed"></div><button id="close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<script src="content/content.js"></script>
+<script src="history.js"></script>
+<script src="app.js"></script>
+<script src="vendor/tex-svg-full.js" async></script>
+</body>
+</html>

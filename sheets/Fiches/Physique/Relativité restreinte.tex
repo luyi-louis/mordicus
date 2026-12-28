@@ -1,0 +1,841 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Relativité}{Relativité restreinte}
+
+\Rubrique{Changer de référentiel}
+
+\begin{fiche}{relativite-lorentz}{Transformation de Lorentz}
+  \nature{formule}
+  \colonnes{Coordonnée}{De $\mathcal R$ vers $\mathcal R'$}{De $\mathcal R'$ vers $\mathcal R$}
+  \ligne{Temps}{}{c\,t'=\gamma\,(c\,t-\beta\,x)}{$c\,t=\gamma\,(c\,t'+\beta\,x')$}
+  \ligne{Le long de $V$}{}{x'=\gamma\,(x-\beta\,c\,t)}{$x=\gamma\,(x'+\beta\,c\,t')$}
+  \ligne{En travers}{}{y'=y\qquad z'=z}{$y=y'$, $z=z'$}
+  \ligne{Matrice}{}{\begin{pmatrix}c\,t'\\ x'\end{pmatrix}=\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}\begin{pmatrix}c\,t\\ x\end{pmatrix}}{changer $\beta$ en $-\beta$}
+  \condition{$\mathcal R'$ va à la vitesse constante $\vv V=V\,\vv{u_x}$ dans $\mathcal R$ ; axes parallèles ; $O$ et $O'$ confondus à $t=t'=0$.}
+  \avec{$\beta=\frac Vc$, $\gamma=\frac{1}{\sqrt{1-\beta^2}}$. Si $V\ll c$ et $\abs x\ll\frac{c^2}{V}\,t$ : Galilée, $x'=x-V\,t$ et $t'=t$.}
+  \dessin{Physique/relat_referentiels}
+  \voir{relativite-gamma, relativite-lorentz-quelconque, point-composition}
+  \motscles{changement de référentiel, boost, Galilée, référentiel galiléen, Einstein}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-gamma}{Facteur de Lorentz}
+  \nature{formule}
+  \formule{\gamma=\frac{1}{\sqrt{1-\beta^2}}\geq1}
+  \formule{\beta=\frac vc=\sqrt{1-\frac{1}{\gamma^2}}}
+  \formule{\begin{array}{c|ccccc}\beta&0{,}1&0{,}6&0{,}8&0{,}866&0{,}99\\ \hline \gamma&1{,}005&1{,}25&1{,}67&2&7{,}09\end{array}}
+  \texte{Lent : $\gamma\simeq1+\frac{\beta^2}2$, à $0{,}3\,\%$ près jusqu'à $0{,}3\,c$. Rapide : $1-\beta\simeq\frac{1}{2\gamma^2}$.}
+  \avec{$\gamma$ sans unité. À $300\ \mathrm{km\cdot s^{-1}}$ : $\gamma-1=5\cdot10^{-7}$.}
+  \dessin{Physique/relat_gamma}
+  \motscles{gamma, beta, facteur relativiste, vitesse limite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-dilatation-durees}{Dilatation des durées}
+  \nature{formule}
+  \formule{\Delta t=\gamma\,\Delta\tau\geq\Delta\tau}
+  \texte{Une horloge qui se déplace bat plus lentement que celles devant lesquelles elle passe. L'effet est réciproque.}
+  \condition{$\Delta\tau$ sépare deux événements qui ont lieu au \emph{même endroit} de $\mathcal R'$.}
+  \avec{$\Delta\tau$ durée propre, lue sur une seule horloge ; $\Delta t$ lue sur deux horloges synchronisées de $\mathcal R$. Un avion à $900\ \mathrm{km\cdot h^{-1}}$ : $1{,}3$ ns par heure, effet de l'altitude à part.}
+  \dessin{Physique/relat_horloge}
+  \voir{relativite-technique-muon, relativite-temps-propre, relativite-jumeaux}
+  \motscles{ralentissement des horloges, temps propre, horloge de lumière, durée impropre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-contraction-longueurs}{Contraction des longueurs}
+  \nature{formule}
+  \formule{L=\frac{L_0}{\gamma}\leq L_0}
+  \texte{Dans le sens du mouvement seulement : rien ne change en travers. Un volume est donc divisé par $\gamma$ ; une densité de particules ou de charge, multipliée par $\gamma$.}
+  \condition{positions des deux bouts relevées au \emph{même instant} de $\mathcal R$.}
+  \avec{$L_0$ longueur propre, mesurée dans le référentiel où l'objet est au repos.}
+  \texte{C'est une mesure, pas une photo : la lumière des divers points ne part pas ensemble, et une sphère qui passe se photographie toujours ronde.}
+  \dessin{Physique/relat_contraction}
+  \voir{relativite-technique-grange}
+  \motscles{longueur propre, raccourcissement, règle, Fitzgerald}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-simultaneite}{Relativité de la simultanéité}
+  \nature{formule}
+  \formule{\Delta t'=-\gamma\,\frac{V\,\Delta x}{c^2}\quad\text{si}\quad\Delta t=0}
+  \texte{Deux événements simultanés dans $\mathcal R$, à deux endroits différents, ne le sont pas dans $\mathcal R'$. Des horloges de $\mathcal R'$ alignées sur $V$ et synchronisées paraissent décalées dans $\mathcal R$ : celle de l'arrière avance de $\frac{V\,L_0}{c^2}$.}
+  \avec{$L_0$ distance propre entre les horloges. Dessin : éclair au milieu d'un wagon, $V=0{,}5\,c$.}
+  \dessin{Physique/relat_simultaneite}
+  \voir{relativite-causalite}
+  \motscles{train d'Einstein, synchronisation, événements simultanés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-vitesses}{Composition des vitesses}
+  \nature{formule}
+  \colonnes{Composante}{De $\mathcal R'$ vers $\mathcal R$}{De $\mathcal R$ vers $\mathcal R'$}
+  \ligne{Le long de $V$}{}{v_x=\frac{v'_x+V}{1+\dfrac{v'_x\,V}{c^2}}}{$v'_x=\dfrac{v_x-V}{1-v_x\,V/c^2}$}
+  \ligne{En travers}{}{v_y=\frac{v'_y}{\gamma\left(1+\dfrac{v'_x\,V}{c^2}\right)}}{$v'_y=\dfrac{v_y}{\gamma\,(1-v_x\,V/c^2)}$}
+  \ligne{Facteur de Lorentz}{}{\gamma_v=\gamma\,\gamma_{v'}\left(1+\frac{v'_x\,V}{c^2}\right)}{}
+  \texte{$c$ composée avec n'importe quelle vitesse redonne $c$ ; deux vitesses plus petites que $c$ donnent une vitesse plus petite que $c$. $0{,}5\,c$ et $0{,}5\,c$ : $0{,}8\,c$. Même loi pour $v_z$ que pour $v_y$.}
+  \avec{$\gamma$ calculé avec $V$, $\gamma_v$ avec $v$, $\gamma_{v'}$ avec $v'$.}
+  \dessin{Physique/relat_vitesses}
+  \voir{relativite-fizeau, relativite-rapidite, point-composition}
+  \motscles{addition des vitesses, vitesse relative, vitesse limite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-postulats}{Postulats d'Einstein}
+  \nature{loi}
+  \texte{1. \textbf{Relativité} : les lois de la physique s'écrivent de la même façon dans tous les référentiels galiléens.}
+  \texte{2. \textbf{Lumière} : dans le vide, elle va à $c$ dans tous ces référentiels, dans toutes les directions, quelle que soit la vitesse de sa source.}
+  \texte{Avec un espace homogène et isotrope, ils imposent la transformation de Lorentz. Ils interdisent un temps absolu.}
+  \avec{$c=299\,792\,458\ \mathrm{m\cdot s^{-1}}$, valeur exacte : elle définit le mètre.}
+  \voir{relativite-michelson-morley, point-referentiel-galileen}
+  \motscles{principe de relativité, invariance de c, 1905, éther}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-lorentz-quelconque}{Lorentz dans une direction quelconque}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Temps}{}{c\,t'=\gamma\,\left(c\,t-\vv\beta\cdot\vv r\right)}{}
+  \ligne{Partie parallèle à $\vv V$}{}{\vv{r}'_\parallel=\gamma\,\left(\vv{r_\parallel}-\vv\beta\,c\,t\right)}{}
+  \ligne{Partie perpendiculaire}{}{\vv{r}'_\perp=\vv{r_\perp}}{}
+  \ligne{En une ligne}{}{\vv{r}'=\vv r+(\gamma-1)\,\frac{(\vv\beta\cdot\vv r)\,\vv\beta}{\beta^2}-\gamma\,\vv\beta\,c\,t}{}
+  \ligne{Vitesse relative de deux objets}{}{v_{\text{rel}}=\frac{\sqrt{\norme{\vv{v_1}-\vv{v_2}}^2-\frac{1}{c^2}\norme{\vv{v_1}\wedge\vv{v_2}}^2}}{1-\vv{v_1}\cdot\vv{v_2}/c^2}}{}
+  \texte{Deux transformations de directions différentes ne commutent pas ; leur composée est une transformation de Lorentz suivie d'une rotation (Wigner, précession de Thomas).}
+  \avec{$\vv\beta=\frac{\vv V}{c}$ ; $\vv{r_\parallel}=\frac{(\vv r\cdot\vv\beta)\,\vv\beta}{\beta^2}$.}
+  \voir{relativite-lorentz}
+  \motscles{boost général, vitesse relative, Wigner, Thomas, groupe de Lorentz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-rapidite}{Rapidité}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse}{}{\beta=\th\varphi}{}
+  \ligne{Facteur de Lorentz}{}{\gamma=\ch\varphi}{}
+  \ligne{Impulsion, $\frac{p}{m\,c}$}{}{\gamma\,\beta=\sh\varphi}{}
+  \ligne{Facteur Doppler}{}{\e^{\varphi}=\sqrt{\frac{1+\beta}{1-\beta}}}{}
+  \ligne{Vitesses de même direction}{}{\varphi=\varphi_1+\varphi_2}{}
+  \ligne{Lorentz}{}{\begin{pmatrix}c\,t'\\ x'\end{pmatrix}=\begin{pmatrix}\ch\varphi&-\sh\varphi\\-\sh\varphi&\ch\varphi\end{pmatrix}\begin{pmatrix}c\,t\\ x\end{pmatrix}}{}
+  \texte{Changer de référentiel, c'est tourner d'un angle hyperbolique $\varphi$, sans unité, de $-\infty$ à $+\infty$ : les vitesses ne s'ajoutent pas, les rapidités si.}
+  \dessin{Physique/relat_rapidite}
+  \voir{relativite-vitesses, relativite-doppler}
+  \motscles{rotation hyperbolique, argth, addition des rapidités}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-accelerations}{Transformation des accélérations}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Le long de $V$}{}{a'_x=\frac{a_x}{\gamma^3\,D^3}}{}
+  \ligne{En travers}{}{a'_y=\frac{1}{\gamma^2\,D^2}\left(a_y+\frac{V\,v_y}{c^2\,D}\,a_x\right)}{}
+  \ligne{Accélération propre}{}{\alpha=\gamma_v^3\,\sqrt{a^2-\frac{1}{c^2}\norme{\vv v\wedge\vv a}^2}}{}
+  \ligne{Mouvement rectiligne}{}{\alpha=\gamma_v^3\,a}{}
+  \ligne{Mouvement circulaire}{}{\alpha=\gamma_v^2\,\frac{v^2}{R}}{}
+  \texte{$\alpha$ est l'accélération que sent le voyageur, celle que lit un accéléromètre : la même pour tous.}
+  \avec{$D=1-\frac{v_x\,V}{c^2}$ ; $\gamma$ calculé avec $V$, $\gamma_v$ avec la vitesse $v$ de l'objet.}
+  \voir{relativite-fusee}
+  \motscles{accélération propre, accéléromètre, changement de référentiel}
+  \ajout
+\end{fiche}
+
+\Rubrique{Espace-temps}
+
+\begin{fiche}{relativite-intervalle}{Intervalle d'espace-temps}
+  \nature{formule}
+  \formule{\Delta s^2=c^2\,\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2}
+  \texte{La même valeur dans tous les référentiels galiléens. Son signe classe un couple d'événements :}
+  \colonnes{Genre}{Signe}{Conséquence}
+  \ligne{Temps}{}{\Delta s^2>0}{un référentiel les voit au même endroit ; ordre fixé ; durée propre $\frac{\Delta s}{c}$}
+  \ligne{Lumière}{}{\Delta s^2=0}{un signal lumineux les relie}
+  \ligne{Espace}{}{\Delta s^2<0}{un référentiel les voit simultanés ; distance propre $\sqrt{-\Delta s^2}$ ; aucun lien de cause}
+  \avec{signes $(+,-,-,-)$, comme partout dans ces fiches ; d'autres livres prennent l'opposé.}
+  \voir{relativite-causalite, relativite-quadri-produit}
+  \motscles{invariant relativiste, genre temps, genre espace, genre lumière, Minkowski}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-temps-propre}{Temps propre}
+  \nature{formule}
+  \formule{\dd\tau=\frac{\dd s}{c}=\sqrt{1-\frac{v(t)^2}{c^2}}\;\dd t}
+  \formule{\Delta\tau=\int_{t_1}^{t_2}\sqrt{1-\frac{v(t)^2}{c^2}}\;\dd t\leq t_2-t_1}
+  \texte{Ce que marque la montre du voyageur, quelle que soit son accélération. Entre deux événements donnés, c'est le mouvement rectiligne uniforme qui prend le \emph{plus} de temps propre.}
+  \avec{$v(t)$ vitesse du voyageur dans un référentiel galiléen.}
+  \voir{relativite-jumeaux, relativite-dilatation-durees}
+  \motscles{horloge, montre, ligne d'univers, durée propre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-jumeaux}{Jumeaux de Langevin}
+  \nature{formule}
+  \formule{T_{\text{Terre}}=\frac{2\,d}{v}}
+  \formule{T_{\text{voyageur}}=\frac{T_{\text{Terre}}}{\gamma}}
+  \texte{Celui qui fait demi-tour revient plus jeune. Pas de symétrie : lui seul change de référentiel galiléen, et le sent. Au demi-tour, son \og maintenant \fg{} saute sur Terre de $1{,}8$ à $8{,}2$ ans.}
+  \condition{vitesse constante à l'aller et au retour, demi-tour bref.}
+  \texte{Dessin : $d=4$ al, $v=0{,}8\,c$, $\gamma=\frac53$ ; $10$ ans sur Terre, $6$ pour le voyageur. Vérifié en 1971 avec des horloges au césium dans des avions de ligne (Hafele et Keating).}
+  \dessin{Physique/relat_jumeaux}
+  \voir{relativite-temps-propre, relativite-generale-gps}
+  \motscles{paradoxe des jumeaux, voyage interstellaire, âge, demi-tour}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-fusee}{Fusée à accélération propre constante}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Selon le temps de bord $\tau$}{Selon $t$}
+  \ligne{Temps}{}{t=\frac cg\,\sh\frac{g\,\tau}{c}}{}
+  \ligne{Position}{}{x=\frac{c^2}{g}\left(\ch\frac{g\,\tau}{c}-1\right)}{$\dfrac{c^2}{g}\left(\sqrt{1+\left(\frac{g\,t}{c}\right)^2}-1\right)$}
+  \ligne{Vitesse}{}{v=c\,\th\frac{g\,\tau}{c}}{$\dfrac{g\,t}{\sqrt{1+(g\,t/c)^2}}$}
+  \ligne{Horizon derrière la fusée}{}{\frac{c^2}{g}}{$0{,}97$ al}
+  \ligne{Tsiolkovski relativiste}{}{\frac vc=\th\left(\frac{u}{c}\,\ln\frac{m_0}{m_1}\right)}{$u$ vitesse d'éjection}
+  \texte{Ce qui part de derrière l'horizon, lumière comprise, ne rattrape jamais la fusée. Accélérer jusqu'à mi-chemin puis freiner, à $1\,g$ : Proxima ($4{,}24$ al) en $3{,}5$ ans de bord, $5{,}9$ ans sur Terre ; le centre de la Galaxie ($26\,000$ al) en $20$ ans de bord.}
+  \condition{départ du repos en $x=0$, ligne droite.}
+  \avec{$g$ accélération propre, celle que sent l'équipage ; pour $9{,}8\ \mathrm{m\cdot s^{-2}}$, $\frac cg=0{,}97$ an. Dessin : un point tous les six mois de bord.}
+  \dessin{Physique/relat_hyperbolique}
+  \voir{relativite-accelerations, point-fusee}
+  \motscles{mouvement hyperbolique, mouvement uniformément accéléré, Rindler, Tsiolkovski}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-causalite}{Cône de lumière et causalité}
+  \nature{propriété}
+  \texte{Un événement $O$ n'agit que sur son cône futur et ne dépend que de son cône passé. Dessin : $O$ peut agir sur $A$ (genre temps) ; seule la lumière va de $O$ à $B$ ; rien ne relie $O$ et $C$ (genre espace), dont l'ordre dépend du référentiel.}
+  \texte{Ni matière, ni énergie, ni information ne dépassent $c$ dans le vide. Une tache lumineuse, une ombre ou une vitesse de phase le peuvent : elles ne portent aucun message.}
+  \avec{la ligne d'univers d'une particule de masse non nulle reste dans le cône de chacun de ses points.}
+  \dessin{Physique/relat_cone}
+  \voir{relativite-intervalle, onde-em-dispersion}
+  \motscles{futur, passé, ailleurs, cause et effet, vitesse maximale, ligne d'univers}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-minkowski}{Tracer un diagramme de Minkowski}
+  \nature{méthode}
+  \texte{1. $x$ en abscisse, $c\,t$ en ordonnée : la lumière va à $45^\circ$. 2. Axes de $\mathcal R'$ : $c\,t'$ (soit $x'=0$) et $x'$ (soit $t'=0$), tous deux tournés vers cette diagonale, de}
+  \formule{\tan\alpha=\frac Vc}
+  \texte{3. Graduer : les hyperboles $c^2t^2-x^2=\pm1$ coupent chaque axe à son unité, plus longue sur les axes penchés, d'un facteur}
+  \formule{\sqrt{\frac{1+\beta^2}{1-\beta^2}}}
+  \texte{4. Lire les coordonnées de $M$ par des \emph{parallèles} aux axes, jamais par des perpendiculaires.}
+  \texte{Dessin : $\beta=0{,}5$, $\alpha=26{,}6^\circ$.}
+  \dessin{Physique/relat_minkowski}
+  \voir{relativite-lecture-diagramme, relativite-lorentz}
+  \motscles{diagramme d'espace-temps, hyperbole de calibrage, axes obliques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{relativite-lecture-diagramme}{Lire durées et longueurs sur un diagramme}
+  \nature{méthode}
+  \texte{\textbf{Durée} (à gauche) : l'horloge de $\mathcal R'$ suit l'axe $c\,t'$ ; son top $c\,t'=1$ se lit à $c\,t=\gamma$, par une parallèle à l'axe $x$.}
+  \texte{\textbf{Longueur} (à droite) : la règle de $\mathcal R'$ balaie une bande parallèle à $c\,t'$ ; la mesurer dans $\mathcal R$, c'est couper la bande par $t=0$, ce qui donne $\frac1\gamma$. Simultanés dans $\mathcal R'$ : deux événements sur une même parallèle à $x'$.}
+  \dessin{Physique/relat_lecture}
+  \voir{relativite-minkowski, relativite-dilatation-durees, relativite-contraction-longueurs}
+  \motscles{diagramme de Minkowski, simultanéité, bande d'univers}
+  \ajout
+\end{fiche}
+
+\Rubrique{Lumière}
+
+\begin{fiche}{relativite-doppler}{Effet Doppler relativiste}
+  \nature{formule}
+  \colonnes{Cas}{Fréquence reçue}{À $v=0{,}6\,c$}
+  \ligne{Source qui approche}{}{\nu=\nu_0\,\sqrt{\frac{1+\beta}{1-\beta}}}{$2\,\nu_0$}
+  \ligne{Source qui s'éloigne}{}{\nu=\nu_0\,\sqrt{\frac{1-\beta}{1+\beta}}}{$0{,}5\,\nu_0$}
+  \ligne{Lumière reçue de travers}{}{\nu=\frac{\nu_0}{\gamma}}{$0{,}8\,\nu_0$}
+  \ligne{Direction quelconque}{}{\nu=\frac{\nu_0}{\gamma\,(1-\beta\cos\theta)}}{}
+  \ligne{Décalage vers le rouge}{}{z=\frac{\lambda-\lambda_0}{\lambda_0}=\frac{\nu_0}{\nu}-1}{$z=1$ en s'éloignant}
+  \texte{Une seule vitesse compte, celle de la source par rapport à l'observateur : la lumière n'a pas de milieu. Lent : $\frac{\Delta\nu}{\nu_0}\simeq\beta\cos\theta$. L'effet transverse, sans équivalent classique, est la dilatation des durées seule.}
+  \avec{$\nu_0$ fréquence propre de la source ; $\theta$ angle entre sa vitesse et le trajet de la lumière vers l'observateur, vu par lui. Raie H$\alpha$, $656{,}3$ nm, étoile à $300\ \mathrm{km\cdot s^{-1}}$ : $0{,}66$ nm.}
+  \dessin{Physique/relat_doppler}
+  \voir{son-doppler, relativite-quadrivecteur-onde, relativite-generale-expansion}
+  \motscles{décalage vers le rouge, redshift, Doppler transverse, Ives et Stilwell, radar}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-aberration}{Aberration de la lumière}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\cos\theta=\frac{\cos\theta'+\beta}{1+\beta\cos\theta'}}
+  \formule{\tan\frac\theta2=\sqrt{\frac{1-\beta}{1+\beta}}\;\tan\frac{\theta'}{2}}
+  \texte{La lumière d'une source rapide est rabattue vers l'avant : la moitié tient dans le cône $\cos\theta=\beta$, de demi-angle $\frac1\gamma$ rad si $\gamma\gg1$ (effet phare).}
+  \avec{$\theta'$ et $\theta$ angles du rayon avec $\vv V$, dans le référentiel de la source et dans celui où elle va à $V$. Étoiles vues de la Terre en orbite : l'image oscille de $\frac vc=20{,}5''$ en un an (Bradley, 1728).}
+  \dessin{Physique/relat_aberration}
+  \voir{relativite-synchrotron}
+  \motscles{aberration stellaire, Bradley, focalisation relativiste, effet phare, jets}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-quadrivecteur-onde}{Quadrivecteur d'onde}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Quadrivecteur}{}{K^\mu=\left(\frac\omega c,\vv k\right)}{}
+  \ligne{Phase, invariante}{}{K^\mu X_\mu=\omega\,t-\vv k\cdot\vv r}{}
+  \ligne{Lumière dans le vide}{}{K^\mu K_\mu=\frac{\omega^2}{c^2}-k^2=0}{}
+  \ligne{Changement de pulsation}{}{\omega'=\gamma\,\left(\omega-V\,k_x\right)}{}
+  \ligne{Le long de $V$}{}{k'_x=\gamma\left(k_x-\frac{V\,\omega}{c^2}\right)}{}
+  \ligne{En travers}{}{k'_y=k_y\qquad k'_z=k_z}{}
+  \texte{$\omega'$ donne l'effet Doppler, $\vv{k}'$ l'aberration : un seul calcul pour les deux. $P^\mu=\hbar\,K^\mu$ pour toute particule.}
+  \avec{onde en $\e^{\ii(\omega t-\vv k\cdot\vv r)}$.}
+  \voir{relativite-doppler, relativite-aberration, quantique-planck-einstein}
+  \motscles{phase, onde plane, vecteur d'onde, quadri-vecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-fizeau}{Lumière dans un milieu en mouvement, Fizeau}
+  \nature{formule}
+  \formule{v=\frac{\frac cn\pm V}{1\pm\frac{V}{n\,c}}\simeq\frac cn\pm V\left(1-\frac{1}{n^2}\right)}
+  \formule{\Delta N=\frac{4\,L\,V\,(n^2-1)}{\lambda_0\,c}}
+  \texte{L'eau n'entraîne la lumière qu'en partie : $44\,\%$ de $V$. C'est la composition des vitesses, mesurée dès 1851.}
+  \avec{$n$ indice du milieu au repos, dispersion négligée ; $\Delta N$ franges de décalage entre les deux faisceaux, pour deux tubes de longueur $L$. $L=1{,}5$ m, $V=7\ \mathrm{m\cdot s^{-1}}$ : $0{,}2$ frange.}
+  \dessin{Physique/relat_fizeau}
+  \voir{relativite-vitesses, interferometre-sagnac}
+  \motscles{entraînement de l'éther, coefficient de Fresnel, eau, interférences}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-tcherenkov}{Rayonnement Tcherenkov}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\cos\theta=\frac{1}{n\,\beta}}
+  \texte{Une charge plus rapide que la lumière \emph{du milieu} laisse un sillage lumineux conique, comme un avion supersonique. $\theta$ donne sa vitesse.}
+  \condition{$v>\frac cn$, soit $\beta>\frac1n$.}
+  \avec{$\theta$ angle entre la trajectoire et la lumière émise. Eau, $n=1{,}33$ : $\theta\leq41^\circ$ ; seuil à $\beta=0{,}75$, soit $E_c=0{,}26$ MeV pour un électron, $0{,}48$ GeV pour un proton. Dessin : $\beta=0{,}95$, $\theta=38^\circ$.}
+  \dessin{Physique/relat_tcherenkov}
+  \voir{son-mach}
+  \motscles{Cherenkov, lueur bleue, piscine de réacteur, détecteur de neutrinos, sillage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-michelson-morley}{Expérience de Michelson et Morley}
+  \nature{formule}
+  \formule{\Delta N_{\text{prévu}}=\frac{2\,L\,v^2}{\lambda_0\,c^2}\simeq0{,}4}
+  \formule{\Delta N_{\text{mesuré}}=0}
+  \texte{Si la lumière allait à $c$ dans un éther fixe, tourner l'appareil d'un quart de tour décalerait les franges. Rien ne bouge (moins de $0{,}02$ frange, 1887) : pas de vent d'éther.}
+  \avec{$L=11$ m longueur des bras, $v=30\ \mathrm{km\cdot s^{-1}}$ vitesse de la Terre sur son orbite, $\lambda_0=550$ nm. Durées prévues : $\frac{2L}{c}\gamma$ pour le bras en travers, $\frac{2L}{c}\gamma^2$ pour le bras le long de $\vv v$.}
+  \dessin{Physique/relat_michelson}
+  \voir{relativite-postulats}
+  \motscles{éther, vent d'éther, interféromètre, isotropie de c}
+  \ajout
+\end{fiche}
+
+\Rubrique{Énergie et impulsion}
+
+\begin{fiche}{relativite-energie-impulsion}{Énergie et quantité de mouvement}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Si $v\ll c$}
+  \ligne{Quantité de mouvement}{}{\vv p=\gamma\,m\,\vv v}{$m\,\vv v$}
+  \ligne{Énergie totale}{}{E=\gamma\,m\,c^2=m\,c^2+E_c}{}
+  \ligne{Énergie de masse}{}{E_0=m\,c^2}{}
+  \ligne{Énergie cinétique}{}{E_c=(\gamma-1)\,m\,c^2}{$\frac12mv^2+\frac38\,\frac{m\,v^4}{c^2}$}
+  \texte{$m$ est la masse, un invariant ; la \og masse relativiste \fg{} $\gamma m$ ne sert à rien.}
+  \condition{particule libre ; $\gamma=\left(1-\frac{v^2}{c^2}\right)^{-1/2}$.}
+  \dessin{Physique/relat_energie_impulsion}
+  \voir{relativite-relation-energie-impulsion, relativite-vitesse-energie, relativite-unites, point-energies}
+  \motscles{E = mc2, énergie de repos, impulsion relativiste, énergie cinétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-relation-energie-impulsion}{Énergie et impulsion, sans la vitesse}
+  \nature{formule}
+  \colonnes{Relation}{Expression}{Si $v\ll c$}
+  \ligne{Énergie et impulsion}{}{E^2=p^2c^2+m^2c^4}{$E_c=\frac{p^2}{2\,m}$}
+  \ligne{Impulsion et énergie cinétique}{}{p\,c=\sqrt{E_c\,(E_c+2\,m\,c^2)}}{$\sqrt{2\,m\,c^2\,E_c}$}
+  \ligne{Vitesse}{}{\vv v=\frac{\vv p\,c^2}{E}}{$\dfrac{\vv p}{m}$}
+  \ligne{Sans masse, photon}{}{E=p\,c}{jamais lent}
+  \texte{Le triangle se lit d'un coup : hypoténuse $E$, côtés $p\,c$ et $m\,c^2$. Une particule sans masse va toujours à $c$ ; un photon n'a pas de $\gamma$.}
+  \condition{particule libre.}
+  \dessin{Physique/relat_triangle}
+  \voir{relativite-energie-impulsion, relativite-unites, quantique-planck-einstein}
+  \motscles{E2 = p2c2 + m2c4, triangle, photon, masse nulle, invariant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-vitesse-energie}{Vitesse atteinte par une charge accélérée}
+  \nature{formule}
+  \formule{\gamma=1+\frac{\abs{q\,U}}{m\,c^2}}
+  \formule{\frac vc=\sqrt{1-\frac{1}{\gamma^2}}}
+  \formule{\begin{array}{l|ccc}\text{Électron}&\gamma&v/c&\text{Newton}\\ \hline 1\ \text{keV}&1{,}002&0{,}062&0{,}063\\ 20\ \text{keV}&1{,}04&0{,}27&0{,}28\\ 100\ \text{keV}&1{,}20&0{,}55&0{,}63\\ 1\ \text{MeV}&2{,}96&0{,}94&1{,}98\\ 5\ \text{MeV}&10{,}8&0{,}996&4{,}4\end{array}}
+  \texte{L'énergie monte sans limite, la vitesse plafonne à $c$. Proton de $6{,}8$ TeV (LHC) : $\gamma=7250$, $1-\frac vc=10^{-8}$.}
+  \condition{départ au repos ; $U$ tension totale traversée.}
+  \texte{Dessin : mesures de Bertozzi (1964), électrons chronométrés sur $8{,}4$ m, à $10\,\%$ près.}
+  \dessin{Physique/relat_vitesse_energie}
+  \voir{particule-chargee-energie-potentielle, relativite-technique-regimes}
+  \motscles{accélérateur, canon à électrons, Bertozzi, vitesse limite, LHC}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-dynamique}{Dynamique relativiste}
+  \nature{loi}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Deuxième loi}{}{\frac{\dd\,(\gamma\,m\,\vv v)}{\dd t}=\vv F}{}
+  \ligne{Puissance}{}{\frac{\dd E}{\dd t}=\vv F\cdot\vv v}{}
+  \ligne{Accélération}{}{\vv a=\frac{1}{\gamma\,m}\left(\vv F-\frac{(\vv F\cdot\vv v)\,\vv v}{c^2}\right)}{}
+  \ligne{Force parallèle à $\vv v$}{}{F_\parallel=\gamma^3\,m\,a_\parallel}{}
+  \ligne{Force perpendiculaire à $\vv v$}{}{F_\perp=\gamma\,m\,a_\perp}{}
+  \texte{$\vv F=m\,\vv a$ est faux : en général, la force et l'accélération ne sont même plus parallèles, et accélérer coûte plus que dévier. Dans un champ $\vv B$ seul, $\gamma$ est constant ; si $\vv v\perp\vv B$, cercle de rayon $\frac{\gamma\,m\,v}{\abs q\,B}$.}
+  \condition{référentiel galiléen, $m$ constante.}
+  \texte{Dessin : $\beta=0{,}8$, force à $45^\circ$ de la vitesse.}
+  \dessin{Physique/relat_dynamique}
+  \voir{relativite-quadri-dynamique, particule-chargee-cyclotron}
+  \motscles{principe fondamental, force relativiste, masse longitudinale, masse transversale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-masse-energie}{Équivalence masse-énergie}
+  \nature{loi}
+  \formule{\Delta E=\Delta m\,c^2}
+  \colonnes{Réaction}{Énergie}{Part de la masse}
+  \ligne{$\mathrm{C}+\mathrm{O_2}\to\mathrm{CO_2}$}{}{394\ \mathrm{kJ\cdot mol^{-1}}}{$10^{-10}$}
+  \ligne{Fission d'un noyau d'uranium}{}{200\ \mathrm{MeV}}{$0{,}09\,\%$}
+  \ligne{Fusion D-T}{}{17{,}6\ \mathrm{MeV}}{$0{,}38\,\%$}
+  \ligne{$4\,\mathrm H\to{}^4\mathrm{He}$, Soleil}{}{26{,}7\ \mathrm{MeV}}{$0{,}71\,\%$}
+  \ligne{Annihilation $\mathrm{e^+e^-}$}{}{2\times511\ \mathrm{keV}}{$100\,\%$}
+  \texte{Un système lié pèse moins que ses morceaux : la différence est son énergie de liaison. $1$ g vaut $90$ TJ, soit $21$ kilotonnes de TNT ; le Soleil perd $4{,}3$ millions de tonnes par seconde.}
+  \avec{$\Delta m$ masse des réactifs moins masse des produits ; $1\ \mathrm u\,c^2=931{,}5$ MeV.}
+  \dessin{Physique/relat_masse_energie}
+  \voir{relativite-unites, constantes-atome}
+  \motscles{E = mc2, défaut de masse, fission, fusion, énergie nucléaire, énergie de liaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-unites}{Unités des particules}
+  \nature{formule}
+  \colonnes{Grandeur}{Unité}{En SI}
+  \ligne{Énergie}{}{1\ \mathrm{MeV}}{$1{,}602\cdot10^{-13}$ J}
+  \ligne{Quantité de mouvement}{}{1\ \mathrm{MeV}/c}{$5{,}344\cdot10^{-22}\ \mathrm{kg\cdot m\cdot s^{-1}}$}
+  \ligne{Masse}{}{1\ \mathrm{MeV}/c^2}{$1{,}783\cdot10^{-30}$ kg}
+  \ligne{Rayon, champ $B$}{}{p\,[\mathrm{GeV}/c]=0{,}300\;B\,[\mathrm T]\;R\,[\mathrm m]}{charge $\pm e$}
+  \texte{Compter $E$, $p\,c$ et $m\,c^2$ en MeV : les $c$ disparaissent du calcul. Électron avec $p=1$ MeV$/c$ : $E=\sqrt{1^2+0{,}511^2}=1{,}12$ MeV.}
+  \avec{la dernière ligne se retrouve par $0{,}2998=c\cdot10^{-9}$.}
+  \voir{constantes-calcul-rapide, particule-chargee-cyclotron}
+  \motscles{MeV/c, GeV, unités naturelles, rigidité magnétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-particules}{Masse et durée de vie des particules}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Particule}{$m\,c^2$}{Durée de vie propre}
+  \ligne{Photon $\gamma$}{}{0}{stable}
+  \ligne{Électron $\mathrm e^\pm$}{}{0{,}5110\ \mathrm{MeV}}{stable}
+  \ligne{Muon $\mu^\pm$}{}{105{,}7\ \mathrm{MeV}}{$2{,}197\ \mu$s}
+  \ligne{Tau $\tau^\pm$}{}{1777\ \mathrm{MeV}}{$290$ fs}
+  \ligne{Pion $\pi^\pm$}{}{139{,}6\ \mathrm{MeV}}{$26{,}0$ ns}
+  \ligne{Pion $\pi^0$}{}{135{,}0\ \mathrm{MeV}}{$8{,}4\cdot10^{-17}$ s}
+  \ligne{Kaon $\mathrm K^\pm$}{}{493{,}7\ \mathrm{MeV}}{$12{,}4$ ns}
+  \ligne{Proton}{}{938{,}3\ \mathrm{MeV}}{stable}
+  \ligne{Neutron libre}{}{939{,}6\ \mathrm{MeV}}{$878$ s}
+  \ligne{Boson Z}{}{91{,}19\ \mathrm{GeV}}{$2{,}6\cdot10^{-25}$ s}
+  \ligne{Boson de Higgs}{}{125{,}2\ \mathrm{GeV}}{}
+  \avec{valeurs du Particle Data Group, 2025 ; durée de vie moyenne $\tau$, dans le référentiel de la particule.}
+  \voir{constantes-atome, relativite-particule-instable}
+  \motscles{masse du muon, masse du pion, proton, neutron, Higgs, MeV}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-particule-instable}{Parcours d'une particule instable}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Durée de vie, vue du laboratoire}{}{\gamma\,\tau}{}
+  \ligne{Parcours moyen}{}{\ell=\beta\,\gamma\,c\,\tau=\frac{p\,\tau}{m}}{}
+  \ligne{Part encore vivante après un trajet $d$}{}{\frac{N(d)}{N_0}=\exp\left(-\frac d\ell\right)}{}
+  \texte{$c\,\tau$ : $659$ m pour le muon, $7{,}80$ m pour le pion chargé, $25$ nm pour le pion neutre.}
+  \condition{vitesse constante, sans perte d'énergie ni absorption.}
+  \avec{$\tau$ durée de vie moyenne propre ; demi-vie : $\tau\ln2$. Dessin : muons ; en vert, $\ell=c\,\tau$, sans relativité.}
+  \dessin{Physique/relat_vie_en_vol}
+  \voir{relativite-particules, relativite-technique-muon, relativite-dilatation-durees}
+  \motscles{désintégration en vol, durée de vie, muon, pion, décroissance exponentielle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Quadrivecteurs}
+
+\begin{fiche}{relativite-quadri-produit}{Produit scalaire de deux quadrivecteurs}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Changement de référentiel}{}{A'^\mu=\sum_{\nu=0}^{3}\Lambda^\mu{}_\nu\,A^\nu}{}
+  \ligne{Produit}{}{A^\mu B_\mu=\sum_{\mu,\nu}\eta_{\mu\nu}\,A^\mu B^\nu=A^0B^0-\vv A\cdot\vv B}{}
+  \ligne{Métrique de Minkowski}{}{\eta_{\mu\nu}=\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&-1&0\\0&0&0&-1\end{pmatrix}}{}
+  \ligne{Baisser l'indice}{}{A_\mu=\left(A^0,-\vv A\right)}{}
+  \ligne{Lorentz, selon $x$}{}{\Lambda=\begin{pmatrix}\gamma&-\gamma\beta&0&0\\-\gamma\beta&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}}{}
+  \ligne{Conservation du produit}{}{\Lambda^{T}\,\eta\,\Lambda=\eta}{}
+  \texte{$A^\mu B_\mu$ vaut la même chose dans tous les référentiels : le calculer dans le plus commode. Un indice répété en haut et en bas se somme sans l'écrire (Einstein).}
+  \avec{$\mu=0$ pour le temps, $1,2,3$ pour $x,y,z$.}
+  \voir{relativite-intervalle, relativite-quadrivecteurs-usuels}
+  \motscles{quadri-vecteur, métrique, convention d'Einstein, indice covariant, contravariant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-quadrivecteurs-usuels}{Quadrivecteurs usuels}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Quadrivecteur}{Composantes}{Carré, invariant}
+  \ligne{Position $X^\mu$}{}{\left(c\,t,\vv r\right)}{$c^2t^2-r^2$}
+  \ligne{Vitesse $U^\mu$}{}{\frac{\dd X^\mu}{\dd\tau}=\left(\gamma\,c,\gamma\,\vv v\right)}{$c^2$}
+  \ligne{Accélération $A^\mu$}{}{\frac{\dd U^\mu}{\dd\tau}=\left(\gamma^4\frac{\vv v\cdot\vv a}{c},\gamma^2\vv a+\gamma^4\frac{(\vv v\cdot\vv a)\,\vv v}{c^2}\right)}{$-\alpha^2$}
+  \ligne{Impulsion $P^\mu$}{}{\left(\frac Ec,\vv p\right)=m\,U^\mu}{$m^2c^2$}
+  \ligne{Force $F^\mu$}{}{\frac{\dd P^\mu}{\dd\tau}=\left(\gamma\,\frac{\vv F\cdot\vv v}{c},\gamma\,\vv F\right)}{$-F_0^2$}
+  \ligne{Onde $K^\mu$}{}{\left(\frac\omega c,\vv k\right)}{$0$ pour la lumière}
+  \ligne{Courant $j^\mu$}{}{\left(\rho\,c,\vv j\right)}{$\rho_0^2\,c^2$}
+  \ligne{Potentiel $\mathcal A^\mu$}{}{\left(\frac Vc,\vv A\right)}{dépend de la jauge}
+  \ligne{Dérivation $\dpar^\mu$}{}{\left(\frac1c\,\frac{\dpar}{\dpar t},-\grad\right)}{$\square=\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}-\lap$}
+  \texte{Tous se transforment comme $(c\,t,\vv r)$. Pour $E$ et $\vv p$ : $E'=\gamma\,(E-V\,p_x)$, $p'_x=\gamma\left(p_x-\frac{V\,E}{c^2}\right)$, $p'_y=p_y$, $p'_z=p_z$.}
+  \avec{$\alpha$ accélération propre, $F_0$ norme de la force et $\rho_0$ densité de charge dans le référentiel propre ; courant d'une seule sorte de charges.}
+  \voir{relativite-quadri-produit, relativite-quadrivecteur-onde, relativite-accelerations}
+  \motscles{quadrivitesse, quadri-impulsion, quadriforce, quadricourant, quadripotentiel, d'alembertien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-quadri-dynamique}{Quadriforce, changement de force}
+  \nature{loi}
+  \niveau{L3}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Loi du mouvement}{}{\frac{\dd P^\mu}{\dd\tau}=F^\mu}{}
+  \ligne{Masse constante}{}{F^\mu U_\mu=0}{}
+  \ligne{Force le long de $V$}{}{F'_x=\frac{F_x-\frac{V}{c^2}\,\vv F\cdot\vv v}{1-\frac{v_x\,V}{c^2}}}{}
+  \ligne{Force en travers}{}{F'_y=\frac{F_y}{\gamma\left(1-\frac{v_x\,V}{c^2}\right)}}{}
+  \ligne{Référentiel propre, le long de $\vv v$}{}{F_\parallel=F_{0\parallel}}{}
+  \ligne{Référentiel propre, en travers}{}{F_\perp=\frac{F_{0\perp}}{\gamma}}{}
+  \texte{Composante de temps : théorème de la puissance. Composantes d'espace : deuxième loi. La force en travers est la plus grande dans le référentiel propre.}
+  \avec{$\vv v$ vitesse de la particule, $V$ celle de $\mathcal R'$ ; $F_0$ force dans le référentiel où la particule est au repos.}
+  \voir{relativite-dynamique, relativite-quadrivecteurs-usuels}
+  \motscles{quadriforce, transformation des forces, force propre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Collisions}
+
+\begin{fiche}{relativite-collision}{Conservation et masse d'un système}
+  \nature{loi}
+  \niveau{L3}
+  \formule{\sum_{\text{avant}}P_i^\mu=\sum_{\text{après}}P_j^\mu}
+  \formule{M^2c^4=\Bigl(\sum_iE_i\Bigr)^2-\norme{\sum_i\vv{p_i}\,c}^2}
+  \texte{Énergie totale et impulsion totale se conservent, énergie de masse comprise. La masse $M$ du système se conserve aussi, mais ce n'est pas la somme des masses : $M\geq\sum m_i$. Deux photons opposés ont une masse.}
+  \texte{Choc élastique : mêmes particules avant et après, chaque masse inchangée.}
+  \condition{système isolé ; particules sans interaction avant et après.}
+  \avec{$\sqrt s=M\,c^2$ : énergie disponible, celle du référentiel du centre de masse.}
+  \dessin{Physique/relat_somme}
+  \voir{relativite-seuil, relativite-centre-de-masse}
+  \motscles{masse invariante, quadri-impulsion, choc élastique, choc inélastique, variable s}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-centre-de-masse}{Référentiel du centre de masse}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse de $\mathcal R^*$}{}{\vv{\beta}^*=\frac{\sum_i\vv{p_i}\,c}{\sum_iE_i}}{}
+  \ligne{Facteur de Lorentz}{}{\gamma^*=\frac{\sum_iE_i}{\sqrt s}}{}
+  \ligne{Cible au repos}{}{s=m_1^2c^4+m_2^2c^4+2\,E_1\,m_2c^2}{}
+  \ligne{Faisceaux identiques opposés}{}{\sqrt s=2\,E}{}
+  \ligne{Impulsion de chacun, cible au repos}{}{p^*=\frac{p_1\,m_2c^2}{\sqrt s}}{}
+  \texte{Dans $\mathcal R^*$ l'impulsion totale est nulle. Cible au repos : $\sqrt s$ ne croît qu'en $\sqrt{E_1}$, d'où les collisionneurs. LHC, $2\times6{,}8$ TeV : il faudrait $10^{17}$ eV sur une cible fixe.}
+  \avec{$E_1$, $p_1$ énergie totale et impulsion du projectile, $m_2$ masse de la cible.}
+  \dessin{Physique/relat_seuil}
+  \voir{relativite-collision, relativite-technique-centre-de-masse}
+  \motscles{barycentre, collisionneur, cible fixe, énergie disponible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-seuil}{Énergie de seuil}
+  \nature{formule}
+  \niveau{L3}
+  \formule{E_{c,\text{seuil}}=\frac{\left(\sum M_f\right)^2-(m_1+m_2)^2}{2\,m_2}\,c^2}
+  \texte{Au seuil, tous les produits sont immobiles dans $\mathcal R^*$. Le seuil dépasse toujours l'énergie de masse à créer : il faut aussi emporter l'impulsion.}
+  \colonnes{Réaction}{Produits}{Seuil}
+  \ligne{$\mathrm p+\mathrm p$, antiproton}{}{\mathrm p\,\mathrm p\,\mathrm p\,\overline{\mathrm p}}{$6\,m_pc^2=5{,}63$ GeV}
+  \ligne{$\mathrm p+\mathrm p$, pion}{}{\mathrm p\,\mathrm p\,\pi^0}{$280$ MeV}
+  \ligne{$\gamma$ près d'un noyau, paire}{}{\mathrm{e^+}\,\mathrm{e^-}}{$\simeq2\,m_ec^2=1{,}02$ MeV}
+  \ligne{$\gamma$ sur un électron, paire}{}{\mathrm{e^-}\,\mathrm{e^+}\,\mathrm{e^-}}{$4\,m_ec^2=2{,}04$ MeV}
+  \condition{cible $m_2$ au repos ; collisionneur : $\sqrt s=\sum M_f\,c^2$ suffit.}
+  \avec{$M_f$ masses de \emph{toutes} les particules finales ; projectile $m_1$, nulle pour un photon. Un photon seul, dans le vide, ne peut pas se changer en paire.}
+  \voir{relativite-centre-de-masse, relativite-particules}
+  \motscles{création de paires, antiproton, seuil de réaction, pion, matérialisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-desintegration}{Désintégration en deux corps}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Énergie, $M$ au repos}{}{E_1=\frac{M^2+m_1^2-m_2^2}{2\,M}\,c^2}{}
+  \ligne{Impulsion commune}{}{p^*=\frac{c}{2M}\sqrt{\left[M^2-(m_1+m_2)^2\right]\left[M^2-(m_1-m_2)^2\right]}}{}
+  \ligne{Condition}{}{M>m_1+m_2}{}
+  \ligne{Deux photons, angle $\theta$}{}{m\,c^2=2\,\sqrt{E_1E_2}\,\sin\frac\theta2}{}
+  \ligne{Angle minimal, en vol}{}{\sin\frac{\theta_{\min}}{2}=\frac{m\,c^2}{E}=\frac1\gamma}{}
+  \texte{Deux corps : énergies fixées, une raie. Trois corps : un spectre continu, ce qui a révélé le neutrino. $\pi^+\to\mu^+\nu$ : muon de $4{,}12$ MeV cinétiques, $p^*=29{,}8$ MeV$/c$. $\pi^0$ de $1$ GeV : ses deux photons font au moins $15{,}5^\circ$.}
+  \avec{$E$ énergie totale de la particule en vol. Dessin : $\pi^0$ à $0{,}8\,c$, $\theta_{\min}=73{,}7^\circ$.}
+  \dessin{Physique/relat_desintegration}
+  \voir{relativite-collision, relativite-particules}
+  \motscles{désintégration du pion, neutrino, deux photons, angle d'ouverture}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-compton-energies}{Compton : énergies et angles}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Photon diffusé}{}{E'=\frac{E}{1+\varepsilon\,(1-\cos\theta)}}{}
+  \ligne{Énergie de l'électron}{}{E_c=E-E'}{}
+  \ligne{Au plus, à $180^\circ$ (front Compton)}{}{E_{c,\max}=E\,\frac{2\varepsilon}{1+2\varepsilon}}{}
+  \ligne{Direction de l'électron}{}{\cotan\psi=(1+\varepsilon)\,\tan\frac\theta2}{}
+  \ligne{Photon renvoyé, $\varepsilon\gg1$}{}{E'\to\frac{m_ec^2}{2}=255{,}5\ \mathrm{keV}}{}
+  \ligne{Compton inverse, choc frontal}{}{E'\simeq4\,\gamma^2\,E}{}
+  \texte{Césium 137, $662$ keV : front à $477$ keV, photons renvoyés à $184$ keV. L'électron part toujours vers l'avant, $\psi\leq90^\circ$.}
+  \condition{électron libre et au repos ; dernière ligne : électron de facteur $\gamma\gg1$, photon qui repart en sens inverse, $\gamma E\ll m_ec^2$.}
+  \avec{$\varepsilon=\frac{E}{m_ec^2}$ ; $\theta$ angle du photon diffusé, $\psi$ celui de l'électron, comptés depuis le photon incident.}
+  \dessin{Physique/relat_compton}
+  \voir{quantique-compton, relativite-technique-carre}
+  \motscles{front Compton, rétrodiffusion, gamma, spectrométrie, Compton inverse}
+  \ajout
+\end{fiche}
+
+\Rubrique{Électromagnétisme relativiste}
+
+\begin{fiche}{relativite-champs}{Transformation des champs}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Composante}{Champ électrique}{Champ magnétique}
+  \ligne{Parallèle à $\vv V$}{}{\vv{E}'_\parallel=\vv{E_\parallel}}{$\vv{B}'_\parallel=\vv{B_\parallel}$}
+  \ligne{Perpendiculaire}{}{\vv{E}'_\perp=\gamma\left(\vv E+\vv V\wedge\vv B\right)_\perp}{$\vv{B}'_\perp=\gamma\left(\vv B-\frac{\vv V\wedge\vv E}{c^2}\right)_\perp$}
+  \ligne{Lent, $V\ll c$}{}{\vv{E}'\simeq\vv E+\vv V\wedge\vv B}{$\vv{B}'\simeq\vv B-\frac{\vv V\wedge\vv E}{c^2}$}
+  \texte{$\vv E$ et $\vv B$ sont deux faces d'un même objet : un champ purement électrique ici a une partie magnétique ailleurs. C'est la réponse à \og l'aimant ou la spire bouge-t-il ? \fg.}
+  \avec{$\mathcal R'$ va à $\vv V$ dans $\mathcal R$. Retour : changer $\vv V$ en $-\vv V$. Dessin : condensateur à $0{,}8\,c$, $\gamma=1{,}67$.}
+  \dessin{Physique/relat_champs}
+  \voir{relativite-invariants-champ, relativite-champ-charge, particule-chargee-technique-referentiel}
+  \motscles{changement de référentiel, champ électromoteur, E et B, induction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-invariants-champ}{Invariants du champ électromagnétique}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\vv E\cdot\vv B\qquad\text{et}\qquad E^2-c^2B^2}
+  \texte{Les mêmes dans tous les référentiels galiléens. Si $\vv E\cdot\vv B=0$ :}
+  \colonnes{Cas}{On peut annuler}{En allant à}
+  \ligne{$E<c\,B$}{}{\vv{E}'=\vv0}{$\vv V=\dfrac{\vv E\wedge\vv B}{B^2}$}
+  \ligne{$E>c\,B$}{}{\vv{B}'=\vv0}{$\vv V=c^2\,\dfrac{\vv E\wedge\vv B}{E^2}$}
+  \ligne{$E=c\,B$}{}{\text{ni l'un ni l'autre}}{onde plane, dans tous les référentiels}
+  \texte{Si $\vv E\cdot\vv B\neq0$, ni l'un ni l'autre ne s'annule, mais un référentiel les rend parallèles.}
+  \voir{relativite-champs, particule-chargee-champs-croises}
+  \motscles{invariant relativiste, champs croisés, dérive, onde plane}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-champ-charge}{Champ d'une charge en mouvement uniforme}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\vv E=\frac{q}{4\pi\varepsilon_0\,r^2}\,\frac{1-\beta^2}{\left(1-\beta^2\sin^2\theta\right)^{3/2}}\;\vv{u_r}}
+  \formule{\vv B=\frac{\vv v\wedge\vv E}{c^2}}
+  \texte{Champ radial, centré sur la position \emph{présente} de la charge. Devant et derrière : divisé par $\gamma^2$. De côté : multiplié par $\gamma$. Le flux reste $\frac{q}{\varepsilon_0}$. Si $\gamma\gg1$, une galette qui passe en $\frac{b}{\gamma\,c}$, presque une onde plane.}
+  \condition{vitesse constante depuis longtemps ; sinon s'ajoute un champ rayonné.}
+  \avec{$\theta$ angle entre $\vv v$ et $\vv r$ ; $b$ distance de passage.}
+  \dessin{Physique/relat_charge_champ}
+  \voir{relativite-champs, electrostatique-coulomb}
+  \motscles{charge mobile, lignes de champ, Biot et Savart, Liénard-Wiechert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-synchrotron}{Rayonnement d'une charge rapide, synchrotron}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Puissance, cas général}{}{\mathcal P=\frac{q^2\,\alpha^2}{6\pi\varepsilon_0\,c^3}}{}
+  \ligne{Accélération parallèle à $\vv v$}{}{\mathcal P=\frac{q^2\,\gamma^6\,a^2}{6\pi\varepsilon_0\,c^3}}{}
+  \ligne{Trajectoire circulaire}{}{\mathcal P=\frac{q^2\,\gamma^4\,v^4}{6\pi\varepsilon_0\,c^3\,R^2}}{}
+  \ligne{Énergie perdue par tour}{}{\Delta E=\frac{q^2\,\beta^3\,\gamma^4}{3\,\varepsilon_0\,R}}{}
+  \ligne{Électron, en pratique}{}{\Delta E\,[\mathrm{keV}]=88{,}5\,\frac{E^4\,[\mathrm{GeV}]}{R\,[\mathrm m]}}{}
+  \ligne{Pulsation critique}{}{\omega_c=\frac32\,\frac{c\,\gamma^3}{R}}{}
+  \texte{À énergie égale, en $\frac{1}{m^4}$ : un proton perd $10^{13}$ fois moins qu'un électron. La lumière sort vers l'avant, dans un cône de demi-angle $\frac1\gamma$. Anneau de $6$ GeV, $R=23$ m : $5$ MeV par tour, rayons X de $21$ keV, cône de $0{,}09$ mrad.}
+  \avec{$\alpha$ accélération propre ; $R$ rayon de courbure ; moitié de la puissance au-dessus de $\omega_c$.}
+  \dessin{Physique/relat_synchrotron}
+  \voir{relativite-accelerations, relativite-aberration}
+  \motscles{Larmor, Liénard, anneau de stockage, rayons X, lumière synchrotron}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-tenseur-champ}{Tenseur électromagnétique}
+  \nature{formule}
+  \niveau{M}
+  \formule{F^{\mu\nu}=\dpar^\mu\mathcal A^\nu-\dpar^\nu\mathcal A^\mu}
+  \formule{F^{\mu\nu}=\begin{pmatrix}0&-E_x/c&-E_y/c&-E_z/c\\E_x/c&0&-B_z&B_y\\E_y/c&B_z&0&-B_x\\E_z/c&-B_y&B_x&0\end{pmatrix}}
+  \colonnes{Opération}{Expression}{}
+  \ligne{Changer de référentiel}{}{F'^{\mu\nu}=\Lambda^\mu{}_\alpha\,\Lambda^\nu{}_\beta\,F^{\alpha\beta}=\left(\Lambda\,F\,\Lambda^T\right)^{\mu\nu}}{}
+  \ligne{Baisser les indices}{}{F_{\mu\nu}\ :\ \vv E\to-\vv E}{}
+  \ligne{Premier invariant}{}{F_{\mu\nu}F^{\mu\nu}=2\left(B^2-\frac{E^2}{c^2}\right)}{}
+  \ligne{Dual $\widetilde F^{\mu\nu}$}{}{\frac{\vv E}{c}\to\vv B,\quad\vv B\to-\frac{\vv E}{c}}{}
+  \ligne{Second invariant}{}{\widetilde F_{\mu\nu}F^{\mu\nu}=-\frac4c\,\vv E\cdot\vv B}{}
+  \texte{Antisymétrique : six composantes, celles de $\vv E$ et $\vv B$. Un changement de jauge n'y touche pas.}
+  \avec{$\mathcal A^\mu=\left(\frac Vc,\vv A\right)$, signes $(+,-,-,-)$ ; ligne $\mu$, colonne $\nu$ ; $\widetilde F^{\mu\nu}=\frac12\,\varepsilon^{\mu\nu\alpha\beta}F_{\alpha\beta}$, avec $\varepsilon^{0123}=1$. Avec l'autre signature ou l'ordre inverse des indices, les signes changent.}
+  \voir{relativite-champs, relativite-maxwell-covariant, maxwell-potentiels}
+  \motscles{Faraday, tenseur de Maxwell, F mu nu, covariance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-maxwell-covariant}{Électromagnétisme covariant}
+  \nature{loi}
+  \niveau{M}
+  \colonnes{Loi}{Forme covariante}{Contient}
+  \ligne{Maxwell, avec sources}{}{\dpar_\mu F^{\mu\nu}=\mu_0\,j^\nu}{Gauss ($\nu=0$), Ampère}
+  \ligne{Maxwell, sans source}{}{\dpar_\lambda F_{\mu\nu}+\dpar_\mu F_{\nu\lambda}+\dpar_\nu F_{\lambda\mu}=0}{flux de $\vv B$, Faraday}
+  \ligne{Conservation de la charge}{}{\dpar_\mu\,j^\mu=0}{$\frac{\dpar\rho}{\dpar t}+\dive\vv j=0$}
+  \ligne{Jauge de Lorenz}{}{\dpar_\mu\,\mathcal A^\mu=0}{}
+  \ligne{Potentiels, dans cette jauge}{}{\square\,\mathcal A^\mu=\mu_0\,j^\mu}{}
+  \ligne{Changement de jauge}{}{\mathcal A_\mu\to\mathcal A_\mu-\dpar_\mu f}{}
+  \ligne{Force de Lorentz}{}{\frac{\dd P^\mu}{\dd\tau}=q\,F^{\mu\nu}\,U_\nu}{puissance ($\mu=0$), force}
+  \avec{$j^\mu=(\rho\,c,\vv j)$, $\square=\dpar_\mu\dpar^\mu=\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}-\lap$ ; indices répétés sommés, signes $(+,-,-,-)$.}
+  \voir{maxwell-forme-locale, maxwell-potentiels, relativite-tenseur-champ}
+  \motscles{équations de Maxwell, forme tensorielle, quadricourant, Bianchi, covariance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-energie-impulsion-champ}{Tenseur énergie-impulsion du champ}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Définition}{}{T^{\mu\nu}=\frac{1}{\mu_0}\left(F^{\mu\alpha}F_\alpha{}^\nu+\frac14\,\eta^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right)}{}
+  \ligne{Composantes}{}{T^{\mu\nu}=\begin{pmatrix}u&\vv\Pi/c\\ \vv\Pi/c&-T_{ij}\end{pmatrix}}{}
+  \ligne{Bilan d'énergie et d'impulsion}{}{\dpar_\mu T^{\mu\nu}=-F^{\nu\lambda}\,j_\lambda}{}
+  \texte{Une seule équation pour le bilan d'énergie de Poynting ($\nu=0$) et celui de l'impulsion. Symétrique, de trace nulle : la pression d'un rayonnement isotrope est $\frac u3$.}
+  \avec{$u$ densité d'énergie, $\vv\Pi$ vecteur de Poynting, $T_{ij}$ tenseur des contraintes de Maxwell ; signes $(+,-,-,-)$.}
+  \voir{maxwell-tenseur, maxwell-identite-poynting, relativite-generale-matiere}
+  \motscles{Poynting, contraintes de Maxwell, pression de radiation, conservation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-lagrangien}{Lagrangien et hamiltonien d'une charge}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Action, particule libre}{}{S=-m\,c\int\dd s=-m\,c^2\int\dd\tau}{}
+  \ligne{Lagrangien d'une charge}{}{L=-\frac{m\,c^2}{\gamma}-q\,V+q\,\vv v\cdot\vv A}{}
+  \ligne{Impulsion conjuguée}{}{\vv{\mathcal P}=\gamma\,m\,\vv v+q\,\vv A}{}
+  \ligne{Hamiltonien}{}{H=\sqrt{m^2c^4+c^2\,\norme{\vv{\mathcal P}-q\,\vv A}^2}+q\,V}{}
+  \ligne{Densité pour le champ}{}{\mathcal L=-\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}-j_\mu\,\mathcal A^\mu}{}
+  \texte{La trajectoire libre rend le temps propre maximal. $\vv{\mathcal P}$ dépend de la jauge ; $\gamma m\vv v$, non. $V$ est ici le potentiel scalaire.}
+  \voir{relativite-temps-propre, relativite-maxwell-covariant, analytique-lagrangiens, analytique-hamiltoniens}
+  \motscles{moindre action, impulsion généralisée, couplage minimal, hamiltonien relativiste}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{relativite-technique-regimes}{Faut-il la relativité ?}
+  \nature{méthode}
+  \texte{Comparer l'énergie cinétique à l'énergie de masse.}
+  \colonnes{Régime}{Critère}{Formules}
+  \ligne{Classique}{}{E_c<\frac{m\,c^2}{100}}{$p=m\,v$, $E_c=\frac{p^2}{2m}$ ; erreur : $0{,}75\,\%$ sur $v$}
+  \ligne{Relativiste}{}{E_c\sim m\,c^2}{$E^2=p^2c^2+m^2c^4$, sans raccourci}
+  \ligne{Ultra-relativiste}{}{E_c>10\,m\,c^2}{$E\simeq p\,c$, $v\simeq c$ ; erreur : $0{,}4\,\%$ au plus}
+  \texte{Seuil du premier cas : $5$ keV pour un électron, $9$ MeV pour un proton.}
+  \texte{Dessin : zone grise, calcul classique permis. Tube à rayons X $50$ keV, microscope électronique $200$ keV, protonthérapie $230$ MeV, LEP $104$ GeV, LHC $6{,}8$ TeV.}
+  \dessin{Physique/relat_regimes}
+  \voir{relativite-energie-impulsion, relativite-vitesse-energie}
+  \motscles{approximation classique, ultra-relativiste, énergie de masse, critère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-technique-evenements}{Poser un problème de cinématique}
+  \nature{méthode}
+  \texte{1. Nommer les \emph{événements} : un lieu et un instant chacun (\og l'avant sort \fg). 2. Choisir $\mathcal R$, $\mathcal R'$ et une origine commune. 3. Dresser le tableau de leurs coordonnées, connues et cherchées. 4. Appliquer Lorentz aux \emph{différences} :}
+  \formule{\begin{cases}c\,\Delta t'=\gamma\,(c\,\Delta t-\beta\,\Delta x)\\ \Delta x'=\gamma\,(\Delta x-\beta\,c\,\Delta t)\end{cases}}
+  \texte{5. Contrôler : $\Delta s^2$ identique des deux côtés, limite $\beta\to0$.}
+  \texte{Piège : $\Delta t=\gamma\,\Delta\tau$ exige $\Delta x'=0$ ; $L=\frac{L_0}{\gamma}$ exige $\Delta t=0$. Hors de ces deux cas, Lorentz seul est sûr.}
+  \voir{relativite-lorentz, relativite-technique-grange}
+  \motscles{démarche, événement, changement de référentiel, exercice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-technique-muon}{Muons cosmiques, deux points de vue}
+  \nature{méthode}
+  \texte{Muons créés à $H=15$ km, $\gamma=10$ ($0{,}995\,c$), vie moyenne $\tau=2{,}2\ \mu$s. Sans relativité, ils parcourent en moyenne $660$ m.}
+  \formule{\text{Vu du sol : }\ \frac{H}{v}=50\ \mu\mathrm s\quad\text{contre}\quad\gamma\,\tau=22\ \mu\mathrm s}
+  \formule{\text{Vu du muon : }\ \frac{H}{\gamma\,v}=5{,}0\ \mu\mathrm s\quad\text{contre}\quad\tau=2{,}2\ \mu\mathrm s}
+  \texte{Même rapport, même réponse : $\e^{-2{,}3}=10\,\%$ arrivent au sol, contre $10^{-10}$ sans relativité.}
+  \avec{perte d'énergie dans l'air négligée. Dessin à l'échelle.}
+  \dessin{Physique/relat_muon}
+  \voir{relativite-dilatation-durees, relativite-contraction-longueurs, relativite-particule-instable}
+  \motscles{rayons cosmiques, durée de vie, Rossi et Hall, atmosphère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-technique-grange}{La perche et la grange}
+  \nature{méthode}
+  \texte{Perche de $10$ m, à $0{,}866\,c$ ($\gamma=2$), grange de $6$ m ouverte aux deux bouts. Tient-elle dedans ? Deux événements : $A$, l'arrière entre ; $B$, l'avant sort.}
+  \colonnes{Référentiel}{Longueurs}{Ordre}
+  \ligne{Grange}{}{5\ \mathrm m\ \text{dans}\ 6\ \mathrm m}{$A$ avant $B$ : elle tient}
+  \ligne{Perche}{}{10\ \mathrm m\ \text{dans}\ 3\ \mathrm m}{$B$ avant $A$ : elle dépasse}
+  \formule{\Delta s_{AB}^2<0}
+  \texte{Aucune contradiction : $A$ et $B$ sont du genre espace, leur ordre dépend du référentiel. Fermer les portes et arrêter la perche l'écraserait : rien n'est rigide, le choc avance moins vite que $c$.}
+  \texte{Dessin : $B$ est au-dessus de l'axe $x$ (après $A$), mais sous l'axe $x'$ (avant $A$).}
+  \dessin{Physique/relat_grange}
+  \voir{relativite-simultaneite, relativite-lecture-diagramme}
+  \motscles{paradoxe de la perche, train et tunnel, corps rigide, simultanéité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-technique-carre}{Isoler un quadrivecteur et l'élever au carré}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Écrire $\sum P=\sum P'$, isoler la particule dont on ne sait rien, prendre le carré : elle disparaît, car $P^\mu P_\mu=m^2c^2$.}
+  \formule{P_\gamma+P_e=P'_\gamma+P'_e\ \Rightarrow\ \left(P_\gamma+P_e-P'_\gamma\right)^2=m_e^2c^2}
+  \formule{P_\gamma\cdot P_e-P'_\gamma\cdot P_e-P_\gamma\cdot P'_\gamma=0}
+  \formule{E\,m_e-E'\,m_e-\frac{E\,E'}{c^2}\,(1-\cos\theta)=0}
+  \texte{C'est la formule de Compton, sans toucher à l'électron. Même geste pour un seuil : $\left(\sum P\right)^2$ calculé avant dans le laboratoire, après dans $\mathcal R^*$.}
+  \avec{$P\cdot Q=\frac{E_PE_Q}{c^2}-\vv{p_P}\cdot\vv{p_Q}$ ; électron au repos, $P_e=(m_ec,\vv0)$.}
+  \voir{relativite-compton-energies, relativite-seuil, relativite-quadri-produit}
+  \motscles{conservation, collision, effet Compton, calcul rapide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-technique-centre-de-masse}{Passer par le centre de masse}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{1. Calculer $\sqrt s$, puis $\beta^*$ et $\gamma^*$. 2. Dans $\mathcal R^*$, les deux impulsions sont opposées ; un choc élastique ne fait que les tourner. 3. Revenir au laboratoire :}
+  \formule{\begin{cases}E=\gamma^*\left(E^*+\beta^*\,p^*c\,\cos\theta^*\right)\\ p\,c\,\cos\theta=\gamma^*\left(p^*c\,\cos\theta^*+\beta^*E^*\right)\\ p\,\sin\theta=p^*\sin\theta^*\end{cases}}
+  \texte{Une distribution isotrope dans $\mathcal R^*$ donne des énergies uniformément réparties entre $\gamma^*(E^*\pm\beta^*p^*c)$.}
+  \avec{$\theta$ et $\theta^*$ comptés depuis $\vv{\beta}^*$. Dessin : masses égales, $p_1=2\,mc$ ; $\beta^*=0{,}62$, $p^*=0{,}79\,mc$.}
+  \dessin{Physique/relat_barycentre}
+  \voir{relativite-centre-de-masse, point-chocs-plan}
+  \motscles{barycentre, laboratoire, choc élastique, changement de référentiel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-technique-fil}{Le magnétisme, effet relativiste}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Une charge $q$ longe un fil à la vitesse $\vv V$ de ses électrons. Dans $\mathcal R$ le fil est neutre : la force est magnétique. Dans $\mathcal R'$, $q$ est au repos ; les ions se resserrent, les électrons s'écartent :}
+  \formule{\lambda'=\gamma\,\lambda-\frac\lambda\gamma=\gamma\,\beta^2\,\lambda}
+  \formule{F'=\frac{q\,\lambda'}{2\pi\varepsilon_0\,r}=\gamma\,\frac{\mu_0\,I\,q\,V}{2\pi\,r}=\gamma\,F}
+  \texte{La force électrique vue de $\mathcal R'$ est, au facteur $\gamma$ des forces en travers, la force magnétique vue de $\mathcal R$. $1$ A dans $1\ \mathrm{mm^2}$ de cuivre : $V=0{,}07\ \mathrm{mm\cdot s^{-1}}$, $\beta^2=6\cdot10^{-26}$, et pourtant l'effet se mesure, tant $\lambda$ est grand.}
+  \avec{$\lambda$ charge des ions par mètre, $I=\lambda\,V$, $r$ distance au fil.}
+  \dessin{Physique/relat_fil}
+  \voir{relativite-champs, magnetostatique-champs-usuels, relativite-quadri-dynamique}
+  \motscles{fil infini, contraction, neutralité, force magnétique, Purcell}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{relativite-vocabulaire}{Événement, grandeur propre, invariant}
+  \nature{définition}
+  \texte{\textbf{Événement} : ce qui arrive en un point à un instant, repéré par $(c\,t,x,y,z)$. \textbf{Ligne d'univers} : la suite des événements d'une particule.}
+  \texte{\textbf{Référentiel propre} d'un objet : celui où il est au repos. \textbf{Durée propre} : entre deux événements au même lieu. \textbf{Longueur propre} : celle de l'objet au repos.}
+  \texte{\textbf{Invariant} : même valeur dans tous les référentiels galiléens ($c$, $m$, $q$, $\Delta s^2$, $\Delta\tau$). \textbf{Conservé} : même valeur avant et après ($E$, $\vv p$). $E$ se conserve et n'est pas invariante.}
+  \voir{relativite-intervalle, point-referentiel-galileen}
+  \motscles{référentiel propre, ligne d'univers, temps propre, conservé, espace-temps}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-quadrivecteur}{Quadrivecteur}
+  \nature{définition}
+  \niveau{L3}
+  \texte{Quatre nombres $A^\mu=(A^0,\vv A)$ qui, d'un référentiel galiléen à l'autre, se transforment comme $(c\,t,\vv r)$. Une égalité entre quadrivecteurs, vraie dans un référentiel, l'est dans tous. $(c,\vv v)$ n'en est pas un ; $\gamma\,(c,\vv v)$ en est un.}
+  \texte{Tenseur d'ordre deux : seize nombres $T^{\mu\nu}$, une matrice $\Lambda$ par indice.}
+  \voir{relativite-quadrivecteurs-usuels, relativite-quadri-produit}
+  \motscles{quadri-vecteur, covariance, tenseur, contravariant}
+  \ajout
+\end{fiche}

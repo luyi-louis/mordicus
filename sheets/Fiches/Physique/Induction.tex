@@ -1,0 +1,452 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Électromagnétisme}{Induction}
+
+\Rubrique{Flux et force électromotrice}
+
+\begin{fiche}{induction-flux}{Flux magnétique}
+  \nature{formule}
+  \formule{\phi=\iint_S\vv B\cdot\vv{\dd S}}
+  \texte{$N$ spires identiques en champ uniforme, d'aire $S$ : $\phi=N\,B\,S\cos\theta$. $\vv B$ étant à flux conservatif, toute surface qui s'appuie sur le circuit donne le même flux.}
+  \avec{$\phi$ en webers, Wb ; $S$ orientée par le sens choisi sur le circuit (main droite) ; $\theta$ angle de $\vv B$ avec la normale.}
+  \voir{magnetostatique-flux-conservatif}
+  \motscles{weber, spire, bobine, surface orientée}
+\end{fiche}
+
+\begin{fiche}{induction-faraday}{Loi de Faraday}
+  \nature{loi}
+  \formule{e=-\frac{\dd\phi}{\dd t}}
+  \texte{Convention générateur : $e$ et $i$ dans le sens positif choisi, le même que pour $\phi$. Circuit fermé de résistance $R$ : $e=R\,i$.}
+  \condition{circuit filiforme, sans contact glissant qui change de point matériel d'un coup (roue de Barlow : prendre le champ électromoteur).}
+  \avec{$e$ force électromotrice induite, en V ; $\phi$ en Wb.}
+  \dessin{Physique/induction_orientation}
+  \voir{induction-champ-electromoteur, maxwell-forme-integrale}
+  \motscles{f.é.m., force électromotrice, induction, convention générateur}
+\end{fiche}
+
+\begin{fiche}{induction-lenz}{Loi de Lenz}
+  \nature{loi}
+  \texte{Le courant induit a le sens qui s'oppose, par ses effets, à la cause qui le fait naître : c'est le signe moins de la loi de Faraday.}
+  \texte{Un aimant qu'on approche d'une spire est repoussé, un aimant qu'on éloigne est retenu. Sert à contrôler les signes.}
+  \dessin{Physique/induction_lenz}
+  \motscles{modération, sens du courant induit, aimant, freinage}
+\end{fiche}
+
+\begin{fiche}{induction-champ-electromoteur}{Champ électromoteur}
+  \nature{formule}
+  \colonnes{Cas}{Champ $\vv{E_m}$ et f.é.m.}{}
+  \ligne{Cas général}{}{e=\oint_{\mathcal C}\vv{E_m}\cdot\vv{\dd\ell}}{}
+  \ligne{Neumann, circuit fixe}{}{\vv{E_m}=-\frac{\dpar\vv A}{\dpar t}}{}
+  \ligne{Lorentz, champ permanent}{}{\vv{E_m}=\vv v\wedge\vv B}{}
+  \ligne{Les deux à la fois}{}{\vv{E_m}=-\frac{\dpar\vv A}{\dpar t}+\vv v\wedge\vv B}{}
+  \ligne{Tige qui coupe les lignes de champ}{}{e=(\vv v\wedge\vv B)\cdot\vv\ell}{}
+  \avec{$\vv v$ vitesse de l'élément de circuit dans le référentiel d'étude ; $\vv A$ potentiel vecteur ; $E_m$ en $\mathrm{V\cdot m^{-1}}$ ; tige rectiligne $\vv\ell$ en translation, champ uniforme.}
+  \motscles{Neumann, Lorentz, f.é.m. de déplacement, potentiel vecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-inductance-propre}{Inductance propre}
+  \nature{formule}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Flux propre}{}{\phi_p=L\,i}{}
+  \ligne{F.é.m. d'auto-induction}{}{e=-L\,\frac{\dd i}{\dd t}}{}
+  \ligne{Tension, convention récepteur}{}{u=L\,\frac{\dd i}{\dd t}}{}
+  \ligne{Énergie magnétique}{}{E_m=\frac12\,L\,i^2}{}
+  \condition{circuit indéformable, sans fer saturé.}
+  \avec{$L>0$, en henrys, H. Avec la résistance $r$ du fil : $u=r\,i+L\,\frac{\dd i}{\dd t}$. Le courant dans une bobine ne saute pas.}
+  \motscles{auto-induction, bobine, henry, self}
+\end{fiche}
+
+\begin{fiche}{induction-inductances-usuelles}{Inductances usuelles}
+  \nature{formule}
+  \colonnes{Bobine ou ligne}{Inductance}{}
+  \ligne{Solénoïde long}{}{L=\frac{\mu_0\,N^2\,S}{\ell}=\mu_0\,n^2\,S\,\ell}{}
+  \ligne{Tore, section rectangulaire}{}{L=\frac{\mu_0\,N^2\,h}{2\pi}\,\ln\frac{R_2}{R_1}}{}
+  \ligne{Tore, section circulaire}{}{L=\mu_0\,N^2\left(R_0-\sqrt{R_0^2-b^2}\right)}{}
+  \ligne{Câble coaxial}{}{\frac{L}{\ell}=\frac{\mu_0}{2\pi}\,\ln\frac{R_2}{R_1}}{}
+  \ligne{Ligne bifilaire}{}{\frac{L}{\ell}=\frac{\mu_0}{\pi}\,\ln\frac da}{}
+  \ligne{Spire circulaire}{}{L=\mu_0\,R\left(\ln\frac{8R}{a}-2\right)}{}
+  \ligne{Noyau de fer sans entrefer}{}{L=\mu_r\,L_{\text{vide}}}{}
+  \condition{$\ell\gg$ rayon ; courants en surface des conducteurs (haute fréquence) ; fils fins, $a\ll d$ ou $a\ll R$.}
+  \avec{$N$ spires, $S$ section, $\ell$ longueur, $n=\frac N\ell$ ; $h$ hauteur du tore, ou $b$ rayon de sa section et $R_0$ son rayon moyen ; $a$ rayon du fil, $d$ écart des fils. Coaxial, inductance et capacité par mètre : $\frac L\ell\cdot\frac C\ell=\mu_0\varepsilon_0=\frac{1}{c^2}$.}
+  \voir{induction-solenoide-court, induction-technique-inductance-energie, magnetostatique-tore, electrostatique-capacites-usuelles}
+  \motscles{solénoïde, tore, coaxial, bifilaire, spire, bobine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-solenoide-court}{Inductance d'un solénoïde court}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Une couche, forme générale}{}{L=K_N\,\frac{\mu_0\,N^2\,\pi R^2}{\ell}}{}
+  \ligne{Une couche, Wheeler}{}{L\simeq\frac{\mu_0\,N^2\,\pi R^2}{\ell+0{,}9\,R}}{}
+  \ligne{Coefficient de Nagaoka, exact}{}{K_N=\frac{8\,R}{3\pi\,\ell}\left[\frac{2k^2-1}{k^3}\,E(k)+\frac{1-k^2}{k^3}\,K(k)-1\right]}{}
+  \ligne{Module}{}{k^2=\frac{4R^2}{4R^2+\ell^2}}{}
+  \ligne{Plusieurs couches, Wheeler}{}{L\simeq31{,}5\ \mu\mathrm{H\cdot m^{-1}}\;\frac{N^2\,a^2}{6\,a+9\,\ell+10\,c}}{}
+  \formule{\begin{array}{c|cccccc}\ell/R&0{,}5&1&2&5&10&20\\ \hline K_N&0{,}365&0{,}526&0{,}688&0{,}850&0{,}920&0{,}959\end{array}}
+  \texte{La formule du solénoïde long se trompe encore de $8\,\%$ à $\ell=10\,R$ : les lignes qui s'échappent avant le bout ne traversent pas toutes les spires. Wheeler, une couche : $0{,}4\,\%$ près dès $\ell\geq0{,}8\,R$.}
+  \condition{fil fin et spires jointives ; plusieurs couches : à quelques pour cent près si $a$, $\ell$ et $c$ sont du même ordre.}
+  \avec{$R$ rayon, $\ell$ longueur, $N$ spires ; plusieurs couches : $a$ rayon moyen, $c$ épaisseur du bobinage, tout en mètres. $K$ et $E$ : intégrales elliptiques.}
+  \dessin{Physique/induction_nagaoka}
+  \voir{induction-inductances-usuelles, magnetostatique-spire-hors-axe, magnetostatique-solenoide-epais}
+  \motscles{Nagaoka, Wheeler, bobine à air, self, effets de bord}
+  \ajout
+\end{fiche}
+
+\Rubrique{Mutuelle induction et transformateur}
+
+\begin{fiche}{induction-mutuelle}{Deux circuits couplés}
+  \nature{formule}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Flux envoyé par 1 dans 2}{}{\phi_{1\to2}=M\,i_1}{}
+  \ligne{Flux envoyé par 2 dans 1}{}{\phi_{2\to1}=M\,i_2}{}
+  \ligne{Symétrie}{}{M_{12}=M_{21}=M}{}
+  \ligne{Flux total dans 1}{}{\phi_1=L_1\,i_1+M\,i_2}{}
+  \ligne{Flux total dans 2}{}{\phi_2=L_2\,i_2+M\,i_1}{}
+  \ligne{Tension aux bornes de 1}{}{u_1=-e_1=L_1\,\frac{\dd i_1}{\dd t}+M\,\frac{\dd i_2}{\dd t}}{}
+  \ligne{Tension aux bornes de 2}{}{u_2=-e_2=L_2\,\frac{\dd i_2}{\dd t}+M\,\frac{\dd i_1}{\dd t}}{}
+  \ligne{Coefficient de couplage}{}{\abs M=k\,\sqrt{L_1L_2}}{}
+  \ligne{Même flux dans chaque spire}{}{L_i=K\,n_i^2}{}
+  \ligne{De même, mutuelle}{}{\abs M=K\,n_1\,n_2}{}
+  \ligne{Bobine autour d'un long solénoïde}{}{M=\frac{\mu_0\,N_1\,N_2\,S_1}{\ell_1}}{}
+  \avec{$M$ en H, positif si les deux courants entrent par les bornes marquées d'un point ; $0\leq k\leq1$ ; $K$ : inductance d'une spire, en H ; $n_1$, $n_2$ nombres de spires ; $S_1$, $\ell_1$ section et longueur du solénoïde. Résistances négligées.}
+  \dessin{Physique/induction_mutuelle}
+  \motscles{inductance mutuelle, couplage, bobines couplées, points homologues}
+\end{fiche}
+
+\begin{fiche}{induction-neumann-formule}{Formule de Neumann}
+  \nature{formule}
+  \formule{M=\frac{\mu_0}{4\pi}\oint_{\mathcal C_1}\oint_{\mathcal C_2}\frac{\vv{\dd\ell_1}\cdot\vv{\dd\ell_2}}{r_{12}}}
+  \texte{Symétrique en $1$ et $2$ : elle prouve $M_{12}=M_{21}$. S'obtient par $\phi_{1\to2}=\oint_{\mathcal C_2}\vv{A_1}\cdot\vv{\dd\ell_2}$.}
+  \condition{circuits filiformes ; pour $L$ (même circuit deux fois), l'intégrale diverge, il faut l'épaisseur du fil.}
+  \avec{$r_{12}$ distance entre $\vv{\dd\ell_1}$ et $\vv{\dd\ell_2}$.}
+  \motscles{mutuelle, double intégrale, circuit filiforme, potentiel vecteur}
+\end{fiche}
+
+\begin{fiche}{induction-energie-magnetique}{Énergie de deux circuits couplés}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Énergie magnétique}{}{E_m=\frac12\,L_1\,i_1^2+\frac12\,L_2\,i_2^2+M\,i_1\,i_2}{}
+  \ligne{Avec les flux}{}{E_m=\frac12\left(i_1\,\phi_1+i_2\,\phi_2\right)}{}
+  \ligne{Travail des f.é.m. induites}{}{\dbar W=(e_1i_1+e_2i_2)\,\dd t=-(i_1\,\dd\phi_1+i_2\,\dd\phi_2)}{}
+  \ligne{Énergie fournie par les générateurs}{}{\dd E_m=i_1\,\dd\phi_1+i_2\,\dd\phi_2}{}
+  \condition{circuits rigides et fixes, milieu linéaire.}
+  \texte{$E_m\geq0$ quels que soient $i_1$ et $i_2$ impose $M^2\leq L_1L_2$.}
+  \motscles{énergie magnétique, couplage parfait, travail électromoteur}
+\end{fiche}
+
+\begin{fiche}{induction-bobines-associees}{Associer deux bobines couplées}
+  \nature{formule}
+  \colonnes{Montage}{Résultat}{}
+  \ligne{Série, même sens}{}{L=L_1+L_2+2\,M}{}
+  \ligne{Série, sens contraire}{}{L=L_1+L_2-2\,M}{}
+  \ligne{Parallèle, même sens}{}{L=\frac{L_1\,L_2-M^2}{L_1+L_2-2\,M}}{}
+  \ligne{Parallèle, sens contraire}{}{L=\frac{L_1\,L_2-M^2}{L_1+L_2+2\,M}}{}
+  \ligne{Vue du primaire, secondaire en court-circuit}{}{L=L_1-\frac{M^2}{L_2}=L_1\,(1-k^2)}{}
+  \ligne{Deux circuits LC identiques couplés}{}{\omega_\pm=\frac{\omega_0}{\sqrt{1\pm k}}}{}
+  \texte{Mesurer $M$ : l'inductance de la série dans un sens, puis dans l'autre ; la différence vaut $4M$. Deux circuits LC : l'énergie passe de l'un à l'autre, battements de pulsation $\omega_--\omega_+$.}
+  \condition{résistances négligées.}
+  \avec{$M>0$ ; même sens : le courant entre dans les deux bobines par le point, ou en sort des deux ; $k=\frac{M}{\sqrt{L_1L_2}}$ ; $\omega_0=\frac{1}{\sqrt{LC}}$, pulsation d'un circuit LC seul.}
+  \dessin{Physique/induction_bobines_serie}
+  \voir{induction-mutuelle}
+  \motscles{bobines en série, mesure de M, inductance de fuite, circuits couplés, battements}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-transformateur}{Transformateur parfait}
+  \nature{formule}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Tensions}{}{\frac{u_2}{u_1}=\frac{n_2}{n_1}=m}{}
+  \ligne{Courants}{}{n_1\,i_1+n_2\,i_2=0\iff\frac{i_2}{i_1}=-\frac1m}{}
+  \ligne{Puissances}{}{u_1\,i_1+u_2\,i_2=0}{}
+  \ligne{Impédance ramenée au primaire}{}{\underline{Z_1}=\frac{\underline{Z_2}}{m^2}}{}
+  \condition{couplage parfait, fils et fer sans pertes, $\mu_r\to\infty$ ; régime variable, jamais continu.}
+  \avec{$n_1$, $n_2$ spires au primaire et au secondaire, $m$ rapport de transformation ; $i_1$ et $i_2$ entrent par les bornes à point, $u_1$ et $u_2$ fléchées vers ces points.}
+  \texte{Si $i_2$ sort par le point, $\frac{i_2}{i_1}=+\frac1m$. $n_2>n_1$ : élévateur de tension.}
+  \dessin{Physique/induction_transformateur}
+  \motscles{loi des tensions, rapport de transformation, adaptation d'impédance, primaire, secondaire}
+\end{fiche}
+
+\Rubrique{Mesurer un courant sans couper le fil}
+
+\begin{fiche}{induction-rogowski}{Bobine de Rogowski}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Flux total dans la bobine}{}{\phi=n\,S\oint_\Gamma\vv B\cdot\vv{\dd\ell}=\mu_0\,n\,S\,i}{}
+  \ligne{Mutuelle}{}{M=\mu_0\,n\,S}{}
+  \ligne{F.é.m.}{}{e=-M\,\frac{\dd i}{\dd t}}{}
+  \ligne{Après un intégrateur inverseur}{}{v_s=-\frac{1}{RC}\int e\,\dd t=\frac{M}{RC}\,i}{}
+  \texte{Par Ampère, ni la forme de la boucle ni la place du fil ne comptent, et un courant extérieur ne donne rien. Pas de fer, donc pas de saturation : forts courants, impulsions. Ne voit pas le continu.}
+  \texte{$n=2000\ \mathrm{m^{-1}}$, $S=0{,}5\ \mathrm{cm^2}$ : $M=0{,}13\ \mu\mathrm H$ ; $100\ \mathrm A$ efficaces à $50\ \mathrm{Hz}$ ne donnent que $5{,}6\ \mathrm{mV}$ de crête.}
+  \condition{spires régulières et de petite section, boucle bien refermée ; ARQS.}
+  \avec{$n$ spires par mètre, $S$ section d'une spire, en $\mathrm{m^2}$ ; $\Gamma$ ligne moyenne de la bobine, orientée par $i$ (main droite) ; $RC$ constante de temps de l'intégrateur.}
+  \dessin{Physique/induction_rogowski}
+  \voir{magnetostatique-ampere, elec-ali-integrateur}
+  \motscles{capteur de courant, tore souple, intégrateur, impulsion de courant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-pince-amperemetrique}{Pince ampèremétrique}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Transformateur de courant}{}{I_2=\frac{I_1}{N}}{}
+  \ligne{Tension lue}{}{U=\frac{R\,I_1}{N}}{}
+  \ligne{Aux basses fréquences}{}{I_2=\frac{I_1}{N}\,\frac{L\omega}{\sqrt{R^2+L^2\omega^2}}}{}
+  \ligne{Continu : champ dans l'entrefer}{}{B=\frac{\mu_0\,I_1}{e}}{}
+  \texte{Le fil serré est un primaire d'une spire. Une sonde de Hall dans l'entrefer lit $B$, continu compris : $100\ \mathrm A$ et $e=2\ \mathrm{mm}$ donnent $63\ \mathrm{mT}$.}
+  \texte{Serrer un seul conducteur : phase et neutre ensemble, la pince lit zéro, ou le courant de fuite. Ne jamais ouvrir le secondaire d'un transformateur de courant : tout $I_1$ magnétise alors le fer, et la tension devient dangereuse.}
+  \condition{$R\ll L\omega$ pour les deux premières lignes ; noyau non saturé, $\mu_r\,e$ grand devant la longueur du noyau pour la dernière.}
+  \avec{$N$ spires et $L$ inductance du secondaire, fermé sur $R$ ; $I_1$, $I_2$, $U$ valeurs efficaces ; $e$ entrefer, en m.}
+  \dessin{Physique/induction_pince}
+  \voir{induction-transformateur, magnetostatique-circuit-magnetique, particule-chargee-hall}
+  \motscles{transformateur de courant, sonde de Hall, capteur de courant, courant de fuite}
+  \ajout
+\end{fiche}
+
+\Rubrique{Conversion électromécanique}
+
+\begin{fiche}{induction-puissance-laplace}{Puissance des forces de Laplace et de la f.é.m.}
+  \nature{formule}
+  \formule{\mathcal P_L=\vv{F_L}\cdot\vv v=-e\,i\iff\mathcal P_L+e\,i=0}
+  \texte{Ce que la mécanique perd, le circuit le gagne. $\mathcal P_L<0$ : générateur, la force freine. $\mathcal P_L>0$ : moteur, $e$ s'oppose au courant.}
+  \condition{champ $\vv B$ permanent (Lorentz). Rotation : $\mathcal P_L=\Gamma_L\,\omega$.}
+  \avec{$e$ en convention générateur, dans le sens de $i$.}
+  \voir{magnetostatique-laplace}
+  \motscles{conversion, moteur, générateur, bilan de puissance, induit}
+\end{fiche}
+
+\begin{fiche}{induction-rails}{Rails de Laplace}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Flux}{}{\phi=B\,\ell\,x}{}
+  \ligne{F.é.m.}{}{e=-B\,\ell\,v}{}
+  \ligne{Force de Laplace}{}{\vv{F_L}=B\,\ell\,i\;\vv{u_x}}{}
+  \ligne{Générateur, courant}{}{i=-\frac{B\,\ell\,v}{R}}{}
+  \ligne{Générateur, force de freinage}{}{F_L=-\frac{B^2\ell^2}{R}\,v}{}
+  \ligne{Constante de temps}{}{\tau=\frac{m\,R}{B^2\,\ell^2}}{}
+  \ligne{Vitesse limite, poussée par F}{}{v_\infty=\frac{F\,R}{B^2\,\ell^2}}{}
+  \ligne{Moteur, pile E, courant}{}{i=\frac{E-B\,\ell\,v}{R}}{}
+  \ligne{Moteur sans charge, vitesse limite}{}{v_\infty=\frac{E}{B\,\ell}}{}
+  \ligne{Vitesse, départ arrêté}{}{v(t)=v_\infty\left(1-\e^{-t/\tau}\right)}{}
+  \condition{$\vv B$ uniforme et permanent, normal aux rails ; ni frottement, ni auto-induction.}
+  \avec{$\ell$ écart des rails, $m$ masse de la tige, $R$ résistance totale ; sens positif de $i$ : main droite autour de $\vv B$. Graphe : moteur sans charge, $i_0=\frac ER$.}
+  \dessin{Physique/induction_rails}
+  \dessin{Physique/induction_rails_graphe}
+  \voir{induction-methode, induction-rails-variantes}
+  \motscles{tige, rail, freinage, vitesse limite, couplage électromécanique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-rails-variantes}{Rails de Laplace, les variantes classiques}
+  \nature{formule}
+  \colonnes{Montage}{Résultat}{}
+  \ligne{Tige lancée puis laissée, distance d'arrêt}{}{x_\infty=v_0\,\tau=\frac{m\,R\,v_0}{B^2\,\ell^2}}{}
+  \ligne{Rails inclinés, champ vertical}{}{v_\infty=\frac{m\,g\,R\,\sin\alpha}{B^2\,\ell^2\cos^2\alpha}}{}
+  \ligne{Cadre qui tombe, un côté dans le champ}{}{v_\infty=\frac{m\,g\,R}{B^2\,\ell^2}}{}
+  \ligne{Condensateur à la place de R, force F}{}{\frac{\dd v}{\dd t}=\frac{F}{m+C\,B^2\ell^2}}{}
+  \ligne{Bobine à la place de R}{}{\omega_0=\frac{B\,\ell}{\sqrt{m\,L}}}{}
+  \ligne{Deux tiges libres identiques, une lancée}{}{v_{1,2}=\frac{v_0}{2}\left(1\pm\e^{-2t/\tau}\right)}{}
+  \texte{Condensateur : la tige accélère comme si sa masse avait grandi. Bobine : la tige oscille. Deux tiges : la seconde est entraînée, la moitié de l'énergie part en chaleur.}
+  \condition{$\vv B$ uniforme et permanent, ni frottement, ni résistance avec le condensateur et la bobine ; condensateur déchargé au départ.}
+  \avec{$\ell$ longueur de tige dans le champ, $m$ masse d'une tige ou du cadre, $R$ résistance totale ; $\tau=\frac{mR}{B^2\ell^2}$ ; $\alpha$ pente des rails.}
+  \dessin{Physique/induction_rails_inclines}
+  \voir{induction-rails, induction-methode}
+  \motscles{plan incliné, cadre qui tombe, deux tiges, condensateur, oscillations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-spire-tournante}{Alternateur : spire en rotation}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Flux}{}{\phi=N\,B\,S\cos(\omega t)}{}
+  \ligne{F.é.m.}{}{e=N\,B\,S\,\omega\sin(\omega t)}{}
+  \ligne{Couple résistant, charge R}{}{\Gamma=-\frac{(N\,B\,S)^2\,\omega}{R}\,\sin^2(\omega t)}{}
+  \ligne{Puissance moyenne}{}{\left\langle\mathcal P\right\rangle=\frac{(N\,B\,S\,\omega)^2}{2\,R}}{}
+  \ligne{Couple moyen, charge R et L}{}{\left\langle\Gamma\right\rangle=-\frac{(N\,B\,S)^2\,\omega\,R}{2\left(R^2+L^2\omega^2\right)}}{}
+  \condition{$\vv B$ uniforme, perpendiculaire à l'axe ; auto-induction négligée, sauf à la dernière ligne.}
+  \avec{$S$ aire d'une spire, $N$ spires, $\omega$ en $\mathrm{rad\cdot s^{-1}}$. Machine à $p$ paires de pôles : $f=p\,\frac{\omega}{2\pi}$.}
+  \dessin{Physique/induction_spire}
+  \dessin{Physique/induction_spire_graphe}
+  \motscles{alternateur, dynamo, générateur sinusoïdal, 50 Hz, moteur synchrone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-roue-de-barlow}{Disque de Faraday, roue de Barlow}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ électromoteur}{}{\vv{E_m}=\vv v\wedge\vv B=B\,\omega\,r\,\vv{u_r}}{}
+  \ligne{F.é.m. de l'axe au bord}{}{e=\int_0^aB\,\omega\,r\,\dd r=\frac12\,B\,\omega\,a^2}{}
+  \ligne{Couple de Laplace}{}{\Gamma=-\frac12\,B\,i\,a^2}{}
+  \ligne{Bilan de puissance}{}{\Gamma\,\omega+e\,i=0}{}
+  \texte{Générateur de courant continu sans collecteur ; alimenté par une pile, le même disque est un moteur, la roue de Barlow. Ici le flux à travers le circuit dessiné ne varie pas : la loi de Faraday écrite sans précaution donnerait zéro.}
+  \texte{$a=10\ \mathrm{cm}$, $B=1\ \mathrm T$, $50$ tours par seconde : $1{,}6\ \mathrm V$, mais des milliers d'ampères possibles.}
+  \condition{$\vv B$ uniforme, permanent, parallèle à l'axe ; contact glissant au bord.}
+  \avec{$a$ rayon, $\omega$ en $\mathrm{rad\cdot s^{-1}}$ ; $i$ compté dans le sens de $e$, de l'axe vers le bord.}
+  \dessin{Physique/induction_barlow}
+  \voir{induction-champ-electromoteur, induction-puissance-laplace}
+  \motscles{générateur homopolaire, dynamo de Faraday, contact glissant, courant continu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-haut-parleur}{Haut-parleur électrodynamique}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation électrique}{}{u=R\,i+L\,\frac{\dd i}{\dd t}+B\,\ell\,v}{}
+  \ligne{Équation mécanique}{}{m\,\frac{\dd v}{\dd t}=-k\,x-\lambda\,v+B\,\ell\,i}{}
+  \ligne{Impédance}{}{\underline Z=R+\jj L\omega+\underline{Z_m}}{}
+  \ligne{Impédance motionnelle}{}{\underline{Z_m}=\frac{(B\,\ell)^2}{\lambda+\jj\left(m\,\omega-\frac k\omega\right)}}{}
+  \ligne{Puissance rayonnée et dissipée}{}{\lambda\,v^2=B\,\ell\,i\,v-\frac{\dd}{\dd t}\left(\frac12mv^2+\frac12kx^2\right)}{}
+  \avec{$\ell$ longueur de fil dans l'entrefer ; $x$ position de la membrane, $v=\dot x$ ; $m$ masse mobile, $k$ raideur, $\lambda$ frottement et son émis ; $u$ et $i$ en convention récepteur, orientés pour que $F_L=+B\ell i$.}
+  \texte{Graphe, $\abs{\underline Z}$ mesuré membrane libre : bosse à la résonance mécanique, $\omega_0=\sqrt{\frac km}$, où $\underline Z\simeq R+\frac{(B\ell)^2}{\lambda}$, puis montée due à $L\omega$. Ici $R=6\ \mathrm\Omega$, $L=0{,}3\ \mathrm{mH}$, $B\ell=6\ \mathrm{T\cdot m}$, $m=12\ \mathrm g$, $k=1500\ \mathrm{N\cdot m^{-1}}$, $\lambda=1{,}2\ \mathrm{kg\cdot s^{-1}}$.}
+  \dessin{Physique/induction_haut_parleur}
+  \dessin{Physique/induction_haut_parleur_graphe}
+  \motscles{membrane, bobine mobile, impédance motionnelle, microphone, électroacoustique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-foucault}{Courants de Foucault}
+  \nature{formule}
+  \formule{\left\langle p_F\right\rangle=\frac{\gamma\,\omega^2\,B_0^2\,a^2}{24}}
+  \texte{Un champ variable fait tourner des courants dans une masse conductrice : pertes, chauffage par induction, freinage. D'où les tôles isolées, parallèles à $\vv B$ : deux fois plus minces, pertes par volume quatre fois plus faibles.}
+  \condition{tôle d'épaisseur $a$, champ $B_0\cos\omega t$ parallèle à la tôle, $a$ petit devant l'épaisseur de peau.}
+  \avec{$p_F$ puissance par unité de volume, en $\mathrm{W\cdot m^{-3}}$ ; $\gamma$ conductivité, en $\mathrm{S\cdot m^{-1}}$.}
+  \dessin{Physique/induction_foucault}
+  \voir{onde-em-effet-de-peau, induction-frein-foucault, induction-chauffage}
+  \motscles{pertes fer, feuilletage, plaque à induction, frein magnétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-frein-foucault}{Frein à courants de Foucault}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Force sur la plaque}{}{\vv F=-\alpha\,\vv v}{}
+  \ligne{Coefficient, pôle carré ou rond}{}{\alpha\simeq\frac12\,\gamma\,e\,S\,B^2}{}
+  \ligne{Ralentissement}{}{v(t)=v_0\,\e^{-\alpha t/M}}{}
+  \ligne{Puissance dissipée dans la plaque}{}{\mathcal P=\alpha\,v^2}{}
+  \texte{Ni contact ni usure, mais rien à l'arrêt : il faut un frein à friction pour finir. Camions, trains, manèges, balances.}
+  \texte{Aluminium, $e=1\ \mathrm{cm}$, pôle de $100\ \mathrm{cm^2}$, $0{,}5\ \mathrm T$ : $\alpha\simeq5\cdot10^2\ \mathrm{N\cdot s\cdot m^{-1}}$.}
+  \condition{plaque mince, bien plus large que le pôle ; $v\ll v_c=\frac{2}{\mu_0\gamma e}$, sinon le champ des courants induits compte.}
+  \avec{$e$ épaisseur et $\gamma$ conductivité de la plaque, $S$ aire du pôle, $v$ vitesse de la plaque sous le pôle, $M$ masse freinée. Le facteur $\frac12$ vient du retour des courants hors du pôle.}
+  \dessin{Physique/induction_frein_disque}
+  \voir{induction-frein-vitesse-critique, induction-foucault, induction-technique-aimant-tube}
+  \motscles{freinage magnétique, ralentisseur, disque, Telma}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-frein-vitesse-critique}{Frein à courants de Foucault, à toute vitesse}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse critique}{}{v_c=\frac{2}{\mu_0\,\gamma\,e}}{}
+  \ligne{Force, pôle rond}{}{F=\frac{2\,\alpha\,v_c^2}{v}\left(1-\frac{1}{\sqrt{1+(v/v_c)^2}}\right)}{}
+  \ligne{Force maximale, pôle rond}{}{F_{\max}\simeq0{,}60\,\alpha\,v_c=0{,}60\,\frac{B^2\,S}{\mu_0}}{}
+  \ligne{Vitesse du maximum}{}{v\simeq1{,}27\,v_c}{}
+  \ligne{Pôle long, en travers du mouvement}{}{F=\frac{\gamma\,e\,S\,B^2\,v}{1+(v/v_c)^2}}{}
+  \texte{Au-delà, le champ des courants induits chasse celui de l'aimant et la force baisse, en $\frac1v$. La force maximale ne dépend ni du métal ni de l'épaisseur : $1{,}2\ \mathrm{kN}$ pour $100\ \mathrm{cm^2}$ et $0{,}5\ \mathrm T$. Aluminium, $e=1\ \mathrm{cm}$ : $v_c\simeq4\ \mathrm{m\cdot s^{-1}}$.}
+  \condition{plaque mince devant le pôle et l'épaisseur de peau, bien plus large que le pôle ; champ $B$ de l'aimant seul, donné. Pôle carré : à $5\,\%$ près.}
+  \avec{$\alpha=\frac12\,\gamma\,e\,S\,B^2$, coefficient aux faibles vitesses ; $e$ épaisseur et $\gamma$ conductivité de la plaque, $S$ aire du pôle.}
+  \dessin{Physique/induction_frein_graphe}
+  \voir{induction-frein-foucault, onde-em-effet-de-peau}
+  \motscles{vitesse critique, force maximale, train, lévitation, Reitz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-chauffage}{Plaque à induction}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Épaisseur de peau}{}{\delta=\sqrt{\frac{2}{\mu_0\,\mu_r\,\gamma\,\omega}}}{}
+  \ligne{Résistance de surface}{}{R_s=\frac{1}{\gamma\,\delta}=\sqrt{\frac{\mu_0\,\mu_r\,\omega}{2\,\gamma}}}{}
+  \ligne{Puissance reçue par unité de surface}{}{p_S=\frac12\,R_s\,H_0^2}{}
+  \formule{\begin{array}{c|ccc}25\ \mathrm{kHz}&\gamma\ (\mathrm{S\cdot m^{-1}})&\delta&R_s\\ \hline \text{acier, }\mu_r=200&10^7&0{,}07\ \mathrm{mm}&1{,}4\ \mathrm{m\Omega}\\ \text{aluminium}&3{,}8\cdot10^7&0{,}52\ \mathrm{mm}&0{,}05\ \mathrm{m\Omega}\end{array}}
+  \texte{Un transformateur dont la casserole est le secondaire, en court-circuit : elle chauffe par effet Joule, la vitre non. À même $H_0$, l'acier reçoit près de trente fois plus que l'aluminium : d'où les casseroles à fond ferromagnétique. $5\ \mathrm{W\cdot cm^{-2}}$ demandent $H_0\simeq8\ \mathrm{kA\cdot m^{-1}}$.}
+  \condition{$\delta$ petit devant l'épaisseur du fond ; $\mu_r$ constant, sous la température de Curie. Ordre de grandeur seulement : à $8\ \mathrm{kA\cdot m^{-1}}$, $\mu_0\mu_rH_0\simeq2\ \mathrm T$, l'acier commence à saturer.}
+  \avec{$H_0$ amplitude de l'excitation tangente à la surface, en $\mathrm{A\cdot m^{-1}}$ ; $\gamma$ conductivité ; $R_s$ en ohms (par carré).}
+  \dessin{Physique/induction_plaque}
+  \voir{induction-foucault, onde-em-effet-de-peau, induction-technique-cylindre}
+  \motscles{chauffage par induction, casserole, four à induction, résistance de surface}
+  \ajout
+\end{fiche}
+
+\Rubrique{Deux cas d'induction}
+
+\begin{fiche}{induction-neumann-lorentz}{Cas de Neumann, cas de Lorentz}
+  \nature{définition}
+  \texte{\textbf{Neumann} : circuit fixe et rigide, champ $\vv B$ variable. Exemples : transformateur, plaque à induction.}
+  \texte{\textbf{Lorentz} : circuit mobile ou déformable, champ $\vv B$ permanent. Exemples : rails, alternateur, haut-parleur.}
+  \texte{La loi de Faraday vaut dans les deux. Changer de référentiel fait passer d'un cas à l'autre.}
+  \dessin{Physique/induction_deux_cas}
+  \voir{induction-champ-electromoteur}
+  \motscles{circuit fixe, circuit mobile, champ variable, champ permanent}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{induction-methode}{Mettre en équation une tige sur des rails}
+  \nature{méthode}
+  \texte{\textbf{1.} Prévoir le sens par Lenz. \textbf{2.} Orienter le circuit, en déduire $\vv{\dd S}$, puis $\phi$ et $e$. \textbf{3.} Schéma équivalent, loi des mailles. \textbf{4.} Force de Laplace, loi de Newton. \textbf{5.} Éliminer $i$.}
+  \formule{R\,i=-B\ell v\qquad m\,\frac{\dd v}{\dd t}=F+B\ell\,i\ \Rightarrow\ \frac{\dd v}{\dd t}+\frac{B^2\ell^2}{mR}\,v=\frac Fm}
+  \texte{Bilan : multiplier la maille par $i$, Newton par $v$, additionner ; les termes $\pm B\ell iv$ s'éliminent.}
+  \formule{F\,v=\frac{\dd}{\dd t}\left(\frac12mv^2\right)+R\,i^2}
+  \motscles{équation électrique, équation mécanique, couplage, bilan d'énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-technique-inductance-energie}{Inductance par l'énergie : câble coaxial}
+  \nature{méthode}
+  \texte{Quand le flux est mal défini, égaler $\frac12Li^2$ à l'énergie du champ, $\iiint\frac{B^2}{2\mu_0}\dd\tau$.}
+  \formule{B=\frac{\mu_0i}{2\pi r}}
+  \formule{E_m=\int_{R_1}^{R_2}\frac{B^2}{2\mu_0}\,2\pi r\ell\,\dd r=\frac{\mu_0\,\ell\,i^2}{4\pi}\,\ln\frac{R_2}{R_1}}
+  \formule{L=\frac{\mu_0\,\ell}{2\pi}\,\ln\frac{R_2}{R_1}}
+  \texte{Conducteur central plein, courant uniforme : ajouter $\frac{\mu_0\ell}{8\pi}$.}
+  \dessin{Physique/induction_coaxial}
+  \motscles{énergie magnétique, coaxial, inductance interne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-technique-mutuelle}{Mutuelle : prendre le bon sens}
+  \nature{méthode}
+  \texte{$M_{12}=M_{21}$ : calculer celui des deux flux qui est facile. Petite spire de rayon $a$, sur l'axe et au centre d'une grande spire de rayon $R\gg a$.}
+  \formule{\phi_{R\to a}=\frac{\mu_0I}{2R}\,\pi a^2\ \Rightarrow\ M=\frac{\mu_0\,\pi\,a^2}{2\,R}}
+  \texte{Le flux de la petite dans la grande, bien plus dur à calculer, vaut alors aussi $M$ fois son courant.}
+  \dessin{Physique/induction_spires_coaxiales}
+  \motscles{réciprocité, spires coaxiales, flux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-technique-charge}{Charge mise en mouvement par une variation de flux}
+  \nature{méthode}
+  \texte{Intégrer $R\,i=-\frac{\dd\phi}{\dd t}$ : la charge ne dépend que des flux de départ et d'arrivée, pas de la durée.}
+  \formule{Q=\int i\,\dd t=\frac{\phi_{\text{début}}-\phi_{\text{fin}}}{R}}
+  \texte{Bobine retournée dans un champ uniforme : $Q=\frac{2NBS}{R}$, d'où la mesure de $B$.}
+  \condition{courant nul au début et à la fin, l'auto-induction ne compte alors pas.}
+  \motscles{fluxmètre, balistique, mesure du champ, retournement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-technique-aimant-tube}{Aimant qui tombe dans un tube de cuivre}
+  \nature{méthode}
+  \texte{\textbf{1.} Flux de l'aimant, un dipôle $m$, dans un anneau du tube situé à la distance $z$. \textbf{2.} F.é.m. par la vitesse. \textbf{3.} Puissance Joule, somme sur tous les anneaux. \textbf{4.} C'est $\alpha v^2$ ; à la vitesse limite, elle vaut $Mgv$.}
+  \formule{\phi(z)=\frac{\mu_0\,m\,a^2}{2\,(a^2+z^2)^{3/2}}\qquad e_i=-v\,\frac{\dd\phi}{\dd z}}
+  \formule{\alpha\,v^2=\int_{-\infty}^{+\infty}\frac{\gamma\,e\,\dd z}{2\pi a}\,e_i^2\ \Rightarrow\ \alpha=\frac{45}{1024}\,\frac{\mu_0^2\,m^2\,\gamma\,e}{a^4}}
+  \formule{v_\infty=\frac{M\,g}{\alpha}\propto a^4}
+  \texte{Aimant au néodyme de $1\ \mathrm{cm^3}$ ($m\simeq1\ \mathrm{A\cdot m^2}$, $M=7{,}5\ \mathrm g$), tube de cuivre $a=8\ \mathrm{mm}$, $e=2\ \mathrm{mm}$ : $v_\infty\simeq4\ \mathrm{cm\cdot s^{-1}}$, atteinte en quelques millisecondes ; $1\ \mathrm m$ de tube prend près de $30\ \mathrm s$.}
+  \condition{tube mince et long, $e\ll a$ ; aimant petit devant $a$, dans l'axe (ici il remplit presque le tube : ordre de grandeur) ; champ des courants induits négligé, $v\ll\frac{2}{\mu_0\gamma e}$.}
+  \avec{$a$ rayon et $e$ épaisseur du tube, $\gamma$ sa conductivité ; $M$ masse de l'aimant ; $e_i$ f.é.m. dans un anneau.}
+  \dessin{Physique/induction_aimant_tube}
+  \voir{induction-frein-foucault, magnetostatique-dipole, induction-lenz}
+  \motscles{chute freinée, vitesse limite, courants de Foucault, dipôle, tube conducteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{induction-technique-cylindre}{Puissance Joule dans un cylindre chauffé par induction}
+  \nature{méthode}
+  \texte{Cylindre dans un long solénoïde, champ axial $B_0\cos\omega t$. \textbf{1.} Maxwell-Faraday sur un cercle de rayon $r$. \textbf{2.} Loi d'Ohm locale. \textbf{3.} Moyenne de $\frac{j^2}{\gamma}$, somme sur des couches $2\pi rh\,\dd r$.}
+  \formule{2\pi r\,E=-\pi r^2\,\frac{\dd B}{\dd t}\ \Rightarrow\ j=\frac{\gamma\,r\,\omega\,B_0}{2}\,\sin\omega t}
+  \formule{\left\langle\mathcal P\right\rangle=\int_0^a\frac{\gamma\,\omega^2B_0^2\,r^2}{8}\,2\pi rh\,\dd r=\frac{\pi\,\gamma\,\omega^2\,B_0^2\,a^4\,h}{16}}
+  \texte{En $a^4$ : un faisceau de $N$ brins isolés, de même section totale, chauffe $N$ fois moins ; c'est le feuilletage. Cuivre, $a=3\ \mathrm{mm}$, $0{,}1\ \mathrm T$, $50\ \mathrm{Hz}$ : $0{,}9\ \mathrm W$ par mètre.}
+  \condition{$h\gg a$ ; $a$ petit devant l'épaisseur de peau, le champ des courants induits étant négligé. Sinon, puissance de surface $\frac12R_sH_0^2$.}
+  \dessin{Physique/induction_cylindre}
+  \voir{induction-chauffage, induction-foucault, maxwell-technique-champ-induit}
+  \motscles{chauffage par induction, four à induction, courants de Foucault, feuilletage}
+  \ajout
+\end{fiche}

@@ -1,0 +1,259 @@
+\Formulaire{Chimie}{Oxydoréduction et électrochimie}{Cinétique électrochimique}
+
+\Rubrique{Courant et vitesse}
+
+\begin{fiche}{electrochimie-courant-vitesse}{Courant et vitesse de réaction}
+  \nature{formule}
+  \texte{$\alpha\,\mathrm{Ox}+n\,\e^-\rightleftharpoons\beta\,\mathrm{Red}$, à la surface d'une électrode ; vitesses en $\mathrm{mol\cdot s^{-1}}$ :}
+  \formule{v=v_{\mathrm{red}}-v_{\mathrm{ox}}=\frac{\dd\xi}{\dd t}}
+  \formule{i=n\,F\,(v_{\mathrm{ox}}-v_{\mathrm{red}})=-n\,F\,v\qquad j=\frac iS}
+  \texte{Charge passée du métal à la solution : $\dd q=i\,\dd t=-n\,F\,\dd\xi$.}
+  \avec{$i>0$ quand le courant va de l'électrode à la solution : anode, oxydation ; $i<0$ : cathode, réduction. $j$ densité de courant, en $\mathrm{A\cdot m^{-2}}$ ; $F=96\,485\ \mathrm{C\cdot mol^{-1}}$.}
+  \dessin{Chimie/elchim_convention}
+  \motscles{intensité, densité de courant, anode, cathode, faraday}
+\end{fiche}
+
+\begin{fiche}{electrochimie-faraday}{Loi de Faraday}
+  \nature{loi}
+  \formule{m=\eta_F\,\frac{M\,I\,\Delta t}{n\,F}}
+  \avec{$m$ masse déposée ou consommée ; $M$ masse molaire ; $n$ électrons par atome ; $\eta_F\leq1$ rendement faradique, part du courant qui sert à la réaction voulue.}
+  \texte{$1\ \mathrm{A\cdot h}$ dépose $1{,}19$ g de cuivre ($n=2$) ou $4{,}02$ g d'argent ($n=1$).}
+  \voir{redox-capacite, electrochimie-aluminium}
+  \motscles{électrolyse, dépôt, masse, rendement faradique, galvanoplastie}
+  \niveau{L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-mecanisme}{Étapes à l'électrode}
+  \nature{propriété}
+  \texte{\textbf{1.} Le réactif arrive à l'électrode. \textbf{2.} L'électron est échangé, souvent par une espèce adsorbée. \textbf{3.} Le produit s'éloigne. L'étape la plus lente fixe le courant.}
+  \texte{Une réduction prend des électrons au métal : seul, il se charge en $+$ et attire les anions. Une différence de potentiel naît ainsi entre métal et solution (double couche).}
+  \texte{Facteurs : potentiel appliqué, nature et état de surface de l'électrode, aire immergée, concentrations, température, agitation.}
+  \motscles{transfert de charge, double couche, facteurs cinétiques, adsorption}
+\end{fiche}
+
+\Rubrique{Courbes courant-potentiel}
+
+\begin{fiche}{electrochimie-surtension}{Surtension}
+  \nature{formule}
+  \formule{\eta=V-E_{\mathrm{eq}}}
+  \texte{Anode : $\eta_a>0$. Cathode : $\eta_c<0$. $E_{\mathrm{eq}}$ est le potentiel de Nernst, celui où $i=0$.}
+  \texte{Système rapide : le courant part dès que $V\neq E_{\mathrm{eq}}$. Système lent : il faut une surtension de seuil, de quelques dixièmes de volt.}
+  \dessin{Chimie/elchim_rapide_lent}
+  \voir{electrochimie-butler-volmer}
+  \motscles{système rapide, système lent, seuil, surpotentiel}
+\end{fiche}
+
+\begin{fiche}{electrochimie-butler-volmer}{Relation de Butler-Volmer}
+  \nature{loi}
+  \formule{j=j_0\left(\e^{(1-\alpha)\frac{nF\eta}{RT}}-\e^{-\alpha\frac{nF\eta}{RT}}\right)}
+  \texte{Près de l'équilibre, $\abs\eta\ll\frac{RT}{nF}$ :}
+  \formule{j\approx j_0\,\frac{nF}{RT}\,\eta\qquad R_t=\frac{RT}{n\,F\,j_0}}
+  \avec{$j_0$ densité de courant d'échange ; $\alpha$ coefficient de transfert, souvent proche de $0{,}5$ ; $\frac{RT}{F}=25{,}7$ mV à $25\ ^\circ\mathrm{C}$ ; $R_t$ résistance de transfert, en $\Omega\cdot\mathrm{m^2}$.}
+  \condition{transfert de charge seul limitant, pas de gradient de concentration.}
+  \texte{$\mathrm{H^+/H_2}$, ordre de grandeur de $j_0$ : $10\ \mathrm{A\cdot m^{-2}}$ sur platine, $10^{-8}$ sur mercure ou plomb.}
+  \dessin{Chimie/elchim_butler_volmer}
+  \niveau{L3}
+  \motscles{courant d'échange, coefficient de transfert, Butler, Volmer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-tafel}{Droites de Tafel}
+  \nature{loi}
+  \texte{Loin de l'équilibre, $\abs\eta\gg\frac{RT}{nF}$, une seule exponentielle reste. À l'anode, puis à la cathode :}
+  \formule{\eta_a=\frac{RT\ln10}{(1-\alpha)\,nF}\,\log\frac{j}{j_0}}
+  \formule{\eta_c=-\frac{RT\ln10}{\alpha\,nF}\,\log\frac{\abs j}{j_0}}
+  \avec{pente $118$ mV par décade si $n=1$ et $\alpha=0{,}5$, à $25\ ^\circ\mathrm{C}$. Les deux droites se coupent en $\eta=0$, $j=j_0$.}
+  \dessin{Chimie/elchim_tafel}
+  \niveau{L3}
+  \motscles{pente de Tafel, courant d'échange, décade}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-palier}{Palier de diffusion}
+  \nature{formule}
+  \texte{Forte surtension : le transfert de charge devient si rapide que l'arrivée du réactif limite. Le courant plafonne :}
+  \formule{\abs{i_{\lim}}=\frac{n\,F\,S\,D\,c_0}{\delta}}
+  \texte{Système rapide, $\mathrm{Ox}$ et $\mathrm{Red}$ dissous, mêmes $\frac{D}{\delta}$ :}
+  \formule{V=E^\circ+\frac{RT}{nF}\,\ln\frac{i-i_{\lim,c}}{i_{\lim,a}-i}}
+  \avec{$D$ coefficient de diffusion, $10^{-9}\ \mathrm{m^2\cdot s^{-1}}$ ; $\delta$ épaisseur de la couche de diffusion, $10$ à $100\ \mu\mathrm{m}$, plus mince si l'on agite ; $c_0$ au large, en $\mathrm{mol\cdot m^{-3}}$ ; $S$ surface immergée ; $i_{\lim,c}<0$.}
+  \dessin{Chimie/elchim_palier}
+  \dessin{Chimie/elchim_diffusion}
+  \motscles{courant limite, couche de diffusion, Nernst, ampérométrie, dosage}
+\end{fiche}
+
+\begin{fiche}{electrochimie-transport}{Transport de matière}
+  \nature{loi}
+  \colonnes{Mode}{Flux molaire}{Cause}
+  \ligne{Diffusion, loi de Fick}{}{-D_i\,\grad c_i}{Écart de concentration, créé par l'électrode elle-même}
+  \ligne{Migration}{}{-\frac{z_i\,F}{RT}\,D_i\,c_i\,\grad\phi}{Champ électrique ; négligeable si un sel inerte est en excès}
+  \ligne{Convection}{}{c_i\,\vv v}{Mouvement du solvant, agitation}
+  \avec{flux total, somme des trois (Nernst-Planck), en $\mathrm{mol\cdot m^{-2}\cdot s^{-1}}$ ; $\phi$ potentiel dans la solution ; $z_i$ charge de l'ion.}
+  \voir{diffusion-fick}
+  \motscles{diffusion, migration, convection, Fick, électrolyte support}
+\end{fiche}
+
+\begin{fiche}{electrochimie-courants-limites}{Courants de diffusion usuels}
+  \nature{loi}
+  \colonnes{Loi}{Densité de courant, ou courant}{Situation}
+  \ligne{Cottrell}{}{\abs j=n\,F\,c_0\,\sqrt{\frac{D}{\pi\,t}}}{Saut de potentiel à $t=0$, solution au repos}
+  \ligne{Levich}{}{\abs{j_{\lim}}=0{,}620\,n\,F\,c_0\,D^{2/3}\,\nu^{-1/6}\,\omega^{1/2}}{Électrode tournante, laminaire}
+  \ligne{Randles-Sevcik}{}{\abs{j_p}=0{,}446\,n\,F\,c_0\,\sqrt{\frac{n\,F\,v_b\,D}{R\,T}}}{Pic d'un balayage, système rapide}
+  \ligne{Microdisque}{}{\abs{i_{\lim}}=4\,n\,F\,D\,c_0\,a}{Rayon $a$ de quelques $\mu\mathrm m$, régime permanent}
+  \avec{$c_0$ en $\mathrm{mol\cdot m^{-3}}$ ; $\nu$ viscosité cinématique ; $\omega$ en $\mathrm{rad\cdot s^{-1}}$ ; $v_b$ vitesse de balayage, en $\mathrm{V\cdot s^{-1}}$. Électrode tournante : $\delta=1{,}61\,D^{1/3}\nu^{1/6}\omega^{-1/2}$, soit $16\ \mu\mathrm m$ à $1000$ tours par minute.}
+  \voir{electrochimie-palier, electrochimie-voltammetrie}
+  \motscles{Cottrell, Levich, Randles, Sevcik, électrode tournante, microélectrode}
+  \niveau{L3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-allure}{Lire une courbe courant-potentiel}
+  \nature{propriété}
+  \texte{$i=0$ : $V=E_{\mathrm{eq}}$. $i>0$ : oxydation, vers la droite. $i<0$ : réduction, vers la gauche.}
+  \texte{Deux espèces présentes : la première oxydée quand $V$ monte est celle de plus bas potentiel, surtension comprise. Les courants des couples s'ajoutent.}
+  \dessin{Chimie/elchim_allure}
+  \motscles{intensité-potentiel, i-E, voltampérogramme, anodique, cathodique}
+\end{fiche}
+
+\begin{fiche}{electrochimie-sans-palier}{Réactions sans palier}
+  \nature{propriété}
+  \texte{Pas de palier si le réactif ne manque jamais à l'électrode : le métal de l'électrode ($\mathrm{Ag\to Ag^+}$) ou le solvant ($\mathrm{H_2O}$). Dans l'autre sens, $\mathrm{Ag^+}$ vient de la solution : sa réduction a un palier.}
+  \dessin{Chimie/elchim_argent}
+  \motscles{argent, électrode soluble, solvant, activité 1}
+\end{fiche}
+
+\begin{fiche}{electrochimie-mur-eau}{Murs de l'eau}
+  \nature{propriété}
+  \texte{L'eau est partout : son courant n'a pas de palier. Au-delà de ses deux murs, elle réagit la première et masque les autres couples.}
+  \formule{E_{\text{mur, anode}}=1{,}23-0{,}06\,\mathrm{pH}+\eta_a}
+  \formule{E_{\text{mur, cathode}}=-0{,}06\,\mathrm{pH}+\eta_c}
+  \texte{Quand le pH diminue, les deux murs se déplacent vers la droite.}
+  \texte{Seuil $\eta_c$ de $\mathrm{H^+/H_2}$, ordres de grandeur : $0$ sur platine platiné, $-0{,}4$ V sur fer, $-0{,}8$ V sur zinc, $-1$ V sur mercure.}
+  \dessin{Chimie/elchim_mur_eau}
+  \voir{redox-ph-eau}
+  \motscles{domaine d'électroactivité, solvant, oxydation de l'eau, réduction de l'eau}
+\end{fiche}
+
+\begin{fiche}{electrochimie-voltammetrie}{Voltampérométrie cyclique}
+  \nature{propriété}
+  \texte{Le potentiel va et vient à vitesse constante, solution au repos : un pic par sens, car le réactif s'appauvrit près de l'électrode.}
+  \texte{Système rapide, $25\ ^\circ\mathrm C$ :}
+  \formule{E_{pa}-E_{pc}\approx\frac{58\ \mathrm{mV}}{n}\qquad\frac{E_{pa}+E_{pc}}{2}\approx E^\circ}
+  \texte{Hauteur des pics proportionnelle à la racine de la vitesse de balayage. Écart plus grand, et qui croît avec la vitesse : système lent. Pas de pic retour : le produit a réagi.}
+  \avec{figure calculée : $1\ \mathrm{mmol\cdot L^{-1}}$, $D=10^{-9}\ \mathrm{m^2\cdot s^{-1}}$, $0{,}1\ \mathrm{V\cdot s^{-1}}$, $n=1$ ; $E^\circ$ si $D_{\mathrm{Ox}}=D_{\mathrm{Red}}$.}
+  \dessin{Chimie/elchim_voltammetrie}
+  \voir{electrochimie-courants-limites}
+  \motscles{voltammogramme, balayage, pic, réversible, électrochimie analytique}
+  \niveau{L3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-montage}{Montage à trois électrodes}
+  \nature{méthode}
+  \texte{Travail : l'électrode étudiée, anode ou cathode selon la tension. Référence : potentiel fixe (calomel), courant presque nul. Contre-électrode : métal inerte, ferme le circuit.}
+  \texte{Le générateur impose $U=V_{\text{travail}}-V_{\text{contre}}$ ; on relève $i$ et $V=V_{\text{travail}}-V_{\text{réf}}$.}
+  \texte{$U$ assez grande et positive : $i>0$, l'électrode de travail est l'anode.}
+  \dessin{Chimie/elchim_montage}
+  \voir{redox-electrodes-reference}
+  \motscles{potentiostat, électrode de travail, contre-électrode, référence}
+\end{fiche}
+
+\Rubrique{Piles et électrolyse}
+
+\begin{fiche}[large]{electrochimie-tension}{Tension en fonctionnement}
+  \nature{formule}
+  \texte{Même intensité $I$ aux deux électrodes ; $e=E_+-E_-$ ; surtensions $\eta_a>0$, $\eta_c<0$, prises à l'intensité $I$ :}
+  \formule{\text{Pile}:\ U=e-(\eta_a+\abs{\eta_c})-r\,I\qquad\text{Électrolyse}:\ U=e+(\eta_a+\abs{\eta_c})+r\,I}
+  \avec{$r$ résistance interne de la cellule. Rendement en tension : $\frac Ue$ pour une pile, $\frac eU$ pour une électrolyse.}
+  \texte{Électrolyse de l'eau : $1{,}23$ V au minimum à $25\ ^\circ\mathrm{C}$, $1{,}8$ à $2$ V en pratique.}
+  \dessin{Chimie/elchim_pile_electrolyse}
+  \voir{redox-fonctionnement}
+  \motscles{chute ohmique, tension de cellule, surtension, seuil d'électrolyse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-aluminium}{Énergie d'une électrolyse}
+  \nature{formule}
+  \formule{\frac{W}{m}=\frac{n\,F\,U}{\eta_F\,M}}
+  \texte{Aluminium : $n=3$, $U=4{,}2$ V, $\eta_F=0{,}95$, $M=27{,}0\ \mathrm{g\cdot mol^{-1}}$ :}
+  \formule{\frac Wm=\frac{3\times96\,485\times4{,}2}{0{,}95\times0{,}0270}=4{,}7\cdot10^{7}\ \mathrm{J\cdot kg^{-1}}=13\ \mathrm{kWh\cdot kg^{-1}}}
+  \motscles{consommation, aluminium, énergie massique, Hall-Héroult}
+  \ajout
+\end{fiche}
+
+\Rubrique{Corrosion}
+
+\begin{fiche}{electrochimie-corrosion}{Potentiel mixte, corrosion uniforme}
+  \nature{formule}
+  \texte{Une seule pièce de métal, deux couples, aucun fil : les courants se compensent.}
+  \formule{i_a(E_{\mathrm{corr}})+i_c(E_{\mathrm{corr}})=0\qquad i_{\mathrm{corr}}=i_a(E_{\mathrm{corr}})}
+  \texte{Épaisseur perdue par unité de temps :}
+  \formule{\frac{\dd\ell}{\dd t}=\frac{M\,j_{\mathrm{corr}}}{n\,F\,\rho}}
+  \avec{$\rho$ masse volumique. Fer, $n=2$ : $1\ \mathrm{A\cdot m^{-2}}$ enlève $1{,}2$ mm par an. $E_{\mathrm{corr}}$ est entre les deux potentiels de Nernst.}
+  \dessin{Chimie/elchim_corrosion}
+  \voir{redox-zones-corrosion}
+  \motscles{potentiel de corrosion, courant de corrosion, fer, acide, vitesse de corrosion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-evans}{Diagramme d'Evans}
+  \nature{formule}
+  \texte{Loin des deux équilibres, droites de Tafel du métal, $E=E_a+b_a\log\frac{j}{j_{0a}}$, et de l'oxydant, $E=E_c-b_c\log\frac{j}{j_{0c}}$. Leur croisement :}
+  \formule{\log j_{\mathrm{corr}}=\frac{E_c-E_a+b_a\log j_{0a}+b_c\log j_{0c}}{b_a+b_c}}
+  \texte{Mesure sans rien abîmer, pente $R_p=\frac{\dd E}{\dd j}$ en $E_{\mathrm{corr}}$ (Stern et Geary) :}
+  \formule{j_{\mathrm{corr}}=\frac{b_a\,b_c}{\ln10\,(b_a+b_c)}\,\frac{1}{R_p}}
+  \avec{$b_a$, $b_c>0$ pentes de Tafel, en V par décade ; $E_a$, $E_c$ potentiels d'équilibre des deux couples ; $R_p$ en $\Omega\cdot\mathrm{m^2}$.}
+  \condition{aires anodique et cathodique égales, transfert de charge seul limitant.}
+  \dessin{Chimie/elchim_evans}
+  \voir{electrochimie-tafel, electrochimie-corrosion}
+  \motscles{Tafel, potentiel mixte, résistance de polarisation, Stern-Geary}
+  \niveau{L3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-corrosion-differentielle}{Corrosion différentielle}
+  \nature{propriété}
+  \texte{Deux zones différentes d'une même pièce font une pile. Aération : la zone la moins oxygénée est l'anode, elle se creuse. Contact de deux métaux : le plus réducteur est l'anode ; grave si elle est petite devant la cathode. Même effet pour une zone écrouie ou rayée.}
+  \texte{Goutte d'eau sur du fer, au centre puis au bord :}
+  \formule{\mathrm{Fe\to Fe^{2+}+2e^-}}
+  \formule{\mathrm{O_2+2H_2O+4e^-\to4HO^-}}
+  \dessin{Chimie/elchim_aeration}
+  \motscles{aération différentielle, Evans, couple galvanique, rouille, piqûre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-protection}{Protéger un métal}
+  \nature{propriété}
+  \colonnes{Moyen}{Principe}{Exemple}
+  \ligne{Revêtement}{}{\text{isoler du milieu}}{Peinture, étain, chrome}
+  \ligne{Galvanisation, revêtement qui s'oxyde à la place}{}{\text{isoler et rester anode}}{Zinc sur acier, même rayé}
+  \ligne{Anode sacrificielle}{}{\text{le fer devient cathode}}{Zinc ou magnésium, coques, chauffe-eau}
+  \ligne{Courant imposé}{}{\text{abaisser }V\text{ vers l'immunité}}{Canalisations enterrées}
+  \ligne{Passivation}{}{\text{oxyde mince, adhérent, étanche}}{Aluminium, acier inoxydable à plus de $10{,}5$ \% de chrome}
+  \dessin{Chimie/elchim_protection}
+  \motscles{galvanisation, anode sacrificielle, passivation, inox, protection cathodique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{electrochimie-prevoir}{Prévoir les réactions d'une électrolyse}
+  \nature{méthode}
+  \texte{\textbf{1.} Lister les espèces, solvant et électrodes compris. \textbf{2.} Calculer chaque potentiel de Nernst et lui ajouter la surtension. \textbf{3.} Anode : l'oxydation de plus bas potentiel ; cathode : la réduction de plus haut potentiel. \textbf{4.} Comparer à l'intensité voulue : un palier trop bas laisse place à la réaction suivante.}
+  \texte{$\mathrm{Zn^{2+}}$ à $1\ \mathrm{mol\cdot L^{-1}}$, pH $5$, cathode en zinc : $\mathrm{Zn}$ à $-0{,}76$ V ; $\mathrm{H_2}$ à $-0{,}30-0{,}8=-1{,}1$ V. Le zinc se dépose, grâce à la surtension de $\mathrm{H_2}$.}
+  \dessin{Chimie/elchim_zinc}
+  \motscles{zinc, anode, cathode, ordre des réactions, sélectivité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrochimie-affinage}{Affinage du cuivre, anode soluble}
+  \nature{méthode}
+  \texte{Anode en cuivre impur, cathode en cuivre pur, sulfate de cuivre acide. \textbf{1.} À l'anode, tout métal de potentiel plus bas que $V_a$ s'oxyde : $\mathrm{Zn}$, $\mathrm{Fe}$, $\mathrm{Ni}$, $\mathrm{Cu}$. $\mathrm{Ag}$ et $\mathrm{Au}$ tombent en boues. \textbf{2.} À la cathode, seul $\mathrm{Cu^{2+}}$ se réduit : les autres ions ont un potentiel trop bas.}
+  \formule{\text{Bilan}:\ \mathrm{Cu_{anode}\to Cu_{cath}}\qquad e=0}
+  \formule{U=\eta_a+\abs{\eta_c}+r\,I\approx0{,}3\ \mathrm V}
+  \texte{Énergie, pour $n=2$ et $U=0{,}3$ V : $0{,}25\ \mathrm{kWh}$ par kilogramme.}
+  \dessin{Chimie/elchim_affinage}
+  \voir{electrochimie-tension, electrochimie-aluminium}
+  \motscles{raffinage, électrolyse, boues anodiques, argent, métallurgie}
+  \ajout
+\end{fiche}

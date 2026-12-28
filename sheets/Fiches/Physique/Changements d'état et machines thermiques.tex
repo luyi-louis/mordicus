@@ -1,0 +1,743 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Thermodynamique}{Changements d'état et machines thermiques}
+
+\Rubrique{Changements d'état d'un corps pur}
+
+\begin{fiche}{etat-moments}{Théorème des moments}
+  \nature{formule}
+  \formule{x_v=\frac{m_v}{m}=\frac{v-v_\ell}{v_v-v_\ell}=\frac{AM}{AB}}
+  \colonnes{Grandeur massique}{Sur le palier}{}
+  \ligne{Volume}{}{v=x_v\,v_v+(1-x_v)\,v_\ell}{}
+  \ligne{Enthalpie}{}{h=x_v\,h_v+(1-x_v)\,h_\ell}{}
+  \ligne{Entropie}{}{s=x_v\,s_v+(1-x_v)\,s_\ell}{}
+  \ligne{Énergie interne}{}{u=x_v\,u_v+(1-x_v)\,u_\ell}{}
+  \texte{Le titre se lit donc sur n'importe quel diagramme massique : $AM/AB$, compté depuis le liquide.}
+  \avec{$x_v$ titre massique en vapeur, de $0$ (liquide saturant, $A$) à $1$ (vapeur saturante, $B$) ; $v$ en $\mathrm{m^3\cdot kg^{-1}}$.}
+  \dessin[.42\linewidth]{Physique/etat_moments}
+  \motscles{titre en vapeur, règle des leviers, enthalpie sur le palier, entropie sur le palier}
+\end{fiche}
+
+\begin{fiche}{etat-chaleur-latente}{Enthalpie de changement d'état}
+  \nature{formule}
+  \formule{\ell_{1\to2}(T)=\frac{\Delta H_{1\to2}}{m}=h_2-h_1=T\,(s_2-s_1)}
+  \formule{\begin{array}{l|cc}\text{sous 1 atm, en }\mathrm{kJ\cdot kg^{-1}}&\ell_{\text{fus}}&\ell_{\text{vap}}\\ \hline \text{eau}&334&2257\\ \text{éthanol}&109&841\\ \text{diazote}&25{,}7&199\\ \text{plomb}&23&866\\ \text{fer}&247&6090\end{array}}
+  \condition{corps pur, pression constante, égale à la pression d'équilibre à $T$.}
+  \texte{Positive pour la fusion, la vaporisation et la sublimation ; $\ell_{2\to1}=-\ell_{1\to2}$. Au même point : $\ell_{\text{sub}}=\ell_{\text{fus}}+\ell_{\text{vap}}$.}
+  \avec{$\ell$ en $\mathrm{J\cdot kg^{-1}}$, aussi notée $L$ ou $\Delta_{1\to2}h$. Figure : $1$ kg d'eau sous $1$ atm.}
+  \dessin{Physique/etat_palier}
+  \voir{thermo-calorimetrie, etat-changements}
+  \motscles{chaleur latente, fusion, vaporisation, sublimation}
+\end{fiche}
+
+\begin{fiche}{etat-latente-temperature}{Chaleur latente selon la température}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Domaine}
+  \ligne{Pente}{}{\frac{\dd\ell_{\text{vap}}}{\dd T}\simeq c_{P,v}-c_\ell<0}{vapeur parfaite, loin du point critique}
+  \ligne{Eau}{}{\ell_{\text{vap}}\simeq2501-2{,}4\,\theta}{en $\mathrm{kJ\cdot kg^{-1}}$, $\theta$ en °C ; à $1$ \% de $0$ à $130\ ^\circ\mathrm{C}$}
+  \ligne{Capacité de la vapeur gardée saturante}{}{c_{\text{sat},v}=T\,\frac{\dd s_v}{\dd T}=c_\ell+\frac{\dd\ell_{\text{vap}}}{\dd T}-\frac{\ell_{\text{vap}}}{T}}{toute température}
+  \texte{$\ell_{\text{vap}}$ s'annule au point critique.}
+  \texte{$c_{\text{sat},v}$ de l'eau à $100\ ^\circ\mathrm{C}$ : $-4{,}5\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}$. Négative : en se détendant sans échange de chaleur, la vapeur se condense en partie (gouttes en fin de turbine, nuage de la bouteille qu'on ouvre).}
+  \avec{$c_\ell$, $c_{P,v}$ capacités massiques du liquide et de la vapeur ; $s_v$ entropie de la vapeur saturante.}
+  \dessin[.42\linewidth]{Physique/etat_latente_eau}
+  \voir{etat-chaleur-latente, etat-clapeyron}
+  \motscles{point critique, vapeur saturante, capacité à saturation, enthalpie de vaporisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-clapeyron}{Formule de Clapeyron}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Forme}{Formule}{Conditions}
+  \ligne{Toute transition du premier ordre}{}{\ell_{1\to2}=T\,(v_2-v_1)\,\frac{\dd P}{\dd T}}{à l'équilibre}
+  \ligne{Vaporisation}{}{\frac{\dd\ln P_{\text{sat}}}{\dd T}=\frac{M\,\ell_{\text{vap}}}{R\,T^2}}{vapeur parfaite, $v_\ell\ll v_v$}
+  \ligne{Vaporisation, intégrée}{}{\ln\frac{P_{\text{sat}}(T_2)}{P_{\text{sat}}(T_1)}=-\frac{M\,\ell_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)}{de plus, $\ell_{\text{vap}}$ constante}
+  \texte{$\frac{\dd P}{\dd T}$ est la pente de la courbe d'équilibre dans le diagramme $(P,T)$. L'eau se dilate en gelant, $v_\ell<v_s$ : sa courbe de fusion descend, de $-135$ bar par kelvin.}
+  \avec{$v_1$, $v_2$ volumes massiques, en $\mathrm{m^3\cdot kg^{-1}}$. Figure : eau de $0$ à $200\ ^\circ\mathrm{C}$, droite de pente $-M\,\ell_{\text{vap}}/R$.}
+  \dessin[.42\linewidth]{Physique/etat_clapeyron_droite}
+  \voir{etat-diagramme-pt, etat-methode-altitude}
+  \motscles{Clausius-Clapeyron, Rankine, pente de fusion, pression de vapeur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{etat-pression-vapeur}{Pression de vapeur saturante de l'eau}
+  \nature{formule}
+  \formule{P_{\text{sat}}\simeq\left(\frac{\theta}{100}\right)^4\quad\text{en bar, de }100\text{ à }300\ \text{°C}}
+  \formule{\begin{array}{c|cccccccc}\theta\ (\text{°C})&0{,}01&20&60&100&120&180&250&300\\ \hline P_{\text{sat}}\ (\text{bar})&0{,}00612&0{,}0234&0{,}199&1{,}014&1{,}99&10{,}0&39{,}8&85{,}9\end{array}}
+  \texte{Un liquide bout quand sa pression de vapeur saturante atteint la pression qui s'exerce sur lui.}
+  \avec{$\theta$ en °C ; formule de Duperray, à $7$ \% près de $100$ à $300\ ^\circ\mathrm{C}$.}
+  \dessin{Physique/etat_psat}
+  \motscles{Duperray, ébullition, cocotte-minute, vapeur saturante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-air-humide}{Air humide}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Humidité relative}{}{\varphi=\frac{P_{\text{eau}}}{P_{\text{sat}}(T)}}{}
+  \ligne{Humidité absolue}{}{\omega=\frac{m_{\text{eau}}}{m_{\text{air sec}}}=0{,}622\,\frac{P_{\text{eau}}}{P-P_{\text{eau}}}}{}
+  \ligne{Point de rosée, $T_r$}{}{P_{\text{sat}}(T_r)=P_{\text{eau}}}{}
+  \texte{Refroidi sous $T_r$, l'air laisse condenser son eau : rosée, buée.}
+  \texte{Figure, sous $1$ atm, une courbe par humidité relative : refroidi à $\omega$ constant, l'air $A$ atteint la saturation au point de rosée $r$ ; refroidi en évaporant de l'eau, au point $h$ (température humide).}
+  \avec{$P$ pression totale, $P_{\text{eau}}$ pression partielle de la vapeur d'eau ; $0{,}622=M_{\text{eau}}/M_{\text{air}}$.}
+  \dessin[.42\linewidth]{Physique/etat_air_humide}
+  \voir{etat-air-humide-enthalpie, etat-pression-vapeur}
+  \motscles{humidité relative, point de rosée, hygrométrie, condensation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-air-humide-enthalpie}{Enthalpie de l'air humide, conditionnement}
+  \nature{formule}
+  \niveau{L3}
+  \formule{h=1{,}006\,\theta+\omega\,(2501+1{,}86\,\theta)}
+  \colonnes{Opération}{Ce qui se conserve}{Effet}
+  \ligne{Chauffer}{}{\omega}{$\varphi$ baisse : air sec l'hiver}
+  \ligne{Refroidir sous la rosée}{}{\varphi=1}{l'eau $\omega_1-\omega_2$ se condense}
+  \ligne{Évaporer de l'eau dans l'air}{}{h}{l'air se refroidit et s'humidifie}
+  \ligne{Mélanger deux airs}{}{D_1\,h_1+D_2\,h_2=(D_1+D_2)\,h}{de même pour $\omega$}
+  \texte{Température humide $\theta_h$ : celle d'un thermomètre mouillé et ventilé, $h(\theta_h,\text{saturé})\simeq h$. Avec $\theta$, elle donne $\varphi$ (psychromètre).}
+  \texte{Air à $25\ ^\circ\mathrm{C}$ et $50$ \% : $\omega=9{,}9\ \mathrm{g\cdot kg^{-1}}$, $h=50\ \mathrm{kJ\cdot kg^{-1}}$, rosée à $13{,}9\ ^\circ\mathrm{C}$, température humide $17{,}8\ ^\circ\mathrm{C}$. Air à $5\ ^\circ\mathrm{C}$ et $80$ \% chauffé à $20\ ^\circ\mathrm{C}$ : $30$ \%.}
+  \avec{$h$ en $\mathrm{kJ}$ par kilogramme d'air sec, $\theta$ en °C, $\omega$ en kilogramme d'eau par kilogramme d'air sec ; $D_1$, $D_2$ débits d'air sec.}
+  \voir{etat-air-humide}
+  \motscles{psychromètre, bulbe humide, climatisation, déshumidification, diagramme de Carrier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-surfusion}{Surfusion et autres retards}
+  \nature{formule}
+  \formule{x_s=\frac{c_\ell\,(T_{\text{fus}}-T)}{\ell_{\text{fus}}}}
+  \texte{Un liquide pur peut rester liquide sous $T_{\text{fus}}$, état métastable. Un germe, un choc : une fraction $x_s$ gèle d'un coup et le reste remonte à $T_{\text{fus}}$. Eau à $-10\ ^\circ\mathrm{C}$ : $x_s=13$ \%.}
+  \formule{\frac{S_c}{m}=c_\ell\left(\ln\frac{T_{\text{fus}}}{T}-\frac{T_{\text{fus}}-T}{T_{\text{fus}}}\right)>0}
+  \texte{De même : eau surchauffée (four à micro-ondes), vapeur sursaturée (chambre à brouillard).}
+  \condition{gel si rapide qu'aucune chaleur n'est échangée, pression constante.}
+  \avec{$T$ température du liquide avant le gel ; $x_s$ titre massique en solide. Figure : milieu à $-20\ ^\circ\mathrm{C}$, $\tau$ temps de refroidissement du liquide.}
+  \dessin{Physique/etat_surfusion}
+  \voir{etat-germe, thermo-potentiels-evolution}
+  \motscles{métastable, pluie verglaçante, chaufferette, surchauffe, sursaturation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-germe}{Germe critique}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Enthalpie libre d'un germe}{}{\Delta G(r)=4\pi\,r^2\,\gamma-\frac43\pi\,r^3\,g_v}{}
+  \ligne{Rayon critique}{}{r^*=\frac{2\,\gamma}{g_v}}{}
+  \ligne{Barrière à franchir}{}{\Delta G^*=\frac{16\pi\,\gamma^3}{3\,g_v^2}}{}
+  \ligne{Gain par unité de volume, gel}{}{g_v\simeq\rho\,\ell_{\text{fus}}\,\frac{T_{\text{fus}}-T}{T_{\text{fus}}}}{}
+  \texte{Un germe plus petit que $r^*$ disparaît, un plus gros grandit : d'où la surfusion. Une poussière, une paroi abaissent la barrière. Glace dans l'eau à $-10\ ^\circ\mathrm{C}$ : $r^*\simeq5$ nm.}
+  \condition{germe sphérique, formé dans la masse ; $T$ proche de $T_{\text{fus}}$.}
+  \avec{$\gamma$ tension d'interface, en $\mathrm{N\cdot m^{-1}}$ (glace et eau : $0{,}03$) ; $g_v$ enthalpie libre gagnée, en $\mathrm{J\cdot m^{-3}}$ ; $\rho$ masse volumique de la phase qui se forme.}
+  \dessin[.42\linewidth]{Physique/etat_germe}
+  \voir{etat-surfusion, etat-goutte-kelvin, fluides-tension-superficielle}
+  \motscles{nucléation, Gibbs-Thomson, barrière, rayon critique, cristallisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-goutte-kelvin}{Pression de vapeur sur une petite goutte (Kelvin)}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Surface}{Pression de vapeur saturante}{}
+  \ligne{Goutte de rayon $r$}{}{P_{\text{sat}}(r)=P_{\text{sat}}\,\exp\left(\frac{2\,\gamma\,M}{\rho\,R\,T\,r}\right)}{}
+  \ligne{Ménisque creux de rayon $r$}{}{P_{\text{sat}}(r)=P_{\text{sat}}\,\exp\left(-\frac{2\,\gamma\,M}{\rho\,R\,T\,r}\right)}{}
+  \texte{Eau à $20\ ^\circ\mathrm{C}$, goutte : $+0{,}1$ \% à $1$ µm, $+11$ \% à $10$ nm. Les petites gouttes s'évaporent au profit des grosses ; sans poussières, un nuage ne se forme qu'en air sursaturé.}
+  \texte{Dans un pore mouillé, l'eau se condense avant $100$ \% d'humidité (condensation capillaire).}
+  \condition{vapeur parfaite, liquide incompressible.}
+  \avec{$P_{\text{sat}}$ au-dessus d'une surface plane ; $\gamma$ tension superficielle, en $\mathrm{N\cdot m^{-1}}$ ; $\rho$ masse volumique du liquide ; $M$ masse molaire.}
+  \dessin[.42\linewidth]{Physique/etat_kelvin}
+  \voir{etat-germe, etat-air-humide, fluides-tension-superficielle}
+  \motscles{nuage, brouillard, condensation capillaire, mûrissement d'Ostwald, sursaturation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{etat-transitions-ordre}{Transitions d'ordre un et deux}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{l|cc}&\text{premier ordre}&\text{second ordre}\\ \hline S,\ V&\text{sautent}&\text{continus}\\ \text{chaleur latente}&\text{oui}&\text{non}\\ C_P,\ \alpha,\ \chi_T&\text{infinis}&\text{sautent ou divergent}\\ \text{deux phases ensemble}&\text{oui}&\text{non}\\ \text{retard}&\text{possible}&\text{non}\\ \text{exemples}&\text{fusion, ébullition}&\text{point critique, Curie}\end{array}}
+  \texte{L'enthalpie libre est continue dans les deux cas ; ce sont ses dérivées premières, ou seulement secondes, qui sautent. Second ordre : la formule de Clapeyron donne $0/0$, les relations d'Ehrenfest la remplacent.}
+  \formule{\frac{\dd P}{\dd T}=\frac{\Delta C_P}{T\,V\,\Delta\alpha}=\frac{\Delta\alpha}{\Delta\chi_T}}
+  \condition{Ehrenfest : sauts finis (supraconducteur en champ nul).}
+  \dessin{Physique/etat_ordre_transition}
+  \voir{etat-clapeyron, etat-point-triple-critique}
+  \motscles{Ehrenfest, Landau, ferromagnétisme, supraconductivité, discontinuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-changements}{Noms des changements d'état}
+  \nature{définition}
+  \texte{Fusion et solidification, vaporisation et liquéfaction, sublimation et condensation. Flèches orange : le corps reçoit de l'énergie ; flèches bleues : il en cède.}
+  \texte{La vaporisation se fait en surface (évaporation) ou dans la masse (ébullition).}
+  \dessin{Physique/etat_changements}
+  \motscles{fusion, solidification, vaporisation, liquéfaction, sublimation, condensation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Diagrammes}
+
+\begin{fiche}{etat-point-triple-critique}{Point triple et point critique}
+  \nature{formule}
+  \formule{\begin{array}{l|cc|cc}&T_t\ (\mathrm K)&P_t&T_c\ (\mathrm K)&P_c\ (\text{bar})\\ \hline \text{eau}&273{,}16&611{,}7\ \mathrm{Pa}&647{,}1&220{,}6\\ \text{dioxyde de carbone}&216{,}6&5{,}18\ \text{bar}&304{,}1&73{,}8\\ \text{diazote}&63{,}15&0{,}125\ \text{bar}&126{,}2&34{,}0\end{array}}
+  \texte{\textbf{Point triple} : solide, liquide et gaz coexistent, à une température et une pression uniques.}
+  \texte{\textbf{Point critique} : fin de la courbe de vaporisation. Liquide et gaz y deviennent identiques ; au-delà, un seul fluide, dit supercritique.}
+  \motscles{fluide supercritique, hypercritique, point triple de l'eau}
+\end{fiche}
+
+\begin{fiche}{etat-diagramme-pt}{Diagramme $(P,T)$}
+  \nature{propriété}
+  \texte{Trois courbes, où deux phases coexistent, se rejoignent au point triple $T$ ; celle de vaporisation s'arrête au point critique $C$. Entre les courbes, une seule phase.}
+  \texte{La courbe de fusion est presque verticale : pente positive pour presque tous les corps, négative pour l'eau.}
+  \dessin{Physique/etat_pt_corps}
+  \dessin{Physique/etat_pt_eau}
+  \voir{etat-clapeyron, etat-point-triple-critique}
+  \motscles{diagramme d'équilibre, eau, courbe de fusion, diagramme de phases}
+\end{fiche}
+
+\begin{fiche}{etat-diagramme-clapeyron}{Diagramme de Clapeyron $(P,v)$}
+  \nature{propriété}
+  \texte{Sous $T_c$, l'isotherme a un palier à $P_{\text{sat}}(T)$ entre la courbe d'ébullition (liquide saturant, à gauche) et la courbe de rosée (vapeur saturante, à droite). À $T_c$, point d'inflexion à tangente horizontale.}
+  \texte{L'aire sous la courbe d'une transformation réversible est le travail, au signe près. Un cycle est moteur s'il est parcouru dans le sens des aiguilles d'une montre.}
+  \formule{W_{A\to B}=-\int_A^BP\,\dd V}
+  \avec{figure : fluide de van der Waals, $v_c$ et $P_c$ au point critique ; $L$ liquide, $V$ vapeur.}
+  \dessin{Physique/etat_clapeyron}
+  \dessin{Physique/etat_aire_travail}
+  \voir{etat-moments, thermo-travail-pression}
+  \motscles{isothermes d'Andrews, courbe de saturation, courbe d'ébullition, courbe de rosée}
+\end{fiche}
+
+\begin{fiche}[large]{etat-surface-pvt}{Surface d'état $(P,V,T)$}
+  \nature{propriété}
+  \texte{Tous les états d'équilibre du fluide forment une surface. Vue le long de l'axe des volumes, elle donne le diagramme $(P,T)$, où la région à deux phases se réduit à une courbe ; vue le long de l'axe des températures, le diagramme de Clapeyron et ses paliers.}
+  \texte{On peut passer du liquide au gaz sans changement d'état, en contournant le point critique $C$.}
+  \avec{noir : isothermes ; orange : isotherme critique ; bleu : courbe de saturation. Fluide de van der Waals ; l'échelle des volumes est logarithmique.}
+  \dessin{Physique/etat_surface_pvt}
+  \voir{etat-diagramme-pt, etat-diagramme-clapeyron}
+  \motscles{trois dimensions, isothermes, projection, contourner le point critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-diagramme-ts}{Diagramme entropique $(T,s)$}
+  \nature{propriété}
+  \texte{L'aire sous la courbe d'une transformation réversible est la chaleur reçue ; un cycle moteur tourne dans le sens des aiguilles d'une montre.}
+  \formule{Q_{A\to B}=\int_A^BT\,\dd S}
+  \texte{Isentropique : verticale. Sur le palier, isobare et isotherme se confondent. Dans la vapeur, l'isochore ($\frac{\dd T}{\dd s}=\frac{T}{c_V}$) est plus pentue que l'isobare ($\frac{T}{c_P}$).}
+  \avec{figure : fluide de van der Waals ; courbes issues d'un même point de la courbe de rosée.}
+  \dessin{Physique/etat_ts}
+  \dessin{Physique/etat_aire_chaleur}
+  \motscles{entropie, isobare, isochore, isenthalpe, chaleur, aire}
+\end{fiche}
+
+\begin{fiche}{etat-diagramme-mollier}{Diagramme de Mollier $(h,s)$}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Les variations d'enthalpie, donc les travaux et les chaleurs en écoulement, se lisent sur l'axe vertical.}
+  \formule{\left(\frac{\dpar h}{\dpar s}\right)_P=T}
+  \texte{Sur le palier $AB$, isobare et isotherme sont la même droite, de pente $T$. Dans la vapeur, l'isobare continue de monter, l'isotherme s'aplatit : $h$ n'y dépend presque plus que de $T$. Le point critique est à gauche du sommet.}
+  \avec{figure : fluide de van der Waals.}
+  \dessin{Physique/etat_mollier}
+  \voir{etat-moments, machine-rendement-isentropique}
+  \motscles{enthalpie, isobare, vapeur, turbine}
+\end{fiche}
+
+\begin{fiche}{etat-diagramme-ph}{Diagramme des frigoristes $(\log P,h)$}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Isobare : horizontale. Isenthalpique (détendeur) : verticale. Isotherme : presque verticale dans le liquide, horizontale sur le palier, puis verticale dans la vapeur peu dense.}
+  \texte{Travail et chaleurs massiques se lisent sur l'axe horizontal.}
+  \avec{figure : fluide de van der Waals.}
+  \dessin{Physique/etat_ph}
+  \voir{machine-cycle-frigorifique}
+  \motscles{réfrigérateur, pompe à chaleur, enthalpie, fluide frigorigène}
+  \ajout
+\end{fiche}
+
+\Rubrique{Machines dithermes}
+
+\begin{fiche}{machine-efficacites}{Moteur, réfrigérateur, pompe à chaleur}
+  \nature{formule}
+  \colonnes{Machine}{Efficacité, et sa borne de Carnot}{Signes}
+  \ligne{Moteur}{}{\eta=-\frac{W}{Q_c}\leq1-\frac{T_f}{T_c}}{$W<0$, $Q_c>0$, $Q_f<0$}
+  \ligne{Réfrigérateur}{}{e=\frac{Q_f}{W}\leq\frac{T_f}{T_c-T_f}}{$W>0$, $Q_c<0$, $Q_f>0$}
+  \ligne{Pompe à chaleur}{}{e=-\frac{Q_c}{W}\leq\frac{T_c}{T_c-T_f}}{$W>0$, $Q_c<0$, $Q_f>0$}
+  \texte{Efficacité : énergie utile sur énergie coûteuse. Égalité si et seulement si le cycle est réversible. Entre les mêmes sources, $e_{\text{pompe}}=e_{\text{réfrigérateur}}+1$.}
+  \avec{$W$, $Q_c$, $Q_f$ reçus par le fluide au cours d'un cycle ; $T_c$, $T_f$ températures des sources chaude et froide, en kelvins.}
+  \dessin[.42\linewidth]{Physique/machine_ditherme}
+  \dessin[.42\linewidth]{Physique/machine_sens}
+  \voir{machine-bilan-cycle, machine-carnot}
+  \motscles{rendement, COP, Carnot, récepteur, frigo, efficacité}
+\end{fiche}
+
+\begin{fiche}{machine-bilan-cycle}{Bilans d'un cycle ditherme}
+  \nature{loi}
+  \formule{W+Q_c+Q_f=0}
+  \formule{\frac{Q_c}{T_c}+\frac{Q_f}{T_f}=-S_c\leq0}
+  \texte{Premier et second principes sur un cycle : $\Delta U=0$ et $\Delta S=0$. Les bornes de Carnot en sortent en éliminant le terme qui ne sert pas.}
+  \voir{thermo-clausius, machine-raveau}
+  \motscles{Clausius, cycle, entropie créée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-rendements-cycles}{Rendements des cycles moteurs usuels}
+  \nature{formule}
+  \colonnes{Cycle}{Rendement théorique}{Paramètres}
+  \ligne{Carnot}{}{1-\frac{T_f}{T_c}}{}
+  \ligne{Beau de Rochas (Otto)}{}{1-\frac{1}{a^{\gamma-1}}}{$a=\dfrac{V_{\max}}{V_{\min}}$}
+  \ligne{Diesel}{}{1-\frac{1}{a^{\gamma-1}}\cdot\frac{b^{\gamma}-1}{\gamma\,(b-1)}}{$b=\dfrac{V_3}{V_2}$, rapport d'injection}
+  \ligne{Mixte (Sabathé)}{}{1-\frac{1}{a^{\gamma-1}}\cdot\frac{\lambda\,b^{\gamma}-1}{\lambda-1+\gamma\,\lambda\,(b-1)}}{$\lambda=\dfrac{P_3}{P_2}$, $b=\dfrac{V_4}{V_3}$}
+  \ligne{Joule (Brayton)}{}{1-\pi^{\frac{1-\gamma}{\gamma}}}{$\pi=\dfrac{P_{\max}}{P_{\min}}$}
+  \ligne{Stirling, avec régénérateur}{}{1-\frac{T_f}{T_c}}{}
+  \ligne{Ericsson, avec régénérateur}{}{1-\frac{T_f}{T_c}}{}
+  \ligne{Stirling, sans régénérateur}{}{\frac{(T_c-T_f)\,\ln a}{T_c\,\ln a+\frac{T_c-T_f}{\gamma-1}}}{$a=\dfrac{V_{\max}}{V_{\min}}$}
+  \ligne{Rankine}{}{\frac{(h_4-h_5)-(h_2-h_1)}{h_4-h_2}}{$h_2\simeq h_1$}
+  \condition{gaz parfait, $\gamma$ constant, transformations réversibles (sauf Rankine : fluide réel).}
+  \texte{$\gamma=1{,}4$ : Otto $a=9$, $58$ \% ; Diesel $a=18$, $b=2$, $63$ \% ; Joule $\pi=10$, $48$ \%.}
+  \dessin[.42\linewidth]{Physique/machine_rendements}
+  \voir{machine-cycle-otto, machine-cycle-diesel, machine-cycle-joule, machine-cycle-stirling, machine-cycle-rankine}
+  \motscles{rapport de compression, taux de compression, Otto, Diesel, Brayton}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-moteur-grandeurs}{Cylindrée, pression moyenne, puissance}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Moteur de $1{,}6$ L}
+  \ligne{Cylindrée}{}{V_{\text{cyl}}=V_{\max}-V_{\min}=N_c\,\frac{\pi\,d^2}{4}\,c}{$N_c=4$ cylindres}
+  \ligne{Rapport volumétrique}{}{a=\frac{V_{\max}}{V_{\min}}}{$9$ à $12$ ; Diesel $15$ à $20$}
+  \ligne{Pression moyenne}{}{p_m=\frac{-W_{\text{cycle}}}{V_{\text{cyl}}}}{$10$ bar}
+  \ligne{Puissance, quatre temps}{}{\mathcal P=p_m\,V_{\text{cyl}}\,\frac{N}{2}}{$53$ kW à $4000$ tours par minute}
+  \ligne{Couple moyen, quatre temps}{}{\Gamma=\frac{p_m\,V_{\text{cyl}}}{4\pi}}{$127\ \mathrm{N\cdot m}$}
+  \ligne{Consommation spécifique}{}{\frac{D_{\text{carb}}}{\mathcal P}=\frac{1}{\eta\,q_c}}{$240\ \mathrm{g\cdot kWh^{-1}}$ à $\eta=0{,}35$}
+  \avec{$d$ alésage, $c$ course ; $N$ en tours par seconde ; $q_c\simeq43\ \mathrm{MJ\cdot kg^{-1}}$ pouvoir calorifique de l'essence. Deux temps : un cycle par tour, puissance et couple doublés. PMH, PMB : points morts haut et bas, où le gaz occupe $V_{\min}$ et $V_{\max}$.}
+  \dessin[.3\linewidth]{Physique/machine_moteur}
+  \voir{machine-cycle-otto, machine-cycle-diesel}
+  \motscles{alésage, course, point mort haut, couple, pouvoir calorifique, consommation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cascade}{Machines en cascade, cogénération}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\eta=1-\prod_{i=1}^{n}(1-\eta_i)}
+  \formule{\eta=\eta_1+\eta_2-\eta_1\,\eta_2}
+  \condition{chaque moteur reçoit toute la chaleur que rejette le précédent.}
+  \texte{Cycle combiné : turbine à gaz ($38$ \%) puis turbine à vapeur ($35$ \%), $60$ \% en tout.}
+  \texte{Cogénération : la chaleur rejetée chauffe des bâtiments. On compte alors $\frac{-W-Q_{\text{utile}}}{Q_c}$, jusqu'à $0{,}9$ ; ce n'est pas un rendement au sens de Carnot, car il ajoute travail et chaleur.}
+  \dessin{Physique/machine_cascade}
+  \voir{machine-ordres-de-grandeur, machine-cycle-joule, machine-cycle-rankine}
+  \motscles{cycle combiné, centrale à gaz, chaleur perdue, réseau de chaleur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-tritherme}{Machine à trois sources, réfrigérateur à absorption}
+  \nature{formule}
+  \niveau{L2}
+  \formule{e=\frac{Q_f}{Q_m}\leq\left(1-\frac{T_0}{T_m}\right)\frac{T_f}{T_0-T_f}}
+  \texte{Sans travail : $Q_m+Q_f+Q_0=0$ et $\frac{Q_m}{T_m}+\frac{Q_f}{T_f}+\frac{Q_0}{T_0}\leq0$. La borne est le produit d'un moteur de Carnot entre $T_m$ et $T_0$ et d'un réfrigérateur de Carnot entre $T_0$ et $T_f$.}
+  \texte{$T_m=150\ ^\circ\mathrm{C}$, $T_0=30\ ^\circ\mathrm{C}$, $T_f=5\ ^\circ\mathrm{C}$ : borne $3{,}2$ ; machines réelles, $0{,}6$ à $0{,}8$.}
+  \avec{$Q_m$ reçue du brûleur, $Q_f$ de la chambre froide, $Q_0$ de l'air ambiant (négative).}
+  \dessin{Physique/machine_tritherme}
+  \voir{machine-efficacites, machine-bilan-cycle}
+  \motscles{absorption, ammoniac, brûleur, sans compresseur, trois sources}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-endoreversible}{Rendement au maximum de puissance}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\eta=1-\sqrt{\frac{T_f}{T_c}}}
+  \condition{moteur réversible à l'intérieur, relié aux sources par des résistances thermiques.}
+  \texte{Une machine de Carnot est infiniment lente : puissance nulle. Cette formule approche mieux les centrales réelles ; $T_c=570$ K et $T_f=300$ K : $27$ \%, contre $47$ \% pour Carnot.}
+  \dessin{Physique/machine_endoreversible}
+  \motscles{Curzon-Ahlborn, Chambadal, Novikov, puissance maximale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-ordres-de-grandeur}{Efficacités réelles}
+  \nature{formule}
+  \colonnes{Machine}{Valeur courante}{}
+  \ligne{Moteur à essence}{}{0{,}25\ \text{à}\ 0{,}40}{}
+  \ligne{Moteur Diesel}{}{0{,}35\ \text{à}\ 0{,}50}{}
+  \ligne{Centrale nucléaire à eau}{}{0{,}33}{}
+  \ligne{Centrale à cycle combiné}{}{0{,}60}{}
+  \ligne{Réfrigérateur}{}{2\ \text{à}\ 4}{}
+  \ligne{Pompe à chaleur}{}{3\ \text{à}\ 5}{}
+  \motscles{rendement réel, COP, centrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-theoreme-carnot}{Théorème de Carnot}
+  \nature{théorème}
+  \texte{Entre deux sources données, aucun moteur n'a un rendement supérieur à celui d'un moteur réversible ; tous les moteurs réversibles ont le même, quel que soit le fluide.}
+  \formule{\eta_{\text{rév}}=1-\frac{T_f}{T_c}}
+  \motscles{rendement maximal, réversible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-monotherme}{Machine monotherme}
+  \nature{propriété}
+  \texte{Avec une seule source, $W\geq0$ et $Q\leq0$ sur un cycle : pas de moteur, seulement un radiateur.}
+  \dessin{Physique/machine_monotherme}
+  \voir{thermo-enonces-historiques}
+  \motscles{Kelvin, mouvement perpétuel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-raveau}{Diagramme de Raveau}
+  \nature{propriété}
+  \texte{Le point $(Q_f,Q_c)$ d'une machine ditherme est sous la droite de Clausius, $Q_c=-\frac{T_c}{T_f}\,Q_f$, ou dessus si le cycle est réversible. La droite $W=0$ sépare les moteurs ($Q_c+Q_f>0$) des récepteurs.}
+  \texte{Sans intérêt : zones où l'on dépense du travail pour chauffer la source froide ou aider un transfert spontané.}
+  \dessin{Physique/machine_raveau}
+  \voir{machine-bilan-cycle}
+  \motscles{Raveau, zones, moteur, récepteur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Organes en écoulement permanent}
+
+\begin{fiche}{machine-organes}{Bilan des organes usuels}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Organe}{Premier principe}{Hypothèses}
+  \ligne{Compresseur, pompe}{}{\Delta h=w_i>0}{calorifugé}
+  \ligne{Turbine}{}{\Delta h=w_i<0}{calorifugée}
+  \ligne{Détendeur}{}{\Delta h=0}{calorifugé, sans pièce mobile}
+  \ligne{Échangeur, chaque fluide}{}{\Delta h=q\neq0}{sans pièce mobile}
+  \ligne{Tuyère}{}{\Delta h=-\Delta e_c<0}{calorifugée, sans pièce mobile}
+  \ligne{Diffuseur}{}{\Delta h=-\Delta e_c>0}{ralentit le fluide}
+  \ligne{Mélangeur}{}{\sum_{\text{entrées}}D_m\,h=\sum_{\text{sorties}}D_m\,h}{calorifugé}
+  \condition{régime permanent, $\Delta e_p$ négligé, et $\Delta e_c$ aussi sauf tuyère et diffuseur.}
+  \avec{$h$, $w_i$, $q$ en $\mathrm{J\cdot kg^{-1}}$ ; $\Delta$ : sortie moins entrée.}
+  \dessin{Physique/machine_organes}
+  \voir{thermo-premier-principe-ecoulement, thermo-joule-thomson}
+  \motscles{compresseur, turbine, détendeur, échangeur, tuyère, pompe}
+\end{fiche}
+
+\begin{fiche}{machine-tuyere}{Vitesse de sortie d'une tuyère}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Relation}{Formule}{Conditions}
+  \ligne{Vitesse de sortie}{}{c_s=\sqrt{c_e^2+2\,(h_e-h_s)}}{calorifugée}
+  \ligne{Vitesse, gaz parfait}{}{c_s=\sqrt{\frac{2\,\gamma\,r\,T_e}{\gamma-1}\left[1-\left(\frac{P_s}{P_e}\right)^{\frac{\gamma-1}{\gamma}}\right]}}{détente réversible, $c_e$ négligée}
+  \ligne{Section (Hugoniot)}{}{\frac{\dd S}{S}=\left(\mathrm{Ma}^2-1\right)\frac{\dd c}{c}}{isentropique, régime permanent}
+  \texte{Pour accélérer, la section diminue tant que l'écoulement est subsonique, passe par un col à la vitesse du son, puis augmente en supersonique.}
+  \avec{$c$ vitesse, en $\mathrm{m\cdot s^{-1}}$ ; $r=R/M$ ; $\mathrm{Ma}$ nombre de Mach.}
+  \dessin[.42\linewidth]{Physique/machine_tuyere}
+  \motscles{Hugoniot, col, vitesse d'éjection, réacteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-tuyere-regimes}{Tuyère de Laval : régimes}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\frac{S}{S_c}=\frac{1}{\mathrm{Ma}}\left[\frac{2}{\gamma+1}\left(1+\frac{\gamma-1}{2}\,\mathrm{Ma}^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}}
+  \texte{Une section donnée admet deux vitesses, l'une subsonique, l'autre supersonique ; la pression de sortie choisit. Figure : $S_s=2\,S_c$, air.}
+  \formule{\begin{array}{c|ll}P_s/P_0&\text{au col}&\text{dans le divergent}\\ \hline a:\ >0{,}937&\mathrm{Ma}<1&\text{subsonique}\\ b:\ 0{,}937&\mathrm{Ma}=1&\text{subsonique}\\ c:\ 0{,}513\text{ à }0{,}937&\mathrm{Ma}=1&\text{choc droit}\\ d:\ 0{,}094&\mathrm{Ma}=1&\text{supersonique}\end{array}}
+  \texte{Dès $b$, le débit ne dépend plus de la pression en aval : tuyère amorcée. Entre $0{,}513$ et $0{,}094$, tout le divergent est supersonique et le jet se raccorde dehors, par des chocs obliques. En $d$, il sort à la pression ambiante : tuyère adaptée.}
+  \condition{gaz parfait, isentropique hors du choc ; $S_c$ section du col, où $\mathrm{Ma}=1$.}
+  \avec{$P_0$ pression d'arrêt en amont, $P_s$ pression à la sortie.}
+  \dessin{Physique/machine_tuyere_regimes}
+  \voir{machine-tuyere, fluides-compressible, fluides-choc-droit}
+  \motscles{col sonique, amorçage, fusée, choc, divergent, supersonique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-echangeur}{Échangeur calorifugé}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Bilan des deux fluides}{}{D_{m1}\,\Delta h_1+D_{m2}\,\Delta h_2=0}{}
+  \ligne{Chaleurs massiques reçues}{}{\frac{q_2}{q_1}=-\frac{D_{m1}}{D_{m2}}}{}
+  \ligne{Puissance échangée}{}{\mathcal P=h_g\,S\,\Delta T_{\ln}}{}
+  \ligne{Écart moyen}{}{\Delta T_{\ln}=\frac{\Delta T_0-\Delta T_L}{\ln(\Delta T_0/\Delta T_L)}}{}
+  \texte{Sans changement d'état : $\Delta h=c_P\,\Delta T$. À contre-courant, le fluide froid peut sortir plus chaud que le fluide chaud ne sort ; jamais à co-courant.}
+  \avec{$D_m$ en $\mathrm{kg\cdot s^{-1}}$ ; $\Delta T_0$, $\Delta T_L$ écarts entre les fluides aux deux bouts ; $h_g$ coefficient global, en $\mathrm{W\cdot m^{-2}\cdot K^{-1}}$ ; $S$ surface d'échange. Figure : $T$ réduite $=\frac{T-T_{2e}}{T_{1e}-T_{2e}}$.}
+  \dessin[.42\linewidth]{Physique/machine_echangeur}
+  \motscles{contre-courant, débit, condenseur, évaporateur, moyenne logarithmique}
+\end{fiche}
+
+\begin{fiche}{machine-rendement-isentropique}{Rendement isentropique}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Organe}{Rendement}{}
+  \ligne{Compresseur}{}{\eta_s=\frac{h_{2s}-h_1}{h_2-h_1}}{}
+  \ligne{Turbine}{}{\eta_s=\frac{h_3-h_4}{h_3-h_{4s}}}{}
+  \texte{Travail réel comparé au travail réversible entre les mêmes pressions : le compresseur consomme plus, la turbine fournit moins.}
+  \avec{$2s$, $4s$ : sorties de la transformation isentropique ; $\eta_s\leq1$, courant $0{,}7$ à $0{,}9$.}
+  \dessin[.42\linewidth]{Physique/machine_isentropique}
+  \voir{etat-diagramme-mollier}
+  \motscles{compresseur réel, turbine réelle, irréversibilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-compresseur-piston}{Compresseur à piston}
+  \nature{formule}
+  \niveau{L2}
+  \formule{W=\oint V\,\dd P=\frac{\gamma}{\gamma-1}\,P_1\,V_a\left[\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}}-1\right]}
+  \formule{\frac{V_a}{V_{\text{cyl}}}=1-\varepsilon\left[\left(\frac{P_2}{P_1}\right)^{\frac1\gamma}-1\right]}
+  \texte{Le gaz resté dans le volume mort se détend avant que l'aspiration reprenne : il ne coûte pas de travail, mais réduit le volume aspiré $V_a=V_1-V_4$. De $1$ à $8$ bar avec $\varepsilon=5$ \% : $83$ \% de la cylindrée.}
+  \condition{gaz parfait, compression et détente isentropiques, aspiration à $P_1$, refoulement à $P_2$.}
+  \avec{$\varepsilon=V_{\min}/V_{\text{cyl}}$ ; $V_{\text{cyl}}=V_{\max}-V_{\min}$ ; $W$ reçu par cycle, travail de transvasement compris. Figure : $\varepsilon=8$ \%, $P_2=6\,P_1$.}
+  \dessin{Physique/machine_compresseur}
+  \voir{thermo-travail-ecoulement, machine-compression-etagee}
+  \motscles{volume mort, espace nuisible, transvasement, rendement volumétrique, pompe à vélo}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-linde}{Liquéfaction d'un gaz, procédé de Linde}
+  \nature{formule}
+  \niveau{L3}
+  \formule{y=\frac{h_1-h_2}{h_1-h_\ell}}
+  \texte{Fraction liquéfiée, par le premier principe appliqué à l'ensemble échangeur, détendeur, séparateur. Il faut $h_2<h_1$ : à la température ambiante, la compression isotherme doit abaisser l'enthalpie, donc $T_1<T_i$.}
+  \texte{Azote, $300$ K, $200$ bar : $y\simeq7$ \%. Le gaz froid non liquéfié refroidit celui qui arrive.}
+  \condition{régime permanent, calorifugé ; échangeur parfait : le gaz ressort à la température d'entrée.}
+  \avec{$h_1$ gaz à basse pression et $h_2$ à haute pression, tous deux à la température ambiante ; $h_\ell$ liquide saturant à basse pression.}
+  \dessin{Physique/machine_linde}
+  \voir{thermo-inversion-joule-thomson, thermo-joule-thomson}
+  \motscles{azote liquide, air liquide, Hampson, cryogénie, Joule-Thomson}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cycles}
+
+\begin{fiche}{machine-carnot}{Cycle de Carnot}
+  \nature{définition}
+  \texte{Deux isothermes réversibles, au contact des sources, et deux isentropiques. Moteur : détente à $T_c$ ($1\to2$), détente isentropique ($2\to3$), compression à $T_f$ ($3\to4$), compression isentropique ($4\to1$).}
+  \texte{Dans le diagramme $(T,S)$, un rectangle : l'aire est $-W$, la largeur $\frac{Q_c}{T_c}$. Parcouru à l'envers : réfrigérateur ou pompe à chaleur idéaux.}
+  \dessin{Physique/machine_carnot}
+  \voir{machine-theoreme-carnot}
+  \motscles{isotherme, isentropique, cycle réversible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-otto}{Cycle de Beau de Rochas (Otto)}
+  \nature{définition}
+  \texte{Moteur à essence, allumage commandé. $1\to2$ compression isentropique ; $2\to3$ combustion isochore ; $3\to4$ détente isentropique ; $4\to1$ ouverture de l'échappement, isochore.}
+  \texte{Quatre temps : admission, compression, combustion et détente, échappement, soit deux tours de vilebrequin par cycle.}
+  \dessin{Physique/machine_otto}
+  \voir{machine-rendements-cycles}
+  \motscles{essence, quatre temps, explosion, allumage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-diesel}{Cycle Diesel}
+  \nature{définition}
+  \texte{Seul l'air est comprimé ($1\to2$) ; le carburant injecté s'enflamme tout seul et brûle à pression constante ($2\to3$), puis détente ($3\to4$) et échappement ($4\to1$).}
+  \texte{Pas de cliquetis : le rapport volumétrique peut monter à $15$ ou $20$, d'où un meilleur rendement que l'essence.}
+  \dessin{Physique/machine_diesel}
+  \voir{machine-rendements-cycles}
+  \motscles{injection, combustion isobare, auto-allumage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-mixte}{Cycle mixte (Sabathé)}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Diesel rapide d'aujourd'hui : la combustion commence à volume constant ($2\to3$) et finit à pression constante ($3\to4$). Compression ($1\to2$) et détente ($4\to5$) isentropiques, échappement isochore ($5\to1$).}
+  \texte{Il contient les deux autres : $\lambda=1$ donne Diesel, $b=1$ donne Otto.}
+  \dessin{Physique/machine_mixte}
+  \voir{machine-rendements-cycles, machine-cycle-otto}
+  \motscles{Seiliger, injection directe, combustion, double combustion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-stirling}{Cycle de Stirling}
+  \nature{définition}
+  \texte{Deux isothermes et deux isochores, gaz enfermé, combustion ou source chaude à l'extérieur. Le régénérateur garde la chaleur cédée en $4\to1$ et la rend en $2\to3$ : le rendement idéal est alors celui de Carnot.}
+  \dessin{Physique/machine_stirling}
+  \voir{machine-rendements-cycles}
+  \motscles{air chaud, régénérateur, isotherme, isochore}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-ericsson}{Cycle d'Ericsson}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Deux isothermes et deux isobares. En diagramme $(T,s)$ les deux isobares sont parallèles : la chaleur cédée en $4\to1$ est exactement celle qu'il faut en $2\to3$. Avec un régénérateur parfait, le rendement est celui de Carnot, comme pour Stirling.}
+  \texte{C'est la limite d'une turbine à gaz à nombreux étages, avec refroidissement et réchauffage intermédiaires.}
+  \dessin{Physique/machine_ericsson}
+  \voir{machine-rendements-cycles, machine-cycle-stirling, machine-compression-etagee}
+  \motscles{régénérateur, isobare, isotherme, air chaud}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-joule}{Cycle de Joule (Brayton)}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Turbine à gaz, turboréacteur : compresseur ($1\to2$), chambre de combustion isobare ($2\to3$), turbine ($3\to4$), refroidissement isobare ($4\to1$), par l'atmosphère si le circuit est ouvert.}
+  \dessin{Physique/machine_brayton}
+  \voir{machine-rendements-cycles, machine-organes}
+  \motscles{turbine à gaz, turboréacteur, isobare}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-rankine}{Cycle de Rankine}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Centrale à vapeur : pompe ($1\to2$), chaudière isobare ($2\to3\to4$), turbine ($4\to5$), condenseur ($5\to1$).}
+  \texte{Exemple de la figure, eau entre $30\ ^\circ\mathrm{C}$ ($0{,}042$ bar) et $270\ ^\circ\mathrm{C}$ ($55$ bar), sans surchauffe : $w_{\text{turbine}}=-999$, $w_{\text{pompe}}=5{,}5$, $q_c=2658\ \mathrm{kJ\cdot kg^{-1}}$, rendement $37$ \%, titre $0{,}69$ en sortie de turbine. Carnot : $44$ \%.}
+  \texte{Surchauffer la vapeur augmente le rendement et évite les gouttes sur les aubes.}
+  \dessin{Physique/machine_circuit_vapeur}
+  \dessin{Physique/machine_rankine}
+  \voir{machine-rendements-cycles}
+  \motscles{centrale thermique, surchauffe, condenseur, chaudière, Hirn}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{machine-cycle-hirn}{Surchauffe, resurchauffe, soutirage}
+  \nature{définition}
+  \niveau{L2}
+  \texte{\textbf{Surchauffe} (cycle de Hirn) : la vapeur quitte la chaudière au-dessus de sa température de saturation. \textbf{Resurchauffe} : elle y repasse entre deux turbines. \textbf{Soutirage} : une part de la vapeur, prise dans la turbine, réchauffe l'eau d'alimentation.}
+  \formule{\begin{array}{l|cc}60\text{ bar, condenseur à }30\ \text{°C}&\text{saturée, }276\ \text{°C}&\text{surchauffée, }500\ \text{°C}\\ \hline \text{rendement}&0{,}38&0{,}41\\ \text{titre en sortie de turbine}&0{,}68&0{,}80\\ -w_{\text{turbine}}\ (\mathrm{kJ\cdot kg^{-1}})&1006&1343\end{array}}
+  \texte{Trois gains : la chaleur est reçue plus haut en température, le travail par kilogramme augmente, la turbine reçoit moins de gouttes (on vise un titre d'au moins $0{,}88$).}
+  \dessin{Physique/machine_hirn}
+  \voir{machine-cycle-rankine, machine-rendements-cycles}
+  \motscles{Hirn, vapeur surchauffée, centrale thermique, réchauffeur, turbine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-cycle-frigorifique}{Cycle frigorifique à compression de vapeur}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Compresseur ($1\to2$), condenseur isobare du côté chaud ($2\to3$), détendeur isenthalpique ($3\to4$), évaporateur isobare du côté froid ($4\to1$).}
+  \formule{e_{\text{réfrigérateur}}=\frac{h_1-h_4}{h_2-h_1}}
+  \formule{e_{\text{pompe}}=\frac{h_2-h_3}{h_2-h_1}}
+  \texte{On surchauffe un peu la vapeur en $1$ pour protéger le compresseur, on sous-refroidit le liquide en $3$ pour gagner en efficacité.}
+  \avec{figure : fluide de van der Waals.}
+  \dessin{Physique/machine_circuit_frigo}
+  \dessin{Physique/machine_frigo}
+  \voir{etat-diagramme-ph, machine-efficacites}
+  \motscles{réfrigérateur, pompe à chaleur, évaporateur, condenseur, climatiseur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{machine-sources-finies}{Moteur entre deux corps qui s'égalisent}
+  \nature{méthode}
+  \texte{La température des sources varie : écrire les bilans sur un cycle infinitésimal, puis intégrer. Deux corps de même capacité $C$, cycle réversible :}
+  \formule{\frac{\delta Q_c}{T_c}+\frac{\delta Q_f}{T_f}=0\ \Rightarrow\ T_c\,T_f=\text{cte}}
+  \formule{T_{\text{finale}}=\sqrt{T_1\,T_2}}
+  \formule{-W=C\left(\sqrt{T_1}-\sqrt{T_2}\right)^2}
+  \texte{C'est le travail maximal ; mis en contact direct, les deux corps n'en donnent aucun.}
+  \avec{$T_1$, $T_2$ températures initiales ; $\delta Q_c=-C\,\dd T_c$, $\delta Q_f=-C\,\dd T_f$.}
+  \dessin{Physique/machine_sources_finies}
+  \voir{thermo-methode-deux-corps}
+  \motscles{pseudo-source, source de capacité finie, cycle élémentaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-borne-carnot}{Retrouver la borne de Carnot}
+  \nature{méthode}
+  \texte{1. Écrire l'efficacité, positive, avec $W$, $Q_c$, $Q_f$. 2. Éliminer par $W+Q_c+Q_f=0$ le terme qui n'y est pas. 3. Majorer le rapport restant par l'inégalité de Clausius, en surveillant le signe par lequel on divise.}
+  \formule{\eta=-\frac{W}{Q_c}=1+\frac{Q_f}{Q_c}}
+  \formule{\frac{Q_f}{Q_c}\leq-\frac{T_f}{T_c}\quad\text{car }Q_c>0}
+  \formule{\eta\leq1-\frac{T_f}{T_c}}
+  \voir{machine-bilan-cycle}
+  \motscles{efficacité maximale, Clausius, démonstration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-methode-cycle}{Rendement d'un cycle quelconque}
+  \nature{méthode}
+  \texte{1. Tableau de $P$, $V$, $T$ à chaque sommet, rapportés au premier. 2. $W$ et $Q$ de chaque branche. 3. Vérifier $\sum W+\sum Q=0$. 4. Diviser le travail fourni par la somme des seules chaleurs positives.}
+  \formule{\eta=\frac{-\sum W}{\sum_{Q>0}Q}}
+  \texte{Exemple, gaz monoatomique : $T_2=2\,T_1$, $T_3=4\,T_1$, $T_4=2\,T_1$. Isochore $1\to2$ : $Q=\frac32\,P_0V_0$. Isobare $2\to3$ : $Q=5\,P_0V_0$. Travail fourni, l'aire : $P_0V_0$.}
+  \formule{\eta=\frac{1}{\frac32+5}=15\ \%}
+  \texte{Carnot entre $T_1$ et $4\,T_1$ : $75$ \%. Un cycle réversible n'atteint Carnot que s'il échange la chaleur à deux températures seulement.}
+  \dessin{Physique/machine_cycle_rectangle}
+  \voir{thermo-travaux, machine-rendements-cycles}
+  \motscles{cycle rectangulaire, isochore, isobare, tableau des états, aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-methode-frigo}{Lire un cycle frigorifique sur $(\log P,h)$}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{1. Tracer les isobares de l'évaporateur et du condenseur, à la pression de saturation de chaque température. 2. Vapeur saturante au point $1$, puis isentropique jusqu'au point $2$ de l'isobare haute. 3. Liquide saturant au point $3$, puis verticale jusqu'au point $4$ de l'isobare basse. 4. Lire les enthalpies.}
+  \texte{R134a, évaporation à $-10\ ^\circ\mathrm{C}$ ($2{,}0$ bar), condensation à $40\ ^\circ\mathrm{C}$ ($10{,}2$ bar) :}
+  \colonnes{Lecture}{Valeur}{}
+  \ligne{Vapeur aspirée}{}{h_1=392{,}7\ \mathrm{kJ\cdot kg^{-1}}}{}
+  \ligne{Vapeur refoulée}{}{h_2=426{,}5\ \mathrm{kJ\cdot kg^{-1}}}{}
+  \ligne{Liquide, puis mélange}{}{h_3=h_4=256{,}4\ \mathrm{kJ\cdot kg^{-1}}}{}
+  \ligne{Froid produit}{}{q_f=h_1-h_4=136{,}3\ \mathrm{kJ\cdot kg^{-1}}}{}
+  \ligne{Travail}{}{w=h_2-h_1=33{,}8\ \mathrm{kJ\cdot kg^{-1}}}{}
+  \ligne{Efficacité, réfrigérateur}{}{e=4{,}0\quad\text{(Carnot : }5{,}3\text{)}}{}
+  \ligne{Efficacité, pompe à chaleur}{}{e=5{,}0\quad\text{(Carnot : }6{,}3\text{)}}{}
+  \ligne{Titre après le détendeur}{}{x_4=\frac{h_4-h_\ell}{h_v-h_\ell}=0{,}34}{}
+  \texte{Débit à prévoir : $D_m=\mathcal P_f/q_f$, soit $7{,}3$ grammes par seconde pour $1$ kW de froid. Compresseur réel : diviser $w$ par son rendement isentropique.}
+  \voir{machine-cycle-frigorifique, etat-diagramme-ph, machine-rendement-isentropique}
+  \motscles{R134a, diagramme des frigoristes, COP, évaporateur, condenseur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-etat-final-palier}{Glaçon dans l'eau : supposer, puis vérifier}
+  \nature{méthode}
+  \texte{L'état final est inconnu : supposer qu'il ne reste que du liquide, calculer $T_f$, vérifier $T_f>0\ ^\circ\mathrm{C}$. Sinon, supposer le mélange à $0\ ^\circ\mathrm{C}$ et chercher la masse fondue.}
+  \formule{m_g\,\ell_{\text{fus}}+m_g\,c\,(\theta_f-0)+m_e\,c\,(\theta_f-\theta_e)=0}
+  \texte{Glace à $0\ ^\circ\mathrm{C}$, $m_g=50$ g, dans $m_e=200$ g d'eau à $20\ ^\circ\mathrm{C}$ : $\theta_f\simeq0{,}0\ ^\circ\mathrm{C}$, à la limite. Avec $m_g=20$ g : $\theta_f\simeq10{,}9\ ^\circ\mathrm{C}$.}
+  \avec{$c=4{,}18\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}$, $\ell_{\text{fus}}=334\ \mathrm{kJ\cdot kg^{-1}}$.}
+  \dessin{Physique/machine_glacon}
+  \voir{thermo-calorimetrie, etat-chaleur-latente}
+  \motscles{glace, hypothèse, calorimétrie, fusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-methode-reste-liquide}{Reste-t-il du liquide ?}
+  \nature{méthode}
+  \texte{Récipient fermé, vide d'air, de volume $V$ : supposer tout vaporisé, calculer $P=\frac{m\,R\,T}{M\,V}$ et comparer. Si $P<P_{\text{sat}}(T)$, l'hypothèse est bonne. Sinon il reste du liquide, la pression est $P_{\text{sat}}(T)$ et}
+  \formule{m_v=\frac{M\,P_{\text{sat}}(T)\,V}{R\,T}}
+  \formule{x_v=\frac{m_v}{m}}
+  \texte{$10$ g d'eau dans $10$ L à $100\ ^\circ\mathrm{C}$ : tout vapeur donnerait $1{,}72$ bar, plus que $1{,}01$. Il y a $5{,}9$ g de vapeur ; le liquide ne disparaît qu'à $117\ ^\circ\mathrm{C}$.}
+  \condition{vapeur parfaite, volume du liquide négligé. Récipient plein d'air : comparer la pression partielle.}
+  \dessin{Physique/etat_reste_liquide}
+  \voir{etat-pression-vapeur, etat-moments}
+  \motscles{vapeur sèche, vapeur saturante, récipient fermé, titre, hypothèse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-methode-altitude}{Température d'ébullition selon la pression}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{L'eau bout quand $P_{\text{sat}}(T)$ égale la pression ambiante. Inverser la formule de Clapeyron intégrée :}
+  \formule{\frac{1}{T}=\frac{1}{T_0}-\frac{R}{M\,\ell_{\text{vap}}}\,\ln\frac{P}{P_0}}
+  \colonnes{Lieu}{Pression}{Ébullition}
+  \ligne{Everest}{}{0{,}31\ \text{bar}}{$70\ ^\circ\mathrm{C}$}
+  \ligne{Mont Blanc}{}{0{,}55\ \text{bar}}{$84\ ^\circ\mathrm{C}$}
+  \ligne{Niveau de la mer}{}{1{,}013\ \text{bar}}{$100\ ^\circ\mathrm{C}$}
+  \ligne{Cocotte-minute}{}{1{,}8\ \text{bar}}{$117\ ^\circ\mathrm{C}$}
+  \texte{Près de $100\ ^\circ\mathrm{C}$ : $1\ ^\circ\mathrm{C}$ de moins tous les $300$ m. Bouillant de Franklin : refroidir la vapeur d'un ballon fermé fait baisser la pression, et l'eau se remet à bouillir.}
+  \avec{$T_0=373$ K sous $P_0=1$ atm ; $\ell_{\text{vap}}=2257\ \mathrm{kJ\cdot kg^{-1}}$ ; $R/(M\,\ell_{\text{vap}})=2{,}05\cdot10^{-4}\ \mathrm{K^{-1}}$. Tableau et figure : valeurs des tables ; la formule en est à $1\ ^\circ\mathrm{C}$ près.}
+  \dessin[.42\linewidth]{Physique/etat_ebullition_altitude}
+  \voir{etat-clapeyron, etat-pression-vapeur, fluides-statique}
+  \motscles{Franklin, montagne, cocotte-minute, autocuiseur, altitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{etat-methode-vaporisation-vide}{Vaporisation dans le vide}
+  \nature{méthode}
+  \texte{Ne pas prendre $Q=m\,\ell$ : la pression extérieure n'est pas constante, $W=0$. Passer par les fonctions d'état, les mêmes que par le chemin réversible, puis en déduire $Q$ et $S_c$.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Enthalpie}{}{\Delta H=m\,\ell_{\text{vap}}}{}
+  \ligne{Entropie}{}{\Delta S=\frac{m\,\ell_{\text{vap}}}{T}}{}
+  \ligne{Chaleur reçue}{}{Q=\Delta U=\Delta H-P_{\text{sat}}\,\Delta V\simeq m\left(\ell_{\text{vap}}-\frac{R\,T}{M}\right)}{}
+  \ligne{Entropie créée}{}{S_c=\Delta S-\frac QT\simeq\frac{m\,R}{M}>0}{}
+  \condition{état final : juste toute la vapeur, saturante, à $T$ ; vapeur parfaite, volume du liquide négligé.}
+  \texte{$1$ g d'eau à $100\ ^\circ\mathrm{C}$ : $Q=2{,}09$ kJ au lieu de $2{,}26$ ; $S_c=0{,}46\ \mathrm{J\cdot K^{-1}}$.}
+  \dessin[.42\linewidth]{Physique/etat_vaporisation_vide}
+  \voir{etat-chaleur-latente, thermo-methode-bilan-entropie}
+  \motscles{ampoule, thermostat, irréversible, entropie créée, chaleur latente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{machine-compression-etagee}{Compression étagée}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Comprimer en deux fois, en ramenant le gaz à sa température initiale entre les deux : le travail est minimal quand les deux étages ont le même rapport de pression.}
+  \formule{P_{\text{int}}=\sqrt{P_1\,P_2}}
+  \formule{w=2\,\frac{\gamma\,r\,T_1}{\gamma-1}\left[\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{2\gamma}}-1\right]}
+  \condition{gaz parfait, compressions isentropiques, énergie cinétique négligée.}
+  \texte{De $1$ à $9$ bar, $\gamma=1{,}4$ : $16$ \% de travail en moins qu'en un seul étage.}
+  \dessin{Physique/machine_compression_etagee}
+  \motscles{refroidissement intermédiaire, compresseur bi-étagé, travail minimal}
+  \ajout
+\end{fiche}

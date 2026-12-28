@@ -1,0 +1,392 @@
+\Formulaire{Chimie}{Thermochimie}{Thermochimie}
+
+\Rubrique{Enthalpie libre et potentiel chimique}
+
+\begin{fiche}{thermochimie-enthalpie-libre}{Enthalpie libre d'un mélange réactif}
+  \nature{formule}
+  \formule{G=H-TS=\sum_i n_i\,\mu_i}
+  \formule{\dd G=-S\,\dd T+V\,\dd P+\sum_i\mu_i\,\dd n_i}
+  \formule{\left(\frac{\dpar G}{\dpar P}\right)_{T,n}=V\qquad\left(\frac{\dpar G}{\dpar T}\right)_{P,n}=-S}
+  \texte{À $T$ et $P$ fixées, sans autre travail que celui de la pression : évolution spontanée si $\dd G<0$, équilibre au minimum de $G$.}
+  \avec{$G$ en J, encore appelée énergie de Gibbs ; $\mu_i$ potentiel chimique, en $\mathrm{J\cdot mol^{-1}}$.}
+  \voir{thermo-identites, thermochimie-potentiel-chimique}
+  \motscles{énergie de Gibbs, dG, évolution spontanée, potentiel thermodynamique}
+\end{fiche}
+
+\begin{fiche}{thermochimie-potentiel-chimique}{Potentiel chimique}
+  \nature{formule}
+  \formule{\mu_i=\left(\frac{\dpar G}{\dpar n_i}\right)_{T,P,n_j}\qquad\mu_i=\mu_i^\circ(T)+RT\ln a_i}
+  \formule{\left(\frac{\dpar\mu}{\dpar T}\right)_P=-S_m\qquad\left(\frac{\dpar\mu}{\dpar P}\right)_T=V_m}
+  \texte{Corps pur : $\mu=G_m$, enthalpie libre molaire. À $T$ et $P$ fixées, $\sum_i n_i\,\dd\mu_i=0$ (Gibbs-Duhem).}
+  \avec{$a_i$ activité ; $\mu_i^\circ$ potentiel standard, sous $P^\circ=1$ bar ; $S_m$, $V_m$ grandeurs molaires (partielles dans un mélange). Phase condensée : l'effet de la pression sur $\mu$ est négligé.}
+  \voir{thermochimie-activites}
+  \motscles{activité, grandeur molaire partielle, Gibbs-Duhem}
+\end{fiche}
+
+\begin{fiche}{thermochimie-activites}{Activité d'un constituant}
+  \nature{formule}
+  \colonnes{Constituant}{Activité}{Condition}
+  \ligne{Gaz parfait, dans un mélange}{}{a_i=\frac{P_i}{P^\circ}=x_i\,\frac{P}{P^\circ}}{$P^\circ=1$ bar}
+  \ligne{Soluté}{}{a_i=\frac{c_i}{c^\circ}}{Solution diluée, $c^\circ=1\ \mathrm{mol\cdot L^{-1}}$}
+  \ligne{Solvant}{}{a\approx1}{Solution diluée}
+  \ligne{Solide ou liquide pur}{}{a=1}{Seul dans sa phase}
+  \ligne{Mélange idéal, liquide ou solide}{}{a_i=x_i}{Constituants de même phase}
+  \texte{Cas réel : $a_i=\gamma_i\,x_i$, ou $\gamma_i\,\frac{c_i}{c^\circ}$ ; gaz réel, fugacité $f_i$ à la place de $P_i$.}
+  \voir{solution-debye-huckel, melange-ideal}
+  \motscles{pression partielle, fugacité, coefficient d'activité, état standard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-corps-pur-diphase}{Corps pur sous deux phases}
+  \nature{formule}
+  \formule{G=n_\alpha\,\mu_\alpha+n_\beta\,\mu_\beta}
+  \formule{\mu_\beta>\mu_\alpha\ \Rightarrow\ \beta\to\alpha}
+  \formule{\mu_\alpha>\mu_\beta\ \Rightarrow\ \alpha\to\beta}
+  \formule{\text{Équilibre}:\quad\mu_\alpha(T,P)=\mu_\beta(T,P)}
+  \texte{La matière va vers le potentiel chimique le plus bas.}
+  \dessin{Chimie/thermochimie_potentiel}
+  \voir{etat-clapeyron}
+  \motscles{changement d'état, équilibre de phases, transition}
+\end{fiche}
+
+\Rubrique{Grandeurs de réaction}
+
+\begin{fiche}{thermochimie-grandeur-reaction}{Grandeur de réaction}
+  \nature{formule}
+  \texte{Réaction $0=\sum_i\nu_i\,\mathrm{A}_i$, avec $\nu_i>0$ pour un produit, $\nu_i<0$ pour un réactif :}
+  \formule{\Delta_{\mathrm r}X=\left(\frac{\dpar X}{\dpar\xi}\right)_{T,P}=\sum_i\nu_i\,X_{m,i}}
+  \formule{\Delta_{\mathrm r}G=\sum_i\nu_i\,\mu_i\qquad\Delta_{\mathrm r}G^\circ=\Delta_{\mathrm r}H^\circ-T\,\Delta_{\mathrm r}S^\circ}
+  \avec{$X_{m,i}$ grandeur molaire partielle ; $\Delta_{\mathrm r}X$ en unité de $X$ par mole d'avancement : elle double si l'équation est écrite en double.}
+  \motscles{opérateur de Lewis, enthalpie de réaction, nombres stoechiométriques}
+\end{fiche}
+
+\begin{fiche}{thermochimie-avancement}{Avancement}
+  \nature{formule}
+  \formule{n_i=n_{i,0}+\nu_i\,\xi\qquad\dd n_i=\nu_i\,\dd\xi}
+  \formule{\text{Réactif limitant}:\quad\frac{n_{i,0}}{\abs{\nu_i}}\text{ minimal}=\xi_{\max}}
+  \formule{\text{Taux d'avancement}:\quad\tau=\frac{\xi}{\xi_{\max}}\qquad\alpha_i=\frac{\abs{\nu_i}\,\xi}{n_{i,0}}}
+  \avec{$\xi$ en mol ; $\alpha_i$ taux de conversion du réactif $i$.}
+  \niveau{L1}
+  \motscles{tableau d'avancement, réactif limitant, rendement, conversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-hess}{Loi de Hess}
+  \nature{loi}
+  \formule{\Delta_{\mathrm r}H^\circ=\sum_i\nu_i\,\Delta_{\mathrm f}H_i^\circ}
+  \formule{\Delta_{\mathrm r}S^\circ=\sum_i\nu_i\,S_{m,i}^\circ\qquad\Delta_{\mathrm r}G^\circ=\sum_i\nu_i\,\Delta_{\mathrm f}G_i^\circ}
+  \avec{$\Delta_{\mathrm f}H^\circ$ enthalpie standard de formation, nulle pour un corps simple dans son état standard de référence ; $S_m^\circ$ entropie molaire absolue, jamais nulle à $298$ K.}
+  \texte{Combinaison : si la réaction 3 est $a$ fois la 1 plus $b$ fois la 2, $\Delta_{\mathrm r}X_3=a\,\Delta_{\mathrm r}X_1+b\,\Delta_{\mathrm r}X_2$.}
+  \dessin{Chimie/thermochimie_hess}
+  \voir{thermochimie-donnees}
+  \motscles{enthalpie de formation, combinaison de réactions, cycle}
+\end{fiche}
+
+\begin{fiche}{thermochimie-kirchhoff}{Relations de Kirchhoff}
+  \nature{formule}
+  \formule{\Delta_{\mathrm r}H^\circ(T)=\Delta_{\mathrm r}H^\circ(T_0)+\int_{T_0}^{T}\Delta_{\mathrm r}C_P^\circ\,\dd T'}
+  \formule{\Delta_{\mathrm r}S^\circ(T)=\Delta_{\mathrm r}S^\circ(T_0)+\int_{T_0}^{T}\frac{\Delta_{\mathrm r}C_P^\circ}{T'}\,\dd T'}
+  \avec{$\Delta_{\mathrm r}C_P^\circ=\sum_i\nu_i\,C_{P,m,i}^\circ$.}
+  \condition{aucun changement d'état entre $T_0$ et $T$ ; sinon, ajouter $\nu_i\,L_i$ et $\frac{\nu_i\,L_i}{T_i}$.}
+  \dessin{Chimie/thermochimie_kirchhoff}
+  \voir{thermochimie-ellingham-approximation}
+  \motscles{influence de la température, capacité thermique de réaction}
+\end{fiche}
+
+\begin{fiche}{thermochimie-g-exacte}{Enthalpie libre sans l'approximation d'Ellingham}
+  \nature{formule}
+  \texte{$\Delta_{\mathrm r}C_P^\circ$ constant, $\Delta_{\mathrm r}H_0^\circ$ et $\Delta_{\mathrm r}S_0^\circ$ pris à $T_0$ :}
+  \formule{\begin{aligned}\Delta_{\mathrm r}G^\circ(T)={}&\Delta_{\mathrm r}H_0^\circ-T\,\Delta_{\mathrm r}S_0^\circ\\&+\Delta_{\mathrm r}C_P^\circ\left(T-T_0-T\ln\frac{T}{T_0}\right)\end{aligned}}
+  \avec{la parenthèse est toujours négative. Près de $T_0$, elle vaut $-\frac{(T-T_0)^2}{2T_0}$ : l'approximation d'Ellingham est juste au premier ordre. Figure : $\Delta_{\mathrm r}C_P^\circ=-45\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$.}
+  \texte{Figure : synthèse de deux moles d'ammoniac ; écart de $23\ \mathrm{kJ\cdot mol^{-1}}$ à $1000$ K.}
+  \condition{aucun changement d'état entre $T_0$ et $T$.}
+  \dessin{Chimie/thermochimie_g_exacte}
+  \voir{thermochimie-kirchhoff, thermochimie-ellingham-approximation}
+  \motscles{capacité thermique, température, ammoniac, Kirchhoff}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-transfert}{Chaleur d'une réaction}
+  \nature{formule}
+  \texte{Réacteur isobare et isotherme, puis isochore et isotherme :}
+  \formule{Q_P=\Delta H=\xi\,\Delta_{\mathrm r}H\approx\xi\,\Delta_{\mathrm r}H^\circ\qquad Q_V=\Delta U=\xi\,\Delta_{\mathrm r}U}
+  \formule{\Delta_{\mathrm r}H=\Delta_{\mathrm r}U+RT\sum_{i\text{ gaz}}\nu_i}
+  \avec{$\Delta_{\mathrm r}H<0$ : exothermique, $>0$ : endothermique ; $\sum\nu_i$ sur les gaz seulement, supposés parfaits.}
+  \niveau{L1}
+  \voir{thermo-calorimetrie}
+  \motscles{calorimétrie, bombe calorimétrique, exothermique, endothermique, pouvoir calorifique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-energies-liaison}{Enthalpie de réaction par les liaisons}
+  \nature{formule}
+  \formule{\Delta_{\mathrm r}H^\circ\approx\sum_{\text{rompues}}D-\sum_{\text{formées}}D}
+  \condition{tous les constituants gazeux ; énergies de liaison $D$ moyennes : résultat à une dizaine de $\mathrm{kJ\cdot mol^{-1}}$ près, parfois plus.}
+  \texte{$\mathrm{H_2+Cl_2\to2HCl}$ : $436+243-2\times431=-183\ \mathrm{kJ\cdot mol^{-1}}$ ; mesuré : $-185$.}
+  \voir{molecule-liaisons-valeurs}
+  \motscles{énergie de liaison, dissociation, estimation}
+  \niveau{L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-donnees}{Données à $298$ K}
+  \nature{formule}
+  \formule{\begin{array}{c|cc} \text{Corps} & \Delta_{\mathrm f}H^\circ\ (\mathrm{kJ\cdot mol^{-1}}) & S_m^\circ\ (\mathrm{J\cdot K^{-1}\cdot mol^{-1}})\\ \hline \mathrm{H_2(g)} & 0 & 130{,}7\\ \mathrm{O_2(g)} & 0 & 205{,}2\\ \mathrm{N_2(g)} & 0 & 191{,}6\\ \mathrm{C}\text{ graphite} & 0 & 5{,}7\\ \mathrm{H_2O(l)} & -285{,}8 & 70{,}0\\ \mathrm{H_2O(g)} & -241{,}8 & 188{,}8\\ \mathrm{CO(g)} & -110{,}5 & 197{,}7\\ \mathrm{CO_2(g)} & -393{,}5 & 213{,}8\\ \mathrm{CH_4(g)} & -74{,}6 & 186{,}3\\ \mathrm{NH_3(g)} & -45{,}9 & 192{,}8\\ \mathrm{NO_2(g)} & 33{,}2 & 240{,}1\\ \mathrm{N_2O_4(g)} & 9{,}2 & 304{,}3\\ \mathrm{HCl(g)} & -92{,}3 & 186{,}9\\ \mathrm{CaCO_3(s)} & -1206{,}9 & 92{,}9\\ \mathrm{CaO(s)} & -634{,}9 & 38{,}1\\ \mathrm{Al_2O_3(s)} & -1675{,}7 & 50{,}9\\ \mathrm{ZnO(s)} & -350{,}5 & 43{,}7 \end{array}}
+  \motscles{table, enthalpie de formation, entropie molaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-combustion}{Combustion, pouvoir calorifique}
+  \nature{formule}
+  \formule{\mathrm{C}_x\mathrm{H}_y\mathrm{O}_z+\left(x+\frac y4-\frac z2\right)\mathrm{O_2}\to x\,\mathrm{CO_2}+\frac y2\,\mathrm{H_2O}}
+  \formule{\begin{array}{c|ccc} \text{Combustible} & \text{PCS }(\mathrm{kJ\cdot mol^{-1}}) & \text{PCI }(\mathrm{kJ\cdot mol^{-1}}) & \text{PCI }(\mathrm{MJ\cdot kg^{-1}})\\ \hline \mathrm{H_2} & 286 & 242 & 120\\ \mathrm{CH_4} & 890 & 802 & 50\\ \mathrm{C_3H_8} & 2220 & 2044 & 46\\ \mathrm{C_8H_{18}(l)} & 5470 & 5074 & 44\\ \mathrm{C_2H_5OH(l)} & 1367 & 1235 & 27\\ \mathrm{C}\text{ graphite} & 394 & 394 & 33 \end{array}}
+  \avec{PCS, pouvoir calorifique supérieur : $-\Delta_{\mathrm r}H^\circ$, eau liquide ; PCI, inférieur : eau vapeur. $\mathrm{PCS}-\mathrm{PCI}=\frac y2\times44\ \mathrm{kJ\cdot mol^{-1}}$. À $298$ K.}
+  \voir{thermochimie-flamme, stockage-densites}
+  \motscles{PCI, PCS, essence, gaz naturel, éthanol, hydrogène}
+  \niveau{L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-signes}{Lire les signes}
+  \nature{propriété}
+  \colonnes{Signe}{Signification}{}
+  \ligne{Enthalpie libre de réaction négative}{\Delta_{\mathrm r}G<0}{\text{évolution dans le sens direct},\ \rightarrow}{}
+  \ligne{Enthalpie libre de réaction positive}{\Delta_{\mathrm r}G>0}{\text{évolution dans le sens inverse},\ \leftarrow}{}
+  \ligne{Enthalpie libre de réaction nulle}{\Delta_{\mathrm r}G=0}{\text{équilibre chimique}}{}
+  \ligne{Réaction exothermique}{\Delta_{\mathrm r}H^\circ<0}{T\nearrow\text{ si le réacteur est calorifugé}}{}
+  \ligne{Réaction endothermique}{\Delta_{\mathrm r}H^\circ>0}{T\searrow\text{ si le réacteur est calorifugé}}{}
+  \ligne{Entropie de réaction positive}{\Delta_{\mathrm r}S^\circ>0}{\sum\nu_{\text{gaz}}>0,\text{ la quantité de gaz augmente}}{}
+  \ligne{Entropie de réaction négative}{\Delta_{\mathrm r}S^\circ<0}{\sum\nu_{\text{gaz}}<0,\text{ la quantité de gaz diminue}}{}
+  \texte{Le lien entre $\Delta_{\mathrm r}S^\circ$ et les gaz vaut en général, si $\sum\nu_{\text{gaz}}\neq0$.}
+  \texte{Piège : c'est $\Delta_{\mathrm r}G$ qui donne le sens, pas $\Delta_{\mathrm r}G^\circ$, qui ne donne que $K^\circ$.}
+  \motscles{exothermique, endothermique, sens d'évolution, désordre}
+\end{fiche}
+
+\begin{fiche}{thermochimie-ellingham-approximation}{Approximation d'Ellingham}
+  \nature{propriété}
+  \texte{Entre deux changements d'état, $\Delta_{\mathrm r}H^\circ$ et $\Delta_{\mathrm r}S^\circ$ varient peu : les prendre constantes. $\Delta_{\mathrm r}G^\circ(T)$ est alors une droite.}
+  \formule{\Delta_{\mathrm r}H^\circ(T)\approx\Delta_{\mathrm r}H^\circ(T_0)\qquad\Delta_{\mathrm r}S^\circ(T)\approx\Delta_{\mathrm r}S^\circ(T_0)}
+  \condition{$\Delta_{\mathrm r}C_P^\circ$ petit ; exact si $\Delta_{\mathrm r}C_P^\circ=0$.}
+  \voir{thermochimie-ellingham}
+  \motscles{Ellingham, enthalpie constante, température d'inversion}
+\end{fiche}
+
+\begin{fiche}{thermochimie-etat-standard}{État standard, réaction de formation}
+  \nature{définition}
+  \texte{Gaz : gaz parfait pur sous $1$ bar. Liquide ou solide : corps pur sous $1$ bar. Soluté : $1\ \mathrm{mol\cdot L^{-1}}$, extrapolé depuis l'infiniment dilué. La température n'est pas fixée.}
+  \texte{Réaction de formation : une mole du corps à partir des corps simples, chacun dans son état le plus stable à cette température. $\mathrm{C}$ graphite, $\mathrm{O_2}$, $\mathrm{N_2}$, $\mathrm{H_2}$, $\mathrm{Br_2}$ liquide.}
+  \motscles{référence, corps simple, 1 bar, formation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équilibre chimique}
+
+\begin{fiche}{thermochimie-guldberg-waage}{Loi de Guldberg et Waage}
+  \nature{loi}
+  \formule{\Delta_{\mathrm r}G=\Delta_{\mathrm r}G^\circ+RT\ln Q_r\qquad Q_r=\prod_i a_i^{\nu_i}}
+  \formule{\Delta_{\mathrm r}G^\circ=-RT\ln K^\circ\qquad\Delta_{\mathrm r}G=RT\ln\frac{Q_r}{K^\circ}}
+  \texte{Équilibre : $Q_r=K^\circ$. Sens direct si $Q_r<K^\circ$, inverse si $Q_r>K^\circ$.}
+  \avec{$K^\circ(T)$ constante d'équilibre, sans dimension, fonction de $T$ seule ; $\Delta_{\mathrm r}G^\circ=-5{,}7\ \mathrm{kJ\cdot mol^{-1}}$ par facteur dix à $298$ K.}
+  \dessin{Chimie/thermochimie_g_avancement}
+  \motscles{constante d'équilibre, quotient de réaction, loi d'action des masses}
+\end{fiche}
+
+\begin{fiche}{thermochimie-constantes-gaz}{Constantes en pressions, fractions, concentrations}
+  \nature{formule}
+  \texte{Équilibre entre gaz parfaits, $\Delta\nu=\sum\nu_{\text{gaz}}$ :}
+  \formule{K^\circ=\prod_i\left(\frac{P_i}{P^\circ}\right)^{\nu_i}=K_x\left(\frac{P}{P^\circ}\right)^{\Delta\nu}=K_c\left(\frac{c^\circ RT}{P^\circ}\right)^{\Delta\nu}}
+  \avec{$K_x=\prod_ix_i^{\nu_i}$ ; $K_c=\prod_i\left(\frac{c_i}{c^\circ}\right)^{\nu_i}$ ; $\frac{c^\circ RT}{P^\circ}=24{,}8$ à $298$ K. Seule $K^\circ$ ne dépend que de $T$ par définition ; $K_x$ change avec $P$.}
+  \texte{$\Delta\nu=0$ : les trois sont égales.}
+  \voir{thermochimie-activites, thermochimie-dissociation}
+  \motscles{Kp, Kx, Kc, pressions partielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-entropie-creee}{Entropie créée, affinité}
+  \nature{formule}
+  \formule{\dbar S_c=-\frac{\Delta_{\mathrm r}G}{T}\,\dd\xi\geq0}
+  \texte{Avec l'affinité chimique $\mathcal{A}=-\Delta_{\mathrm r}G$ : $\mathcal{A}\,\dd\xi\geq0$, la réaction avance dans le sens du signe de $\mathcal{A}$.}
+  \condition{$T$ et $P$ uniformes et constantes, seul travail celui de la pression.}
+  \voir{redox-enthalpie-libre}
+  \motscles{second principe, affinité, irréversibilité}
+\end{fiche}
+
+\begin{fiche}{thermochimie-gibbs-helmholtz}{Relation de Gibbs-Helmholtz}
+  \nature{formule}
+  \formule{\frac{\dd}{\dd T}\left(\frac{\Delta_{\mathrm r}G^\circ}{T}\right)=-\frac{\Delta_{\mathrm r}H^\circ}{T^2}\qquad\frac{\dd\,\Delta_{\mathrm r}G^\circ}{\dd T}=-\Delta_{\mathrm r}S^\circ}
+  \voir{thermo-gibbs-helmholtz}
+  \motscles{Helmholtz, dérivée, influence de la température}
+\end{fiche}
+
+\begin{fiche}{thermochimie-vant-hoff}{Loi de van 't Hoff}
+  \nature{loi}
+  \formule{\frac{\dd\ln K^\circ}{\dd T}=\frac{\Delta_{\mathrm r}H^\circ}{RT^2}}
+  \texte{$\Delta_{\mathrm r}H^\circ$ constant :}
+  \formule{\ln\frac{K^\circ(T_2)}{K^\circ(T_1)}=\frac{\Delta_{\mathrm r}H^\circ}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)}
+  \texte{Chauffer favorise le sens endothermique : $K^\circ$ augmente si $\Delta_{\mathrm r}H^\circ>0$, diminue si $\Delta_{\mathrm r}H^\circ<0$.}
+  \dessin{Chimie/thermochimie_vant_hoff}
+  \motscles{influence de la température, constante d'équilibre, déplacement}
+\end{fiche}
+
+\begin{fiche}{thermochimie-le-chatelier}{Loi de Le Chatelier et déplacements}
+  \nature{loi}
+  \colonnes{Action, à l'équilibre}{Déplacement}{Pourquoi}
+  \ligne{Augmenter la pression, à température constante}{}{\text{vers moins de moles de gaz}}{$Q_r\propto P^{\sum\nu_{\text{gaz}}}$}
+  \ligne{Augmenter la température, à pression constante}{}{\text{sens endothermique}}{van 't Hoff}
+  \ligne{Ajouter un soluté ou un gaz actif, volume constant}{}{\text{sens qui le consomme}}{$Q_r$ change}
+  \ligne{Ajouter un gaz inerte, à pression constante}{}{\text{vers plus de moles de gaz}}{Les pressions partielles baissent}
+  \ligne{Ajouter un gaz inerte, à volume constant}{}{\text{aucun}}{Pressions partielles inchangées}
+  \ligne{Ajouter un solide pur déjà présent}{}{\text{aucun}}{Activité $1$}
+  \texte{Piège : ajouter un réactif gazeux à $T$ et $P$ constantes peut déplacer dans le sens inverse ; calculer alors $\dd\ln Q_r$.}
+  \dessin[.45\linewidth]{Chimie/thermochimie_ammoniac}
+  \voir{thermochimie-vant-hoff, thermochimie-dissociation}
+  \motscles{déplacement d'équilibre, modération, pression, gaz inerte}
+\end{fiche}
+
+\begin{fiche}{thermochimie-variance}{Variance, règle des phases de Gibbs}
+  \nature{formule}
+  \texte{Nombre de paramètres intensifs indépendants qui fixent un état d'équilibre :}
+  \formule{v=n-r-r'+k-\varphi}
+  \avec{$n$ constituants ; $r$ équations chimiques indépendantes ; $r'$ relations imposées entre compositions ; $\varphi$ phases ; $k=2$ si $T$ et $P$ comptent toutes deux, $k=1$ si la pression n'a pas d'effet (phases condensées) ou si elle est fixée.}
+  \formule{\begin{array}{c|ccc} \text{Corps pur} & \varphi & v & \text{On peut fixer}\\ \hline \text{Une phase} & 1 & 2 & T\text{ et }P\\ \text{Changement d'état} & 2 & 1 & T\text{ ou }P\\ \text{Point triple} & 3 & 0 & \text{rien} \end{array}}
+  \texte{$v=0$ : toute variation de $T$ ou de $P$ détruit l'équilibre. $v=1$ : en changer une seule, l'autre fixée, le détruit. $v\geq2$ : on peut changer les deux.}
+  \motscles{degrés de liberté, Gibbs, règle des phases, paramètres intensifs}
+\end{fiche}
+
+\Rubrique{Applications}
+
+\begin{fiche}{thermochimie-flamme}{Température de flamme}
+  \nature{formule}
+  \texte{Réaction rapide, donc sans échange de chaleur, à pression constante. Chemin fictif : réagir à $T_i$, puis chauffer les produits.}
+  \formule{\Delta H=\xi\,\Delta_{\mathrm r}H^\circ(T_i)+\int_{T_i}^{T_f}C_P\,\dd T=0}
+  \formule{T_f=T_i-\frac{\xi\,\Delta_{\mathrm r}H^\circ(T_i)}{C_P}}
+  \avec{$C_P=\sum_j n_j\,C_{P,m,j}$ de tout ce qui reste à la fin : produits, réactifs en excès, diazote de l'air. Seconde formule : $C_P$ constant.}
+  \dessin{Chimie/thermochimie_flamme}
+  \voir{thermochimie-flamme-methode}
+  \motscles{température adiabatique, combustion, réacteur calorifugé}
+\end{fiche}
+
+\begin{fiche}[large]{thermochimie-ellingham}{Diagramme d'Ellingham}
+  \nature{formule}
+  \texte{Formation des oxydes, écrite pour une mole de $\mathrm{O_2}$ afin de comparer. À l'équilibre entre le métal et son oxyde purs :}
+  \formule{\Delta_{\mathrm r}G^\circ(T)=RT\ln\frac{P_{\mathrm{O_2}}}{P^\circ}\qquad\text{pente}=-\Delta_{\mathrm r}S^\circ}
+  \texte{Au-dessus de la droite, domaine de l'oxyde ; en dessous, du métal. Un réducteur réduit les oxydes dont la droite est au-dessus de la sienne. Pente plus forte après chaque fusion ou ébullition du métal.}
+  \texte{La droite de $\mathrm{CO}$ descend : à température assez haute, le carbone réduit presque tous les oxydes. $\mathrm{ZnO}$ : au-dessus de $1216$ K ; $\mathrm{FeO}$ : au-dessus de $1020$ K environ.}
+  \dessin{Chimie/thermochimie_ellingham}
+  \voir{thermochimie-ellingham-approximation, thermochimie-boudouard}
+  \motscles{métallurgie, réduction des oxydes, aluminothermie, carbone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{thermochimie-born-haber}{Cycle de Born-Haber}
+  \nature{formule}
+  \texte{L'énergie réticulaire ne se mesure pas directement : on ferme un cycle. Pour $\mathrm{NaCl}$ :}
+  \formule{E_{\mathrm{ret}}=\Delta_{\mathrm f}H^\circ-\Delta_{\mathrm{sub}}H-\frac12\,D(\mathrm{Cl_2})-E_i+A_e}
+  \formule{E_{\mathrm{ret}}=-411{,}2-107{,}5-121{,}3-495{,}8+348{,}6=-787{,}2\ \mathrm{kJ\cdot mol^{-1}}}
+  \avec{$E_{\mathrm{ret}}$ comptée négative, à la formation du cristal ; $\Delta_{\mathrm{sub}}H$ sublimation du métal ; $E_i$ ionisation ; $A_e$ affinité électronique ; énergies à $0$ K et enthalpies à $298$ K confondues, à quelques $\mathrm{kJ\cdot mol^{-1}}$ près.}
+  \dessin{Chimie/thermochimie_born_haber}
+  \voir{cristal-energie-reticulaire, atome-energies}
+  \motscles{énergie réticulaire, chlorure de sodium, sublimation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{thermochimie-inversion}{Température d'inversion}
+  \nature{méthode}
+  \texte{Dans l'approximation d'Ellingham, température où $K^\circ=1$. $\mathrm{CaCO_3(s)\to CaO(s)+CO_2(g)}$ :}
+  \formule{T_{\mathrm{inv}}=\frac{\Delta_{\mathrm r}H^\circ}{\Delta_{\mathrm r}S^\circ}=\frac{178{,}5\cdot10^3}{159{,}0}=1{,}12\cdot10^3\ \mathrm{K}}
+  \texte{C'est aussi la température où $P_{\mathrm{CO_2}}$ d'équilibre atteint $1$ bar : le calcaire se décompose à l'air libre.}
+  \motscles{calcaire, chaux, K égal à 1, décomposition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-rupture}{Calcaire en vase clos, rupture d'équilibre}
+  \nature{méthode}
+  \texte{Un équilibre avec solides n'existe que si tous les constituants sont là. $\mathrm{CaCO_3}$, $n_0$ mol, seul dans $V=10$ L vide, à $1100$ K. \textbf{1.} Pression d'équilibre :}
+  \formule{P_{\mathrm{eq}}=K^\circ P^\circ=0{,}674\ \mathrm{bar}}
+  \texte{\textbf{2.} Quantité de gaz nécessaire :}
+  \formule{n_{\mathrm{eq}}=\frac{P_{\mathrm{eq}}V}{RT}=0{,}074\ \mathrm{mol}}
+  \texte{\textbf{3.} $n_0>n_{\mathrm{eq}}$ : équilibre, $P=P_{\mathrm{eq}}$. $n_0<n_{\mathrm{eq}}$ : le calcaire disparaît, $P=\frac{n_0RT}{V}$, équilibre rompu.}
+  \dessin{Chimie/thermochimie_calcaire}
+  \voir{thermochimie-inversion, thermochimie-variance}
+  \motscles{pression de dissociation, réaction totale, solide épuisé, chaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-dissociation}{Coefficient de dissociation}
+  \nature{méthode}
+  \texte{Tableau d'avancement en $\alpha$, puis pressions partielles. $\mathrm{N_2O_4\rightleftharpoons2NO_2}$, partant de $n$ moles :}
+  \formule{\begin{array}{c|cc|c} & \mathrm{N_2O_4} & \mathrm{NO_2} & \text{Total}\\ \hline \text{Quantité} & n(1-\alpha) & 2n\alpha & n(1+\alpha)\\ \text{Pression} & \frac{1-\alpha}{1+\alpha}\,P & \frac{2\alpha}{1+\alpha}\,P & P \end{array}}
+  \formule{K^\circ=\frac{4\alpha^2}{1-\alpha^2}\,\frac{P}{P^\circ}\qquad\alpha=\sqrt{\frac{K^\circ}{K^\circ+4P/P^\circ}}}
+  \texte{$298$ K, $1$ bar : $K^\circ=0{,}15$, $\alpha=0{,}19$. La dissociation recule quand $P$ augmente.}
+  \motscles{taux de dissociation, pressions partielles, tableau d'avancement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-avancement-methode}{Composition à l'équilibre}
+  \nature{méthode}
+  \texte{\textbf{1.} Tableau d'avancement. \textbf{2.} $K^\circ$ en fonction de $\xi$. \textbf{3.} Résoudre, garder la racine entre $0$ et $\xi_{\max}$. Estérification, $K^\circ=4$, une mole d'acide et une d'alcool :}
+  \formule{\frac{\xi^2}{(1-\xi)^2}=4\ \Rightarrow\ \xi=\frac23}
+  \texte{Trois moles d'alcool : l'excès améliore le rendement.}
+  \formule{\frac{\xi^2}{(1-\xi)(3-\xi)}=4\ \Rightarrow\ 3\xi^2-16\xi+12=0\ \Rightarrow\ \xi=0{,}90}
+  \voir{thermochimie-avancement, thermochimie-guldberg-waage}
+  \motscles{estérification, rendement, second degré, excès}
+  \niveau{L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-ajout-gaz}{Ajouter un gaz à $T$ et $P$ constantes}
+  \nature{méthode}
+  \texte{Écrire $Q_r$ avec les quantités, puis sa différentielle logarithmique. Ajout de $\dd n$ moles du gaz $i$, à avancement figé :}
+  \formule{\frac{\dd Q_r}{Q_r}=\left(\frac{\nu_i}{x_i}-\Delta\nu\right)\frac{\dd n}{n}}
+  \texte{$\mathrm{N_2+3H_2\rightleftharpoons2NH_3}$, ajout de $\mathrm{N_2}$ ($\nu_i=-1$, $\Delta\nu=-2$) :}
+  \formule{\frac{\dd Q_r}{Q_r}=\left(2-\frac{1}{x_{\mathrm{N_2}}}\right)\frac{\dd n}{n}}
+  \texte{$x_{\mathrm{N_2}}<\frac12$ : $Q_r$ baisse, sens direct. $x_{\mathrm{N_2}}>\frac12$ : $Q_r$ monte, ajouter du réactif détruit du produit. Gaz inerte : $\nu_i=0$.}
+  \avec{$n$ quantité totale de gaz ; $x_i=\frac{n_i}{n}$ ; $\Delta\nu=\sum\nu_{\text{gaz}}$.}
+  \voir{thermochimie-le-chatelier}
+  \motscles{ammoniac, quotient de réaction, déplacement, différentielle logarithmique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-variance-exemples}{Variance de systèmes usuels}
+  \nature{méthode}
+  \texte{Compter $n$, $r$, $r'$, $\varphi$, puis $v=n-r-r'+2-\varphi$. $r'$ : relation due à la préparation, dans une même phase.}
+  \formule{\begin{array}{c|cccc|c} \text{Système} & n & r & r' & \varphi & v\\ \hline \mathrm{CaCO_3(s),\,CaO(s),\,CO_2} & 3 & 1 & 0 & 3 & 1\\ \mathrm{C(s),\,CO,\,CO_2} & 3 & 1 & 0 & 2 & 2\\ \mathrm{N_2,\,H_2,\,NH_3}\text{ quelconque} & 3 & 1 & 0 & 1 & 3\\ \mathrm{N_2,\,H_2,\,NH_3},\ 1:3\text{ au départ} & 3 & 1 & 1 & 1 & 2\\ \mathrm{NH_4Cl(s)}\text{ seul au départ} & 3 & 1 & 1 & 2 & 1 \end{array}}
+  \texte{Calcaire : $v=1$, fixer $T$ fixe $P_{\mathrm{CO_2}}$. Si $\Delta\nu=0$, la pression n'agit pas sur l'équilibre, mais elle reste comptée.}
+  \voir{thermochimie-variance}
+  \motscles{Gibbs, degrés de liberté, calcaire, ammoniac, exemples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-ellingham-methode}{Choisir un réducteur, aluminothermie}
+  \nature{méthode}
+  \texte{Retrancher les deux droites d'Ellingham, à la température voulue : l'oxyde de droite haute est réduit par le métal de droite basse. $\mathrm{Fe_2O_3+2Al\to Al_2O_3+2Fe}$, à $298$ K :}
+  \formule{\Delta_{\mathrm r}H^\circ=-1675{,}7+824{,}2=-851{,}5\ \mathrm{kJ\cdot mol^{-1}}}
+  \formule{\Delta_{\mathrm r}G^\circ=-851{,}5+298\times0{,}0385=-840\ \mathrm{kJ\cdot mol^{-1}}}
+  \texte{Réaction totale, assez exothermique pour donner du fer liquide : soudure des rails.}
+  \avec{$\Delta_{\mathrm r}S^\circ=-38{,}5\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$ ; $\Delta_{\mathrm f}H^\circ(\mathrm{Fe_2O_3})=-824{,}2\ \mathrm{kJ\cdot mol^{-1}}$.}
+  \voir{thermochimie-ellingham}
+  \motscles{réduction d'un oxyde, aluminium, fer, thermite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-flamme-methode}{Flamme de méthane dans l'air}
+  \nature{méthode}
+  \texte{$\mathrm{CH_4+2O_2\to CO_2+2H_2O(g)}$, proportions exactes, $298$ K, avec les $8$ moles de $\mathrm{N_2}$ de l'air.}
+  \formule{\Delta_{\mathrm r}H^\circ=-393{,}5-2\times241{,}8+74{,}6=-802{,}5\ \mathrm{kJ\cdot mol^{-1}}}
+  \formule{C_P=54+2\times43+8\times33=404\ \mathrm{J\cdot K^{-1}}\ \Rightarrow\ T_f\approx298+\frac{802{,}5\cdot10^3}{404}\approx2{,}3\cdot10^3\ \mathrm{K}}
+  \avec{capacités molaires moyennes entre $298$ et $2300$ K, en $\mathrm{J\cdot K^{-1}\cdot mol^{-1}}$. Prendre celles de $298$ K surestime $T_f$ de plusieurs centaines de kelvins.}
+  \motscles{combustion, méthane, gaz spectateur, capacité thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermochimie-boudouard}{Équilibre de Boudouard}
+  \nature{méthode}
+  \texte{Combiner les deux droites du carbone du diagramme d'Ellingham. $\mathrm{C(s)+CO_2\rightleftharpoons2CO}$ :}
+  \formule{\Delta_{\mathrm r}H^\circ=172{,}5\ \mathrm{kJ\cdot mol^{-1}}\qquad\Delta_{\mathrm r}S^\circ=175{,}9\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}}
+  \formule{K^\circ=\frac{x^2}{1-x}\,\frac{P}{P^\circ}\qquad K^\circ=1\text{ à }T=981\ \mathrm{K}}
+  \avec{$x$ fraction molaire de $\mathrm{CO}$ dans le gaz ; $x=0{,}62$ à $981$ K sous $1$ bar. Le carbone donne surtout $\mathrm{CO_2}$ à froid, $\mathrm{CO}$ à chaud.}
+  \motscles{haut fourneau, monoxyde de carbone, carbone}
+  \ajout
+\end{fiche}

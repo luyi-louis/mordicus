@@ -1,0 +1,857 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Thermodynamique}{Transferts thermiques}
+
+\Rubrique{Conduction}
+
+\begin{fiche}{transfert-fourier}{Loi de Fourier}
+  \nature{loi}
+  \formule{\vv j_Q=-\lambda\,\grad T}
+  \formule{\Phi=\frac{\delta Q}{\dd t}=\iint_S\vv j_Q\cdot\dd\vv S}
+  \texte{La chaleur va du chaud vers le froid, à l'opposé du gradient.}
+  \condition{milieu isotrope, écarts de température modérés.}
+  \avec{$\vv j_Q$ densité de flux, en $\mathrm{W\cdot m^{-2}}$ ; $\lambda$ conductivité thermique, en $\mathrm{W\cdot m^{-1}\cdot K^{-1}}$ : air $0{,}026$, eau $0{,}6$, béton $1{,}7$, cuivre $400$.}
+  \dessin{Physique/transfert_fourier}
+  \voir{constantes-conductivites-thermiques}
+  \motscles{conductivité thermique, densité de flux, gradient de température}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-equation-chaleur}{Équation de la chaleur}
+  \nature{formule}
+  \colonnes{Forme}{Équation}{}
+  \ligne{Bilan local}{}{\rho\,c\,\frac{\dpar T}{\dpar t}+\dive\vv j_Q=p_v}{}
+  \ligne{Avec la loi de Fourier}{}{\rho\,c\,\frac{\dpar T}{\dpar t}=\lambda\,\lap T+p_v}{}
+  \ligne{Avec la diffusivité}{}{\frac{\dpar T}{\dpar t}=D\,\lap T+\frac{p_v}{\rho\,c}}{}
+  \ligne{Diffusivité}{}{D=\frac{\lambda}{\rho\,c}}{}
+  \texte{Bilan local : ce qui est stocké est ce qui entre, moins ce qui sort, plus ce qui est produit.}
+  \condition{solide ou fluide au repos, $\lambda$ uniforme.}
+  \avec{$D$ diffusivité, en $\mathrm{m^2\cdot s^{-1}}$ : cuivre $1{,}2\cdot10^{-4}$, acier $1{,}2\cdot10^{-5}$, eau $1{,}4\cdot10^{-7}$ ; $p_v$ puissance produite par unité de volume (effet Joule $\gamma E^2$, radioactivité), en $\mathrm{W\cdot m^{-3}}$.}
+  \dessin[.42\linewidth]{Physique/transfert_tranche}
+  \voir{analyse-vectorielle-laplacien}
+  \motscles{diffusion thermique, diffusivité, bilan local}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-equation-chaleur-symetries}{Équation de la chaleur selon la symétrie}
+  \nature{formule}
+  \colonnes{Géométrie}{Équation, avec source}{Régime permanent sans source}
+  \ligne{Plane}{}{\rho c\,\frac{\dpar T}{\dpar t}=\lambda\,\frac{\dpar^2T}{\dpar x^2}+p_v}{$T=A\,x+B$}
+  \ligne{Cylindrique}{}{\rho c\,\frac{\dpar T}{\dpar t}=\frac{\lambda}{r}\,\frac{\dpar}{\dpar r}\left(r\,\frac{\dpar T}{\dpar r}\right)+p_v}{$T=A\,\ln r+B$}
+  \ligne{Sphérique}{}{\rho c\,\frac{\dpar T}{\dpar t}=\frac{\lambda}{r^2}\,\frac{\dpar}{\dpar r}\left(r^2\,\frac{\dpar T}{\dpar r}\right)+p_v}{$T=\dfrac{A}{r}+B$}
+  \condition{$T$ ne dépend que de $x$, ou que de $r$, et du temps.}
+  \dessin[.42\linewidth]{Physique/transfert_profils}
+  \motscles{profil de température, régime stationnaire, coordonnées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-resistances}{Résistances thermiques}
+  \nature{formule}
+  \formule{T_1-T_2=R_{\text{th}}\,\Phi}
+  \colonnes{Élément}{Résistance}{Conditions}
+  \ligne{Mur plan}{}{\frac{e}{\lambda\,S}}{$e$ épaisseur}
+  \ligne{Tube}{}{\frac{\ln(r_2/r_1)}{2\pi\,\lambda\,H}}{$H$ hauteur, sans effet de bord}
+  \ligne{Coquille sphérique}{}{\frac{1}{4\pi\,\lambda}\left(\frac{1}{r_1}-\frac{1}{r_2}\right)}{}
+  \ligne{Paroi et fluide}{}{\frac{1}{h\,S}}{loi de Newton}
+  \ligne{En série}{}{\sum_kR_k}{même flux}
+  \ligne{En parallèle}{}{\left(\sum_k\frac{1}{R_k}\right)^{-1}}{mêmes températures aux bouts}
+  \condition{régime permanent, sans source.}
+  \avec{$R_{\text{th}}$ en $\mathrm{K\cdot W^{-1}}$ ; $\Phi$ en watts, de $1$ vers $2$.}
+  \texte{Figure : $15$ cm de béton, $10$ cm de laine de verre, $20\ ^\circ\mathrm{C}$ dedans, $0\ ^\circ\mathrm{C}$ dehors, échanges de surface compris ($0{,}17\ \mathrm{m^2\cdot K\cdot W^{-1}}$ en tout). Le flux est de $7{,}3\ \mathrm{W\cdot m^{-2}}$, contre $77\ \mathrm{W\cdot m^{-2}}$ sans la laine.}
+  \dessin{Physique/transfert_mur}
+  \motscles{isolation, série, parallèle, double vitrage, conductance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-source-volumique}{Température au cœur d'un corps qui chauffe}
+  \nature{formule}
+  \colonnes{Corps}{Température}{Écart au centre}
+  \ligne{Plaque d'épaisseur $e$}{}{T(x)=T_s+\frac{p_v}{2\lambda}\left(\frac{e^2}{4}-x^2\right)}{$\dfrac{p_v\,e^2}{8\lambda}$}
+  \ligne{Cylindre de rayon $a$}{}{T(r)=T_s+\frac{p_v}{4\lambda}\left(a^2-r^2\right)}{$\dfrac{p_v\,a^2}{4\lambda}$}
+  \ligne{Boule de rayon $a$}{}{T(r)=T_s+\frac{p_v}{6\lambda}\left(a^2-r^2\right)}{$\dfrac{p_v\,a^2}{6\lambda}$}
+  \condition{régime permanent, $p_v$ uniforme, surface à $T_s$ ; $x$ et $r$ comptés depuis le centre.}
+  \texte{Cylindre : l'écart vaut $\frac{P_\ell}{4\pi\,\lambda}$, avec $P_\ell$ la puissance par mètre, quel que soit le rayon. Fil de cuivre de $1{,}5\ \mathrm{mm^2}$ sous $16$ A : $0{,}6$ mK. Crayon de combustible, $18\ \mathrm{kW\cdot m^{-1}}$, $\lambda=3\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$ : $480$ K.}
+  \dessin[.42\linewidth]{Physique/transfert_source}
+  \motscles{effet Joule, câble électrique, crayon de combustible, parabole}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-rc}{Modèle RC : une pièce, deux corps}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Bilan}{}{C\,\frac{\dd T}{\dd t}=P-\frac{T-T_e}{R}}{}
+  \ligne{Évolution}{}{T(t)=T_\infty+(T_0-T_\infty)\,\e^{-t/\tau}}{}
+  \ligne{Constante de temps}{}{\tau=R\,C}{}
+  \ligne{Température finale}{}{T_\infty=T_e+R\,P}{}
+  \ligne{Deux corps seuls, durée}{}{\tau=R\,\frac{C_1\,C_2}{C_1+C_2}}{}
+  \ligne{Deux corps seuls, à la fin}{}{T_\infty=\frac{C_1\,T_1+C_2\,T_2}{C_1+C_2}}{}
+  \condition{température uniforme dans chaque corps ; $P$ et $T_e$ constantes.}
+  \texte{Un circuit RC : $T$ tient lieu de tension, le flux de courant, $C=m\,c$ de condensateur. Maison, $R=5\cdot10^{-3}\ \mathrm{K\cdot W^{-1}}$, $C=5\cdot10^7\ \mathrm{J\cdot K^{-1}}$ : $4$ kW pour $20$ K d'écart, $\tau=2{,}9$ jours.}
+  \avec{$C$ capacité thermique, en $\mathrm{J\cdot K^{-1}}$ ; $T_0$ température au départ ; $R$ résistance vers l'extérieur, à $T_e$, ou entre les deux corps ; $P$ puissance de chauffage, en watts.}
+  \dessin[.42\linewidth]{Physique/transfert_rc}
+  \voir{transfert-resistances, elec-premier-ordre, thermo-methode-deux-corps}
+  \motscles{chauffage, inertie thermique, maison, constante de temps, analogie électrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-duree-diffusion}{Durée et longueur de diffusion}
+  \nature{formule}
+  \formule{L\simeq\sqrt{D\,\tau}\qquad\tau\simeq\frac{L^2}{D}}
+  \texte{Deux fois plus loin, quatre fois plus de temps. Dans l'eau immobile : $1$ mm en $7$ s, $10$ cm en $19$ h.}
+  \dessin{Physique/transfert_durees}
+  \voir{transfert-face-imposee, transfert-plaque-modes, diffusion-coefficients}
+  \motscles{ordre de grandeur, temps caractéristique, racine du temps}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-plaque-modes}{Plaque refroidie en surface, somme de modes}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Cas}{Solution}{}
+  \ligne{Deux faces à $T_s$}{}{\begin{aligned}T=T_s&+(T_i-T_s)\\&\times\sum_{n=0}^{+\infty}\frac{4}{(2n+1)\,\pi}\,\sin\frac{(2n+1)\,\pi\,x}{e}\;\e^{-(2n+1)^2\,t/\tau_0}\end{aligned}}{}
+  \ligne{Durée du premier mode}{}{\tau_0=\frac{e^2}{\pi^2\,D}}{}
+  \ligne{Premier mode seul}{}{T\simeq T_s+(T_i-T_s)\,\frac4\pi\,\sin\frac{\pi\,x}{e}\;\e^{-t/\tau_0}}{}
+  \ligne{Modes, deux faces à $T_s$}{}{\sin\frac{n\,\pi\,x}{e}\qquad\tau_n=\frac{e^2}{n^2\,\pi^2\,D}}{}
+  \ligne{Modes, deux faces isolées}{}{\cos\frac{n\,\pi\,x}{e}\qquad\tau_n=\frac{e^2}{n^2\,\pi^2\,D}}{}
+  \ligne{Modes, $T_s$ en $0$, isolée en $e$}{}{\sin\frac{(2n+1)\,\pi\,x}{2\,e}\qquad\tau_n=\frac{4\,e^2}{(2n+1)^2\,\pi^2\,D}}{}
+  \condition{plaque d'abord à $T_i$ partout ; faces $x=0$ et $x=e$ portées à $T_s$ à $t=0$.}
+  \texte{Les modes serrés s'éteignent les premiers. Dès $t=0{,}3\,\tau_0$, un seul reste, à $3$ \% près au centre. Figure : profils selon $\frac{D\,t}{e^2}$.}
+  \dessin[.42\linewidth]{Physique/transfert_plaque_modes}
+  \voir{transfert-equation-chaleur, transfert-duree-coeur}
+  \motscles{séparation des variables, série de Fourier, trempe, mode propre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-duree-coeur}{Température au cœur d'un corps trempé}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Corps}{Écart réduit au centre}{Constante de temps}
+  \ligne{Plaque d'épaisseur $2a$}{}{\simeq1{,}27\,\e^{-t/\tau}}{$\tau=\dfrac{4\,a^2}{\pi^2\,D}=0{,}405\,\dfrac{a^2}{D}$}
+  \ligne{Cylindre de rayon $a$}{}{\simeq1{,}60\,\e^{-t/\tau}}{$\tau=\dfrac{a^2}{5{,}78\,D}=0{,}173\,\dfrac{a^2}{D}$}
+  \ligne{Boule de rayon $a$}{}{\simeq2\,\e^{-t/\tau}}{$\tau=\dfrac{a^2}{\pi^2\,D}=0{,}101\,\dfrac{a^2}{D}$}
+  \ligne{Boule, série complète}{}{2\sum_{n=1}^{+\infty}(-1)^{n+1}\,\e^{-n^2\,\pi^2\,D\,t/a^2}}{exacte, $t>0$}
+  \condition{surface portée d'un coup à $T_s$ ($\mathrm{Bi}\gg1$) ; formules à une exponentielle : $t\geq\tau$, à $5$ \% près.}
+  \avec{écart réduit : $\frac{T_c-T_s}{T_i-T_s}$, avec $T_c$ au centre et $T_i$ au départ, uniforme ; $D$ diffusivité. Plus de surface pour le même volume, donc plus rapide : boule, cylindre, plaque.}
+  \dessin[.42\linewidth]{Physique/transfert_coeur}
+  \voir{transfert-plaque-modes, transfert-methode-cuisson}
+  \motscles{trempe, centre, cuisson, premier mode, abaque de Heisler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-face-imposee}{Milieu semi-infini, température imposée}
+  \nature{formule}
+  \formule{T(x,t)=T_0+(T_1-T_0)\,\left[1-\frac{2}{\sqrt\pi}\int_0^{\frac{x}{2\sqrt{Dt}}}\e^{-u^2}\,\dd u\right]}
+  \formule{j_Q(0,t)=\lambda\,\frac{T_1-T_0}{\sqrt{\pi\,D\,t}}}
+  \condition{milieu $x>0$ à $T_0$, face $x=0$ portée à $T_1$ à partir de $t=0$.}
+  \texte{Le crochet est la fonction d'erreur complémentaire, $\text{erfc}\left(\frac{x}{2\sqrt{Dt}}\right)$ : tout ne dépend que de $\frac{x}{\sqrt{Dt}}$.}
+  \dessin{Physique/transfert_erfc}
+  \motscles{erfc, fonction d'erreur, variable de similitude, gel du sol}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-gaussienne}{Étalement d'un point chaud}
+  \nature{formule}
+  \formule{T(x,t)-T_0=\frac{Q}{\rho\,c\,S\,\sqrt{4\pi\,D\,t}}\,\exp\left(-\frac{x^2}{4\,D\,t}\right)}
+  \condition{énergie $Q$ déposée en $x=0$ à $t=0$, barre infinie de section $S$, sans pertes.}
+  \texte{Gaussienne d'écart type $\sqrt{2\,D\,t}$ ; l'aire, donc l'énergie, est conservée.}
+  \dessin{Physique/transfert_gaussienne}
+  \motscles{gaussienne, écart type, diffusion, impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-contact}{Température de contact}
+  \nature{formule}
+  \formule{T_{\text{contact}}=\frac{b_1\,T_1+b_2\,T_2}{b_1+b_2}\qquad b=\sqrt{\lambda\,\rho\,c}}
+  \texte{Elle reste constante tant que la chaleur n'a pas traversé l'un des corps. À $20\ ^\circ\mathrm{C}$, le cuivre ($b=3{,}7\cdot10^4$) paraît froid, le bois ($b\simeq400$) paraît tiède : la main ($b\simeq1500$) impose sa température au bois, pas au cuivre.}
+  \condition{deux milieux semi-infinis, contact parfait.}
+  \avec{$b$ effusivité, en $\mathrm{J\cdot K^{-1}\cdot m^{-2}\cdot s^{-1/2}}$.}
+  \texte{Figure : une seconde après le contact, main à $34\ ^\circ\mathrm{C}$.}
+  \dessin{Physique/transfert_contact}
+  \motscles{effusivité, sensation de froid, contact thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-onde-thermique}{Onde thermique, cave et gel du sol}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Température}{}{T(x,t)=T_m+T_a\,\e^{-x/\delta}\cos\left(\omega t-\frac{x}{\delta}\right)}{}
+  \ligne{Profondeur de pénétration}{}{\delta=\sqrt{\frac{2\,D}{\omega}}}{}
+  \ligne{Vitesse de phase}{}{v_\varphi=\omega\,\delta=\sqrt{2\,D\,\omega}}{}
+  \texte{Même loi que l'effet de peau. Sol, $D=5\cdot10^{-7}\ \mathrm{m^2\cdot s^{-1}}$ : $\delta=12$ cm pour le jour, $2{,}2$ m pour l'année. À $4$ m, l'été arrive avec $104$ jours de retard et l'amplitude est divisée par $6$.}
+  \condition{surface $x=0$ à $T_m+T_a\cos(\omega t)$, $x$ vers le bas, régime établi.}
+  \dessin[.42\linewidth]{Physique/transfert_onde}
+  \motscles{épaisseur de peau, cave, retard, amortissement, saisons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-ailette}{Ailette de refroidissement}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation}{}{\frac{\dd^2T}{\dd x^2}=\frac{T-T_0}{\ell^2}}{}
+  \ligne{Longueur utile}{}{\ell=\sqrt{\frac{\lambda\,S}{h\,p}}}{}
+  \ligne{Température}{}{T(x)=T_0+(T_1-T_0)\,\frac{\ch\left(\frac{L-x}{\ell}\right)}{\ch\left(\frac L\ell\right)}}{}
+  \ligne{Flux évacué}{}{\Phi=\frac{\lambda\,S}{\ell}\,(T_1-T_0)\,\th\left(\frac L\ell\right)}{}
+  \ligne{Efficacité}{}{\eta=\frac{\Phi}{h\,p\,L\,(T_1-T_0)}=\frac{\ell}{L}\,\th\left(\frac L\ell\right)}{}
+  \condition{régime permanent, ailette mince, flux nul au bout.}
+  \texte{Au-delà de $L\simeq2\,\ell$, allonger ne sert plus. Ailette infinie : $T-T_0=(T_1-T_0)\,\e^{-x/\ell}$.}
+  \avec{$S$ section, $p$ périmètre, $\eta$ efficacité : flux réel sur flux d'une ailette toute à $T_1$.}
+  \dessin[.42\linewidth]{Physique/transfert_ailette}
+  \motscles{radiateur, dissipateur, efficacité, convection}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-wiedemann-franz}{Loi de Wiedemann et Franz}
+  \nature{loi}
+  \niveau{L3}
+  \formule{\frac{\lambda}{\gamma\,T}=L_0}
+  \formule{L_0=\frac{\pi^2}{3}\left(\frac{k_{\mathrm B}}{e}\right)^2=2{,}44\cdot10^{-8}\ \mathrm{W\cdot\Omega\cdot K^{-2}}}
+  \texte{Les mêmes électrons portent la charge et l'énergie. Cuivre à $20\ ^\circ\mathrm{C}$ : $2{,}3\cdot10^{-8}$ ; acier inoxydable : $3{,}7\cdot10^{-8}$, car le réseau conduit aussi. Figure : à $20\ ^\circ\mathrm{C}$.}
+  \condition{métal. Fausse pour un isolant : le diamant conduit la chaleur par son réseau.}
+  \avec{$\lambda$ conductivité thermique, $\gamma$ conductivité électrique, $T$ en kelvins ; $L_0$ nombre de Lorenz.}
+  \dessin{Physique/transfert_wiedemann}
+  \voir{constantes-conductivites-thermiques}
+  \motscles{nombre de Lorenz, métal, électrons, conductivité électrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-conditions-limites}{Conditions aux limites}
+  \nature{propriété}
+  \texte{Une équation du second ordre : deux conditions en espace, une en temps.}
+  \texte{\textbf{Contact parfait} : température et flux normal continus. \textbf{Résistance de contact} : flux continu, saut de température. \textbf{Face isolée} : $\frac{\dpar T}{\dpar x}=0$. \textbf{Fluide} : $-\lambda\,\frac{\dpar T}{\dpar x}=h\,(T_s-T_f)$, axe sortant. \textbf{Thermostat} : $T$ imposée.}
+  \dessin{Physique/transfert_limites}
+  \motscles{continuité, flux, interface, paroi calorifugée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Convection}
+
+\begin{fiche}{transfert-newton}{Loi de Newton}
+  \nature{loi}
+  \formule{\varphi=h\,(T_s-T_f)}
+  \formule{\begin{array}{l|c}\text{Situation}&h\ (\mathrm{W\cdot m^{-2}\cdot K^{-1}})\\ \hline \text{gaz, convection naturelle}&2\text{ à }25\\ \text{gaz, convection forcée}&25\text{ à }250\\ \text{liquide, naturelle}&50\text{ à }1000\\ \text{liquide, forcée}&100\text{ à }20\,000\\ \text{eau qui bout}&2500\text{ à }10^5\end{array}}
+  \avec{$\varphi$ flux surfacique cédé par la paroi, à $T_s$, au fluide, à $T_f$ loin d'elle ; $\delta$ épaisseur de la couche limite, $h\simeq\lambda_f/\delta$.}
+  \dessin{Physique/transfert_convection}
+  \motscles{coefficient de convection, couche limite, conducto-convectif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-nombres}{Nombres sans dimension du transfert}
+  \nature{formule}
+  \colonnes{Nombre}{Expression}{Compare}
+  \ligne{Biot}{}{\mathrm{Bi}=\frac{h\,L}{\lambda}}{résistance interne du solide et résistance de surface}
+  \ligne{Fourier}{}{\mathrm{Fo}=\frac{D\,t}{L^2}}{durée écoulée et durée de diffusion}
+  \ligne{Nusselt}{}{\mathrm{Nu}=\frac{h\,L}{\lambda_f}}{convection et conduction dans le fluide}
+  \ligne{Péclet}{}{\mathrm{Pe}=\frac{v\,L}{D}}{transport par le fluide et diffusion}
+  \avec{$\lambda$ conductivité du solide, $\lambda_f$ celle du fluide ; $L$ taille du corps.}
+  \texte{Figure : plaque qui refroidit, à trois instants. $\mathrm{Bi}\ll1$ : température uniforme dedans. $\mathrm{Bi}\gg1$ : surface à la température du fluide.}
+  \dessin[.4\linewidth]{Physique/transfert_biot}
+  \voir{fluides-nombres, transfert-correlations, transfert-convection-naturelle}
+  \motscles{Biot, Fourier, Nusselt, Péclet, analyse dimensionnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-refroidissement}{Refroidissement d'un petit corps}
+  \nature{formule}
+  \formule{T(t)=T_f+(T_i-T_f)\,\e^{-t/\tau}\qquad\tau=\frac{\rho\,c\,V}{h\,S}}
+  \condition{$\mathrm{Bi}<0{,}1$ : température uniforme dans le corps.}
+  \texte{Bille d'acier de $1$ cm de diamètre dans l'air, $h=10\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$ : $\mathrm{Bi}\simeq10^{-3}$, $\tau\simeq11$ min.}
+  \avec{$V/S$ volume sur surface d'échange : $a/3$ pour une boule de rayon $a$.}
+  \texte{Figure : cette bille sortie de l'eau bouillante, air à $20\ ^\circ\mathrm{C}$.}
+  \dessin{Physique/transfert_refroidissement}
+  \voir{transfert-nombres, transfert-rc, rayonnement-refroidissement}
+  \motscles{trempe, constante de temps, corps mince, tasse de café}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-rayon-critique}{Rayon critique d'isolation}
+  \nature{formule}
+  \formule{r_c=\frac{\lambda}{h}\quad\text{(tube)}}
+  \formule{r_c=\frac{2\,\lambda}{h}\quad\text{(sphère)}}
+  \texte{Isoler un tube plus fin que $r_c$ commence par augmenter les pertes : la surface d'échange croît plus vite que l'épaisseur. Laine de verre dans l'air, $h=10\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$ : $r_c=4$ mm. C'est voulu pour la gaine d'un fil électrique.}
+  \avec{$\lambda$ conductivité de l'isolant ; $r_c$ son rayon extérieur au maximum du flux.}
+  \dessin{Physique/transfert_rayon_critique}
+  \motscles{isolant, tube, gaine, minimum de résistance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-correlations}{Coefficient $h$ par les corrélations}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Situation}{Corrélation}{Validité}
+  \ligne{Plaque plane, laminaire}{}{\mathrm{Nu}=0{,}664\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}}{$\mathrm{Re}<5\cdot10^5$, $\mathrm{Pr}>0{,}6$}
+  \ligne{Tube, laminaire}{}{\mathrm{Nu}=3{,}66}{$\mathrm{Re}<2300$, paroi à température fixée ; $4{,}36$ à flux fixé}
+  \ligne{Tube, turbulent}{}{\mathrm{Nu}=0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^{0{,}4}}{$\mathrm{Re}>10^4$, fluide chauffé ; refroidi : $\mathrm{Pr}^{0{,}3}$ (Dittus et Boelter)}
+  \ligne{Sphère, goutte}{}{\mathrm{Nu}=2+0{,}6\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}}{$\mathrm{Re}<10^3$ (Ranz et Marshall)}
+  \ligne{Paroi verticale, convection naturelle}{}{\mathrm{Nu}=0{,}59\,\mathrm{Ra}^{1/4}}{$10^4<\mathrm{Ra}<10^9$}
+  \ligne{Retour à $h$}{}{h=\frac{\lambda_f}{L}\,\mathrm{Nu}}{$\mathrm{Re}=\dfrac{v\,L}{\nu}$, $\mathrm{Pr}=\dfrac{\nu}{D}$}
+  \texte{Laminaire, plaque et tube : résultats calculés. Les autres sont ajustées sur l'expérience, à $20$ \% près. Air à $5\ \mathrm{m\cdot s^{-1}}$ sur $1$ m : $\mathrm{Nu}=340$, $h=9$. Eau à $1\ \mathrm{m\cdot s^{-1}}$ dans un tube de $2$ cm : $\mathrm{Nu}=140$, $h=4100$. Paroi de $10$ cm, $20$ K de plus que l'air : $h=6\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$.}
+  \avec{$L$ longueur de la plaque, hauteur de la paroi ou diamètre ; $h$ moyen sur $L$ ; $\mathrm{Pr}$ : air $0{,}7$, eau $7$. Figure : air.}
+  \dessin[.45\linewidth]{Physique/transfert_nusselt}
+  \voir{transfert-nombres, transfert-convection-naturelle, fluides-nombres}
+  \motscles{Nusselt, Dittus-Boelter, Prandtl, Reynolds, échangeur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-convection-naturelle}{Convection naturelle et seuil de Bénard}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Nombre de Grashof}{}{\mathrm{Gr}=\frac{g\,\beta\,\Delta T\,L^3}{\nu^2}}{}
+  \ligne{Nombre de Rayleigh}{}{\mathrm{Ra}=\mathrm{Gr}\,\mathrm{Pr}=\frac{g\,\beta\,\Delta T\,L^3}{\nu\,D}}{}
+  \ligne{Seuil entre deux plaques}{}{\mathrm{Ra}_c=1708}{}
+  \ligne{Seuil, deux surfaces libres}{}{\mathrm{Ra}_c=\frac{27\,\pi^4}{4}=657{,}5}{}
+  \condition{seuils : couche horizontale d'épaisseur $L$, plus chaude de $\Delta T$ en bas qu'en haut.}
+  \texte{Sous le seuil, le fluide reste immobile : conduction seule. Au-delà, des rouleaux larges d'environ $L$. Eau, $\Delta T=1$ K : ils naissent à partir de $5$ mm d'épaisseur.}
+  \avec{$\beta$ coefficient de dilatation, en $\mathrm{K^{-1}}$ : $\frac1T$ pour un gaz parfait, $2{,}1\cdot10^{-4}$ pour l'eau à $20\ ^\circ\mathrm{C}$ ; $\nu$ viscosité cinématique, $D$ diffusivité thermique.}
+  \dessin[.42\linewidth]{Physique/transfert_benard}
+  \voir{transfert-correlations, transfert-modes}
+  \motscles{Rayleigh, Grashof, rouleaux, instabilité, poussée d'Archimède}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-fluide-mouvement}{Chaleur portée par un fluide en mouvement}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Densité de flux}{}{\vv j=-\lambda\,\grad T+\rho\,c\,T\,\vv v}{}
+  \ligne{Équation locale}{}{\frac{\dpar T}{\dpar t}+\left(\vv v\cdot\grad\right)T=D\,\lap T+\frac{p_v}{\rho\,c}}{}
+  \ligne{Puissance reçue par un débit}{}{\Phi=D_m\,c\,(T_s-T_e)}{}
+  \ligne{Fluide dans un tube à $T_p$}{}{T(x)=T_p+(T_e-T_p)\,\e^{-x/\ell}}{}
+  \ligne{Longueur d'échange}{}{\ell=\frac{D_m\,c}{h\,p}}{}
+  \condition{$\rho$ et $c$ uniformes, $\dive\vv v=0$ ; régime permanent pour les trois dernières lignes.}
+  \texte{Une tache chaude avance de $v\,t$ et s'élargit comme $\sqrt{2\,D\,t}$. $\mathrm{Pe}\gg1$ : la conduction dans le sens du courant est négligeable.}
+  \avec{$D_m$ débit massique, en $\mathrm{kg\cdot s^{-1}}$ ; $T_e$, $T_s$ températures d'entrée et de sortie ; $T_p$ température de la paroi, $h$ coefficient d'échange, $p$ périmètre du tube ; gaz : $c=c_P$.}
+  \dessin[.42\linewidth]{Physique/transfert_tache}
+  \voir{transfert-equation-chaleur, transfert-nombres, machine-echangeur}
+  \motscles{advection, transport, dérivée particulaire, débit, caloporteur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rayonnement}
+
+\begin{fiche}{rayonnement-stefan}{Loi de Stefan-Boltzmann}
+  \nature{loi}
+  \formule{M=\int_0^{\infty}M_\lambda\,\dd\lambda=\sigma\,T^4}
+  \formule{\sigma=\frac{2\pi^5\,k_{\mathrm B}^4}{15\,h^3\,c^2}=5{,}670\cdot10^{-8}\ \mathrm{W\cdot m^{-2}\cdot K^{-4}}}
+  \condition{corps noir à l'équilibre, à la température $T$.}
+  \texte{$459\ \mathrm{W\cdot m^{-2}}$ à $300$ K, $63\ \mathrm{MW\cdot m^{-2}}$ à la surface du Soleil ($5772$ K).}
+  \avec{$M$ exitance, puissance émise par unité de surface dans tout le demi-espace, en $\mathrm{W\cdot m^{-2}}$ ; $T$ en kelvins.}
+  \texte{Figure : peau $308$ K, braise $1000$ K, filament $2700$ K, Soleil.}
+  \dessin{Physique/rayonnement_stefan}
+  \voir{rayonnement-bande, rayonnement-corps-gris}
+  \motscles{corps noir, exitance, flux émis, température}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-wien}{Loi du déplacement de Wien}
+  \nature{loi}
+  \formule{\lambda_{\max}\,T=2{,}898\cdot10^{-3}\ \mathrm{m\cdot K}}
+  \texte{Plus le corps est chaud, plus il émet vers le bleu : Soleil $0{,}50\ \mu\mathrm m$, filament à $2700$ K $1{,}07\ \mu\mathrm m$, peau humaine $9{,}4\ \mu\mathrm m$. $98$ \% de la puissance est entre $\frac{\lambda_{\max}}{2}$ et $8\,\lambda_{\max}$.}
+  \texte{Le maximum en fréquence n'est pas au même endroit : $\frac{\nu_{\max}}{T}=5{,}88\cdot10^{10}\ \mathrm{Hz\cdot K^{-1}}$, et $\lambda_{\max}\,\nu_{\max}\neq c$.}
+  \avec{$\lambda_{\max}$ longueur d'onde du maximum de $M_\lambda$.}
+  \texte{Figure : trait fin, lieu des maximums ; bande grise, visible.}
+  \dessin{Physique/rayonnement_wien}
+  \motscles{maximum d'émission, couleur, température de couleur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-planck}{Loi de Planck}
+  \nature{loi}
+  \formule{M_\lambda(\lambda,T)=\frac{2\pi\,h\,c^2}{\lambda^5}\cdot\frac{1}{\exp\left(\frac{h\,c}{\lambda\,k_{\mathrm B}T}\right)-1}}
+  \formule{u_\nu(\nu,T)=\frac{8\pi\,h\,\nu^3}{c^3}\cdot\frac{1}{\exp\left(\frac{h\,\nu}{k_{\mathrm B}T}\right)-1}}
+  \condition{corps noir, ou rayonnement à l'équilibre dans une cavité, à la température $T$.}
+  \texte{Grandes longueurs d'onde (Rayleigh-Jeans) : $M_\lambda\simeq\frac{2\pi\,c\,k_{\mathrm B}T}{\lambda^4}$. Petites (Wien) : $M_\lambda\simeq\frac{2\pi\,h\,c^2}{\lambda^5}\,\e^{-\frac{hc}{\lambda k_{\mathrm B}T}}$.}
+  \avec{$M_\lambda$ exitance spectrale, en $\mathrm{W\cdot m^{-3}}$ ; $u_\nu$ densité d'énergie par unité de fréquence, en $\mathrm{J\cdot m^{-3}\cdot Hz^{-1}}$. Trait fin : lieu des maximums.}
+  \dessin{Physique/transfert_planck}
+  \motscles{corps noir, spectre, Rayleigh-Jeans, catastrophe ultraviolette}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-planck-formes}{Loi de Planck selon la variable}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Maximum}
+  \ligne{Exitance, par longueur d'onde}{}{M_\lambda=\frac{2\pi\,h\,c^2}{\lambda^5}\cdot\frac{1}{\e^x-1}}{$x=4{,}965$, $\lambda\,T=2{,}898\ \mathrm{mm\cdot K}$}
+  \ligne{Exitance, par fréquence}{}{M_\nu=\frac{2\pi\,h\,\nu^3}{c^2}\cdot\frac{1}{\e^x-1}}{$x=2{,}821$, $\frac\nu T=58{,}79\ \mathrm{GHz\cdot K^{-1}}$}
+  \ligne{Photons, par longueur d'onde}{}{N_\lambda=\frac{2\pi\,c}{\lambda^4}\cdot\frac{1}{\e^x-1}}{$x=3{,}921$, $\lambda\,T=3{,}670\ \mathrm{mm\cdot K}$}
+  \ligne{Photons, par fréquence}{}{N_\nu=\frac{2\pi\,\nu^2}{c^2}\cdot\frac{1}{\e^x-1}}{$x=1{,}594$, $\frac\nu T=33{,}21\ \mathrm{GHz\cdot K^{-1}}$}
+  \ligne{Luminance}{}{L_\lambda=\frac{M_\lambda}{\pi}}{}
+  \ligne{Densité d'énergie}{}{u_\lambda=\frac{4\,M_\lambda}{c}}{}
+  \texte{Changer de variable : $M_\nu\,\abs{\dd\nu}=M_\lambda\,\abs{\dd\lambda}$, donc $M_\nu=\frac{\lambda^2}{c}\,M_\lambda$. Photons émis en tout, par $\mathrm{m^2}$ et par seconde : $1{,}520\cdot10^{15}\,T^3$, d'énergie moyenne $2{,}70\,k_{\mathrm B}T$.}
+  \avec{$x=\frac{h\,\nu}{k_{\mathrm B}T}=\frac{h\,c}{\lambda\,k_{\mathrm B}T}$ ; $N_\lambda$, $N_\nu$ photons émis par unité de surface, de temps, et de longueur d'onde ou de fréquence.}
+  \dessin[.45\linewidth]{Physique/rayonnement_planck_formes}
+  \voir{rayonnement-planck, rayonnement-lambert, rayonnement-wien}
+  \motscles{changement de variable, fréquence, luminance spectrale, nombre de photons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rayonnement-bande}{Part du rayonnement dans une bande}
+  \nature{formule}
+  \niveau{L3}
+  \formule{F(\lambda T)=\frac{15}{\pi^4}\,\sum_{n=1}^{+\infty}\e^{-nx}\left(\frac{x^3}{n}+\frac{3\,x^2}{n^2}+\frac{6\,x}{n^3}+\frac{6}{n^4}\right)}
+  \formule{\begin{array}{l|ccccccc}F&1\,\%&10\,\%&25\,\%&50\,\%&75\,\%&90\,\%&99\,\%\\ \hline \lambda\,T\ (\mathrm{mm\cdot K})&1{,}45&2{,}20&2{,}90&4{,}11&6{,}15&9{,}38&22{,}9\end{array}}
+  \texte{Entre $\lambda_1$ et $\lambda_2$ : $\left[F(\lambda_2T)-F(\lambda_1T)\right]\sigma\,T^4$. Dans le visible, de $0{,}4$ à $0{,}75\ \mu\mathrm m$ : $42$ \% à $5772$ K, $7$ \% à $2700$ K, $6\cdot10^{-6}$ à $1000$ K.}
+  \avec{$F$ part de $\sigma\,T^4$ émise aux longueurs d'onde inférieures à $\lambda$ ; $x=\frac{h\,c}{\lambda\,k_{\mathrm B}T}$, soit $\frac{14{,}39\ \mathrm{mm\cdot K}}{\lambda\,T}$.}
+  \dessin[.5\linewidth]{Physique/rayonnement_bande}
+  \voir{rayonnement-planck, rayonnement-stefan}
+  \motscles{fraction, visible, infrarouge, rendement lumineux, lampe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-photons}{Gaz de photons}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Densité d'énergie}{}{u=\frac{4\,\sigma}{c}\,T^4}{}
+  \ligne{Pression}{}{P=\frac u3}{}
+  \ligne{Exitance}{}{M=\frac{c\,u}{4}}{}
+  \ligne{Entropie volumique}{}{s=\frac{16\,\sigma}{3\,c}\,T^3}{}
+  \ligne{Photons par volume}{}{n=2{,}03\cdot10^7\,T^3}{}
+  \texte{Fond diffus cosmologique, $T=2{,}725$ K : $411$ photons par $\mathrm{cm^3}$, soit $n=4{,}11\cdot10^8\ \mathrm{m^{-3}}$.}
+  \avec{$u$ densité d'énergie, en $\mathrm{J\cdot m^{-3}}$ ; $P$ pression de radiation isotrope, en pascals ; $s$ entropie par unité de volume, en $\mathrm{J\cdot K^{-1}\cdot m^{-3}}$ ; $n$ photons par $\mathrm{m^3}$, $T$ en kelvins.}
+  \voir{onde-em-pression, laser-einstein, guide-cavite-modes}
+  \motscles{rayonnement d'équilibre, pression de radiation, densité d'énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-lambert}{Loi de Lambert, luminance}
+  \nature{loi}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Intensité}{}{I(\theta)=I_0\,\cos\theta}{}
+  \ligne{Flux dans un angle solide}{}{\dd^2\Phi=L\,\dd S\,\cos\theta\,\dd\Omega}{}
+  \ligne{Exitance}{}{M=\pi\,L}{}
+  \ligne{Éclairement, source vue de face}{}{E=L\,\Omega}{}
+  \texte{La luminance $L$ est la même dans toutes les directions : une boule chauffée au rouge paraît un disque uniforme. Soleil : $L=2{,}0\cdot10^7\ \mathrm{W\cdot m^{-2}\cdot sr^{-1}}$, $\Omega=6{,}8\cdot10^{-5}$ sr.}
+  \condition{corps noir, ou surface mate.}
+  \avec{$\theta$ angle avec la normale ; $\Omega$ petit angle solide sous lequel on voit la source ; $I$ intensité, en $\mathrm{W\cdot sr^{-1}}$ ; $M$ exitance ; $\pi$ et non $2\pi$, à cause du cosinus.}
+  \dessin[.35\linewidth]{Physique/rayonnement_lambert}
+  \voir{rayonnement-grandeurs, rayonnement-stefan}
+  \motscles{émetteur lambertien, surface mate, cosinus, angle solide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-corps-noir}{Corps noir}
+  \nature{définition}
+  \texte{Corps qui absorbe tout rayonnement reçu, à toute longueur d'onde et sous tout angle. À une température donnée, aucun corps ne rayonne plus que lui, et son spectre ne dépend que de $T$.}
+  \texte{On le réalise par un petit trou dans une cavité à température uniforme. Émissivité du trou :}
+  \formule{\varepsilon_t=\frac{\varepsilon}{\varepsilon+(1-\varepsilon)\,\frac sS}}
+  \texte{Parois à $\varepsilon=0{,}5$, trou de $1$ \% de leur aire : $\varepsilon_t=0{,}99$. Presque noirs : le Soleil, la suie, et la neige dans l'infrarouge.}
+  \avec{$s$ aire du trou, $S$ aire des parois, trou non compris ; parois mates d'émissivité $\varepsilon$.}
+  \dessin{Physique/rayonnement_cavite}
+  \voir{rayonnement-planck, rayonnement-corps-gris}
+  \motscles{cavité, four, absorption totale, équilibre, émissivité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-grandeurs}{Grandeurs du rayonnement}
+  \nature{définition}
+  \colonnes{Grandeur}{Définition}{Unité, et unité pour l'œil}
+  \ligne{Flux}{}{\Phi=\frac{\delta Q}{\dd t}}{$\mathrm W$ ; lumen, lm}
+  \ligne{Intensité}{}{I=\frac{\dd\Phi}{\dd\Omega}}{$\mathrm{W\cdot sr^{-1}}$ ; candela, cd}
+  \ligne{Luminance}{}{L=\frac{\dd^2\Phi}{\dd S\,\cos\theta\,\dd\Omega}}{$\mathrm{W\cdot m^{-2}\cdot sr^{-1}}$ ; $\mathrm{cd\cdot m^{-2}}$}
+  \ligne{Éclairement}{}{E=\frac{\dd\Phi_{\text{reçu}}}{\dd S}}{$\mathrm{W\cdot m^{-2}}$ ; lux, lx}
+  \ligne{Exitance}{}{M=\frac{\dd\Phi_{\text{émis}}}{\dd S}}{$\mathrm{W\cdot m^{-2}}$ ; $\mathrm{lm\cdot m^{-2}}$}
+  \ligne{Passage à l'œil}{}{\Phi_v=683\int_0^{+\infty}V(\lambda)\,\Phi_\lambda\,\dd\lambda}{en lumens, $\Phi_\lambda$ en $\mathrm{W\cdot m^{-1}}$}
+  \avec{$Q$ énergie transportée ; $683\ \mathrm{lm\cdot W^{-1}}$ par définition ; $V(\lambda)$ sensibilité de l'œil, de $0$ à $1$, maximale à $555$ nm ; $\dd\Omega$ angle solide, en stéradians.}
+  \dessin[.3\linewidth]{Physique/rayonnement_grandeurs}
+  \voir{rayonnement-lambert}
+  \motscles{photométrie, radiométrie, lumen, lux, candela}
+  \ajout
+\end{fiche}
+
+\Rubrique{Échanges et équilibres radiatifs}
+
+\begin{fiche}{rayonnement-corps-gris}{Corps gris, loi de Kirchhoff}
+  \nature{loi}
+  \formule{\varepsilon(\lambda,T)=\alpha(\lambda,T)}
+  \formule{M=\varepsilon\,\sigma\,T^4}
+  \condition{matière à l'équilibre thermique local ; même direction, ou surface mate. Seconde formule : corps gris.}
+  \texte{Un corps qui absorbe bien émet bien, à chaque longueur d'onde. Émissivité dans l'infrarouge : peau $0{,}98$, eau et glace $0{,}96$, peinture même blanche $0{,}9$, aluminium poli $0{,}04$.}
+  \avec{$\varepsilon$ émissivité, $\alpha$ facteur d'absorption, de $0$ à $1$ ; corps gris : $\varepsilon$ ne dépend pas de $\lambda$ ; corps noir : $\varepsilon=1$.}
+  \texte{Figure, à $1000$ K : corps gris à $\varepsilon=0{,}6$ ; surface sélective à $\varepsilon=0{,}9$ sous $3{,}2\ \mu\mathrm m$, $0{,}1$ au-delà.}
+  \dessin{Physique/rayonnement_gris}
+  \motscles{émissivité, absorption, thermographie, couverture de survie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-echanges}{Échanges par rayonnement}
+  \nature{formule}
+  \colonnes{Situation}{Flux net perdu par le corps 1}{}
+  \ligne{Petit corps dans une enceinte à $T_2$}{}{\varphi=\varepsilon_1\,\sigma\,(T_1^4-T_2^4)}{}
+  \ligne{Deux plans parallèles}{}{\varphi=\frac{\sigma\,(T_1^4-T_2^4)}{\frac{1}{\varepsilon_1}+\frac{1}{\varepsilon_2}-1}}{}
+  \ligne{Deux plans noirs, $N$ écrans noirs}{}{\varphi=\frac{\sigma\,(T_1^4-T_2^4)}{N+1}}{}
+  \ligne{Écart faible}{}{\varphi\simeq h_r\,(T_1-T_2)\qquad h_r=4\,\varepsilon\,\sigma\,T^3}{}
+  \condition{surfaces grises, opaques et mates ; vide ou air entre elles.}
+  \texte{$h_r\simeq6\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$ à $300$ K : autant que la convection naturelle. D'où les parois argentées et le vide d'un vase isotherme.}
+  \dessin[.4\linewidth]{Physique/rayonnement_ecrans}
+  \motscles{écran, bouteille thermos, coefficient radiatif, linéarisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-facteurs-forme}{Facteurs de forme}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Cas}{Expression}{}
+  \ligne{Définition}{}{F_{12}=\frac{1}{S_1}\iint\frac{\cos\theta_1\,\cos\theta_2}{\pi\,d^2}\,\dd S_1\,\dd S_2}{}
+  \ligne{Réciprocité}{}{S_1\,F_{12}=S_2\,F_{21}}{}
+  \ligne{Enceinte fermée}{}{\sum_jF_{ij}=1}{}
+  \ligne{Flux net, corps noirs}{}{\Phi_{12}=S_1\,F_{12}\,\sigma\,(T_1^4-T_2^4)}{}
+  \ligne{Petit élément face à un disque}{}{F_{12}=\frac{R^2}{R^2+d^2}}{}
+  \ligne{Deux disques égaux face à face}{}{F_{12}=\frac{X-\sqrt{X^2-4}}{2}\qquad X=2+\frac{d^2}{R^2}}{}
+  \ligne{Deux plaques en coin}{}{F_{12}=1-\sin\frac\alpha2}{}
+  \texte{$F_{12}$ : part de ce que $1$ émet qui arrive sur $2$. Deux disques à $d=R$ : $0{,}38$. Coin à angle droit : $0{,}29$.}
+  \avec{$R$ rayon du disque, $d$ distance ; coin d'angle $\alpha$ : plaques de même largeur, très longues.}
+  \condition{surfaces mates ou noires, milieu transparent entre elles.}
+  \dessin[.4\linewidth]{Physique/rayonnement_facteur_forme}
+  \voir{rayonnement-lambert, rayonnement-echanges}
+  \motscles{facteur de vue, angle solide, enceinte, four}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-refroidissement}{Refroidissement par rayonnement seul}
+  \nature{formule}
+  \formule{m\,c\,\frac{\dd T}{\dd t}=-\varepsilon\,\sigma\,S\,T^4}
+  \formule{\frac{1}{T^3}=\frac{1}{T_0^3}+\frac{3\,\varepsilon\,\sigma\,S}{m\,c}\,t}
+  \texte{Bille d'acier de $1$ cm, $\varepsilon=0{,}8$, $c=600\ \mathrm{J\cdot K^{-1}\cdot kg^{-1}}$ : de $1300$ K à $900$ K en $53$ s. Le rayonnement équivaut à $h=\varepsilon\,\sigma\,T^3$, soit $100\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$ à $1300$ K et $33$ à $900$ K : il l'emporte à chaud, la convection à froid. Figure : cette bille, dans l'air à $293$ K, $h=10\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$.}
+  \condition{température uniforme dans le corps, entourage bien plus froid, $\varepsilon$ et $c$ constants.}
+  \dessin{Physique/rayonnement_refroidissement}
+  \voir{transfert-refroidissement, rayonnement-stefan}
+  \motscles{trempe, satellite, vide, métal rouge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-surfaces}{Température d'une surface au soleil}
+  \nature{formule}
+  \formule{\alpha_S\,E=\varepsilon\,\sigma\,(T^4-T_a^4)+h\,(T-T_a)}
+  \formule{T=\left(\frac{\alpha_S\,E}{\varepsilon\,\sigma}\right)^{1/4}\quad\text{(dans le vide)}}
+  \formule{\begin{array}{l|ccc}\text{Surface}&\alpha_S&\varepsilon&T\ (^\circ\mathrm C)\\ \hline \text{peinture blanche}&0{,}25&0{,}9&33\\ \text{brique rouge}&0{,}63&0{,}93&51\\ \text{peinture noire}&0{,}95&0{,}9&66\\ \text{aluminium poli}&0{,}15&0{,}04&32\\ \text{absorbeur sélectif}&0{,}9&0{,}1&87\end{array}}
+  \texte{Le Soleil émet vers $0{,}5\ \mu\mathrm m$, la surface vers $10\ \mu\mathrm m$ : deux facteurs différents, sans contredire Kirchhoff.}
+  \avec{$\alpha_S$ part du soleil absorbée, $\varepsilon$ émissivité infrarouge ; $T_a$ température de l'air, et du ciel. Tableau : $E=800\ \mathrm{W\cdot m^{-2}}$, $h=10\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}$, $T_a=20\ ^\circ\mathrm{C}$, dos isolé.}
+  \dessin{Physique/rayonnement_surfaces}
+  \voir{rayonnement-corps-gris, transfert-newton}
+  \motscles{capteur solaire, peinture blanche, surface sélective, satellite, toit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-bilan-planete}{Température d'une planète}
+  \nature{formule}
+  \formule{F=\sigma\,T_S^4\left(\frac{R_S}{d}\right)^2}
+  \formule{T=\left(\frac{(1-A)\,F}{4\,\sigma}\right)^{1/4}}
+  \texte{Terre, sans effet de serre : $T=255$ K, soit $-18\ ^\circ\mathrm{C}$, contre $15\ ^\circ\mathrm{C}$ mesurés. Le facteur $4$ : disque éclairé $\pi R^2$, surface qui émet $4\pi R^2$.}
+  \avec{$F$ éclairement à la distance $d$ du Soleil, $1361\ \mathrm{W\cdot m^{-2}}$ pour la Terre ; $T_S$, $R_S$ température et rayon du Soleil ; $A\simeq0{,}3$ albédo.}
+  \dessin{Physique/rayonnement_planete}
+  \motscles{albédo, constante solaire, équilibre radiatif, Terre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-serre}{Effet de serre à une vitre}
+  \nature{formule}
+  \colonnes{Température}{Expression}{}
+  \ligne{Vitre}{}{T_v=\left(\frac{\varphi_0}{\sigma}\right)^{1/4}}{}
+  \ligne{Sol sous une vitre}{}{T_s=2^{1/4}\,T_v}{}
+  \ligne{Sol sous $n$ vitres}{}{T_s=(n+1)^{1/4}\left(\frac{\varphi_0}{\sigma}\right)^{1/4}}{}
+  \texte{Bilan de l'ensemble : $\varphi_0=\sigma T_v^4$. Bilan de la vitre : $\sigma T_s^4=2\,\sigma T_v^4$. Terre : $303$ K au lieu de $255$ K ; l'atmosphère, qui laisse passer une partie de l'infrarouge, donne $288$ K.}
+  \condition{vitre transparente au visible, noire pour l'infrarouge ; sol noir ; pas de convection.}
+  \avec{$\varphi_0$ flux solaire absorbé par le sol, en $\mathrm{W\cdot m^{-2}}$.}
+  \dessin[.42\linewidth]{Physique/transfert_serre}
+  \voir{rayonnement-serre-partielle, rayonnement-forcage, rayonnement-terre}
+  \motscles{serre, atmosphère, dioxyde de carbone, infrarouge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-serre-partielle}{Effet de serre d'une atmosphère partielle}
+  \nature{formule}
+  \formule{T_s=\left(\frac{2}{2-\varepsilon}\right)^{1/4}\left(\frac{\varphi_0}{\sigma}\right)^{1/4}}
+  \formule{T_a=\frac{T_s}{2^{1/4}}}
+  \texte{Bilan de l'ensemble : $\varphi_0=(1-\varepsilon)\,\sigma T_s^4+\varepsilon\,\sigma T_a^4$. Bilan de l'atmosphère : $\varepsilon\,\sigma T_s^4=2\,\varepsilon\,\sigma T_a^4$. Terre, $\varepsilon=0{,}78$ : $288$ K au sol, $242$ K dans l'atmosphère. $\varepsilon=1$ redonne la vitre noire.}
+  \condition{atmosphère à une seule température, transparente au visible ; ni évaporation ni convection.}
+  \avec{$\varepsilon$ part de l'infrarouge du sol qu'absorbe l'atmosphère, et son émissivité ; $\varphi_0$ flux solaire absorbé, $238\ \mathrm{W\cdot m^{-2}}$.}
+  \dessin{Physique/rayonnement_serre_partielle}
+  \voir{rayonnement-serre, rayonnement-bilan-planete, rayonnement-terre}
+  \motscles{atmosphère grise, climat, infrarouge, émissivité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-forcage}{Forçage radiatif du dioxyde de carbone}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\Delta F=5{,}35\,\ln\frac{C}{C_0}}
+  \formule{\Delta T=\frac{\Delta F}{4\,\sigma\,T_e^3}=0{,}27\,\Delta F}
+  \texte{Teneur doublée : $3{,}7\ \mathrm{W\cdot m^{-2}}$ ($3{,}9$ pour le GIEC en 2021), soit $1{,}0$ K sans rétroaction. Avec la vapeur d'eau, les nuages et la glace : de $2{,}5$ à $4$ K (GIEC). De $278$ à $422$ ppm : $2{,}2\ \mathrm{W\cdot m^{-2}}$.}
+  \condition{première formule ajustée sur des calculs de spectres ; seconde : petite variation.}
+  \avec{$C$ teneur, $C_0=278$ ppm avant l'ère industrielle ; $\Delta F$ en $\mathrm{W\cdot m^{-2}}$ ; $T_e=255$ K.}
+  \dessin{Physique/rayonnement_forcage}
+  \voir{rayonnement-serre-partielle, rayonnement-terre}
+  \motscles{réchauffement, climat, doublement, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rayonnement-terre}{Bilan d'énergie de la Terre}
+  \nature{formule}
+  \formule{\frac F4=\frac{1361}{4}=340\ \mathrm{W\cdot m^{-2}}}
+  \texte{Moyennes sur le globe et l'année, en $\mathrm{W\cdot m^{-2}}$. En haut : $340$ reçus, $100+239$ rendus. Au sol : $160+342$ reçus, $398+82+21$ rendus. L'écart, $0{,}7$, réchauffe surtout les océans.}
+  \avec{$398$ : sol noir à $289$ K ; $342$ : effet de serre, plus du double du soleil absorbé par le sol. Valeurs du sixième rapport du GIEC, 2021.}
+  \dessin{Physique/rayonnement_terre}
+  \voir{rayonnement-bilan-planete, rayonnement-serre-partielle}
+  \motscles{climat, albédo, infrarouge, évaporation, GIEC}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-flux}{Flux reçus et émis par un corps}
+  \nature{définition}
+  \formule{\varphi_i=\varphi_r+\varphi_t+\varphi_a}
+  \texte{Incident $\varphi_i$, réfléchi $\varphi_r$, transmis $\varphi_t$, absorbé $\varphi_a$. Flux partant : $\varphi_p=\varphi_{\text{ém}}+\varphi_r$. Flux radiatif cédé : $\varphi_{\text{ém}}-\varphi_a$, nul à l'équilibre radiatif.}
+  \texte{Transparent : $\varphi_i=\varphi_t$. Opaque : $\varphi_t=0$. Noir : $\varphi_a=\varphi_i$, à toute longueur d'onde.}
+  \dessin{Physique/transfert_flux_rayonnes}
+  \motscles{corps noir, opaque, transparent, équilibre radiatif}
+  \ajout
+\end{fiche}
+
+\Rubrique{Diffusion de particules}
+
+\begin{fiche}{diffusion-fick}{Loi de Fick}
+  \nature{loi}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Loi de Fick}{}{\vv j_n=-D\,\grad n}{}
+  \ligne{Bilan local}{}{\frac{\dpar n}{\dpar t}+\dive\vv j_n=\sigma_n}{}
+  \ligne{Équation de la diffusion}{}{\frac{\dpar n}{\dpar t}=D\,\lap n+\sigma_n}{}
+  \condition{milieu isotrope et au repos ; $D$ uniforme pour la dernière ligne.}
+  \avec{$n$ particules par unité de volume ; $\vv j_n$ en $\mathrm{m^{-2}\cdot s^{-1}}$ ; $\sigma_n$ particules créées par unité de volume et de temps ; $D$ en $\mathrm{m^2\cdot s^{-1}}$ : gaz $10^{-5}$, liquide $10^{-9}$, solide de presque $0$ à $10^{-10}$ selon la température.}
+  \dessin[.38\linewidth]{Physique/diffusion_fick}
+  \voir{diffusion-coefficients, transfert-fourier}
+  \motscles{Fick, concentration, coefficient de diffusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-regime-permanent}{Diffusion en régime permanent}
+  \nature{formule}
+  \colonnes{Situation}{Flux}{Densité, conditions}
+  \ligne{Tube entre deux réservoirs}{}{\Phi_n=\frac{D\,S}{L}\,(n_1-n_2)}{$n$ affine}
+  \ligne{Membrane d'épaisseur $e$}{}{j_n=\frac{K\,D}{e}\,(n_1-n_2)}{$K$ partage : densité dedans sur densité dehors}
+  \ligne{Boule qui capte tout}{}{\Phi_n=4\pi\,D\,a\,n_\infty}{$n=n_\infty\left(1-\dfrac ar\right)$}
+  \ligne{Liquide qui s'évapore dans un tube}{}{j_n=\frac{D\,P}{k_{\mathrm B}T\,L}\,\ln\frac{P-p_L}{P-p_0}}{$p_0$ vapeur saturante au liquide, $p_L$ à l'ouverture}
+  \texte{Eau au fond d'un tube de $10$ cm, air sec à $25\ ^\circ\mathrm{C}$ : le niveau baisse de $0{,}5$ mm par jour. Boule : le flux croît comme le rayon, pas comme la surface.}
+  \avec{$j_n$ en $\mathrm{m^{-2}\cdot s^{-1}}$, $\Phi_n$ en $\mathrm{s^{-1}}$ ; $S$ section, $L$ longueur, $a$ rayon de la boule, $n_\infty$ densité loin d'elle ; $\frac{K\,D}{e}$ perméabilité.}
+  \dessin[.42\linewidth]{Physique/diffusion_tube}
+  \voir{transfert-resistances, diffusion-analogies}
+  \motscles{membrane, perméabilité, évaporation, Stefan, Smoluchowski}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-point-source}{Étalement depuis un point, à une, deux, trois dimensions}
+  \nature{formule}
+  \formule{n(r,t)=\frac{N}{(4\pi\,D\,t)^{d/2}}\;\e^{-\frac{r^2}{4Dt}}}
+  \formule{\E(R^2)=2\,d\,D\,t}
+  \texte{À la distance $r$, la densité passe par son maximum à $t=\frac{r^2}{2\,d\,D}$. Dans un plan, le cercle de rayon $\sqrt{4\,D\,t}$ contient $63$ \% des particules.}
+  \condition{$N$ particules lâchées en $r=0$ à $t=0$, milieu infini.}
+  \avec{$R$ distance d'une particule au départ, variable aléatoire ; $d=1$, $2$ ou $3$ dimensions ; pour $d=1$, $N$ est compté par unité de surface, pour $d=2$ par unité de longueur. Chaleur : $T-T_0$ au lieu de $n$, $\frac{Q}{\rho\,c}$ au lieu de $N$.}
+  \dessin{Physique/diffusion_nuage}
+  \voir{transfert-gaussienne, diffusion-marche-au-hasard}
+  \motscles{source ponctuelle, gaussienne, nuage, polluant, impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-analogies}{Analogies de la diffusion}
+  \nature{formule}
+  \formule{\begin{array}{l|ccc}&\text{chaleur}&\text{particules}&\text{charges}\\ \hline \text{cause}&T&n&V\\ \text{loi}&\vv j_Q=-\lambda\,\grad T&\vv j_n=-D\,\grad n&\vv j=-\gamma\,\grad V\\ \text{flux}&\Phi\ (\mathrm W)&\Phi_n\ (\mathrm{s^{-1}})&I\ (\mathrm A)\\ \text{résistance}&e/(\lambda S)&e/(D S)&e/(\gamma S)\\ \text{diffusivité}&\lambda/(\rho c)&D&\text{—}\end{array}}
+  \texte{Même équation pour la vitesse d'un fluide visqueux (diffusivité $\nu$) et pour le champ dans un conducteur (diffusivité $\frac{1}{\mu_0\gamma}$).}
+  \motscles{Fourier, Fick, Ohm, viscosité cinématique, effet de peau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-marche-au-hasard}{Marche au hasard}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Le long d'un axe}{}{\E(X^2)=2\,D\,t}{}
+  \ligne{Dans l'espace}{}{\E(R^2)=6\,D\,t}{}
+  \ligne{Après $N$ pas sur un axe}{}{\E(X^2)=N\,(\Delta x)^2}{}
+  \ligne{Coefficient, par les pas}{}{D=\frac{(\Delta x)^2}{2\,\Delta t}}{}
+  \ligne{Coefficient, gaz}{}{D=\frac13\,\ell\,u}{}
+  \ligne{Coefficient, bille dans un liquide}{}{D=\frac{k_{\mathrm B}T}{6\pi\,\eta\,a}}{}
+  \avec{$X$ position sur un axe, $R$ distance au départ : des variables aléatoires, dont une particule suivie donne une réalisation ; $N=t/\Delta t$ pas de longueur $\Delta x$, à droite ou à gauche au hasard, un toutes les $\Delta t$ ; $\ell$ libre parcours moyen, $u$ vitesse moyenne ; bille de rayon $a$, liquide de viscosité $\eta$ (formule d'Einstein).}
+  \texte{Figure : $150$ pas de longueur $\ell$ dans un plan. La distance croît comme $\sqrt N$, pas comme $N$.}
+  \dessin[.38\linewidth]{Physique/diffusion_marche}
+  \voir{thermo-libre-parcours, thermo-transport-gaz, diffusion-point-source, diffusion-derive}
+  \motscles{mouvement brownien, Einstein, Stokes, libre parcours moyen}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-derive}{Dérive et diffusion, relation d'Einstein}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Densité de flux}{}{\vv j_n=n\,b\,\vv F-D\,\grad n}{}
+  \ligne{Relation d'Einstein}{}{D=b\,k_{\mathrm B}T}{}
+  \ligne{Bille dans un liquide}{}{b=\frac{1}{6\pi\,\eta\,a}}{}
+  \ligne{Porteurs de charge $q$}{}{\frac{D}{\mu}=\frac{k_{\mathrm B}T}{\abs q}}{}
+  \ligne{Équilibre sous le poids}{}{n(z)=n(0)\,\e^{-z/H}\qquad H=\frac{k_{\mathrm B}T}{m'\,g}}{}
+  \texte{À l'équilibre, dérive et diffusion se compensent partout. Électrons à $20\ ^\circ\mathrm{C}$ : $\frac D\mu=25$ mV. Grains de Perrin, $0{,}212\ \mu\mathrm m$ de rayon, $206\ \mathrm{kg\cdot m^{-3}}$ de plus que l'eau : $H=50\ \mu\mathrm m$, densité moitié tous les $35\ \mu\mathrm m$. Il en tira la constante d'Avogadro.}
+  \avec{$b$ mobilité, vitesse limite sur force, en $\mathrm{m\cdot s^{-1}\cdot N^{-1}}$ ; $\vv F$ force sur une particule ; $\mu=\abs q\,b$ mobilité des charges, en $\mathrm{m^2\cdot V^{-1}\cdot s^{-1}}$ ; $m'$ masse moins celle du liquide déplacé ; $a$ rayon.}
+  \dessin[.42\linewidth]{Physique/diffusion_derive}
+  \voir{thermo-boltzmann, diffusion-marche-au-hasard}
+  \motscles{mobilité, sédimentation, Perrin, Smoluchowski, semi-conducteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-disparition}{Diffuser et disparaître : longueur de diffusion}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation}{}{\frac{\dpar n}{\dpar t}=D\,\lap n-\frac n\tau}{}
+  \ligne{Longueur de diffusion}{}{\delta=\sqrt{D\,\tau}}{}
+  \ligne{Source plane, densité $n_0$}{}{n(x)=n_0\,\e^{-x/\delta}}{}
+  \ligne{Flux à la source plane}{}{j_n(0)=\frac{D\,n_0}{\delta}}{}
+  \ligne{Source ponctuelle}{}{n(r)=\frac{\Phi_0}{4\pi\,D\,r}\,\e^{-r/\delta}}{}
+  \condition{régime permanent, milieu infini, sauf la première ligne.}
+  \texte{$\delta$ : distance parcourue avant de disparaître. Électrons dans du silicium dopé P, $D=36\ \mathrm{cm^2\cdot s^{-1}}$, $\tau=10\ \mu\mathrm s$ : $\delta=0{,}19$ mm. Même équation que l'ailette. Figure : $\frac{n}{n_0}$ pour le plan, $\frac{4\pi\,D\,\delta\,n}{\Phi_0}$ pour le point ; la tangente à l'origine coupe l'axe en $\delta$.}
+  \avec{$\tau$ durée de vie moyenne d'une particule ; $\Phi_0$ particules émises par seconde.}
+  \dessin[.42\linewidth]{Physique/diffusion_disparition}
+  \voir{transfert-ailette, diffusion-taille-critique}
+  \motscles{recombinaison, porteurs minoritaires, neutrons, durée de vie, absorption}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-taille-critique}{Taille critique d'un milieu multiplicateur}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Milieu}{Taille critique}{Densité}
+  \ligne{Équation}{}{\frac{\dpar n}{\dpar t}=D\,\lap n+k\,n}{$n=0$ au bord}
+  \ligne{Plaque, demi-épaisseur}{}{R_c=\frac\pi2\,\sqrt{\frac Dk}}{$\cos\dfrac{\pi\,x}{2\,R_c}$}
+  \ligne{Cylindre très long, rayon}{}{R_c=2{,}405\,\sqrt{\frac Dk}}{$J_0\!\left(\dfrac{2{,}405\,r}{R_c}\right)$}
+  \ligne{Boule, rayon}{}{R_c=\pi\,\sqrt{\frac Dk}}{$\dfrac{R_c}{\pi\,r}\,\sin\dfrac{\pi\,r}{R_c}$}
+  \texte{Plus petit : les fuites par la surface l'emportent, $n$ décroît. Plus grand : $n$ croît en exponentielle. Uranium $235$, boule nue, mesuré : $R_c=8{,}7$ cm, $52$ kg.}
+  \avec{$k$ particules créées par particule et par seconde, disparitions déduites, en $\mathrm{s^{-1}}$ ; $J_0$ fonction de Bessel.}
+  \dessin[.42\linewidth]{Physique/diffusion_critique}
+  \voir{diffusion-disparition}
+  \motscles{masse critique, neutrons, réaction en chaîne, réacteur, fission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffusion-coefficients}{Coefficients de diffusion}
+  \nature{formule}
+  \colonnes{Milieu}{$D$, en $\mathrm{m^2\cdot s^{-1}}$}{Durée pour $1$ mm}
+  \ligne{Vapeur d'eau dans l'air}{}{2{,}6\cdot10^{-5}}{$0{,}04$ s}
+  \ligne{Dioxygène dans l'air}{}{2{,}1\cdot10^{-5}}{$0{,}05$ s}
+  \ligne{Dioxygène dans l'eau}{}{2{,}1\cdot10^{-9}}{$8$ min}
+  \ligne{Sucre dans l'eau}{}{5{,}2\cdot10^{-10}}{$32$ min}
+  \ligne{Hémoglobine dans l'eau}{}{6{,}9\cdot10^{-11}}{$4$ h}
+  \ligne{Carbone dans le fer, $1000\ ^\circ\mathrm{C}$}{}{2\cdot10^{-11}}{$14$ h}
+  \ligne{Solide, selon $T$}{}{D=D_0\,\e^{-\frac{E_a}{k_{\mathrm B}T}}}{Arrhenius}
+  \texte{À $25\ ^\circ\mathrm{C}$ et $1$ bar, sauf le fer ; durée $\frac{L^2}{D}$. Dans l'air calme, une odeur mettrait $13$ h à traverser $1$ m : c'est le vent qui la porte.}
+  \avec{$E_a$ énergie d'activation ; $D_0$ constante. Figure : gaz $2\cdot10^{-5}$, liquide $10^{-9}$, solide chaud $10^{-12}\ \mathrm{m^2\cdot s^{-1}}$.}
+  \dessin[.45\linewidth]{Physique/diffusion_durees}
+  \voir{diffusion-fick, transfert-duree-diffusion}
+  \motscles{ordre de grandeur, gaz, liquide, solide, cémentation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vocabulaire et techniques}
+
+\begin{fiche}{transfert-modes}{Trois modes de transfert}
+  \nature{définition}
+  \texte{\textbf{Conduction} : de proche en proche, sans déplacement de matière. \textbf{Convection} : portée par un fluide en mouvement, naturelle si la poussée d'Archimède en est la cause, forcée sinon. \textbf{Rayonnement} : par ondes électromagnétiques, même dans le vide.}
+  \dessin{Physique/transfert_modes}
+  \motscles{conduction, convection naturelle, convection forcée, rayonnement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-regimes}{Permanent, quasi permanent}
+  \nature{définition}
+  \texte{\textbf{Permanent} (stationnaire) : la température ne dépend pas du temps ; sans source, le flux est le même à travers toute section. Ce n'est pas l'équilibre : de l'entropie est créée. \textbf{Quasi permanent} : évolution lente devant $\frac{L^2}{D}$ ; les résistances restent valables à chaque instant.}
+  \texte{Figure : mur dont une face chauffe à $t=0$, profils à $\frac{D\,t}{e^2}=0{,}01$ et $0{,}05$, puis la droite du régime permanent.}
+  \dessin{Physique/transfert_regimes}
+  \motscles{régime stationnaire, équilibre, ARQS thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-methode-bilan}{Bilan sur une tranche}
+  \nature{méthode}
+  \texte{1. Choisir une tranche entre $x$ et $x+\dd x$, ou une couronne entre $r$ et $r+\dd r$. 2. Écrire pendant $\dd t$ : énergie stockée $=$ entrée $-$ sortie $+$ produite. 3. Remplacer le flux par la loi de Fourier.}
+  \formule{\rho\,c\,S\,\dd x\,\frac{\dpar T}{\dpar t}=\left[j_Q(x)-j_Q(x+\dd x)\right]S+p_v\,S\,\dd x}
+  \texte{En cylindrique, la section dépend de $r$ : c'est $2\pi r\,H\,j_Q(r)$ qui se conserve en régime permanent, pas $j_Q$.}
+  \dessin{Physique/transfert_couronne}
+  \voir{transfert-equation-chaleur}
+  \motscles{tranche élémentaire, couronne, équation différentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-methode-gel}{Épaisseur de glace sur un lac}
+  \nature{méthode}
+  \texte{La glace épaisse de $e(t)$ conduit vers l'air, à $T_a$, la chaleur libérée par l'eau qui gèle en dessous, à $T_g$. Régime quasi permanent :}
+  \formule{\rho\,\ell_{\text{fus}}\,\frac{\dd e}{\dd t}=\lambda\,\frac{T_g-T_a}{e}}
+  \formule{e(t)=\sqrt{\frac{2\,\lambda\,(T_g-T_a)}{\rho\,\ell_{\text{fus}}}\,t}}
+  \texte{Air à $-10\ ^\circ\mathrm{C}$ : $11$ cm en un jour, $32$ cm en huit.}
+  \avec{glace : $\lambda=2{,}2\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$, $\rho=917\ \mathrm{kg\cdot m^{-3}}$, $\ell_{\text{fus}}=334\ \mathrm{kJ\cdot kg^{-1}}$ ; surface supposée à $T_a$.}
+  \dessin{Physique/transfert_glace}
+  \voir{transfert-regimes, etat-chaleur-latente}
+  \motscles{front de solidification, Stefan, racine du temps}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-methode-vitrage}{Double vitrage : conduction et rayonnement}
+  \nature{méthode}
+  \texte{1. Compter les résistances pour $1\ \mathrm{m^2}$ : air intérieur $0{,}13$, vitre, lame d'air, vitre, air extérieur $0{,}04$. 2. Dans la lame, conduction et rayonnement agissent en parallèle :}
+  \formule{\frac{1}{R_\ell}=\frac{\lambda_{\text{air}}}{e}+\frac{4\,\sigma\,T^3}{\frac{1}{\varepsilon_1}+\frac{1}{\varepsilon_2}-1}}
+  \texte{3. Tout additionner :}
+  \formule{\frac1U=0{,}13+2\,\frac{e_v}{\lambda_v}+R_\ell+0{,}04}
+  \texte{$U$ : simple vitrage $5{,}7$ ; double, $4$-$16$-$4$ mm, $2{,}8$ ; avec argon et couche peu émissive ($\varepsilon_2=0{,}04$), $1{,}0$. Dans l'air, le rayonnement fait près des trois quarts du passage : c'est lui qu'il faut arrêter.}
+  \avec{$U$ flux par $\mathrm{m^2}$ et par kelvin ; $\lambda_{\text{air}}=0{,}025$, $\lambda_v=1\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$ ; verre : $\varepsilon=0{,}89$ ; $T=283$ K. Convection négligée dans la lame.}
+  \dessin{Physique/transfert_vitrage}
+  \voir{transfert-resistances, rayonnement-echanges}
+  \motscles{fenêtre, argon, couche peu émissive, coefficient U, isolation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-methode-cuisson}{Durée de cuisson selon la masse}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{1. Garder le premier mode au centre d'une boule. 2. En tirer la durée. 3. Le rayon varie comme $m^{1/3}$, la durée comme son carré.}
+  \formule{t=\frac{a^2}{\pi^2\,D}\,\ln\left(2\,\frac{T_s-T_i}{T_s-T_c}\right)}
+  \formule{t\propto m^{2/3}}
+  \texte{Deux fois plus lourd : $1{,}6$ fois plus long, pas deux. Œuf de $60$ g ($a=24$ mm), de $20\ ^\circ\mathrm{C}$ à $70\ ^\circ\mathrm{C}$ au centre, dans l'eau bouillante : $11$ min.}
+  \avec{$T_i$ au départ, $T_s$ en surface, $T_c$ voulue au centre ; $D\simeq1{,}45\cdot10^{-7}\ \mathrm{m^2\cdot s^{-1}}$, celle de l'eau.}
+  \dessin{Physique/transfert_cuisson}
+  \voir{transfert-duree-coeur}
+  \motscles{œuf, rôti, loi d'échelle, similitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-methode-age-terre}{Âge de la Terre selon Kelvin}
+  \nature{méthode}
+  \texte{Terre d'abord à $T_1$ partout, surface tenue à $T_0$ : milieu semi-infini. Le gradient mesuré en surface donne la durée :}
+  \formule{G=\frac{T_1-T_0}{\sqrt{\pi\,D\,t}}}
+  \formule{t=\frac{(T_1-T_0)^2}{\pi\,D\,G^2}}
+  \texte{$T_1-T_0=3900$ K, $G=36{,}5\ \mathrm{K\cdot km^{-1}}$, $D=1{,}18\cdot10^{-6}\ \mathrm{m^2\cdot s^{-1}}$ : $98$ millions d'années, au lieu de $4{,}5$ milliards. Il manquait surtout la convection du manteau, qui entretient le gradient, et la radioactivité.}
+  \avec{$G$ gradient géothermique, environ $30\ \mathrm{K\cdot km^{-1}}$ ; flux $\lambda\,G\simeq0{,}07\ \mathrm{W\cdot m^{-2}}$.}
+  \dessin{Physique/transfert_kelvin}
+  \voir{transfert-face-imposee}
+  \motscles{géothermie, gradient géothermique, milieu semi-infini, radioactivité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfert-methode-flash}{Mesurer une diffusivité, méthode flash}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Un éclair chauffe la face avant d'une pastille. Relever la durée $t_{1/2}$ au bout de laquelle la face arrière a fait la moitié de sa montée.}
+  \formule{\frac{\Delta T}{\Delta T_{\max}}=1+2\sum_{n=1}^{+\infty}(-1)^n\,\e^{-n^2\pi^2Dt/e^2}}
+  \formule{D=0{,}139\,\frac{e^2}{t_{1/2}}}
+  \texte{Acier, $e=2$ mm : $46$ ms. Ensuite $\lambda=\rho\,c\,D$. Ni l'énergie de l'éclair ni l'échelle du thermomètre n'interviennent.}
+  \condition{éclair bien plus bref que $t_{1/2}$, pertes négligées.}
+  \dessin{Physique/transfert_flash}
+  \voir{transfert-equation-chaleur, transfert-plaque-modes}
+  \motscles{diffusivité, conductivité, Parker, mesure, impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rayonnement-methode-filament}{Dimensions d'un filament de lampe}
+  \nature{méthode}
+  \texte{1. En régime permanent, la puissance électrique est rayonnée par la surface latérale $S=2\pi\,a\,L$ :}
+  \formule{\frac{U^2}{R}=\varepsilon\,\sigma\,S\,T^4}
+  \texte{2. La résistance $R=\frac{\rho_e\,L}{\pi\,a^2}$ donne une seconde relation :}
+  \formule{a=\left(\frac{\rho_e\,S}{2\,\pi^2\,R}\right)^{1/3}}
+  \texte{Lampe de $60$ W sous $230$ V, $T=2700$ K : $S=59\ \mathrm{mm^2}$, $a=14\ \mu\mathrm m$, $L=0{,}67$ m, d'où le fil spiralé. Comme $\rho_e\propto T^{1{,}2}$, $T$ varie comme $U^{0{,}38}$.}
+  \avec{tungstène à $2700$ K : résistivité $\rho_e=8{,}1\cdot10^{-7}\ \Omega\cdot\mathrm m$, $\varepsilon=0{,}34$ ; ombre d'une spire sur l'autre et gaz négligés.}
+  \dessin{Physique/rayonnement_filament}
+  \voir{rayonnement-stefan, rayonnement-bande}
+  \motscles{lampe à incandescence, tungstène, puissance rayonnée, équilibre}
+  \ajout
+\end{fiche}

@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: Apache-2.0
+// What was answered, kept on the phone: past contests, their errors, the analysis, and the exercises to go over again. Counts and shares only, nothing is estimated beyond them.
+"use strict";
+/* One sitting (a contest, a series) = { d date in ms, k "c" contest | "s" series | "r" training, e effort, q questions planned, g school, a answers }.
+   One answer = [exercise, mark 0, .5 or 1, what was shown, what was answered]. The last two for an error only.
+   An exercise has no number: it is named by its sheet and a print of its text. Rewritten, it is another exercise, and its old answers are left out. */
+const PAST = {
+  most: 5000, // answers kept; the oldest sittings go first
+  print(t) { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return h.toString(36); }, // FNV-1a, 32 bits
+  name: x => `${x.f}~${PAST.print(x.t + x.q + x.r)}`,
+  get known() { return PAST._known ??= new Map([...owner.keys()].map(x => [PAST.name(x), x])); },
+  all: () => store.get("past", []),
+  keep(list) { let n = list.reduce((n, s) => n + s.a.length, 0); while (list.length > 1 && n > PAST.most) n -= list.shift().a.length; store.set("past", list); },
+  open(kind, n, planned) { return { d: Date.now(), k: kind, e: n, q: planned, a: [] }; },
+  write(sitting) { PAST.keep([...PAST.all().filter(s => s.d !== sitting.d), sitting]); }, // after every answer: a contest left half-way still counts
+  code: o => !o ? "" : o.none ? "none" : o.said ? (o.said === "Juste" ? "yes" : "no") : o.ok ? "=" : PAST.print(o.tex),
+  answer(q, chosen) { const o = q.options[chosen], mark = o.ok ? (q.helped ? .5 : 1) : 0; return mark ? [PAST.name(q.x), mark] : [PAST.name(q.x), 0, PAST.code(q.shown), PAST.code(o)]; },
+};
+const when = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + ", " + new Date(d).toLocaleTimeString("fr-FR", { hour: "numeric", minute: "2-digit" }).replace(":", "\u00a0h\u00a0");
+const sumUp = list => ({ asked: list.length, good: list.reduce((n, a) => n + a.mark, 0) });
+const percent = ({ asked, good }) => `${Math.round(100 * good / asked)}\u00a0%`;
+const outOf = ({ asked, good }) => `${points(good)} sur ${asked}`;
+const partOf = x => byId.get(x.f)?.r || "Divers";
+
+/* The answers whose exercise still exists, oldest first */
+const SPANS = [["", "Tout"], ["30", "30 jours"], ["7", "7 jours"]];
+const span = () => SPANS.some(([v]) => v === store.get("span", "")) ? store.get("span", "") : "";
+const unfold = s => s.a.flatMap(([name, mark, shown, said]) => { const x = PAST.known.get(name); return x ? [{ x, mark, shown, said, at: s.d }] : []; });
+const answers = (all = false) => { const from = !all && span() ? Date.now() - 864e5 * span() : 0; return PAST.all().filter(s => s.d >= from).flatMap(unfold); };
+const latest = list => { const m = new Map(); for (const a of list) { m.delete(a.x); m.set(a.x, a); } return m; };
+const unsolved = list => [...latest(list).values()].filter(a => a.mark === 0); // errors not yet put right
+const split = (list, key) => { const m = new Map(); for (const a of list) { const k = key(a.x); if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return m; };
+/* The weak points: parts of a chapter, at least three answers, less than four out of five right. (faults + 1) / (answers + 2) ranks them: one slip out of one is no weakness. */
+const weakness = list => { const { asked, good } = sumUp(list); return (asked - good + 1) / (asked + 2); };
+const weak = list => [...split(list, x => `${owner.get(x).n}\n${partOf(x)}`)].map(([k, l]) => ({ chapter: k.split("\n")[0], part: k.split("\n")[1], ...sumUp(l), rank: weakness(l) })).filter(p => p.asked > 2 && p.good < .8 * p.asked).sort((a, b) => b.rank - a.rank);
+
+/* Training: ten questions, the errors not put right first, then the parts where they are frequent */
+function drill(what, a, b) {
+  const list = answers(true), last = latest(list), all = [...owner.keys()];
+  if (what === "past") { const s = PAST.all().find(s => s.d === Number(a)); return s ? unfold(s).filter(a => a.mark === 0).map(a => a.x) : []; }
+  const own = all.filter(x => what === "weak" || (owner.get(x).n === a && (!b || partOf(x) === b))), efforts = new Set(list.map(a => a.x.n)), parts = new Map([...split(list, x => owner.get(x).n + partOf(x))].map(([k, l]) => [k, weakness(l)]));
+  const near = own.filter(x => !efforts.size || efforts.has(x.n)), weight = x => { const l = last.get(x); return (l ? l.mark === 0 ? 8 : l.mark < 1 ? 2 : .3 : 1) * (parts.get(owner.get(x).n + partOf(x)) ?? .3); };
+  return (near.length ? near : own).map(x => [Math.random() ** (1 / weight(x)), x]).sort((a, b) => b[0] - a[0]).slice(0, 10).map(p => p[1]); // drawn without putting back, each in proportion to its weight
+}
+
+/* Pieces of page */
+const version = (x, tex) => x.t === "dessin" ? `<span class="drawing">${framed(tex, 1.6)}</span>` : x.t === "mot" || x.t === "nom" ? `<span>${tex}</span>` : `<span class="formula"><span>${maths(tex)}</span></span>`;
+function fault({ x, shown, said }) { // the question again, what was answered, the right answer, and why
+  const wrong = c => x.w.find(w => PAST.print(w[0]) === c), judged = said === "yes" || said === "no", bad = shown && shown !== "=" ? wrong(shown) : null, w = wrong(said);
+  const theirs = judged ? (said === "yes" ? "Juste" : "Faux") : said === "none" ? (x.t === "homogene" ? "Homogène, rien à changer" : "Pas d’erreur") : w ? version(x, w[0]) : "";
+  const seen = shown === "=" ? x.r : bad?.[0], given = judged ? (seen ? framed(seen, 1.6) : "") : x.d ? framed(x.d, 1.6) : "", formula = !judged && shown ? seen : x.s?.replace("\\trou", HOLE); // a version rewritten since is not shown
+  return `<article class="fault" data-math><p>${x.q}</p>${given ? `<div class="drawing">${given}</div>` : ""}${formula ? `<div class="formula given"><span>${maths(formula)}</span></div>` : ""}
+${theirs ? `<div class="said" data-state="wrong">${MARK.no}<div><small>Répondu</small>${theirs}</div></div>` : ""}<div class="said" data-state="right">${MARK.yes}<div><small>La bonne réponse</small>${judged ? (bad ? `Faux${version(x, x.r)}` : "Juste") : shown === "=" ? (x.t === "homogene" ? "Homogène, rien à changer" : "Pas d’erreur") : version(x, x.r)}</div></div>
+${[...new Set([bad?.[1], w?.[1], x.m].filter(Boolean))].map(t => `<p>${t}</p>`).join("")}<p class="see"><a href="${link("x", x.f)}">${byId.get(x.f)?.n ?? ""}</a></p></article>`;
+}
+const faultsBy = list => { const m = split(list, x => owner.get(x).n); return LESSONS.filter(l => m.has(l.n)).map(l => [l.n, m.get(l.n).length, m.get(l.n).map(fault).join("")]); };
+const gauge = (href, name, total) => `<a class="row" data-math href="${href}"><span>${name}<small>${outOf(total)}</small><i class="gauge"><b style="width:${(100 * total.good / total.asked).toFixed(1)}%"></b></i></span><span class="count">${percent(total)}</span></a>`;
+const plain = (name, total) => `<div class="row"><span>${name}<small>${outOf(total)}</small><i class="gauge"><b style="width:${(100 * total.good / total.asked).toFixed(1)}%"></b></i></span><span class="count">${percent(total)}</span></div>`;
+const contests = () => PAST.all().filter(s => s.k === "c" && s.a.length).reverse();
+const over = s => s.a.length >= s.q, heading = s => s.g ?? (over(s) ? "Sans orientation" : `Abandon à la question ${s.a.length + 1}`);
+const pastRow = s => row(link("past", s.d), heading(s), `${when(s.d)}, ${EFFORT.find(([v]) => v === s.e)?.[1].toLowerCase() ?? ""}`, outOf(sumUp(s.a.map(a => ({ mark: a[1] })))));
+
+/* The scores, contest after contest. White sheet, closed frame, both grids, round steps: rules of GRAPHS.md. */
+const STEPS = n => { const p = 10 ** Math.floor(Math.log10(n / 6 || 1)), k = [1, 2, 5, 10].find(k => n / (k * p) <= 7), step = Math.max(1, k * p); return [step, String(step)[0] === "2" ? 4 : 5]; };
+const STROKES = [["1", "#0072B2", "", "circle"], ["2", "#D55E00", "7 4", "square"], ["3", "#009E73", "2 3", "triangle"]];
+function curve(list) { // list: finished contests, oldest first
+  const W = 400, L = 52, R = 12, T = 10, H = 266, B = 48, used = STROKES.filter(([e]) => list.some(s => s.e === e)), top = used.length > 1 ? 25 : 20, last = list.length + 1, [step, small] = STEPS(last);
+  const x = v => L + (W - L - R) * v / last, y = v => T + (H - T - B) * (1 - v / top), dots = list.map((s, i) => { const t = sumUp(s.a.map(a => ({ mark: a[1] }))); return { e: s.e, x: x(i + 1), y: y(20 * t.good / t.asked) }; });
+  const grid = (from, to, by, f) => { let out = ""; for (let v = from; v <= to + 1e-9; v += by) out += f(v); return out; }, up = v => `M${x(v).toFixed(1)} ${T}V${H - B}`, across = v => `M${L} ${y(v).toFixed(1)}H${W - R}`;
+  const mark = (shape, X, Y, c) => shape === "circle" ? `<circle cx="${X}" cy="${Y}" r="4" fill="${c}"/>` : shape === "square" ? `<rect x="${X - 3.6}" y="${Y - 3.6}" width="7.2" height="7.2" fill="${c}"/>` : `<path d="M${X} ${Y - 5}l4.7 8h-9.400z" fill="${c}"/>`;
+  const alone = used.length === 1;
+  return `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scores des concours, du plus ancien au plus récent : ${list.map(s => outOf(sumUp(s.a.map(a => ({ mark: a[1] }))))).join(", ")}"><rect width="${W}" height="${H}" fill="#fff"/>
+<path d="${grid(0, last, step / small, up)}${grid(0, top, 1, across)}" stroke="#d2d2d2" stroke-width=".6"/><path d="${grid(0, last, step, up)}${grid(0, top, 5, across)}" stroke="#999" stroke-width=".9"/>
+${used.map(([e, c, dash, shape]) => { const own = dots.filter(d => d.e === e), ink = alone ? "#000" : c; return `<polyline points="${own.map(d => `${d.x.toFixed(1)},${d.y.toFixed(1)}`).join(" ")}" fill="none" stroke="${ink}" stroke-width="1.6"${dash && !alone ? ` stroke-dasharray="${dash}"` : ""}/>${own.map(d => mark(alone ? "circle" : shape, +d.x.toFixed(1), +d.y.toFixed(1), ink)).join("")}`; }).join("")}
+${alone ? "" : `<rect x="${L + 5}" y="${T + 5}" width="${108 * used.length}" height="24" fill="#fff" fill-opacity=".8" stroke="#d0d0d0"/>${used.map(([e, c, dash, shape], i) => `<path d="M${L + 9 + 108 * i} ${T + 17}h26" stroke="${c}" stroke-width="1.6"${dash ? ` stroke-dasharray="${dash}"` : ""}/>${mark(shape, L + 22 + 108 * i, T + 17, c)}<text x="${L + 39 + 108 * i}" y="${T + 21.5}">${EFFORT.find(([v]) => v === e)[1]}</text>`).join("")}`}
+<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="none" stroke="#111" stroke-width="1.2"/>
+${grid(0, last, step, v => `<text class="tick" text-anchor="middle" x="${x(v).toFixed(1)}" y="${H - B + 16}">${v}</text>`)}${grid(0, 20, 5, v => `<text class="tick" text-anchor="end" x="${L - 6}" y="${(y(v) + 4.5).toFixed(1)}">${v}</text>`)}
+<text class="axis" text-anchor="middle" x="${(L + W - R) / 2}" y="${H - 8}">Concours [n°]</text><text class="axis" text-anchor="middle" transform="translate(15 ${(T + H - B) / 2}) rotate(-90)">Score sur 20 [–]</text></svg>`;
+}
+
+/* Screens */
+const nothing = () => `<p class="note">Aucune réponse, donc aucune faute. C’est une stratégie, pas un résultat.</p>${SCHOOLS.length ? `<a class="go" href="${link("learn", CONTEST)}">Passer un concours</a>` : ""}`;
+const HISTORY = {
+  past(d) {
+    const s = PAST.all().find(s => s.d === Number(d));
+    if (!s) { const list = contests(); return { title: "Concours passés", html: list.length ? list.map(pastRow).join("") : nothing() }; }
+    const list = unfold(s), bad = list.filter(a => a.mark === 0), helped = list.filter(a => a.mark === .5), asked = list.map(a => a.x), drawn = profile(asked, bad.map(a => a.x), helped.map(a => a.x)), lost = s.a.length - list.length;
+    return { title: heading(s), html: `<p class="score"><b>${points(sumUp(s.a.map(a => ({ mark: a[1] }))).good)}</b> sur ${s.a.length}</p><p class="note centred">${when(s.d)}, ${EFFORT.find(([v]) => v === s.e)?.[1].toLowerCase() ?? ""}</p>${drawn ? surface(drawn) : ""}${helped.length ? `<p class="note">${many(helped.length, "indice")}, ${points(helped.length / 2)} point${helped.length > 3 ? "s" : ""} de moins.</p>` : ""}${lost ? `<p class="note">${many(lost, "question")} de ce concours ${lost > 1 ? "ont" : "a"} été réécrite${lost > 1 ? "s" : ""} depuis.</p>` : ""}${bad.length ? `<a class="go" href="${link("drill", "past", s.d)}">Reprendre ${bad.length > 1 ? `les ${many(bad.length, "erreur")}` : "l’erreur"}</a><h2>Erreurs</h2>${fold(faultsBy(bad), bad.length < 6)}` : `<p class="note">Aucune erreur.</p>`}` };
+  },
+  analysis(chapter, part) {
+    const list = answers(), choice = `<div class="levels" role="group" aria-label="Période">${SPANS.map(([v, l]) => `<button data-span="${v}" aria-pressed="${v === span()}">${l}</button>`).join("")}</div>`, lesson = LESSONS.find(l => l.n === chapter);
+    if (lesson) { // one chapter, or one of its parts
+      const own = list.filter(a => owner.get(a.x) === lesson && (!part || partOf(a.x) === part)), todo = unsolved(own), t = sumUp(own);
+      return { title: part ?? chapter, html: choice + (own.length ? `<p class="note">${many(t.asked, "réponse")}, ${percent(t)} juste${t.good > 1 ? "s" : ""}.</p><a class="go" href="${link("drill", "chapter", chapter, ...(part ? [part] : []))}">S’entraîner</a>${part ? "" : `<h2>Parties</h2>${[...split(own, partOf)].sort((a, b) => weakness(b[1]) - weakness(a[1])).map(([p, l]) => gauge(link("analysis", chapter, p), p, sumUp(l))).join("")}`}<h2>Erreurs à reprendre</h2>${todo.length ? todo.map(fault).join("") : `<p class="note">Aucune. Les anciennes ont été corrigées depuis.</p>`}` : nothing()) + `<a class="where" href="${link("f", lesson.m, lesson.s, lesson.f)}">Le formulaire</a>` };
+    }
+    if (!list.length) return { title: "Analyse", html: (PAST.all().length ? choice : "") + nothing() };
+    const t = sumUp(list), low = weak(list).slice(0, 5), by = split(list, x => owner.get(x).n), done = contests().filter(s => over(s) && (!span() || s.d >= Date.now() - 864e5 * span())).reverse(), todo = unsolved(list).length, kinds = new Map(EXERCISES);
+    const cut = (name, m, label) => m.size > 1 ? `<h2>${name}</h2>${[...m].sort((a, b) => weakness(b[1]) - weakness(a[1])).map(([k, l]) => plain(label(k), sumUp(l))).join("")}` : "";
+    return { title: "Analyse", html: `${choice}<p class="note">${many(t.asked, "réponse")}, ${percent(t)} juste${t.good > 1 ? "s" : ""}. ${todo ? `${many(todo, "erreur")} à reprendre.` : "Aucune erreur à reprendre."}</p><a class="go" href="${link("drill", "weak")}">S’entraîner sur les points faibles</a>
+<h2>Points faibles</h2>${low.length ? low.map(p => gauge(link("analysis", p.chapter, p.part), p.part === p.chapter ? p.part : `${p.part}<small>${p.chapter}</small>`, p)).join("") : `<p class="note">Aucun pour l’instant. Il faut trois réponses au moins sur une même partie.</p>`}
+${[...group(LESSONS, "m")].map(([m, own]) => { const rows = own.filter(l => by.has(l.n)).map(l => gauge(link("analysis", l.n), l.n, sumUp(by.get(l.n)))).join(""); return rows ? `<h2>${m}</h2>${rows}` : ""; }).join("")}
+${cut("Par exercice", split(list, family), k => kinds.get(k))}${cut("Par difficulté", split(list, x => String(x.n)), k => EFFORT.find(([v]) => v === k)[1])}
+${done.length ? `<h2>Concours</h2>${done.length > 1 ? curve(done) + `<p class="note">Score ramené à 20, toutes compositions confondues${new Set(done.map(s => s.e)).size < 2 ? `, difficulté : ${EFFORT.find(([v]) => v === done[0].e)[1].toLowerCase()}` : ""}.</p>` : ""}${done.slice(-3).reverse().map(pastRow).join("")}${contests().length > 3 ? row("#/past", "Tous les concours", "", contests().length) : ""}` : ""}` };
+  },
+  drill(what, a, b) {
+    const names = { weak: "Points faibles", past: "Erreurs du concours", chapter: b ?? a }, list = drill(what, a, b); if (!list.length) return HISTORY.analysis();
+    return { title: names[what] ?? "Entraînement", html: "", ready(view) { series(view, null, "", "mix", { first: list, draw: () => drill(what, a, b), again: what === "past" ? "Recommencer" : "Nouvelle série" }); } };
+  },
+};

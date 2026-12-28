@@ -1,0 +1,575 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Mécanique}{Ondes mécaniques et acoustiques}
+
+\Rubrique{Onde progressive et célérité}
+
+\begin{fiche}{onde-meca-progressive}{Onde progressive, retard}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Retard à la distance $d$}{}{\tau=\frac dc}{}
+  \ligne{Même mouvement, plus tard}{}{y_M(t)=y_S(t-\tau)}{}
+  \ligne{Vers les $x$ croissants}{}{y(x,t)=f\!\left(t-\frac xc\right)}{}
+  \ligne{Vers les $x$ décroissants}{}{y(x,t)=g\!\left(t+\frac xc\right)}{}
+  \ligne{Sinusoïdale}{}{y=A\cos\left(2\pi\left(\frac tT-\frac x\lambda\right)+\varphi\right),\quad\lambda=c\,T}{}
+  \ligne{Vitesse de la matière, vers les $x$ croissants}{}{\frac{\dpar y}{\dpar t}=-c\,\frac{\dpar y}{\dpar x}}{}
+  \texte{Piège : la photographie à un instant (axe $x$) et l'enregistrement en un point (axe $t$) sont retournés l'un par rapport à l'autre. Le front, le plus loin sur la photographie, passe le premier.}
+  \avec{$c$ célérité de l'onde, en $\mathrm{m\cdot s^{-1}}$ ; $S$ source, $M$ point à la distance $d$. La matière, elle, oscille sur place, bien moins vite que $c$ : le rapport des deux vitesses est la pente de la corde.}
+  \condition{milieu sans dispersion ni amortissement ; aucune réflexion.}
+  \dessin{Physique/ondemeca_photo_film}
+  \voir{onde-em-periodicite, onde-em-solutions, corde-equation}
+  \motscles{propagation, retard temporel, photographie, sismogramme, longueur d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-meca-celerites}{Célérité : raideur sur inertie}
+  \nature{formule}
+  \texte{Toute onde à une dimension suit deux équations du premier ordre, d'où une célérité et une impédance :}
+  \formule{\mu\,\frac{\dpar v}{\dpar t}=-\frac{\dpar F}{\dpar x}}
+  \formule{\frac1K\,\frac{\dpar F}{\dpar t}=-\frac{\dpar v}{\dpar x}}
+  \formule{c=\sqrt{\frac K\mu}\qquad Z=\frac Fv=\sqrt{K\,\mu}}
+  \colonnes{Milieu}{Célérité}{Impédance, rapport de}
+  \ligne{Corde tendue}{}{c=\sqrt{\frac{T_0}{\mu}}}{$\sqrt{T_0\,\mu}$, force transverse et vitesse}
+  \ligne{Ressort, longueur $L$}{}{c=L\,\sqrt{\frac km}}{$\sqrt{k\,m}$, force et vitesse}
+  \ligne{Barre, traction}{}{c=\sqrt{\frac E\rho}}{$S\,\sqrt{E\,\rho}$, force et vitesse}
+  \ligne{Barre ronde, torsion}{}{c=\sqrt{\frac G\rho}}{$I_0\,\sqrt{G\,\rho}$, couple et vitesse angulaire}
+  \ligne{Fluide dans un tube}{}{c=\frac{1}{\sqrt{\rho_0\,\chi_S}}}{$\dfrac{\rho_0\,c}{S}$, surpression et débit}
+  \ligne{Câble électrique}{}{c=\frac{1}{\sqrt{\Lambda\,\Gamma}}}{$\sqrt{\dfrac\Lambda\Gamma}$, tension et courant}
+  \texte{Plus raide : plus vite. Plus lourd : plus lentement. L'amplitude et la forme n'y changent rien.}
+  \avec{$F$ effort exercé sur le côté des $x$ croissants, $v$ vitesse de la matière ; $K$ raideur d'une longueur unité, $\mu$ masse par longueur ; ressort : raideur $k$, masse $m$ ; barre : $E$ et $G$ modules, $S$ section, $I_0$ moment quadratique polaire ; câble : $\Lambda$, $\Gamma$ inductance et capacité par mètre. $Z=\frac Fv$ pour une onde vers $+x$, $-Z$ dans l'autre sens.}
+  \dessin{Physique/ondemeca_milieux}
+  \voir{corde-equation, son-celerite, milieux-ondes, ligne-telegraphistes}
+  \motscles{vitesse de propagation, analogie, ressort, slinky, torsion, impédance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-meca-barre-modes}{Barre et ressort pesant : modes, masse au bout}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Montage}{Pulsations propres}{$n$ entier, $n\geq1$}
+  \ligne{Deux bouts tenus, ou deux bouts libres}{}{\omega_n=\frac{n\,\pi\,c}{L}}{toutes les harmoniques}
+  \ligne{Un bout tenu, l'autre libre}{}{\omega_n=\frac{(2\,n-1)\,\pi\,c}{2\,L}}{harmoniques impaires}
+  \ligne{Un bout tenu, masse $M$ à l'autre}{}{\omega_n=X_n\,\frac cL,\quad X\tan X=\frac mM}{pas d'harmoniques}
+  \ligne{Le même, mode le plus grave}{}{\omega_1\simeq\sqrt{\frac{k}{M+\frac m3}}}{à $0{,}7\ \%$ près si $m\leq M$}
+  \texte{Un ressort pesant compte pour le tiers de sa masse. Au-dessus du mode grave, ses spires vibrent seules.}
+  \avec{$m$ masse de la barre ou du ressort, $k$ sa raideur, $c=L\sqrt{\frac km}$ ; $X_n$ solutions positives. Barre d'acier de $1\ \mathrm m$, libre : $2{,}6\ \mathrm{kHz}$. Ressort de $100\ \mathrm g$ et $10\ \mathrm{N\cdot m^{-1}}$, tenu aux deux bouts : $5\ \mathrm{Hz}$.}
+  \dessin{Physique/ondemeca_ressort_pesant}
+  \voir{onde-meca-celerites, corde-modes, rdm-vibrations, point-pulsations}
+  \motscles{masse du ressort, masse effective, modes longitudinaux, barre vibrante}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cordes réelles}
+
+\begin{fiche}{corde-dispersion}{Corde raide, retenue, amortie : dispersion}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Corde}{Relation de dispersion}{Effet}
+  \ligne{Idéale}{}{\omega=c\,k}{la forme se conserve}
+  \ligne{Retenue par un tapis de ressorts}{}{\omega^2=\omega_0^2+c^2\,k^2,\quad\omega_0^2=\frac\kappa\mu}{rien ne passe sous $\omega_0$}
+  \ligne{Raide}{}{\omega^2=c^2\,k^2+\frac{E\,I}{\mu}\,k^4}{les aigus vont plus vite}
+  \ligne{Amortie, force $-\alpha\,\dot y$}{}{\underline k^2=\frac{\omega^2}{c^2}-\ii\,\frac{\alpha\,\omega}{T_0}}{en $\e^{-x/\delta}$, $\delta\simeq\dfrac{2\,Z}{\alpha}$ si $\alpha$ est petit}
+  \ligne{Raide, entre deux appuis}{}{f_n=n\,\frac{c}{2\,L}\,\sqrt{1+B\,n^2}}{harmoniques trop hautes}
+  \ligne{Coefficient, corde ronde}{}{B=\frac{\pi^2\,E\,I}{T_0\,L^2}=\frac{\pi^3\,E\,d^4}{64\,T_0\,L^2}}{sans dimension}
+  \texte{La$_3$ d'un piano, acier, $d=1\ \mathrm{mm}$, $L=40\ \mathrm{cm}$, $T_0=764\ \mathrm N$ : $B=8\cdot10^{-4}$, la dixième harmonique est trop haute de deux tiers de demi-ton. D'où les octaves élargies de l'accordeur.}
+  \avec{$c=\sqrt{\frac{T_0}{\mu}}$, $Z=\sqrt{T_0\,\mu}$ ; $\kappa$ rappel et $\alpha$ frottement par unité de longueur ; $E\,I$ rigidité de flexion ; ondes en $\e^{\ii(\omega t-\underline k\,x)}$.}
+  \dessin{Physique/corde_dispersion}
+  \voir{corde-equation, onde-em-dispersion, onde-em-plasma, rdm-vibrations}
+  \motscles{inharmonicité, piano, Klein-Gordon, coupure, corde amortie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{corde-verticale}{Corde pesante suspendue}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Corde ou chaîne qui pend librement, $x$ compté depuis le bout du bas : la tension ne porte que ce qui est dessous.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Célérité}{}{c(x)=\sqrt{g\,x}}{}
+  \ligne{Durée d'un bout à l'autre}{}{t=2\,\sqrt{\frac Lg}}{}
+  \ligne{Pulsations propres}{}{\omega_n=\frac{j_{0,n}}{2}\,\sqrt{\frac gL}}{}
+  \ligne{Forme du mode}{}{y_n(x)=J_0\!\left(j_{0,n}\,\sqrt{\frac xL}\right)}{}
+  \texte{La masse de la corde n'intervient pas. $L=1\ \mathrm m$ : une impulsion monte en $0{,}64\ \mathrm s$ ; modes à $0{,}60$, $1{,}38$ et $2{,}16\ \mathrm{Hz}$.}
+  \avec{$j_{0,n}=2{,}405$ ; $5{,}520$ ; $8{,}654$, zéros de la fonction de Bessel $J_0$ ; petites pentes, haut fixe, bas libre.}
+  \dessin{Physique/corde_verticale}
+  \voir{corde-equation, bessel-zeros}
+  \motscles{chaîne suspendue, Bernoulli, Bessel, tension variable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{corde-frottee}{Corde frottée, l'archet}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La corde colle à l'archet, puis glisse, une fois par période. À chaque instant elle est faite de deux segments, dont le coude court le long de deux paraboles (Helmholtz).}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Sous l'archet, collée}{}{v=v_a\ \text{ pendant }\ (1-\beta)\,T}{}
+  \ligne{Sous l'archet, glissante}{}{v=-\frac{1-\beta}{\beta}\,v_a\ \text{ pendant }\ \beta\,T}{}
+  \ligne{Flèche au milieu}{}{y_{max}=\frac{v_a}{8\,\beta\,f}}{}
+  \ligne{Force sur le chevalet, dent de scie}{}{F_{max}=\frac{Z\,v_a}{\beta}}{}
+  \ligne{Harmonique $n$ de cette force}{}{F_n=\frac{2\,F_{max}}{n\,\pi}}{}
+  \texte{Jouer plus fort : archet plus rapide, ou plus près du chevalet. Le son est riche, toutes les harmoniques y sont, en $\frac1n$.}
+  \avec{$\beta$ distance de l'archet au chevalet, rapportée à $L$ ; $v_a$ vitesse de l'archet ; $T=\frac1f$ ; $Z=\sqrt{T_0\,\mu}$. La$_3$ du violon, $v_a=30\ \mathrm{cm\cdot s^{-1}}$, $\beta=\frac1{10}$ : $y_{max}=0{,}85\ \mathrm{mm}$.}
+  \dessin{Physique/corde_frottee}
+  \voir{frottement-broutement, corde-pincee, corde-modes}
+  \motscles{violon, mouvement de Helmholtz, dent de scie, chevalet, collage et glissement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Notes et instruments}
+
+\begin{fiche}[large]{son-gamme}{Gamme tempérée, intervalles}
+  \nature{formule}
+  \niveau{L1}
+  \texte{L'octave, rapport $2$, est coupée en douze demi-tons égaux. Note à $n$ demi-tons du La$_3$ :}
+  \formule{f_n=440\cdot2^{n/12}\ \mathrm{Hz}}
+  \texte{Intervalle en cents, $100$ par demi-ton :}
+  \formule{I=1200\,\log_2\frac{f_2}{f_1}}
+  \formule{\begin{array}{l|cccc}\text{Intervalle}&\text{demi-tons}&\text{rapport simple}&\text{tempéré}&\text{écart, en cents}\\ \hline
+    \text{seconde}&2&9/8&1{,}1225&-4\\
+    \text{tierce mineure}&3&6/5&1{,}1892&-16\\
+    \text{tierce majeure}&4&5/4&1{,}2599&+14\\
+    \text{quarte}&5&4/3&1{,}3348&+2\\
+    \text{quinte}&7&3/2&1{,}4983&-2\\
+    \text{sixte majeure}&9&5/3&1{,}6818&+16\\
+    \text{octave}&12&2&2&0\end{array}}
+  \texte{\textbf{Accorder} : deux sons voisins battent $\abs{f_1-f_2}$ fois par seconde ; quand le battement s'arrête, c'est juste. \textbf{Frettes} : à la $n$-ième, il reste $L\,2^{-n/12}$ de corde ; la septième est au tiers, la douzième au milieu.}
+  \avec{$n$ négatif vers le grave ; demi-ton : $2^{1/12}=1{,}0595$, soit $6\ \%$. Fréquences du dessin en hertz.}
+  \dessin{Physique/son_clavier}
+  \voir{corde-modes, oscillateurs-battements, fonction-logarithme-base}
+  \motscles{note, demi-ton, octave, quinte, cent, guitare, diapason, piano}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-instruments-vent}{Flûte, clarinette, saxophone}
+  \nature{formule}
+  \colonnes{Perce}{Fréquences propres}{En soufflant plus fort}
+  \ligne{Cylindre ouvert aux deux bouts : flûte}{}{f_n=\frac{n\,c}{2\,L}}{l'octave, $\times2$}
+  \ligne{Cylindre fermé à l'anche : clarinette}{}{f_n=\frac{(2\,n-1)\,c}{4\,L}}{la douzième, $\times3$}
+  \ligne{Cône complet : hautbois, saxophone}{}{f_n=\frac{n\,c}{2\,L}}{l'octave, $\times2$}
+  \ligne{Cône coupé à $x_0$ de sa pointe}{}{\tan(k\,L)=-k\,x_0}{entre les deux cas}
+  \texte{L'anche ferme le tuyau : ventre de surpression. À longueur égale, la clarinette sonne une octave sous la flûte. Un cône fermé à la pointe a pourtant toutes les harmoniques : son onde est sphérique, $p\propto\frac{\sin kx}{x}$.}
+  \avec{$n\geq1$ entier ; $L$ longueur du tuyau, corrigée au bout ouvert ; $k=\frac{2\pi f}{c}$ ; $x$ distance à la pointe. Dessin : surpression du premier mode.}
+  \dessin{Physique/son_perces}
+  \voir{son-tuyaux, son-pavillon, son-onde-spherique}
+  \motscles{hautbois, orgue, anche, quintoyer, perce conique, harmoniques impaires}
+  \ajout
+\end{fiche}
+
+\Rubrique{Tuyaux, filtres et pavillons}
+
+\begin{fiche}{son-impedance-ramenee}{Impédance à l'entrée d'un tuyau}
+  \nature{formule}
+  \colonnes{Bout, à la distance $L$}{Impédance à l'entrée}{Tuyau court, $k\,L\ll1$}
+  \ligne{Quelconque}{}{\underline{Z_e}=Z_c\,\frac{\underline{Z_L}+\ii\,Z_c\tan kL}{Z_c+\ii\,\underline{Z_L}\tan kL}}{$\underline{Z_L}$}
+  \ligne{Fermé}{}{\underline{Z_e}=-\ii\,Z_c\,\cotan kL}{$\dfrac{\rho_0\,c^2}{\ii\,\omega\,V}$ : un ressort}
+  \ligne{Ouvert}{}{\underline{Z_e}=\ii\,Z_c\,\tan kL}{$\ii\,\omega\,\dfrac{\rho_0\,L}{S}$ : une masse}
+  \ligne{Très long, ou adapté}{}{\underline{Z_e}=Z_c}{$Z_c$}
+  \texte{Un haut-parleur impose le débit : la surpression à l'entrée est la plus forte où $\abs{\underline{Z_e}}$ l'est, $f=\frac{n\,c}{2\,L}$ fermé, $f=\frac{(2\,n-1)\,c}{4\,L}$ ouvert. Un tuyau fermé long de $\frac\lambda4$ annule la surpression à son entrée.}
+  \avec{$\underline Z=\frac{\underline p}{S\,\underline v}$, en $\mathrm{Pa\cdot s\cdot m^{-3}}$ ; $Z_c=\frac{\rho_0\,c}{S}$ ; $V=S\,L$ ; ondes en $\e^{\ii(\omega t-kx)}$, sans pertes.}
+  \dessin{Physique/son_impedance_entree}
+  \voir{ligne-impedance-ramenee, son-helmholtz, son-tuyaux}
+  \motscles{impédance acoustique, résonance, quart d'onde, volume, col}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-kundt}{Tube de Kundt, absorption d'un matériau}
+  \nature{formule}
+  \texte{L'onde du haut-parleur et celle que renvoie l'échantillon se superposent ; un micro qu'on déplace relève les maximums et les minimums.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Taux d'ondes stationnaires}{}{s=\frac{p_{max}}{p_{min}}=\frac{1+\abs{\underline r}}{1-\abs{\underline r}}}{}
+  \ligne{Réflexion}{}{\abs{\underline r}=\frac{s-1}{s+1}}{}
+  \ligne{Part d'énergie absorbée}{}{\alpha=1-\abs{\underline r}^2=\frac{4\,s}{(s+1)^2}}{}
+  \ligne{Phase}{}{\arg\underline r=\frac{4\pi\,d_1}{\lambda}-\pi}{}
+  \ligne{Impédance de l'échantillon}{}{\frac{\underline{Z_e}}{\rho_0\,c}=\frac{1+\underline r}{1-\underline r}}{}
+  \ligne{Célérité, minimums voisins à $d$}{}{c=2\,f\,d}{}
+  \texte{$s=1$ : tout est absorbé, onde progressive. $s=3$ : $\alpha=0{,}75$. $s\to+\infty$ : paroi rigide, onde stationnaire.}
+  \condition{onde plane seule dans le tube, de diamètre $D<0{,}59\,\lambda$.}
+  \avec{$\underline r$ coefficient de réflexion en surpression ; $d_1$ distance de l'échantillon au premier minimum. Dessin : amplitude de la surpression pour $\underline r=\frac12$.}
+  \dessin{Physique/son_kundt}
+  \voir{son-reflexion, ligne-tos, son-sabine}
+  \motscles{taux d'ondes stationnaires, coefficient d'absorption, mousse, nœud, ventre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-silencieux}{Changement de section, silencieux}
+  \nature{formule}
+  \colonnes{Obstacle}{Expression}{}
+  \ligne{De $S_1$ à $S_2$, réflexion}{}{r_p=\frac{S_1-S_2}{S_1+S_2}}{}
+  \ligne{De $S_1$ à $S_2$, transmission}{}{t_p=\frac{2\,S_1}{S_1+S_2}}{}
+  \ligne{Chambre de longueur $L$, perte en dB}{}{10\log\left[1+\frac14\left(m-\frac1m\right)^2\sin^2kL\right]}{}
+  \ligne{Chambre, le mieux à}{}{f=\frac{(2\,n-1)\,c}{4\,L}}{}
+  \ligne{Tuyau fermé en dérivation, long de $\ell$, arrête}{}{f=\frac{(2\,n-1)\,c}{4\,\ell}}{}
+  \texte{À la jonction, la surpression et le débit $S\,v$ sont continus. La chambre n'absorbe rien : elle renvoie le bruit vers la source. $m=9$, $L=30\ \mathrm{cm}$ : $13\ \mathrm{dB}$ à $290\ \mathrm{Hz}$, rien à $570\ \mathrm{Hz}$. Un résonateur de Helmholtz en dérivation arrête sa propre fréquence.}
+  \avec{$m=\frac{S_2}{S_1}$ rapport des sections, chambre sur conduit ; $k=\frac{2\pi f}{c}$ ; $n\geq1$.}
+  \condition{onde plane, sans écoulement ; conduit adapté en aval.}
+  \dessin{Physique/son_silencieux}
+  \voir{son-reflexion, son-helmholtz, corde-jonction}
+  \motscles{pot d'échappement, chambre d'expansion, filtre acoustique, ventilation, affaiblissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-pavillon}{Pavillon, équation de Webster}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Conduit dont la section $S(x)$ varie doucement :}
+  \formule{\frac{1}{S}\,\frac{\dpar}{\dpar x}\!\left(S\,\frac{\dpar p}{\dpar x}\right)=\frac{1}{c^2}\,\frac{\dpar^2p}{\dpar t^2}}
+  \colonnes{Pavillon exponentiel}{Expression}{}
+  \ligne{Section}{}{S=S_0\,\e^{m\,x}}{}
+  \ligne{Onde vers la bouche}{}{p=p_0\,\e^{-m\,x/2}\,\cos(\omega\,t-\beta\,x)}{}
+  \ligne{Nombre d'onde}{}{\beta=\sqrt{\frac{\omega^2}{c^2}-\frac{m^2}{4}}}{}
+  \ligne{Coupure}{}{f_c=\frac{m\,c}{4\pi}}{}
+  \ligne{Résistance au col}{}{\frac{R}{\rho_0\,c}=\sqrt{1-\left(\frac{f_c}{f}\right)^2}}{}
+  \texte{Sous $f_c$, rien ne rayonne. Au-dessus, la petite membrane du col travaille comme sur un tube infini : adaptation d'impédance. Section multipliée par $100$ sur $1\ \mathrm m$ : $f_c=126\ \mathrm{Hz}$. Un cône n'a pas de coupure : $p=\frac Ar\cos(\omega t-kr)$, $r$ depuis sa pointe.}
+  \avec{$x$ depuis le col ; $m$ en $\mathrm{m^{-1}}$ ; $R$ partie réelle de $\frac{\underline p}{\underline v}$ ; pavillon assez long pour que rien ne revienne de la bouche.}
+  \dessin{Physique/son_pavillon}
+  \voir{son-impedance-ramenee, son-onde-spherique, son-instruments-vent}
+  \motscles{Webster, trompette, gramophone, chambre de compression, stéthoscope}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-modes-salle}{Modes d'un conduit et d'une salle}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Parois rigides : ventre de surpression sur chacune.}
+  \colonnes{Cavité}{Fréquence}{}
+  \ligne{Conduit $a\times b$, coupure}{}{f_{mn}=\frac c2\,\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}}{}
+  \ligne{Conduit rond, première coupure}{}{f_1=0{,}586\,\frac cD}{}
+  \ligne{Salle $a\times b\times h$}{}{f_{mnq}=\frac c2\,\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}+\frac{q^2}{h^2}}}{}
+  \ligne{Forme du mode}{}{p\propto\cos\frac{m\pi x}{a}\,\cos\frac{n\pi y}{b}\,\cos\frac{q\pi z}{h}}{}
+  \ligne{Nombre de modes sous $f$}{}{N\simeq\frac{4\pi\,V}{3}\left(\frac fc\right)^3}{}
+  \ligne{Modes mêlés au-dessus de}{}{f_S\simeq2000\,\sqrt{\frac{T_r}{V}}}{}
+  \texte{$m=n=0$ est permis : l'onde plane passe dans un conduit à toute fréquence, à l'inverse d'un guide métallique vide. Chambre de $5\times4\times2{,}5\ \mathrm m$ : $34$, $43$, $55$, $69\ \mathrm{Hz}$ ; dans un coin, on entend tous les modes.}
+  \avec{$m$, $n$, $q$ entiers positifs ou nuls ; $V$ volume en $\mathrm{m^3}$, $T_r$ durée de réverbération en s, $f_S$ fréquence de Schroeder en Hz. Dessin : signes opposés en blanc et gris, nœuds en magenta.}
+  \dessin{Physique/son_modes_salle}
+  \voir{guide-rectangulaire, guide-cavite-modes, son-sabine}
+  \motscles{résonance d'une pièce, coupure, Schroeder, basses, cavité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Bruit, salles et parois}
+
+\begin{fiche}[large]{son-ponderation-a}{Décibels A, pondération}
+  \nature{formule}
+  \texte{L'oreille entend mal les graves : on corrige chaque fréquence avant d'ajouter les énergies.}
+  \formule{L_A=L+20\log R_A(f)+2{,}00}
+  \formule{R_A=\frac{f_4^2\,f^4}{(f^2+f_1^2)\,\sqrt{(f^2+f_2^2)(f^2+f_3^2)}\,(f^2+f_4^2)}}
+  \formule{\begin{array}{l|ccccccc}f\ (\mathrm{Hz})&63&125&250&500&1000&4000&8000\\ \hline L_A-L\ (\mathrm{dB})&-26{,}2&-16{,}1&-8{,}6&-3{,}2&0&+1{,}0&-1{,}1\end{array}}
+  \avec{$f_1=20{,}6$, $f_2=107{,}7$, $f_3=737{,}9$, $f_4=12\,194\ \mathrm{Hz}$ ; $L$ niveau en dB. La pondération C, presque plate, sert aux bruits de choc.}
+  \dessin{Physique/son_ponderation}
+  \voir{son-exposition, son-decibels}
+  \motscles{dB(A), dBA, dB(C), sonomètre, sensibilité de l'oreille}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-exposition}{Exposition au bruit, niveau équivalent}
+  \nature{formule}
+  \texte{Ce qui compte est l'énergie reçue : un bruit fort et bref vaut un bruit modéré et long.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Niveau équivalent sur la durée $T$}{}{L_{eq}=10\log\left(\frac1T\int_0^T10^{L_A(t)/10}\,\dd t\right)}{}
+  \ligne{Exposition, ramenée à $8\ \mathrm h$}{}{L_{EX}=L_{eq}+10\log\frac{T}{8\ \mathrm h}}{}
+  \ligne{Durée qui vaut $8\ \mathrm h$ à $85\ \mathrm{dB(A)}$}{}{t=8\ \mathrm h\cdot2^{-(L_A-85)/3}}{}
+  \texte{$+3\ \mathrm{dB}$, durée divisée par deux : $88\ \mathrm{dB(A)}$, $4\ \mathrm h$ ; $100$, $15\ \mathrm{min}$ ; $110$, une minute et demie.}
+  \texte{Au travail, seuils sur $L_{EX}$ : protections proposées au-dessus de $80$, portées dès $85$ ; jamais plus de $87$ sous la protection.}
+  \avec{niveaux en dB(A) ; $L_A(t)$ niveau à l'instant $t$ ; $T$ durée du bruit dans la journée.}
+  \dessin{Physique/son_exposition}
+  \voir{son-ponderation-a, son-decibels, son-technique-decibels}
+  \motscles{dose de bruit, casque, concert, protection auditive, Leq, bruit au travail}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-distance}{Niveau et distance : machine, route, train}
+  \nature{formule}
+  \colonnes{Source, sur un sol dur}{Niveau à la distance $r$}{Distance doublée}
+  \ligne{Machine, puissance $\mathcal P$}{}{L=L_W-20\log r-8}{$-6\ \mathrm{dB}$}
+  \ligne{Route, file de voitures}{}{L=L_W'-10\log r-3}{$-3\ \mathrm{dB}$}
+  \ligne{Train de longueur $\ell$}{}{I=\frac{\mathcal P'}{\pi\,r}\,\arctan\frac{\ell}{2\,r}}{$-3$ de près, $-6$ de loin}
+  \texte{Le sol dur renvoie tout vers le haut : $3\ \mathrm{dB}$ de plus qu'en champ libre. Une source en ligne porte bien plus loin qu'une source ponctuelle.}
+  \avec{$r$ en mètres ; $L_W=10\log\frac{\mathcal P}{10^{-12}\ \mathrm W}$ ; $L_W'$ de même avec la puissance par mètre $\mathcal P'$ ; train vu de son milieu. Sources indépendantes : les intensités s'ajoutent. À ôter ensuite : absorption de l'air, écrans, sol mou.}
+  \dessin{Physique/son_distance}
+  \voir{son-onde-spherique, son-absorption}
+  \motscles{bruit routier, source linéique, décroissance, puissance acoustique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-absorption}{Absorption du son dans l'air, l'eau, les tissus}
+  \nature{formule}
+  \niveau{L3}
+  \formule{L(x)=L(0)-a\,x}
+  \colonnes{Milieu}{Affaiblissement $a$}{}
+  \ligne{Viscosité et conduction, tout fluide}{}{a=\frac{8{,}69\,\omega^2}{2\,\rho_0\,c^3}\left[\frac43\,\eta+\zeta+\lambda\left(\frac{1}{c_v}-\frac{1}{c_p}\right)\right]}{}
+  \ligne{Eau douce, $20\ ^\circ\mathrm C$}{}{a=0{,}22\ \mathrm{dB\cdot m^{-1}}\times f_{\mathrm{MHz}}^2}{}
+  \ligne{Tissus mous, $0{,}5$ à $1$ selon l'organe}{}{a\simeq0{,}7\ \mathrm{dB\cdot cm^{-1}}\times f_{\mathrm{MHz}}}{}
+  \formule{\begin{array}{l|cccccc}\text{Air, }f\ (\mathrm{Hz})&125&500&1000&2000&4000&8000\\ \hline a\ (\mathrm{dB\cdot km^{-1}})&0{,}3&2{,}8&5{,}0&9{,}0&23&77\end{array}}
+  \texte{Dans l'air, la vibration des molécules de dioxygène et de diazote prend l'essentiel : à $1\ \mathrm{kHz}$, trente fois plus que la viscosité. Les aigus se perdent en route, le tonnerre lointain gronde.}
+  \avec{$a$ en $\mathrm{dB\cdot m^{-1}}$ sur la première ligne ; $\eta$ viscosité, $\zeta$ viscosité de volume, $\lambda$ conductivité thermique, $c_v$ et $c_p$ capacités massiques. Air à $20\ ^\circ\mathrm C$, $70\ \%$ d'humidité.}
+  \dessin{Physique/son_absorption}
+  \voir{son-distance, son-echographie}
+  \motscles{atténuation, Stokes, Kirchhoff, relaxation, humidité, ultrasons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-sabine}{Réverbération d'une salle, Sabine}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Durée pour perdre $60\ \mathrm{dB}$}{}{T_r=0{,}161\,\frac VA}{}
+  \ligne{Aire d'absorption}{}{A=\sum_i\alpha_i\,S_i}{}
+  \ligne{Salle très absorbante, Eyring}{}{T_r=\frac{0{,}161\,V}{-S\,\ln(1-\bar\alpha)}}{}
+  \formule{\begin{array}{l|cccccc}\text{À }1\ \mathrm{kHz}&\text{béton}&\text{parquet}&\text{vitre}&\text{moquette}&\text{velours plissé}&\text{public}\\ \hline \alpha&0{,}02&0{,}06&0{,}1&0{,}4&0{,}7&0{,}9\end{array}}
+  \texte{Classe nue de $10\times8\times2{,}5\ \mathrm m$, $\bar\alpha=0{,}03$ : $4{,}3\ \mathrm s$ ; avec un plafond absorbant, $\alpha=0{,}8$ : $0{,}5\ \mathrm s$. Parole : viser $0{,}5$ à $0{,}8\ \mathrm s$ ; concert symphonique : $2\ \mathrm s$.}
+  \avec{$V$ en $\mathrm{m^3}$, $S$ et $A$ en $\mathrm{m^2}$, $T_r$ en s ; $0{,}161\ \mathrm{s\cdot m^{-1}}=\frac{24\,\ln10}{c}$ ; $\bar\alpha=\frac AS$. Grande salle : ajouter à $A$ l'absorption de l'air.}
+  \condition{son également réparti dans toute la salle : au-dessus de la fréquence de Schroeder, absorption faible.}
+  \dessin{Physique/son_reverberation}
+  \voir{son-distance-critique, son-modes-salle, son-kundt}
+  \motscles{temps de réverbération, acoustique des salles, Eyring, écho, aire d'absorption}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-distance-critique}{Niveau dans une salle, distance critique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Au son direct, qui faiblit avec la distance, s'ajoute le son renvoyé par les murs, le même partout.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Niveau à la distance $r$}{}{L=L_W+10\log\left(\frac{1}{4\pi\,r^2}+\frac4A\right)}{}
+  \ligne{Tout près, son direct}{}{L\simeq L_W-20\log r-11}{}
+  \ligne{Loin, son des murs}{}{L\simeq L_W-10\log A+6}{}
+  \ligne{Distance où les deux sont égaux}{}{r_c=\sqrt{\frac{A}{16\,\pi}}=0{,}14\,\sqrt A}{}
+  \texte{Doubler $A$ ôte $3\ \mathrm{dB}$ loin de la source, rien tout près. Classe nue, $A=7{,}5\ \mathrm{m^2}$ : $r_c=0{,}4\ \mathrm m$ ; plafond absorbant, $A=69\ \mathrm{m^2}$ : $1{,}2\ \mathrm m$, et $10\ \mathrm{dB}$ de moins au fond.}
+  \avec{$r$ en m, $A$ aire d'absorption en $\mathrm{m^2}$, $L_W$ niveau de puissance de la source.}
+  \condition{source loin des murs, qui rayonne partout de la même façon ; absorption faible, sinon remplacer $A$ par $\frac{A}{1-\bar\alpha}$.}
+  \dessin{Physique/son_sabine}
+  \voir{son-sabine, son-onde-spherique, son-distance}
+  \motscles{champ direct, champ réverbéré, champ diffus, rayon critique, intelligibilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-loi-de-masse}{Cloison, loi de masse}
+  \nature{formule}
+  \texte{L'air pousse la paroi, la paroi pousse l'air derrière : seule sa masse par mètre carré compte.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Transmission, surpression}{}{\underline t=\frac{1}{1+\ii\,\dfrac{\sigma\,\omega}{2\,\rho_0\,c}}}{}
+  \ligne{Affaiblissement, en dB}{}{R=10\log\left[1+\left(\frac{\sigma\,\omega}{2\,\rho_0\,c}\right)^2\right]}{}
+  \ligne{Paroi lourde, air}{}{R\simeq20\log(\sigma\,f)-42}{}
+  \ligne{Creux, flexion accordée à l'onde}{}{f_c=\frac{c^2}{2\pi\,h}\,\sqrt{\frac{12\,\rho\,(1-\nu^2)}{E}}}{}
+  \ligne{Double paroi, résonance}{}{f_0=\frac{c}{2\pi}\,\sqrt{\frac{\rho_0}{e}\left(\frac{1}{\sigma_1}+\frac{1}{\sigma_2}\right)}}{}
+  \texte{Masse doublée, ou fréquence doublée : $+6\ \mathrm{dB}$. Les graves traversent. À $500\ \mathrm{Hz}$, plaque de plâtre de $10\ \mathrm{kg\cdot m^{-2}}$ : $32\ \mathrm{dB}$ ; béton de $16\ \mathrm{cm}$ : $63\ \mathrm{dB}$. En vrai, $5$ à $10\ \mathrm{dB}$ de moins : le son arrive de biais et contourne la paroi.}
+  \texte{Deux parois valent mieux qu'une de même masse au-dessus de $f_0$ seulement.}
+  \avec{$\sigma=\rho\,h$ masse par unité d'aire, en $\mathrm{kg\cdot m^{-2}}$ ; $h$ épaisseur, $E$ et $\nu$ module d'Young et coefficient de Poisson ; $e$ épaisseur de la lame d'air. Verre de $4\ \mathrm{mm}$ : $f_c=3\ \mathrm{kHz}$.}
+  \condition{incidence normale, paroi mince qui se déplace d'un bloc. Le creux, lui, vient du son rasant ; de biais, à l'angle $\theta$ de la normale, il est à $\frac{f_c}{\sin^2\theta}$.}
+  \dessin{Physique/son_loi_de_masse}
+  \voir{onde-meca-technique-obstacle, son-reflexion}
+  \motscles{isolation phonique, affaiblissement, double vitrage, mur, coïncidence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Sources, ultrasons et Doppler}
+
+\begin{fiche}{son-doppler-oblique}{Doppler en toute direction, source qui passe}
+  \nature{formule}
+  \formule{f'=f\,\frac{c-\vv{v_O}\cdot\vv u}{c-\vv{v_S}\cdot\vv u}}
+  \colonnes{Cas}{Fréquence}{}
+  \ligne{Source seule mobile}{}{f'=\frac{f}{1-\frac vc\cos\theta}}{}
+  \ligne{Vue de côté, $\theta=90^\circ$}{}{f'=f}{}
+  \ligne{Avant et après son passage}{}{\frac{f_{av}}{f_{ar}}=\frac{c+v}{c-v}}{}
+  \ligne{Vitesse, d'après ce rapport $q$}{}{v=c\,\frac{q-1}{q+1}}{}
+  \ligne{Écho sur une cible qui approche}{}{f''=f\,\frac{c+v}{c-v}}{}
+  \texte{Un vent régulier ne change pas la fréquence si source et observateur sont fixes. Plus on est loin de la route, plus le son glisse lentement de $f_{av}$ à $f_{ar}$.}
+  \avec{$\vv u$ vecteur unitaire de la source, à l'émission, vers l'observateur, à la réception ; vitesses par rapport à l'air ; $\theta$ angle de $\vv{v_S}$ avec $\vv u$. Dessin : $f=440\ \mathrm{Hz}$, $v=30\ \mathrm{m\cdot s^{-1}}$, passage à $5$ et à $50\ \mathrm m$ ; à $t=0$, la source est au plus près.}
+  \condition{$v_S<c$.}
+  \dessin{Physique/son_doppler_passage}
+  \voir{son-doppler, son-technique-doppler, relativite-doppler}
+  \motscles{ambulance, train, vitesse d'une voiture, vent, radar, cosinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-source}{Puissance d'une petite source, enceinte}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Source bien plus petite que $\lambda$, qui déplace un débit d'air d'amplitude $Q$ :}
+  \colonnes{Source}{Puissance moyenne}{Directions}
+  \ligne{Monopôle : enceinte fermée, bulle}{}{\mathcal P=\frac{\rho_0\,\omega^2\,Q^2}{8\pi\,c}}{toutes}
+  \ligne{Monopôle contre un mur}{}{\mathcal P=\frac{\rho_0\,\omega^2\,Q^2}{4\pi\,c}}{devant, $+6\ \mathrm{dB}$}
+  \ligne{Dipôle, $+Q$ et $-Q$ écartés de $d$}{}{\mathcal P=\frac{\rho_0\,\omega^4\,Q^2\,d^2}{24\pi\,c^3}}{en $\cos\theta$, rien de côté}
+  \ligne{Dipôle sur monopôle}{}{\frac{(k\,d)^2}{3}}{très faible dans le grave}
+  \texte{Un haut-parleur nu est un dipôle : l'air de l'avant file à l'arrière, le grave disparaît. L'enceinte coupe ce chemin.}
+  \avec{surpression du monopôle à la distance $r$, amplitude : $\frac{\rho_0\,\omega\,Q}{4\pi\,r}$. Membrane d'aire $S$ et d'amplitude $x_m$ : $Q=S\,\omega\,x_m$. Rayon $10\ \mathrm{cm}$, $x_m=1\ \mathrm{mm}$, $100\ \mathrm{Hz}$ : $21\ \mathrm{mW}$, soit $L_W=103\ \mathrm{dB}$.}
+  \condition{$k\,d\ll1$, champ libre.}
+  \dessin{Physique/son_source}
+  \voir{induction-haut-parleur, son-onde-spherique, son-directivite}
+  \motscles{monopôle, dipôle, court-circuit acoustique, baffle, caisson, rayonnement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-directivite}{Directivité d'un piston}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Disque plan de rayon $a$, dans un mur, qui vibre d'un bloc. Loin, rapporté à l'axe :}
+  \formule{D(\theta)=\frac{2\,J_1(k\,a\sin\theta)}{k\,a\sin\theta}}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Bord du faisceau}{}{\sin\theta_1=0{,}61\,\frac\lambda a}{}
+  \ligne{Son partout, si}{}{k\,a<1}{}
+  \ligne{Faisceau encore parallèle jusqu'à}{}{z=\frac{a^2}{\lambda}}{}
+  \texte{Un grand haut-parleur ne sert que le grave : $a=10\ \mathrm{cm}$, toutes les directions sous $550\ \mathrm{Hz}$, un cône de $25^\circ$ à $5\ \mathrm{kHz}$. Sonde d'ultrasons, $a=5\ \mathrm{mm}$, $5\ \mathrm{MHz}$ dans l'eau : $2^\circ$, à partir de $8\ \mathrm{cm}$.}
+  \avec{$\theta$ angle avec l'axe ; $k=\frac{2\pi}{\lambda}$ ; $J_1$ fonction de Bessel. C'est la tache d'Airy. Dessin : niveau par rapport à l'axe, en dB.}
+  \dessin{Physique/son_directivite}
+  \voir{diffraction-airy, bessel-zeros, son-source}
+  \motscles{haut-parleur, faisceau, diffraction, transducteur, champ proche, tweeter}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-echographie}{Échographie et sonar}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{À $3{,}5\ \mathrm{MHz}$, sur $15\ \mathrm{cm}$}
+  \ligne{Profondeur, d'après le retard}{}{d=\frac{c\,\Delta t}{2}}{$\Delta t=0{,}19\ \mathrm{ms}$}
+  \ligne{Détail en profondeur, $n$ périodes émises}{}{\delta z=\frac{n\,\lambda}{2}}{$\lambda=0{,}44\ \mathrm{mm}$ ; $n=3$ : $0{,}7\ \mathrm{mm}$}
+  \ligne{Détail de côté, au foyer $F$}{}{\delta x\simeq\frac{\lambda\,F}{D}}{$D=2\ \mathrm{cm}$ : $3\ \mathrm{mm}$}
+  \ligne{Perte, aller et retour}{}{2\,a\,d}{$74\ \mathrm{dB}$}
+  \ligne{Tirs par seconde, au plus}{}{\frac{c}{2\,d}}{$5\,100$}
+  \texte{Monter en fréquence affine l'image mais rapproche l'horizon : $3\ \mathrm{MHz}$ pour l'abdomen, $10$ et plus pour la peau. Os et air renvoient tout : rien ne se voit derrière.}
+  \avec{$c=1540\ \mathrm{m\cdot s^{-1}}$ dans les tissus ; $D$ largeur de la sonde ; $a\simeq0{,}7\ \mathrm{dB\cdot cm^{-1}\cdot MHz^{-1}}$. Sonar : $1500\ \mathrm{m\cdot s^{-1}}$, fond à $3\ \mathrm{km}$ : $4\ \mathrm s$.}
+  \dessin{Physique/son_echographie}
+  \voir{son-reflexion, son-doppler, son-absorption}
+  \motscles{écho, sonde, transducteur, résolution, télémètre, sondeur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-bulle}{Bulle qui chante, Minnaert}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Le gaz de la bulle est le ressort, l'eau autour est la masse :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Raideur}{}{k=12\pi\,\gamma\,P_0\,a}{}
+  \ligne{Masse d'eau entraînée}{}{m=4\pi\,\rho\,a^3}{}
+  \ligne{Fréquence}{}{f=\frac{1}{2\pi\,a}\,\sqrt{\frac{3\,\gamma\,P_0}{\rho}}}{}
+  \ligne{Air dans l'eau}{}{f\,a\simeq3{,}3\ \mathrm{m\cdot s^{-1}}}{}
+  \texte{Rayon de $1\ \mathrm{mm}$ : $3{,}3\ \mathrm{kHz}$. C'est le bruit d'un ruisseau, d'un verre qu'on remplit. Longueur d'onde dans l'eau : $450$ fois le rayon, la bulle est un monopôle.}
+  \avec{$a$ rayon au repos, $P_0$ pression de l'eau, $\rho$ sa masse volumique, $\gamma$ du gaz ; rayon $a+\xi$, force $-k\,\xi$ sur toute la surface.}
+  \condition{$a$ au-dessus de $0{,}1\ \mathrm{mm}$ : gaz isentropique, tension superficielle négligée.}
+  \dessin{Physique/son_bulle}
+  \voir{son-helmholtz, son-source, point-pulsations}
+  \motscles{Minnaert, cavitation, agent de contraste, résonateur, ruisseau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-refraction}{Rayons sonores courbés, zone d'ombre}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Là où la célérité change avec l'altitude, le son se courbe vers les couches lentes.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Loi de Descartes}{}{\frac{\cos\theta}{c}=\text{cte}}{}
+  \ligne{Rayon de courbure}{}{R=\frac{c}{\abs{\frac{\dd c}{\dd z}}\cos\theta}}{}
+  \ligne{Air calme}{}{\frac{\dd c}{\dd z}=\frac{c}{2\,T}\,\frac{\dd T}{\dd z}}{}
+  \ligne{Zone d'ombre au-delà de}{}{x=\sqrt{2\,R}\left(\sqrt{h_S}+\sqrt{h_O}\right)}{}
+  \texte{\textbf{Jour} : sol chaud, le son monte, zone d'ombre. \textbf{Nuit claire}, ou \textbf{sous le vent} : il retombe, on entend loin. \textbf{Océan} : la célérité est la plus basse vers $1\ \mathrm{km}$ de fond, le son y reste guidé sur des milliers de kilomètres.}
+  \avec{$\theta$ angle du rayon avec l'horizontale ; $T$ en kelvins ; $h_S$, $h_O$ hauteurs de la source et de l'observateur. $-6{,}5\ \mathrm{K\cdot km^{-1}}$ : $R=90\ \mathrm{km}$, ombre à $1{,}2\ \mathrm{km}$ pour deux hauteurs de $2\ \mathrm m$.}
+  \dessin{Physique/son_refraction}
+  \voir{refraction-snell-descartes, refraction-milieu-stratifie, son-celerite}
+  \motscles{gradient de température, vent, sonar, SOFAR, portée du son, mirage sonore}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul et de mesure}
+
+\begin{fiche}{onde-meca-technique-equation}{Établir une équation d'onde}
+  \nature{méthode}
+  \texte{\textbf{1.} Deuxième loi de Newton sur une tranche $[x\,;x+\dd x]$. \textbf{2.} Loi de déformation du milieu. \textbf{3.} Éliminer l'effort. Barre étirée :}
+  \formule{\rho\,S\,\frac{\dpar^2u}{\dpar t^2}=\frac{\dpar N}{\dpar x}}
+  \formule{N=E\,S\,\frac{\dpar u}{\dpar x}}
+  \formule{\frac{\dpar^2u}{\dpar t^2}=\frac E\rho\,\frac{\dpar^2u}{\dpar x^2}}
+  \texte{Lire $c^2$ devant la dérivée en espace. Même marche pour une corde ($T_0\,\frac{\dpar y}{\dpar x}$), un arbre en torsion, une colonne d'air.}
+  \avec{$u(x,t)$ déplacement de la tranche, $N$ traction exercée par la droite sur la gauche.}
+  \dessin{Physique/ondemeca_tranche}
+  \voir{onde-meca-celerites, son-technique-linearisation, rdm-hooke}
+  \motscles{d'Alembert, tranche élémentaire, bilan, propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onde-meca-technique-obstacle}{Réflexion sur un obstacle, masse sur une corde}
+  \nature{méthode}
+  \texte{\textbf{1.} Écrire à gauche l'onde incidente et la réfléchie, à droite la transmise. \textbf{2.} En $x=0$, la corde est continue. \textbf{3.} Newton pour la masse $M$ :}
+  \formule{1+\underline r=\underline t}
+  \formule{M\,\frac{\dpar^2y}{\dpar t^2}=T_0\left(\frac{\dpar y}{\dpar x}\right)_{0^+}-T_0\left(\frac{\dpar y}{\dpar x}\right)_{0^-}}
+  \texte{D'où}
+  \formule{\underline t=\frac{1}{1+\ii\,\dfrac{M\,\omega}{2\,Z}}\qquad\underline r=\underline t-1}
+  \texte{Contrôle : $\abs{\underline r}^2+\abs{\underline t}^2=1$ ; $M\to0$, tout passe ; $M\to+\infty$, bout fixe, $\underline r=-1$. Les graves passent mieux que les aigus. Une cloison se traite de même : $M$ devient $\sigma$.}
+  \avec{$Z=\sqrt{T_0\,\mu}$ ; onde incidente $\e^{\ii(\omega t-kx)}$, amplitude $1$.}
+  \dessin{Physique/ondemeca_obstacle}
+  \voir{corde-jonction, son-loi-de-masse}
+  \motscles{coefficient de réflexion, conditions aux limites, raccordement, filtre passe-bas}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-technique-celerite}{Mesurer la célérité du son}
+  \nature{méthode}
+  \niveau{L1}
+  \colonnes{Montage}{Résultat}{Ce qu'on relève}
+  \ligne{Salve et deux récepteurs}{}{c=\frac d\tau}{retard $\tau$ entre les deux, à la distance $d$}
+  \ligne{Onde continue, on recule le récepteur}{}{c=f\,\frac{d}{n}}{$n$ retours en phase sur la distance $d$}
+  \ligne{Onde stationnaire}{}{c=2\,f\,d}{deux nœuds voisins à $d$}
+  \ligne{Colonne d'air réglable}{}{c=2\,f\,(L_2-L_1)}{deux longueurs de suite qui résonnent}
+  \texte{Compter dix longueurs d'onde d'un coup divise l'erreur par dix. La dernière méthode élimine la correction de bout. Ultrasons de $40\ \mathrm{kHz}$ : $\lambda=8{,}6\ \mathrm{mm}$ dans l'air.}
+  \avec{noter la température : $c$ gagne $0{,}6\ \mathrm{m\cdot s^{-1}}$ par degré.}
+  \dessin{Physique/son_mesure_celerite}
+  \voir{son-celerite, son-kundt, onde-meca-progressive}
+  \motscles{travaux pratiques, ultrasons, oscilloscope, trombone de Koenig, déphasage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-technique-doppler}{Retrouver la formule de Doppler}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Suivre deux bips émis à une période $T$ d'écart. Source qui approche à $v$, distance $d$ au premier bip :}
+  \formule{t_1=\frac dc}
+  \formule{t_2=T+\frac{d-v\,T}{c}}
+  \texte{L'observateur mesure la période $T'=t_2-t_1$ :}
+  \formule{T'=T\left(1-\frac vc\right)\ \Rightarrow\ f'=\frac{f}{1-\frac vc}}
+  \texte{Observateur qui approche, source fixe : il va à la rencontre du second bip, $c\,T'=c\,T-v\,T'$, donc $f'=f\left(1+\frac vc\right)$. Ce n'est pas la même formule : l'air joue un rôle.}
+  \dessin{Physique/son_doppler_bips}
+  \voir{son-doppler, son-doppler-oblique}
+  \motscles{démonstration, période reçue, diagramme d'espace-temps, bip}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-technique-decibels}{Ajouter et retrancher des décibels}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Partir du plus fort, $L_1$, et ajouter selon l'écart $\Delta=L_1-L_2$ :}
+  \formule{L=L_1+10\log\left(1+10^{-\Delta/10}\right)}
+  \formule{\begin{array}{l|ccccccc}\Delta\ (\mathrm{dB})&0&1&2&3&4&6&10\\ \hline \text{à ajouter}&3{,}0&2{,}5&2{,}1&1{,}8&1{,}5&1{,}0&0{,}4\end{array}}
+  \texte{Au-delà de $10\ \mathrm{dB}$ d'écart, le plus faible ne compte plus. Ôter un bruit de fond $L_f$ d'un niveau mesuré $L$ :}
+  \formule{L_s=10\log\left(10^{L/10}-10^{L_f/10}\right)}
+  \texte{Écart mesuré de $3\ \mathrm{dB}$ : ôter $3$ ; de $10\ \mathrm{dB}$ : ôter $0{,}5$.}
+  \condition{sources indépendantes ; deux haut-parleurs au même signal interfèrent.}
+  \dessin{Physique/son_somme_decibels}
+  \voir{son-decibels}
+  \motscles{addition de niveaux, bruit de fond, émergence, plusieurs machines}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}[large]{onde-meca-definition}{Onde mécanique}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Déformation qui se propage de proche en proche dans un milieu, sans transport de matière. Elle transporte énergie et quantité de mouvement. Rien ne passe dans le vide.}
+  \texte{\textbf{Transversale} : la matière bouge en travers de la propagation. Corde, ondes $S$ d'un séisme.}
+  \texte{\textbf{Longitudinale} : la matière bouge le long de la propagation. Son dans un fluide, ressort qu'on comprime, ondes $P$.}
+  \texte{La houle est les deux à la fois : l'eau tourne.}
+  \dessin{Physique/ondemeca_types}
+  \voir{milieux-ondes, vague-orbites, onde-meca-progressive}
+  \motscles{transversale, longitudinale, propagation, perturbation, milieu matériel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{son-hauteur-timbre}{Hauteur, intensité, timbre}
+  \nature{définition}
+  \niveau{L1}
+  \texte{\textbf{Hauteur} : fréquence du fondamental, inverse de la période du son. Grave ou aigu.}
+  \texte{\textbf{Intensité} : amplitude, donc puissance reçue, en décibels. Fort ou faible.}
+  \texte{\textbf{Timbre} : parts des harmoniques, et façon dont le son s'installe. Il distingue une flûte d'un violon sur la même note.}
+  \texte{\textbf{Domaine audible} : de $20\ \mathrm{Hz}$ à $20\ \mathrm{kHz}$ ; infrasons au-dessous, ultrasons au-dessus. Un son pur n'a qu'une fréquence ; un bruit a un spectre continu.}
+  \dessin{Physique/son_timbre}
+  \voir{son-decibels, corde-pincee, fourier-spectres-periodiques}
+  \motscles{fondamental, harmoniques, spectre, son pur, infrason, ultrason}
+  \ajout
+\end{fiche}

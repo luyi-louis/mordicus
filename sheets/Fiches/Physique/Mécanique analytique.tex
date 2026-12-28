@@ -1,0 +1,557 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Mécanique}{Mécanique analytique}
+
+\Rubrique{Équations de Lagrange}
+
+\begin{fiche}{analytique-lagrange}{Équations de Lagrange}
+  \nature{loi}
+  \texte{Le lagrangien, énergie cinétique \textbf{moins} énergie potentielle, donne une équation par coordonnée :}
+  \formule{L=E_c-E_p}
+  \formule{\frac{\dd}{\dd t}\!\left(\frac{\dpar L}{\dpar\dot q_i}\right)-\frac{\dpar L}{\dpar q_i}=0\qquad i=1,\dots,n}
+  \texte{Avec des forces hors de $E_p$, moteur ou frottement, le second membre est $Q_i$, leur force généralisée.}
+  \condition{référentiel galiléen pour calculer $E_c$ ; liaisons parfaites et holonomes ; coordonnées indépendantes.}
+  \avec{$q_i$ coordonnée généralisée, longueur ou angle ; $\dot q_i$ sa dérivée, traitée comme une variable indépendante dans $\dpar$. Les forces de liaison n'apparaissent pas. $L$ en J.}
+  \voir{analytique-coordonnees, analytique-forces-generalisees, analytique-technique-demarche}
+  \motscles{lagrangien, équation du mouvement, Euler-Lagrange, degré de liberté}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-lagrangiens}{Lagrangiens usuels}
+  \nature{formule}
+  \colonnes{Système}{Lagrangien $L$}{}
+  \ligne{Point, cartésiennes}{}{\tfrac12\,m\left(\dot x^2+\dot y^2+\dot z^2\right)-E_p}{}
+  \ligne{Point, cylindriques}{}{\tfrac12\,m\left(\dot r^2+r^2\dot\theta^2+\dot z^2\right)-E_p}{}
+  \ligne{Point, sphériques}{}{\tfrac12\,m\left(\dot r^2+r^2\dot\theta^2+r^2\sin^2\!\theta\,\dot\varphi^2\right)-E_p}{}
+  \ligne{Deux corps, mouvement relatif}{}{\tfrac12\,\mu\,\dot{\vv r}^{\,2}-E_p(r)}{}
+  \ligne{Pendule simple}{}{\tfrac12\,m\,\ell^2\,\dot\theta^2+m\,g\,\ell\cos\theta}{}
+  \ligne{Charge dans un champ}{}{\tfrac12\,m\,v^2-q\,V+q\,\vv v\cdot\vv A}{}
+  \ligne{Référentiel tournant}{}{\tfrac12\,m\,v^2+m\,\vv\omega\cdot(\vv r\wedge\vv v)+\tfrac12\,m\,(\vv\omega\wedge\vv r)^2-E_p}{}
+  \ligne{Particule relativiste}{}{-m\,c^2\sqrt{1-\frac{v^2}{c^2}}-E_p}{}
+  \ligne{Circuit LC}{}{\tfrac12\,\mathcal L\,\dot q^{\,2}-\frac{q^2}{2\,C}}{}
+  \texte{Relativiste, $L$ n'est plus $E_c-E_p$. Dans le référentiel tournant, le deuxième terme donne Coriolis, le troisième la force centrifuge.}
+  \avec{$V$, $\vv A$ potentiels au point où est la charge ; $\vv v$ vitesse dans le référentiel choisi ; $\mu$ masse réduite ; circuit : $q$ charge, $\mathcal L$ inductance.}
+  \voir{analytique-hamiltoniens, particule-chargee-lorentz, point-deux-corps, point-forces-inertie}
+  \motscles{potentiel vecteur, Lorentz, coordonnées sphériques, relativité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-moment-conjugue}{Moment conjugué}
+  \nature{formule}
+  \formule{p_i=\frac{\dpar L}{\dpar\dot q_i}\qquad\dot p_i=\frac{\dpar L}{\dpar q_i}}
+  \texte{Coordonnée absente de $L$, dite \textbf{cyclique} : son moment est constant.}
+  \colonnes{Coordonnée}{Moment conjugué}{Nom}
+  \ligne{Position $x$}{}{p_x=m\,\dot x}{quantité de mouvement}
+  \ligne{Angle $\theta$, polaires}{}{p_\theta=m\,r^2\,\dot\theta}{moment cinétique}
+  \ligne{Position d'une charge}{}{\vv p=m\,\vv v+q\,\vv A}{impulsion, différente de $m\,\vv v$}
+  \ligne{Relativiste}{}{\vv p=\frac{m\,\vv v}{\sqrt{1-v^2/c^2}}}{quantité de mouvement}
+  \avec{$p_i$ en $\mathrm{kg\cdot m\cdot s^{-1}}$ si $q_i$ est une longueur, en $\mathrm{J\cdot s}$ si c'est un angle : le produit $p_i\,q_i$ est toujours une action.}
+  \voir{analytique-integrales-premieres, analytique-technique-routh}
+  \motscles{impulsion généralisée, impulsion canonique, coordonnée cyclique, variable ignorable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-energie-cinetique}{Énergie cinétique en coordonnées généralisées}
+  \nature{formule}
+  \formule{E_c=\tfrac12\sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}(q)\,\dot q_i\,\dot q_j\qquad a_{ij}=\sum_{k=1}^{N}m_k\,\frac{\dpar\vv{r_k}}{\dpar q_i}\cdot\frac{\dpar\vv{r_k}}{\dpar q_j}}
+  \texte{Une conséquence utile :}
+  \formule{\sum_{i=1}^{n}p_i\,\dot q_i=2\,E_c}
+  \texte{En pratique, écrire $\vv{r_k}(q)$, dériver, élever au carré : ne pas oublier les doubles produits.}
+  \condition{liaisons indépendantes du temps. Sinon s'ajoutent $\sum_i b_i\,\dot q_i+c$, avec $b_i=\sum_k m_k\frac{\dpar\vv{r_k}}{\dpar q_i}\cdot\frac{\dpar\vv{r_k}}{\dpar t}$ et $c=\frac12\sum_k m_k\left(\frac{\dpar\vv{r_k}}{\dpar t}\right)^2$ ; et $E_p$ indépendante des vitesses pour la seconde formule.}
+  \avec{$N$ points de masse $m_k$, à la position $\vv{r_k}(q_1,\dots,q_n)$ ; matrice $a$ symétrique, définie positive.}
+  \voir{variables-homogene, analytique-petites-oscillations}
+  \motscles{forme quadratique, matrice de masse, inertie généralisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-forces-generalisees}{Force généralisée}
+  \nature{formule}
+  \formule{Q_i=\sum_{k=1}^{N}\vv{F_k}\cdot\frac{\dpar\vv{r_k}}{\dpar q_i}\qquad\dbar W=\sum_{i=1}^{n}Q_i\,\delta q_i}
+  \colonnes{Force}{Force généralisée}{Remarque}
+  \ligne{Conservative}{}{Q_i=-\frac{\dpar E_p}{\dpar q_i}}{déjà dans $L$}
+  \ligne{Quelconque, $q_i$ angle}{}{Q_i=\mathcal M_\Delta}{moment sur l'axe}
+  \ligne{Frottement fluide}{}{Q_i=-\frac{\dpar D}{\dpar\dot q_i}\quad D=\tfrac12\sum_k\alpha_k\,v_k^2}{dissipation de Rayleigh}
+  \texte{Le plus rapide : faire varier $q_i$ seul de $\delta q_i$, écrire le travail, lire le facteur de $\delta q_i$.}
+  \avec{$Q_i$ en N si $q_i$ est une longueur, en $\mathrm{N\cdot m}$ si c'est un angle ; $\alpha_k$ coefficient de $\vv F=-\alpha_k\,\vv{v_k}$ ; $2D$ puissance perdue.}
+  \dessin{Physique/analytique_force_generalisee}
+  \voir{point-moments, analytique-lagrange}
+  \motscles{travail virtuel, fonction de Rayleigh, couple, moteur, frottement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-multiplicateurs}{Force de liaison, multiplicateurs de Lagrange}
+  \nature{formule}
+  \texte{Garder la coordonnée que la liaison $f(q,t)=0$ supprimerait, et ajouter une inconnue $\lambda$ :}
+  \formule{\frac{\dd}{\dd t}\!\left(\frac{\dpar L}{\dpar\dot q_i}\right)-\frac{\dpar L}{\dpar q_i}=\lambda\,\frac{\dpar f}{\dpar q_i}}
+  \texte{Le second membre \textbf{est} la force de liaison. Pendule, $f=r-\ell$, équation sur $r$ :}
+  \formule{\lambda=-m\left(\ell\,\dot\theta^2+g\cos\theta\right)}
+  \texte{C'est la tension du fil, vers le point d'accroche. Contact à sens unique : il cesse quand $\lambda$ s'annule.}
+  \avec{plusieurs liaisons : $\sum_k\lambda_k\frac{\dpar f_k}{\dpar q_i}$. Liaison sur les vitesses $\sum_i a_i\,\dot q_i=0$ : second membre $\lambda\,a_i$.}
+  \dessin{Physique/analytique_liaison}
+  \voir{variables-extremum-lie, point-technique-decollage}
+  \motscles{réaction, tension, contrainte, liaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-travaux-virtuels}{Travaux virtuels, principe de d'Alembert}
+  \nature{loi}
+  \texte{Équilibre : pour tout petit déplacement compatible avec les liaisons, le travail des forces appliquées est nul.}
+  \formule{\sum_k\vv{F_k}\cdot\delta\vv{r_k}=0}
+  \texte{En mouvement, ajouter les forces d'inertie :}
+  \formule{\sum_k\left(\vv{F_k}-m_k\,\vv{a_k}\right)\cdot\delta\vv{r_k}=0}
+  \texte{Levier : $F_2\,d_2\,\delta\theta-F_1\,d_1\,\delta\theta=0$, donc $F_1\,d_1=F_2\,d_2$, sans connaître la réaction du pivot.}
+  \condition{liaisons parfaites : leurs forces ne travaillent pas dans un déplacement virtuel.}
+  \avec{$\delta\vv{r_k}$ déplacement virtuel, à $t$ fixé ; $\vv{F_k}$ forces appliquées, hors liaisons.}
+  \dessin{Physique/analytique_travaux_virtuels}
+  \voir{solide-statique, analytique-forces-generalisees}
+  \motscles{déplacement virtuel, équilibre, levier, palan, statique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-jauge}{Le lagrangien n'est pas unique}
+  \nature{propriété}
+  \texte{Mêmes équations du mouvement si l'on ajoute la dérivée totale d'une fonction des coordonnées et du temps :}
+  \formule{L'=L+\frac{\dd F(q,t)}{\dd t}}
+  \formule{p_i'=p_i+\frac{\dpar F}{\dpar q_i}}
+  \texte{L'action ne change que d'une constante, $F$ prise aux deux bouts. Multiplier $L$ par un nombre non nul laisse aussi les équations du mouvement inchangées.}
+  \texte{Charge : changer de jauge, $\vv A\to\vv A+\grad\chi$ et $V\to V-\frac{\dpar\chi}{\dpar t}$, revient à $F=q\,\chi$. Le moment $\vv p$ change, la vitesse non.}
+  \voir{maxwell-jauges, analytique-moindre-action}
+  \motscles{dérivée totale, jauge, invariance, équivalence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-coordonnees}{Degrés de liberté, coordonnées généralisées}
+  \nature{définition}
+  \texte{Coordonnées généralisées : des paramètres $q_1,\dots,q_n$, indépendants, qui suffisent à placer tout le système. Leur nombre est celui des degrés de liberté.}
+  \formule{n=3\,N-k}
+  \texte{Un solide libre : $n=6$. Un pendule double dans un plan : $n=2$, les angles $\theta_1$ et $\theta_2$. L'\textbf{espace des configurations} est l'ensemble des $(q_1,\dots,q_n)$ : le mouvement y est celui d'un seul point.}
+  \avec{$N$ points matériels, $k$ liaisons holonomes indépendantes.}
+  \dessin{Physique/analytique_coordonnees}
+  \voir{analytique-holonome, solide-euler}
+  \motscles{paramétrage, espace des configurations, liaison, pendule double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-holonome}{Liaison holonome ou non}
+  \nature{définition}
+  \texte{\textbf{Holonome} : s'écrit entre les positions, et le temps s'il le faut. Elle supprime une coordonnée.}
+  \formule{f(q_1,\dots,q_n,t)=0}
+  \texte{\textbf{Non holonome} : porte sur les vitesses et ne s'intègre pas. Roue verticale qui roule sans glisser sur un plan :}
+  \formule{\dot x=R\,\dot\varphi\cos\theta\qquad\dot y=R\,\dot\varphi\sin\theta}
+  \texte{Toutes les positions restent accessibles, comme pour une voiture qui se gare. En ligne droite, $\theta$ fixe, $x=R\,\varphi$ : la liaison redevient holonome.}
+  \avec{$\varphi$ rotation propre de la roue, $\theta$ direction du plan de la roue, $R$ rayon.}
+  \dessin{Physique/analytique_non_holonome}
+  \voir{analytique-multiplicateurs, solide-glissement}
+  \motscles{contrainte, roulement sans glissement, intégrable, scléronome}
+  \ajout
+\end{fiche}
+
+\Rubrique{Principe de moindre action}
+
+\begin{fiche}{analytique-moindre-action}{Principe de moindre action}
+  \nature{loi}
+  \formule{S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,\dd t}
+  \formule{\delta S=0}
+  \texte{Entre deux positions fixées aux instants $t_1$ et $t_2$, le mouvement réel rend l'action \textbf{stationnaire} : une trajectoire voisine, écartée de $\varepsilon$, ne change $S$ qu'en $\varepsilon^2$. Les équations de Lagrange en sont la traduction.}
+  \avec{$S$ action, en $\mathrm{J\cdot s}$, comme $h$ ; notée aussi $\mathcal A$. $S\gg\hbar$ : seule compte la trajectoire classique.}
+  \dessin{Physique/analytique_chemins}
+  \voir{analytique-lagrange, analytique-action-minimum, quantique-action, optique-fermat}
+  \motscles{Hamilton, Maupertuis, intégrale d'action, variation, stationnaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-euler-lagrange}{Calcul des variations, identité de Beltrami}
+  \nature{formule}
+  \texte{La courbe $y(x)$, extrémités fixées, qui rend $\int F(y,y',x)\,\dd x$ stationnaire :}
+  \formule{\frac{\dd}{\dd x}\!\left(\frac{\dpar F}{\dpar y'}\right)-\frac{\dpar F}{\dpar y}=0}
+  \texte{Si $x$ n'apparaît pas dans $F$, une intégration est déjà faite :}
+  \formule{F-y'\,\frac{\dpar F}{\dpar y'}=\text{cte}}
+  \colonnes{Problème}{$F$}{Courbe}
+  \ligne{Plus court chemin, plan}{}{\sqrt{1+y'^2}}{droite}
+  \ligne{Descente la plus rapide}{}{\sqrt{\frac{1+y'^2}{2\,g\,y}}}{cycloïde}
+  \ligne{Surface de révolution minimale}{}{2\pi\,y\sqrt{1+y'^2}}{chaînette $y=a\ch\frac{x-b}{a}$}
+  \ligne{Rayon lumineux, Fermat}{}{n(y)\sqrt{1+y'^2}}{$n\cos\alpha=\text{cte}$}
+  \avec{$y$ vers le bas pour la descente ; $\alpha$ angle entre le rayon et $(Ox)$ : c'est la loi de Snell-Descartes. Dessin : film de savon entre deux anneaux.}
+  \dessin[.5\linewidth]{Physique/analytique_film_savon}
+  \voir{analytique-technique-brachistochrone, optique-fermat, refraction-milieu-stratifie}
+  \motscles{fonctionnelle, équation d'Euler, extremum, chaînette, film de savon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-action-valeurs}{Action le long du mouvement réel}
+  \nature{formule}
+  \texte{De $x_1$ à $x_2$ en une durée $\tau$ :}
+  \colonnes{Mouvement}{Action $S(x_1,x_2,\tau)$}{}
+  \ligne{Libre}{}{\frac{m\,(x_2-x_1)^2}{2\,\tau}}{}
+  \ligne{Chute, axe vers le haut}{}{\frac{m\,(x_2-x_1)^2}{2\,\tau}-\frac{m\,g\,\tau}{2}\,(x_1+x_2)-\frac{m\,g^2\,\tau^3}{24}}{}
+  \ligne{Oscillateur}{}{\frac{m\,\omega}{2\sin\omega\tau}\left[(x_1^2+x_2^2)\cos\omega\tau-2\,x_1x_2\right]}{}
+  \texte{Dérivée, l'action redonne le mouvement à l'arrivée :}
+  \formule{\frac{\dpar S}{\dpar x_2}=p_2\qquad\frac{\dpar S}{\dpar\tau}=-E}
+  \condition{oscillateur : $\sin\omega\tau\neq0$.}
+  \avec{$p_2$ quantité de mouvement à l'arrivée, $E$ énergie.}
+  \voir{analytique-hamilton-jacobi}
+  \motscles{fonction principale de Hamilton, intégrale de chemin, propagateur, Feynman}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-densite}{Densité lagrangienne d'un champ}
+  \nature{formule}
+  \niveau{M}
+  \texte{Pour un champ $\phi(\vv r,t)$, l'action est une intégrale sur l'espace et le temps, $S=\int\mathcal L\,\dd^3r\,\dd t$ :}
+  \formule{\frac{\dpar}{\dpar t}\,\frac{\dpar\mathcal L}{\dpar(\dpar_t\phi)}+\sum_{j=1}^{3}\frac{\dpar}{\dpar x_j}\,\frac{\dpar\mathcal L}{\dpar(\dpar_j\phi)}=\frac{\dpar\mathcal L}{\dpar\phi}}
+  \colonnes{Champ}{Densité $\mathcal L$}{Équation}
+  \ligne{Corde vibrante}{}{\tfrac12\,\mu\left(\frac{\dpar y}{\dpar t}\right)^2-\tfrac12\,T_0\left(\frac{\dpar y}{\dpar x}\right)^2}{d'Alembert}
+  \ligne{Champ électromagnétique}{}{\frac{\varepsilon_0E^2}{2}-\frac{B^2}{2\,\mu_0}-\rho\,V+\vv j\cdot\vv A}{Maxwell-Gauss et Maxwell-Ampère}
+  \avec{champ électromagnétique : les variables sont $V$ et $\vv A$, avec $\vv E=-\grad V-\frac{\dpar\vv A}{\dpar t}$ et $\vv B=\rot\vv A$ ; les deux autres équations de Maxwell sont alors automatiques. Corde : une dimension d'espace, $\mathcal L$ en $\mathrm{J\cdot m^{-1}}$.}
+  \voir{corde-equation, corde-energie, maxwell-potentiels}
+  \motscles{théorie des champs, milieu continu, équation d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-action-minimum}{Stationnaire, pas toujours minimale}
+  \nature{propriété}
+  \texte{L'action est minimale sur une durée assez courte, pas au-delà. Oscillateur, trajectoire écartée de $\varepsilon\sin\frac{\pi t}{\tau}$ :}
+  \formule{S-S_0=\frac{m\,\tau\,\varepsilon^2}{4}\left(\frac{\pi^2}{\tau^2}-\omega^2\right)}
+  \texte{$\tau<\frac T2$ : minimum. $\tau>\frac T2$ : cette trajectoire voisine a une action plus petite ; d'autres, qui ondulent plus, l'ont plus grande : c'est un \textbf{col}. Jamais un maximum.}
+  \avec{$S_0$ action du mouvement réel, $T=\frac{2\pi}{\omega}$ ; dessin : durées $\tau$ de $\frac T4$, $\frac T2$ et $0{,}7\,T$, $a$ longueur de référence.}
+  \dessin{Physique/analytique_action_minimum}
+  \voir{analytique-moindre-action}
+  \motscles{seconde variation, minimum, point conjugué, demi-période}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équations de Hamilton}
+
+\begin{fiche}{analytique-hamilton}{Hamiltonien, équations de Hamilton}
+  \nature{loi}
+  \formule{H(q,p,t)=\sum_{i=1}^{n}p_i\,\dot q_i-L}
+  \formule{\dot q_i=\frac{\dpar H}{\dpar p_i}\qquad\dot p_i=-\frac{\dpar H}{\dpar q_i}}
+  \texte{$2n$ équations du premier ordre au lieu de $n$ du second. L'état $(q,p)$ se déplace le long des lignes $H=\text{cte}$ : par un point ne passe qu'une trajectoire.}
+  \condition{remplacer toutes les vitesses $\dot q_i$ par les moments $p_i$ \textbf{avant} de dériver $H$ ; $H$ sans le temps pour rester sur une ligne.}
+  \avec{$p_i=\frac{\dpar L}{\dpar\dot q_i}$ ; de plus $\frac{\dd H}{\dd t}=\frac{\dpar H}{\dpar t}=-\frac{\dpar L}{\dpar t}$.}
+  \dessin{Physique/analytique_hamilton_champ}
+  \voir{thermo-legendre, analytique-energie-ou-non, point-portrait-phase}
+  \motscles{équations canoniques, espace des phases, transformation de Legendre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-hamiltoniens}{Hamiltoniens usuels}
+  \nature{formule}
+  \colonnes{Système}{Hamiltonien $H$}{}
+  \ligne{Point dans un potentiel}{}{\frac{p^2}{2\,m}+E_p(\vv r)}{}
+  \ligne{Point, sphériques}{}{\frac1{2\,m}\left(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\varphi^2}{r^2\sin^2\!\theta}\right)+E_p}{}
+  \ligne{Oscillateur harmonique}{}{\frac{p^2}{2\,m}+\tfrac12\,m\,\omega^2q^2}{}
+  \ligne{Pendule simple}{}{\frac{p_\theta^2}{2\,m\,\ell^2}-m\,g\,\ell\cos\theta}{}
+  \ligne{Charge dans un champ}{}{\frac{\left(\vv p-q\,\vv A\right)^2}{2\,m}+q\,V}{}
+  \ligne{Référentiel tournant}{}{\frac{p^2}{2\,m}-\vv\omega\cdot\vv\sigma+E_p}{}
+  \ligne{Particule relativiste}{}{\sqrt{p^2c^2+m^2c^4}+E_p}{}
+  \avec{$\vv\sigma=\vv r\wedge\vv p$ ; dans le référentiel tournant, $\vv p=m\,(\vv v+\vv\omega\wedge\vv r)$. En quantique, $\vv p$ devient l'opérateur $-\ii\hbar\grad$.}
+  \voir{analytique-lagrangiens, quantique-schrodinger}
+  \motscles{couplage minimal, énergie, impulsion, opérateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-crochets}{Crochets de Poisson}
+  \nature{formule}
+  \formule{\{f,g\}=\sum_{i=1}^{n}\left(\frac{\dpar f}{\dpar q_i}\,\frac{\dpar g}{\dpar p_i}-\frac{\dpar f}{\dpar p_i}\,\frac{\dpar g}{\dpar q_i}\right)}
+  \formule{\frac{\dd f}{\dd t}=\{f,H\}+\frac{\dpar f}{\dpar t}}
+  \colonnes{Règle}{Expression}{}
+  \ligne{Antisymétrie, d'où $\{f,f\}=0$}{}{\{f,g\}=-\{g,f\}}{}
+  \ligne{Produit}{}{\{f,g\,h\}=\{f,g\}\,h+g\,\{f,h\}}{}
+  \ligne{Jacobi}{}{\{f,\{g,h\}\}+\{g,\{h,f\}\}+\{h,\{f,g\}\}=0}{}
+  \ligne{Hamilton, position}{}{\dot q_i=\{q_i,H\}}{}
+  \ligne{Hamilton, moment}{}{\dot p_i=\{p_i,H\}}{}
+  \texte{$f$ sans le temps est conservée si et seulement si $\{f,H\}=0$. Si $f$ et $g$ sont conservées, $\{f,g\}$ l'est aussi (Poisson).}
+  \avec{certains livres prennent le signe opposé ; ici $\{q,p\}=1$.}
+  \voir{analytique-crochets-usuels, analytique-integrales-premieres}
+  \motscles{constante du mouvement, algèbre, évolution, commutateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-crochets-usuels}{Crochets usuels et commutateurs}
+  \nature{formule}
+  \colonnes{Grandeurs}{Crochet}{Remarque}
+  \ligne{Position et moment}{}{\{q_i,p_j\}=\delta_{ij}}{}
+  \ligne{Positions entre elles, moments entre eux}{}{\{q_i,q_j\}=\{p_i,p_j\}=0}{}
+  \ligne{Fonction $f(q,p)$ et moment}{}{\{f,p_i\}=\frac{\dpar f}{\dpar q_i}}{dérive selon $q_i$}
+  \ligne{Position et fonction $f(q,p)$}{}{\{q_i,f\}=\frac{\dpar f}{\dpar p_i}}{dérive selon $p_i$}
+  \ligne{Moment cinétique}{}{\{\sigma_x,\sigma_y\}=\sigma_z}{et permutations circulaires}
+  \ligne{Moment cinétique et norme}{}{\{\sigma_z,\sigma^2\}=0}{}
+  \ligne{Moment cinétique et abscisse}{}{\{\sigma_z,x\}=y}{de même $\{\sigma_z,p_x\}=p_y$}
+  \ligne{Moment cinétique et ordonnée}{}{\{\sigma_z,y\}=-x}{de même $\{\sigma_z,p_y\}=-p_x$}
+  \ligne{Charge, champ magnétique}{}{\{m\,v_x,m\,v_y\}=q\,B_z}{}
+  \texte{Passage à la mécanique quantique, règle de Dirac :}
+  \formule{\{f,g\}\ \longrightarrow\ \frac{1}{\ii\hbar}\left[\hat f,\hat g\right]}
+  \avec{ainsi $[\hat x,\hat p_x]=\ii\hbar$ ; $\delta_{ij}=1$ si $i=j$, $0$ sinon ; $\vv\sigma=\vv r\wedge\vv p$.}
+  \voir{quantique-moment-cinetique, quantique-heisenberg}
+  \motscles{commutateur, quantification canonique, Dirac, symbole de Kronecker}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-canonique}{Transformations canoniques, fonctions génératrices}
+  \nature{formule}
+  \niveau{M}
+  \texte{Changer $(q,p)$ en $(Q,P)$ en gardant la forme des équations de Hamilton. À un degré de liberté, il faut et il suffit que}
+  \formule{\{Q,P\}=1}
+  \texte{Une fonction génératrice $F_i$ en fournit une, avec le nouvel hamiltonien $H+\frac{\dpar F_i}{\dpar t}$ :}
+  \formule{\begin{array}{c|cc}\text{Fonction}&\text{Ancienne variable}&\text{Nouvelle variable}\\ \hline F_1(q,Q,t)&p=\dfrac{\dpar F_1}{\dpar q}&P=-\dfrac{\dpar F_1}{\dpar Q}\\[9pt] F_2(q,P,t)&p=\dfrac{\dpar F_2}{\dpar q}&Q=\dfrac{\dpar F_2}{\dpar P}\\[9pt] F_3(p,Q,t)&q=-\dfrac{\dpar F_3}{\dpar p}&P=-\dfrac{\dpar F_3}{\dpar Q}\\[9pt] F_4(p,P,t)&q=-\dfrac{\dpar F_4}{\dpar p}&Q=\dfrac{\dpar F_4}{\dpar P}\end{array}}
+  \texte{Oscillateur, $F_1=\frac12\,m\,\omega\,q^2\cotan Q$ : $H$ ne dépend plus que de $P$, et $Q$ avance à vitesse constante.}
+  \colonnes{Oscillateur}{Expression}{}
+  \ligne{Position}{}{q=\sqrt{\frac{2\,P}{m\,\omega}}\,\sin Q}{}
+  \ligne{Moment}{}{p=\sqrt{2\,m\,\omega\,P}\,\cos Q}{}
+  \ligne{Hamiltonien}{}{H=\omega\,P}{}
+  \avec{$F_2=q\,P$ : identité. $n$ degrés de liberté : $\{Q_i,P_j\}=\delta_{ij}$, $\{Q_i,Q_j\}=\{P_i,P_j\}=0$.}
+  \dessin[.62\linewidth]{Physique/analytique_canonique}
+  \voir{analytique-action-angle, thermo-legendre}
+  \motscles{changement de variables, symplectique, génératrice, jacobien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-hamilton-jacobi}{Équation de Hamilton-Jacobi}
+  \nature{formule}
+  \niveau{M}
+  \texte{Une seule équation, pour l'action $S(q,t)$ :}
+  \formule{\frac{\dpar S}{\dpar t}+H\!\left(q,\frac{\dpar S}{\dpar q},t\right)=0}
+  \colonnes{$H$ sans le temps}{Relation}{}
+  \ligne{Séparation}{}{S=W(q)-E\,t}{}
+  \ligne{Équation d'un point}{}{\left(\grad W\right)^2=2\,m\,(E-E_p)}{}
+  \ligne{Quantité de mouvement}{}{\vv p=\grad W}{}
+  \ligne{Horaire}{}{t-t_0=\frac{\dpar W}{\dpar E}}{}
+  \texte{Les trajectoires coupent les surfaces $W=\text{cte}$ à angle droit, comme les rayons les surfaces d'onde : $\sqrt{2\,m\,(E-E_p)}$ joue le rôle de l'indice.}
+  \avec{$W$ action réduite. En quantique, $\psi\simeq\sqrt{\rho}\;\e^{\ii S/\hbar}$ quand la longueur d'onde est petite.}
+  \dessin{Physique/analytique_hamilton_jacobi}
+  \voir{optique-fermat, quantique-de-broglie}
+  \motscles{eikonale, action réduite, séparation des variables, WKB}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-action-angle}{Variables action et angle}
+  \nature{formule}
+  \niveau{M}
+  \texte{Mouvement périodique à un degré de liberté : l'action est l'aire entourée dans l'espace des phases, sur $2\pi$.}
+  \formule{J=\frac1{2\pi}\oint p\,\dd q}
+  \formule{\omega=\frac{\dd H}{\dd J}}
+  \formule{\phi=\omega\,t+\phi_0}
+  \colonnes{Système}{Énergie}{Pulsation}
+  \ligne{Oscillateur harmonique}{}{H=\omega\,J}{la même à toute énergie}
+  \ligne{Mur à mur, largeur $a$}{}{H=\frac{\pi^2J^2}{2\,m\,a^2}}{$\propto\sqrt E$}
+  \ligne{Kepler}{}{H=-\frac{G^2M^2m^3}{2\,(J_r+J_\theta)^2}}{$\omega_r=\omega_\theta$ : orbite fermée}
+  \texte{La pulsation sans résoudre le mouvement. Poser $J=n\,\hbar$ donne les niveaux de Bohr.}
+  \avec{$\phi$ angle conjugué de $J$ ; $J$ en $\mathrm{J\cdot s}$ ; Kepler : $J_\theta=\norme{\vv\sigma}$, $J_r=\frac1{2\pi}\oint p_r\,\dd r$.}
+  \dessin[.36\linewidth]{Physique/analytique_action_aire}
+  \voir{analytique-adiabatique, quantique-bohr-postulats, point-mouvement-conservatif}
+  \motscles{Bohr-Sommerfeld, système intégrable, période, tore}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-liouville}{Théorème de Liouville}
+  \nature{théorème}
+  \texte{Un ensemble de conditions initiales se déforme en avançant, son volume dans l'espace des phases ne change pas. La densité $\rho$ d'une assemblée de systèmes vérifie}
+  \formule{\frac{\dd\rho}{\dd t}=\frac{\dpar\rho}{\dpar t}+\{\rho,H\}=0}
+  \condition{mouvement hamiltonien, même si $H$ dépend du temps. Avec un frottement fluide, l'aire décroît en $\e^{-\omega_0t/Q}$.}
+  \avec{volume $\dd q_1\cdots\dd q_n\,\dd p_1\cdots\dd p_n$. En optique : la conservation de l'étendue d'un faisceau. Dessin : pendule, aire égale aux trois instants.}
+  \dessin{Physique/analytique_liouville}
+  \voir{point-portrait-phase, analytique-crochets}
+  \motscles{espace des phases, incompressible, mécanique statistique, étendue optique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-adiabatique}{Invariant adiabatique}
+  \nature{propriété}
+  \niveau{M}
+  \texte{Un paramètre change \textbf{lentement}, sur beaucoup de périodes : l'énergie change, l'action $J$ non.}
+  \colonnes{Système}{Reste constant}{}
+  \ligne{Oscillateur}{}{\frac E\omega}{}
+  \ligne{Pendule qu'on raccourcit}{}{\theta_{max}\,\ell^{3/4}}{}
+  \ligne{Balle entre deux murs}{}{v\,a}{}
+  \ligne{Charge, champ magnétique}{}{\frac{v_\perp^2}{B}}{}
+  \condition{variation petite pendant une période ; mouvement loin d'une séparatrice.}
+  \avec{$a$ distance des murs, $v_\perp$ vitesse perpendiculaire à $\vv B$ : c'est l'effet de miroir magnétique. Dessin : de $1\ \mathrm m$ à $0{,}4\ \mathrm m$ en $40\ \mathrm s$, $\theta_{max}$ double.}
+  \dessin{Physique/analytique_adiabatique}
+  \voir{analytique-action-angle, particule-chargee-cyclotron}
+  \motscles{transformation lente, miroir magnétique, Ehrenfest}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-energie-ou-non}{Hamiltonien et énergie}
+  \nature{propriété}
+  \texte{Deux questions distinctes. $H$ est-il conservé ? Oui si $L$ ne contient pas $t$. $H$ est-il l'énergie $E_c+E_p$ ? Oui si les liaisons ne dépendent pas du temps, et $E_p$ pas des vitesses.}
+  \formule{\begin{array}{c|cc}&H\text{ conservé}&H=E_c+E_p\\ \hline\text{pendule}&\text{oui}&\text{oui}\\ \text{ressort de raideur }k(t)&\text{non}&\text{oui}\\ \text{bille, cerceau tournant}&\text{oui}&\text{non}\\ \text{pendule de longueur }\ell(t)&\text{non}&\text{non}\end{array}}
+  \avec{cerceau tournant à $\omega$ imposée : $E-H=m\,\omega^2R^2\sin^2\theta$ ; le moteur fournit ou reprend l'énergie. $H$ s'appelle alors intégrale de Jacobi.}
+  \voir{analytique-hamilton, analytique-technique-anneau, point-theoremes-energie}
+  \motscles{intégrale de Jacobi, conservation, énergie mécanique, liaison mobile}
+  \ajout
+\end{fiche}
+
+\Rubrique{Symétries et conservations}
+
+\begin{fiche}{analytique-integrales-premieres}{Une symétrie, une grandeur conservée}
+  \nature{formule}
+  \colonnes{$L$ ne change pas par}{Se conserve}{Nom}
+  \ligne{Translation selon $\vv u$}{}{\vv P\cdot\vv u}{quantité de mouvement}
+  \ligne{Rotation autour de $(O,\vv u)$}{}{\vv{\sigma_O}\cdot\vv u}{moment cinétique}
+  \ligne{Décalage dans le temps}{}{\sum_{i=1}^{n}p_i\,\dot q_i-L}{énergie}
+  \ligne{Décalage de $q_i$ seul}{}{p_i}{moment conjugué, $q_i$ cyclique}
+  \ligne{Changement de référentiel galiléen}{}{m\,\vv{OG}-\vv P\,t}{centre de masse}
+  \texte{Regarder les symétries avant de calculer : chaque constante enlève une intégration. Fil infini, uniforme, selon $z$ : $p_z$, $\sigma_z$ et l'énergie.}
+  \avec{$\vv P$ quantité de mouvement totale, $m$ masse totale ; pour le changement de référentiel, $L$ change d'une dérivée totale. Décalage dans le temps : cette grandeur est $E_c+E_p$ si les liaisons ne dépendent pas du temps.}
+  \dessin[.95\linewidth]{Physique/analytique_symetries}
+  \voir{analytique-noether, analytique-energie-ou-non}
+  \motscles{invariance, loi de conservation, intégrale première, homogénéité, isotropie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-noether}{Théorème de Noether}
+  \nature{théorème}
+  \texte{Si la petite transformation $q_i\to q_i+\varepsilon\,K_i(q,t)$ ne change $L$, au premier ordre, que d'une dérivée totale $\varepsilon\,\frac{\dd F}{\dd t}$, alors une grandeur se conserve :}
+  \formule{I=\sum_{i=1}^{n}p_i\,K_i-F=\text{cte}}
+  \texte{Rotation dans le plan : $K_x=-y$, $K_y=x$, $F=0$, donc $I=x\,p_y-y\,p_x=\sigma_z$.}
+  \texte{Chute libre, $K_z=1$ : $L$ change de $-m\,g$, dérivée de $F=-m\,g\,t$, donc $I=m\,\dot z+m\,g\,t$ : la vitesse, sans intégrer.}
+  \condition{symétrie \textbf{continue}, réglée par un paramètre $\varepsilon$ : une réflexion dans un miroir ne donne rien.}
+  \voir{analytique-integrales-premieres, analytique-jauge}
+  \motscles{symétrie continue, courant conservé, invariance, Emmy Noether}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-similitude}{Similitude mécanique}
+  \nature{propriété}
+  \texte{Énergie potentielle homogène de degré $k$, $E_p(\alpha\,\vv r)=\alpha^k\,E_p(\vv r)$ : agrandir une trajectoire en donne une autre, avec les durées}
+  \formule{\frac{t'}{t}=\left(\frac{\ell'}{\ell}\right)^{1-k/2}}
+  \colonnes{Énergie potentielle}{Durée}{Loi}
+  \ligne{Newton, $k=-1$}{}{T\propto a^{3/2}}{troisième loi de Kepler}
+  \ligne{Pesanteur, $k=1$}{}{t\propto\sqrt h}{chute libre}
+  \ligne{Ressort, $k=2$}{}{T=\text{cte}}{oscillations isochrones}
+  \avec{$\ell'$ et $\ell$ deux longueurs homologues, $t'$ et $t$ les durées correspondantes.}
+  \dessin[.42\linewidth]{Physique/analytique_similitude}
+  \voir{point-kepler, point-viriel}
+  \motscles{loi d'échelle, homogène, changement d'échelle, isochronisme}
+  \ajout
+\end{fiche}
+
+\Rubrique{Petites oscillations}
+
+\begin{fiche}{analytique-petites-oscillations}{Petites oscillations à $n$ degrés de liberté}
+  \nature{formule}
+  \texte{Près d'un équilibre stable, avec $x_i=q_i-q_{i,eq}$ :}
+  \formule{L\simeq\tfrac12\;{}^{t}\!\dot X\,M\,\dot X-\tfrac12\;{}^{t}\!X\,K\,X}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Masses}{}{M_{ij}=a_{ij}(q_{eq})}{}
+  \ligne{Raideurs}{}{K_{ij}=\left(\frac{\dpar^2E_p}{\dpar q_i\,\dpar q_j}\right)_{eq}}{}
+  \ligne{Pulsations propres}{}{\det\left(K-\omega^2M\right)=0}{}
+  \ligne{Un seul degré}{}{\omega=\sqrt{\frac{E_p''(q_{eq})}{a(q_{eq})}}}{}
+  \ligne{Plus basse pulsation, majorée}{}{\omega_1^2\leq\frac{{}^{t}\!X\,K\,X}{{}^{t}\!X\,M\,X}}{}
+  \texte{Développer $E_c$ et $E_p$ à l'ordre 2, lire les deux matrices, sans écrire une seule équation du mouvement. La dernière ligne, vraie pour toute colonne $X\neq0$, estime $\omega_1$ avec une forme devinée (Rayleigh).}
+  \condition{$K$ définie positive : équilibre stable (Lagrange-Dirichlet).}
+  \avec{$a_{ij}$ coefficients de l'énergie cinétique ; dessin : deux oscillateurs couplés identiques, lignes $E_p=\text{cte}$ et leurs axes, les deux modes.}
+  \dessin[.4\linewidth]{Physique/analytique_petites_oscillations}
+  \voir{oscillateurs-modes-propres, analytique-energie-cinetique, point-voisinage-equilibre}
+  \motscles{linéarisation, modes propres, quotient de Rayleigh, hessienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-pendule-double}{Pendule double}
+  \nature{formule}
+  \formule{\begin{aligned}L=\;&\tfrac12\,(m_1+m_2)\,\ell_1^2\,\dot\theta_1^2+\tfrac12\,m_2\,\ell_2^2\,\dot\theta_2^2+m_2\,\ell_1\ell_2\,\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\\&+(m_1+m_2)\,g\,\ell_1\cos\theta_1+m_2\,g\,\ell_2\cos\theta_2\end{aligned}}
+  \texte{Petits angles, pulsations propres :}
+  \formule{m_1\,\ell_1\ell_2\,\omega^4-(m_1+m_2)\,g\,(\ell_1+\ell_2)\,\omega^2+(m_1+m_2)\,g^2=0}
+  \colonnes{Masses et longueurs égales}{Pulsation}{Forme}
+  \ligne{Mode lent}{}{\omega^2=\left(2-\sqrt2\right)\frac g\ell}{$\theta_2=\sqrt2\,\theta_1$, en phase}
+  \ligne{Mode rapide}{}{\omega^2=\left(2+\sqrt2\right)\frac g\ell}{$\theta_2=-\sqrt2\,\theta_1$, en opposition}
+  \texte{Aux grands angles, mouvement \textbf{chaotique} : deux départs presque identiques se séparent très vite.}
+  \avec{$\theta_1$, $\theta_2$ comptés depuis la verticale ; $m_1$ en haut.}
+  \dessin[.5\linewidth]{Physique/analytique_pendule_double}
+  \voir{analytique-coordonnees, analytique-petites-oscillations}
+  \motscles{chaos, modes propres, sensibilité aux conditions initiales}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{analytique-technique-routh}{Éliminer une coordonnée cyclique}
+  \nature{méthode}
+  \texte{\textbf{Piège} : ne jamais remplacer $\dot\theta$ par $\frac{\sigma}{m\,r^2}$ dans $L$, le signe de la barrière serait faux. Le remplacer dans l'équation sur $r$, ou dans la fonction de Routh :}
+  \formule{R=L-p_\theta\,\dot\theta}
+  \texte{Force centrale, $p_\theta=m\,r^2\,\dot\theta=\sigma$ constant :}
+  \formule{R=\tfrac12\,m\,\dot r^2-\frac{\sigma^2}{2\,m\,r^2}-E_p(r)}
+  \texte{$R$ sert de lagrangien pour $r$ seul. La barrière centrifuge s'ajoute à $E_p$, avec le bon signe. Dans $H$, au contraire, la substitution est permise.}
+  \voir{point-energie-effective, analytique-moment-conjugue}
+  \motscles{fonction de Routh, coordonnée ignorable, potentiel effectif, réduction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{analytique-technique-demarche}{Mettre en équation, pendule sur un chariot}
+  \nature{méthode}
+  \texte{\textbf{1.} Choisir les $q_i$ : ici $x$ et $\theta$. \textbf{2.} Écrire les positions, dériver, élever au carré :}
+  \formule{L=\tfrac12\,(M+m)\,\dot x^2+m\,\ell\,\dot x\,\dot\theta\cos\theta+\tfrac12\,m\,\ell^2\dot\theta^2+m\,g\,\ell\cos\theta}
+  \texte{\textbf{3.} Chercher les symétries : pas de $x$ dans $L$, donc}
+  \formule{(M+m)\,\dot x+m\,\ell\,\dot\theta\cos\theta=\text{cte}}
+  \texte{\textbf{4.} Équation de Lagrange sur $\theta$, puis petits angles :}
+  \formule{\ddot x\cos\theta+\ell\,\ddot\theta+g\sin\theta=0\ \Rightarrow\ \omega=\sqrt{\frac{(M+m)\,g}{M\,\ell}}}
+  \texte{\textbf{5.} Contrôler : $M\to\infty$ rend le pendule simple.}
+  \avec{$M$ chariot, sans frottement ; $m$ masse au bout du fil.}
+  \dessin{Physique/analytique_chariot}
+  \voir{analytique-lagrange, point-technique-demarche}
+  \motscles{démarche, exemple, chariot, pont roulant, recette}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{analytique-technique-anneau}{Bille sur un cerceau qui tourne}
+  \nature{méthode}
+  \texte{Cerceau vertical, tourné à $\omega$ constante autour de son diamètre vertical. Un degré de liberté, $\theta$ ; dans $L$, le terme de rotation passe du côté de $E_p$ :}
+  \formule{L=\tfrac12\,m\,R^2\,\dot\theta^2-E_{p,\text{eff}}}
+  \formule{E_{p,\text{eff}}=-m\,g\,R\cos\theta-\tfrac12\,m\,\omega^2R^2\sin^2\theta}
+  \texte{Chercher les minimums de $E_{p,\text{eff}}$. Le bas est stable tant que $\omega<\sqrt{\frac gR}$ ; au-delà, la bille monte à droite ou à gauche :}
+  \formule{\cos\theta_{eq}=\frac{g}{\omega^2R}}
+  \texte{Petites oscillations : $\sqrt{\frac gR-\omega^2}$ autour du bas, $\sqrt{\omega^2-\frac{g^2}{\omega^2R^2}}$ autour de $\theta_{eq}$. Les deux s'annulent au seuil : c'est une \textbf{bifurcation}.}
+  \avec{sans frottement. $R=10\ \mathrm{cm}$ : seuil à $9{,}9\ \mathrm{rad\cdot s^{-1}}$, $1{,}6$ tour par seconde. Dessin : bilan des forces dans le référentiel du cerceau.}
+  \dessin[.32\linewidth]{Physique/analytique_anneau}
+  \dessin[.46\linewidth]{Physique/analytique_anneau_bifurcation}
+  \voir{point-stabilite, analytique-energie-ou-non}
+  \motscles{bifurcation, brisure de symétrie, régulateur à boules, équilibre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-technique-brachistochrone}{Descente la plus rapide, la brachistochrone}
+  \nature{méthode}
+  \texte{Vitesse par l'énergie, $v=\sqrt{2\,g\,y}$, $y$ vers le bas. Durée à rendre minimale :}
+  \formule{t=\int_0^{x_B}\sqrt{\frac{1+y'^2}{2\,g\,y}}\,\dd x}
+  \texte{$x$ n'y figure pas : identité de Beltrami.}
+  \formule{y\left(1+y'^2\right)=2\,R}
+  \texte{Poser $y=R\,(1-\cos u)$ : c'est une cycloïde.}
+  \formule{x=R\,(u-\sin u)\qquad t=u_B\sqrt{\frac Rg}}
+  \avec{départ sans vitesse, sans frottement ; $R$ et $u_B$ par le passage en $B$. Dessin : $x_B=3\ \mathrm m$, $y_B=1{,}6\ \mathrm m$, $R=0{,}81\ \mathrm m$ ; elle descend sous $B$ avant de remonter.}
+  \dessin{Physique/analytique_brachistochrone}
+  \voir{analytique-euler-lagrange, plan-courbes-usuelles}
+  \motscles{cycloïde, Bernoulli, tautochrone, temps minimal, toboggan}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{analytique-technique-toupie}{Toupie de Lagrange}
+  \nature{méthode}
+  \texte{Angles d'Euler, pointe fixe, axe de symétrie :}
+  \formule{L=\tfrac12\,J_1\left(\dot\theta^2+\dot\psi^2\sin^2\theta\right)+\tfrac12\,J_3\left(\dot\varphi+\dot\psi\cos\theta\right)^2-m\,g\,d\cos\theta}
+  \texte{$\psi$ et $\varphi$ absents : $p_\psi$ et $p_\varphi$ constants. Reste un mouvement sur $\theta$, dans}
+  \formule{E_{p,\text{eff}}(\theta)=\frac{\left(p_\psi-p_\varphi\cos\theta\right)^2}{2\,J_1\sin^2\theta}+m\,g\,d\cos\theta}
+  \texte{$\theta$ oscille entre deux valeurs, la \textbf{nutation}. Droite, la toupie tient si elle tourne assez vite :}
+  \formule{\left(J_3\,\omega\right)^2>4\,J_1\,m\,g\,d}
+  \avec{$J_3$ moment d'inertie autour de l'axe propre, $J_1$ autour d'un axe perpendiculaire passant par la pointe ; $d$ de la pointe à $G$ ; $\omega=\dot\varphi+\dot\psi\cos\theta$, constante. Dessin : trace de l'axe sur une sphère, départ à $38^\circ$, selon la poussée initiale.}
+  \dessin[.95\linewidth]{Physique/analytique_toupie}
+  \voir{solide-gyroscope, solide-euler}
+  \motscles{nutation, précession, toupie dormante, angles d'Euler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analytique-technique-kapitza}{Pendule renversé stabilisé par vibration}
+  \nature{méthode}
+  \niveau{M}
+  \texte{Point d'accroche secoué verticalement, $a\cos\Omega t$, vite et peu. Séparer un mouvement lent et un petit tremblement, moyenner : le tremblement ajoute une énergie potentielle.}
+  \formule{E_{p,\text{eff}}(\theta)=-m\,g\,\ell\cos\theta+\frac{m\,a^2\,\Omega^2}{4}\sin^2\theta}
+  \texte{La position haute, $\theta=\pi$, devient un minimum si}
+  \formule{a^2\,\Omega^2>2\,g\,\ell}
+  \condition{$a\ll\ell$ et $\Omega\gg\sqrt{\frac g\ell}$.}
+  \avec{$\theta$ depuis le bas. $\ell=20\ \mathrm{cm}$, $a=1\ \mathrm{cm}$ : à partir de $32\ \mathrm{Hz}$. Dessin : $a^2\Omega^2=6\,g\,\ell$.}
+  \dessin{Physique/analytique_kapitza}
+  \voir{point-stabilite}
+  \motscles{Kapitza, moyenne, stabilisation dynamique, piège de Paul}
+  \ajout
+\end{fiche}

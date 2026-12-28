@@ -1,0 +1,436 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Mécanique}{Frottement et contact}
+
+\Rubrique{Frottement de glissement}
+
+\begin{fiche}{frottement-coefficients}{Coefficients de frottement usuels}
+  \nature{formule}
+  \colonnes{Surfaces}{$\mu_s$, adhérence}{$\mu_d$, glissement}
+  \ligne{Acier et acier, secs}{}{0{,}6\text{ à }0{,}8}{$0{,}4$ à $0{,}6$}
+  \ligne{Acier et acier, graissés}{}{0{,}1\text{ à }0{,}2}{$0{,}05$ à $0{,}15$}
+  \ligne{Aluminium et acier}{}{0{,}61}{$0{,}47$}
+  \ligne{Cuivre et acier}{}{0{,}53}{$0{,}36$}
+  \ligne{Caoutchouc et béton sec}{}{0{,}9\text{ à }1}{$0{,}6$ à $0{,}85$}
+  \ligne{Caoutchouc et béton mouillé}{}{0{,}3\text{ à }0{,}75}{$0{,}3$ à $0{,}6$}
+  \ligne{Bois et bois}{}{0{,}25\text{ à }0{,}6}{$0{,}2$ à $0{,}45$}
+  \ligne{Verre et verre}{}{0{,}9\text{ à }1}{$0{,}4$}
+  \ligne{PTFE et acier}{}{0{,}04\text{ à }0{,}2}{$0{,}04$}
+  \ligne{Acier et glace}{}{0{,}03}{$0{,}02$}
+  \ligne{Cartilage d'une articulation}{}{0{,}01}{$0{,}003$}
+  \texte{Garniture de frein sur fonte : environ $0{,}4$. Roulement à billes, frottement ramené à l'arbre : $0{,}001$ à $0{,}002$.}
+  \avec{ordres de grandeur : l'état des surfaces (propreté, oxyde, humidité, vitesse) change tout. Pour un calcul, une mesure vaut mieux qu'une table.}
+  \dessin[10.5cm]{Physique/frottement_coefficients}
+  \voir{point-frottement-solide, contact-aire-reelle, lubrification-stribeck, point-oscillateur-frottement-solide}
+  \motscles{table, acier, caoutchouc, pneu, glace, téflon, adhérence, facteur de frottement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-tenir}{Tenir par l'adhérence, cas types}
+  \nature{formule}
+  \colonnes{Situation}{Ne glisse pas si}{Remarque}
+  \ligne{Virage plat}{}{v\leq\sqrt{\mu\,g\,R}}{sec, $R=50$ m : $71\ \mathrm{km\cdot h^{-1}}$}
+  \ligne{Virage relevé de $\beta$}{}{v^2\leq g\,R\,\frac{\tan\beta+\mu}{1-\mu\tan\beta}}{sans frottement : $\tan\beta=\frac{v^2}{g\,R}$}
+  \ligne{Caisse sur un camion, démarrage}{}{\abs a\leq\mu\,g}{ne dépend pas de la masse}
+  \ligne{Manège qui tourne}{}{\omega\geq\sqrt{\frac{g}{\mu\,R}}}{dos à la paroi, plancher retiré}
+  \ligne{Bloc pressé contre un mur}{}{F\geq\frac P\mu}{force horizontale}
+  \ligne{Pince, deux mors}{}{F\geq\frac{P}{2\,\mu}}{deux surfaces de contact}
+  \avec{$\mu=\mu_s$, coefficient d'adhérence, $0{,}8$ dans l'exemple du virage ; $R$ rayon du virage ou du manège. Virage relevé : si $\mu\tan\beta\geq1$, il n'y a plus de vitesse maximale ; si $\tan\beta>\mu$, il en faut une minimale, $v^2\geq g\,R\,\frac{\tan\beta-\mu}{1+\mu\tan\beta}$.}
+  \dessin[12cm]{Physique/frottement_tenir}
+  \voir{point-frottement-solide, frottement-technique-hypothese}
+  \motscles{virage, manège, rotor, camion, pince, vitesse maximale, adhérence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-arret}{Distance d'arrêt}
+  \nature{formule}
+  \formule{d=v\,t_r+\frac{v^2}{2\,\mu\,g}}
+  \texte{Freinage seul, en pente montante de $\alpha$ :}
+  \formule{d_f=\frac{v^2}{2\,g\,(\mu\cos\alpha+\sin\alpha)}}
+  \texte{Vitesse double, freinage quadruple. À $90\ \mathrm{km\cdot h^{-1}}$ : $40$ m sur le sec ($\mu=0{,}8$), $64$ m sur le mouillé ($0{,}5$), plus $25$ m par seconde de réaction.}
+  \condition{toutes les roues freinent. Roues bloquées : $\mu=\mu_d$ ; à la limite du blocage : $\mu_s$.}
+  \avec{$t_r$ temps de réaction, environ $1$ s ; la masse n'intervient pas ; descente : $\alpha<0$.}
+  \dessin{Physique/frottement_arret}
+  \voir{roulement-taux-glissement, point-mouvements-usuels}
+  \motscles{freinage, sécurité routière, temps de réaction, ABS, route mouillée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-plan-effort}{Monter ou retenir une charge sur une pente}
+  \nature{formule}
+  \texte{Remplacer $\vv N+\vv T$ par $\vv R$, penchée de $\varphi=\arctan\mu$ : il ne reste que trois forces, un triangle.}
+  \colonnes{Cas}{Force le long de la pente}{Force horizontale}
+  \ligne{Faire monter}{}{F=P\,\frac{\sin(\alpha+\varphi)}{\cos\varphi}}{$F=P\tan(\alpha+\varphi)$}
+  \ligne{Empêcher de descendre}{}{F=P\,\frac{\sin(\alpha-\varphi)}{\cos\varphi}}{$F=P\tan(\alpha-\varphi)$}
+  \ligne{Pousser vers le bas, $\alpha<\varphi$}{}{F=P\,\frac{\sin(\varphi-\alpha)}{\cos\varphi}}{$F=P\tan(\varphi-\alpha)$}
+  \texte{$\alpha\leq\varphi$ : la charge tient seule. Force la plus petite pour monter : $P\sin(\alpha+\varphi)$, inclinée de $\varphi$ au-dessus de la pente.}
+  \avec{$\alpha$ angle de la pente ; $\mu=\mu_s$ pour mettre en mouvement, $\mu_d$ pour l'entretenir. Force horizontale : elle ne fait plus rien monter dès que $\alpha+\varphi\geq90$°.}
+  \dessin[8.4cm]{Physique/frottement_plan_effort}
+  \voir{point-technique-plan-incline, frottement-vis}
+  \motscles{angle de frottement, coin, triangle des forces, tirer une charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-vis}{Vis et écrou : couple, rendement}
+  \nature{formule}
+  \texte{Un filet est un plan incliné enroulé, de pente $\tan\alpha=\frac{p}{2\pi\,r}$.}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Serrer, soulever}{}{C=F\,r\tan(\alpha+\varphi')}{}
+  \ligne{Desserrer, descendre}{}{C=F\,r\tan(\varphi'-\alpha)}{négatif : la charge redescend seule}
+  \ligne{Rendement, de $C$ vers $F$}{}{\eta=\frac{\tan\alpha}{\tan(\alpha+\varphi')}}{vis à billes : plus de $0{,}9$}
+  \ligne{Irréversible}{}{\alpha\leq\varphi'}{alors $\eta<\frac12$}
+  \ligne{Serrage d'un boulon}{}{C\simeq F\left(\frac{p}{2\pi}+\frac{\mu\,r}{\cos\beta}+\mu\,r_t\right)}{filet, puis tête}
+  \avec{$F$ force axiale ; $r$ rayon moyen du filet ; $\tan\varphi'=\frac{\mu}{\cos\beta}$, $\beta$ demi-angle du filet, $0$ pour un filet carré, $30$° en métrique ; $r_t$ rayon moyen sous la tête. M10 ($p=1{,}5$ mm, $r=4{,}5$ mm, $r_t=6{,}5$ mm), $F=25$ kN, $\mu=0{,}15$ : $C\simeq50\ \mathrm{N\cdot m}$, dont un huitième seulement tend la vis.}
+  \dessin[8cm]{Physique/frottement_vis}
+  \voir{liaison-une-liberte, solide-transmissions, frottement-plan-effort}
+  \motscles{couple de serrage, boulon, vérin à vis, irréversibilité, auto-blocage, vis sans fin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-arc-boutement}{Arc-boutement}
+  \nature{formule}
+  \texte{La force qu'on applique passe dans les deux cônes de frottement : rien ne bouge, \textbf{quelle que soit son intensité}. Coulisseau sur une colonne :}
+  \formule{d\geq\frac{h}{2\,\mu}}
+  \texte{On le veut : serre-joint, perroquet, crochet de grimpe. On l'évite : tiroir tiré de travers, guidage trop court. Règle d'atelier, $\mu\simeq0{,}25$ : longueur guidée au moins moitié du déport.}
+  \avec{$h$ hauteur guidée, $d$ distance de la force à l'axe ; poids du coulisseau négligé, contact aux deux coins.}
+  \dessin{Physique/frottement_arc_boutement}
+  \voir{point-frottement-solide, frottement-frein}
+  \motscles{coincement, autoblocage, serre-joint, cône de frottement, guidage, tiroir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-broutement}{Broutement, adhérence et glissement alternés}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Patin tiré par un ressort dont le bout avance à $V$ : il colle, le ressort se tend, il saute, il recolle. Force du ressort :}
+  \formule{(2\,\mu_d-\mu_s)\,N\leq F\leq\mu_s\,N}
+  \texte{Période, collage puis saut d'une demi-oscillation :}
+  \formule{\tau\simeq\frac{2\,(\mu_s-\mu_d)\,N}{k\,V}+\pi\sqrt{\frac mk}}
+  \texte{Craie, gond, archet du violon, séismes. Remèdes : ressort plus raide, vitesse plus grande, lubrifiant qui rapproche $\mu_s$ et $\mu_d$.}
+  \condition{$V$ petite devant la vitesse du saut, $\frac{(\mu_s-\mu_d)\,N}{\sqrt{k\,m}}$.}
+  \avec{$\tau$ période, $k$ raideur, $m$ masse du patin. Courbe : $m=1$ kg, $k=100\ \mathrm{N\cdot m^{-1}}$, $N=10$ N, $V=2\ \mathrm{cm\cdot s^{-1}}$, d'où $\tau=2{,}3$ s.}
+  \dessin{Physique/frottement_broutement_schema}
+  \dessin{Physique/frottement_broutement}
+  \voir{point-oscillateur-frottement-solide, frottement-coefficients}
+  \motscles{stick-slip, saccade, grincement, archet, séisme, oscillation de relaxation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courroie, embrayage, frein}
+
+\begin{fiche}{frottement-courroie}{Courroie et cabestan, Euler-Eytelwein}
+  \nature{formule}
+  \texte{À la limite du glissement, le rapport des tensions est exponentiel :}
+  \formule{\frac Tt=\e^{\mu\,\theta}}
+  \colonnes{Cas}{Relation}{Remarque}
+  \ligne{Couple transmis}{}{C=R\,(T-t)}{adhérence : $\frac Tt\leq\e^{\mu\theta}$}
+  \ligne{Couple maximal}{}{C_{max}=2\,R\,T_0\,\frac{\e^{\mu\theta}-1}{\e^{\mu\theta}+1}}{$T_0$ tension de pose, $T+t=2\,T_0$}
+  \ligne{Courroie trapézoïdale}{}{\frac Tt=\e^{\mu\theta/\sin\frac\beta2}}{gorge d'angle $\beta$}
+  \ligne{Courroie rapide}{}{\frac{T-\lambda\,v^2}{t-\lambda\,v^2}=\e^{\mu\theta}}{$\lambda$ masse par longueur}
+  \ligne{Petite poulie, angle}{}{\theta=\pi-2\arcsin\frac{R_2-R_1}{a}}{$a$ distance des axes}
+  \avec{$T$ brin tendu, $t$ brin mou ; $\theta$ angle d'enroulement, en rad ; ne dépend pas du rayon. $\mu=0{,}3$ : un tour, $6{,}6$ ; trois tours, $286$ : d'une main on retient un bateau.}
+  \dessin[5cm]{Physique/frottement_courroie}
+  \dessin[8.6cm]{Physique/frottement_courroie_graphe}
+  \voir{solide-transmissions}
+  \motscles{cabestan, amarrage, poulie, tension, enroulement, Capstan, brin mou}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-embrayage}{Embrayage à disque, pivot frottant}
+  \nature{formule}
+  \texte{Couple élémentaire $\dd C=\mu\,p\,r\cdot2\pi r\,\dd r$, sous la condition $F=\int p\,2\pi r\,\dd r$ :}
+  \colonnes{Surface}{Pression uniforme, neuf}{Usure uniforme, rodé}
+  \ligne{Couronne}{}{C=\frac23\,\mu\,F\,\frac{R_2^3-R_1^3}{R_2^2-R_1^2}}{$C=\mu\,F\,\dfrac{R_1+R_2}{2}$}
+  \ligne{Disque plein, pivot}{}{C=\frac23\,\mu\,F\,R}{$C=\frac12\,\mu\,F\,R$}
+  \ligne{$n$ surfaces}{}{C_n=n\,C}{un disque pincé : $n=2$}
+  \ligne{Cône, demi-angle $\alpha$}{}{C_\alpha=\frac{C}{\sin\alpha}}{se coince si $\tan\alpha\leq\mu$}
+  \avec{$F$ force axiale ; $R_1$ et $R_2$ rayons intérieur et extérieur ; usure uniforme : $p\,r$ constant. L'usure uniforme donne le couple le plus faible : on calcule avec elle.}
+  \dessin[8.6cm]{Physique/frottement_embrayage}
+  \voir{frottement-frein, contact-usure}
+  \motscles{garniture, disque, couronne, embrayage conique, butée, couple transmissible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-frein}{Freins}
+  \nature{formule}
+  \colonnes{Frein}{Couple}{Remarque}
+  \ligne{À disque, deux plaquettes}{}{C=2\,\mu\,F\,r}{$r$ rayon moyen, $F$ par plaquette}
+  \ligne{À sabot, levier}{}{C=\mu\,R\,N,\quad N=\frac{F\,a}{b\mp\mu\,c}}{$-$ : le frottement serre ; $+$ : il écarte}
+  \ligne{À bande}{}{C=R\,t\left(\e^{\mu\theta}-1\right)}{$t$ tension du brin mou}
+  \ligne{Chaleur à évacuer}{}{Q=\tfrac12\,m\left(v_1^2-v_2^2\right)}{}
+  \ligne{Échauffement des disques}{}{\Delta T=\frac{Q}{m_d\,c_p}}{arrêt bref, sans refroidissement}
+  \texte{Sabot : $b\leq\mu\,c$ dans le sens qui serre, il se bloque tout seul, c'est l'arc-boutement. Voiture de $1500$ kg à $130\ \mathrm{km\cdot h^{-1}}$ : $0{,}98$ MJ, soit $61$ K pour $32$ kg de fonte à $500\ \mathrm{J\cdot kg^{-1}\cdot K^{-1}}$.}
+  \avec{$R$ rayon du tambour ; $a$, $b$, $c$ sur le dessin, où le sens de $\omega$ est celui qui serre ; $m_d$ masse des disques, $c_p$ capacité thermique massique.}
+  \dessin[8.6cm]{Physique/frottement_frein}
+  \voir{frottement-courroie, frottement-arc-boutement, solide-puissances}
+  \motscles{plaquette, disque, tambour, sabot, bande, autoserrage, échauffement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-palier}{Palier frottant, cercle de frottement}
+  \nature{formule}
+  \texte{L'arbre qui tourne grimpe dans son palier jusqu'à ce que la réaction soit penchée de $\varphi$. Couple résistant :}
+  \formule{C=F\,r\sin\varphi\simeq\mu\,r\,F}
+  \texte{La réaction reste tangente au \textbf{cercle de frottement}, de rayon $r\sin\varphi$. Arbre qui ne reçoit que des forces : il se bloque si leur résultante coupe ce cercle.}
+  \avec{$F$ charge, $r$ rayon de l'arbre, $\tan\varphi=\mu$. Roulement : même formule, $\mu$ de $0{,}001$ à $0{,}002$.}
+  \dessin{Physique/frottement_palier}
+  \voir{lubrification-palier, roulement-billes}
+  \motscles{coussinet, tourillon, arbre, couple résistant, pivot non parfait}
+  \ajout
+\end{fiche}
+
+\Rubrique{Roulement}
+
+\begin{fiche}{contact-actions}{Actions au contact de deux solides}
+  \nature{loi}
+  \texte{Au point de contact, la rotation se coupe en deux, $\vv\omega_{2/1}=\vv{\omega_n}+\vv{\omega_t}$, et chaque mouvement a son frottement :}
+  \colonnes{Mouvement relatif}{Loi}{Égalité quand}
+  \ligne{Décollement}{}{N\geq0}{$N=0$ : le contact cesse}
+  \ligne{Glissement $\vv{v_g}$}{}{\norme{\vv T}\leq\mu\,N}{il glisse, $\vv T$ opposée à $\vv{v_g}$}
+  \ligne{Roulement $\vv{\omega_t}$}{}{C_r\leq\delta\,N}{il roule, couple opposé à $\vv{\omega_t}$}
+  \ligne{Pivotement $\vv{\omega_n}$}{}{C_p\leq\frac{3\pi}{16}\,\mu\,a\,N}{il pivote, couple opposé à $\vv{\omega_n}$}
+  \texte{Puissance dissipée, toujours perdue : $\mathcal P=-\mu\,N\,v_g-\delta\,N\,\omega_t-C_p\,\omega_n$. Contact ponctuel parfait : $\delta=0$ et $a=0$, il ne reste que $\vv N$ et $\vv T$.}
+  \avec{$\delta$ coefficient de résistance au roulement, une \textbf{longueur} ; $a$ rayon du cercle de contact ; $\frac{3\pi}{16}$ vient de la pression de Hertz.}
+  \dessin[7cm]{Physique/contact_actions}
+  \voir{solide-glissement, point-frottement-solide, roulement-resistance, contact-hertz}
+  \motscles{glissement, roulement, pivotement, torseur de contact, plan tangent, puissance dissipée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{roulement-resistance}{Résistance au roulement}
+  \nature{loi}
+  \texte{Le sol et la roue se déforment ; la réaction passe à $\delta$ en avant de l'axe :}
+  \formule{C_r=\delta\,N}
+  \texte{Force à exercer sur l'axe pour rouler à vitesse constante :}
+  \formule{F=\frac{\delta}{R}\,N=C_{rr}\,N}
+  \colonnes{Roue et sol}{$C_{rr}$}{Ordre de grandeur}
+  \ligne{Train, acier sur acier}{}{0{,}001\text{ à }0{,}0025}{$\delta\simeq0{,}5$ mm}
+  \ligne{Vélo}{}{0{,}002\text{ à }0{,}005}{pneu bien gonflé}
+  \ligne{Camion}{}{0{,}0045\text{ à }0{,}008}{}
+  \ligne{Voiture}{}{0{,}006\text{ à }0{,}015}{$1500$ kg : $150$ N à $C_{rr}=0{,}01$}
+  \ligne{Voiture sur le sable}{}{0{,}3}{}
+  \texte{Cent fois moins que le glissement : c'est l'intérêt de la roue. À $130\ \mathrm{km\cdot h^{-1}}$, ces $150$ N coûtent $5{,}4$ kW. Une pente $\tan\alpha>C_{rr}$ suffit à faire partir la roue.}
+  \avec{$\delta$ en m, $C_{rr}$ sans unité ; $R$ rayon de la roue.}
+  \dessin[6.4cm]{Physique/roulement_resistance}
+  \voir{contact-actions, fluides-trainee}
+  \motscles{coefficient de roulement, pneu, rail, consommation, hystérésis}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{roulement-regimes}{Rouler, patiner, bloquer}
+  \nature{formule}
+  \texte{Roue sur un sol fixe, vitesse du point de contact, comptée vers l'avant :}
+  \formule{v_g=v-R\,\omega}
+  \formule{\begin{array}{l|c|c}\text{Régime}&\text{Vitesses}&\text{Frottement}\\ \hline\text{sans glisser}&v=R\,\omega&\abs T\leq\mu_s\,N\\ \text{patinage}&v<R\,\omega&T=\mu_d\,N\text{, avant}\\ \text{freinage}&v>R\,\omega&T=\mu_d\,N\text{, arrière}\end{array}}
+  \texte{Sans glisser, $T$ est une \textbf{inconnue} : la dynamique la donne, jamais $\mu_sN$ ; et elle ne dissipe rien. En glissant, $T$ est connue mais $v$ et $\omega$ sont indépendants.}
+  \avec{$\omega>0$ quand la roue avance.}
+  \dessin[9.8cm]{Physique/roulement_regimes}
+  \voir{solide-glissement, solide-technique-glissement-roulement, roulement-sens-frottement}
+  \motscles{roulement sans glissement, avec glissement, patinage, blocage, vitesse de glissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{roulement-sens-frottement}{Sens du frottement sous une roue}
+  \nature{formule}
+  \texte{Roue qui roule sans glisser, couple $C$ sur l'axe et force $F$ horizontale au centre, comptés positifs s'ils font avancer :}
+  \formule{T=\frac{m\,R\,C-J\,F}{m\,R^2+J}}
+  \formule{a=\frac{F+\frac CR}{m+\frac{J}{R^2}}}
+  \texte{\textbf{Motrice}, $F=0$ : $T$ vers l'avant, c'est elle qui pousse la voiture. \textbf{Tirée par l'axe}, $C=0$ : $T$ vers l'arrière, c'est elle qui fait tourner la roue. \textbf{Freinée}, $C<0$ : vers l'arrière. Vitesse constante, sans couple ni force : $T=0$.}
+  \condition{$\abs T\leq\mu_s\,N$.}
+  \avec{$T$ comptée vers l'avant ; $J$ moment d'inertie autour de l'axe de la roue ; résistance au roulement négligée.}
+  \dessin{Physique/roulement_roues}
+  \voir{solide-technique-cylindre-incline, roulement-regimes}
+  \motscles{roue motrice, roue libre, traction, propulsion, adhérence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{roulement-taux-glissement}{Taux de glissement d'un pneu}
+  \nature{formule}
+  \niveau{L3}
+  \formule{s=\frac{\abs{R\,\omega-v}}{\max(R\,\omega\,;v)}}
+  \texte{Un pneu se déforme : dès qu'il transmet une force, il glisse un peu. Le frottement, $T=\mu(s)\,N$, croît d'abord avec $s$, est maximal vers $10$ à $20\,\%$ sur route, puis baisse jusqu'à la roue bloquée.}
+  \texte{Formule de Pacejka, quatre constantes par sol :}
+  \formule{\mu(s)=D\sin\!\Big(C\arctan\!\big(Bs-E\,(Bs-\arctan Bs)\big)\Big)}
+  \avec{$s=0$ roulement pur, $s=1$ roue bloquée ou patinage sur place ; $s$ se note aussi $g$ ou $\lambda$. L'antiblocage tient $s$ près du maximum, et garde la direction : une roue bloquée ne guide plus. Sec : $B=10$, $C=1{,}9$, $D=1$, $E=0{,}97$.}
+  \dessin{Physique/roulement_glissement_graphe}
+  \voir{frottement-arret, roulement-regimes}
+  \motscles{ABS, antiblocage, antipatinage, Pacejka, pseudo-glissement, dérive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{roulement-billes}{Roulement à billes, durée de vie}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Durée atteinte par $90\,\%$ des roulements, en millions de tours :}
+  \formule{L_{10}=\left(\frac CP\right)^{n}}
+  \formule{L_{10h}=\frac{10^6}{60\,N}\left(\frac CP\right)^{n}}
+  \texte{Billes : $n=3$ ; rouleaux : $n=\frac{10}{3}$. Charge doublée, durée divisée par $8$. Charge combinée : $P=X\,F_r+Y\,F_a$, coefficients du catalogue.}
+  \avec{$C$ charge dynamique de base, du catalogue, $P$ charge équivalente, en N ; $N$ en tours par minute, $L_{10h}$ en heures.}
+  \dessin{Physique/roulement_billes}
+  \voir{contact-hertz, liaison-quatre-cinq}
+  \motscles{L10, charge dynamique, rouleaux, fatigue, durée de vie nominale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Contact et usure}
+
+\begin{fiche}{contact-hertz}{Pression de Hertz}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\frac{1}{E^*}=\frac{1-\nu_1^2}{E_1}+\frac{1-\nu_2^2}{E_2}}
+  \formule{\frac1R=\frac1{R_1}+\frac1{R_2}}
+  \colonnes{Grandeur}{Deux sphères}{Cylindres parallèles}
+  \ligne{Rayon, demi-largeur}{}{a=\left(\frac{3\,F\,R}{4\,E^*}\right)^{1/3}}{$b=\sqrt{\dfrac{4\,F\,R}{\pi\,L\,E^*}}$}
+  \ligne{Pression maximale}{}{p_0=\frac{3\,F}{2\pi\,a^2}\propto F^{1/3}}{$p_0=\dfrac{2\,F}{\pi\,b\,L}\propto\sqrt F$}
+  \ligne{Profil}{}{p=p_0\sqrt{1-\frac{r^2}{a^2}}}{$p=p_0\sqrt{1-\frac{x^2}{b^2}}$}
+  \ligne{Rapprochement}{}{\delta=\frac{a^2}{R}\propto F^{2/3}}{dépend de la taille des pièces}
+  \ligne{Cisaillement maximal, sous la surface}{}{0{,}31\,p_0\ \text{à}\ 0{,}48\,a}{$0{,}30\,p_0$ à $0{,}79\,b$}
+  \condition{matériaux élastiques, contact petit devant $R$, sans frottement ; dernière ligne : $\nu=0{,}3$.}
+  \avec{plan : $R_2$ infini ; creux : $R_2<0$. $E^*=115$ GPa pour acier sur acier. Bille d'acier de $10$ mm de diamètre sur un plan, $100\ \mathrm{N}$ : $a=0{,}15$ mm, $\delta=4{,}4$ µm, $p_0=2{,}2$ GPa. L'acier cède d'abord en profondeur, quand $p_0\simeq1{,}6\,\sigma_e$.}
+  \dessin[6.6cm]{Physique/contact_hertz}
+  \voir{contact-aire-reelle, roulement-billes}
+  \motscles{contact élastique, bille, rouleau, rail, engrenage, module équivalent, écaillage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{contact-aire-reelle}{Aire réelle de contact}
+  \nature{loi}
+  \niveau{L3}
+  \texte{Deux surfaces ne se touchent que par leurs aspérités, écrasées jusqu'à la dureté du plus tendre :}
+  \formule{A_r=\frac NH}
+  \texte{Glisser, c'est cisailler ces ponts :}
+  \formule{T=\tau\,A_r\quad\Rightarrow\quad\mu=\frac{\tau}{H}}
+  \texte{D'où les lois de Coulomb : $T$ proportionnelle à $N$, et indépendante de l'aire apparente.}
+  \avec{$H$ dureté, une pression, environ $3\,\sigma_e$ ; $\tau$ contrainte de cisaillement des jonctions. Acier, $H=2$ GPa, $N=10\ \mathrm{N}$ : $A_r=0{,}005\ \mathrm{mm^2}$, quelle que soit la taille du bloc.}
+  \dessin{Physique/contact_asperites}
+  \voir{point-frottement-solide, contact-usure}
+  \motscles{Bowden et Tabor, aspérité, rugosité, adhésion, dureté, origine du frottement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{contact-usure}{Usure, loi d'Archard}
+  \nature{loi}
+  \niveau{L3}
+  \formule{V=K\,\frac{N\,L}{H}}
+  \formule{h=K\,\frac{p\,L}{H}}
+  \colonnes{Contact}{$K$}{Régime}
+  \ligne{Métaux semblables, à sec}{}{10^{-3}\text{ à }10^{-2}}{usure sévère}
+  \ligne{Métaux dissemblables, à sec}{}{10^{-5}\text{ à }10^{-3}}{}
+  \ligne{Lubrifié}{}{10^{-8}\text{ à }10^{-5}}{usure douce}
+  \texte{L'usure ne dépend pas de l'aire apparente, mais du produit $p\,v$ multiplié par la durée : c'est lui que donne un catalogue de coussinets.}
+  \avec{$V$ volume arraché, $h$ hauteur usée, $L$ chemin parcouru, $H$ dureté du plus tendre, en Pa ; $K$ sans unité. $p=1$ MPa, $H=2\ \mathrm{GPa}$, $K=10^{-7}$ : $50$ µm en $1000$ km. $\frac KH$ se donne aussi en $\mathrm{mm^3\cdot N^{-1}\cdot m^{-1}}$.}
+  \dessin[5.6cm]{Physique/contact_usure}
+  \voir{contact-aire-reelle}
+  \motscles{Archard, taux d'usure, pion-disque, facteur pv, coussinet, abrasion}
+  \ajout
+\end{fiche}
+
+\Rubrique{Lubrification}
+
+\begin{fiche}{lubrification-stribeck}{Courbe de Stribeck}
+  \nature{loi}
+  \niveau{L3}
+  \texte{Avec un lubrifiant, le frottement dépend du nombre de Hersey, $\frac{\eta\,v}{p}$ ou $\frac{\eta\,N}{p}$, et de l'épaisseur du film devant la rugosité :}
+  \formule{\Lambda=\frac{h_{min}}{\sqrt{R_{q1}^2+R_{q2}^2}}}
+  \colonnes{Régime}{$\Lambda$}{Coefficient, et ce qui porte}
+  \ligne{Limite}{}{\Lambda<1}{$0{,}05$ à $0{,}15$ : les aspérités}
+  \ligne{Mixte}{}{1<\Lambda<3}{$0{,}01$ à $0{,}1$ : les deux}
+  \ligne{Film épais}{}{\Lambda>3}{$0{,}001$ à $0{,}01$, plus à grande vitesse : le liquide}
+  \texte{Minimum à la fin du régime mixte. Au-delà, le frottement remonte avec la vitesse : c'est la viscosité. Au démarrage et à l'arrêt, on traverse toujours le régime limite, là où l'on use.}
+  \avec{$\eta$ viscosité, $v$ vitesse, $N$ en tours par seconde, $p$ pression moyenne ; $R_q$ rugosité quadratique de chaque surface.}
+  \dessin[9.6cm]{Physique/lubrification_stribeck}
+  \dessin[9.6cm]{Physique/lubrification_regimes}
+  \voir{frottement-coefficients, lubrification-palier}
+  \motscles{régime limite, régime mixte, hydrodynamique, Hersey, film d'huile, rugosité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lubrification-palier}{Palier lisse, Petroff et Sommerfeld}
+  \nature{formule}
+  \niveau{L3}
+  \texte{L'arbre entraîne l'huile dans un jeu qui se resserre : la pression le soulève.}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Frottement, Petroff}{}{\mu=2\pi^2\,\frac{\eta\,N}{p}\,\frac rc}{arbre presque centré : peu chargé, ou rapide}
+  \ligne{Nombre de Sommerfeld}{}{S=\left(\frac rc\right)^2\frac{\eta\,N}{p}}{il fixe $\varepsilon$, donc tout le reste}
+  \ligne{Épaisseur du film}{}{h=c\,(1+\varepsilon\cos\theta)}{$\theta$ depuis le film le plus épais}
+  \ligne{La plus petite}{}{h_{min}=c\,(1-\varepsilon)}{à comparer aux rugosités}
+  \avec{$c$ jeu radial, $\frac cr\simeq10^{-3}$ ; $N$ en tours par seconde ; $p=\frac{F}{2\,r\,L}$ ; $\varepsilon$ excentricité relative, de $0$ à $1$. $\eta=0{,}03$ Pa·s, $25$ tours par seconde, $1$ MPa : $\mu=0{,}015$, $S=0{,}75$.}
+  \dessin[6cm]{Physique/lubrification_palier}
+  \voir{lubrification-coin, frottement-palier, fluides-couette-cylindrique}
+  \motscles{coussinet, tourillon, hydrodynamique, excentricité, jeu, vilebrequin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lubrification-coin}{Coin d'huile, équation de Reynolds}
+  \nature{formule}
+  \niveau{M}
+  \texte{Il faut un film \textbf{qui se resserre} dans le sens du mouvement ; deux plans parallèles ne portent rien.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation de Reynolds}{}{\frac{\dd}{\dd x}\left(h^3\,\frac{\dd p}{\dd x}\right)=6\,\eta\,U\,\frac{\dd h}{\dd x}}{}
+  \ligne{Patin plan, pression}{}{p=\frac{6\,\eta\,U\,B}{h_2^2}\,\frac{(K-1)\,u\,(1-u)}{(K+1)\,\big(K-(K-1)u\big)^2}}{}
+  \ligne{Patin plan, charge}{}{\frac FL=\frac{6\,\eta\,U\,B^2}{h_2^2\,(K-1)^2}\left[\ln K-\frac{2\,(K-1)}{K+1}\right]}{}
+  \ligne{La plus grande, $K=2{,}19$}{}{\frac FL=0{,}160\,\frac{\eta\,U\,B^2}{h_2^2}}{}
+  \condition{film mince, laminaire, huile incompressible de viscosité uniforme, patin large, $L\gg B$.}
+  \avec{$B$ longueur et $L$ largeur du patin, $K=\frac{h_1}{h_2}$ ; $u=\frac xB$ depuis l'entrée ; $U$ vitesse de la surface du bas. $\eta=0{,}03$ Pa·s, $U=10\ \mathrm{m\cdot s^{-1}}$, $B=50$ mm, $h_2=20$ µm : $6$ MPa en moyenne.}
+  \dessin[7cm]{Physique/lubrification_coin}
+  \voir{lubrification-palier, fluides-plaque-mobile}
+  \motscles{Reynolds, patin, butée, film mince, portance hydrodynamique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{frottement-technique-hypothese}{Adhère ou glisse : choisir, puis vérifier}
+  \nature{méthode}
+  \texte{1. \textbf{Supposer l'adhérence} : $\vv{v_g}=\vv 0$ donne une équation de plus, $T$ est inconnue. 2. Calculer $T$ et $N$, vérifier $\abs T\leq\mu_sN$. 3. Sinon, \textbf{glissement} : $T=\mu_dN$, opposée à $\vv{v_g}$ ; vérifier à la fin que $\vv{v_g}$ a bien ce sens.}
+  \texte{Caisse sur un camion d'accélération $a$ :}
+  \formule{T=m\,a\leq\mu_s\,m\,g\iff a\leq\mu_s\,g}
+  \texte{Sinon elle n'accélère plus qu'à $\mu_d\,g$, et recule sur le plateau. Le frottement est ici moteur : il s'oppose au glissement, pas au mouvement.}
+  \dessin{Physique/frottement_camion}
+  \voir{point-frottement-solide, frottement-tenir}
+  \motscles{hypothèse, adhérence, démarche, sens du frottement, camion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{frottement-technique-echelle}{Échelle contre un mur}
+  \nature{méthode}
+  \texte{Deux forces donnent un point, la troisième y passe. Mur lisse : $\vv P$ et $\vv{N_2}$ se coupent, la réaction du sol va vers ce point et doit rester dans son cône.}
+  \formule{\tan\alpha\geq\frac{1}{2\,\mu}}
+  \texte{Par le calcul, moment au pied : $N_2=\frac{P}{2\tan\alpha}=T_1\leq\mu\,P$. Avec frottement au mur aussi :}
+  \formule{\tan\alpha\geq\frac{1-\mu_1\,\mu_2}{2\,\mu_1}}
+  \texte{Quelqu'un monte : c'est en haut qu'il risque le plus. Personne seule au sommet, échelle légère : $\tan\alpha\geq\frac1\mu$.}
+  \avec{$\alpha$ angle avec le sol, $\mu_1$ au sol, $\mu_2$ au mur, échelle homogène. $\mu=0{,}4$ : $\alpha\geq51$°, puis $68$° avec quelqu'un en haut.}
+  \dessin{Physique/frottement_echelle}
+  \voir{solide-statique, point-frottement-solide}
+  \motscles{échelle, équilibre, cône de frottement, trois forces concourantes, méthode graphique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{roulement-technique-bobine}{Bobine tirée par un fil}
+  \nature{méthode}
+  \texte{Prendre le moment au point de contact $I$ : le poids, $N$ et $T$ y ont un moment nul, seule la traction compte.}
+  \formule{(J+m\,R^2)\,\dot\omega=F\,(R\cos\alpha-r)}
+  \texte{Fil presque horizontal : la bobine \textbf{vient vers soi}, et le fil s'enroule. Fil redressé au-delà de}
+  \formule{\cos\alpha_\ell=\frac rR}
+  \texte{elle part de l'autre côté. À l'angle limite, le fil passe par $I$ : elle ne roule plus, elle glisse si on tire assez fort.}
+  \condition{roulement sans glissement.}
+  \avec{$r$ rayon du moyeu, d'où le fil part par le bas ; $R$ rayon des joues ; $J$ autour de l'axe ; $\dot\omega>0$ : vers la main.}
+  \dessin{Physique/roulement_bobine}
+  \voir{solide-technique-choix-point, roulement-sens-frottement}
+  \motscles{bobine de fil, yoyo, moment au contact, sens de rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{roulement-technique-marche}{Faire monter une marche à une roue}
+  \nature{méthode}
+  \texte{Au moment du départ, le sol ne porte plus : moment en l'arête, où passe la réaction inconnue. Force horizontale au centre :}
+  \formule{F=P\,\frac{\sqrt{h\,(2R-h)}}{R-h}}
+  \texte{Tirée en haut de la roue, le bras de levier passe de $R-h$ à $2R-h$ :}
+  \formule{F=P\sqrt{\frac{h}{2R-h}}}
+  \texte{$h=\frac R4$ : $0{,}88\,P$ au centre, $0{,}38\,P$ en haut. Au centre, $F$ tend vers l'infini si $h=R$.}
+  \avec{$h<R$ hauteur de la marche ; l'arête ne glisse pas.}
+  \dessin{Physique/roulement_marche}
+  \voir{solide-statique}
+  \motscles{trottoir, obstacle, fauteuil roulant, brouette, bras de levier}
+  \ajout
+\end{fiche}

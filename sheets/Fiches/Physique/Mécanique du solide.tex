@@ -1,0 +1,625 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Mécanique}{Mécanique du solide}
+
+\Rubrique{Inertie}
+
+\begin{fiche}{solide-moments-usuels}{Moments d'inertie usuels}
+  \nature{formule}
+  \colonnes{Solide homogène}{Moment d'inertie}{Axe}
+  \ligne{Point, anneau, cylindre creux mince}{}{m\,R^2}{de révolution}
+  \ligne{Disque, cylindre plein}{}{\tfrac12\,m\,R^2}{de révolution}
+  \ligne{Cylindre creux épais}{}{\tfrac12\,m\,(R_1^2+R_2^2)}{de révolution}
+  \ligne{Tige, par le milieu}{}{\tfrac{1}{12}\,m\,L^2}{perpendiculaire}
+  \ligne{Tige, par un bout}{}{\tfrac13\,m\,L^2}{perpendiculaire}
+  \ligne{Boule}{}{\tfrac25\,m\,R^2}{un diamètre}
+  \ligne{Sphère creuse mince}{}{\tfrac23\,m\,R^2}{un diamètre}
+  \ligne{Disque, un diamètre}{}{\tfrac14\,m\,R^2}{dans le plan du disque}
+  \ligne{Cylindre plein, axe transverse}{}{m\left(\tfrac{R^2}{4}+\tfrac{h^2}{12}\right)}{par $G$, perpendiculaire à l'axe}
+  \ligne{Pavé, plaque rectangulaire}{}{\tfrac{1}{12}\,m\,(a^2+b^2)}{par $G$, perpendiculaire à la face $a\times b$}
+  \ligne{Cône plein}{}{\tfrac{3}{10}\,m\,R^2}{de révolution}
+  \ligne{Tore plein}{}{m\left(R^2+\tfrac34\,r^2\right)}{de révolution}
+  \avec{$J$ en $\mathrm{kg\cdot m^2}$ ; $m$ masse, $R$ rayon, $L$ longueur, $h$ hauteur ; tore : $R$ rayon moyen, $r$ rayon de la section.}
+  \dessin[13cm]{Physique/solide_moments_usuels}
+  \voir{solide-huygens, solide-technique-disque, solide-technique-boule}
+  \motscles{tige, disque, cylindre, boule, sphère, cerceau, inertie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-matrice-inertie}{Matrice d'inertie}
+  \nature{formule}
+  \formule{I_A(S)=\begin{pmatrix}J_{xx}&J_{xy}&J_{xz}\\ J_{xy}&J_{yy}&J_{yz}\\ J_{xz}&J_{yz}&J_{zz}\end{pmatrix}_{(A\,;x,y,z)}}
+  \colonnes{Terme}{Moment, sur la diagonale}{Produit, hors diagonale}
+  \ligne{Première ligne}{}{J_{xx}=\int_S(y^2+z^2)\,\dd m}{$J_{xy}=-\int_Sxy\,\dd m$}
+  \ligne{Deuxième ligne}{}{J_{yy}=\int_S(x^2+z^2)\,\dd m}{$J_{yz}=-\int_Syz\,\dd m$}
+  \ligne{Troisième ligne}{}{J_{zz}=\int_S(x^2+y^2)\,\dd m}{$J_{xz}=-\int_Sxz\,\dd m$}
+  \ligne{Axe quelconque, par A}{}{J_\Delta={}^{t}U\,I_A(S)\,U}{$U$ : colonne du vecteur unitaire de $\Delta$}
+  \avec{coordonnées comptées depuis $A$. Le signe $-$ est ici dans $J_{xy}$ ; ailleurs on écrit $A$, $B$, $C$ et $-F$, $-E$, $-D$. Matrice symétrique : il existe toujours une base orthonormée où elle est diagonale, celle des axes principaux.}
+  \voir{reduction-symetrique-reelle}
+  \motscles{opérateur d'inertie, tenseur d'inertie, produit d'inertie, axes principaux}
+\end{fiche}
+
+\begin{fiche}{solide-matrices-usuelles}{Matrices d'inertie usuelles}
+  \nature{formule}
+  \colonnes{Solide homogène}{Matrice d'inertie}{Point et axes}
+  \ligne{Pavé $a\times b\times c$}{}{\frac{m}{12}\begin{pmatrix}b^2+c^2&0&0\\0&a^2+c^2&0\\0&0&a^2+b^2\end{pmatrix}}{$G$, parallèles aux arêtes}
+  \ligne{Même pavé, en un coin}{}{\frac{m}{12}\begin{pmatrix}4(b^2+c^2)&-3ab&-3ac\\-3ab&4(a^2+c^2)&-3bc\\-3ac&-3bc&4(a^2+b^2)\end{pmatrix}}{$O$, axes le long des arêtes}
+  \ligne{Cylindre plein, hauteur $h$}{}{\frac{m}{12}\begin{pmatrix}3R^2+h^2&0&0\\0&3R^2+h^2&0\\0&0&6R^2\end{pmatrix}}{$G$, $z$ de révolution}
+  \ligne{Tige}{}{\frac{m\,L^2}{12}\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}}{$G$, $z$ le long de la tige}
+  \ligne{Boule}{}{\frac25\,m\,R^2\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}}{$G$, axes quelconques}
+  \ligne{Cône plein, hauteur $h$}{}{\frac{3\,m}{20}\begin{pmatrix}R^2+4h^2&0&0\\0&R^2+4h^2&0\\0&0&2R^2\end{pmatrix}}{sommet, $z$ de révolution}
+  \ligne{Plaque en triangle rectangle}{}{\frac{m}{12}\begin{pmatrix}2b^2&-ab&0\\-ab&2a^2&0\\0&0&2(a^2+b^2)\end{pmatrix}}{angle droit, côtés $a$ selon $x$, $b$ selon $y$}
+  \avec{mêmes signes que dans la fiche de la matrice d'inertie : $J_{xy}=-\int xy\,\dd m$. Plaque rectangulaire : $c=0$ ; disque : $h=0$.}
+  \dessin[6.6cm]{Physique/solide_matrices}
+  \voir{solide-matrice-inertie, solide-moments-usuels, solide-huygens}
+  \motscles{pavé, cylindre, cône, plaque, produits d'inertie, opérateur d'inertie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-huygens}{Théorème de Huygens}
+  \nature{formule}
+  \texte{Par rapport à un axe $\Delta$, parallèle à $\Delta_G$ qui passe par $G$ :}
+  \formule{J_\Delta=J_{\Delta_G}+m\,d^2}
+  \texte{Pour la matrice, avec $\vv{AG}=a\,\vv{u_x}+b\,\vv{u_y}+c\,\vv{u_z}$ :}
+  \formule{I_A=I_G+m\begin{pmatrix}b^2+c^2&-ab&-ac\\-ab&a^2+c^2&-bc\\-ac&-bc&a^2+b^2\end{pmatrix}}
+  \avec{$d$ distance des deux axes ; même base pour les deux matrices. À direction donnée, l'inertie est la plus petite pour l'axe qui passe par $G$.}
+  \dessin{Physique/solide_huygens}
+  \motscles{Huygens, Steiner, axes parallèles, transport}
+\end{fiche}
+
+\begin{fiche}{solide-reducteur}{Inertie ramenée à un arbre}
+  \nature{formule}
+  \texte{Écrire que l'énergie cinétique est la même :}
+  \formule{J_{eq}\,\omega_1^2=\sum_{i}J_i\,\omega_i^2+\sum_{j}m_j\,v_j^2}
+  \texte{Réducteur de rapport $k=\frac{\omega_2}{\omega_1}$ : $J_{eq}=J_1+k^2J_2$. Masse tirée par une poulie de rayon $R$ : $J_{eq}=m\,R^2$.}
+  \voir{solide-transmissions}
+  \motscles{inertie équivalente, réducteur, arbre moteur, treuil}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-inertie-symetries}{Symétries et matrice d'inertie}
+  \nature{propriété}
+  \texte{Une symétrie matérielle annule les produits d'inertie dont l'intégrale change de signe.}
+  \colonnes{Symétrie, $A$ dessus}{Matrice en $A$}{Pourquoi}
+  \ligne{Plan (xOy)}{}{\begin{pmatrix}J_{xx}&J_{xy}&0\\ J_{xy}&J_{yy}&0\\0&0&J_{zz}\end{pmatrix}}{$z\to-z$}
+  \ligne{Plan (yOz)}{}{\begin{pmatrix}J_{xx}&0&0\\0&J_{yy}&J_{yz}\\0&J_{yz}&J_{zz}\end{pmatrix}}{$x\to-x$}
+  \ligne{Deux plans de coordonnées}{}{\begin{pmatrix}J_{xx}&0&0\\0&J_{yy}&0\\0&0&J_{zz}\end{pmatrix}}{les trois produits s'annulent}
+  \ligne{Axe de révolution (Oz)}{}{\begin{pmatrix}J_{xx}&0&0\\0&J_{xx}&0\\0&0&J_{zz}\end{pmatrix}}{$x$ et $y$ jouent le même rôle, $A$ sur l'axe}
+  \ligne{Centre de symétrie}{}{\text{aucun terme nul}}{$xy$, $yz$, $xz$ sont pairs}
+  \texte{Solide plan dans $(xOy)$ : $J_{zz}=J_{xx}+J_{yy}$. Symétrie sphérique : $J_{xx}=J_{yy}=J_{zz}$.}
+  \dessin{Physique/solide_symetrie}
+  \motscles{plan de symétrie, axe de révolution, produits d'inertie nuls, matrice diagonale}
+\end{fiche}
+
+\Rubrique{Masse et centre d'inertie}
+
+\begin{fiche}{solide-centre-inertie}{Centre d'inertie}
+  \nature{formule}
+  \texte{Unique point $G$ tel que}
+  \formule{\int_{P\in E}\vv{GP}\;\dd m=\vv 0}
+  \texte{Depuis un point $Q$ quelconque :}
+  \formule{\vv{QG}=\frac1m\int_{P\in E}\vv{QP}\;\dd m}
+  \texte{Par morceaux :}
+  \formule{\vv{QG}=\frac{\sum_im_i\,\vv{QG_i}}{\sum_im_i}}
+  \avec{$\dd m=\rho\,\dd\tau$, $\sigma\,\dd S$ ou $\lambda\,\dd\ell$. $G$ est sur tout élément de symétrie matérielle ; il peut être hors du corps, comme pour un anneau. Trou : masse négative.}
+  \dessin{Physique/solide_centres_usuels}
+  \voir{plan-barycentre, solide-centres-usuels}
+  \motscles{centre de masse, centre de gravité, barycentre}
+\end{fiche}
+
+\begin{fiche}{solide-centres-usuels}{Centres d'inertie usuels}
+  \nature{formule}
+  \colonnes{Corps homogène}{Position de $G$}{Comptée depuis}
+  \ligne{Triangle plein}{}{\frac h3}{la base}
+  \ligne{Arc de cercle, demi-angle $\alpha$}{}{\frac{R\sin\alpha}{\alpha}}{le centre}
+  \ligne{Demi-cercle, fil}{}{\frac{2\,R}{\pi}}{le centre}
+  \ligne{Secteur plein, demi-angle $\alpha$}{}{\frac{2\,R\sin\alpha}{3\,\alpha}}{le centre}
+  \ligne{Demi-disque}{}{\frac{4\,R}{3\,\pi}}{le centre}
+  \ligne{Demi-sphère creuse}{}{\frac R2}{le centre}
+  \ligne{Demi-boule}{}{\frac{3\,R}{8}}{le centre}
+  \ligne{Cône plein, pyramide}{}{\frac h4}{la base}
+  \ligne{Cône creux, sans base}{}{\frac h3}{la base}
+  \avec{$\alpha$ en rad ; distances sur l'axe de symétrie, ou hauteur au-dessus de la base.}
+  \voir{solide-guldin}
+  \motscles{demi-disque, triangle, cône, demi-boule, centre de gravité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-guldin}{Théorèmes de Guldin}
+  \nature{théorème}
+  \texte{Une courbe plane ou une surface plane tourne d'un tour autour d'un axe de son plan, qu'elle ne traverse pas :}
+  \formule{S=2\pi\,r_G\,L\qquad V=2\pi\,r_G\,A}
+  \texte{Tore : $S=4\pi^2R\,r$, $V=2\pi^2R\,r^2$. À l'envers, ils donnent $G$ : la boule donne le demi-disque, $\frac43\pi R^3=2\pi\,r_G\,\frac{\pi R^2}{2}$.}
+  \avec{$L$ longueur de la courbe, $A$ aire de la surface, $r_G$ distance de leur centre d'inertie à l'axe.}
+  \voir{integrale-guldin, solide-centres-usuels}
+  \motscles{Pappus, solide de révolution, tore, volume, aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-masse}{Masse d'un système}
+  \nature{définition}
+  \texte{Système $E$ découpé en morceaux $E_i$ disjoints : la masse est la somme des leurs.}
+  \formule{E=\bigcup_iE_i\qquad E_i\cap E_j=\varnothing\ \ (i\neq j)}
+  \formule{m(E)=\sum_im(E_i)=\int_E\dd m}
+  \avec{grandeur positive, en kg.}
+  \motscles{additivité, partition, élément de masse}
+\end{fiche}
+
+\begin{fiche}{solide-masse-conservation}{Conservation de la masse}
+  \nature{propriété}
+  \texte{Système fermé : sa masse ne change pas.}
+  \formule{\forall\,t_i,t_j\quad m(E,t_i)=m(E,t_j)}
+  \texte{Alors on dérive sous l'intégrale : $\frac{\dd}{\dd t}\int_E\vv f\,\dd m=\int_E\frac{\dd\vv f}{\dd t}\,\dd m$.}
+  \condition{aucune matière n'entre ni ne sort, vitesses petites devant $c$.}
+  \voir{fluides-continuite, point-fusee}
+  \motscles{système fermé, principe de conservation}
+\end{fiche}
+
+\Rubrique{Cinématique du solide}
+
+\begin{fiche}{solide-champ-vitesses}{Champ des vitesses}
+  \nature{formule}
+  \texte{Relation de Varignon, $A$ et $B$ liés au solide :}
+  \formule{\vv{v_A}=\vv{v_B}+\vv{AB}\wedge\vv\omega}
+  \texte{Même projection sur $(AB)$, équiprojectivité :}
+  \formule{\vv{v_A}\cdot\vv{AB}=\vv{v_B}\cdot\vv{AB}}
+  \avec{$\vv\omega=\vv\omega_{S/\mathcal R}$, le même pour tous les points ; $\vv{AB}\wedge\vv\omega=\vv\omega\wedge\vv{BA}$.}
+  \dessin{Physique/solide_champ_vitesses}
+  \voir{point-composition, solide-torseurs}
+  \motscles{Varignon, équiprojectivité, torseur cinématique, BABAR}
+\end{fiche}
+
+\begin{fiche}{solide-champ-accelerations}{Champ des accélérations}
+  \nature{formule}
+  \formule{\vv{a_A}=\vv{a_B}+\frac{\dd\vv\omega}{\dd t}\wedge\vv{BA}+\vv\omega\wedge\left(\vv\omega\wedge\vv{BA}\right)}
+  \texte{Axe fixe : $\vv a=-\omega^2\,\vv{HM}+\dot{\vv\omega}\wedge\vv{HM}$.}
+  \condition{$A$ et $B$ liés au même solide.}
+  \motscles{Rivals, accélération, solide en rotation}
+\end{fiche}
+
+\begin{fiche}{solide-glissement}{Glissement et roulement au contact}
+  \nature{formule}
+  \texte{Solides 1 et 2 en contact en $I$, vitesse de glissement :}
+  \formule{\vv v_{I,2/1}=\vv v_{I\in2/0}-\vv v_{I\in1/0}}
+  \texte{\textbf{Roulement sans glissement} :}
+  \formule{\vv v_{I,2/1}=\vv 0}
+  \texte{Roue sur un sol fixe : $v_G=R\,\abs\omega$ ; avec $x$ vers la droite et $\theta$ dans le sens direct, $\dot x+R\,\dot\theta=0$.}
+  \avec{dans le plan tangent commun ; ne dépend pas du repère 0.}
+  \dessin{Physique/solide_roue}
+  \voir{point-frottement-solide, solide-transmissions, roulement-regimes}
+  \motscles{CRSG, CRAG, roulement sans glissement, contact ponctuel, roue}
+\end{fiche}
+
+\begin{fiche}{solide-transmissions}{Transmissions usuelles}
+  \nature{formule}
+  \colonnes{Transmission}{Relation}{}
+  \ligne{Engrenage extérieur}{}{\frac{\omega_2}{\omega_1}=-\frac{R_1}{R_2}=-\frac{Z_1}{Z_2}}{}
+  \ligne{Engrenage intérieur}{}{\frac{\omega_2}{\omega_1}=+\frac{R_1}{R_2}=+\frac{Z_1}{Z_2}}{}
+  \ligne{Poulies et courroie}{}{\frac{\omega_2}{\omega_1}=\frac{R_1}{R_2}}{}
+  \ligne{Pignon et crémaillère}{}{v=R\,\omega}{}
+  \ligne{Vis et écrou, pas p}{}{v=\frac{p}{2\pi}\,\omega}{}
+  \ligne{Couples, sans perte}{}{C_1\,\omega_1=C_2\,\omega_2}{}
+  \condition{sans glissement.}
+  \avec{$Z$ nombre de dents ; $R$ rayon primitif ; $C_1$ couple reçu, $C_2$ couple transmis. Train d'engrenages : multiplier les rapports.}
+  \dessin{Physique/solide_engrenage}
+  \voir{mecanisme-train-epicycloidal, frottement-courroie, frottement-vis}
+  \motscles{engrenage, courroie, vis, réducteur, rapport de réduction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-cir}{Centre instantané de rotation}
+  \nature{formule}
+  \texte{Mouvement plan, $\omega\neq0$ : un point $I$ a une vitesse nulle, et}
+  \formule{\vv{v_M}=\vv\omega\wedge\vv{IM}\qquad v_M=\abs\omega\,IM}
+  \texte{$I$ est à l'intersection des perpendiculaires aux vitesses de deux points. Translation : $I$ à l'infini. Trois solides : $I_{10}$, $I_{20}$, $I_{21}$ sont alignés.}
+  \texte{Échelle qui glisse, de longueur $L$ : $v_A=\abs\omega\,L\cos\alpha$, $v_B=\abs\omega\,L\sin\alpha$.}
+  \avec{$\alpha$ angle de l'échelle avec le sol, $A$ au mur, $B$ au sol.}
+  \dessin{Physique/solide_cir}
+  \motscles{CIR, mouvement plan, trois centres alignés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-euler}{Angles d'Euler}
+  \nature{formule}
+  \formule{\vv\omega=\dot\psi\,\vv{u_{z_0}}+\dot\theta\,\vv u+\dot\varphi\,\vv{u_z}}
+  \texte{Trois rotations : \textbf{précession} $\psi$ autour de $z_0$, \textbf{nutation} $\theta$ autour de la ligne des nœuds $\vv u$, \textbf{rotation propre} $\varphi$ autour de l'axe $z$ du solide.}
+  \formule{\cos\theta=\vv{u_{z_0}}\cdot\vv{u_z}}
+  \dessin{Physique/solide_euler}
+  \voir{solide-gyroscope}
+  \motscles{précession, nutation, rotation propre, toupie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-torseurs}{Torseur}
+  \nature{définition}
+  \texte{Champ de vecteurs $\vv{\mathcal M}$ et sa résultante $\vv R$, liés par}
+  \formule{\vv{\mathcal M_A}=\vv{\mathcal M_B}+\vv{AB}\wedge\vv R}
+  \colonnes{Notion}{Expression}{}
+  \ligne{Écriture en A}{}{[\mathcal T]=\begin{bmatrix}\vv R\\ \vv{\mathcal M_A}\end{bmatrix}_A}{}
+  \ligne{Comoment, le même en tout point}{}{[\mathcal T_1]\otimes[\mathcal T_2]=\vv{R_1}\cdot\vv{\mathcal M_{2,A}}+\vv{R_2}\cdot\vv{\mathcal M_{1,A}}}{}
+  \ligne{Couple}{}{\vv R=\vv 0,\quad\vv{\mathcal M}\ \text{uniforme}}{}
+  \ligne{Glisseur}{}{\vv R\neq\vv 0,\quad\vv R\cdot\vv{\mathcal M}=0}{}
+  \ligne{Axe central}{}{\vv{\mathcal M}\parallel\vv R}{}
+  \texte{Torseur cinématique : $\vv R=\vv\omega$ et $\vv{\mathcal M_A}=\vv{v_A}$. Glisseur : le moment s'annule sur une droite.}
+  \voir{torseur-colonnes, torseur-changement-point, torseur-axe-central, torseur-nature}
+  \motscles{résultante, moment, comoment, glisseur, couple, axe central}
+\end{fiche}
+
+\Rubrique{Cinétique}
+
+\begin{fiche}{solide-torseur-cinetique}{Torseur cinétique}
+  \nature{formule}
+  \colonnes{Élément}{Expression}{}
+  \ligne{Quantité de mouvement}{}{\vv p=m\,\vv v_{G}=\int_{P\in E}\vv v_{P}\;\dd m}{}
+  \ligne{Moment cinétique en A}{}{\vv{\sigma_A}=\int_{P\in E}\vv{AP}\wedge\vv v_P\;\dd m}{}
+  \ligne{Changement de point}{}{\vv{\sigma_A}=\vv{\sigma_G}+\vv{AG}\wedge m\,\vv{v_G}}{}
+  \texte{C'est un couple si $\vv{v_G}=\vv 0$ ; un glisseur si le moment s'annule en un point, comme pour un solide en translation.}
+  \avec{vitesses dans $\mathcal R$ ; $E$ système fermé, solide ou non.}
+  \motscles{résultante cinétique, moment cinétique, quantité de mouvement}
+\end{fiche}
+
+\begin{fiche}{solide-torseur-dynamique}{Torseur dynamique}
+  \nature{formule}
+  \colonnes{Élément}{Expression}{}
+  \ligne{Résultante dynamique}{}{m\,\vv a_{G}=\int_{P\in E}\vv a_{P}\;\dd m}{}
+  \ligne{Moment dynamique en A}{}{\vv{\delta_A}=\int_{P\in E}\vv{AP}\wedge\vv a_P\;\dd m}{}
+  \ligne{Changement de point}{}{\vv{\delta_A}=\vv{\delta_G}+\vv{AG}\wedge m\,\vv{a_G}}{}
+  \ligne{Lien avec le moment cinétique}{}{\vv{\delta_A}=\frac{\dd\vv{\sigma_A}}{\dd t}+m\,\vv{v_A}\wedge\vv{v_G}}{}
+  \ligne{En G, ou en A fixe}{}{\vv{\delta_A}=\frac{\dd\vv{\sigma_A}}{\dd t}}{}
+  \avec{dérivées et vitesses dans $\mathcal R$ ; $\vv{v_A}$ vitesse du point géométrique $A$.}
+  \motscles{moment dynamique, quantité d'accélération, dérivée du moment cinétique}
+\end{fiche}
+
+\begin{fiche}{solide-moment-cinetique}{Moment cinétique d'un solide}
+  \nature{formule}
+  \colonnes{Cas}{Expression}{}
+  \ligne{En G}{}{\vv{\sigma_G}=I_G(S)\cdot\vv\omega}{}
+  \ligne{En un point A fixe}{}{\vv{\sigma_A}=I_A(S)\cdot\vv\omega}{}
+  \ligne{Sur un axe fixe}{}{\sigma_\Delta=J_\Delta\,\omega}{}
+  \ligne{Point quelconque}{}{\vv{\sigma_A}=I_G(S)\cdot\vv\omega+\vv{AG}\wedge m\,\vv{v_G}}{}
+  \texte{$\vv{\sigma}$ n'est parallèle à $\vv\omega$ que si $\vv\omega$ suit un axe principal d'inertie.}
+  \avec{$\vv\omega=\vv\omega_{S/\mathcal R}$ ; $A$ est lié au solide et fixe dans $\mathcal R$.}
+  \motscles{matrice d'inertie, axe principal, rotation}
+\end{fiche}
+
+\begin{fiche}{solide-energie-cinetique}{Énergie cinétique d'un solide}
+  \nature{formule}
+  \colonnes{Cas}{Expression}{}
+  \ligne{Cas général, comoment}{}{E_c=\tfrac12\,[\mathcal V_{S/\mathcal R}]\otimes[\mathcal C_{S/\mathcal R}]}{}
+  \ligne{En G}{}{E_c=\tfrac12\,m\,v_G^2+\tfrac12\,\vv\omega\cdot I_G(S)\,\vv\omega}{}
+  \ligne{Un point A fixe}{}{E_c=\tfrac12\,\vv\omega\cdot I_A(S)\,\vv\omega}{}
+  \ligne{Axe fixe}{}{E_c=\tfrac12\,J_\Delta\,\omega^2}{}
+  \ligne{Translation}{}{E_c=\tfrac12\,m\,v^2}{}
+  \ligne{Mouvement plan}{}{E_c=\tfrac12\,m\,v_G^2+\tfrac12\,J_{Gz}\,\omega^2}{}
+  \ligne{Roulement sans glissement}{}{E_c=\tfrac12\left(m+\frac{J_G}{R^2}\right)v_G^2}{}
+  \avec{$[\mathcal V]$ torseur cinématique, $[\mathcal C]$ torseur cinétique ; en matrices, $\vv\omega\cdot I\,\vv\omega={}^{t}\Omega\,I\,\Omega$.}
+  \voir{solide-koenig}
+  \motscles{rotation, translation, comoment, roulement}
+\end{fiche}
+
+\begin{fiche}{solide-koenig}{Théorèmes de Koenig}
+  \nature{théorème}
+  \formule{\vv{\sigma_A}=\vv{AG}\wedge m\,\vv{v_G}+\vv{\sigma^*}}
+  \formule{E_c=\tfrac12\,m\,v_G^2+E_c^*}
+  \texte{Tout système : mouvement de $G$, portant toute la masse, plus mouvement autour de $G$.}
+  \avec{$\vv{\sigma^*}$ et $E_c^*$ calculés dans le référentiel barycentrique, d'origine $G$, en translation par rapport à $\mathcal R$ ; $\vv{\sigma^*}=\vv{\sigma_G}$.}
+  \voir{point-deux-corps}
+  \motscles{König, référentiel barycentrique, centre de masse}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dynamique}
+
+\begin{fiche}{solide-dynamique}{Principe fondamental de la dynamique}
+  \nature{loi}
+  \formule{[\mathcal T_{\overline E\to E}]=[\mathcal D_{E/\mathcal R}]}
+  \colonnes{Théorème}{Énoncé}{Quand}
+  \ligne{Résultante dynamique}{}{\sum\vv F_{ext}=m\,\vv{a_G}}{toujours}
+  \ligne{Moment dynamique}{}{\sum\vv{\mathcal M_A}(\vv F_{ext})=\vv{\delta_A}}{$A$ quelconque}
+  \ligne{Moment cinétique}{}{\sum\vv{\mathcal M_A}(\vv F_{ext})=\frac{\dd\vv{\sigma_A}}{\dd t}}{$A$ fixe, ou $A=G$}
+  \ligne{Rotation, axe fixe}{}{J_\Delta\,\ddot\theta=\sum\mathcal M_\Delta(\vv F_{ext})}{$J_\Delta$ constant}
+  \condition{référentiel galiléen, système fermé.}
+  \avec{$\overline E$ l'extérieur de $E$ ; $[\mathcal T]$ torseur des actions mécaniques : $\sum\vv F$ et $\sum\vv{\mathcal M_A}(\vv F)$ ; $[\mathcal D]$ torseur dynamique. Les actions intérieures n'y figurent pas.}
+  \voir{solide-torseur-dynamique, solide-pfd-ecritures, solide-forces-inertie}
+  \motscles{PFD, théorème de la résultante, théorème du moment, actions extérieures}
+\end{fiche}
+
+\begin{fiche}{solide-statique}{Équilibre d'un solide}
+  \nature{loi}
+  \formule{\sum\vv F_{ext}=\vv 0\qquad\sum\vv{\mathcal M_A}(\vv F_{ext})=\vv 0}
+  \texte{Deux forces : opposées, sur la même droite.}
+  \texte{Trois forces non parallèles : coplanaires, droites concourantes, triangle des forces fermé.}
+  \texte{Bloc poussé à la hauteur $h$, base de largeur $b$ : il bascule avant de glisser si $h>\frac{b}{2\,\mu_s}$.}
+  \dessin{Physique/solide_basculement}
+  \voir{point-equilibre, point-frottement-solide, liaison-technique-statique, frottement-technique-echelle}
+  \motscles{PFS, trois forces, basculement, concourantes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-puissances}{Puissance des actions}
+  \nature{formule}
+  \colonnes{Action}{Puissance}{Remarque}
+  \ligne{Couple, rotation}{}{\mathcal P=\vv C\cdot\vv\omega}{}
+  \ligne{Action sur un solide}{}{\mathcal P=\vv R\cdot\vv{v_A}+\vv{\mathcal M_A}\cdot\vv\omega}{comoment, le même en tout $A$}
+  \ligne{Actions extérieures}{}{\mathcal P_{ext}=[\mathcal T_{\overline E\to E}]\otimes[\mathcal V_{E/\mathcal R}]}{$E$ solide}
+  \ligne{Actions intérieures}{}{\mathcal P_{int}=\sum_{i=1}^{n}\sum_{j=i+1}^{n}[\mathcal T_{S_i\to S_j}]\otimes[\mathcal V_{S_j/S_i}]}{une fois par paire}
+  \ligne{Frottement au contact}{}{\mathcal P=\vv T_{1\to2}\cdot\vv v_{I,2/1}\leq0}{nulle sans glissement}
+  \ligne{Liaison parfaite}{}{\mathcal P_{int}=0}{}
+  \texte{Puissance intérieure : ne dépend pas du référentiel ; nulle dans un seul solide.}
+  \motscles{comoment, liaison parfaite, puissance dissipée, frottement}
+\end{fiche}
+
+\begin{fiche}{solide-pfd-ecritures}{Dynamique : torseurs ou théorèmes}
+  \nature{loi}
+  \colonnes{Énoncé}{Par les torseurs}{Par les deux théorèmes}
+  \ligne{Dynamique}{}{[\mathcal T_{\overline E\to E}]=[\mathcal D_{E/\mathcal R}]}{$\sum\vv F=m\,\vv{a_G}$ et $\sum\vv{\mathcal M_A}=\vv{\delta_A}$}
+  \ligne{Statique}{}{[\mathcal T_{\overline E\to E}]=[0]}{$\sum\vv F=\vv 0$ et $\sum\vv{\mathcal M_A}=\vv 0$}
+  \ligne{Actions réciproques}{}{[\mathcal T_{2\to1}]=-[\mathcal T_{1\to2}]}{$\vv R_{2\to1}=-\vv R_{1\to2}$, moments opposés en tout point}
+  \ligne{Plusieurs solides}{}{[\mathcal D_E]=\sum_{i=1}^{n}[\mathcal D_{S_i}]}{$\sum_im_i\,\vv{a_{G_i}}$ et $\sum_i\vv{\delta_A}(S_i)$}
+  \ligne{Référentiel $\mathcal R'$ non galiléen}{}{[\mathcal T]+[\mathcal T_{ie}]+[\mathcal T_{ic}]=[\mathcal D_{E/\mathcal R'}]}{ajouter les forces d'inertie}
+  \ligne{Énergie}{}{\frac{\dd E_c}{\dd t}=[\mathcal T_{\overline E\to E}]\otimes[\mathcal V_{E/\mathcal R}]}{$\mathcal P=\sum\vv F\cdot\vv{v_A}+\sum\vv{\mathcal M_A}\cdot\vv\omega$}
+  \texte{Une égalité de torseurs vaut deux égalités de vecteurs, au même point : six équations par solide, trois dans le plan. $n$ solides isolés un par un : $6\,n$ équations.}
+  \condition{référentiel galiléen, sauf l'avant-dernière ligne ; énergie : un seul solide.}
+  \voir{solide-dynamique, solide-statique, solide-forces-inertie, torseur-quatre}
+  \motscles{PFD, PFS, principe fondamental, torseur dynamique, six équations, isoler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-analogie-rotation}{Translation et rotation, dictionnaire}
+  \nature{formule}
+  \colonnes{Grandeur}{Translation}{Rotation, axe fixe}
+  \ligne{Position, vitesse}{}{x,\quad v=\dot x}{$\theta$, $\omega=\dot\theta$}
+  \ligne{Inertie}{}{m}{$J_\Delta$}
+  \ligne{Action}{}{F}{$\mathcal M_\Delta$}
+  \ligne{Quantité de mouvement}{}{p=m\,v}{$\sigma_\Delta=J_\Delta\,\omega$}
+  \ligne{Dynamique}{}{m\,\dot v=\sum F}{$J_\Delta\,\dot\omega=\sum\mathcal M_\Delta$}
+  \ligne{Percussion}{}{\Delta p=\int F\,\dd t}{$\Delta\sigma_\Delta=\int\mathcal M_\Delta\,\dd t$}
+  \ligne{Énergie cinétique}{}{\tfrac12\,m\,v^2}{$\frac12\,J_\Delta\,\omega^2$}
+  \ligne{Travail, puissance}{}{\int F\,\dd x,\quad F\,v}{$\int\mathcal M_\Delta\,\dd\theta$, $\mathcal M_\Delta\,\omega$}
+  \ligne{Ressort}{}{-k\,x,\quad\omega_0=\sqrt{\frac km}}{$-C\,\theta$, $\omega_0=\sqrt{\frac{C}{J_\Delta}}$}
+  \ligne{Démarrage, frottement fluide}{}{\tau=\frac m\alpha}{$\tau=\dfrac{J_\Delta}{f}$}
+  \avec{$J_\Delta$ constant ; frottement $-\alpha\,v$ ou $-f\,\omega$. Rotation d'un angle $\theta$ : un point à la distance $r$ de l'axe parcourt $r\,\theta$.}
+  \dessin[7.4cm]{Physique/solide_dictionnaire}
+  \voir{solide-dynamique, solide-reducteur, point-pulsations}
+  \motscles{analogie, moment d'inertie, couple, moteur, volant d'inertie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-forces-inertie}{Forces d'inertie sur un solide}
+  \nature{formule}
+  \texte{Dans $\mathcal R'$ non galiléen, ajouter à chaque point sa force d'inertie. En tout :}
+  \colonnes{Mouvement de $\mathcal R'$}{Résultante}{Moment en $G$}
+  \ligne{Translation, accélération $\vv{a_e}$}{}{-m\,\vv{a_e}}{nul : s'applique en $G$, comme un poids}
+  \ligne{Rotation uniforme, axe fixe}{}{m\,\omega^2\,\vv{HG}}{$-\vv\omega\wedge\left(I_G\,\vv\omega\right)$, nul si $\vv\omega$ suit un axe principal}
+  \ligne{Coriolis, solide en translation dans $\mathcal R'$}{}{-2\,m\,\vv\omega\wedge\vv{v_r}}{nul}
+  \texte{Référentiel barycentrique, en translation : $\sum\vv{\mathcal M_G}(\vv F_{ext})=\frac{\dd\vv{\sigma_G}}{\dd t}$ s'y écrit sans force d'inertie, même si $G$ accélère.}
+  \avec{$H$ projeté de $G$ sur l'axe ; $\vv\omega$ rotation de $\mathcal R'$ ; solide immobile dans $\mathcal R'$ pour la deuxième ligne. Dans un véhicule qui accélère, tout se passe comme si la pesanteur était $\vv g-\vv{a_e}$.}
+  \dessin[9.4cm]{Physique/solide_inertie}
+  \voir{point-forces-inertie, solide-technique-transfert-charge}
+  \motscles{référentiel non galiléen, entraînement, centrifuge, Coriolis, gravité apparente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-equations-euler}{Équations d'Euler}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Dans les axes principaux du solide, en $G$ ou en un point fixe :}
+  \formule{\begin{cases}J_1\,\dot\omega_1-(J_2-J_3)\,\omega_2\,\omega_3=\mathcal M_1\\ J_2\,\dot\omega_2-(J_3-J_1)\,\omega_3\,\omega_1=\mathcal M_2\\ J_3\,\dot\omega_3-(J_1-J_2)\,\omega_1\,\omega_2=\mathcal M_3\end{cases}}
+  \texte{Solide libre lancé à $\Omega$ : stable autour des axes de plus petite et de plus grande inertie, \textbf{instable autour de l'axe moyen}. Pour $J_1<J_2<J_3$, un écart y grandit en $\e^{\sigma t}$ :}
+  \formule{\sigma=\Omega\,\sqrt{\frac{(J_2-J_1)(J_3-J_2)}{J_1\,J_3}}}
+  \texte{Solide de révolution, $J_1=J_2$ : l'axe précesse, vu du solide, à $\frac{J_3-J_1}{J_1}\,\omega_3$.}
+  \avec{$\omega_i$ composantes de $\vv\omega_{S/\mathcal R}$ dans la base du solide. Dessin : $J_1$, $J_2$, $J_3$ comme $1$, $1{,}8$ et $2{,}5$, écart de départ $1\,\%$.}
+  \dessin{Physique/solide_euler_libre}
+  \voir{solide-gyroscope, solide-moment-cinetique, solide-euler}
+  \motscles{rotation libre, axe intermédiaire, raquette de tennis, Djanibekov, Poinsot, précession libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-energie-theoreme}{Théorème de l'énergie cinétique}
+  \nature{théorème}
+  \formule{\frac{\dd E_c}{\dd t}=\mathcal P_{ext}+\mathcal P_{int}}
+  \formule{\Delta E_c=W_{ext}+W_{int}}
+  \texte{Un seul solide : $\mathcal P_{int}=0$. Système déformable ou à liaisons non parfaites : les actions intérieures comptent.}
+  \condition{référentiel galiléen, système fermé.}
+  \voir{solide-puissances, solide-energie-cinetique}
+  \motscles{TEC, énergie-puissance, système de solides}
+\end{fiche}
+
+\begin{fiche}{solide-actions-reciproques}{Théorème des actions réciproques}
+  \nature{théorème}
+  \texte{Deux systèmes disjoints, en contact ou à distance :}
+  \formule{[\mathcal T_{2\to1}]=-[\mathcal T_{1\to2}]}
+  \texte{Vrai à tout instant, au repos comme en mouvement, équilibre ou non. Conséquence : le torseur des actions intérieures d'un système est nul ; leur \textbf{puissance}, elle, ne l'est pas toujours.}
+  \avec{ne pas confondre avec l'équilibre : les deux actions s'exercent sur deux corps différents, elles ne se compensent jamais.}
+  \dessin{Physique/solide_reciproques}
+  \voir{point-newton-3, solide-puissances, solide-pfd-ecritures}
+  \motscles{action et réaction, troisième loi, actions intérieures, isoler}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rendement}
+
+\begin{fiche}{solide-rendement}{Rendement d'une machine}
+  \nature{formule}
+  \texte{Bilan : $\frac{\dd E_c}{\dd t}=\mathcal P_{\text{reçue}}-\mathcal P_{\text{utile}}-\abs{\mathcal P_{\text{diss}}}$. L'énergie cinétique stockée compte comme utile, celle qu'on puise compte comme reçue.}
+  \colonnes{Régime}{Rendement instantané}{Remarque}
+  \ligne{Permanent, $E_c$ constante}{}{\eta(t)=1-\frac{\abs{\mathcal P_{\text{diss}}}}{\mathcal P_{\text{reçue}}}=\frac{\mathcal P_{\text{utile}}}{\mathcal P_{\text{reçue}}}}{}
+  \ligne{Accélération, $\dd E_c>0$}{}{\eta(t)=1-\frac{\abs{\mathcal P_{\text{diss}}}}{\mathcal P_{\text{reçue}}}}{la machine stocke}
+  \ligne{Ralentissement, $\dd E_c<0$}{}{\eta(t)=1-\frac{\abs{\mathcal P_{\text{diss}}}}{\mathcal P_{\text{reçue}}-\frac{\dd E_c}{\dd t}}}{$-\frac{\dd E_c}{\dd t}>0$ s'ajoute à la puissance reçue}
+  \ligne{Moyenne dans le temps}{}{\langle\eta\rangle=\frac1T\int_0^T\eta(t)\,\dd t}{}
+  \ligne{Sur un cycle, en énergie}{}{\eta_{\text{cycle}}=\frac{W_{\text{utile}}}{W_{\text{reçue}}}}{celui du bilan d'énergie}
+  \ligne{Machines en série}{}{\eta=\prod_{i=1}^{n}\eta_i}{}
+  \avec{$0\leq\eta\leq1$. Les deux rendements moyens diffèrent en général ; ils sont égaux en régime permanent.}
+  \dessin{Physique/solide_rendement}
+  \motscles{puissance utile, puissance reçue, pertes, régime permanent, efficacité}
+\end{fiche}
+
+\Rubrique{Rotations classiques}
+
+\begin{fiche}{solide-pendule-pesant}{Pendule pesant}
+  \nature{formule}
+  \formule{J_\Delta\,\ddot\theta+m\,g\,d\sin\theta=0}
+  \texte{Petits angles :}
+  \formule{T_0=2\pi\sqrt{\frac{J_\Delta}{m\,g\,d}}}
+  \texte{Pendule simple de même période : $\ell=\frac{J_\Delta}{m\,d}$. Tige tenue par un bout : $\ell=\frac23L$.}
+  \avec{$d=OG$ distance de l'axe au centre d'inertie ; liaison pivot parfaite.}
+  \dessin{Physique/solide_pendule_pesant}
+  \voir{point-pulsations, solide-huygens}
+  \motscles{pendule composé, longueur synchrone, petites oscillations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-gyroscope}{Gyroscope et toupie}
+  \nature{formule}
+  \texte{Toupie très rapide, pointe $O$ fixe : l'axe tourne autour de la verticale à}
+  \formule{\Omega=\frac{m\,g\,d}{J\,\omega}}
+  \texte{Un couple $\vv{\mathcal M}$ ne penche pas l'axe, il le fait tourner vers lui :}
+  \formule{\vv{\mathcal M}=\vv\Omega\wedge J\,\vv\omega}
+  \condition{$\omega\gg\Omega$, approximation gyroscopique.}
+  \avec{$J$ moment d'inertie autour de l'axe propre, $d=OG$ ; $\Omega$ ne dépend pas de l'inclinaison.}
+  \dessin{Physique/solide_gyroscope}
+  \voir{solide-euler}
+  \motscles{précession, effet gyroscopique, toupie, roue de vélo}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-percussion}{Percussion, centre de percussion}
+  \nature{formule}
+  \texte{Choc bref, $\vv{\mathcal P}=\int\vv F\,\dd t$ ; pendant ce temps, le solide n'a pas bougé et le poids ne compte pas.}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Vitesse de $G$}{}{m\,\Delta\vv{v_G}=\sum\vv{\mathcal P}}{percussion de l'axe comprise}
+  \ligne{Rotation}{}{I_G\,\Delta\vv\omega=\sum\vv{GM}\wedge\vv{\mathcal P}}{}
+  \ligne{Centre de percussion}{}{\ell=\frac{J_O}{m\,d}}{frappé là, l'axe $O$ n'encaisse rien ; c'est la longueur du pendule simple synchrone}
+  \ligne{Tige tenue par un bout}{}{\ell=\tfrac23\,L}{}
+  \ligne{Boule de billard}{}{h=\tfrac75\,R}{au-dessus du tapis : elle roule tout de suite sans glisser}
+  \avec{$\vv{\mathcal P}$ en $\mathrm{N\cdot s}$, à ne pas confondre avec une puissance ; $M$ point frappé ; $d=OG$, $J_O$ autour de l'axe ; choc perpendiculaire à $(OG)$.}
+  \dessin[7.4cm]{Physique/solide_percussion}
+  \voir{solide-pendule-pesant, point-chocs}
+  \motscles{choc, impulsion, batte, marteau, billard, pendule balistique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-equilibrage}{Équilibrage d'un rotor}
+  \nature{propriété}
+  \texte{\textbf{Statique} : $G$ sur l'axe. Sinon, force tournante}
+  \formule{F=m\,e\,\omega^2}
+  \texte{\textbf{Dynamique} : axe $(Oz)$ principal d'inertie, $J_{xz}=J_{yz}=0$. Sinon, couple tournant}
+  \formule{\mathcal M=\omega^2\sqrt{J_{xz}^2+J_{yz}^2}}
+  \texte{Deux masses, dans deux plans différents, suffisent à corriger les deux.}
+  \avec{$e$ distance de $G$ à l'axe ; $\omega$ constante.}
+  \dessin{Physique/solide_equilibrage}
+  \voir{solide-technique-equilibrage, solide-technique-disque-incline}
+  \motscles{balourd, vibration, roue, axe principal}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{solide-technique-disque}{Moment d'inertie du disque}
+  \nature{méthode}
+  \texte{Découper en morceaux dont tous les points sont à la même distance de l'axe : des couronnes, de masse $\dd m=\frac{m}{\pi R^2}\,2\pi r\,\dd r$.}
+  \formule{J=\int_0^Rr^2\,\frac{2\,m\,r}{R^2}\,\dd r=\tfrac12\,m\,R^2}
+  \texte{Cylindre : un empilement de disques, même résultat quelle que soit la hauteur.}
+  \voir{solide-moments-usuels}
+  \motscles{couronne, intégrale, cylindre plein}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-boule}{Moment d'inertie de la boule}
+  \nature{méthode}
+  \texte{Additionner les trois axes, égaux par symétrie : l'intégrale ne dépend plus que de $r$.}
+  \formule{3\,J=J_{xx}+J_{yy}+J_{zz}=2\int r^2\,\dd m}
+  \formule{J=\frac23\int_0^Rr^2\,\frac{3\,m\,r^2}{R^3}\,\dd r=\tfrac25\,m\,R^2}
+  \texte{Sphère creuse : $r=R$ partout, $J=\frac23\,m\,R^2$ sans calcul.}
+  \motscles{sphère, symétrie, somme des trois moments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-cylindre-incline}{Cylindre qui roule sur un plan incliné}
+  \nature{méthode}
+  \texte{Énergie, car le contact sans glissement ne travaille pas : dériver $\frac12\left(m+\frac{J}{R^2}\right)v^2-m\,g\,x\sin\alpha=\text{cte}$.}
+  \formule{a=\frac{g\sin\alpha}{1+\frac{J}{m\,R^2}}}
+  \texte{Puis la résultante pour $T$, et vérifier l'adhérence $T\leq\mu_sN$ :}
+  \formule{\tan\alpha\leq\mu_s\left(1+\frac{m\,R^2}{J}\right)}
+  \texte{Départ arrêté, l'ordre d'arrivée ne dépend ni de $m$ ni de $R$ : boule $\frac57g\sin\alpha$, cylindre $\frac23$, sphère creuse $\frac35$, anneau $\frac12$.}
+  \dessin{Physique/solide_cylindre_incline}
+  \voir{solide-energie-cinetique, solide-glissement}
+  \motscles{roulement sans glissement, course, boule, anneau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-atwood}{Poulie avec inertie, machine d'Atwood}
+  \nature{méthode}
+  \texte{Fil qui ne glisse pas : $v=R\,\omega$. L'énergie de l'ensemble évite les deux tensions, qui sont différentes.}
+  \formule{E_c=\tfrac12\left(m_1+m_2+\frac{J}{R^2}\right)v^2}
+  \formule{a=\frac{(m_1-m_2)\,g}{m_1+m_2+\frac{J}{R^2}}}
+  \texte{Tensions ensuite, brin par brin : $T_1=m_1(g-a)$ et $T_2=m_2(g+a)$.}
+  \avec{$a$ compté positif quand $m_1$ descend ; $J$ inertie de la poulie, pivot parfait.}
+  \dessin{Physique/solide_atwood}
+  \motscles{poulie, tension, inertie, fil inextensible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-glissement-roulement}{Du glissement au roulement}
+  \nature{méthode}
+  \texte{Boule lancée à $v_0$ sans rotation : tant qu'elle glisse, $T=\mu_d\,m\,g$. Écrire résultante et moment en $G$, puis chercher l'instant où $v=R\,\omega$.}
+  \formule{v=v_0-\mu_d\,g\,t\qquad R\,\omega=\tfrac52\,\mu_d\,g\,t}
+  \formule{t_1=\frac{2\,v_0}{7\,\mu_d\,g}\qquad v_1=\tfrac57\,v_0}
+  \texte{$v_1$ ne dépend pas de $\mu_d$ : le moment cinétique se conserve en tout point du sol sur la trajectoire.}
+  \dessin{Physique/solide_glissement_roulement}
+  \voir{point-frottement-solide}
+  \motscles{bowling, billard, deux phases, frottement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-transfert-charge}{Transfert de charge au freinage}
+  \nature{méthode}
+  \texte{Ajouter la force d'inertie en $G$, puis prendre le moment au contact d'une roue : l'autre charge vient seule.}
+  \formule{N_1=\frac{m\,(g\,b_2+a\,h)}{b_1+b_2}}
+  \formule{N_2=\frac{m\,(g\,b_1-a\,h)}{b_1+b_2}}
+  \texte{L'avant se charge de $\frac{m\,a\,h}{b_1+b_2}$, l'arrière perd autant ; au démarrage, l'inverse. La roue arrière se lève quand}
+  \formule{a=\frac{b_1}{h}\,g}
+  \texte{Une moto bascule donc avant de glisser si $\frac{b_1}{h}<\mu$.}
+  \avec{$a$ décélération, $h$ hauteur de $G$, $b_1$ et $b_2$ distances de $G$ aux essieux avant et arrière ; suspension et trainée négligées. $h=0{,}5$ m, empattement $2{,}5$ m, $a=8\ \mathrm{m\cdot s^{-2}}$ : $16\,\%$ du poids passe à l'avant.}
+  \dessin{Physique/solide_transfert_charge}
+  \voir{solide-forces-inertie, frottement-arret, solide-statique}
+  \motscles{freinage, voiture, moto, basculement, essieu, empattement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-disque-incline}{Disque monté de travers sur son arbre}
+  \nature{méthode}
+  \texte{Matrice diagonale dans les axes du disque, puis tourner la base de $\alpha$ :}
+  \formule{\abs{J_{xz}}=(J_{\text{axe}}-J_{\text{diam}})\,\sin\alpha\cos\alpha=\tfrac18\,m\,R^2\sin2\alpha}
+  \texte{$G$ est sur l'axe, l'équilibrage statique est bon, et pourtant un couple tournant charge les paliers :}
+  \formule{F=\frac{\mathcal M}{L}=\frac{m\,R^2\,\omega^2\sin2\alpha}{8\,L}}
+  \avec{disque mince ; $L$ distance des paliers, $F$ sur chacun, de sens opposés. $m=10$ kg, $R=20$ cm, $\alpha=1$°, $3000$ tours par minute, $L=30$ cm : $F=570$ N, six fois le poids.}
+  \dessin{Physique/solide_disque_incline}
+  \voir{solide-equilibrage, solide-matrice-inertie}
+  \motscles{produit d'inertie, balourd dynamique, changement de base, palier, volant voilé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-equilibrage}{Équilibrer un rotor en deux plans}
+  \nature{méthode}
+  \texte{Balourd : le vecteur $\vv U=m\,\vv r$, perpendiculaire à l'axe. Annuler la force tournante et le couple tournant :}
+  \formule{\begin{cases}\sum_i\vv{U_i}=\vv 0\\ \sum_iz_i\,\vv{U_i}=\vv 0\end{cases}}
+  \texte{Chaque balourd se répartit entre les deux plans choisis comme une charge entre deux appuis, avec le signe opposé :}
+  \formule{\vv{U_A}=-\sum_i\frac{z_B-z_i}{z_B-z_A}\,\vv{U_i}}
+  \formule{\vv{U_B}=-\sum_i\frac{z_i-z_A}{z_B-z_A}\,\vv{U_i}}
+  \avec{$z$ le long de l'axe ; $\vv r$ de l'axe à la masse ; $U$ en $\mathrm{kg\cdot m}$, en atelier en $\mathrm{g\cdot mm}$. Force d'un balourd : $U\,\omega^2$. Rotor plat, comme une roue de vélo : un seul plan suffit.}
+  \dessin{Physique/solide_deux_plans}
+  \voir{solide-equilibrage, solide-technique-disque-incline}
+  \motscles{balourd, équilibrage dynamique, masselotte, vilebrequin, turbine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-choix-point}{Choisir le point et le système}
+  \nature{méthode}
+  \texte{\textbf{Point} : prendre le moment là où passe la force inconnue, son moment y est nul. Pivot : l'axe. Roue : $G$, jamais de terme correctif.}
+  \texte{\textbf{Système} : une inconnue intérieure disparaît si on isole l'ensemble ; pour l'obtenir, isoler un morceau.}
+  \texte{\textbf{Énergie} : un seul degré de liberté et des liaisons parfaites, une équation suffit.}
+  \voir{solide-dynamique}
+  \motscles{isoler, inconnue de liaison, pivot, démarche}
+  \ajout
+\end{fiche}

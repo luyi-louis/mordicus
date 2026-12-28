@@ -1,0 +1,52 @@
+# Mordicus
+
+**Formulaire de mathématiques, de physique, de chimie et de sciences industrielles, de la L1 au master.**
+
+Une application Android et un livre, gratuits. Ni publicité, ni compte, ni connexion, ni donnée recueillie.
+
+![Une fiche, le résultat d'un concours, l'analyse, le thème sombre](docs/images/ecrans.png)
+
+- **3 947 fiches**, 11 667 formules, 2 206 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
+- **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des colleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 267 exercices, cinq chapitres.
+- **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
+- **Un livre** : les mêmes fiches en PDF, classées par matière puis par niveau, avec sommaire et index. À télécharger dans [Releases](https://github.com/luyi-louis/mordicus/releases), avec l'application.
+- **Tous les dessins en LaTeX** (TikZ), un fichier par dessin, dans [`sheets/Figures`](sheets/Figures). Ils peuvent être repris et modifiés, y compris dans un cadre commercial, à condition de joindre la licence. Ils sont aussi réunis, avec d'autres dessins d'optique et d'électronique, dans une banque à part : [tikz-drawing-bank](https://github.com/luyi-louis/tikz-drawing-bank).
+
+## Avertissement
+
+**Les formules n'ont pas toutes été vérifiées une à une. Des erreurs peuvent subsister.**
+
+- 783 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 164 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
+- Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'IA. Mon domaine est l'optique, et je n'ai relu qu'une partie des fiches.
+
+Avant un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.
+
+## Signaler une erreur
+
+C'est l'aide la plus utile, et elle ne demande pas de savoir programmer : onglet **Issues**, « Signaler une erreur », le nom de la fiche et ce qui ne va pas. Les suggestions, les fiches manquantes et les exercices sont bienvenus aussi. Pour proposer une correction : [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Construire
+
+Il faut Python 3, Node, une distribution LaTeX avec `dvisvgm`, un navigateur Chromium, Java 21 et le SDK Android.
+
+```sh
+GRADLE_FLAGS= tools/build-android.sh   # la première fois, Gradle télécharge ce qui lui manque
+tools/build-android.sh                 # ensuite
+```
+
+Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `python3 -B sheets/outils/compiler.py --livre`. Un chapitre seul : son fichier `.tex` à la place de `--livre`. Résultat dans `sheets/pdf/`.
+
+| Dossier | Contenu |
+|---|---|
+| `sheets/Fiches`, `sheets/Figures` | les fiches et les dessins, en LaTeX : la seule source du contenu |
+| `sheets/Settings` | la mise en page des fiches et du livre, les styles des dessins |
+| `sheets/Exercices` | les exercices, les écoles, les répliques |
+| `src` | la page de l'application |
+| `android` | l'enveloppe Android, sans aucune permission |
+| `tools`, `tests` | construction et essais |
+
+## Licence
+
+Tout est sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis : l'application, les fiches, le livre et les dessins. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
+
+Les écoles citées par le concours le sont pour rire ; aucune n'est liée à ce projet.

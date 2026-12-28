@@ -1,0 +1,374 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Probabilités et ensembles}{Dénombrement}
+
+\Rubrique{Compter des choix}
+
+\begin{fiche}{denombrement-tirages}{Choisir $p$ éléments parmi $n$}
+  \nature{formule}
+  \colonnes{Choix}{Nombre}{Nom, exemple}
+  \ligne{Avec ordre et avec remise, p-uplets}{\begin{aligned}&\text{Ordre}\\&\text{Remise}\end{aligned}}{n^p}{$p$-uplets : codes, mots, lancers successifs}
+  \ligne{Avec ordre et sans remise, arrangements}{\begin{aligned}&\text{Ordre}\\&\text{Sans remise}\end{aligned}}{\prod_{k=0}^{p-1}(n-k)=\frac{n!}{(n-p)!}}{Arrangements : podium, tirages successifs. $0$ si $p>n$}
+  \ligne{Tous rangés, permutations}{\begin{aligned}&\text{Ordre}\\&\text{Tous, }p=n\end{aligned}}{n!}{Permutations : ranger $n$ livres}
+  \ligne{Sans ordre et sans remise, combinaisons}{\begin{aligned}&\text{Sans ordre}\\&\text{Sans remise}\end{aligned}}{\binom{n}{p}=\frac{n!}{p!\,(n-p)!}}{Combinaisons : main de cartes, tirage simultané. $0$ si $p>n$}
+  \ligne{Sans ordre et avec remise, combinaisons avec répétition}{\begin{aligned}&\text{Sans ordre}\\&\text{Remise}\end{aligned}}{\binom{n+p-1}{p}}{Combinaisons avec répétition : $p$ boules identiques dans $n$ boîtes. $n\geq1$}
+  \ligne{Anagrammes, permutations avec répétition}{\begin{aligned}&\text{Ranger, lettres}\\&\text{répétées}\end{aligned}}{\frac{n!}{\prod_{i=1}^{r}n_i!}}{Anagrammes : $n=\sum_{i=1}^{r}n_i$ lettres, la $i$-ième $n_i$ fois}
+  \texte{Deux questions avant de compter : l'ordre compte-t-il ? Peut-on reprendre deux fois le même ? Ci-dessous, $p=2$ parmi $n=4$.}
+  \dessin{Mathématiques/denombrement_tirages}
+  \voir{denombrement-uplet, denombrement-arrangement, denombrement-permutation, denombrement-combinaison, technique-denombrement-barres}
+  \motscles{tirage, remise, ordre, arrangement, combinaison, anagramme}
+\end{fiche}
+
+\begin{fiche}{denombrement-factorielle}{Factorielle}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Définition}{}{n!=\prod_{k=1}^{n}k}{}
+  \ligne{Valeur en 0}{}{0!=1}{}
+  \ligne{Récurrence}{}{(n+1)!=(n+1)\,n!}{}
+  \ligne{Produit des pairs}{}{\prod_{k=1}^{n}2k=2^n\,n!}{}
+  \ligne{Produit des impairs}{}{\prod_{k=1}^{n}(2k-1)=\frac{(2n)!}{2^n\,n!}}{}
+  \texte{De $1!$ à $10!$ : $1$ ; $2$ ; $6$ ; $24$ ; $120$ ; $720$ ; $5\,040$ ; $40\,320$ ; $362\,880$ ; $3\,628\,800$.}
+  \voir{suite-stirling, integrale-gamma}
+  \motscles{n!, produit des pairs, produit des impairs, double factorielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{denombrement-applications}{Nombre d'applications de $E$ dans $F$}
+  \nature{formule}
+  \colonnes{Applications}{Nombre}{Condition}
+  \ligne{Nombre d'applications quelconques}{\text{Quelconques}}{p^n}{$n=\card E$, $p=\card F$}
+  \ligne{Nombre d'injections}{\text{Injectives}}{\frac{p!}{(p-n)!}}{$n\leq p$ ; $0$ sinon}
+  \ligne{Nombre de bijections, permutations}{\text{Bijectives}}{n!}{$n=p$ ; $0$ sinon}
+  \ligne{Nombre de surjections}{\text{Surjectives}}{\sum_{k=0}^{p}(-1)^{p-k}\,\binom{p}{k}\,k^n}{$n\geq1$ ; $0$ si $n<p$}
+  \ligne{Nombre d'applications strictement croissantes}{\begin{aligned}&\text{Strictement}\\&\text{croissantes}\end{aligned}}{\binom{p}{n}}{$E=\intervalle{1}{n}$, $F=\intervalle{1}{p}$}
+  \ligne{Nombre d'applications croissantes}{\text{Croissantes}}{\binom{n+p-1}{n}}{Mêmes ensembles, $p\geq1$}
+  \texte{Chaque élément de départ choisit son image parmi les $p$ de l'arrivée : l'exposant est l'ensemble de départ. D'où la notation $F^E$.}
+  \voir{fonction-injection-surjection-bijection, denombrement-injection-cardinal}
+  \motscles{fonctions, injection, surjection, bijection, puissance d'ensembles}
+\end{fiche}
+
+\Rubrique{Coefficients binomiaux}
+
+\begin{fiche}{denombrement-coefficient-binomial}{Coefficient binomial $\binom{n}{p}$}
+  \nature{formule}
+  \texte{\og$p$ parmi $n$\fg{} : nombre de parties à $p$ éléments d'un ensemble à $n$ éléments.}
+  \formule{\binom{n}{p}=\prod_{k=1}^{p}\frac{n-k+1}{k}=\frac{n!}{p!\,(n-p)!}}
+  \condition{$n\in\N$, $0\leq p\leq n$. Sinon, $\binom{n}{p}=0$ pour $p<0$ ou $p>n$.}
+  \texte{\textbf{Réel $a$ quelconque}, celui de la série du binôme :}
+  \colonnes{Valeur du haut}{Coefficient}{Condition}
+  \ligne{Coefficient binomial d'un réel}{a}{\binom{a}{k}=\prod_{j=0}^{k-1}\frac{a-j}{j+1}=\frac{a(a-1)\cdots(a-k+1)}{k!}}{$a\in\R$ ou $\C$, $k\in\N$ ; $\binom{a}{0}=1$}
+  \ligne{Coefficient binomial de moins un}{-1}{\binom{-1}{k}=(-1)^k}{}
+  \ligne{Coefficient binomial d'un entier négatif}{-n}{\binom{-n}{k}=(-1)^k\,\binom{n+k-1}{k}}{$n\in\N^*$}
+  \ligne{Coefficient binomial de un demi}{\frac12}{\binom{\frac12}{k}=\frac{(-1)^{k-1}}{2k-1}\,\frac{1}{4^k}\,\binom{2k}{k}}{}
+  \voir{denombrement-combinaison, dl-usuels, dse-usuels}
+  \motscles{p parmi n, combinaison, binôme généralisé, coefficient binomial réel}
+\end{fiche}
+
+\begin{fiche}{denombrement-binomial-regles}{Règles de calcul}
+  \nature{formule}
+  \colonnes{Règle}{Formule}{Condition}
+  \ligne{Valeurs aux bords}{\text{Bords}}{\binom{n}{0}=\binom{n}{n}=1}{}
+  \ligne{Un élément choisi}{p=1}{\binom{n}{1}=n}{}
+  \ligne{Deux éléments choisis, paires}{p=2}{\binom{n}{2}=\frac{n(n-1)}{2}}{}
+  \ligne{Symétrie}{\text{Symétrie}}{\binom{n}{p}=\binom{n}{n-p}}{$0\leq p\leq n$}
+  \ligne{Relation de Pascal}{\text{Pascal}}{\binom{n}{p}=\binom{n-1}{p-1}+\binom{n-1}{p}}{$1\leq p\leq n$}
+  \ligne{Formule du capitaine, sortir n}{\text{Capitaine}}{p\,\binom{n}{p}=n\,\binom{n-1}{p-1}}{$1\leq p\leq n$}
+  \ligne{Rapport de deux coefficients voisins}{\text{Voisins}}{\binom{n}{p}=\frac{n-p+1}{p}\,\binom{n}{p-1}}{$1\leq p\leq n$}
+  \ligne{Produit de deux coefficients}{\text{Produit}}{\binom{n}{k}\,\binom{k}{p}=\binom{n}{p}\,\binom{n-p}{k-p}}{$p\leq k\leq n$}
+  \ligne{Plus grand coefficient, coefficient central}{\text{Central}}{\binom{2n}{n}=\frac{(2n)!}{(n!)^2}\underset{n\to+\infty}{\sim}\frac{4^n}{\sqrt{\pi n}}}{Le plus grand de la ligne $2n$}
+  \texte{Capitaine : choisir une équipe de $p$ joueurs puis son capitaine, ou le capitaine d'abord, puis ses $p-1$ équipiers.}
+  \motscles{symétrie, Pascal, formule du capitaine, petite formule, coefficient central}
+\end{fiche}
+
+\begin{fiche}{denombrement-binome-newton}{Formule du binôme de Newton}
+  \nature{formule}
+  \colonnes{Expression}{Développement}{}
+  \ligne{Puissance d'une somme}{(a+b)^n}{\sum_{k=0}^{n}\binom{n}{k}\,a^k\,b^{n-k}}{}
+  \ligne{Puissance d'une différence}{(a-b)^n}{\sum_{k=0}^{n}(-1)^{n-k}\,\binom{n}{k}\,a^k\,b^{n-k}}{}
+  \ligne{Carré d'une somme}{(a+b)^2}{a^2+2ab+b^2}{}
+  \ligne{Cube d'une somme}{(a+b)^3}{a^3+3a^2b+3ab^2+b^3}{}
+  \ligne{Puissance quatrième}{(a+b)^4}{a^4+4a^3b+6a^2b^2+4ab^3+b^4}{}
+  \ligne{Puissance cinquième}{(a+b)^5}{a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5}{}
+  \condition{$n\in\N$, $a,b\in\C$ ; plus largement, dès que $ab=ba$.}
+  \dessin[5cm]{Mathématiques/binome_carre}
+  \voir{matrice-binome-de-newton, denombrement-triangle-pascal, denombrement-multinome}
+  \motscles{puissance d'une somme, identités remarquables, développer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{denombrement-triangle-pascal}{Triangle de Pascal}
+  \nature{formule}
+  \texte{Ligne $n$, colonne $p$ : $\binom{n}{p}$. Chaque nombre est la somme de celui du dessus et de son voisin de gauche : c'est la relation de Pascal.}
+  \texte{La ligne $n$ donne les coefficients de $(a+b)^n$, et sa somme vaut $2^n$.}
+  \dessin{Mathématiques/denombrement_pascal}
+  \voir{denombrement-binomial-regles, denombrement-binome-newton}
+  \motscles{tableau des coefficients binomiaux, relation de Pascal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{denombrement-binomial-sommes}{Sommes de coefficients binomiaux}
+  \nature{formule}
+  \colonnes{Somme}{Valeur}{Condition, nom}
+  \ligne{Somme d'une ligne}{\sum_{k=0}^{n}\binom{n}{k}}{2^n}{Nombre de parties}
+  \ligne{Somme alternée}{\sum_{k=0}^{n}(-1)^k\,\binom{n}{k}}{0}{$n\geq1$ ; $1$ si $n=0$}
+  \ligne{Somme des termes de rang pair, ou impair}{\sum_{0\leq2k\leq n}\binom{n}{2k}}{2^{n-1}}{$n\geq1$ ; autant pour les impairs}
+  \ligne{Somme avec k en facteur}{\sum_{k=0}^{n}k\,\binom{n}{k}}{n\,2^{n-1}}{$n\geq1$}
+  \ligne{Somme avec k carré en facteur}{\sum_{k=0}^{n}k^2\,\binom{n}{k}}{n(n+1)\,2^{n-2}}{$n\geq1$}
+  \ligne{Somme avec un sur k plus un}{\sum_{k=0}^{n}\frac{1}{k+1}\,\binom{n}{k}}{\frac{2^{n+1}-1}{n+1}}{}
+  \ligne{Somme des carrés}{\sum_{k=0}^{n}\binom{n}{k}^{\!2}}{\binom{2n}{n}}{Vandermonde, $m=n=r$}
+  \ligne{Formule de Vandermonde}{\sum_{k=0}^{r}\binom{m}{k}\,\binom{n}{r-k}}{\binom{m+n}{r}}{Vandermonde, $m,n,r\in\N$}
+  \ligne{Somme d'une colonne, crosse de hockey}{\sum_{k=p}^{n}\binom{k}{p}}{\binom{n+1}{p+1}}{Colonne du triangle, $p\leq n$}
+  \ligne{Somme avec une puissance}{\sum_{k=0}^{n}\binom{n}{k}\,x^k}{(1+x)^n}{$x\in\C$}
+  \voir{technique-binomial-deriver, technique-binomial-vandermonde}
+  \motscles{2 puissance n, somme alternée, Vandermonde, crosse de hockey}
+\end{fiche}
+
+\begin{fiche}{denombrement-multinome}{Formule du multinôme}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\left(\sum_{i=1}^{r}x_i\right)^{\!n}=\sum_{n_1+\cdots+n_r=n}\frac{n!}{\prod_{i=1}^{r}n_i!}\,\prod_{i=1}^{r}x_i^{\,n_i}}
+  \formule{(a+b+c)^2=a^2+b^2+c^2+2ab+2bc+2ca}
+  \condition{$n\in\N$ ; somme sur les $r$-uplets d'entiers naturels de somme $n$, au nombre de $\binom{n+r-1}{n}$.}
+  \texte{Le coefficient compte aussi les anagrammes : ANANAS, $n=6$, $3$ A, $2$ N, $1$ S, en a $\frac{6!}{3!\,2!\,1!}=60$.}
+  \motscles{coefficient multinomial, anagrammes, trinôme}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cardinaux}
+
+\begin{fiche}{denombrement-cardinaux}{Cardinal d'un ensemble construit}
+  \nature{formule}
+  \colonnes{Ensemble}{Cardinal}{Condition}
+  \ligne{Cardinal du complémentaire}{\overline{A}}{\card(E)-\card(A)}{$A\subset E$}
+  \ligne{Cardinal de la différence}{A\setminus B}{\card(A)-\card(A\cap B)}{}
+  \ligne{Cardinal d'une réunion}{A\cup B}{\card(A)+\card(B)-\card(A\cap B)}{}
+  \ligne{Cardinal de la différence symétrique}{A\,\Delta\,B}{\card(A)+\card(B)-2\card(A\cap B)}{}
+  \ligne{Cardinal d'une réunion disjointe, principe d'addition}{\bigcup_{k=1}^{n}E_k}{\sum_{k=1}^{n}\card(E_k)}{$E_k$ deux à deux disjoints}
+  \ligne{Cardinal d'un produit cartésien, principe de multiplication}{\prod_{k=1}^{n}E_k}{\prod_{k=1}^{n}\card(E_k)}{}
+  \ligne{Cardinal d'une puissance cartésienne}{E^p}{\card(E)^p}{$p$-uplets}
+  \ligne{Cardinal de l'ensemble des parties}{\mathcal{P}(E)}{2^{\card(E)}}{Parties de $E$, $\varnothing$ et $E$ compris}
+  \ligne{Cardinal de l'ensemble des applications}{F^E}{\card(F)^{\card(E)}}{Applications de $E$ dans $F$}
+  \texte{Tous les ensembles de ce tableau sont finis.}
+  \voir{denombrement-crible, denombrement-applications, denombrement-ensemble-fini}
+  \motscles{complémentaire, réunion, produit cartésien, ensemble des parties, principe additif}
+\end{fiche}
+
+\begin{fiche}[large]{denombrement-crible}{Formule du crible, de Poincaré}
+  \nature{formule}
+  \formule{\card\left(\bigcup_{i=1}^{n}A_i\right)=\sum_{k=1}^{n}(-1)^{k-1}\sum_{1\leq i_1<\cdots<i_k\leq n}\card\left(A_{i_1}\cap\cdots\cap A_{i_k}\right)}
+  \formule{\begin{aligned}\card(A\cup B\cup C)={}&\card(A)+\card(B)+\card(C)\\&-\card(A\cap B)-\card(B\cap C)-\card(C\cap A)+\card(A\cap B\cap C)\end{aligned}}
+  \condition{$A_i$ finis.}
+  \texte{Ci-dessous, combien de fois chaque zone est comptée à chaque étape : une seule à la fin.}
+  \dessin{Mathématiques/denombrement_crible}
+  \voir{probabilite-crible}
+  \motscles{inclusion-exclusion, Poincaré, réunion de trois ensembles, diagramme de Venn}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{denombrement-nombres-classiques}{Nombres classiques}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Nombre}{Formule}{Ce qu'il compte}
+  \ligne{Dérangements, permutations sans point fixe}{D_n}{n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}\underset{n\to+\infty}{\sim}\frac{n!}{\e}}{Permutations sans point fixe : $1$, $0$, $1$, $2$, $9$, $44$, $265$ dès $n=0$}
+  \ligne{Nombres de Catalan}{C_n}{\frac{1}{n+1}\,\binom{2n}{n}}{Parenthésages, chemins sous la diagonale : $1$, $1$, $2$, $5$, $14$, $42$}
+  \ligne{Nombres de Stirling de deuxième espèce}{S(n,p)}{\frac{1}{p!}\sum_{k=0}^{p}(-1)^{p-k}\,\binom{p}{k}\,k^n}{Partitions en $p$ parties non vides. $S(4,2)=7$}
+  \ligne{Nombres de Bell, partitions d'un ensemble}{B_{n+1}}{\sum_{k=0}^{n}\binom{n}{k}\,B_k,\quad B_0=1}{Partitions d'un ensemble : $1$, $1$, $2$, $5$, $15$, $52$, $203$}
+  \ligne{Chemins sur un quadrillage}{\text{Chemins}}{\binom{p+q}{p}}{$p$ pas à droite et $q$ vers le haut}
+  \ligne{Poignées de main, paires}{\text{Paires}}{\binom{n}{2}=\frac{n(n-1)}{2}}{Poignées de main, matchs, segments entre $n$ points}
+  \ligne{Diagonales d'un polygone}{\text{Diagonales}}{\frac{n(n-3)}{2}}{Polygone convexe à $n\geq3$ côtés}
+  \texte{Ci-dessous, un chemin parmi $\binom{5+3}{3}=56$ : choisir lesquels des $8$ pas montent.}
+  \dessin{Mathématiques/denombrement_chemins}
+  \voir{suite-fibonacci, probabilite-modeles}
+  \motscles{dérangement, Catalan, Bell, Stirling, chemin, poignées de main}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{denombrement-bergers}{Lemme des bergers}
+  \nature{propriété}
+  \formule{E=\bigcup_{i=1}^{n}A_i,\quad\card(A_i)=k\ \Rightarrow\ \card(E)=n\,k}
+  \condition{$A_1,\dots,A_n$ partition de $E$ fini, toutes les parties de même cardinal $k$.}
+  \texte{Compter les pattes et diviser par quatre : c'est ainsi qu'on passe des arrangements aux combinaisons, $p!$ ordres pour une même partie.}
+  \voir{ensemble-partition}
+  \motscles{partition, division, regrouper}
+\end{fiche}
+
+\begin{fiche}{denombrement-injection-cardinal}{Injection, surjection et cardinaux}
+  \nature{propriété}
+  \formule{\begin{cases}E\to F\text{ injective}&\Rightarrow\ \card(E)\leq\card(F)\\ E\to F\text{ surjective}&\Rightarrow\ \card(E)\geq\card(F)\\ E\to F\text{ bijective}&\Rightarrow\ \card(E)=\card(F)\end{cases}}
+  \condition{$E$ et $F$ finis. Réciproquement, si les cardinaux le permettent (et $F\neq\varnothing$ pour la surjection), une telle application existe.}
+  \voir{fonction-ensembles-finis, denombrement-tiroirs}
+  \motscles{bijectivité, comparer deux cardinaux, équipotents}
+\end{fiche}
+
+\begin{fiche}{denombrement-tiroirs}{Principe des tiroirs}
+  \nature{propriété}
+  \texte{$n$ objets dans $p$ tiroirs, $n>p$ : un tiroir en contient au moins deux. Plus précisément, l'un d'eux en contient au moins $\left\lceil\frac np\right\rceil$.}
+  \texte{Exemple : parmi $13$ personnes, deux sont nées le même mois.}
+  \motscles{Dirichlet, pigeonhole, chaussettes}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ensembles : règles de calcul}
+
+\begin{fiche}{ensemble-regles}{Réunion, intersection, complémentaire}
+  \nature{formule}
+  \colonnes{Règle}{Formule}{}
+  \ligne{Loi de De Morgan, complémentaire d'une réunion}{\text{De Morgan}}{\overline{\bigcup_{i\in I}A_i}=\bigcap_{i\in I}\overline{A_i}}{}
+  \ligne{Loi de De Morgan, complémentaire d'une intersection}{\text{De Morgan}}{\overline{\bigcap_{i\in I}A_i}=\bigcup_{i\in I}\overline{A_i}}{}
+  \ligne{Distributivité de l'intersection sur la réunion}{\text{Distributivité}}{B\cap\left(\bigcup_{i\in I}A_i\right)=\bigcup_{i\in I}(B\cap A_i)}{}
+  \ligne{Distributivité de la réunion sur l'intersection}{\text{Distributivité}}{B\cup\left(\bigcap_{i\in I}A_i\right)=\bigcap_{i\in I}(B\cup A_i)}{}
+  \ligne{Absorption}{\text{Absorption}}{A\cup(A\cap B)=A}{}
+  \ligne{Absorption, dans l'autre sens}{\text{Absorption}}{A\cap(A\cup B)=A}{}
+  \ligne{Différence}{\text{Différence}}{A\setminus B=A\cap\overline{B}}{}
+  \ligne{Double complémentaire}{\text{Deux fois}}{\overline{\overline{A}}=A}{}
+  \ligne{Inclusion, formes équivalentes}{\text{Inclusion}}{A\subset B\iff A\cap B=A\iff A\cup B=B\iff\overline{B}\subset\overline{A}}{}
+  \texte{$I$ quelconque : fini, dénombrable ou non. En mots, \og non (l'un ou l'autre)\fg{} vaut \og ni l'un ni l'autre\fg{}.}
+  \voir{ensemble-operations, probabilite-evenements}
+  \motscles{De Morgan, distributivité, négation, contraposée}
+\end{fiche}
+
+\begin{fiche}{ensemble-indicatrice}{Fonction indicatrice}
+  \nature{formule}
+  \colonnes{Ensemble}{Indicatrice}{}
+  \ligne{Indicatrice d'une partie}{A}{\mathbf{1}_A(x)=\begin{cases}1&\text{si }x\in A\\0&\text{sinon}\end{cases}}{}
+  \ligne{Indicatrice du complémentaire}{\overline{A}}{1-\mathbf{1}_A}{}
+  \ligne{Indicatrice d'une intersection}{A\cap B}{\mathbf{1}_A\,\mathbf{1}_B=\min(\mathbf{1}_A,\mathbf{1}_B)}{}
+  \ligne{Indicatrice d'une réunion}{A\cup B}{\mathbf{1}_A+\mathbf{1}_B-\mathbf{1}_A\,\mathbf{1}_B=\max(\mathbf{1}_A,\mathbf{1}_B)}{}
+  \ligne{Indicatrice d'une réunion de n ensembles}{\bigcup_{i=1}^{n}A_i}{1-\prod_{i=1}^{n}(1-\mathbf{1}_{A_i})}{}
+  \ligne{Indicatrice de la différence symétrique}{A\,\Delta\,B}{\left(\mathbf{1}_A-\mathbf{1}_B\right)^2}{}
+  \formule{\card(A)=\sum_{x\in E}\mathbf{1}_A(x)}
+  \formule{\E(\mathbf{1}_A)=\Pro(A)}
+  \texte{Développer le produit de la réunion, puis sommer sur $E$, donne la formule du crible.}
+  \voir{denombrement-crible, technique-variable-indicatrices}
+  \motscles{fonction caractéristique, zéro ou un, crible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{ensemble-operations}{Opérations sur les parties}
+  \nature{définition}
+  \colonnes{Nom}{Ensemble}{Se lit}
+  \ligne{Réunion}{}{A\cup B=\{x\in E\mid x\in A\text{ ou }x\in B\}}{dans l'un au moins}
+  \ligne{Intersection}{}{A\cap B=\{x\in E\mid x\in A\text{ et }x\in B\}}{dans les deux}
+  \ligne{Complémentaire}{}{\overline{A}=\{x\in E\mid x\notin A\}}{hors de $A$}
+  \ligne{Différence}{}{A\setminus B=\{x\in A\mid x\notin B\}}{dans $A$ seulement}
+  \ligne{Différence symétrique}{}{A\,\Delta\,B=(A\cup B)\setminus(A\cap B)=(A\setminus B)\cup(B\setminus A)}{dans un seul des deux}
+  \texte{\og Ou\fg{} n'est pas exclusif : $A\cup B$ contient $A\cap B$. Le ou exclusif est $A\,\Delta\,B$.}
+  \dessin{Mathématiques/ensemble_operations}
+  \motscles{réunion, intersection, différence symétrique, complémentaire, Venn}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ensemble-partition}{Partition}
+  \nature{définition}
+  \texte{Des parties non vides, deux à deux disjointes, qui recouvrent $E$ : chaque élément est dans une et une seule.}
+  \colonnes{Condition}{Écriture}{}
+  \ligne{Non vides}{}{\forall i\in I\quad A_i\neq\varnothing}{}
+  \ligne{Deux à deux disjointes}{}{i\neq j\Rightarrow A_i\cap A_j=\varnothing}{}
+  \ligne{Recouvrement}{}{\bigcup_{i\in I}A_i=E}{}
+  \voir{probabilite-systeme-complet}
+  \motscles{recouvrement disjoint, classes d'équivalence, découpage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-denombrement-contraire}{Compter \og au moins un\fg{}}
+  \nature{méthode}
+  \texte{Compter le contraire, \og aucun\fg{}, et le retirer du total.}
+  \texte{Quatre lancers d'un dé, avec au moins un six :}
+  \formule{6^4-5^4=1\,296-625=671}
+  \motscles{complémentaire, au moins un, dé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-denombrement-cartes}{Compter des mains de cartes}
+  \nature{méthode}
+  \texte{Construire la main par étapes, multiplier. Contrôle : une main donnée ne doit s'obtenir que d'une façon.}
+  \texte{$5$ cartes parmi $52$, soit $\binom{52}{5}=2\,598\,960$ mains. Un full : hauteur du brelan, ses cartes, hauteur de la paire, ses cartes.}
+  \formule{\underbrace{13\,\binom43}_{\text{brelan}}\cdot\underbrace{12\,\binom42}_{\text{paire}}=3\,744}
+  \texte{Deux paires : les hauteurs se choisissent ensemble, sinon chaque main est comptée deux fois.}
+  \formule{\binom{13}{2}\,\binom42^{\!2}\cdot44=123\,552}
+  \motscles{poker, full, deux paires, compter deux fois}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-denombrement-barres}{Nombre de solutions de $x_1+\cdots+x_n=p$}
+  \nature{méthode}
+  \texte{Aligner $p$ étoiles et $n-1$ barres : les barres séparent les $x_i$. Il reste à placer les barres.}
+  \colonnes{Inconnues}{Nombre de solutions}{Condition}
+  \ligne{Solutions en entiers naturels}{x_i\in\N}{\binom{n+p-1}{n-1}}{$n\geq1$}
+  \ligne{Solutions en entiers non nuls}{x_i\in\N^*}{\binom{p-1}{n-1}}{$p\geq n\geq1$}
+  \texte{Pour $x_i\geq1$, poser $y_i=x_i-1$. Exemple : $x_1+x_2+x_3=7$ a $\binom92=36$ solutions dans $\N^3$, dont $\binom62=15$ sans zéro.}
+  \dessin[6cm]{Mathématiques/denombrement_barres}
+  \motscles{étoiles et barres, répartition, combinaisons avec répétition, équation en entiers}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-binomial-deriver}{Calculer $\sum k\,\binom{n}{k}$ et $\sum\frac{1}{k+1}\,\binom{n}{k}$}
+  \nature{méthode}
+  \texte{Dériver, ou intégrer de $0$ à $1$, la formule du binôme $(1+x)^n=\sum_{k=0}^{n}\binom{n}{k}\,x^k$.}
+  \formule{n(1+x)^{n-1}=\sum_{k=1}^{n}k\,\binom{n}{k}\,x^{k-1}\ \xrightarrow{\ x=1\ }\ \sum_{k=1}^{n}k\,\binom{n}{k}=n\,2^{n-1}}
+  \formule{\int_0^1(1+x)^n\,\dd x=\sum_{k=0}^{n}\frac{1}{k+1}\,\binom{n}{k}=\frac{2^{n+1}-1}{n+1}}
+  \texte{Autre voie : la formule du capitaine, qui sort $n$ de la somme.}
+  \motscles{dériver, intégrer, formule du capitaine, somme pondérée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-binomial-vandermonde}{Calculer $\sum\binom{n}{k}^2$}
+  \nature{méthode}
+  \texte{Lire de deux façons le coefficient d'une même puissance : ici $x^n$ dans $(1+x)^n\,(1+x)^n=(1+x)^{2n}$.}
+  \formule{\sum_{k=0}^{n}\binom{n}{k}\,\binom{n}{n-k}=\sum_{k=0}^{n}\binom{n}{k}^{\!2}=\binom{2n}{n}}
+  \texte{En dénombrant : choisir $n$ personnes parmi $n$ femmes et $n$ hommes, selon le nombre $k$ de femmes.}
+  \motscles{double comptage, produit de polynômes, identifier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-derangements}{Nombre de permutations sans point fixe}
+  \nature{méthode}
+  \texte{Crible sur $A_i$, \og$i$ est fixe\fg{} : $k$ points fixés laissent $(n-k)!$ permutations, et il y a $\binom{n}{k}$ façons de les choisir.}
+  \formule{D_n=n!-\sum_{k=1}^{n}(-1)^{k-1}\,\binom{n}{k}\,(n-k)!=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}}
+  \formule{D_{n+1}=n\,(D_n+D_{n-1})}
+  \formule{\frac{D_n}{n!}\to\frac1\e\approx0{,}368}
+  \voir{denombrement-crible, denombrement-nombres-classiques}
+  \motscles{dérangement, chapeaux, facteur distrait, crible}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{denombrement-ensemble-fini}{Ensemble fini, cardinal}
+  \nature{définition}
+  \texte{$E$ est fini s'il est vide, ou en bijection avec $\intervalle{1}{n}$ pour un $n\in\N^*$. Cet entier, unique, est son cardinal : le nombre de ses éléments.}
+  \formule{\card(E)=n}
+  \formule{\card(\varnothing)=0}
+  \texte{Autres notations : $\abs{E}$, $\#E$.}
+  \voir{ensemble-denombrable}
+  \motscles{nombre d'éléments, dièse}
+\end{fiche}
+
+\begin{fiche}{denombrement-uplet}{$p$-uplet, ou $p$-liste}
+  \nature{définition}
+  \texte{Suite ordonnée de $p$ éléments de $E$, répétitions permises : un élément de $E^p$.}
+  \formule{(x_1,\dots,x_p)\in E^p}
+  \texte{L'ordre compte : $(1,2)\neq(2,1)$.}
+  \motscles{p-liste, couple, triplet, famille}
+\end{fiche}
+
+\begin{fiche}{denombrement-arrangement}{Arrangement}
+  \nature{définition}
+  \texte{$p$-uplet sans répétition : l'ordre compte, chaque élément sert une fois au plus.}
+  \formule{(x_1,\dots,x_p)\in E^p\ \text{ avec }\ x_i\neq x_j\ \text{ si }\ i\neq j}
+  \motscles{éléments distincts, ordre, sans remise}
+\end{fiche}
+
+\begin{fiche}{denombrement-permutation}{Permutation}
+  \nature{définition}
+  \texte{Arrangement de tous les éléments de $E$, chacun pris une fois ; ou, ce qui revient au même, bijection de $E$ dans lui-même.}
+  \motscles{ranger, bijection de E dans E, groupe symétrique}
+\end{fiche}
+
+\begin{fiche}{denombrement-combinaison}{Combinaison}
+  \nature{définition}
+  \texte{Partie de $E$ à $p$ éléments. Ni ordre ni répétition : $\{1,2\}=\{2,1\}$.}
+  \motscles{sous-ensemble, partie, tirage simultané}
+\end{fiche}

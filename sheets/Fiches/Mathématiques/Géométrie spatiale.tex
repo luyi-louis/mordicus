@@ -1,0 +1,384 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Géométrie}{Géométrie spatiale}
+
+\Rubrique{Produits de vecteurs}
+
+\begin{fiche}{espace-produit-scalaire}{Produit scalaire}
+  \nature{formule}
+  \formule{\vv{u}\cdot\vv{v}=\norme{\vv{u}}\,\norme{\vv{v}}\,\cos\theta=\sum_{k=1}^{3}u_k\,v_k=x\,x'+y\,y'+z\,z'}
+  \formule{\norme{\vv{u}}=\sqrt{x^2+y^2+z^2}}
+  \formule{\vv{u}\perp\vv{v}\iff\vv{u}\cdot\vv{v}=0}
+  \avec{$\theta\in[0\,;\pi]$ angle des deux vecteurs. Mêmes règles que dans le plan : symétrique, bilinéaire.}
+  \voir{produit-scalaire-formules, plan-regles-produit-scalaire}
+  \motscles{norme, orthogonalité, angle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-produit-vectoriel}{Produit vectoriel}
+  \nature{formule}
+  \formule{\begin{pmatrix}x\\ y\\ z\end{pmatrix}\wedge\begin{pmatrix}x'\\ y'\\ z'\end{pmatrix}=\begin{pmatrix}y\,z'-z\,y'\\ z\,x'-x\,z'\\ x\,y'-y\,x'\end{pmatrix}}
+  \formule{\norme{\vv{u}\wedge\vv{v}}=\norme{\vv{u}}\,\norme{\vv{v}}\,\sin\theta}
+  \avec{$\theta\in[0\,;\pi]$ angle des vecteurs ; la norme est l'aire du parallélogramme ; noté aussi $\vv{u}\times\vv{v}$.}
+  \dessin{Mathématiques/espace_produit_vectoriel}
+  \motscles{cross product, coordonnées, aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-produit-mixte}{Produit mixte}
+  \nature{formule}
+  \formule{[\vv{u},\vv{v},\vv{w}]=(\vv{u}\wedge\vv{v})\cdot\vv{w}=\det(\vv{u},\vv{v},\vv{w})}
+  \colonnes{Propriété}{Formule}{Précision}
+  \ligne{Volume du parallélépipède}{}{V=\bigl\lvert[\vv{u},\vv{v},\vv{w}]\bigr\rvert}{signe $+$ si la base est directe}
+  \ligne{Volume du tétraèdre $ABCD$}{}{V=\frac16\,\bigl\lvert\det(\vv{AB},\vv{AC},\vv{AD})\bigr\rvert}{}
+  \ligne{Permutation circulaire}{}{[\vv{u},\vv{v},\vv{w}]=[\vv{v},\vv{w},\vv{u}]}{}
+  \ligne{Échange de deux vecteurs}{}{[\vv{v},\vv{u},\vv{w}]=-[\vv{u},\vv{v},\vv{w}]}{}
+  \ligne{Vecteurs coplanaires}{}{[\vv{u},\vv{v},\vv{w}]=0}{}
+  \dessin[6cm]{Mathématiques/espace_produit_mixte}
+  \voir{determinant-volume}
+  \motscles{déterminant, volume, coplanaires, tétraèdre, parallélépipède}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-double-produit-vectoriel}{Double produit vectoriel et identités}
+  \nature{formule}
+  \colonnes{Identité}{Formule}{}
+  \ligne{Double produit}{}{\vv{u}\wedge(\vv{v}\wedge\vv{w})=(\vv{u}\cdot\vv{w})\,\vv{v}-(\vv{u}\cdot\vv{v})\,\vv{w}}{}
+  \ligne{Lagrange}{}{(\vv{u}\cdot\vv{v})^2+\norme{\vv{u}\wedge\vv{v}}^2=\norme{\vv{u}}^2\,\norme{\vv{v}}^2}{}
+  \ligne{Binet-Cauchy}{}{(\vv{a}\wedge\vv{b})\cdot(\vv{c}\wedge\vv{d})=(\vv{a}\cdot\vv{c})(\vv{b}\cdot\vv{d})-(\vv{a}\cdot\vv{d})(\vv{b}\cdot\vv{c})}{}
+  \ligne{Jacobi}{}{\vv{u}\wedge(\vv{v}\wedge\vv{w})+\vv{v}\wedge(\vv{w}\wedge\vv{u})+\vv{w}\wedge(\vv{u}\wedge\vv{v})=\vv{0}}{}
+  \texte{Le produit vectoriel n'est pas associatif : les parenthèses comptent.}
+  \motscles{Gibbs, Lagrange, Jacobi, identité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-division-vectorielle}{Équation $\vv{a}\wedge\vv{x}=\vv{b}$}
+  \nature{formule}
+  \formule{\vv{a}\wedge\vv{x}=\vv{b}\iff\vv{x}=\frac{\vv{b}\wedge\vv{a}}{\norme{\vv{a}}^2}+\lambda\,\vv{a},\ \lambda\in\R}
+  \condition{$\vv{a}\neq\vv{0}$ et $\vv{a}\cdot\vv{b}=0$ ; sinon, aucune solution.}
+  \motscles{division vectorielle, droite, axe central}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-regles-produit-vectoriel}{Règles du produit vectoriel}
+  \nature{propriété}
+  \texte{Orthogonal à $\vv{u}$ et à $\vv{v}$, sens de la main droite.}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Antisymétrie}{}{\vv{u}\wedge\vv{v}=-\vv{v}\wedge\vv{u}}{}
+  \ligne{Linéarité}{}{(a\,\vv{u}+b\,\vv{v})\wedge\vv{w}=a\,\vv{u}\wedge\vv{w}+b\,\vv{v}\wedge\vv{w}}{}
+  \ligne{Colinéarité}{}{\vv{u},\vv{v}\ \text{colinéaires}\iff\vv{u}\wedge\vv{v}=\vv{0}}{}
+  \ligne{Base, $\vv{k}$}{}{\vv{i}\wedge\vv{j}=\vv{k}}{}
+  \ligne{Base, $\vv{i}$}{}{\vv{j}\wedge\vv{k}=\vv{i}}{}
+  \ligne{Base, $\vv{j}$}{}{\vv{k}\wedge\vv{i}=\vv{j}}{}
+  \motscles{main droite, antisymétrie, bilinéarité, colinéaires}
+  \ajout
+\end{fiche}
+
+\Rubrique{Distances}
+
+\begin{fiche}{espace-distance-point-plan}{Distance d'un point à un plan}
+  \nature{formule}
+  \formule{d(M_0,P)=\frac{\abs{a\,x_0+b\,y_0+c\,z_0+d}}{\sqrt{a^2+b^2+c^2}}=\frac{\bigl\lvert\vv{n}\cdot\vv{AM_0}\bigr\rvert}{\norme{\vv{n}}}}
+  \avec{$P : a\,x+b\,y+c\,z+d=0$, de normale $\vv{n}(a\,;b\,;c)$, passant par $A$ ; $M_0(x_0\,;y_0\,;z_0)$.}
+  \texte{Projeté orthogonal $H$ ; symétrique $S$, deux fois plus loin :}
+  \formule{\vv{M_0H}=-\frac{\vv{n}\cdot\vv{AM_0}}{\norme{\vv{n}}^2}\;\vv{n}}
+  \formule{\vv{M_0S}=2\,\vv{M_0H}}
+  \dessin{Mathématiques/espace_distance_plan}
+  \motscles{projeté orthogonal, symétrique, hauteur}
+\end{fiche}
+
+\begin{fiche}{espace-distance-point-droite}{Distance d'un point à une droite}
+  \nature{formule}
+  \formule{d(M_0,D)=\frac{\bigl\lVert\vv{AM_0}\wedge\vv{u}\bigr\rVert}{\norme{\vv{u}}}}
+  \formule{\vv{AH}=\frac{\vv{AM_0}\cdot\vv{u}}{\norme{\vv{u}}^2}\;\vv{u}}
+  \avec{$D$ passant par $A$, dirigée par $\vv{u}$ ; $H$ projeté orthogonal de $M_0$ sur $D$.}
+  \texte{C'est l'aire du parallélogramme divisée par sa base.}
+  \dessin{Mathématiques/espace_distance_droite}
+  \motscles{projeté orthogonal, produit vectoriel}
+\end{fiche}
+
+\begin{fiche}{espace-distance-deux-droites}{Distance de deux droites, de deux plans}
+  \nature{formule}
+  \texte{$D$ par $A$, dirigée par $\vv{u}$ ; $D'$ par $B$, dirigée par $\vv{v}$ :}
+  \formule{d(D,D')=\frac{\bigl\lvert[\vv{AB},\vv{u},\vv{v}]\bigr\rvert}{\norme{\vv{u}\wedge\vv{v}}}}
+  \texte{Elle est atteinte sur la perpendiculaire commune, dirigée par $\vv{u}\wedge\vv{v}$.}
+  \condition{droites non parallèles. Parallèles : $\bigl\lVert\vv{AB}\wedge\vv{u}\bigr\rVert/\norme{\vv{u}}$.}
+  \texte{Plans parallèles $a\,x+b\,y+c\,z+d=0$ et $a\,x+b\,y+c\,z+d'=0$ :}
+  \formule{d(P,P')=\frac{\abs{d-d'}}{\sqrt{a^2+b^2+c^2}}}
+  \dessin{Mathématiques/espace_deux_droites}
+  \motscles{perpendiculaire commune, droites non coplanaires, plans parallèles}
+  \ajout
+\end{fiche}
+
+\Rubrique{Plans et droites}
+
+\begin{fiche}{espace-plan}{Équations d'un plan}
+  \nature{formule}
+  \texte{Passant par $A$, dirigé par $\vv{u}(a\,;b\,;c)$ et $\vv{v}(a'\,;b'\,;c')$ :}
+  \formule{\begin{cases}x=x_A+a\,t+a'\,s\\ y=y_A+b\,t+b'\,s\\ z=z_A+c\,t+c'\,s\end{cases}}
+  \condition{$\vv{u}$ et $\vv{v}$ non colinéaires ; $t,s\in\R$.}
+  \texte{Équation cartésienne, de vecteur normal $\vv{n}(\alpha\,;\beta\,;\gamma)\neq\vv{0}$ :}
+  \formule{\alpha\,x+\beta\,y+\gamma\,z+\delta=0}
+  \texte{De l'une à l'autre : $\vv{n}=\vv{u}\wedge\vv{v}$ et $\delta=-\vv{n}\cdot\vv{OA}$, car $M$ est dans le plan si et seulement si $\vv{n}\cdot\vv{AM}=0$.}
+  \dessin{Mathématiques/espace_plan}
+  \motscles{plan, paramétrage, équation cartésienne, vecteur normal}
+\end{fiche}
+
+\begin{fiche}{espace-droite}{Équations d'une droite}
+  \nature{formule}
+  \texte{Passant par $A$ et dirigée par $\vv{u}(a\,;b\,;c)\neq\vv{0}$ :}
+  \formule{\begin{cases}x=x_A+a\,t\\ y=y_A+b\,t\\ z=z_A+c\,t\end{cases}}
+  \texte{Intersection de deux plans, dirigée par $\vv{n}\wedge\vv{n}'$ :}
+  \formule{\begin{cases}a\,x+b\,y+c\,z+d=0\\ a'\,x+b'\,y+c'\,z+d'=0\end{cases}}
+  \formule{\vv{u}=\begin{pmatrix}a\\ b\\ c\end{pmatrix}\wedge\begin{pmatrix}a'\\ b'\\ c'\end{pmatrix}}
+  \condition{$t\in\R$ ; plans non parallèles : $\vv{n}\wedge\vv{n}'\neq\vv{0}$. Dans ce second système, $a,b,c$ sont les coefficients du plan.}
+  \texte{Si $a$, $b$, $c$ (vecteur directeur) sont tous non nuls : $\frac{x-x_A}{a}=\frac{y-y_A}{b}=\frac{z-z_A}{c}$.}
+  \dessin{Mathématiques/espace_droite_deux_plans}
+  \motscles{droite, paramétrage, vecteur directeur, intersection de deux plans}
+\end{fiche}
+
+\begin{fiche}{espace-plan-trois-points}{Plan par trois points}
+  \nature{formule}
+  \formule{M\in(ABC)\iff\det(\vv{AB},\vv{AC},\vv{AM})=0}
+  \formule{\vv{n}=\vv{AB}\wedge\vv{AC}}
+  \texte{Plan coupant les axes en $(p\,;0\,;0)$, $(0\,;q\,;0)$ et $(0\,;0\,;r)$ :}
+  \formule{\frac{x}{p}+\frac{y}{q}+\frac{z}{r}=1}
+  \condition{$A,B,C$ non alignés ; $p,q,r$ non nuls.}
+  \motscles{coplanaires, équation de plan, traces}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-droite-et-plan}{Droite et plan}
+  \nature{formule}
+  \texte{Droite par $A$ dirigée par $\vv{u}$, plan $P : a\,x+b\,y+c\,z+d=0$ de normale $\vv{n}$. Si $\vv{n}\cdot\vv{u}\neq0$, un point commun, pour le paramètre}
+  \formule{t=-\frac{a\,x_A+b\,y_A+c\,z_A+d}{\vv{n}\cdot\vv{u}}}
+  \texte{et l'angle avec le plan est donné par}
+  \formule{\sin\alpha=\frac{\abs{\vv{n}\cdot\vv{u}}}{\norme{\vv{n}}\,\norme{\vv{u}}}}
+  \texte{Si $\vv{n}\cdot\vv{u}=0$, la droite est parallèle au plan, et contenue dedans si $A\in P$. Elle lui est perpendiculaire si $\vv{u}\wedge\vv{n}=\vv{0}$.}
+  \avec{$\alpha\in[0\,;\frac{\pi}{2}]$ angle de la droite et du plan.}
+  \motscles{intersection, parallèle, perpendiculaire, angle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-positions-de-plans}{Position de deux plans}
+  \nature{propriété}
+  \colonnes{Question}{Réponse}{}
+  \ligne{Parallèles}{}{\vv{n}\wedge\vv{n}'=\vv{0}}{}
+  \ligne{Perpendiculaires}{}{\vv{n}\cdot\vv{n}'=0}{}
+  \ligne{Angle}{}{\cos\alpha=\frac{\abs{\vv{n}\cdot\vv{n}'}}{\norme{\vv{n}}\,\norme{\vv{n}'}}}{}
+  \avec{$\alpha\in[0\,;\frac{\pi}{2}]$ angle des deux plans, $\vv{n}$ et $\vv{n}'$ leurs normales. Non parallèles, ils se coupent selon une droite dirigée par $\vv{n}\wedge\vv{n}'$.}
+  \motscles{parallèles, perpendiculaires, angle dièdre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-positions-de-droites}{Position de deux droites}
+  \nature{propriété}
+  \texte{$D$ par $A$, dirigée par $\vv{u}$ ; $D'$ par $B$, dirigée par $\vv{v}$ :}
+  \formule{D,D'\ \text{coplanaires}\iff[\vv{AB},\vv{u},\vv{v}]=0}
+  \texte{Coplanaires : parallèles si $\vv{u}\wedge\vv{v}=\vv{0}$, sécantes sinon. Non coplanaires : ni parallèles ni sécantes.}
+  \motscles{coplanaires, sécantes, parallèles, gauches}
+  \ajout
+\end{fiche}
+
+\Rubrique{Aires, volumes, angle solide}
+
+\begin{fiche}{espace-volumes}{Volumes et aires usuels}
+  \nature{formule}
+  \colonnes{Solide}{Volume}{Aire}
+  \ligne{Boule, sphère}{\text{Boule}}{\frac43\,\pi R^3}{$4\pi R^2$}
+  \ligne{Prisme, cylindre quelconque}{\text{Prisme, cylindre}}{\mathcal{B}\,h}{}
+  \ligne{Pyramide, cône quelconque}{\text{Pyramide, cône}}{\frac13\,\mathcal{B}\,h}{}
+  \ligne{Cylindre de révolution}{\text{Cylindre droit}}{\pi R^2h}{$2\pi Rh$, côté}
+  \ligne{Cône de révolution}{\text{Cône droit}}{\frac13\,\pi R^2h}{$\pi R\sqrt{R^2+h^2}$, côté}
+  \ligne{Tronc de cône}{\text{Tronc de cône}}{\frac13\,\pi h\,(R^2+R\,r+r^2)}{$\pi(R+r)\sqrt{(R-r)^2+h^2}$, côté}
+  \ligne{Calotte sphérique}{\text{Calotte sphérique}}{\frac13\,\pi h^2(3R-h)}{$2\pi Rh$, partie courbe}
+  \ligne{Tore}{\text{Tore}}{2\pi^2R\,r^2}{$4\pi^2R\,r$}
+  \ligne{Ellipsoïde}{\text{Ellipsoïde}}{\frac43\,\pi\,a\,b\,c}{}
+  \ligne{Tétraèdre régulier}{\text{Tétraèdre régulier}}{\frac{\sqrt2}{12}\,a^3}{$\sqrt3\,a^2$}
+  \avec{$\mathcal{B}$ aire de la base, $h$ hauteur ; cylindre, cône et tronc de révolution, de rayons $R$ et $r$ ; calotte de hauteur $h$ sur une boule de rayon $R$ ; tore : $r$ rayon du tube, $R\geq r$ distance de son centre à l'axe ; ellipsoïde de demi-axes $a$, $b$, $c$ ; tétraèdre d'arête $a$.}
+  \voir{integrale-centre-surface, integrale-revolution}
+  \motscles{boule, cylindre, cône, tore, calotte, pyramide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-angle-solide}{Angle solide}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Angle solide}{Formule}{Précision}
+  \ligne{Élémentaire}{}{\dd\Omega=\frac{\vv{\dd S}\cdot\vv{u_r}}{r^2}=\sin\theta\,\dd\theta\,\dd\varphi}{$\theta$ colatitude}
+  \ligne{Cône de demi-angle $\alpha$}{}{\Omega=2\,\pi\,(1-\cos\alpha)}{}
+  \ligne{Cône étroit}{}{\Omega\simeq\pi\,\alpha^2}{$\alpha\ll1$ rad}
+  \ligne{Demi-espace}{}{\Omega=2\,\pi}{}
+  \ligne{Tout l'espace}{}{\Omega=4\,\pi}{}
+  \avec{$\Omega$ en stéradians, sr ; $\vv{u_r}$ vecteur unitaire radial, depuis le sommet du cône.}
+  \voir{espace-coordonnees-spheriques}
+  \motscles{stéradian, cône, flux}
+  \ajout
+\end{fiche}
+
+\Rubrique{Sphères}
+
+\begin{fiche}{espace-sphere}{Équations d'une sphère}
+  \nature{formule}
+  \texte{Centre $\Omega(a\,;b\,;c)$, rayon $R$ :}
+  \formule{(x-a)^2+(y-b)^2+(z-c)^2=R^2}
+  \formule{\begin{cases}x=a+R\cos\theta\cos\varphi\\ y=b+R\cos\theta\sin\varphi\\ z=c+R\sin\theta\end{cases}}
+  \avec{$\theta\in\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ latitude, $\varphi\in[-\pi\,;\pi]$ longitude. Avec la colatitude des coordonnées sphériques, échanger $\cos\theta$ et $\sin\theta$.}
+  \texte{Forme développée :}
+  \formule{x^2+y^2+z^2+\alpha\,x+\beta\,y+\gamma\,z+\delta=0}
+  \formule{\Omega\left(-\frac{\alpha}{2}\,;-\frac{\beta}{2}\,;-\frac{\gamma}{2}\right)}
+  \formule{R^2=\frac{\alpha^2+\beta^2+\gamma^2}{4}-\delta}
+  \dessin{Mathématiques/espace_sphere}
+  \motscles{centre, rayon, paramétrage, latitude, longitude}
+\end{fiche}
+
+\begin{fiche}{espace-sphere-diametre-tangente}{Diamètre et plan tangent}
+  \nature{formule}
+  \texte{Sphère de diamètre $[AB]$ :}
+  \formule{\vv{AM}\cdot\vv{BM}=0}
+  \texte{Plan tangent en $M_0$ de la sphère de centre $\Omega(a\,;b\,;c)$ :}
+  \formule{(x_0-a)(x-a)+(y_0-b)(y-b)+(z_0-c)(z-c)=R^2}
+  \texte{Le plan tangent est perpendiculaire au rayon $\Omega M_0$.}
+  \motscles{diamètre, plan tangent, rayon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-sphere-et-droite}{Sphère et droite, deux sphères}
+  \nature{propriété}
+  \texte{Droite à la distance $d$ du centre : $0$, $1$ ou $2$ points selon que $d>R$, $d=R$ ou $d<R$, ces derniers à $\sqrt{R^2-d^2}$ de part et d'autre du projeté du centre.}
+  \texte{Deux sphères de rayons $R$ et $R'$, centres à la distance $D$, se coupent selon un cercle si $\abs{R-R'}<D<R+R'$ :}
+  \formule{h=\frac{D^2+R^2-R'^2}{2\,D}}
+  \formule{r=\sqrt{R^2-h^2}}
+  \avec{$h$ distance algébrique du plan du cercle au centre de la première, comptée vers la seconde ; $r$ rayon du cercle.}
+  \motscles{intersection, sécante, deux sphères}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{espace-sphere-et-plan}{Position d'une sphère et d'un plan}
+  \nature{propriété}
+  \formule{\begin{cases}d(\Omega,P)>R&\text{aucun point commun}\\ d(\Omega,P)=R&\text{un seul point }H\text{ : }P\text{ tangent en }H,\ (\Omega H)\perp P\\ d(\Omega,P)<R&\text{un cercle de centre }H\text{ et de rayon }r=\sqrt{R^2-d^2}\end{cases}}
+  \avec{$\Omega$ centre, $R$ rayon, $H$ projeté orthogonal de $\Omega$ sur $P$, $d=\Omega H$.}
+  \dessin[12.5cm]{Mathématiques/espace_sphere_et_plan}
+  \motscles{intersection, cercle, plan tangent, grand cercle}
+\end{fiche}
+
+\Rubrique{Coordonnées}
+
+\begin{fiche}{espace-coordonnees-cylindriques}{Coordonnées cylindriques}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Vers le cartésien}{}{\begin{cases}x=\rho\cos\theta\\ y=\rho\sin\theta\\ z=z\end{cases}}{}
+  \ligne{Vecteur position}{}{\vv{OM}=\rho\,\vv{u_\rho}+z\,\vv{k}}{}
+  \ligne{Base, radial}{}{\vv{u_\rho}=\cos\theta\;\vv{i}+\sin\theta\;\vv{j}}{}
+  \ligne{Base, orthoradial}{}{\vv{u_\theta}=-\sin\theta\;\vv{i}+\cos\theta\;\vv{j}}{}
+  \avec{$\rho=\sqrt{x^2+y^2}\geq0$ distance à l'axe $(Oz)$, souvent notée $r$ ; $\theta\in[0\,;2\pi[$. $(\vv{u_\rho},\vv{u_\theta},\vv{k})$ est directe.}
+  \dessin[6cm]{Mathématiques/espace_cylindriques}
+  \motscles{cylindre, base locale, polaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-coordonnees-spheriques}{Coordonnées sphériques}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Vers le cartésien}{}{\begin{cases}x=r\sin\theta\cos\varphi\\ y=r\sin\theta\sin\varphi\\ z=r\cos\theta\end{cases}}{}
+  \ligne{Vers le sphérique, rayon}{}{r=\sqrt{x^2+y^2+z^2}}{}
+  \ligne{Vers le sphérique, colatitude}{}{\cos\theta=\frac{z}{r}}{}
+  \ligne{Vecteur position}{}{\vv{OM}=r\,\vv{u_r}}{}
+  \ligne{Base, radial}{}{\vv{u_r}=\sin\theta\cos\varphi\;\vv{i}+\sin\theta\sin\varphi\;\vv{j}+\cos\theta\;\vv{k}}{}
+  \ligne{Base, selon $\theta$}{}{\vv{u_\theta}=\cos\theta\cos\varphi\;\vv{i}+\cos\theta\sin\varphi\;\vv{j}-\sin\theta\;\vv{k}}{}
+  \ligne{Base, selon $\varphi$}{}{\vv{u_\varphi}=-\sin\varphi\;\vv{i}+\cos\varphi\;\vv{j}}{}
+  \avec{$\theta\in[0\,;\pi]$ colatitude, depuis $(Oz)$ ; $\varphi\in[0\,;2\pi[$ longitude, l'angle polaire du projeté sur $(Oxy)$. Convention de la physique ; en mathématiques, $\theta$ est souvent la latitude.}
+  \texte{$(\vv{u_r},\vv{u_\theta},\vv{u_\varphi})$ est directe.}
+  \dessin[6cm]{Mathématiques/espace_spheriques}
+  \motscles{colatitude, longitude, base locale, sphère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-repere-orthonorme-direct}{Repère orthonormé direct}
+  \nature{définition}
+  \formule{\vv{OM}=x\,\vv{i}+y\,\vv{j}+z\,\vv{k}}
+  \formule{\vv{k}=\vv{i}\wedge\vv{j}}
+  \formule{AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}}
+  \texte{Sens direct, main droite : pouce selon $\vv{i}$, index selon $\vv{j}$, majeur selon $\vv{k}$.}
+  \condition{vecteurs unitaires, deux à deux orthogonaux. Tout le formulaire est écrit dans un tel repère.}
+  \dessin{Mathématiques/espace_repere}
+  \motscles{règle de la main droite, distance, coordonnées cartésiennes, trièdre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transformations et surfaces}
+
+\begin{fiche}{espace-rotations}{Rotations}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Axe}{Rotation d'angle $\theta$, sens direct}{Notations}
+  \ligne{$(Ox)$}{}{\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}}{}
+  \ligne{$(Oy)$}{}{\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix}}{}
+  \ligne{$(Oz)$}{}{\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}}{}
+  \ligne{Axe quelconque, formule de Rodrigues}{}{\vv{u}'=\cos\theta\;\vv{u}+(1-\cos\theta)(\vv{n}\cdot\vv{u})\,\vv{n}+\sin\theta\;\vv{n}\wedge\vv{u}}{$\vv{n}$ unitaire, selon l'axe}
+  \voir{espace-rotation-angle-axe, matrice-orthogonale}
+  \texte{Deux rotations d'axes différents ne commutent pas en général.}
+  \motscles{matrice de rotation, Rodrigues, axe, angle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-projections-et-symetries}{Projections et réflexions}
+  \nature{formule}
+  \colonnes{Transformation}{Image de $\vv{u}$}{Matrice}
+  \ligne{Projection sur la droite}{}{(\vv{n}\cdot\vv{u})\,\vv{n}}{$N\,{}^{t}\!N$}
+  \ligne{Projection sur le plan}{}{\vv{u}-(\vv{n}\cdot\vv{u})\,\vv{n}}{$I_3-N\,{}^{t}\!N$}
+  \ligne{Réflexion par le plan}{}{\vv{u}-2\,(\vv{n}\cdot\vv{u})\,\vv{n}}{$I_3-2\,N\,{}^{t}\!N$}
+  \ligne{Demi-tour autour de la droite}{}{2\,(\vv{n}\cdot\vv{u})\,\vv{n}-\vv{u}}{$2\,N\,{}^{t}\!N-I_3$}
+  \avec{$\vv{n}$ unitaire, directeur de la droite et normal au plan, $N$ la colonne de ses coordonnées ; droite et plan passant par $O$.}
+  \voir{projection-orthogonale}
+  \motscles{projecteur, symétrie, réflexion, miroir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-quadriques}{Quadriques}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Équation réduite}{Section par un plan horizontal}{Surface}
+  \ligne{Ellipsoïde}{\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1}{\text{ellipse si }\abs{z}<c}{ellipsoïde}
+  \ligne{Hyperboloïde à une nappe}{\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1}{\text{ellipse pour tout }z}{hyperboloïde à une nappe}
+  \ligne{Hyperboloïde à deux nappes}{\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=-1}{\text{ellipse si }\abs{z}>c}{hyperboloïde à deux nappes}
+  \ligne{Cône}{\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=0}{\text{ellipse si }z\neq0}{cône}
+  \ligne{Paraboloïde elliptique}{z=\frac{x^2}{a^2}+\frac{y^2}{b^2}}{\text{ellipse si }z>0}{paraboloïde elliptique}
+  \ligne{Paraboloïde hyperbolique, selle}{z=\frac{x^2}{a^2}-\frac{y^2}{b^2}}{\text{hyperbole si }z\neq0}{paraboloïde hyperbolique, ou selle}
+  \texte{Surface de révolution autour de $(Oz)$ si $a=b$, sauf la selle.}
+  \motscles{surfaces, second degré, ellipsoïde, hyperboloïde, paraboloïde}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{espace-plan-par-trois-points-methode}{Équation du plan $(ABC)$}
+  \nature{méthode}
+  \texte{Normale $\vv{AB}\wedge\vv{AC}$, puis la constante en écrivant que $A$ est dans le plan.}
+  \texte{$A(1\,;0\,;0)$, $B(0\,;2\,;0)$, $C(0\,;0\,;3)$ :}
+  \formule{\vv{AB}\wedge\vv{AC}=\begin{pmatrix}6\\3\\2\end{pmatrix}}
+  \formule{6x+3y+2z-6=0}
+  \motscles{normale, trois points, équation cartésienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-droite-de-deux-plans}{Droite commune à deux plans}
+  \nature{méthode}
+  \texte{Un point en fixant une coordonnée, une direction par $\vv{n}\wedge\vv{n}'$.}
+  \formule{\begin{cases}x+y+z=3\\ x-y+2z=2\end{cases}}
+  \formule{\begin{pmatrix}1\\1\\1\end{pmatrix}\wedge\begin{pmatrix}1\\-1\\2\end{pmatrix}=\begin{pmatrix}3\\-1\\-2\end{pmatrix}}
+  \texte{Avec $z=1$ : $x=y=1$. D'où $(x\,;y\,;z)=(1+3t\,;1-t\,;1-2t)$.}
+  \motscles{intersection, paramétrer, système}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-rotation-angle-axe}{Angle et axe d'une rotation}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Axe : solutions de $MX=X$. Angle : la trace, puis le signe de $\sin\theta$, celui de $[\vv{n},\vv{u},M\vv{u}]$ avec $\vv{u}$ hors de l'axe.}
+  \formule{\tr M=1+2\cos\theta}
+  \formule{M=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\ :\ \vv{n}=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix},\ \cos\theta=-\frac12,\ \theta=\frac{2\pi}{3}}
+  \condition{$M$ orthogonale et $\det M=1$.}
+  \motscles{matrice de rotation, trace, orientation}
+  \ajout
+\end{fiche}

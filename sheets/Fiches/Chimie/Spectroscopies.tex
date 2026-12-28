@@ -1,0 +1,461 @@
+\Formulaire{Chimie}{Chimie organique et spectroscopies}{Spectroscopies}
+
+\Rubrique{Domaines et niveaux d'énergie}
+
+\begin{fiche}[large]{spectro-domaines}{Domaine et transition}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Domaine}{Grandeur portée en abscisse}{Ce qui change}
+  \ligne{Rayons X}{}{E>100\ \mathrm{eV}}{électrons de cœur}
+  \ligne{Ultraviolet, visible}{}{\lambda=200\text{ à }800\ \mathrm{nm},\quad1{,}5\text{ à }6\ \mathrm{eV}}{électrons de valence}
+  \ligne{Infrarouge}{}{\sigma=400\text{ à }4000\ \mathrm{cm^{-1}},\quad0{,}05\text{ à }0{,}5\ \mathrm{eV}}{vibrations}
+  \ligne{Micro-ondes}{}{\nu=1\text{ à }1000\ \mathrm{GHz}}{rotations, spin d'électron}
+  \ligne{Radiofréquences}{}{\nu=60\text{ à }1000\ \mathrm{MHz}}{spin des noyaux, RMN}
+  \texte{Absorption si $h\nu$ est l'écart entre deux niveaux et si la transition est permise.}
+  \dessin[.42\linewidth]{Chimie/spectro_niveaux}
+  \voir{onde-em-spectre, spectro-nombre-onde}
+  \motscles{transition, électronique, vibration, rotation, UV, infrarouge, RMN}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-nombre-onde}{Nombre d'onde}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\sigma=\frac1\lambda=\frac{\nu}{c}=\frac{E}{h\,c}}
+  \formule{\sigma\,[\mathrm{cm^{-1}}]=\frac{10^7}{\lambda\,[\mathrm{nm}]}\qquad E\,[\mathrm{eV}]=\frac{1239{,}8}{\lambda\,[\mathrm{nm}]}}
+  \formule{1\ \mathrm{cm^{-1}}=29{,}98\ \mathrm{GHz}=0{,}124\ \mathrm{meV}=11{,}96\ \mathrm{J\cdot mol^{-1}}}
+  \texte{À $300$ K, $\frac{k_{\mathrm B}T}{hc}=208{,}5\ \mathrm{cm^{-1}}$.}
+  \motscles{cm-1, conversion, électronvolt, kayser, fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-populations}{Populations et signal}
+  \nature{formule}
+  \formule{\frac{N_2}{N_1}=\frac{g_2}{g_1}\,\e^{-hc\,\sigma/k_{\mathrm B}T}}
+  \colonnes{Transition, à $300$ K}{$\frac{N_2}{N_1}$ (avec $g_1=g_2$)}{}
+  \ligne{Électronique, $400$ nm}{}{10^{-52}}{}
+  \ligne{Vibration, $1000\ \mathrm{cm^{-1}}$}{}{0{,}008}{}
+  \ligne{Rotation, $10\ \mathrm{cm^{-1}}$}{}{0{,}95}{}
+  \ligne{RMN du proton, $400$ MHz}{}{1-6{,}4\cdot10^{-5}}{}
+  \texte{L'absorption nette est proportionnelle à $N_1-\frac{g_1}{g_2}N_2$ : la RMN est peu sensible, d'où les champs forts et l'accumulation de spectres.}
+  \voir{thermo-boltzmann, thermo-deux-niveaux}
+  \motscles{Boltzmann, sensibilité, rapport signal sur bruit, dégénérescence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ultraviolet et visible}
+
+\begin{fiche}{spectro-uv-chromophores}{Chromophores}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\begin{array}{l|ccc}&\text{Transition}&\lambda_{\max}\ [\mathrm{nm}]&\varepsilon\ [\mathrm{L\cdot mol^{-1}\cdot cm^{-1}}]\\ \hline \text{éthène}&\pi\to\pi^*&171&15\,000\\ \text{butadiène}&\pi\to\pi^*&217&21\,000\\ \text{benzène}&\pi\to\pi^*&255&200\\ \text{cétone}&n\to\pi^*&270\text{ à }285&20\\ \text{aldéhyde}&n\to\pi^*&280\text{ à }300&15\\ \beta\text{-carotène}&\pi\to\pi^*&452&1{,}4\cdot10^5\end{array}}
+  \texte{Transition permise : $\varepsilon>10^4$ ; interdite : $\varepsilon<10^3$.}
+  \voir{solution-beer-lambert, spectro-uv-conjugaison}
+  \motscles{pi-pi étoile, n-pi étoile, coefficient d'absorption molaire, auxochrome}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-uv-conjugaison}{Conjugaison et longueur d'onde}
+  \nature{formule}
+  \texte{Polyène linéaire de $N$ atomes $\pi$, $N$ pair, méthode de Hückel :}
+  \formule{\Delta E=E_{\mathrm{BV}}-E_{\mathrm{HO}}=4\,\abs{\beta}\,\sin\frac{\pi}{2\,(N+1)}}
+  \texte{La conjugaison s'allonge, l'écart diminue, $\lambda_{\max}$ augmente : effet bathochrome. Au-delà de sept ou huit doubles liaisons conjuguées, la molécule est colorée.}
+  \avec{$\beta<0$ intégrale de résonance entre voisins. En réalité, $\Delta E$ ne tend pas vers $0$ : les liaisons restent alternées.}
+  \dessin{Chimie/spectro_huckel}
+  \voir{molecule-huckel, spectro-uv-fieser-kuhn}
+  \motscles{polyène, HOMO, LUMO, bathochrome, colorant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-uv-woodward}{Règles de Woodward et Fieser}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\lambda_{\max}=\lambda_0+\sum_i n_i\,\delta_i}
+  \formule{\begin{array}{l|l|l}&\text{diène}&\text{énone}\\ \hline \text{base }\lambda_0&214\text{ étalé}&215\text{ cétone}\\ &253\text{ dans un cycle}&210\text{ aldéhyde}\\ &&202\text{ cyclopenténone}\\ \mathrm{C{=}C}\text{ conjuguée de plus}&+30&+30\\ \mathrm{C{=}C}\text{ exocyclique}&+5&+5\\ \text{alkyle en }\alpha&+5&+10\\ \text{alkyle en }\beta&+5&+12\\ \text{alkyle plus loin}&+5&+18\end{array}}
+  \texte{$\mathrm{(CH_3)_2C{=}CH{-}CO{-}CH_3}$ : $215+2\times12=239$ nm ; mesuré $237$.}
+  \avec{$\lambda$ en nm, énone dans l'éthanol ; $n_i$ nombre de motifs $i$.}
+  \condition{quatre doubles liaisons conjuguées au plus.}
+  \voir{spectro-uv-fieser-kuhn, spectro-uv-chromophores}
+  \motscles{incréments, diène, énone, absorption, prévision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-uv-fieser-kuhn}{Règle de Fieser et Kuhn}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\lambda_{\max}=114+5\,M+n\,(48{,}0-1{,}7\,n)-16{,}5\,R_{\text{endo}}-10\,R_{\text{exo}}}
+  \texte{$\beta$-carotène : $n=11$, $M=10$, $R_{\text{endo}}=2$, d'où $453$ nm ; mesuré $452$.}
+  \avec{$\lambda$ en nm ; $n$ doubles liaisons conjuguées, $M$ alkyles sur le système conjugué, $R$ cycles à double liaison endo ou exocyclique.}
+  \condition{plus de quatre doubles liaisons conjuguées.}
+  \voir{spectro-uv-woodward}
+  \motscles{polyène, carotène, lycopène, incréments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-couleurs}{Couleur absorbée, couleur vue}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\begin{array}{c|c|c}\lambda\text{ absorbée }[\mathrm{nm}]&\text{Couleur absorbée}&\text{Couleur vue}\\ \hline 400\text{ à }430&\text{violet}&\text{jaune-vert}\\ 430\text{ à }480&\text{bleu}&\text{jaune à orange}\\ 480\text{ à }510&\text{vert-bleu}&\text{rouge}\\ 510\text{ à }550&\text{vert}&\text{pourpre}\\ 550\text{ à }580&\text{jaune-vert}&\text{violet}\\ 580\text{ à }620&\text{orange}&\text{bleu}\\ 620\text{ à }700&\text{rouge}&\text{bleu-vert}\end{array}}
+  \texte{Limites à $10$ nm près. Deux bandes : le mélange de ce qui passe entre elles.}
+  \condition{lumière blanche, solution transparente.}
+  \voir{optique-spectre-visible, champ-couleur}
+  \motscles{complémentaire, cercle chromatique, colorant, solution colorée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-fluorescence}{Fluorescence et phosphorescence}
+  \nature{formule}
+  \formule{\Phi=\frac{k_r}{k_r+\sum_i k_i}\qquad\tau=\frac{1}{k_r+\sum_i k_i}=\Phi\,\tau_r}
+  \formule{\frac{I_0}{I}=\frac{\tau_0}{\tau}=1+k_q\,\tau_0\,[\mathrm Q]\quad\text{(Stern et Volmer)}}
+  \texte{L'émission part du bas de $S_1$, quelle que soit l'excitation (Kasha) : $\lambda_{\text{émise}}>\lambda_{\text{absorbée}}$, décalage de Stokes.}
+  \condition{Stern et Volmer : extinction par collisions. Si $\mathrm Q$ se lie avant l'éclairement, $\tau$ ne change pas.}
+  \avec{$\Phi$ rendement quantique, $\tau$ durée de vie, $k_r=\frac{1}{\tau_r}$ émission, $k_i$ voies sans lumière, $k_q$ extinction par $\mathrm Q$.}
+  \dessin{Chimie/spectro_jablonski}
+  \voir{cinetique-paralleles, spectro-uv-chromophores}
+  \motscles{Jablonski, Stokes, triplet, rendement quantique, extinction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-isobestique}{Point isobestique}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\varepsilon_{\mathrm A}(\lambda_0)=\varepsilon_{\mathrm B}(\lambda_0)\ \Rightarrow\ A(\lambda_0)=\varepsilon\,\ell\,c_{\text{totale}}}
+  \texte{Tous les spectres d'un mélange de $\mathrm A$ et $\mathrm B$ se croisent en $\lambda_0$, quelles que soient les proportions. Point net : deux espèces seulement, sans intermédiaire notable.}
+  \condition{concentration totale $c_{\text{totale}}=[\mathrm A]+[\mathrm B]$ et longueur $\ell$ constantes.}
+  \voir{solution-beer-lambert, solution-indicateurs}
+  \motscles{absorbance, équilibre, indicateur coloré, suivi cinétique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Infrarouge et Raman}
+
+\begin{fiche}{spectro-ir-hooke}{Fréquence de vibration d'une liaison}
+  \nature{formule}
+  \formule{\sigma_0=\frac{1}{2\pi c}\,\sqrt{\frac k\mu}\qquad\mu=\frac{m_1\,m_2}{m_1+m_2}}
+  \formule{\begin{array}{l|ccccc}&\mathrm{C{-}C}&\mathrm{C{=}C}&\mathrm{C{\equiv}C}&\mathrm{C{=}O}&\mathrm{C{-}H}\\ \hline k\ [\mathrm{N\cdot m^{-1}}]&450&960&1560&1200&500\\ \sigma_0\ [\mathrm{cm^{-1}}]&1130&1650&2100&1720&3020\end{array}}
+  \texte{Liaison plus forte ou atome plus léger : $\sigma_0$ plus grand. $\mathrm{C{-}H}$ remplacé par $\mathrm{C{-}D}$ : divisé par $1{,}36$.}
+  \avec{$k$ constante de raideur, $\mu$ masse réduite en kg, $c$ en $\mathrm{cm\cdot s^{-1}}$ pour $\sigma_0$ en $\mathrm{cm^{-1}}$.}
+  \voir{quantique-oscillateur, mq-rotation-vibration, spectro-technique-raideur}
+  \motscles{loi de Hooke, masse réduite, constante de force, isotope, deutérium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-ir-bandes}{Bandes infrarouges caractéristiques}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\begin{array}{l|c||l|c}\text{Liaison}&\sigma\ [\mathrm{cm^{-1}}]&\text{Liaison}&\sigma\ [\mathrm{cm^{-1}}]\\ \hline \mathrm{O{-}H}\text{ libre}&3590\text{ à }3650&\mathrm{C{\equiv}N}&2220\text{ à }2260\\ \mathrm{O{-}H}\text{ lié}&3200\text{ à }3550&\mathrm{C{\equiv}C}&2100\text{ à }2260\\ \mathrm{O{-}H}\text{ d'acide}&2500\text{ à }3300&\mathrm{C{=}O}&1650\text{ à }1820\\ \mathrm{N{-}H}&3250\text{ à }3500&\mathrm{C{=}C}&1620\text{ à }1680\\ \mathrm{{\equiv}C{-}H}&3300&\text{arène}&1450\text{ à }1600\\ \mathrm{{=}C{-}H}&3010\text{ à }3090&\mathrm{NO_2}&1540\text{ et }1380\\ \mathrm{C{-}H}\text{ d'alkyle}&2850\text{ à }2960&\mathrm{C{-}O}&1000\text{ à }1300\\ \mathrm{C{-}H}\text{ d'aldéhyde}&2720\text{ et }2820&\mathrm{C{-}Cl}&600\text{ à }800\end{array}}
+  \texte{Très forte : $\mathrm{C{=}O}$. Fortes : $\mathrm{C{-}O}$, $\mathrm{NO_2}$, $\mathrm{C{-}H}$ d'alkyle. Large : $\mathrm{O{-}H}$ lié ; celle d'un acide couvre les $\mathrm{C{-}H}$. Faible : $\mathrm{C{\equiv}C}$. Deux bandes : $\mathrm{NH_2}$.}
+  \texte{Sous $1500\ \mathrm{cm^{-1}}$, l'empreinte digitale, propre à chaque molécule.}
+  \dessin{Chimie/spectro_ir_echelle}
+  \voir{spectro-ir-carbonyle, orga-groupes}
+  \motscles{table IR, alcool, carbonyle, nitrile, empreinte digitale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-ir-carbonyle}{Bande $\mathrm{C{=}O}$ selon la fonction}
+  \nature{formule}
+  \formule{\begin{array}{l|c||l|c}&\sigma\ [\mathrm{cm^{-1}}]&&\sigma\ [\mathrm{cm^{-1}}]\\ \hline \text{chlorure d'acyle}&1800&\text{cétone}&1720\\ \text{anhydride}&1820,\ 1760&\text{acide lié}&1710\\ \text{ester}&1735&\text{amide}&1650\\ \text{aldéhyde}&1725&\text{carboxylate}&1550\text{ à }1610\end{array}}
+  \colonnes{Effet}{Déplacement}{}
+  \ligne{Conjugaison avec $\mathrm{C{=}C}$ ou un arène}{}{{-}20\text{ à }{-}40\ \mathrm{cm^{-1}}}{}
+  \ligne{Cycle à 5, à 4 atomes}{}{1750,\ 1775\ \mathrm{cm^{-1}}}{}
+  \ligne{Liaison hydrogène}{}{\text{baisse, bande élargie}}{}
+  \texte{Donneur mésomère, comme $\mathrm{NR_2}$ : la liaison perd de son caractère double, $\sigma$ baisse. Attracteur inductif, comme $\mathrm{Cl}$ : $\sigma$ monte.}
+  \voir{spectro-ir-bandes, orga-effets}
+  \motscles{carbonyle, ester, amide, conjugaison, tension de cycle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-morse}{Potentiel de Morse, anharmonicité}
+  \nature{formule}
+  \niveau{L3}
+  \formule{V(r)=D_e\,\left(1-\e^{-a(r-r_e)}\right)^2\qquad a=\sqrt{\frac{k}{2\,D_e}}}
+  \formule{\frac{E_v}{hc}=\sigma_e\left(v+\tfrac12\right)-\sigma_e x_e\left(v+\tfrac12\right)^2}
+  \formule{\sigma_{0\to v}=v\,\sigma_e-v\,(v+1)\,\sigma_e x_e\qquad\frac{D_e}{hc}=\frac{\sigma_e}{4\,x_e}}
+  \texte{Les niveaux se resserrent ; les harmoniques $\Delta v=\pm2$, $\pm3$ apparaissent. $\mathrm{HCl}$ : $\sigma_e=2990{,}9$, $\sigma_e x_e=52{,}8$, bande $0\to1$ à $2885\ \mathrm{cm^{-1}}$.}
+  \avec{$D_e$ profondeur du puits ; énergie de dissociation $D_0=D_e-E_0$. Morse surestime $D_e$ : $5{,}25$ eV pour $\mathrm{HCl}$, mesuré $4{,}62$.}
+  \dessin{Chimie/spectro_morse}
+  \voir{quantique-oscillateur, molecule-lennard-jones, mq-rotation-vibration}
+  \motscles{anharmonique, harmonique, dissociation, puits, Birge-Sponer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-modes}{Nombre de modes de vibration}
+  \nature{formule}
+  \formule{n_{\text{vib}}=3N-6\qquad n_{\text{vib}}=3N-5\ \text{si la molécule est linéaire}}
+  \texte{Trois coordonnées par atome, moins trois translations et trois rotations, deux si elle est linéaire.}
+  \avec{$N$ nombre d'atomes. Élongations ($N-1$ sans cycle) plus hautes en fréquence que les déformations. $\mathrm{CO_2}$ : $1333$ est la valeur corrigée ; le spectre Raman montre deux raies, $1285$ et $1388\ \mathrm{cm^{-1}}$ (résonance de Fermi).}
+  \dessin{Chimie/spectro_modes}
+  \voir{spectro-selection, thermo-equipartition}
+  \motscles{degré de liberté, élongation, déformation, mode normal, eau, dioxyde de carbone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-raman}{Diffusion Raman}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\sigma_{\text{Stokes}}=\sigma_0-\sigma_v\qquad\sigma_{\text{anti-Stokes}}=\sigma_0+\sigma_v}
+  \formule{\frac{I_{\text{anti-Stokes}}}{I_{\text{Stokes}}}=\left(\frac{\sigma_0+\sigma_v}{\sigma_0-\sigma_v}\right)^4\,\e^{-hc\,\sigma_v/k_{\mathrm B}T}}
+  \texte{Vibration à $1000\ \mathrm{cm^{-1}}$ sous un laser à $532$ nm : Stokes à $561{,}9$ nm, anti-Stokes à $505{,}1$ nm. Un photon diffusé sur $10^6$ ou $10^7$ est Raman.}
+  \avec{$\sigma_0$ nombre d'onde du laser, $\sigma_v$ de la vibration. Le rapport donne la température ; exposant $3$ si le détecteur compte les photons.}
+  \dessin{Chimie/spectro_raman}
+  \voir{spectro-selection}
+  \motscles{Stokes, anti-Stokes, Rayleigh, laser, polarisabilité, thermométrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-selection}{Vibration active en infrarouge, en Raman}
+  \nature{propriété}
+  \niveau{L3}
+  \formule{\text{infrarouge}:\ \left(\frac{\dpar\vv p}{\dpar q}\right)_0\neq\vv0\qquad\text{Raman}:\ \left(\frac{\dpar\alpha}{\dpar q}\right)_0\neq0}
+  \texte{Vibration harmonique : $\Delta v=\pm1$. $\mathrm{N_2}$, $\mathrm{O_2}$ n'absorbent pas l'infrarouge ; $\mathrm{CO_2}$, si.}
+  \texte{Molécule à centre de symétrie : aucun mode n'est actif des deux côtés, exclusion mutuelle.}
+  \avec{$q$ coordonnée de la vibration, $\vv p$ moment dipolaire, $\alpha$ polarisabilité (l'une au moins de ses composantes).}
+  \voir{spectro-modes, molecule-moment-dipolaire}
+  \motscles{règle de sélection, moment dipolaire, polarisabilité, exclusion mutuelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-ir-lire}{Lire un spectre infrarouge}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{1. $\mathrm{C{=}O}$ vers $1700$ : la plus voyante. Si elle est là, chercher $\mathrm{O{-}H}$ d'acide, $\mathrm{N{-}H}$ d'amide, $\mathrm{C{-}O}$ d'ester, les deux $\mathrm{C{-}H}$ d'aldéhyde ; sinon, cétone.}
+  \texte{2. Pas de $\mathrm{C{=}O}$ : $\mathrm{O{-}H}$, $\mathrm{N{-}H}$ vers $3300$ ; ou $\mathrm{C{-}O}$ seul, éther.}
+  \texte{3. $\mathrm{C{-}H}$ au-dessus de $3000$ : alcène ou arène, à confirmer vers $1600$. 4. Zone $2100$ à $2260$ : triple liaison.}
+  \texte{Une bande absente prouve plus qu'une bande présente.}
+  \dessin{Chimie/spectro_ir_allures}
+  \voir{spectro-ir-bandes, spectro-technique-identifier}
+  \motscles{analyse, transmittance, alcool, cétone, acide carboxylique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Résonance magnétique nucléaire}
+
+\begin{fiche}{spectro-rmn-noyaux}{Noyaux de la RMN}
+  \nature{formule}
+  \formule{\nu_0=\frac{\abs{\gamma}\,B_0}{2\pi}}
+  \formule{\begin{array}{c|cccc}&I&\frac{\gamma}{2\pi}\ [\mathrm{MHz\cdot T^{-1}}]&\nu_0\text{ à }9{,}4\ \mathrm T\ [\mathrm{MHz}]&\text{abondance}\\ \hline {}^{1}\mathrm H&\frac12&42{,}58&400&99{,}99\,\%\\ {}^{2}\mathrm H&1&6{,}54&61&0{,}01\,\%\\ {}^{13}\mathrm C&\frac12&10{,}71&101&1{,}1\,\%\\ {}^{15}\mathrm N&\frac12&-4{,}32&41&0{,}4\,\%\\ {}^{19}\mathrm F&\frac12&40{,}08&377&100\,\%\\ {}^{31}\mathrm P&\frac12&17{,}24&162&100\,\%\end{array}}
+  \texte{$\mathrm{^{12}C}$ et $\mathrm{^{16}O}$, de spin nul, sont invisibles.}
+  \voir{mq-larmor, mq-resonance-magnetique}
+  \motscles{Larmor, rapport gyromagnétique, spin nucléaire, proton, carbone 13}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-rmn-deplacement}{Déplacement chimique}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\delta\,[\mathrm{ppm}]=10^6\,\frac{\nu-\nu_{\text{réf}}}{\nu_0}\approx10^6\,\left(s_{\text{réf}}-s\right)}
+  \texte{Indépendant du champ, contrairement à $\nu$. Les électrons font écran, $B_{\text{local}}=(1-s)\,B_0$ : un voisin attracteur enlève des électrons, $\delta$ augmente. À $400$ MHz, $1$ ppm vaut $400$ Hz.}
+  \avec{référence : tétraméthylsilane, $\delta=0$ ; $\nu_0$ fréquence du spectromètre ; $s$ constante d'écran. L'axe va de droite à gauche.}
+  \voir{spectro-rmn-proton, spectro-rmn-shoolery}
+  \motscles{ppm, TMS, blindage, déblindage, écran}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-rmn-proton}{Déplacements chimiques du proton}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\begin{array}{l|c||l|c||l|c}\text{Proton}&\delta&\text{Proton}&\delta&\text{Proton}&\delta\\ \hline \mathrm{CH_3{-}C}&0{,}5\text{ à }1{,}5&\mathrm{CH_3{-}O}&3\text{ à }4&\text{arène}&6{,}5\text{ à }8{,}5\\ \mathrm{CH_3{-}CO}&1{,}5\text{ à }3&\mathrm{CH_2{-}O}&3{,}5\text{ à }4{,}5&\text{aldéhyde}&9\text{ à }10{,}5\\ \mathrm{CH_3{-}Ar}&2\text{ à }3&\mathrm{CH_2{-}X}&2\text{ à }4{,}5&\text{acide}&10\text{ à }13\\ \mathrm{CH_3{-}N}&2\text{ à }4&\mathrm{{=}C{-}H}&4{,}5\text{ à }7{,}5&\mathrm{ROH},\ \mathrm{RNH_2}&0{,}5\text{ à }6\end{array}}
+  \texte{$\mathrm{O{-}H}$ et $\mathrm{N{-}H}$ : position variable, souvent larges, sans couplage, effacés par $\mathrm{D_2O}$. Solvant deutéré : $\mathrm{CDCl_3}$ garde une raie à $7{,}26$.}
+  \dessin{Chimie/spectro_rmn_proton}
+  \voir{spectro-rmn-shoolery, spectro-rmn-deplacement}
+  \motscles{table RMN, ppm, aldéhyde, aromatique, chloroforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-rmn-shoolery}{Règle de Shoolery}
+  \nature{formule}
+  \formule{\delta(\mathrm{X{-}CH_2{-}Y})=0{,}23+S_{\mathrm X}+S_{\mathrm Y}}
+  \formule{\begin{array}{c|c||c|c||c|c}\mathrm X&S&\mathrm X&S&\mathrm X&S\\ \hline \mathrm{CH_3}&0{,}47&\mathrm I&1{,}82&\mathrm{Cl}&2{,}53\\ \mathrm{CO_2R}&1{,}55&\mathrm{C_6H_5}&1{,}83&\mathrm{OH}&2{,}56\\ \mathrm{COR}&1{,}70&\mathrm{Br}&2{,}33&\mathrm{OCOR}&3{,}13\\ \mathrm{SR}&1{,}64&\mathrm{OR}&2{,}36&&\end{array}}
+  \texte{$\mathrm{CH_2Cl_2}$ : $0{,}23+2\times2{,}53=5{,}29$ ; mesuré $5{,}30$.}
+  \condition{$\mathrm{CH_2}$ à deux substituants, à $0{,}3$ ppm près ; peu sûre pour $\mathrm{CH}$.}
+  \voir{spectro-rmn-proton}
+  \motscles{incréments, additivité, méthylène, estimation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-rmn-multiplicite}{Couplage et multiplicité}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\text{nombre de raies}=\prod_k\left(2\,n_k\,I_k+1\right)}
+  \texte{$n$ protons voisins équivalents, à trois liaisons : $n+1$ raies écartées de $J$, hauteurs $\binom nk$, triangle de Pascal.}
+  \texte{$J$, en hertz, ne dépend pas du champ : le même écart se lit sur les deux signaux couplés.}
+  \avec{$n_k$ noyaux équivalents de spin $I_k$, couplés avec la même constante ; $I=\frac12$ pour $\mathrm{^1H}$.}
+  \condition{premier ordre : $\abs{\Delta\nu}>10\,J$. Des noyaux équivalents ne montrent pas leur couplage entre eux.}
+  \dessin{Chimie/spectro_rmn_multiplets}
+  \voir{spectro-rmn-couplages, spectro-rmn-ab, denombrement-coefficient-binomial}
+  \motscles{n+1, doublet, triplet, quadruplet, Pascal, septuplet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-rmn-couplages}{Constantes de couplage usuelles}
+  \nature{formule}
+  \colonnes{Position}{$J$ [Hz]}{Remarque}
+  \ligne{Géminal, $\mathrm{CH_2}$}{}{12\text{ à }15\ \text{(valeur absolue)}}{visible si les deux $\mathrm{H}$ diffèrent}
+  \ligne{Vicinal, chaîne libre}{}{6\text{ à }8}{moyenne $7$}
+  \ligne{Cyclohexane axial, axial}{}{6\text{ à }14}{angle de $180^\circ$}
+  \ligne{Axial, équatorial}{}{0\text{ à }5}{angle de $60^\circ$}
+  \ligne{Alcène trans}{}{12\text{ à }18}{toujours plus que cis}
+  \ligne{Alcène cis}{}{6\text{ à }12}{}
+  \ligne{Alcène géminé}{}{0\text{ à }3}{}
+  \ligne{Allylique, à 4 liaisons}{}{0\text{ à }3}{}
+  \ligne{Arène ortho, méta, para}{}{6\text{ à }10,\quad1\text{ à }3,\quad0\text{ à }1}{}
+  \dessin{Chimie/spectro_rmn_couplages}
+  \voir{spectro-rmn-karplus, spectro-rmn-multiplicite}
+  \motscles{J, trans, cis, ortho, vicinal, géminal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-rmn-karplus}{Relation de Karplus}
+  \nature{formule}
+  \niveau{L3}
+  \formule{{}^3J(\varphi)=A+B\cos\varphi+C\cos2\varphi}
+  \formule{{}^3J=7-\cos\varphi+5\cos2\varphi\ [\mathrm{Hz}]}
+  \texte{$13$ Hz à $180^\circ$, $4$ à $60^\circ$, $2$ à $90^\circ$. Chaîne libre, trois conformères égaux : $\frac{4+4+13}{3}=7$ Hz.}
+  \avec{$\varphi$ angle dièdre $\mathrm{H{-}C{-}C{-}H}$. Coefficients usuels de Bothner-By, pour une chaîne carbonée ; un voisin électronégatif abaisse $J$.}
+  \dessin{Chimie/spectro_rmn_karplus}
+  \voir{stereo-cyclohexane, spectro-rmn-couplages}
+  \motscles{angle dièdre, vicinal, conformation, Bothner-By}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-rmn-carbone}{Déplacements chimiques du carbone 13}
+  \nature{formule}
+  \formule{\begin{array}{l|c||l|c}\text{Carbone}&\delta\ [\mathrm{ppm}]&\text{Carbone}&\delta\ [\mathrm{ppm}]\\ \hline \text{alkyle}&0\text{ à }55&\text{alcène, arène}&105\text{ à }150\\ \mathrm{C{-}N},\ \mathrm{C{-}Cl}&35\text{ à }85&\mathrm{C{\equiv}N}&110\text{ à }130\\ \mathrm{C{-}O}&50\text{ à }90&\text{acide, ester, amide}&155\text{ à }190\\ \text{alcyne}&70\text{ à }95&\text{aldéhyde, cétone}&180\text{ à }220\end{array}}
+  \texte{Spectre découplé du proton : une raie par sorte de carbone. Aires non proportionnelles au nombre de carbones.}
+  \dessin{Chimie/spectro_rmn_carbone}
+  \voir{spectro-rmn-noyaux, spectro-rmn-proton}
+  \motscles{RMN 13C, découplage, carbonyle, quaternaire, DEPT}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-rmn-ab}{Système AB}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Deux spins $\frac12$ couplés, quatre raies autour de $\nu_m$ :}
+  \formule{\nu-\nu_m=\pm\frac12\left(D\pm J\right)\qquad D=\sqrt{\Delta\nu^2+J^2}}
+  \formule{\text{intensités}:\ 1-\frac JD\ \text{(dehors)},\quad1+\frac JD\ \text{(dedans)}}
+  \texte{$\Delta\nu\gg J$ : deux doublets égaux. $\Delta\nu\to0$ : une seule raie. Entre les deux, l'effet de toit montre du doigt le partenaire.}
+  \avec{$\nu_m$ milieu, $\Delta\nu=\abs{\nu_{\mathrm A}-\nu_{\mathrm B}}$. Sur le spectre, raies $1$ à $4$ : $\Delta\nu=\sqrt{(\nu_1-\nu_4)(\nu_2-\nu_3)}$. Figure : $\frac{\Delta\nu}{J}=10$, $3$ et $0{,}7$.}
+  \dessin{Chimie/spectro_rmn_ab}
+  \voir{spectro-rmn-multiplicite, mq-technique-liaison}
+  \motscles{second ordre, effet de toit, couplage fort, AX}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-rmn-relaxation}{Relaxation, largeur des raies}
+  \nature{formule}
+  \niveau{L3}
+  \formule{M_z(t)=M_0-\left[M_0-M_z(0)\right]\,\e^{-t/T_1}\qquad M_\perp(t)=M_\perp(0)\,\e^{-t/T_2}}
+  \formule{\Delta\nu_{1/2}=\frac{1}{\pi\,T_2^*}\qquad\frac{1}{T_2^*}=\frac{1}{T_2}+\frac{1}{T_2'}}
+  \formule{\begin{array}{l|l}\text{Mesure}&\text{Résultat}\\ \hline \text{inversion, récupération}&M_z=0\text{ à }t=T_1\ln2\\ \text{écho de spin}&M_\perp(2\tau)=M_0\,\e^{-2\tau/T_2}\\ \text{angle d'Ernst}&\cos\theta=\e^{-t_r/T_1}\end{array}}
+  \avec{$T_2\leq2\,T_1$, en pratique $T_2\leq T_1$ ; $T_2'$ : champ inhomogène ; $\tau$ entre les deux impulsions, $t_r$ entre deux acquisitions. Intégration juste : attendre $5\,T_1$.}
+  \dessin[.42\linewidth]{Chimie/spectro_rmn_relaxation}
+  \voir{mq-rabi, mq-larmor}
+  \motscles{T1, T2, écho de spin, Ernst, impulsion, Bloch, IRM}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-rmn-equivalence}{Noyaux équivalents, intégration}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Équivalents : échangés par une symétrie de la molécule ou par une rotation rapide ($\mathrm{CH_3}$). Un signal par groupe de noyaux équivalents.}
+  \texte{Énantiotopes (images dans un miroir) : même signal en solvant achiral. Diastéréotopes, comme les deux $\mathrm{H}$ d'un $\mathrm{CH_2}$ voisin d'un centre stéréogène : deux signaux.}
+  \texte{L'aire du signal d'un proton est proportionnelle au nombre de $\mathrm{H}$ du groupe ; seuls les rapports comptent.}
+  \voir{spectro-rmn-multiplicite, stereo-chiralite}
+  \motscles{intégration, aire, symétrie, diastéréotope, nombre de signaux}
+  \ajout
+\end{fiche}
+
+\Rubrique{Spectrométrie de masse}
+
+\begin{fiche}{spectro-masse-tof}{Rapport $m/z$, temps de vol}
+  \nature{formule}
+  \formule{t=L\,\sqrt{\frac{m}{2\,z\,e\,U}}}
+  \formule{t\,[\mu\mathrm s]=72{,}0\;L\,[\mathrm m]\,\sqrt{\frac{m/z\,[\mathrm u]}{U\,[\mathrm V]}}\qquad\frac{m}{\Delta m}=\frac{t}{2\,\Delta t}}
+  \texte{$m/z=500$, $U=20$ kV, $L=1$ m : $11{,}4\ \mu\mathrm s$.}
+  \avec{$m$ masse de l'ion, $z$ nombre de charges, $U$ tension d'accélération, $L$ longueur sans champ. Déviation magnétique : $\frac mz=\frac{e\,B^2R^2}{2U}$.}
+  \dessin{Chimie/spectro_temps_de_vol}
+  \voir{particule-chargee-cyclotron}
+  \motscles{TOF, analyseur, résolution, ion, accélération}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-masse-isotopes}{Massif isotopique}
+  \nature{formule}
+  \texte{$n$ atomes d'un élément à deux isotopes, d'abondances $a$ (léger) et $b$ :}
+  \formule{(a+b)^n=\sum_{k=0}^{n}\binom nk\,a^{n-k}\,b^k}
+  \formule{\begin{array}{c|cccc}&{}^{13}\mathrm C&{}^{34}\mathrm S&{}^{37}\mathrm{Cl}&{}^{81}\mathrm{Br}\\ \hline \text{abondance}&1{,}1\,\%&4{,}3\,\%&24{,}2\,\%&49{,}3\,\%\\ \text{raie, pour un atome}&M+1:\ 1{,}1\,\%&M+2:\ 4{,}5\,\%&M+2:\ 32\,\%&M+2:\ 97\,\%\end{array}}
+  \formule{n_{\mathrm C}\approx\frac{I_{M+1}}{1{,}1\,\%\;I_M}}
+  \avec{raies données en pour cent de la raie $M$ ; terme $k$ : raie $M+k\,\Delta$, $\Delta=1$ ou $2$ u entre les isotopes.}
+  \dessin{Chimie/spectro_masse_isotopes}
+  \voir{spectro-masse-azote, denombrement-coefficient-binomial}
+  \motscles{chlore, brome, carbone 13, M+2, abondance naturelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-masse-exacte}{Masse exacte}
+  \nature{formule}
+  \formule{\begin{array}{c|c||c|c}&m\ [\mathrm u]&&m\ [\mathrm u]\\ \hline {}^{1}\mathrm H&1{,}007825&{}^{16}\mathrm O&15{,}994915\\ {}^{12}\mathrm C&12&{}^{32}\mathrm S&31{,}972071\\ {}^{14}\mathrm N&14{,}003074&{}^{35}\mathrm{Cl}&34{,}968853\end{array}}
+  \texte{Même masse entière $28$ : $\mathrm{CO}$ $27{,}9949$, $\mathrm{N_2}$ $28{,}0061$, $\mathrm{C_2H_4}$ $28{,}0313$. Une résolution $\frac{m}{\Delta m}\approx2500$ sépare les deux premiers.}
+  \avec{masses de l'isotope le plus abondant, et non la masse molaire moyenne ; ôter $0{,}000549$ u par électron perdu.}
+  \voir{spectro-masse-isotopes, atome-masse-molaire}
+  \motscles{haute résolution, défaut de masse, formule brute, monoisotopique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-masse-fragments}{Fragments usuels}
+  \nature{formule}
+  \formule{\begin{array}{c|l||c|l}\text{Perte}&\text{Départ de}&m/z&\text{Ion}\\ \hline 15&\mathrm{CH_3^\bullet}&15&\mathrm{CH_3^+}\\ 17&\mathrm{HO^\bullet}&29&\mathrm{C_2H_5^+},\ \mathrm{CHO^+}\\ 18&\mathrm{H_2O}\text{ (alcool)}&43&\mathrm{CH_3CO^+},\ \mathrm{C_3H_7^+}\\ 28&\mathrm{CO},\ \mathrm{C_2H_4}&57&\mathrm{C_4H_9^+}\\ 31&\mathrm{CH_3O^\bullet}\text{ (ester)}&77&\mathrm{C_6H_5^+}\\ 45&\mathrm{C_2H_5O^\bullet},\ \mathrm{CO_2H^\bullet}&91&\mathrm{C_7H_7^+}\text{ (benzyle)}\end{array}}
+  \texte{La coupure donne le cation le plus stable ; un seul des deux morceaux porte la charge et se voit. En $\alpha$ d'un $\mathrm{C{=}O}$ : $\mathrm{R{-}CO^+}$.}
+  \texte{McLafferty : un $\mathrm{H}$ en $\gamma$ passe sur l'oxygène, un alcène s'en va, perte paire.}
+  \condition{ionisation par impact d'électrons.}
+  \voir{orga-intermediaires, spectro-masse-azote}
+  \motscles{pic moléculaire, pic de base, fragmentation, tropylium, acylium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-masse-azote}{Règle de l'azote}
+  \nature{loi}
+  \texte{Molécule faite de $\mathrm{C}$, $\mathrm{H}$, $\mathrm{N}$, $\mathrm{O}$, $\mathrm{S}$, halogènes : masse entière impaire si et seulement si le nombre d'azotes est impair.}
+  \texte{Ion $\mathrm{MH^+}$ (électronébuliseur) : l'inverse.}
+  \condition{masse nominale, isotopes légers.}
+  \voir{orga-insaturations}
+  \motscles{parité, pic moléculaire, amine, électronébuliseur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{spectro-technique-arbre}{Arbre d'un multiplet}
+  \nature{méthode}
+  \texte{Un pas par sorte de voisin, la plus grande constante d'abord. Un voisin avec $J_1$, deux avec $J_2$ : doublet de triplets, $2\times3=6$ raies.}
+  \texte{Écart entre les deux raies extrêmes :}
+  \formule{\sum_k n_k\,J_k=J_1+2\,J_2}
+  \texte{Des raies se superposent si une constante est multiple d'une autre : $J_1=J_2$ redonne un quadruplet.}
+  \dessin{Chimie/spectro_rmn_arbre}
+  \voir{spectro-rmn-multiplicite}
+  \motscles{doublet de doublets, doublet de triplets, couplage, analyse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{spectro-technique-identifier}{Identifier une molécule}
+  \nature{méthode}
+  \texte{1. Masse : $M$, isotopes, puis formule brute. 2. Insaturations. 3. Infrarouge : la fonction. 4. RMN du proton : nombre de signaux, aires, voisins. 5. Assembler ; vérifier chaque raie.}
+  \texte{$\mathrm{C_4H_8O_2}$, $N_i=1$ ; infrarouge $1740$ et $1240\ \mathrm{cm^{-1}}$, pas d'$\mathrm{O{-}H}$ : un ester. RMN : $1{,}26$ triplet $3$ H, $4{,}12$ quadruplet $2$ H, donc $\mathrm{O{-}CH_2{-}CH_3}$ ; $2{,}05$ singulet $3$ H, donc $\mathrm{CH_3{-}CO}$. C'est l'éthanoate d'éthyle.}
+  \avec{$60$ MHz, $J=7{,}1$ Hz ; tireté : intégration.}
+  \dessin{Chimie/spectro_rmn_ethanoate}
+  \voir{orga-insaturations, spectro-ir-lire, spectro-rmn-proton}
+  \motscles{élucidation, éthanoate d'éthyle, ester, structure inconnue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{spectro-technique-raideur}{Raideur d'une liaison d'après sa bande}
+  \nature{méthode}
+  \formule{k=4\pi^2\,c^2\,\sigma_0^2\,\mu}
+  \texte{$\mathrm{CO}$, $\sigma=2143\ \mathrm{cm^{-1}}$, $\mu=\frac{12\times16}{28}=6{,}86$ u $=1{,}139\cdot10^{-26}$ kg :}
+  \formule{k=4\pi^2\times(2{,}998\cdot10^{10}\times2143)^2\times1{,}139\cdot10^{-26}=1{,}86\cdot10^{3}\ \mathrm{N\cdot m^{-1}}}
+  \texte{Avec $\sigma_e=2170$, corrigé de l'anharmonicité : $1{,}90\cdot10^3$. Échange isotopique : $\sigma\propto\frac{1}{\sqrt\mu}$, même $k$.}
+  \voir{spectro-ir-hooke, spectro-morse}
+  \motscles{constante de force, monoxyde de carbone, masse réduite}
+  \ajout
+\end{fiche}

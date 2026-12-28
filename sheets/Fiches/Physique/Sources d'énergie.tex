@@ -1,0 +1,536 @@
+\Formulaire{Physique}{Conversion d'énergie}{Sources d'énergie}
+
+\Rubrique{Photovoltaïque}
+
+\begin{fiche}{solaire-cellule}{Cellule photovoltaïque}
+  \nature{formule}
+  \texte{Un photon d'énergie supérieure à $E_g$ crée une paire électron-trou ; le champ interne de la jonction sépare les deux porteurs. Seuil :}
+  \formule{\lambda\leq\lambda_g=\frac{h\,c}{E_g}\approx\frac{1240}{E_g}}
+  \texte{Silicium, $1{,}12$ eV : $1{,}1$ µm. Plus rouge, la cellule est transparente ; plus bleu, l'excès d'énergie devient chaleur.}
+  \avec{$\lambda_g$ en nm, $E_g$ largeur de bande interdite, en eV. Contact P : pôle $+$.}
+  \dessin{Physique/solaire_cellule}
+  \voir{solaire-caracteristique, solaire-limite}
+  \motscles{jonction PN, bande interdite, silicium, effet photovoltaïque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-caracteristique}{Caractéristique d'une cellule}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Courant fourni}{}{I=I_{ph}-I_0\left(\e^{\frac{V}{n\,V_T}}-1\right)}{}
+  \ligne{Tension en circuit ouvert}{}{V_{co}=n\,V_T\ln\left(1+\frac{I_{ph}}{I_0}\right)}{}
+  \ligne{Courant de court-circuit}{}{I_{cc}\approx I_{ph}}{}
+  \texte{$I_{cc}$ proportionnel à l'éclairement ; $V_{co}$ n'en dépend que par son logarithme : $-20$ mV pour un éclairement divisé par deux ($n=1{,}1$).}
+  \avec{$I$ compté en générateur ; $V_T=\frac{k_{\mathrm B}T}{e}=25{,}7$ mV à $25\ ^\circ\mathrm{C}$ ; $n$ facteur d'idéalité, de $1$ à $2$ ; $I_0$ courant de saturation. Figure : $1000$, $600$, $200\ \mathrm{W\cdot m^{-2}}$ ; points de puissance maximale ; résistance série de $4\ \mathrm{m\Omega}$ comprise (schéma en renvoi).}
+  \dessin{Physique/solaire_caracteristique}
+  \voir{solaire-schema, solaire-puissance}
+  \motscles{courant de court-circuit, tension en circuit ouvert, éclairement, photocourant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-schema}{Schéma équivalent}
+  \nature{formule}
+  \formule{I=I_{ph}-I_0\left(\e^{\frac{V+R_sI}{n\,V_T}}-1\right)-\frac{V+R_s\,I}{R_p}}
+  \texte{$R_s$ (contacts, grille) penche la courbe près de $V_{co}$ ; $R_p$ (défauts, bords) la penche près de $I_{cc}$. Bonne cellule : $R_s$ petit devant $\frac{V_m}{I_m}$, $R_p$ grand.}
+  \texte{Cellule de $10$ A : $R_s\approx4\ \mathrm{m\Omega}$, soit $0{,}4$ W perdus sur $5{,}3$ W.}
+  \avec{$V_m$, $I_m$ tension et courant au maximum de puissance.}
+  \dessin{Physique/solaire_schema}
+  \voir{solaire-caracteristique}
+  \motscles{résistance série, résistance parallèle, shunt, modèle à une diode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-puissance}{Puissance, facteur de forme, rendement}
+  \nature{formule}
+  \formule{P_m=V_m\,I_m=FF\;V_{co}\,I_{cc}}
+  \formule{\eta=\frac{P_m}{G\,S}}
+  \texte{Cellule de $243\ \mathrm{cm^2}$ sous $1000\ \mathrm{W\cdot m^{-2}}$ : $V_{co}=0{,}68$ V, $I_{cc}=10$ A, $FF=0{,}78$ : $P_m=5{,}3$ W, $\eta=22\ \%$.}
+  \texte{Puissance de crête, en Wc : mesurée à $1000\ \mathrm{W\cdot m^{-2}}$, cellule à $25\ ^\circ\mathrm{C}$, spectre AM1,5. Un module de $2\ \mathrm{m^2}$ : environ $430$ Wc.}
+  \avec{$FF$ facteur de forme, $0{,}75$ à $0{,}85$ ; $G$ éclairement énergétique, en $\mathrm{W\cdot m^{-2}}$ ; $S$ surface.}
+  \voir{solaire-caracteristique, solaire-production}
+  \motscles{watt-crête, fill factor, rendement, conditions normalisées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-temperature}{Effet de la température}
+  \nature{formule}
+  \formule{P_m(\theta)=P_m(25)\,\big[1+\gamma_P\,(\theta-25)\big]}
+  \formule{\theta=\theta_a+\frac{\theta_N-20}{800}\,G}
+  \texte{Silicium : $\gamma_P=-0{,}3$ à $-0{,}45\ \%$ par kelvin ; $V_{co}$ perd $2$ mV par kelvin et par cellule. Plein soleil, air à $25\ ^\circ\mathrm{C}$ : cellule à $56\ ^\circ\mathrm{C}$, environ $11\ \%$ de moins.}
+  \texte{Par grand froid, $V_{co}$ monte : c'est lui qui fixe le nombre de modules en série.}
+  \avec{$\theta$ température de cellule, $\theta_a$ de l'air, en $^\circ\mathrm{C}$ ; $\theta_N\approx45\ ^\circ\mathrm{C}$ température nominale en service ; $G$ en $\mathrm{W\cdot m^{-2}}$.}
+  \dessin{Physique/solaire_temperature}
+  \voir{solaire-association}
+  \motscles{coefficient de température, NOCT, échauffement, pertes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-limite}{Limite de Shockley et Queisser}
+  \nature{propriété}
+  \niveau{L3}
+  \texte{Une cellule à une seule jonction ne dépasse pas $34\ \%$, vers $E_g=1{,}34$ eV, sous le spectre solaire au sol. Trois causes : photons trop faibles, excès d'énergie des photons trop forts, et rayonnement de la cellule elle-même.}
+  \texte{Record du silicium : $27\ \%$. Pour dépasser : empiler des jonctions, pérovskite sur silicium par exemple ($34\ \%$ et plus), ou concentrer la lumière.}
+  \avec{Figure : calcul pour un Soleil corps noir à $5778$ K, cellule à $25\ ^\circ\mathrm{C}$, sans concentration ; maximum $30{,}6\ \%$, très plat, vers $1{,}3$ eV.}
+  \dessin{Physique/solaire_limite}
+  \voir{rayonnement-planck, solaire-cellule}
+  \motscles{bilan détaillé, multijonction, tandem, rendement maximal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-association}{Associer des cellules, effet d'une ombre}
+  \nature{propriété}
+  \colonnes{Association}{Tension, courant}{Condition}
+  \ligne{$N_s$ en série}{}{V=N_s\,V_1,\quad I=I_1}{même éclairement}
+  \ligne{$N_p$ en parallèle}{}{V=V_1,\quad I=N_p\,I_1}{même tension}
+  \texte{En série, la cellule la moins éclairée limite toutes les autres ; elle devient réceptrice et chauffe. Une diode de dérivation par groupe d'environ $20$ cellules contourne le groupe ombragé.}
+  \texte{$60$ cellules, une seule à $40\ \%$ : $318$ W sans ombre, $207$ W avec trois diodes, $155$ W sans diode.}
+  \dessin{Physique/solaire_ombre}
+  \voir{solaire-caracteristique}
+  \motscles{bypass, point chaud, module, ombrage, série, parallèle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-mppt}{Suivre la puissance maximale}
+  \nature{méthode}
+  \texte{Un hacheur entre le panneau et la charge change la résistance vue par le panneau. On règle $\alpha$ pour rester au sommet de $P(V)$.}
+  \colonnes{Hacheur}{Résistance vue à l'entrée}{Plage}
+  \ligne{Série}{}{R_e=\frac{R}{\alpha^2}}{$R_e\geq R$}
+  \ligne{Parallèle}{}{R_e=(1-\alpha)^2\,R}{$R_e\leq R$}
+  \ligne{Stockage inductif}{}{R_e=\left(\frac{1-\alpha}{\alpha}\right)^2R}{toutes}
+  \formule{\frac{\dd P}{\dd V}=0\iff\frac{\dd I}{\dd V}=-\frac IV}
+  \texte{Perturber et observer : changer un peu $V$ ; si $P$ augmente, continuer dans le même sens, sinon repartir dans l'autre.}
+  \condition{conduction continue, rendement voisin de $1$.}
+  \avec{$R$ résistance de la charge, $\alpha$ rapport cyclique. Figure : module de $60$ cellules, $R=1{,}5\ \Omega$. En direct, $150$ W ; par un hacheur série à $\alpha=0{,}65$, $R_e=3{,}5\ \Omega$ et $318$ W.}
+  \dessin{Physique/solaire_mppt}
+  \voir{conv-hacheurs, elec-adaptation, solaire-puissance}
+  \motscles{MPPT, adaptation, perturber et observer, incrément de conductance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solaire-production}{Production annuelle}
+  \nature{méthode}
+  \texte{1. Puissance de crête. 2. Irradiation annuelle dans le plan des panneaux, c'est-à-dire le nombre d'heures équivalentes à $1000\ \mathrm{W\cdot m^{-2}}$. 3. Pertes.}
+  \formule{E=P_c\,H\,PR}
+  \texte{$3$ kWc, $H=1400$ h, $PR=0{,}8$ : $3360$ kWh par an, pour $14\ \mathrm{m^2}$ à $22\ \%$. Facteur de charge : $13\ \%$.}
+  \avec{$P_c$ en kWc ; $H$ irradiation en $\mathrm{kWh\cdot m^{-2}}$ divisée par $1\ \mathrm{kW\cdot m^{-2}}$, de $1100$ à $1900$ h en France ; $PR$ indice de performance, $0{,}75$ à $0{,}85$.}
+  \voir{solaire-puissance, energie-facteur-de-charge}
+  \motscles{irradiation, kWc, autoconsommation, performance ratio}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vent et eau}
+
+\begin{fiche}{eolienne-puissance}{Coefficient de puissance d'une éolienne}
+  \nature{formule}
+  \formule{\mathcal P=\frac12\,\rho\,S\,v^3\,C_p(\lambda,\beta)\qquad\lambda=\frac{R\,\Omega}{v}}
+  \texte{$C_p\leq\frac{16}{27}$ (Betz) ; $0{,}40$ à $0{,}50$ pour une bonne machine, vers $\lambda=7$ à $9$. Pour y rester, $\Omega$ doit suivre le vent : couple imposé proportionnel à $\Omega^2$.}
+  \texte{$R=55$ m, $v=8\ \mathrm{m\cdot s^{-1}}$, $\lambda=8$ : $11$ tours par minute, bout de pale à $64\ \mathrm{m\cdot s^{-1}}$.}
+  \avec{$\lambda$ vitesse réduite, $\beta$ calage des pales, $R$ rayon. Figure : $\beta=0$, $8$, $16^\circ$, modèle de Heier.}
+  \dessin{Physique/eolienne_cp}
+  \voir{fluides-machines, fluides-technique-betz}
+  \motscles{Cp, vitesse spécifique, pas des pales, tip speed ratio}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{eolienne-weibull}{Statistique du vent, loi de Weibull}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Densité, $v\geq0$}{}{p_V(v)=\frac kc\left(\frac vc\right)^{k-1}\e^{-\left(\frac vc\right)^k}}{}
+  \ligne{Vent moyen}{}{\E(V)=c\,\Gamma\left(1+\tfrac1k\right)}{}
+  \ligne{Cube moyen}{}{\E(V^3)=c^3\,\Gamma\left(1+\tfrac3k\right)}{}
+  \ligne{Puissance moyenne}{}{\E(\mathcal P)=\int_0^{+\infty}\mathcal P(v)\,p_V(v)\,\dd v}{}
+  \texte{$k=2$ (Rayleigh), le cas courant : $\E(V^3)=\frac6\pi\,\E(V)^3$. Le vent moyen seul sous-estime l'énergie presque de moitié : elle vient des vents forts, la moitié pendant $11\ \%$ du temps, au-delà de $11{,}7\ \mathrm{m\cdot s^{-1}}$ sur la figure.}
+  \texte{Machine de $3$ MW, $110$ m de diamètre (courbe de puissance en renvoi), $\E(V)=7\ \mathrm{m\cdot s^{-1}}$ : $1{,}1$ MW en moyenne, facteur de charge $37\ \%$, sans compter arrêts ni sillages.}
+  \avec{$V$ vitesse du vent, $v$ une valeur ; $c$ échelle, en $\mathrm{m\cdot s^{-1}}$ ; $k$ forme, de $1{,}5$ à $3$. Figure : $k=2$, $\E(V)=7\ \mathrm{m\cdot s^{-1}}$ ; énergie du vent, avant la machine.}
+  \dessin{Physique/eolienne_weibull}
+  \voir{eolienne-courbe}
+  \motscles{Rayleigh, vent moyen, productible, distribution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{eolienne-hauteur}{Vent et hauteur}
+  \nature{formule}
+  \formule{\frac{v(z)}{v(z_0)}=\left(\frac{z}{z_0}\right)^{a}}
+  \texte{$a\approx0{,}10$ en mer, $0{,}14$ en plaine, $0{,}25$ en forêt ou en ville. Doubler la hauteur du mât en plaine : $+10\ \%$ de vent, $+34\ \%$ de puissance.}
+  \condition{loi empirique, moyenne, de $10$ à $200$ m.}
+  \avec{$z_0$ hauteur de la mesure, souvent $10$ m.}
+  \dessin{Physique/eolienne_hauteur}
+  \voir{eolienne-puissance}
+  \motscles{cisaillement, gradient de vent, mât, rugosité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stockage-pompage}{Énergie d'une retenue, pompage-turbinage}
+  \nature{formule}
+  \formule{E=\eta\,\rho\,V\,g\,H}
+  \texte{$1\ \mathrm{m^3}$ d'eau tombant de $367$ m : $1$ kWh. Aller et retour, $\eta=0{,}75$ à $0{,}80$. Grand'Maison, $H\approx930$ m : $1{,}8$ GW, disponibles en quelques minutes.}
+  \avec{$V$ volume utile, $H$ dénivelé moyen entre les deux lacs, pertes de charge déduites ; T turbine et pompe, G alternateur et moteur.}
+  \dessin{Physique/stockage_retenue}
+  \voir{fluides-machines, stockage-densites}
+  \motscles{STEP, barrage, stockage, énergie potentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{eolienne-courbe}{Courbe de puissance}
+  \nature{propriété}
+  \colonnes{Vent}{Puissance}{Conduite}
+  \ligne{Moins de $3\ \mathrm{m\cdot s^{-1}}$}{}{0}{arrêtée}
+  \ligne{De $3\ \mathrm{m\cdot s^{-1}}$ à $v_n$}{}{\frac12\,\rho\,S\,v^3\,C_{p,\max}}{vitesse variable, $\lambda$ optimal}
+  \ligne{De $v_n$ à $25\ \mathrm{m\cdot s^{-1}}$}{}{\mathcal P_n}{pales tournées pour perdre du vent}
+  \ligne{Plus de $25\ \mathrm{m\cdot s^{-1}}$}{}{0}{en drapeau, sécurité}
+  \avec{$v_n$ vent nominal, $10$ à $14\ \mathrm{m\cdot s^{-1}}$. Figure : $\mathcal P_n=3$ MW, diamètre $110$ m, $C_p=0{,}42$ : $v_n=10{,}7\ \mathrm{m\cdot s^{-1}}$ ; dessous, vent de Weibull, $k=2$, $7\ \mathrm{m\cdot s^{-1}}$ en moyenne.}
+  \dessin{Physique/eolienne_puissance}
+  \voir{eolienne-weibull, eolienne-puissance}
+  \motscles{vent nominal, calage, mise en drapeau, démarrage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{turbine-choix}{Choisir une turbine hydraulique}
+  \nature{propriété}
+  \colonnes{Turbine}{Hauteur de chute}{Principe ; rendement}
+  \ligne{Pelton}{}{100\ \text{à}\ 1800\ \mathrm m}{jet sur des augets, à l'air libre ; $90\ \%$}
+  \ligne{Francis}{}{15\ \text{à}\ 700\ \mathrm m}{noyée, entrée radiale, sortie axiale ; $94\ \%$}
+  \ligne{Kaplan}{}{2\ \text{à}\ 70\ \mathrm m}{hélice à pales orientables, grand débit ; $94\ \%$}
+  \texte{Nombre sans dimension qui décide de la forme de la roue :}
+  \formule{\nu=\frac{\omega\,\sqrt{D_v}}{(g\,H)^{3/4}}}
+  \texte{Pelton : $\nu$ de $0{,}05$ à $0{,}25$ par jet ; Francis : $0{,}3$ à $2$ ; Kaplan : $2$ à $5$.}
+  \avec{$D_v$ débit volumique, $H$ hauteur de chute, $\omega$ vitesse de rotation. Droites : puissance pour un rendement de $0{,}9$.}
+  \dessin{Physique/turbine_domaines}
+  \voir{fluides-machines, fluides-jet-plaque, fluides-bilan-moment-cinetique}
+  \motscles{Pelton, Francis, Kaplan, barrage, vitesse spécifique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Accumulateurs}
+
+\begin{fiche}{accu-grandeurs}{Capacité, énergie, régime}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Élément de $3$ Ah, $3{,}6$ V, $47$ g}
+  \ligne{Énergie}{}{E=Q_n\,U_{\text{moy}}}{$10{,}8\ \mathrm{W\cdot h}$}
+  \ligne{Énergie massique}{}{E_m=\frac Em}{$230\ \mathrm{W\cdot h\cdot kg^{-1}}$}
+  \ligne{Régime}{}{I=x\,\frac{Q_n}{1\ \mathrm h}\quad\text{noté}\ x\,C}{$2C$ : $6$ A}
+  \ligne{Durée}{}{t\approx\frac{Q_n}{I}}{$2C$ : $30$ min}
+  \ligne{État de charge}{}{z(t)=z(0)-\frac{1}{Q_n}\int_0^t\eta_c\,i\,\dd t}{}
+  \ligne{Puissance maximale}{}{P=\frac{E_0^2}{4\,r}}{$30\ \mathrm{m\Omega}$ : $108$ W, à éviter}
+  \texte{Compter les charges dérive : on recale $z$ par la tension à vide, au repos.}
+  \avec{$Q_n$ capacité nominale, en Ah ; $i>0$ en décharge ; $\eta_c$ rendement en charge électrique, $1$ en décharge, $0{,}99$ et plus en charge pour le lithium ; $r$ résistance interne.}
+  \voir{redox-capacite, accu-decharge, elec-adaptation}
+  \motscles{ampère-heure, watt-heure, C-rate, SOC, autonomie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-decharge}{Décharge, résistance interne, loi de Peukert}
+  \nature{formule}
+  \formule{U=E_0(z)-r\,I}
+  \formule{r=\frac{U_1-U_2}{I_2-I_1}}
+  \texte{Plus on tire fort, moins on récupère (Peukert, durée de décharge) :}
+  \formule{t=t_n\left(\frac{Q_n}{I\,t_n}\right)^{k}}
+  \texte{$k\approx1{,}2$ pour le plomb, $1{,}02$ à $1{,}08$ pour le lithium. Batterie au plomb de $100$ Ah en $20$ h, tirée à $50$ A : $1{,}3$ h au lieu de $2$ h.}
+  \avec{$Q_n$ capacité donnée pour la durée $t_n$ ; $z$ état de charge. Figure : $3$ Ah, $50\ \mathrm{m\Omega}$, modèle de Shepherd, arrêt à $2{,}8$ V : $2{,}95$, $2{,}90$ et $2{,}68$ Ah rendus.}
+  \dessin{Physique/accu_decharge}
+  \voir{elec-thevenin-norton, accu-grandeurs}
+  \motscles{résistance interne, capacité utile, tension d'arrêt, régime}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-association}{Associer des accumulateurs}
+  \nature{formule}
+  \colonnes{Grandeur}{$n$ en série, $m$ en parallèle}{$13\mathrm S\,4\mathrm P$, $3$ Ah, $3{,}6$ V}
+  \ligne{Tension}{}{U=n\,U_1}{$46{,}8$ V}
+  \ligne{Capacité}{}{Q=m\,Q_1}{$12$ Ah}
+  \ligne{Énergie}{}{E=n\,m\,U_1\,Q_1}{$562\ \mathrm{W\cdot h}$}
+  \ligne{Résistance interne}{}{r=\frac nm\,r_1}{$98\ \mathrm{m\Omega}$ si $r_1=30\ \mathrm{m\Omega}$}
+  \texte{En série, le plus faible s'arrête le premier et arrête tout : on équilibre les éléments, par une résistance qui décharge les plus hauts ou par transfert. En parallèle : seulement des éléments à la même tension, sinon l'un se vide brutalement dans l'autre.}
+  \dessin{Physique/accu_association}
+  \voir{accu-charge, solaire-association}
+  \motscles{pack, équilibrage, série, parallèle, vélo électrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-supercondensateur}{Supercondensateur}
+  \nature{formule}
+  \formule{E=\frac12\,C\left(U_1^2-U_2^2\right)}
+  \texte{Descendre à la moitié de la tension rend $75\ \%$ de l'énergie. Élément de $3000$ F, $2{,}7$ V, $0{,}5$ kg : $3{,}0\ \mathrm{W\cdot h}$, soit $6\ \mathrm{W\cdot h\cdot kg^{-1}}$, quarante fois moins qu'un accumulateur au lithium ; mais décharge en quelques secondes et un million de cycles.}
+  \texte{Durée sous puissance constante $P$, résistance négligée :}
+  \formule{t=\frac{C\,(U_1^2-U_2^2)}{2\,P}}
+  \texte{Les charges restent aux électrodes, sans réaction : ni usure, ni palier de tension. Un convertisseur doit suivre la tension.}
+  \avec{$U_1$, $U_2$ tensions au début et à la fin de la décharge. Figure : à mi-charge, tension moitié et trois quarts de l'énergie rendus.}
+  \dessin{Physique/accu_supercondensateur}
+  \voir{elec-dipoles, stockage-ragone}
+  \motscles{double couche, récupération au freinage, puissance, tramway}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-reactions}{Réactions dans un accumulateur}
+  \nature{propriété}
+  \colonnes{Accumulateur}{Décharge}{Tension}
+  \ligne{Plomb}{}{\mathrm{Pb+PbO_2+2\,H_2SO_4\to2\,PbSO_4+2\,H_2O}}{$2{,}05$ V}
+  \ligne{Lithium, pôle $-$}{}{\mathrm{LiC_6\to C_6+Li^++e^-}}{$0{,}1$ V face à $\mathrm{Li}$}
+  \ligne{Lithium, pôle $+$}{}{\mathrm{CoO_2+Li^++e^-\to LiCoO_2}}{$3{,}9$ V face à $\mathrm{Li}$}
+  \ligne{Nickel}{}{\mathrm{MH+NiOOH\to M+Ni(OH)_2}}{$1{,}2$ V}
+  \texte{Lithium : les ions vont et viennent entre deux solides en feuillets, sans consommer l'électrolyte. Plomb : l'acide se consomme, et sa densité mesure la charge.}
+  \texte{En charge, tout s'inverse : le pôle $+$ reste le pôle $+$, mais il devient l'anode.}
+  \avec{M : alliage qui absorbe l'hydrogène. En pratique, $\mathrm{CoO_2}$ garde environ la moitié de son lithium.}
+  \dessin{Physique/accu_principe}
+  \voir{redox-pile, redox-fonctionnement, electrochimie-tension}
+  \motscles{lithium-ion, plomb, insertion, anode, cathode, électrolyte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-familles}{Familles de piles et d'accumulateurs}
+  \nature{propriété}
+  \colonnes{Famille}{Tension ; énergie massique}{Cycles ; emploi}
+  \ligne{Pile alcaline}{}{1{,}5\ \mathrm V\ ;\ 100\ \text{à}\ 160\ \mathrm{W\cdot h\cdot kg^{-1}}}{non rechargeable}
+  \ligne{Pile au lithium}{}{3\ \mathrm V\ ;\ 250\ \text{à}\ 500}{non rechargeable ; $10$ ans}
+  \ligne{Plomb}{}{2{,}0\ \mathrm V\ ;\ 30\ \text{à}\ 40}{$300$ à $1000$ ; démarrage, secours}
+  \ligne{Ni-MH}{}{1{,}2\ \mathrm V\ ;\ 60\ \text{à}\ 100}{$500$ à $1000$ ; hybrides}
+  \ligne{Lithium, oxyde NMC}{}{3{,}7\ \mathrm V\ ;\ 200\ \text{à}\ 280}{$1000$ à $2000$ ; véhicules}
+  \ligne{Lithium, phosphate LFP}{}{3{,}2\ \mathrm V\ ;\ 120\ \text{à}\ 190}{$3000$ à $6000$ ; stockage, sûr}
+  \ligne{Sodium}{}{3{,}1\ \mathrm V\ ;\ 100\ \text{à}\ 160}{$3000$ et plus ; sans lithium}
+  \texte{Par élément seul ; un pack complet perd $20$ à $40\ \%$ (boîtier, refroidissement). Ordres de grandeur en 2026.}
+  \voir{accu-grandeurs, stockage-ragone}
+  \motscles{NMC, LFP, sodium-ion, alcaline, batterie, cycles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-charge}{Charge d'un accumulateur au lithium}
+  \nature{méthode}
+  \texte{1. Courant constant, souvent $C/2$ à $1C$, jusqu'à $4{,}20$ V par élément ($3{,}65$ V en LFP). 2. Tension constante : le courant décroît de lui-même. 3. Arrêt quand il tombe vers $C/30$. Jamais de charge d'entretien.}
+  \texte{La première étape apporte environ $90\ \%$ ; la seconde est lente : d'où les recharges rapides annoncées « jusqu'à $80\ \%$ ».}
+  \texte{Limites : ni sous $0\ ^\circ\mathrm{C}$ (dépôt de lithium métallique), ni au-delà de $4{,}25$ V, ni sous $2{,}5$ V. Un circuit de surveillance contrôle chaque élément.}
+  \avec{Figure : $3$ Ah, chargé à $1{,}5$ A ; la tension maximale est atteinte à $1{,}8$ h.}
+  \dessin{Physique/accu_charge}
+  \voir{accu-association}
+  \motscles{CC-CV, chargeur, BMS, surcharge, sécurité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{accu-technique-dimensionner}{Dimensionner une batterie}
+  \nature{méthode}
+  \texte{1. Énergie à fournir : puissance fois durée. 2. Diviser par la profondeur de décharge permise et par le rendement du convertisseur. 3. Diviser par la tension : capacité. 4. Contrôler le courant de pointe et la température.}
+  \formule{Q=\frac{E}{U\,d\,\eta}}
+  \texte{Maison de $3$ kWh par jour, deux jours d'autonomie, $d=0{,}8$, $\eta=0{,}9$, $U=48$ V : $8{,}3$ kWh, soit $174$ Ah. Au plomb, $d=0{,}5$ : $278$ Ah, et environ $380$ kg contre $60$ kg.}
+  \avec{$d$ profondeur de décharge : $0{,}8$ à $0{,}9$ pour le lithium, $0{,}5$ pour le plomb.}
+  \voir{accu-familles, solaire-production}
+  \motscles{autonomie, profondeur de décharge, site isolé, stockage domestique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Pile à combustible, hydrogène}
+
+\begin{fiche}{combustible-principe}{Pile à combustible}
+  \nature{formule}
+  \colonnes{Électrode, bilan}{Réaction}{}
+  \ligne{Anode, $-$}{}{\mathrm{H_2\to2\,H^++2\,e^-}}{}
+  \ligne{Cathode, $+$}{}{\mathrm{\tfrac12\,O_2+2\,H^++2\,e^-\to H_2O}}{}
+  \ligne{F.é.m. standard}{}{E^\circ=-\frac{\Delta_{\mathrm r}G^\circ}{2F}=1{,}23\ \mathrm V}{}
+  \texte{Une pile dont les réactifs arrivent en continu : la puissance dépend de la surface, l'énergie du réservoir. On empile des centaines de cellules.}
+  \texte{Membrane polymère : $80\ ^\circ\mathrm{C}$, platine, véhicules. Oxyde solide, conducteur d'ions $\mathrm{O^{2-}}$ : $600$ à $900\ ^\circ\mathrm{C}$, sans platine, cogénération.}
+  \avec{$25\ ^\circ\mathrm{C}$, $1$ bar, eau liquide : $\Delta_{\mathrm r}G^\circ=-237\ \mathrm{kJ\cdot mol^{-1}}$ ; $1{,}18$ V à $80\ ^\circ\mathrm{C}$.}
+  \dessin{Physique/pac_principe}
+  \voir{redox-enthalpie-libre, combustible-polarisation}
+  \motscles{hydrogène, PEMFC, SOFC, membrane, platine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{combustible-polarisation}{Courbe de polarisation}
+  \nature{formule}
+  \niveau{L3}
+  \formule{U=E-b\log\frac{j+j_f}{j_0}-r\,j+B\ln\left(1-\frac{j}{j_\ell}\right)}
+  \texte{Trois chutes : l'oxygène réagit lentement (dès les faibles courants), la membrane résiste (partie droite), les gaz n'arrivent plus (fin). Usage : $0{,}6$ à $0{,}7$ V.}
+  \avec{$b\approx65$ mV par décade ; $j_f$ courant de fuite à travers la membrane, d'où $0{,}95$ V à vide au lieu de $1{,}18$ V ; $r$ en $\Omega\cdot\mathrm{cm^2}$ ; $j_\ell$ courant limite. Figure : $r=0{,}12$, $j_\ell=1{,}8\ \mathrm{A\cdot cm^{-2}}$ ; tireté fin : $E$.}
+  \dessin{Physique/pac_polarisation}
+  \voir{electrochimie-tafel, electrochimie-palier, electrochimie-tension}
+  \motscles{surtension, activation, chute ohmique, concentration, Tafel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{combustible-rendement}{Rendement et consommation d'hydrogène}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Valeur}
+  \ligne{Rendement idéal}{}{\eta=\frac{\Delta_{\mathrm r}G}{\Delta_{\mathrm r}H}}{$0{,}83$ à $25\ ^\circ\mathrm{C}$, eau liquide}
+  \ligne{Rendement réel, PCI}{}{\eta=\frac{U}{1{,}25\ \mathrm V}}{$0{,}7$ V : $56\ \%$}
+  \ligne{Débit, $N$ cellules}{}{\dot n_{\mathrm{H_2}}=\frac{N\,I}{2F}}{$1$ kW, $0{,}7$ V : $54\ \mathrm{g\cdot h^{-1}}$}
+  \ligne{Pouvoir calorifique}{}{33{,}3\ \mathrm{kWh\cdot kg^{-1}\ (PCI)}}{$39{,}4$ (PCS)}
+  \ligne{Électrolyse, sens inverse}{}{\eta=\frac{1{,}48\ \mathrm V}{U}}{$1{,}8$ V : $82\ \%$, $48\ \mathrm{kWh\cdot kg^{-1}}$}
+  \texte{Aucune limite de Carnot : l'énergie chimique ne passe pas par la chaleur.}
+  \avec{PCI : eau produite en vapeur ; PCS : liquide. $1{,}25$ et $1{,}48$ V : $-\frac{\Delta_{\mathrm r}H}{2F}$ dans ces deux cas. Rendements de la cellule, hors auxiliaires ($10$ à $20\ \%$).}
+  \voir{electrochimie-faraday, thermochimie-hess, energie-chaine}
+  \motscles{PCI, PCS, électrolyseur, thermoneutre, hydrogène vert}
+  \ajout
+\end{fiche}
+
+\Rubrique{Thermoélectricité}
+
+\begin{fiche}{thermoelectricite-seebeck}{Effet Seebeck, thermocouple}
+  \nature{formule}
+  \formule{U=V_A-V_B=\int_{T_f}^{T_c}(S_A-S_B)\,\dd T}
+  \texte{Un écart de température pousse les porteurs vers le froid et crée une tension. Il faut deux métaux : avec un seul, les fils de mesure annulent l'effet. La tension ne dépend que des températures des deux extrémités, pas du chemin.}
+  \colonnes{Thermocouple}{Sensibilité, vers $25\ ^\circ\mathrm{C}$}{Domaine}
+  \ligne{K, chromel-alumel}{}{41\ \mu\mathrm{V\cdot K^{-1}}}{$-200$ à $1250\ ^\circ\mathrm{C}$}
+  \ligne{J, fer-constantan}{}{52\ \mu\mathrm{V\cdot K^{-1}}}{$-40$ à $750\ ^\circ\mathrm{C}$}
+  \ligne{T, cuivre-constantan}{}{41\ \mu\mathrm{V\cdot K^{-1}}}{$-200$ à $350\ ^\circ\mathrm{C}$}
+  \ligne{S, platine rhodié-platine}{}{6\ \mu\mathrm{V\cdot K^{-1}}}{$0$ à $1600\ ^\circ\mathrm{C}$}
+  \texte{Le voltmètre donne un écart : mesurer aussi $T_f$ (compensation de soudure froide).}
+  \avec{$V_A$, $V_B$ potentiels des bouts froids des métaux $A$ et $B$ ; $S$ pouvoir thermoélectrique : à courant nul, $\vv E=S\,\grad T$ ; $S<0$ si les porteurs sont des électrons.}
+  \dessin{Physique/thermo_couple}
+  \voir{thermoelectricite-peltier}
+  \motscles{thermocouple, pouvoir thermoélectrique, soudure froide, type K}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermoelectricite-peltier}{Effet Peltier, module réfrigérant}
+  \nature{formule}
+  \texte{Un courant qui traverse la jonction de deux matériaux y prend ou y rend de la chaleur : $\mathcal P=(\Pi_A-\Pi_B)\,I$, avec $\Pi=S\,T$. Dans un module :}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Chaleur prise au froid}{}{\mathcal P_f=S\,T_f\,I-\frac12\,R\,I^2-K\,\Delta T}{$21$ W à $7$ A, $40$ K}
+  \ligne{Puissance électrique}{}{\mathcal P_{\text{él}}=S\,\Delta T\,I+R\,I^2}{$112$ W}
+  \ligne{Courant optimal}{}{I_{opt}=\frac{S\,T_f}{R}}{$7$ A}
+  \ligne{Écart maximal, $\mathcal P_f=0$}{}{\Delta T_{\max}=\frac{S^2\,T_f^2}{2\,R\,K}}{$70$ K}
+  \texte{Au-delà de $I_{opt}$, l'effet Joule l'emporte. Efficacité réelle : $0{,}5$ à $1$ pour $20$ à $30$ K, trois fois moins qu'un compresseur ; mais rien ne bouge.}
+  \avec{$S$, $R$, $K$ du module entier ; $\Delta T$ écart des deux faces. Exemple et figure : $S=50\ \mathrm{mV\cdot K^{-1}}$, $R=2\ \Omega$, $K=0{,}7\ \mathrm{W\cdot K^{-1}}$, $T_f=280$ K.}
+  \dessin{Physique/thermo_peltier}
+  \voir{machine-efficacites, thermoelectricite-seebeck}
+  \motscles{réfrigération, module Peltier, glacière, régulation de température}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermoelectricite-generateur}{Générateur thermoélectrique}
+  \nature{formule}
+  \formule{U=S\,\Delta T-R\,I}
+  \formule{\mathcal P_{\max}=\frac{(S\,\Delta T)^2}{4\,R}}
+  \texte{Un module de $127$ couples : $S=50\ \mathrm{mV\cdot K^{-1}}$, $R=2\ \Omega$ ; sous $100$ K : $5$ V à vide, $3{,}1$ W au mieux.}
+  \texte{Emplois : sondes spatiales, chauffées par du plutonium $238$ (Voyager, $470$ W au départ) ; capteurs autonomes ; veilleuse d'un chauffe-eau.}
+  \avec{$S$ et $R$ du module entier ; maximum quand la charge vaut $R$. $\mathrm{t^+}$ : trous.}
+  \dessin{Physique/thermo_module}
+  \voir{thermoelectricite-merite, elec-adaptation}
+  \motscles{RTG, conversion directe, récupération de chaleur, module}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermoelectricite-merite}{Facteur de mérite, rendement maximal}
+  \nature{formule}
+  \niveau{L3}
+  \formule{Z\,T=\frac{S^2\,\gamma\,T}{\lambda}}
+  \formule{\eta_{\max}=\frac{T_c-T_f}{T_c}\cdot\frac{\sqrt{1+Z\overline T}-1}{\sqrt{1+Z\overline T}+\frac{T_f}{T_c}}}
+  \texte{Il faut conduire le courant mais pas la chaleur : les électrons portant aussi la chaleur, les métaux sont mauvais ; on prend des semi-conducteurs très dopés. $\mathrm{Bi_2Te_3}$ à $300$ K : $S=200\ \mu\mathrm{V\cdot K^{-1}}$, $\gamma=10^5\ \mathrm{S\cdot m^{-1}}$, $\lambda=1{,}5\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$ : $ZT=0{,}8$.}
+  \texte{$Z\overline T=1$, de $300$ à $600$ K : $11\ \%$, contre $50\ \%$ pour Carnot.}
+  \avec{$S$, $\gamma$ conductivité électrique, $\lambda$ conductivité thermique du matériau ; $\overline T=\frac{T_c+T_f}{2}$. Figure : $T_f=300$ K.}
+  \dessin{Physique/thermo_rendement}
+  \voir{transfert-wiedemann-franz, machine-theoreme-carnot}
+  \motscles{ZT, tellurure de bismuth, semi-conducteur, rendement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermoelectricite-kelvin}{Relations de Kelvin}
+  \nature{loi}
+  \niveau{L3}
+  \formule{\Pi=S\,T}
+  \formule{\tau=T\,\frac{\dd S}{\dd T}}
+  \texte{Effet Thomson : un courant qui remonte ou descend un gradient de température prend ou rend de la chaleur en volume. Bilan local :}
+  \formule{\mathcal P_v=\dive(\lambda\,\grad T)+\frac{j^2}{\gamma}-\tau\,\vv j\cdot\grad T}
+  \texte{L'effet Joule ne change pas de signe avec le courant ; Peltier et Thomson, si : ils sont réversibles. $S$ est l'entropie transportée par unité de charge.}
+  \avec{$\tau$ coefficient de Thomson, en $\mathrm{V\cdot K^{-1}}$ ; $\mathcal P_v$ puissance reçue par unité de volume, qui chauffe le matériau.}
+  \voir{thermoelectricite-peltier, thermoelectricite-seebeck}
+  \motscles{Thomson, Onsager, entropie, réversible}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rendements et stockage}
+
+\begin{fiche}{energie-centrales}{Centrales thermiques face à Carnot}
+  \nature{formule}
+  \formule{\eta_{ex}=\frac{\eta}{1-\frac{T_f}{T_c}}}
+  \colonnes{Centrale}{Rendement ; limite de Carnot}{Part de la limite}
+  \ligne{Géothermie, $90\ ^\circ\mathrm{C}$}{}{10\ \%\ ;\ 19\ \%}{$0{,}52$}
+  \ligne{Nucléaire à eau, $290\ ^\circ\mathrm{C}$}{}{34\ \%\ ;\ 48\ \%}{$0{,}71$}
+  \ligne{Vapeur à $600\ ^\circ\mathrm{C}$}{}{46\ \%\ ;\ 66\ \%}{$0{,}69$}
+  \ligne{Turbine à gaz, $1300\ ^\circ\mathrm{C}$}{}{40\ \%\ ;\ 81\ \%}{$0{,}49$}
+  \ligne{Cycle combiné, $1500\ ^\circ\mathrm{C}$}{}{62\ \%\ ;\ 83\ \%}{$0{,}74$}
+  \texte{Le reste chauffe la rivière ou l'air : une centrale nucléaire de $1$ GW électrique rejette $1{,}9$ GW.}
+  \avec{$\eta_{ex}$ rendement exergétique ; températures en kelvins dans la formule ; $T_f=20\ ^\circ\mathrm{C}$. Rendements : ordres de grandeur. En tirets, le rendement au maximum de puissance, $1-\sqrt{\frac{T_f}{T_c}}$ (fiche en renvoi).}
+  \dessin{Physique/centrales_rendement}
+  \voir{machine-theoreme-carnot, machine-endoreversible, machine-cascade}
+  \motscles{exergie, nucléaire, cycle combiné, géothermie, rejet thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{energie-chaine}{Rendement d'une chaîne}
+  \nature{formule}
+  \formule{\eta=\prod_{i}\eta_i}
+  \texte{Voiture à batterie, de la prise à la roue : charge $0{,}88$, onduleur et moteur $0{,}90$ : $79\ \%$. Voiture à hydrogène : électrolyse $0{,}65$, compression $0{,}88$, pile $0{,}50$, onduleur et moteur $0{,}90$ : $26\ \%$, trois fois moins.}
+  \texte{Le maillon le plus faible fixe l'ordre de grandeur : c'est lui qu'il faut améliorer.}
+  \condition{étages en série, sans récupération des pertes.}
+  \avec{Machines dont l'une utilise la chaleur rejetée par l'autre : fiche en renvoi.}
+  \voir{machine-cascade, energie-rendements}
+  \motscles{cascade, bilan, du puits à la roue, hydrogène, voiture électrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{energie-facteur-de-charge}{Facteur de charge}
+  \nature{formule}
+  \formule{f=\frac{E_{\text{an}}}{P_n\times8760\ \mathrm h}}
+  \colonnes{Source}{Facteur de charge}{Énergie annuelle de $1$ MW}
+  \ligne{Photovoltaïque, France}{}{0{,}13\ \text{à}\ 0{,}15}{$1{,}2$ GWh}
+  \ligne{Éolien terrestre}{}{0{,}22\ \text{à}\ 0{,}28}{$2{,}2$ GWh}
+  \ligne{Éolien en mer}{}{0{,}35\ \text{à}\ 0{,}50}{$3{,}7$ GWh}
+  \ligne{Nucléaire}{}{0{,}65\ \text{à}\ 0{,}90}{$6{,}8$ GWh}
+  \texte{Comparer des mégawatts installés n'a pas de sens sans ce facteur.}
+  \avec{$P_n$ puissance nominale ; énergie : au milieu de la plage. Ordres de grandeur.}
+  \voir{solaire-production, eolienne-weibull}
+  \motscles{heures équivalentes, puissance installée, productible, térawatt-heure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stockage-densites}{Stocker l'énergie}
+  \nature{formule}
+  \colonnes{Stockage}{Énergie par kilogramme}{Exemple}
+  \ligne{Eau en hauteur}{}{g\,H}{$100$ m : $0{,}27\ \mathrm{W\cdot h}$}
+  \ligne{Volant, disque plein}{}{0{,}61\,\frac{\sigma_{\max}}{\rho}}{acier, $1200$ MPa : $26\ \mathrm{W\cdot h}$}
+  \ligne{Chaleur sensible}{}{c\,\Delta T}{eau, $50$ K : $58\ \mathrm{W\cdot h}$}
+  \ligne{Chaleur latente}{}{L}{glace : $93\ \mathrm{W\cdot h}$}
+  \ligne{Accumulateur}{}{\frac{Q\,U}{m}}{lithium : $250\ \mathrm{W\cdot h}$}
+  \ligne{Combustible}{}{q_c}{essence, $43\ \mathrm{MJ}$ : $12\ \mathrm{kWh}$}
+  \ligne{Hydrogène seul}{}{q_c}{$120\ \mathrm{MJ}$ : $33\ \mathrm{kWh}$}
+  \ligne{Fission de l'uranium $235$}{}{\frac{N_A\,E_f}{M}}{$23\cdot10^6\ \mathrm{kWh}$}
+  \texte{$1\ \mathrm{kWh}=3{,}6$ MJ. Réservoir à $700$ bar : l'hydrogène ne fait que $5$ à $6\ \%$ de la masse, soit environ $1{,}8\ \mathrm{kWh}$ par kilogramme.}
+  \avec{$\sigma_{\max}$ contrainte admissible, $\rho$ masse volumique, coefficient de Poisson $0{,}3$ ; $q_c$ pouvoir calorifique inférieur ; $E_f=200$ MeV par fission.}
+  \dessin{Physique/stockage_densites}
+  \voir{stockage-ragone, stockage-pompage, solide-energie-cinetique}
+  \motscles{volant d'inertie, chaleur latente, combustible, uranium, énergie massique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{energie-rendements}{Rendements usuels}
+  \nature{propriété}
+  \colonnes{Convertisseur}{Rendement}{De, vers}
+  \ligne{Alternateur, gros moteur}{}{0{,}95\ \text{à}\ 0{,}99}{mécanique, électrique}
+  \ligne{Petit moteur électrique}{}{0{,}60\ \text{à}\ 0{,}90}{électrique, mécanique}
+  \ligne{Transformateur}{}{0{,}95\ \text{à}\ 0{,}997}{électrique, électrique}
+  \ligne{Turbine hydraulique}{}{0{,}90\ \text{à}\ 0{,}95}{potentielle, mécanique}
+  \ligne{Éolienne}{}{0{,}35\ \text{à}\ 0{,}45}{vent, électrique}
+  \ligne{Module photovoltaïque}{}{0{,}18\ \text{à}\ 0{,}23}{lumière, électrique}
+  \ligne{Accumulateur au lithium}{}{0{,}90\ \text{à}\ 0{,}95}{aller et retour}
+  \ligne{Pile à combustible}{}{0{,}45\ \text{à}\ 0{,}60}{chimique, électrique}
+  \ligne{Module thermoélectrique}{}{0{,}03\ \text{à}\ 0{,}08}{chaleur, électrique}
+  \ligne{Diode électroluminescente}{}{0{,}30\ \text{à}\ 0{,}50}{électrique, lumière}
+  \ligne{Lampe à incandescence}{}{0{,}02\ \text{à}\ 0{,}05}{électrique, lumière visible}
+  \ligne{Muscle}{}{0{,}20\ \text{à}\ 0{,}25}{chimique, mécanique}
+  \texte{Moteurs thermiques et pompes à chaleur : fiche en renvoi. Ordres de grandeur.}
+  \voir{machine-ordres-de-grandeur, machine-efficacites, transfo-rendement}
+  \motscles{rendement, ordre de grandeur, conversion, LED}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stockage-ragone}{Diagramme de Ragone}
+  \nature{propriété}
+  \texte{Puissance massique contre énergie massique. Une droite de pente $1$ : durée de décharge constante,}
+  \formule{t=\frac{E_m}{P_m}}
+  \texte{Condensateur : microseconde à milliseconde. Supercondensateur : secondes. Accumulateur : heure. Hydrogène : le réservoir fait l'énergie, la pile la puissance. D'où les associations, par exemple batterie et supercondensateur dans un bus.}
+  \avec{$E_m$ en $\mathrm{W\cdot h\cdot kg^{-1}}$, $P_m$ en $\mathrm{W\cdot kg^{-1}}$. Zones : ordres de grandeur ; hydrogène avec son réservoir.}
+  \dessin{Physique/stockage_ragone}
+  \voir{accu-familles, accu-supercondensateur}
+  \motscles{énergie massique, puissance massique, comparaison, stockage hybride}
+  \ajout
+\end{fiche}

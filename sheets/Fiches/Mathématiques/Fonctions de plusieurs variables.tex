@@ -1,0 +1,589 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Fonctions de plusieurs variables}
+
+\Rubrique{Dériver}
+
+\begin{fiche}{variables-composee}{Dérivée d'une composée, règle de la chaîne}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Le long d'une courbe $t\mapsto(x(t),y(t))$ :}
+  \formule{\frac{\dd}{\dd t}f(x(t),y(t))=x'(t)\,\frac{\dpar f}{\dpar x}(x(t),y(t))+y'(t)\,\frac{\dpar f}{\dpar y}(x(t),y(t))}
+  \texte{À $p$ variables, et si chaque $x_j$ dépend de $u_1,\dots,u_q$ :}
+  \formule{\frac{\dd}{\dd t}f(x(t))=\sum_{j=1}^{p}x_j'(t)\,\frac{\dpar f}{\dpar x_j}(x(t))\qquad\frac{\dpar g}{\dpar u_i}=\sum_{j=1}^{p}\frac{\dpar f}{\dpar x_j}\,\frac{\dpar x_j}{\dpar u_i}}
+  \avec{$g(u_1,\dots,u_q)=f(x_1(u),\dots,x_p(u))$.}
+  \condition{$f$ de classe $\mathcal{C}^1$ sur un ouvert $U$, fonctions $x_j$ de classe $\mathcal{C}^1$, à valeurs dans $U$.}
+  \motscles{chaîne, dérivée totale, composition, changement de variables}
+\end{fiche}
+
+\begin{fiche}{variables-polaires-derivees}{Dérivées partielles en polaires}
+  \nature{formule}
+  \texte{$x=r\cos\theta$, $y=r\sin\theta$, $g(r,\theta)=f(x,y)$, $r>0$ :}
+  \formule{\frac{\dpar g}{\dpar r}=\cos\theta\,\frac{\dpar f}{\dpar x}+\sin\theta\,\frac{\dpar f}{\dpar y}\qquad\frac1r\,\frac{\dpar g}{\dpar\theta}=-\sin\theta\,\frac{\dpar f}{\dpar x}+\cos\theta\,\frac{\dpar f}{\dpar y}}
+  \formule{\frac{\dpar f}{\dpar x}=\cos\theta\,\frac{\dpar g}{\dpar r}-\frac{\sin\theta}{r}\,\frac{\dpar g}{\dpar\theta}\qquad\frac{\dpar f}{\dpar y}=\sin\theta\,\frac{\dpar g}{\dpar r}+\frac{\cos\theta}{r}\,\frac{\dpar g}{\dpar\theta}}
+  \formule{\frac{\dpar^2f}{\dpar x^2}+\frac{\dpar^2f}{\dpar y^2}=\frac{\dpar^2g}{\dpar r^2}+\frac1r\,\frac{\dpar g}{\dpar r}+\frac{1}{r^2}\,\frac{\dpar^2g}{\dpar\theta^2}}
+  \motscles{coordonnées polaires, laplacien, changement de variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-differentielle-regles}{Règles de différentiation}
+  \nature{formule}
+  \colonnes{Fonction}{Différentielle}{Condition}
+  \ligne{Définition, notation des physiciens}{f(x_1,\dots,x_p)}{\dd f=\sum_{j=1}^{p}\frac{\dpar f}{\dpar x_j}\,\dd x_j}{$f$ de classe $\mathcal{C}^1$}
+  \ligne{Combinaison linéaire}{\lambda f+g}{\lambda\,\dd f+\dd g}{$\lambda$ constante}
+  \ligne{Produit}{f\,g}{f\,\dd g+g\,\dd f}{}
+  \ligne{Quotient}{\frac fg}{\frac{g\,\dd f-f\,\dd g}{g^2}}{$g\neq0$}
+  \ligne{Composée par une fonction d'une variable}{\varphi(f)}{\varphi'(f)\,\dd f}{}
+  \ligne{Différentielle logarithmique}{f=C\prod_{i=1}^{n}x_i^{\alpha_i}}{\frac{\dd f}{f}=\sum_{i=1}^{n}\alpha_i\,\frac{\dd x_i}{x_i}}{$C\neq0$, $x_i>0$}
+  \voir{variables-differentielle}
+  \motscles{différentielle logarithmique, produit, quotient, petites variations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-derivee-direction}{Dérivée selon un vecteur}
+  \nature{formule}
+  \niveau{L1}
+  \formule{D_uf(a)=\lim_{t\to0}\frac{f(a+t\,u)-f(a)}{t}=\ps{\grad f(a)}{u}=\sum_{j=1}^{p}u_j\,\frac{\dpar f}{\dpar x_j}(a)}
+  \condition{$f$ de classe $\mathcal{C}^1$.}
+  \voir{variables-gradient}
+  \motscles{dérivée directionnelle, pente, produit scalaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-jacobienne-composee}{Jacobienne d'une composée, d'une réciproque}
+  \nature{formule}
+  \formule{J_{g\circ f}(x)=J_g(f(x))\,J_f(x)\qquad J_{f^{-1}}(f(x))=J_f(x)^{-1}}
+  \formule{\det J_{f^{-1}}(f(x))=\frac{1}{\det J_f(x)}}
+  \condition{$f$ et $g$ de classe $\mathcal{C}^1$ ; pour la réciproque, $f$ bijective de réciproque $\mathcal{C}^1$.}
+  \voir{variables-jacobienne}
+  \motscles{règle de la chaîne, produit de matrices, jacobien de la réciproque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-implicite-derivees}{Grandeurs liées par une relation}
+  \nature{formule}
+  \texte{$f(x,y)=0$ définit $y=\varphi(x)$ :}
+  \formule{\varphi'(x)=-\frac{\dpar f/\dpar x}{\dpar f/\dpar y}\,(x,\varphi(x))}
+  \texte{$f(x,y,z)=0$, l'indice étant la variable fixée :}
+  \formule{\left(\frac{\dpar x}{\dpar y}\right)_{\!z}=\frac{1}{\left(\frac{\dpar y}{\dpar x}\right)_{\!z}}\qquad\left(\frac{\dpar x}{\dpar y}\right)_{\!z}\left(\frac{\dpar y}{\dpar z}\right)_{\!x}\left(\frac{\dpar z}{\dpar x}\right)_{\!y}=-1}
+  \condition{$f$ de classe $\mathcal{C}^1$, dérivées partielles non nulles.}
+  \voir{variables-fonctions-implicites}
+  \motscles{thermodynamique, produit égal à moins un, dérivée implicite, équation d'état}
+  \ajout
+\end{fiche}
+
+\Rubrique{Approcher une fonction}
+
+\begin{fiche}{variables-taylor-1}{Taylor-Young à l'ordre $1$}
+  \nature{formule}
+  \niveau{L1}
+  \formule{f(x_0+h,y_0+k)=f(x_0,y_0)+h\,\frac{\dpar f}{\dpar x}(x_0,y_0)+k\,\frac{\dpar f}{\dpar y}(x_0,y_0)+\ordre{\norme{(h,k)}}}
+  \condition{$f$ de classe $\mathcal{C}^1$ sur un ouvert qui contient $(x_0,y_0)$ ; $(h,k)\to(0,0)$.}
+  \motscles{développement limité, approximation affine, linéariser}
+\end{fiche}
+
+\begin{fiche}{variables-taylor-2}{Taylor-Young à l'ordre $2$}
+  \nature{formule}
+  \formule{\begin{aligned}f(x_0+h,y_0+k)=\ &f(x_0,y_0)+h\,\frac{\dpar f}{\dpar x}+k\,\frac{\dpar f}{\dpar y}\\ &+\frac12\left(h^2\,\frac{\dpar^2f}{\dpar x^2}+2hk\,\frac{\dpar^2f}{\dpar x\,\dpar y}+k^2\,\frac{\dpar^2f}{\dpar y^2}\right)+\ordre{h^2+k^2}\end{aligned}}
+  \texte{Dérivées prises en $(x_0,y_0)$. Sous forme matricielle, à $p$ variables, $u$ en colonne :}
+  \formule{f(a+u)=f(a)+\ps{\grad f(a)}{u}+\frac12\,{}^tu\,H(f,a)\,u+\ordre{\norme{u}^2}}
+  \formule{f(a+u)=f(a)+\sum_{i=1}^{p}u_i\,\frac{\dpar f}{\dpar x_i}(a)+\frac12\sum_{i=1}^{p}\sum_{j=1}^{p}u_i\,u_j\,\frac{\dpar^2f}{\dpar x_i\,\dpar x_j}(a)+\ordre{\norme{u}^2}}
+  \condition{$f$ de classe $\mathcal{C}^2$ sur un ouvert qui contient $a=(x_0,y_0)$.}
+  \motscles{développement limité, forme quadratique, ordre 2}
+\end{fiche}
+
+\begin{fiche}{variables-plan-tangent}{Plan tangent}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Surface $z=f(x,y)$, au point $M_0$ où $x=x_0$, $y=y_0$ :}
+  \formule{\begin{aligned}z=\ &f(x_0,y_0)+(x-x_0)\,\frac{\dpar f}{\dpar x}(x_0,y_0)\\ &+(y-y_0)\,\frac{\dpar f}{\dpar y}(x_0,y_0)\end{aligned}}
+  \texte{Vecteur normal au plan, tourné vers le haut :}
+  \formule{\vv n=\left(-\frac{\dpar f}{\dpar x}(x_0,y_0),\ -\frac{\dpar f}{\dpar y}(x_0,y_0),\ 1\right)}
+  \texte{Surface donnée par $F(x,y,z)=0$ : normale $\grad F(M_0)$, plan $\ps{\grad F(M_0)}{\vv{M_0M}}=0$.}
+  \condition{$f$ de classe $\mathcal{C}^1$ ; $\grad F(M_0)\neq\vv0$.}
+  \dessin{Mathématiques/variables_plan_tangent}
+  \motscles{normale, surface, approximation affine}
+\end{fiche}
+
+\Rubrique{Extremums}
+
+\begin{fiche}[large]{variables-extremum-hessienne}{Nature d'un point critique}
+  \nature{formule}
+  \texte{Deux variables, $a$ point critique, $H=H(f,a)$, de valeurs propres $\lambda$ et $\mu$.}
+  \colonnes{Signes}{Valeurs propres}{Nature}
+  \ligne{Minimum local}{\det H>0,\ \tr H>0}{\lambda>0,\ \mu>0}{minimum local strict}
+  \ligne{Maximum local}{\det H>0,\ \tr H<0}{\lambda<0,\ \mu<0}{maximum local strict}
+  \ligne{Point selle, col}{\det H<0}{\lambda\,\mu<0}{point selle, ou col}
+  \ligne{Cas indécis}{\det H=0}{\lambda=0\ \text{ou}\ \mu=0}{on ne peut pas conclure}
+  \formule{\det H=r\,t-s^2\qquad r=\frac{\dpar^2f}{\dpar x^2}(a)\quad s=\frac{\dpar^2f}{\dpar x\,\dpar y}(a)\quad t=\frac{\dpar^2f}{\dpar y^2}(a)}
+  \texte{Si $\det H>0$, $r$ a le signe de $\tr H$ : regarder $r$ suffit. D'où viennent ces signes :}
+  \formule{f(a+u)-f(a)=\frac12\big(\lambda\,h'^2+\mu\,k'^2\big)+\ordre{h'^2+k'^2}}
+  \texte{À $p$ variables : valeurs propres toutes $>0$, minimum ; toutes $<0$, maximum ; deux de signes contraires, ni l'un ni l'autre ; sinon, revenir au signe de $f(a+u)-f(a)$.}
+  \avec{$(h',k')$ coordonnées de $u$ dans une base orthonormée de vecteurs propres de $H$ ; $r$, $s$, $t$ notations de Monge.}
+  \condition{$f$ de classe $\mathcal{C}^2$ sur un ouvert, $\grad f(a)=\vv0$.}
+  \dessin{Mathématiques/variables_extremums}
+  \voir{variables-hessienne, variables-exemple-critique}
+  \motscles{hessienne, point selle, col, Monge, rt-s2, minimum, maximum}
+\end{fiche}
+
+\begin{fiche}{variables-extremum-critique}{Condition nécessaire d'extremum}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{f\ \text{a un extremum local en}\ a\implies\grad f(a)=\vv0}
+  \condition{$f$ de classe $\mathcal{C}^1$ sur un \textbf{ouvert} qui contient $a$.}
+  \texte{Réciproque fausse : point selle. Sur un bord, un extremum peut ne pas être un point critique.}
+  \motscles{gradient nul, point critique, bord}
+\end{fiche}
+
+\begin{fiche}{variables-extremum-lie}{Extremum lié, multiplicateurs de Lagrange}
+  \nature{théorème}
+  \texte{Extremum de $f$ sous la contrainte $g(x)=0$ : en un tel point $a$, il existe $\lambda\in\R$ tel que}
+  \formule{\grad f(a)=\lambda\,\grad g(a)\qquad g(a)=0}
+  \texte{Avec $q$ contraintes :}
+  \formule{\grad f(a)=\sum_{i=1}^{q}\lambda_i\,\grad g_i(a)}
+  \texte{Résoudre pour $a$ et les $\lambda_i$, puis comparer les valeurs de $f$ : la condition est nécessaire, pas suffisante.}
+  \condition{fonctions de classe $\mathcal{C}^1$ sur un ouvert, gradients des contraintes linéairement indépendants en $a$.}
+  \dessin{Mathématiques/variables_lagrange}
+  \voir{variables-exemple-lagrange}
+  \motscles{contrainte, Lagrange, optimisation sous contrainte, lagrangien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-convexe}{Fonction convexe}
+  \nature{propriété}
+  \niveau{L3}
+  \formule{f\ \text{convexe sur}\ U\iff\forall x\in U,\ \text{valeurs propres de}\ H(f,x)\geq0}
+  \texte{Tout point critique d'une fonction convexe est un minimum global.}
+  \condition{$U$ ouvert convexe, $f$ de classe $\mathcal{C}^2$ sur $U$.}
+  \voir{courbe-convexite}
+  \motscles{convexité, hessienne positive, minimum global}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-extremum-global}{Trouver un extremum global}
+  \nature{méthode}
+  \texte{\textbf{Sur un fermé borné}, $f$ continue : il existe. Comparer les valeurs aux points critiques de l'intérieur, sur le bord (paramétré ou par multiplicateurs), aux coins.}
+  \texte{\textbf{Sur $\R^p$}, si $f(x)\to+\infty$ quand $\norme{x}\to+\infty$ : $f$ continue a un minimum global, à chercher parmi les points critiques.}
+  \voir{variables-ferme-borne, variables-convexe}
+  \motscles{optimisation, bord, coercive}
+  \ajout
+\end{fiche}
+
+\Rubrique{Intégrales multiples}
+
+\begin{fiche}{variables-elements-volume}{Éléments de surface et de volume}
+  \nature{formule}
+  \colonnes{Coordonnées}{Élément}{Domaine}
+  \ligne{Cartésiennes}{\text{cartésiennes}}{\dd V=\dd x\,\dd y\,\dd z}{}
+  \ligne{Polaires}{\text{polaires}}{\dd S=r\,\dd r\,\dd\theta}{$r\geq0$, $0\leq\theta<2\pi$}
+  \ligne{Cylindriques}{\text{cylindriques}}{\dd V=r\,\dd r\,\dd\theta\,\dd z}{$r\geq0$, $0\leq\theta<2\pi$}
+  \ligne{Sphériques}{\text{sphériques}}{\dd V=r^2\sin\theta\,\dd r\,\dd\theta\,\dd\varphi}{$r\geq0$, $0\leq\theta\leq\pi$, $0\leq\varphi<2\pi$}
+  \ligne{Sphère, surface}{\text{sphère de rayon}\ R}{\dd S=R^2\sin\theta\,\dd\theta\,\dd\varphi}{$0\leq\theta\leq\pi$, $0\leq\varphi<2\pi$}
+  \ligne{Symétrie cylindrique}{\text{sym. cylindrique}}{\dd V=2\pi r\,L\,\dd r}{$L$ hauteur du cylindre}
+  \ligne{Symétrie sphérique}{\text{sym. sphérique}}{\dd V=4\pi r^2\,\dd r}{}
+  \avec{$\theta$ polaire dans le plan ; en sphériques, $\theta$ colatitude, comptée depuis $(Oz)$, et $\varphi$ longitude. Avec la latitude à la place, $\sin\theta$ devient un cosinus.}
+  \voir{espace-coordonnees-cylindriques, espace-coordonnees-spheriques}
+  \motscles{intégrale triple, cylindriques, sphériques, jacobien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-aire-volume}{Aire, volume, centre de masse}
+  \nature{formule}
+  \formule{\mathcal{A}=\iint_{\mathcal{D}}\dd x\,\dd y\qquad V=\iiint_{\mathcal{V}}\dd x\,\dd y\,\dd z\qquad V=\iint_{\mathcal{D}}f(x,y)\,\dd x\,\dd y\quad(f\geq0)}
+  \formule{m=\iiint_{\mathcal{V}}\rho\,\dd V\qquad\vv{OG}=\frac1m\iiint_{\mathcal{V}}\vv{OM}\,\rho\,\dd V}
+  \texte{Aire de la surface $z=f(x,y)$ au-dessus de $\mathcal{D}$ :}
+  \formule{\mathcal{A}=\iint_{\mathcal{D}}\sqrt{1+\left(\frac{\dpar f}{\dpar x}\right)^2+\left(\frac{\dpar f}{\dpar y}\right)^2}\,\dd x\,\dd y}
+  \avec{$\rho$ masse volumique, en $\mathrm{kg\cdot m^{-3}}$ ; $m$ masse, en kg.}
+  \voir{plan-aires-usuelles, espace-volumes}
+  \motscles{masse, barycentre, aire d'une surface}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-changement-variables}{Changement de variables}
+  \nature{formule}
+  \formule{\begin{aligned}&{\iint_{\mathcal{D}}f(x,y)\,\dd x\,\dd y}\\ &\quad{=\iint_{\Delta}f(\varphi(u,v))\,\abs{\det J_\varphi(u,v)}\,\dd u\,\dd v}\end{aligned}}
+  \condition{$\varphi:\Delta\to\mathcal{D}$ bijective (sauf sur le bord), de classe $\mathcal{C}^1$, de jacobien non nul ; $f$ continue.}
+  \texte{\textbf{Polaires} :}
+  \formule{\iint_{\mathcal{D}}f(x,y)\,\dd x\,\dd y=\iint_{\Delta}f(r\cos\theta,r\sin\theta)\,r\,\dd r\,\dd\theta}
+  \texte{\textbf{Affine}, $\varphi(u)=A\,u+b$ : facteur $\abs{\det A}$.}
+  \dessin{Mathématiques/variables_polaires}
+  \motscles{jacobien, polaires, élément de surface}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-fubini}{Intégrale double, théorème de Fubini}
+  \nature{théorème}
+  \texte{Sur un rectangle, l'ordre ne compte pas :}
+  \formule{\begin{aligned}{\iint_{[a\,;b]\times[c\,;d]}f}&=\int_a^b\left(\int_c^df(x,y)\,\dd y\right)\dd x\\ &=\int_c^d\left(\int_a^bf(x,y)\,\dd x\right)\dd y\end{aligned}}
+  \texte{Variables séparées :}
+  \formule{\iint_{[a\,;b]\times[c\,;d]}g(x)\,h(y)\,\dd x\,\dd y=\int_a^bg\ \int_c^dh}
+  \texte{Domaine compris entre deux courbes :}
+  \formule{\iint_{\mathcal{D}}f=\int_a^b\left(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y\right)\dd x}
+  \avec{$\mathcal{D}$ : $a\leq x\leq b$ et $\varphi_1(x)\leq y\leq\varphi_2(x)$.}
+  \condition{$f$, $\varphi_1$, $\varphi_2$ continues. Sur un domaine non borné : $\abs f$ intégrable.}
+  \dessin{Mathématiques/variables_fubini}
+  \motscles{intégrale double, ordre d'intégration, tranches, séparation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-green-riemann}{Formule de Green-Riemann}
+  \nature{théorème}
+  \formule{\oint_{\dpar\mathcal{D}}P\,\dd x+Q\,\dd y=\iint_{\mathcal{D}}\left(\frac{\dpar Q}{\dpar x}-\frac{\dpar P}{\dpar y}\right)\dd x\,\dd y}
+  \texte{Aire d'un domaine par son bord :}
+  \formule{\mathcal{A}=\oint x\,\dd y=-\oint y\,\dd x=\frac12\oint\left(x\,\dd y-y\,\dd x\right)}
+  \condition{$P$ et $Q$ de classe $\mathcal{C}^1$ sur un ouvert qui contient $\mathcal{D}$ et son bord ; bord $\dpar\mathcal{D}$ fermé, $\mathcal{C}^1$ par morceaux, parcouru en laissant $\mathcal{D}$ à gauche.}
+  \dessin{Mathématiques/variables_green}
+  \motscles{circulation, aire, rotationnel plan, Stokes}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équations aux dérivées partielles}
+
+\begin{fiche}{variables-edp}{Équations simples et leurs solutions}
+  \nature{formule}
+  \colonnes{Équation}{Solutions}{}
+  \ligne{Dérivée partielle nulle}{\frac{\dpar f}{\dpar x}=0}{f(x,y)=\varphi(y)}{}
+  \ligne{Dérivée partielle donnée}{\frac{\dpar f}{\dpar x}=g}{f(x,y)=\int_{x_0}^xg(s,y)\,\dd s+\varphi(y)}{}
+  \ligne{Dérivée croisée nulle}{\frac{\dpar^2f}{\dpar x\,\dpar y}=0}{f(x,y)=\varphi(x)+\psi(y)}{}
+  \ligne{Dérivée seconde nulle}{\frac{\dpar^2f}{\dpar x^2}=0}{f(x,y)=x\,\varphi(y)+\psi(y)}{}
+  \ligne{Transport à la vitesse c}{\frac{\dpar f}{\dpar t}+c\,\frac{\dpar f}{\dpar x}=0}{f(x,t)=\varphi(x-c\,t)}{}
+  \ligne{Ondes, d'Alembert}{\frac{\dpar^2f}{\dpar x^2}=\frac{1}{c^2}\,\frac{\dpar^2f}{\dpar t^2}}{f(x,t)=\varphi(x-c\,t)+\psi(x+c\,t)}{}
+  \texte{La \og constante \fg{} d'intégration est une fonction de l'autre variable.}
+  \condition{$f$ et $g$ sur le plan, ou sur un rectangle ouvert de côtés parallèles aux axes pour les quatre premières ; $\varphi$ et $\psi$ quelconques, de la classe demandée.}
+  \voir{variables-edp-changement}
+  \motscles{EDP, équation d'onde, transport, d'Alembert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-edp-changement}{Résoudre par changement de variables}
+  \nature{méthode}
+  \texte{Choisir des variables où l'équation ne garde qu'une dérivée, et traduire les dérivées par la règle de la chaîne. Ondes, avec $u=x-ct$ et $v=x+ct$, $f(x,t)=g(u,v)$ :}
+  \formule{\frac{\dpar f}{\dpar x}=\frac{\dpar g}{\dpar u}+\frac{\dpar g}{\dpar v}\qquad\frac{\dpar f}{\dpar t}=c\left(\frac{\dpar g}{\dpar v}-\frac{\dpar g}{\dpar u}\right)}
+  \formule{\frac{\dpar^2f}{\dpar x^2}-\frac{1}{c^2}\,\frac{\dpar^2f}{\dpar t^2}=4\,\frac{\dpar^2g}{\dpar u\,\dpar v}=0\implies g=\varphi(u)+\psi(v)}
+  \texte{En polaires, $x\,\frac{\dpar f}{\dpar x}+y\,\frac{\dpar f}{\dpar y}=r\,\frac{\dpar g}{\dpar r}$ et $x\,\frac{\dpar f}{\dpar y}-y\,\frac{\dpar f}{\dpar x}=\frac{\dpar g}{\dpar\theta}$.}
+  \voir{variables-composee, variables-polaires-derivees}
+  \motscles{règle de la chaîne, nouvelles variables, ondes}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{variables-limite-methodes}{Limite en $(0,0)$ : prouver, réfuter}
+  \nature{méthode}
+  \texte{\textbf{Prouver} : passer en polaires et majorer par une fonction de $r$ seul. Utiles : $\abs{x}\leq r$, $\abs{y}\leq r$, $\abs{xy}\leq\frac{r^2}{2}$.}
+  \formule{\abs{\frac{x^2y}{x^2+y^2}}=r\,\cos^2\theta\,\abs{\sin\theta}\leq r\xrightarrow[r\to0]{}0}
+  \texte{\textbf{Réfuter} : deux chemins, deux limites.}
+  \formule{f(x,y)=\frac{xy}{x^2+y^2}\ :\quad f(x,0)=0\qquad f(x,x)=\frac12}
+  \texte{Tester toutes les droites ne prouve rien : $\frac{x^2y}{x^4+y^2}$ tend vers $0$ le long de chacune, mais vaut $\frac12$ sur $y=x^2$.}
+  \motscles{coordonnées polaires, chemin, contre-exemple, prolongement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-exemple-critique}{Étudier $f(x,y)=x^3+y^3-3xy$}
+  \nature{méthode}
+  \texte{Annuler les deux dérivées, résoudre le système, puis calculer $rt-s^2$ en chaque point critique.}
+  \formule{\begin{cases}3x^2-3y=0\\ 3y^2-3x=0\end{cases}\implies x^4=x\implies(0,0)\ \text{ou}\ (1,1)}
+  \formule{H=\begin{pmatrix}6x&-3\\ -3&6y\end{pmatrix}\qquad\det H=36\,xy-9}
+  \texte{En $(0,0)$ : $-9$, point selle. En $(1,1)$ : $27$, et $r=6>0$, minimum local strict, $f(1,1)=-1$. Pas global : $f(x,0)=x^3\to-\infty$ quand $x\to-\infty$.}
+  \voir{variables-extremum-hessienne}
+  \motscles{exemple, point critique, hessienne, système}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-exemple-lagrange}{Extremum sous contrainte, exemple}
+  \nature{méthode}
+  \texte{Boîte de volume $xyz$ maximal, à $x+y+z=3s$ fixé, $x,y,z>0$. Les gradients sont proportionnels :}
+  \formule{(yz,\,xz,\,xy)=\lambda\,(1,1,1)\implies x=y=z=s\implies xyz\leq s^3}
+  \texte{C'est l'inégalité entre moyennes : $\sqrt[3]{xyz}\leq\frac{x+y+z}{3}$. Le maximum existe : sur le bord du triangle $x,y,z\geq0$, le produit est nul.}
+  \voir{variables-extremum-lie}
+  \motscles{multiplicateur, moyenne géométrique, boîte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-retrouver-potentiel}{Retrouver $f$ à partir de $\dd f$}
+  \nature{méthode}
+  \texte{Vérifier $\frac{\dpar P}{\dpar y}=\frac{\dpar Q}{\dpar x}$, intégrer $P$ par rapport à $x$, puis fixer la fonction de $y$ par $Q$.}
+  \formule{\frac{\dpar f}{\dpar x}=2xy+1\implies f=x^2y+x+\varphi(y)}
+  \formule{\frac{\dpar f}{\dpar y}=x^2+2y=x^2+\varphi'(y)\implies f=x^2y+x+y^2+C}
+  \voir{variables-forme-differentielle}
+  \motscles{potentiel, forme exacte, primitive à plusieurs variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-incertitude}{Petite variation d'un produit de puissances}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Prendre le logarithme, puis différencier : les exposants descendent en facteur. Pendule :}
+  \formule{T=2\pi\sqrt{\frac{\ell}{g}}\implies\ln T=\ln2\pi+\frac12\ln\ell-\frac12\ln g\implies\frac{\dd T}{T}=\frac12\,\frac{\dd\ell}{\ell}-\frac12\,\frac{\dd g}{g}}
+  \texte{Au premier ordre, écart maximal : additionner les valeurs absolues ; incertitudes-types indépendantes : additionner les carrés.}
+  \formule{\frac{\Delta T}{T}\leq\frac12\,\frac{\Delta\ell}{\ell}+\frac12\,\frac{\Delta g}{g}\qquad\left(\frac{u(T)}{T}\right)^2=\frac14\left(\frac{u(\ell)}{\ell}\right)^2+\frac14\left(\frac{u(g)}{g}\right)^2}
+  \avec{$\Delta$ écart maximal, $u$ incertitude-type.}
+  \voir{variables-differentielle-regles, derivation-logarithmique}
+  \motscles{incertitude, différentielle logarithmique, propagation, pendule}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-exemple-integrale-double}{Choisir l'ordre d'intégration}
+  \nature{méthode}
+  \texte{Quand la première intégrale ne se calcule pas, décrire le domaine dans l'autre sens. Triangle $0\leq y\leq x\leq1$ :}
+  \formule{\int_0^1\left(\int_y^1\e^{x^2}\,\dd x\right)\dd y=\int_0^1\left(\int_0^x\e^{x^2}\,\dd y\right)\dd x=\int_0^1x\,\e^{x^2}\,\dd x=\frac{\e-1}{2}}
+  \voir{variables-fubini}
+  \motscles{échanger les intégrales, domaine, triangle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-exemple-aire-bord}{Aire par le bord, aire par une affinité}
+  \nature{méthode}
+  \texte{Ellipse $x=a\cos t$, $y=b\sin t$, parcourue dans le sens direct :}
+  \formule{\mathcal{A}=\frac12\oint(x\,\dd y-y\,\dd x)=\frac12\int_0^{2\pi}ab\,(\cos^2t+\sin^2t)\,\dd t=\pi ab}
+  \texte{Ou $x=a\,u$, $y=b\,v$, de jacobien $ab$, qui ramène au disque unité.}
+  \voir{variables-green-riemann, variables-changement-variables}
+  \motscles{ellipse, circulation, affinité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorèmes et propriétés}
+
+\begin{fiche}{variables-gradient-sens}{Sens du gradient}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Dirigé vers la plus forte croissance de $f$, de norme égale à la pente dans cette direction, normal à la ligne de niveau qui passe par $a$.}
+  \formule{\abs{D_uf(a)}\leq\norme{\grad f(a)}\qquad\text{si}\ \norme{u}=1}
+  \texte{$D_uf(a)$ est maximale dans le sens du gradient, nulle le long de la ligne de niveau.}
+  \condition{$f$ de classe $\mathcal{C}^1$, base orthonormée, $\grad f(a)\neq\vv0$.}
+  \dessin{Mathématiques/variables_gradient}
+  \voir{variables-derivee-direction, variables-surface}
+  \motscles{ligne de niveau, plus grande pente, normale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-regularite}{Classe $\mathcal{C}^1$, différentiable, continue}
+  \nature{propriété}
+  \formule{\mathcal{C}^1\implies\text{différentiable}\implies\begin{cases}\text{continue}\\ \text{dérivable dans toute direction}\end{cases}}
+  \texte{Aucune réciproque n'est vraie. Avoir des dérivées partielles n'entraîne pas la continuité : $\frac{xy}{x^2+y^2}$, prolongée par $0$ en $(0,0)$.}
+  \voir{variables-classe-c1, variables-limite-methodes}
+  \motscles{différentiabilité, implications, contre-exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-schwarz}{Théorème de Schwarz}
+  \nature{théorème}
+  \formule{\frac{\dpar^2f}{\dpar x\,\dpar y}(a)=\frac{\dpar^2f}{\dpar y\,\dpar x}(a)\qquad\frac{\dpar^2f}{\dpar x\,\dpar y}=\frac{\dpar}{\dpar x}\left(\frac{\dpar f}{\dpar y}\right)}
+  \texte{De même pour $\frac{\dpar^2f}{\dpar x_i\,\dpar x_j}$, quel que soit le nombre de variables.}
+  \condition{$f$ de classe $\mathcal{C}^2$ sur un ouvert qui contient $a$ ; faux sans la continuité.}
+  \motscles{dérivées croisées, dérivée seconde, ordre de dérivation}
+\end{fiche}
+
+\begin{fiche}{variables-ferme-borne}{Image d'un fermé borné}
+  \nature{théorème}
+  \formule{K\ \text{fermé borné de}\ \R^p,\ f\ \text{continue sur}\ K\implies f(K)\ \text{fermé borné de}\ \R^n}
+  \texte{Si $f$ est à valeurs réelles et $K\neq\varnothing$ : $f$ est bornée et atteint son minimum et son maximum sur $K$.}
+  \motscles{compact, bornes atteintes, Weierstrass}
+\end{fiche}
+
+\begin{fiche}{variables-composantes-continuite}{Continuité par les composantes}
+  \nature{propriété}
+  \texte{$f$ est continue si et seulement si toutes ses composantes le sont.}
+  \texte{Si $f$ est continue, ses applications partielles le sont ; \textbf{la réciproque est fausse}.}
+  \texte{Sommes, produits, quotients (dénominateur non nul) et composées de fonctions continues sont continus.}
+  \voir{variables-partielles-composantes, variables-limite}
+  \motscles{opérations, composantes, applications partielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-accroissements-finis}{Inégalité des accroissements finis}
+  \nature{théorème}
+  \formule{\abs{f(b)-f(a)}\leq\norme{b-a}\;\sup_{x\in[a\,;b]}\norme{\grad f(x)}}
+  \condition{$f$ de classe $\mathcal{C}^1$ sur un ouvert qui contient le segment $[a\,;b]$.}
+  \texte{Conséquence : sur un ouvert d'un seul tenant (connexe par arcs), $f$ est constante si et seulement si son gradient est nul partout.}
+  \motscles{majoration, constante, connexe, lipschitzienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-fonctions-implicites}{Fonctions implicites, inversion locale}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Si $f(x_0,y_0)=0$ et $\frac{\dpar f}{\dpar y}(x_0,y_0)\neq0$ : près de ce point, $f(x,y)=0$ équivaut à $y=\varphi(x)$, avec $\varphi$ de classe $\mathcal{C}^1$.}
+  \texte{Si $\det J_f(a)\neq0$ : $f$ est bijective, de réciproque $\mathcal{C}^1$, d'un voisinage de $a$ sur un voisinage de $f(a)$.}
+  \condition{$f$ de classe $\mathcal{C}^1$.}
+  \voir{variables-implicite-derivees}
+  \motscles{implicite, difféomorphisme, réciproque locale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-homogene}{Fonction homogène, relation d'Euler}
+  \nature{théorème}
+  \formule{f(\lambda x)=\lambda^kf(x)\ \text{pour tout}\ \lambda>0\iff\sum_{j=1}^{p}x_j\,\frac{\dpar f}{\dpar x_j}(x)=k\,f(x)}
+  \condition{$f$ de classe $\mathcal{C}^1$ sur $\R^p\setminus\{0\}$, $k\in\R$ degré d'homogénéité.}
+  \motscles{Euler, degré, grandeur extensive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-poincare}{Théorème de Poincaré}
+  \nature{théorème}
+  \formule{\omega\ \text{exacte}\implies\omega\ \text{fermée}\qquad\omega\ \text{fermée sur}\ U\ \text{sans trou}\implies\omega\ \text{exacte}}
+  \texte{La première vient de Schwarz. La seconde vaut sur un ouvert étoilé, ou simplement connexe ; sinon elle est fausse : $\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$ sur $\R^2$ privé de l'origine, dont l'intégrale sur un cercle centré en $O$ vaut $2\pi$.}
+  \condition{$\omega$ de classe $\mathcal{C}^1$ sur l'ouvert $U$.}
+  \voir{variables-forme-differentielle, variables-schwarz}
+  \motscles{fermée, exacte, ouvert étoilé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-normes-equivalentes}{Comparer les normes}
+  \nature{propriété}
+  \formule{\norme{x}_\infty\leq\norme{x}_2\leq\norme{x}_1\leq\sqrt p\;\norme{x}_2\leq p\,\norme{x}_\infty}
+  \texte{En dimension finie, toutes les normes sont équivalentes : limites et continuité ne dépendent pas de celle qu'on choisit.}
+  \motscles{équivalence des normes, dimension finie, encadrement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}[large]{variables-surface}{Surface, ligne de niveau}
+  \nature{définition}
+  \niveau{L1}
+  \formule{\mathcal{S}=\{(x,y,f(x,y))\mid(x,y)\in\mathcal{D}_f\}\qquad z=f(x,y)}
+  \formule{\mathcal{C}_k=\{(x,y)\in\mathcal{D}_f\mid f(x,y)=k\}}
+  \texte{La ligne de niveau $k$ est la projection, sur le plan $(xOy)$, de l'intersection de la surface et du plan $z=k$. Trois variables : surface de niveau.}
+  \avec{$\mathcal{D}_f$ ensemble de définition de $f:\R^2\to\R$.}
+  \dessin{Mathématiques/variables_surface}
+  \motscles{graphe, courbe de niveau, isotherme, équipotentielle, carte}
+\end{fiche}
+
+\begin{fiche}{variables-derivee-partielle}{Dérivées partielles premières}
+  \nature{définition}
+  \niveau{L1}
+  \formule{\frac{\dpar f}{\dpar x}(x_0,y_0)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h}}
+  \formule{\frac{\dpar f}{\dpar y}(x_0,y_0)=\lim_{k\to0}\frac{f(x_0,y_0+k)-f(x_0,y_0)}{k}}
+  \texte{Dériver par rapport à une variable, les autres étant des constantes. À $p$ variables :}
+  \formule{\frac{\dpar f}{\dpar x_j}(a)=\lim_{h\to0}\frac{f(a+h\,e_j)-f(a)}{h}}
+  \avec{$e_j$ $j$-ième vecteur de la base canonique. En physique, $\left(\frac{\dpar f}{\dpar x}\right)_{\!y}$ rappelle la variable fixée.}
+  \motscles{dérivée partielle, taux d'accroissement, variable fixée}
+\end{fiche}
+
+\begin{fiche}{variables-gradient}{Gradient}
+  \nature{définition}
+  \niveau{L1}
+  \formule{\grad f(a)=\begin{pmatrix}\dfrac{\dpar f}{\dpar x}(a)\\[2mm] \dfrac{\dpar f}{\dpar y}(a)\end{pmatrix}\qquad\text{aussi noté}\ \vv{\nabla}f(a)}
+  \texte{À $p$ variables, coordonnées $\frac{\dpar f}{\dpar x_1}(a),\dots,\frac{\dpar f}{\dpar x_p}(a)$.}
+  \condition{$f:U\subset\R^p\to\R$ de classe $\mathcal{C}^1$, base orthonormée.}
+  \voir{variables-gradient-sens}
+  \motscles{nabla, vecteur des dérivées partielles}
+\end{fiche}
+
+\begin{fiche}{variables-differentielle}{Différentielle}
+  \nature{définition}
+  \texte{Application \textbf{linéaire} $\dd f_a$ qui approche le mieux l'accroissement de $f$ en $a$ :}
+  \formule{f(a+h)=f(a)+\dd f_a(h)+\ordre{\norme{h}}\qquad\dd f_a(h)=\sum_{j=1}^{p}h_j\,\frac{\dpar f}{\dpar x_j}(a)}
+  \texte{Une variable : $\dd f_{x_0}(h)=f'(x_0)\,h$. Deux variables :}
+  \formule{\dd f_{(x_0,y_0)}(h,k)=\frac{\dpar f}{\dpar x}(x_0,y_0)\,h+\frac{\dpar f}{\dpar y}(x_0,y_0)\,k=\ps{\grad f(x_0,y_0)}{(h,k)}}
+  \texte{Matrice dans les bases canoniques : une ligne, $\begin{pmatrix}\frac{\dpar f}{\dpar x}&\frac{\dpar f}{\dpar y}\end{pmatrix}$.}
+  \condition{$f$ de classe $\mathcal{C}^1$ sur un ouvert qui contient $a$.}
+  \voir{variables-differentielle-regles, variables-gradient}
+  \motscles{application linéaire tangente, accroissement, df, forme linéaire}
+\end{fiche}
+
+\begin{fiche}{variables-classe-c1}{Classe $\mathcal{C}^1$, classe $\mathcal{C}^2$}
+  \nature{définition}
+  \niveau{L1}
+  \texte{$f$ est de classe $\mathcal{C}^1$ sur un ouvert $U$ si toutes ses dérivées partielles premières existent et sont continues en tout point de $U$.}
+  \texte{De classe $\mathcal{C}^2$ : de même pour toutes ses dérivées partielles secondes.}
+  \voir{variables-regularite}
+  \motscles{continûment dérivable, régularité, dérivées continues}
+\end{fiche}
+
+\begin{fiche}{variables-jacobienne}{Matrice jacobienne, jacobien}
+  \nature{définition}
+  \formule{J_f(x)=\left(\frac{\dpar f_i}{\dpar x_j}(x)\right)_{\substack{1\leq i\leq n\\ 1\leq j\leq p}}=\begin{pmatrix}\dfrac{\dpar f_1}{\dpar x_1}&\cdots&\dfrac{\dpar f_1}{\dpar x_p}\\ \vdots&&\vdots\\ \dfrac{\dpar f_n}{\dpar x_1}&\cdots&\dfrac{\dpar f_n}{\dpar x_p}\end{pmatrix}}
+  \texte{Une ligne par composante, une colonne par variable. C'est la matrice de la différentielle : $\dd f_x(h)=J_f(x)\,h$.}
+  \texte{\textbf{Jacobien} : $\det J_f(x)$, si $n=p$. Pour une fonction réelle, $J_f$ est la ligne transposée du gradient.}
+  \condition{$f:U\subset\R^p\to\R^n$ de classe $\mathcal{C}^1$, $U$ ouvert.}
+  \motscles{jacobien, déterminant, différentielle}
+\end{fiche}
+
+\begin{fiche}{variables-hessienne}{Matrice hessienne}
+  \nature{définition}
+  \formule{H(f,a)=\begin{pmatrix}\dfrac{\dpar^2f}{\dpar x^2}(a)&\dfrac{\dpar^2f}{\dpar x\,\dpar y}(a)\\[3mm] \dfrac{\dpar^2f}{\dpar x\,\dpar y}(a)&\dfrac{\dpar^2f}{\dpar y^2}(a)\end{pmatrix}\qquad H(f,a)=\left(\frac{\dpar^2f}{\dpar x_i\,\dpar x_j}(a)\right)_{1\leq i,j\leq p}}
+  \texte{Symétrique réelle, donc diagonalisable dans une base orthonormée. Sa trace est le laplacien : $\tr H(f,a)=\lap f(a)$.}
+  \condition{$f$ de classe $\mathcal{C}^2$ sur un ouvert qui contient $a$.}
+  \motscles{dérivées secondes, symétrique, Hesse, laplacien}
+\end{fiche}
+
+\begin{fiche}{variables-extremum-local}{Extremum local, extremum global}
+  \nature{définition}
+  \niveau{L1}
+  \formule{f(x)\geq f(a)\ \text{pour tout}\ x\ \text{d'un voisinage de}\ a\ :\ \text{minimum local}}
+  \formule{f(x)\leq f(a)\ \text{pour tout}\ x\ \text{d'un voisinage de}\ a\ :\ \text{maximum local}}
+  \texte{Extremum \textbf{global} : l'inégalité est vraie sur tout l'ensemble de définition. \textbf{Strict} : elle est stricte pour $x\neq a$.}
+  \motscles{minimum, maximum, voisinage, global, strict}
+\end{fiche}
+
+\begin{fiche}{variables-point-critique}{Point critique}
+  \nature{définition}
+  \niveau{L1}
+  \formule{a\ \text{point critique de}\ f\iff\grad f(a)=\vv0\iff\forall j,\ \frac{\dpar f}{\dpar x_j}(a)=0}
+  \condition{$f:U\subset\R^p\to\R$ de classe $\mathcal{C}^1$, $U$ ouvert.}
+  \voir{variables-extremum-critique}
+  \motscles{gradient nul, stationnaire}
+\end{fiche}
+
+\begin{fiche}{variables-partielles-composantes}{Applications partielles, composantes}
+  \nature{définition}
+  \formule{f:\R^p\to\R^n\qquad f(x)=(f_1(x),\dots,f_n(x))}
+  \texte{\textbf{Composantes} : $x\mapsto f_i(x)$, une par coordonnée d'arrivée. \textbf{Partielles} en $a$ : $x_j\mapsto f(a_1,\dots,x_j,\dots,a_p)$, une par variable, les autres étant fixées.}
+  \motscles{coordonnées, variable fixée, fonction vectorielle}
+\end{fiche}
+
+\begin{fiche}{variables-limite}{Fonction bornée, limite, continuité}
+  \nature{définition}
+  \texte{\textbf{Bornée} sur $U$, puis \textbf{limite} $\ell$ en $a$, puis \textbf{continue} en $a$ :}
+  \formule{\exists M\geq0,\quad\forall x\in U,\quad\norme{f(x)}\leq M}
+  \formule{\forall\varepsilon>0,\quad\exists\eta>0,\quad\forall x\in U,\quad\norme{x-a}<\eta\implies\norme{f(x)-\ell}<\varepsilon}
+  \formule{\lim_{x\to a}f(x)=f(a)}
+  \avec{$f:U\subset\R^p\to\R^n$ ; $a$ limite de points de $U$ ; pour la continuité, $a\in U$. À valeurs réelles, $\norme{f(x)}=\abs{f(x)}$.}
+  \motscles{epsilon, norme, continuité, voisinage}
+\end{fiche}
+
+\begin{fiche}{variables-normes}{Normes usuelles de $\R^p$}
+  \nature{définition}
+  \formule{\norme{x}_2=\sqrt{\sum_{i=1}^{p}x_i^2}}
+  \formule{\norme{x}_1=\sum_{i=1}^{p}\abs{x_i}\qquad\norme{x}_\infty=\max_{1\leq i\leq p}\abs{x_i}}
+  \texte{Norme euclidienne du plan : $\norme{(x,y)}=\sqrt{x^2+y^2}$.}
+  \texte{Sur le dessin : les points du plan de norme $1$, pour chacune des trois.}
+  \dessin{Mathématiques/variables_boules}
+  \voir{variables-normes-equivalentes}
+  \motscles{norme euclidienne, norme infinie, boule unité}
+\end{fiche}
+
+\begin{fiche}{variables-ouvert-ferme}{Boule, ouvert, fermé, borné, compact}
+  \nature{définition}
+  \formule{B(a,r)=\{x\in\R^p\mid\norme{x-a}<r\}}
+  \texte{\textbf{Ouvert} : chaque point est le centre d'une boule incluse dans la partie ; aucun point du bord n'y est.}
+  \texte{\textbf{Fermé} : complémentaire d'un ouvert ; contient les limites de ses suites convergentes.}
+  \texte{\textbf{Borné} : inclus dans une boule. \textbf{Compact} (dimension finie) : fermé et borné.}
+  \texte{Pour $f$ continue sur $\R^p$ : $\{f<k\}$ est ouvert, $\{f\leq k\}$ et $\{f=k\}$ sont fermés.}
+  \motscles{topologie, voisinage, intérieur, adhérence, frontière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-forme-differentielle}{Forme différentielle exacte, fermée}
+  \nature{définition}
+  \formule{\omega=P(x,y)\,\dd x+Q(x,y)\,\dd y\qquad\omega=\sum_{i=1}^{p}P_i(x)\,\dd x_i}
+  \texte{\textbf{Exacte} : $\omega=\dd f$, soit $P_i=\frac{\dpar f}{\dpar x_i}$. \textbf{Fermée} :}
+  \formule{\frac{\dpar P}{\dpar y}=\frac{\dpar Q}{\dpar x}\qquad\frac{\dpar P_i}{\dpar x_j}=\frac{\dpar P_j}{\dpar x_i}\quad\text{pour tous}\ i,\ j}
+  \texte{En thermodynamique : $\dd U$ est exacte, $\dbar W$ et $\dbar Q$ ne le sont pas.}
+  \condition{$P_i$ de classe $\mathcal{C}^1$ sur un ouvert.}
+  \voir{variables-poincare, variables-retrouver-potentiel}
+  \motscles{différentielle totale, potentiel, fonction d'état}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variables-integrale-curviligne}{Intégrale curviligne}
+  \nature{définition}
+  \formule{\int_\Gamma\omega=\int_{t_1}^{t_2}\sum_{i=1}^{p}P_i(x(t))\,x_i'(t)\,\dd t=\int_{\Gamma}\vv F\cdot\dd\vv{\ell}}
+  \texte{Ne dépend pas du paramétrage, change de signe avec le sens de parcours. Si $\omega=\dd f$, seules les extrémités $A$ et $B$ comptent :}
+  \formule{\int_\Gamma\dd f=f(B)-f(A)\qquad\oint\dd f=0}
+  \avec{$\Gamma$ courbe de classe $\mathcal{C}^1$, $t\mapsto x(t)$, $t\in[t_1\,;t_2]$ ; $\vv F$ champ de coordonnées $P_i$.}
+  \motscles{circulation, travail, chemin, champ de gradient}
+  \ajout
+\end{fiche}

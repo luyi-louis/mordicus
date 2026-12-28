@@ -1,0 +1,598 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Géométrie}{Géométrie plane}
+
+\Rubrique{Distances, aires, angles}
+
+\begin{fiche}{plan-distance-milieu}{Distance et milieu}
+  \nature{formule}
+  \formule{\vv{AB}=\begin{pmatrix}x_B-x_A\\ y_B-y_A\end{pmatrix}}
+  \formule{AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}}
+  \formule{I\left(\frac{x_A+x_B}{2}\,;\frac{y_A+y_B}{2}\right)}
+  \avec{$I$ milieu de $[AB]$, soit $\vv{IA}+\vv{IB}=\vv{0}$.}
+  \condition{repère orthonormé pour la distance, quelconque pour le milieu.}
+  \motscles{longueur, norme, coordonnées d'un vecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-distance-point-droite}{Distance d'un point à une droite}
+  \nature{formule}
+  \formule{d(M_0,D)=\frac{\abs{a\,x_0+b\,y_0+c}}{\sqrt{a^2+b^2}}=\frac{\bigl\lvert\det(\vv{AM_0},\vv{u})\bigr\rvert}{\norme{\vv{u}}}}
+  \avec{$D : a\,x+b\,y+c=0$, passant par $A$ et dirigée par $\vv{u}$ ; $M_0(x_0\,;y_0)$ ; repère orthonormé.}
+  \texte{Projeté orthogonal $H$ de $M_0$ sur $D$ :}
+  \formule{\vv{M_0H}=-\frac{a\,x_0+b\,y_0+c}{a^2+b^2}\begin{pmatrix}a\\ b\end{pmatrix}}
+  \texte{Symétrique $S$ de $M_0$ : aller deux fois plus loin, $\vv{M_0S}=2\,\vv{M_0H}$.}
+  \dessin{Mathématiques/plan_distance_point_droite}
+  \motscles{projeté orthogonal, symétrique, hauteur}
+\end{fiche}
+
+\begin{fiche}{plan-aires-usuelles}{Aires usuelles}
+  \nature{formule}
+  \colonnes{Figure}{Aire}{Notations}
+  \ligne{Triangle}{\text{Triangle}}{\frac12\,b\,h}{base $b$, hauteur $h$}
+  \ligne{Triangle équilatéral}{\text{Triangle équilatéral}}{\frac{\sqrt3}{4}\,a^2}{côté $a$}
+  \ligne{Parallélogramme}{\text{Parallélogramme}}{b\,h}{base $b$, hauteur $h$}
+  \ligne{Losange}{\text{Losange}}{\frac12\,D\,d}{diagonales $D$, $d$}
+  \ligne{Trapèze}{\text{Trapèze}}{\frac12\,(B+b)\,h}{bases $B$, $b$, hauteur $h$}
+  \ligne{Polygone régulier}{\text{Polygone régulier}}{\frac{n\,a^2}{4\tan(\pi/n)}}{$n$ côtés $a$}
+  \ligne{Disque}{\text{Disque}}{\pi\,R^2}{rayon $R$, périmètre $2\pi R$}
+  \ligne{Couronne}{\text{Couronne}}{\pi\,(R^2-r^2)}{rayons $R>r$}
+  \ligne{Secteur circulaire}{\text{Secteur circulaire}}{\frac12\,R^2\,\alpha}{angle $\alpha$ en radians}
+  \ligne{Ellipse}{\text{Ellipse}}{\pi\,a\,b}{demi-axes $a$, $b$}
+  \avec{périmètre de l'ellipse, approché : $\pi\bigl(3(a+b)-\sqrt{(3a+b)(a+3b)}\bigr)$.}
+  \motscles{aire, périmètre, disque, trapèze, losange, surface}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-aires-et-determinant}{Aire d'un parallélogramme, d'un triangle, d'un polygone}
+  \nature{formule}
+  \colonnes{Figure}{Aire}{Notations}
+  \ligne{Parallélogramme}{}{\abs{\det(\vv{u},\vv{v})}}{construit sur $\vv{u}$ et $\vv{v}$}
+  \ligne{Triangle}{}{\frac12\,\bigl\lvert\det(\vv{AB},\vv{AC})\bigr\rvert}{sommets $A$, $B$, $C$}
+  \ligne{Polygone}{}{\frac12\,\Bigl\lvert\sum_{k=1}^{n}(x_k\,y_{k+1}-x_{k+1}\,y_k)\Bigr\rvert}{sommets $(x_k\,;y_k)$ dans l'ordre du contour}
+  \condition{repère orthonormé ; le contour du polygone ne se recoupe pas ; $(x_{n+1}\,;y_{n+1})=(x_1\,;y_1)$.}
+  \voir{determinant-volume}
+  \motscles{aire, parallélogramme, triangle, polygone, lacets}
+\end{fiche}
+
+\begin{fiche}{plan-angle-de-deux-vecteurs}{Angle de deux vecteurs}
+  \nature{formule}
+  \colonnes{Ligne trigonométrique}{Formule}{}
+  \ligne{Cosinus}{}{\cos\theta=\frac{\vv{u}\cdot\vv{v}}{\norme{\vv{u}}\,\norme{\vv{v}}}}{}
+  \ligne{Sinus}{}{\sin\theta=\frac{\det(\vv{u},\vv{v})}{\norme{\vv{u}}\,\norme{\vv{v}}}}{}
+  \ligne{Tangente}{}{\tan\theta=\frac{\det(\vv{u},\vv{v})}{\vv{u}\cdot\vv{v}}}{}
+  \ligne{Relation}{}{(\vv{u}\cdot\vv{v})^2+\det(\vv{u},\vv{v})^2=\norme{\vv{u}}^2\,\norme{\vv{v}}^2}{}
+  \avec{$\theta=(\vv{u},\vv{v})$, modulo $2\pi$. Le cosinus seul ne donne pas le signe de $\theta$.}
+  \condition{vecteurs non nuls ; $\vv{u}\cdot\vv{v}\neq0$ pour la tangente.}
+  \motscles{angle orienté, cosinus, sinus, tangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-arc-et-secteur}{Arc, corde, secteur}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Longueur de l'arc}{}{R\,\alpha}{}
+  \ligne{Corde}{}{2\,R\sin\frac{\alpha}{2}}{}
+  \ligne{Flèche}{}{R\left(1-\cos\frac{\alpha}{2}\right)}{}
+  \ligne{Aire du segment}{}{\frac12\,R^2\,(\alpha-\sin\alpha)}{}
+  \avec{$\alpha$ angle au centre, en radians, entre $0$ et $2\pi$ ; segment : surface entre l'arc et la corde. Secteur : $\frac12\,R^2\,\alpha$.}
+  \texte{Petit angle, corde $c$ : flèche $\simeq\frac{c^2}{8\,R}$.}
+  \motscles{longueur d'arc, flèche, segment circulaire, aire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Produit scalaire et déterminant}
+
+\begin{fiche}{plan-produit-scalaire}{Produit scalaire}
+  \nature{formule}
+  \formule{\vv{u}\cdot\vv{v}=x\,x'+y\,y'=\norme{\vv{u}}\,\norme{\vv{v}}\,\cos(\vv{u},\vv{v})}
+  \formule{\norme{\vv{u}}=\sqrt{\vv{u}\cdot\vv{u}}=\sqrt{x^2+y^2}}
+  \texte{Nul si l'un des vecteurs est nul. C'est $\norme{\vv{u}}$ multipliée par la mesure algébrique du projeté de $\vv{v}$ sur $\vv{u}$.}
+  \avec{$\vv{u}(x\,;y)$ et $\vv{v}(x'\,;y')$ en repère orthonormé.}
+  \dessin{Mathématiques/plan_produit_scalaire}
+  \voir{produit-scalaire-formules}
+  \motscles{projection, cosinus, norme}
+\end{fiche}
+
+\begin{fiche}{plan-determinant}{Déterminant de deux vecteurs}
+  \nature{formule}
+  \formule{\det(\vv{u},\vv{v})=\begin{vmatrix}x&x'\\ y&y'\end{vmatrix}=x\,y'-x'\,y}
+  \formule{\det(\vv{u},\vv{v})=\norme{\vv{u}}\,\norme{\vv{v}}\,\sin(\vv{u},\vv{v})}
+  \texte{Nul si l'un des vecteurs est nul.}
+  \avec{$\vv{u}(x\,;y)$, $\vv{v}(x'\,;y')$ en repère orthonormé direct ; $(\vv{u},\vv{v})$ angle orienté.}
+  \dessin{Mathématiques/plan_determinant}
+  \motscles{sinus, produit mixte, aire orientée}
+\end{fiche}
+
+\begin{fiche}{plan-regles-produit-scalaire}{Règles du produit scalaire}
+  \nature{propriété}
+  \texte{Symétrique, bilinéaire, nul pour des vecteurs orthogonaux et pour eux seuls :}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Symétrie}{}{\vv{u}\cdot\vv{v}=\vv{v}\cdot\vv{u}}{}
+  \ligne{Linéarité}{}{(a\,\vv{u}+b\,\vv{v})\cdot\vv{w}=a\,(\vv{u}\cdot\vv{w})+b\,(\vv{v}\cdot\vv{w})}{}
+  \ligne{Orthogonalité}{}{\vv{u}\perp\vv{v}\iff\vv{u}\cdot\vv{v}=0}{}
+  \avec{$a,b\in\R$ ; le vecteur nul est orthogonal à tous.}
+  \motscles{symétrie, bilinéarité, orthogonalité}
+\end{fiche}
+
+\begin{fiche}{plan-regles-determinant}{Règles du déterminant}
+  \nature{propriété}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Antisymétrie}{}{\det(\vv{u},\vv{v})=-\det(\vv{v},\vv{u})}{}
+  \ligne{Linéarité}{}{\det(a\,\vv{u}+b\,\vv{v},\vv{w})=a\det(\vv{u},\vv{w})+b\det(\vv{v},\vv{w})}{}
+  \ligne{Colinéarité}{}{\vv{u},\vv{v}\ \text{colinéaires}\iff\det(\vv{u},\vv{v})=0}{}
+  \texte{Positif si l'on tourne de $\vv{u}$ vers $\vv{v}$ dans le sens direct, de moins d'un demi-tour.}
+  \motscles{antisymétrie, bilinéarité, colinéaires}
+\end{fiche}
+
+\Rubrique{Droites}
+
+\begin{fiche}{plan-droite-cartesienne}{Équation cartésienne, vecteurs normal et directeur}
+  \nature{formule}
+  \formule{D\ :\ a\,x+b\,y+c=0}
+  \texte{Vecteur normal, puis vecteur directeur :}
+  \formule{\vv{n}=\begin{pmatrix}a\\ b\end{pmatrix}}
+  \formule{\vv{u}=\begin{pmatrix}-b\\ a\end{pmatrix}}
+  \condition{$(a\,;b)\neq(0\,;0)$.}
+  \texte{Si $b\neq0$ : $y=m\,x+p$, de pente $m=-\frac{a}{b}=\tan\varphi$, $\varphi$ angle avec $(Ox)$, et d'ordonnée à l'origine $p=-\frac{c}{b}$.}
+  \dessin{Mathématiques/plan_droite_normale}
+  \motscles{vecteur normal, vecteur directeur, pente, coefficient directeur}
+\end{fiche}
+
+\begin{fiche}{plan-droite-parametrique}{Représentation paramétrique d'une droite}
+  \nature{formule}
+  \texte{Droite passant par $A(x_A\,;y_A)$ et dirigée par $\vv{u}(\alpha\,;\beta)$ :}
+  \formule{\vv{AM}=\lambda\,\vv{u}\iff\begin{cases}x=x_A+\lambda\,\alpha\\ y=y_A+\lambda\,\beta\end{cases}}
+  \condition{$\vv{u}\neq\vv{0}$, $\lambda\in\R$. Segment $[AB]$ : $\vv{u}=\vv{AB}$ et $\lambda\in[0\,;1]$.}
+  \motscles{paramètre, paramétrage, segment}
+\end{fiche}
+
+\begin{fiche}{plan-droite-points}{Alignement, perpendicularité et droites}
+  \nature{formule}
+  \colonnes{Situation}{Condition}{}
+  \ligne{Trois points alignés}{}{\det(\vv{AB},\vv{AC})=0}{}
+  \ligne{Droites perpendiculaires}{}{(AB)\perp(AC)\iff\vv{AB}\cdot\vv{AC}=0}{}
+  \ligne{Droite par deux points}{}{M\in(AB)\iff\det(\vv{AB},\vv{AM})=0}{}
+  \ligne{La même, en coordonnées}{}{(x_B-x_A)(y-y_A)-(y_B-y_A)(x-x_A)=0}{}
+  \ligne{Droite par $A$, normale à $\vv{n}$}{}{\vv{n}\cdot\vv{AM}=0}{}
+  \avec{$M(x\,;y)$ point courant.}
+  \condition{$A\neq B$, $A\neq C$ et $\vv{n}\neq\vv{0}$.}
+  \motscles{points alignés, droite par deux points, perpendiculaire}
+\end{fiche}
+
+\begin{fiche}{plan-droite-polaire}{Équation polaire d'une droite}
+  \nature{formule}
+  \colonnes{Droite}{Équation polaire}{Condition}
+  \ligne{Passant par O}{y=x\tan\theta_0}{\theta=\theta_0}{}
+  \ligne{Parallèle à Oy}{x=a}{\rho=\frac{a}{\cos\theta}}{$a\neq0$}
+  \ligne{Parallèle à Ox}{y=b}{\rho=\frac{b}{\sin\theta}}{$b\neq0$}
+  \ligne{Équation cartésienne quelconque}{a\,x+b\,y=c}{\rho=\frac{c}{a\cos\theta+b\sin\theta}}{$c\neq0$, $(a\,;b)\neq(0\,;0)$}
+  \ligne{À la distance d de O}{\vv{OH}(d\,,\varphi)}{\rho=\frac{d}{\cos(\theta-\varphi)}}{$d>0$}
+  \avec{$H$ projeté de $O$ sur la droite, $\varphi$ angle de la normale ; pour la première, $\theta_0\neq\frac{\pi}{2}$ dans la forme cartésienne.}
+  \dessin[5.5cm]{Mathématiques/plan_droite_polaire}
+  \motscles{coordonnées polaires, forme normale, distance à l'origine}
+\end{fiche}
+
+\begin{fiche}{plan-positions-de-droites}{Position de deux droites}
+  \nature{formule}
+  \texte{$D : a\,x+b\,y=c$ et $D' : a'\,x+b'\,y=c'$, avec $\delta=a\,b'-a'\,b$.}
+  \colonnes{Question}{Réponse}{Avec les pentes}
+  \ligne{Parallèles}{}{\delta=0}{$m=m'$}
+  \ligne{Perpendiculaires}{}{a\,a'+b\,b'=0}{$m\,m'=-1$}
+  \ligne{Point commun, abscisse}{}{x=\frac{c\,b'-c'\,b}{\delta}}{}
+  \ligne{Point commun, ordonnée}{}{y=\frac{a\,c'-a'\,c}{\delta}}{}
+  \ligne{Angle entre $0$ et $\frac{\pi}{2}$}{}{\cos\alpha=\frac{\abs{a\,a'+b\,b'}}{\sqrt{a^2+b^2}\,\sqrt{a'^2+b'^2}}}{$\tan\alpha=\left\lvert\frac{m'-m}{1+m\,m'}\right\rvert$}
+  \condition{repère orthonormé ; $\delta\neq0$ pour le point commun, $m\,m'\neq-1$ pour la tangente.}
+  \motscles{parallèles, perpendiculaires, sécantes, intersection, angle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-bissectrices}{Bissectrices de deux droites}
+  \nature{formule}
+  \texte{Points à égale distance de $D$ et de $D'$ : deux droites perpendiculaires.}
+  \formule{\frac{a\,x+b\,y+c}{\sqrt{a^2+b^2}}=\pm\frac{a'\,x+b'\,y+c'}{\sqrt{a'^2+b'^2}}}
+  \condition{$D : a\,x+b\,y+c=0$ et $D' : a'\,x+b'\,y+c'=0$ sécantes.}
+  \motscles{équidistance, bissectrice}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cercles}
+
+\begin{fiche}{plan-cercle-cartesien}{Équation cartésienne d'un cercle}
+  \nature{formule}
+  \texte{Centre $A(a\,;b)$, rayon $R$ :}
+  \formule{(x-a)^2+(y-b)^2=R^2}
+  \texte{Forme développée : compléter les carrés.}
+  \formule{x^2+y^2+\alpha\,x+\beta\,y+\gamma=0}
+  \formule{A\left(-\frac{\alpha}{2}\,;-\frac{\beta}{2}\right)}
+  \formule{R^2=\frac{\alpha^2+\beta^2}{4}-\gamma}
+  \condition{repère orthonormé. Si $R^2=0$, un seul point ; si $R^2<0$, aucun.}
+  \motscles{centre, rayon, forme développée}
+\end{fiche}
+
+\begin{fiche}{plan-cercle-parametrique}{Représentation paramétrique d'un cercle}
+  \nature{formule}
+  \formule{\begin{cases}x=a+R\cos t\\ y=b+R\sin t\end{cases}}
+  \avec{centre $A(a\,;b)$, rayon $R$, $t=(\vv{i},\vv{AM})$ ; $t\in[0\,;2\pi[$ pour un tour.}
+  \motscles{paramétrage, angle}
+\end{fiche}
+
+\begin{fiche}{plan-cercle-diametre}{Cercle de diamètre $[AB]$}
+  \nature{formule}
+  \formule{M\in\mathcal{C}\iff\vv{AM}\cdot\vv{BM}=0}
+  \formule{(x-x_A)(x-x_B)+(y-y_A)(y-y_B)=0}
+  \texte{Le triangle $AMB$ est rectangle en $M$ dès que $M$ est sur le cercle, distinct de $A$ et de $B$.}
+  \dessin{Mathématiques/plan_cercle_diametre}
+  \motscles{diamètre, angle droit, triangle rectangle}
+\end{fiche}
+
+\begin{fiche}{plan-cercle-polaire}{Équation polaire d'un cercle}
+  \nature{formule}
+  \colonnes{Centre}{Équation polaire}{Précision}
+  \ligne{Centré en O}{O}{\rho=R}{}
+  \ligne{Passant par O, centré sur Ox}{A(a\,;0)}{\rho=2\,a\cos\theta}{$\theta\in\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$}
+  \ligne{Passant par O}{A(a\,;b)}{\rho=2\,(a\cos\theta+b\sin\theta)=2\,R\cos(\theta-\varphi)}{$R=\sqrt{a^2+b^2}$}
+  \ligne{Quelconque}{A(r_0\,,\varphi)}{\rho^2-2\,\rho\,r_0\cos(\theta-\varphi)+r_0^2=R^2}{}
+  \avec{$R$ rayon, $\varphi=(\vv{i},\vv{OA})$. S'il passe par $O$, un intervalle de longueur $\pi$ suffit pour tout le cercle.}
+  \dessin[6cm]{Mathématiques/plan_cercle_polaire}
+  \motscles{coordonnées polaires, cercle passant par l'origine}
+\end{fiche}
+
+\begin{fiche}{plan-cercle-tangente}{Tangente à un cercle, puissance d'un point}
+  \nature{formule}
+  \texte{Tangente en $M_0(x_0\,;y_0)$ du cercle, perpendiculaire au rayon :}
+  \formule{(x_0-a)(x-a)+(y_0-b)(y-b)=R^2}
+  \texte{Puissance de $P$ ; une droite passant par $P$ coupe le cercle en $M$ et $N$, une tangente issue de $P$ le touche en $T$ :}
+  \formule{\vv{PM}\cdot\vv{PN}=PA^2-R^2=PT^2}
+  \avec{$A(a\,;b)$ centre. Puissance positive dehors, nulle sur le cercle, négative dedans ; $PT$ seulement si $P$ est dehors.}
+  \motscles{tangente, rayon, sécante, puissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-angle-inscrit}{Angle inscrit et angle au centre}
+  \nature{théorème}
+  \formule{(\vv{OA},\vv{OB})=2\,(\vv{MA},\vv{MB})\quad[2\pi]}
+  \avec{$O$ centre du cercle ; $A$, $B$, $M$ sur le cercle, $M$ distinct de $A$ et de $B$.}
+  \texte{Tous les points d'un même arc voient la corde $[AB]$ sous le même angle. Quatre points non alignés $A,B,M,N$ sont sur un cercle si et seulement si $(\vv{MA},\vv{MB})=(\vv{NA},\vv{NB})$ modulo $\pi$.}
+  \dessin{Mathématiques/plan_angle_inscrit}
+  \motscles{cocycliques, arc capable, angle au centre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{plan-droite-et-cercle}{Position d'une droite et d'un cercle}
+  \nature{propriété}
+  \formule{\begin{cases}d(\Omega,D)>R&\text{aucun point commun}\\ d(\Omega,D)=R&\text{un seul point }H\text{ : }D\text{ tangente en }H,\ (\Omega H)\perp D\\ d(\Omega,D)<R&\text{deux points, à }\sqrt{R^2-d^2}\text{ de part et d'autre de }H\end{cases}}
+  \avec{$\Omega$ centre, $R$ rayon, $H$ projeté orthogonal de $\Omega$ sur $D$, $d=\Omega H$.}
+  \dessin[12.5cm]{Mathématiques/plan_droite_et_cercle}
+  \motscles{intersection, sécante, tangente, corde}
+\end{fiche}
+
+\begin{fiche}[large]{plan-deux-cercles}{Position de deux cercles}
+  \nature{propriété}
+  \texte{Tout dépend de la distance des centres $d=\Omega\Omega'$ :}
+  \formule{\begin{array}{ll}d>R+R'&\text{extérieurs, aucun point commun}\\ d=R+R'&\text{tangents extérieurement}\\\abs{R-R'}<d<R+R'&\text{sécants en deux points}\\ d=\abs{R-R'}\neq0&\text{tangents intérieurement}\\ d<\abs{R-R'}&\text{l'un dans l'autre, aucun point commun}\end{array}}
+  \texte{Sécants : la droite commune s'obtient en soustrayant les deux équations ; elle est perpendiculaire à $(\Omega\Omega')$.}
+  \dessin[12.5cm]{Mathématiques/plan_deux_cercles}
+  \motscles{cercles sécants, cercles tangents, axe radical}
+  \ajout
+\end{fiche}
+
+\Rubrique{Triangles}
+
+\begin{fiche}{plan-triangle-quelconque}{Triangle quelconque}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Somme des angles}{}{\widehat{A}+\widehat{B}+\widehat{C}=\pi}{}
+  \ligne{Al-Kashi, loi des cosinus}{}{a^2=b^2+c^2-2\,b\,c\cos\widehat{A}}{}
+  \ligne{Loi des sinus}{}{\frac{a}{\sin\widehat{A}}=\frac{b}{\sin\widehat{B}}=\frac{c}{\sin\widehat{C}}=2\,R}{}
+  \ligne{Aire}{}{S=\frac12\,b\,c\sin\widehat{A}=\frac{a\,b\,c}{4\,R}=p\,r}{}
+  \ligne{Aire, formule de Héron}{}{S=\sqrt{p\,(p-a)(p-b)(p-c)}}{}
+  \avec{$a=BC$, $b=CA$, $c=AB$ ; $R$ rayon du cercle circonscrit, $r$ du cercle inscrit, $p=\frac{a+b+c}{2}$ demi-périmètre.}
+  \dessin[6cm]{Mathématiques/plan_triangle}
+  \motscles{Al-Kashi, loi des cosinus, loi des sinus, Héron, aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-triangle-rectangle}{Théorème de Pythagore}
+  \nature{théorème}
+  \formule{BC^2=AB^2+AC^2\iff\widehat{A}=\frac{\pi}{2}}
+  \texte{Dans un triangle rectangle en $A$ :}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Hauteur}{}{AH^2=HB\cdot HC}{}
+  \ligne{Côté de l'angle droit}{}{AB^2=BH\cdot BC}{}
+  \ligne{Deux fois l'aire}{}{AH\cdot BC=AB\cdot AC}{}
+  \ligne{Médiane}{}{AI=\frac{BC}{2}}{}
+  \avec{$H$ pied de la hauteur issue de $A$, $I$ milieu de $[BC]$.}
+  \dessin[6cm]{Mathématiques/plan_triangle_rectangle}
+  \motscles{triangle rectangle, hauteur, hypoténuse, relations métriques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-thales}{Théorème de Thalès}
+  \nature{théorème}
+  \texte{$M$ sur $(AB)$, $N$ sur $(AC)$, avec $(MN)\parallel(BC)$ :}
+  \formule{\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}}
+  \texte{Réciproque avec les vecteurs : si $\vv{AM}=k\,\vv{AB}$ et $\vv{AN}=k\,\vv{AC}$, alors $\vv{MN}=k\,\vv{BC}$. Les aires sont dans le rapport $k^2$.}
+  \dessin{Mathématiques/plan_thales}
+  \motscles{parallèles, proportionnalité, homothétie, agrandissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-points-remarquables}{Points remarquables d'un triangle}
+  \nature{propriété}
+  \colonnes{Point}{Relation}{À l'intersection des}
+  \ligne{Centre de gravité $G$}{}{\vv{GA}+\vv{GB}+\vv{GC}=\vv{0}}{médianes, aux deux tiers depuis chaque sommet}
+  \ligne{Centre $O$ du cercle circonscrit}{}{OA=OB=OC}{médiatrices}
+  \ligne{Orthocentre $H$}{}{\vv{OH}=\vv{OA}+\vv{OB}+\vv{OC}}{hauteurs}
+  \ligne{Centre $I$ du cercle inscrit}{}{a\,\vv{IA}+b\,\vv{IB}+c\,\vv{IC}=\vv{0}}{bissectrices}
+  \ligne{Droite d'Euler}{}{\vv{OH}=3\,\vv{OG}}{$O$, $G$, $H$ alignés}
+  \ligne{Longueur de la médiane issue de $A$}{}{m_a^2=\frac{2\,b^2+2\,c^2-a^2}{4}}{}
+  \avec{$a=BC$, $b=CA$, $c=AB$.}
+  \dessin[6cm]{Mathématiques/plan_points_remarquables}
+  \motscles{centre de gravité, orthocentre, médiane, médiatrice, bissectrice, Euler}
+  \ajout
+\end{fiche}
+
+\Rubrique{Coniques}
+
+\begin{fiche}{plan-conique-foyer-directrice}{Foyer, directrice, excentricité}
+  \nature{formule}
+  \formule{MF=e\,MH}
+  \formule{\rho=\frac{p}{1+e\cos\theta}}
+  \avec{$F$ foyer et origine, $H$ projeté de $M$ sur la directrice, $e$ excentricité, $p=e\,h$ paramètre, $h$ distance de $F$ à la directrice, $\theta$ compté depuis le sommet le plus proche.}
+  \texte{$e=0$ : cercle, limite sans directrice ; $0<e<1$ : ellipse ; $e=1$ : parabole ; $e>1$ : hyperbole. Trajectoires autour d'une masse ponctuelle : $F$ est le centre de force.}
+  \dessin{Mathématiques/plan_coniques_polaires}
+  \motscles{conique, excentricité, Kepler, équation polaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-ellipse}{Ellipse}
+  \nature{formule}
+  \colonnes{Élément}{Formule}{}
+  \ligne{Équation}{}{\frac{x^2}{a^2}+\frac{y^2}{b^2}=1}{}
+  \ligne{Paramétrage}{}{\begin{cases}x=a\cos t\\ y=b\sin t\end{cases}}{}
+  \ligne{Foyers}{}{F(c\,;0),\ F'(-c\,;0),\ c=\sqrt{a^2-b^2}}{}
+  \ligne{Excentricité}{}{e=\frac{c}{a}}{}
+  \ligne{Paramètre}{}{p=\frac{b^2}{a}}{}
+  \ligne{Directrices}{}{x=\pm\frac{a^2}{c}}{}
+  \ligne{Définition par les foyers}{}{MF+MF'=2\,a}{}
+  \ligne{Tangente en $M_0$}{}{\frac{x_0\,x}{a^2}+\frac{y_0\,y}{b^2}=1}{}
+  \texte{Distance au foyer : de $a-c$ à $a+c$. $t$ n'est pas l'angle polaire de $M$.}
+  \condition{$a\geq b>0$ ; $a>b$ pour les directrices ; axes de l'ellipse pris pour axes du repère.}
+  \voir{plan-aires-usuelles}
+  \dessin[7cm]{Mathématiques/plan_ellipse}
+  \motscles{foyers, demi-grand axe, périhélie, tangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-hyperbole}{Hyperbole}
+  \nature{formule}
+  \colonnes{Élément}{Formule}{}
+  \ligne{Équation}{}{\frac{x^2}{a^2}-\frac{y^2}{b^2}=1}{}
+  \ligne{Paramétrage}{}{\begin{cases}x=\pm a\ch t\\ y=b\sh t\end{cases}}{}
+  \ligne{Foyers}{}{F(c\,;0),\ F'(-c\,;0),\ c=\sqrt{a^2+b^2}}{}
+  \ligne{Excentricité}{}{e=\frac{c}{a}}{}
+  \ligne{Paramètre}{}{p=\frac{b^2}{a}}{}
+  \ligne{Directrices}{}{x=\pm\frac{a^2}{c}}{}
+  \ligne{Définition par les foyers}{}{\abs{MF-MF'}=2\,a}{}
+  \ligne{Asymptotes}{}{y=\pm\frac{b}{a}\,x}{}
+  \ligne{Tangente en $M_0$}{}{\frac{x_0\,x}{a^2}-\frac{y_0\,y}{b^2}=1}{}
+  \texte{Équilatère si $a=b$ : asymptotes perpendiculaires, $X\,Y=\frac{a^2}{2}$ dans leur repère.}
+  \condition{$a>0$, $b>0$ ; axes de l'hyperbole pris pour axes du repère.}
+  \dessin[7cm]{Mathématiques/plan_hyperbole}
+  \motscles{asymptotes, foyers, équilatère, tangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-parabole}{Parabole}
+  \nature{formule}
+  \colonnes{Élément}{Formule}{}
+  \ligne{Équation}{}{y^2=2\,p\,x}{}
+  \ligne{Paramétrage}{}{\begin{cases}x=\frac{t^2}{2\,p}\\ y=t\end{cases}}{}
+  \ligne{Foyer}{}{F\left(\frac{p}{2}\,;0\right)}{}
+  \ligne{Directrice}{}{x=-\frac{p}{2}}{}
+  \ligne{Définition par le foyer}{}{MF=MH}{}
+  \ligne{Tangente en $M_0$}{}{y_0\,y=p\,(x+x_0)}{}
+  \texte{Un rayon parallèle à l'axe se réfléchit vers $F$ : antennes, phares, télescopes. Distance focale $f=\frac{p}{2}$ ; sous la forme $y=k\,x^2$, $f=\frac{1}{4\,k}$.}
+  \avec{$H$ projeté de $M$ sur la directrice.}
+  \condition{$p>0$.}
+  \dessin[6cm]{Mathématiques/plan_parabole}
+  \motscles{foyer, directrice, miroir parabolique, tangente}
+  \ajout
+\end{fiche}
+
+\Rubrique{Complexes et transformations}
+
+\begin{fiche}{plan-affixe}{Géométrie avec les complexes}
+  \nature{formule}
+  \texte{Au point $M(x\,;y)$, l'affixe $z=x+\ii\,y=\rho\,\e^{\ii\theta}$ ; au vecteur $\vv{AB}$, $z_B-z_A$.}
+  \colonnes{Géométrie}{Avec les affixes}{Précision}
+  \ligne{Distance}{}{AB=\abs{z_B-z_A}}{}
+  \ligne{Angle}{}{(\vv{AB},\vv{AC})=\arg\frac{z_C-z_A}{z_B-z_A}}{modulo $2\pi$}
+  \ligne{Produit scalaire et déterminant}{}{\overline{z_u}\,z_v=\vv{u}\cdot\vv{v}+\ii\,\det(\vv{u},\vv{v})}{$z_u$, $z_v$ affixes de $\vv{u}$, $\vv{v}$}
+  \ligne{Points alignés}{}{\frac{z_C-z_A}{z_B-z_A}\in\R}{}
+  \ligne{Angle droit en $A$}{}{\frac{z_C-z_A}{z_B-z_A}\in\ii\,\R}{}
+  \ligne{$ABC$ équilatéral direct}{}{z_A+\jj\,z_B+\jj^2\,z_C=0}{$\jj=\e^{2\ii\pi/3}$}
+  \condition{$A\neq B$ et $A\neq C$ ; repère orthonormé direct.}
+  \dessin{Mathématiques/nombre_complexe_formes}
+  \motscles{nombre complexe, module, argument, alignement, équilatéral}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-racines-de-l-unite}{Racines $n$-ièmes et polygone régulier}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Racines de l'unité}{}{z^n=1\iff z=\e^{2\ii k\pi/n},\ k\in\intervalle{0}{n-1}}{}
+  \ligne{Leur somme}{}{\sum_{k=0}^{n-1}\e^{2\ii k\pi/n}=0}{}
+  \ligne{Racines $n$-ièmes de $r\,\e^{\ii\alpha}$}{}{\sqrt[n]{r}\;\e^{\ii(\alpha+2k\pi)/n},\ k\in\intervalle{0}{n-1}}{}
+  \ligne{Côté du polygone}{}{2\sin\frac{\pi}{n}}{}
+  \texte{Les racines de l'unité sont les sommets d'un polygone régulier à $n$ côtés, inscrit dans le cercle unité.}
+  \condition{$n\geq2$, $r>0$.}
+  \dessin{Mathématiques/nombre_complexe_racines_unite}
+  \motscles{racines de l'unité, polygone, complexes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-transformations}{Transformations du plan}
+  \nature{formule}
+  \colonnes{Affixe de l'image}{Matrice sur les vecteurs}{Transformation}
+  \ligne{Translation}{z'=z+z_u}{I_2}{translation}
+  \ligne{Rotation}{z'-\omega=\e^{\ii\alpha}(z-\omega)}{\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}}{rotation d'angle $\alpha$}
+  \ligne{Homothétie}{z'-\omega=k\,(z-\omega)}{k\,I_2}{homothétie de rapport $k$}
+  \ligne{Symétrie d'axe}{z'-\omega=\e^{2\ii\alpha}\,\overline{(z-\omega)}}{\begin{pmatrix}\cos2\alpha&\sin2\alpha\\\sin2\alpha&-\cos2\alpha\end{pmatrix}}{symétrie d'axe}
+  \ligne{Projection orthogonale}{z'=\frac{z+s(z)}{2}}{\begin{pmatrix}\cos^2\alpha&\cos\alpha\sin\alpha\\\cos\alpha\sin\alpha&\sin^2\alpha\end{pmatrix}}{projection orthogonale sur l'axe}
+  \avec{$\omega$ affixe du centre ou d'un point de l'axe ; $\alpha$ angle de la rotation, ou de l'axe avec $(Ox)$ ; $s(z)$ symétrique de $z$ par rapport à l'axe.}
+  \dessin[12.5cm]{Mathématiques/plan_transformations}
+  \motscles{rotation, translation, homothétie, réflexion, matrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-similitude}{Similitude directe}
+  \nature{formule}
+  \formule{z'=a\,z+b}
+  \formule{\omega=\frac{b}{1-a}}
+  \avec{rapport $\abs{a}$, angle $\arg a$, $\omega$ affixe du centre ; translation si $a=1$. Aires multipliées par $\abs{a}^2$.}
+  \condition{$a\in\C$, $a\neq0$ ; $a\neq1$ pour le centre.}
+  \dessin{Mathématiques/nombre_complexe_similitude}
+  \motscles{angle, rapport, centre, point fixe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-composition-transformations}{Composer rotations et symétries}
+  \nature{propriété}
+  \texte{Rotations de même centre : les angles s'ajoutent. Symétries d'axes sécants à l'angle $\varphi$ : rotation de $2\varphi$ autour du point commun. Axes parallèles à la distance $d$ : translation de $2d$.}
+  \motscles{composée, groupe des isométries}
+  \ajout
+\end{fiche}
+
+\Rubrique{Repères, barycentre, courbes}
+
+\begin{fiche}{plan-polaire-cartesien}{Du polaire au cartésien, et retour}
+  \nature{formule}
+  \colonnes{Sens}{Formule}{Condition}
+  \ligne{Vers le cartésien}{}{\begin{cases}x=\rho\cos\theta\\ y=\rho\sin\theta\end{cases}}{}
+  \ligne{Vers le polaire, rayon}{}{\rho=\sqrt{x^2+y^2}}{$\rho\geq0$ choisi}
+  \ligne{Vers le polaire, angle}{}{\begin{cases}\cos\theta=x/\rho\\ \sin\theta=y/\rho\end{cases}}{$\rho>0$}
+  \ligne{Angle, en une formule}{}{\theta=2\arctan\frac{y}{x+\sqrt{x^2+y^2}}\in\left]-\pi\,;\pi\right[}{hors du demi-axe $x\leq0$, $y=0$}
+  \texte{$\theta=\arctan(y/x)$ ne vaut que si $x>0$ ; ajouter $\pm\pi$ si $x<0$.}
+  \motscles{conversion, changement de coordonnées, argument}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-changement-de-repere}{Changement de repère}
+  \nature{formule}
+  \texte{Nouveau repère tourné de $\theta$ et d'origine $O'$, avec $\vv{OO'}=\alpha\,\vv{i}+\beta\,\vv{j}$ ; vecteurs, puis anciennes et nouvelles coordonnées :}
+  \formule{\begin{cases}\vv{i}'=\cos\theta\;\vv{i}+\sin\theta\;\vv{j}\\\vv{j}'=-\sin\theta\;\vv{i}+\cos\theta\;\vv{j}\end{cases}}
+  \formule{\begin{cases}x=\alpha+x'\cos\theta-y'\sin\theta\\ y=\beta+x'\sin\theta+y'\cos\theta\end{cases}}
+  \formule{\begin{cases}x'=(x-\alpha)\cos\theta+(y-\beta)\sin\theta\\ y'=-(x-\alpha)\sin\theta+(y-\beta)\cos\theta\end{cases}}
+  \avec{$(x\,;y)$ et $(x'\,;y')$ coordonnées du même point $M$ dans $\{O\,;\vv{i},\vv{j}\}$ et $\{O'\,;\vv{i}',\vv{j}'\}$, orthonormés directs.}
+  \dessin{Mathématiques/plan_changement_repere}
+  \motscles{rotation des axes, translation d'origine, passage}
+\end{fiche}
+
+\begin{fiche}{plan-barycentre}{Barycentre}
+  \nature{formule}
+  \texte{Point $G$ des points $A_1,\dots,A_n$ affectés des masses $m_1,\dots,m_n$ :}
+  \formule{\sum_{k=1}^{n}m_k\,\vv{GA_k}=\vv{0}\iff\vv{OG}=\frac{\sum_{k=1}^{n}m_k\,\vv{OA_k}}{\sum_{k=1}^{n}m_k}}
+  \formule{\sum_{k=1}^{n}m_k\,MA_k^2=\Bigl(\sum_{k=1}^{n}m_k\Bigr)MG^2+\sum_{k=1}^{n}m_k\,GA_k^2}
+  \condition{$\sum m_k\neq0$ ; $O$ et $M$ quelconques. Vrai aussi dans l'espace.}
+  \texte{On peut remplacer plusieurs points par leur barycentre, affecté de la somme de leurs masses. Masses égales : isobarycentre.}
+  \voir{integrale-centre-surface}
+  \motscles{centre de masse, moyenne pondérée, associativité, Leibniz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-courbure}{Courbure et repère de Frenet}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Quantité}{Formule}{Cas}
+  \ligne{Courbure, courbe paramétrée}{}{\gamma=\frac{x'\,y''-y'\,x''}{(x'^2+y'^2)^{3/2}}}{paramètre quelconque}
+  \ligne{Courbure, graphe}{}{\gamma=\frac{f''(x)}{\bigl(1+f'(x)^2\bigr)^{3/2}}}{$y=f(x)$}
+  \ligne{Courbure, courbe polaire}{}{\gamma=\frac{\rho^2+2\,\rho'^2-\rho\,\rho''}{(\rho^2+\rho'^2)^{3/2}}}{$\rho=\rho(\theta)$}
+  \ligne{Rayon de courbure}{}{R=\frac{1}{\abs{\gamma}}}{$\gamma\neq0$}
+  \ligne{Frenet, tangente}{}{\frac{\dd\vv{T}}{\dd s}=\gamma\,\vv{N}}{}
+  \ligne{Frenet, normale}{}{\frac{\dd\vv{N}}{\dd s}=-\gamma\,\vv{T}}{}
+  \avec{$\vv{T}$ tangente unitaire dans le sens du parcours, $\vv{N}$ à $+\frac{\pi}{2}$, $s$ abscisse curviligne ; $R$ en m si $x$ et $y$ sont en m.}
+  \condition{point régulier : vitesse non nulle.}
+  \motscles{rayon de courbure, Frenet, cercle osculateur, normale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-courbes-usuelles}{Courbes usuelles}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Équation}{Longueur}{Aire}
+  \ligne{Cycloïde}{\begin{array}{l}\text{Cycloïde}\\ x=R(t-\sin t)\\ y=R(1-\cos t)\end{array}}{8\,R\ \text{par arche}}{$3\pi R^2$ sous une arche}
+  \ligne{Cardioïde}{\begin{array}{l}\text{Cardioïde}\\ \rho=a\,(1+\cos\theta)\end{array}}{8\,a}{$\frac32\,\pi a^2$}
+  \ligne{Astroïde}{\begin{array}{l}\text{Astroïde}\\ x=a\cos^3t\\ y=a\sin^3t\end{array}}{6\,a}{$\frac38\,\pi a^2$}
+  \ligne{Lemniscate}{\begin{array}{l}\text{Lemniscate}\\ \rho^2=a^2\cos2\theta\end{array}}{5{,}244\,a}{$a^2$}
+  \ligne{Chaînette}{\begin{array}{l}\text{Chaînette}\\ y=a\ch\dfrac{x}{a}\end{array}}{2\,a\sh\frac{x_0}{a}\ \text{sur }[-x_0\,;x_0]}{}
+  \ligne{Spirale logarithmique}{\begin{array}{l}\text{Spirale logarithmique}\\ \rho=a\,\e^{m\theta}\end{array}}{\frac{\sqrt{1+m^2}}{\abs{m}}\,\abs{\rho_2-\rho_1}}{}
+  \avec{$a>0$, $m\neq0$, $R$ rayon du cercle qui roule.}
+  \dessin[12.5cm]{Mathématiques/plan_courbes_usuelles}
+  \voir{integrale-longueur-arc, integrale-aire-polaire}
+  \motscles{cycloïde, cardioïde, astroïde, lemniscate, chaînette, spirale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-repere-polaire-proprietes}{Non-unicité, dérivées de la base}
+  \nature{propriété}
+  \texte{$(\rho\,,\theta)$, $(\rho\,,\theta+2\pi)$ et $(-\rho\,,\theta+\pi)$ sont le même point.}
+  \formule{\frac{\dd\vv{u}}{\dd\theta}=\vv{v}}
+  \formule{\frac{\dd\vv{v}}{\dd\theta}=-\vv{u}}
+  \voir{plan-repere-polaire}
+  \motscles{coordonnées polaires, plusieurs couples, vecteurs tournants}
+\end{fiche}
+
+\begin{fiche}{plan-repere-orthonorme-direct}{Repère orthonormé direct}
+  \nature{définition}
+  \texte{Une origine $O$ et deux vecteurs unitaires, le second à un quart de tour du premier dans le sens direct (inverse des aiguilles d'une montre) :}
+  \formule{\norme{\vv{i}}=\norme{\vv{j}}=1}
+  \formule{(\vv{i},\vv{j})=+\frac{\pi}{2}}
+  \formule{\vv{OM}=x\,\vv{i}+y\,\vv{j}}
+  \dessin{Mathématiques/plan_repere_orthonorme}
+  \motscles{ROND, repère, coordonnées cartésiennes, base orthonormée}
+\end{fiche}
+
+\begin{fiche}{plan-repere-polaire}{Repère polaire}
+  \nature{définition}
+  \formule{\begin{cases}\vv{u}(\theta)=\cos\theta\;\vv{i}+\sin\theta\;\vv{j}\\\vv{v}(\theta)=-\sin\theta\;\vv{i}+\cos\theta\;\vv{j}\end{cases}}
+  \formule{\vv{OM}=\rho\,\vv{u}(\theta)}
+  \avec{$(\rho\,,\theta)$ coordonnées polaires de $M$ ; $\theta$ en radians ; $\{O\,;\vv{i},\vv{j}\}$ orthonormé direct.}
+  \dessin{Mathématiques/plan_repere_polaire}
+  \motscles{coordonnées polaires, base tournante, rayon, angle}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{plan-completer-les-carres}{Centre et rayon d'un cercle}
+  \nature{méthode}
+  \texte{Compléter les carrés en $x$, puis en $y$.}
+  \formule{x^2+y^2-4x+2y-4=0\iff(x-2)^2+(y+1)^2=9}
+  \texte{Centre $(2\,;-1)$, rayon $3$.}
+  \motscles{forme canonique, forme développée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-intersection-droite-cercle}{Points communs à une droite et un cercle}
+  \nature{méthode}
+  \texte{Projeter le centre sur la droite : $H$ à la distance $d$. Si $d<R$, avancer de $\sqrt{R^2-d^2}$ de part et d'autre, le long d'un directeur unitaire.}
+  \formule{x+y=1\ \text{ et }\ x^2+y^2=1\ :\ H\left(\tfrac12\,;\tfrac12\right),\ d=\frac{\sqrt2}{2},\ \sqrt{R^2-d^2}=\frac{\sqrt2}{2}}
+  \formule{M=\left(\tfrac12\,;\tfrac12\right)\pm\frac{\sqrt2}{2}\left(\frac{1}{\sqrt2}\,;-\frac{1}{\sqrt2}\right)\ :\ (1\,;0)\text{ et }(0\,;1)}
+  \voir{plan-droite-et-cercle, plan-distance-point-droite}
+  \motscles{intersection, projeté, corde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{plan-conique-reduction}{Reconnaître une conique}
+  \nature{méthode}
+  \niveau{L2}
+  \formule{a\,x^2+2\,b\,x\,y+c\,y^2+d\,x+e\,y+f=0}
+  \texte{Signe de $a\,c-b^2$ : positif, genre ellipse ; nul, parabole ; négatif, hyperbole. Tourner les axes de $\theta$ supprime le terme $x\,y$ :}
+  \formule{\tan2\theta=\frac{2\,b}{a-c}}
+  \formule{x^2+x\,y+y^2=1\ \xrightarrow{\theta=\pi/4}\ \frac32\,X^2+\frac12\,Y^2=1}
+  \condition{$(a\,;b\,;c)\neq(0\,;0\,;0)$ ; si $a=c$, $\theta=\frac{\pi}{4}$. Cas dégénérés possibles : vide, point, droites.}
+  \voir{reduction-symetrique-reelle}
+  \motscles{second degré, discriminant, axes principaux, forme quadratique}
+  \ajout
+\end{fiche}

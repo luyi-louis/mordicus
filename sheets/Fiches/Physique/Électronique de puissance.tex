@@ -1,0 +1,465 @@
+\Formulaire{Physique}{Conversion d'énergie}{Électronique de puissance}
+
+\Rubrique{Alimentations à découpage}
+
+\begin{fiche}{alim-isolees}{Alimentations isolées : tension de sortie}
+  \nature{formule}
+  \colonnes{Montage}{Tension de sortie}{Tension par transistor ; puissance usuelle}
+  \ligne{Flyback, à accumulation}{}{U_s=m\,\frac{\alpha}{1-\alpha}\,e}{$e+\frac{U_s}{m}$ ; moins de $150$ W}
+  \ligne{Forward, directe}{}{U_s=m\,\alpha\,e\quad(\alpha\leq\tfrac12)}{$2e$ ; $50$ à $500$ W}
+  \ligne{Push-pull}{}{U_s=2\,m\,\alpha\,e\quad(\alpha\leq\tfrac12)}{$2e$ ; basse tension d'entrée}
+  \ligne{Demi-pont}{}{U_s=m\,\alpha\,e\quad(\alpha\leq\tfrac12)}{$e$ ; $200$ W à $1$ kW}
+  \ligne{Pont complet}{}{U_s=2\,m\,\alpha\,e\quad(\alpha\leq\tfrac12)}{$e$ ; plus de $500$ W}
+  \texte{Le transformateur isole la sortie du réseau et ramène $\alpha$ vers des valeurs commodes, même quand $e$ et $U_s$ sont très différentes.}
+  \condition{conduction continue, composants parfaits ; forward : autant de spires au primaire et à la démagnétisation.}
+  \avec{$m=\frac{n_2}{n_1}$ ; $\alpha$ rapport cyclique de chaque transistor ; $e$ tension d'entrée redressée. Hacheurs non isolés : fiche en renvoi.}
+  \voir{conv-hacheurs, alim-flyback, alim-forward}
+  \motscles{SMPS, isolation galvanique, chargeur, push-pull, demi-pont}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{alim-flyback}{Alimentation flyback}
+  \nature{formule}
+  \texte{$K$ fermé : la bobine primaire se charge, $D$ est bloquée. $K$ ouvert : le même flux se vide par le secondaire. Ce n'est pas un transformateur, mais deux bobines couplées.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Tension de sortie}{}{U_s=m\,\frac{\alpha}{1-\alpha}\,e}{}
+  \ligne{Ondulation au primaire}{}{\Delta i_1=\frac{\alpha\,e}{L_1\,f}}{}
+  \ligne{Continuité du flux}{}{n_1\,i_1=n_2\,i_2\ \text{à la commutation}}{}
+  \ligne{Transistor bloqué}{}{u_K=e+\frac{U_s}{m}=\frac{e}{1-\alpha}}{}
+  \ligne{Démagnétisation complète}{}{P=\frac12\,L_1\,\hat I_1^{\,2}\,f}{}
+  \condition{conduction continue, sauf la dernière ligne ; fuites négligées.}
+  \avec{$m=\frac{n_2}{n_1}$ ; $\hat I_1$ courant de crête, $\hat I_1=\frac{\alpha e}{L_1f}$ si le flux s'annule à chaque période. Courbes : $\alpha=0{,}4$, $m=1$.}
+  \dessin{Physique/alim_flyback}
+  \dessin{Physique/alim_flyback_courants}
+  \voir{conv-hacheur-inductif, puissance-technique-flyback, induction-energie-magnetique}
+  \motscles{accumulation, bobines couplées, chargeur, démagnétisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{alim-forward}{Alimentation forward}
+  \nature{formule}
+  \texte{L'énergie passe directement pendant que $K$ conduit ; la suite est un hacheur série d'entrée $m\,e$. Il faut vider le flux magnétisant à chaque période :}
+  \colonnes{Grandeur}{Expression}{Si $n_3=n_1$}
+  \ligne{Tension de sortie}{}{U_s=m\,\alpha\,e}{}
+  \ligne{Flux vidé à temps}{}{\alpha\leq\frac{n_1}{n_1+n_3}}{$\alpha\leq\frac12$}
+  \ligne{Transistor bloqué}{}{u_K=e\left(1+\frac{n_1}{n_3}\right)}{$2e$}
+  \ligne{Ondulation}{}{\Delta i_L=\frac{(1-\alpha)\,U_s}{L\,f}}{}
+  \condition{conduction continue, fuites négligées.}
+  \avec{$n_3$ enroulement de démagnétisation, non dessiné, relié à $e$ par une diode ; $m=\frac{n_2}{n_1}$ ; $L$ bobine de sortie.}
+  \dessin{Physique/alim_forward}
+  \voir{conv-serie-bobine, alim-isolees}
+  \motscles{démagnétisation, conversion directe, transformateur d'impulsions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{alim-discontinue}{Conduction discontinue}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Charge trop faible : le courant de la bobine s'annule avant la fin de la période, la tension de sortie monte.}
+  \colonnes{Hacheur}{Rapport des tensions}{Discontinue si}
+  \ligne{Série}{}{\frac{U_s}{e}=\frac{2}{1+\sqrt{1+\frac{4K}{\alpha^2}}}}{$K<1-\alpha$}
+  \ligne{Parallèle}{}{\frac{U_s}{e}=\frac{1+\sqrt{1+\frac{4\alpha^2}{K}}}{2}}{$K<\alpha(1-\alpha)^2$}
+  \ligne{Stockage inductif}{}{\frac{U_s}{e}=-\frac{\alpha}{\sqrt K}}{$K<(1-\alpha)^2$}
+  \avec{$K=\frac{2\,L\,f}{R}$, sans dimension ; $R$ résistance de charge. Figure : hacheur série.}
+  \dessin{Physique/alim_discontinue}
+  \voir{conv-conduction-continue, conv-hacheurs}
+  \motscles{DCM, charge faible, courant interrompu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{alim-ondulation-reelle}{Ondulation avec un condensateur réel}
+  \nature{formule}
+  \texte{La résistance série du condensateur, souvent, domine :}
+  \formule{\Delta U_s\leq r_C\,\Delta i_L+\frac{\Delta i_L}{8\,C\,f}}
+  \texte{$\Delta i_L=1$ A, $f=100$ kHz, $C=470$ µF et $r_C=50\ \mathrm{m\Omega}$ : $50$ mV pour $r_C$, moins de $3$ mV pour $C$. Mettre plusieurs condensateurs en parallèle, ou des céramiques.}
+  \condition{hacheur série, conduction continue.}
+  \avec{$r_C$ résistance série équivalente, en $\Omega$. Figure : $1$ A, $100$ kHz, $\alpha=0{,}4$, $r_C=50\ \mathrm{m\Omega}$, $C=47$ µF. Les deux parts ne culminent pas ensemble : $51$ mV crête à crête, sous la borne de $77$ mV.}
+  \dessin{Physique/alim_ondulation}
+  \voir{conv-serie-bobine, conv-ondulation}
+  \motscles{ESR, résistance série équivalente, condensateur chimique, ondulation de tension}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{alim-lineaire}{Régulateur linéaire ou découpage}
+  \nature{formule}
+  \colonnes{Régulateur}{Rendement}{Pertes}
+  \ligne{Linéaire}{}{\eta\approx\frac{U_s}{U_e}}{$(U_e-U_s)\,I$}
+  \ligne{À découpage}{}{\eta=\frac{P_u}{P_u+P_{\text{cond}}+P_{\text{com}}+P_0}}{$80$ à $97\ \%$ de rendement}
+  \texte{De $12$ V à $3{,}3$ V sous $1$ A : linéaire, $28\ \%$ et $8{,}7$ W à évacuer ; découpage, environ $90\ \%$ et $0{,}4$ W. Le linéaire garde pour lui le faible bruit et la simplicité.}
+  \avec{$P_0$ pertes fixes : commande, fer de la bobine.}
+  \voir{conv-diviseur, conv-pertes, interrupteur-refroidir}
+  \motscles{LDO, 7805, rendement, bruit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{alim-pfc}{Correction du facteur de puissance}
+  \nature{formule}
+  \texte{Un pont suivi d'un condensateur prend au réseau de brèves impulsions. Un hacheur parallèle, placé entre les deux, force un courant sinusoïdal en phase avec la tension :}
+  \formule{\alpha(t)=1-\frac{V_m\,\abs{\sin\omega t}}{U_s}}
+  \texte{La puissance prise pulse à $2\omega$ ; le condensateur de sortie l'absorbe :}
+  \formule{\Delta U_s=\frac{P}{C\,\omega\,U_s}}
+  \texte{$P=1$ kW, $C=470$ µF, $U_s=400$ V, $50$ Hz : $17$ V d'ondulation, crête à crête.}
+  \condition{$U_s>V_m$ ; bobine petite, sa tension moyenne est négligée.}
+  \avec{Figure : $200$ W sous $230$ V. Pont : facteur de puissance $0{,}51$, crête $5{,}9$ A ; corrigé : $1$ et $1{,}2$ A.}
+  \dessin{Physique/alim_pfc}
+  \voir{conv-thd, conv-hacheur-parallele, conv-filtrage-capacitif}
+  \motscles{PFC, harmoniques, pollution du réseau, facteur de puissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{alim-modele-moyen}{Modèle moyen, commande du rapport cyclique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Petites variations, moyennées sur une période.}
+  \colonnes{Hacheur}{Fonction de transfert}{}
+  \ligne{Série}{}{\frac{\hat u_s}{\hat\alpha}=\frac{e}{1+\frac LR\,p+L\,C\,p^2}}{}
+  \ligne{Parallèle}{}{\frac{\hat u_s}{\hat\alpha}=\frac{e}{(1-\alpha)^2}\cdot\frac{1-\frac{p}{\omega_z}}{1+\frac{p}{\omega_z}+\frac{L\,C\,p^2}{(1-\alpha)^2}}}{}
+  \ligne{Son zéro}{}{\omega_z=\frac{R\,(1-\alpha)^2}{L}}{}
+  \texte{Parallèle : zéro instable. Augmenter $\alpha$ fait d'abord baisser la sortie, la bobine se chargeant sans la nourrir. La boucle doit rester lente devant $\omega_z$.}
+  \condition{conduction continue ; variations lentes devant $f$.}
+  \avec{$p$ variable de Laplace ; $e$ entrée constante. Figure : $12$ V, $\alpha$ de $0{,}50$ à $0{,}51$, $L=1$ mH, $C=0{,}1$ mF, $R=10\ \Omega$.}
+  \dessin{Physique/alim_zero_instable}
+  \voir{auto-zero, conv-serie-bobine, conv-parallele-bobine}
+  \motscles{fonction de transfert, zéro à partie réelle positive, régulation, asservissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{puissance-entrelacement}{Hacheurs entrelacés}
+  \nature{formule}
+  \niveau{L3}
+  \texte{$N$ hacheurs série en parallèle, décalés de $\frac TN$ : les ondulations se compensent.}
+  \formule{\Delta i=\frac{N\,e}{L\,f}\left(\alpha-\frac qN\right)\left(\frac{q+1}{N}-\alpha\right)}
+  \texte{Nulle quand $\alpha$ est un multiple de $\frac1N$. L'ondulation totale est à la fréquence $N\,f$, et au plus $\frac{e}{4\,N\,L\,f}$.}
+  \avec{$q$ partie entière de $N\alpha$ ; $L$ bobine de chaque hacheur. Courbes : $N=1$, $2$, $3$.}
+  \dessin{Physique/puissance_entrelacement}
+  \voir{conv-ondulation}
+  \motscles{multiphase, alimentation de processeur, ondulation réduite}
+  \ajout
+\end{fiche}
+
+\Rubrique{Bras de pont et triphasé}
+
+\begin{fiche}{puissance-bras-reversible}{Bras réversible en courant}
+  \nature{formule}
+  \texte{Deux transistors commandés en opposition, chacun avec une diode antiparallèle. $u$ vaut $E$ ou $0$ quel que soit le signe de $i$ : jamais de conduction discontinue.}
+  \formule{\langle u\rangle=\alpha\,E}
+  \formule{\langle i\rangle=\frac{\alpha\,E-e}{r}}
+  \colonnes{Courant}{$0<t<\alpha T$}{$\alpha T<t<T$}
+  \ligne{Positif, moteur}{i>0}{T_1\ \text{conduit}}{$D_2$ conduit}
+  \ligne{Négatif, récupération}{i<0}{D_1\ \text{conduit}}{$T_2$ conduit}
+  \texte{Moteur si $\alpha E>e$ ; sinon il freine et rend l'énergie à $E$, vu alors comme un hacheur parallèle.}
+  \avec{$r$ résistance de la charge, $e$ sa f.é.m. ; $E$ source réversible en courant.}
+  \dessin{Physique/puissance_bras}
+  \dessin{Physique/puissance_bras_courant}
+  \voir{conv-hacheur-serie, conv-hacheur-parallele, conv-quatre-quadrants, mcc-freinage}
+  \motscles{demi-pont, deux quadrants, freinage par récupération, diode antiparallèle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{triphase-pont}{Pont triphasé à thyristors ou à diodes}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Tension moyenne}{}{\langle u\rangle=\frac{3\sqrt3}{\pi}\,V_m\cos\psi=1{,}35\,U\cos\psi}{}
+  \ligne{Ondulation, diodes}{}{u_{\max}-u_{\min}=0{,}23\,V_m,\ \text{à}\ 6f}{}
+  \ligne{Courant efficace de ligne}{}{I=\sqrt{\tfrac23}\,I_c}{}
+  \ligne{Son fondamental}{}{I_1=\frac{\sqrt6}{\pi}\,I_c=0{,}78\,I_c}{}
+  \ligne{Facteur de puissance}{}{k=\frac3\pi\cos\psi=0{,}955\cos\psi}{}
+  \ligne{Taux de distorsion}{}{\text{THD}=\sqrt{\frac{\pi^2}{9}-1}\approx31\ \%}{}
+  \ligne{Chute par empiètement}{}{\Delta U=\frac{3\,\ell\,\omega\,I_c}{\pi}}{}
+  \texte{Diodes : $\psi=0$. Au-delà de $90$°, $\langle u\rangle<0$ : le pont renvoie l'énergie au réseau. Harmoniques du courant de rang $6k\pm1$, en $\frac1n$.}
+  \condition{courant continu $I_c$ parfaitement lissé.}
+  \avec{$V_m$ amplitude simple, $U$ composée efficace ; $\psi$ retard à l'amorçage ; $\ell$ inductance d'une phase du réseau : pendant une commutation, deux phases conduisent ensemble.}
+  \dessin{Physique/triphase_pont}
+  \voir{conv-redresseurs, conv-redresseur-commande, conv-thd}
+  \motscles{PD3, pont de Graetz triphasé, empiètement, hexaphasé, harmoniques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{triphase-onduleur}{Onduleur triphasé}
+  \nature{formule}
+  \texte{Trois bras décalés de $120$°. Fondamental maximal selon la commande :}
+  \colonnes{Commande}{Amplitude simple}{Composée efficace}
+  \ligne{Pleine onde}{}{\hat V=\frac{2E}{\pi}=0{,}64\,E}{$\frac{\sqrt6}{\pi}\,E=0{,}78\,E$}
+  \ligne{MLI sinusoïdale}{}{\hat V=\frac E2}{$0{,}61\,E$}
+  \ligne{MLI vectorielle}{}{\hat V=\frac{E}{\sqrt3}=0{,}58\,E}{$\frac{E}{\sqrt2}=0{,}71\,E$}
+  \texte{Pleine onde : pas d'harmonique de rang pair ni multiple de $3$ ; tension composée efficace totale $\sqrt{\frac23}\,E$.}
+  \avec{$E$ tension continue. Réseau redressé, $E\approx540$ V : $U\leq380$ V.}
+  \dessin{Physique/triphase_onduleur}
+  \voir{triphase-mli-vectorielle, triphase-harmonique-trois, conv-mli, conv-onduleur, elec-triphase, synchrone-autopilotage}
+  \motscles{pleine onde, six pas, variateur, amplitude maximale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{triphase-mli-vectorielle}{MLI vectorielle}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Huit états des trois bras : six vecteurs de norme $\frac{2E}{3}$ et deux vecteurs nuls. Sur chaque période, on compose $\vv v$ avec les deux voisins et les nuls :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Composition}{}{T\,\vv v=t_1\,\vv{V_1}+t_2\,\vv{V_2}}{}
+  \ligne{Premier voisin}{}{t_1=\sqrt3\,\frac{\hat V}{E}\,T\sin(60^\circ-\theta)}{}
+  \ligne{Second voisin}{}{t_2=\sqrt3\,\frac{\hat V}{E}\,T\sin\theta}{}
+  \ligne{Vecteurs nuls}{}{t_0=T-t_1-t_2\geq0}{}
+  \texte{$t_0\geq0$ à tout angle : $\hat V\leq\frac{E}{\sqrt3}$, cercle inscrit dans l'hexagone.}
+  \avec{$E$ tension continue ; $\hat V$ norme de $\vv v$, amplitude de la tension simple ; $\theta$ son angle depuis $\vv{V_1}$, de $0$ à $60$°. État $110$ : interrupteurs du haut fermés en $a$ et $b$, celui du bas en $c$.}
+  \dessin{Physique/triphase_vecteurs}
+  \voir{triphase-onduleur, triphase-harmonique-trois, conv-mli, synchrone-park}
+  \motscles{SVM, SVPWM, modulation vectorielle, hexagone, vecteurs actifs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{triphase-harmonique-trois}{Harmonique 3 ajouté aux références}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un même harmonique $3$, ajouté aux trois références d'une MLI sinusoïdale, rabote leur crête :}
+  \formule{\max_{\omega t}\left(\sin\omega t+\frac16\sin3\omega t\right)=\frac{\sqrt3}{2}}
+  \formule{\hat V\leq\frac{E}{\sqrt3}\ \text{au lieu de}\ \frac E2}
+  \texte{Soit $15\ \%$ de tension en plus, comme la commande vectorielle. L'harmonique, commun aux trois bras, disparaît des tensions composées.}
+  \condition{neutre de la charge non relié.}
+  \avec{$\hat V$ amplitude du fondamental d'une tension simple, $E$ tension continue.}
+  \dessin{Physique/triphase_harmonique_trois}
+  \voir{triphase-mli-vectorielle, triphase-onduleur, conv-mli}
+  \motscles{injection d'harmonique, surmodulation, gain de 15 pour cent, homopolaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Interrupteurs : pertes et refroidissement}
+
+\begin{fiche}{interrupteur-refroidir}{Refroidir un composant}
+  \nature{formule}
+  \formule{T_j=T_a+P\,(R_{jb}+R_{br}+R_{ra})}
+  \texte{Choisir le radiateur :}
+  \formule{R_{ra}\leq\frac{T_{j,\max}-T_a}{P}-R_{jb}-R_{br}}
+  \texte{$20$ W, $T_{j,\max}=125\ ^\circ\mathrm{C}$, $T_a=40\ ^\circ\mathrm{C}$, $R_{jb}=1$ et $R_{br}=0{,}5\ \mathrm{K\cdot W^{-1}}$ : $R_{ra}\leq2{,}75\ \mathrm{K\cdot W^{-1}}$. Sans radiateur, un boîtier TO-220 fait environ $60\ \mathrm{K\cdot W^{-1}}$ : $1{,}4$ W au plus.}
+  \condition{régime permanent. Impulsion brève : la capacité thermique aide, lire l'impédance $Z_{th}(t)$ du constructeur.}
+  \avec{$T_j$ jonction, $T_a$ air ; $R_{jb}$ jonction-boîtier, $R_{br}$ boîtier-radiateur, $R_{ra}$ radiateur-air, en $\mathrm{K\cdot W^{-1}}$.}
+  \dessin{Physique/interrupteur_thermique}
+  \voir{transfert-resistances, conv-pertes, transfert-ailette}
+  \motscles{radiateur, dissipateur, résistance thermique, jonction, échauffement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interrupteur-mos-igbt}{MOS ou IGBT : pertes de conduction}
+  \nature{formule}
+  \colonnes{Composant}{Pertes de conduction}{}
+  \ligne{MOS}{}{P=R_{DS}\,I_{\mathrm{eff}}^2}{}
+  \ligne{IGBT}{}{P=V_0\,\langle i\rangle+r\,I_{\mathrm{eff}}^2}{}
+  \ligne{Égalité, courant constant}{}{I=\frac{V_0}{R_{DS}-r}}{}
+  \texte{MOS en dessous de ce courant, IGBT au-dessus. $R_{DS}$ croît avec la tension tenue et double presque de $25$ à $125\ ^\circ\mathrm{C}$, ce qui permet la mise en parallèle.}
+  \avec{Figure : $R_{DS}=50\ \mathrm{m\Omega}$, $V_0=0{,}9$ V, $r=15\ \mathrm{m\Omega}$ : $26$ A.}
+  \dessin{Physique/interrupteur_mos_igbt}
+  \voir{conv-pertes, interrupteur-choix}
+  \motscles{RDSon, tension de déchet, choix du transistor, mise en parallèle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interrupteur-surtension}{Surtension à l'ouverture, circuit d'amortissement}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Surtension}{}{\Delta u=\ell_p\,\abs{\frac{\dd i}{\dd t}}}{$20$ nH, $100$ A en $50$ ns : $40$ V}
+  \ligne{Oscillation}{}{f_p=\frac{1}{2\pi\sqrt{\ell_p\,C_p}}}{$20$ nH, $500$ pF : $50$ MHz}
+  \ligne{Amortisseur RC}{}{r\approx\sqrt{\frac{\ell_p}{C_p}},\quad C\approx3\ \text{à}\ 5\,C_p}{$6{,}3\ \Omega$, $2{,}2$ nF}
+  \ligne{Pertes dans l'amortisseur}{}{P=C\,E^2\,f}{$48$ V, $100$ kHz : $0{,}5$ W}
+  \ligne{Commande de grille}{}{P_g=Q_g\,V_g\,f}{$100$ nC, $12$ V, $100$ kHz : $0{,}12$ W}
+  \texte{L'oscillation s'ajoute à $\Delta u$ : sur la figure, $152$ V de crête sans amortisseur, $113$ V avec. Avant tout, raccourcir la boucle parcourue par le courant coupé, et placer un condensateur au plus près.}
+  \avec{$\ell_p$ inductance parasite de la maille, environ $10$ nH par centimètre de fil ; $C_p$ capacité de sortie du transistor ; $E$ tension bloquée ; $Q_g$ charge de grille, $V_g$ tension de grille. Figure : exemple du tableau, $E=48$ V ; tiretés fins, $E$ et $E+\Delta u$.}
+  \dessin{Physique/interrupteur_surtension}
+  \voir{conv-regles-sources, elec-rlc}
+  \motscles{snubber, inductance parasite, oscillation, grille, câblage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interrupteur-commutation-douce}{Commutation dure, commutation douce}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Dure : $u$ et $i$ sont grands ensemble pendant la commutation. Douce : un circuit résonant amène l'un des deux à zéro avant de commuter.}
+  \formule{f_r=\frac{1}{2\pi\sqrt{L_r\,C_r}}}
+  \formule{Z_r=\sqrt{\frac{L_r}{C_r}}}
+  \texte{Zéro de tension (ZVS) : pour les MOS, dont la capacité de sortie se décharge sans perte. Zéro de courant (ZCS) : pour les IGBT, dont le courant traîne à l'ouverture. Gain : pertes de commutation presque nulles, donc fréquence plus haute.}
+  \dessin{Physique/interrupteur_commutation}
+  \voir{conv-pertes, induction-chauffage}
+  \motscles{ZVS, ZCS, résonance, LLC, plaque à induction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interrupteur-choix}{Choisir un interrupteur commandé}
+  \nature{propriété}
+  \colonnes{Composant}{Tension, courant}{Fréquence, emploi}
+  \ligne{Thyristor}{}{10\ \mathrm{kV},\ 5\ \mathrm{kA}}{$50$ Hz ; réseau, très forte puissance}
+  \ligne{IGBT}{}{0{,}6\ \text{à}\ 6{,}5\ \mathrm{kV},\ 3\ \mathrm{kA}}{$2$ à $50$ kHz ; traction, variateurs}
+  \ligne{MOS silicium}{}{20\ \text{à}\ 900\ \mathrm V,\ 200\ \mathrm A}{$50$ kHz à $1$ MHz ; alimentations}
+  \ligne{MOS en carbure de silicium}{}{0{,}65\ \text{à}\ 3{,}3\ \mathrm{kV}}{$20$ à $500$ kHz ; véhicule, solaire}
+  \ligne{Transistor au nitrure de gallium}{}{100\ \text{à}\ 650\ \mathrm V}{jusqu'à $10$ MHz ; chargeurs compacts}
+  \texte{Marge usuelle : tenue en tension d'au moins $1{,}5$ fois la tension bloquée. Ordres de grandeur en 2026.}
+  \dessin{Physique/interrupteur_domaines}
+  \voir{conv-interrupteurs-usuels, conv-transistor}
+  \motscles{SiC, GaN, IGBT, MOSFET, grand gap, tenue en tension}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transformateur réel}
+
+\begin{fiche}{transfo-boucherot}{Formule de Boucherot}
+  \nature{formule}
+  \formule{U_1=\frac{2\pi}{\sqrt2}\,N_1\,f\,\hat B\,S\approx4{,}44\,N_1\,f\,\hat B\,S}
+  \texte{La tension impose $\hat B$, pas le courant. Trop de tension, ou une fréquence trop basse : saturation. Créneau de tension : remplacer $4{,}44$ par $4$.}
+  \condition{tension sinusoïdale ; résistance et fuites du primaire négligées.}
+  \avec{$U_1$ valeur efficace ; $S$ section de fer. $230$ V, $50$ Hz, $\hat B=1{,}5$ T, $S=10\ \mathrm{cm^2}$ : $N_1=690$ spires.}
+  \voir{induction-faraday, induction-transformateur, transfo-dimensions}
+  \motscles{4,44, saturation, nombre de spires, tôles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{transfo-schema}{Schéma équivalent}
+  \nature{formule}
+  \texte{Un transformateur parfait, plus ce qui lui manque : pertes fer et courant magnétisant au primaire ; résistances et fuites des deux enroulements, ramenées au secondaire.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Tension en charge}{}{\underline{U_2}=m\,\underline{U_1}-(R_s+\jj X_s)\,\underline{I_2}}{}
+  \ligne{Résistance totale}{}{R_s=R_2+m^2R_1}{}
+  \ligne{Fuites totales}{}{X_s=X_2+m^2X_1}{}
+  \texte{Ramener au primaire : diviser par $m^2$.}
+  \condition{hypothèse de Kapp : courant à vide petit devant le courant nominal ; régime sinusoïdal, non saturé.}
+  \avec{$m=\frac{n_2}{n_1}=\frac{U_{20}}{U_1}$ ; $R_1$, $R_2$ résistances, $X_1$, $X_2$ réactances de fuite ; $R_f=\frac{U_1^2}{P_{\text{fer}}}$, $X_m$ réactance magnétisante.}
+  \dessin{Physique/transfo_schema}
+  \voir{induction-transformateur, transfo-essais}
+  \motscles{Kapp, inductance de fuite, ramener au secondaire, courant à vide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-chute-de-tension}{Chute de tension en charge}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{En distribution}
+  \ligne{Chute de tension}{}{\Delta U_2=U_{20}-U_2\approx(R_s\cos\varphi_2+X_s\sin\varphi_2)\,I_2}{}
+  \ligne{Tension de court-circuit}{}{u_{cc}=\frac{\sqrt{R_s^2+X_s^2}\;I_{2n}}{U_{20}}}{$4$ à $6\ \%$}
+  \ligne{Courant de défaut}{}{I_{2cc}=\frac{I_{2n}}{u_{cc}}}{$17$ à $25\,I_{2n}$}
+  \texte{Charge capacitive, $\varphi_2<0$ : la chute peut être négative, la tension monte.}
+  \condition{$\Delta U_2\ll U_{20}$.}
+  \avec{$\varphi_2$ avance de $\underline{U_2}$ sur $\underline{I_2}$, positive sur charge inductive.}
+  \dessin{Physique/transfo_kapp}
+  \voir{transfo-schema}
+  \motscles{diagramme de Kapp, régulation, court-circuit, tension de court-circuit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-rendement}{Rendement d'un transformateur}
+  \nature{formule}
+  \formule{\eta=\frac{U_2\,I_2\cos\varphi_2}{U_2\,I_2\cos\varphi_2+P_{\text{fer}}+R_s\,I_2^2}}
+  \texte{Maximum quand pertes fer et pertes Joule sont égales :}
+  \formule{I_2=\sqrt{\frac{P_{\text{fer}}}{R_s}}}
+  \texte{Règle valable pour tout convertisseur dont les pertes s'écrivent $P_0+a\,I+b\,I^2$ : l'optimum est $I=\sqrt{\frac{P_0}{b}}$, quel que soit $a$.}
+  \texte{Ordres de grandeur : $90$ à $95\ \%$ à $1$ kVA, $98$ à $99\ \%$ à $1$ MVA, $99{,}7\ \%$ à $1$ GVA.}
+  \avec{Figure : $1$ kVA, $P_{\text{fer}}=25$ W, pertes Joule nominales $26$ W.}
+  \dessin{Physique/transfo_rendement}
+  \voir{mcc-rendement, alim-lineaire}
+  \motscles{pertes fer, pertes cuivre, rendement maximal, charge optimale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-pertes-fer}{Pertes dans le fer}
+  \nature{formule}
+  \colonnes{Pertes, par unité de volume}{Expression}{Remède}
+  \ligne{Hystérésis}{}{p_h=k_h\,f\,\hat B^{\,n}\quad(n\approx1{,}6\ \text{à}\ 2)}{matériau doux, cycle étroit}
+  \ligne{Courants de Foucault}{}{p_F=\frac{\pi^2\,a^2\,f^2\,\hat B^2}{6\,\rho}}{tôles minces, isolées ; silicium ; ferrite}
+  \texte{Tôle de $0{,}35$ mm, $1{,}5$ T, $50$ Hz : $p_F=2{,}4\ \mathrm{kW\cdot m^{-3}}$, soit $0{,}3\ \mathrm{W\cdot kg^{-1}}$ ; au total, $1$ à $3\ \mathrm{W\cdot kg^{-1}}$. Au-dessus de $10$ kHz : ferrites, $\hat B\approx0{,}1$ à $0{,}2$ T.}
+  \texte{À tension et fréquence données, les pertes fer ne dépendent pas de la charge.}
+  \condition{champ sinusoïdal, uniforme dans l'épaisseur : $a$ petit devant l'épaisseur de peau.}
+  \avec{$a$ épaisseur des tôles, en m ; $\rho$ résistivité, $4{,}8\cdot10^{-7}\ \Omega\cdot\mathrm m$ pour le fer au silicium ; $k_h$ constante du matériau (Steinmetz). Figure : $\vv B$ s'enfonce et croît ; dans les tôles, les boucles enferment peu de flux.}
+  \dessin{Physique/transfo_toles}
+  \voir{magnetostatique-hysteresis, induction-foucault}
+  \motscles{Steinmetz, tôles feuilletées, ferrite, fer au silicium, W/kg}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-triphase}{Transformateur triphasé, couplages}
+  \nature{formule}
+  \colonnes{Couplage}{Rapport $U_{20}/U_1$}{Emploi}
+  \ligne{Étoile-étoile, Yy}{}{m}{haute tension}
+  \ligne{Triangle-étoile, Dy}{}{\sqrt3\,m}{distribution, neutre disponible}
+  \ligne{Étoile-triangle, Yd}{}{\frac{m}{\sqrt3}}{sortie des alternateurs}
+  \ligne{Triangle-triangle, Dd}{}{m}{fort courant}
+  \ligne{Étoile-zigzag, Yz}{}{\frac{\sqrt3}{2}\,m}{charges déséquilibrées}
+  \texte{Indice horaire : retard de la basse tension sur la haute, en heures de $30$°. Dyn11 : retard de $330$°, donc avance de $30$°. Mise en parallèle : mêmes tensions, mêmes $u_{cc}$, indices compatibles.}
+  \avec{$m=\frac{n_2}{n_1}$ spires d'une colonne ; $U$ tensions composées ; minuscule, basse tension ; n, neutre sorti.}
+  \dessin{Physique/transfo_couplage}
+  \voir{elec-triphase, asynchrone-couplage}
+  \motscles{Dyn11, indice horaire, étoile, triangle, zigzag, distribution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-autotransformateur}{Autotransformateur}
+  \nature{formule}
+  \formule{\frac{U_2}{U_1}=\frac{I_1}{I_2}=\frac{N_2}{N_1}=m}
+  \texte{La partie commune ne porte que $I_2-I_1$. La taille est celle d'un transformateur de puissance}
+  \formule{S_d=(1-m)\,U_1\,I_1\quad(m<1)}
+  \texte{Très avantageux quand les deux tensions sont proches : $400/225$ kV, démarreurs, tension réglable par curseur. Aucune isolation entre primaire et secondaire.}
+  \condition{parfait, courant à vide négligé.}
+  \avec{$S_d$ puissance de dimensionnement, en VA ; élévateur : $1-\frac1m$.}
+  \dessin{Physique/transfo_auto}
+  \voir{induction-transformateur}
+  \motscles{variac, prise intermédiaire, isolation, interconnexion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-dimensions}{Taille d'un transformateur}
+  \nature{formule}
+  \formule{S=2{,}22\,k_b\,f\,\hat B\,J\;S_f\,S_w}
+  \texte{Produit des aires proportionnel à la puissance, inversement à la fréquence : c'est pourquoi les alimentations découpent.}
+  \texte{Pour $100$ VA : $63\ \mathrm{cm^4}$ à $50$ Hz ($1{,}2$ T, $3\ \mathrm{A\cdot mm^{-2}}$), $0{,}28\ \mathrm{cm^4}$ à $100$ kHz ($0{,}1$ T, $4\ \mathrm{A\cdot mm^{-2}}$).}
+  \condition{tension sinusoïdale, deux enroulements de même densité de courant.}
+  \avec{$S$ puissance apparente, en VA ; $S_f$ section de fer, $S_w$ fenêtre de bobinage, en $\mathrm{m^2}$ ; $J$ densité de courant, en $\mathrm{A\cdot m^{-2}}$ ; $k_b\approx0{,}4$ part de cuivre dans la fenêtre.}
+  \voir{transfo-boucherot, conv-commutation}
+  \motscles{produit des aires, dimensionnement, fréquence, noyau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-courant-a-vide}{Courant à vide, courant d'appel}
+  \nature{propriété}
+  \texte{La tension impose un champ sinusoïdal ; la saturation déforme le courant, en pointes riches en harmonique $3$. En charge, ce courant ($1$ à $5\ \%$ de $I_n$) ne se voit plus.}
+  \texte{Appel : enclencher au passage par zéro de la tension double le flux, et la saturation demande $10$ à $20\,I_n$ pendant quelques périodes. Le plus favorable est d'enclencher au maximum de tension.}
+  \formule{\hat B_{\text{appel}}\approx2\hat B+B_r}
+  \avec{$B_r$ champ rémanent. Courbes : $\hat B=1{,}5$ T, $H=60\,B+9\,B^9$, en unités SI.}
+  \dessin{Physique/transfo_magnetisant}
+  \voir{transfo-boucherot, magnetostatique-hysteresis}
+  \motscles{enclenchement, saturation, harmonique trois, disjoncteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transfo-essais}{Essais à vide et en court-circuit}
+  \nature{méthode}
+  \texte{\textbf{À vide}, sous $U_{1n}$ : $I_2=0$, donc seules les pertes fer comptent. \textbf{En court-circuit}, sous tension très réduite, jusqu'à $I_{2n}$ : $\hat B$ est faible, donc seules les pertes Joule comptent.}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Rapport, à vide}{}{m=\frac{U_{20}}{U_{1n}}}{$0{,}21$}
+  \ligne{Pertes fer, à vide}{}{P_{\text{fer}}=P_{10}}{$25$ W}
+  \ligne{Résistance, court-circuit}{}{R_s=\frac{P_{1cc}}{I_{2cc}^2}}{$60\ \mathrm{m\Omega}$}
+  \ligne{Impédance, court-circuit}{}{Z_s=\frac{m\,U_{1cc}}{I_{2cc}}}{$0{,}10\ \Omega$}
+  \ligne{Fuites}{}{X_s=\sqrt{Z_s^2-R_s^2}}{$80\ \mathrm{m\Omega}$}
+  \texte{Le rendement en charge s'en déduit sans charger le transformateur : méthode des pertes séparées. Exemple, $230/48$ V, $1$ kVA : $P_{10}=25$ W ; $P_{1cc}=26$ W, $U_{1cc}=10$ V, $I_{2cc}=20{,}8$ A.}
+  \voir{transfo-schema, transfo-rendement, transfo-chute-de-tension}
+  \motscles{pertes séparées, essai à vide, court-circuit, identification}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{puissance-technique-chronogrammes}{Tracer les chronogrammes d'un convertisseur}
+  \nature{méthode}
+  \texte{1. Marquer les intervalles et, sur chacun, les interrupteurs fermés. 2. Écrire les tensions : interrupteur fermé, $0$ ; ouvert, par une loi des mailles. 3. Tension de bobine constante : courant en segment, de pente $\frac{u_L}{L}$, continu. 4. Courant de chaque interrupteur : celui de la source, ou zéro. 5. Contrôler $\langle u_L\rangle=0$ et $\langle i_C\rangle=0$.}
+  \formule{I_{\mathrm{eff},K}=\sqrt{\alpha\left(\langle i\rangle^2+\frac{\Delta i^2}{12}\right)}}
+  \texte{Valeur efficace dans un interrupteur qui conduit pendant $\alpha T$ : $\sqrt\alpha\,I$ si l'ondulation est petite.}
+  \avec{$\langle i\rangle$ et $\Delta i$ courant moyen et ondulation pendant la conduction.}
+  \voir{conv-technique-moyenne, conv-technique-interrupteurs, conv-ondulation}
+  \motscles{chronogramme, démarche, valeur efficace, intervalles de conduction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{puissance-technique-flyback}{Dimensionner un flyback}
+  \nature{méthode}
+  \texte{1. Choisir $\alpha\approx0{,}4$, d'où $m$. 2. Courant de crête par l'énergie de chaque période. 3. Bobine primaire. 4. Tenue du transistor.}
+  \formule{\hat I_1=\frac{2\,P}{\eta\,\alpha\,e}}
+  \formule{L_1=\frac{\alpha\,e}{\hat I_1\,f}}
+  \texte{Chargeur de $20$ W sous $12$ V, entrée $300$ V, $f=100$ kHz, $\alpha=0{,}4$, $\eta=0{,}85$ : $\hat I_1=0{,}39$ A, $L_1=3{,}1$ mH ; $m=\frac{12}{300}\cdot\frac{0{,}6}{0{,}4}=0{,}06$ ; transistor bloqué : $500$ V, plus la surtension de fuite : le prendre de $650$ à $800$ V.}
+  \condition{limite entre conduction continue et discontinue, seuil de la diode négligé.}
+  \voir{alim-flyback, interrupteur-surtension}
+  \motscles{chargeur, conception, courant de crête, inductance primaire}
+  \ajout
+\end{fiche}

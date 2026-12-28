@@ -1,0 +1,799 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Matériaux et structures}{Résistance des matériaux}
+
+\Rubrique{Contraintes et déformations}
+
+\begin{fiche}{rdm-sollicitations}{Sollicitations simples}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Sollicitation}{Contrainte}{Déformation}
+  \ligne{Traction, compression}{}{\sigma=\frac NS}{$\varepsilon=\dfrac{N}{E\,S}$}
+  \ligne{Cisaillement, en moyenne}{}{\tau=\frac TS}{$\gamma=\dfrac{T}{G\,S}$}
+  \ligne{Torsion, section circulaire}{}{\tau(r)=\frac{M_t}{I_0}\,r}{$\dfrac{\dd\theta}{\dd x}=\dfrac{M_t}{G\,I_0}$}
+  \ligne{Flexion}{}{\sigma(y)=-\frac{M_f}{I}\,y}{$\dfrac1R=\dfrac{M_f}{E\,I}$}
+  \avec{$N$, $T$ efforts normal et tranchant, en N ; $M_t$, $M_f$ moments de torsion et de flexion, en $\mathrm{N\cdot m}$ ; $S$ aire de la section, $I$ et $I_0$ moments quadratiques, en $\mathrm{m^4}$ ; $E$, $G$ modules, contraintes en Pa. $1\ \mathrm{MPa}=1\ \mathrm{N\cdot mm^{-2}}$.}
+  \dessin[13cm]{Physique/rdm_sollicitations}
+  \voir{rdm-cohesion, rdm-flexion, rdm-torsion, rdm-moments-usuels}
+  \motscles{traction, cisaillement, torsion, flexion, contrainte normale, contrainte tangentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-hooke}{Loi de Hooke en traction}
+  \nature{loi}
+  \niveau{L2}
+  \formule{\sigma=E\,\varepsilon\qquad\varepsilon=\frac{\Delta L}{L}}
+  \formule{\Delta L=\frac{N\,L}{E\,S}}
+  \texte{La barre est un ressort de raideur $k=\frac{E\,S}{L}$.}
+  \condition{petites déformations, sous la limite élastique $R_e$ ; section et effort constants, sinon $\Delta L=\int_0^L\frac{N\,\dd x}{E\,S}$.}
+  \avec{$E$ module d'Young, en Pa ; $\varepsilon$ sans unité. Acier : à $R_e=235\ \mathrm{MPa}$, $\varepsilon=0{,}11\,\%$, soit $1{,}1$ mm par mètre.}
+  \dessin{Physique/rdm_hooke}
+  \voir{rdm-materiaux, rdm-courbe-traction, milieux-hooke, point-ressorts}
+  \motscles{module d'Young, allongement, élasticité, raideur d'une barre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rdm-materiaux}{Propriétés de matériaux usuels}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{array}{l|ccccc}\text{à }20\ ^\circ\mathrm C&E\ (\mathrm{GPa})&\nu&R_e\ (\mathrm{MPa})&R_m\ (\mathrm{MPa})&\alpha\ (10^{-6}\,\mathrm{K^{-1}})\\ \hline
+    \text{Acier S235}&210&0{,}30&235&360&12\\
+    \text{Acier inox 304}&200&0{,}30&210&520&17\\
+    \text{Fonte grise}&110&0{,}26&\text{--}&250&11\\
+    \text{Aluminium 6061-T6}&69&0{,}33&240&300&23\\
+    \text{Cuivre recuit}&115&0{,}34&70&220&17\\
+    \text{Titane TA6V}&114&0{,}34&880&950&8{,}6\\
+    \text{Verre à vitre}&70&0{,}22&\text{--}&40&9\\
+    \text{Silice}&73&0{,}17&\text{--}&50&0{,}55\\
+    \text{Béton}&30&0{,}20&\text{--}&3&12\\
+    \text{Bois, selon le fil}&11&\text{--}&\text{--}&40&4\\
+    \text{Polyamide}&3&0{,}40&\text{--}&80&80\\
+    \text{Carbone-époxyde, fibres}&140&0{,}30&\text{--}&1600&0\\
+    \text{Caoutchouc}&0{,}01\text{ à }0{,}1&0{,}50&\text{--}&16&\text{--}\\
+    \text{Diamant}&1050&0{,}10&\text{--}&\text{--}&1\end{array}}
+  \texte{Module de cisaillement : $G=\frac{E}{2(1+\nu)}$, soit $81\ \mathrm{GPa}$ pour l'acier. Un traitement change $R_e$ et $R_m$, presque pas $E$.}
+  \texte{À masse égale, $\frac E\rho$ : acier, aluminium, titane et verre se valent, $26$ à $28\ \mathrm{MJ\cdot kg^{-1}}$ ; carbone-époxyde $88$.}
+  \avec{ordres de grandeur ; $\nu$ coefficient de Poisson, $R_e$ limite élastique, $R_m$ résistance à la traction, $\alpha$ dilatation linéique ; tiret : pas de limite élastique (fragile) ou sans objet. Béton : $30\ \mathrm{MPa}$ en compression. Verre et silice : $R_m$ dépend des défauts de surface.}
+  \dessin[11cm]{Physique/rdm_ashby}
+  \voir{rdm-securite, constantes-thermiques}
+  \motscles{module d'Young, coefficient de Poisson, limite élastique, dilatation, acier, aluminium, verre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-poisson}{Coefficient de Poisson}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\varepsilon_t=-\nu\,\varepsilon}
+  \formule{\frac{\Delta V}{V}=(1-2\nu)\,\varepsilon}
+  \texte{Une barre tirée s'amincit, et son volume augmente un peu.}
+  \avec{$\varepsilon$ allongement relatif dans l'axe, $\varepsilon_t$ en travers ; $-1<\nu<\frac12$ : métaux $0{,}3$, liège $0$, caoutchouc $0{,}5$ (volume constant).}
+  \dessin{Physique/rdm_poisson}
+  \voir{milieux-modules}
+  \motscles{contraction latérale, incompressible, variation de volume}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-cisaillement}{Cisaillement et distorsion}
+  \nature{loi}
+  \niveau{L2}
+  \formule{\tau=G\,\gamma}
+  \formule{G=\frac{E}{2(1+\nu)}}
+  \texte{$G\simeq0{,}38\,E$ pour les métaux. Le cisaillement change les angles, pas le volume.}
+  \condition{matériau isotrope, déformations élastiques petites.}
+  \avec{$\gamma$ distorsion, en rad : perte d'angle droit ; $G$ module de cisaillement, ou de Coulomb, en Pa.}
+  \dessin{Physique/rdm_cisaillement}
+  \voir{milieux-modules, rdm-assemblages}
+  \motscles{module de Coulomb, glissement, angle droit, module de cisaillement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-assemblages}{Boulon, rivet, clavette, poinçonnage}
+  \nature{formule}
+  \colonnes{Vérification}{Contrainte moyenne}{Remarque}
+  \ligne{Boulon ou rivet cisaillé}{}{\tau=\frac{F}{n\,m\,S}}{$n$ boulons, $m$ sections cisaillées par boulon}
+  \ligne{Matage du trou}{}{p=\frac{F}{n\,d\,e}}{surface projetée $d\,e$}
+  \ligne{Tôle percée, tirée}{}{\sigma=\frac{F}{(b-n'\,d)\,e}}{$n'$ trous dans la même ligne}
+  \ligne{Clavette sur un arbre}{}{\tau=\frac{2\,C}{d\,\ell\,a}}{largeur $a$, longueur $\ell$, couple $C$}
+  \ligne{Poinçonnage}{}{F=\pi\,d\,e\,\tau_r}{perce un trou ; $\tau_r\simeq0{,}8\,R_m$ pour un acier doux}
+  \avec{$d$ diamètre, $e$ épaisseur de la tôle, $b$ sa largeur. Comparer $\tau$ à $\frac{R_e}{\sqrt3\,s}$.}
+  \dessin[13cm]{Physique/rdm_assemblages}
+  \voir{rdm-securite}
+  \motscles{double cisaillement, matage, emporte-pièce, vis, assemblage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-thermique}{Dilatation libre, dilatation empêchée}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Libre : elle s'allonge, sans contrainte.}
+  \formule{\Delta L=\alpha\,L\,\Delta T}
+  \texte{Bridée entre deux points fixes : elle ne s'allonge pas, la contrainte ne dépend pas de $L$.}
+  \formule{\sigma=-E\,\alpha\,\Delta T}
+  \avec{$\alpha$ dilatation linéique, en $\mathrm{K^{-1}}$. Acier : $-2{,}5\ \mathrm{MPa}$ par kelvin ; rail bloqué, échauffé de $40$ K : $-100\ \mathrm{MPa}$.}
+  \dessin{Physique/rdm_thermique}
+  \voir{thermo-phases-condensees, milieux-thermoelasticite, rdm-flambement}
+  \motscles{joint de dilatation, contrainte thermique, rail, barre bridée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-reservoir}{Enveloppe mince sous pression}
+  \nature{formule}
+  \colonnes{Enveloppe}{Contrainte}{Remarque}
+  \ligne{Tube, sens circonférentiel}{}{\sigma_\theta=\frac{p\,R}{e}}{ouvre le tube en long}
+  \ligne{Tube fermé, sens axial}{}{\sigma_z=\frac{p\,R}{2\,e}}{deux fois moins}
+  \ligne{Sphère}{}{\sigma=\frac{p\,R}{2\,e}}{la même dans toutes les directions}
+  \texte{Couper en deux et équilibrer : $2\,\sigma_\theta\,e\,L=p\,2R\,L$ ; $\sigma_z\,2\pi R\,e=p\,\pi R^2$. Une saucisse éclate en long.}
+  \condition{$e\leq\frac{R}{10}$ ; sinon, tube épais.}
+  \avec{$p$ pression intérieure moins extérieure ; $R$ rayon, $e$ épaisseur. Bouteille de plongée, $200$ bar, $R=85$ mm, $300\ \mathrm{MPa}$ admis : $e=5{,}7$ mm.}
+  \dessin{Physique/rdm_reservoir}
+  \voir{milieux-tube-epais, fluides-technique-laplace}
+  \motscles{tuyau, chaudière, chaudronnerie, bouteille de gaz, formule des chaudières}
+  \ajout
+\end{fiche}
+
+\Rubrique{Flexion et torsion}
+
+\begin{fiche}{rdm-flexion}{Contrainte de flexion}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Contrainte}{}{\sigma(y)=-\frac{M_f}{I}\,y}{nulle sur la fibre moyenne}
+  \ligne{Contrainte maximale}{}{\sigma_{max}=\frac{\abs{M_f}}{I/v}}{à la fibre la plus loin de $G$}
+  \ligne{Section rectangulaire}{}{\sigma_{max}=\frac{6\,\abs{M_f}}{b\,h^2}}{doubler $h$ divise par quatre}
+  \ligne{Courbure de la poutre}{}{\frac1R=\frac{M_f}{E\,I}\simeq\frac{\dd^2y}{\dd x^2}}{la fibre moyenne ne s'allonge pas}
+  \texte{$M_f>0$ : tendue en bas, comprimée en haut.}
+  \avec{$I=I_{Gz}$ moment quadratique, $v$ distance de $G$ à la fibre la plus loin ; $\frac Iv$ module de flexion, en $\mathrm{m^3}$.}
+  \dessin{Physique/rdm_flexion}
+  \voir{rdm-moments-usuels, rdm-deformee}
+  \motscles{Navier, fibre neutre, module de flexion, courbure, moment fléchissant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-jourawski}{Cisaillement dans une poutre fléchie}
+  \nature{formule}
+  \texte{Formule de Jourawski :}
+  \formule{\tau(y)=\frac{T}{I\,b(y)}\int_{S'}y'\,\dd S}
+  \texte{Maximum, sur l'axe : rectangle $\frac32\,\frac TS$, disque $\frac43\,\frac TS$, profilé en I $\simeq\frac{T}{S_{\text{âme}}}$.}
+  \texte{Nul en haut et en bas, là où $\sigma$ est maximale. Négligeable si la poutre est longue. Rectangle : $\frac{\tau_{max}}{\sigma_{max}}=\frac hL$ sur deux appuis, charge répartie ; $\frac{h}{4L}$ pour une console, force au bout.}
+  \avec{$S'$ partie de la section au-delà de $y$, $b(y)$ largeur à cette hauteur.}
+  \dessin{Physique/rdm_jourawski}
+  \voir{rdm-flexion}
+  \motscles{effort tranchant, contrainte tangentielle, moment statique, âme, cisaillement longitudinal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-flexion-composee}{Flexion déviée, flexion et traction}
+  \nature{formule}
+  \texte{Les contraintes s'ajoutent :}
+  \formule{\sigma=\frac NS-\frac{M_z}{I_z}\,y+\frac{M_y}{I_y}\,z}
+  \texte{Force excentrée de $e$ : $M_f=F\,e$. Section rectangulaire comprimée partout si $e\leq\frac h6$, disque si $e\leq\frac d8$ : c'est le \textbf{noyau central}.}
+  \condition{axes $y$, $z$ principaux d'inertie de la section.}
+  \avec{le béton et la maçonnerie ne tiennent pas la traction : garder la force dans le tiers central.}
+  \dessin{Physique/rdm_noyau}
+  \voir{rdm-flexion, rdm-moments-definition}
+  \motscles{noyau central, tiers central, excentrement, superposition, poteau, barrage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-torsion}{Torsion d'un arbre circulaire}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Contrainte}{}{\tau(r)=\frac{M_t}{I_0}\,r}{nulle au centre}
+  \ligne{Maximale, arbre plein}{}{\tau_{max}=\frac{16\,M_t}{\pi\,d^3}}{$I_0=\dfrac{\pi\,d^4}{32}$}
+  \ligne{Maximale, arbre creux}{}{\tau_{max}=\frac{16\,M_t\,D}{\pi\,(D^4-d^4)}}{$I_0=\dfrac{\pi\,(D^4-d^4)}{32}$}
+  \ligne{Angle entre les bouts}{}{\theta=\frac{M_t\,L}{G\,I_0}}{en rad}
+  \avec{$M_t=\frac{\mathcal P}{\omega}$. $50$ kW à $1500\ \mathrm{tr\cdot min^{-1}}$ : $318\ \mathrm{N\cdot m}$, soit $d=32$ mm pour $50\ \mathrm{MPa}$. Arbre creux : plus léger à même résistance. Matériau fragile : il casse en hélice à $45^\circ$, comme une craie.}
+  \dessin{Physique/rdm_torsion}
+  \voir{rdm-cisaillement, rdm-technique-arbre}
+  \motscles{arbre de transmission, couple, barre de torsion, angle de torsion, moment polaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-torsion-minces}{Torsion des sections non circulaires}
+  \nature{formule}
+  \colonnes{Section}{Contrainte maximale}{Moment de torsion $J$}
+  \ligne{Tube mince fermé, Bredt}{}{\tau=\frac{M_t}{2\,A\,e}}{$J=\dfrac{4\,A^2}{\oint\frac{\dd s}{e}}$}
+  \ligne{Mince ouvert}{}{\tau=\frac{M_t\,e}{J}}{$J=\sum\dfrac{b\,e^3}3$}
+  \ligne{Carré, côté $c$}{}{\tau=4{,}81\,\frac{M_t}{c^3}}{$J=0{,}141\,c^4$}
+  \texte{Angle : $\theta=\frac{M_t\,L}{G\,J}$. Tube rond fendu en long : raideur divisée par $3\left(\frac Re\right)^2$, soit $300$ pour $R=10\,e$.}
+  \avec{$A$ aire entourée par la ligne moyenne, $e$ épaisseur, $b$ longueur de chaque paroi. La section ne reste plus plane : elle gauchit.}
+  \dessin{Physique/rdm_torsion_minces}
+  \voir{rdm-torsion}
+  \motscles{Bredt, Saint-Venant, gauchissement, profilé ouvert, caisson, tube fendu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-rotule-plastique}{Moment élastique, moment plastique}
+  \nature{formule}
+  \texte{Au premier point plastifié, puis section entière plastifiée :}
+  \formule{M_e=\frac Iv\,R_e\qquad M_p=k\,M_e}
+  \texte{Rectangle : $M_p=\frac{b\,h^2}{4}\,R_e$, $k=1{,}5$. Disque : $k=\frac{16}{3\pi}=1{,}70$. Profilé en I : $k\simeq1{,}15$.}
+  \texte{À $M_p$ la section tourne sans effort de plus : une \textbf{rotule plastique}. Ruine quand il y en a assez pour un mécanisme.}
+  \condition{matériau élastique, puis parfaitement plastique.}
+  \dessin{Physique/rdm_rotule}
+  \voir{rdm-flexion, milieux-plasticite}
+  \motscles{calcul à la ruine, module plastique, facteur de forme, plastification}
+  \ajout
+\end{fiche}
+
+\Rubrique{Moments quadratiques}
+
+\begin{fiche}{rdm-moments-usuels}{Moments quadratiques usuels}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Section}{Moment quadratique $I_{Gz}$}{Module $I/v$}
+  \ligne{Rectangle, hauteur $h$}{}{\frac{b\,h^3}{12}}{$\dfrac{b\,h^2}6$}
+  \ligne{Disque}{}{\frac{\pi\,d^4}{64}}{$\dfrac{\pi\,d^3}{32}$}
+  \ligne{Tube}{}{\frac{\pi\,(D^4-d^4)}{64}}{$\dfrac{\pi\,(D^4-d^4)}{32\,D}$}
+  \ligne{Tube mince}{}{\pi\,R^3\,e}{$\pi\,R^2\,e$}
+  \ligne{Profilé en I, en U, caisson}{}{\frac{b\,h^3-(b-a)\,h'^3}{12}}{$\dfrac{b\,h^3-(b-a)\,h'^3}{6\,h}$}
+  \ligne{Triangle}{}{\frac{b\,h^3}{36}}{$\dfrac{b\,h^2}{24}$, à la pointe}
+  \ligne{Ellipse}{}{\frac{\pi\,a\,b^3}{4}}{$\dfrac{\pi\,a\,b^2}4$}
+  \ligne{Demi-disque}{}{\left(\frac\pi8-\frac{8}{9\pi}\right)R^4=0{,}110\,R^4}{$0{,}191\,R^3$, au sommet}
+  \ligne{Carré, pointe en haut}{}{\frac{c^4}{12}}{$\dfrac{c^3}{6\sqrt2}$}
+  \avec{axe horizontal passant par $G$. $b$ largeur, $h$ hauteur ; profilé : $h'$ hauteur entre les semelles, $a$ épaisseur de l'âme (des deux pour un caisson) ; tube mince : rayon moyen $R$, épaisseur $e$ ; ellipse : demi-axes, $b$ vertical. Torsion d'un disque ou d'un tube : $I_0=2\,I_{Gz}$.}
+  \dessin[13cm]{Physique/rdm_sections}
+  \voir{rdm-moments-definition, solide-moments-usuels}
+  \motscles{inertie d'une section, rectangle, disque, tube, triangle, module de flexion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-huygens}{Huygens pour une section}
+  \nature{formule}
+  \niveau{L2}
+  \formule{I_\Delta=I_G+S\,d^2}
+  \texte{Section composée : découper en morceaux simples, puis}
+  \formule{y_G=\frac{\sum_iS_i\,y_i}{\sum_iS_i}\qquad I_{G}=\sum_i\left(I_{G_i}+S_i\,d_i^2\right)}
+  \avec{$d$ distance entre les deux axes parallèles ; trou : aire négative. T de la figure, semelle $8\times2$, âme $2\times6$ cm : $y_G=5{,}29$ cm depuis le bas, $I_G=151\ \mathrm{cm^4}$.}
+  \dessin{Physique/rdm_huygens_section}
+  \voir{solide-huygens, rdm-moments-usuels}
+  \motscles{Steiner, section en T, section composée, axes parallèles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rdm-profiles}{Profilés laminés usuels}
+  \nature{formule}
+  \formule{\begin{array}{l|ccccc}&h\times b\ (\mathrm{mm})&S\ (\mathrm{cm^2})&I_{max}\ (\mathrm{cm^4})&I_{max}/v\ (\mathrm{cm^3})&I_{min}\ (\mathrm{cm^4})\\ \hline
+    \text{IPE 100}&100\times55&10{,}3&171&34&16\\
+    \text{IPE 200}&200\times100&28{,}5&1943&194&142\\
+    \text{IPE 300}&300\times150&53{,}8&8356&557&604\\
+    \text{HEA 200}&190\times200&53{,}8&3692&389&1336\\
+    \text{HEB 200}&200\times200&78{,}1&5696&570&2003\end{array}}
+  \texte{IPE 300 et HEA 200 pèsent autant, $42\ \mathrm{kg\cdot m^{-1}}$. Poutre : IPE, haut et étroit. Poteau : HEA ou HEB, raide dans les deux sens. Masse par mètre d'acier : $0{,}785\,S$, avec $S$ en $\mathrm{cm^2}$.}
+  \dessin{Physique/rdm_profile}
+  \voir{rdm-technique-dimensionner}
+  \motscles{IPE, HEA, HEB, poutrelle, acier de construction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-moments-definition}{Moment quadratique}
+  \nature{définition}
+  \niveau{L2}
+  \formule{I_{Gz}=\int_Sy^2\,\dd S\qquad I_{Gy}=\int_Sz^2\,\dd S}
+  \formule{I_0=\int_Sr^2\,\dd S=I_{Gy}+I_{Gz}}
+  \texte{Rayon de giration : $i=\sqrt{\frac IS}$ ; rectangle $\frac{h}{\sqrt{12}}$, disque $\frac d4$.}
+  \texte{Produit $I_{yz}=\int_Syz\,\dd S$ : nul dès qu'un des axes est de symétrie ; les axes sont alors principaux.}
+  \avec{en $\mathrm{m^4}$ ; purement géométrique, à ne pas confondre avec un moment d'inertie, en $\mathrm{kg\cdot m^2}$.}
+  \dessin{Physique/rdm_moment_quadratique}
+  \voir{rdm-moments-usuels, solide-matrice-inertie}
+  \motscles{moment polaire, rayon de giration, inertie de section, axes principaux}
+  \ajout
+\end{fiche}
+
+\Rubrique{Efforts intérieurs}
+
+\begin{fiche}[large]{rdm-diagrammes}{Diagrammes usuels}
+  \nature{formule}
+  \texte{Effort tranchant $T$ en bleu, moment fléchissant $M_f$ en orange. Le plus grand $\abs{M_f}$ fixe la section : au milieu sur deux appuis, à l'encastrement pour une console.}
+  \dessin[13cm]{Physique/rdm_diagrammes}
+  \avec{charges vers le bas ; $M_f>0$ : poutre tendue en bas. Certains cours comptent $T$ avec le signe contraire.}
+  \voir{rdm-equilibre-local, rdm-fleches, rdm-technique-coupure}
+  \motscles{effort tranchant, moment fléchissant, console, deux appuis}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-equilibre-local}{Équilibre d'une tranche de poutre}
+  \nature{formule}
+  \formule{\frac{\dd T}{\dd x}=-q(x)\qquad\frac{\dd M_f}{\dd x}=-T}
+  \formule{\frac{\dd^2M_f}{\dd x^2}=q}
+  \colonnes{Charge}{Effort tranchant}{Moment fléchissant}
+  \ligne{Aucune}{}{T\ \text{constant}}{droite}
+  \ligne{Uniforme}{}{T\ \text{affine}}{parabole}
+  \ligne{Force ponctuelle}{}{T\ \text{saute de }F}{point anguleux}
+  \ligne{Couple ponctuel}{}{T\ \text{continu}}{saute de $C$}
+  \texte{$M_f$ est extrême là où $T=0$ ou change de signe. Articulation ou bout libre : $M_f=0$.}
+  \avec{$q$ charge par mètre, algébrique vers le haut ; pour une charge $p$ vers le bas, $q=-p$. $T$ et $M_f$ : action de la droite sur la gauche.}
+  \dessin{Physique/rdm_tranche}
+  \voir{rdm-cohesion}
+  \motscles{relation entre T et M, charge répartie, équation d'équilibre, saut}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-cohesion}{Torseur de cohésion}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Poutre coupée en $G$ : action de la partie droite $E_+$ sur la partie gauche $E_-$, réduite en $G$.}
+  \formule{[\mathcal T_{coh}]=[\mathcal T_{E_+\to E_-}]=-[\mathcal T_{\text{ext}\to E_-}]=[\mathcal T_{\text{ext}\to E_+}]}
+  \formule{[\mathcal T_{coh}]=\begin{bmatrix}N&M_t\\ T_y&M_{fy}\\ T_z&M_{fz}\end{bmatrix}_{(G\,;x,y,z)}}
+  \texte{$N$ seul : traction ; $T$ : cisaillement ; $M_t$ : torsion ; $M_f$ : flexion, pure si $T=0$.}
+  \avec{$x$ le long de la poutre, vers la droite. Première colonne : résultante ; seconde : moment en $G$. Problème plan : $T=T_y$, $M_f=M_{fz}$.}
+  \dessin{Physique/rdm_cohesion}
+  \voir{solide-torseurs, rdm-sollicitations, rdm-technique-coupure}
+  \motscles{effort normal, effort tranchant, moment fléchissant, moment de torsion, coupure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-appuis}{Appuis d'une poutre plane}
+  \nature{définition}
+  \niveau{L2}
+  \colonnes{Appui}{Actions transmises}{Conditions sur la déformée}
+  \ligne{Appui simple}{}{Y}{$y=0$ ; au bout, $M_f=0$}
+  \ligne{Articulation}{}{X,\ Y}{$y=0$ ; au bout, $M_f=0$}
+  \ligne{Encastrement}{}{X,\ Y,\ M}{$y=0$, $y'=0$}
+  \ligne{Bout libre}{}{\text{aucune}}{$M_f=0$, $T=0$}
+  \texte{Degré d'hyperstatisme : inconnues d'appui moins $3$, par poutre. $0$ : isostatique, les équations de la statique suffisent. Console : $3-3=0$ ; biencastrée : $6-3=3$.}
+  \dessin[10cm]{Physique/rdm_appuis}
+  \voir{rdm-technique-hyperstatique}
+  \motscles{isostatique, hyperstatique, encastrement, rotule, conditions aux limites}
+  \ajout
+\end{fiche}
+
+\Rubrique{Flèches et vibrations des poutres}
+
+\begin{fiche}[large]{rdm-fleches}{Flèches des poutres usuelles}
+  \nature{formule}
+  \texte{Sur la figure : flèche maximale $f$ et plus grand moment fléchissant $M$, en valeur absolue.}
+  \dessin[13cm]{Physique/rdm_fleches}
+  \texte{Lieux : force décalée ($a\geq b$), $f$ en $x=\sqrt{\frac{L^2-b^2}{3}}$, et $\frac{F\,a^2b^2}{3\,EI\,L}$ sous la force. Encastrée d'un côté, appuyée de l'autre : $M$ à l'encastrement, $f$ à $0{,}58\,L$ (charge répartie) ou $0{,}55\,L$ (force au milieu).}
+  \texte{Pente au bout de la console : $\frac{F\,L^2}{2\,EI}$, $\frac{p\,L^3}{6\,EI}$, $\frac{C\,L}{EI}$. Sur deux appuis, aux appuis : $\frac{F\,L^2}{16\,EI}$, $\frac{p\,L^3}{24\,EI}$.}
+  \avec{$F$ force, $p$ charge par mètre, $C$ couple ; $EI$ constant ; cisaillement négligé. Flèche admise dans un bâtiment : $\frac{L}{300}$ environ.}
+  \voir{rdm-superposition, rdm-deformee, rdm-diagrammes}
+  \motscles{console, deux appuis, biencastrée, formulaire de poutres, déformée, flexion trois points}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-deformee}{Équation de la déformée}
+  \nature{formule}
+  \formule{E\,I\,\frac{\dd^2y}{\dd x^2}=M_f(x)}
+  \formule{\frac{\dd^2}{\dd x^2}\left(E\,I\,\frac{\dd^2y}{\dd x^2}\right)=q(x)}
+  \texte{Intégrer deux fois ; constantes par les appuis, raccord de $y$ et $y'$ entre deux tronçons.}
+  \condition{petites rotations, poutre longue ($L\geq10\,h$). Sinon le cisaillement ajoute de la flèche : au milieu de deux appuis, $\frac{F\,L}{4\,G\,S_r}$, avec $S_r=\frac56\,S$ pour un rectangle.}
+  \avec{$y$ vers le haut, $\frac{\dd y}{\dd x}$ rotation de la section, $q=-p$ pour une charge vers le bas.}
+  \dessin{Physique/rdm_deformee}
+  \voir{rdm-appuis, rdm-technique-integration, rdm-fleches}
+  \motscles{Euler-Bernoulli, Timoshenko, double intégration, section réduite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-raideurs}{Raideurs usuelles}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Élément}{Raideur}{Déplacement}
+  \ligne{Barre en traction}{}{\frac{E\,S}{L}}{du bout}
+  \ligne{Lame encastrée, force au bout}{}{\frac{3\,E\,I}{L^3}}{du bout}
+  \ligne{Poutre sur deux appuis}{}{\frac{48\,E\,I}{L^3}}{du milieu}
+  \ligne{Poutre biencastrée}{}{\frac{192\,E\,I}{L^3}}{du milieu}
+  \ligne{Lame encastrée, bout guidé}{}{\frac{12\,E\,I}{L^3}}{du bout, sans rotation}
+  \ligne{Barre de torsion}{}{\frac{G\,I_0}{L}}{en $\mathrm{N\cdot m\cdot rad^{-1}}$}
+  \ligne{Ressort hélicoïdal}{}{\frac{G\,d^4}{8\,n\,D^3}}{fil de diamètre $d$, $n$ spires de diamètre $D$}
+  \texte{Un ressort hélicoïdal travaille en torsion, $M_t=\frac{F\,D}{2}$ ; $\tau_{max}\simeq\frac{8\,F\,D}{\pi\,d^3}$.}
+  \avec{$F=k\,\delta$. Acier, $d=2$ mm, $D=16$ mm, $n=10$ : $k=3{,}9\ \mathrm{N\cdot mm^{-1}}$.}
+  \dessin{Physique/rdm_ressort}
+  \voir{point-ressorts, rdm-fleches}
+  \motscles{ressort, lame de ressort, souplesse, rigidité, spire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-vibrations}{Fréquences propres de flexion}
+  \nature{formule}
+  \formule{f_n=\frac{(\beta_nL)^2}{2\pi\,L^2}\,\sqrt{\frac{E\,I}{\rho\,S}}}
+  \colonnes{Poutre}{$\beta_nL$}{Équation}
+  \ligne{Console}{}{1{,}875\ ;\ 4{,}694\ ;\ 7{,}855}{$\cos u\,\ch u=-1$}
+  \ligne{Deux appuis}{}{n\,\pi}{$\sin u=0$}
+  \ligne{Encastrée, appuyée}{}{3{,}927\ ;\ 7{,}069\ ;\ 10{,}210}{$\tan u=\th u$}
+  \ligne{Biencastrée, ou libre aux deux bouts}{}{4{,}730\ ;\ 7{,}853\ ;\ 10{,}996}{$\cos u\,\ch u=1$}
+  \texte{Section rectangulaire : $f_1=0{,}162\,\frac{h}{L^2}\sqrt{\frac E\rho}$ pour une console ; en $\frac{1}{L^2}$, et non en $\frac1L$ comme une corde. Les fréquences ne sont pas $f_1$, $2f_1$, $3f_1$ : $f_1$, $4f_1$, $9f_1$ sur deux appuis, $f_1$, $6{,}3f_1$, $17{,}5f_1$ pour une console.}
+  \avec{$\rho$ masse volumique, $h$ épaisseur dans le sens de la vibration ; équation $EI\,\frac{\dpar^4y}{\dpar x^4}+\rho S\,\frac{\dpar^2y}{\dpar t^2}=0$. Réglet d'acier de $1$ mm, $L=20$ cm : $21$ Hz. Pointe de microscope à force atomique, silicium, $125\times4\ \mu\mathrm m$ : $350$ kHz.}
+  \dessin[13cm]{Physique/rdm_modes}
+  \voir{corde-modes, son-tuyaux}
+  \motscles{modes propres, lame vibrante, diapason, AFM, résonance d'une poutre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-superposition}{Principe de superposition}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Efforts, contraintes et flèches dus à plusieurs charges sont les sommes de ceux que chacune donne seule.}
+  \formule{f=\frac{5\,p\,L^4}{384\,EI}+\frac{F\,L^3}{48\,EI}}
+  \condition{élasticité linéaire et petits déplacements ; faux pour le flambement, la plasticité et l'énergie.}
+  \dessin{Physique/rdm_superposition}
+  \voir{rdm-fleches, rdm-technique-hyperstatique}
+  \motscles{linéarité, additionner les flèches, cas de charge}
+  \ajout
+\end{fiche}
+
+\Rubrique{Essais, rupture et dimensionnement}
+
+\begin{fiche}{rdm-courbe-traction}{Essai de traction}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{Sens}
+  \ligne{Contrainte conventionnelle}{}{\sigma=\frac{F}{S_0}}{section de départ}
+  \ligne{Limite élastique}{}{R_e\ \text{ou}\ R_{p0{,}2}}{$0{,}2\,\%$ de déformation restante}
+  \ligne{Résistance à la traction}{}{R_m=\frac{F_{max}}{S_0}}{la striction commence}
+  \ligne{Allongement à la rupture}{}{A\,\%=100\,\frac{L_u-L_0}{L_0}}{ductile s'il dépasse $5\,\%$}
+  \ligne{Coefficient de striction}{}{Z\,\%=100\,\frac{S_0-S_u}{S_0}}{}
+  \ligne{Contrainte et déformation vraies}{}{\sigma_v=\sigma\,(1+\varepsilon),\quad\varepsilon_v=\ln(1+\varepsilon)}{avant striction, volume constant}
+  \texte{Écrouissage : $\sigma_v=K\,\varepsilon_v^{\,n}$. La striction démarre quand $\frac{\dd\sigma_v}{\dd\varepsilon_v}=\sigma_v$ (Considère), donc à $\varepsilon_v=n$.}
+  \avec{figure : acier doux S235, allure ; palier de $R_e$, montée jusqu'à $R_m$, chute par striction ; un matériau fragile casse sans prévenir.}
+  \dessin{Physique/rdm_courbe_traction}
+  \voir{rdm-hooke, rdm-materiaux, milieux-plasticite}
+  \motscles{limite d'élasticité, striction, ductile, fragile, éprouvette, Considère, Hollomon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-securite}{Condition de résistance, coefficient de sécurité}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\sigma_{max}\leq R_{pe}=\frac{R_e}{s}}
+  \formule{\tau_{max}\leq\frac{R_{eg}}{s}\qquad R_{eg}=\frac{R_e}{2}\ \text{ou}\ \frac{R_e}{\sqrt3}}
+  \texte{$\frac12$ avec Tresca, $\frac{1}{\sqrt3}=0{,}58$ avec von Mises. Matériau fragile : $R_m$ au lieu de $R_e$, et $s$ plus grand.}
+  \avec{$s$ usuels : charpente $1{,}5$ ; machine $2$ à $4$ ; ascenseur, câble de levage $5$ à $12$ ; aéronautique $1{,}5$ sur la rupture. Concentration de contraintes et fatigue comptées à part.}
+  \dessin{Physique/rdm_securite}
+  \voir{milieux-von-mises, milieux-tresca, rdm-concentration}
+  \motscles{résistance pratique, contrainte admissible, limite au glissement, dimensionnement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-concentration}{Concentration de contraintes}
+  \nature{formule}
+  \formule{\sigma_{max}=K_t\,\sigma_{nom}}
+  \colonnes{Forme}{Coefficient}{Remarque}
+  \ligne{Petit trou rond}{}{K_t=3}{aux deux bouts du diamètre perpendiculaire à la traction}
+  \ligne{Trou elliptique}{}{K_t=1+2\,\frac ab=1+2\,\sqrt{\frac a\rho}}{$a$ en travers de la traction, $\rho$ rayon au bout}
+  \ligne{Épaulement, gorge, entaille}{}{K_t\simeq1{,}5\ \text{à}\ 3}{abaques ; arrondir les angles}
+  \texte{Sur la ligne $\theta=90^\circ$ d'un trou rond de rayon $a$ :}
+  \formule{\frac{\sigma}{\sigma_0}=1+\frac{a^2}{2\,r^2}+\frac{3\,a^4}{2\,r^4}}
+  \condition{élastique, trou petit devant la plaque. Un métal ductile se plastifie au bord et redistribue ; un matériau fragile casse là. En fatigue, tout compte.}
+  \dessin{Physique/rdm_concentration}
+  \voir{milieux-kirsch, rdm-tenacite}
+  \motscles{Kt, trou, congé, entaille, Kirsch, Inglis}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-tenacite}{Fissure, ténacité}
+  \nature{formule}
+  \formule{K_I=Y\,\sigma\,\sqrt{\pi\,a}\qquad\text{rupture si}\ K_I=K_{Ic}}
+  \texte{Énergie, Griffith : la fissure avance si elle libère plus que ne coûtent ses deux surfaces.}
+  \formule{G=\frac{K_I^2}{E}=2\,\gamma_s}
+  \formule{\begin{array}{l|c}&K_{Ic}\ (\mathrm{MPa\cdot m^{1/2}})\\ \hline
+    \text{Verre}&0{,}7\text{ à }0{,}8\\
+    \text{Béton}&0{,}2\text{ à }1{,}4\\
+    \text{Alumine}&3\text{ à }5\\
+    \text{Alliage d'aluminium}&14\text{ à }35\\
+    \text{Acier très résistant}&50\\
+    \text{Alliage de titane}&84\text{ à }107\end{array}}
+  \avec{fissure de longueur $2a$ en plein milieu, $Y=1$ ; débouchante de longueur $a$, $Y=1{,}12$. $\gamma_s$ énergie de surface, en $\mathrm{J\cdot m^{-2}}$ ; déformations planes : $E\to\frac{E}{1-\nu^2}$ ; métal : la plasticité domine $2\gamma_s$. Verre rayé sur $100\ \mu\mathrm m$ : il casse vers $40\ \mathrm{MPa}$.}
+  \dessin{Physique/rdm_fissure}
+  \voir{rdm-concentration}
+  \motscles{facteur d'intensité de contrainte, Griffith, Irwin, rupture fragile, KIc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-fatigue}{Fatigue}
+  \nature{formule}
+  \colonnes{Loi}{Expression}{Usage}
+  \ligne{Basquin}{}{\sigma_a=\sigma_f'\,(2N)^b}{$b\simeq-0{,}1$ ; droite en échelles logarithmiques}
+  \ligne{Limite d'endurance}{}{\sigma_D\simeq0{,}5\,R_m}{aciers ; l'aluminium n'en a pas}
+  \ligne{Goodman, moyenne non nulle}{}{\frac{\sigma_a}{\sigma_D}+\frac{\sigma_m}{R_m}=1}{Soderberg : $R_e$ au lieu de $R_m$}
+  \ligne{Miner, cycles variés}{}{\sum_i\frac{n_i}{N_i}=1}{rupture}
+  \ligne{Paris, fissure}{}{\frac{\dd a}{\dd N}=C\,(\Delta K)^m}{$m\simeq3$ à $4$ pour les métaux}
+  \avec{$\sigma_a$ amplitude, $\sigma_m$ moyenne du cycle ; $N$ nombre de cycles à la rupture. Une pièce casse sous $R_e$ après assez de cycles ; surface polie, congés et grenaillage retardent la fissure.}
+  \dessin{Physique/rdm_wohler}
+  \voir{rdm-concentration, rdm-tenacite}
+  \motscles{Wöhler, endurance, cycles, Basquin, Goodman, Miner, loi de Paris}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-durete}{Dureté}
+  \nature{formule}
+  \colonnes{Essai}{Dureté}{Pénétrateur}
+  \ligne{Vickers}{}{HV=0{,}189\,\frac{F}{d^2}}{pyramide de diamant, $136^\circ$}
+  \ligne{Brinell}{}{HB=\frac{0{,}204\,F}{\pi\,D\left(D-\sqrt{D^2-d^2}\right)}}{bille de diamètre $D$}
+  \ligne{Lien avec la résistance}{}{R_m\simeq3{,}3\,HB}{aciers, $R_m$ en MPa}
+  \avec{$F$ en N, longueurs en mm, $d$ diagonale ou diamètre de l'empreinte : la dureté est une force en kgf par $\mathrm{mm^2}$. Rockwell : par la profondeur. Mohs : par la rayure, du talc $1$ au diamant $10$. Acier doux $120$ HV, acier trempé $800$, diamant $10\,000$.}
+  \dessin{Physique/rdm_durete}
+  \voir{rdm-courbe-traction}
+  \motscles{Vickers, Brinell, Rockwell, Mohs, empreinte, pénétration}
+  \ajout
+\end{fiche}
+
+\Rubrique{Flambement}
+
+\begin{fiche}{rdm-flambement}{Charge critique d'Euler}
+  \nature{formule}
+  \formule{F_c=\frac{\pi^2\,E\,I_{min}}{L_f^2}}
+  \colonnes{Liaisons aux bouts}{Longueur de flambement}{$F_c$, en $\frac{\pi^2EI}{L^2}$}
+  \ligne{Articulée, articulée}{}{L_f=L}{$1$}
+  \ligne{Encastrée, libre}{}{L_f=2\,L}{$\dfrac14$}
+  \ligne{Encastrée, articulée}{}{L_f=0{,}699\,L}{$2{,}05$}
+  \ligne{Encastrée, encastrée}{}{L_f=\frac L2}{$4$}
+  \condition{barre longue et droite, force bien centrée, élastique.}
+  \avec{$I_{min}$ le plus petit moment quadratique : la barre part du côté faible. Tige d'acier de $1$ m, $d=20$ mm, articulée : $16$ kN, contre $74$ kN en compression simple.}
+  \dessin[12cm]{Physique/rdm_flambement}
+  \voir{rdm-elancement, rdm-technique-flambement}
+  \motscles{Euler, poteau, bielle, instabilité, longueur de flambement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-elancement}{Élancement}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Élancement}{}{\lambda=\frac{L_f}{i}}{$i=\sqrt{\dfrac{I_{min}}{S}}$ rayon de giration}
+  \ligne{Contrainte critique, Euler}{}{\sigma_c=\frac{\pi^2\,E}{\lambda^2}}{si $\lambda>\lambda_1$}
+  \ligne{Élancement limite}{}{\lambda_1=\pi\,\sqrt{\frac{E}{R_e}}}{$94$ pour l'acier S235}
+  \ligne{Barre moyenne, Rankine}{}{\sigma=\frac{R_e}{1+(\lambda/\lambda_1)^2}}{au-dessous des deux limites}
+  \avec{barre courte, $\lambda<20$ : pas de flambement. Un acier plus résistant n'aide pas une barre longue : seul $E$ compte. Figure : S235.}
+  \dessin{Physique/rdm_elancement}
+  \voir{rdm-flambement, rdm-moments-definition}
+  \motscles{Rankine, rayon de giration, élancement critique, compression}
+  \ajout
+\end{fiche}
+
+\Rubrique{Énergie de déformation}
+
+\begin{fiche}{rdm-energie}{Énergie élastique d'une poutre}
+  \nature{formule}
+  \colonnes{Sollicitation}{Énergie}{Par unité de volume}
+  \ligne{Traction}{}{W=\int_0^L\frac{N^2}{2\,E\,S}\,\dd x}{$\dfrac{\sigma^2}{2E}$}
+  \ligne{Flexion}{}{W=\int_0^L\frac{M_f^2}{2\,E\,I}\,\dd x}{$\dfrac{\sigma^2}{2E}$}
+  \ligne{Torsion}{}{W=\int_0^L\frac{M_t^2}{2\,G\,I_0}\,\dd x}{$\dfrac{\tau^2}{2G}$}
+  \ligne{Effort tranchant}{}{W=\int_0^L\frac{T^2}{2\,G\,S_r}\,\dd x}{négligé si la poutre est longue}
+  \texte{Travail d'une force appliquée peu à peu (Clapeyron) : $W=\frac12\,F\,\delta$, et non $F\,\delta$.}
+  \avec{$S_r$ section réduite, $\frac56\,S$ pour un rectangle ; $\delta$ déplacement du point d'application, dans la direction de $F$.}
+  \dessin{Physique/rdm_energie}
+  \voir{rdm-castigliano, milieux-energie}
+  \motscles{énergie potentielle élastique, Clapeyron, travail, énergie volumique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rdm-integrale-mohr}{Flèche par l'intégrale de Mohr}
+  \nature{formule}
+  \formule{\delta=\int_0^L\frac{M\,m}{E\,I}\,\dd x=\frac{k\,L\,M_0\,m_0}{E\,I}}
+  \texte{$M$ : moment dû aux charges. $m$ : moment dû à une force $1$ placée là où l'on cherche $\delta$, dans sa direction ; pour une rotation, un couple $1$.}
+  \avec{$M_0$, $m_0$ valeurs maximales, comptées avec leur signe ; $k$ lu sur la figure. Exemple, charge répartie sur deux appuis : $k=\frac{5}{12}$, $M_0=\frac{pL^2}{8}$, $m_0=\frac L4$, donc $\frac{5\,pL^4}{384\,EI}$.}
+  \dessin[13cm]{Physique/rdm_mohr}
+  \voir{rdm-castigliano, rdm-diagrammes}
+  \motscles{charge unité, force fictive, travaux virtuels, tables d'intégration, Müller-Breslau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-choc}{Charge qui tombe}
+  \nature{formule}
+  \formule{\delta=\delta_{st}\left(1+\sqrt{1+\frac{2\,h}{\delta_{st}}}\right)}
+  \texte{Lâchée sans hauteur, $h=0$ : flèche et contrainte \textbf{doubles} de celles de la charge posée doucement.}
+  \condition{masse de la poutre négligée, aucune perte, élastique.}
+  \avec{$\delta_{st}=\frac{m\,g}{k}$ flèche statique, $k$ raideur de la structure. $\delta_{st}=1$ mm, $h=10$ cm : multiplié par $15$.}
+  \dessin{Physique/rdm_choc}
+  \voir{rdm-raideurs, rdm-energie}
+  \motscles{choc, coefficient dynamique, charge brusque, chute d'une masse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-castigliano}{Théorèmes de Castigliano et de Menabrea}
+  \nature{théorème}
+  \texte{\textbf{Castigliano} : déplacement du point d'application de $F_i$, dans sa direction ; rotation si c'est un couple $C_i$.}
+  \formule{\delta_i=\frac{\dpar W}{\dpar F_i}\qquad\theta_i=\frac{\dpar W}{\dpar C_i}}
+  \texte{\textbf{Menabrea} : une inconnue hyperstatique $X$ rend l'énergie minimale.}
+  \formule{\frac{\dpar W}{\dpar X}=0}
+  \condition{structure élastique linéaire, appuis fixes, $W$ écrite avec les forces seulement.}
+  \avec{point sans force : y mettre une force fictive $F$, dériver, puis $F=0$.}
+  \dessin{Physique/rdm_castigliano}
+  \voir{rdm-energie, rdm-technique-castigliano}
+  \motscles{dérivée de l'énergie, hyperstatique, force fictive, déplacement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-betti}{Réciprocité de Maxwell-Betti}
+  \nature{théorème}
+  \texte{Déplacement en 2 dû à une force $F$ en 1 = déplacement en 1 dû à la même force en 2.}
+  \formule{\delta_{21}=\delta_{12}}
+  \texte{Deux systèmes de forces : $\sum_iF_i\,\delta_i'=\sum_jF_j'\,\delta_j$. Donc matrice de raideur symétrique.}
+  \condition{élasticité linéaire.}
+  \dessin{Physique/rdm_betti}
+  \voir{rdm-energie}
+  \motscles{réciprocité, matrice de souplesse, ligne d'influence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Treillis, câbles et plaques}
+
+\begin{fiche}{rdm-treillis}{Treillis isostatique}
+  \nature{formule}
+  \formule{b+r=2\,n\ \text{(plan)}\qquad b+r=3\,n\ \text{(espace)}}
+  \texte{$b+r<2n$ : mécanisme ; $b+r>2n$ : hyperstatique.}
+  \texte{Barres articulées, chargées aux nœuds : traction ou compression seulement. Tendue, vérifier $\frac NS$ ; comprimée, aussi le flambement.}
+  \avec{$b$ barres, $r$ inconnues d'appui, $n$ nœuds ; condition nécessaire, pas suffisante. Figure : $7+3=2\times5$ ; efforts divisés par $F$, trait plein tendu, tireté comprimé.}
+  \dessin{Physique/rdm_treillis}
+  \voir{rdm-technique-noeuds, rdm-technique-ritter, rdm-flambement}
+  \motscles{charpente, triangulation, Warren, barre, nœud, pont}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-cable}{Câble chargé}
+  \nature{formule}
+  \texte{Charge uniforme selon l'horizontale (pont suspendu, câble tendu) : parabole.}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Tension horizontale}{}{H=\frac{p\,L^2}{8\,f}}{la même partout}
+  \ligne{Tension maximale}{}{T_{max}=\sqrt{H^2+\left(\frac{p\,L}{2}\right)^2}}{aux points d'attache}
+  \ligne{Longueur du câble}{}{\ell\simeq L\left(1+\frac{8\,f^2}{3\,L^2}\right)}{si $f\ll L$}
+  \ligne{Poids propre seul, chaînette}{}{y=a\,\ch\frac xa}{presque la parabole si $f\ll L$}
+  \avec{$f$ flèche, $L$ portée, $p$ charge par mètre ; chaînette : $a=\frac{H}{\rho\,S\,g}$, $x$ compté depuis le point bas. Plus il est tendu à plat, plus il tire : $f=\frac{L}{100}$ donne $H=12{,}5\,p\,L$.}
+  \dessin{Physique/rdm_cable}
+  \voir{plan-courbes-usuelles}
+  \motscles{chaînette, parabole, pont suspendu, ligne électrique, funiculaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-plaque}{Plaque circulaire sous pression}
+  \nature{formule}
+  \formule{D=\frac{E\,h^3}{12\,(1-\nu^2)}\qquad D\,\lap\lap w=p}
+  \colonnes{Bord}{Flèche au centre}{Contrainte maximale}
+  \ligne{Encastré}{}{w_0=\frac{p\,R^4}{64\,D}}{$\dfrac34\,p\,\dfrac{R^2}{h^2}$, au bord}
+  \ligne{Simplement appuyé}{}{w_0=\frac{5+\nu}{1+\nu}\,\frac{p\,R^4}{64\,D}}{$\dfrac{3\,(3+\nu)}8\,p\,\dfrac{R^2}{h^2}$, au centre}
+  \texte{Profil encastré : $w(r)=\frac{p}{64\,D}\,(R^2-r^2)^2$. Appuyé : environ quatre fois plus souple.}
+  \condition{plaque mince, flèche petite devant l'épaisseur $h$.}
+  \avec{$D$ rigidité de flexion, en $\mathrm{N\cdot m}$. Hublot de verre, $R=50$ mm, $h=5$ mm, vide derrière, bord appuyé : $55\ \mu\mathrm m$ et $12\ \mathrm{MPa}$.}
+  \dessin{Physique/rdm_plaque}
+  \voir{rdm-fleches, milieux-stoney}
+  \motscles{membrane, hublot, disque, rigidité de flexion, Kirchhoff, miroir déformé}
+  \ajout
+\end{fiche}
+
+\Rubrique{Modèle de la poutre}
+
+\begin{fiche}{rdm-hypotheses}{Poutre et hypothèses}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Solide long engendré par une section $S$ dont le centre $G$ décrit la \textbf{fibre moyenne}, peu courbée.}
+  \texte{\textbf{Navier-Bernoulli} : une section reste plane et perpendiculaire à la fibre moyenne.}
+  \texte{\textbf{Saint-Venant} : loin des charges et des appuis, à plus d'une hauteur de section, seuls comptent la résultante et le moment, pas la façon de les appliquer.}
+  \texte{\textbf{Matériau} homogène, isotrope, élastique linéaire ; \textbf{petits déplacements} : équilibre écrit sur la forme de départ.}
+  \avec{longueur au moins dix fois la hauteur.}
+  \dessin{Physique/rdm_poutre}
+  \voir{rdm-cohesion, rdm-deformee}
+  \motscles{fibre moyenne, section droite, Navier-Bernoulli, Saint-Venant, hypothèses}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{rdm-technique-coupure}{Tracer $T$ et $M_f$, méthode des coupures}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{1. Réactions par l'équilibre de toute la poutre. 2. Une coupure par tronçon, entre deux charges. 3. Équilibre du morceau le plus simple. 4. Vérifier les sauts, et $M_f=0$ aux bouts articulés.}
+  \texte{Force $F$ à la distance $a$, tronçon de gauche :}
+  \formule{T=-\frac{F\,b}{L}\qquad M_f(x)=\frac{F\,b}{L}\,x}
+  \formule{M_{max}=\frac{F\,a\,b}{L}\quad\text{sous la force}}
+  \avec{pour $x<a$ ; au-delà, $T=\frac{F\,a}{L}$ et $M_f=\frac{F\,a}{L}\,(L-x)$.}
+  \dessin{Physique/rdm_coupure}
+  \voir{rdm-cohesion, rdm-equilibre-local}
+  \motscles{isoler, tronçon, réactions d'appui, diagramme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-integration}{Flèche par double intégration}
+  \nature{méthode}
+  \texte{Console, force $F$ vers le bas au bout. Écrire $M_f$, intégrer deux fois, fixer les constantes à l'encastrement.}
+  \formule{E\,I\,y''=-F\,(L-x)}
+  \formule{E\,I\,y=-F\left(\frac{L\,x^2}{2}-\frac{x^3}{6}\right)}
+  \formule{y(L)=-\frac{F\,L^3}{3\,E\,I}}
+  \texte{Contrôle : dimension $\frac{\mathrm{N\cdot m^3}}{\mathrm{Pa\cdot m^4}}=\mathrm m$. Deux tronçons : quatre constantes ; s'aider de la symétrie, $y'=0$ au milieu.}
+  \avec{$y(0)=0$ et $y'(0)=0$ annulent les deux constantes.}
+  \dessin{Physique/rdm_integration}
+  \voir{rdm-deformee, rdm-fleches}
+  \motscles{constantes d'intégration, console, encastrement, conditions aux limites}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-hyperstatique}{Poutre hyperstatique, libérer un appui}
+  \nature{méthode}
+  \texte{Remplacer l'appui en trop par sa réaction $R$, puis écrire que la flèche y est nulle.}
+  \formule{\frac{p\,L^4}{8\,EI}=\frac{R\,L^3}{3\,EI}\ \Rightarrow\ R=\tfrac38\,p\,L}
+  \texte{Encastrement : $\frac{pL^2}{2}-R\,L=\frac{pL^2}{8}$. Force $F$ au milieu au lieu de $p$ : $R=\frac{5}{16}\,F$.}
+  \texte{Autant d'équations de flèche ou de pente que d'inconnues en trop.}
+  \dessin{Physique/rdm_hyperstatique}
+  \voir{rdm-fleches, rdm-appuis, rdm-superposition}
+  \motscles{méthode des forces, inconnue hyperstatique, console appuyée, réaction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-parallele}{Deux matériaux qui portent ensemble}
+  \nature{méthode}
+  \texte{Statique : $F=F_a+F_b$, une équation pour deux inconnues. La seconde : même raccourcissement.}
+  \formule{F_a=F\,\frac{E_a\,S_a}{E_a\,S_a+E_b\,S_b}}
+  \formule{\frac{\sigma_a}{\sigma_b}=\frac{E_a}{E_b}}
+  \texte{Le plus raide prend le plus. Béton armé : l'acier est sept fois plus contraint que le béton.}
+  \avec{$a$ acier, $b$ béton ; ressorts en parallèle de raideur $\frac{E\,S}{L}$. En flexion : remplacer l'acier par une aire de béton $\frac{E_a}{E_b}\,S_a$.}
+  \dessin{Physique/rdm_parallele}
+  \voir{rdm-hooke, point-ressorts}
+  \motscles{béton armé, composite, hyperstatique, section homogénéisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-castigliano}{Potence par Castigliano}
+  \nature{méthode}
+  \texte{Force $F$ au bout du bras. Moment : $F\,x$ dans le bras, $F\,L$ constant dans le montant.}
+  \formule{W=\int_0^L\frac{F^2x^2}{2\,EI}\,\dd x+\frac{F^2L^2}{2\,EI}\,H}
+  \formule{\delta=\frac{\dd W}{\dd F}=\frac{F\,L^2\,(L+3H)}{3\,EI}}
+  \texte{Une seule intégrale par barre, sans raccord de pentes.}
+  \avec{même $EI$ partout ; compression du montant négligée.}
+  \dessin{Physique/rdm_potence}
+  \voir{rdm-castigliano}
+  \motscles{portique, bras, montant, énergie, coude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-dimensionner}{Choisir un profilé}
+  \nature{méthode}
+  \texte{1. $M_{max}$. 2. Module de flexion nécessaire. 3. Premier profilé au-dessus. 4. Vérifier la flèche.}
+  \formule{\frac Iv\geq\frac{M_{max}\,s}{R_e}}
+  \texte{Deux appuis, $L=5$ m, $p=10\ \mathrm{kN\cdot m^{-1}}$, S235, $s=1{,}5$ :}
+  \formule{M_{max}=\frac{p\,L^2}{8}=31\ \mathrm{kN\cdot m}\ \Rightarrow\ \frac Iv\geq200\ \mathrm{cm^3}}
+  \texte{IPE 200 : $194$, trop peu. IPE 220 : $252\ \mathrm{cm^3}$, $I=2772\ \mathrm{cm^4}$, flèche $14\ \mathrm{mm}<\frac{L}{300}=17$ mm.}
+  \avec{poutre longue : c'est souvent la flèche qui décide, donc $E\,I$, et l'acier plus résistant n'y change rien.}
+  \dessin{Physique/rdm_plancher}
+  \voir{rdm-profiles, rdm-securite, rdm-fleches}
+  \motscles{IPE, poutrelle, plancher, charge, flèche admissible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-arbre}{Arbre en flexion et torsion}
+  \nature{méthode}
+  \texte{Point le plus chargé, à la surface : $\sigma=\frac{32\,M_f}{\pi\,d^3}$ et $\tau=\frac{16\,M_t}{\pi\,d^3}$. Contrainte équivalente, puis diamètre.}
+  \formule{\sigma_{eq}=\sqrt{\sigma^2+3\,\tau^2}=\frac{32}{\pi\,d^3}\,\sqrt{M_f^2+\tfrac34\,M_t^2}}
+  \formule{d=\left(\frac{32\,s}{\pi\,R_e}\,\sqrt{M_f^2+\tfrac34\,M_t^2}\right)^{1/3}}
+  \avec{von Mises ; Tresca : $M_f^2+M_t^2$ sous la racine. $M_f=200$, $M_t=300\ \mathrm{N\cdot m}$, $\frac{R_e}{s}=100\ \mathrm{MPa}$ : $d=32$ mm. L'arbre tourne : la flexion est alternée, vérifier la fatigue.}
+  \dessin{Physique/rdm_arbre}
+  \voir{milieux-von-mises, rdm-torsion, rdm-fatigue}
+  \motscles{moment idéal, contrainte équivalente, diamètre d'un arbre, transmission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-noeuds}{Treillis, méthode des nœuds}
+  \nature{méthode}
+  \texte{Réactions, puis chaque nœud à son tour : au plus deux barres inconnues, toutes comptées tendues. Un résultat négatif : barre comprimée.}
+  \texte{Nœud $A$ du treillis isostatique, réaction $\frac F2$ :}
+  \formule{N_{AC}\sin60^\circ+\frac F2=0\ \Rightarrow\ N_{AC}=-\frac{F}{\sqrt3}}
+  \formule{N_{AD}=-N_{AC}\cos60^\circ=\frac{F}{2\sqrt3}}
+  \texte{Barres nulles, à voir d'abord : deux barres non alignées sur un nœud sans charge ; trois barres dont deux alignées, la troisième.}
+  \dessin{Physique/rdm_noeud}
+  \voir{rdm-treillis}
+  \motscles{équilibre d'un nœud, barre tendue, barre comprimée, barre nulle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-ritter}{Treillis, coupe de Ritter}
+  \nature{méthode}
+  \texte{Un seul effort cherché : couper trois barres, isoler un côté, prendre le moment là où les deux autres se croisent.}
+  \formule{\text{en }D:\ \frac F2\,\ell+N_{CE}\,h=0\ \Rightarrow\ N_{CE}=-\frac{F\,\ell}{2\,h}}
+  \formule{\text{en }C:\ N_{AD}\,h=\frac F2\,\frac\ell2\ \Rightarrow\ N_{AD}=\frac{F\,\ell}{4\,h}}
+  \texte{Barre oblique : résultante verticale, $N_{CD}\sin60^\circ=\frac F2$.}
+  \avec{$\ell=AD$ longueur d'une barre, $h$ hauteur du treillis, $h=\frac{\sqrt3}{2}\,\ell$ ici.}
+  \dessin{Physique/rdm_ritter}
+  \voir{rdm-technique-noeuds, rdm-treillis}
+  \motscles{section, moment, trois barres, Culmann}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rdm-technique-flambement}{Retrouver la charge d'Euler}
+  \nature{méthode}
+  \texte{Écrire l'équilibre sur la barre \textbf{déformée} : le moment dépend de la flèche.}
+  \formule{E\,I\,y''=-F\,y\ \Rightarrow\ y=A\sin(kx),\quad k^2=\frac{F}{E\,I}}
+  \formule{y(L)=0,\ A\neq0\ \Rightarrow\ k\,L=n\,\pi}
+  \texte{$n=1$ donne $F_c=\frac{\pi^2EI}{L^2}$ ; les suivantes, $4F_c$, $9F_c$, demandent de tenir la barre au milieu, ou aux tiers. L'amplitude $A$ reste inconnue : la théorie linéaire donne le seuil, pas la flèche.}
+  \texte{Encastrée, articulée : $\tan kL=kL$, soit $kL=4{,}493$.}
+  \dessin{Physique/rdm_flambement_coupe}
+  \voir{rdm-flambement, quantique-puits-infini}
+  \motscles{valeur propre, instabilité, seuil, mode de flambement}
+  \ajout
+\end{fiche}

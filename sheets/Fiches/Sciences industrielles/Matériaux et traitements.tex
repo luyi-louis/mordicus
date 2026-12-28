@@ -1,0 +1,245 @@
+% Matériaux et traitements : désignations, fer et carbone, traitements thermiques, essais, choix d'un matériau. Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Sciences industrielles}{Matériaux}{Matériaux et traitements}
+\Rubrique{Lire une désignation}
+\begin{fiche}{materiaux-aciers-non-allies}{Aciers non alliés}
+  \nature{formule}
+  \colonnes{Famille}{Exemple}{Lecture}
+  \ligne{Construction}{}{\text{S235}}{$S$, puis $R_e$ minimale en MPa : $235$.}
+  \ligne{Construction mécanique}{}{\text{E335}}{$E$, puis $R_e$ minimale : $335$ MPa.}
+  \ligne{Pour traitement thermique}{}{\text{C45}}{$C$, puis cent fois la teneur en carbone : $0{,}45\,\%$.}
+  \ligne{Acier moulé}{}{\text{GE300}}{$G$ devant : pièce moulée.}
+  \condition{moins de $1\,\%$ de manganèse pour les aciers $C$. Les teneurs sont en masse. La valeur de $R_e$ vaut jusqu'à $16$ mm d'épaisseur, moins au-delà.}
+  \voir{materiaux-aciers-faiblement-allies, rdm-courbe-traction}
+  \motscles{S235, S355, C45, nuance, EN 10027}
+\end{fiche}
+\begin{fiche}{materiaux-aciers-faiblement-allies}{Aciers faiblement alliés}
+  \nature{formule}
+  \texte{Carbone fois cent, éléments par teneur décroissante, puis leurs teneurs multipliées.}
+  \formule{\text{teneur}=\frac{\text{nombre écrit}}{\text{coefficient}}}
+  \colonnes{Coefficient}{Éléments}{}
+  \ligne{4}{4}{\text{Cr, Co, Mn, Ni, Si, W}}{}
+  \ligne{10}{10}{\text{Al, Cu, Mo, Nb, Pb, Ti, V, Zr}}{}
+  \ligne{100}{100}{\text{N, P, S, Ce}}{}
+  \ligne{1000}{1000}{\text{B}}{}
+  \texte{\textbf{42CrMo4} : $0{,}42\,\%$ de carbone, $\frac44=1\,\%$ de chrome, un peu de molybdène.}
+  \texte{\textbf{100Cr6} : $1\,\%$ de carbone, $\frac64=1{,}5\,\%$ de chrome ; l'acier des roulements.}
+  \condition{aucun élément d'alliage n'atteint $5\,\%$.}
+  \motscles{42CrMo4, 100Cr6, chrome, molybdène, nuance, multiplicateur}
+\end{fiche}
+\begin{fiche}{materiaux-aciers-fortement-allies}{Aciers fortement alliés, inoxydables}
+  \nature{formule}
+  \texte{$X$, carbone fois cent, éléments, puis leurs teneurs \textbf{sans coefficient}.}
+  \colonnes{Famille}{Exemple}{Lecture}
+  \ligne{Ferritique}{}{\text{X6Cr17}}{Magnétique, bon marché. Éviers, couverts.}
+  \ligne{Martensitique}{}{\text{X30Cr13}}{Se trempe. Couteaux.}
+  \ligne{Austénitique}{}{\text{X5CrNi18-10}}{$18\,\%$ Cr, $10\,\%$ Ni. Le 304, non magnétique.}
+  \ligne{Austénitique au molybdène}{}{\text{X2CrNiMo17-12-2}}{Le 316L : tient à l'air marin, pas à l'immersion durable.}
+  \condition{un élément au moins atteint $5\,\%$. Inoxydable : $10{,}5\,\%$ de chrome au moins, $1{,}2\,\%$ de carbone au plus ; une couche d'oxyde de chrome de quelques nanomètres protège le métal.}
+  \motscles{inox, 304, 316L, X5CrNi18-10, passivation, corrosion}
+\end{fiche}
+\begin{fiche}{materiaux-fontes}{Fontes}
+  \nature{formule}
+  \texte{Lettres : forme du graphite. Premier nombre : $R_m$ en MPa. Second : allongement $A\,\%$.}
+  \colonnes{Famille}{Exemple}{Lecture}
+  \ligne{Graphite lamellaire}{}{\text{EN-GJL-250}}{$R_m=250$ MPa. Amortit les vibrations : bâtis. Fragile.}
+  \ligne{Graphite sphéroïdal}{}{\text{EN-GJS-400-15}}{$R_m=400$ MPa, $A=15\,\%$. Tuyaux, moyeux. Vilebrequins : GJS-700-2.}
+  \ligne{Malléable à cœur noir}{}{\text{EN-GJMB-350-10}}{$R_m=350$ MPa, $A=10\,\%$. Pièces minces.}
+  \condition{plus de $2{,}1\,\%$ de carbone ; $2{,}5$ à $4\,\%$ en pratique.}
+  \texte{Se coule bien, s'usine bien, se soude mal. La lamelle est une fissure toute faite ; la sphère, non.}
+  \dessin{SI/fontes_graphite}
+  \voir{materiaux-fer-carbone, rdm-concentration}
+  \motscles{GJL, GJS, graphite, sphéroïdal, lamellaire, bâti}
+\end{fiche}
+\begin{fiche}{materiaux-non-ferreux}{Alliages d'aluminium et de cuivre}
+  \nature{formule}
+  \colonnes{Famille}{Exemple}{Usage}
+  \ligne{Duralumin}{}{\text{EN AW-2017}}{Aluminium et cuivre. Dur, se corrode.}
+  \ligne{Aluminium de profilé}{}{\text{EN AW-6060}}{Magnésium et silicium. S'extrude, s'anodise.}
+  \ligne{Aluminium d'aéronautique}{}{\text{EN AW-7075}}{Zinc. $R_m$ dépasse $500$ MPa une fois traité.}
+  \ligne{Laiton}{}{\text{CuZn39Pb2}}{$39\,\%$ de zinc, $2\,\%$ de plomb. Se décollète.}
+  \ligne{Bronze}{}{\text{CuSn8}}{$8\,\%$ d'étain. Coussinets.}
+  \avec{premier chiffre d'un aluminium corroyé : 1 pur, 2 cuivre, 3 manganèse, 4 silicium, 5 magnésium, 6 magnésium et silicium, 7 zinc.}
+  \motscles{duralumin, laiton, bronze, 6060, 7075, série}
+  \ajout
+\end{fiche}
+\Rubrique{Fer et carbone}
+\begin{fiche}{materiaux-fer-carbone}{Diagramme fer-carbone}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Point}{Température, carbone}{Ce qu'il dit}
+  \ligne{Eutectoïde}{}{727\,^\circ\mathrm C,\quad 0{,}77\,\%}{$\gamma\to\alpha+\mathrm{Fe_3C}$ : la perlite.}
+  \ligne{Solubilité maximale dans $\gamma$}{}{1148\,^\circ\mathrm C,\quad 2{,}11\,\%}{Sépare les aciers des fontes.}
+  \ligne{Eutectique}{}{1148\,^\circ\mathrm C,\quad 4{,}3\,\%}{La fonte fond bien plus bas que le fer, $1538\,^\circ\mathrm C$.}
+  \ligne{Solubilité maximale dans $\alpha$}{}{727\,^\circ\mathrm C,\quad 0{,}022\,\%}{La ferrite ne dissout presque rien.}
+  \texte{Part de perlite d'un acier refroidi lentement, à $C\,\%$ de carbone :}
+  \formule{f_P=\frac{C-0{,}022}{0{,}77-0{,}022}}
+  \texte{C45 : $f_P=0{,}57$, le reste en ferrite.}
+  \condition{refroidissement lent, $0{,}022\leq C\leq0{,}77$. Diagramme fer-cémentite, simplifié : le péritectique, vers $1495\,^\circ\mathrm C$, n'est pas tracé. Une fonte refroidie assez lentement donne du graphite, pas de la cémentite.}
+  \dessin{SI/fer_carbone}
+  \voir{melange-moments, melange-lecture, materiaux-constituants}
+  \motscles{austénite, ferrite, cémentite, eutectoïde, perlite, acier, fonte}
+  \ajout
+\end{fiche}
+\begin{fiche}{materiaux-constituants}{Constituants des aciers}
+  \nature{définition}
+  \colonnes{Nom}{Nature}{Propriétés}
+  \ligne{Ferrite $\alpha$}{}{\text{fer cubique centré}}{Douce, ductile, magnétique ; environ $80$ HV.}
+  \ligne{Austénite $\gamma$}{}{\text{fer cubique à faces centrées}}{À chaud, ou avec du nickel. Dissout le carbone. Non magnétique.}
+  \ligne{Cémentite}{}{\mathrm{Fe_3C}}{$6{,}7\,\%$ de carbone. Très dure, fragile ; environ $1000$ HV.}
+  \ligne{Perlite}{}{\alpha+\mathrm{Fe_3C}}{Lamelles alternées ; environ $250$ HV.}
+  \ligne{Martensite}{}{\text{fer sursaturé en carbone}}{Née de la trempe. Jusqu'à $900$ HV, fragile.}
+  \texte{Un même métal, deux structures selon la température : c'est l'\textbf{allotropie}. Elle permet la trempe.}
+  \voir{materiaux-fer-carbone, cristal-alliages}
+  \motscles{allotropie, cubique centré, martensite, cémentite, micrographie}
+\end{fiche}
+\Rubrique{Traitements thermiques}
+\begin{fiche}{materiaux-trempe}{Trempe}
+  \nature{formule}
+  \texte{Chauffer dans l'austénite, maintenir, refroidir plus vite que la vitesse critique : le carbone n'a pas le temps de sortir, l'austénite devient martensite.}
+  \colonnes{Acier}{Chauffer à}{Remarque}
+  \ligne{Moins de $0{,}77\,\%$ C}{}{A_{c3}+(30\ \text{à}\ 50)\,^\circ\mathrm C}{C45 : vers $840\,^\circ\mathrm C$.}
+  \ligne{Plus de $0{,}77\,\%$ C}{}{A_{c1}+(30\ \text{à}\ 50)\,^\circ\mathrm C}{La cémentite reste : elle est déjà dure.}
+  \condition{assez de carbone, $0{,}3\,\%$ environ, sinon la martensite est peu dure. Volume : environ $+4\,\%$, d'où tensions et tapures ; éviter arêtes vives et variations brusques d'épaisseur. Dessin : allure, bainite non tracée.}
+  \texte{Milieux, du plus vif au plus doux : eau, huile, air. Les éléments d'alliage permettent de tremper plus doucement, donc plus profond.}
+  \dessin{SI/trempe_refroidissement}
+  \voir{materiaux-martensite, materiaux-revenu, transfert-duree-coeur}
+  \motscles{martensite, austénitisation, vitesse critique, trempabilité, tapure, TRC}
+\end{fiche}
+\begin{fiche}{materiaux-martensite}{Début de la transformation martensitique}
+  \nature{formule}
+  \niveau{L3}
+  \formule{M_s=539-423\,C-30{,}4\,Mn-17{,}7\,Ni-12{,}1\,Cr-7{,}5\,Mo}
+  \texte{C45 avec $0{,}65\,\%$ de manganèse : $M_s\simeq329\,^\circ\mathrm C$. Fin de transformation environ $200\,^\circ\mathrm C$ plus bas : au-delà de $0{,}7\,\%$ de carbone, il reste de l'austénite à l'ambiante.}
+  \avec{$M_s$ en $^\circ\mathrm C$, teneurs en pourcentage de masse. Formule ajustée sur des mesures (Andrews, 1965), aciers à moins de $0{,}6\,\%$ C.}
+  \motscles{Andrews, Ms, austénite résiduelle}
+  \ajout
+\end{fiche}
+\begin{fiche}{materiaux-revenu}{Revenu}
+  \nature{formule}
+  \texte{Réchauffer sous $A_{c1}$ après la trempe : un peu de carbone sort, la fragilité tombe. Trempe et revenu vont toujours ensemble.}
+  \formule{\begin{array}{c|ccccc} & R_m & R_e & H & K & A\,\% \\ \hline \text{Trempe} & \nearrow & \nearrow & \nearrow & \searrow & \searrow \\ \text{Revenu} & \searrow & \searrow & \searrow & \nearrow & \nearrow \end{array}}
+  \colonnes{But}{Température}{Pièces}
+  \ligne{Garder la dureté}{}{150\ \text{à}\ 200\,^\circ\mathrm C}{Outils, roulements, pièces cémentées.}
+  \ligne{Meilleur compromis}{}{500\ \text{à}\ 650\,^\circ\mathrm C}{Arbres, bielles, vis.}
+  \avec{$R_m$ résistance, $R_e$ limite élastique, $H$ dureté, $K$ résilience, $A\,\%$ allongement.}
+  \condition{beaucoup d'aciers deviennent fragiles s'ils sont revenus entre $250$ et $400\,^\circ\mathrm C$.}
+  \dessin{SI/trempe_cycle}
+  \voir{materiaux-trempe, materiaux-resilience}
+  \motscles{trempe, résilience, compromis, fragilité de revenu}
+\end{fiche}
+\begin{fiche}{materiaux-recuit}{Recuits}
+  \nature{définition}
+  \texte{L'inverse de la trempe : chauffer, puis refroidir lentement, pour un métal doux et proche de l'équilibre.}
+  \colonnes{Recuit}{Température}{Effet}
+  \ligne{Homogénéisation}{}{1000\ \text{à}\ 1200\,^\circ\mathrm C}{Égalise la composition après coulée. Grossit le grain.}
+  \ligne{Régénération}{}{A_{c3}+50\,^\circ\mathrm C}{Affine et égalise le grain.}
+  \ligne{Détente}{}{550\ \text{à}\ 650\,^\circ\mathrm C}{Efface les contraintes de moulage, de soudage, d'usinage.}
+  \ligne{Recristallisation}{}{600\ \text{à}\ 700\,^\circ\mathrm C}{Efface l'écrouissage.}
+  \avec{températures pour un acier.}
+  \voir{materiaux-ecrouissage}
+  \motscles{normalisation, détente, grain, recristallisation, usinabilité}
+\end{fiche}
+\begin{fiche}{materiaux-traitements-surface}{Durcir la surface seule}
+  \nature{définition}
+  \texte{Peau dure contre l'usure et la fatigue, cœur tenace contre les chocs.}
+  \colonnes{Traitement}{Conditions}{Résultat}
+  \ligne{Cémentation, puis trempe}{}{900\ \text{à}\ 950\,^\circ\mathrm C}{Apporte du carbone à un acier de $0{,}1$ à $0{,}2\,\%$. Couche de $0{,}5$ à $2$ mm, $750$ à $850$ HV. Dents d'engrenage.}
+  \ligne{Nitruration}{}{500\ \text{à}\ 580\,^\circ\mathrm C}{Apporte de l'azote. Couche de $0{,}1$ à $0{,}6$ mm, jusqu'à $1100$ HV. Sur un acier déjà trempé et revenu ; presque pas de déformation.}
+  \ligne{Trempe superficielle}{}{\text{induction, flamme, laser}}{Chauffe la peau d'un acier de $0{,}35$ à $0{,}5\,\%$ C. Portées de vilebrequin.}
+  \dessin{SI/durete_profondeur}
+  \voir{rdm-durete, contact-usure}
+  \motscles{cémentation, nitruration, induction, galetage, usure, filiation de dureté}
+  \ajout
+\end{fiche}
+\Rubrique{Essais et écrouissage}
+\begin{fiche}{materiaux-resilience}{Essai de résilience Charpy}
+  \nature{formule}
+  \texte{Un pendule casse une éprouvette entaillée. L'énergie prise par la rupture se lit à la remontée.}
+  \formule{K=m\,g\,L\,(\cos\beta-\cos\alpha)}
+  \texte{Entaille en V : on note $KV$. Résilience d'origine : $K$ divisée par la section sous l'entaille, en $\mathrm{J\cdot cm^{-2}}$.}
+  \avec{$K$ en J ; $m$ masse du pendule ; $L$ distance de l'axe au centre de masse ; $\alpha$ angle de lâcher, $\beta<\alpha$ angle de remontée, comptés depuis le bas.}
+  \condition{frottements négligés. Éprouvette normalisée : $10\times10\times55$ mm.}
+  \dessin{SI/charpy}
+  \voir{rdm-tenacite, materiaux-transition}
+  \motscles{mouton-pendule, choc, ténacité, KV, entaille}
+\end{fiche}
+\begin{fiche}{materiaux-transition}{Un acier devient fragile au froid}
+  \nature{propriété}
+  \texte{Un métal cubique centré (acier de construction) casse net sous sa température de transition. Un cubique à faces centrées (aluminium, inox austénitique) reste ductile : il sert aux réservoirs de gaz liquéfiés.}
+  \texte{Lettres après S355 : $27$ J garantis en entaille V à $+20\,^\circ\mathrm C$ (JR), $0\,^\circ\mathrm C$ (J0), $-20\,^\circ\mathrm C$ (J2).}
+  \dessin{SI/transition_fragile}
+  \voir{materiaux-resilience}
+  \motscles{ductile, fragile, Titanic, Liberty ships, S355J2, basse température}
+  \ajout
+\end{fiche}
+\begin{fiche}{materiaux-ecrouissage}{Écrouissage}
+  \nature{propriété}
+  \texte{Étirer au-delà de $R_e$, relâcher : le retour suit une droite de pente $E$. À la charge suivante, le métal reste élastique jusqu'à la contrainte déjà atteinte.}
+  \formule{\varepsilon=\varepsilon_p+\frac{\sigma}{E}\qquad R_e'=\sigma_B}
+  \texte{$R_e$ monte vite, $R_m$ moins vite, l'allongement restant diminue. Un recuit efface tout.}
+  \avec{$\varepsilon_p$ déformation qui reste ; $B$ le point où l'on a relâché.}
+  \condition{recharge dans le même sens ; en sens inverse, le métal cède plus tôt.}
+  \dessin{SI/ecrouissage}
+  \voir{rdm-courbe-traction, materiaux-recuit}
+  \motscles{plasticité, laminage à froid, tréfilage, limite élastique, retour élastique}
+\end{fiche}
+\Rubrique{Choisir un matériau}
+\begin{fiche}{materiaux-indices}{Indices de performance}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Pièce la plus légère à fonction égale : prendre le matériau dont l'indice est le plus grand.}
+  \colonnes{Pièce}{Raideur imposée ; résistance imposée}{Cote libre}
+  \ligne{Tirant}{}{\frac{E}{\rho}\ ;\quad\frac{R_e}{\rho}}{section}
+  \ligne{Poutre fléchie}{}{\frac{E^{1/2}}{\rho}\ ;\quad\frac{R_e^{2/3}}{\rho}}{côté d'une section carrée}
+  \ligne{Plaque fléchie}{}{\frac{E^{1/3}}{\rho}\ ;\quad\frac{R_e^{1/2}}{\rho}}{épaisseur}
+  \texte{Acier et aluminium : $\frac E\rho$ vaut $26{,}8$ et $25{,}9$, un tirant pèse autant. $\frac{\sqrt E}{\rho}$ vaut $1{,}85$ et $3{,}10$ : la poutre en aluminium pèse $40\,\%$ de moins.}
+  \avec{$E$ en GPa, $R_e$ en MPa, $\rho$ en $\mathrm{t\cdot m^{-3}}$. Sur un graphe $\log E$, $\log\rho$, un indice constant est une droite.}
+  \dessin{SI/ashby_module}
+  \voir{rdm-materiaux, materiaux-technique-indice}
+  \motscles{Ashby, légèreté, module spécifique, diagramme}
+  \ajout
+\end{fiche}
+\begin{fiche}{materiaux-melanges}{Loi des mélanges d'un composite}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Valeur}{Pourquoi}
+  \ligne{Dans le sens des fibres}{}{E_L=V_f\,E_f+(1-V_f)\,E_m}{même déformation}
+  \ligne{En travers}{}{\frac1{E_T}=\frac{V_f}{E_f}+\frac{1-V_f}{E_m}}{même contrainte, fibre supposée isotrope}
+  \ligne{Masse volumique}{}{\rho=V_f\,\rho_f+(1-V_f)\,\rho_m}{}
+  \texte{Carbone et époxy à $V_f=60\,\%$ : $E_L\simeq139$ GPa, $E_T\simeq8{,}6$ GPa. Seize fois moins en travers : on croise les plis.}
+  \avec{$V_f$ part de fibres en volume ; $E_f=230$ GPa, $E_m=3{,}5$ GPa.}
+  \dessin{SI/loi_melanges}
+  \voir{rdm-technique-parallele}
+  \motscles{fibre, matrice, carbone, époxy, Voigt, Reuss, stratifié}
+  \ajout
+\end{fiche}
+\begin{fiche}{materiaux-technique-indice}{Trouver l'indice de performance}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Écrire la masse, écrire la contrainte à tenir, éliminer la cote libre. Poutre de longueur $L$, section carrée $a^2$, raideur $k$ imposée :}
+  \formule{m=\rho\,a^2L}
+  \formule{k=\frac{\lambda\,E\,I}{L^3},\quad I=\frac{a^4}{12}\ \Rightarrow\ a^2=\sqrt{\frac{12\,k\,L^3}{\lambda\,E}}}
+  \formule{m=\sqrt{\frac{12\,k\,L^5}{\lambda}}\;\frac{\rho}{E^{1/2}}}
+  \texte{La masse est minimale quand $\frac{E^{1/2}}{\rho}$ est maximal.}
+  \avec{$\lambda$ nombre fixé par les appuis : $48$ pour deux appuis simples et une charge au milieu.}
+  \voir{materiaux-indices, rdm-raideurs}
+  \motscles{Ashby, masse minimale, dimensionnement}
+  \ajout
+\end{fiche}
+\Rubrique{Vocabulaire}
+\begin{fiche}{materiaux-vocabulaire}{Mots des matériaux}
+  \nature{définition}
+  \colonnes{Mot}{Sens}{Remarque}
+  \ligne{Homogène}{}{\text{mêmes propriétés en tout point}}{}
+  \ligne{Isotrope}{}{\text{mêmes propriétés dans toutes les directions}}{Une tôle laminée ne l'est pas.}
+  \ligne{Élastique}{}{\text{revient à sa forme}}{}
+  \ligne{Plastique}{}{\text{garde une déformation}}{}
+  \ligne{Ductile}{}{\text{s'étire avant de rompre}}{$A>5\,\%$.}
+  \ligne{Malléable}{}{\text{s'aplatit sans rompre}}{Ductile, mais en compression.}
+  \ligne{Tenace}{}{\text{résiste à la fissure}}{Dur et tenace vont rarement ensemble.}
+  \ligne{Dur}{}{\text{résiste à la pénétration}}{Raye les autres.}
+  \texte{\textbf{Alliage} : un métal et au moins un autre élément, métal ou non. Bronze : cuivre et étain. Acier : fer et carbone.}
+  \voir{rdm-durete, rdm-tenacite}
+  \motscles{ductilité, malléabilité, isotropie, ténacité, alliage}
+\end{fiche}

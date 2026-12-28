@@ -1,0 +1,316 @@
+\Formulaire{Physique}{Optique}{Diffraction}
+
+\Rubrique{De Fresnel à Fraunhofer}
+
+\begin{fiche}{diffraction-nombre-de-fresnel}{Régimes de diffraction}
+  \nature{formule}
+  \formule{N_F=\frac{a^2}{\lambda_0\,L}}
+  \texte{$N_F\gg1$ : ombre géométrique, franges fines aux bords. $N_F\approx1$ : diffraction de Fresnel, la figure change avec la distance. $N_F\ll1$ : diffraction de Fraunhofer, la figure ne fait plus que grandir.}
+  \avec{$a$ rayon ou demi-largeur de l'ouverture, $L$ distance à l'écran, onde incidente plane. Figure : fente de largeur $2a$.}
+  \dessin{Physique/diffraction_regimes}
+  \voir{diffraction-fraunhofer, diffraction-integrale-fresnel}
+  \motscles{nombre de Fresnel, champ proche, champ lointain, ombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-integrale-fresnel}{Diffraction à distance finie}
+  \nature{formule}
+  \niveau{M}
+  \formule{\underline{s}(x,y)=\frac{\jj\,\e^{-\jj kL}}{\lambda_0\,L}\iint\underline{s}_0(x',y')\,\e^{-\frac{\jj\pi}{\lambda_0L}\left[(x-x')^2+(y-y')^2\right]}\,\dd x'\,\dd y'}
+  \texte{C'est une convolution. Chaque fréquence spatiale $(u,v)$ traverse la distance $L$ en prenant seulement une phase :}
+  \formule{\underline{H}(u,v)=\e^{-\jj kL}\,\e^{+\jj\pi\lambda_0L\,(u^2+v^2)}}
+  \condition{petits angles.}
+  \avec{$\underline{s}_0$ amplitude juste après l'ouverture ; $\underline{H}$ fonction de transfert de l'espace libre ; onde en $\e^{\jj(\omega t-kz)}$. L'exposant $-\frac{\jj\pi}{\lambda_0L}(x'^2+y'^2)$ négligeable donne la figure à l'infini.}
+  \voir{diffraction-huygens-fresnel, diffraction-fraunhofer}
+  \motscles{intégrale de Fresnel, convolution, espace libre, fonction de transfert, propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-zones-de-fresnel}{Zones de Fresnel}
+  \nature{formule}
+  \formule{r_m=\sqrt{m\,\lambda_0\,L}}
+  \texte{Du bord d'une zone au suivant, le chemin vers le point de l'axe s'allonge de $\lambda_0/2$ : deux zones voisines s'y opposent. Toutes ont la même aire, $\pi\,\lambda_0\,L$. À 633 nm et 1 m : $r_1=0{,}80\ \mathrm{mm}$.}
+  \condition{onde incidente plane, $r_m\ll L$.}
+  \avec{$L$ distance du point à l'ouverture. Source ponctuelle à la distance $D_s$ : remplacer $L$ par $\frac{L\,D_s}{L+D_s}$.}
+  \voir{diffraction-lentille-zonee, diffraction-axe-trou}
+  \motscles{demi-onde, aires égales, Huygens-Fresnel, ellipsoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-axe-trou}{Sur l'axe d'un trou}
+  \nature{formule}
+  \formule{\mathcal{E}=4\,\mathcal{E}_0\,\sin^2\left(\frac{\pi\,N_F}{2}\right)\qquad N_F=\frac{a^2}{\lambda_0\,L}}
+  \texte{Nombre impair de zones dans le trou : centre brillant, jusqu'à $4\,\mathcal{E}_0$. Nombre pair : centre noir.}
+  \condition{onde plane, trou circulaire, petits angles.}
+  \avec{$a$ rayon du trou, $\mathcal{E}_0$ éclairement sans l'écran.}
+  \dessin{Physique/diffraction_axe}
+  \voir{diffraction-zones-de-fresnel, diffraction-nombre-de-fresnel}
+  \motscles{ouverture circulaire, centre noir, zones de Fresnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-lentille-zonee}{Lentille zonée de Fresnel}
+  \nature{formule}
+  \formule{f'=\frac{r_1^2}{\lambda_0}=\frac{r_m^2}{m\,\lambda_0}}
+  \texte{Une zone sur deux est rendue opaque : les autres s'ajoutent en phase au foyer. Foyers secondaires en $\frac{f'}{3}$, $\frac{f'}{5}$… Le foyer principal reçoit $\frac{1}{\pi^2}=10\,\%$ de la lumière. La focale dépend beaucoup de la couleur.}
+  \avec{$r_m$ rayon de la zone $m$.}
+  \dessin{Physique/diffraction_zones}
+  \voir{diffraction-zones-de-fresnel, reseau-efficacite}
+  \motscles{zone plate, focale, rayons X, lentille diffractive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-tache-de-poisson}{Tache de Poisson}
+  \nature{formule}
+  \texte{Au centre de l'ombre d'un disque opaque, la lumière est la même que sans le disque :}
+  \formule{\mathcal{E}(O)=\mathcal{E}_0}
+  \condition{onde plane, disque au bord bien circulaire, petits angles, $O$ sur l'axe.}
+  \avec{figure : $N_F=5$ ; tirets, bord de l'ombre géométrique.}
+  \dessin{Physique/diffraction_poisson}
+  \voir{diffraction-axe-trou}
+  \motscles{Arago, Fresnel, disque opaque, ombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-bord-ecran}{Bord d'un écran}
+  \nature{formule}
+  \niveau{M}
+  \formule{\frac{\mathcal{E}}{\mathcal{E}_0}=\frac12\left[\left(\frac12+C(v)\right)^2+\left(\frac12+S(v)\right)^2\right]}
+  \formule{v=x\sqrt{\frac{2}{\lambda_0\,L}}}
+  \texte{Au bord de l'ombre : $\frac14$. Première frange : $1{,}37$ en $v=1{,}22$. Dans l'ombre, décroissance sans frange.}
+  \condition{demi-plan opaque $x<0$, onde plane, petits angles.}
+  \avec{intégrales de Fresnel : $C(v)=\int_0^v\cos\frac{\pi t^2}{2}\,\dd t$, $S(v)=\int_0^v\sin\frac{\pi t^2}{2}\,\dd t$.}
+  \dessin{Physique/diffraction_bord}
+  \motscles{demi-plan, intégrales de Fresnel, spirale de Cornu, ombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-talbot}{Effet Talbot}
+  \nature{formule}
+  \formule{z_T=\frac{2\,a^2}{\lambda_0}}
+  \texte{Derrière un réseau éclairé par une onde plane, l'image du réseau se reforme sans lentille à chaque multiple de $z_T$. À $z_T/2$ aussi, décalée d'une demi-période. $a=0{,}1\ \mathrm{mm}$ à 633 nm : $z_T=3{,}2\ \mathrm{cm}$.}
+  \condition{$a\gg\lambda_0$, réseau assez large.}
+  \avec{$a$ pas du réseau. Figure : fentes de largeur $a/4$.}
+  \dessin{Physique/diffraction_talbot}
+  \voir{diffraction-integrale-fresnel, reseau-formule}
+  \motscles{autoimagerie, réseau, distance de Talbot, champ proche}
+  \ajout
+\end{fiche}
+
+\Rubrique{Taches et grains}
+
+\begin{fiche}{diffraction-profondeur-de-foyer}{Profondeur de foyer}
+  \nature{formule}
+  \formule{\frac{\mathcal{E}(z)}{\mathcal{E}_{\max}}=\left(\frac{\sin u}{u}\right)^2\qquad u=\frac{\pi\,z}{8\,\lambda_0\,N^2}}
+  \formule{\abs{z}\leq2\,\lambda_0\,N^2}
+  \texte{Dans cette limite, le centre de la tache garde plus de $81\,\%$ de son éclairement. Premiers zéros sur l'axe : $z=\pm8\,\lambda_0\,N^2$. À 550 nm, $N=8$ : $\pm70\ \mu\mathrm m$.}
+  \condition{lentille parfaite, pupille circulaire pleine, dans l'air, $z\ll f'$.}
+  \avec{$N=f'/D$ nombre d'ouverture, $z$ écart au foyer.}
+  \dessin{Physique/diffraction_foyer}
+  \voir{diffraction-airy, instrument-objectif-photo}
+  \motscles{mise au point, tolérance, nombre d'ouverture, défocalisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diffraction-granularite}{Granularité laser}
+  \nature{formule}
+  \formule{\varepsilon\approx1{,}22\,\frac{\lambda_0\,L}{D}}
+  \formule{p_{\mathcal{E}}(x)=\frac{1}{\langle\mathcal{E}\rangle}\,\e^{-x/\langle\mathcal{E}\rangle}\quad\text{pour}\quad x\geq0}
+  \texte{Écart type égal à la moyenne, $\sigma_{\mathcal{E}}=\langle\mathcal{E}\rangle$ : contraste de 1.}
+  \texte{Une surface rugueuse éclairée par un laser se couvre de grains : les ondes diffusées ont des phases au hasard. Tache de $2\ \mathrm{mm}$ vue à 1 m, 633 nm : grains de $0{,}4\ \mathrm{mm}$. Vus à travers une lentille, les grains ont la taille d'une tache d'Airy.}
+  \condition{lumière cohérente, polarisation rectiligne, rugosité au moins égale à $\lambda_0$.}
+  \avec{$\varepsilon$ taille d'un grain, $D$ diamètre de la tache éclairée, $L$ distance à l'écran.}
+  \dessin{Physique/diffraction_granularite}
+  \voir{diffraction-airy, coherence-spatiale}
+  \motscles{speckle, tavelures, rugosité, loi exponentielle, grain}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{diffraction-aigrettes}{Aigrettes d'une ouverture à bords droits}
+  \nature{propriété}
+  \texte{Chaque bord droit étale la lumière perpendiculairement à lui. Un diaphragme à $n$ lames donne autour des points brillants $n$ branches si $n$ est pair, $2n$ s'il est impair. Un trou rond ne donne que des anneaux.}
+  \avec{figures calculées, du noir au blanc ; les tons sombres sont relevés pour montrer les taches faibles.}
+  \dessin{Physique/diffraction_figures_gris}
+  \voir{diffraction-figures, fourier-2d-table}
+  \motscles{étoile, diaphragme, polygone, photographie, araignée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réseaux}
+
+\begin{fiche}{reseau-efficacite}{Efficacité des ordres}
+  \nature{formule}
+  \colonnes{Réseau}{Part de la lumière dans l'ordre $p$}{Exemple}
+  \ligne{Fentes de largeur b}{\text{Fentes, largeur }b}{\eta_p=\left(\frac{\sin(\pi pb/a)}{\pi p}\right)^2\qquad\eta_0=\frac{b^2}{a^2}}{$b=\frac a2$ : $25\,\%$, $10\,\%$, $0$}
+  \ligne{Amplitude sinusoïdale}{\text{Amplitude en }\frac{1+\cos}{2}}{\eta_0=\frac14\qquad\eta_{\pm1}=\frac{1}{16}}{Trois ordres seulement}
+  \ligne{Phase sinusoïdale}{\text{Phase en }\varphi_m\cos}{\eta_p=J_p^2(\varphi_m)}{$\eta_1\leq34\,\%$, $\varphi_m=1{,}84$}
+  \ligne{Phase en créneaux 0 et pi}{\text{Phase, créneaux }0,\ \pi}{\eta_p=\frac{4}{\pi^2p^2},\ p\text{ impair}}{$\eta_{\pm1}=40{,}5\,\%$, $\eta_0=0$}
+  \ligne{Échelettes idéales}{\text{Échelettes idéales}}{\eta_p=1}{Un seul ordre}
+  \texte{Fentes : l'ordre $p$ manque si $pb/a$ est entier. Un réseau de phase n'absorbe rien.}
+  \condition{pas grand devant $\lambda_0$, réseau mince.}
+  \avec{$a$ pas, $\eta_p$ rapporté à la lumière incidente, $J_p$ fonction de Bessel.}
+  \voir{reseau-formule, interference-bifente, reseau-blaze}
+  \motscles{ordres manquants, réseau de phase, Bessel, rendement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reseau-blaze}{Réseau à échelettes}
+  \nature{formule}
+  \formule{p\,\lambda_b=2\,a\,\sin\gamma\,\cos(i-\gamma)}
+  \texte{La lumière se concentre dans l'ordre dont la direction est celle de la réflexion sur la facette. En montage de Littrow, $i=\gamma$ :}
+  \formule{p\,\lambda_b=2\,a\,\sin\gamma}
+  \avec{$\gamma$ angle de blaze, entre la facette et le plan du réseau ; $\lambda_b$ longueur d'onde de blaze ; $i$ angle d'incidence, compté depuis la normale $\vv{N}$ du côté de $\vv{n}$, normale à la facette.}
+  \dessin{Physique/diffraction_blaze}
+  \voir{reseau-reflexion, reseau-efficacite}
+  \motscles{blaze, facette, Littrow, spectromètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reseau-acousto-optique}{Diffraction par une onde sonore}
+  \nature{formule}
+  \formule{\sin\theta_B=\frac{\lambda_0}{2\,\Lambda}}
+  \formule{\nu'=\nu\pm F}
+  \texte{Une onde sonore dans un cristal est un réseau d'indice qui avance. En incidence de Bragg, un seul ordre sort, dévié de $2\,\theta_B\approx\lambda_0F/v$ et de fréquence décalée : $+F$ si le faisceau est dévié dans le sens du son, $-F$ sinon, comme sur la figure. $F=80\ \mathrm{MHz}$, $v=4{,}2\ \mathrm{km\cdot s^{-1}}$, 633 nm : $12\ \mathrm{mrad}$.}
+  \avec{$F$ fréquence et $v$ vitesse du son, $\Lambda=v/F$ sa longueur d'onde ; angles dans l'air.}
+  \dessin{Physique/diffraction_acousto_optique}
+  \voir{cristal-bragg, interference-battement}
+  \motscles{modulateur, Bragg, décalage de fréquence, déflecteur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Optique de Fourier}
+
+\begin{fiche}{diffraction-lentille-fourier}{Lentille et transformée de Fourier}
+  \nature{formule}
+  \formule{\underline{t}_L(x,y)=\e^{+\frac{\jj\pi}{\lambda_0f'}(x^2+y^2)}}
+  \texte{Objet dans le plan focal objet, observation dans le plan focal image :}
+  \formule{\abs{\underline{s}(x,y)}=\frac{1}{\lambda_0f'}\abs{\iint\underline{t}(x',y')\,\e^{+\frac{\jj2\pi}{\lambda_0f'}(xx'+yy')}\,\dd x'\,\dd y'}}
+  \texte{Objet placé ailleurs avant la lentille : même éclairement, seule une phase s'ajoute.}
+  \condition{petits angles, lentille plus grande que le faisceau, onde incidente plane d'amplitude 1.}
+  \avec{$\underline{t}_L$ transmittance de la lentille, $\underline{t}$ celle de l'objet, $u=\frac{x}{\lambda_0\,f'}\approx\frac{\sin\theta}{\lambda_0}$ fréquence spatiale selon $x$ ; onde en $\e^{\jj(\omega t-kz)}$.}
+  \dessin{Physique/diffraction_lentille_fourier}
+  \voir{diffraction-fraunhofer, fourier-2d-table}
+  \motscles{plan de Fourier, fréquence spatiale, plan focal, transmittance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fourier-montage-4f}{Montage 4f}
+  \nature{formule}
+  \formule{x_i=-\frac{f_2'}{f_1'}\,x_o}
+  \texte{Le plan focal commun contient le spectre de l'objet : y poser un filtre $\underline{H}$, c'est multiplier ce spectre. L'image est l'objet filtré, renversé.}
+  \formule{\underline{\hat s}_i(u,v)=\underline{H}(u,v)\;\underline{\hat s}_o(u,v)}
+  \condition{lumière cohérente, onde plane sur l'objet.}
+  \avec{$x_o$, $x_F$, $x_i$ positions dans l'objet, le plan de Fourier et l'image ; $u=\frac{x_F}{\lambda_0\,f_1'}$ ; dernière relation écrite pour l'image ramenée à l'échelle et au sens de l'objet.}
+  \dessin{Physique/diffraction_montage_4f}
+  \voir{diffraction-lentille-fourier, fourier-filtres}
+  \motscles{filtrage spatial, plan de Fourier, grandissement, afocal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fourier-abbe}{Résolution d'Abbe}
+  \nature{formule}
+  \formule{a_{\min}=\frac{\lambda_0}{\mathrm{ON}}}
+  \texte{Éclairage oblique :}
+  \formule{a_{\min}=\frac{\lambda_0}{2\,\mathrm{ON}}}
+  \texte{Un détail périodique n'est rendu que si deux de ses ordres au moins entrent dans l'objectif. Choisir les ordres change l'image : grille, puis fente horizontale dans le plan de Fourier, il ne reste que les traits verticaux.}
+  \condition{première relation : éclairage cohérent, en incidence normale.}
+  \avec{$a_{\min}$ plus petit pas visible, $\mathrm{ON}=n\sin u$ ouverture numérique.}
+  \dessin{Physique/diffraction_abbe}
+  \voir{diffraction-pouvoir-separateur, fourier-montage-4f}
+  \motscles{microscope, ordres, plan de Fourier, ouverture numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fourier-strioscopie}{Strioscopie}
+  \nature{formule}
+  \texte{Objet transparent, $\underline{t}=\e^{-\jj\varphi}\approx1-\jj\varphi$ : invisible en éclairement. Un petit écran arrête l'ordre 0, il reste :}
+  \formule{\mathcal{E}\approx\mathcal{E}_0\,\varphi^2}
+  \texte{Détails brillants sur fond noir ; le signe de $\varphi$ est perdu.}
+  \condition{$\abs{\varphi}\ll1\ \mathrm{rad}$, $\varphi$ de moyenne nulle.}
+  \avec{$\varphi=\frac{2\pi}{\lambda_0}(n-1)\,e$ retard de phase dans l'objet.}
+  \dessin{Physique/diffraction_strioscopie}
+  \voir{fourier-contraste-de-phase, fourier-montage-4f}
+  \motscles{fond noir, objet de phase, écoulement, Foucault}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-contraste-de-phase}{Contraste de phase}
+  \nature{formule}
+  \texte{Une lame retarde l'ordre 0 d'un quart de période, et l'affaiblit au besoin :}
+  \formule{\mathcal{E}\approx\tau\,\mathcal{E}_0\left(1+\frac{2\,\varphi}{\sqrt\tau}\right)}
+  \texte{L'éclairement suit $\varphi$, avec son signe. Lame qui avance l'ordre 0 : signe $-$. Exemple : $\varphi=0{,}05$, $\tau=1$, contraste $10\,\%$ ; avec $\tau=0{,}25$, $20\,\%$.}
+  \condition{$\abs{\varphi}\ll\sqrt\tau$, $\varphi$ de moyenne nulle.}
+  \avec{$\varphi$ retard de phase dans l'objet, $\tau$ facteur de transmission en éclairement de la lame.}
+  \dessin{Physique/diffraction_contraste_phase}
+  \voir{fourier-strioscopie}
+  \motscles{Zernike, microscope, objet de phase, cellule, lame de phase}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-ftm}{Fonction de transfert de modulation}
+  \nature{formule}
+  \niveau{M}
+  \formule{\mathrm{FTM}(\nu)=\frac2\pi\left[\arccos\frac{\nu}{\nu_c}-\frac{\nu}{\nu_c}\sqrt{1-\frac{\nu^2}{\nu_c^2}}\right]}
+  \formule{\nu_c=\frac{1}{\lambda_0\,N}}
+  \texte{Contraste de l'image d'une mire sinusoïdale de contraste 1. En éclairage cohérent : tout passe jusqu'à $\nu_c/2$, rien au-delà. À 550 nm, $N=8$ : $\nu_c=227\ \mathrm{mm^{-1}}$. Un objectif réel est en dessous, à cause des aberrations.}
+  \condition{pupille circulaire, sans aberration, $\nu\leq\nu_c$ ; objet à l'infini.}
+  \avec{$\nu$ fréquence spatiale dans l'image, $N$ nombre d'ouverture.}
+  \dessin{Physique/diffraction_ftm}
+  \voir{diffraction-pouvoir-separateur}
+  \motscles{MTF, contraste, mire, fréquence de coupure, objectif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-filtres}{Filtres du plan de Fourier}
+  \nature{propriété}
+  \colonnes{Filtre}{Laisse passer}{Effet sur l'image}
+  \ligne{Trou sur l'axe}{}{\text{basses fréquences}}{Détails lissés, trame effacée, faisceau épuré}
+  \ligne{Écran sur l'axe}{}{\text{hautes fréquences}}{Contours sur fond noir : strioscopie}
+  \ligne{Fente}{}{\text{une direction}}{Traits perpendiculaires à la fente}
+  \ligne{Demi-plan}{}{\text{une moitié du spectre}}{Relief selon le gradient de phase : couteau de Foucault}
+  \ligne{Deux trous, sans l'ordre 0}{}{\text{ordres }\pm1}{Pas des franges divisé par deux}
+  \ligne{Lame de phase sur l'axe}{}{\text{tout}}{Phase rendue visible : contraste de phase}
+  \voir{fourier-montage-4f, fourier-strioscopie, fourier-contraste-de-phase}
+  \motscles{passe-bas, passe-haut, couteau, détramage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{technique-motif-repete}{Diffraction d'un motif répété}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{$N$ ouvertures identiques, de même orientation, placées en $\vv{r_j}$ : calculer la figure d'une seule, puis multiplier par le terme d'interférence.}
+  \formule{\mathcal{E}=\mathcal{E}_{\mathrm{motif}}\,\abs{\sum_{j=1}^{N}\e^{+\jj\vv k\cdot\vv{r_j}}}^2}
+  \texte{Positions régulières : réseau, ordres fins. Positions au hasard, $N$ grand : $\mathcal{E}\approx N\,\mathcal{E}_{\mathrm{motif}}$, la figure d'une seule ouverture, en plus lumineux ; ainsi le halo autour d'un lampadaire dans la brume.}
+  \condition{observation à l'infini, onde plane en incidence normale ; positions au hasard : hors de la direction centrale.}
+  \voir{interference-bifente, reseau-eclairement, diffraction-figures}
+  \motscles{facteur de forme, facteur de structure, convolution, spores, halo}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesurer-par-diffraction}{Mesurer un fil ou un trou}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Laser sur l'objet, écran à la distance $L$. Mesurer entre les minima $-m$ et $+m$, plutôt que la seule tache centrale.}
+  \formule{a=\frac{2\,m\,\lambda_0\,L}{\ell_m}}
+  \formule{ d=\frac{2{,}44\,\lambda_0\,L}{D}}
+  \texte{Cheveu de $80\ \mu\mathrm m$, 633 nm, 2 m : tache centrale de $3{,}2\ \mathrm{cm}$.}
+  \condition{$L\gg a^2/\lambda_0$, petits angles.}
+  \avec{$a$ largeur d'une fente ou d'un fil, $\ell_m$ distance entre les deux minima d'ordre $m$ ; $d$ diamètre d'un trou, $D$ celui du premier anneau sombre.}
+  \voir{diffraction-fente, diffraction-airy, diffraction-babinet}
+  \motscles{cheveu, fil, fente, laser, étalonnage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-epurateur}{Épurer un faisceau laser}
+  \nature{méthode}
+  \texte{Objectif de microscope, trou à son foyer, lentille dont le foyer objet est sur le trou. Les défauts du faisceau tombent à côté du trou. Diamètre du trou :}
+  \formule{d\approx\frac{\lambda_0\,f'}{w}}
+  \texte{Il laisse passer $99\,\%$ du faisceau gaussien. $633\ \mathrm{nm}$, $f'=10\ \mathrm{mm}$, $w=0{,}5\ \mathrm{mm}$ : $13\ \mu\mathrm m$. Le faisceau sort agrandi de $f_2'/f'$. Réglage : trou loin du foyer d'abord, puis l'approcher en gardant le maximum de lumière.}
+  \avec{$w$ rayon du faisceau à $1/\e^2$ sur l'objectif.}
+  \dessin{Physique/diffraction_epurateur}
+  \voir{fourier-filtres}
+  \motscles{filtre spatial, trou, collimation, élargisseur}
+  \ajout
+\end{fiche}

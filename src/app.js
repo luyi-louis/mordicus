@@ -1,0 +1,396 @@
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+const DATA = window.FORMULAIRE ?? { macros: {}, sections: {}, drawings: {}, sheets: [] }, DRAWINGS = window.FORMULAIRE_DRAWINGS = {};
+const $ = id => document.getElementById(id), views = $("views");
+const byId = new Map(DATA.sheets.map(s => [s.id, s]));
+const flat = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[’']/g, " ");
+const text = h => h.replace(/<[^>]+>/g, "").replace(/\\\(|\\\)/g, "").replace(/\\[a-zA-Z]+|[{}$]/g, " ");
+const link = (...parts) => "#/" + parts.map(encodeURIComponent).join("/");
+const many = (n, word) => `${n}\u00a0${word}${n > 1 ? "s" : ""}`;
+const favourites = new Set(store.get("favourites", []));
+
+/* Formulas: drawn when they come near the screen, in the order they were met. */
+let engine = false, waiting = new Set();
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [], macros: DATA.macros, processEnvironments: false, processRefs: false },
+  svg: { fontCache: "global" }, options: { enableMenu: false },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady();
+    // Android's WebView measures 0.19 em for this typeface's ex instead of 0.44; MathJax sizes everything with it, scripts included.
+    const output = MathJax.startup.output, measure = output.measureMetrics; output.measureMetrics = function (...a) { const m = measure.apply(this, a); return { ...m, ex: m.em * 0.442, scale: 1 }; };
+    MathJax.startup.promise.then(() => { engine = true; flush(); }); } },
+};
+/* Drawings: one file per collection of sheets, read when one of its sheets comes near; until then their place is kept. */
+const packs = new Map();
+const pack = n => { if (!packs.has(n)) packs.set(n, new Promise(done => { const s = document.createElement("script"); s.src = `content/drawings-${n}.js`; s.onload = s.onerror = done; document.head.append(s); })); return packs.get(n); };
+const picture = async holder => { const name = holder.dataset.drawing; if (!DRAWINGS[name]) await pack(DATA.drawings[name][0]); if (DRAWINGS[name]) holder.innerHTML = DRAWINGS[name]; };
+const observers = new WeakMap(); // one per screen: a margin counts only from the element that scrolls
+function observer(view) {
+  if (!observers.has(view)) observers.set(view, new IntersectionObserver((entries, own) => { for (const e of entries) if (e.isIntersecting) { own.unobserve(e.target); waiting.add(e.target); } flush(); }, { root: view, rootMargin: "1200px 0px" }));
+  return observers.get(view);
+}
+let busy = false;
+async function flush() {
+  if (!engine || busy) return;
+  busy = true;
+  while (waiting.size) {
+    const batch = [...waiting].slice(0, 6); batch.forEach(n => waiting.delete(n));
+    await Promise.all(batch.flatMap(n => [...n.querySelectorAll("[data-drawing]:empty")].map(picture)));
+    try { await MathJax.typesetPromise(batch); } catch (error) { console.error(error); }
+    batch.forEach(n => { n.dataset.drawn = "1"; n.querySelectorAll("mjx-container>svg").forEach(inEm); n.querySelectorAll(FITTED).forEach(fit); });
+    await new Promise(requestAnimationFrame);
+  }
+  busy = false;
+}
+function inEm(svg) { // MathJax writes its sizes in ex: same reason, write em
+  const em = t => t.replace(/(-?[\d.]+)ex/g, (_, n) => (n * 0.442).toFixed(4) + "em");
+  for (const a of ["width", "height", "style"]) svg.setAttribute(a, em(svg.getAttribute(a) ?? ""));
+}
+const FITTED = ".formula>span,.option .cell>span,.gridbox";
+function fit(span) { // a formula or a grid slightly too wide shrinks, down to 65 %; beyond, it scrolls under the finger
+  const box = span.querySelector("table,mjx-container"), room = span.parentNode.clientWidth - 2; if (!box || room < 0) return; // folded or hidden: fitted when shown
+  box.style.fontSize = ""; const ratio = room / (box.tagName === "TABLE" ? box : box.firstElementChild).getBoundingClientRect().width;
+  if (ratio < 1) box.style.fontSize = Math.max(65, Math.floor(ratio * 99)) + "%";
+  span.classList.toggle("wide", ratio < .65); // its end fades, to say that it goes on
+}
+const draw = root => root.querySelectorAll("[data-math]").forEach(n => observer(root.closest(".view")).observe(n));
+
+/* Pieces of page */
+const star = id => `<button class="star" data-star="${id}" aria-label="Favori" aria-pressed="${favourites.has(id)}"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.100l-5.300 2.900 1.100-6-4.400-4.200 6-.8z"/></svg></button>`;
+const framed = (name, k) => { const d = DATA.drawings[name]; return `<span${d[3] ? ' class="paper"' : ""} data-drawing="${name}" style="display:block;max-width:${Math.round(d[1] * k)}px;aspect-ratio:${d[1]}/${d[2]};margin:auto"></span>`; };
+function block(b) {
+  switch (b[0]) {
+    case "f": return `<div class="formula">${b[1].map(t => `<span>\\(\\displaystyle ${t}\\)</span>`).join("")}</div>`;
+    case "g": return `<div class="gridbox"><table class="grid">${b[3].map((cells, i) => `<tr${b[2] && !i ? ' class="top"' : ""}>${cells.map((c, j) => `<td${b[1].includes(j) ? ' class="ruled"' : ""}>${c ? `\\(\\displaystyle ${c}\\)` : ""}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    case "t": return `<p>${b[1]}</p>`;
+    case "c": return `<p class="cond">Si ${b[1]}</p>`;
+    case "a": return `<p class="with">Où ${b[1]}</p>`;
+    case "d": return DATA.drawings[b[1]] ? `<button class="drawing" aria-label="Agrandir le dessin">${framed(b[1], 1.9)}</button>` : "";
+  }
+  return "";
+}
+function body(s) {
+  let out = "", rows = "", lines = "", head = "", n = 0, formulas = [];
+  const flushFormulas = () => { // three formulas or more: one per line, alternating, an implication staying with what it follows
+    if (formulas.length > 2) out += `<div class="listed">${formulas.map(p => block(["f", p])).join("")}</div>`; else if (formulas.length) out += block(["f", formulas.flat()]);
+    formulas = [];
+  };
+  const close = () => { flushFormulas(); if (rows) out += `<div class="values">${rows}</div>`; if (lines) out += `<table class="lines">${head}<tbody>${lines}</tbody></table>`; rows = lines = head = ""; };
+  for (const b of s.b) switch (b[0]) {
+    case "v": rows += `<span>${b[1]}</span><span>\\(${b[2]}\\)</span><span>\\(${b[3]}\\)</span>`; break;
+    case "h": close(); head = `<thead><tr><th>${b[1]}</th><th>${b[2]}</th></tr></thead>`; break;
+    case "l": lines += `<tr id="l-${s.id}-${n++}"><td${b[2] ? ` aria-label="${text(b[1])}">\\(\\displaystyle ${b[2]}\\)` : ` class="name">${b[1]}`}</td><td><div class="cell formula">${b[3].map(t => `<span>\\(\\displaystyle ${t}\\)</span>`).join("")}</div>${b[4] ? `<p class="cond">${b[4]}</p>` : ""}</td></tr>`; break;
+    case "f": if (rows || lines) close(); b[1].forEach((p, i) => i && /^\\(Rightarrow|Leftrightarrow|Longrightarrow|iff)/.test(p) ? formulas.at(-1).push(p) : formulas.push([p])); break;
+    default: close(); out += block(b);
+  }
+  close(); if (s.v.length) out += `<p class="see">Voir ${s.v.map(id => `<a href="${link("x", id)}">${byId.get(id).n}</a>`).join(", ")}</p>`;
+  return out;
+}
+const nature = s => s.t && s.t !== "formule" ? `<span class="nature" data-nature="${flat(s.t)}">${s.t === "méthode" ? "Technique" : s.t[0].toUpperCase() + s.t.slice(1)}</span>` : "";
+const sheet = s => `<article class="sheet" data-math id="s-${s.id}"><header><h3>${nature(s)}${s.n}</h3>${star(s.id)}</header><div class="body">${body(s)}</div></article>`;
+const row = (href, name, small, count) => `<a class="row" data-math href="${href}"><span>${name}${small ? `<small>${small}</small>` : ""}</span>${count ? `<span class="count">${count}</span>` : ""}</a>`;
+const sheetRow = ({ s, line }) => line === undefined ? row(link("x", s.id), nature(s) + s.n, `${s.s}, ${s.f}${s.lv ? `, ${s.lv === "M" ? "master" : s.lv}` : ""}`) : row(link("x", s.id, line), s.b.filter(b => b[0] === "l")[line][1], `${s.f}, ${s.n}`);
+const group = (list, key) => { const m = new Map(); for (const s of list) { if (!m.has(s[key])) m.set(s[key], []); m.get(s[key]).push(s); } return m; };
+
+/* Parts that fold, one title under the other: folded, they are the table of contents. A single part stays open. */
+const fold = (parts, open = parts.length < 2) => (parts.length > 1 ? `<div class="folding"><button data-fold>${open ? "Tout replier" : "Tout déplier"}</button></div>` : "") +
+  parts.map(([name, n, html]) => name ? `<details class="part"${open ? " open" : ""}><summary data-math><h2>${name}</h2><span class="count">${n}</span></summary>${html}</details>` : html).join("");
+
+/* Search */
+const index = DATA.sheets.flatMap(s => [{ s, name: flat(text(s.n)), keys: flat(s.k.join(" ")), place: flat(`${s.f} ${text(s.r)} ${s.s} ${s.m} ${s.t}`), rest: flat(s.b.filter(b => "tcav".includes(b[0])).map(b => text(b[1])).join(" ")) },
+  ...s.b.filter(b => b[0] === "l").map((b, line) => ({ s, line, name: flat(text(b[1])), keys: "", place: flat(`${s.f} ${text(s.n)} ${text(s.r)} ${s.s} ${s.m} ${s.k.join(" ")}`), rest: "" }))]);
+function find(query) {
+  const words = flat(query).split(/\s+/).filter(Boolean); if (!words.length) return [];
+  const starts = (t, w) => t.startsWith(w) || t.includes(" " + w), found = [];
+  for (const e of index) {
+    let total = 0, own = false;
+    for (const w of words) { const n = starts(e.name, w) ? 8 : e.name.includes(w) ? 5 : starts(e.keys, w) ? 4 : starts(e.place, w) ? 2 : starts(e.rest, w) ? 1 : 0; if (!n) { total = 0; break; } total += n; own ||= n >= 5; }
+    if (total && (own || e.line === undefined)) found.push([total + (e.s.t === "formule" || e.s.t === "loi" ? .5 : 0), e]); // formulas first; a line of a table answers only to its own name
+  }
+  return found.sort((a, b) => b[0] - a[0]).map(f => f[1]);
+}
+
+const KINDS = [["méthode", "Techniques de calcul"], ["théorème", "Théorèmes"], ["loi", "Lois et principes"], ["propriété", "Propriétés"], ["définition", "Définitions"]];
+
+/* Levels: one at a time, or all; a filter on the lists, never on the search nor on a sheet reached by a link */
+const LEVELS = [["", "Tout"], ["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["M", "Master"]].filter(([v]) => !v || DATA.sheets.some(s => s.lv === v));
+const level = () => LEVELS.some(([v]) => v === store.get("level", "")) ? store.get("level", "") : "";
+const listed = () => { const v = level(); return v ? DATA.sheets.filter(s => s.lv === v) : DATA.sheets; };
+const levels = () => LEVELS.length < 3 ? "" : `<div class="levels" role="group" aria-label="Niveau">${LEVELS.map(([v, l]) => `<button data-level="${v}" aria-pressed="${v === level()}">${l}</button>`).join("")}</div>`;
+
+/* Learning: one section, one level, short series. A formula is shown right or wrong, drawn at random from its versions; nothing is computed. */
+const LESSONS = DATA.lessons ?? [], EFFORT = [["1", "Cours", "Les grandes formules, strictement. Zéro ou une erreur par formule."], ["2", "Approfondi", "Cas moins courants, valeurs à connaître. Zéro, une ou deux erreurs."], ["3", "Expert", "Résultats pointus. Zéro, une ou deux erreurs."]];
+const EXERCISES = [["mix", "Mélange"], ["erreur", "Corriger une formule"], ["trou", "Compléter une formule"], ["dessin", "Courbes et schémas"], ["mot", "Le mot juste, la bonne écriture"], ["homogene", "Vérifier l’homogénéité"], ["ordre", "Ordres de grandeur"]];
+const FAMILY = { nom: "dessin", ecriture: "mot" }, family = x => FAMILY[x.t] ?? x.t; // two kinds told apart only by the form of their answers
+const effort = () => EFFORT.some(([v]) => v === store.get("effort", "1")) ? store.get("effort", "1") : "1";
+const pool = (lesson, n, kind) => lesson.x.filter(x => String(x.n) === n && (kind === "mix" || family(x) === kind));
+const pick = a => a[Math.floor(Math.random() * a.length)], shuffled = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const maths = t => `\\(\\displaystyle ${t}\\)`, HOLE = "\\boxed{\\;?\\;}";
+let question = null; // the one on the screen
+/* The contest: twenty questions, as many from each section, and a school at the end. The schools and their rules come with the exercises; the first rule that fits wins. */
+const CONTEST = "*", SCHOOLS = DATA.schools ?? [], owner = new Map(LESSONS.flatMap(l => l.x.map(x => [x, l]))), results = new Set(SCHOOLS.flatMap(r => r.names));
+/* Its composition: what was struck off is kept, not what was chosen, so that a new section comes in by itself. */
+const GRADES = [["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["M", "Master"]], grade = x => byId.get(x.f)?.lv ?? "", graded = new Set(LESSONS.flatMap(l => l.x.map(grade)));
+const struck = k => new Set(store.get(k, [])), strike = (k, names, off) => { const s = struck(k); for (const n of names) off ? s.add(n) : s.delete(n); store.set(k, [...s]); };
+const eligible = (l, n) => { const g = struck("noGrades"); return pool(l, n, "mix").filter(x => !g.has(grade(x))); };
+const chosen = n => { const s = struck("noSections"); return LESSONS.filter(l => !s.has(l.n)).map(l => eligible(l, n)).filter(x => x.length); };
+const signature = () => [...LESSONS.map(l => l.n).filter(n => struck("noSections").has(n)), ...[...struck("noGrades")].filter(g => graded.has(g)).sort()].join("+"); // a best score holds for one composition
+function paper(n) { // each section in turn, down to the last question or to twenty
+  const decks = shuffled(chosen(n)).map(shuffled), list = [];
+  while (list.length < 20 && decks.some(d => d.length)) for (const d of decks) if (d.length && list.length < 20) list.push(d.pop());
+  return shuffled(list);
+}
+/* The examiner: one line after each fault, drawn without repeating as long as some are left. Louis's wish: biting, never kind. */
+const REMARKS = DATA.remarks ?? {}, CASES = { nom: "dessin", ecriture: "mot" }, bags = {}; let last = "";
+function remark(k) { let b = bags[k]; if (!b?.length) { b = bags[k] = shuffled(REMARKS[k] ?? []); if (b.length > 1 && b.at(-1) === last) b.reverse(); } return last = b.pop() ?? ""; }
+const points = n => String(n).replace(".", ","); // a hint costs half a mark
+const marks = (list, missed, helped = []) => LESSONS.map(l => { const own = list.filter(x => owner.get(x) === l); return { name: l.n, asked: own.length, good: own.reduce((n, x) => n + (missed.includes(x) ? 0 : helped.includes(x) ? .5 : 1), 0) }; }).filter(m => m.asked);
+function school(marks) { // strong: four right out of five at least; weak: two out of five at most
+  const total = Math.round(20 * marks.reduce((n, m) => n + m.good, 0) / marks.reduce((n, m) => n + m.asked, 0)), share = name => { const m = marks.find(m => m.name === name); return m ? m.good / m.asked : NaN; };
+  return SCHOOLS.find(r => total >= r.from && total <= r.to && r.strong.every(s => share(s) >= .8) && r.weak.every(s => share(s) <= .4));
+}
+/* The surface of the results: one axis a subject; one subject alone, or two, an axis a chapter; too few chapters for a surface, their parts, then the kinds of exercises. */
+const SPLITS = [["matière", x => owner.get(x).m], ["chapitre", x => owner.get(x).n], ["partie", x => byId.get(x.f)?.s], ["partie", x => byId.get(x.f)?.r], ["exercice", x => new Map(EXERCISES).get(family(x))]], MOST_AXES = 8;
+const rank = new Map([...owner.keys()].map((x, i) => [x, i])); // the axes always in the same order, to compare two contests
+function profile(asked, missed, helped) {
+  const list = [...asked].sort((a, b) => rank.get(a) - rank.get(b));
+  for (const [by, name] of SPLITS) {
+    let axes = [...group(list.map(x => ({ x, a: name(x) || "Autres" })), "a")].map(([name, own]) => ({ name, asked: own.length, good: own.reduce((n, { x }) => n + (missed.includes(x) ? 0 : helped.includes(x) ? .5 : 1), 0) })); if (axes.length < 3) continue;
+    if (axes.length > MOST_AXES) { axes.sort((a, b) => b.asked - a.asked); const rest = axes.splice(MOST_AXES - 1); axes.push(rest.reduce((n, a) => ({ name: "Autres", asked: n.asked + a.asked, good: n.good + a.good }), { asked: 0, good: 0 })); }
+    return { by, axes };
+  }
+  return null;
+}
+const lines = (text, most) => text.split(" ").reduce((all, w) => { const last = all.at(-1); if (last && (last + " " + w).length <= most) all[all.length - 1] = last + " " + w; else all.push(w); return all; }, []);
+function surface({ axes }) { // the centre is zero, the edge everything right
+  const n = axes.length, R = n === 3 ? 108 : 92, C = 180, at = (i, r) => { const a = 2 * Math.PI * i / n - Math.PI / 2; return [C + R * r * Math.cos(a), R * r * Math.sin(a)]; }, path = f => axes.map((a, i) => at(i, f(a)).map(v => v.toFixed(1)).join(",")).join(" "), part = a => a.good / a.asked; let top = 0, bottom = 0;
+  const names = axes.map((a, i) => { const [x, y] = at(i, 1.1), side = Math.abs(x - C) < 20 ? "middle" : x > C ? "start" : "end", rows = [...lines(a.name, side === "middle" ? 26 : 15), `${points(a.good)} sur ${a.asked}`], tall = 15 * (rows.length - 1), first = side === "middle" ? (y < 0 ? y - tall - 2 : y + 12) : y + 4 - tall / 2 + (tall / 2 + 4) * y / R;
+    top = Math.min(top, first - 13); bottom = Math.max(bottom, first + 15 * (rows.length - 1) + 6); return `<text text-anchor="${side}">${rows.map((w, k) => `<tspan x="${x.toFixed(1)}" y="${(first + 15 * k).toFixed(1)}"${k === rows.length - 1 ? ' class="mark"' : ""}>${w}</tspan>`).join("")}</text>`; }).join("");
+  return `<svg class="surface" viewBox="-10 ${top.toFixed(1)} 380 ${(bottom - top).toFixed(1)}" role="img" aria-label="${axes.map(a => `${a.name}, ${points(a.good)} sur ${a.asked}`).join(" ; ")}">${[.25, .5, .75, 1].map(r => `<polygon class="${r === 1 ? "edge" : "ring"}" points="${path(() => r)}"/>`).join("")}${axes.map((a, i) => { const [x, y] = at(i, 1); return `<path class="ring" d="M${C} 0L${x.toFixed(1)} ${y.toFixed(1)}"/>`; }).join("")}<polygon class="reached" points="${path(part)}"/>${axes.map((a, i) => { const [x, y] = at(i, part(a)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`; }).join("")}${names}</svg>`;
+}
+function ask(x) { // x: { f sheet, n level, t kind, q statement, s formula with its hole, d drawing, r right version, w wrong versions [formula, why, number of errors], m note, h drawing given as a hint, p remark of its own, g cartoon shown after the answer }
+  const right = { tex: x.r, ok: true }, wrong = x.w.map(([tex, why, errors]) => ({ tex, why, errors }));
+  if (x.t === "dessin" && Math.random() < .5) { const shown = Math.random() < .5 ? right : pick(wrong); return { x, shown, judged: true, options: [{ said: "Juste", ok: shown === right }, { said: "Faux", ok: shown !== right }] }; } // one drawing, right or wrong
+  if (x.t !== "erreur" && x.t !== "homogene") return { x, shown: null, options: shuffled([right, ...shuffled(wrong).slice(0, 3)]) };
+  const errors = pick([0, 1, ...(wrong.some(w => w.errors === 2) ? [2] : [])]), shown = errors ? pick(wrong.filter(w => w.errors === errors)) : right, others = shuffled(wrong.filter(w => w !== shown));
+  return { x, shown, options: [...(errors ? shuffled([right, ...others.slice(0, 2)]) : others.slice(0, 3)), { none: true, ok: !errors }] };
+}
+const ORDERS = { erreur: x => `${x.n > 1 ? "Zéro, une ou deux erreurs" : "Zéro ou une erreur"}. Quelle est la bonne formule ?`, homogene: () => "Cette écriture est-elle homogène ? Sinon, laquelle l’est ?", trou: () => "Que mettre dans le cadre ?", ordre: () => "Quel ordre de grandeur ?",
+  dessin: (x, judged) => judged ? "Ce dessin est-il juste ?" : "Quel est le bon dessin ?", nom: () => "Qu’est-ce que c’est ?", mot: () => "Quel est le mot juste ?", ecriture: () => "Quelle est la bonne écriture ?" };
+const MARK = { yes: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>`, no: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>` };
+const hint = x => `<button class="drawing" aria-label="Agrandir le dessin">${framed(x.h, 2)}</button>`;
+function questionPage(q, at, total, note) {
+  const { x, shown, judged, options } = q, pictures = x.t === "dessin" && !judged, picture = judged ? shown.tex : x.d, formula = judged ? "" : shown ? shown.tex : x.s?.replace("\\trou", HOLE);
+  const answer = o => o.none ? (x.t === "homogene" ? "Homogène, rien à changer" : "Pas d’erreur") : o.said ?? (x.t === "mot" || x.t === "nom" ? o.tex : maths(o.tex));
+  return `<div class="progress" role="img" aria-label="Question ${at} sur ${total}"><i style="width:${100 * at / total}%"></i></div><p class="note turn">${at} sur ${total}</p>
+<div class="quiz" data-math><p>${x.q}</p>${note ? `<p class="cond">${note}</p>` : ""}${formula ? `<div class="formula given"><span>${maths(formula)}</span></div>` : ""}${picture ? `<button class="drawing" aria-label="Agrandir le dessin">${framed(picture, 2.3)}</button>` : ""}${x.h ? `<div class="hint">${q.helped ? hint(x) : `<button data-hint>Un indice, contre un demi-point</button>`}</div>` : ""}<p class="order">${ORDERS[x.t](x, judged)}</p>
+<div role="group" aria-label="Réponses"${pictures ? ' class="pictures"' : judged ? ' class="two"' : ""}>${options.map((o, i) => `<button class="option" data-answer="${i}"${pictures ? ` aria-label="Dessin ${i + 1}"` : ""}><span class="cell">${pictures ? framed(o.tex, 2.3) : `<span>${answer(o)}</span>`}</span></button>`).join("")}</div>
+<div class="verdict" role="status"></div></div>`;
+}
+function verdict(q, chosen, line) {
+  const { x, shown, judged, options } = q, o = options[chosen], bad = shown && !shown.ok, said = [];
+  if (judged) said.push(bad ? `<p><b>Le dessin montré est faux.</b> ${shown.why}</p><p>Le bon :</p><div class="drawing">${framed(x.r, 2.3)}</div>` : `<p><b>Le dessin montré est juste.</b></p>`);
+  else if (bad) said.push(`<p><b>${shown.errors > 1 ? "Deux erreurs" : "Une erreur"}.</b> ${shown.why}</p>`); else if (shown) said.push(`<p><b>${x.t === "homogene" ? "L’écriture montrée est homogène" : "La formule montrée est juste"}.</b></p>`);
+  if (o.why) said.push(`<p>${shown ? "<b>Ta réponse.</b> " : ""}${o.why}</p>`);
+  if (x.m) said.push(`<p>${x.m}</p>`);
+  return `<p class="result" data-ok="${!!o.ok}">${o.ok ? (q.helped ? "Juste, un demi-point" : "Juste") : "Faux"}</p>${x.g ? `<button class="drawing gag" aria-label="Agrandir le dessin">${framed(x.g, 2.3)}</button>` : line ? `<p class="remark">«\u00a0${line}\u00a0»</p>` : ""}${said.join("")}<p class="see"><a href="${link("x", x.f)}">Voir la fiche : ${byId.get(x.f)?.n ?? ""}</a></p><button class="go" data-next>Suivant</button>`;
+}
+function series(view, lesson, n, kind, drill) { // ten questions at most, each exercise once; twenty for a contest, where lesson is null; drill: { first, draw, again }, exercises already chosen
+  const mark = lesson ? "" : signature(), key = `${lesson?.n ?? CONTEST}/${n}/${kind}${mark && "/" + mark}`; let list, at, missed, helped, contest, own, sitting, streak = 0; // own: its question, another series may be waiting in another tab; streak: faults on end
+  const render = html => { view.innerHTML = html; view.scrollTop = 0; for (const e of view.querySelectorAll("[data-math]")) waiting.add(e); flush(); };
+  const start = from => { contest = !from && !lesson && !drill; list = contest ? paper(n) : from || drill ? shuffled(from ?? drill.first ?? drill.draw()) : shuffled(pool(lesson, n, kind)).slice(0, 10); if (drill) drill.first = null; sitting = PAST.open(contest ? "c" : from || drill ? "r" : "s", n, list.length); at = 0; missed = []; helped = []; next(); };
+  const next = () => {
+    if (at < list.length) { question = own = ask(list[at]); at++; render(questionPage(question, at, list.length, owner.get(question.x).c)); return; }
+    const good = list.length - missed.length - helped.length / 2, best = store.get("best", {}); question = own = null;
+    if ((lesson || contest) && (!best[key] || good / list.length >= best[key][0] / best[key][1])) store.set("best", { ...best, [key]: [good, list.length] });
+    let prize = "";
+    if (contest) {
+      const parts = marks(list, missed, helped), found = school(parts);
+      if (found) { const name = sitting.g = pick(found.names); PAST.write(sitting); store.set("schools", [...new Set([...store.get("schools", []), name])]); prize = `<p class="school"><small>Orientation</small><b>${name}</b>${found.line}</p>`; }
+      const drawn = profile(list, missed, helped); // the list under it only when it says more than the axes
+      prize += `<p class="score"><b>${points(good)}</b> sur ${list.length}</p>${drawn ? surface(drawn) : ""}${drawn?.by === "chapitre" ? "" : `<div class="parts">${parts.map(m => `<p><span>${m.name}</span><span class="count">${points(m.good)} sur ${m.asked}</span></p>`).join("")}</div>`}`;
+    }
+    const sheets = [...new Set(missed.map(x => x.f))].filter(id => byId.has(id));
+    render(`${prize || `<p class="score"><b>${points(good)}</b> sur ${list.length}</p>`}${contest && missed.length ? row(link("past", sitting.d), "Les erreurs en détail", "Réponse donnée, bonne réponse", missed.length) : ""}${sheets.length ? `<h2>À revoir</h2>${sheets.map(id => row(link("x", id), byId.get(id).n)).join("")}` : ""}<div class="ends">${missed.length ? `<button class="go" data-again="missed">Reprendre les ${many(missed.length, "erreur").replace(/^1\s.*/, "erreurs")}</button>` : ""}<button class="go" data-again="all">${drill?.again ?? (lesson ? "Nouvelle série" : "Nouveau concours")}</button></div>`);
+  };
+  view.addEventListener("click", e => {
+    const again = e.target.closest("[data-again]"); if (again) { start(again.dataset.again === "missed" ? missed : undefined); return; }
+    if (e.target.closest("[data-next]")) { next(); return; }
+    const asked = e.target.closest("[data-hint]"); if (asked) { own.helped = true; asked.parentNode.innerHTML = hint(own.x); waiting.add(view.querySelector(".quiz")); flush(); return; }
+    const b = e.target.closest("[data-answer]"); if (!b || b.disabled) return;
+    const chosen = Number(b.dataset.answer), q = own, buttons = [...view.querySelectorAll("[data-answer]")], good = q.options[chosen].ok; if (!good) missed.push(q.x); else if (q.helped) helped.push(q.x); sitting.a.push(PAST.answer(q, chosen)); PAST.write(sitting); view.querySelector("[data-hint]")?.remove();
+    streak = good ? 0 : streak + 1; const line = good ? (Math.random() < .25 ? remark("juste") : "") : q.x.p ?? remark(q.helped ? "indice" : streak % 3 ? CASES[q.x.t] ?? q.x.t : "serie");
+    buttons.forEach((c, i) => { c.disabled = true; const ok = q.options[i].ok; if (ok || i === chosen) { c.dataset.state = ok ? "right" : "wrong"; c.insertAdjacentHTML("beforeend", ok ? MARK.yes : MARK.no); c.setAttribute("aria-label", ok ? "Bonne réponse" : "Ta réponse, fausse"); } });
+    if (q.x.s?.includes("\\trou")) { const g = view.querySelector(".given>span"); g.innerHTML = maths(q.x.s.replace("\\trou", `{${q.x.r}}`)); }
+    const said = view.querySelector(".verdict"); said.innerHTML = verdict(q, chosen, line); waiting.add(view.querySelector(".quiz")); flush().then(() => { if (said.isConnected) said.querySelector("[data-next]").scrollIntoView({ block: "nearest" }); }); said.querySelector("[data-next]").focus({ preventScroll: true });
+  });
+  start();
+}
+
+/* Screens: address → title and content */
+const screens = {
+  ""() {
+    let html = levels() + row("#/favourites", "Favoris", "", favourites.size || "0");
+    for (const [subject, sections] of Object.entries(DATA.sections)) {
+      const rows = sections.map(x => { const n = listed().filter(s => s.m === subject && s.s === x).length; return n ? row(link("s", subject, x), x, "", n) : ""; }).join("");
+      if (rows) html += `<h2>${subject}</h2>${rows}`;
+    }
+    const kinds = KINDS.map(([kind, name]) => { const n = listed().filter(s => s.t === kind).length; return n ? row(link("n", kind), name, "", n) : ""; }).join("");
+    if (kinds) html += `<h2>Par nature</h2>${kinds}`;
+    if (!DATA.sheets.length) html += `<p class="note">Aucune fiche : le contenu n’a pas été construit.</p>`;
+    return { title: "Formulaire", html };
+  },
+  s(subject, section) {
+    const html = [...group(listed().filter(s => s.m === subject && s.s === section), "f")].map(([f, list]) => row(link("f", subject, section, f), f, [...group(list, "r").keys()].filter(Boolean).slice(0, 4).join(", "), list.length)).join("");
+    return { title: section, html };
+  },
+  f(subject, section, name, id) { // id: the sheet one comes from, shown in its unfolded part
+    const from = id && level() && byId.get(id)?.lv !== level() ? DATA.sheets : listed(), parts = [...group(from.filter(s => s.m === subject && s.s === section && s.f === name), "r")]; let first = true;
+    return { title: name, study: true, html: fold(parts.map(([r, l]) => [r, l.length, l.map(sheet).join("")])), shown(view) { const s = first && id && view.querySelector("#s-" + id); first = false; if (s) { s.closest("details")?.setAttribute("open", ""); s.scrollIntoView(); } } };
+  },
+  x(id, line) {
+    const s = byId.get(id); if (!s) return screens[""]();
+    return { title: s.f, study: true, html: sheet(s) + `<a class="where" href="${link("f", s.m, s.s, s.f, s.id)}">Tout le formulaire</a>`, shown(view) { const l = line && view.querySelector(`#l-${id}-${line}`); if (l && !l.classList.contains("found")) { l.classList.add("found"); l.scrollIntoView({ block: "center" }); } } };
+  },
+  n(kind) { // every sheet of one nature, whatever its subject
+    const list = listed().filter(s => s.t === kind);
+    return { title: new Map(KINDS).get(kind) ?? "Fiches", html: fold([...group(list, "f")].map(([f, l]) => [f, l.length, l.map(s => row(link("x", s.id), s.n)).join("")])) };
+  },
+  favourites() {
+    const list = DATA.sheets.filter(s => favourites.has(s.id));
+    return { title: "Favoris", study: list.length > 0, html: list.length ? fold([...group(list, "f")].map(([f, l]) => [f, l.length, l.map(sheet).join("")]), true) : `<p class="note">Toucher l’étoile d’une fiche pour la garder ici.</p>` };
+  },
+  search() {
+    return { title: "Chercher", html: `<div class="query"><input type="search" id="q" placeholder="Nom ou mot-clé" aria-label="Chercher une fiche" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><div id="results"></div>`,
+      ready(view) {
+        const input = view.querySelector("#q"), results = view.querySelector("#results"); let timer = 0;
+        input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
+          const list = find(input.value), shown = list.slice(0, 60);
+          results.innerHTML = !input.value.trim() ? "" : list.length ? `<p class="note" role="status">${many(list.length, "résultat")}${list.length > 60 ? ", les 60 premiers" : ""}</p>` + shown.map(sheetRow).join("") : `<p class="note" role="status">Aucun résultat.</p>`;
+          view.scrollTop = 0; draw(results);
+        }, 120); });
+        input.addEventListener("keydown", e => { if (e.key === "Enter") input.blur(); });
+      }, shown(view) { const q = view.querySelector("#q"); if (!q.value) q.focus(); } };
+  },
+  learn(name) {
+    const lesson = LESSONS.find(l => l.n === name), n = effort(), best = store.get("best", {}), difficulty = `<div class="levels" role="group" aria-label="Difficulté">${EFFORT.map(([v, l]) => `<button data-effort="${v}" aria-pressed="${v === n}">${l}</button>`).join("")}</div><p class="note">${EFFORT.find(([v]) => v === n)[2]}</p>`;
+    if (name === CONTEST && SCHOOLS.length) {
+      const won = store.get("schools", []).filter(s => results.has(s)), mark = signature(), b = best[`${CONTEST}/${n}/mix${mark && "/" + mark}`], size = Math.min(20, chosen(n).reduce((n, x) => n + x.length, 0)), noG = struck("noGrades"), noS = struck("noSections");
+      const grades = `<div class="levels" role="group" aria-label="Niveau">${GRADES.map(([v, l]) => `<button data-grade="${v}" aria-pressed="${graded.has(v) && !noG.has(v)}"${graded.has(v) ? "" : " disabled"}>${l}</button>`).join("")}</div>`;
+      const picks = [...group(LESSONS, "m")].map(([m, list]) => { const on = list.filter(l => !noS.has(l.n)).length; return `<div class="picks" role="group" aria-label="${m}"><label class="choice subject"><input type="checkbox" data-subject="${m}"${on === list.length ? " checked" : on ? " data-some" : ""}><span>${m}</span></label>${list.map(l => `<label class="choice"><input type="checkbox" data-section="${l.n}"${noS.has(l.n) ? "" : " checked"}><span>${l.n}</span><span class="count">${eligible(l, n).length}</span></label>`).join("")}</div>`; }).join("");
+      const list = contests(), old = won.filter(name => !list.some(s => s.g === name)); // schools won before the answers were kept
+      return { title: "Concours", ready(view) { view.querySelectorAll("[data-some]").forEach(i => { i.indeterminate = true; }); }, html: `${row("#/learn", "Une section à la fois", "Séries de dix questions, par type d’exercice")}${difficulty}${grades}${picks}<div class="begin">${size ? `${b ? `<p class="note">Meilleur score, ${points(b[0])} sur ${b[1]}</p>` : ""}<a class="go" href="${link("lesson", CONTEST, n, "mix")}">Commencer, ${many(size, "question")}</a>` : `<p class="note" role="status">Aucune question. C’est aussi une stratégie.</p>`}</div><h2>Résultats</h2><p class="note">${many(won.length, "orientation")} sur ${results.size}</p>${list.slice(0, 5).map(pastRow).join("")}${list.length > 5 ? row("#/past", "Tous les concours", "", list.length) : ""}${old.map(s => `<div class="row"><span>${s}<small>Avant la version 0.08, sans détail</small></span></div>`).join("")}` };
+    }
+    if (!lesson) return { title: "Apprentissage", html: [...group(LESSONS, "m")].map(([m, list]) => `<h2>${m}</h2>${list.map(l => row(link("learn", l.n), l.n, l.l, l.x.length)).join("")}`).join("") };
+    const families = new Set(pool(lesson, n, "mix").map(family)), kinds = EXERCISES.filter(([k]) => k !== "mix" || families.size > 1).map(([k, label]) => { const size = Math.min(10, pool(lesson, n, k).length), b = best[`${name}/${n}/${k}`]; return size ? row(link("lesson", name, n, k), label, many(size, "question"), b ? `${points(b[0])} sur ${b[1]}` : "") : ""; }).join("");
+    return { title: name, html: `${difficulty}${kinds}<a class="where" href="${link("f", lesson.m, lesson.s, lesson.f)}">Le formulaire</a>` };
+  },
+  lesson(name, n, kind) {
+    const lesson = LESSONS.find(l => l.n === name) ?? null; if (!EFFORT.some(([v]) => v === n) || (lesson ? !pool(lesson, n, kind).length : name !== CONTEST || !SCHOOLS.length || !chosen(n).length)) return screens.learn();
+    return { title: `${lesson ? name : "Concours"}, ${EFFORT.find(([v]) => v === n)[1].toLowerCase()}`, html: "", ready(view) { series(view, lesson, n, kind); } };
+  },
+  settings() {
+    const choice = (name, legend, options) => `<fieldset><legend>${legend}</legend>${options.map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"${String(store.get(name, options[0][2])) === String(v) ? " checked" : ""}>${l}</label>`).join("")}</fieldset>`;
+    const count = PAST.all().reduce((n, s) => n + s.a.length, 0);
+    return { title: "Paramètres", html: `<div style="height:16px"></div>` + choice("theme", "Thème", [["auto", "Système", "auto"], ["light", "Clair"], ["dark", "Sombre"]]) + choice("size", "Taille du texte", [[1, "Normale", 1], [1.15, "Grande"], [1.3, "Très grande"]])
+      + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
+      + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`, // Louis's wording: version, first name, licence, nothing else; third-party licences travel in the package (vendor/, fonts/)
+      ready(view) { view.addEventListener("change", e => { store.set(e.target.name, e.target.name === "size" ? Number(e.target.value) : e.target.value); applyTheme(); if (e.target.name === "size") refit(); });
+        view.addEventListener("click", e => { const b = e.target.closest("[data-erase]"); if (!b) return; // two taps
+          if (!b.dataset.erase) { b.dataset.erase = "sure"; b.textContent = "Toucher encore : scores, orientations et erreurs effacés"; return; }
+          for (const k of ["past", "schools", "best"]) store.set(k, undefined); for (const [a, k] of [...kept]) if (k !== current) { k.node.remove(); kept.delete(a); } Object.assign(visited, ROOT); show(); }); } };
+  },
+  ...HISTORY,
+};
+
+/* Navigation: a screen left forwards is kept, so that coming back finds it as it was. */
+const kept = new Map(); let current = null;
+/* Four tabs at the bottom, as in Vers sans blason. A tab comes back where it was left, a series half-way included; touched again, it returns to its first screen. A sheet, a chapter's formulas, a drill belong to the tab they were opened from. */
+const HOME = { "": "sheets", s: "sheets", n: "sheets", favourites: "sheets", search: "sheets", learn: "contest", lesson: "contest", analysis: "analysis", settings: "settings" }, ROOT = { sheets: "", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets";
+const refit = () => kept.forEach(k => { k.width = 0; if (k === current) settle(k); });
+function settle(k) { if (k.width !== k.node.clientWidth) { k.width = k.node.clientWidth; k.node.querySelectorAll(FITTED).forEach(fit); } } // a screen kept while the phone was turned
+function show() {
+  const address = location.hash.replace(/^#\/?/, ""), [name, ...parts] = address.split("/").map(decodeURIComponent);
+  if (current) { current.top = current.node.scrollTop; current.node.hidden = true; }
+  const live = ["", "favourites", "learn", "analysis", "settings"].includes(name) || address === "past"; let view = live ? null : kept.get(address);
+  if (!view) {
+    const top = kept.get(address)?.top ?? 0; kept.get(address)?.node.remove();
+    const screen = (Object.hasOwn(screens, name) ? screens[name] : screens[""])(...parts), node = document.createElement("div");
+    node.className = "view"; node.innerHTML = screen.html; views.append(node); view = { screen, node, top, tab: kept.get(address)?.tab, resumed: kept.get(address)?.resumed }; kept.delete(address); kept.set(address, view);
+    screen.ready?.(node); draw(node);
+    if (kept.size > 8) { const [old, v] = [...kept].find(([k, v]) => v !== view && v !== current && k !== "search" && !Object.values(visited).includes(k)) ?? []; if (v) { v.node.remove(); kept.delete(old); } }
+  }
+  tab = view.tab = HOME[name] ?? view.tab ?? tab; visited[tab] = address; $("tabs").querySelectorAll("a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  view.node.hidden = false; settle(view); view.node.scrollTop = view.top; current = view;
+  view.node.querySelectorAll("[data-star]").forEach(b => b.setAttribute("aria-pressed", favourites.has(b.dataset.star)));
+  $("title").textContent = view.screen.title; $("back").hidden = address === ROOT[tab]; $("search").hidden = name === "search" || tab !== "sheets"; $("hide").hidden = !view.screen.study;
+  $("hide").setAttribute("aria-pressed", view.node.classList.contains("hiding"));
+  view.screen.shown?.(view.node);
+}
+addEventListener("hashchange", () => { if (!$("zoom").hidden) closeZoom(); show(); });
+addEventListener("resize", refit);
+$("back").onclick = () => current.resumed || (history.state === null && history.length < 2) ? location.replace("#/" + ROOT[tab]) : history.back();
+$("tabs").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const to = a.dataset.tab, address = to === tab ? ROOT[to] : visited[to]; if (location.hash.replace(/^#\/?/, "") === address) { current.node.scrollTop = 0; return; } const k = kept.get(address); if (k) k.resumed = address !== ROOT[to]; location.hash = "#/" + address; };
+$("search").onclick = () => { location.hash = "#/search"; };
+$("hide").onclick = () => { const on = current.node.classList.toggle("hiding"); current.node.querySelectorAll(".shown").forEach(n => n.classList.remove("shown")); $("hide").setAttribute("aria-pressed", on); };
+
+views.addEventListener("click", e => {
+  const starred = e.target.closest("[data-star]");
+  if (starred) { const id = starred.dataset.star, on = !favourites.has(id); on ? favourites.add(id) : favourites.delete(id); starred.setAttribute("aria-pressed", on); store.set("favourites", [...favourites]); return; }
+  const a = e.target.closest("a"); if (a) { const to = a.getAttribute("href").replace(/^#\/?/, ""); const k = kept.get(to); if (k) k.tab = k.resumed = undefined; if (/^(lesson|drill)\//.test(to) && k) { k.node.remove(); kept.delete(to); } return; } // a new series each time
+  const ef = e.target.closest("[data-effort]"); if (ef) { store.set("effort", ef.dataset.effort); show(); views.querySelector(`.view:not([hidden]) [data-effort="${effort()}"]`)?.focus(); return; }
+  const gr = e.target.closest("[data-grade]"); if (gr) { strike("noGrades", [gr.dataset.grade], gr.getAttribute("aria-pressed") === "true"); show(); current.node.querySelector(`[data-grade="${gr.dataset.grade}"]`)?.focus(); return; }
+  const sp = e.target.closest("[data-span]"); if (sp) { store.set("span", sp.dataset.span); show(); current.node.querySelector(`[data-span="${span()}"]`)?.focus(); return; }
+  const lv = e.target.closest("[data-level]"); if (lv) { store.set("level", lv.dataset.level); for (const [a, k] of [...kept]) if (!/^(lesson|drill)\//.test(a)) { k.node.remove(); kept.delete(a); } current = null; show(); views.querySelector(`[data-level="${level()}"]`)?.focus(); return; }
+  const all = e.target.closest("[data-fold]"); if (all) { const parts = [...current.node.querySelectorAll(".part")], open = !parts.every(p => p.open); parts.forEach(p => { p.open = open; }); return; }
+  const cell = e.target.closest(".hiding .lines tr:not(.shown)"); if (cell) { cell.classList.add("shown"); return; }
+  const covered = e.target.closest(".hiding .sheet:not(.shown):not(:has(.lines))>.body"); if (covered) { covered.parentNode.classList.add("shown"); return; }
+  const big = e.target.closest(".drawing,.formula>span"); if (big?.querySelector("svg")) openZoom(big.querySelector("svg"));
+});
+
+views.addEventListener("change", e => { // the contest's sections, one by one or a whole subject
+  const { section, subject } = e.target.dataset; if (!section && !subject) return;
+  strike("noSections", section ? [section] : LESSONS.filter(l => l.m === subject).map(l => l.n), !e.target.checked); show();
+  [...current.node.querySelectorAll("[data-section],[data-subject]")].find(i => section ? i.dataset.section === section : i.dataset.subject === subject)?.focus({ preventScroll: true });
+});
+views.addEventListener("toggle", e => {
+  const part = e.target, view = part.closest(".view"), button = view?.querySelector("[data-fold]"); if (!button) return;
+  button.textContent = [...view.querySelectorAll(".part")].every(p => p.open) ? "Tout replier" : "Tout déplier";
+  if (part.open) part.querySelectorAll(FITTED).forEach(fit); else if (part.getBoundingClientRect().top < view.getBoundingClientRect().top) part.scrollIntoView(); // folded from its title held at the top
+}, true);
+
+/* Enlarging a drawing or a long formula: two fingers or the wheel, one finger to move; two taps to fill the screen around the finger, two more to see it whole. */
+const zoomed = $("zoomed"), fingers = new Map(); let place = { x: 0, y: 0, k: 1 }, home = place, natural = [1, 1], size = [1, 1], tap = null, opener = null;
+const setPlace = p => { place = p; zoomed.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.k})`; };
+function whole() { // the drawing whole, as large as the screen allows, upright or on its side
+  const W = innerWidth, H = innerHeight, [w, h] = natural, k = Math.min((W - 32) / w, (H - (W > H ? 24 : 120)) / h, 4); size = [w * k, h * k];
+  zoomed.firstElementChild.style.cssText = `width:${size[0]}px;height:${size[1]}px;max-height:none`; home = { x: (W - size[0]) / 2, y: (H - size[1]) / 2, k: 1 }; tap = null; setPlace(home);
+}
+function openZoom(svg) {
+  opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = [r.width, r.height];
+  copy.classList.toggle("paper", !!svg.closest(".paper")); zoomed.replaceChildren(copy); $("zoom").hidden = false; whole(); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, "");
+}
+addEventListener("resize", () => { if (!$("zoom").hidden) whole(); });
+function closeZoom() { $("zoom").hidden = true; zoomed.replaceChildren(); fingers.clear(); opener?.focus({ preventScroll: true }); }
+addEventListener("popstate", () => { if (!$("zoom").hidden) closeZoom(); });
+$("close").onclick = () => history.back();
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("zoom").hidden) history.back(); });
+const scaleAt = (x, y, f) => { const k = Math.min(8, Math.max(.5, place.k * f)), g = k / place.k; setPlace({ x: x - (x - place.x) * g, y: y - (y - place.y) * g, k }); };
+function filled(x, y) { // the drawing covers the screen, the point touched staying under the finger as far as its edges allow
+  const W = innerWidth, H = innerHeight, k = Math.min(6, Math.max(1.8, W / size[0], H / size[1])), hold = (at, start, room, length) => length < room ? (room - length) / 2 : Math.min(0, Math.max(room - length, at - (at - start) * k));
+  return { x: hold(x, home.x, W, size[0] * k), y: hold(y, home.y, H, size[1] * k), k };
+}
+function glide(p) { zoomed.classList.add("gliding"); setPlace(p); setTimeout(() => zoomed.classList.remove("gliding"), 220); }
+$("zoom").addEventListener("pointerdown", e => { if (e.target.closest("#close")) return; $("zoom").setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); 
+  if (fingers.size > 1) { tap = null; return; }
+  const twice = tap && e.timeStamp - tap.at < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40; tap = twice ? null : { at: e.timeStamp, x: e.clientX, y: e.clientY };
+  if (twice) glide(place.k === 1 && Math.hypot(place.x - home.x, place.y - home.y) < 12 ? filled(e.clientX, e.clientY) : home); });
+$("zoom").addEventListener("pointermove", e => {
+  const before = fingers.get(e.pointerId); if (!before) return; if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 12) tap = null; // a slide is no tap
+  const now = [e.clientX, e.clientY], other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
+  if (!other) setPlace({ ...place, x: place.x + now[0] - before[0], y: place.y + now[1] - before[1] });
+  else { const span = p => Math.hypot(p[0] - other[0], p[1] - other[1]); setPlace({ ...place, x: place.x + (now[0] - before[0]) / 2, y: place.y + (now[1] - before[1]) / 2 }); scaleAt((now[0] + other[0]) / 2, (now[1] + other[1]) / 2, span(now) / Math.max(1, span(before))); }
+  fingers.set(e.pointerId, now);
+});
+for (const t of ["pointerup", "pointercancel"]) $("zoom").addEventListener(t, e => fingers.delete(e.pointerId));
+$("zoom").addEventListener("wheel", e => scaleAt(e.clientX, e.clientY, Math.exp(-e.deltaY / 400)), { passive: true });
+show();

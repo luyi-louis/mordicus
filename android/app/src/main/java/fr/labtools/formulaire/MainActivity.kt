@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: Apache-2.0
+package fr.labtools.formulaire
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.graphics.Color
+import android.os.Build
+import android.os.Bundle
+import android.view.View
+import android.view.WindowInsets
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.window.OnBackInvokedDispatcher
+import java.io.ByteArrayInputStream
+import java.io.IOException
+
+private const val ORIGIN = "https://formulaire.invalid/"
+
+/** One screen: the packaged page. It is served from the assets under a name that exists nowhere, and nothing else is ever loaded. */
+class MainActivity : Activity() {
+    private lateinit var page: WebView
+    private lateinit var frame: FrameLayout
+
+    @SuppressLint("SetJavaScriptEnabled") // Only the packaged page runs, without any bridge to the native side.
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        frame = FrameLayout(this)
+        page = WebView(this).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true // favourites, theme and text size
+            settings.blockNetworkLoads = true
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+            settings.textZoom = (100 * resources.configuration.fontScale).toInt()
+            webViewClient = PackagedPage()
+            webChromeClient = object : WebChromeClient() {
+                override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) paintBars(title.endsWith("dark")) }
+            }
+        }
+        frame.addView(page)
+        setContentView(frame)
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false // the three-button bar keeps the colour of the page
+        paintBars(resources.getBoolean(R.bool.dark))
+        frame.setOnApplyWindowInsetsListener { view, insets ->
+            if (Build.VERSION.SDK_INT >= 30) {
+                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
+                view.setPadding(i.left, i.top, i.right, i.bottom)
+                WindowInsets.CONSUMED
+            } else insets
+        }
+        if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, ::goBack)
+        if (state == null || page.restoreState(state) == null) page.loadUrl(ORIGIN + "index.html")
+    }
+
+    override fun onSaveInstanceState(state: Bundle) { super.onSaveInstanceState(state); page.saveState(state) }
+
+    override fun onDestroy() { frame.removeAllViews(); page.destroy(); super.onDestroy() }
+
+    @SuppressLint("GestureBackNavigation") // from Android 13 on, the callback registered above takes over
+    @Deprecated("Called up to Android 12 only")
+    override fun onBackPressed() = goBack()
+
+    private fun goBack() { if (page.canGoBack()) page.goBack() else finish() }
+
+    private fun paintBars(dark: Boolean) {
+        val paper = Color.parseColor(if (dark) "#121614" else "#f4f0e5")
+        frame.setBackgroundColor(paper); page.setBackgroundColor(paper)
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        if (Build.VERSION.SDK_INT < 35) @Suppress("DEPRECATION") { window.statusBarColor = paper; window.navigationBarColor = paper }
+    }
+
+    private inner class PackagedPage : WebViewClient() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+            val url = request.url.toString().substringBefore('#').substringBefore('?')
+            val type = TYPES[url.substringAfterLast('.')]
+            if (request.method == "GET" && url.startsWith(ORIGIN) && type != null) try {
+                return WebResourceResponse(type, "utf-8", assets.open(url.removePrefix(ORIGIN)))
+            } catch (_: IOException) { /* not packaged: refused below */ }
+            return WebResourceResponse("text/plain", "utf-8", 404, "Not packaged", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+        }
+
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = !request.url.toString().startsWith(ORIGIN)
+    }
+
+    private companion object {
+        val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2")
+    }
+}

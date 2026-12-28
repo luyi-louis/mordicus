@@ -1,0 +1,35 @@
+{
+ "Mathématiques": [
+  "Analyse",
+  "Algèbre",
+  "Géométrie",
+  "Probabilités et ensembles",
+  "Arithmétique"
+ ],
+ "Physique": [
+  "Mécanique",
+  "Matériaux et structures",
+  "Fluides",
+  "Thermodynamique",
+  "Optique",
+  "Électronique",
+  "Automatique",
+  "Conversion d'énergie",
+  "Électromagnétisme",
+  "Relativité",
+  "Quantique et atomes",
+  "Outils et constantes"
+ ],
+ "Chimie": [
+  "Structure de la matière",
+  "Thermochimie",
+  "Solutions et cinétique",
+  "Oxydoréduction et électrochimie",
+  "Chimie organique et spectroscopies"
+ ],
+ "Sciences industrielles": [
+  "Matériaux",
+  "Conception",
+  "Procédés de fabrication"
+ ]
+}

@@ -1,0 +1,536 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Chimie}{Cristallographie}{Cristallographie}{L1, L2}{Sphères dures. $a$ paramètre de maille, $r$ rayon de l'atome, $N$ atomes par maille.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{cristal-compacite}{1}{erreur}
+  \enonce{Compacité d'une structure d'atomes identiques.}
+  \juste{C=\frac{N\,\frac43\pi\,r^3}{V_{\text{maille}}}}
+  \faux{C=\frac{N\,4\pi\,r^2}{V_{\text{maille}}}}{$4\pi\,r^2$ est l'aire d'une sphère : il faut son volume.}
+  \faux{C=\frac{\frac43\pi\,r^3}{V_{\text{maille}}}}{Il faut compter tous les atomes de la maille : facteur $N$.}
+  \faux{C=\frac{V_{\text{maille}}}{N\,\frac43\pi\,r^3}}{La compacité est plus petite que $1$ : volume occupé sur volume total.}
+  \indice{cri_cfc}
+\end{exercice}
+\begin{exercice}{cristal-compacite}{1}{erreur}
+  \enonce{Masse volumique d'un métal de masse molaire $M$, maille cubique.}
+  \juste{\rho=\frac{N\,M}{N_{\mathrm A}\,a^3}}
+  \faux{\rho=\frac{N\,M\,N_{\mathrm A}}{a^3}}{La masse d'un atome est $\frac{M}{N_{\mathrm A}}$.}
+  \faux{\rho=\frac{M}{N_{\mathrm A}\,a^3}}{Il faut compter tous les atomes de la maille : facteur $N$.}
+  \faux{\rho=\frac{N\,M}{N_{\mathrm A}\,a^2}}{Le volume d'un cube est $a^3$.}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{erreur}
+  \enonce{Contact entre atomes dans la structure cubique à faces centrées.}
+  \juste{a\sqrt2=4\,r}
+  \faux{a\sqrt3=4\,r}{C'est le cubique centré : contact le long de la diagonale du cube.}
+  \faux{a=2\,r}{C'est le cubique simple : contact le long de l'arête.}
+  \faux{a\sqrt2=2\,r}{Sur la diagonale d'une face : un rayon, un diamètre, un rayon, soit $4\,r$.}
+  \indice{ind_contact_cfc}
+\end{exercice}
+\begin{exercice}{cristal-population}{1}{erreur}
+  \enonce{Nombre d'atomes par maille dans la structure cubique à faces centrées.}
+  \juste{N=8\times\frac18+6\times\frac12}
+  \faux{N=8\times\frac18+6\times\frac14}{Une face est partagée entre deux mailles : $\frac12$. Le quart, c'est l'arête.}
+  \faux{N=8\times\frac18+1}{C'est le cubique centré : un atome au centre.}
+  \faux{N=8\times\frac14+6\times\frac12}{Un sommet est partagé entre huit mailles : $\frac18$.}
+  \indice{cri_cfc}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{erreur}
+  \enonce{Contact entre atomes dans la structure cubique centrée.}
+  \juste{a\sqrt3=4\,r}
+  \faux{a\sqrt2=4\,r}{C'est le cubique à faces centrées : contact le long de la diagonale d'une face.}
+  \faux{a\sqrt3=2\,r}{Sur la diagonale du cube : un rayon, un diamètre, un rayon, soit $4\,r$.}
+  \faux{a=2\,r}{C'est le cubique simple. Ici, les atomes des sommets ne se touchent pas.}
+  \indice{ind_contact_cc}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{trou}
+  \enonce{Nombre de plus proches voisins d'un atome, structure cubique à faces centrées.}
+  \formule{\text{coordinence}=\trou}
+  \juste{12}
+  \faux{8}{C'est le cubique centré.}
+  \faux{6}{C'est le cubique simple.}
+  \faux{4}{C'est le diamant.}
+  \indice{cri_cfc}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{trou}
+  \enonce{Compacité du cubique à faces centrées.}
+  \formule{C=\trou}
+  \juste{\frac{\pi\sqrt2}{6}}
+  \faux{\frac{\pi\sqrt3}{8}}{C'est le cubique centré, $0{,}68$.}
+  \faux{\frac{\pi}{6}}{C'est le cubique simple, $0{,}52$.}
+  \faux{\frac{\pi\sqrt3}{16}}{C'est le diamant, $0{,}34$.}
+  \indice{ind_contact_cfc}
+\end{exercice}
+\begin{exercice}{cristal-population}{1}{trou}
+  \enonce{Nombre d'atomes par maille, structure cubique centrée.}
+  \formule{N=8\times\trou+1}
+  \juste{\frac18}
+  \faux{\frac14}{C'est la part d'un atome sur une arête.}
+  \faux{\frac12}{C'est la part d'un atome sur une face.}
+  \faux{1}{Un sommet appartient à huit mailles à la fois.}
+  \indice{cri_cc}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{1}{trou}
+  \enonce{Contact entre cation et anion dans $\mathrm{NaCl}$.}
+  \formule{a=\trou\;(r_++r_-)}
+  \juste{2}
+  \faux{4}{Sur une arête : un anion, un cation, un anion, soit deux distances.}
+  \faux{\sqrt2}{Le contact est le long de l'arête, pas d'une diagonale.}
+  \faux{\frac{2}{\sqrt3}}{C'est $\mathrm{CsCl}$ : contact le long de la diagonale du cube.}
+  \indice{ind_contact_nacl}
+\end{exercice}
+\begin{exercice}{cristal-masse-volumique-exemple}{1}{ordre}
+  \enonce{Rayon d'un atome de métal.}
+  \juste{0{,}1\ \mathrm{nm}}
+  \faux{1\ \mathrm{pm}}{Cent fois trop petit.}
+  \faux{10\ \mathrm{nm}}{Cent fois trop : c'est la taille d'un virus, ou presque.}
+  \faux{1\ \mathrm{\mu m}}{C'est la taille d'une bactérie.}
+  \memo{Cuivre : $128\ \mathrm{pm}$.}
+\end{exercice}
+\begin{exercice}{cristal-masse-volumique-exemple}{1}{ordre}
+  \enonce{Paramètre de maille d'un métal.}
+  \juste{0{,}4\ \mathrm{nm}}
+  \faux{0{,}04\ \mathrm{nm}}{Plus petit que le rayon d'un atome.}
+  \faux{4\ \mathrm{nm}}{Une quinzaine d'atomes tiendraient sur l'arête.}
+  \faux{40\ \mathrm{nm}}{Plus de cent atomes tiendraient sur l'arête.}
+  \memo{Cuivre : $361{,}5\ \mathrm{pm}$.}
+\end{exercice}
+\begin{exercice}{cristal-compacite}{1}{ordre}
+  \enonce{Compacité maximale d'un empilement de sphères identiques.}
+  \juste{74\ \%}
+  \faux{52\ \%}{C'est le cubique simple.}
+  \faux{68\ \%}{C'est le cubique centré.}
+  \faux{90\ \%}{Des sphères identiques laissent toujours plus d'un quart de vide.}
+  \memo{$\frac{\pi\sqrt2}{6}=0{,}7405$, dans le cubique à faces centrées et l'hexagonal compact.}
+  \indice{ind_contact_cfc}
+\end{exercice}
+\begin{exercice}{cristal-masse-volumique-exemple}{1}{ordre}
+  \enonce{Masse volumique du cuivre.}
+  \juste{9\cdot10^3\ \mathrm{kg\cdot m^{-3}}}
+  \faux{9\cdot10^2\ \mathrm{kg\cdot m^{-3}}}{Il flotterait : c'est la glace.}
+  \faux{9\cdot10^4\ \mathrm{kg\cdot m^{-3}}}{Les métaux les plus denses, osmium et iridium, sont à $2{,}3\cdot10^4$.}
+  \faux{9\ \mathrm{kg\cdot m^{-3}}}{C'est la valeur en $\mathrm{g\cdot cm^{-3}}$.}
+  \memo{$8{,}94\cdot10^3\ \mathrm{kg\cdot m^{-3}}$.}
+\end{exercice}
+
+% ---------- niveau 2 : approfondir, zéro, une ou deux erreurs
+\begin{exercice}{cristal-ioniques}{2}{erreur}
+  \enonce{Domaine de stabilité de la structure $\mathrm{NaCl}$, coordinence $6:6$, cation plus petit que l'anion.}
+  \juste{\sqrt2-1\leq\frac{r_+}{r_-}<\sqrt3-1}
+  \faux{\sqrt2-1\leq\frac{r_-}{r_+}<\sqrt3-1}{Le cation est le plus petit : il est au numérateur.}
+  \faux{\sqrt2-1\leq\frac{r_+}{r_-}<\sqrt3+1}{Au-delà de $\sqrt3-1=0{,}732$, la structure $\mathrm{CsCl}$ prend la place.}
+  \faux{\sqrt{\frac32}-1\leq\frac{r_+}{r_-}<\sqrt3-1}{$\sqrt{\frac32}-1=0{,}225$ est la borne basse de la blende.}
+  \faux[2]{\sqrt{\frac32}-1\leq\frac{r_+}{r_-}<\sqrt2-1}{Les deux bornes sont celles de la blende, coordinence $4:4$.}
+\end{exercice}
+\begin{exercice}{cristal-bragg}{2}{erreur}
+  \enonce{Loi de Bragg. $\theta$ est l'angle entre le rayon et les plans, $p$ un entier.}
+  \juste{2\,d_{hkl}\sin\theta=p\,\lambda}
+  \faux{d_{hkl}\sin\theta=p\,\lambda}{La différence de marche se fait à l'aller et au retour : facteur $2$.}
+  \faux{2\,d_{hkl}\cos\theta=p\,\lambda}{Le cosinus viendrait d'un angle compté depuis la normale.}
+  \faux{2\,d_{hkl}\sin2\theta=p\,\lambda}{$2\theta$ est la déviation du rayon ; dans la loi, c'est $\theta$.}
+  \faux[2]{d_{hkl}\cos\theta=p\,\lambda}{Il faut un facteur $2$, et le sinus.}
+  \indice{ind_bragg}
+\end{exercice}
+\begin{exercice}{cristal-bragg}{2}{erreur}
+  \enonce{Distance entre plans $(hkl)$ d'un réseau cubique.}
+  \juste{d_{hkl}=\frac{a}{\sqrt{h^2+k^2+l^2}}}
+  \faux{d_{hkl}=\frac{a}{h+k+l}}{Pour $(111)$, un tiers de la diagonale : $\frac{a}{\sqrt3}$, pas $\frac a3$.}
+  \faux{d_{hkl}=\frac{a}{h^2+k^2+l^2}}{La racine manque : pour $(200)$, il faut $\frac a2$, pas $\frac a4$.}
+  \faux{d_{hkl}=a\sqrt{h^2+k^2+l^2}}{De grands indices donnent des plans serrés : la racine est au dénominateur.}
+  \faux[2]{d_{hkl}=a\,(h^2+k^2+l^2)}{Il manque la racine, et la somme est au dénominateur.}
+  \indice{cri_plan_111}
+\end{exercice}
+\begin{exercice}{cristal-hexagonal}{2}{erreur}
+  \enonce{Hauteur idéale de la maille hexagonale compacte.}
+  \juste{c=a\sqrt{\frac83}}
+  \faux{c=a\sqrt{\frac38}}{Rapport inversé : $c$ est plus grand que $a$, $\frac ca=1{,}633$.}
+  \faux{c=a\sqrt{\frac23}}{C'est la distance entre deux couches, soit $\frac c2$.}
+  \faux{c=\frac83\,a}{La racine manque : $\frac ca=1{,}633$.}
+  \indice{cri_hc}
+\end{exercice}
+\begin{exercice}{cristal-sites}{2}{erreur}
+  \enonce{Plus grande sphère logée dans un site octaédrique du cubique à faces centrées.}
+  \juste{r_O=(\sqrt2-1)\,r}
+  \faux{r_O=\left(\sqrt{\frac32}-1\right)r}{C'est le site tétraédrique, $0{,}225\,r$.}
+  \faux{r_O=(\sqrt3-1)\,r}{C'est un site cubique, à huit voisins, $0{,}732\,r$.}
+  \faux{r_O=(\sqrt2+1)\,r}{Un site est plus petit que l'atome : $0{,}414\,r$.}
+  \faux[2]{r_O=(\sqrt3+1)\,r}{Il faut $\sqrt2$, pas $\sqrt3$, et un signe moins.}
+  \indice{ind_site_octa}
+\end{exercice}
+\begin{exercice}{cristal-sites}{2}{trou}
+  \enonce{Sites tétraédriques par maille cubique à faces centrées.}
+  \formule{N_T=\trou}
+  \juste{8}
+  \faux{4}{C'est le nombre de sites octaédriques.}
+  \faux{12}{C'est le nombre de sites tétraédriques du cubique centré.}
+  \faux{6}{C'est le nombre de sites octaédriques du cubique centré.}
+  \indice{cri_site_tetra}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{trou}
+  \enonce{Contact entre cation et anion dans la blende $\mathrm{ZnS}$.}
+  \formule{a\sqrt3=\trou\;(r_++r_-)}
+  \juste{4}
+  \faux{2}{C'est $\mathrm{CsCl}$, dont le cation est au centre du cube.}
+  \faux{1}{Le cation est au quart de la diagonale du cube.}
+  \faux{8}{Le cation est au quart de la diagonale du cube, pas au huitième.}
+  \indice{cri_blende}
+\end{exercice}
+\begin{exercice}{cristal-perovskite}{2}{trou}
+  \enonce{Facteur de Goldschmidt d'une pérovskite $\mathrm{ABO_3}$.}
+  \formule{t=\frac{r_A+r_O}{\trou\;(r_B+r_O)}}
+  \juste{\sqrt2}
+  \faux{2}{Cas idéal : $a=2\,(r_B+r_O)=\sqrt2\,(r_A+r_O)$, donc $t=1$ avec $\sqrt2$.}
+  \faux{\sqrt3}{$\mathrm A$ et $\mathrm O$ se touchent sur la diagonale d'une face, pas du cube.}
+  \faux{\frac{1}{\sqrt2}}{L'ion $\mathrm A$ est le plus gros : dans le cas idéal, $\frac{r_A+r_O}{r_B+r_O}$ vaut $\sqrt2$, à ramener à $1$.}
+  \indice{cri_perovskite}
+\end{exercice}
+\begin{exercice}{cristal-hexagonal}{2}{trou}
+  \enonce{Volume de la maille hexagonale à base losange.}
+  \formule{V=\trou\;a^2\,c}
+  \juste{\frac{\sqrt3}{2}}
+  \faux{\frac{3\sqrt3}{2}}{C'est le prisme à base hexagonale, trois fois plus grand.}
+  \faux{\sqrt3}{Aire du losange : $a\times a\,\sin120^\circ=\frac{\sqrt3}{2}\,a^2$.}
+  \faux{\frac{\sqrt3}{4}}{C'est la moitié du losange, un triangle équilatéral.}
+  \indice{Chimie/cristal_hexagonal}
+\end{exercice}
+\begin{exercice}{cristal-miller-methode}{2}{trou}
+  \enonce{Un plan coupe les axes en $\frac a2$, $b$ et $\frac c3$. Ses indices de Miller :}
+  \formule{(h\,k\,l)=\big(\trou\big)}
+  \juste{2\ 1\ 3}
+  \faux{3\ 6\ 2}{Ce sont les longueurs, $\frac12$, $1$, $\frac13$, multipliées par six : prendre d'abord les inverses.}
+  \faux{2\ 0\ 3}{Un indice nul veut dire que le plan est parallèle à l'axe ; ici, il le coupe en $b$.}
+  \faux{3\ 1\ 2}{Les indices sont dans l'ordre des axes : $\vv a$, $\vv b$, $\vv c$.}
+  \indice{Chimie/cristal_miller_213}
+\end{exercice}
+\begin{exercice}{cristal-ionique-exemple}{2}{ordre}
+  \enonce{Rayon de l'ion $\mathrm{Na^+}$, entouré de six voisins.}
+  \juste{102\ \mathrm{pm}}
+  \faux{10\ \mathrm{pm}}{Dix fois trop petit.}
+  \faux{186\ \mathrm{pm}}{C'est l'atome de sodium dans le métal : le cation est plus petit.}
+  \faux{1{,}02\ \mathrm{nm}}{Dix fois trop.}
+  \memo{Le cation est plus petit que l'atome, l'anion plus gros.}
+\end{exercice}
+\begin{exercice}{cristal-ionique-exemple}{2}{ordre}
+  \enonce{Rayon de l'ion $\mathrm{Cl^-}$, entouré de six voisins.}
+  \juste{181\ \mathrm{pm}}
+  \faux{99\ \mathrm{pm}}{C'est le rayon covalent de l'atome : l'anion est plus gros.}
+  \faux{18\ \mathrm{pm}}{Dix fois trop petit.}
+  \faux{1{,}8\ \mathrm{nm}}{Dix fois trop.}
+  \memo{Avec $\mathrm{Na^+}$, $102\ \mathrm{pm}$ : rapport $0{,}56$, dans le domaine de $\mathrm{NaCl}$.}
+\end{exercice}
+\begin{exercice}{cristal-bragg}{2}{ordre}
+  \enonce{Longueur d'onde utile pour la diffraction par un cristal.}
+  \juste{0{,}1\ \mathrm{nm}}
+  \faux{500\ \mathrm{nm}}{C'est la lumière visible : la loi de Bragg demande $\lambda\leq2\,d$.}
+  \faux{10\ \mathrm{nm}}{Trop grande : la loi de Bragg demande $\lambda\leq2\,d$, soit moins d'un nanomètre.}
+  \faux{0{,}1\ \mathrm{pm}}{Trop petite : les angles seraient d'environ un centième de degré.}
+  \memo{Rayons X du cuivre : $154\ \mathrm{pm}$.}
+\end{exercice}
+\begin{exercice}{cristal-energie-reticulaire}{2}{ordre}
+  \enonce{Énergie réticulaire de $\mathrm{NaCl}$, formation du cristal à partir des ions gazeux.}
+  \juste{-800\ \mathrm{kJ\cdot mol^{-1}}}
+  \faux{-8\ \mathrm{kJ\cdot mol^{-1}}}{C'est l'ordre de grandeur d'une énergie de van der Waals.}
+  \faux{-80\ \mathrm{kJ\cdot mol^{-1}}}{Dix fois trop peu : le sel fondrait bien avant $801\ ^\circ\mathrm C$.}
+  \faux{-80\,000\ \mathrm{kJ\cdot mol^{-1}}}{Cent fois trop : plus de $800\ \mathrm{eV}$ par paire d'ions.}
+  \memo{$-787\ \mathrm{kJ\cdot mol^{-1}}$, soit $8\ \mathrm{eV}$ par paire d'ions.}
+\end{exercice}
+\begin{exercice}{cristal-diamant}{2}{ordre}
+  \enonce{Longueur de la liaison $\mathrm{C-C}$ dans le diamant.}
+  \juste{154\ \mathrm{pm}}
+  \faux{15\ \mathrm{pm}}{Dix fois trop petit.}
+  \faux{335\ \mathrm{pm}}{C'est la distance entre deux feuillets du graphite.}
+  \faux{1{,}5\ \mathrm{nm}}{Dix fois trop.}
+  \memo{$\frac{a\sqrt3}{4}$, avec $a=357\ \mathrm{pm}$. Dans un feuillet de graphite : $142\ \mathrm{pm}$.}
+\end{exercice}
+
+% ---------- niveau 3 : pointu, zéro, une ou deux erreurs
+\begin{exercice}{cristal-poudre}{3}{erreur}
+  \enonce{Relation de Scherrer. $D$ est la taille des grains, $\beta$ la largeur de la raie à mi-hauteur, celle de l'appareil déduite, en radians, sur l'axe $2\theta$.}
+  \juste{D=\frac{0{,}9\,\lambda}{\beta\,\cos\theta}}
+  \faux{D=\frac{0{,}9\,\lambda}{\beta\,\sin\theta}}{C'est $\cos\theta$, qui vient de la dérivée de $\sin\theta$ dans la loi de Bragg.}
+  \faux{D=\frac{0{,}9\,\lambda\,\beta}{\cos\theta}}{Plus les grains sont petits, plus la raie est large : $\beta$ au dénominateur.}
+  \faux{D=\frac{0{,}9\,\lambda}{\beta\,\cos2\theta}}{La largeur se lit sur l'axe $2\theta$, mais le cosinus est celui de $\theta$.}
+  \faux[2]{D=\frac{0{,}9\,\lambda\,\beta}{\sin\theta}}{$\beta$ au dénominateur, et $\cos\theta$.}
+\end{exercice}
+\begin{exercice}{cristal-distances}{3}{erreur}
+  \enonce{Distance entre plans, réseau hexagonal, axes $\vv a$ et $\vv b$ à $120^\circ$.}
+  \juste{\frac{1}{d_{hkl}^2}=\frac43\,\frac{h^2+h\,k+k^2}{a^2}+\frac{l^2}{c^2}}
+  \faux{\frac{1}{d_{hkl}^2}=\frac34\,\frac{h^2+h\,k+k^2}{a^2}+\frac{l^2}{c^2}}{Pour $(100)$, $d=\frac{a\sqrt3}{2}$, donc $\frac{1}{d^2}=\frac{4}{3\,a^2}$.}
+  \faux{\frac{1}{d_{hkl}^2}=\frac43\,\frac{h^2+k^2}{a^2}+\frac{l^2}{c^2}}{Le terme croisé manque : les axes ne sont pas perpendiculaires.}
+  \faux{\frac{1}{d_{hkl}^2}=\frac43\,\frac{h^2-h\,k+k^2}{a^2}+\frac{l^2}{c^2}}{Signe du terme croisé : plus, pour des axes à $120^\circ$.}
+  \faux[2]{\frac{1}{d_{hkl}^2}=\frac34\,\frac{h^2-h\,k+k^2}{a^2}+\frac{l^2}{c^2}}{Facteur $\frac43$, et signe plus devant $h\,k$.}
+\end{exercice}
+\begin{exercice}{cristal-defauts}{3}{erreur}
+  \enonce{Part de lacunes à l'équilibre, énergie de formation $E_l$, peu de lacunes.}
+  \juste{\frac{n_l}{N}=\e^{-\frac{E_l}{k_{\mathrm B}T}}}
+  \faux{\frac{n_l}{N}=\e^{\frac{E_l}{k_{\mathrm B}T}}}{Cette part dépasserait $1$ : l'exposant est négatif.}
+  \faux{\frac{n_l}{N}=\e^{-\frac{k_{\mathrm B}T}{E_l}}}{Chauffer doit créer des lacunes : $T$ est au dénominateur de l'exposant.}
+  \faux{\frac{n_l}{N}=1-\e^{-\frac{E_l}{k_{\mathrm B}T}}}{À froid, presque tous les sites seraient vides.}
+  \faux[2]{\frac{n_l}{N}=\e^{\frac{k_{\mathrm B}T}{E_l}}}{Exposant négatif, et $T$ à son dénominateur.}
+\end{exercice}
+\begin{exercice}{cristal-energie-reticulaire}{3}{erreur}
+  \enonce{Énergie réticulaire, formation du cristal à partir des ions gazeux, modèle de Born-Landé. $\mathcal{M}$ est la constante de Madelung, $n$ l'exposant de Born, $d$ la distance entre cation et anion.}
+  \juste{E_{\mathrm{ret}}=-\frac{N_{\mathrm A}\,\mathcal{M}\,\abs{z_+z_-}\,e^2}{4\pi\varepsilon_0\,d}\left(1-\frac1n\right)}
+  \faux{E_{\mathrm{ret}}=-\frac{N_{\mathrm A}\,\mathcal{M}\,\abs{z_+z_-}\,e^2}{4\pi\varepsilon_0\,d^2}\left(1-\frac1n\right)}{$d^2$ donne une force ; une énergie est en $\frac1d$.}
+  \faux{E_{\mathrm{ret}}=-\frac{N_{\mathrm A}\,\mathcal{M}\,\abs{z_+z_-}\,e^2}{4\pi\varepsilon_0\,d}\left(1+\frac1n\right)}{La répulsion affaiblit la cohésion : $1-\frac1n$.}
+  \faux{E_{\mathrm{ret}}=\frac{N_{\mathrm A}\,\mathcal{M}\,\abs{z_+z_-}\,e^2}{4\pi\varepsilon_0\,d}\left(1-\frac1n\right)}{Former le cristal libère de l'énergie : signe moins.}
+  \faux[2]{E_{\mathrm{ret}}=-\frac{N_{\mathrm A}\,\mathcal{M}\,\abs{z_+z_-}\,e^2}{4\pi\varepsilon_0\,d^2}\left(1+\frac1n\right)}{Une énergie est en $\frac1d$, et la répulsion affaiblit la cohésion.}
+\end{exercice}
+\begin{exercice}{cristal-poudre}{3}{erreur}
+  \enonce{Raie $(hkl)$ d'une poudre cubique, à la déviation $2\theta$.}
+  \juste{\sin^2\theta=\frac{\lambda^2}{4\,a^2}\,(h^2+k^2+l^2)}
+  \faux{\sin^2\theta=\frac{\lambda^2}{2\,a^2}\,(h^2+k^2+l^2)}{Le facteur $2$ de la loi de Bragg est au carré : $4$.}
+  \faux{\sin^2\theta=\frac{4\,a^2}{\lambda^2}\,(h^2+k^2+l^2)}{Rapport inversé : une grande maille donne de petits angles.}
+  \faux{\sin\theta=\frac{\lambda^2}{4\,a^2}\,(h^2+k^2+l^2)}{Tout est au carré, le sinus aussi.}
+  \faux[2]{\sin\theta=\frac{\lambda^2}{2\,a^2}\,(h^2+k^2+l^2)}{Le sinus est au carré, et le facteur est $\frac14$.}
+\end{exercice}
+\begin{exercice}{cristal-extinctions}{3}{trou}
+  \enonce{Raies observées pour un réseau cubique centré.}
+  \formule{h+k+l\ \trou}
+  \juste{\text{pair}}
+  \faux{\text{impair}}{Pour $h+k+l$ impair, l'atome du centre annule celui des sommets.}
+  \faux{\text{multiple de }4}{Trop peu : $(110)$ et $(200)$, où $h+k+l=2$, sont bien là.}
+  \faux{\text{quelconque}}{C'est le cubique simple.}
+  \indice{cri_cc}
+\end{exercice}
+\begin{exercice}{cristal-indexation}{3}{trou}
+  \enonce{Cubique à faces centrées, poudre : rapport entre les deux premières raies, $(111)$ et $(200)$.}
+  \formule{\frac{\sin^2\theta_2}{\sin^2\theta_1}=\trou}
+  \juste{\frac43}
+  \faux{2}{C'est le cubique simple, ou le cubique centré.}
+  \faux{\frac83}{C'est la troisième raie, $(220)$, sur la première.}
+  \faux{\frac{2}{\sqrt3}}{C'est le rapport des sinus, sans le carré.}
+\end{exercice}
+\begin{exercice}{cristal-sites-cc-hc}{3}{trou}
+  \enonce{Empilement compact, cubique ou hexagonal : sites octaédriques par atome.}
+  \formule{\frac{N_O}{N}=\trou}
+  \juste{1}
+  \faux{2}{C'est le nombre de sites tétraédriques par atome.}
+  \faux{3}{C'est le cubique centré : six sites pour deux atomes.}
+  \faux{\frac12}{Cubique à faces centrées : quatre sites pour quatre atomes.}
+\end{exercice}
+\begin{exercice}{cristal-diamant}{2}{trou}
+  \enonce{Distance entre atomes voisins dans le diamant.}
+  \formule{d=\trou\;a}
+  \juste{\frac{\sqrt3}{4}}
+  \faux{\frac{\sqrt3}{2}}{C'est le cubique centré : atome au milieu de la diagonale du cube.}
+  \faux{\frac{\sqrt2}{2}}{C'est le cubique à faces centrées : moitié de la diagonale d'une face.}
+  \faux{\frac{\sqrt2}{4}}{Le voisin est au quart de la diagonale du cube, de longueur $a\sqrt3$.}
+  \indice{cri_diamant}
+\end{exercice}
+\begin{exercice}{cristal-graphite}{3}{trou}
+  \enonce{Masse volumique du graphite, $M$ masse molaire du carbone, maille à base losange de paramètres $a$ et $c$, feuillets empilés $ABAB$.}
+  \formule{\rho=\frac{\trou\;M}{N_{\mathrm A}\,a^2\,c\,\frac{\sqrt3}{2}}}
+  \juste{4}
+  \faux{2}{Deux atomes par losange et par feuillet, mais la maille compte deux feuillets.}
+  \faux{1}{Deux atomes par feuillet, et deux feuillets.}
+  \faux{12}{C'est le prisme hexagonal, trois fois plus grand que le losange.}
+  \indice{Chimie/cristal_graphite}
+\end{exercice}
+\begin{exercice}{cristal-defauts}{3}{ordre}
+  \enonce{Part de lacunes dans le cuivre à $1300$ K, énergie de formation $1{,}28$ eV.}
+  \juste{10^{-5}}
+  \faux{10^{-1}}{Un site vide sur dix : le métal ne tiendrait pas.}
+  \faux{10^{-11}}{C'est vers $600\ \mathrm K$.}
+  \faux{10^{-22}}{C'est à température ambiante.}
+  \memo{$k_{\mathrm B}T=0{,}112\ \mathrm{eV}$, et $\e^{-11{,}4}=1{,}1\cdot10^{-5}$.}
+\end{exercice}
+\begin{exercice}{cristal-poudre}{3}{ordre}
+  \enonce{Taille de grain au-delà de laquelle la relation de Scherrer ne sert plus.}
+  \juste{100\ \mathrm{nm}}
+  \faux{1\ \mathrm{nm}}{Quelques mailles seulement : la raie est alors très large, facile à mesurer.}
+  \faux{10\ \mathrm{\mu m}}{L'élargissement serait cent fois plus petit que celui de l'appareil.}
+  \faux{1\ \mathrm{mm}}{La raie n'est élargie que par l'appareil.}
+  \memo{À $100\ \mathrm{nm}$, la raie ne s'élargit que d'environ $0{,}1^\circ$.}
+\end{exercice}
+\begin{exercice}{cristal-graphite}{3}{ordre}
+  \enonce{Distance entre deux feuillets du graphite.}
+  \juste{335\ \mathrm{pm}}
+  \faux{142\ \mathrm{pm}}{C'est la liaison dans un feuillet.}
+  \faux{34\ \mathrm{pm}}{Dix fois trop petit.}
+  \faux{3{,}35\ \mathrm{nm}}{Dix fois trop.}
+  \memo{Van der Waals entre les feuillets : ils glissent l'un sur l'autre.}
+\end{exercice}
+\begin{exercice}{cristal-defauts}{3}{ordre}
+  \enonce{Énergie de formation d'une lacune dans un métal.}
+  \juste{1\ \mathrm{eV}}
+  \faux{1\ \mathrm{meV}}{Moins que l'agitation thermique à température ambiante, $25\ \mathrm{meV}$ : le cristal se viderait.}
+  \faux{100\ \mathrm{eV}}{Bien plus que l'énergie de cohésion, quelques électronvolts par atome.}
+  \faux{10\ \mathrm{keV}}{C'est l'énergie d'un photon X.}
+  \memo{Cuivre : $1{,}28\ \mathrm{eV}$.}
+\end{exercice}
+
+% ----- Mailles à choisir, à juger, à nommer. Taille des atomes réduite sur les dessins -----
+\begin{exercice}{cristal-structures}{1}{dessin}
+  \enonce{Maille cubique centrée.}
+  \juste{cri_cc_nue}
+  \faux{cri_cfc}{Des atomes au centre des faces : cubique à faces centrées.}
+  \faux{cri_cs}{Des atomes aux sommets seulement : cubique simple.}
+  \faux{cri_hc}{Un prisme à base hexagonale : hexagonal compact.}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{dessin}
+  \enonce{Maille cubique à faces centrées.}
+  \juste{cri_cfc}
+  \faux{cri_cc_nue}{Un atome au centre du cube : cubique centré.}
+  \faux{cri_cs}{Des atomes aux sommets seulement : cubique simple.}
+  \faux{cri_hc}{Un prisme à base hexagonale : hexagonal compact.}
+\end{exercice}
+\begin{exercice}{cristal-hexagonal}{1}{dessin}
+  \enonce{Maille hexagonale compacte.}
+  \juste{cri_hc}
+  \faux{cri_cfc}{Compacte aussi, mais cubique : à faces centrées.}
+  \faux{cri_cc_nue}{Un cube, avec un atome au centre : cubique centré.}
+  \faux{cri_cs}{Un cube, atomes aux sommets : cubique simple.}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{nom}
+  \enonce{Un seul type d'atome.}
+  \dessin{cri_cc}
+  \juste{Cubique centré}
+  \faux{Cubique à faces centrées}{Il aurait un atome au centre de chaque face, aucun au centre du cube.}
+  \faux{Cubique simple}{Il n'aurait des atomes qu'aux sommets.}
+  \faux{Hexagonal compact}{Sa maille est un prisme à base hexagonale.}
+\end{exercice}
+\begin{exercice}{cristal-structures}{1}{nom}
+  \enonce{Un seul type d'atome.}
+  \dessin{cri_cfc}
+  \juste{Cubique à faces centrées}
+  \faux{Cubique centré}{Il aurait un atome au centre du cube, aucun au centre des faces.}
+  \faux{Cubique simple}{Il n'aurait des atomes qu'aux sommets.}
+  \faux{Diamant}{Quatre atomes de plus seraient à l'intérieur du cube.}
+\end{exercice}
+\begin{exercice}{cristal-hexagonal}{1}{nom}
+  \enonce{Un seul type d'atome.}
+  \dessin{cri_hc}
+  \juste{Hexagonal compact}
+  \faux{Cubique à faces centrées}{Compact aussi, mais sa maille est un cube.}
+  \faux{Hexagonal simple}{Les trois atomes à mi-hauteur n'y seraient pas.}
+  \faux{Cubique centré}{Sa maille est un cube, avec un atome au centre.}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{dessin}
+  \enonce{Structure de $\mathrm{NaCl}$. Anions en gris, cations en orange.}
+  \juste{cri_nacl}
+  \faux{cri_cscl}{$\mathrm{CsCl}$ : cation au centre d'un cube d'anions.}
+  \faux{cri_blende_nue}{Blende : cations dans un site tétraédrique sur deux.}
+  \faux{cri_fluorine}{Fluorine : les cations forment le réseau à faces centrées, les anions sont dans tous les sites tétraédriques.}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{dessin}
+  \enonce{Structure de $\mathrm{CsCl}$. Anions en gris, cations en orange.}
+  \juste{cri_cscl}
+  \faux{cri_nacl}{$\mathrm{NaCl}$ : deux réseaux à faces centrées décalés d'une demi-arête.}
+  \faux{cri_blende_nue}{Blende : cations dans un site tétraédrique sur deux.}
+  \faux{cri_fluorine}{Fluorine : deux fois plus d'anions que de cations.}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{dessin}
+  \enonce{Structure de la blende, $\mathrm{ZnS}$. Anions en gris, cations en orange.}
+  \juste{cri_blende_nue}
+  \faux{cri_nacl}{$\mathrm{NaCl}$ : cations dans les sites octaédriques.}
+  \faux{cri_cscl}{$\mathrm{CsCl}$ : cation au centre d'un cube d'anions.}
+  \faux{cri_fluorine}{Fluorine : tous les sites tétraédriques sont occupés, et par les anions.}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{dessin}
+  \enonce{Structure de la fluorine, $\mathrm{CaF_2}$. Anions en gris, cations en orange.}
+  \juste{cri_fluorine}
+  \faux{cri_blende_nue}{Blende : un cation pour un anion, la moitié des sites tétraédriques.}
+  \faux{cri_nacl}{$\mathrm{NaCl}$ : un cation pour un anion.}
+  \faux{cri_cscl}{$\mathrm{CsCl}$ : un cation pour un anion.}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{nom}
+  \enonce{Anions en gris, cations en orange.}
+  \dessin{cri_nacl}
+  \juste{$\mathrm{NaCl}$}
+  \faux{$\mathrm{CsCl}$}{Le cation serait seul, au centre d'un cube d'anions.}
+  \faux{$\mathrm{ZnS}$ blende}{Les cations seraient entourés de quatre anions seulement.}
+  \faux{$\mathrm{CaF_2}$ fluorine}{Il y aurait deux anions pour un cation.}
+\end{exercice}
+\begin{exercice}{cristal-ioniques}{2}{nom}
+  \enonce{Anions en gris, cations en orange.}
+  \dessin{cri_blende}
+  \juste{$\mathrm{ZnS}$ blende}
+  \faux{Diamant}{Tous les atomes y sont identiques.}
+  \faux{$\mathrm{NaCl}$}{Les cations seraient au milieu des arêtes et au centre du cube.}
+  \faux{$\mathrm{CaF_2}$ fluorine}{Les huit sites tétraédriques seraient occupés, et par les anions.}
+\end{exercice}
+\begin{exercice}{cristal-diamant}{2}{nom}
+  \enonce{Un seul type d'atome, liaisons covalentes tracées.}
+  \dessin{cri_diamant}
+  \juste{Diamant}
+  \faux{Cubique à faces centrées}{Il y a quatre atomes de plus, dans la moitié des sites tétraédriques.}
+  \faux{Graphite}{Il est fait de feuillets d'hexagones.}
+  \faux{Cubique centré}{Il n'aurait qu'un atome à l'intérieur, au centre.}
+\end{exercice}
+\begin{exercice}{cristal-perovskite}{3}{nom}
+  \enonce{Trois types d'ions, trois couleurs.}
+  \dessin{cri_perovskite}
+  \juste{Pérovskite $\mathrm{ABO_3}$}
+  \faux{Fluorine}{Deux types d'ions seulement, les anions dans les sites tétraédriques.}
+  \faux{$\mathrm{CsCl}$}{Rien ne serait au centre des faces.}
+  \faux{Spinelle}{Sa maille compte $56$ ions.}
+  \memo{Un ion B au centre, six oxygènes au centre des faces, un ion A pour huit sommets.}
+\end{exercice}
+\begin{exercice}{cristal-sites}{2}{dessin}
+  \enonce{Dans une maille cubique à faces centrées, un site tétraédrique, en rose.}
+  \juste{cri_site_tetra}
+  \faux{cri_site_centre}{Au centre du cube, six voisins : site octaédrique.}
+  \faux{cri_site_arete}{Au milieu d'une arête, six voisins : site octaédrique.}
+  \faux{cri_site_ailleurs}{Entre le centre du cube et celui d'une face : ce n'est pas un site.}
+  \memo{Il est au quart d'une grande diagonale : quatre voisins, un sommet et trois centres de faces.}
+\end{exercice}
+\begin{exercice}{cristal-sites}{2}{dessin}
+  \enonce{Dans une maille cubique à faces centrées, un site octaédrique, en rose.}
+  \juste{cri_site_centre}
+  \faux{cri_site_tetra}{Au quart d'une grande diagonale, quatre voisins : site tétraédrique.}
+  \faux{cri_site_tetra_bis}{Au quart d'une grande diagonale, quatre voisins : site tétraédrique.}
+  \faux{cri_site_ailleurs}{Entre le centre du cube et celui d'une face : ce n'est pas un site.}
+  \memo{L'autre emplacement est le milieu des arêtes : quatre sites par maille en tout.}
+\end{exercice}
+\begin{exercice}{cristal-miller}{2}{dessin}
+  \enonce{Un plan $(110)$ d'un réseau cubique.}
+  \juste{cri_plan_110}
+  \faux{cri_plan_100}{Il coupe $\vec a$ seul : $(100)$.}
+  \faux{cri_plan_111}{Il coupe aussi $\vec c$ : $(111)$.}
+  \faux{cri_plan_001}{Il coupe $\vec c$ seul : $(001)$.}
+\end{exercice}
+\begin{exercice}{cristal-miller}{2}{dessin}
+  \enonce{Un plan $(111)$ d'un réseau cubique.}
+  \juste{cri_plan_111}
+  \faux{cri_plan_110}{Il est parallèle à $\vec c$ : $(110)$.}
+  \faux{cri_plan_100}{Il coupe $\vec a$ seul : $(100)$.}
+  \faux{cri_plan_010}{Il coupe $\vec b$ seul : $(010)$.}
+\end{exercice}
+\begin{exercice}{cristal-miller}{3}{dessin}
+  \enonce{Le plan $(200)$ le plus proche de l'origine, dans un réseau cubique.}
+  \juste{cri_plan_200}
+  \faux{cri_plan_100}{Il coupe $\vec a$ à une arête entière : c'est le premier plan $(100)$.}
+  \faux{cri_plan_110}{Il coupe aussi $\vec b$ : $(110)$.}
+  \faux{cri_plan_010}{Il coupe $\vec b$, pas $\vec a$ : $(010)$.}
+  \memo{Il coupe $\vec a$ à la moitié de l'arête : $1/h=\frac12$.}
+\end{exercice}
+
+% ----- Le mot juste -----
+\begin{exercice}{cristal-coordinence}{1}{mot}
+  \enonce{Le nombre de plus proches voisins d'un atome est sa}
+  \juste{coordinence}
+  \faux{compacité}{Compacité : la part du volume occupée par les atomes.}
+  \faux{multiplicité}{Multiplicité : le nombre de motifs, ou d'atomes, par maille.}
+  \faux{valence}{Valence : le nombre de liaisons, une notion de chimie moléculaire.}
+\end{exercice}
+\begin{exercice}{cristal-compacite}{1}{mot}
+  \enonce{La part du volume occupée par les atomes est la}
+  \juste{compacité}
+  \faux{densité}{Densité : rapport de la masse volumique à celle de l'eau.}
+  \faux{coordinence}{Coordinence : le nombre de plus proches voisins.}
+  \faux{porosité}{C'est la part de vide.}
+\end{exercice}
+\begin{exercice}{cristal-maille}{1}{mot}
+  \enonce{Un cristal, c'est un réseau et}
+  \juste{un motif}
+  \faux{une maille}{La maille est une portion du réseau, choisie pour le paver.}
+  \faux{un site}{Un site est un espace libre entre les atomes.}
+  \faux{un grain}{Un grain est un petit cristal, dans un solide qui en compte beaucoup.}
+\end{exercice}
+\begin{exercice}{cristal-alliages}{1}{mot}
+  \enonce{Quand le petit atome étranger se loge entre ceux du métal, l'alliage est}
+  \juste{d'insertion}
+  \faux{de substitution}{Il prendrait la place d'un atome du métal.}
+  \faux{d'addition}{L'addition est une réaction, en chimie organique.}
+  \faux{eutectique}{C'est la composition qui fond à température constante, la plus basse.}
+\end{exercice}

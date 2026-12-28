@@ -1,0 +1,401 @@
+\Formulaire{Chimie}{Solutions et cinétique}{Solutions aqueuses}
+
+\Rubrique{Concentrations et constantes}
+
+\begin{fiche}{solution-concentrations}{Quantités et concentrations}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Unité usuelle}
+  \ligne{Concentration molaire}{}{c=\frac{n}{V}}{$\mathrm{mol\cdot L^{-1}}$}
+  \ligne{Concentration massique}{}{c_m=\frac{m}{V}=c\,M}{$\mathrm{g\cdot L^{-1}}$}
+  \ligne{Molalité}{}{b=\frac{n}{m_{\text{solvant}}}}{$\mathrm{mol\cdot kg^{-1}}$}
+  \ligne{Fraction molaire}{}{x_i=\frac{n_i}{\sum_j n_j}}{Sans dimension}
+  \ligne{Solution commerciale, fraction massique}{}{c=\frac{w\,\rho}{M}}{$w$ fraction massique, $\rho$ masse volumique}
+  \ligne{Dilution}{}{c_1\,V_1=c_2\,V_2}{Même quantité de soluté}
+  \ligne{Gaz parfait, volume molaire}{}{V_m=\frac{RT}{P}=24{,}8\ \mathrm{L\cdot mol^{-1}}}{à $25\ ^\circ\mathrm{C}$, $1$ bar ; $22{,}7$ à $0\ ^\circ\mathrm{C}$}
+  \dessin[.5\linewidth]{Chimie/solution_dilution}
+  \voir{atome-masse-molaire}
+  \motscles{molarité, titre massique, dilution, molalité, mole}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-constantes}{Constantes d'équilibre en solution}
+  \nature{formule}
+  \texte{Concentrations à l'équilibre, en $\mathrm{mol\cdot L^{-1}}$, divisées par $c^\circ=1\ \mathrm{mol\cdot L^{-1}}$ ; eau et solides omis, activité $1$.}
+  \colonnes{Équilibre}{Constante}{Réaction}
+  \ligne{Acidité}{}{K_a=\frac{[\mathrm{A^-}]\,[\mathrm{H_3O^+}]}{[\mathrm{AH}]}}{$\mathrm{AH+H_2O\rightleftharpoons A^-+H_3O^+}$}
+  \ligne{Basicité}{}{K_b=\frac{[\mathrm{AH}]\,[\mathrm{HO^-}]}{[\mathrm{A^-}]}=\frac{K_e}{K_a}}{$\mathrm{A^-+H_2O\rightleftharpoons AH+HO^-}$}
+  \ligne{Autoprotolyse de l'eau}{}{K_e=[\mathrm{H_3O^+}]\,[\mathrm{HO^-}]=10^{-14}}{$\mathrm{2H_2O\rightleftharpoons H_3O^++HO^-}$}
+  \ligne{Formation globale d'un complexe}{}{\beta_n=\frac{[\mathrm{ML}_n]}{[\mathrm{M}]\,[\mathrm{L}]^n}}{$\mathrm{M}+n\,\mathrm{L}\rightleftharpoons\mathrm{ML}_n$}
+  \ligne{Dissociation successive d'un complexe}{}{K_{d,n}=\frac{[\mathrm{ML}_{n-1}]\,[\mathrm{L}]}{[\mathrm{ML}_n]}}{$\mathrm{ML}_n\rightleftharpoons\mathrm{ML}_{n-1}+\mathrm{L}$}
+  \ligne{Solubilité, précipité}{}{K_s=[\mathrm{M}^{q+}]^p\,[\mathrm{X}^{p-}]^q}{$\mathrm{M}_p\mathrm{X}_q\mathrm{(s)}\rightleftharpoons p\,\mathrm{M}^{q+}+q\,\mathrm{X}^{p-}$}
+  \avec{$\mathrm{p}K=-\log K$ ; $K_e$ à $25\ ^\circ\mathrm{C}$ ; $\mathrm{p}K_e=14{,}9$ à $0\ ^\circ\mathrm{C}$ et $12{,}3$ à $100\ ^\circ\mathrm{C}$. $\beta_n=\prod_{k=1}^{n}\frac{1}{K_{d,k}}$.}
+  \motscles{Ka, Kb, Ke, Ks, beta, constante de formation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-bilans}{Conservation de la matière, électroneutralité}
+  \nature{formule}
+  \texte{Avec les constantes d'équilibre, ces deux bilans donnent autant d'équations que d'inconnues.}
+  \colonnes{Bilan}{Relation}{Exemple}
+  \ligne{Matière}{}{c=\sum_k[\mathrm X_k]}{$c=[\mathrm{CH_3COOH}]+[\mathrm{CH_3COO^-}]$}
+  \ligne{Matière, plusieurs atomes par espèce}{}{c=\sum_k n_k\,[\mathrm X_k]}{$c_{\mathrm{NH_3}}=[\mathrm{NH_3}]+2\,[\mathrm{Ag(NH_3)_2^+}]$}
+  \ligne{Électroneutralité}{}{\sum_i z_i\,[\mathrm{X}_i]=0}{$[\mathrm{Na^+}]+[\mathrm{H_3O^+}]=[\mathrm{A^-}]+[\mathrm{HO^-}]$}
+  \avec{$c$ concentration apportée ; $n_k$ nombre d'atomes ou de ligands suivis dans l'espèce $\mathrm X_k$ ; $z_i$ charge algébrique. Ne pas oublier les ions spectateurs.}
+  \voir{solution-ph-general}
+  \motscles{bilan de matière, neutralité électrique, ions spectateurs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-partage}{Extraction par un solvant}
+  \nature{formule}
+  \texte{Soluté partagé entre l'eau, $c$, et un solvant non miscible, $c'$ :}
+  \formule{K=\frac{c'}{c}\qquad\frac{c_1}{c_0}=\frac{V}{V+K\,V'}}
+  \texte{Même volume $V'$ versé en $k$ fois :}
+  \formule{\frac{c_k}{c_0}=\left(\frac{V}{V+K\,V'/k}\right)^k\geq\e^{-K\,V'/V}}
+  \avec{$c_0$ avant extraction, $c_k$ ce qui reste dans l'eau.}
+  \texte{$K=4$, $V'=V$ : il reste $20$ \% en une fois, $6$ \% en quatre. Plusieurs petites extractions valent mieux qu'une grande.}
+  \dessin{Chimie/solution_partage}
+  \motscles{coefficient de partage, ampoule à décanter, liquide-liquide, rendement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Acides et bases}
+
+\begin{fiche}{solution-ph}{pH et couples acide-base}
+  \nature{formule}
+  \formule{\mathrm{pH}=-\log a(\mathrm{H_3O^+})\approx-\log\frac{[\mathrm{H_3O^+}]}{c^\circ}}
+  \texte{Relation de Henderson, pour le couple $\mathrm{AH/A^-}$ :}
+  \formule{\mathrm{pH}=\mathrm{p}K_a+\log\frac{[\mathrm{A^-}]}{[\mathrm{AH}]}}
+  \texte{Fraction de la forme acide :}
+  \formule{\alpha_{\mathrm{AH}}=\frac{1}{1+10^{\,\mathrm{pH}-\mathrm{p}K_a}}}
+  \condition{$[\mathrm{H_3O^+}]\leq0{,}1\ \mathrm{mol\cdot L^{-1}}$, environ, pour confondre activité et concentration.}
+  \dessin{Chimie/solution_predominance}
+  \motscles{Henderson, prédominance, pKa, activité, Brönsted}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-ph-usuels}{pH des solutions usuelles}
+  \nature{formule}
+  \texte{À $25\ ^\circ\mathrm{C}$, $c$ en $\mathrm{mol\cdot L^{-1}}$ :}
+  \colonnes{Solution}{pH}{Valable si}
+  \ligne{Acide fort}{}{-\log c}{$c\geq10^{-6{,}5}$}
+  \ligne{Base forte}{}{14+\log c}{$c\geq10^{-6{,}5}$}
+  \ligne{Acide faible, peu dissocié}{}{\frac12\left(\mathrm{p}K_a-\log c\right)}{$\mathrm{pH}\leq\mathrm{p}K_a-1$ et $\mathrm{pH}\leq6{,}5$}
+  \ligne{Base faible, peu protonée}{}{7+\frac12\left(\mathrm{p}K_a+\log c\right)}{$\mathrm{pH}\geq\mathrm{p}K_a+1$ et $\mathrm{pH}\geq7{,}5$}
+  \ligne{Ampholyte seul}{}{\frac12\left(\mathrm{p}K_{a1}+\mathrm{p}K_{a2}\right)}{$c\gg K_{a1}$ et $c\,K_{a2}\gg K_e$}
+  \ligne{Acide faible et sa base conjuguée}{}{\mathrm{p}K_a+\log\frac{c_b}{c_a}}{$c_a$, $c_b$ grands devant $[\mathrm{H_3O^+}]$ et $[\mathrm{HO^-}]$}
+  \ligne{Acide faible et base faible, mêmes concentrations}{}{\frac12\left(\mathrm{p}K_{a1}+\mathrm{p}K_{a2}\right)}{$\mathrm{HA_1}$ mêlé à $\mathrm{A_2^-}$}
+  \avec{la condition se vérifie après coup, sur le pH trouvé ; sinon, résoudre l'équation complète.}
+  \voir{solution-ph-general, solution-ph-methode}
+  \motscles{acide fort, base forte, acide faible, base faible, ampholyte, calcul de pH}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-ph-general}{pH sans approximation}
+  \nature{formule}
+  \texte{$h=[\mathrm{H_3O^+}]$. Acide fort, même très dilué :}
+  \formule{h=\frac{c+\sqrt{c^2+4K_e}}{2}}
+  \texte{Acide faible, eau négligée :}
+  \formule{h^2+K_a\,h-K_a\,c=0\qquad h=\frac{-K_a+\sqrt{K_a^2+4K_a\,c}}{2}}
+  \texte{Loi de dilution d'Ostwald : plus on dilue, plus l'acide est dissocié.}
+  \formule{K_a=\frac{\alpha^2\,c}{1-\alpha}}
+  \avec{$\alpha=\frac{h}{c}$ coefficient de dissociation.}
+  \motscles{Ostwald, dilution, équation du second degré, dissociation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-pka-valeurs}{Valeurs de $\mathrm{p}K_a$ à $25\ ^\circ\mathrm{C}$}
+  \nature{formule}
+  \formule{\begin{array}{cc|cc} \text{Couple} & \mathrm{p}K_a & \text{Couple} & \mathrm{p}K_a\\ \hline \mathrm{HSO_4^-/SO_4^{2-}} & 2{,}0 & \mathrm{H_2PO_4^-/HPO_4^{2-}} & 7{,}20\\[3pt] \mathrm{H_3PO_4/H_2PO_4^-} & 2{,}15 & \mathrm{HClO/ClO^-} & 7{,}5\\[3pt] \mathrm{HF/F^-} & 3{,}2 & \mathrm{HCN/CN^-} & 9{,}2\\[3pt] \mathrm{HCOOH/HCOO^-} & 3{,}75 & \mathrm{NH_4^+/NH_3} & 9{,}25\\[3pt] \mathrm{CH_3COOH/CH_3COO^-} & 4{,}76 & \mathrm{HCO_3^-/CO_3^{2-}} & 10{,}3\\[3pt] \mathrm{CO_2/HCO_3^-} & 6{,}35 & \mathrm{HPO_4^{2-}/PO_4^{3-}} & 12{,}35\\[3pt] \mathrm{H_2S/HS^-} & 7{,}0 & \mathrm{H_2O/HO^-} & 14 \end{array}}
+  \texte{Acides forts, tous ramenés à $\mathrm{H_3O^+}$ dans l'eau : $\mathrm{HCl}$, $\mathrm{HNO_3}$, $\mathrm{HClO_4}$, $\mathrm{HBr}$, $\mathrm{HI}$, première acidité de $\mathrm{H_2SO_4}$. Base forte : $\mathrm{HO^-}$ de $\mathrm{NaOH}$, $\mathrm{KOH}$.}
+  \motscles{table, acide éthanoïque, ammoniac, carbonate, nivellement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-tampon}{Solution tampon}
+  \nature{formule}
+  \formule{\beta=\frac{\dd c_b}{\dd\,\mathrm{pH}}=\ln10\left(h+\frac{K_e}{h}+\frac{c\,K_a\,h}{(K_a+h)^2}\right)}
+  \formule{\text{Maximum en }\mathrm{pH}=\mathrm{p}K_a:\quad\beta\approx\frac{\ln10}{4}\,c=0{,}58\,c}
+  \avec{$\beta$ quantité de base forte à ajouter par litre et par unité de pH ; $c=c_a+c_b$.}
+  \texte{Efficace pour $\mathrm{p}K_a\pm1$ ; pH presque insensible à la dilution.}
+  \dessin{Chimie/solution_tampon}
+  \motscles{pouvoir tampon, mélange équimolaire, Van Slyke}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-gamma}{Réaction entre deux couples acide-base}
+  \nature{formule}
+  \formule{\mathrm{HA_1+A_2^-\rightleftharpoons A_1^-+HA_2}}
+  \formule{K^\circ=\frac{K_{a1}}{K_{a2}}=10^{\,\mathrm{p}K_{a2}-\mathrm{p}K_{a1}}}
+  \texte{Favorisée si $\mathrm{p}K_{a1}<\mathrm{p}K_{a2}$ : l'acide le plus fort réagit avec la base la plus forte.}
+  \texte{Acide faible par $\mathrm{HO^-}$ : $K^\circ=10^{14-\mathrm{p}K_a}$. Base faible par $\mathrm{H_3O^+}$ : $K^\circ=10^{\,\mathrm{p}K_a}$.}
+  \dessin{Chimie/solution_gamma}
+  \motscles{règle du gamma, échelle de pKa, quantitative}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-distribution}{Diagramme de distribution d'un polyacide}
+  \nature{propriété}
+  \texte{Deux courbes voisines se coupent à $\mathrm{pH}=\mathrm{p}K_a$. L'ampholyte $\mathrm{H_2PO_4^-}$ est maximal à $\frac12(\mathrm{p}K_{a1}+\mathrm{p}K_{a2})$.}
+  \texte{Domaines : à plus d'une unité de $\mathrm{p}K_a$, une forme est au moins dix fois plus abondante que l'autre.}
+  \dessin{Chimie/solution_phosphorique}
+  \motscles{acide phosphorique, prédominance, triacide, ampholyte}
+  \ajout
+\end{fiche}
+
+\Rubrique{Précipités et complexes}
+
+\begin{fiche}{solution-solubilite}{Produit de solubilité et solubilité}
+  \nature{formule}
+  \texte{Dans l'eau pure, sans autre réaction des ions :}
+  \colonnes{Précipité}{Solubilité $s$}{Exemple}
+  \ligne{Cas général}{\mathrm{M}_p\mathrm{X}_q}{s=\left(\frac{K_s}{p^p\,q^q}\right)^{\frac{1}{p+q}}}{}
+  \ligne{Un pour un}{\mathrm{MX}}{s=\sqrt{K_s}}{$\mathrm{AgCl}$ : $1{,}3\cdot10^{-5}\ \mathrm{mol\cdot L^{-1}}$}
+  \ligne{Un pour deux}{\mathrm{MX_2},\,\mathrm{M_2X}}{s=\left(\frac{K_s}{4}\right)^{1/3}}{$\mathrm{CaF_2}$ : $2{,}2\cdot10^{-4}$}
+  \ligne{Un pour trois}{\mathrm{MX_3}}{s=\left(\frac{K_s}{27}\right)^{1/4}}{}
+  \ligne{$\mathrm{MX}$, ion commun à la concentration $c$}{}{s\approx\frac{K_s}{c}}{$s\ll c$ : la solubilité chute}
+  \avec{$K_s$ sans dimension ; $s$ en $\mathrm{mol\cdot L^{-1}}$. Condition d'existence du précipité : quotient $Q=K_s$ ; pas de précipité si $Q<K_s$.}
+  \dessin[.45\linewidth]{Chimie/solution_ion_commun}
+  \motscles{Ks, saturation, ion commun, précipitation, dissolution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-pks-valeurs}{Valeurs de $\mathrm{p}K_s$ et de $\log\beta$}
+  \nature{formule}
+  \formule{\begin{array}{cc|cc} \text{Solide} & \mathrm{p}K_s & \text{Complexe} & \log\beta_n\\ \hline \mathrm{AgCl} & 9{,}75 & \mathrm{[Ag(NH_3)_2]^+} & 7{,}2\\ \mathrm{AgBr} & 12{,}3 & \mathrm{[Ag(CN)_2]^-} & 21\\ \mathrm{AgI} & 16{,}1 & \mathrm{[Cu(NH_3)_4]^{2+}} & 13\\ \mathrm{CaCO_3} & 8{,}4 & \mathrm{[Al(OH)_4]^-} & 33\\ \mathrm{CaF_2} & 10{,}4 & \mathrm{[Ca(EDTA)]^{2-}} & 10{,}7\\ \mathrm{BaSO_4} & 10 & \mathrm{[Mg(EDTA)]^{2-}} & 8{,}7\\ \mathrm{Fe(OH)_2} & 15 & & \\ \mathrm{Fe(OH)_3} & 38 & & \\ \mathrm{Al(OH)_3} & 33 & & \end{array}}
+  \texte{Ordres de grandeur à $25\ ^\circ\mathrm{C}$ ; les tables diffèrent de quelques dixièmes, davantage pour les hydroxydes. Prendre la valeur de l'énoncé.}
+  \motscles{table, chlorure d'argent, hydroxyde, EDTA, ammine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-solubilite-ph}{Effet du pH sur un hydroxyde}
+  \nature{formule}
+  \texte{$\mathrm{M(OH)}_n$ seul, début de précipitation pour une concentration $c$ :}
+  \formule{\mathrm{pH}_{\mathrm{d}}=14-\frac{\mathrm{p}K_s+\log c}{n}}
+  \texte{Hydroxyde amphotère : il se redissout en complexe à pH élevé.}
+  \formule{s=[\mathrm{Al^{3+}}]+[\mathrm{Al(OH)_4^-}]=\frac{K_s}{\omega^3}+K_s\,\beta_4\,\omega}
+  \avec{$\omega=[\mathrm{HO^-}]=\frac{K_e}{h}$. Figure : $\mathrm{p}K_s=33$, $\log\beta_4=33$ ; pentes $-3$ et $+1$.}
+  \condition{complexes intermédiaires négligés. Avec eux, surtout $\mathrm{Al(OH)_3}$ dissous, le minimum remonte de $10^{-8}$ vers $10^{-7}$ à $10^{-6}\ \mathrm{mol\cdot L^{-1}}$ ; sous pH $4$ et au-dessus de pH $9$, presque rien ne change.}
+  \dessin{Chimie/solution_solubilite_ph}
+  \motscles{amphotère, aluminium, hydroxyde, redissolution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-complexes-successifs}{Complexes successifs}
+  \nature{formule}
+  \formule{\alpha_n=\frac{[\mathrm{ML}_n]}{c_{\mathrm M}}=\frac{\beta_n\,[\mathrm L]^n}{\displaystyle\sum_{k=0}^{N}\beta_k\,[\mathrm L]^k}\qquad\beta_0=1}
+  \formule{[\mathrm{ML}_n]=[\mathrm{ML}_{n-1}]\ \text{ si }\ \mathrm{pL}=\mathrm{p}K_{d,n}}
+  \avec{$\mathrm{pL}=-\log[\mathrm L]$. Figure : $\mathrm{Cu^{2+}}$ et $\mathrm{NH_3}$, $\mathrm{p}K_d=4{,}25$ ; $3{,}61$ ; $2{,}98$ ; $2{,}24$.}
+  \texte{Si $\mathrm{p}K_{d,n}<\mathrm{p}K_{d,n+1}$, $\mathrm{ML}_n$ ne prédomine jamais : $\mathrm{[Ag(NH_3)]^+}$, $3{,}3$ et $3{,}9$, se dismute.}
+  \dessin{Chimie/solution_cuivre_ammoniac}
+  \voir{solution-constantes, solution-existence}
+  \motscles{ammine, cuivre, ligand, répartition, pL}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-edta}{EDTA, constante apparente}
+  \nature{formule}
+  \formule{\mathrm{M}^{p+}+\mathrm{Y^{4-}}\rightleftharpoons\mathrm{MY}^{p-4}\qquad K'=\alpha_{\mathrm Y}\,\beta}
+  \formule{\alpha_{\mathrm Y}=\frac{1}{1+\frac{h}{K_{a4}}+\frac{h^2}{K_{a4}K_{a3}}+\frac{h^3}{K_{a4}K_{a3}K_{a2}}+\frac{h^4}{K_{a4}K_{a3}K_{a2}K_{a1}}}}
+  \avec{$K'$ écrite avec l'EDTA libre total ; $\mathrm{p}K_a$ : $1{,}99$ ; $2{,}67$ ; $6{,}16$ ; $10{,}26$. $\alpha_{\mathrm Y}=0{,}35$ à pH $10$, $5\cdot10^{-4}$ à pH $7$.}
+  \texte{Toujours un pour un. Dosage net si $c\,K'\geq10^6$ : $\mathrm{Ca^{2+}}$ en milieu basique seulement.}
+  \dessin{Chimie/solution_edta}
+  \voir{solution-pks-valeurs, solution-durete}
+  \motscles{complexométrie, chélate, constante conditionnelle, calcium, magnésium}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-existence}{Prédominance et existence}
+  \nature{définition}
+  \texte{Espèce dissoute : domaine de prédominance, où elle est la plus abondante ; frontière à concentrations égales, donc fixe.}
+  \texte{Solide : domaine d'existence, où il est présent ; frontière au premier grain, elle dépend de la concentration apportée $c$. Pour $\mathrm{AgCl}$ :}
+  \formule{\mathrm{pCl}=\mathrm{p}K_s+\log c}
+  \texte{Deux espèces sans domaine commun ne coexistent pas : elles réagissent.}
+  \dessin{Chimie/solution_existence}
+  \voir{solution-distribution, solution-complexes-successifs}
+  \motscles{diagramme, frontière, précipité, pL}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dosages et mesures}
+
+\begin{fiche}{solution-equivalence}{Équivalence d'un dosage}
+  \nature{formule}
+  \formule{a\,\mathrm{A}+b\,\mathrm{B}\to\text{produits}\qquad\frac{n_A}{a}=\frac{n_B}{b}}
+  \formule{\text{Un pour un}:\quad c_A\,V_A=c_B\,V_{\mathrm{eq}}}
+  \avec{$n_A$ quantité titrée, au départ ; $n_B$ quantité de réactif versée à l'équivalence.}
+  \condition{réaction totale ($K^\circ\geq10^4$), rapide et unique.}
+  \dessin{Chimie/solution_montage}
+  \motscles{titrage, volume équivalent, burette, proportions stoechiométriques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-dosage-types}{Dosage direct, indirect, en retour}
+  \nature{formule}
+  \colonnes{Dosage}{Quantité cherchée, réactions un pour un}{Quand}
+  \ligne{Direct}{}{n_A=n_{B,\mathrm{eq}}}{Réaction totale et rapide}
+  \ligne{Indirect}{}{n_A=n_D=n_{B,\mathrm{eq}}}{$\mathrm{A}$ libère $\mathrm{D}$, que l'on dose par $\mathrm{B}$}
+  \ligne{En retour}{}{n_A=n_{C,0}-n_{B,\mathrm{eq}}}{Réaction lente : $\mathrm{C}$ en excès connu, le reste dosé par $\mathrm{B}$}
+  \texte{Sinon, multiplier par les nombres stœchiométriques. Étalonnage, au contraire : aucune réaction, la mesure se compare à des solutions connues.}
+  \voir{solution-equivalence, redox-iodometrie}
+  \motscles{titrage, excès, étalonnage, aspirine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-conductimetrie}{Loi de Kohlrausch}
+  \nature{loi}
+  \formule{\sigma=\sum_i\lambda_i\,c_i\qquad G=\sigma\,\frac{S}{\ell}}
+  \formule{\begin{array}{cc|cc} \text{Cation} & \lambda^\circ & \text{Anion} & \lambda^\circ\\ \hline \mathrm{H_3O^+} & 35{,}0 & \mathrm{HO^-} & 19{,}8\\ \mathrm{K^+} & 7{,}35 & \mathrm{SO_4^{2-}} & 16{,}0\\ \mathrm{NH_4^+} & 7{,}35 & \mathrm{Cl^-} & 7{,}63\\ \mathrm{Ag^+} & 6{,}19 & \mathrm{NO_3^-} & 7{,}14\\ \mathrm{Na^+} & 5{,}01 & \mathrm{CH_3COO^-} & 4{,}09 \end{array}}
+  \avec{$\lambda^\circ$ en $\mathrm{mS\cdot m^2\cdot mol^{-1}}$, à $25\ ^\circ\mathrm{C}$ ; $c_i$ en $\mathrm{mol\cdot m^{-3}}$ ; $\sigma$ alors en $\mathrm{mS\cdot m^{-1}}$ ; $\frac{S}{\ell}$ constante de la cellule.}
+  \texte{Dosage : la rupture de pente donne $V_{\mathrm{eq}}$.}
+  \condition{solution diluée, $c\leq10^{-2}\ \mathrm{mol\cdot L^{-1}}$, environ.}
+  \dessin{Chimie/solution_conductimetrie}
+  \motscles{conductivité, conductance, conductivité molaire ionique, rupture de pente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-beer-lambert}{Loi de Beer-Lambert en solution}
+  \nature{loi}
+  \formule{A=\log\frac{I_0}{I}=\varepsilon(\lambda)\,\ell\,c}
+  \avec{$A$ absorbance ; $\varepsilon$ coefficient d'absorption molaire, en $\mathrm{L\cdot mol^{-1}\cdot cm^{-1}}$ ; $\ell$ en cm ; $c$ en $\mathrm{mol\cdot L^{-1}}$. Plusieurs espèces : les absorbances s'ajoutent.}
+  \condition{lumière monochromatique, solution diluée et limpide, $A\leq1{,}5$, environ.}
+  \texte{Se placer à la longueur d'onde du maximum d'absorption : mesure la plus sensible, erreur de réglage la plus faible.}
+  \dessin{Chimie/solution_beer}
+  \voir{onde-em-absorption}
+  \motscles{absorbance, spectrophotométrie, étalonnage, coefficient d'extinction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-indicateurs}{Indicateurs colorés}
+  \nature{formule}
+  \colonnes{Indicateur}{Zone de virage, en pH}{Teinte acide, teinte basique}
+  \ligne{Hélianthine}{}{3{,}1\text{ à }4{,}4}{Rouge, jaune}
+  \ligne{Vert de bromocrésol}{}{3{,}8\text{ à }5{,}4}{Jaune, bleu}
+  \ligne{Bleu de bromothymol}{}{6{,}0\text{ à }7{,}6}{Jaune, bleu}
+  \ligne{Phénolphtaléine}{}{8{,}2\text{ à }10{,}0}{Incolore, rose}
+  \texte{La zone de virage doit contenir le pH à l'équivalence, ou au moins tomber dans le saut.}
+  \dessin[.8\linewidth]{Chimie/solution_indicateurs}
+  \motscles{BBT, hélianthine, phénolphtaléine, virage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-debye-huckel}{Force ionique et activité}
+  \nature{formule}
+  \formule{I=\frac12\sum_i c_i\,z_i^2\qquad a_i=\gamma_i\,\frac{c_i}{c^\circ}}
+  \formule{\log\gamma_i=-0{,}51\,z_i^2\,\frac{\sqrt I}{1+\sqrt I}}
+  \avec{$I$ en $\mathrm{mol\cdot L^{-1}}$ ; eau à $25\ ^\circ\mathrm{C}$. Loi limite, $I\leq10^{-3}$ : $\log\gamma_i=-0{,}51\,z_i^2\sqrt I$.}
+  \condition{$I\leq0{,}1\ \mathrm{mol\cdot L^{-1}}$.}
+  \niveau{L2}
+  \motscles{Debye-Hückel, coefficient d'activité, force ionique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-courbe-dosage}{Courbe de dosage acide-base}
+  \nature{propriété}
+  \texte{Acide fort par base forte : $\mathrm{pH}=7$ à l'équivalence. Acide faible : départ plus haut, saut plus petit, pH basique à l'équivalence, $7+\frac12(\mathrm{p}K_a+\log c)$ avec $c$ concentration de la base formée.}
+  \texte{Demi-équivalence d'un acide faible : $\mathrm{pH}=\mathrm{p}K_a$.}
+  \dessin{Chimie/solution_dosage_acide}
+  \voir{solution-gran}
+  \motscles{pH-métrie, saut de pH, demi-équivalence, tangentes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-dosage-polyacide}{Dosage d'un polyacide}
+  \nature{propriété}
+  \texte{Deux sauts séparés si les $\mathrm{p}K_a$ diffèrent d'au moins $4$ ; pas de saut pour une acidité de $\mathrm{p}K_a\geq10$, environ. Acide phosphorique : deux sauts, à $V_1$ et $2V_1$, pas de troisième.}
+  \texte{Première équivalence :}
+  \formule{\mathrm{pH}\approx\frac12\,(\mathrm{p}K_{a1}+\mathrm{p}K_{a2})=4{,}7}
+  \texte{À $\frac32V_1$ : $\mathrm{pH}=\mathrm{p}K_{a2}$. À $\frac12V_1$, $\mathrm{pH}=\mathrm{p}K_{a1}$ seulement si l'acide est peu dissocié : ici $2{,}3$ au lieu de $2{,}15$.}
+  \dessin{Chimie/solution_dosage_phosphorique}
+  \voir{solution-distribution, solution-courbe-dosage}
+  \motscles{acide phosphorique, diacide, deux équivalences, ampholyte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-dosage-precipitation}{Dosage par précipitation}
+  \nature{propriété}
+  \texte{Halogénure $\mathrm{X^-}$ par $\mathrm{Ag^+}$, suivi par une électrode d'argent. Le saut est d'autant plus grand que $K_s$ est petit.}
+  \formule{\text{Équivalence}:\quad\mathrm{pAg}=\frac12\,\mathrm{p}K_s}
+  \texte{Méthode de Mohr : un peu d'ion chromate, $5\cdot10^{-3}\ \mathrm{mol\cdot L^{-1}}$ ; $\mathrm{Ag_2CrO_4}$, rouge brique, n'apparaît qu'à $\mathrm{pAg}=4{,}8$, juste après l'équivalence des chlorures, $4{,}9$. pH entre $7$ et $10$.}
+  \dessin{Chimie/solution_dosage_argent}
+  \voir{solution-solubilite}
+  \motscles{argentimétrie, Mohr, chlorure, chromate}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{solution-ph-methode}{Méthode de la réaction prépondérante}
+  \nature{méthode}
+  \texte{\textbf{1.} Lister les espèces apportées, les placer sur l'échelle des $\mathrm{p}K_a$. \textbf{2.} Écrire la réaction entre l'acide le plus fort et la base la plus forte. \textbf{3.} Si $K^\circ\geq10^4$, la supposer totale et recommencer avec le nouveau mélange. \textbf{4.} Sinon, écrire $K^\circ$ avec l'avancement et résoudre. \textbf{5.} Vérifier les approximations.}
+  \texte{$\mathrm{CH_3COOH}$ à $0{,}10\ \mathrm{mol\cdot L^{-1}}$ : seule réaction, avec l'eau, $K_a=10^{-4{,}76}$.}
+  \formule{\mathrm{pH}=\frac12(4{,}76+1)=2{,}88\leq4{,}76-1}
+  \motscles{réaction prépondérante, calcul de pH, avancement, étapes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-tampon-methode}{Préparer une solution tampon}
+  \nature{méthode}
+  \texte{\textbf{1.} Couple de $\mathrm{p}K_a$ proche du pH voulu. \textbf{2.} Rapport des formes par Henderson. \textbf{3.} Concentration totale $c$ selon le pouvoir tampon. pH $5{,}0$, $\mathrm{p}K_a=4{,}76$, $c=0{,}10\ \mathrm{mol\cdot L^{-1}}$ :}
+  \formule{\frac{c_b}{c_a}=10^{\,5{,}0-4{,}76}=1{,}74}
+  \formule{c_b=\frac{1{,}74}{2{,}74}\,c=0{,}063\ \mathrm{mol\cdot L^{-1}}\qquad c_a=0{,}037\ \mathrm{mol\cdot L^{-1}}}
+  \texte{Pratique : $0{,}10$ mol d'acide éthanoïque, $0{,}063$ mol de soude, compléter à $1$ L.}
+  \voir{solution-tampon, solution-ph}
+  \motscles{Henderson, éthanoate, recette, pH imposé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-gran}{Droite de Gran}
+  \nature{méthode}
+  \texte{Dosage d'un acide faible par une base forte, avant l'équivalence : tracer $V\,10^{-\mathrm{pH}}$ en fonction de $V$. La droite coupe l'axe en $V_{\mathrm{eq}}$, sa pente vaut $-K_a$.}
+  \formule{K_a=\frac{h\,V}{V_{\mathrm{eq}}-V}\ \Rightarrow\ V\,10^{-\mathrm{pH}}=K_a\,(V_{\mathrm{eq}}-V)}
+  \motscles{Gran, volume équivalent, linéarisation, pKa}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-combinaison}{Constante par combinaison de réactions}
+  \nature{méthode}
+  \texte{Ajouter deux réactions multiplie leurs constantes, renverser une réaction l'inverse. Dissolution de $\mathrm{AgCl}$ dans l'ammoniac :}
+  \formule{\mathrm{AgCl(s)+2NH_3\rightleftharpoons[Ag(NH_3)_2]^++Cl^-}}
+  \formule{K^\circ=K_s\,\beta_2=10^{-9{,}75+7{,}2}=10^{-2{,}55}}
+  \formule{\frac{s}{c-2s}=\sqrt{K^\circ}=0{,}053\ \Rightarrow\ s=0{,}048\ \mathrm{mol\cdot L^{-1}}\ \text{ pour }c=1}
+  \avec{$c$ concentration apportée en ammoniac, en $\mathrm{mol\cdot L^{-1}}$ ; dans l'eau pure, $s=1{,}3\cdot10^{-5}$.}
+  \motscles{combinaison linéaire, redissolution, complexe, chlorure d'argent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-precipitation-selective}{Séparer deux ions par le pH}
+  \nature{méthode}
+  \texte{$\mathrm{Fe^{3+}}$ et $\mathrm{Cu^{2+}}$ à $0{,}1\ \mathrm{mol\cdot L^{-1}}$, $\mathrm{p}K_s=38$ et $20$. \textbf{1.} pH où le plus insoluble est éliminé ($10^{-6}\ \mathrm{mol\cdot L^{-1}}$). \textbf{2.} pH où l'autre commence à précipiter. \textbf{3.} Se placer entre les deux.}
+  \formule{\mathrm{Fe^{3+}}\text{ éliminé}:\ \mathrm{pH}=14-\frac{38-6}{3}=3{,}3}
+  \formule{\mathrm{Cu(OH)_2}\text{ apparaît}:\ \mathrm{pH}=14-\frac{20-1}{2}=4{,}5}
+  \texte{À pH $4$, seul l'hydroxyde de fer III précipite ; filtrer.}
+  \dessin{Chimie/solution_hydroxydes}
+  \voir{solution-solubilite-ph}
+  \motscles{précipitation sélective, hydroxyde, fer, cuivre, traitement des eaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-durete}{Dureté d'une eau par l'EDTA}
+  \nature{méthode}
+  \texte{Tampon à pH $10$, indicateur noir ériochrome T : rouge avec $\mathrm{Mg^{2+}}$, bleu à l'équivalence. $V_0=50$ mL d'eau, EDTA à $c=0{,}010\ \mathrm{mol\cdot L^{-1}}$, $V_{\mathrm{eq}}=10{,}0$ mL :}
+  \formule{[\mathrm{Ca^{2+}}]+[\mathrm{Mg^{2+}}]=\frac{c\,V_{\mathrm{eq}}}{V_0}=2{,}0\cdot10^{-3}\ \mathrm{mol\cdot L^{-1}}}
+  \texte{Un degré français : $10^{-4}\ \mathrm{mol\cdot L^{-1}}$, soit $10$ mg de $\mathrm{CaCO_3}$ par litre. Ici $20$ degrés. Eau douce : moins de $15$ ; dure : plus de $30$.}
+  \dessin{Chimie/solution_dosage_edta}
+  \voir{solution-edta}
+  \motscles{TH, titre hydrotimétrique, calcaire, NET, complexométrie}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solution-pluie}{pH de l'eau de pluie}
+  \nature{méthode}
+  \texte{Le dioxyde de carbone de l'air, $P=4{,}2\cdot10^{-4}$ bar, impose $[\mathrm{CO_2}]=K_HP$ : la forme acide ne s'épuise pas. Sa seule réaction : $\mathrm{CO_2+2H_2O\rightleftharpoons HCO_3^-+H_3O^+}$, donc $[\mathrm{HCO_3^-}]=h$.}
+  \formule{h=\sqrt{K_{a1}\,K_H\,P}=\sqrt{10^{-6{,}35}\times0{,}033\times4{,}2\cdot10^{-4}}=2{,}5\cdot10^{-6}}
+  \formule{\mathrm{pH}=5{,}6}
+  \avec{$K_H=0{,}033\ \mathrm{mol\cdot L^{-1}\cdot bar^{-1}}$ à $25\ ^\circ\mathrm{C}$. Vérifier : $\frac{K_e}{h}\ll h$ et $K_{a2}\ll h$. En dessous de $5{,}6$, la pluie est dite acide.}
+  \voir{melange-raoult, solution-ph-general}
+  \motscles{dioxyde de carbone, Henry, pluie acide, océan}
+  \ajout
+\end{fiche}

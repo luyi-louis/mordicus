@@ -1,0 +1,726 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Quantique et atomes}{Solides et semi-conducteurs}
+
+\Rubrique{Réseau réciproque et diffraction}
+
+\begin{fiche}[large]{solide-reseau-reciproque}{Réseau réciproque}
+  \nature{formule}
+  \formule{\vv a^{\,*}=2\pi\,\frac{\vv b\wedge\vv c}{\vv a\cdot(\vv b\wedge\vv c)}\qquad\vv b^{\,*}=2\pi\,\frac{\vv c\wedge\vv a}{\vv a\cdot(\vv b\wedge\vv c)}\qquad\vv c^{\,*}=2\pi\,\frac{\vv a\wedge\vv b}{\vv a\cdot(\vv b\wedge\vv c)}}
+  \formule{\vv a_i\cdot\vv a_j^{\,*}=2\pi\,\delta_{ij}\qquad\vv G=h\,\vv a^{\,*}+k\,\vv b^{\,*}+\ell\,\vv c^{\,*}\qquad d_{hk\ell}=\frac{2\pi}{\norme{\vv G}}}
+  \texte{Ce sont les vecteurs d'onde des fonctions qui se répètent comme le cristal : $\e^{\ii\vv G\cdot\vv R}=1$ pour tout nœud $\vv R$. $\vv G$ est perpendiculaire aux plans $(hk\ell)$. Réseau serré, réseau réciproque large.}
+  \formule{\begin{array}{l|l}\text{réseau direct}&\text{réseau réciproque}\\ \hline\text{cubique simple, côté }a&\text{cubique simple, côté }2\pi/a\\ \text{cubique centré}&\text{cubique à faces centrées, côté }4\pi/a\\ \text{cubique à faces centrées}&\text{cubique centré, côté }4\pi/a\\ \text{hexagonal, }a,\ c&\text{hexagonal tourné de }30^\circ,\ 4\pi/(a\sqrt3),\ 2\pi/c\end{array}}
+  \avec{$\vv a$, $\vv b$, $\vv c$ : maille \textbf{primitive} ; $\vv R$ combinaison entière des trois ; volume de la maille réciproque $\frac{(2\pi)^3}{v}$. Les cristallographes omettent souvent $2\pi$.}
+  \dessin{Physique/solide_reciproque}
+  \voir{cristal-miller, cristal-bragg, cristal-systemes}
+  \motscles{espace réciproque, nœuds, plans réticulaires, Miller, distance interréticulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-laue}{Condition de Laue, sphère d'Ewald}
+  \nature{loi}
+  \formule{\vv k'-\vv k=\vv G\qquad\norme{\vv k'}=\norme{\vv k}}
+  \formule{\norme{\vv G}=2\,k\,\sin\theta\qquad 2\,\vv k\cdot\vv G+G^2=0}
+  \texte{Une tache de diffraction pour chaque point du réseau réciproque posé sur la sphère de rayon $k$. En général, aucun ne l'est : on tourne le cristal, on prend une poudre, ou un faisceau blanc. C'est la loi de Bragg, écrite en vecteurs.}
+  \condition{diffusion élastique, ondes planes ; rayons X, électrons ou neutrons.}
+  \avec{$\vv k$, $\vv k'$ vecteurs d'onde incident et diffracté, $k=\frac{2\pi}{\lambda}$ ; déviation $2\theta$ ; $O$ origine du réseau réciproque.}
+  \dessin{Physique/solide_ewald}
+  \voir{cristal-bragg, solide-reseau-reciproque}
+  \motscles{diffraction, rayons X, Bragg, Ewald, poudre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-facteur-structure}{Facteur de structure}
+  \nature{formule}
+  \formule{F_{hk\ell}=\sum_{j=1}^{p}f_j\,\e^{2\pi\ii\,(h\,x_j+k\,y_j+\ell\,z_j)}\qquad I\propto\abs{F_{hk\ell}}^2}
+  \colonnes{Structure}{$F_{hk\ell}$}{Extinction}
+  \ligne{Cubique centré}{}{f\left[1+(-1)^{h+k+\ell}\right]}{nul si $h+k+\ell$ impair}
+  \ligne{Faces centrées}{}{f\left[1+(-1)^{h+k}+(-1)^{k+\ell}+(-1)^{h+\ell}\right]}{nul si parités mêlées}
+  \ligne{Diamant}{}{F_{\mathrm{CFC}}\left[1+\ii^{\,h+k+\ell}\right]}{nul aussi si $h+k+\ell=4m+2$}
+  \ligne{$\mathrm{NaCl}$}{}{4\left[f_{\mathrm{Na}}+(-1)^h\,f_{\mathrm{Cl}}\right]}{nul si parités mêlées}
+  \ligne{$\mathrm{CsCl}$}{}{f_{\mathrm{Cl}}+(-1)^{h+k+\ell}\,f_{\mathrm{Cs}}}{jamais nul}
+  \texte{Les atomes de la maille interfèrent : certaines raies s'éteignent. $\mathrm{KCl}$ : ions à $18$ électrons tous les deux, raies impaires presque invisibles.}
+  \avec{$p$ atomes dans la maille, en $(x_j,y_j,z_j)$ fractions de $\vv a$, $\vv b$, $\vv c$ ; $f_j$ facteur de diffusion, proche du nombre d'électrons aux petits angles ; $\mathrm{NaCl}$ : ligne valable pour $h$, $k$, $\ell$ de même parité. Dessin : raies présentes, avec un même $f$ pour tous les atomes.}
+  \dessin[.46\linewidth]{Physique/solide_facteur_structure}
+  \voir{cristal-extinctions, solide-laue, cristal-structures}
+  \motscles{extinction, intensité, motif, diffractogramme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-zone-brillouin}{Zone de Brillouin}
+  \nature{définition}
+  \texte{Première zone : les points de l'espace réciproque plus proches de l'origine que de tout autre nœud. Tracer les médiatrices (plans médiateurs) des vecteurs $\vv G$, garder le domaine central.}
+  \formule{\abs k\leq\frac\pi a\quad\text{(chaîne)}\qquad\text{volume}=\frac{(2\pi)^3}{v}}
+  \texte{Une onde qui touche le bord d'une zone est diffractée : $\vv k$ et $\vv k-\vv G$ ont même norme. $N$ mailles : $N$ valeurs de $\vv k$ par zone, donc $2N$ électrons.}
+  \texte{Réseau carré : $k_F=\frac{\sqrt{2\pi z}}{a}$ avec $z$ électrons par maille. $z=1$ : $0{,}80\,\frac\pi a$, le cercle tient dans la première zone. $z=2$ : $1{,}13\,\frac\pi a$, il déborde (tirets).}
+  \avec{$v$ volume de la maille primitive. Dessin : réseau carré, zones $1$, $2$ et $3$.}
+  \dessin{Physique/solide_zones}
+  \voir{solide-reseau-reciproque, solide-presque-libres, solide-points-symetrie}
+  \motscles{Wigner-Seitz, première zone, médiatrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-points-symetrie}{Zone du cubique à faces centrées}
+  \nature{définition}
+  \colonnes{Point}{Coordonnées, en $\frac{2\pi}{a}$}{Place}
+  \ligne{$\Gamma$}{}{(0,\,0,\,0)}{centre}
+  \ligne{$X$}{}{(0,\,1,\,0)}{centre d'un carré}
+  \ligne{$L$}{}{\left(\tfrac12,\,\tfrac12,\,\tfrac12\right)}{centre d'un hexagone}
+  \ligne{$K$}{}{\left(\tfrac34,\,\tfrac34,\,0\right)}{milieu d'une arête entre deux hexagones}
+  \ligne{$W$}{}{\left(\tfrac12,\,1,\,0\right)}{sommet}
+  \texte{Un diagramme de bandes suit un trajet entre ces points. Bas de la bande de conduction : en $\Gamma$ pour l'arséniure de gallium, en $L$ pour le germanium, à $85\,\%$ de $\Gamma X$ pour le silicium, six fois.}
+  \avec{$a$ côté du cube. Même zone pour le cuivre, le diamant, le silicium et l'arséniure de gallium.}
+  \dessin[.42\linewidth]{Physique/solide_zone_cfc}
+  \voir{solide-zone-brillouin, semi-materiaux, cristal-structures}
+  \motscles{points de haute symétrie, octaèdre tronqué, structure de bandes, vallée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vibrations du réseau}
+
+\begin{fiche}[large]{solide-phonons}{Chaîne à deux masses}
+  \nature{formule}
+  \formule{\omega_\pm^2=K\left(\frac{1}{m_1}+\frac{1}{m_2}\right)\pm K\sqrt{\left(\frac{1}{m_1}+\frac{1}{m_2}\right)^2-\frac{4\,\sin^2\frac{qa}{2}}{m_1\,m_2}}}
+  \formule{\begin{array}{l|cc}\text{branche}&\text{en }q=0&\text{au bord, }q=\frac\pi a\\ \hline\vphantom{\displaystyle\int^1}\text{acoustique }(-)&\displaystyle\omega\simeq q\,a\,\sqrt{\frac{K}{2\,(m_1+m_2)}}&\displaystyle\sqrt{\frac{2K}{m_2}}\\[5mm]\text{optique }(+)&\displaystyle\sqrt{2K\left(\frac{1}{m_1}+\frac{1}{m_2}\right)}&\displaystyle\sqrt{\frac{2K}{m_1}}\end{array}}
+  \texte{Acoustique : les voisins bougent ensemble, c'est le son. Optique : ils bougent en sens contraire ; dans un cristal ionique, la lumière infrarouge les met en mouvement. Entre les deux, aucune onde.}
+  \condition{ressorts $K$ entre premiers voisins, $m_1<m_2$.}
+  \avec{$a$ période, deux fois la distance entre voisins ; $q$ vecteur d'onde, $\abs q\leq\frac\pi a$. Figure : $m_2=2\,m_1$. Silicium, mode optique en $q=0$ : $15{,}6$ THz, $64$ meV.}
+  \dessin[.46\linewidth]{Physique/solide_phonons}
+  \voir{oscillateurs-chaine, solide-phonon}
+  \motscles{dispersion, branche optique, branche acoustique, vibration, infrarouge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-conduction-phonons}{Chaleur portée par les vibrations}
+  \nature{formule}
+  \niveau{M}
+  \formule{\lambda=\frac13\,C_v\,c_s\,\ell}
+  \colonnes{Température}{Libre parcours}{Conductivité}
+  \ligne{$T>\theta_D$}{}{\ell\propto\frac1T}{$\lambda\propto\frac1T$ : chocs entre phonons}
+  \ligne{$T\ll\theta_D$}{}{\ell\simeq\text{taille du cristal}}{$\lambda\propto T^3$, comme $C_v$}
+  \texte{Entre les deux, un maximum. Silicium à $300$ K : $\lambda=148\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$, d'où $\ell\simeq40$ nm. Diamant : liaisons raides, peu de phonons, $\ell\simeq0{,}3\ \mu\mathrm m$, il conduit cinq fois mieux que le cuivre.}
+  \condition{isolant ou semi-conducteur ; dans un métal pur, les électrons dominent.}
+  \avec{$C_v$ capacité thermique par $\mathrm{m^3}$, $c_s$ vitesse du son, $\ell$ libre parcours moyen des phonons. Figure : silicium pur, mesures ; tirets, les deux lois.}
+  \dessin[.42\linewidth]{Physique/solide_conduction_phonons}
+  \voir{thermo-transport-gaz, stat-debye, transfert-wiedemann-franz}
+  \motscles{conductivité thermique, isolant, diamant, libre parcours}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-dilatation}{Dilatation d'un solide, coefficient de Grüneisen}
+  \nature{formule}
+  \niveau{M}
+  \formule{\alpha=\frac{\gamma_G\,C_v}{3\,K}\qquad\gamma_G=-\frac{\dd\ln\omega}{\dd\ln V}}
+  \texte{Avec des ressorts parfaits, pas de dilatation : c'est l'écart à la loi de Hooke qui éloigne les atomes quand ils vibrent. $\alpha$ suit $C_v$, donc s'annule à $0$ K. Cuivre : $\gamma_G=2{,}0$ et $K=140$ GPa donnent $1{,}6\cdot10^{-5}\ \mathrm{K^{-1}}$ ; mesuré $1{,}65\cdot10^{-5}$.}
+  \condition{même $\gamma_G$ pour tous les modes, de $1$ à $3$ pour la plupart des solides.}
+  \avec{$\alpha$ dilatation \textbf{linéaire} ; $C_v$ capacité thermique par $\mathrm{m^3}$, $K$ module de compression.}
+  \voir{thermo-coefficients, stat-debye}
+  \motscles{dilatation thermique, anharmonicité, module de compression, invar}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-phonon}{Phonon}
+  \nature{définition}
+  \texte{Quantum de vibration d'un mode du cristal, comme le photon l'est d'un mode de lumière.}
+  \formule{E=\hbar\,\omega(\vv q)\qquad\text{quasi-impulsion }\hbar\,\vv q}
+  \formule{\E(N_{\vv q})=\frac{1}{\e^{\hbar\omega/k_{\mathrm B}T}-1}}
+  \texte{$p$ atomes par maille : $3p$ branches, $3$ acoustiques et $3p-3$ optiques. Silicium, $p=2$ : six branches. $N$ mailles : $3pN$ modes.}
+  \texte{Un électron ou un photon absorbe ou émet un phonon : l'énergie se conserve, la quasi-impulsion aussi, à un $\vv G$ près.}
+  \formule{\vv k'=\vv k\pm\vv q+\vv G}
+  \voir{solide-phonons, stat-debye, stat-occupation}
+  \motscles{quasi-particule, vibration, quasi-impulsion, branches, Raman}
+  \ajout
+\end{fiche}
+
+\Rubrique{Électrons dans un cristal}
+
+\begin{fiche}{solide-masse-effective}{Vitesse, masse effective}
+  \nature{formule}
+  \colonnes{Grandeur}{Relation}{À une dimension}
+  \ligne{Vitesse}{}{\vv v=\frac1\hbar\,\vv\nabla_{\vv k}\,E}{$v=\dfrac1\hbar\,\dfrac{\dd E}{\dd k}$}
+  \ligne{Masse effective}{}{\left(\frac{1}{m^*}\right)_{ij}=\frac{1}{\hbar^2}\,\frac{\dpar^2E}{\dpar k_i\,\dpar k_j}}{$m^*=\dfrac{\hbar^2}{\dd^2E/\dd k^2}$}
+  \ligne{Effet d'une force}{}{\hbar\,\frac{\dd\vv k}{\dd t}=\vv F}{$m^*\,\dfrac{\dd v}{\dd t}=F$}
+  \ligne{Cyclotron}{}{\omega_c=\frac{e\,B}{m^*}}{sert à mesurer $m^*$}
+  \texte{Le cristal entier est dans $m^*$. Bande étroite : électron lourd. Haut de bande : $m^*<0$, l'électron freine quand on le pousse.}
+  \condition{force faible et lente, l'électron reste dans sa bande.}
+  \avec{$\vv F=-e\left(\vv{\mathcal E}+\vv v\wedge\vv B\right)$ ; $m_0^*$ masse au bas de la bande. Figure : bande $E_0-2t\cos ka$.}
+  \dessin[.46\linewidth]{Physique/solide_vitesse}
+  \voir{solide-bloch, solide-liaisons-fortes, particule-chargee-cyclotron}
+  \motscles{semi-classique, vitesse de groupe, courbure de bande, cyclotron}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-oscillations-bloch}{Oscillations de Bloch}
+  \nature{formule}
+  \niveau{M}
+  \formule{T_B=\frac{h}{e\,\mathcal E\,a}\qquad\Delta x=\frac{\Delta E}{e\,\mathcal E}}
+  \texte{Champ constant, aucun choc : $k$ croît sans fin, traverse la zone, et l'électron oscille sur place. Dans un métal, un choc arrive toujours avant ($\tau\simeq10^{-14}$ s, contre $T_B=14$ ps pour $10^6\ \mathrm{V\cdot m^{-1}}$). Observées dans des super-réseaux ($a=10$ nm : $0{,}4$ ps) et avec des atomes froids.}
+  \avec{$\mathcal E$ champ électrique, $a$ période, $\Delta E$ largeur de la bande. Dessin : l'électron, d'énergie constante, va d'un bord de la bande à l'autre.}
+  \dessin{Physique/solide_oscillations_bloch}
+  \voir{solide-masse-effective, solide-liaisons-fortes}
+  \motscles{super-réseau, champ constant, atomes froids, Wannier-Stark}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-liaisons-fortes}{Liaisons fortes}
+  \nature{formule}
+  \formule{E(\vv k)=E_0-t\sum_{\vv\delta}\e^{\ii\vv k\cdot\vv\delta}}
+  \colonnes{Réseau}{$E(\vv k)-E_0$}{Bande}
+  \ligne{Chaîne}{}{-2t\cos ka}{largeur $4t$}
+  \ligne{Carré}{}{-2t\,(\cos k_xa+\cos k_ya)}{largeur $8t$}
+  \ligne{Cubique simple}{}{-2t\,(\cos k_xa+\cos k_ya+\cos k_za)}{largeur $12t$}
+  \ligne{Cubique centré}{}{-8t\,\cos\frac{k_xa}{2}\,\cos\frac{k_ya}{2}\,\cos\frac{k_za}{2}}{largeur $16t$}
+  \texte{Partir des atomes et les rapprocher : chaque niveau s'élargit en une bande, d'autant plus large que l'électron saute facilement. Masse au bas de la bande : $m^*=\frac{\hbar^2}{2\,t\,a^2}$ dans les quatre cas.}
+  \condition{une orbitale $s$ par atome, sauts entre premiers voisins, recouvrement négligé.}
+  \avec{$t>0$ énergie de saut ; $\vv\delta$ vecteurs vers les premiers voisins ; $a$ côté du cube. $a=0{,}3$ nm et $m^*=m_e$ : $t=0{,}42$ eV.}
+  \dessin[.46\linewidth]{Physique/solide_formation_bande}
+  \voir{molecule-huckel, solide-bloch, solide-graphene}
+  \motscles{tight binding, orbitales, largeur de bande, saut}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-presque-libres}{Électrons presque libres}
+  \nature{formule}
+  \formule{E_\pm=\frac{\varepsilon_1+\varepsilon_2}{2}\pm\sqrt{\left(\frac{\varepsilon_1-\varepsilon_2}{2}\right)^2+\abs{V_G}^2}}
+  \formule{E_g=2\,\abs{V_G}\qquad\text{en }k=\frac G2}
+  \texte{Partir de l'électron libre et ajouter un faible potentiel périodique : la parabole ne change qu'au bord des zones, où l'onde est réfléchie par le réseau. Deux ondes stationnaires, l'une sur les ions, l'autre entre eux : deux énergies.}
+  \condition{$\abs{V_G}$ petit devant l'énergie cinétique ; deux ondes couplées.}
+  \avec{$\varepsilon_1=\frac{\hbar^2k^2}{2m}$, $\varepsilon_2=\frac{\hbar^2(k-G)^2}{2m}$ ; $V_G$ coefficient de Fourier du potentiel. Figure : $E_1=\frac{\hbar^2\pi^2}{2ma^2}$.}
+  \dessin{Physique/solide_presque_libres}
+  \voir{solide-zone-brillouin, mq-perturbation-degeneree, solide-liaisons-fortes}
+  \motscles{bande interdite, gap, potentiel périodique, bord de zone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-kronig-penney}{Modèle de Kronig et Penney}
+  \nature{formule}
+  \niveau{M}
+  \formule{\cos ka=\cos Ka+P\,\frac{\sin Ka}{Ka}}
+  \formule{E=\frac{\hbar^2K^2}{2m}\qquad P=\frac{m\,a\,V_0\,b}{\hbar^2}}
+  \texte{Le premier membre reste entre $-1$ et $1$ : les valeurs de $K$ qui font sortir le second de cet intervalle sont interdites. $P\to0$ : électron libre. $P\to\infty$ : puits infinis isolés, $Ka=n\pi$.}
+  \condition{barrières de hauteur $V_0$, de largeur $b\to0$, $V_0\,b$ fixé, tous les $a$.}
+  \avec{$k$ vecteur d'onde de Bloch. Figure : $P=\frac{3\pi}{2}$, bandes permises en gris.}
+  \dessin{Physique/solide_kronig_penney}
+  \voir{quantique-puits-infini, solide-bloch}
+  \motscles{bandes permises, bandes interdites, potentiel périodique, Dirac}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-graphene}{Graphène}
+  \nature{formule}
+  \niveau{M}
+  \formule{E(\vv k)=\pm t\,\abs{1+\e^{\ii\vv k\cdot\vv a_1}+\e^{\ii\vv k\cdot\vv a_2}}}
+  \formule{E\simeq\pm\,\hbar\,v_F\,\norme{\vv k-\vv K}\qquad v_F=\frac{3\,t\,d}{2\,\hbar}}
+  \texte{Un électron par atome, deux atomes par maille : la bande du bas est pleine, celle du haut vide, et elles se touchent en $K$. Près de $K$, pas de masse : $E\propto\norme{\vv k-\vv K}$, comme un photon.}
+  \formule{\frac{g(E)}{A}=\frac{2\,\abs E}{\pi\,(\hbar\,v_F)^2}}
+  \avec{$t=2{,}8$ eV et $d=0{,}142$ nm entre deux atomes, donc $v_F=0{,}9\cdot10^6\ \mathrm{m\cdot s^{-1}}$ ; $\vv a_1$, $\vv a_2$ à $60^\circ$, de longueur $d\sqrt3$ ; $E$ compté depuis $E_F$ ; dernière formule : par unité d'aire, spin et deux points $K$ compris.}
+  \dessin{Physique/solide_graphene}
+  \voir{solide-liaisons-fortes, molecule-huckel}
+  \motscles{cône de Dirac, nid d'abeille, carbone, bandes pi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-bloch}{Théorème de Bloch}
+  \nature{théorème}
+  \formule{\psi_{\vv k}(\vv r)=\e^{\ii\vv k\cdot\vv r}\,u_{\vv k}(\vv r)\qquad u_{\vv k}(\vv r+\vv R)=u_{\vv k}(\vv r)}
+  \formule{\psi_{\vv k}(\vv r+\vv R)=\e^{\ii\vv k\cdot\vv R}\,\psi_{\vv k}(\vv r)}
+  \texte{Dans un potentiel périodique, une onde plane modulée au pas du réseau : la densité de présence est la même dans chaque maille. $\vv k$ et $\vv k+\vv G$ décrivent le même état, la première zone suffit.}
+  \formule{k=\frac{2\pi\,n}{N\,a}\qquad n\in\Z}
+  \texte{Conditions périodiques sur $N$ mailles : $N$ valeurs de $k$ par zone, $2N$ places par bande, spin compris.}
+  \condition{cristal parfait, électrons indépendants.}
+  \avec{$\vv R$ vecteur du réseau. Dessin : partie réelle de $\psi$ ; tirets, l'onde plane.}
+  \dessin{Physique/solide_bloch}
+  \voir{solide-zone-brillouin, solide-masse-effective}
+  \motscles{potentiel périodique, Born et von Karman, fonction de Bloch, quasi-impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-remplissage}{Métal, semi-conducteur, isolant}
+  \nature{propriété}
+  \texte{Une bande pleine ne conduit pas : à chaque électron de vitesse $\vv v$ en répond un de vitesse $-\vv v$. Seule compte la dernière bande occupée, à $0$ K.}
+  \colonnes{Solide}{Bande interdite}{Dernière bande}
+  \ligne{Métal}{}{\text{indifférente}}{à moitié pleine : sodium, cuivre}
+  \ligne{Semi-métal}{}{E_g<0}{deux bandes se recouvrent un peu : bismuth}
+  \ligne{Semi-conducteur}{}{0<E_g<4\ \mathrm{eV}\ \text{environ}}{pleine à froid, puis quelques porteurs}
+  \ligne{Isolant}{}{E_g>4\ \mathrm{eV}\ \text{environ}}{pleine : diamant $5{,}5$ eV, silice $9$ eV}
+  \texte{$2N$ places par bande. Nombre \textbf{impair} d'électrons par maille : métal. Nombre \textbf{pair} : isolant, ou métal si les bandes se recouvrent (magnésium).}
+  \condition{électrons indépendants ; faux si leur répulsion les bloque (isolant de Mott, $\mathrm{NiO}$).}
+  \dessin[.62\linewidth]{Physique/solide_remplissage}
+  \voir{solide-bloch, semi-materiaux}
+  \motscles{bande de valence, bande de conduction, conducteur, isolant, niveau de Fermi}
+  \ajout
+\end{fiche}
+
+\Rubrique{Métaux}
+
+\begin{fiche}{solide-transport-metal}{Résistivité d'un métal}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Cuivre, $20\ ^\circ\mathrm C$}
+  \ligne{Conductivité}{}{\gamma=\frac{n\,e^2\,\tau}{m^*}}{$6\cdot10^7\ \mathrm{S\cdot m^{-1}}$, $\tau=25$ fs}
+  \ligne{Libre parcours moyen}{}{\ell=v_F\,\tau}{$39$ nm, $150$ atomes}
+  \ligne{Règle de Matthiessen}{}{\rho(T)=\rho_0+\rho_{\text{ph}}(T)}{$\rho=16{,}8\ \mathrm{n\Omega\cdot m}$}
+  \ligne{$T>\theta_D/2$}{}{\rho_{\text{ph}}\propto T}{}
+  \ligne{$T<\theta_D/10$}{}{\rho_{\text{ph}}\propto T^5}{}
+  \texte{À $77$ K, entre les deux lois, $\rho_{\text{ph}}=1{,}9\ \mathrm{n\Omega\cdot m}$. Un cristal parfait ne résiste pas : ce sont les vibrations et les défauts qui arrêtent les électrons. $\frac{\rho(300\ \mathrm K)}{\rho_0}$ mesure la pureté : de $50$ à plus de $1000$.}
+  \avec{$\tau$ temps entre deux chocs, $v_F$ vitesse de Fermi ; $\rho_0$ part des impuretés et des défauts, fixe ; $\theta_D$ température de Debye.}
+  \dessin[.42\linewidth]{Physique/solide_resistivite}
+  \voir{maxwell-ohm-local, stat-metaux, transfert-wiedemann-franz}
+  \motscles{Matthiessen, Bloch-Grüneisen, libre parcours, résistivité résiduelle, Drude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-travail-sortie}{Émission d'électrons par un métal chaud}
+  \nature{loi}
+  \formule{J=A_0\,T^2\,\e^{-W/k_{\mathrm B}T}\qquad A_0=\frac{4\pi\,m_e\,k_{\mathrm B}^2\,e}{h^3}}
+  \formule{\Delta W=\sqrt{\frac{e^3\,\mathcal E}{4\pi\,\varepsilon_0}}}
+  \texte{Seuls sortent les électrons de la queue de la distribution de Fermi. Un champ extérieur abaisse la barrière de $\Delta W$ (effet Schottky) : $0{,}38$ eV à $10^8\ \mathrm{V\cdot m^{-1}}$. Au-delà de $10^9$, ils passent par effet tunnel, même à froid.}
+  \avec{$W$ travail de sortie ; $A_0=1{,}20\cdot10^6\ \mathrm{A\cdot m^{-2}\cdot K^{-2}}$, la moitié ou moins en pratique. Calculé avec $A_0$ : tungstène, $4{,}5$ eV à $2500$ K : $0{,}6\ \mathrm{A\cdot cm^{-2}}$ ; $\mathrm{LaB_6}$, $2{,}7$ eV à $1800$ K : $11\ \mathrm{A\cdot cm^{-2}}$. Dessin : $\mathcal E=1\ \mathrm{V\cdot nm^{-1}}$.}
+  \dessin{Physique/solide_travail_sortie}
+  \voir{quantique-photoelectrique, quantique-tunnel, semi-schottky}
+  \motscles{Richardson, thermoémission, cathode, effet Schottky, microscope électronique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Semi-conducteurs à l'équilibre}
+
+\begin{fiche}[large]{semi-materiaux}{Semi-conducteurs usuels}
+  \nature{formule}
+  \formule{\begin{array}{l|cccccc}300\ \mathrm K&\mathrm{Ge}&\mathrm{Si}&\mathrm{GaAs}&\mathrm{InP}&\mathrm{InAs}&\mathrm{GaN}\\ \hline E_g\ [\mathrm{eV}]&0{,}66&1{,}12&1{,}42&1{,}34&0{,}35&3{,}4\\ \text{bande interdite}&\text{indirecte}&\text{indirecte}&\text{directe}&\text{directe}&\text{directe}&\text{directe}\\ \lambda_g\ [\mathrm{nm}]&1880&1110&870&920&3500&365\\ \mu_n\ [\mathrm{cm^2\cdot V^{-1}\cdot s^{-1}}]&3900&1400&8500&5400&33\,000&1500\\ \mu_p\ [\mathrm{cm^2\cdot V^{-1}\cdot s^{-1}}]&1900&450&400&200&460&30\\ \varepsilon_r&16{,}2&11{,}7&12{,}9&12{,}5&15{,}1&8{,}9\end{array}}
+  \texte{Directe : le bas de la bande de conduction est au-dessus du sommet de la bande de valence, un photon suffit. Bon émetteur de lumière. Indirecte : il faut aussi un phonon, l'émission est très rare.}
+  \avec{$\lambda_g=\frac{hc}{E_g}$ : au-delà, le cristal est transparent ; mobilités du cristal pur, valeurs usuelles.}
+  \dessin{Physique/semi_gap}
+  \voir{diode-led, semi-absorption, solide-remplissage}
+  \motscles{gap, silicium, arséniure de gallium, mobilité, direct, indirect}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-porteurs}{Densités d'électrons et de trous}
+  \nature{formule}
+  \colonnes{Porteurs}{Densité}{Silicium, $300$ K}
+  \ligne{Électrons, bande de conduction}{}{n=N_c\,\exp\left(-\frac{E_c-E_F}{k_{\mathrm B}T}\right)}{$N_c=2{,}9\cdot10^{19}\ \mathrm{cm^{-3}}$}
+  \ligne{Trous, bande de valence}{}{p=N_v\,\exp\left(-\frac{E_F-E_v}{k_{\mathrm B}T}\right)}{$N_v=3{,}1\cdot10^{19}\ \mathrm{cm^{-3}}$}
+  \ligne{Densités effectives}{}{N_{c,v}=2\left(\frac{2\pi\,m_{n,p}^*\,k_{\mathrm B}T}{h^2}\right)^{3/2}}{$m_n^*=1{,}09\,m_e$, $m_p^*=1{,}15\,m_e$}
+  \texte{Chaque densité est l'aire sous le produit de la densité d'états par l'occupation. Plus $E_F$ monte, plus il y a d'électrons et moins il y a de trous. Arséniure de gallium : $N_c=4{,}7\cdot10^{17}$, $N_v=9{,}0\cdot10^{18}\ \mathrm{cm^{-3}}$.}
+  \condition{$E_F$ à plus de $3\,k_{\mathrm B}T$ des deux bandes (non dégénéré).}
+  \avec{$E_c$ bas de la bande de conduction, $E_v$ haut de la bande de valence ; $m_n^*$, $m_p^*$ masses de densité d'états. Dessin : type N, agitation thermique exagérée.}
+  \dessin[\linewidth]{Physique/semi_porteurs}
+  \voir{stat-densite-etats, stat-fermi-dirac, semi-action-de-masse}
+  \motscles{densité effective d'états, niveau de Fermi, électrons, trous}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-action-de-masse}{Loi d'action de masse}
+  \nature{loi}
+  \formule{n\,p=n_i^2\qquad n_i=\sqrt{N_c\,N_v}\;\e^{-E_g/2k_{\mathrm B}T}}
+  \colonnes{À $300$ K}{$n_i$}{}
+  \ligne{Germanium}{}{2\cdot10^{13}\ \mathrm{cm^{-3}}}{}
+  \ligne{Silicium}{}{1{,}0\cdot10^{10}\ \mathrm{cm^{-3}}}{}
+  \ligne{Arséniure de gallium}{}{2\cdot10^{6}\ \mathrm{cm^{-3}}}{}
+  \texte{Vraie quel que soit le dopage : ajouter des électrons retire des trous. Silicium : $n_i$ double tous les $8$ K près de $300$ K ; $5{,}5\cdot10^{12}\ \mathrm{cm^{-3}}$ à $400$ K.}
+  \condition{équilibre thermique, non dégénéré. Fausse sous éclairement ou sous tension.}
+  \avec{$n_i$ densité intrinsèque ; $E_g=E_c-E_v$. Le silicium compte $5\cdot10^{22}$ atomes par $\mathrm{cm^3}$.}
+  \dessin[.42\linewidth]{Physique/semi_intrinseque}
+  \voir{semi-porteurs, semi-gap-temperature, semi-continuite}
+  \motscles{intrinsèque, np, densité intrinsèque, thermistance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-gap-temperature}{Bande interdite selon la température}
+  \nature{formule}
+  \formule{E_g(T)=E_g(0)-\frac{\alpha\,T^2}{T+\beta}}
+  \formule{\begin{array}{l|ccc|c}&E_g(0)\ [\mathrm{eV}]&\alpha\ [10^{-4}\,\mathrm{eV\cdot K^{-1}}]&\beta\ [\mathrm K]&E_g(300\ \mathrm K)\\ \hline\mathrm{Ge}&0{,}744&4{,}77&235&0{,}66\\ \mathrm{Si}&1{,}170&4{,}73&636&1{,}12\\ \mathrm{GaAs}&1{,}519&5{,}41&204&1{,}42\end{array}}
+  \texte{Le cristal se dilate et vibre, le gap se ferme. Une diode laser en $\mathrm{GaAs}$ glisse de $0{,}3$ nm par kelvin vers le rouge.}
+  \avec{$\alpha$, $\beta$ ajustés sur des mesures (Varshni).}
+  \voir{semi-materiaux, diode-laser}
+  \motscles{Varshni, gap, température, dérive en longueur d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-dopage-concentrations}{Porteurs d'un semi-conducteur dopé}
+  \nature{formule}
+  \formule{n+N_a^-=p+N_d^+}
+  \formule{n=\frac{N_d-N_a}{2}+\sqrt{\left(\frac{N_d-N_a}{2}\right)^2+n_i^2}\qquad p=\frac{n_i^2}{n}}
+  \colonnes{Type}{Majoritaires}{Minoritaires}
+  \ligne{N, $N_d-N_a\gg n_i$}{}{n\simeq N_d-N_a}{$p\simeq\dfrac{n_i^2}{N_d-N_a}$}
+  \ligne{P, $N_a-N_d\gg n_i$}{}{p\simeq N_a-N_d}{$n\simeq\dfrac{n_i^2}{N_a-N_d}$}
+  \ligne{Intrinsèque}{}{n=p=n_i}{}
+  \texte{Silicium, $N_d=10^{16}\ \mathrm{cm^{-3}}$, un atome sur cinq millions : $n=10^{16}$, $p=10^4\ \mathrm{cm^{-3}}$. Les deux dopages se compensent.}
+  \condition{deuxième ligne : toutes les impuretés ionisées, équilibre, non dégénéré.}
+  \avec{$N_d$ donneurs, $N_a$ accepteurs ; $N_d^+$, $N_a^-$ ceux qui sont ionisés.}
+  \voir{semi-donneurs-accepteurs, semi-action-de-masse, semi-regimes}
+  \motscles{neutralité, majoritaires, minoritaires, compensation, extrinsèque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-niveau-fermi}{Position du niveau de Fermi}
+  \nature{formule}
+  \colonnes{Semi-conducteur}{Niveau de Fermi}{Silicium, $10^{16}\ \mathrm{cm^{-3}}$}
+  \ligne{Type N}{}{E_F-E_i=k_{\mathrm B}T\,\ln\frac{N_d}{n_i}}{$0{,}36$ eV}
+  \ligne{Type P}{}{E_i-E_F=k_{\mathrm B}T\,\ln\frac{N_a}{n_i}}{$0{,}36$ eV}
+  \ligne{Sous la bande}{}{E_c-E_F=k_{\mathrm B}T\,\ln\frac{N_c}{n}}{$0{,}21$ eV}
+  \ligne{Intrinsèque}{}{E_i=\frac{E_c+E_v}{2}+\frac{k_{\mathrm B}T}{2}\,\ln\frac{N_v}{N_c}}{milieu, à $1$ meV près}
+  \texte{$60$ meV par décade de dopage à $300$ K. Vers $2\cdot10^{19}\ \mathrm{cm^{-3}}$, $E_F$ entre dans la bande : semi-conducteur dégénéré, presque un métal.}
+  \formule{n=n_i\,\e^{(E_F-E_i)/k_{\mathrm B}T}\qquad p=n_i\,\e^{(E_i-E_F)/k_{\mathrm B}T}}
+  \condition{équilibre, impuretés ionisées.}
+  \dessin[.42\linewidth]{Physique/semi_fermi_dopage}
+  \voir{semi-porteurs, semi-jonction-bandes}
+  \motscles{niveau intrinsèque, dopage, dégénéré, E_F}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-regimes}{Gel, épuisement, régime intrinsèque}
+  \nature{formule}
+  \colonnes{Régime}{Électrons libres, type N}{Silicium, $10^{16}\ \mathrm{cm^{-3}}$}
+  \ligne{Gel, $k_{\mathrm B}T\ll E_d$}{}{n\simeq\sqrt{\frac{N_d\,N_c}{2}}\;\e^{-E_d/2k_{\mathrm B}T}}{sous $100$ K}
+  \ligne{Épuisement}{}{n\simeq N_d}{de $150$ à $550$ K}
+  \ligne{Intrinsèque}{}{n\simeq n_i(T)\propto T^{3/2}\,\e^{-E_g/2k_{\mathrm B}T}}{au-dessus de $700$ K}
+  \texte{Un composant travaille sur le palier. Trop chaud, il devient intrinsèque et ses jonctions disparaissent : le silicium s'arrête vers $200\ ^\circ\mathrm C$, le carbure de silicium et le nitrure de gallium bien plus haut.}
+  \avec{$E_d$ énergie d'ionisation du donneur, $45$ meV pour le phosphore ; gel : sans accepteur, deux états par donneur.}
+  \dessin[.42\linewidth]{Physique/semi_regimes}
+  \voir{semi-dopage-concentrations, semi-impurete}
+  \motscles{température, ionisation, extrinsèque, saturation, gel des porteurs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-impurete}{Donneur et exciton, modèle de l'hydrogène}
+  \nature{formule}
+  \formule{E_d=13{,}6\ \mathrm{eV}\;\frac{m^*}{m_e}\,\frac{1}{\varepsilon_r^{\,2}}\qquad r_d=0{,}053\ \mathrm{nm}\;\frac{m_e}{m^*}\,\varepsilon_r}
+  \colonnes{Système}{Énergie de liaison}{Taille}
+  \ligne{Donneur, silicium ($0{,}26$)}{}{26\ \mathrm{meV}}{rayon $2{,}4$ nm}
+  \ligne{Donneur, $\mathrm{GaAs}$ ($0{,}067$)}{}{5{,}5\ \mathrm{meV}}{rayon $10$ nm}
+  \ligne{Exciton, $\mathrm{GaAs}$ ($0{,}058$)}{}{4{,}7\ \mathrm{meV}}{rayon $12$ nm}
+  \texte{L'électron de trop tourne loin de son ion, dans un milieu qui écrante l'attraction : liaison mille fois plus faible que dans l'atome, l'impureté est ionisée à température ambiante. Mesuré dans le silicium : phosphore $45$, arsenic $54$, bore $45$ meV.}
+  \avec{$m^*$ masse effective, masse réduite $\frac{m_n^*\,m_p^*}{m_n^*+m_p^*}$ pour l'exciton, paire électron-trou liée ; $\varepsilon_r$ constante diélectrique.}
+  \voir{mq-hydrogene, semi-donneurs-accepteurs, semi-regimes}
+  \motscles{phosphore, bore, énergie d'ionisation, rayon de Bohr effectif, exciton}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-donneurs-accepteurs}{Dopage N, dopage P}
+  \nature{définition}
+  \texte{\textbf{Donneur} : un atome de la colonne $15$ (phosphore, arsenic) à la place d'un atome de silicium. Quatre électrons font les liaisons, le cinquième part : type N, il reste un ion $+$ fixe.}
+  \texte{\textbf{Accepteur} : un atome de la colonne $13$ (bore). Il manque un électron à une liaison, un voisin la comble et laisse un trou : type P, il reste un ion $-$ fixe.}
+  \texte{Le cristal reste neutre. De $10^{14}$ à $10^{20}$ atomes par $\mathrm{cm^3}$, sur $5\cdot10^{22}$.}
+  \dessin{Physique/semi_dopage}
+  \voir{semi-dopage-concentrations, semi-impurete, diode-jonction-pn}
+  \motscles{phosphore, bore, impureté, type N, type P}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-trou}{Trou}
+  \nature{définition}
+  \texte{Une bande presque pleine se décrit par ses places vides. L'électron absent en $\vv k_0$ laisse un trou :}
+  \colonnes{Grandeur}{Trou}{}
+  \ligne{Charge}{}{+e}{}
+  \ligne{Vecteur d'onde}{}{\vv k_t=-\vv k_0}{}
+  \ligne{Énergie}{}{E_t=-E(\vv k_0)}{}
+  \ligne{Vitesse}{}{\vv v_t=\vv v(\vv k_0)}{}
+  \ligne{Masse}{}{m_t^*=-m^*(\vv k_0)>0}{}
+  \texte{Un trou perd de l'énergie en remontant la bande : sur un diagramme, l'électron tombe comme une bille, le trou monte comme une bulle.}
+  \avec{énergies comptées depuis le haut de la bande de valence.}
+  \dessin[.62\linewidth]{Physique/semi_trou}
+  \voir{solide-masse-effective, semi-porteurs}
+  \motscles{bande de valence, charge positive, porteur, lacune électronique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courants, lumière, recombinaison}
+
+\begin{fiche}{semi-courants}{Courants d'électrons et de trous}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Silicium, $300$ K}
+  \ligne{Électrons}{}{\vv j_n=e\,n\,\mu_n\,\vv{\mathcal E}+e\,D_n\,\grad n}{$D_n=36\ \mathrm{cm^2\cdot s^{-1}}$}
+  \ligne{Trous}{}{\vv j_p=e\,p\,\mu_p\,\vv{\mathcal E}-e\,D_p\,\grad p}{$D_p=12\ \mathrm{cm^2\cdot s^{-1}}$}
+  \ligne{Conductivité}{}{\gamma=\frac1\rho=e\,(n\,\mu_n+p\,\mu_p)}{pur : $\rho=3\cdot10^5\ \Omega\cdot\mathrm{cm}$}
+  \ligne{Sous forme unique}{}{\vv j_n=\mu_n\,n\,\grad E_{Fn}}{nul à l'équilibre}
+  \texte{Doper à $10^{16}\ \mathrm{cm^{-3}}$ : $0{,}53\ \Omega\cdot\mathrm{cm}$ (N), $1{,}5$ (P). Au-delà, les impuretés gênent les porteurs, $\mu$ baisse. À fort champ, la vitesse plafonne vers $10^7\ \mathrm{cm\cdot s^{-1}}$.}
+  \condition{champ faible, loi d'Ohm.}
+  \avec{$\mu=\frac{e\,\tau}{m^*}$ mobilité, $D=\mu\,\frac{k_{\mathrm B}T}{e}$ ; $E_{Fn}$ quasi-niveau de Fermi des électrons.}
+  \dessin[.42\linewidth]{Physique/semi_resistivite}
+  \voir{diffusion-derive, maxwell-ohm-local, semi-continuite}
+  \motscles{dérive, diffusion, mobilité, résistivité, silicium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-continuite}{Conservation des porteurs, quasi-niveaux de Fermi}
+  \nature{formule}
+  \colonnes{Grandeur}{Électrons}{Trous}
+  \ligne{Conservation}{}{\frac{\dpar n}{\dpar t}=\frac1e\,\dive\vv j_n+G-R}{$\dfrac{\dpar p}{\dpar t}=-\dfrac1e\,\dive\vv j_p+G-R$}
+  \ligne{Recombinaison des minoritaires}{}{R=\frac{\Delta n}{\tau_n}\quad\text{(type P)}}{$R=\dfrac{\Delta p}{\tau_p}$ (type N)}
+  \ligne{Longueur de diffusion}{}{L_n=\sqrt{D_n\,\tau_n}}{$L_p=\sqrt{D_p\,\tau_p}$}
+  \ligne{Hors équilibre}{}{n=n_i\,\e^{(E_{Fn}-E_i)/k_{\mathrm B}T}}{$p=n_i\,\e^{(E_i-E_{Fp})/k_{\mathrm B}T}$}
+  \formule{n\,p=n_i^2\,\e^{(E_{Fn}-E_{Fp})/k_{\mathrm B}T}}
+  \texte{L'écart $E_{Fn}-E_{Fp}$ mesure l'écart à l'équilibre : lumière, ou tension $u$ aux bornes d'une jonction, où il vaut $e\,u$. Silicium, $\tau=1\ \mu\mathrm s$ : $L_n\simeq60\ \mu\mathrm m$.}
+  \condition{$\Delta n$ petit devant les majoritaires.}
+  \avec{$G$ paires créées par la lumière, $R$ paires recombinées, création par la chaleur déduite, par $\mathrm{m^3}$ et par seconde ; $\Delta n=n-n_0$ écart à l'équilibre ; $\tau_n$ durée de vie.}
+  \voir{diffusion-disparition, semi-recombinaison, semi-jonction-courant}
+  \motscles{durée de vie, minoritaires, photogénération, longueur de diffusion, équation de continuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-recombinaison}{Trois voies de recombinaison}
+  \nature{formule}
+  \niveau{M}
+  \formule{R=A\,n+B\,n^2+C\,n^3\qquad\eta=\frac{B\,n^2}{A\,n+B\,n^2+C\,n^3}}
+  \colonnes{Terme}{$\mathrm{GaAs}$, ordre de grandeur}{Mécanisme}
+  \ligne{$A\,n$}{}{A\simeq10^7\ \mathrm{s^{-1}}}{défauts (Shockley-Read-Hall)}
+  \ligne{$B\,n^2$}{}{B\simeq10^{-10}\ \mathrm{cm^3\cdot s^{-1}}}{émission d'un photon}
+  \ligne{$C\,n^3$}{}{C\simeq5\cdot10^{-30}\ \mathrm{cm^6\cdot s^{-1}}}{Auger : l'énergie va à un troisième porteur}
+  \formule{\eta_{\max}=\frac{B}{B+2\sqrt{A\,C}}\qquad\text{en }n=\sqrt{\frac AC}}
+  \texte{Silicium : $B\simeq10^{-14}$, dix mille fois moins, car sa bande interdite est indirecte. Il n'éclaire pas.}
+  \condition{injection forte, $n=p$ ; tous les photons sortent.}
+  \avec{$\eta$ part des paires qui donnent un photon.}
+  \dessin[.42\linewidth]{Physique/semi_recombinaison}
+  \voir{semi-continuite, diode-led, diode-laser}
+  \motscles{Auger, Shockley-Read-Hall, rendement quantique interne, ABC, radiatif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-absorption}{Absorption près de la bande interdite}
+  \nature{formule}
+  \colonnes{Bande interdite}{Absorption, $h\nu>E_g$}{Où se lit $E_g$}
+  \ligne{Directe}{}{\alpha\propto\sqrt{h\nu-E_g}}{$\alpha^2$ est une droite}
+  \ligne{Indirecte}{}{\alpha\propto\left(h\nu-E_g\pm\hbar\Omega\right)^2}{$\sqrt\alpha$ : deux droites}
+  \texte{Lumière à $800$ nm : le $\mathrm{GaAs}$ l'absorbe en $1\ \mu\mathrm m$, le silicium en $12\ \mu\mathrm m$. Une cellule solaire au silicium doit donc être épaisse.}
+  \formule{\Delta\gamma=e\,(\mu_n+\mu_p)\,G\,\tau}
+  \texte{Photoconduction : chaque photon absorbé crée une paire, qui conduit pendant $\tau$.}
+  \condition{près du seuil, excitons négligés.}
+  \avec{$\alpha$ coefficient d'absorption ; $\hbar\Omega$ énergie du phonon, $+$ s'il est absorbé, $-$ s'il est émis ; $G$ paires créées par $\mathrm{m^3}$ et par seconde. Figure : chaque courbe rapportée à sa valeur à $0{,}3$ eV ; phonon de $58$ meV.}
+  \dessin[.42\linewidth]{Physique/semi_absorption}
+  \voir{semi-materiaux, diode-photodiode, solaire-cellule}
+  \motscles{coefficient d'absorption, Tauc, photoconductivité, seuil}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-hall}{Effet Hall avec deux porteurs}
+  \nature{formule}
+  \formule{R_H=\frac{p\,\mu_p^2-n\,\mu_n^2}{e\,(p\,\mu_p+n\,\mu_n)^2}}
+  \texte{Un seul porteur : $R_H=\frac{1}{ep}$ ou $-\frac{1}{en}$. Avec la résistivité, on tire $n$ et $\mu=\frac{\abs{R_H}}{\rho}$ séparément.}
+  \texte{Nul quand $\frac pn=\left(\frac{\mu_n}{\mu_p}\right)^2$, et non quand $n=p$ : un semi-conducteur pur donne le signe de ses électrons, plus mobiles. Un type P que l'on chauffe change donc de signe.}
+  \condition{champ faible, $\mu B\ll1$ ; facteur de Hall pris égal à $1$ (de $1$ à $1{,}9$ selon les chocs).}
+  \avec{$R_H$ en $\mathrm{m^3\cdot C^{-1}}$ ; $n$, $p$ densités d'électrons et de trous. Figure : $\mu_n=3\,\mu_p$, à peu près le silicium, et $n\,p=n_i^2$.}
+  \dessin{Physique/semi_hall}
+  \voir{particule-chargee-hall, semi-courants}
+  \motscles{constante de Hall, mobilité, type de dopage, caractérisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-hall-quantique}{Niveaux de Landau, effet Hall quantique}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Expression}{Valeur}
+  \ligne{Niveaux}{}{E_j=\hbar\,\omega_c\left(j+\tfrac12\right)\qquad\omega_c=\frac{e\,B}{m^*}}{$\mathrm{GaAs}$ : $1{,}7$ meV par tesla}
+  \ligne{Places par niveau}{}{\frac{e\,B}{h}\ \text{par unité d'aire et par spin}}{$2{,}4\cdot10^{14}\ \mathrm{m^{-2}}$ par tesla}
+  \ligne{Niveaux remplis}{}{\nu=\frac{n\,h}{e\,B}}{}
+  \ligne{Résistance de Hall}{}{R_{xy}=\frac{h}{\nu\,e^2}}{$\dfrac{25\,812{,}807}{\nu}\ \Omega$}
+  \ligne{Longueur magnétique}{}{\ell_B=\sqrt{\frac{\hbar}{e\,B}}}{$26$ nm à $1$ T}
+  \texte{Quand $\nu$ est proche d'un entier, $R_{xy}$ reste sur un palier et la résistance le long du courant s'annule. La valeur ne dépend ni du matériau ni de la forme : c'est l'étalon de l'ohm.}
+  \condition{électrons confinés dans un plan, $\hbar\omega_c\gg k_{\mathrm B}T$, un peu de désordre.}
+  \avec{$j\in\N$ ; $n$ électrons par $\mathrm{m^2}$. Figure : $n=3\cdot10^{15}\ \mathrm{m^{-2}}$, forme des paliers schématique.}
+  \dessin[.42\linewidth]{Physique/semi_hall_quantique}
+  \voir{particule-chargee-hall, stat-gaz-fermi-dimensions, quantique-oscillateur}
+  \motscles{von Klitzing, paliers, étalon de résistance, champ magnétique intense}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-puits-quantique}{Puits quantique}
+  \nature{formule}
+  \niveau{M}
+  \formule{E_j=\frac{j^2\,h^2}{8\,m^*L^2}\qquad h\nu=E_g+E_1+H_1}
+  \formule{\frac{g(E)}{A}=\frac{m^*}{\pi\,\hbar^2}\times\text{(niveaux sous }E\text{)}}
+  \texte{Un film mince entre deux cristaux de plus grande bande interdite enferme électrons et trous. L'épaisseur règle la couleur. Marche verticale au bord : plus de porteurs utiles tout de suite, le seuil d'un laser baisse.}
+  \condition{barrières infinies ; de vraies barrières abaissent $E_j$, d'un tiers ou plus pour un puits étroit.}
+  \avec{$j\geq1$ ; $E_j$ et $H_j$ niveaux des électrons et des trous, comptés depuis $E_c$ et $E_v$. $\mathrm{GaAs}$, $L=10$ nm : $E_1=56$ meV ($0{,}067\,m_e$), $H_1=7$ meV ($0{,}51\,m_e$), donc $834$ nm au lieu de $871$. Figure : $g_0=\frac{A\,m^*}{\pi\hbar^2}$.}
+  \dessin{Physique/semi_puits}
+  \voir{quantique-puits-infini, stat-densite-etats, semi-heterojonction, diode-laser}
+  \motscles{confinement, densité d'états en marches, laser, hétérostructure}
+  \ajout
+\end{fiche}
+
+\Rubrique{Jonctions}
+
+\begin{fiche}{semi-jonction-bandes}{Bandes d'une jonction PN}
+  \nature{formule}
+  \colonnes{Tension}{Barrière vue par les électrons}{Quasi-niveaux}
+  \ligne{Équilibre}{}{e\,V_b}{$E_F$ unique, horizontal}
+  \ligne{Directe, $u>0$}{}{e\,(V_b-u)}{celui du côté N monte de $e\,u$}
+  \ligne{Inverse, $u<0$}{}{e\,(V_b+\abs u)}{celui du côté N descend de $e\abs u$}
+  \texte{À l'équilibre, aligner $E_F$ courbe les bandes : la barrière $eV_b$ est l'écart qu'avaient les deux niveaux de Fermi avant contact. Le côté N est à plus haut potentiel, donc plus bas en énergie d'électron.}
+  \formule{E_c(x)=E_c(-\infty)-e\,V(x)}
+  \avec{$V(x)$ potentiel, nul loin du côté P ; $V_b$ barrière de potentiel. Dessin : silicium, $N_a=10^{16}$, $N_d=2\cdot10^{16}\ \mathrm{cm^{-3}}$.}
+  \dessin[\linewidth]{Physique/semi_jonction_bandes}
+  \voir{diode-jonction-pn, semi-niveau-fermi, semi-technique-diagramme-bandes}
+  \motscles{courbure de bandes, barrière, polarisation, niveau de Fermi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-jonction-courant}{Courant d'une jonction PN}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Silicium}
+  \ligne{Minoritaires au bord}{}{n(-x_p)=\frac{n_i^2}{N_a}\,\e^{eu/k_{\mathrm B}T}}{$2{,}5\cdot10^{12}\ \mathrm{cm^{-3}}$ à $0{,}5$ V}
+  \ligne{Densité de courant}{}{J=J_s\left(\e^{eu/k_{\mathrm B}T}-1\right)}{$0{,}14\ \mathrm{A\cdot cm^{-2}}$ à $0{,}6$ V}
+  \ligne{Saturation}{}{J_s=e\,n_i^2\left(\frac{D_n}{L_n\,N_a}+\frac{D_p}{L_p\,N_d}\right)}{$1{,}2\cdot10^{-11}\ \mathrm{A\cdot cm^{-2}}$}
+  \texte{Le courant direct est limité par les minoritaires, qui diffusent puis se recombinent sur une longueur $L$. Le côté le moins dopé en reçoit le plus. $J_s$ suit $n_i^2$ : il double tous les $4$ K.}
+  \condition{jonction abrupte, faible injection, côtés plus épais que $L_n$ et $L_p$, pas de recombinaison dans la zone vidée.}
+  \avec{$D_n=33$, $D_p=10\ \mathrm{cm^2\cdot s^{-1}}$, $\tau=1\ \mu\mathrm s$, $N_a=10^{16}$, $N_d=2\cdot10^{16}\ \mathrm{cm^{-3}}$ ; $D_n$, $L_n$ du côté P, $D_p$, $L_p$ du côté N. Figure : $u=0{,}5$ V.}
+  \dessin[.42\linewidth]{Physique/semi_minoritaires}
+  \voir{conv-diode-reelle, diode-jonction-pn, semi-continuite}
+  \motscles{Shockley, courant de saturation, injection, minoritaires, diffusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-schottky}{Contact entre métal et semi-conducteur}
+  \nature{formule}
+  \colonnes{Grandeur}{Type N}{Silicium}
+  \ligne{Barrière idéale}{}{\phi_B=\phi_M-\chi}{en pratique $0{,}5$ à $0{,}9$ eV}
+  \ligne{Courant}{}{J=A^*\,T^2\,\e^{-\phi_B/k_{\mathrm B}T}\left(\e^{eu/k_{\mathrm B}T}-1\right)}{$A^*=112\ \mathrm{A\cdot cm^{-2}\cdot K^{-2}}$}
+  \ligne{Zone vidée}{}{W=\sqrt{\frac{2\,\varepsilon\,(V_b-u)}{e\,N_d}}}{}
+  \texte{Les majoritaires passent la barrière par agitation : pas de charge stockée, commutation rapide. $\phi_B=0{,}7$ eV : saturation à $2\cdot10^{-5}\ \mathrm{A\cdot cm^{-2}}$, un million de fois celle d'une jonction PN, donc un seuil plus bas de $0{,}37$ V.}
+  \texte{\textbf{Contact ohmique} : doper fortement ($>10^{19}\ \mathrm{cm^{-3}}$), $W$ devient si mince que les électrons passent par effet tunnel.}
+  \avec{$\phi_M$ travail de sortie du métal, $\chi$ affinité électronique ($4{,}05$ eV pour le silicium) ; $u>0$ si le métal est au potentiel haut ; $V_b$ courbure des bandes à l'équilibre.}
+  \dessin[.42\linewidth]{Physique/semi_schottky}
+  \voir{diode-types, solide-travail-sortie, quantique-tunnel}
+  \motscles{barrière de Schottky, contact ohmique, affinité électronique, thermoémission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-heterojonction}{Hétérojonction}
+  \nature{formule}
+  \formule{\Delta E_c=\chi_2-\chi_1\qquad\Delta E_c+\Delta E_v=E_{g1}-E_{g2}}
+  \colonnes{Alignement}{Bandes}{Exemple}
+  \ligne{Type I}{}{\text{gap emboîté}}{$\mathrm{GaAs}$ entre $\mathrm{AlGaAs}$ : puits, lasers}
+  \ligne{Type II}{}{\text{en escalier}}{$\mathrm{InP}$ et $\mathrm{AlInAs}$ : électrons et trous séparés}
+  \ligne{Type III}{}{\text{gap brisé}}{$\mathrm{GaSb}$ et $\mathrm{InAs}$ : effet tunnel, infrarouge}
+  \texte{$\mathrm{GaAs}$ et $\mathrm{Al_{0{,}3}Ga_{0{,}7}As}$ : $\Delta E_g=0{,}37$ eV, dont environ $\Delta E_c=0{,}23$ et $\Delta E_v=0{,}14$ eV.}
+  \condition{règle d'Anderson, sans charge à l'interface ; approchée, on préfère les valeurs mesurées.}
+  \avec{$1$ : le cristal de plus grande bande interdite ; $\chi$ affinité électronique ; $\Delta E_c$, $\Delta E_v>0$ pour le type I.}
+  \dessin[.55\linewidth]{Physique/semi_heterojonction}
+  \voir{semi-puits-quantique, diode-laser, cristal-systemes}
+  \motscles{alignement de bandes, Anderson, hétérostructure, discontinuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-mos}{Structure métal, oxyde, semi-conducteur}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Substrat P}{$10^{17}\ \mathrm{cm^{-3}}$, oxyde de $10$ nm}
+  \ligne{Potentiel de Fermi}{}{\phi_F=\frac{k_{\mathrm B}T}{e}\,\ln\frac{N_a}{n_i}}{$0{,}42$ V}
+  \ligne{Seuil}{}{V_t=V_{FB}+2\,\phi_F+\frac{\sqrt{4\,\varepsilon\,e\,N_a\,\phi_F}}{C_{ox}}}{$V_t-V_{FB}=1{,}3$ V}
+  \ligne{Zone vidée la plus large}{}{W_{\max}=\sqrt{\frac{4\,\varepsilon\,\phi_F}{e\,N_a}}}{$104$ nm}
+  \ligne{Capacité de l'oxyde}{}{C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}}{$3{,}5\ \mathrm{mF\cdot m^{-2}}$}
+  \texte{\textbf{Accumulation}, $V_G<V_{FB}$ : les trous viennent à la surface. \textbf{Désertion} : ils s'en vont. \textbf{Inversion}, $V_G>V_t$ : la surface devient aussi riche en électrons que le volume en trous ; c'est le canal du transistor.}
+  \condition{oxyde sans charge, source et substrat au même potentiel.}
+  \avec{$V_{FB}$ tension de bandes plates ; $\varepsilon_{ox}=3{,}9\,\varepsilon_0$, $t_{ox}$ épaisseur de l'oxyde ; $\varepsilon=11{,}7\,\varepsilon_0$.}
+  \dessin[\linewidth]{Physique/semi_mos}
+  \voir{transistor-mos, semi-niveau-fermi}
+  \motscles{tension de seuil, inversion, désertion, accumulation, grille, canal}
+  \ajout
+\end{fiche}
+
+\Rubrique{Supraconducteurs}
+
+\begin{fiche}{solide-supraconducteur}{Supraconducteur}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Expression}{Plomb}
+  \ligne{Pénétration (London)}{}{B(x)=B_0\,\e^{-x/\lambda_L}\qquad\lambda_L=\sqrt{\frac{m}{\mu_0\,n_s\,e^2}}}{$40$ nm}
+  \ligne{Bande interdite (BCS)}{}{2\,\Delta(0)=3{,}53\,k_{\mathrm B}T_c}{$2{,}2$ meV ; mesuré $2{,}7$}
+  \ligne{Quantum de flux}{}{\Phi_0=\frac{h}{2e}}{$2{,}068\cdot10^{-15}$ Wb}
+  \texte{Sous $T_c$ : résistance nulle, et champ magnétique expulsé (Meissner). Les électrons vont par paires, liées par les vibrations du réseau.}
+  \avec{$n_s$ densité d'électrons supraconducteurs ; $x$ profondeur sous la surface ; $T_c$ température critique, $7{,}2$ K pour le plomb.}
+  \dessin[.42\linewidth]{Physique/solide_supraconducteur}
+  \voir{solide-supraconducteurs-usuels, solide-josephson, etat-transitions-ordre}
+  \motscles{Meissner, London, BCS, température critique, paires de Cooper}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-supraconducteurs-usuels}{Température et champ critiques}
+  \nature{formule}
+  \formule{B_c(T)=B_c(0)\left[1-\left(\frac{T}{T_c}\right)^2\right]}
+  \formule{\begin{array}{l|cc|l}&T_c\ [\mathrm K]&B_c(0)\ [\mathrm T]&\text{type}\\ \hline\mathrm{Al}&1{,}18&0{,}010&\text I\\ \mathrm{Sn}&3{,}72&0{,}031&\text I\\ \mathrm{Hg}&4{,}15&0{,}041&\text I\\ \mathrm{Pb}&7{,}2&0{,}080&\text I\\ \mathrm{NbTi}&10&15&\text{II}\\ \mathrm{Nb_3Sn}&18&30&\text{II}\\ \mathrm{YBaCuO}&93&>100&\text{II}\end{array}}
+  \texte{Type I : au-dessus de $B_c$, le métal redevient normal d'un coup. Type II : entre deux champs critiques, le flux entre par tourbillons, chacun porteur de $\Phi_0$ ; ce sont les fils des aimants.}
+  \condition{première formule : type I, loi approchée.}
+  \avec{type II : la valeur donnée est le plus grand des deux champs.}
+  \dessin{Physique/solide_champ_critique}
+  \voir{solide-supraconducteur, etat-transitions-ordre}
+  \motscles{champ critique, type I, type II, tourbillons, vortex, aimant, niobium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-josephson}{Effet Josephson}
+  \nature{loi}
+  \niveau{M}
+  \formule{I=I_c\,\sin\varphi\qquad\frac{\dd\varphi}{\dd t}=\frac{2\,e\,U}{\hbar}}
+  \colonnes{Cas}{Résultat}{Valeur}
+  \ligne{$U=0$}{}{\abs I\leq I_c}{courant sans tension}
+  \ligne{$U$ constante}{}{\nu=\frac{2\,e\,U}{h}}{$483{,}6$ MHz par $\mu\mathrm V$}
+  \ligne{Flux $\Phi$ dans la jonction}{}{I_{\max}=I_c\,\abs{\frac{\sin(\pi\,\Phi/\Phi_0)}{\pi\,\Phi/\Phi_0}}}{figure de diffraction d'une fente}
+  \ligne{Deux jonctions en boucle}{}{I_{\max}=2\,I_c\,\abs{\cos\frac{\pi\,\Phi}{\Phi_0}}}{interférences, SQUID}
+  \texte{La fréquence ne dépend que de $e$ et $h$ : c'est l'étalon du volt. Le SQUID mesure des champs de $10^{-15}$ T.}
+  \avec{$\varphi=\varphi_2-\varphi_1$ écart de phase entre les deux supraconducteurs, au signe près selon l'orientation de $I$ ; $\Phi_0=\frac{h}{2e}$.}
+  \dessin[.42\linewidth]{Physique/solide_josephson}
+  \voir{solide-supraconducteur, quantique-tunnel, diffraction-fente}
+  \motscles{SQUID, étalon de tension, jonction tunnel, paires de Cooper, qubit}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{semi-technique-concentrations}{Trouver $n$, $p$ et $E_F$}
+  \nature{méthode}
+  \texte{1. Écrire $N=N_d-N_a$. 2. Comparer $\abs N$ à $n_i(T)$ : cent fois plus, les majoritaires valent $\abs N$ ; sinon, la formule complète. 3. Minoritaires : $\frac{n_i^2}{\abs N}$. 4. $E_F$ par $k_{\mathrm B}T\ln\frac{\abs N}{n_i}$, depuis $E_i$. 5. Vérifier que $E_F$ est à plus de $3k_{\mathrm B}T$ des bandes.}
+  \texte{Silicium, $N_d=3\cdot10^{15}$, $N_a=10^{15}\ \mathrm{cm^{-3}}$, $300$ K : $n=2\cdot10^{15}$, $p=5\cdot10^{4}\ \mathrm{cm^{-3}}$, $E_F-E_i=0{,}32$ eV.}
+  \texte{Le même à $500$ K, $n_i=2{,}7\cdot10^{14}$ : $n=2{,}04\cdot10^{15}$, $p=3{,}6\cdot10^{13}\ \mathrm{cm^{-3}}$. Encore de type N, mais $p$ a gagné neuf ordres de grandeur.}
+  \voir{semi-dopage-concentrations, semi-niveau-fermi}
+  \motscles{exercice type, dopage, compensation, minoritaires}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-technique-gap}{Mesurer une bande interdite avec un ohmmètre}
+  \nature{méthode}
+  \texte{Semi-conducteur pur : sa résistance suit $\frac{1}{n_i}$. Tracer $\ln R$ en fonction de $\frac1T$ : une droite.}
+  \formule{R\propto\e^{E_g/2k_{\mathrm B}T}\qquad E_g\simeq2\,k_{\mathrm B}\,\frac{\ln R_1-\ln R_2}{\frac{1}{T_1}-\frac{1}{T_2}}}
+  \texte{Silicium : $R$ divisée par $28$ de $300$ à $350$ K, donc $E_g=1{,}21$ eV. Ne pas oublier le $2$.}
+  \condition{régime intrinsèque ; $\mu\propto T^{-3/2}$ compense alors le $T^{3/2}$ de $n_i$.}
+  \avec{la pente donne $E_g$ extrapolée à $0$ K, un peu plus que $E_g(300\ \mathrm K)$. Dopé, à froid : la pente donne l'énergie d'ionisation des impuretés.}
+  \voir{semi-action-de-masse, semi-regimes, semi-gap-temperature}
+  \motscles{thermistance, Arrhenius, pente, mesure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-technique-diagramme-bandes}{Tracer un diagramme de bandes}
+  \nature{méthode}
+  \texte{1. $E_F$ horizontal à l'équilibre ; sous tension $u$, deux niveaux écartés de $e\,u$. 2. Loin du contact, placer $E_c$ et $E_v$ selon le dopage. 3. Relier $E_c$ de façon continue, $E_v$ parallèle, à $E_g$ dessous ; un saut seulement si le matériau change. 4. Pente : le champ.}
+  \formule{\mathcal E_x=\frac1e\,\frac{\dd E_c}{\dd x}\qquad\frac{\dd^2E_c}{\dd x^2}=\frac{e\,\rho}{\varepsilon}}
+  \texte{Lire : les électrons descendent la pente, les trous la remontent. Une zone chargée positivement (donneurs nus) courbe les bandes comme un sourire ; une zone négative, l'inverse.}
+  \avec{$\rho$ charge par $\mathrm{m^3}$ ; $\vv{\mathcal E}$ champ électrique. Dessin : jonction PN à l'équilibre, et ses ions nus.}
+  \dessin{Physique/semi_diagramme_bandes}
+  \voir{semi-jonction-bandes, semi-schottky, semi-heterojonction, electrostatique-poisson}
+  \motscles{courbure de bandes, Poisson, champ électrique, lecture}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{semi-technique-quatre-pointes}{Résistance par quatre pointes}
+  \nature{méthode}
+  \texte{Le courant passe par les pointes extrêmes, la tension se lit entre les deux du milieu : aucun courant n'y passe, la résistance de contact disparaît.}
+  \formule{\rho=R_\square\,t\qquad R_\square=\frac{\pi}{\ln2}\,\frac VI=4{,}53\,\frac VI}
+  \texte{$R_\square$ : résistance d'un carré de la couche, quelle que soit sa taille. Plaquette de $500\ \mu\mathrm m$ à $0{,}53\ \Omega\cdot\mathrm{cm}$ : $11\ \Omega$. Une bande de longueur $L$ et de largeur $w$ : $R=R_\square\,\frac Lw$.}
+  \condition{pointes alignées, équidistantes de $s$ ; $t\ll s$, plaque bien plus grande que $s$. Milieu épais ($t\gg s$) : $\rho=2\pi\,s\,\frac VI$.}
+  \dessin{Physique/semi_quatre_pointes}
+  \voir{semi-courants, maxwell-ohm-local}
+  \motscles{résistance carrée, couche mince, wafer, mesure de résistivité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{solide-technique-lacunes}{Densité de lacunes}
+  \nature{méthode}
+  \texte{1. $n$ sites vides parmi $N$ : $S=k_{\mathrm B}\ln\binom Nn$. 2. $F=n\,\varepsilon-T\,S$. 3. Stirling, puis $\frac{\dpar F}{\dpar n}=0$.}
+  \formule{\frac{n}{N-n}=\e^{-\varepsilon/k_{\mathrm B}T}\qquad\frac nN\simeq\e^{-\varepsilon/k_{\mathrm B}T}}
+  \texte{$\varepsilon=1{,}2$ eV : $2\cdot10^{-5}$ à $1300$ K, $7\cdot10^{-21}$ à $300$ K. Un cristal trempé garde les lacunes du four. Elles laissent bouger les atomes : la diffusion dans un solide en dépend.}
+  \condition{$n\ll N$, lacunes indépendantes, entropie de vibration négligée.}
+  \avec{$\varepsilon$ énergie pour former une lacune, l'atome étant porté en surface.}
+  \dessin{Physique/solide_lacunes}
+  \voir{suite-stirling, thermo-entropie-boltzmann, stat-canonique}
+  \motscles{défaut de Schottky, défaut ponctuel, énergie libre, trempe}
+  \ajout
+\end{fiche}

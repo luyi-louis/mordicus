@@ -1,0 +1,1030 @@
+\Formulaire{Physique}{Électronique}{Diodes, transistors et filtres}
+
+\Rubrique{Diodes}
+
+\begin{fiche}{diode-types}{Les diodes, vue d'ensemble}
+  \nature{formule}
+  \texte{Toutes suivent la loi de Shockley ; chacune en exploite un morceau, ou y ajoute un terme.}
+  \colonnes{Diode}{Ce qui la distingue}{Emploi}
+  \ligne{Redressement, silicium}{}{V_0\approx0{,}7\ \text{V}}{Redresseur, roue libre}
+  \ligne{Zener}{}{u=-V_Z-r_Z\,\abs{i}\quad\text{en inverse}}{Référence de $2$ à $200$ V, protection}
+  \ligne{Schottky, métal et semi-conducteur}{}{V_0\approx0{,}3\ \text{V, aucune charge stockée}}{Redressement rapide, basse tension}
+  \ligne{Électroluminescente}{}{V_0\approx\frac{E_g}{e}\qquad\lambda\approx\frac{hc}{E_g}}{Éclairage, affichage, optocoupleur}
+  \ligne{Photodiode}{}{i=I_s\left(\e^{u/V_T}-1\right)-S\,P}{Mesure de lumière, réception, cellule solaire}
+  \ligne{Laser}{}{P=S_d\,(i-I_{\mathrm{th}})\quad\text{au-delà du seuil}}{Fibre optique, lecture, usinage}
+  \ligne{Varicap}{}{C=\frac{C_0}{\sqrt{1+\abs{u}/V_b}}\quad\text{en inverse}}{Condensateur réglé par une tension}
+  \ligne{Tunnel, Esaki}{}{\frac{\dd i}{\dd u}<0\quad\text{entre pic et vallée}}{Oscillateur hyperfréquence}
+  \ligne{PIN}{}{r=\frac{W^2}{(\mu_n+\mu_p)\,\tau\,i}}{Interrupteur et atténuateur radio, photodiode rapide}
+  \texte{Sur les symboles, anode à gauche ; en tirets, la diode au silicium, pour comparer.}
+  \avec{$V_0$ tension de seuil, $V_Z$ de claquage ; $E_g$ bande interdite ; $S$ sensibilité, $P$ puissance optique, $S_d$ pente ; $V_b\approx0{,}7$ V ; $W$ épaisseur de la couche I, $\tau$ durée de vie des porteurs, $\mu_n$, $\mu_p$ mobilités.}
+  \dessin{Physique/diode_planche}
+  \voir{conv-diode-reelle, conv-diode, transistor-types}
+  \motscles{redressement, Zener, Schottky, LED, varicap, PIN}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-led}{Diode électroluminescente}
+  \nature{formule}
+  \texte{Un photon par paire électron-trou recombinée ; la résistance série fixe le courant :}
+  \formule{\lambda\,[\text{nm}]\approx\frac{1240}{E_g\,[\text{eV}]}}
+  \formule{R=\frac{E-V_0}{I}}
+  \colonnes{Couleur}{$\lambda$, énergie du photon}{Tension à $20$ mA}
+  \ligne{Infrarouge}{}{940\ \text{nm}\qquad1{,}32\ \text{eV}}{$1{,}3$ V}
+  \ligne{Rouge}{}{630\ \text{nm}\qquad1{,}97\ \text{eV}}{$2{,}0$ V}
+  \ligne{Vert}{}{525\ \text{nm}\qquad2{,}36\ \text{eV}}{$3{,}0$ V}
+  \ligne{Bleu, et blanc par luminophore}{}{465\ \text{nm}\qquad2{,}67\ \text{eV}}{$3{,}1$ V}
+  \texte{Source de $5$ V et $150\ \Omega$ : $20$ mA dans la rouge, $13$ mA dans la bleue.}
+  \avec{$E$ tension de la source, $V_0$ tension de la diode ; valeurs courantes. Sans $R$, le courant s'emballe.}
+  \dessin{Physique/diode_led}
+  \voir{diode-types, diode-laser, elec-technique-point-fonctionnement}
+  \motscles{LED, DEL, résistance série, couleur, bande interdite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-photodiode}{Photodiode}
+  \nature{formule}
+  \formule{i=I_s\left(\e^{u/V_T}-1\right)-S\,P}
+  \formule{S=\eta\,\frac{e\,\lambda}{h\,c}=\eta\,\frac{\lambda\,[\text{µm}]}{1{,}24}}
+  \texte{\textbf{En inverse} ($u<0$) : $i=-S\,P$, linéaire et rapide ; c'est le capteur.}
+  \texte{\textbf{Sans source} ($u>0$, $i<0$) : elle fournit de la puissance ; c'est la cellule solaire. À vide,}
+  \formule{u=V_T\,\ln\left(1+\frac{S\,P}{I_s}\right)}
+  \texte{Bande passante $\frac{1}{2\pi RC}$ : la tension inverse élargit la jonction et diminue $C$.}
+  \avec{$S$ sensibilité en $\mathrm{A\cdot W^{-1}}$ : $0{,}55$ pour le silicium à $850$ nm, $1{,}0$ pour InGaAs à $1550$ nm ($\eta=0{,}8$) ; $\eta$ rendement quantique ; $P$ puissance optique reçue.}
+  \dessin{Physique/diode_photodiode}
+  \voir{elec-ali-courant-tension, solaire-cellule, bruit-sources}
+  \motscles{photocourant, sensibilité, rendement quantique, courant d'obscurité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-laser}{Diode laser : puissance et courant}
+  \nature{formule}
+  \niveau{L3}
+  \formule{P=\eta_d\,\frac{h\,c}{e\,\lambda}\,(I-I_{\mathrm{th}})\qquad I>I_{\mathrm{th}}}
+  \texte{Sous le seuil $I_{\mathrm{th}}$, elle n'est qu'une diode électroluminescente. Au-delà, chaque électron ajouté donne $\eta_d$ photon.}
+  \formule{I_{\mathrm{th}}(T)=I_{\mathrm{th}}(T_1)\,\e^{(T-T_1)/T_0}}
+  \texte{Le seuil monte avec la température : on asservit la puissance, lue par une photodiode placée derrière.}
+  \avec{$\eta_d$ rendement différentiel ; $\eta_d=0{,}3$ à $1550$ nm : $0{,}24\ \mathrm{W\cdot A^{-1}}$. $T_0$ température caractéristique, $50$ à $150$ K. DEL : diode électroluminescente.}
+  \dessin{Physique/diode_laser}
+  \voir{laser-seuil, laser-types, diode-led}
+  \motscles{courant de seuil, pente, rendement différentiel, télécom}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-zener-regulation}{Régulateur à diode Zener}
+  \nature{formule}
+  \texte{La diode, en inverse, absorbe le courant que la charge ne prend pas : $V_s=V_Z$. Pour qu'elle conduise toujours :}
+  \formule{R\leq\frac{E_{\min}-V_Z}{i_{c,\max}+i_{Z,\min}}}
+  \texte{Puissance à dissiper, dans le pire cas :}
+  \formule{P_Z=V_Z\left(\frac{E_{\max}-V_Z}{R}-i_{c,\min}\right)}
+  \texte{Ce qui passe des variations de la source :}
+  \formule{\frac{\Delta V_s}{\Delta E}=\frac{r_Z}{R+r_Z}}
+  \texte{De $12$ à $15$ V vers $5{,}1$ V, $0$ à $50$ mA, $i_{Z,\min}=5$ mA : $R\leq125\ \Omega$ ; avec $120\ \Omega$, $P_Z=0{,}42$ W.}
+  \avec{$r_Z$ résistance dynamique, quelques ohms ; $i_c$ courant de la charge.}
+  \dessin{Physique/diode_zener}
+  \voir{diode-types, alim-lineaire, transistor-source-courant}
+  \motscles{référence de tension, stabilisation, résistance de Zener}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-doubleur}{Doubleur et multiplicateur de tension}
+  \nature{formule}
+  \texte{Alternance négative : $C_1$ se charge à $V_m$. Alternance positive : la source et $C_1$ en série chargent $C_2$.}
+  \formule{u_s=2\,(V_m-V_0)\qquad\Delta u_s\approx\frac{I}{f\,C_2}}
+  \texte{Avec $N$ étages identiques (Cockcroft et Walton) :}
+  \formule{u_s=2\,N\,V_m\qquad\Delta u_s=\frac{N(N+1)}{2}\,\frac{I}{f\,C}}
+  \texte{En charge, la tension moyenne chute comme $N^3$ : une dizaine d'étages au plus.}
+  \condition{$I$ courant de charge faible ; $V_0$ négligé dans la seconde ligne.}
+  \avec{$V_m$ amplitude de l'entrée, $V_0$ seuil d'une diode, $f$ fréquence ; $\Delta u_s$ ondulation.}
+  \dessin{Physique/diode_doubleur}
+  \dessin{Physique/diode_doubleur_signal}
+  \voir{conv-filtrage-capacitif, diode-crete}
+  \motscles{Schenkel, Villard, Cockcroft-Walton, haute tension, pompe de charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-crete}{Détecteur de crête, d'enveloppe}
+  \nature{formule}
+  \texte{La diode charge $C$ au sommet ; entre deux sommets, $R$ le décharge.}
+  \formule{\frac{1}{f_p}\ll RC\leq\frac{\sqrt{1-m^2}}{2\pi f_m\,m}}
+  \texte{Trop petit : la sortie ondule à $f_p$. Trop grand : elle ne suit plus l'enveloppe quand celle-ci descend.}
+  \avec{$f_p$ porteuse, $f_m$ signal utile, $m<1$ indice de modulation. Dessin : $m=0{,}6$, limite $0{,}21\,T_m$ ; $RC=0{,}12\,T_m$, puis $1{,}2\,T_m$.}
+  \dessin{Physique/diode_crete}
+  \dessin{Physique/diode_crete_signal}
+  \voir{elec-modulation, elec-ali-redresseur}
+  \motscles{démodulation, enveloppe, récepteur à diode, valeur maximale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-ecreteur}{Écrêteur}
+  \nature{formule}
+  \texte{Une diode ne laisse pas la sortie dépasser sa source augmentée du seuil :}
+  \formule{-(E_2+V_0)\leq u_s\leq E_1+V_0}
+  \texte{Entre les deux, les diodes sont bloquées et $u_s=u_e$, à vide.}
+  \texte{Deux diodes vers les alimentations protègent ainsi l'entrée d'un circuit ; deux Zener tête-bêche, une sortie.}
+  \avec{$V_0\approx0{,}6$ V ; dessin : $E_1=3$ V, $E_2=2$ V, entrée d'amplitude $6$ V.}
+  \dessin{Physique/diode_ecreteur}
+  \dessin{Physique/diode_ecreteur_signal}
+  \voir{conv-technique-diodes, diode-types}
+  \motscles{limiteur, protection d'entrée, surtension, tête-bêche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-jonction-pn}{Jonction PN à l'équilibre}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Les porteurs diffusent, laissent des ions fixes, et le champ de ces ions arrête la diffusion.}
+  \colonnes{Grandeur}{Expression}{Silicium, $300$ K}
+  \ligne{Barrière de potentiel}{}{V_b=\frac{k_BT}{e}\,\ln\frac{N_a\,N_d}{n_i^2}}{$0{,}73$ V}
+  \ligne{Zone de charge d'espace}{}{W=\sqrt{\frac{2\,\varepsilon}{e}\left(\frac{1}{N_a}+\frac{1}{N_d}\right)(V_b-u)}}{$0{,}38$ µm pour $u=0$}
+  \ligne{Partage, neutralité}{}{N_a\,x_p=N_d\,x_n}{$0{,}25$ µm et $0{,}13$ µm}
+  \ligne{Champ maximal}{}{E_{\max}=\frac{2\,(V_b-u)}{W}}{$3{,}9\ \mathrm{V}\cdot\mu\mathrm{m}^{-1}$}
+  \texte{La zone s'étend surtout du côté le moins dopé.}
+  \condition{jonction abrupte, zone vidée de porteurs, $u<V_b$.}
+  \avec{$N_a=10^{16}$ accepteurs et $N_d=2\cdot10^{16}$ donneurs par $\mathrm{cm^3}$, $n_i=10^{10}\ \mathrm{cm^{-3}}$, $\varepsilon=11{,}7\,\varepsilon_0$ ; $u$ tension appliquée, positive en direct.}
+  \dessin{Physique/diode_jonction}
+  \voir{diode-polarisation, diode-capacites, conv-diode-reelle}
+  \motscles{zone de déplétion, dopage, barrière, donneurs, accepteurs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-capacites}{Capacités d'une diode, varicap}
+  \nature{formule}
+  \niveau{L3}
+  \texte{\textbf{En inverse}, capacité de transition : la zone vidée est l'isolant d'un condensateur plan.}
+  \formule{C_t=\frac{\varepsilon\,A}{W}=\frac{C_0}{\left(1-\dfrac{u}{V_b}\right)^{m}}}
+  \texte{\textbf{En direct}, capacité de diffusion : les porteurs en transit sont une charge $\tau\,i$.}
+  \formule{C_d=\frac{\tau\,i}{V_T}}
+  \texte{Une varicap accorde un circuit : $f=\frac{1}{2\pi\sqrt{LC}}$ varie avec $u$.}
+  \avec{$A$ surface, $W$ largeur de la zone ; $m=\frac12$ jonction abrupte, $\frac13$ graduelle, jusqu'à $2$ hyperabrupte ; $\tau$ durée de transit. $1$ mA et $\tau=10$ ns : $C_d=0{,}39$ nF.}
+  \dessin{Physique/diode_capacite}
+  \voir{diode-jonction-pn, elec-pll}
+  \motscles{varicap, capacité de jonction, diffusion, accord, recouvrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-polarisation}{Polarisation, claquage}
+  \nature{propriété}
+  \texte{\textbf{Directe}, $u>0$ : la barrière s'abaisse, le courant croît d'un facteur $10$ tous les $60$ mV.}
+  \texte{\textbf{Inverse}, $u<0$ : elle monte, reste un courant de fuite $I_s$.}
+  \texte{\textbf{Claquage}, $u<-V_Z$. Effet Zener sous $5$ V : passage par effet tunnel, $V_Z$ baisse quand $T$ monte. Avalanche au-delà de $6$ V : ionisation par choc, $V_Z$ monte avec $T$. Vers $5{,}5$ V, les deux se compensent.}
+  \texte{À courant constant, le seuil baisse de $2$ mV par kelvin : la diode est un thermomètre.}
+  \dessin{Physique/diode_polarisation}
+  \voir{diode-jonction-pn, conv-diode-reelle, diode-zener-regulation}
+  \motscles{directe, inverse, avalanche, effet Zener, thermomètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{diode-petits-signaux}{Linéariser une diode autour d'un point de repos}
+  \nature{méthode}
+  \texte{1. Le point de repos $(U_0,I_0)$ : sources variables éteintes.}
+  \texte{2. Remplacer la diode par la tangente en ce point :}
+  \formule{i\approx I_0+\frac{u-U_0}{r_d}\qquad r_d=\frac{m\,V_T}{I_0}}
+  \texte{3. Pour les variations seules : sources continues éteintes, diode $=r_d$.}
+  \texte{La vraie variation de courant dépasse celle de la tangente de $10\,\%$ pour $+5$ mV, de $22\,\%$ pour $+10$ mV.}
+  \texte{La résistance suit le courant de repos : une diode est un atténuateur commandé.}
+  \condition{$\abs{u-U_0}\ll V_T$.}
+  \avec{$V_T=26$ mV ; $m$ facteur d'idéalité, de $1$ à $2$ ; $r_d=2{,}6\ \Omega$ à $10$ mA. Valeurs pour $m=1$.}
+  \dessin{Physique/diode_petits_signaux}
+  \voir{conv-diode-reelle, transistor-petits-signaux}
+  \motscles{résistance dynamique, tangente, point de repos, linéarisation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transistors}
+
+\begin{fiche}{transistor-types}{Les transistors, vue d'ensemble}
+  \nature{formule}
+  \colonnes{Composant}{Commande et courant, en amplification}{Emploi}
+  \ligne{Bipolaire NPN}{}{v_{BE}\approx0{,}6\ \text{V}\qquad i_C=\beta\,i_B}{Amplificateur, source de courant}
+  \ligne{Bipolaire PNP}{}{v_{BE}\approx-0{,}6\ \text{V}\qquad\text{courants inversés}}{Complément du NPN, côté alimentation}
+  \ligne{NMOS}{}{v_{GS}>V_t\qquad i_D=\frac{K}{2}\,(v_{GS}-V_t)^2}{Logique, commutation, amplificateur}
+  \ligne{PMOS}{}{v_{GS}<V_t<0\qquad\text{courants inversés}}{Logique CMOS, interrupteur côté alimentation}
+  \ligne{JFET, canal N}{}{V_P<v_{GS}\leq0\qquad i_D=I_{DSS}\left(1-\frac{v_{GS}}{V_P}\right)^2}{Entrée à très faible courant et faible bruit}
+  \ligne{IGBT}{}{v_{GE}>V_t\qquad v_{CE}\approx1{,}5\ \text{à}\ 2\ \text{V passant}}{Puissance : $600$ V et plus}
+  \ligne{Thyristor}{}{\text{impulsion de gâchette, puis passant tant que}\ i>I_H}{Redresseur commandé, gradateur}
+  \texte{Bipolaire : commandé par un courant de base. MOS, JFET, IGBT : par une tension, sans courant continu de commande.}
+  \avec{B base, C collecteur, E émetteur ; G grille, D drain, S source. $\beta$ gain en courant, $V_t$ tension de seuil, $V_P$ tension de pincement, $I_H$ courant de maintien.}
+  \dessin{Physique/transistor_planche}
+  \voir{transistor-regimes, interrupteur-choix, conv-interrupteurs-usuels, diode-types}
+  \motscles{NPN, PNP, NMOS, PMOS, IGBT, thyristor}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-bipolaire}{Transistor bipolaire}
+  \nature{formule}
+  \colonnes{Régime}{Loi}{Quand}
+  \ligne{Bloqué}{}{i_B=i_C=i_E=0}{$v_{BE}<0{,}5$ V}
+  \ligne{Actif}{}{i_C=\beta\,i_B\qquad i_E=(\beta+1)\,i_B}{$v_{BE}\approx0{,}6$ à $0{,}7$ V, $v_{CE}>0{,}2$ V}
+  \ligne{Actif, en tension}{}{i_C=I_s\,\e^{v_{BE}/V_T}\left(1+\frac{v_{CE}}{V_A}\right)}{$\times10$ tous les $60$ mV}
+  \ligne{Saturé}{}{v_{CE}\approx0{,}2\ \text{V}\qquad i_C<\beta\,i_B}{Le circuit extérieur fixe $i_C$}
+  \avec{NPN ; PNP : tout de signe contraire. $\beta$ de $20$ (puissance) à $500$, mal connu ; $V_A$ tension d'Early, $50$ à $150$ V. Dessin : $\beta=200$, $i_B$ de $10$ en $10$ µA, droite de charge $10$ V, $1$ k$\Omega$.}
+  \dessin{Physique/transistor_bipolaire}
+  \voir{transistor-types, transistor-petits-signaux, transistor-saturer}
+  \motscles{NPN, gain en courant, effet Early, saturation, droite de charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-mos}{Transistor MOS}
+  \nature{formule}
+  \colonnes{Régime}{Courant de drain}{Quand}
+  \ligne{Bloqué}{}{i_D=0}{$v_{GS}<V_t$}
+  \ligne{Ohmique (triode)}{}{i_D=K\left[(v_{GS}-V_t)\,v_{DS}-\frac{v_{DS}^2}{2}\right]}{$v_{DS}<v_{GS}-V_t$}
+  \ligne{Interrupteur fermé}{}{R_{\text{on}}=\frac{1}{K\,(v_{GS}-V_t)}}{$v_{DS}\ll v_{GS}-V_t$}
+  \ligne{Saturé (pincé)}{}{i_D=\frac{K}{2}\,(v_{GS}-V_t)^2\,(1+\lambda\,v_{DS})}{$v_{DS}>v_{GS}-V_t$}
+  \texte{Grille isolée : courant de grille nul en continu, charge à fournir à chaque commutation.}
+  \avec{NMOS ; PMOS : tout de signe contraire. $K=\mu\,C_{ox}\,\frac{W}{L}$, avec $W$ largeur, $L$ longueur du canal, $C_{ox}$ capacité de l'oxyde par unité d'aire, $\mu$ mobilité ; $\lambda$ de $0{,}01$ à $0{,}1\ \mathrm{V^{-1}}$. Dessin : $V_t=1$ V, $K=2\ \mathrm{mA\cdot V^{-2}}$.}
+  \dessin{Physique/transistor_mos}
+  \voir{transistor-types, transistor-regimes, interrupteur-mos-igbt}
+  \motscles{NMOS, tension de seuil, pincement, triode, résistance à l'état passant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-jfet}{Transistor à effet de champ à jonction}
+  \nature{formule}
+  \texte{Canal ouvert au repos ; la jonction grille-canal, en inverse, le pince.}
+  \formule{i_D=I_{DSS}\left(1-\frac{v_{GS}}{V_P}\right)^2}
+  \formule{g_m=\frac{2\,I_{DSS}}{\abs{V_P}}\left(1-\frac{v_{GS}}{V_P}\right)}
+  \texte{Petite tension $v_{DS}$ : résistance commandée, $\frac{\abs{V_P}}{2\,I_{DSS}}$ pour $v_{GS}=0$.}
+  \texte{Grille reliée à la source : source de courant $I_{DSS}$ à deux bornes.}
+  \condition{canal N : $V_P<v_{GS}\leq0$ et $v_{DS}>v_{GS}-V_P$.}
+  \avec{$I_{DSS}$ courant à $v_{GS}=0$, $1$ à $20$ mA ; $V_P$ de $-1$ à $-6$ V. Dessin : $10$ mA, $-3$ V ; à $-1$ V, $g_m=4{,}4$ mS.}
+  \dessin{Physique/transistor_jfet}
+  \voir{transistor-types, transistor-mos}
+  \motscles{JFET, tension de pincement, résistance commandée, faible bruit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-petits-signaux}{Schéma équivalent en petits signaux}
+  \nature{formule}
+  \formule{i=g_m\,v+\frac{v_s}{r_o}}
+  \colonnes{Grandeur}{Bipolaire}{MOS saturé}
+  \ligne{Transconductance}{}{g_m=\frac{I_C}{V_T}}{$\frac{2\,I_D}{V_{GS}-V_t}=\sqrt{2\,K\,I_D}$}
+  \ligne{Résistance d'entrée}{}{r_\pi=\frac{\beta}{g_m}}{$\infty$}
+  \ligne{Résistance de sortie}{}{r_o=\frac{V_A}{I_C}}{$\frac{1}{\lambda\,I_D}$}
+  \ligne{Gain à vide}{}{g_m\,r_o=\frac{V_A}{V_T}}{$\frac{2}{\lambda\,(V_{GS}-V_t)}$}
+  \texte{À $1$ mA, bipolaire : $g_m=39$ mS, $r_\pi=5{,}2$ k$\Omega$, $r_o=100$ k$\Omega$. MOS à $V_{GS}-V_t=0{,}2$ V : $g_m=10$ mS.}
+  \texte{Même schéma pour NPN et PNP, NMOS et PMOS.}
+  \condition{$v\ll V_T$, soit quelques mV (bipolaire) ; $v\ll V_{GS}-V_t$ (MOS).}
+  \avec{$v$ variation de $v_{BE}$ ou $v_{GS}$, $v_s$ de $v_{CE}$ ou $v_{DS}$, $i$ de $i_C$ ou $i_D$ ; $\beta=200$, $V_A=100$ V.}
+  \dessin{Physique/transistor_petits_signaux}
+  \voir{transistor-montages, transistor-transition, transistor-amplificateur}
+  \motscles{transconductance, modèle en pi, résistance de sortie, gain intrinsèque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-montages}{Émetteur, collecteur, base communs}
+  \nature{formule}
+  \colonnes{Montage}{Gain en tension}{Impédances d'entrée, de sortie}
+  \ligne{Émetteur commun}{}{-g_m\,R_C}{$r_\pi$ ; $R_C$. Amplifie}
+  \ligne{Avec $R_E$ non découplée}{}{-\frac{\beta\,R_C}{r_\pi+(\beta+1)R_E}\approx-\frac{R_C}{R_E}}{$r_\pi+(\beta+1)R_E$ ; $R_C$}
+  \ligne{Collecteur commun, suiveur}{}{\frac{(\beta+1)R_E}{r_\pi+(\beta+1)R_E}\approx1}{$r_\pi+(\beta+1)R_E$ ; $\frac{r_\pi+R_g}{\beta+1}$. Adapte}
+  \ligne{Base commune}{}{+g_m\,R_C}{$\frac{1}{g_m}$ ; $R_C$. Rapide, sans effet Miller}
+  \texte{MOS, source, drain ou grille communs : $\beta\to\infty$, d'où $r_\pi=\infty$, $\frac{r_\pi}{\beta}=\frac{1}{g_m}$, et $-\frac{g_mR_C}{1+g_mR_E}$ à la deuxième ligne.}
+  \condition{petits signaux ; $r_o\gg R_C$, sinon $R_C\parallel r_o$. Pont de base : en parallèle sur l'entrée. Suiveur : $R_E$ en parallèle sur la sortie.}
+  \avec{$R_g$ résistance interne de la source. $1$ mA, $R_C=4{,}7$ k$\Omega$ : $-g_mR_C=-180$.}
+  \dessin{Physique/transistor_montages}
+  \voir{transistor-petits-signaux, cascade-effet-de-charge, transistor-amplificateur}
+  \motscles{émetteur commun, suiveur, impédance d'entrée, impédance de sortie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-miroir}{Miroir de courant}
+  \nature{formule}
+  \texte{Même $v_{BE}$, donc même courant :}
+  \formule{I=\frac{I_{\mathrm{ref}}}{1+\frac{2}{\beta}}\approx I_{\mathrm{ref}}\qquad I_{\mathrm{ref}}=\frac{V_{CC}-V_{BE}}{R}}
+  \texte{Le défaut vient des deux courants de base : $1\,\%$ pour $\beta=200$. MOS : aucun, et le rapport des largeurs multiplie le courant.}
+  \texte{Résistance de sortie $r_o$ ; avec un transistor cascode au-dessus, environ $g_m\,r_o^2$ (MOS).}
+  \condition{transistors identiques, à la même température, $T_2$ non saturé.}
+  \dessin{Physique/transistor_miroir}
+  \voir{transistor-source-courant, transistor-paire-differentielle}
+  \motscles{recopie, transistors appariés, charge active, cascode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-source-courant}{Source de courant à un transistor}
+  \nature{formule}
+  \texte{Base à tension fixe : l'émetteur aussi, donc le courant dans $R_E$.}
+  \formule{I\approx\frac{V_B-V_{BE}}{R_E}}
+  \texte{$V_B=5{,}1$ V et $R_E=440\ \Omega$ : $10$ mA, quelle que soit la charge tant que}
+  \formule{V_{CC}-R\,I>V_B-V_{BE}+0{,}2\ \text{V}}
+  \texte{Résistance de sortie : $r_o\,\big(1+g_m\,(R_E\parallel r_\pi)\big)$.}
+  \avec{$V_{BE}\approx0{,}7$ V, $R$ résistance de la charge. Avec deux diodes au lieu de la Zener, l'une compense la dérive de $V_{BE}$.}
+  \dessin{Physique/transistor_source_courant}
+  \voir{transistor-miroir, diode-zener-regulation, elec-ali-source-courant}
+  \motscles{générateur de courant, résistance d'émetteur, excursion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-paire-differentielle}{Paire différentielle}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Partage du courant}{}{I_{1,2}=\frac{I_0}{1+\e^{\mp(V_1-V_2)/V_T}}}{}
+  \ligne{Gain différentiel}{}{u_d=g_m\,R_C\,(V_1-V_2)\qquad g_m=\frac{I_0}{2\,V_T}}{}
+  \ligne{Une seule sortie}{}{A_d=\pm\frac{g_m\,R_C}{2}\qquad A_c\approx-\frac{R_C}{2\,R_0}}{}
+  \ligne{Réjection du mode commun}{}{\frac{\abs{A_d}}{\abs{A_c}}=g_m\,R_0}{}
+  \texte{Étage d'entrée d'un ALI. Linéaire sur $\pm25$ mV ; à $\pm100$ mV, tout le courant a basculé d'un côté.}
+  \condition{transistors identiques, même température.}
+  \avec{$I_0$ courant partagé, $R_0$ résistance interne de sa source ; $A_c$ gain pour $V_1=V_2$.}
+  \dessin{Physique/transistor_paire}
+  \dessin{Physique/transistor_paire_graphe}
+  \voir{elec-ali-defauts, elec-ali-soustracteur, transistor-miroir}
+  \motscles{amplificateur différentiel, mode commun, TRMC, étage d'entrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-push-pull}{Étage de sortie symétrique (push-pull)}
+  \nature{formule}
+  \texte{Un transistor par alternance, tous deux en suiveurs, classe B :}
+  \colonnes{Grandeur}{Sortie sinusoïdale d'amplitude $V$}{Au maximum, $V=V_{CC}$}
+  \ligne{Puissance utile}{}{P=\frac{V^2}{2\,R_c}}{$P_{\max}=\frac{V_{CC}^2}{2\,R_c}$}
+  \ligne{Rendement}{}{\eta=\frac{\pi}{4}\,\frac{V}{V_{CC}}}{$78{,}5\,\%$}
+  \ligne{Puissance dissipée}{}{P_d=\frac{2\,V_{CC}\,V}{\pi\,R_c}-\frac{V^2}{2\,R_c}}{Pire cas : $0{,}41\,P_{\max}$, à $V=0{,}64\,V_{CC}$}
+  \texte{Distorsion de croisement : rien ne sort tant que $\abs{v_e}<0{,}6$ V. Remède : deux diodes entre les bases (classe AB), ou l'étage dans la boucle d'un ALI.}
+  \avec{alimentations $\pm V_{CC}$, $R_c$ charge ; $P_d$ pour les deux transistors ensemble. Dessin : entrée de $3$ V.}
+  \dessin{Physique/transistor_push_pull}
+  \dessin{Physique/transistor_push_pull_signal}
+  \voir{transistor-classes, interrupteur-refroidir, transistor-montages}
+  \motscles{classe B, classe AB, amplificateur audio, croisement, rendement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-classes}{Classes d'amplification}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\eta_{\max}=\frac{2\theta-\sin2\theta}{4\,(\sin\theta-\theta\cos\theta)}}
+  \colonnes{Classe}{Conduction, rendement maximal}{Emploi}
+  \ligne{A}{}{\theta=180^\circ\qquad50\,\%}{Petits signaux, fidélité}
+  \ligne{AB}{}{90^\circ<\theta<180^\circ\qquad50\ \text{à}\ 78{,}5\,\%}{Audio, émetteurs linéaires}
+  \ligne{B}{}{\theta=90^\circ\qquad78{,}5\,\%}{Étage symétrique}
+  \ligne{C}{}{\theta<90^\circ\qquad\theta=60^\circ:\ 90\,\%}{Émetteur accordé, porteuse d'amplitude fixe}
+  \ligne{D}{}{\text{tout ou rien}\qquad\to100\,\%}{Découpage, puis filtre passe-bas}
+  \texte{Classe A à charge résistive, sans bobine ni transformateur : $25\,\%$ au plus.}
+  \avec{$\theta$ demi-angle de conduction ; courant en arche de sinusoïde, harmoniques court-circuités par un circuit accordé, excursion égale à l'alimentation.}
+  \dessin{Physique/transistor_classes}
+  \voir{transistor-push-pull, conv-mli}
+  \motscles{classe A, classe C, classe D, angle de conduction, rendement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-darlington}{Montage Darlington}
+  \nature{formule}
+  \formule{\beta=\beta_1\,\beta_2+\beta_1+\beta_2\approx\beta_1\,\beta_2}
+  \texte{Se comporte comme un seul transistor de très grand gain : $100\times50$ donne $5150$.}
+  \texte{Le prix : $v_{BE}\approx1{,}3$ V, $v_{CE}\geq0{,}8$ V une fois passant, coupure lente.}
+  \dessin{Physique/transistor_darlington}
+  \voir{transistor-saturer, transistor-push-pull}
+  \motscles{gain en courant, puissance, commande de moteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-miller}{Effet Miller}
+  \nature{formule}
+  \texte{Une capacité $C$ entre l'entrée et la sortie d'un amplificateur de gain $-A$ équivaut à deux capacités vers la masse :}
+  \formule{C_{\text{entrée}}=C\,(1+A)\qquad C_{\text{sortie}}=C\left(1+\frac1A\right)}
+  \texte{Coupure de l'émetteur commun :}
+  \formule{f_c=\frac{1}{2\pi\,(R_g\parallel r_\pi)\,\big(C_{be}+(1+g_mR_C)\,C_{bc}\big)}}
+  \texte{$2$ pF et $A=200$ : $0{,}4$ nF à l'entrée. Remède : base commune au-dessus (cascode), dont l'impédance d'entrée ramène $A$ à $1$.}
+  \avec{$C_{be}$, $C_{bc}$ capacités internes, $R_g$ résistance de la source.}
+  \dessin{Physique/transistor_miller}
+  \voir{transistor-transition, transistor-montages}
+  \motscles{capacité ramenée, bande passante, cascode, produit gain-bande}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-transition}{Fréquence de transition}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\underline{\beta}(f)=\frac{\beta_0}{1+\jj\frac{f}{f_\beta}}\qquad f_\beta=\frac{f_T}{\beta_0}}
+  \formule{f_T=\frac{g_m}{2\pi\,(C_{be}+C_{bc})}}
+  \texte{À $f_T$, le gain en courant vaut $1$. Entre $f_\beta$ et $f_T$ : $\abs{\beta}\,f=f_T$.}
+  \avec{MOS : $f_T=\frac{g_m}{2\pi\,(C_{gs}+C_{gd})}$. Dessin : $\beta_0=200$, $f_T=300$ MHz, $f_\beta=1{,}5$ MHz.}
+  \dessin{Physique/transistor_transition}
+  \voir{transistor-miller, elec-ali-gain-bande}
+  \motscles{gain en courant, produit gain-bande, capacités internes, haute fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-inverseur-cmos}{Inverseur CMOS}
+  \nature{formule}
+  \texte{Entrée haute : NMOS passant, sortie à la masse. Entrée basse : PMOS passant, sortie à $V_{DD}$. Au repos, l'un des deux est bloqué : pas de courant.}
+  \formule{P=\alpha\,C\,V_{DD}^2\,f}
+  \texte{On ne paie que les commutations : $C\,V_{DD}^2$ par aller et retour de la sortie, dissipés dans les transistors. Diviser $V_{DD}$ par deux divise par quatre. Temps de propagation :}
+  \formule{t_p\approx0{,}7\,R_{\text{on}}\,C}
+  \texte{Portes : en série vers la masse et en parallèle vers $V_{DD}$, non-et (NAND) ; l'inverse, non-ou (NOR).}
+  \avec{$C$ capacité à charger, $f$ horloge, $\alpha$ part des périodes d'horloge où la sortie monte de $0$ à $V_{DD}$ ; $R_{\text{on}}$ résistance du transistor passant. Dessin : $V_{DD}=3{,}3$ V.}
+  \dessin{Physique/transistor_cmos}
+  \dessin{Physique/transistor_cmos_graphe}
+  \voir{transistor-mos, elec-charge-rc}
+  \motscles{logique, porte, NAND, consommation, temps de propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{transistor-regimes}{Trois régimes, deux vocabulaires}
+  \nature{propriété}
+  \colonnes{Fonction}{Bipolaire}{MOS}
+  \ligne{Interrupteur ouvert}{}{\text{bloqué}\qquad v_{BE}<0{,}5\ \text{V}}{Bloqué, $v_{GS}<V_t$}
+  \ligne{Amplificateur, source de courant}{}{\text{actif, dit linéaire}\qquad v_{CE}>0{,}2\ \text{V}}{\textbf{Saturé}, $v_{DS}>v_{GS}-V_t$}
+  \ligne{Interrupteur fermé}{}{\textbf{saturé}\qquad i_C<\beta\,i_B}{Ohmique, triode, $v_{DS}<v_{GS}-V_t$}
+  \texte{Piège : « saturé » veut dire interrupteur fermé pour un bipolaire, et source de courant pour un MOS.}
+  \texte{Dessin : en gris, l'interrupteur fermé ; mêmes transistors que dans leurs fiches.}
+  \dessin{Physique/transistor_regimes}
+  \voir{transistor-bipolaire, transistor-mos, conv-transistor}
+  \motscles{saturé, bloqué, ohmique, linéaire, commutation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-bipolaire-ou-mos}{Bipolaire ou MOS}
+  \nature{propriété}
+  \colonnes{Critère}{Bipolaire}{MOS}
+  \ligne{Commande}{}{\text{courant de base, permanent}}{Tension ; courant aux commutations seules}
+  \ligne{Transconductance à $1$ mA}{}{39\ \text{mS}}{$1$ à $15$ mS}
+  \ligne{Passant}{}{\text{tension}\ \approx0{,}2\ \text{V}}{Résistance $R_{\text{on}}$, sans seuil}
+  \ligne{Quand il chauffe}{}{\beta\ \text{monte : emballement possible}}{$R_{\text{on}}$ monte : partage spontané en parallèle}
+  \ligne{Coupure}{}{\text{lente, charge stockée}}{Rapide}
+  \ligne{Bruit}{}{\text{faible tension de bruit}}{Fort en $1/f$, courant de bruit négligeable}
+  \texte{Précision, faible source de résistance : bipolaire. Logique, découpage, source de grande résistance : MOS. Grande tension et fort courant : IGBT.}
+  \voir{interrupteur-mos-igbt, interrupteur-choix, transistor-types}
+  \motscles{comparaison, emballement thermique, choix, commutation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-polarisation}{Polariser un émetteur commun}
+  \nature{méthode}
+  \texte{1. Le pont de base, vu de la base, selon Thévenin :}
+  \formule{E_b=\frac{R_2}{R_1+R_2}\,V_{CC}\qquad R_b=R_1\parallel R_2}
+  \texte{2. La maille d'entrée donne le courant :}
+  \formule{I_C=\frac{\beta\,(E_b-V_{BE})}{R_b+(\beta+1)R_E}\approx\frac{E_b-V_{BE}}{R_E}}
+  \texte{3. La maille de sortie : $V_{CE}=V_{CC}-(R_C+R_E)\,I_C$, à placer vers le milieu de la droite de charge.}
+  \texte{Il faut $R_b\ll\beta R_E$ : alors $I_C$ ne dépend plus de $\beta$. $R_E$ stabilise aussi en température.}
+  \texte{$12$ V, $47$ k$\Omega$ et $10$ k$\Omega$, $R_E=1$ k$\Omega$, $R_C=4{,}7$ k$\Omega$ : $I_C$ passe de $1{,}33$ à $1{,}42$ mA quand $\beta$ passe de $100$ à $400$, $V_{CE}\approx4$ V.}
+  \avec{$V_{BE}\approx0{,}65$ V ; $C_E$ court-circuite $R_E$ pour le signal seul.}
+  \dessin{Physique/transistor_polarisation}
+  \voir{transistor-amplificateur, elec-theoreme-thevenin}
+  \motscles{point de repos, pont de base, droite de charge, stabilité thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-amplificateur}{Étudier un amplificateur à transistor}
+  \nature{méthode}
+  \texte{1. \textbf{Repos}. Condensateurs ouverts, signal éteint : courants, tensions ; vérifier le régime actif.}
+  \texte{2. \textbf{Paramètres}. $g_m=\frac{I_C}{V_T}$, $r_\pi=\frac{\beta}{g_m}$, $r_o=\frac{V_A}{I_C}$.}
+  \texte{3. \textbf{Petits signaux}. Alimentation continue reliée à la masse, condensateurs de liaison et de découplage remplacés par des fils, transistor par son schéma équivalent.}
+  \texte{4. \textbf{Gain, impédances}. $Z_e=\frac{v_e}{i_e}$ ; $Z_s$ : source éteinte, tension imposée à la sortie.}
+  \texte{5. \textbf{Limites}. Sortie entre $V_{CE}=0{,}2$ V et le blocage ; en bas, coupure par les condensateurs de liaison ; en haut, par l'effet Miller.}
+  \texte{Exemple de « Polariser un émetteur commun » : $g_m=54$ mS, gain $-250$ à vide.}
+  \texte{Dessin : cet exemple, entrée de $5$ puis de $30$ mV d'amplitude ; la saturation écrête en bas, l'exponentielle arrondit en haut.}
+  \dessin{Physique/transistor_excursion}
+  \voir{transistor-polarisation, transistor-petits-signaux, transistor-montages}
+  \motscles{point de repos, schéma équivalent, gain, excursion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{transistor-saturer}{Commander un interrupteur bipolaire}
+  \nature{méthode}
+  \texte{1. La charge fixe le courant à couper, $I_C\approx V_{CC}/R$.}
+  \texte{2. Donner à la base plusieurs fois le courant juste nécessaire :}
+  \formule{I_B=k\,\frac{I_C}{\beta_{\min}}\qquad R_B=\frac{V_{\text{commande}}-V_{BE}}{I_B}}
+  \texte{3. Charge inductive : une diode de roue libre, sinon la surtension détruit le transistor.}
+  \texte{Relais de $50$ mA, commande de $5$ V, $\beta_{\min}=100$, $k=5$ : $I_B=2{,}5$ mA, $R_B=1{,}7$ k$\Omega$.}
+  \texte{Avec un NMOS : aucun calcul de courant, mais $V_{\text{commande}}$ bien au-dessus de $V_t$, et une résistance grille-masse pour le bloquer au démarrage.}
+  \avec{$k$ de $2$ à $10$, coefficient de surcommande ; trop grand, la coupure est lente.}
+  \dessin{Physique/transistor_saturation}
+  \voir{conv-transistor, interrupteur-surtension, transistor-regimes}
+  \motscles{saturation, relais, surcommande, roue libre, sortie logique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Mettre en cascade}
+
+\begin{fiche}{cascade-effet-de-charge}{Effet de charge entre étages}
+  \nature{formule}
+  \texte{Chaque étage charge le précédent : un pont diviseur à chaque raccord.}
+  \formule{\underline A=\frac{Z_{e,1}}{Z_g+Z_{e,1}}\,\prod_{k=1}^{n}A_k\,\frac{Z_{e,k+1}}{Z_{s,k}+Z_{e,k+1}}}
+  \colonnes{Ce qu'on transmet}{Condition}{Résultat}
+  \ligne{Une tension}{}{Z_{e,k+1}\gg Z_{s,k}}{Gains multipliés, décibels ajoutés}
+  \ligne{Un courant}{}{Z_{e,k+1}\ll Z_{s,k}}{Convertisseur courant-tension}
+  \ligne{Une puissance}{}{Z_{e,k+1}=Z_{s,k}^*}{Puissance maximale ; entre résistances, moitié de la tension à vide}
+  \ligne{Une onde, sur une ligne}{}{Z_{e,k+1}=Z_c}{Pas de réflexion}
+  \texte{Raccord défavorable en tension : intercaler un suiveur, $Z_e=\infty$ et $Z_s=0$.}
+  \avec{$A_k$ gain à vide, $Z_{e,k}$ et $Z_{s,k}$ impédances d'entrée et de sortie de l'étage $k$, $Z_g$ de la source ; $Z_{e,n+1}$ la charge. Erreur de $1\,\%$ si $Z_e=100\,Z_s$.}
+  \dessin{Physique/cascade_charge}
+  \voir{elec-cascade, elec-ali-suiveur, elec-adaptation, ligne-adaptation}
+  \motscles{adaptation, suiveur, pont diviseur, impédance d'entrée, étage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cascade-bande}{Bande d'étages identiques}
+  \nature{formule}
+  \formule{\frac{f_n}{f_1}=\sqrt{2^{1/n}-1}}
+  \texte{$n=2$ : $0{,}64$ ; $3$ : $0{,}51$ ; $4$ : $0{,}43$ ; $5$ : $0{,}39$.}
+  \texte{Un grand gain se partage : deux étages de gain $10$, ALI de $1$ MHz, passent $64$ kHz ; un seul étage de gain $100$, $10$ kHz.}
+  \texte{Étages différents, temps de montée :}
+  \formule{t_m\approx\sqrt{\sum_{k=1}^{n}t_k^2}}
+  \condition{passe-bas du premier ordre, sans effet de charge.}
+  \avec{$f_1$ coupure à $-3$ dB d'un étage, $f_n$ celle de l'ensemble ; $t_k$ temps de montée de l'étage $k$.}
+  \dessin{Physique/cascade_bande}
+  \voir{elec-ali-gain-bande, elec-cascade, auto-rapidite}
+  \motscles{bande passante, étages, temps de montée, produit gain-bande}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-matrices}{Quadripôle : quatre matrices}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Matrice}{Définition}{Se mesure ; sert à}
+  \ligne{Impédance}{}{\begin{pmatrix}v_1\\ v_2\end{pmatrix}=\begin{pmatrix}Z_{11}&Z_{12}\\ Z_{21}&Z_{22}\end{pmatrix}\begin{pmatrix}i_1\\ i_2\end{pmatrix}}{À vide ; série}
+  \ligne{Admittance}{}{\begin{pmatrix}i_1\\ i_2\end{pmatrix}=\begin{pmatrix}Y_{11}&Y_{12}\\ Y_{21}&Y_{22}\end{pmatrix}\begin{pmatrix}v_1\\ v_2\end{pmatrix}}{En court-circuit ; parallèle}
+  \ligne{Hybride}{}{\begin{pmatrix}v_1\\ i_2\end{pmatrix}=\begin{pmatrix}H_{11}&H_{12}\\ H_{21}&H_{22}\end{pmatrix}\begin{pmatrix}i_1\\ v_2\end{pmatrix}}{Entrée en courant, sortie en tension ; transistor}
+  \ligne{Chaîne}{}{\begin{pmatrix}v_1\\ i_1\end{pmatrix}=\begin{pmatrix}A&B\\ C&D\end{pmatrix}\begin{pmatrix}v_2\\-i_2\end{pmatrix}}{Cascade}
+  \texte{Un coefficient se lit en annulant l'autre variable : $\frac1A=\frac{v_2}{v_1}$ à vide, $Z_{11}=\frac{v_1}{i_1}$ à vide, $H_{21}=\frac{i_2}{i_1}$ en court-circuit ($\beta$ d'un transistor).}
+  \condition{réciproque (sans source liée) : $Z_{12}=Z_{21}$, $Y_{12}=Y_{21}$, $H_{12}=-H_{21}$, $AD-BC=1$. Symétrique : $Z_{11}=Z_{22}$, $A=D$.}
+  \avec{les deux courants entrent ; $-i_2$ sort, vers l'étage suivant.}
+  \dessin{Physique/quadripole_conventions}
+  \voir{quadripole-associations, quadripole-usuels, quadripole-parametres-s}
+  \motscles{matrice de chaîne, matrice de transfert, ABCD, hybride, réciprocité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-associations}{Associer des quadripôles}
+  \nature{formule}
+  \niveau{L3}
+  \formule{T=T_1\,T_2\cdots T_n}
+  \colonnes{Association}{Matrice}{Ports}
+  \ligne{Cascade}{}{T=T_1\,T_2}{Sortie de l'un sur l'entrée de l'autre}
+  \ligne{Série}{}{Z=Z_1+Z_2}{Entrées en série, sorties en série}
+  \ligne{Parallèle}{}{Y=Y_1+Y_2}{Entrées en parallèle, sorties en parallèle}
+  \ligne{Série et parallèle}{}{H=H_1+H_2}{Entrées en série, sorties en parallèle}
+  \texte{L'ordre compte : $T_1T_2\neq T_2T_1$, le premier traversé est à gauche. L'effet de charge est compris.}
+  \condition{sauf en cascade : chaque port garde un courant entrant égal au courant sortant, à vérifier après l'association.}
+  \dessin{Physique/quadripole_associations}
+  \voir{quadripole-matrices, elec-technique-deux-rc, matrice-transfert}
+  \motscles{produit de matrices, cascade, rétroaction, condition de port}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-usuels}{Matrices de chaîne usuelles}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Quadripôle}{Matrice de chaîne}{}
+  \ligne{Impédance en série}{}{\begin{pmatrix}1&Z\\0&1\end{pmatrix}}{}
+  \ligne{Impédance en dérivation}{}{\begin{pmatrix}1&0\\[2pt]\frac1Z&1\end{pmatrix}}{}
+  \ligne{Cellule en L}{}{\begin{pmatrix}1+\frac{Z_1}{Z_2}&Z_1\\[4pt]\frac{1}{Z_2}&1\end{pmatrix}}{}
+  \ligne{Cellule en T}{}{\begin{pmatrix}1+\frac{Z_1}{Z_3}&Z_1+Z_2+\frac{Z_1Z_2}{Z_3}\\[4pt]\frac{1}{Z_3}&1+\frac{Z_2}{Z_3}\end{pmatrix}}{}
+  \ligne{Cellule en $\Pi$}{}{\begin{pmatrix}1+\frac{Z_2}{Z_3}&Z_2\\[4pt]\frac{Z_1+Z_2+Z_3}{Z_1Z_3}&1+\frac{Z_2}{Z_1}\end{pmatrix}}{}
+  \ligne{Transformateur idéal}{}{\begin{pmatrix}\frac{n_1}{n_2}&0\\[4pt]0&\frac{n_2}{n_1}\end{pmatrix}}{}
+  \ligne{Ligne de longueur $\ell$}{}{\begin{pmatrix}\cos k\ell&\jj Z_c\sin k\ell\\[4pt]\frac{\jj}{Z_c}\sin k\ell&\cos k\ell\end{pmatrix}}{}
+  \texte{Toutes de déterminant $1$. Les deux premières suffisent : les autres s'en déduisent par produit.}
+  \avec{ligne sans pertes d'impédance caractéristique $Z_c$, $k=\frac{2\pi}{\lambda}$.}
+  \dessin{Physique/quadripole_usuels}
+  \voir{quadripole-associations, ligne-impedance-ramenee, elec-triangle-etoile}
+  \motscles{cellule en L, cellule en T, cellule en pi, transformateur, ligne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-conversions}{Passer d'une matrice à l'autre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Depuis la chaîne}{Matrice}{}
+  \ligne{Impédance}{}{Z=\frac1C\begin{pmatrix}A&\Delta\\1&D\end{pmatrix}}{}
+  \ligne{Admittance}{}{Y=\frac1B\begin{pmatrix}D&-\Delta\\-1&A\end{pmatrix}=Z^{-1}}{}
+  \ligne{Hybride}{}{H=\frac1D\begin{pmatrix}B&\Delta\\-1&C\end{pmatrix}}{}
+  \ligne{Retour}{}{\begin{pmatrix}A&B\\ C&D\end{pmatrix}=\frac{1}{Z_{21}}\begin{pmatrix}Z_{11}&\det Z\\1&Z_{22}\end{pmatrix}}{}
+  \avec{$\Delta=AD-BC$, égal à $1$ pour un quadripôle réciproque.}
+  \voir{quadripole-matrices, quadripole-parametres-s}
+  \motscles{conversion, déterminant, impédance, admittance, hybride}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-charge}{Quadripôle entre source et charge}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\frac{v_2}{e}=\frac{Z_c}{A\,Z_c+B+Z_g\,(C\,Z_c+D)}}
+  \formule{Z_e=\frac{A\,Z_c+B}{C\,Z_c+D}\qquad Z_s=\frac{D\,Z_g+B}{C\,Z_g+A}}
+  \texte{L'impédance se transforme par une homographie, comme le rayon de courbure d'un faisceau gaussien.}
+  \texte{À vide : $\frac{v_2}{v_1}=\frac1A$. C'est là qu'on lit la fonction de transfert d'une chaîne de filtres : trois cellules RC, avec $q=\jj RC\omega$, donnent $A=1+6q+5q^2+q^3$.}
+  \avec{$Z_g$ impédance de la source $e$, $Z_c$ charge.}
+  \dessin{Physique/quadripole_charge}
+  \voir{quadripole-associations, elec-dephasage, gaussien-parametre-q}
+  \motscles{impédance ramenée, impédance de sortie, fonction de transfert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-iterative}{Impédance caractéristique d'une chaîne}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Cellule symétrique ($A=D$) : une charge $Z_c$ se retrouve à l'entrée.}
+  \formule{Z_c=\sqrt{\frac BC}\qquad\ch\gamma=A}
+  \texte{$n$ cellules identiques :}
+  \formule{T^n=\begin{pmatrix}\ch n\gamma&Z_c\,\sh n\gamma\\[4pt]\frac{\sh n\gamma}{Z_c}&\ch n\gamma\end{pmatrix}}
+  \texte{Sans pertes : $\abs A<1$, $\gamma$ imaginaire, le signal passe ; $\abs A>1$, il décroît de $\e^{-\operatorname{Re}\gamma}$ par cellule. C'est la bande passante d'un filtre en échelle.}
+  \texte{Cellules LC (bobine $L$, condensateur $C$) : $A=1-2\,\frac{\omega^2}{\omega_c^2}$, avec $\omega_c=\frac{2}{\sqrt{LC}}$.}
+  \condition{quadripôle réciproque, $A^2-BC=1$.}
+  \avec{$\gamma$ exposant de propagation par cellule. Dessin : affaiblissement et retard de phase par cellule LC.}
+  \dessin{Physique/quadripole_chaine}
+  \voir{ligne-technique-echelle, elec-technique-echelle, quadripole-usuels}
+  \motscles{impédance itérative, chaîne, échelle, bande passante, exposant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadripole-parametres-s}{Paramètres S}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{pmatrix}b_1\\ b_2\end{pmatrix}=\begin{pmatrix}S_{11}&S_{12}\\ S_{21}&S_{22}\end{pmatrix}\begin{pmatrix}a_1\\ a_2\end{pmatrix}}
+  \formule{a_k=\frac{v_k+Z_0\,i_k}{2\sqrt{Z_0}}\qquad b_k=\frac{v_k-Z_0\,i_k}{2\sqrt{Z_0}}}
+  \colonnes{Paramètre}{Depuis la matrice de transfert}{Sens}
+  \ligne{Réflexion à l'entrée}{S_{11}}{\frac{A+B/Z_0-CZ_0-D}{A+B/Z_0+CZ_0+D}}{Réflexion à l'entrée, sortie adaptée}
+  \ligne{Transmission}{S_{21}}{\frac{2}{A+B/Z_0+CZ_0+D}}{Transmission ; $\abs{S_{21}}^2$ gain en puissance}
+  \ligne{Réflexion à la sortie}{S_{22}}{\frac{-A+B/Z_0-CZ_0+D}{A+B/Z_0+CZ_0+D}}{Réflexion à la sortie, entrée adaptée}
+  \texte{Mesurés sur $50\ \Omega$ par un analyseur de réseau, là où ni court-circuit ni circuit ouvert ne sont réalisables.}
+  \condition{réciproque : $S_{12}=S_{21}$ ; sans pertes : $\abs{S_{11}}^2+\abs{S_{21}}^2=1$.}
+  \avec{$a$ ondes entrantes, $b$ sortantes, valeurs efficaces : $\abs{a}^2$ est une puissance ; $Z_0=50\ \Omega$.}
+  \dessin{Physique/quadripole_s}
+  \voir{ligne-reflexion, quadripole-matrices}
+  \motscles{matrice de répartition, scattering, analyseur de réseau, hyperfréquences}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cascade-attenuateur}{Atténuateur adapté}
+  \nature{formule}
+  \formule{k=10^{A_{\mathrm{dB}}/20}}
+  \colonnes{Cellule}{En série}{En dérivation}
+  \ligne{En T}{}{R_1=R_0\,\frac{k-1}{k+1}}{$R_2=R_0\,\frac{2k}{k^2-1}$}
+  \ligne{En $\Pi$}{}{R_2=R_0\,\frac{k^2-1}{2k}}{$R_1=R_0\,\frac{k+1}{k-1}$}
+  \texte{L'entrée et la sortie voient $R_0$ ; mis en cascade, les décibels s'ajoutent.}
+  \texte{$10$ dB sur $50\ \Omega$ : T de $26$ et $35\ \Omega$, $\Pi$ de $71$ et $96\ \Omega$.}
+  \avec{$k$ rapport des tensions ; $R_0$ impédance du système.}
+  \dessin{Physique/cascade_attenuateur}
+  \voir{quadripole-usuels, elec-decibels, ligne-adaptation}
+  \motscles{atténuateur, cellule en T, cellule en pi, 50 ohms, pad}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bruit-sources}{Bruits électroniques}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Bruit}{Valeur efficace, ou puissance}{Exemple}
+  \ligne{Thermique (Johnson)}{}{u=\sqrt{4\,k_BT\,R\,B}}{$1$ k$\Omega$ : $4{,}0\ \mathrm{nV}$ par $\sqrt{\mathrm{Hz}}$}
+  \ligne{De grenaille (Schottky)}{}{i=\sqrt{2\,e\,I\,B}}{$1$ mA : $18\ \mathrm{pA}$ par $\sqrt{\mathrm{Hz}}$}
+  \ligne{En $1/f$, et blanc}{}{e_n(f)=e_0\,\sqrt{1+\frac{f_c}{f}}}{$f_c$ de $1$ Hz à $100$ kHz}
+  \ligne{D'un condensateur échantillonné}{}{u=\sqrt{\frac{k_BT}{C}}}{$1$ pF : $63$ µV}
+  \ligne{Thermique, puissance disponible}{}{P=k_BT\,B}{$-174$ dBm par hertz}
+  \texte{Sources indépendantes : les carrés s'ajoutent. Bande $B$ d'un passe-bas du premier ordre : $\frac{\pi}{2}\,f_c=\frac{1}{4RC}$.}
+  \avec{$B$ bande en Hz ; $e$ charge élémentaire ; $e_n$ densité de bruit en tension ; $f_c$ fréquence de coude, ou de coupure à $-3$ dB. Valeurs à $290$ K.}
+  \dessin{Physique/bruit_spectre}
+  \voir{bruit-facteur, bruit-amplificateur, elec-detection-synchrone}
+  \motscles{Johnson, Nyquist, grenaille, scintillation, densité spectrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bruit-facteur}{Facteur de bruit}
+  \nature{formule}
+  \niveau{L3}
+  \formule{F=\frac{\mathrm{RSB}_{\text{entrée}}}{\mathrm{RSB}_{\text{sortie}}}=1+\frac{T_e}{T_0}\qquad F_{\mathrm{dB}}=10\log F}
+  \colonnes{Cas}{Expression}{}
+  \ligne{Atténuateur à $T_0$, perte $L$}{}{F=L}{}
+  \ligne{Signal le plus faible reçu}{}{P_{\min}\,[\text{dBm}]=-174+10\log B+F_{\mathrm{dB}}+\mathrm{RSB}_{\mathrm{dB}}}{}
+  \ligne{Mesure, source chaude puis froide}{}{F=\frac{T_c/T_0-1}{Y-1}\qquad Y=\frac{P_{\text{chaude}}}{P_{\text{froide}}}}{}
+  \texte{$1$ dB : $T_e=75$ K ; $3$ dB : $290$ K. $1$ MHz, $F=3$ dB, $10$ dB voulus : $-101$ dBm.}
+  \condition{source adaptée, à $T_0$ ; mesure : source froide à $T_0$.}
+  \avec{$\mathrm{RSB}$ rapport signal sur bruit, en puissance ; $T_e$ température de bruit, $T_0=290$ K, $T_c$ de la source chaude ; $B$ bande en Hz. Dessin : gain $20$ dB, $F=5$ dB, bande $1$ MHz ; le rapport tombe de $34$ à $29$ dB.}
+  \dessin{Physique/bruit_facteur}
+  \voir{bruit-friis, bruit-sources, onde-em-friis}
+  \motscles{noise figure, température de bruit, sensibilité, récepteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bruit-friis}{Bruit d'une chaîne, formule de Friis}
+  \nature{formule}
+  \niveau{L3}
+  \formule{F=F_1+\sum_{k=2}^{n}\frac{F_k-1}{G_1\,G_2\cdots G_{k-1}}}
+  \formule{T_e=T_1+\frac{T_2}{G_1}+\frac{T_3}{G_1G_2}+\cdots}
+  \texte{Le premier étage décide : peu bruyant, et de grand gain.}
+  \texte{Amplificateur de $1$ dB et $20$ dB de gain, puis récepteur de $10$ dB : $1{,}3$ dB. Le même derrière un câble qui perd $3$ dB : $4{,}3$ dB. L'amplificateur se met donc à l'antenne.}
+  \condition{étages adaptés ; $F$ et $G$ en rapports, jamais en dB.}
+  \avec{$F_k$ facteur de bruit, $G_k$ gain en puissance disponible, $T_k$ température de bruit de l'étage $k$.}
+  \dessin{Physique/bruit_friis}
+  \voir{bruit-facteur, cascade-effet-de-charge, onde-em-friis}
+  \motscles{facteur de bruit, chaîne de réception, préamplificateur, LNA}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bruit-amplificateur}{Bruit ramené à l'entrée}
+  \nature{formule}
+  \niveau{L3}
+  \formule{e_{\text{total}}^2=e_n^2+(R_s\,i_n)^2+4\,k_BT\,R_s}
+  \texte{Résistance de source la plus favorable :}
+  \formule{R_s=\frac{e_n}{i_n}\qquad F_{\min}=1+\frac{e_n\,i_n}{2\,k_BT}}
+  \texte{Source plus faible : un transformateur la remonte. Ajouter une résistance n'aide jamais, elle apporte son propre bruit.}
+  \avec{$e_n$ et $i_n$ densités de bruit en tension et en courant, indépendantes, lues sur la notice ; $R_s$ résistance de la source. Dessin : $4$ nV et $1$ pA par $\sqrt{\mathrm{Hz}}$, $4$ k$\Omega$ et $1{,}8$ dB.}
+  \dessin{Physique/bruit_amplificateur}
+  \voir{bruit-sources, bruit-facteur, transistor-bipolaire-ou-mos}
+  \motscles{bruit équivalent, résistance optimale, préamplificateur, capteur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Filtres d'ordre élevé}
+
+\begin{fiche}{filtre-familles}{Familles de filtres passe-bas}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Famille}{Gain ou fonction de transfert}{Caractère}
+  \ligne{Butterworth}{}{\abs{H}^2=\frac{1}{1+x^{2n}}}{Le plus plat dans la bande}
+  \ligne{Tchebychev}{}{\abs{H}^2=\frac{1}{1+\varepsilon^2\,T_n^2(x)}}{Ondulé dans la bande, plus raide}
+  \ligne{Tchebychev inverse}{}{\abs{H}^2=\frac{1}{1+\dfrac{1}{\varepsilon^2\,T_n^2(1/x)}}}{Plat dans la bande, zéros au-delà}
+  \ligne{Cauer, elliptique}{}{\abs{H}^2=\frac{1}{1+\varepsilon^2\,R_n^2(x)}}{Ondulé partout, le plus raide}
+  \ligne{Bessel}{}{H(p)=\frac{\theta_n(0)}{\theta_n(p)}}{Retard constant, forme conservée}
+  \avec{$x=\frac{\omega}{\omega_c}$ (Butterworth), $\frac{\omega}{\omega_p}$ bord de la bande ondulée, $\frac{\omega}{\omega_a}$ début de la bande coupée (inverse) ; $T_n$ polynôme de Tchebychev, $R_n$ fraction rationnelle elliptique, $\theta_n$ polynôme de Bessel.}
+  \voir{filtre-comparaison, filtre-butterworth, filtre-tchebychev, filtre-bessel, filtre-cauer}
+  \motscles{Butterworth, Tchebychev, Bessel, Cauer, réponse en fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-comparaison}{Choisir une famille : raideur ou forme}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Ordre $4$, même coupure}{Gain à $2\,\omega_c$, et dépassement sur un échelon}{Temps de réponse à $5\,\%$}
+  \ligne{Bessel}{}{-13\ \text{dB}\qquad0{,}8\,\%}{$3{,}6/\omega_c$}
+  \ligne{Butterworth}{}{-24\ \text{dB}\qquad11\,\%}{$6{,}9/\omega_c$}
+  \ligne{Tchebychev, $1$ dB}{}{-36\ \text{dB}\qquad22\,\%}{$13{,}5/\omega_c$}
+  \ligne{Cauer, $1$ dB et $40$ dB}{}{-40\ \text{dB}\qquad24\,\%}{$16{,}2/\omega_c$}
+  \texte{Plus le filtre coupe raide, plus il sonne et déforme les impulsions.}
+  \avec{passe-bas d'ordre $4$, tous à $-3$ dB en $\omega_c$. Tchebychev : $1$ dB d'ondulation ; Cauer : $1$ dB, et $40$ dB garantis au-delà.}
+  \dessin{Physique/filtre_comparaison}
+  \voir{filtre-familles, filtre-ordre, filtre-retard-groupe}
+  \motscles{choix d'un filtre, dépassement, temps de réponse, réponse indicielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-butterworth}{Filtre de Butterworth}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\abs{H}=\frac{1}{\sqrt{1+\left(\dfrac{\omega}{\omega_c}\right)^{2n}}}}
+  \texte{$-3$ dB à $\omega_c$ quel que soit $n$ ; $-20\,n$ dB par décade au-delà. Les $2n-1$ premières dérivées sont nulles à l'origine : aucune ondulation.}
+  \texte{Toutes les cellules à $\omega_c$, de facteurs de qualité :}
+  \formule{Q_k=\frac{1}{2\,\sin\dfrac{(2k-1)\,\pi}{2n}}}
+  \avec{$n$ ordre ; $k$ de $1$ à la partie entière de $\frac n2$ ; $n$ impair : une cellule du premier ordre en plus.}
+  \dessin{Physique/filtre_butterworth}
+  \voir{filtre-butterworth-cellules, filtre-poles, filtre-ordre}
+  \motscles{maximalement plat, pente, décade, facteur de qualité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-butterworth-cellules}{Polynômes de Butterworth}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Ordre}{Dénominateur de $H$, avec $p\to\frac{p}{\omega_c}$}{$Q$ des cellules}
+  \ligne{$1$}{}{p+1}{}
+  \ligne{$2$}{}{p^2+1{,}414\,p+1}{$0{,}707$}
+  \ligne{$3$}{}{(p+1)\,(p^2+p+1)}{$1$}
+  \ligne{$4$}{}{(p^2+1{,}848\,p+1)\,(p^2+0{,}765\,p+1)}{$0{,}541$ ; $1{,}307$}
+  \ligne{$5$}{}{(p+1)\,(p^2+1{,}618\,p+1)\,(p^2+0{,}618\,p+1)}{$0{,}618$ ; $1{,}618$}
+  \ligne{$6$}{}{\begin{gathered}(p^2+1{,}932\,p+1)\,(p^2+1{,}414\,p+1)\\(p^2+0{,}518\,p+1)\end{gathered}}{$0{,}518$ ; $0{,}707$ ; $1{,}932$}
+  \texte{Développés : $p^3+2p^2+2p+1$ ; $p^4+2{,}613p^3+3{,}414p^2+2{,}613p+1$ ; $p^5+3{,}236p^4+5{,}236p^3+5{,}236p^2+3{,}236p+1$.}
+  \texte{Ordre $7$ : $Q=0{,}555$ ; $0{,}802$ ; $2{,}247$. Ordre $8$ : $0{,}510$ ; $0{,}601$ ; $0{,}900$ ; $2{,}563$.}
+  \avec{numérateur $1$ : gain statique $1$.}
+  \voir{filtre-butterworth, filtre-cellules, filtre-transposition}
+  \motscles{prototype, coefficients, tables, dénominateur, facteur de qualité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-tchebychev}{Filtres de Tchebychev : cellules}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\frac{\omega_k}{\omega_p}=\sqrt{\sh^2\mu+\cos^2\theta_k}\qquad Q_k=\frac{\omega_k/\omega_p}{2\,\sh\mu\,\sin\theta_k}}
+  \colonnes{Ordre}{Ondulation $1$ dB : $\frac{\omega_k}{\omega_p}$ et $Q_k$}{Coupure à $-3$ dB}
+  \ligne{$2$}{}{(1{,}050\,;\,0{,}957)}{$1{,}218\,\omega_p$}
+  \ligne{$3$}{}{0{,}494\qquad(0{,}997\,;\,2{,}018)}{$1{,}095\,\omega_p$}
+  \ligne{$4$}{}{(0{,}529\,;\,0{,}785)\qquad(0{,}993\,;\,3{,}559)}{$1{,}053\,\omega_p$}
+  \ligne{$5$}{}{0{,}289\qquad(0{,}655\,;\,1{,}399)\qquad(0{,}994\,;\,5{,}556)}{$1{,}034\,\omega_p$}
+  \texte{Un nombre seul : cellule du premier ordre. Dénominateurs, avec $p\to\frac{p}{\omega_p}$ :}
+  \formule{p^2+1{,}098\,p+1{,}103\qquad p^3+0{,}988\,p^2+1{,}238\,p+0{,}491}
+  \texte{Ondulation $0{,}5$ dB, ordre $3$ : $0{,}626$ et $(1{,}069\,;\,1{,}706)$ ; ordre $5$ : $0{,}362$, $(0{,}690\,;\,1{,}178)$ et $(1{,}018\,;\,4{,}545)$.}
+  \avec{$\mu=\frac1n\operatorname{argsh}\frac1\varepsilon$, $\varepsilon=\sqrt{10^{A_p/10}-1}$ ($0{,}509$ pour $1$ dB, $0{,}349$ pour $0{,}5$ dB), $\theta_k=\frac{(2k-1)\pi}{2n}$ ; $\omega_p$ fin de la bande ondulée. Ordre pair : gain statique $-A_p$, maximum à $0$ dB.}
+  \dessin{Physique/filtre_tchebychev}
+  \voir{tchebychev-filtre, trigo-tchebychev, filtre-familles}
+  \motscles{ondulation, tables, pulsation des cellules, équiondulé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-poles}{Pôles : cercle ou ellipse}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Butterworth, sur un cercle ; Tchebychev, sur une ellipse :}
+  \formule{\frac{p_k}{\omega_c}=-\sin\theta_k+\jj\cos\theta_k}
+  \formule{\frac{p_k}{\omega_p}=-\sh\mu\,\sin\theta_k+\jj\,\ch\mu\,\cos\theta_k}
+  \texte{Une paire de pôles conjugués fait une cellule :}
+  \formule{\omega_k=\abs{p_k}\qquad Q_k=\frac{\abs{p_k}}{2\,\abs{\operatorname{Re}p_k}}}
+  \texte{Plus les pôles sont près de l'axe imaginaire, plus le filtre est raide, et plus il oscille.}
+  \avec{$\theta_k=\frac{(2k-1)\pi}{2n}$, $k$ de $1$ à $n$ ; $\mu=\frac1n\operatorname{argsh}\frac1\varepsilon$. Dessin : ordre $5$.}
+  \dessin{Physique/filtre_poles}
+  \voir{laplace-poles, filtre-butterworth, filtre-tchebychev}
+  \motscles{plan complexe, cercle, ellipse, stabilité, cellules}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-bessel}{Filtre de Bessel}
+  \nature{formule}
+  \niveau{L3}
+  \formule{H(p)=\frac{\theta_n(0)}{\theta_n(p)}\qquad\theta_n=(2n-1)\,\theta_{n-1}+p^2\,\theta_{n-2}}
+  \colonnes{Ordre}{$\theta_n$, retard de $1$}{Cellules, coupure à $1$}
+  \ligne{$2$}{}{p^2+3p+3}{$(1{,}272\,;\,0{,}577)$}
+  \ligne{$3$}{}{p^3+6p^2+15p+15}{$1{,}323$ ; $(1{,}448\,;\,0{,}691)$}
+  \ligne{$4$}{}{p^4+10p^3+45p^2+105p+105}{$(1{,}430\,;\,0{,}522)$ ; $(1{,}603\,;\,0{,}806)$}
+  \ligne{$5$}{}{p^5+15p^4+105p^3+420p^2+945p+945}{$1{,}502$ ; $(1{,}556\,;\,0{,}564)$ ; $(1{,}755\,;\,0{,}916)$}
+  \texte{Retard de groupe constant dans la bande : une impulsion passe sans se déformer. Pour l'oscilloscope et la mesure de fronts.}
+  \texte{Coupure à $-3$ dB du polynôme : $1{,}362$ ; $1{,}756$ ; $2{,}114$ ; $2{,}427$ pour les ordres $2$ à $5$.}
+  \avec{$\theta_0=1$, $\theta_1=p+1$ ; cellules : $\left(\frac{\omega_k}{\omega_c}\,;\,Q_k\right)$, nombre seul : premier ordre. Dessin : ordre $4$.}
+  \dessin{Physique/filtre_bessel}
+  \voir{filtre-retard-groupe, filtre-familles}
+  \motscles{Thomson, retard constant, phase linéaire, impulsion, tables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-cauer}{Filtre de Cauer, elliptique}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\abs{H}^2=\frac{1}{1+\varepsilon^2\,R_n^2\!\left(\dfrac{\omega}{\omega_p}\right)}}
+  \texte{Des zéros de transmission au-delà de la bande : l'ordre le plus bas pour un gabarit donné, mais l'affaiblissement ne croît plus ensuite.}
+  \texte{Ordre $4$, $1$ dB et $40$ dB : la bande coupée commence à $1{,}52\,\omega_p$, contre $2{,}34\,\omega_p$ pour Tchebychev ; zéros à $1{,}61$ et $3{,}53\,\omega_p$.}
+  \texte{Une cellule avec un zéro à $\omega_z$ :}
+  \formule{H_k(p)=\frac{1+\dfrac{p^2}{\omega_z^2}}{1+\dfrac{p}{Q\,\omega_0}+\dfrac{p^2}{\omega_0^2}}}
+  \avec{$R_n$ fraction rationnelle elliptique, comprise entre $-1$ et $1$ dans la bande ; ses coefficients se lisent dans des tables ou se calculent.}
+  \dessin{Physique/filtre_cauer}
+  \voir{filtre-familles, filtre-ordre}
+  \motscles{elliptique, zéro de transmission, bande coupée, anti-repliement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-cellules}{Un filtre d'ordre $n$ en cellules}
+  \nature{formule}
+  \texte{$n$ pair :}
+  \formule{H(p)=\prod_{k=1}^{n/2}\frac{1}{1+\dfrac{p}{Q_k\,\omega_k}+\dfrac{p^2}{\omega_k^2}}}
+  \texte{$n$ impair : une cellule $\dfrac{1}{1+p/\omega_0}$ en plus.}
+  \texte{Les gains en décibels et les phases s'ajoutent. Aucune cellule n'a la coupure du filtre complet : à $\omega_c$, les unes compensent la surtension des autres.}
+  \texte{Ordre de montage : $Q$ croissants, pour que la surtension n'arrive qu'à la fin et ne sature rien.}
+  \condition{cellules séparées : sortie de basse impédance, ou suiveur.}
+  \avec{dessin : Butterworth d'ordre $6$, $Q=0{,}52$ ; $0{,}71$ ; $1{,}93$.}
+  \dessin{Physique/filtre_cellules}
+  \voir{elec-cascade, cascade-effet-de-charge, elec-ali-sallen-key, filtre-rauch}
+  \motscles{cascade, second ordre, mise en facteurs, biquadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-ordre}{Ordre nécessaire pour un gabarit}
+  \nature{formule}
+  \niveau{L3}
+  \formule{D=\sqrt{\frac{10^{A_a/10}-1}{10^{A_p/10}-1}}\qquad k=\frac{\omega_a}{\omega_p}}
+  \colonnes{Famille}{Ordre}{$1$ dB, $40$ dB, $k=2$}
+  \ligne{Butterworth}{}{n\geq\frac{\log D}{\log k}}{$7{,}6$, donc $8$}
+  \ligne{Tchebychev, direct ou inverse}{}{n\geq\frac{\operatorname{argch}D}{\operatorname{argch}k}}{$4{,}5$, donc $5$}
+  \ligne{Cauer}{}{n\geq\frac{K\!\left(\frac1k\right)K\!\left(\sqrt{1-\frac{1}{D^2}}\right)}{K\!\left(\sqrt{1-\frac{1}{k^2}}\right)K\!\left(\frac1D\right)}}{$3{,}3$, donc $4$}
+  \texte{Coupure d'un Butterworth qui atteint juste $A_p$ à $\omega_p$ :}
+  \formule{\omega_c=\omega_p\,\left(10^{A_p/10}-1\right)^{-\frac{1}{2n}}}
+  \avec{$A_p$ affaiblissement toléré jusqu'à $\omega_p$, $A_a$ exigé à partir de $\omega_a$, en dB ; $K$ intégrale elliptique complète de première espèce, du module écrit.}
+  \dessin{Physique/filtre_ordre}
+  \voir{filtre-gabarit, tchebychev-filtre, filtre-technique-dimensionner}
+  \motscles{ordre minimal, sélectivité, affaiblissement, intégrale elliptique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-transposition}{Du passe-bas aux autres filtres}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un seul calcul, le prototype de coupure $1$ ; puis on remplace $p$ :}
+  \colonnes{Filtre voulu}{Remplacer $p$ par}{Ordre obtenu}
+  \ligne{Passe-bas, coupure $\omega_c$}{}{\frac{p}{\omega_c}}{$n$}
+  \ligne{Passe-haut, coupure $\omega_c$}{}{\frac{\omega_c}{p}}{$n$}
+  \ligne{Passe-bande}{}{\frac{\omega_0}{\Delta\omega}\left(\frac{p}{\omega_0}+\frac{\omega_0}{p}\right)}{$2n$}
+  \ligne{Coupe-bande}{}{\frac{\Delta\omega}{\omega_0}\left(\frac{p}{\omega_0}+\frac{\omega_0}{p}\right)^{-1}}{$2n$}
+  \texte{Gabarit : le ramener d'abord au passe-bas, de sélectivité $k=\frac{\omega_p}{\omega_a}$ (passe-haut) ou $k=\frac{\Delta\omega_a}{\Delta\omega}$ (passe-bande symétrique).}
+  \avec{$\omega_0=\sqrt{\omega_1\omega_2}$, $\Delta\omega=\omega_2-\omega_1$, coupures $\omega_1<\omega_2$. Dessin : Butterworth d'ordre $3$, $\Delta\omega=\frac{\omega_0}{2}$.}
+  \dessin{Physique/filtre_transposition}
+  \voir{filtre-butterworth-cellules, elec-bode-bande}
+  \motscles{prototype, transposition de fréquence, passe-haut, passe-bande, coupe-bande}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-retard-groupe}{Retard de groupe, retard de phase}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\tau_g=-\frac{\dd\varphi}{\dd\omega}\qquad\tau_\varphi=-\frac{\varphi}{\omega}}
+  \texte{$\tau_g$ retarde l'enveloppe, $\tau_\varphi$ la porteuse. Forme conservée si le gain et $\tau_g$ sont constants dans la bande du signal, avec $\varphi(0)=0$.}
+  \colonnes{Passe-bas}{Retard de groupe}{}
+  \ligne{Premier ordre}{}{\tau_g=\frac{\tau}{1+(\tau\omega)^2}}{}
+  \ligne{Second ordre}{}{\tau_g(0)=\frac{1}{Q\,\omega_0}\qquad\tau_g(\omega_0)=\frac{2Q}{\omega_0}}{}
+  \texte{Cellules en cascade : les retards s'ajoutent.}
+  \avec{$\varphi=\arg\underline H$, en radians. Dessin : trois passe-bande identiques, $Q=3$, porteuse à $f_0=\frac{1}{T_0}$ : $\tau_g=\frac{6Q}{\omega_0}=2{,}9\,T_0$ et $\tau_\varphi=0$, seule l'enveloppe (tirets) est retardée.}
+  \dessin{Physique/filtre_retard_groupe}
+  \voir{filtre-bessel, elec-ali-dephaseur, elec-gain-phase}
+  \motscles{phase linéaire, distorsion de phase, enveloppe, temps de propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-gabarit}{Gabarit d'un filtre}
+  \nature{définition}
+  \texte{Les zones interdites à la courbe de gain. Passe-bas : quatre nombres.}
+  \texte{\textbf{Bande passante}, jusqu'à $\omega_p$ : affaiblissement d'au plus $A_p$.}
+  \texte{\textbf{Bande coupée}, à partir de $\omega_a$ : affaiblissement d'au moins $A_a$.}
+  \texte{\textbf{Sélectivité} : $k=\frac{\omega_a}{\omega_p}$ ; plus elle est proche de $1$, plus l'ordre est grand.}
+  \avec{$A=-20\log\abs{H}$ en dB. Dessin : $3$ dB, $20$ dB, $k=2$, et un Butterworth d'ordre $5$.}
+  \dessin{Physique/filtre_gabarit}
+  \voir{filtre-ordre, filtre-comparaison}
+  \motscles{cahier des charges, bande de transition, affaiblissement, sélectivité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réaliser un filtre}
+
+\begin{fiche}{filtre-rauch}{Cellule de Rauch, passe-bas}
+  \nature{formule}
+  \formule{\underline H=-\frac{R_2}{R_1}\;\frac{1}{1+\jj\dfrac{\omega}{Q\,\omega_0}-\dfrac{\omega^2}{\omega_0^2}}}
+  \formule{\omega_0=\frac{1}{\sqrt{R_2R_3C_1C_2}}\qquad Q=\sqrt{\frac{C_1}{C_2}}\;\frac{\sqrt{R_2R_3}}{R_2+R_3+\frac{R_2R_3}{R_1}}}
+  \texte{Trois résistances égales : $\omega_0=\frac{1}{R\sqrt{C_1C_2}}$, $Q=\frac13\sqrt{\frac{C_1}{C_2}}$, gain $-1$.}
+  \texte{Contre-réactions multiples, sans amplificateur de gain à régler ; pour $Q$ petit, moins de $10$.}
+  \condition{ALI idéal, bande très au-dessus de $Q\,\omega_0$.}
+  \dessin{Physique/filtre_rauch}
+  \voir{elec-ali-sallen-key, filtre-cellules}
+  \motscles{contre-réaction multiple, second ordre, filtre actif, MFB}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-sallen-key-haut}{Cellule de Sallen et Key, passe-haut}
+  \nature{formule}
+  \formule{\underline H=\frac{-K\,x^2}{1-x^2+\jj\frac xQ}\qquad x=RC\,\omega\qquad Q=\frac{1}{3-K}}
+  \texte{Résistances et condensateurs échangés par rapport au passe-bas : mêmes $\omega_0$ et $Q$.}
+  \texte{Variante à gain $1$, passe-bas, résistances égales : $\omega_0=\frac{1}{R\sqrt{C_1C_2}}$, $Q=\frac12\sqrt{\frac{C_1}{C_2}}$, avec $C_1$ relié à la sortie.}
+  \condition{composants égaux, $K<3$.}
+  \avec{$K$ gain d'un amplificateur non inverseur (triangle gris).}
+  \dessin{Physique/filtre_sallen_key_haut}
+  \voir{elec-ali-sallen-key, filtre-technique-dimensionner}
+  \motscles{filtre actif, second ordre, composants égaux, gain unité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{filtre-variable-etat}{Filtre universel, à variables d'état}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Deux intégrateurs dans une boucle ; trois filtres du second ordre à la fois :}
+  \colonnes{Sortie}{Fonction de transfert}{Gain maximal, grand $Q$}
+  \ligne{Haut}{}{\frac{V_{\text{haut}}}{V_e}=\frac{-x^2}{D}}{$Q$ ; $1$ aux hautes fréquences}
+  \ligne{Bande}{}{\frac{V_{\text{bande}}}{V_e}=\frac{-\jj x}{D}}{$Q$, en $\omega_0$}
+  \ligne{Bas}{}{\frac{V_{\text{bas}}}{V_e}=\frac1D}{$Q$ ; $1$ en continu}
+  \formule{D=1-x^2+\jj\frac xQ\qquad x=\frac{\omega}{\omega_0}}
+  \texte{$\omega_0=\frac{1}{RC}$ se règle par les intégrateurs, $Q$ à part, jusqu'à plusieurs centaines. Haut $+$ bas : coupe-bande.}
+  \avec{ALI idéaux ; $R$ et $C$ des deux intégrateurs.}
+  \dessin{Physique/filtre_variable_etat}
+  \voir{elec-ali-integrateur, auto-etat, elec-filtres-ordre-2}
+  \motscles{KHN, biquadratique, double intégrateur, réjecteur, universel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-echelle-lc}{Filtre passif en échelle LC}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Butterworth entre deux résistances égales $R$ :}
+  \formule{g_k=2\,\sin\frac{(2k-1)\,\pi}{2n}\qquad C_k=\frac{g_k}{R\,\omega_c}\qquad L_k=\frac{g_k\,R}{\omega_c}}
+  \colonnes{Ordre}{Coefficients $g_1$ à $g_n$}{}
+  \ligne{$2$}{}{1{,}414\quad1{,}414}{}
+  \ligne{$3$}{}{1\quad2\quad1}{}
+  \ligne{$4$}{}{0{,}765\quad1{,}848\quad1{,}848\quad0{,}765}{}
+  \ligne{$5$}{}{0{,}618\quad1{,}618\quad2\quad1{,}618\quad0{,}618}{}
+  \texte{$50\ \Omega$, $10$ MHz, ordre $5$ : $197$ pF, $1{,}29$ µH, $637$ pF, $1{,}29$ µH, $197$ pF.}
+  \texte{Dans la bande, la tension de sortie est la moitié de celle de la source : puissance maximale. Peu sensible aux valeurs exactes ; en puissance et en radio.}
+  \avec{condensateurs en dérivation (impairs), bobines en série (pairs).}
+  \dessin{Physique/filtre_echelle_lc}
+  \voir{quadripole-usuels, elec-adaptation, ligne-technique-echelle}
+  \motscles{échelle, bobine, adaptation, radiofréquence, coefficients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-capacites-commutees}{Capacité commutée}
+  \nature{formule}
+  \niveau{L3}
+  \texte{À chaque période d'horloge, $C$ transporte la charge $C\,(v_1-v_2)$ :}
+  \formule{\langle i\rangle=C\,f_h\,(v_1-v_2)\qquad R_{\text{éq}}=\frac{1}{C\,f_h}}
+  \texte{Intégrateur : la constante de temps devient}
+  \formule{\tau=\frac{C_2}{C\,f_h}}
+  \texte{un rapport de capacités, précis sur une puce, et une fréquence de coupure qui suit l'horloge. $1$ pF à $100$ kHz : $10$ M$\Omega$.}
+  \condition{signal lent, $f\ll f_h$ ; passe-bas anti-repliement devant.}
+  \avec{$f_h$ fréquence d'horloge, $C_2$ capacité de l'intégrateur ; les deux interrupteurs ne sont jamais fermés ensemble.}
+  \dessin{Physique/filtre_capacite_commutee}
+  \voir{elec-shannon, elec-ali-integrateur, bruit-sources}
+  \motscles{horloge, circuit intégré, résistance équivalente, transfert de charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-technique-dimensionner}{Dimensionner un filtre actif}
+  \nature{méthode}
+  \texte{1. \textbf{Gabarit} : $1$ dB jusqu'à $1$ kHz, $30$ dB dès $2{,}5$ kHz.}
+  \texte{2. \textbf{Famille} : pas d'ondulation, donc Butterworth.}
+  \texte{3. \textbf{Ordre} : $n\geq4{,}51$, donc $5$.}
+  \texte{4. \textbf{Coupure} : $f_c=1{,}145$ kHz.}
+  \texte{5. \textbf{Cellules}, dans les tables : premier ordre, $Q=0{,}618$, $Q=1{,}618$, toutes à $f_c$.}
+  \texte{6. \textbf{Composants} : $C=10$ nF, d'où $R=\frac{1}{2\pi f_cC}=13{,}9$ k$\Omega$ ; Sallen et Key, $K=3-\frac1Q$ : $1{,}38$ et $2{,}38$.}
+  \texte{7. \textbf{Vérifier} : $-1{,}0$ dB à $1$ kHz, $-33{,}9$ dB à $2{,}5$ kHz ; refaire avec les valeurs normalisées et leurs tolérances.}
+  \texte{Le gain total, $1{,}38\times2{,}38=3{,}3$, se corrige à l'entrée.}
+  \dessin{Physique/filtre_dimensionner}
+  \voir{filtre-ordre, filtre-butterworth-cellules, elec-ali-sallen-key}
+  \motscles{conception, gabarit, choix des composants, exemple}
+  \ajout
+\end{fiche}

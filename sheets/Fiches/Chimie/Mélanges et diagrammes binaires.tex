@@ -1,0 +1,226 @@
+\Formulaire{Chimie}{Thermochimie}{Mélanges et diagrammes binaires}
+
+\Rubrique{Équilibre liquide-vapeur}
+
+\begin{fiche}{melange-raoult}{Lois de Raoult et de Henry}
+  \nature{loi}
+  \colonnes{Loi}{Pression partielle}{Pour}
+  \ligne{Raoult}{}{P_i=x_i\,P_i^*(T)}{Solvant, $x_i\to1$ ; tous les constituants d'un mélange idéal}
+  \ligne{Henry}{}{P_i=K_{H,i}(T)\,x_i}{Soluté volatil ou gaz dissous, $x_i\to0$}
+  \ligne{Dalton}{}{P=\sum_iP_i\qquad P_i=y_i\,P}{Gaz parfaits}
+  \avec{$x_i$ fraction molaire dans le liquide, $y_i$ dans la vapeur ; $P_i^*$ pression de vapeur saturante du corps pur ; $K_{H,i}$ constante de Henry. Mélange idéal : $K_{H,i}=P_i^*$.}
+  \texte{$\mathrm{CO_2}$ dans l'eau à $25\ ^\circ\mathrm{C}$ : $0{,}033\ \mathrm{mol\cdot L^{-1}}$ sous $1$ bar.}
+  \dessin[.45\linewidth]{Chimie/melange_raoult_henry}
+  \motscles{pression de vapeur, gaz dissous, solubilité d'un gaz, plongée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-ebullition-rosee}{Courbes d'ébullition et de rosée}
+  \nature{formule}
+  \texte{Mélange idéal de $\mathrm{A}$ et $\mathrm{B}$, à $T$ fixée ; $x=x_A$ dans le liquide, $y=y_A$ dans la vapeur :}
+  \formule{P_{\text{ébullition}}=P_B^*+(P_A^*-P_B^*)\,x}
+  \formule{\frac{1}{P_{\text{rosée}}}=\frac{y}{P_A^*}+\frac{1-y}{P_B^*}}
+  \formule{y=\frac{\alpha\,x}{1+(\alpha-1)\,x}\qquad\alpha=\frac{P_A^*}{P_B^*}}
+  \avec{$\alpha$ volatilité relative. Figure : benzène et toluène à $90\ ^\circ\mathrm{C}$, $\alpha\approx2{,}5$. La vapeur est toujours plus riche en constituant volatil.}
+  \dessin{Chimie/melange_raoult_isotherme}
+  \motscles{isotherme, volatilité relative, bulle, rosée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-moments}{Théorème des moments, diagramme binaire}
+  \nature{formule}
+  \texte{Point $M$ de composition globale $x$ entre les deux courbes ; l'horizontale coupe l'ébullition en $x_\ell$, la rosée en $x_v$ :}
+  \formule{n_\ell\,(x-x_\ell)=n_v\,(x_v-x)}
+  \formule{\frac{n_\ell}{n}=\frac{MV}{LV}=\frac{x_v-x}{x_v-x_\ell}}
+  \avec{abscisse en fraction molaire : quantités de matière ; en fraction massique : masses. La phase la plus abondante est la plus proche de $M$.}
+  \texte{Benzène et toluène, $x=0{,}50$, $95\ ^\circ\mathrm{C}$ : $x_\ell=0{,}40$, $x_v=0{,}63$, donc $\frac{n_\ell}{n}=0{,}57$.}
+  \dessin{Chimie/melange_fuseau_isobare}
+  \voir{etat-moments}
+  \motscles{règle des leviers, fuseau, isobare, conode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-isobare}{Diagramme isobare d'un mélange idéal}
+  \nature{formule}
+  \texte{À $P$ fixée, pour chaque $T$ entre les deux températures d'ébullition :}
+  \formule{x_A=\frac{P-P_B^*(T)}{P_A^*(T)-P_B^*(T)}\qquad y_A=x_A\,\frac{P_A^*(T)}{P}}
+  \formule{P_i^*(T)=P\,\exp\left[\frac{\Delta_{\mathrm{vap}}H_i}{R}\left(\frac{1}{T_{\text{éb},i}}-\frac1T\right)\right]}
+  \avec{$x_A(T)$ courbe d'ébullition, $y_A(T)$ courbe de rosée ; $T_{\text{éb},i}$ sous $P$ ; $\Delta_{\mathrm{vap}}H_i$ constante, vapeur parfaite.}
+  \texte{Sur l'isobare, la vapeur est en haut ; sur l'isotherme, en bas.}
+  \voir{melange-moments, melange-ebullition-rosee, etat-clapeyron}
+  \motscles{fuseau, température d'ébullition, benzène, toluène}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-heteroazeotrope}{Hétéroazéotrope}
+  \nature{formule}
+  \texte{Deux liquides non miscibles, chacun pur dans sa phase : les pressions de vapeur s'ajoutent. Tant que les deux sont là :}
+  \formule{P_A^*(T_H)+P_B^*(T_H)=P\qquad y_A=\frac{P_A^*(T_H)}{P}}
+  \texte{À $P$ fixée, $v=0$ : ébullition à $T_H$ constante, plus basse que celle de chaque corps pur.}
+  \texte{Eau et toluène sous $1$ atm : $T_H=84\ ^\circ\mathrm{C}$, $y=0{,}44$ en toluène, soit $80$ \% en masse.}
+  \dessin{Chimie/melange_heteroazeotrope}
+  \voir{melange-azeotrope, melange-hydrodistillation}
+  \motscles{non miscibles, Dean-Stark, toluène, entraînement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{melange-azeotrope}{Azéotrope}
+  \nature{propriété}
+  \texte{Point où liquide et vapeur ont la même composition, à une pression donnée : le mélange bout à température constante, comme un corps pur, mais sa composition change avec la pression.}
+  \texte{Écarts positifs à la loi de Raoult ($\mathrm{A}$ et $\mathrm{B}$ s'attirent peu) : minimum de température ; éthanol et eau, $78{,}2\ ^\circ\mathrm{C}$, $95{,}6$ \% d'éthanol en masse. Écarts négatifs : maximum ; acide nitrique et eau, $120{,}5\ ^\circ\mathrm{C}$, $68$ \% en masse.}
+  \texte{La distillation simple sous cette pression ne franchit pas l'azéotrope.}
+  \dessin{Chimie/melange_azeotropes}
+  \motscles{homoazéotrope, distillation, éthanol, écart à l'idéalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{melange-distillation}{Distillation fractionnée}
+  \nature{propriété}
+  \texte{Chaque plateau vaporise puis condense : une marche entre les deux courbes, enrichie en constituant volatil. En haut de colonne : le corps, ou l'azéotrope, de plus basse température d'ébullition ; au fond, celui de plus haute.}
+  \formule{\text{Nombre minimal d'étages (Fenske)}:\quad N=\frac{\ln\left(\frac{x_d}{1-x_d}\,\frac{1-x_f}{x_f}\right)}{\ln\alpha}}
+  \condition{reflux total, volatilité relative $\alpha$ constante.}
+  \avec{$x_d$, $x_f$ fractions molaires en constituant volatil, en tête et au fond ; $N$ compte le bouilleur.}
+  \dessin{Chimie/melange_distillation}
+  \motscles{colonne, plateau théorique, Fenske, reflux}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équilibre solide-liquide}
+
+\begin{fiche}{melange-schroder}{Liquidus d'un solide pur}
+  \nature{formule}
+  \texte{Solides non miscibles, liquide idéal ; équation de Schröder et van Laar :}
+  \formule{\ln x_A=\frac{\Delta_{\mathrm{fus}}H_A}{R}\left(\frac{1}{T_{\mathrm{fus},A}}-\frac1T\right)}
+  \texte{Eutectique : les deux liquidus se coupent ; liquide et deux solides coexistent, $v=0$ à pression fixée.}
+  \texte{Naphtalène et biphényle : $x_N=0{,}44$, $T_E=41\ ^\circ\mathrm{C}$ par le calcul, $39\ ^\circ\mathrm{C}$ environ par la mesure.}
+  \avec{$x_A$ fraction molaire de $\mathrm{A}$ dans le liquide ; $\Delta_{\mathrm{fus}}H_A$ en $\mathrm{J\cdot mol^{-1}}$, supposée constante.}
+  \dessin{Chimie/melange_eutectique}
+  \motscles{eutectique, fusion, solides non miscibles, Schröder}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-solution-solide}{Solution solide, miscibilité totale}
+  \nature{formule}
+  \texte{Deux mélanges idéaux, solide et liquide, en équilibre :}
+  \formule{\ln\frac{x_i^{\ell}}{x_i^{s}}=\frac{\Delta_{\mathrm{fus}}H_i}{R}\left(\frac{1}{T_{\mathrm{fus},i}}-\frac1T\right)}
+  \texte{Un seul fuseau, limité par le liquidus et le solidus. Condition usuelle : même structure et rayons proches à $15$ \% (Hume-Rothery).}
+  \dessin{Chimie/melange_cuivre_nickel}
+  \motscles{alliage, cuivre-nickel, liquidus, solidus, Hume-Rothery}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-eutectique-solvus}{Miscibilité partielle à l'état solide}
+  \nature{propriété}
+  \texte{Deux solutions solides $\alpha$ et $\beta$, limitées par le solidus et, plus bas, par le solvus. À l'eutectique, $v=0$ à pression fixée : liquide, $\alpha$ et $\beta$.}
+  \texte{Plomb et étain : $183\ ^\circ\mathrm{C}$, $61{,}9$ \% d'étain en masse ; $\alpha$ en contient au plus $19$ \%, $\beta$ au moins $97{,}5$ \%.}
+  \texte{Alliage à $40$ \%, juste sous $183\ ^\circ\mathrm{C}$, théorème des moments sur les masses :}
+  \formule{\frac{m_\alpha}{m}=\frac{97{,}5-40}{97{,}5-19}=0{,}73}
+  \dessin{Chimie/melange_plomb_etain}
+  \voir{melange-schroder, melange-moments}
+  \motscles{plomb, étain, soudure, solvus, eutectique, alliage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-analyse-thermique}{Courbes de refroidissement}
+  \nature{propriété}
+  \texte{Pression fixée. Corps pur, eutectique ou composé défini : palier, $v=0$. Mélange : rupture de pente à l'apparition du premier cristal, $v=1$, puis palier eutectique.}
+  \texte{La durée du palier eutectique est la plus longue à la composition de l'eutectique (diagramme de Tammann).}
+  \dessin{Chimie/melange_analyse_thermique}
+  \motscles{analyse thermique, palier, rupture de pente, Tammann}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-compose-defini}{Composé défini}
+  \nature{définition}
+  \texte{Solide $\mathrm{A}_p\mathrm{B}_q$ de composition fixe : une verticale sur le diagramme.}
+  \texte{Fusion congruente : il fond sans se décomposer, le liquidus y passe par un maximum ; le diagramme est alors deux diagrammes à eutectique côte à côte. Fusion non congruente, seconde figure : il se décompose avant de fondre. Au palier du point péritectique $P$ : $\mathrm{AB(s)}\rightleftharpoons\mathrm{A(s)}+\text{liquide}$, $v=0$ à pression fixée.}
+  \dessin{Chimie/melange_compose_defini}
+  \dessin{Chimie/melange_peritectique}
+  \motscles{péritectique, congruent, alliage, stoechiométrie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Mélange idéal et solutions diluées}
+
+\begin{fiche}{melange-ideal}{Mélange idéal}
+  \nature{formule}
+  \colonnes{Grandeur de mélange}{Mélange idéal}{}
+  \ligne{Potentiel chimique}{}{\mu_i=\mu_i^*(T,P)+RT\ln x_i}{}
+  \ligne{Enthalpie libre de mélange}{}{\Delta_{\mathrm{mix}}G=RT\sum_in_i\ln x_i<0}{}
+  \ligne{Entropie de mélange}{}{\Delta_{\mathrm{mix}}S=-R\sum_in_i\ln x_i>0}{}
+  \ligne{Enthalpie et volume de mélange}{}{\Delta_{\mathrm{mix}}H=0,\quad\Delta_{\mathrm{mix}}V=0}{}
+  \texte{Deux corps à parts égales : $\Delta_{\mathrm{mix}}S=R\ln2=5{,}76\ \mathrm{J\cdot K^{-1}}$ par mole de mélange.}
+  \voir{thermo-melange-gaz}
+  \motscles{entropie de mélange, idéalité, potentiel chimique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-fractions}{Fractions molaires et massiques}
+  \nature{formule}
+  \formule{w_A=\frac{x_A\,M_A}{\sum_ix_i\,M_i}\qquad x_A=\frac{w_A/M_A}{\sum_iw_i/M_i}}
+  \avec{$x_i$ fractions molaires, $w_i$ fractions massiques ; $\sum x_i=\sum w_i=1$.}
+  \texte{Azéotrope éthanol et eau : $w=0{,}956$, donc $x=0{,}89$.}
+  \voir{solution-concentrations}
+  \motscles{conversion, titre massique, masse molaire}
+  \niveau{L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{melange-regulier}{Solution régulière}
+  \nature{formule}
+  \texte{Premier écart à l'idéalité, un seul paramètre $\Omega$, en $\mathrm{J\cdot mol^{-1}}$ :}
+  \formule{RT\ln\gamma_A=\Omega\,x_B^2\qquad RT\ln\gamma_B=\Omega\,x_A^2}
+  \formule{\Delta_{\mathrm{mix}}H=n\,\Omega\,x_A\,x_B}
+  \texte{Démixtion possible si $\Omega>2RT$ : température critique $T_c=\frac{\Omega}{2R}$, à $x=\frac12$. Trait plein, binodale : compositions des deux phases, aux points de la tangente commune. Tirets, spinodale, $T=4\,T_c\,x_A\,x_B$ : en dessous, le mélange se sépare sans germe.}
+  \dessin{Chimie/melange_regulier}
+  \niveau{L3}
+  \motscles{Margules, coefficient d'activité, démixtion, lacune de miscibilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-proprietes-colligatives}{Propriétés colligatives}
+  \nature{formule}
+  \texte{Soluté non volatil, solution diluée ; effets proportionnels au nombre de particules dissoutes :}
+  \colonnes{Effet}{Loi}{Eau}
+  \ligne{Élévation de la température d'ébullition}{}{\Delta T_{\text{éb}}=\frac{R\,T_{\text{éb}}^2\,M}{\Delta_{\mathrm{vap}}H}\;b}{$0{,}51\ \mathrm{K\cdot kg\cdot mol^{-1}}$}
+  \ligne{Abaissement de la température de fusion, cryoscopie}{}{\Delta T_{\mathrm{fus}}=-\frac{R\,T_{\mathrm{fus}}^2\,M}{\Delta_{\mathrm{fus}}H}\;b}{$-1{,}86\ \mathrm{K\cdot kg\cdot mol^{-1}}$}
+  \ligne{Pression osmotique, van 't Hoff}{}{\Pi=c\,R\,T}{$25$ bar pour $1\ \mathrm{mol\cdot L^{-1}}$ à $298$ K}
+  \ligne{Abaissement de la pression de vapeur}{}{\frac{P^*-P}{P^*}=x_{\text{soluté}}}{}
+  \avec{$M$ masse molaire du solvant, en $\mathrm{kg\cdot mol^{-1}}$ ; $b$ molalité des particules, tous ions comptés : deux par motif $\mathrm{NaCl}$ ; $c$ en $\mathrm{mol\cdot m^{-3}}$ si $\Pi$ est en Pa.}
+  \dessin[.35\linewidth]{Chimie/melange_osmose}
+  \motscles{ébullioscopie, cryoscopie, osmose, sel sur la route, tonométrie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{melange-lecture}{Lire un diagramme binaire}
+  \nature{méthode}
+  \texte{\textbf{1.} Nommer chaque domaine : une phase, $v=2$ à pression fixée ; deux phases, $v=1$ ; horizontale à trois phases, $v=0$. \textbf{2.} Placer $M$, composition globale : il se déplace à la verticale quand on chauffe. \textbf{3.} À deux phases, tracer l'horizontale : ses extrémités donnent les compositions. \textbf{4.} Théorème des moments pour les quantités.}
+  \voir{melange-moments, thermochimie-variance}
+  \motscles{variance, domaine, composition, refroidissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-hydrodistillation}{Entraînement à la vapeur}
+  \nature{méthode}
+  \texte{Un corps $\mathrm{A}$ peu volatil et non miscible à l'eau distille avec elle en dessous de $100\ ^\circ\mathrm{C}$. La vapeur donne le rapport des masses recueillies :}
+  \formule{\frac{m_A}{m_{\text{eau}}}=\frac{P_A^*\,M_A}{P_{\text{eau}}^*\,M_{\text{eau}}}}
+  \texte{Huile essentielle, $P_A^*=0{,}02$ bar vers $99\ ^\circ\mathrm{C}$, $M_A=136\ \mathrm{g\cdot mol^{-1}}$ :}
+  \formule{\frac{m_A}{m_{\text{eau}}}=\frac{0{,}02\times136}{0{,}98\times18}=0{,}15}
+  \texte{Une masse molaire élevée compense une faible volatilité.}
+  \voir{melange-heteroazeotrope}
+  \motscles{hydrodistillation, huile essentielle, lavande, vapeur d'eau}
+  \niveau{L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{melange-osmose-inverse}{Pression pour dessaler l'eau de mer}
+  \nature{méthode}
+  \texte{Osmose inverse : appliquer sur la solution une pression supérieure à $\Pi$. Eau de mer : $35$ g de $\mathrm{NaCl}$ par litre, deux ions par motif, $298$ K.}
+  \formule{c=2\times\frac{35}{58{,}4}=1{,}20\ \mathrm{mol\cdot L^{-1}}}
+  \formule{\Pi=1{,}20\cdot10^3\times8{,}314\times298=30\ \mathrm{bar}}
+  \texte{En pratique, $50$ à $70$ bar. Travail minimal : $\Pi\,V=0{,}8\ \mathrm{kWh}$ par mètre cube.}
+  \motscles{dessalement, osmose inverse, eau de mer}
+  \ajout
+\end{fiche}

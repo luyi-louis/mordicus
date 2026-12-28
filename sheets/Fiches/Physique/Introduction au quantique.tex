@@ -1,0 +1,638 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Quantique et atomes}{Introduction au quantique}
+
+\Rubrique{Photon}
+
+\begin{fiche}{quantique-planck-einstein}{Relations de Planck-Einstein}
+  \nature{loi}
+  \niveau{L1}
+  \colonnes{Grandeur du photon}{Expression}{}
+  \ligne{Énergie}{}{E=h\,\nu=\hbar\,\omega=\frac{h\,c}{\lambda}}{}
+  \ligne{Quantité de mouvement}{}{\vv p=\hbar\,\vv k\qquad p=\frac{h}{\lambda}}{}
+  \ligne{Lien entre les deux}{}{E=p\,c}{}
+  \ligne{En pratique}{}{E\,(\mathrm{eV})=\frac{1240}{\lambda\,(\mathrm{nm})}}{}
+  \texte{À gauche une grandeur de particule, à droite une grandeur d'onde : $h$ fait le lien. Un photon a une impulsion sans avoir de masse.}
+  \condition{onde électromagnétique dans le vide.}
+  \avec{$\omega$ pulsation, $\vv k$ vecteur d'onde ; $h=6{,}626\cdot10^{-34}\ \mathrm{J\cdot s}$, $\hbar=\frac{h}{2\pi}=1{,}055\cdot10^{-34}\ \mathrm{J\cdot s}$. Photon vert, $550$ nm : $2{,}25$ eV.}
+  \voir{constantes-universelles, optique-spectre-visible}
+  \motscles{énergie d'un photon, constante de Planck, impulsion, eV}
+\end{fiche}
+
+\begin{fiche}{quantique-photoelectrique}{Effet photoélectrique}
+  \nature{loi}
+  \niveau{L1}
+  \formule{h\,\nu=W_s+E_{c,\max}}
+  \formule{e\,U_0=E_{c,\max}\qquad\nu_s=\frac{W_s}{h}}
+  \texte{Sous le seuil $\nu_s$, aucun électron, même en pleine lumière. Au-dessus, le nombre d'électrons suit l'éclairement ; leur énergie ne dépend que de $\nu$.}
+  \avec{$W_s$ travail de sortie du métal : césium $2{,}14$ eV (seuil $579$ nm), sodium $2{,}4$ eV, zinc $4{,}3$ eV (seuil $288$ nm) ; $U_0$ tension d'arrêt, en valeur absolue.}
+  \dessin{Physique/quantique_photoelectrique}
+  \voir{quantique-millikan}
+  \motscles{travail d'extraction, seuil, potentiel d'arrêt, Einstein}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-millikan}{Mesurer la constante de Planck, droite de Millikan}
+  \nature{formule}
+  \niveau{L1}
+  \formule{e\,U_0=E_{c,\max}=h\,(\nu-\nu_s)}
+  \formule{h=6{,}626\cdot10^{-34}\ \mathrm{J\cdot s}=4{,}136\cdot10^{-15}\ \mathrm{eV\cdot s}}
+  \texte{On éclaire le métal avec plusieurs raies et l'on relève la tension d'arrêt : une droite, dont la pente, $h$, est la même pour tous les métaux. Où elle coupe l'axe des fréquences, on lit le seuil $\nu_s$.}
+  \avec{$U_0$ tension d'arrêt, en valeur absolue ; $\nu_s=\frac{W_s}{h}$, $W_s$ travail de sortie.}
+  \dessin{Physique/quantique_photoelectrique_droites}
+  \voir{quantique-photoelectrique}
+  \motscles{pente, travail d'extraction, tension d'arrêt, constante de Planck}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-compton}{Effet Compton}
+  \nature{formule}
+  \formule{\lambda'-\lambda=\frac{h}{m_e\,c}\,(1-\cos\theta)}
+  \condition{électron au repos et libre.}
+  \texte{Conservation de l'énergie et de l'impulsion d'un choc entre deux particules : le photon a bien une impulsion $\frac h\lambda$. L'écart ne dépend ni de $\lambda$ ni de la matière.}
+  \avec{$\theta$ angle de déviation du photon ; $\lambda_C=\frac{h}{m_e\,c}=2{,}426$ pm, longueur d'onde de Compton.}
+  \dessin{Physique/quantique_compton}
+  \motscles{diffusion, rayons X, longueur d'onde de Compton, choc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-flux-photons}{Flux de photons, force d'un faisceau}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\Phi_\gamma=\frac{\mathcal P}{h\,\nu}=\frac{\mathcal P\,\lambda}{h\,c}}
+  \formule{F=\frac{\mathcal P}{c}\ \text{(absorbé)}\qquad F=\frac{2\,\mathcal P}{c}\ \text{(réfléchi)}}
+  \texte{Laser de $1$ mW à $633$ nm : $3{,}2\cdot10^{15}$ photons par seconde, une force de $3{,}3$ pN.}
+  \avec{$\Phi_\gamma$ photons par seconde ; $\mathcal P$ puissance, en watts ; incidence normale.}
+  \dessin{Physique/quantique_force_faisceau}
+  \motscles{nombre de photons, pression de radiation, laser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-rayons-x}{Spectre d'un tube à rayons X}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\lambda_{\min}=\frac{h\,c}{e\,U}\qquad\lambda_{\min}\,(\mathrm{nm})=\frac{1240}{U\,(\mathrm V)}}
+  \formule{h\,\nu_{K_\alpha}\simeq\frac34\,E_I\,(Z-1)^2\quad\text{(loi de Moseley)}}
+  \texte{\textbf{Fond continu} : électrons freinés dans l'anode ; il s'arrête net à $\lambda_{\min}$, quand un électron donne toute son énergie à un seul photon. \textbf{Raies} : un électron arraché à la couche $K$ est remplacé par un de la couche $L$ ($K_\alpha$) ou $M$ ($K_\beta$) ; elles ne dépendent que du métal.}
+  \avec{$U$ tension du tube ; $Z$ numéro atomique de l'anode ; $Z-1$ : l'autre électron $K$ cache une charge ; $E_I=13{,}6$ eV. Cuivre : $8{,}00$ keV, pour $8{,}05$ mesurés ($154{,}2$ pm). Figure : cuivre, $35$ kV.}
+  \dessin{Physique/quantique_rayons_x}
+  \voir{cristal-bragg, quantique-photoelectrique, quantique-rydberg}
+  \motscles{Duane-Hunt, Moseley, freinage, K alpha, anode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-photon}{Photon}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Particule élémentaire de masse nulle et de charge nulle, qui va à $c$ dans le vide : l'aspect corpusculaire de la lumière. Il n'existe jamais au repos ; émis ou absorbé, il apparaît ou disparaît en entier.}
+  \motscles{quantum, lumière, corpuscule, masse nulle}
+\end{fiche}
+
+\Rubrique{Ondes de matière}
+
+\begin{fiche}{quantique-de-broglie}{Relation de De Broglie}
+  \nature{loi}
+  \niveau{L1}
+  \formule{\lambda=\frac hp\qquad\nu=\frac Eh}
+  \colonnes{Particule}{Longueur d'onde}{Exemple}
+  \ligne{Masse $m$, vitesse $v\ll c$}{}{\frac{h}{m\,v}}{bille de $1$ g à $1\ \mathrm{m\cdot s^{-1}}$ : $7\cdot10^{-31}$ m}
+  \ligne{Énergie cinétique $E_c$}{}{\frac{h}{\sqrt{2\,m\,E_c}}}{neutron de $25$ meV : $0{,}18$ nm}
+  \ligne{Charge $q$, tension $U$}{}{\frac{h}{\sqrt{2\,m\,q\,U}}}{électron, $100$ V : $0{,}123$ nm}
+  \ligne{Relativiste}{}{\frac{h\,c}{\sqrt{E_c\,(E_c+2\,m\,c^2)}}}{électron, $100$ kV : $3{,}70$ pm}
+  \ligne{Gaz à $T$}{}{\frac{h}{\sqrt{2\pi\,m\,k_{\mathrm B}T}}}{hélium, $300$ K : $50$ pm}
+  \texte{À toute particule est associée une onde. Elle interfère et se diffracte dès que l'obstacle est de la taille de $\lambda$. $\lambda=c\,T$ est faux pour une particule massive : elle ne va pas à $c$.}
+  \motscles{dualité onde-corpuscule, onde de matière, microscope électronique}
+\end{fiche}
+
+\begin{fiche}{quantique-dispersion-matiere}{Vitesses d'une onde de matière}
+  \nature{formule}
+  \formule{\omega=\frac{\hbar\,k^2}{2\,m}}
+  \formule{v_\varphi=\frac{\hbar\,k}{2\,m}=\frac v2\qquad v_g=\frac{\hbar\,k}{m}=v}
+  \condition{particule libre, non relativiste.}
+  \texte{La particule va à la vitesse de groupe. Le vide est dispersif pour elle : son paquet d'ondes s'étale.}
+  \formule{\sigma_X(t)=\sigma_0\,\sqrt{1+\left(\frac{\hbar\,t}{2\,m\,\sigma_0^2}\right)^2}}
+  \avec{$v$ vitesse de la particule ; dernière formule : paquet gaussien, d'écart type $\sigma_0$ en position à $t=0$. Figure : $t_0=\frac{2m\sigma_0^2}{\hbar}$, soit $1{,}7\cdot10^{-16}$ s pour un électron et $\sigma_0=0{,}1$ nm.}
+  \dessin{Physique/quantique_etalement}
+  \voir{mq-propagateur}
+  \motscles{relation de dispersion, vitesse de groupe, étalement, paquet d'ondes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-davisson-germer}{Expérience de Davisson et Germer}
+  \nature{loi}
+  \formule{a\,\sin\theta=n\,\lambda\qquad\lambda=\frac{h}{\sqrt{2\,m\,e\,U}}}
+  \texte{Des électrons lents, tombant droit sur un cristal de nickel, repartent surtout à certains angles, comme une lumière diffractée par un réseau. $a=0{,}215$ nm, $U=54$ V : $\lambda=0{,}167$ nm, $\theta=51$° prévu, $50$° mesuré.}
+  \avec{$a$ distance entre rangées d'atomes en surface, $n$ entier.}
+  \dessin{Physique/quantique_davisson}
+  \motscles{diffraction des électrons, cristal, nickel, preuve expérimentale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-young-particules}{Fentes d'Young, particule par particule}
+  \nature{propriété}
+  \texte{Chaque particule fait un seul impact, imprévisible ; les impacts accumulés dessinent les franges, d'interfrange $\frac{\lambda D}{a}$. Chaque particule interfère donc avec elle-même. Chercher par quelle fente elle passe efface les franges.}
+  \avec{figure : $30$, $200$ puis $1000$ impacts, tirés selon la densité $|\psi|^2$.}
+  \dessin{Physique/quantique_impacts}
+  \voir{young-eclairement, mq-postulats}
+  \motscles{dualité, interférences, électron unique, photon unique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fonction d'onde}
+
+\begin{fiche}{quantique-fonction-onde}{Fonction d'onde, règle de Born}
+  \nature{loi}
+  \formule{p_X(x)=\abs{\psi(x,t)}^2}
+  \formule{\Pro(a\leq X\leq b)=\int_a^b\abs{\psi(x,t)}^2\,\dd x}
+  \formule{\int_{-\infty}^{+\infty}\abs{\psi(x,t)}^2\,\dd x=1}
+  \texte{$X$ est la position mesurée, une variable aléatoire ; $x$ une valeur possible. $\abs{\psi}^2$ est une densité, pas une probabilité : c'est $\abs{\psi}^2\,\dd x$ qui en est une.}
+  \avec{$\psi$ complexe, en $\mathrm{m^{-1/2}}$ à une dimension, en $\mathrm{m^{-3/2}}$ à trois, où $\dd\Pro=\abs{\psi}^2\,\dd V$. Figure : boîte, état $n=2$ ; aire bleue, $\Pro(0{,}15\,L\leq X\leq0{,}35\,L)=0{,}35$.}
+  \dessin{Physique/quantique_densite}
+  \voir{mq-postulats, mq-representations}
+  \motscles{amplitude de probabilité, normalisation, Born, densité de présence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-schrodinger}{Équation de Schrödinger}
+  \nature{loi}
+  \formule{\ii\,\hbar\,\frac{\dpar\psi}{\dpar t}=-\frac{\hbar^2}{2\,m}\,\lap\psi+V\,\psi}
+  \condition{particule non relativiste, sans spin.}
+  \avec{$V$ énergie potentielle, en joules. Convention de la mécanique quantique : onde $\e^{\ii(kx-\omega t)}$, au signe contraire de celle des autres ondes de cette application.}
+  \voir{mq-operateurs, mq-evolution}
+  \motscles{évolution, hamiltonien, équation d'onde, linéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-etats-stationnaires}{États stationnaires}
+  \nature{formule}
+  \formule{\psi(x,t)=\varphi(x)\,\e^{-\ii Et/\hbar}}
+  \formule{-\frac{\hbar^2}{2\,m}\,\frac{\dd^2\varphi}{\dd x^2}+V(x)\,\varphi=E\,\varphi}
+  \colonnes{$V$ constant}{Nombre d'onde}{Solution}
+  \ligne{Là où $E>V$}{}{k=\frac{\sqrt{2\,m\,(E-V)}}{\hbar}}{$\varphi=A\,\e^{\ii kx}+B\,\e^{-\ii kx}$}
+  \ligne{Là où $E<V$}{}{\kappa=\frac{\sqrt{2\,m\,(V-E)}}{\hbar}}{$\varphi=A\,\e^{\kappa x}+B\,\e^{-\kappa x}$}
+  \condition{$V$ ne dépend pas du temps.}
+  \texte{Énergie bien définie, densité $\abs{\varphi(x)}^2$ immobile. La fonction d'onde oscille là où $E>V$, s'éteint sur $\frac1\kappa$ là où $E<V$.}
+  \motscles{indépendante du temps, énergie, onde évanescente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-superposition}{Superposition de deux états}
+  \nature{formule}
+  \formule{\psi=c_1\,\varphi_1\,\e^{-\ii E_1t/\hbar}+c_2\,\varphi_2\,\e^{-\ii E_2t/\hbar}}
+  \formule{\Pro(E=E_n)=\abs{c_n}^2\qquad\abs{c_1}^2+\abs{c_2}^2=1}
+  \texte{La densité de présence oscille à la fréquence de Bohr, $\nu=\frac{\abs{E_2-E_1}}{h}$.}
+  \avec{$\varphi_1$, $\varphi_2$ états stationnaires normalisés, d'énergies différentes ; $E$ énergie mesurée, variable aléatoire. Figure : boîte, $\varphi_1$ et $\varphi_2$ à parts égales, $T=\frac1\nu$.}
+  \dessin{Physique/quantique_battement}
+  \voir{mq-evolution, mq-bloch}
+  \motscles{fréquence de Bohr, combinaison linéaire, battements quantiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-courant}{Courant de probabilité}
+  \nature{formule}
+  \formule{\vv J=\frac{\hbar}{2\,\ii\,m}\left(\psi^*\,\grad\psi-\psi\,\grad\psi^*\right)}
+  \formule{\frac{\dpar\abs{\psi}^2}{\dpar t}+\dive\vv J=0}
+  \formule{\vv J=\abs{A}^2\,\frac{\hbar\,\vv k}{m}\quad\text{pour }\psi=A\,\e^{\ii(\vv k\cdot\vv r-\omega t)}}
+  \texte{Densité multipliée par la vitesse. Nul pour une fonction d'onde réelle, donc dans un état lié stationnaire à une dimension.}
+  \avec{$\vv J$ en $\mathrm{s^{-1}}$ à une dimension, en $\mathrm{m^{-2}\cdot s^{-1}}$ à trois.}
+  \motscles{conservation de la probabilité, flux, équation locale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-raccordement}{Raccordement de la fonction d'onde}
+  \nature{propriété}
+  \texte{$\varphi$ est toujours continue. $\varphi'$ l'est aussi si le saut de $V$ est fini ; elle saute au bord d'un puits infini, où $\varphi=0$. Un état lié s'annule à l'infini : c'est ce qui quantifie son énergie.}
+  \dessin{Physique/quantique_raccordement}
+  \voir{quantique-puits-delta}
+  \motscles{continuité, condition aux limites, marche de potentiel}
+  \ajout
+\end{fiche}
+
+\Rubrique{Indétermination}
+
+\begin{fiche}{quantique-heisenberg}{Inégalités de Heisenberg}
+  \nature{loi}
+  \niveau{L1}
+  \formule{\Delta x\,\Delta p_x\geq\frac\hbar2}
+  \texte{De même selon $y$ et selon $z$. Aucun état n'a à la fois une position et une impulsion parfaitement définies selon le même axe. Selon deux axes différents, $x$ et $p_y$, rien ne l'interdit.}
+  \avec{$\Delta x=\sigma_X$ et $\Delta p_x$ écarts types de la position et de l'impulsion mesurées. Égalité pour un paquet gaussien, celui de la figure.}
+  \dessin{Physique/quantique_paquet}
+  \voir{mq-heisenberg-general}
+  \motscles{principe d'incertitude, indétermination, position, impulsion}
+\end{fiche}
+
+\begin{fiche}{quantique-energie-temps}{Relation énergie-durée}
+  \nature{loi}
+  \niveau{L1}
+  \formule{\Delta E\,\Delta t\geq\frac\hbar2}
+  \formule{\Delta\nu=\frac{1}{2\pi\,\tau}}
+  \texte{Un état qui ne dure pas n'a pas d'énergie bien définie. Raie du sodium, $\tau=16{,}2$ ns : largeur naturelle $\Delta\nu=9{,}8$ MHz.}
+  \avec{$\Delta t$ durée caractéristique d'évolution du système ; seconde formule : largeur à mi-hauteur d'une raie émise par un niveau de durée de vie $\tau$ vers un niveau stable.}
+  \voir{source-largeur-de-raie, mq-heisenberg-general, mq-emission-spontanee}
+  \motscles{largeur naturelle, durée de vie, raie spectrale}
+\end{fiche}
+
+\begin{fiche}{quantique-confinement}{Énergie minimale de confinement}
+  \nature{formule}
+  \niveau{L1}
+  \formule{E_{c}\geq\frac{\hbar^2}{8\,m\,(\Delta x)^2}}
+  \texte{Enfermer une particule lui donne de l'énergie : d'autant plus qu'elle est légère et la boîte petite. Électron dans $\Delta x=0{,}1$ nm : $1$ eV ; proton dans $1$ fm : $5$ MeV. Ce sont les échelles de la chimie et du noyau.}
+  \condition{impulsion moyenne nulle, non relativiste, une dimension.}
+  \dessin{Physique/quantique_confinement}
+  \voir{quantique-methode-minimum, mq-variation}
+  \motscles{énergie de point zéro, boîte, ordre de grandeur, stabilité de l'atome}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-consequences-heisenberg}{Conséquences des inégalités de Heisenberg}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Aucun corps n'est immobile, même à $0$ K : on connaîtrait à la fois sa position et son impulsion. L'hélium reste liquide au zéro absolu, sous la pression ordinaire.}
+  \texte{Aucune onde n'est purement monochromatique : il lui faudrait durer toujours.}
+  \motscles{agitation à zéro kelvin, point zéro, onde monochromatique}
+\end{fiche}
+
+\begin{fiche}{quantique-incertitude-indetermination}{Incertitude ou indétermination}
+  \nature{définition}
+  \niveau{L1}
+  \texte{\textbf{Incertitude} : imprécision d'une mesure, due à l'appareil ou à l'opérateur ; on peut la réduire.}
+  \texte{\textbf{Indétermination} : dispersion propre à l'état quantique, présente avant toute mesure et même avec un appareil parfait. Le mot juste pour Heisenberg est le second.}
+  \motscles{mesure, dispersion, erreur, principe}
+\end{fiche}
+
+\Rubrique{Puits, marches et barrières}
+
+\begin{fiche}{quantique-puits-infini}{Puits de potentiel infini}
+  \nature{formule}
+  \formule{E_n=n^2\,\frac{h^2}{8\,m\,L^2}=n^2\,\frac{\pi^2\,\hbar^2}{2\,m\,L^2}\qquad n\geq1}
+  \formule{\varphi_n(x)=\sqrt{\frac2L}\,\sin\left(\frac{n\,\pi\,x}{L}\right)\qquad0\leq x\leq L}
+  \texte{L'énergie n'est jamais nulle, $\varphi_n$ s'annule $n-1$ fois dans le puits. Électron : $E_1=0{,}38$ eV pour $L=1$ nm.}
+  \texte{Boîte à trois dimensions : $E=\frac{h^2}{8\,m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}+\frac{n_z^2}{c^2}\right)$.}
+  \dessin{Physique/quantique_puits_infini}
+  \voir{quantique-boite-cubique, mq-technique-decomposer}
+  \motscles{quantification, boîte, niveaux, puits quantique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-boite-cubique}{Boîte cubique, niveaux dégénérés}
+  \nature{formule}
+  \formule{E=E_0\left(n_x^2+n_y^2+n_z^2\right)\qquad E_0=\frac{h^2}{8\,m\,L^2}}
+  \formule{\varphi(x,y,z)=\left(\frac2L\right)^{3/2}\sin\frac{n_x\pi x}{L}\,\sin\frac{n_y\pi y}{L}\,\sin\frac{n_z\pi z}{L}}
+  \texte{Plusieurs états de même énergie : le niveau est \textbf{dégénéré}. Permuter trois entiers différents donne $6$ états, deux entiers égaux $3$, trois égaux $1$. Grandes énergies : environ $\frac\pi6\left(\frac{E}{E_0}\right)^{3/2}$ états au-dessous de $E$.}
+  \avec{$n_x$, $n_y$, $n_z\geq1$ ; spin non compté. Dessin : un trait par état.}
+  \dessin{Physique/quantique_boite_cubique}
+  \voir{quantique-puits-infini}
+  \motscles{dégénérescence, trois dimensions, points quantiques, compter les états}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-puits-fini}{Puits de profondeur finie}
+  \nature{formule}
+  \formule{z_0=\frac{L\,\sqrt{2\,m\,V_0}}{2\,\hbar}\qquad E=V_0\left(\frac{z}{z_0}\right)^2}
+  \formule{z\,\tan z=\sqrt{z_0^2-z^2}\quad\text{(états pairs)}}
+  \formule{-\frac{z}{\tan z}=\sqrt{z_0^2-z^2}\quad\text{(états impairs)}}
+  \texte{Résolution graphique. Il y a toujours au moins un état lié ; leur nombre est $\frac{2z_0}{\pi}$, arrondi à l'entier supérieur. Niveaux plus bas que ceux du puits infini, car la fonction d'onde déborde.}
+  \condition{fond à $V=0$, $V=V_0$ hors de $[0\,;L]$, $0<E<V_0$.}
+  \avec{$z=\frac{kL}{2}$, entre $0$ et $z_0$. Figure : $z_0=4$, trois états liés, à $0{,}10$, $0{,}38$ et $0{,}81\,V_0$.}
+  \dessin{Physique/quantique_puits_fini}
+  \motscles{état lié, onde évanescente, parité, équation transcendante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-puits-delta}{Puits en delta}
+  \nature{formule}
+  \niveau{L3}
+  \formule{V(x)=-g\,\delta(x)}
+  \formule{\varphi'(0^+)-\varphi'(0^-)=-\frac{2\,m\,g}{\hbar^2}\,\varphi(0)}
+  \formule{\varphi(x)=\sqrt\kappa\;\e^{-\kappa\abs x}\qquad\kappa=\frac{m\,g}{\hbar^2}\qquad E=-\frac{m\,g^2}{2\,\hbar^2}}
+  \formule{T=\frac{1}{1+\dfrac{m\,g^2}{2\,\hbar^2\,E}}\qquad R=1-T\qquad(E>0)}
+  \texte{Un seul état lié, quelle que soit la force du puits. $T$ et $R$ sont les mêmes pour une barrière $+g\,\delta(x)$. Modèle d'un puits bien plus étroit que l'onde.}
+  \avec{$g>0$, en $\mathrm{J\cdot m}$ : profondeur multipliée par la largeur.}
+  \dessin{Physique/quantique_puits_delta}
+  \voir{dirac-definition, quantique-raccordement, quantique-puits-fini}
+  \motscles{Dirac, état lié unique, saut de la dérivée, contact}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-marche}{Marche de potentiel}
+  \nature{formule}
+  \formule{R=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2\qquad T=\frac{4\,k_1\,k_2}{(k_1+k_2)^2}=1-R}
+  \condition{$E>V_0$.}
+  \texte{Même en passant au-dessus, la particule peut être réfléchie. Si $E<V_0$ : $R=1$, mais $\abs{\psi}^2$ pénètre dans la marche, sur $\frac{1}{2\kappa}$.}
+  \avec{$k_1=\frac{\sqrt{2mE}}{\hbar}$ avant, $k_2=\frac{\sqrt{2m(E-V_0)}}{\hbar}$ après ; $R$ et $T$ probabilités de réflexion et de transmission, rapports de courants.}
+  \dessin{Physique/quantique_transmission}
+  \motscles{réflexion, transmission, seuil, coefficients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-tunnel}{Barrière, effet tunnel}
+  \nature{formule}
+  \formule{T=\frac{1}{1+\dfrac{V_0^2\,\sh^2(\kappa a)}{4\,E\,(V_0-E)}}\qquad\kappa=\frac{\sqrt{2\,m\,(V_0-E)}}{\hbar}}
+  \formule{T\simeq\frac{16\,E\,(V_0-E)}{V_0^2}\,\e^{-2\kappa a}\quad\text{si }\kappa a\gg1}
+  \texte{Une particule traverse une barrière plus haute que son énergie. Électron, $V_0-E=4$ eV : $T$ est divisé par $8$ chaque fois que $a$ augmente de $0{,}1$ nm.}
+  \texte{Si $E>V_0$ : $T=1$ quand $k_2\,a=n\,\pi$ (résonances de la figure de la marche).}
+  \avec{$a$ largeur, $V_0$ hauteur de la barrière ; $k_2=\frac{\sqrt{2m(E-V_0)}}{\hbar}$.}
+  \dessin{Physique/quantique_tunnel}
+  \voir{quantique-marche, mq-wkb, mq-double-puits, mq-gamow}
+  \motscles{microscope à effet tunnel, radioactivité alpha, transmission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-oscillateur}{Oscillateur harmonique quantique}
+  \nature{formule}
+  \formule{E_n=\left(n+\frac12\right)\hbar\,\omega\qquad n\in\mathbb N}
+  \formule{\varphi_0(x)=\left(\frac{m\,\omega}{\pi\,\hbar}\right)^{1/4}\exp\left(-\frac{m\,\omega\,x^2}{2\,\hbar}\right)}
+  \formule{\Delta x\,\Delta p_x=\left(n+\frac12\right)\hbar}
+  \texte{Niveaux équidistants, énergie de point zéro $\frac{\hbar\omega}{2}$. Vibration de la molécule HCl : $\hbar\omega=0{,}37$ eV, figée à $300$ K.}
+  \condition{$V=\frac12\,m\,\omega^2x^2$.}
+  \dessin{Physique/quantique_oscillateur}
+  \voir{mq-oscillateur-echelle, hermite-fonctions}
+  \motscles{point zéro, vibration, molécule, phonon}
+  \ajout
+\end{fiche}
+
+\Rubrique{Atome}
+
+\begin{fiche}{quantique-bohr}{Modèle de Bohr}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Grandeur}{Niveau $n$}{Hydrogène, $n=1$}
+  \ligne{Moment cinétique}{}{\sigma=m_e\,v\,r=n\,\hbar}{$1{,}055\cdot10^{-34}\ \mathrm{J\cdot s}$}
+  \ligne{Rayon}{}{r_n=\frac{n^2}{Z}\,a_0\qquad a_0=\frac{4\pi\,\varepsilon_0\,\hbar^2}{m_e\,e^2}}{$52{,}9$ pm}
+  \ligne{Vitesse}{}{v_n=\frac Zn\,\alpha\,c\qquad\alpha=\frac{e^2}{4\pi\,\varepsilon_0\,\hbar\,c}}{$2{,}19\cdot10^6\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Énergie}{}{E_n=-\frac{Z^2}{n^2}\,E_I\qquad E_I=\frac{m_e\,e^4}{8\,\varepsilon_0^2\,h^2}}{$-13{,}6$ eV}
+  \condition{un seul électron, $v\ll c$, noyau fixe de charge $Ze$.}
+  \avec{$n\geq1$ ; $Z=2$ pour $\mathrm{He^+}$ ; $E_n=-E_c=\frac{E_p}{2}$, nulle pour l'électron arraché ; $\alpha\simeq\frac{1}{137}$.}
+  \dessin{Physique/quantique_bohr}
+  \voir{atome-hydrogenoide}
+  \motscles{rayon de Bohr, énergie d'ionisation, hydrogénoïde, orbite}
+\end{fiche}
+
+\begin{fiche}{quantique-rydberg}{Raies de l'hydrogène, formule de Rydberg}
+  \nature{loi}
+  \niveau{L1}
+  \formule{\frac1\lambda=Z^2\,R_{\mathrm H}\left(\frac{1}{n^2}-\frac{1}{p^2}\right)\qquad p>n}
+  \colonnes{Série}{Premières raies (nm)}{Limite, $p\to\infty$}
+  \ligne{Lyman, $n=1$, ultraviolet}{}{121{,}6\quad102{,}6\quad97{,}3}{$91{,}2$ nm}
+  \ligne{Balmer, $n=2$, visible}{}{656{,}3\quad486{,}1\quad434{,}0\quad410{,}2}{$364{,}6$ nm}
+  \ligne{Paschen, $n=3$, infrarouge}{}{1875\quad1282\quad1094}{$820$ nm}
+  \avec{$R_{\mathrm H}=\frac{R_\infty}{1+m_e/m_p}=1{,}0968\cdot10^7\ \mathrm{m^{-1}}$, $R_\infty=\frac{E_I}{h\,c}$. Balmer et Paschen : longueurs d'onde dans l'air.}
+  \dessin{Physique/quantique_niveaux_hydrogene}
+  \voir{quantique-bohr, source-raies-usuelles, mq-structure-fine}
+  \motscles{Balmer, Lyman, Paschen, spectre d'émission, constante de Rydberg}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-transitions}{Transitions entre deux niveaux}
+  \nature{loi}
+  \niveau{L1}
+  \formule{h\,\nu=\abs{E_2-E_1}}
+  \texte{\textbf{Absorption} : le photon disparaît, l'atome monte. \textbf{Émission spontanée} : l'atome redescend seul, au hasard, après une durée moyenne $\tau$. \textbf{Émission stimulée} : un photon en fait émettre un second, identique ; c'est le principe du laser.}
+  \texte{Un choc avec un électron peut aussi faire monter l'atome, s'il apporte au moins $E_2-E_1$.}
+  \dessin{Physique/quantique_transitions}
+  \voir{laser-einstein, mq-rabi, mq-regle-or}
+  \motscles{absorption, émission spontanée, émission stimulée, laser, fréquence de Bohr}
+\end{fiche}
+
+\begin{fiche}{quantique-moment-cinetique}{Moments cinétiques de l'électron}
+  \nature{formule}
+  \colonnes{Moment}{Norme}{Projection sur un axe}
+  \ligne{Orbital}{}{\norme{\vv L}=\hbar\,\sqrt{\ell\,(\ell+1)}}{$L_z=m_\ell\,\hbar$}
+  \ligne{De spin}{}{\norme{\vv S}=\hbar\,\sqrt{s\,(s+1)}}{$S_z=m_s\,\hbar$, avec $s=\frac12$}
+  \texte{Raies permises : $\Delta\ell=\pm1$, $\Delta m_\ell=0$ ou $\pm1$, car le photon emporte un moment cinétique $\hbar$.}
+  \texte{Piège : dans l'état fondamental de l'hydrogène, $\ell=0$, le moment cinétique orbital est nul, et non $\hbar$ comme le dit Bohr.}
+  \avec{$\ell$, $m_\ell$, $m_s$ nombres quantiques.}
+  \voir{atome-moment-cinetique, atome-nombres-quantiques, quantique-spin, mq-moment-cinetique, mq-termes}
+  \motscles{règle de sélection, moment cinétique orbital, nombre quantique, projection}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-orbitale-1s}{Électron de l'hydrogène, état fondamental}
+  \nature{formule}
+  \formule{\psi_{1s}(r)=\frac{1}{\sqrt{\pi\,a_0^3}}\,\e^{-r/a_0}}
+  \formule{p_R(r)=4\pi\,r^2\,\abs{\psi_{1s}(r)}^2=\frac{4\,r^2}{a_0^3}\,\e^{-2r/a_0}}
+  \formule{\E(R)=\frac32\,a_0}
+  \texte{$\abs{\psi}^2$ est maximale au noyau, mais la distance la plus probable est $a_0$ : une coquille lointaine a plus de volume.}
+  \avec{$R$ distance mesurée de l'électron au noyau, variable aléatoire ; $r$ une valeur possible ; $a_0$ rayon de Bohr.}
+  \dessin{Physique/quantique_orbitales}
+  \voir{atome-orbitales, mq-hydrogene}
+  \motscles{densité radiale, rayon de Bohr, orbitale, distance la plus probable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-spin}{Spin de l'électron}
+  \nature{loi}
+  \niveau{L3}
+  \formule{S_z=\pm\frac\hbar2\qquad\norme{\vv S}=\frac{\sqrt3}{2}\,\hbar}
+  \formule{\vv\mu=-g\,\frac{e}{2\,m_e}\,\vv S\qquad\mu_z\simeq\mp\mu_{\mathrm B}}
+  \texte{Moment cinétique propre, sans équivalent classique. Stern et Gerlach (1922) : un jet d'atomes d'argent se sépare en deux taches, et non en une bande continue.}
+  \avec{$g\simeq2{,}002$ ; $\mu_{\mathrm B}=\frac{e\,\hbar}{2\,m_e}=9{,}274\cdot10^{-24}\ \mathrm{J\cdot T^{-1}}$ magnéton de Bohr.}
+  \dessin{Physique/quantique_stern_gerlach}
+  \voir{mq-spin-demi, mq-stern-gerlach, mq-larmor}
+  \motscles{Stern-Gerlach, magnéton de Bohr, moment magnétique, spin 1/2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-quantification}{Quantification de l'énergie}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Un électron lié n'a accès qu'à certains niveaux d'énergie, au contraire d'une planète. \textbf{État fondamental} : le plus bas, le seul stable, celui de l'atome laissé à lui-même. \textbf{État excité} : atteint si l'atome reçoit exactement l'écart d'énergie. \textbf{Ionisation} : l'électron est arraché, son énergie n'est plus quantifiée.}
+  \texte{Franck et Hertz : dans la vapeur de mercure, les électrons perdent leur énergie par paquets de $4{,}9$ eV, et le gaz émet à $254$ nm.}
+  \motscles{niveau d'énergie, état fondamental, état excité, Franck-Hertz}
+\end{fiche}
+
+\begin{fiche}{quantique-bohr-postulats}{Postulats de Bohr et leurs limites}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{1. L'électron décrit des cercles autour du noyau, sans rayonner. 2. Seules sont permises les orbites où $\sigma=n\hbar$. 3. L'énergie de l'atome ne change que par saut d'une orbite à l'autre, avec un photon émis ou absorbé.}
+  \texte{Exact pour les énergies à un électron, faux pour l'hélium et au-delà, et pour l'image d'orbite : il n'y a pas de trajectoire.}
+  \voir{quantique-bohr, quantique-transitions}
+  \motscles{Bohr 1913, moment cinétique, orbite permise}
+\end{fiche}
+
+\Rubrique{Noyau}
+
+\begin{fiche}{noyau-decroissance}{Décroissance radioactive}
+  \nature{loi}
+  \niveau{L1}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Noyaux restants}{}{N(t)=N_0\,\e^{-\lambda t}}{}
+  \ligne{Période, ou demi-vie}{}{T_{1/2}=\frac{\ln2}{\lambda}=\tau\,\ln2}{}
+  \ligne{Activité}{}{A(t)=-\frac{\dd N}{\dd t}=\lambda\,N(t)}{}
+  \ligne{Un seul noyau}{}{\Pro(D>t)=\e^{-\lambda t}}{}
+  \texte{Un noyau ne vieillit pas : sa probabilité de se désintégrer dans la seconde qui vient ne change jamais. $N(t)$ est le nombre moyen.}
+  \avec{$\lambda$ constante radioactive, en $\mathrm{s^{-1}}$ ; $\tau=1/\lambda$ ; $A$ en becquerels ; $D$ durée de vie du noyau, variable aléatoire de densité $p_D(t)=\lambda\,\e^{-\lambda t}$.}
+  \dessin[.42\linewidth]{Physique/quantique_decroissance}
+  \voir{noyau-filiation}
+  \motscles{demi-vie, activité, becquerel, constante radioactive, loi exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-filiation}{Filiation radioactive}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\frac{\dd N_2}{\dd t}=\lambda_1\,N_1-\lambda_2\,N_2}
+  \formule{A_2(t)=A_1(0)\,\frac{\lambda_2}{\lambda_2-\lambda_1}\left(\e^{-\lambda_1t}-\e^{-\lambda_2t}\right)}
+  \formule{t_{\max}=\frac{\ln(\lambda_2/\lambda_1)}{\lambda_2-\lambda_1}}
+  \texte{Père bien plus durable que le fils : au bout de quelques périodes du fils, $A_2=A_1$ (équilibre séculaire) ; dans une roche fermée, tous les descendants de l'uranium ont la même activité.}
+  \texte{Molybdène 99 ($66$ h), technétium 99m ($6{,}0$ h) : maximum à $23$ h ; on trait le générateur chaque matin.}
+  \condition{pas de fils au départ, $N_2(0)=0$ ; $\lambda_1\neq\lambda_2$.}
+  \avec{$1$ le père, $2$ le fils ; $A_i=\lambda_i\,N_i$ activités. Figure : tout le molybdène supposé donner du technétium 99m ; en fait $88$ \%.}
+  \dessin{Physique/quantique_filiation}
+  \voir{noyau-periodes}
+  \motscles{père et fils, équilibre séculaire, technétium, générateur, Bateman}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-periodes}{Périodes radioactives usuelles}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Noyau}{Période}{Usage}
+  \ligne{Uranium 238}{}{4{,}47\cdot10^9\ \text{ans}}{datation des roches}
+  \ligne{Uranium 235}{}{7{,}04\cdot10^8\ \text{ans}}{fission}
+  \ligne{Carbone 14}{}{5{,}73\cdot10^3\ \text{ans}}{archéologie}
+  \ligne{Césium 137}{}{30\ \text{ans}}{déchets}
+  \ligne{Cobalt 60}{}{5{,}3\ \text{ans}}{radiothérapie}
+  \ligne{Iode 131}{}{8{,}0\ \text{jours}}{thyroïde}
+  \ligne{Radon 222}{}{3{,}8\ \text{jours}}{gaz des sols granitiques}
+  \ligne{Fluor 18}{}{110\ \text{min}}{imagerie TEP}
+  \motscles{demi-vie, carbone 14, uranium, iode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-types}{Types de radioactivité}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Type}{Réaction}{Arrêté par}
+  \ligne{Alpha}{}{{}^{A}_{Z}\mathrm X\to{}^{A-4}_{Z-2}\mathrm Y+{}^{4}_{2}\mathrm{He}}{une feuille de papier}
+  \ligne{Bêta moins}{}{{}^{A}_{Z}\mathrm X\to{}^{A}_{Z+1}\mathrm Y+\mathrm e^-+\overline\nu_e}{quelques mm d'aluminium}
+  \ligne{Bêta plus}{}{{}^{A}_{Z}\mathrm X\to{}^{A}_{Z-1}\mathrm Y+\mathrm e^++\nu_e}{annihilation : deux photons de $511$ keV}
+  \ligne{Capture électronique}{}{{}^{A}_{Z}\mathrm X+\mathrm e^-\to{}^{A}_{Z-1}\mathrm Y+\nu_e}{}
+  \ligne{Gamma}{}{{}^{A}_{Z}\mathrm X^*\to{}^{A}_{Z}\mathrm X+\gamma}{plusieurs cm de plomb, sans arrêt net}
+  \texte{Se conservent : la charge ($Z$), le nombre de nucléons ($A$), l'énergie et l'impulsion.}
+  \dessin[.40\linewidth]{Physique/quantique_desintegrations}
+  \voir{mq-gamow, noyau-bilan}
+  \motscles{alpha, bêta, gamma, lois de Soddy, neutrino}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-energie-liaison}{Énergie de liaison d'un noyau}
+  \nature{formule}
+  \niveau{L1}
+  \formule{E_\ell=\left[Z\,m_p+(A-Z)\,m_n-m_{\text{noyau}}\right]c^2>0}
+  \formule{R\simeq r_0\,A^{1/3}\qquad r_0=1{,}2\ \mathrm{fm}}
+  \texte{Énergie à fournir pour séparer tous les nucléons. $\frac{E_\ell}{A}$ est maximale vers le fer et le nickel, $8{,}8$ MeV : la fusion des légers et la fission des lourds libèrent de l'énergie. Fission de l'uranium 235 : $200$ MeV ; fusion deutérium-tritium : $17{,}6$ MeV.}
+  \avec{$A$ nucléons, $Z$ protons ; $1\ \mathrm u=931{,}5\ \mathrm{MeV}/c^2$ ; $R$ rayon du noyau.}
+  \dessin{Physique/quantique_aston}
+  \motscles{défaut de masse, courbe d'Aston, fission, fusion, E=mc2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-bilan}{Énergie d'une réaction nucléaire}
+  \nature{formule}
+  \niveau{L2}
+  \formule{Q=\left(\sum m_{\text{avant}}-\sum m_{\text{après}}\right)c^2=\sum E_{\ell,\text{après}}-\sum E_{\ell,\text{avant}}}
+  \colonnes{Cas}{Formule}{Exemple}
+  \ligne{Alpha}{}{E_\alpha\simeq\frac{A-4}{A}\,Q}{uranium 238 : $Q=4{,}27$ MeV, $E_\alpha=4{,}20$ MeV}
+  \ligne{Bêta moins}{}{Q=\left[M(\mathrm X)-M(\mathrm Y)\right]c^2}{carbone 14 : $0{,}156$ MeV}
+  \ligne{Bêta plus}{}{Q=\left[M(\mathrm X)-M(\mathrm Y)-2\,m_e\right]c^2}{fluor 18 : $0{,}634$ MeV}
+  \ligne{Seuil, si $Q<0$}{}{E_s\simeq\abs Q\left(1+\frac{m_a}{m_X}\right)}{${}^{14}\mathrm N+\alpha\to{}^{17}\mathrm O+\mathrm p$ : $1{,}5$ MeV}
+  \texte{$Q>0$ : la réaction libère de l'énergie. Alpha : deux corps, énergie toujours la même, une raie. Bêta : trois corps, l'électron part avec une énergie quelconque entre $0$ et $Q$ ; c'est ce qui a fait inventer le neutrino.}
+  \avec{$m$ masses des noyaux ; $M$ masses des atomes, celles des tables, d'où les $2\,m_e$ ; $E_\ell$ énergies de liaison ; projectile $a$ sur noyau $X$ au repos, non relativiste. Égalité avec les énergies de liaison : mêmes nombres de protons et de neutrons avant et après.}
+  \voir{noyau-types, noyau-energie-liaison, relativite-seuil}
+  \motscles{chaleur de réaction, défaut de masse, seuil, neutrino, recul}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-weizsacker}{Formule de Weizsäcker}
+  \nature{formule}
+  \niveau{L3}
+  \formule{E_\ell=a_v\,A-a_s\,A^{2/3}-a_c\,\frac{Z\,(Z-1)}{A^{1/3}}-a_a\,\frac{(A-2Z)^2}{A}+\delta}
+  \avec{volume $a_v=15{,}8$, surface $a_s=18{,}3$, Coulomb $a_c=0{,}714$, asymétrie $a_a=23{,}2$, en MeV ; appariement $\delta=\pm\frac{12}{\sqrt A}$ MeV : plus si $Z$ et $A-Z$ sont pairs, moins s'ils sont impairs, zéro si $A$ est impair.}
+  \texte{Modèle de la goutte liquide, à $1$ \% près pour $A\geq40$.}
+  \motscles{goutte liquide, Bethe, énergie de volume, vallée de stabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-dose}{Doses de rayonnement}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Formule}{Unité}
+  \ligne{Activité}{}{A=\lambda\,N}{becquerel : $1$ désintégration par seconde}
+  \ligne{Dose absorbée}{}{D=\frac{E}{m}}{gray : $1\ \mathrm{J\cdot kg^{-1}}$}
+  \ligne{Dose équivalente}{}{H=w_R\,D}{sievert}
+  \ligne{Gamma à travers l'épaisseur $x$}{}{I(x)=I_0\,\e^{-\mu x}}{moitié : $x_{1/2}=\frac{\ln2}{\mu}$}
+  \ligne{Source ponctuelle, à $r$}{}{I\propto\frac{1}{r^2}}{s'éloigner de $2$ : quatre fois moins}
+  \texte{$w_R=1$ pour les photons et les électrons, $20$ pour les alpha. Limites par an : public, $1$ mSv hors naturel et médical ; travailleurs exposés, $20$ mSv. Environ $4$ Gy d'un coup, corps entier, sans soins : mortel une fois sur deux.}
+  \texte{Photons de $1$ MeV, épaisseur moitié : $0{,}9$ cm de plomb, $10$ cm d'eau. Se protéger : distance, durée, écran.}
+  \avec{$E$ énergie déposée dans la masse $m$ ; $\mu$ coefficient d'atténuation, faisceau étroit.}
+  \voir{noyau-decroissance, noyau-types}
+  \motscles{gray, sievert, becquerel, radioprotection, atténuation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Repères et techniques}
+
+\begin{fiche}{quantique-action}{Action caractéristique}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Quantique ou classique ? Former une action avec les grandeurs du problème et la comparer à $h$ :}
+  \formule{\mathcal A=p\,L=E\,\tau}
+  \texte{$\mathcal A$ de l'ordre de $h$ ou moins : quantique. $\mathcal A\gg h$ : la mécanique classique suffit. Cela revient à comparer la longueur d'onde $\lambda=\frac hp$ à la taille $L$.}
+  \avec{$p$, $L$, $E$, $\tau$ quantité de mouvement, longueur, énergie, durée caractéristiques ; $\mathcal A$ en $\mathrm{J\cdot s}$. Électron de l'hydrogène : $\mathcal A\simeq0{,}2\,h$ ; bille : $10^{29}\,h$.}
+  \dessin{Physique/quantique_action}
+  \motscles{limite classique, ordre de grandeur, constante de Planck}
+\end{fiche}
+
+\begin{fiche}{quantique-experiences}{Expériences fondatrices}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\begin{array}{l|l|l}\text{Année}&\text{Expérience ou idée}&\text{Ce qu'elle montre}\\ \hline 1900&\text{corps noir, Planck}&E=h\nu\\ 1905&\text{photoélectrique, Einstein}&\text{le photon}\\ 1913&\text{atome de Bohr}&\text{niveaux d'énergie}\\ 1914&\text{Franck et Hertz}&\text{niveaux, par des chocs}\\ 1922&\text{Stern et Gerlach}&\text{le spin}\\ 1923&\text{Compton}&p=h/\lambda\\ 1923&\text{De Broglie}&\text{ondes de matière}\\ 1927&\text{Davisson et Germer}&\text{électrons diffractés}\end{array}}
+  \voir{rayonnement-planck, quantique-photoelectrique}
+  \motscles{corps noir, histoire, Planck, Einstein}
+\end{fiche}
+
+\begin{fiche}{quantique-methode-orbites}{Quantifier Bohr par les ondes}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{L'onde de l'électron doit se refermer sur elle-même : un nombre entier de longueurs d'onde sur la circonférence.}
+  \formule{2\pi\,r=n\,\lambda=\frac{n\,h}{m\,v}\ \Rightarrow\ m\,v\,r=n\,\hbar}
+  \texte{Joindre la loi de Newton, $\frac{m\,v^2}{r}=\frac{e^2}{4\pi\,\varepsilon_0\,r^2}$, puis éliminer $v$ : on trouve $r_n=n^2\,a_0$.}
+  \dessin{Physique/quantique_bohr_onde}
+  \motscles{onde stationnaire, De Broglie, quantification du moment cinétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-methode-puits}{Niveaux d'un puits par les demi-longueurs d'onde}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Une onde nulle aux deux bords est une onde stationnaire, comme sur une corde :}
+  \formule{L=n\,\frac\lambda2\ \Rightarrow\ p=\frac h\lambda=\frac{n\,h}{2L}\ \Rightarrow\ E_n=\frac{p^2}{2m}=\frac{n^2\,h^2}{8\,m\,L^2}}
+  \voir{quantique-puits-infini}
+  \motscles{corde vibrante, onde stationnaire, quantification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quantique-methode-minimum}{Taille et énergie d'un état fondamental}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Écrire l'énergie avec $p\simeq\frac{\hbar}{r}$, puis chercher le minimum en $r$. Pour l'hydrogène :}
+  \formule{E(r)=\frac{\hbar^2}{2\,m_e\,r^2}-\frac{e^2}{4\pi\,\varepsilon_0\,r}}
+  \formule{\frac{\dd E}{\dd r}=0\ \Rightarrow\ r=a_0,\quad E(a_0)=-13{,}6\ \mathrm{eV}}
+  \texte{La valeur exacte est une chance ; l'ordre de grandeur ne l'est pas. L'électron ne tombe pas sur le noyau : se rapprocher coûterait trop d'énergie cinétique.}
+  \dessin{Physique/quantique_minimum}
+  \voir{mq-technique-variation}
+  \motscles{Heisenberg, minimisation, stabilité, rayon de Bohr}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyau-methode-datation}{Dater au carbone 14}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{À la mort, l'échange de carbone s'arrête : l'activité décroît depuis une valeur connue.}
+  \formule{t=\frac{T_{1/2}}{\ln2}\,\ln\frac{A_0}{A}}
+  \texte{Activité tombée à $30$ \% de celle du vivant : $t\simeq10\,000$ ans. Limite de la méthode : une dizaine de périodes.}
+  \voir{noyau-decroissance}
+  \motscles{archéologie, carbone 14, activité, âge}
+  \ajout
+\end{fiche}

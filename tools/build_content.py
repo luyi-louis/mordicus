@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Turn the LaTeX formula sheets into what the page reads: src/content/content.js and src/content/drawings.js.
+
+Usage: python3 -B tools/build_content.py <folder of the sheets> [--check] [--draft]     (--draft: a preview of unfinished sheets; faults are printed, not blocking)
+The sheets (Fiches/, Figures/, Settings/, donnees/) are the single source; nothing under src/content/ is edited by hand.
+Needs latex and dvisvgm. A drawing is redrawn only when its source or the shared style changed (cache in build/drawings/).
+"""
+# SPDX-License-Identifier: Apache-2.0
+import hashlib, html, json, re, subprocess, sys, unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent; CACHE = ROOT / "build/drawings"
+BASES = {"currentColor": (0, 0, 0), "var(--c1)": (0, 0, 255), "var(--c2)": (255, 128, 0), "var(--c3)": (220, 40, 150), "var(--c4)": (0, 140, 0), "var(--c1b)": (0, 0, 170), "var(--c5)": (205, 20, 20)}
+faults = []
+
+def argument(t, i):
+    n, j = 1, i + 1
+    while n: j += 2 if t[j] == "\\" else 1; n += (t[j-1] == "{") - (t[j-1] == "}") if t[j-1] in "{}" and t[j-2] != "\\" else 0
+    return t[i+1:j-1], j
+
+def plain(t, where):
+    """Text outside maths: the few text commands a sheet may use, French spacing, HTML escaping."""
+    out, i = [], 0
+    while i < len(t):
+        m = re.compile(r"\\(textbf|textit|emph|textsuperscript|text|og|fg|ldots|dots|\\)(?![a-zA-Z])\s*|\\([,%&_# ])").match(t, i)
+        if not m: out.append(html.escape(t[i], quote=False)); i += 1; continue
+        k, i = m[1] or m[2], m.end()
+        if k in ("textbf", "textit", "emph", "textsuperscript", "text"):
+            a, i = argument(t, i); tag = {"textbf": "b", "textsuperscript": "sup", "text": "span"}.get(k, "i"); out.append(f"<{tag}>{plain(a, where)}</{tag}>")
+        else:
+            if k == "fg": out = ["".join(out).rstrip()]
+            out.append({"og": "«\u202f", "fg": "\u202f»", ",": "\u202f", "\\": "<br>", "ldots": "…", "dots": "…", " ": " ", "&": "&amp;"}.get(k, k)); i += 2 if t[i:i+2] == "{}" else 0
+    s = "".join(out)
+    if "\\" in s: faults.append(f"{where}: text command left over: {s[max(0, s.index(chr(92))-20):][:60]!r}")
+    s = s.replace("~", "\u00a0").replace("---", "—").replace("--", "–").replace("``", "“").replace("''", "”").replace("'", "’")
+    return re.sub(r"\s+([;:!?])", "\u00a0\\1", re.sub(r"[ \t\r\n]+", " ", s)).replace("{", "").replace("}", "")
+
+def rich(t, where):
+    parts = re.split(r"(?<!\\)\$", t)
+    if len(parts) % 2 == 0: faults.append(f"{where}: unbalanced $")
+    maths = parts[1::2]  # set aside while the text is read: a formula may sit inside bold text
+    s = plain("".join(f"\x00{i // 2}\x01" if i % 2 else p for i, p in enumerate(parts)), where)
+    s = re.sub("\x00(\\d+)\x01", lambda m: f"\\({html.escape(maths[int(m[1])].strip(), quote=False)}\\)", s).strip()
+    return re.sub(r"\(?\\\((?:(?!\\\)).)*\\\)(?:[\u00a0\u202f]?[.,;:!?)»…]+)", r'<span class="nb">\g<0></span>', s, flags=re.S)  # a stop never starts a line alone
+
+def pieces(t):
+    """A formula cut at its top-level \\qquad and before its implications, so that a narrow screen stacks the parts instead of scrolling."""
+    out, depth, start, i = [], 0, 0, 0
+    while i < len(t):
+        m = re.compile(r"\\(begin|end|left|right|qquad|Rightarrow|Leftrightarrow|Longrightarrow|iff)(?![a-zA-Z])|\\.|[{}]", re.S).match(t, i)
+        if not m: i += 1; continue
+        k = m[1] or m[0]
+        if not depth and k == "qquad": out.append(t[start:i]); start = m.end()
+        elif not depth and k in ("Rightarrow", "Leftrightarrow", "Longrightarrow", "iff") and t[start:i].strip(" \\"): out.append(re.sub(r"(\\[ ,;:!]|\s)+$", "", t[start:i])); start = i
+        depth += {"begin": 1, "left": 1, "{": 1, "end": -1, "right": -1, "}": -1}.get(k, 0); i = m.end()
+    return [html.escape(x.strip(), quote=False) for x in out + [t[start:]] if x.strip()]
+
+def grid(t):
+    """A formula that is one array of at least three rows and two columns: a real table for the page, [[columns that follow a rule], has a header, rows of cells]."""
+    m = re.fullmatch(r"\\begin\{array\}\{([lcr| ]+)\}(.*)\\end\{array\}", t.strip(), re.S)
+    if not m or "dots" in m[2]: return None  # a matrix with its dots stays a formula
+    rows, cell, depth, i, s = [[]], "", 0, 0, m[2]
+    while i < len(s):
+        k = re.compile(r"\\\\(?:\[[^\]]*\])?|\\[a-zA-Z]+|\\.|.", re.S).match(s, i)[0]; i += len(k)
+        if not depth and k == "&": rows[-1].append(cell.strip()); cell = ""; continue
+        if not depth and k.startswith("\\\\"): rows[-1].append(cell.strip()); rows.append([]); cell = ""; continue
+        depth += {"{": 1, "\\begin": 1, "\\left": 1, "}": -1, "\\end": -1, "\\right": -1}.get(k, 0); cell += k
+    rows[-1].append(cell.strip()); rows = [x for x in rows if x != [""]]
+    header = len(rows) > 1 and rows[1][0].startswith("\\hline"); rows = [[c.replace("\\hline", "").strip() for c in x] for x in rows]
+    if len(rows) < 3 or min(map(len, rows)) < 2 or len({len(x) for x in rows}) > 1: return None
+    ruled, n = [], 0
+    for c in m[1].replace(" ", ""): ruled, n = (ruled + [n], n) if c == "|" else (ruled, n + 1)
+    return [ruled, header, [[html.escape(c, quote=False) for c in x] for x in rows]]
+
+TRUE_COLOURS = {"Physique/onde_spectre", "Chimie/elchim_aeration", "Chimie/solution_indicateurs"}  # the colour is the subject: visible spectrum, rust, indicators
+def colour(m, name):
+    h = m[0][1:]; h = "".join(c * 2 for c in h) if len(h) == 3 else h; c = tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+    if min(c) >= 253: return "var(--bg)"
+    best = None
+    for ink, b in BASES.items():  # c = t.b + (1 - t).white: a tint of one of the style's inks
+        d = [255 - x for x in b]; t = sum((255 - x) * y for x, y in zip(c, d)) / sum(y * y for y in d); e = max(abs(255 - t * y - x) for x, y in zip(c, d))
+        if 0 < t <= 1.02 and (best is None or e < best[0] - 1): best = (e, t, ink)
+    if best and best[0] <= 6: return best[2] if best[1] > .97 else f"color-mix(in srgb,{best[2]} {round(100 * best[1])}%,var(--bg))"
+    for ink, b in list(BASES.items())[1:]:  # an ink darkened with black: with the text's colour, so that it still stands out on a dark page
+        k = sum(x * y for x, y in zip(c, b)) / sum(y * y for y in b)
+        if .4 < k < 1 and max(abs(k * y - x) for x, y in zip(c, b)) <= 8: return f"color-mix(in srgb,{ink} {round(100 * k)}%,currentColor)"
+    for one, a in list(BASES.items())[1:]:  # two inks mixed
+        for two, b in list(BASES.items())[1:]:
+            d = [x - y for x, y in zip(a, b)]; k = sum((x - y) * z for x, y, z in zip(c, b, d)) / (sum(z * z for z in d) or 1)
+            if 0 < k < 1 and max(abs(y + k * z - x) for x, y, z in zip(c, b, d)) <= 4: return f"color-mix(in srgb,{one} {round(100 * k)}%,{two})"
+    if name not in TRUE_COLOURS: stray.add(f"#{h} in {name}")
+    return "#" + h
+stray = set()
+
+def draw(job):
+    source, name = job; f = source / "Figures" / f"{name}.tex"
+    if not f.exists(): return name, None, "not drawn yet"
+    style = b"".join((source / "Settings" / s).read_bytes() for s in ("1_Dessins.tex", "Notations.tex")); key = hashlib.sha256(b"4" + style + f.read_bytes()).hexdigest()[:16]; svg = CACHE / f"{key}.svg"
+    if not svg.exists():
+        CACHE.mkdir(parents=True, exist_ok=True); tex = CACHE / f"{key}.tex"
+        tex.write_text("\\documentclass[dvisvgm,tikz,border=1pt]{standalone}\n\\usepackage[T1]{fontenc}\\usepackage[french]{babel}\\usepackage{cmbright,amsmath,amssymb,mathtools,pgfplots,circuitikz,siunitx}\\pgfplotsset{compat=1.18}\n\\input{Settings/1_Dessins}\\input{Settings/Notations}\n\\begin{document}\\shorthandoff{:;!?}\\input{Figures/" + name + "}\\end{document}\n", encoding="utf-8")
+        r = subprocess.run(["latex", "-interaction=nonstopmode", f"-output-directory={CACHE}", str(tex)], cwd=source, capture_output=True, text=True, errors="replace")
+        if "\n! " in r.stdout: return name, None, r.stdout[r.stdout.index("\n! "):][:200]
+        subprocess.run(["dvisvgm", "--no-fonts", "--bbox=2pt", "--optimize=all", "--precision=2", "-o", str(svg), str(CACHE / f"{key}.dvi")], capture_output=True)
+        if not svg.exists(): return name, None, "dvisvgm wrote nothing"
+    t = svg.read_text(encoding="utf-8"); t = t[t.index("<svg"):]; p = "d" + key[:5]
+    t = re.sub(r"\bid=(['\"])", rf"id=\1{p}", t); t = re.sub(r"((?:xlink:)?href=['\"])#", rf"\1#{p}", t); t = t.replace("url(#", f"url(#{p}"); t = re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?=['\";\s])", lambda m: colour(m, name), t)
+    w, tall = (float(re.search(rf"\b{x}=['\"]([\d.]+)", t)[1]) for x in ("width", "height")); t = re.sub(r"\s(?:width|height)=['\"][\d.]+pt['\"]", "", t, count=2)
+    return name, {"w": round(w), "h": round(tall), "p": "\n% éclairement\n" in f.read_text(encoding="utf-8"), "s": t.replace("<svg", "<svg fill='currentColor' role='img'", 1).replace("\n", "")}, ""
+
+def slug(t): return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()).strip("-")
+
+def lessons(source, sheets):
+    """The learning mode: Exercices/ of the sheets project, read by its own tool, which refuses what the page could not show."""
+    if not (source / "outils/extraire_exercices.py").exists(): return []
+    r = subprocess.run([sys.executable, "-B", str(source / "outils/extraire_exercices.py")], capture_output=True, text=True)
+    if r.returncode: faults.append("exercises: " + "; ".join(r.stdout.splitlines()[-4:])); return []
+    where, e, found = {s["f"]: s["s"] for s in sheets}, lambda t: html.escape(t, quote=False), []
+    put = lambda kind, t, w: "Exercices/" + t if kind == "dessin" else rich(t, w) if kind in ("mot", "nom") else e(t)  # an answer: a drawing, words, or a formula
+    for d in json.loads((source / "donnees/exercices.json").read_text(encoding="utf-8")):
+        w = f"exercises/{d['nom']}"
+        found.append({"n": d["nom"], "m": d["matiere"], "s": where[d["formulaire"]], "f": d["formulaire"], "l": d["niveaux"], "c": rich(d["rappel"], w), "x": [
+            {"f": x["fiche"], "n": x["niveau"], "t": x["type"], "q": rich(x["enonce"], w), "r": put(x["type"], x["juste"], w), "w": [[put(x["type"], a, w), rich(why, w), k] for a, why, k in x["faux"]],
+             **({"d": "Exercices/" + x["dessin"]} if x.get("dessin") else {}), **({"h": x["indice"]} if x.get("indice") else {}), **({"g": "Exercices/" + x["gag"]} if x.get("gag") else {}), **({"p": rich(x["replique"], w)} if x.get("replique") else {}), **({"s": e(x["formule"])} if x.get("formule") else {}), **({"m": rich(x["memo"], w)} if x.get("memo") else {})} for x in d["exercices"]]})
+    return found
+
+def schools(source):
+    """The contest's results, kept in a plain text file beside the exercises, so that the jokes change without touching the code."""
+    p = source / "donnees/ecoles.json"
+    return [{"from": r["de"], "to": r["a"], "strong": r["fort"], "weak": r["faible"], "names": [html.escape(x, quote=False) for x in r["ecoles"]], "line": html.escape(r["phrase"], quote=False)} for r in json.loads(p.read_text(encoding="utf-8"))] if p.exists() else []
+
+def remarks(source):
+    """What the examiner says after an answer: a plain text file too, same reason."""
+    p = source / "donnees/colleurs.json"
+    return {k: [html.escape(x, quote=False) for x in v] for k, v in json.loads(p.read_text(encoding="utf-8")).items()} if p.exists() else {}
+
+def main():
+    source = Path(sys.argv[1]).resolve(); check, draft = "--check" in sys.argv, "--draft" in sys.argv
+    subprocess.run([sys.executable, "-B", str(source / "outils/extraire.py")], check=not check and not draft, capture_output=True)
+    sheets, macros, sections = (json.loads((source / p).read_text(encoding="utf-8")) for p in ("donnees/formulaires.json", "donnees/notations.json", "docs/sections.json"))
+    out, names = [], []
+    for s in sheets:
+        w, blocks = f"{s['formulaire']}/{s['id']}", []
+        for b in s["blocs"]:
+            k = b["type"]
+            if k == "formule": g = grid(b["tex"]); blocks.append(["g", *g] if g else ["f", pieces(b["tex"])])
+            elif k == "dessin": blocks.append(["d", b["nom"]]); names.append(b["nom"])
+            elif k == "valeur": blocks.append(["v", rich(b["nom"], w), html.escape(b["symbole"], quote=False), html.escape(b["valeur"] + (r"\;\mathrm{" + b["unite"] + "}" if b["unite"] else ""), quote=False)])
+            elif k == "colonnes": blocks.append(["h", *(rich(x, w) for x in b["titres"][:2])])
+            elif k == "ligne": blocks.append(["l", rich(b["nom"], w), html.escape(b["gauche"], quote=False), pieces(b["droite"]), rich(b["condition"], w)])
+            else: blocks.append([{"texte": "t", "condition": "c", "avec": "a"}[k], rich(b["tex"], w)])
+        out.append({"id": s["id"], "n": rich(s["nom"], w), "m": s["matiere"], "s": s["section"], "f": s["formulaire"], "r": rich(s["rubrique"], w), "k": s["motscles"], "t": s["nature"], "lv": s.get("niveau", ""), "v": s["voir"], "b": blocks})
+    known = {s["id"] for s in out}; pending = sorted({v for s in out for v in s["v"]} - known)
+    if pending: print("references to sheets not written yet, left out:", ", ".join(pending))
+    for s in out: s["v"] = [v for v in s["v"] if v in known]
+    learning = lessons(source, out); shown = {n: f"Exercices, {l['n']}" for l in learning for x in l["x"] for n in [x[k] for k in "hg" if k in x] + ([x["d"]] if "d" in x else [x["r"], *(v[0] for v in x["w"])] if x["t"] == "dessin" else [])}; names += shown
+    with ThreadPoolExecutor(4) as pool: done = list(pool.map(draw, [(source, n) for n in dict.fromkeys(names)]))
+    drawings = {n: d for n, d, _ in done if d}; faults.extend(f"drawing {n}: {e}" for n, d, e in done if not d)
+    if stray: faults.append(f"colours outside the style, kept as they are: {sorted(stray)}")
+    m = {k[1:]: ([v, n] if (n := max([int(x) for x in re.findall(r"#(\d)", v)], default=0)) else v) for k, v in macros.items()}
+    version = re.search(r'versionName = "([^"]+)"', (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8"))[1]
+    packs = {}  # one file of drawings per collection of sheets, read by the page when it needs it
+    for s in out:
+        for b in s["b"]:
+            if b[0] == "d" and b[1] in drawings: packs.setdefault(b[1], s["f"])
+    for n, f in shown.items():
+        if n in drawings: packs.setdefault(n, f)
+    order = list(dict.fromkeys(packs.values())); sizes = {n: [order.index(f), drawings[n]["w"], drawings[n]["h"], *([1] if drawings[n]["p"] else [])] for n, f in packs.items()}
+    data = {"version": version, "lessons": learning, "schools": schools(source), "remarks": remarks(source), "macros": m, "sections": sections, "drawings": sizes, "sheets": out}
+    text = "window.FORMULAIRE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    pictures = ["Object.assign(window.FORMULAIRE_DRAWINGS," + json.dumps({n: drawings[n]["s"] for n, g in packs.items() if g == f}, ensure_ascii=False, separators=(",", ":")) + ");\n" for f in order]
+    if not check:
+        folder = ROOT / "src/content"; folder.mkdir(parents=True, exist_ok=True); (folder / "content.js").write_text(text, encoding="utf-8")
+        for old in folder.glob("drawings*.js"): old.unlink()  # written by this tool
+        for i, x in enumerate(pictures): (folder / f"drawings-{i}.js").write_text(x, encoding="utf-8")
+    print(f"{len(out)} sheets, {len(drawings)} drawings, content {len(text.encode())//1024} kB, drawings {sum(len(x.encode()) for x in pictures)//1024} kB in {len(pictures)} files, the largest {max((len(x.encode()) for x in pictures), default=0)//1024} kB, {len(faults)} faults"); [print("  -", x) for x in faults[:40]]
+    return bool(faults) and not draft
+if __name__ == "__main__": sys.exit(main())

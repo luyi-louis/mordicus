@@ -1,0 +1,1699 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Fluides}{Mécanique des fluides}
+
+\Rubrique{Statique}
+
+\begin{fiche}{fluides-statique}{Loi fondamentale de la statique}
+  \nature{loi}
+  \niveau{L1}
+  \formule{\sum\vv{f_v}-\grad p=\vv 0}
+  \texte{Pesanteur seule, $z$ vers le haut :}
+  \colonnes{Cas}{Pression}{Condition}
+  \ligne{Forme locale}{}{\frac{\dd p}{\dd z}=-\rho\,g}{}
+  \ligne{Fluide incompressible}{}{p+\rho\,g\,z=\text{cte}}{$\rho$ uniforme}
+  \ligne{À la profondeur $h$}{}{p=p_0+\rho\,g\,h}{surface libre à $p_0$}
+  \ligne{Atmosphère isotherme}{}{p=p_0\,\e^{-z/H},\quad H=\frac{R\,T}{M\,g}}{gaz parfait, $T$ uniforme}
+  \ligne{Atmosphère, $T=T_0-a\,z$}{}{p=p_0\left(1-\frac{a\,z}{T_0}\right)^{\frac{M\,g}{R\,a}}}{gaz parfait}
+  \avec{$\vv{f_v}$ forces par unité de volume, en $\mathrm{N\cdot m^{-3}}$ ; $p$ en pascals ; $M$ masse molaire, $R$ constante des gaz parfaits. Air à $15\ ^\circ\mathrm C$ : $H=8{,}4\ \mathrm{km}$, $a\simeq6{,}5\ \mathrm{K\cdot km^{-1}}$. Eau : $1\ \mathrm{bar}$ tous les $10{,}2\ \mathrm m$.}
+  \dessin{Physique/fluides_atmosphere}
+  \voir{fluides-pascal}
+  \motscles{hydrostatique, pression, profondeur, atmosphère isotherme, équation fondamentale}
+\end{fiche}
+
+\begin{fiche}{fluides-forces}{Force de pression, poids}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Force}{Expression}{}
+  \ligne{Pression, sur un élément de surface}{}{\dd^2\vv{F_p}=p\;\dd^2\vv S}{}
+  \ligne{Pression, équivalent volumique}{}{\dd^3\vv{F_p}=-\grad p\;\dd^3\tau}{}
+  \ligne{Poids}{}{\dd^3\vv P=\rho\,\vv g\;\dd^3\tau}{}
+  \ligne{Presse hydraulique}{}{\frac{F_2}{F_1}=\frac{S_2}{S_1}}{}
+  \avec{$\dd^2\vv S$ orienté du fluide vers la paroi ; $\rho$ masse volumique, en $\mathrm{kg\cdot m^{-3}}$ ; $\dd^3\tau$ volume. $1\ \mathrm{bar}=10^5\ \mathrm{Pa}$, $1\ \mathrm{atm}=101\,325\ \mathrm{Pa}$.}
+  \dessin{Physique/fluides_presse}
+  \motscles{pression, pascal, bar, pesanteur, Pascal, vérin}
+\end{fiche}
+
+\begin{fiche}{fluides-archimede}{Poussée d'Archimède}
+  \nature{loi}
+  \niveau{L1}
+  \texte{Fluide au repos, corps immergé : les forces de pression ont une résultante verticale, vers le haut, égale au poids du fluide dont le corps a pris la place.}
+  \formule{\vv\Pi=-\rho_f\,V\,\vv g}
+  \formule{\dd^3\vv\Pi=-\rho_f\,\vv g\;\dd^3\tau}
+  \texte{Appliquée au centre d'inertie du fluide déplacé. Flottaison : $\frac{V_{imm}}{V_{tot}}=\frac{\rho_s}{\rho_f}$, soit $0{,}89$ pour un iceberg.}
+  \avec{$\rho_f$ masse volumique du fluide, $\rho_s$ du corps, $V$ volume immergé.}
+  \dessin{Physique/fluides_archimede}
+  \voir{fluides-metacentre, fluides-technique-archimede}
+  \motscles{flottabilité, iceberg, volume déplacé, carène}
+\end{fiche}
+
+\begin{fiche}{fluides-paroi}{Force sur une paroi, barrage}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Paroi verticale, largeur $L$, eau sur la hauteur $h$, air de l'autre côté :}
+  \formule{F=\tfrac12\,\rho\,g\,L\,h^2}
+  \texte{Centre de poussée à $\frac h3$ du fond.}
+  \texte{Paroi plane quelconque, d'aire $S$ :}
+  \formule{F=\rho\,g\,h_G\,S}
+  \avec{$h_G$ profondeur du centre d'inertie de la surface mouillée. Le volume d'eau retenu n'intervient pas.}
+  \dessin{Physique/fluides_barrage}
+  \voir{fluides-technique-barrage}
+  \motscles{barrage, vanne, écluse, centre de poussée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-manometre}{Tube en U, baromètre}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Même liquide au repos, même altitude : même pression. Manomètre :}
+  \formule{p_A-p_{atm}=\rho_m\,g\,h}
+  \texte{Deux liquides non miscibles, hauteurs comptées depuis leur surface de séparation :}
+  \formule{\rho_1\,h_1=\rho_2\,h_2}
+  \texte{Baromètre à mercure : $p_{atm}=\rho_m\,g\,h$, $h=760\ \mathrm{mm}$ pour $1\ \mathrm{atm}$.}
+  \avec{$\rho_m$ masse volumique du liquide du tube ; le gaz a partout la pression $p_A$.}
+  \dessin{Physique/fluides_manometre}
+  \dessin[.6\linewidth]{Physique/fluides_barometre}
+  \motscles{manomètre, Torricelli, mercure, vases communicants}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-surface-rotation}{Liquide en rotation ou accéléré}
+  \nature{formule}
+  \texte{Au repos dans le récipient : ajouter la force d'inertie d'entraînement au poids. La surface libre est perpendiculaire à la pesanteur apparente.}
+  \formule{z(r)=z_0+\frac{\omega^2\,r^2}{2\,g}}
+  \texte{Cylindre de rayon $R$ : le bord monte autant que le centre descend, $\frac{\omega^2R^2}{4g}$. Accélération horizontale $a$ : surface inclinée, $\tan\alpha=\frac ag$.}
+  \dessin{Physique/fluides_surface_rotation}
+  \voir{point-forces-inertie}
+  \motscles{paraboloïde, centrifuge, pesanteur apparente, surface libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-valeurs}{Fluides courants à 20 °C}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Fluide}{Masse volumique, en $\mathrm{kg\cdot m^{-3}}$}{Viscosité $\eta$, en $\mathrm{Pa\cdot s}$}
+  \ligne{Air}{}{1{,}20}{$1{,}8\cdot10^{-5}$}
+  \ligne{Eau}{}{998}{$1{,}0\cdot10^{-3}$}
+  \ligne{Éthanol}{}{789}{$1{,}2\cdot10^{-3}$}
+  \ligne{Mercure}{}{13\,550}{$1{,}5\cdot10^{-3}$}
+  \ligne{Huile d'olive}{}{910}{$0{,}08$}
+  \ligne{Glycérol}{}{1\,260}{$1{,}4$}
+  \avec{air sous $1\ \mathrm{atm}$ ; sang à $37\ ^\circ\mathrm C$ : $1\,060\ \mathrm{kg\cdot m^{-3}}$, environ $4\cdot10^{-3}\ \mathrm{Pa\cdot s}$. La viscosité d'un liquide baisse quand il chauffe, celle d'un gaz augmente.}
+  \motscles{viscosité, densité, eau, air, ordre de grandeur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-metacentre}{Stabilité d'un flotteur}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Incliné d'un petit angle, le flotteur se redresse si le métacentre $M$ est au-dessus du centre de gravité $G$.}
+  \formule{CM=\frac{I}{V}}
+  \formule{GM=\frac IV-CG>0}
+  \texte{Parallélépipède de largeur $b$, enfoncé de $e$ : $CM=\frac{b^2}{12\,e}$. Un corps immergé en entier n'a pas de surface à la ligne d'eau : il faut $G$ sous $C$.}
+  \avec{$C$ centre de carène, centre d'inertie du volume immergé $V$ ; $CG>0$ si $G$ est au-dessus de $C$ ; $I=\iint x^2\,\dd S$ moment quadratique de la surface découpée par l'eau, autour de l'axe d'inclinaison, en $\mathrm{m^4}$.}
+  \dessin{Physique/fluides_metacentre}
+  \voir{fluides-archimede}
+  \motscles{métacentre, bateau, carène, chavirer, équilibre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-pascal}{Théorème de Pascal}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Liquide au repos et incompressible : une variation de pression en un point se transmet entière à tous les autres.}
+  \formule{\Delta p_A=\Delta p_B}
+  \texte{Crève-tonneau : un tube fin rempli sur la hauteur $h$ ajoute $\rho\,g\,h$ partout, quelle que soit la quantité d'eau versée. $h=10\ \mathrm m$ : $1\ \mathrm{bar}$, soit $10$ tonnes de poussée par mètre carré.}
+  \texte{Presse : la force est multipliée, pas le travail, $F_1\,d_1=F_2\,d_2$.}
+  \dessin{Physique/fluides_tonneau}
+  \voir{fluides-forces, fluides-statique}
+  \motscles{crève-tonneau, presse hydraulique, vérin, transmission de la pression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-particule-de-fluide}{Particule de fluide}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Petit volume, de masse constante, suivi dans son mouvement. Échelle \textbf{mésoscopique} : assez grand pour contenir beaucoup de molécules, assez petit pour que $p$, $\rho$, $\vv v$ y soient uniformes. Environ $1\ \mu\mathrm m$.}
+  \formule{\frac{\delta\rho}{\rho}=\frac{1}{\sqrt N}=\frac{1}{\sqrt{n\,L^3}}}
+  \texte{Milieu continu si le libre parcours moyen est bien plus petit que la taille de l'écoulement ; air ambiant : $0{,}07\ \mu\mathrm m$.}
+  \avec{$N$ molécules dans un cube d'arête $L$, $n$ par unité de volume ; première égalité pour un gaz, ordre de grandeur pour un liquide.}
+  \dessin{Physique/fluides_fluctuations}
+  \motscles{mésoscopique, milieu continu, libre parcours moyen, Knudsen}
+  \ajout
+\end{fiche}
+
+\Rubrique{Tension superficielle et capillarité}
+
+\begin{fiche}{fluides-tension-superficielle}{Tension superficielle}
+  \nature{formule}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Énergie d'une surface}{}{E=\gamma\,S}{}
+  \ligne{Laplace, surface courbe}{}{\Delta p=\gamma\left(\frac{1}{R_1}+\frac{1}{R_2}\right)}{}
+  \ligne{Goutte}{}{p_{int}-p_{ext}=\frac{2\,\gamma}{R}}{}
+  \ligne{Bulle de savon, deux faces}{}{p_{int}-p_{ext}=\frac{4\,\gamma}{R}}{}
+  \ligne{Ascension capillaire, Jurin}{}{h=\frac{2\,\gamma\cos\theta}{\rho\,g\,r}}{}
+  \ligne{Mouillage, Young}{}{\gamma_{SG}=\gamma_{SL}+\gamma\cos\theta}{}
+  \ligne{Longueur capillaire}{}{\ell_c=\sqrt{\frac{\gamma}{\rho\,g}}}{}
+  \avec{$\gamma$ en $\mathrm{N\cdot m^{-1}}$ : eau $0{,}073$, mercure $0{,}49$ ; $\theta$ angle de contact ; $r$ rayon du tube, $r\ll\ell_c$. Eau : $\ell_c=2{,}7\ \mathrm{mm}$. La pression est plus forte du côté creux.}
+  \dessin{Physique/fluides_cadre}
+  \voir{fluides-technique-laplace, fluides-jurin, fluides-angle-de-contact}
+  \motscles{capillarité, goutte, bulle, mouillage, Jurin, Laplace}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-angle-de-contact}{Angle de contact, mouillage}
+  \nature{formule}
+  \formule{\cos\theta=\frac{\gamma_{SG}-\gamma_{SL}}{\gamma}}
+  \texte{Équilibre de la ligne triple le long du solide. $\theta$ se mesure dans le liquide. Eau sur verre propre : près de $0$ ; eau sur téflon : $110^\circ$ ; mercure sur verre : $140^\circ$.}
+  \texte{Film complet si $\gamma_{SG}-\gamma_{SL}-\gamma>0$ : pas d'angle, le liquide s'étale.}
+  \avec{$\gamma_{SG}$, $\gamma_{SL}$, $\gamma$ énergies par unité d'aire des surfaces solide-gaz, solide-liquide, liquide-gaz, en $\mathrm{J\cdot m^{-2}}$ ou $\mathrm{N\cdot m^{-1}}$.}
+  \dessin{Physique/fluides_contact}
+  \voir{fluides-tension-superficielle}
+  \motscles{Young-Dupré, hydrophobe, hydrophile, étalement, ligne triple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-menisque}{Ménisque et flaque}
+  \nature{formule}
+  \texte{La longueur capillaire $\ell_c$ fixe la taille des deux. Montée contre une paroi verticale :}
+  \formule{h=\sqrt2\;\ell_c\,\sqrt{1-\sin\theta}}
+  \texte{Épaisseur d'une grande flaque :}
+  \formule{e=2\,\ell_c\,\sin\frac\theta2}
+  \texte{Goutte plus petite que $\ell_c$ : sphérique, la pesanteur ne compte pas. Plus grande : aplatie.}
+  \avec{$\theta$ angle de contact, $\theta<90^\circ$ pour la montée. Eau et verre, $\theta=0$ : $h=3{,}9\ \mathrm{mm}$ ; flaque de mercure : $e=3{,}6\ \mathrm{mm}$.}
+  \dessin{Physique/fluides_menisque}
+  \voir{fluides-tension-superficielle, fluides-angle-de-contact}
+  \motscles{longueur capillaire, paroi, goutte aplatie, pesanteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-tate}{Compte-gouttes, loi de Tate}
+  \nature{formule}
+  \texte{La goutte tombe quand son poids dépasse la force capillaire sur le bord du tube :}
+  \formule{m\,g\simeq2\pi\,r\,\gamma}
+  \texte{Une partie reste accrochée : multiplier par $0{,}6$ environ. On compare deux liquides sur le même tube :}
+  \formule{\frac{\gamma_1}{\gamma_2}=\frac{m_1}{m_2}}
+  \avec{$r$ rayon du bord où la goutte s'accroche : extérieur si le bout du tube est mouillé, intérieur sinon. Eau, $r=2\ \mathrm{mm}$ : $m\simeq55\ \mathrm{mg}$, près de $20$ gouttes par millilitre.}
+  \dessin{Physique/fluides_tate}
+  \motscles{goutte pendante, stalagmométrie, mesure de tension superficielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-technique-laplace}{Retrouver la loi de Laplace}
+  \nature{méthode}
+  \texte{Couper la goutte en deux. L'autre moitié pousse la section avec la surpression, et tire son bord avec la tension superficielle :}
+  \formule{\pi R^2\,\Delta p=2\pi R\,\gamma\ \Rightarrow\ \Delta p=\frac{2\,\gamma}{R}}
+  \texte{Autre chemin, par l'énergie : $\Delta p\;\dd V=\gamma\,\dd S$, avec $\dd V=4\pi R^2\,\dd R$ et $\dd S=8\pi R\,\dd R$. Bulle de savon : deux faces, le double. Cylindre de liquide : $\frac{\gamma}{R}$.}
+  \texte{La plus petite bulle a la plus forte pression : reliée à une grande, elle se vide dedans. Eau, $R=1\ \mu\mathrm m$ : $\Delta p=1{,}5\ \mathrm{bar}$.}
+  \dessin{Physique/fluides_goutte_bulle}
+  \voir{fluides-tension-superficielle}
+  \motscles{surpression, goutte, bulle de savon, équilibre d'une demi-sphère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-jurin}{Montée dans un tube fin, loi de Jurin}
+  \nature{méthode}
+  \texte{1. Ménisque en calotte de rayon $\frac{r}{\cos\theta}$ : juste dessous, la pression est $p_{atm}-\frac{2\gamma\cos\theta}{r}$. 2. Au niveau de la surface libre, elle vaut $p_{atm}$. 3. Statique entre les deux :}
+  \formule{\rho\,g\,h=\frac{2\,\gamma\,\cos\theta}{r}}
+  \texte{Autre chemin : poids de la colonne, $\rho\,\pi r^2h\,g$, porté par la ligne de contact, $2\pi r\,\gamma\cos\theta$. Le mercure descend : $\cos\theta<0$.}
+  \avec{eau, verre propre, $r=0{,}5\ \mathrm{mm}$ : $h=3{,}0\ \mathrm{cm}$. Valable si $r\ll\ell_c$.}
+  \dessin{Physique/fluides_jurin}
+  \voir{fluides-tension-superficielle, fluides-technique-laplace}
+  \motscles{capillaire, ascension, ménisque, sève, mèche}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cinématique}
+
+\begin{fiche}{fluides-debits}{Débits}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Conservé si}
+  \ligne{Densité de flux de masse}{}{\vv{j_m}=\rho\,\vv v}{}
+  \ligne{Débit massique}{}{D_m=\iint_S\vv{j_m}\cdot\dd^2\vv S}{écoulement stationnaire}
+  \ligne{Débit volumique}{}{D_v=\iint_S\vv v\cdot\dd^2\vv S}{écoulement incompressible}
+  \ligne{Vitesse débitante}{}{v_d=\langle v\rangle=\frac{D_v}{S}}{}
+  \ligne{Tube de courant}{}{S_1\,v_1=S_2\,v_2}{écoulement incompressible, vitesses débitantes}
+  \avec{$D_m$ en $\mathrm{kg\cdot s^{-1}}$, $D_v$ en $\mathrm{m^3\cdot s^{-1}}$ ; $D_m=\rho\,D_v$ si $\rho$ est uniforme sur $S$. Conservé : le même à travers toute section d'un tube de courant.}
+  \texte{Écoulement incompressible : les lignes de courant se resserrent là où la vitesse est grande.}
+  \dessin{Physique/fluides_tube_courant}
+  \motscles{débit massique, débit volumique, vitesse débitante, conservation du débit}
+\end{fiche}
+
+\begin{fiche}{fluides-derivee-particulaire}{Dérivée et accélération particulaires}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Dérivée particulaire}{}{\frac{\mathrm D}{\mathrm Dt}=\frac{\dpar}{\dpar t}+\vv v\cdot\grad}{}
+  \ligne{Accélération}{}{\vv a=\frac{\mathrm D\vv v}{\mathrm Dt}=\frac{\dpar\vv v}{\dpar t}+(\vv v\cdot\grad)\,\vv v}{}
+  \ligne{Même accélération}{}{\vv a=\frac{\dpar\vv v}{\dpar t}+\grad\frac{v^2}{2}+\rot\vv v\wedge\vv v}{}
+  \texte{Accélération locale, plus accélération convective. La seconde est nulle si la vitesse ne change pas le long d'une ligne de courant, comme dans une conduite droite de section constante.}
+  \avec{la particule de fluide est suivie dans son mouvement ; description d'Euler : $\vv v(M,t)$ est un champ.}
+  \dessin{Physique/fluides_particule}
+  \voir{fluides-euler-lagrange, analyse-vectorielle-derivee-convective}
+  \motscles{convective, locale, Euler, Lagrange, dérivée totale}
+\end{fiche}
+
+\begin{fiche}{fluides-continuite}{Équation de continuité}
+  \nature{loi}
+  \formule{\frac{\dpar\rho}{\dpar t}+\dive(\rho\,\vv v)=0}
+  \formule{\frac{\mathrm D\rho}{\mathrm Dt}+\rho\,\dive\vv v=0}
+  \texte{Conservation de la masse, sans source. Stationnaire : $\dive(\rho\,\vv v)=0$. Incompressible : $\dive\vv v=0$.}
+  \dessin{Physique/fluides_continuite}
+  \voir{fluides-debits, analyse-vectorielle-ostrogradski}
+  \motscles{conservation de la masse, divergence, bilan de matière}
+\end{fiche}
+
+\begin{fiche}{fluides-tourbillon}{Vecteur tourbillon, circulation}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vecteur tourbillon}{}{\vv\Omega=\tfrac12\,\rot\vv v}{}
+  \ligne{Circulation}{}{\Gamma=\oint\vv v\cdot\vv{\dd\ell}=2\iint_S\vv\Omega\cdot\dd^2\vv S}{}
+  \ligne{Rotation en bloc}{}{\vv v=\vv\omega\wedge\vv{OM}\ \Rightarrow\ \vv\Omega=\vv\omega}{}
+  \ligne{Cisaillement}{}{\vv v=k\,y\,\vv{u_x}\ \Rightarrow\ \vv\Omega=-\tfrac k2\,\vv{u_z}}{}
+  \ligne{Vortex}{}{\vv v=\frac{\Gamma}{2\pi r}\,\vv{u_\theta}\ \Rightarrow\ \vv\Omega=\vv 0\quad(r\neq0)}{}
+  \texte{Vitesse de rotation locale de la particule sur elle-même, en $\mathrm{rad\cdot s^{-1}}$ : des trajectoires circulaires n'en demandent pas, des trajectoires droites peuvent en avoir. Certains livres nomment vorticité $\rot\vv v$, le double.}
+  \dessin{Physique/fluides_tourbillon}
+  \voir{analyse-vectorielle-rotationnel}
+  \motscles{vorticité, rotationnel, vortex, circulation, cisaillement}
+\end{fiche}
+
+\begin{fiche}{fluides-types-ecoulement}{Types d'écoulement}
+  \nature{formule}
+  \colonnes{Écoulement}{Condition}{Conséquence}
+  \ligne{Stationnaire}{}{\frac{\dpar}{\dpar t}=0}{trajectoires et lignes de courant confondues, $D_m$ conservé}
+  \ligne{Incompressible}{}{\dive\vv v=0\iff\frac{\mathrm D\rho}{\mathrm Dt}=0}{$D_v$ conservé}
+  \ligne{Homogène}{}{\grad\rho=\vv 0}{}
+  \ligne{Irrotationnel}{}{\vv\Omega=\tfrac12\,\rot\vv v=\vv 0}{potentiel : $\vv v=\grad\phi$}
+  \ligne{Potentiel, incompressible}{}{\lap\phi=0}{équation de Laplace}
+  \texte{Fluide de masse volumique uniforme et constante : son écoulement est incompressible. Un gaz s'écoule presque ainsi si $v<0{,}3\,c$, $c$ vitesse du son.}
+  \condition{$\vv v=\grad\phi$ : dans un domaine sans trou.}
+  \voir{fluides-potentiel-vitesses, fluides-ecoulements-potentiels, fluides-reynolds}
+  \motscles{incompressible, irrotationnel, potentiel, stationnaire, permanent}
+\end{fiche}
+
+\begin{fiche}{fluides-potentiel-vitesses}{Potentiel des vitesses}
+  \nature{formule}
+  \texte{Écoulement irrotationnel, domaine sans trou :}
+  \formule{\vv v=\grad\phi}
+  \texte{Incompressible en plus :}
+  \formule{\lap\phi=0}
+  \texte{Contre une paroi fixe : $\frac{\dpar\phi}{\dpar n}=0$. La vitesse est perpendiculaire aux équipotentielles, et va vers les $\phi$ croissants. Même problème qu'en électrostatique, au signe près : $\vv E=-\grad V$.}
+  \avec{$\phi$ en $\mathrm{m^2\cdot s^{-1}}$, défini à une constante près. Figure : $\phi=\frac k2(x^2-y^2)$.}
+  \dessin{Physique/fluides_reseau_coin}
+  \voir{fluides-ecoulements-potentiels, analyse-vectorielle-remonter-au-potentiel}
+  \motscles{irrotationnel, équipotentielle, équation de Laplace, gradient}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-fonction-de-courant}{Fonction de courant}
+  \nature{formule}
+  \texte{Écoulement plan et incompressible, même avec tourbillon :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse}{}{\vv v=\rot(\psi\,\vv{u_z})}{}
+  \ligne{Selon $x$}{}{v_x=\frac{\dpar\psi}{\dpar y}}{}
+  \ligne{Selon $y$}{}{v_y=-\frac{\dpar\psi}{\dpar x}}{}
+  \ligne{Selon $r$}{}{v_r=\frac1r\,\frac{\dpar\psi}{\dpar\theta}}{}
+  \ligne{Selon $\theta$}{}{v_\theta=-\frac{\dpar\psi}{\dpar r}}{}
+  \ligne{Ligne de courant}{}{\psi=\text{cte}}{}
+  \ligne{Débit entre deux lignes}{}{q=\psi_B-\psi_A}{}
+  \ligne{Tourbillon}{}{\lap\psi=-2\,\Omega_z}{}
+  \avec{$\psi$ et $q$ en $\mathrm{m^2\cdot s^{-1}}$ ; $q$ débit par mètre de largeur, compté de gauche à droite pour qui va de $A$ vers $B$.}
+  \dessin{Physique/fluides_fonction_courant}
+  \voir{fluides-ecoulements-potentiels}
+  \motscles{psi, débit, ligne de courant, écoulement plan}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-ecoulements-potentiels}{Écoulements potentiels plans}
+  \nature{formule}
+  \colonnes{Écoulement}{Potentiel $\phi$}{Fonction de courant $\psi$}
+  \ligne{Uniforme}{}{U\,x}{$U\,y$}
+  \ligne{Source ou puits}{}{\frac{q}{2\pi}\ln r}{$\dfrac{q}{2\pi}\,\theta$}
+  \ligne{Vortex}{}{\frac{\Gamma}{2\pi}\,\theta}{$-\dfrac{\Gamma}{2\pi}\ln r$}
+  \ligne{Coin à angle droit}{}{\frac k2\,(x^2-y^2)}{$k\,x\,y$}
+  \ligne{Dipôle}{}{\frac{p\cos\theta}{2\pi\,r}}{$-\dfrac{p\sin\theta}{2\pi\,r}$}
+  \ligne{Autour d'un cylindre}{}{U\left(r+\frac{R^2}{r}\right)\cos\theta}{$U\left(r-\dfrac{R^2}{r}\right)\sin\theta$}
+  \texte{$\vv v=\grad\phi$, et $v_x=\frac{\dpar\psi}{\dpar y}$, $v_y=-\frac{\dpar\psi}{\dpar x}$. Lignes de courant : $\psi=\text{cte}$, perpendiculaires aux équipotentielles. On peut additionner deux solutions.}
+  \texte{Cylindre : vent uniforme et dipôle, $p=2\pi\,U\,R^2$. Source et vent uniforme : un nez arrondi, arrêt à $\frac{q}{2\pi U}$ devant la source.}
+  \avec{$q$ débit par mètre, positif pour une source, en $\mathrm{m^2\cdot s^{-1}}$ ; $p$ moment du dipôle, en $\mathrm{m^3\cdot s^{-1}}$.}
+  \dessin{Physique/fluides_champs_elementaires}
+  \voir{fluides-cylindre, fluides-fonction-de-courant, electrostatique-champs-usuels}
+  \motscles{source, puits, vortex, cylindre, portance, Laplace, d'Alembert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-cylindre}{Cylindre dans un écoulement}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Vitesse à la paroi}{}{v_\theta=-2\,U\sin\theta+\frac{\Gamma}{2\pi R}}{}
+  \ligne{Coefficient de pression}{}{C_p=\frac{p-p_\infty}{\tfrac12\,\rho\,U^2}=1-4\sin^2\theta}{$\Gamma=0$}
+  \ligne{Points d'arrêt}{}{\sin\theta=\frac{\Gamma}{4\pi\,U\,R}}{$\abs{\Gamma}<4\pi\,U\,R$}
+  \ligne{Portance par mètre}{}{\vv F=\rho\;\vv U\wedge\vv\Gamma}{Kutta-Joukowski}
+  \ligne{Traînée}{}{F_x=0}{paradoxe de d'Alembert}
+  \texte{Sans circulation : vitesse nulle devant et derrière, $2\,U$ sur les côtés, ni portance ni traînée. En vrai, la couche limite décolle et l'arrière ne retrouve pas la pression de l'avant : d'où la traînée.}
+  \condition{fluide parfait, incompressible, irrotationnel, stationnaire ; $\vv U=U\,\vv{u_x}$, $\theta$ depuis $\vv{u_x}$.}
+  \avec{$\vv\Gamma=\Gamma\,\vv{u_z}$, $\Gamma>0$ dans le sens trigonométrique.}
+  \dessin{Physique/fluides_cylindre}
+  \dessin{Physique/fluides_cylindre_pression}
+  \voir{fluides-ecoulements-potentiels, fluides-magnus, fluides-decollement}
+  \motscles{coefficient de pression, d'Alembert, Kutta, Joukowski, portance, point d'arrêt}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-rankine}{Tourbillon de Rankine}
+  \nature{formule}
+  \texte{Cœur en rotation de bloc, extérieur irrotationnel :}
+  \formule{v_\theta=\begin{cases}\dfrac{\Gamma\,r}{2\pi\,a^2}&r\leq a\\[2mm]\dfrac{\Gamma}{2\pi\,r}&r\geq a\end{cases}}
+  \texte{Dépression au centre, moitié dans le cœur, moitié dehors :}
+  \formule{p_\infty-p(0)=\rho\,v_{max}^2}
+  \avec{$a$ rayon du cœur, $v_{max}=\frac{\Gamma}{2\pi a}$ ; fluide parfait, à altitude constante.}
+  \dessin{Physique/fluides_rankine}
+  \motscles{tornade, cyclone, dépression, vortex}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-potentiel-complexe}{Potentiel complexe}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Plan, incompressible, irrotationnel : $f(z)=\phi+\ii\,\psi$ est dérivable, avec $z=x+\ii\,y$.}
+  \formule{f'(z)=v_x-\ii\,v_y}
+  \colonnes{Écoulement}{Potentiel $f(z)$}{}
+  \ligne{Uniforme, incliné de $\alpha$}{}{U\,\e^{-\ii\alpha}\,z}{}
+  \ligne{Source}{}{\frac{q}{2\pi}\,\ln z}{}
+  \ligne{Vortex}{}{-\frac{\ii\,\Gamma}{2\pi}\,\ln z}{}
+  \ligne{Dipôle}{}{\frac{p}{2\pi\,z}}{}
+  \ligne{Coin d'angle $\frac{\pi}{n}$}{}{\frac kn\,z^n}{}
+  \ligne{Cylindre}{}{U\left(z+\frac{R^2}{z}\right)-\frac{\ii\,\Gamma}{2\pi}\,\ln\frac zR}{}
+  \texte{Transformation de Joukowski, $Z=z+\frac{b^2}{z}$ : un cercle devient un profil d'aile, l'écoulement suit.}
+  \formule{\oint f'(z)\,\dd z=\Gamma+\ii\,q}
+  \avec{$q$ débit par mètre qui sort du contour, $\Gamma$ circulation.}
+  \dessin{Physique/fluides_joukowski}
+  \voir{fluides-ecoulements-potentiels, fluides-aile}
+  \motscles{fonction holomorphe, Joukowski, transformation conforme, vitesse complexe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-deformation}{Mouvement local, déformation}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Au voisinage de $M$, le fluide translate, tourne et se déforme :}
+  \formule{\vv v(M')=\vv v(M)+\vv\Omega\wedge\vv{MM'}+D\;\vv{MM'}}
+  \formule{D_{ij}=\frac12\left(\frac{\dpar v_i}{\dpar x_j}+\frac{\dpar v_j}{\dpar x_i}\right)}
+  \colonnes{Terme}{Expression}{}
+  \ligne{Rotation}{}{\vv\Omega=\tfrac12\,\rot\vv v}{}
+  \ligne{Dilatation}{}{\tr D=\dive\vv v=\frac{1}{V}\,\frac{\mathrm DV}{\mathrm Dt}}{}
+  \ligne{Cisaillement}{}{D_{xy}=\frac12\left(\frac{\dpar v_x}{\dpar y}+\frac{\dpar v_y}{\dpar x}\right)}{}
+  \ligne{Contrainte visqueuse}{}{\tau_{ij}=2\,\eta\,D_{ij}}{}
+  \avec{$D$ matrice symétrique des taux de déformation, en $\mathrm{s^{-1}}$ ; $V$ volume de la particule ; dernière ligne : fluide newtonien, écoulement incompressible.}
+  \dessin{Physique/fluides_deformations}
+  \voir{fluides-tourbillon, fluides-viscosite}
+  \motscles{taux de déformation, dilatation, cisaillement, tenseur, translation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-lignes-de-courant}{Lignes de courant}
+  \nature{définition}
+  \texte{Courbes tangentes à la vitesse en chaque point, à un instant donné.}
+  \formule{\vv v\wedge\dd\vv{OM}=\vv 0}
+  \formule{\frac{\dd x}{v_x}=\frac{\dd y}{v_y}=\frac{\dd z}{v_z}}
+  \texte{\textbf{Trajectoire} : chemin d'une particule. \textbf{Ligne d'émission} : particules passées par un même point, comme la fumée d'une cheminée. Les trois se confondent si l'écoulement est stationnaire.}
+  \dessin{Physique/fluides_trois_lignes}
+  \motscles{trajectoire, tube de courant, ligne d'émission}
+\end{fiche}
+
+\begin{fiche}[large]{fluides-euler-lagrange}{Descriptions d'Euler et de Lagrange}
+  \nature{définition}
+  \texte{\textbf{Lagrange} : on suit chaque particule, repérée par sa position de départ, comme un ballon-sonde. \textbf{Euler} : on reste en un point fixe $M$ et on regarde qui y passe, comme une station météo.}
+  \formule{\vv v(M,t)=\frac{\dd\vv{OM}}{\dd t}\ \text{de la particule qui est en }M\text{ à l'instant }t}
+  \texte{Le passage de l'une à l'autre est la dérivée particulaire. Un champ $\vv v(M)$ indépendant du temps n'empêche pas une particule d'accélérer.}
+  \dessin{Physique/fluides_euler_lagrange}
+  \voir{fluides-derivee-particulaire}
+  \motscles{champ de vitesse, eulérien, lagrangien, suivre une particule}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fluide parfait}
+
+\begin{fiche}{fluides-euler}{Équation d'Euler}
+  \nature{loi}
+  \formule{\rho\,\frac{\mathrm D\vv v}{\mathrm Dt}=\sum\vv{f_v}-\grad p}
+  \texte{Pesanteur seule :}
+  \formule{\rho\left[\frac{\dpar\vv v}{\dpar t}+(\vv v\cdot\grad)\,\vv v\right]=\rho\,\vv g-\grad p}
+  \texte{Perpendiculairement aux lignes de courant : la pression croît en s'éloignant du centre de courbure, $\frac{\dpar p}{\dpar r}=\rho\,\frac{v^2}{r}$. Lignes droites : pression de la statique.}
+  \condition{fluide parfait, référentiel galiléen.}
+  \avec{$\vv{f_v}$ forces volumiques, en $\mathrm{N\cdot m^{-3}}$. Paroi : seule la vitesse normale s'annule.}
+  \dessin{Physique/fluides_courbure}
+  \motscles{principe fondamental, fluide parfait, jet libre, courbure}
+\end{fiche}
+
+\begin{fiche}{fluides-bernoulli}{Théorème de Bernoulli}
+  \nature{théorème}
+  \formule{p+\rho\,g\,z+\tfrac12\,\rho\,v^2=\text{cte}}
+  \formule{\Delta p+\rho\,g\,\Delta z+\tfrac12\,\rho\,\Delta(v^2)=0}
+  \condition{fluide parfait, écoulement stationnaire, incompressible et homogène, référentiel galiléen, pesanteur seule ; le long d'une ligne de courant. Irrotationnel : entre deux points quelconques.}
+  \texte{Irrotationnel mais variable dans le temps : ajouter $\rho\,\frac{\dpar\phi}{\dpar t}$. Gaz parfait isentropique : remplacer $\frac p\rho$ par $\frac{\gamma}{\gamma-1}\frac p\rho$.}
+  \avec{$z$ altitude ; chaque terme en pascals ; $\frac12\rho v^2$ pression dynamique.}
+  \dessin{Physique/fluides_venturi}
+  \voir{fluides-bernoulli-formes, fluides-bernoulli-applications, fluides-bernoulli-generalise}
+  \motscles{charge, pression dynamique, conservation de l'énergie, effet Venturi}
+\end{fiche}
+
+\begin{fiche}{fluides-bernoulli-formes}{Bernoulli selon les hypothèses}
+  \nature{théorème}
+  \colonnes{Écoulement}{Relation}{Où}
+  \ligne{Stationnaire}{}{\frac p\rho+g\,z+\frac{v^2}{2}=\text{cte}}{le long d'une ligne de courant}
+  \ligne{Stationnaire, irrotationnel}{}{\frac p\rho+g\,z+\frac{v^2}{2}=\text{cte}}{dans tout le fluide}
+  \ligne{Irrotationnel}{}{\frac{\dpar\phi}{\dpar t}+\frac p\rho+g\,z+\frac{v^2}{2}=f(t)}{dans tout le fluide}
+  \ligne{Variable, le long d'une ligne}{}{\int_A^B\frac{\dpar\vv v}{\dpar t}\cdot\vv{\dd\ell}+\left[\frac p\rho+g\,z+\frac{v^2}{2}\right]_A^B=0}{ligne de courant de $A$ à $B$, à l'instant $t$}
+  \ligne{Compressible}{}{\int\frac{\dd p}{\rho}+g\,z+\frac{v^2}{2}=\text{cte}}{ligne de courant, $\rho$ fonction de $p$ seule}
+  \ligne{Récipient en rotation}{}{\frac p\rho+g\,z+\frac{w^2}{2}-\frac{\omega^2r^2}{2}=\text{cte}}{ligne de courant, stationnaire dans le référentiel tournant}
+  \condition{fluide parfait, pesanteur seule ; $\rho$ uniforme, sauf à la ligne « compressible ».}
+  \avec{$\phi$ potentiel des vitesses ; $w$ vitesse par rapport au récipient, $r$ distance à l'axe. Chaque terme en $\mathrm{J\cdot kg^{-1}}$.}
+  \voir{fluides-bernoulli, fluides-compressible, fluides-bernoulli-generalise}
+  \motscles{instationnaire, irrotationnel, barotrope, référentiel tournant, hypothèses}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-fluide-parfait}{Fluide parfait}
+  \nature{définition}
+  \texte{Aucun phénomène de diffusion : ni viscosité, ni conduction thermique. Une particule de fluide évolue de façon isentropique.}
+  \texte{Modèle bon à grand nombre de Reynolds, hors des couches limites et du sillage.}
+  \dessin{Physique/fluides_parfait_visqueux}
+  \voir{fluides-reynolds, fluides-couche-limite}
+  \motscles{isentropique, viscosité nulle, adiabatique réversible}
+\end{fiche}
+
+\begin{fiche}{fluides-kelvin}{Théorème de Kelvin, tourbillon conservé}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{La circulation sur un contour qui suit le fluide ne change pas :}
+  \formule{\frac{\mathrm D\Gamma}{\mathrm Dt}=0}
+  \texte{Un écoulement irrotationnel le reste. Tube de tourbillon étiré : sa section diminue, il tourne plus vite, $\Omega\,S=\text{cte}$ (baignoire, tornade).}
+  \texte{Avec la viscosité, le tourbillon diffuse :}
+  \formule{\frac{\mathrm D\vv\Omega}{\mathrm Dt}=(\vv\Omega\cdot\grad)\,\vv v+\nu\,\lap\vv\Omega}
+  \condition{fluide parfait, forces volumiques conservatives, $\rho$ uniforme ; seconde relation : fluide newtonien incompressible.}
+  \dessin{Physique/fluides_etirement}
+  \voir{fluides-tourbillon}
+  \motscles{circulation, Helmholtz, vorticité, étirement, Lagrange}
+  \ajout
+\end{fiche}
+
+\Rubrique{Jets, sondes et débitmètres}
+
+\begin{fiche}{fluides-bernoulli-applications}{Applications de Bernoulli}
+  \nature{formule}
+  \colonnes{Dispositif}{Expression}{}
+  \ligne{Vidange, Torricelli}{}{v=\sqrt{2\,g\,h}}{}
+  \ligne{Durée de la vidange}{}{t=\frac Ss\sqrt{\frac{2\,h_0}{g}}}{}
+  \ligne{Tube de Pitot}{}{v=\sqrt{\frac{2\,(p_A-p_B)}{\rho}}}{}
+  \ligne{Tube de Venturi}{}{D_v=S_1\,S_2\sqrt{\frac{2\,(p_1-p_2)}{\rho\,(S_1^2-S_2^2)}}}{}
+  \ligne{Siphon, vitesse}{}{v=\sqrt{2\,g\,h}}{}
+  \ligne{Siphon, pression en haut}{}{p_{haut}=p_{atm}-\rho\,g\,(h+h')}{}
+  \avec{$h$ hauteur de la surface au-dessus de la sortie ; $s\ll S$ aires du trou et du réservoir ; $A$ point d'arrêt, $B$ prise latérale ; Venturi : même altitude, $S_1>S_2$ ; $h'$ hauteur du siphon au-dessus de la surface. Trou à bord mince : le jet se contracte, multiplier le débit par $0{,}6$ environ.}
+  \voir{fluides-pitot, fluides-debitmetre-venturi, fluides-torricelli, fluides-duree-vidange, fluides-siphon, fluides-technique-bernoulli}
+  \motscles{Torricelli, Pitot, Venturi, siphon, débitmètre, vidange}
+\end{fiche}
+
+\begin{fiche}{fluides-pitot}{Tube de Pitot}
+  \nature{méthode}
+  \texte{1. Ligne de courant jusqu'au nez : en $A$ la vitesse est nulle. 2. En $B$, sur le côté, la vitesse est redevenue $v$ et la pression celle du courant. 3. Bernoulli, altitudes négligées :}
+  \formule{p_A=p_B+\tfrac12\,\rho\,v^2}
+  \formule{v=\sqrt{\frac{2\,(p_A-p_B)}{\rho}}}
+  \texte{Manomètre à liquide : $p_A-p_B=\rho_\ell\,g\,h$. Avion en air léger : on lit $\frac12\rho v^2$, la vitesse vraie est plus grande que celle affichée.}
+  \avec{$\rho$ fluide qui s'écoule, $\rho_\ell$ liquide du manomètre. Air, $600\ \mathrm{Pa}$ : $v=32\ \mathrm{m\cdot s^{-1}}$. Au-delà de $Ma=0{,}3$ : formule compressible.}
+  \dessin{Physique/fluides_pitot}
+  \voir{fluides-bernoulli-applications, fluides-compressible, fluides-pitot-supersonique}
+  \motscles{sonde, vitesse d'un avion, point d'arrêt, pression dynamique, anémomètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-debitmetre-venturi}{Débitmètre de Venturi}
+  \nature{méthode}
+  \texte{1. Débit : $S_1v_1=S_2v_2$. 2. Bernoulli sur l'axe : $p_1-p_2=\frac12\rho\,(v_2^2-v_1^2)$. 3. Statique dans le manomètre, eau au-dessus du mercure des deux côtés :}
+  \formule{p_1-p_2=(\rho_m-\rho)\,g\,\Delta h}
+  \formule{D_v=S_1\,\sqrt{\frac{2\,(\rho_m-\rho)\,g\,\Delta h}{\rho\left(\frac{S_1^2}{S_2^2}-1\right)}}}
+  \avec{eau, diamètres $10$ et $5\ \mathrm{cm}$, $\Delta h=10\ \mathrm{cm}$ de mercure : $12\ \mathrm{kPa}$, $D_v=10\ \mathrm{L\cdot s^{-1}}$. Pertes réelles : multiplier par $0{,}98$ environ.}
+  \dessin{Physique/fluides_debitmetre}
+  \voir{fluides-bernoulli-applications, fluides-manometre}
+  \motscles{effet Venturi, manomètre différentiel, col, mesure de débit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-trompe-a-eau}{Trompe à eau}
+  \nature{méthode}
+  \texte{L'eau accélère au col, sa pression y descend sous $p_{atm}$ : elle aspire l'air par le côté. Bernoulli entre le col et la sortie, altitudes négligées :}
+  \formule{p_2=p_{atm}-\tfrac12\,\rho\,v_3^2\left(\frac{S_3^2}{S_2^2}-1\right)}
+  \texte{Limite : l'eau bout au col quand $p_2$ atteint sa pression de vapeur saturante, $2{,}3\ \mathrm{kPa}$ à $20\ ^\circ\mathrm C$. On ne fait pas mieux.}
+  \avec{$v_3$, $S_3$ à la sortie, à $p_{atm}$. $v_3=3\ \mathrm{m\cdot s^{-1}}$, $S_3=4\,S_2$ : $p_2=0{,}34\ \mathrm{bar}$. Même principe : vaporisateur, carburateur, bec Bunsen.}
+  \dessin{Physique/fluides_trompe}
+  \voir{fluides-bernoulli, fluides-machines}
+  \motscles{effet Venturi, vide, aspiration, cavitation, carburateur, éjecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-torricelli}{Vidange, formule de Torricelli}
+  \nature{méthode}
+  \texte{1. Grand réservoir, petit trou : écoulement presque stationnaire, surface presque immobile. 2. Ligne de courant de la surface au jet, tous deux à $p_{atm}$. 3. Bernoulli :}
+  \formule{p_{atm}+\rho\,g\,h=p_{atm}+\tfrac12\,\rho\,v^2}
+  \formule{v=\sqrt{2\,g\,h}}
+  \texte{La vitesse d'une chute libre de $h$, quel que soit le liquide. Portée du jet, trou à la hauteur $H$ du sol : $x=2\,\sqrt{h\,H}$.}
+  \avec{sans négliger la surface : $v=\sqrt{\frac{2gh}{1-s^2/S^2}}$. $h=1\ \mathrm m$ : $4{,}4\ \mathrm{m\cdot s^{-1}}$.}
+  \dessin{Physique/fluides_torricelli}
+  \voir{fluides-bernoulli-applications, fluides-duree-vidange, point-tir}
+  \motscles{réservoir percé, jet, portée, chute libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-duree-vidange}{Durée d'une vidange}
+  \nature{méthode}
+  \texte{À chaque instant, la vitesse de Torricelli ; l'eau qui sort fait baisser le niveau :}
+  \formule{-S(h)\,\frac{\dd h}{\dd t}=s\,\sqrt{2\,g\,h}}
+  \texte{Séparer $h$ et $t$. Cylindre :}
+  \formule{\frac{h}{h_0}=\left(1-\frac{t}{t_v}\right)^2}
+  \formule{t_v=\frac Ss\,\sqrt{\frac{2\,h_0}{g}}}
+  \texte{Cône, pointe en bas : cinq fois moins. Clepsydre, niveau régulier : $S\propto\sqrt h$, donc un rayon en $h^{1/4}$.}
+  \avec{$s\ll S$ ; $S$ section en haut. $\frac Ss=1000$, $h_0=1\ \mathrm m$ : $7{,}5\ \mathrm{min}$, et $12{,}5$ avec la contraction du jet, facteur $0{,}6$.}
+  \dessin{Physique/fluides_duree_vidange}
+  \voir{fluides-torricelli, fluides-bernoulli-applications}
+  \motscles{clepsydre, quasi-stationnaire, temps de vidange, cône}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-siphon}{Siphon}
+  \nature{méthode}
+  \texte{1. Bernoulli de la surface $A$ à la sortie $B$, toutes deux à $p_{atm}$ :}
+  \formule{v=\sqrt{2\,g\,h}}
+  \texte{2. De $A$ au sommet $H$, où la vitesse est la même qu'en $B$ :}
+  \formule{p_H=p_{atm}-\rho\,g\,(h+h')}
+  \texte{3. Il faut $p_H>p_{sat}$, sinon l'eau bout et la colonne se rompt : $h+h'<10\ \mathrm m$ pour l'eau froide. Le tube doit être plein au départ, et $B$ plus bas que $A$.}
+  \avec{$h=1\ \mathrm m$, $h'=0{,}5\ \mathrm m$ : $v=4{,}4\ \mathrm{m\cdot s^{-1}}$, $p_H=0{,}87\ \mathrm{bar}$.}
+  \dessin{Physique/fluides_siphon}
+  \voir{fluides-bernoulli-applications}
+  \motscles{amorçage, dépression, cavitation, transvaser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-oscillation-u}{Oscillations dans un tube en U}
+  \nature{méthode}
+  \texte{Même vitesse $\dot x$ partout dans le tube, écoulement variable. Bernoulli avec le terme $\int\frac{\dpar\vv v}{\dpar t}\cdot\vv{\dd\ell}=L\,\ddot x$, entre les deux surfaces :}
+  \formule{L\,\ddot x+2\,g\,x=0}
+  \formule{T=2\pi\,\sqrt{\frac{L}{2\,g}}}
+  \texte{Autre chemin, par l'énergie : $\frac12\rho SL\,\dot x^2+\rho Sg\,x^2=\text{cte}$. La période ne dépend ni du liquide, ni de la section.}
+  \avec{$L$ longueur de la colonne, $x$ montée d'un côté ; fluide parfait, section uniforme. $L=1\ \mathrm m$ : $T=1{,}4\ \mathrm s$.}
+  \dessin{Physique/fluides_oscillation_u}
+  \voir{fluides-bernoulli-formes, point-pulsations}
+  \motscles{oscillateur, colonne de liquide, Bernoulli instationnaire, mascaret}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fluide visqueux}
+
+\begin{fiche}{fluides-viscosite}{Forces de viscosité}
+  \nature{loi}
+  \texte{Fluide newtonien, $\vv v=v(y)\,\vv{u_x}$.}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Force sur une surface}{}{\dd^2\vv{F_{vis}}=+\eta\,\frac{\dpar v}{\dpar y}\;\dd^2S\;\vv{u_x}}{du dessus sur le dessous ; signe $-$ pour l'inverse}
+  \ligne{Force par unité de volume}{}{\frac{\dd^3\vv{F_{vis}}}{\dd^3\tau}=\eta\,\lap\vv v}{écoulement incompressible}
+  \ligne{Viscosité cinématique}{}{\nu=\frac\eta\rho}{}
+  \avec{$\eta$ viscosité dynamique, en $\mathrm{Pa\cdot s}$ (poiseuille) ; $\nu$ en $\mathrm{m^2\cdot s^{-1}}$ : eau $10^{-6}$, air $1{,}5\cdot10^{-5}$ ; contrainte $\tau=\eta\,\frac{\dpar v}{\dpar y}$ en Pa.}
+  \dessin{Physique/fluides_viscosite}
+  \voir{fluides-valeurs}
+  \motscles{cisaillement, contrainte tangentielle, newtonien, viscosité cinématique}
+\end{fiche}
+
+\begin{fiche}{fluides-navier-stokes}{Équation de Navier-Stokes}
+  \nature{loi}
+  \formule{\rho\left[\frac{\dpar\vv v}{\dpar t}+(\vv v\cdot\grad)\,\vv v\right]=\sum\vv{f_v}-\grad p+\eta\,\lap\vv v}
+  \condition{fluide newtonien, écoulement incompressible, référentiel galiléen.}
+  \texte{\textbf{Conditions aux limites} : le fluide colle aux parois,}
+  \formule{\vv v_{\text{fluide}}=\vv v_{\text{paroi}}}
+  \texte{vitesse finie sur l'axe d'une conduite ; entre deux fluides, vitesse et contrainte tangentielle continues.}
+  \dessin{Physique/fluides_deux_fluides}
+  \voir{fluides-navier-stokes-termes, fluides-technique-poiseuille}
+  \motscles{fluide newtonien, condition d'adhérence, paroi}
+\end{fiche}
+
+\begin{fiche}{fluides-navier-stokes-termes}{Ce que vaut chaque terme}
+  \nature{formule}
+  \texte{Navier-Stokes par unité de volume, en $\mathrm{N\cdot m^{-3}}$ ; vitesse typique $U$, taille $L$, durée $T$ :}
+  \colonnes{Terme}{Expression et ordre de grandeur}{Ce qu'il mesure}
+  \ligne{Local}{}{\rho\,\frac{\dpar\vv v}{\dpar t}\sim\frac{\rho\,U}{T}}{le champ change avec le temps}
+  \ligne{Convectif}{}{\rho\,(\vv v\cdot\grad)\,\vv v\sim\frac{\rho\,U^2}{L}}{la particule passe où la vitesse est autre}
+  \ligne{Pression}{}{-\grad p\sim\frac{\Delta p}{L}}{résultante des pressions, vers les basses pressions}
+  \ligne{Pesanteur}{}{\rho\,\vv g}{poids}
+  \ligne{Visqueux}{}{\eta\,\lap\vv v\sim\frac{\eta\,U}{L^2}}{diffusion de quantité de mouvement}
+  \texte{Convectif sur visqueux : $Re$. $Re\gg1$ : équation d'Euler, hors des couches limites. Local sur convectif : $\frac{L}{U\,T}$, petit si l'écoulement est presque stationnaire. Convectif sur pesanteur : $Fr^2=\frac{U^2}{g\,L}$.}
+  \texte{Écoulement de Stokes, $Re\ll1$ : $\vv 0=-\grad p+\eta\,\lap\vv v+\rho\,\vv g$. Linéaire et réversible : inverser le mouvement des parois ramène le fluide en arrière.}
+  \dessin{Physique/fluides_forces_particule}
+  \voir{fluides-navier-stokes, fluides-reynolds, fluides-nombres}
+  \motscles{ordre de grandeur, terme convectif, écoulement rampant, forces volumiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-reynolds}{Nombre de Reynolds}
+  \nature{formule}
+  \formule{Re=\frac{\rho\,v\,L}{\eta}=\frac{v\,L}{\nu}}
+  \texte{Rapport du terme convectif au terme visqueux.}
+  \colonnes{Écoulement}{Seuil}{$L$}
+  \ligne{Conduite, laminaire}{}{Re<2\,000}{diamètre}
+  \ligne{Conduite, transition}{}{2\,000<Re<4\,000}{diamètre}
+  \ligne{Conduite, turbulent}{}{Re>4\,000}{diamètre}
+  \ligne{Plaque plane, turbulent}{}{Re>5\cdot10^5}{distance au bord d'attaque}
+  \ligne{Sphère, régime de Stokes}{}{Re<1}{diamètre}
+  \texte{Même $Re$, même écoulement à l'échelle près : principe des maquettes.}
+  \avec{$v$ vitesse typique, $L$ taille typique. Seuils approchés : ils dépendent des perturbations.}
+  \dessin{Physique/fluides_reynolds}
+  \voir{fluides-turbulence}
+  \motscles{laminaire, turbulent, similitude, transition, maquette}
+\end{fiche}
+
+\begin{fiche}{fluides-poiseuille}{Écoulements visqueux classiques}
+  \nature{formule}
+  \colonnes{Écoulement}{Profil de vitesse}{Débit}
+  \ligne{Poiseuille, tube}{}{v=\frac{\Delta p}{4\,\eta\,L}\,(R^2-r^2)}{$D_v=\dfrac{\pi\,R^4\,\Delta p}{8\,\eta\,L}$, $v_{max}=2\,v_d$}
+  \ligne{Poiseuille, deux plans}{}{v=\frac{\Delta p}{2\,\eta\,L}\,y\,(e-y)}{$D_v=\dfrac{\ell\,e^3\,\Delta p}{12\,\eta\,L}$, $v_{max}=\frac32\,v_d$}
+  \ligne{Couette, deux plans}{}{v=\frac{U\,y}{e}}{$D_v=\dfrac{\ell\,e\,U}{2}$}
+  \ligne{Couette, deux cylindres}{}{v_\theta=A\,r+\frac Br}{$A$, $B$ : vitesses des parois}
+  \ligne{Film sur un plan incliné}{}{v=\frac{\rho\,g\sin\alpha}{2\,\eta}\,y\,(2\,e-y)}{$D_v=\dfrac{\ell\,\rho\,g\,e^3\sin\alpha}{3\,\eta}$}
+  \texte{Résistance hydraulique du tube, comme en électricité ($\Delta p=R_h\,D_v$) : $R_h=\frac{8\,\eta\,L}{\pi\,R^4}$ ; en série elles s'ajoutent. Diamètre divisé par deux : débit divisé par seize.}
+  \condition{écoulement laminaire, établi, stationnaire, incompressible.}
+  \avec{$\Delta p>0$ chute de pression sur la longueur $L$, pesanteur comprise ; $e$ épaisseur, $\ell$ largeur, $y$ depuis la paroi fixe, $U$ vitesse de l'autre.}
+  \dessin{Physique/fluides_poiseuille}
+  \voir{fluides-couette-plan, fluides-couette-cylindrique, fluides-resistance-hydraulique, fluides-technique-poiseuille}
+  \motscles{Hagen-Poiseuille, Couette, profil parabolique, résistance hydraulique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-resistance-hydraulique}{Résistance hydraulique}
+  \nature{formule}
+  \texte{Comme la loi d'Ohm : pression pour tension, débit pour courant.}
+  \colonnes{Cas}{Expression}{}
+  \ligne{Définition}{}{\Delta p=R_h\,D_v}{}
+  \ligne{Tube}{}{R_h=\frac{8\,\eta\,L}{\pi\,R^4}}{}
+  \ligne{Fente d'épaisseur $e$}{}{R_h=\frac{12\,\eta\,L}{\ell\,e^3}}{}
+  \ligne{En série}{}{R_h=\sum_{k=1}^{n}R_k}{}
+  \ligne{En parallèle}{}{\frac{1}{R_h}=\sum_{k=1}^{n}\frac{1}{R_k}}{}
+  \ligne{Puissance dissipée}{}{\mathcal P_{vis}=R_h\,D_v^2}{}
+  \condition{écoulement de Poiseuille : laminaire, établi, $L$ bien plus grand que le diamètre.}
+  \avec{$R_h$ en $\mathrm{Pa\cdot s\cdot m^{-3}}$ ; $\ell\gg e$ largeur de la fente. Eau, $R=1\ \mathrm{mm}$, $L=1\ \mathrm m$ : $2{,}5\cdot10^{9}$, soit $0{,}39\ \mathrm{mL\cdot s^{-1}}$ sous $1\ \mathrm{kPa}$.}
+  \dessin{Physique/fluides_resistances}
+  \voir{fluides-poiseuille}
+  \motscles{analogie électrique, série, parallèle, artère, perfusion, seringue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-couche-limite}{Couche limite}
+  \nature{formule}
+  \texte{Près d'une paroi, la vitesse passe de $0$ à $U$ sur une épaisseur $\delta$ où la viscosité compte. Plaque plane, régime laminaire :}
+  \formule{\delta(x)\simeq5\,\sqrt{\frac{\nu\,x}{U}}=\frac{5\,x}{\sqrt{Re_x}}}
+  \texte{La quantité de mouvement diffuse : distance $\sqrt{\nu\,t}$ en une durée $t$.}
+  \avec{$x$ distance au bord d'attaque, $Re_x=\frac{Ux}{\nu}<5\cdot10^5$ ; $\delta$ : là où $v=0{,}99\,U$.}
+  \dessin{Physique/fluides_couche_limite}
+  \voir{fluides-decollement, fluides-plaque-mobile}
+  \motscles{Prandtl, Blasius, décollement, diffusion, paroi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-plaque-mobile}{Plaque lancée, plaque oscillante}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La plaque met en mouvement le fluide au-dessus d'elle : la vitesse diffuse.}
+  \formule{\frac{\dpar v}{\dpar t}=\nu\,\frac{\dpar^2v}{\dpar y^2}}
+  \colonnes{Plaque}{Vitesse du fluide}{}
+  \ligne{Lancée à $U$ à $t=0$}{}{v=U\,\operatorname{erfc}\!\left(\frac{y}{2\,\sqrt{\nu\,t}}\right)}{}
+  \ligne{Sa contrainte}{}{\tau=\eta\left.\frac{\dpar v}{\dpar y}\right|_{y=0}=-\frac{\eta\,U}{\sqrt{\pi\,\nu\,t}}}{}
+  \ligne{Oscillante, $U\cos\omega t$}{}{v=U\,\e^{-y/\delta}\,\cos\!\left(\omega\,t-\frac y\delta\right)}{}
+  \ligne{Profondeur atteinte}{}{\delta=\sqrt{\frac{2\,\nu}{\omega}}}{}
+  \avec{$y$ distance à la plaque ; $\operatorname{erfc}$ fonction d'erreur complémentaire. Eau, $1\ \mathrm{Hz}$ : $\delta=0{,}56\ \mathrm{mm}$ ; air, $1\ \mathrm{kHz}$ : $0{,}07\ \mathrm{mm}$. Même loi que l'onde thermique et l'effet de peau.}
+  \dessin{Physique/fluides_plaque_mobile}
+  \voir{transfert-onde-thermique, onde-em-effet-de-peau, fluides-couche-limite}
+  \motscles{Rayleigh, Stokes, diffusion, couche de Stokes, viscosité cinématique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-turbulence}{Turbulence}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Au-delà d'un $Re$ critique, la vitesse fluctue : $\vv v=\langle\vv v\rangle+\vv{v'}$. Le mélange aplatit le profil et augmente le frottement.}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Contrainte de Reynolds}{}{\tau_t=-\rho\,\langle v'_x\,v'_y\rangle}{s'ajoute à $\eta\,\frac{\dpar\langle v_x\rangle}{\dpar y}$}
+  \ligne{Puissance dissipée}{}{\varepsilon\sim\frac{v'^3}{L}}{grands tourbillons, de taille $L$}
+  \ligne{Plus petits tourbillons}{}{\ell_K=\left(\frac{\nu^3}{\varepsilon}\right)^{1/4}\sim L\,Re^{-3/4}}{Kolmogorov}
+  \ligne{Spectre d'énergie}{}{E(k)=C\,\varepsilon^{2/3}\,k^{-5/3}}{$\frac1L\ll k\ll\frac{1}{\ell_K}$}
+  \avec{$\varepsilon$ par unité de masse, en $\mathrm{W\cdot kg^{-1}}$ ; $v'$ vitesse des fluctuations ; $k$ nombre d'onde ; $C\simeq1{,}5$. L'énergie passe des grands tourbillons aux petits, où la viscosité la dissipe. Figure : $L=10^4\,\ell_K$.}
+  \dessin{Physique/fluides_spectre}
+  \voir{fluides-reynolds, fluides-loi-de-paroi}
+  \motscles{Kolmogorov, fluctuations, cascade d'énergie, spectre, turbulent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-loi-de-paroi}{Vitesse turbulente près d'une paroi}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La vitesse moyenne ne dépend que de la distance à la paroi, comptée en $\frac{\nu}{u_*}$.}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Vitesse de frottement}{}{u_*=\sqrt{\frac{\tau_p}{\rho}}}{$\tau_p$ contrainte à la paroi}
+  \ligne{Sous-couche visqueuse}{}{\frac{\langle v\rangle}{u_*}=y^+=\frac{y\,u_*}{\nu}}{$y^+<5$}
+  \ligne{Loi logarithmique}{}{\frac{\langle v\rangle}{u_*}=\frac1\kappa\,\ln y^++5{,}0}{$y^+>30$, près de la paroi lisse}
+  \ligne{Profil dans un tube}{}{\langle v\rangle=v_{max}\left(1-\frac rR\right)^{1/7}}{$Re\simeq10^5$ ; $v_{max}\simeq1{,}22\,v_d$}
+  \avec{$y$ distance à la paroi ; $\kappa\simeq0{,}41$. Conduite : $u_*=v_d\,\sqrt{\frac\lambda8}$, $\lambda$ coefficient de perte de charge.}
+  \dessin{Physique/fluides_turbulence_profils}
+  \voir{fluides-turbulence, fluides-couche-limite, fluides-pertes-de-charge}
+  \motscles{loi de paroi, loi logarithmique, von Kármán, sous-couche visqueuse, profil turbulent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-nombres}{Nombres sans dimension}
+  \nature{formule}
+  \colonnes{Nombre}{Expression}{Compare}
+  \ligne{Reynolds}{}{Re=\frac{v\,L}{\nu}}{convection et viscosité}
+  \ligne{Mach}{}{Ma=\frac vc}{vitesse et son ; compressibilité négligeable si $Ma<0{,}3$}
+  \ligne{Froude}{}{Fr=\frac{v}{\sqrt{g\,L}}}{inertie et pesanteur, vagues}
+  \ligne{Weber}{}{We=\frac{\rho\,v^2\,L}{\gamma}}{inertie et tension superficielle}
+  \ligne{Bond}{}{Bo=\frac{\rho\,g\,L^2}{\gamma}}{pesanteur et tension superficielle}
+  \ligne{Strouhal}{}{St=\frac{f\,L}{v}}{tourbillons derrière un cylindre : $0{,}2$}
+  \ligne{Prandtl}{}{Pr=\frac{\nu}{D_{th}}}{diffusions de quantité de mouvement et de chaleur}
+  \avec{$c$ vitesse du son ; $\gamma$ tension superficielle ; $f$ fréquence d'émission des tourbillons ; $D_{th}$ diffusivité thermique.}
+  \voir{fluides-reynolds, fluides-canal}
+  \motscles{analyse dimensionnelle, similitude, Mach, Froude, Weber}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-rheologie}{Fluides non newtoniens}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Fluide}{Loi}{Exemple}
+  \ligne{Newtonien}{}{\tau=\eta\,\dot\gamma}{eau, air, huile}
+  \ligne{Rhéofluidifiant}{}{\tau=K\,\dot\gamma^{\,n},\quad n<1}{peinture, sang, ketchup}
+  \ligne{Rhéoépaississant}{}{\tau=K\,\dot\gamma^{\,n},\quad n>1}{fécule de maïs dans l'eau}
+  \ligne{À seuil, Bingham}{}{\tau=\tau_0+\eta_p\,\dot\gamma\quad\text{si }\tau>\tau_0}{dentifrice, boue ; solide si $\tau<\tau_0$}
+  \texte{Viscosité apparente : $\eta_a=\frac{\tau}{\dot\gamma}$. Thixotrope : elle baisse avec la durée du cisaillement.}
+  \avec{$\dot\gamma=\frac{\dpar v}{\dpar y}$ taux de cisaillement, en $\mathrm{s^{-1}}$ ; $\tau$ contrainte, en Pa ; $K$ consistance, $n$ indice.}
+  \dessin{Physique/fluides_rheologie}
+  \voir{fluides-viscosite}
+  \motscles{rhéologie, Ostwald, Bingham, seuil, viscosité apparente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-darcy-poreux}{Milieu poreux, loi de Darcy}
+  \nature{loi}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Débit}{}{D_v=\frac{k\,S}{\eta}\,\frac{\Delta p}{L}}{milieu horizontal, longueur $L$}
+  \ligne{Loi locale}{}{\vv{v_D}=-\frac k\eta\,(\grad p-\rho\,\vv g)}{}
+  \ligne{Perméabilité, Kozeny-Carman}{}{k\simeq\frac{\varphi^3\,d^2}{180\,(1-\varphi)^2}}{grains de diamètre $d$, porosité $\varphi$}
+  \condition{$\frac{\rho\,v_D\,d}{\eta}<1$ environ.}
+  \avec{$k$ perméabilité, en $\mathrm{m^2}$ ; $v_D=\frac{D_v}{S}$, vitesse rapportée à toute la section. Sable, $d=0{,}2\ \mathrm{mm}$, $\varphi=0{,}4$ : $k\simeq4\cdot10^{-11}\ \mathrm{m^2}$. Hydrologues : $K=\frac{k\,\rho\,g}{\eta}$, en $\mathrm{m\cdot s^{-1}}$.}
+  \dessin{Physique/fluides_poreux}
+  \voir{fluides-resistance-hydraulique}
+  \motscles{perméabilité, filtration, nappe phréatique, porosité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-couette-plan}{Couette entre deux plans}
+  \nature{méthode}
+  \texte{1. $\vv v=v(y)\,\vv{u_x}$, stationnaire : ni terme local, ni terme convectif. 2. Navier-Stokes selon $x$ : $\eta\,v''=\frac{\dpar p}{\dpar x}=-\frac{\Delta p}{L}$. 3. $v(0)=0$, $v(e)=U$ :}
+  \formule{\frac vU=\frac ye+P\,\frac ye\left(1-\frac ye\right)}
+  \formule{P=\frac{e^2\,\Delta p}{2\,\eta\,U\,L}}
+  \texte{$P=0$ : profil droit, contrainte uniforme $\tau=\frac{\eta\,U}{e}$, puissance dissipée $\frac{\eta\,U^2}{e}$ par unité d'aire. $P<-1$ : le fluide recule près de la paroi fixe.}
+  \avec{$\Delta p$ chute de pression sur $L$. Huile, $\eta=0{,}1\ \mathrm{Pa\cdot s}$, $U=1\ \mathrm{m\cdot s^{-1}}$, $e=0{,}1\ \mathrm{mm}$ : $\tau=1\ \mathrm{kPa}$.}
+  \dessin{Physique/fluides_couette_poiseuille}
+  \voir{fluides-poiseuille, fluides-technique-poiseuille}
+  \motscles{cisaillement simple, lubrification, palier, profil linéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-couette-cylindrique}{Viscosimètre de Couette}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{1. $\vv v=v_\theta(r)\,\vv{u_\theta}$. 2. Le couple transmis d'un cylindre de fluide à l'autre ne dépend pas de $r$ :}
+  \formule{C=2\pi\,r^2\,h\,\eta\,\left|r\,\frac{\dd}{\dd r}\!\left(\frac{v_\theta}{r}\right)\right|}
+  \texte{3. Intégrer : $v_\theta=A\,r+\frac Br$. 4. Adhérence en $R_1$ et $R_2$ ; cylindre extérieur fixe :}
+  \formule{v_\theta=\frac{\omega\,R_1^2}{R_2^2-R_1^2}\left(\frac{R_2^2}{r}-r\right)}
+  \formule{C=4\pi\,\eta\,h\,\omega\,\frac{R_1^2\,R_2^2}{R_2^2-R_1^2}}
+  \texte{Mesurer $C$ et $\omega$ donne $\eta$. Entrefer mince : $C\simeq\frac{2\pi\,R^3\,h\,\eta\,\omega}{e}$.}
+  \avec{$h$ hauteur mouillée, $e=R_2-R_1$ ; laminaire, bouts négligés.}
+  \dessin{Physique/fluides_couette_cylindrique}
+  \voir{fluides-poiseuille}
+  \motscles{rhéomètre, couple, cylindres coaxiaux, Taylor-Couette}
+  \ajout
+\end{fiche}
+
+\Rubrique{Traînée et portance}
+
+\begin{fiche}{fluides-trainee}{Traînée et portance}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Traînée}{}{F_x=\tfrac12\,\rho\,S\,C_x\,v^2}{}
+  \ligne{Portance}{}{F_z=\tfrac12\,\rho\,S\,C_z\,v^2}{}
+  \ligne{Formule de Stokes, bille}{}{\vv F=-6\pi\,\eta\,R\,\vv v}{$Re<1$ ; alors $C_x=\dfrac{24}{Re}$}
+  \ligne{Vitesse limite d'une bille}{}{v_\ell=\frac{2\,(\rho_s-\rho_f)\,g\,R^2}{9\,\eta}}{$Re<1$}
+  \ligne{Vitesse limite, grand $Re$}{}{v_\ell=\sqrt{\frac{2\,m\,g}{\rho\,S\,C_x}}}{Archimède négligé}
+  \avec{$S$ maître-couple, pour une aile sa surface vue de dessus ; $Re=\frac{2\rho vR}{\eta}$. $C_x$ : sphère $0{,}5$ pour $10^3<Re<2\cdot10^5$, disque face au vent $1{,}1$, voiture $0{,}3$, aile profilée $0{,}02$.}
+  \dessin{Physique/fluides_trainee_sphere}
+  \voir{fluides-cx-formes, fluides-aile, fluides-viscosimetre-bille, point-chute-frottement}
+  \motscles{Cx, coefficient de traînée, Stokes, viscosimètre à bille, aile}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-cx-formes}{Coefficient de traînée des formes usuelles}
+  \nature{formule}
+  \colonnes{Forme, face au vent}{$C_x$}{}
+  \ligne{Demi-sphère creuse}{}{1{,}4}{}
+  \ligne{Disque, plaque carrée}{}{1{,}1}{}
+  \ligne{Cube}{}{1{,}05}{}
+  \ligne{Cylindre long, en travers}{}{1{,}1}{}
+  \ligne{Sphère}{}{0{,}47}{}
+  \ligne{Demi-sphère bombée}{}{0{,}4}{}
+  \ligne{Corps profilé}{}{0{,}04}{}
+  \texte{Écart entre les deux demi-sphères : il fait tourner l'anémomètre à coupelles. Profiler l'arrière compte plus que l'avant.}
+  \condition{$10^4<Re<10^5$ environ, surface de référence : le maître-couple.}
+  \dessin{Physique/fluides_cx_formes}
+  \voir{fluides-trainee, fluides-decollement}
+  \motscles{Cx, aérodynamique, parachute, anémomètre, maître-couple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-aile}{Portance d'une aile}
+  \nature{formule}
+  \niveau{L3}
+  \texte{L'aile dévie l'air vers le bas ; plus rapide au-dessus, l'air y est moins comprimé. L'écoulement quitte le bord de fuite sans le contourner (Kutta), ce qui fixe la circulation.}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Portance par mètre}{}{\frac{F_z}{b}=\rho\,v\,\abs{\Gamma}}{Kutta-Joukowski}
+  \ligne{Coefficient de portance}{}{C_z\simeq2\pi\,(\alpha-\alpha_0)}{profil mince, petits angles, en radians}
+  \ligne{Traînée induite}{}{C_{xi}=\frac{C_z^2}{\pi\,\Lambda}}{aile elliptique d'envergure finie}
+  \ligne{Finesse}{}{f=\frac{C_z}{C_x}=\frac{F_z}{F_x}}{distance planée sur hauteur perdue}
+  \ligne{Vitesse minimale}{}{v_{min}=\sqrt{\frac{2\,m\,g}{\rho\,S\,C_{z,max}}}}{vol horizontal}
+  \texte{Décrochage : vers $15^\circ$, l'écoulement décolle du dessus et la portance s'effondre.}
+  \avec{$\alpha$ incidence, $\alpha_0$ celle de portance nulle ; $b$ envergure, $S$ surface vue de dessus, $\Lambda=\frac{b^2}{S}$ allongement. Finesse : avion de ligne $18$, planeur $50$.}
+  \dessin{Physique/fluides_aile}
+  \voir{fluides-trainee, fluides-cylindre, fluides-potentiel-complexe}
+  \motscles{incidence, décrochage, finesse, Kutta, circulation, avion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-magnus}{Effet Magnus}
+  \nature{formule}
+  \texte{Un corps qui tourne entraîne l'air : plus rapide d'un côté, l'air y est à plus basse pression. La force est perpendiculaire à la vitesse et à l'axe.}
+  \texte{Cylindre, fluide parfait, circulation de l'air collé à la paroi :}
+  \formule{\frac FL=\rho\,v\,\Gamma=2\pi\,\rho\,R^2\,\omega\,v}
+  \texte{Balle, vecteurs :}
+  \formule{\vv F=K\;\vv\omega\wedge\vv v}
+  \texte{Balle qui tourne par-dessus vers l'arrière : poussée vers le haut. Lift : vers le bas.}
+  \avec{$\vv v$ vitesse du corps par rapport à l'air, $K>0$. Figure : vue du corps, le vent souffle à $\vv U=-\vv v$. Balles : la force réelle est moindre, $\frac12\rho\pi R^2C\,v^2$ avec $C\simeq0{,}25$. Ballon de football à $25\ \mathrm{m\cdot s^{-1}}$ : $3{,}6\ \mathrm N$, presque son poids.}
+  \dessin{Physique/fluides_magnus}
+  \voir{fluides-cylindre, fluides-trainee}
+  \motscles{balle, rotation, coup franc, lift, rotor Flettner}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-decollement}{Décollement et sillage}
+  \nature{propriété}
+  \niveau{L3}
+  \texte{Quand la pression augmente vers l'aval, $\frac{\dpar p}{\dpar x}>0$, le fluide lent près de la paroi s'arrête puis recule : la couche limite se décolle. Au point de décollement :}
+  \formule{\left.\frac{\dpar v}{\dpar y}\right|_{y=0}=0}
+  \texte{Le sillage reste à basse pression : c'est la traînée de forme. Une couche limite turbulente, plus énergique, décolle plus tard, et le sillage est plus étroit.}
+  \texte{Sphère lisse : vers $Re=3\cdot10^5$, $C_x$ tombe de $0{,}5$ à $0{,}1$ (crise de traînée). Les creux d'une balle de golf avancent la crise vers $Re\simeq5\cdot10^4$.}
+  \dessin{Physique/fluides_decollement}
+  \voir{fluides-couche-limite, fluides-trainee}
+  \motscles{sillage, crise de traînée, balle de golf, gradient de pression adverse, décrochage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-viscosimetre-bille}{Viscosimètre à bille}
+  \nature{méthode}
+  \texte{1. Bille lâchée sans vitesse ; après quelques $\tau$, elle descend à vitesse constante. 2. Poids, Archimède, Stokes s'équilibrent :}
+  \formule{\tfrac43\pi R^3\,(\rho_s-\rho_f)\,g=6\pi\,\eta\,R\,v_\ell}
+  \texte{3. Chronométrer entre deux repères, $v_\ell=\frac dt$ :}
+  \formule{\eta=\frac{2\,(\rho_s-\rho_f)\,g\,R^2}{9\,v_\ell}}
+  \texte{4. Vérifier après coup $Re=\frac{2\rho_f\,v_\ell\,R}{\eta}<1$. Tube de rayon $R_t$ : la paroi freine, remplacer $v_\ell$ par $v_\ell\left(1+2{,}1\,\frac{R}{R_t}\right)$.}
+  \avec{$\tau\simeq\frac{2\rho_s\,R^2}{9\,\eta}$. Acier, $R=1\ \mathrm{mm}$, glycérol : $v_\ell=1{,}0\ \mathrm{cm\cdot s^{-1}}$, $\tau=1\ \mathrm{ms}$, $Re=0{,}02$.}
+  \dessin{Physique/fluides_bille}
+  \voir{fluides-trainee, point-chute-frottement}
+  \motscles{Stokes, vitesse limite, mesure de viscosité, chute d'une bille, Faxén}
+  \ajout
+\end{fiche}
+
+\Rubrique{Pertes de charge et machines}
+
+\begin{fiche}{fluides-bernoulli-generalise}{Bernoulli avec machine et pertes}
+  \nature{formule}
+  \formule{\Delta p+\rho\,g\,\Delta z+\tfrac12\,\rho\,\Delta(v^2)=\frac{\mathcal P_u-\mathcal P_{vis}}{D_v}}
+  \texte{De l'entrée vers la sortie : $\Delta=\text{sortie}-\text{entrée}$. Pompe : $\mathcal P_u>0$ ; turbine : $\mathcal P_u<0$.}
+  \condition{écoulement stationnaire, incompressible ; vitesses débitantes, profil presque plat.}
+  \avec{$\mathcal P_u$ puissance reçue par le fluide de la machine, $\mathcal P_{vis}>0$ puissance dissipée par la viscosité, en W. Chaque terme en $\mathrm{J\cdot m^{-3}}$, c'est-à-dire en Pa.}
+  \dessin{Physique/fluides_ligne_de_charge}
+  \voir{fluides-bernoulli, fluides-pertes-de-charge}
+  \motscles{pompe, turbine, charge, Bernoulli généralisé, puissance utile}
+\end{fiche}
+
+\begin{fiche}{fluides-pertes-de-charge}{Pertes de charge}
+  \nature{formule}
+  \colonnes{Perte}{Expression}{Condition}
+  \ligne{Définition}{}{\Delta P_\eta=\frac{\mathcal P_{vis}}{D_v}}{en Pa, positive}
+  \ligne{Régulière, Darcy}{}{\Delta P_\eta=\lambda\,\frac{\ell}{D}\,\frac{\rho\,v_d^2}{2}}{le long de la conduite}
+  \ligne{Singulière}{}{\Delta P_\eta=\xi\,\frac{\rho\,v_d^2}{2}}{coude, vanne, raccord}
+  \ligne{$\lambda$, laminaire}{}{\lambda=\frac{64}{Re}}{$Re<2\,000$, redonne Poiseuille}
+  \ligne{$\lambda$, tube lisse, Blasius}{}{\lambda=0{,}316\;Re^{-1/4}}{$4\cdot10^3<Re<10^5$}
+  \ligne{$\lambda$, tube rugueux, Colebrook}{}{\frac{1}{\sqrt\lambda}=-2\log\left(\frac{\varepsilon}{3{,}7\,D}+\frac{2{,}51}{Re\sqrt\lambda}\right)}{turbulent}
+  \ligne{Hauteur de perte}{}{h_\eta=\frac{\Delta P_\eta}{\rho\,g}}{en mètres de fluide}
+  \avec{$\log$ décimal ; $\ell$ longueur, $D$ diamètre, $v_d$ vitesse débitante ; $\varepsilon$ rugosité, en m ; $\lambda$, $\xi$ sans unité. Section non circulaire : $D_h=\frac{4\,S}{\text{périmètre mouillé}}$.}
+  \dessin{Physique/fluides_moody}
+  \voir{fluides-singularites, fluides-poiseuille}
+  \motscles{Darcy-Weisbach, Moody, Colebrook, Blasius, frottement, conduite}
+\end{fiche}
+
+\begin{fiche}{fluides-singularites}{Coefficients de perte singulière}
+  \nature{formule}
+  \colonnes{Singularité}{Coefficient $\xi$}{Vitesse à prendre}
+  \ligne{Élargissement brusque}{}{\left(1-\frac{S_1}{S_2}\right)^2}{amont, $v_1$}
+  \ligne{Rétrécissement brusque}{}{\simeq0{,}5\left(1-\frac{S_2}{S_1}\right)}{aval, $v_2$}
+  \ligne{Entrée depuis un réservoir}{}{\simeq0{,}5}{conduite}
+  \ligne{Sortie dans un réservoir}{}{1}{conduite}
+  \ligne{Coude arrondi à $90^\circ$}{}{\simeq0{,}3}{conduite}
+  \ligne{Coude vif à $90^\circ$}{}{\simeq1{,}1}{conduite}
+  \texte{Valeurs approchées, sauf la première et la sortie, calculées par bilan (Borda-Carnot).}
+  \dessin{Physique/fluides_singularites}
+  \motscles{coude, vanne, Borda-Carnot, élargissement, raccord}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-machines}{Pompe, turbine, éolienne}
+  \nature{formule}
+  \colonnes{Machine}{Puissance}{}
+  \ligne{Pompe, hauteur manométrique $H$}{}{\mathcal P_{\text{reçue}}=\frac{\rho\,g\,H\,D_v}{\eta_p}}{}
+  \ligne{Turbine, hauteur de chute $H$}{}{\mathcal P_{\text{fournie}}=\eta_t\,\rho\,g\,H\,D_v}{}
+  \ligne{Vent à travers la surface $S$}{}{\mathcal P=\tfrac12\,\rho\,S\,v^3}{}
+  \ligne{Éolienne, limite de Betz}{}{\mathcal P_{max}=\tfrac{16}{27}\;\tfrac12\,\rho\,S\,v^3}{}
+  \ligne{Hauteur d'aspiration maximale}{}{h_{max}=\frac{p_{atm}-p_{sat}}{\rho\,g}-h_\eta}{}
+  \avec{$\eta_p$, $\eta_t$ rendements ; $\frac{16}{27}\simeq0{,}593$ ; $p_{sat}$ pression de vapeur saturante, en dessous de laquelle le liquide bout (cavitation) ; eau : $h_{max}\simeq10\ \mathrm m$, vitesse négligée.}
+  \dessin{Physique/fluides_betz}
+  \voir{fluides-point-de-fonctionnement, fluides-technique-betz}
+  \motscles{pompe, cavitation, éolienne, Betz, hydroélectricité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-point-de-fonctionnement}{Point de fonctionnement d'une pompe}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Le réseau demande la hauteur à monter, plus les pertes, qui croissent comme le carré du débit en régime turbulent :}
+  \formule{H_r=\Delta z+\frac{\Delta p}{\rho\,g}+K\,D_v^2}
+  \texte{La pompe donne $H_p(D_v)$, décroissante, lue sur sa fiche. Le débit s'établit là où les courbes se coupent :}
+  \formule{H_p(D_v)=H_r(D_v)}
+  \texte{Deux pompes en série : additionner les hauteurs à même débit. En parallèle : additionner les débits à même hauteur.}
+  \avec{$H$ hauteurs manométriques, en m ; $K$ constante de la conduite. Figure : $H_p=40-0{,}1\,D_v^2$, $H_r=15+0{,}15\,D_v^2$ : $10\ \mathrm{L\cdot s^{-1}}$ et $30\ \mathrm m$.}
+  \dessin{Physique/fluides_point_fonctionnement}
+  \voir{fluides-machines, fluides-pertes-de-charge}
+  \motscles{caractéristique, réseau, hauteur manométrique, série, parallèle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-coup-de-belier}{Coup de bélier}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Une vanne se ferme d'un coup : l'eau s'arrête tranche après tranche, et une onde de surpression remonte la conduite.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Surpression, Joukowski}{}{\Delta p=\rho\,c\,v_0}{}
+  \ligne{Célérité dans la conduite}{}{\frac{1}{c^2}=\rho\left(\chi_S+\frac{D}{E\,e}\right)}{}
+  \ligne{Aller et retour de l'onde}{}{T_r=\frac{2\,L}{c}}{}
+  \ligne{Fermeture lente, durée $T_f>T_r$}{}{\Delta p\leq\frac{2\,\rho\,L\,v_0}{T_f}}{}
+  \texte{La pression à la vanne oscille ensuite avec la période $\frac{4L}{c}$. Remèdes : fermer lentement, cheminée d'équilibre, réservoir d'air.}
+  \avec{$v_0$ vitesse avant fermeture ; $\chi_S$ compressibilité de l'eau, $4{,}6\cdot10^{-10}\ \mathrm{Pa^{-1}}$ ; $D$ diamètre, $e$ épaisseur, $E$ module d'Young du tube. Acier, $D=200\ \mathrm{mm}$, $e=5\ \mathrm{mm}$ : $c=1240\ \mathrm{m\cdot s^{-1}}$ ; $v_0=2\ \mathrm{m\cdot s^{-1}}$ : $25\ \mathrm{bar}$.}
+  \dessin{Physique/fluides_belier}
+  \voir{son-equation, son-impedance}
+  \motscles{Joukowski, Allievi, Michaud, vanne, surpression, conduite forcée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Bilans}
+
+\begin{fiche}{fluides-bilan-quantite-mouvement}{Bilan de quantité de mouvement}
+  \nature{formule}
+  \texte{Théorème d'Euler, une entrée et une sortie, régime stationnaire :}
+  \formule{D_m\,(\vv{v_s}-\vv{v_e})=\sum\vv F_{ext}}
+  \colonnes{Cas}{Force du fluide}{}
+  \ligne{Coude}{}{\vv F=(p_eS_e+D_mv_e)\,\vv{u_e}-(p_sS_s+D_mv_s)\,\vv{u_s}}{}
+  \ligne{Jet sur une plaque perpendiculaire}{}{F=\rho\,S\,v^2}{}
+  \ligne{Plaque qui recule à $u$}{}{F=\rho\,S\,(v-u)^2}{}
+  \ligne{Poussée d'un réacteur, d'une fusée}{}{F=D_m\,(v_s-v_e)}{}
+  \avec{forces extérieures : pression aux deux bouts, parois, poids. Coude : pressions relatives à $p_{atm}$, poids négligé, $\vv{u_e}$ et $\vv{u_s}$ dans le sens de l'écoulement. Réacteur, fusée : vitesses par rapport à l'engin, sortie à $p_{atm}$, masse de carburant négligée dans le réacteur ; fusée : $v_e=0$.}
+  \dessin{Physique/fluides_reacteur}
+  \voir{fluides-coude, fluides-jet-plaque, fluides-technique-bilan, point-fusee}
+  \motscles{théorème d'Euler, jet, coude, poussée, surface de contrôle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-bilan-energie}{Bilans d'énergie}
+  \nature{formule}
+  \texte{Stationnaire, une entrée, une sortie, $\Delta$ : sortie moins entrée.}
+  \colonnes{Bilan}{Expression}{Condition}
+  \ligne{Énergie cinétique}{}{D_m\,\Delta\!\left(\frac{v^2}{2}\right)=\mathcal P_{ext}+\mathcal P_{int}}{toujours}
+  \ligne{Énergie mécanique}{}{D_m\,\Delta\!\left(\frac p\rho+g\,z+\frac{v^2}{2}\right)=\mathcal P_u-\mathcal P_{vis}}{incompressible}
+  \ligne{Premier principe}{}{D_m\,\Delta\!\left(h+g\,z+\frac{v^2}{2}\right)=\mathcal P_u+\mathcal P_{th}}{toujours}
+  \ligne{Puissance des forces de pression}{}{\mathcal P_p=p_e\,S_e\,v_e-p_s\,S_s\,v_s}{à l'entrée et à la sortie}
+  \ligne{Dissipation visqueuse}{}{\mathcal P_{vis}=\iiint\eta\left(\frac{\dpar v}{\dpar y}\right)^2\dd\tau}{cisaillement simple}
+  \texte{Une chute de charge $\Delta P_\eta$, sans échange de chaleur, échauffe le liquide de $\frac{\Delta P_\eta}{\rho\,c}$ : $0{,}24\ \mathrm K$ pour $10\ \mathrm{bar}$ dans l'eau.}
+  \avec{$\mathcal P_u$ puissance utile reçue d'une machine, $\mathcal P_{th}$ puissance thermique reçue, en W ; $h$ enthalpie massique ; $c$ capacité massique.}
+  \dessin{Physique/fluides_systeme_ouvert}
+  \voir{thermo-premier-principe-ecoulement, fluides-bernoulli-generalise}
+  \motscles{puissance des pressions, enthalpie, dissipation, échauffement, système ouvert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-bilan-moment-cinetique}{Moment cinétique, tourniquet, turbine}
+  \nature{formule}
+  \texte{Stationnaire, une entrée et une sortie, par rapport à l'axe :}
+  \formule{C=D_m\,(r_s\,v_{\theta s}-r_e\,v_{\theta e})}
+  \texte{Couple reçu par le fluide. Roue qui tourne à $\omega$ (Euler) : $\mathcal P=C\,\omega$, positive pour une pompe, négative pour une turbine.}
+  \texte{Tourniquet, eau arrivant par l'axe, sortant à $u$ par rapport au bras, couple moteur :}
+  \formule{C_{mot}=D_m\,R\,(u-R\,\omega)}
+  \texte{Sans frottement, il s'emballe jusqu'à $\omega=\frac uR$ : l'eau sort alors sans vitesse de rotation.}
+  \avec{$v_\theta$ composante orthoradiale de la vitesse, référentiel du sol ; $D_m$ débit total, en $\mathrm{kg\cdot s^{-1}}$.}
+  \dessin{Physique/fluides_tourniquet}
+  \voir{fluides-bilan-quantite-mouvement, point-theoreme-moment-cinetique}
+  \motscles{arroseur, turbine, pompe centrifuge, Euler, couple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-reynolds-transport}{Théorème de transport}
+  \nature{théorème}
+  \texte{Grandeur extensive $G$ d'un système fermé, qui occupe à l'instant $t$ le volume fixe $V$ :}
+  \formule{\frac{\dd G}{\dd t}=\frac{\dd}{\dd t}\iiint_V\rho\,g\;\dd\tau+\oint_\Sigma\rho\,g\;\vv v\cdot\dd^2\vv S}
+  \texte{Stationnaire, une entrée et une sortie : $\frac{\dd G}{\dd t}=D_m\,(g_s-g_e)$.}
+  \avec{$g$ grandeur par unité de masse : $1$ pour la masse, $\vv v$ pour la quantité de mouvement, $\frac{v^2}{2}$ pour l'énergie cinétique ; $\Sigma$ bord de $V$, orienté vers l'extérieur.}
+  \dessin{Physique/fluides_transport}
+  \motscles{Reynolds, volume de contrôle, système ouvert, bilan macroscopique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-jet-plaque}{Jet sur une plaque}
+  \nature{méthode}
+  \texte{1. Jet à l'air libre : $p_{atm}$ partout, donc même vitesse $v$ partout (Bernoulli). 2. Fluide parfait : force perpendiculaire à la plaque. 3. Quantité de mouvement projetée sur la normale, puis le long de la plaque :}
+  \formule{F=\rho\,S\,v^2\,\sin\alpha}
+  \formule{D_{1,2}=\frac{D_v}{2}\,(1\pm\cos\alpha)}
+  \texte{Plaque qui recule à $u$ : remplacer $v$ par $v-u$. Auget qui renvoie le jet en arrière : $2\,\rho\,S\,v^2$. Roue Pelton : puissance maximale à $u=\frac v2$, toute celle du jet.}
+  \avec{jet plan pour le partage des débits ; $\alpha$ angle du jet et de la plaque. $S=1\ \mathrm{cm^2}$, $v=20\ \mathrm{m\cdot s^{-1}}$, $\alpha=90^\circ$ : $40\ \mathrm N$.}
+  \dessin{Physique/fluides_jet_plaque}
+  \voir{fluides-bilan-quantite-mouvement, fluides-technique-bilan}
+  \motscles{Pelton, auget, impact, partage du débit, plaque inclinée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-coude}{Force sur un coude}
+  \nature{méthode}
+  \texte{1. Volume de contrôle : l'eau du coude. 2. Débit et Bernoulli donnent $v_s$ et $p_s$. 3. Forces : pression aux deux bouts, comptée depuis $p_{atm}$, et action $-\vv F$ du coude :}
+  \formule{D_m\,(\vv{v_s}-\vv{v_e})=p_eS_e\,\vv{u_e}-p_sS_s\,\vv{u_s}-\vv F}
+  \texte{4. Coude à $90^\circ$, section constante, sans perte :}
+  \formule{F=\sqrt2\,(p\,S+\rho\,S\,v^2)}
+  \texte{Dirigée vers l'extérieur, sur la bissectrice. La pression l'emporte : même vanne fermée, le coude est poussé, d'où les massifs de béton.}
+  \avec{$D=10\ \mathrm{cm}$, $3\ \mathrm{bar}$, $2\ \mathrm{m\cdot s^{-1}}$ : $pS=2{,}36\ \mathrm{kN}$, $\rho Sv^2=31\ \mathrm N$, $F=3{,}4\ \mathrm{kN}$.}
+  \dessin{Physique/fluides_coude}
+  \voir{fluides-bilan-quantite-mouvement, fluides-technique-bilan}
+  \motscles{conduite, bride, butée, théorème d'Euler, changement de direction}
+  \ajout
+\end{fiche}
+
+\Rubrique{Écoulements compressibles}
+
+\begin{fiche}{fluides-compressible}{Bernoulli compressible, état d'arrêt}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Gaz parfait, écoulement stationnaire et isentropique, le long d'une ligne de courant, pesanteur négligée. L'état d'arrêt, indice $0$, est celui du gaz ramené au repos.}
+  \formule{\frac{\gamma}{\gamma-1}\,\frac p\rho+\frac{v^2}{2}=c_p\,T+\frac{v^2}{2}=c_p\,T_0}
+  \colonnes{Rapport}{Expression}{Au col, $Ma=1$}
+  \ligne{Température}{}{\frac{T_0}{T}=1+\frac{\gamma-1}{2}\,Ma^2}{$T=0{,}833\,T_0$}
+  \ligne{Pression}{}{\frac{p_0}{p}=\left(\frac{T_0}{T}\right)^{\frac{\gamma}{\gamma-1}}}{$p=0{,}528\,p_0$}
+  \ligne{Masse volumique}{}{\frac{\rho_0}{\rho}=\left(\frac{T_0}{T}\right)^{\frac{1}{\gamma-1}}}{$\rho=0{,}634\,\rho_0$}
+  \ligne{Débit maximal}{}{D_m=p_0\,S_c\,\sqrt{\frac{\gamma\,M}{R\,T_0}}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}}{col sonique, amorcé}
+  \texte{Petites vitesses : $p_0-p=\frac12\rho v^2\left(1+\frac{Ma^2}{4}+\dots\right)$, soit $2\ \%$ d'écart à $Ma=0{,}3$. Avion à $Ma=0{,}8$ : $T_0=1{,}13\,T$.}
+  \avec{$\gamma$ rapport des capacités, $M$ masse molaire, $c_p$ capacité massique, $S_c$ section du col ; troisième colonne : $\gamma=1{,}4$. $Ma=\frac vc$, $c^2=\frac{\gamma RT}{M}$.}
+  \dessin{Physique/fluides_isentropique}
+  \voir{machine-tuyere, fluides-nombres, thermo-premier-principe-ecoulement, fluides-table-compressible}
+  \motscles{Barré de Saint-Venant, Mach, température d'arrêt, isentropique, tuyère, col}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-choc-droit}{Choc droit}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Masse, quantité de mouvement, énergie conservées de part et d'autre, dans le repère du choc ; entropie créée.}
+  \colonnes{Aval sur amont}{Expression}{Pour $Ma_1=2$}
+  \ligne{Pression}{}{\frac{p_2}{p_1}=1+\frac{2\,\gamma}{\gamma+1}\,(Ma_1^2-1)}{$4{,}50$}
+  \ligne{Masse volumique, vitesse}{}{\frac{\rho_2}{\rho_1}=\frac{v_1}{v_2}=\frac{(\gamma+1)\,Ma_1^2}{(\gamma-1)\,Ma_1^2+2}}{$2{,}67$}
+  \ligne{Température}{}{\frac{T_2}{T_1}=\frac{p_2}{p_1}\,\frac{\rho_1}{\rho_2}}{$1{,}69$}
+  \ligne{Mach en aval}{}{Ma_2^2=\frac{1+\frac{\gamma-1}{2}\,Ma_1^2}{\gamma\,Ma_1^2-\frac{\gamma-1}{2}}}{$Ma_2=0{,}58$}
+  \texte{Toujours de supersonique à subsonique. $T_0$ est conservée, $p_0$ diminue. Choc très fort : $\frac{\rho_2}{\rho_1}\to\frac{\gamma+1}{\gamma-1}$, soit $6$ pour l'air.}
+  \avec{$1$ amont, $2$ aval, vitesses par rapport au choc ; valeurs pour $\gamma=1{,}4$ ; épaisseur : quelques libres parcours moyens.}
+  \dessin{Physique/fluides_choc}
+  \voir{fluides-compressible, son-mach}
+  \motscles{onde de choc, Rankine-Hugoniot, supersonique, Mach}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-table-compressible}{Tables de l'air : isentropique et choc}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Écoulement isentropique, rapporté à l'état d'arrêt et au col :}
+  \formule{\begin{array}{c|cccc}Ma&T/T_0&p/p_0&\rho/\rho_0&S/S_c\\ \hline
+    0{,}3&0{,}982&0{,}939&0{,}956&2{,}035\\ 0{,}5&0{,}952&0{,}843&0{,}885&1{,}340\\ 0{,}8&0{,}887&0{,}656&0{,}740&1{,}038\\ 1&0{,}833&0{,}528&0{,}634&1\\
+    1{,}5&0{,}690&0{,}272&0{,}395&1{,}176\\ 2&0{,}556&0{,}128&0{,}230&1{,}688\\ 3&0{,}357&0{,}0272&0{,}0762&4{,}235\\ 5&0{,}167&0{,}00189&0{,}0113&25{,}00\end{array}}
+  \texte{Choc droit, aval sur amont :}
+  \formule{\begin{array}{c|ccccc}Ma_1&Ma_2&p_2/p_1&\rho_2/\rho_1&T_2/T_1&p_{02}/p_{01}\\ \hline
+    1{,}2&0{,}842&1{,}51&1{,}34&1{,}13&0{,}993\\ 1{,}5&0{,}701&2{,}46&1{,}86&1{,}32&0{,}930\\ 2&0{,}577&4{,}50&2{,}67&1{,}69&0{,}721\\ 3&0{,}475&10{,}3&3{,}86&2{,}68&0{,}328\\ 5&0{,}415&29{,}0&5{,}00&5{,}80&0{,}062\end{array}}
+  \condition{gaz parfait, $\gamma=1{,}4$, capacités constantes.}
+  \avec{indice $0$ état d'arrêt, $S_c$ section du col, $1$ amont et $2$ aval du choc.}
+  \voir{fluides-compressible, fluides-choc-droit, machine-tuyere-regimes}
+  \motscles{table de Mach, tables aérodynamiques, valeurs numériques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-regimes-mach}{Régimes selon le nombre de Mach}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Régime}{Ma}{Ce qui se passe}
+  \ligne{Incompressible}{}{Ma<0{,}3}{$\rho$ constante à $5\ \%$ près}
+  \ligne{Subsonique}{}{0{,}3\ \text{à}\ 0{,}8}{compressible, sans choc}
+  \ligne{Transsonique}{}{0{,}8\ \text{à}\ 1{,}2}{poche supersonique sur le profil, fermée par un choc}
+  \ligne{Supersonique}{}{1{,}2\ \text{à}\ 5}{un choc au nez, un à la queue}
+  \ligne{Hypersonique}{}{Ma>5}{choc collé au corps, air très chaud, dissocié}
+  \texte{Écoulement presque uniforme, potentiel des petites perturbations :}
+  \formule{(1-Ma^2)\,\frac{\dpar^2\phi}{\dpar x^2}+\frac{\dpar^2\phi}{\dpar y^2}=0}
+  \texte{$Ma<1$ : chaque point influence tous les autres. $Ma>1$ : équation d'onde, un point n'agit que derrière lui, dans son cône de Mach.}
+  \avec{bornes usuelles, elles dépendent de l'épaisseur du corps. Choc attaché au nez si le corps est pointu et mince, détaché sinon. Avion de ligne : $0{,}8$ ; Concorde : $2$ ; rentrée depuis l'orbite : $25$.}
+  \dessin{Physique/gaz_regimes}
+  \voir{fluides-nombres, son-mach, fluides-choc-droit}
+  \motscles{subsonique, transsonique, supersonique, hypersonique, Mach critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-profil-mach}{Portance et traînée d'un profil mince selon Mach}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Coefficient}{Subsonique, Prandtl-Glauert}{Supersonique, Ackeret}
+  \ligne{Pression}{}{C_p=\frac{C_{p,0}}{\sqrt{1-Ma^2}}}{$C_p=\dfrac{2\,\theta}{\sqrt{Ma^2-1}}$}
+  \ligne{Portance}{}{C_z=\frac{2\pi\,\alpha}{\sqrt{1-Ma^2}}}{$C_z=\dfrac{4\,\alpha}{\sqrt{Ma^2-1}}$}
+  \ligne{Traînée, sans frottement}{}{C_x=0}{$C_x=\dfrac{4\,\alpha^2}{\sqrt{Ma^2-1}}$}
+  \ligne{Foyer, depuis le bord d'attaque}{}{\tfrac14\ \text{de la corde}}{$\tfrac12$ de la corde}
+  \texte{En supersonique, porter coûte une traînée d'onde, même sans viscosité ; l'épaisseur en ajoute. Dessin : l'infini en $Ma=1$ n'est pas réel, la théorie tombe entre $0{,}8$ et $1{,}2$.}
+  \avec{$\alpha$ incidence, $\theta$ pente locale de la paroi face au vent, en radians ; $C_{p,0}$ coefficient à faible vitesse. $Ma=2$, $\alpha=3^\circ$ : $C_z=0{,}12$, $C_x=0{,}006$.}
+  \condition{profil mince, petite incidence, envergure infinie ; plaque plane pour $C_x$.}
+  \dessin{Physique/gaz_profil}
+  \voir{fluides-aile, fluides-regimes-mach, fluides-choc-oblique}
+  \motscles{Prandtl-Glauert, Ackeret, traînée d'onde, mur du son, aile, centre de poussée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-choc-entropie}{Entropie créée par un choc}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Entropie créée}{}{s_2-s_1=-\frac RM\,\ln\frac{p_{02}}{p_{01}}}{}
+  \ligne{Pression d'arrêt restante}{}{\frac{p_{02}}{p_{01}}=\left(\frac{\rho_2}{\rho_1}\right)^{\frac{\gamma}{\gamma-1}}\left(\frac{p_1}{p_2}\right)^{\frac{1}{\gamma-1}}}{}
+  \ligne{Choc faible}{}{s_2-s_1\simeq\frac RM\,\frac{2\,\gamma}{3\,(\gamma+1)^2}\,(Ma_1^2-1)^3}{}
+  \ligne{Vitesses, relation de Prandtl}{}{v_1\,v_2=c_*^2}{}
+  \texte{Un choc faible est presque isentropique : ordre trois. Un choc de détente, $Ma_1<1$, ferait baisser l'entropie : il n'existe pas.}
+  \avec{entropies massiques, en $\mathrm{J\cdot K^{-1}\cdot kg^{-1}}$ ; $M$ masse molaire ; $p_{01}$, $p_{02}$ pressions d'arrêt avant et après ; $c_*$ célérité là où $Ma=1$. Dessin : $\gamma=1{,}4$.}
+  \condition{gaz parfait, choc droit ; choc oblique : prendre la composante normale.}
+  \dessin{Physique/gaz_choc_entropie}
+  \voir{fluides-choc-droit, fluides-pitot-supersonique, fluides-table-compressible}
+  \motscles{irréversibilité, pression d'arrêt, perte de charge, choc faible, second principe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-pitot-supersonique}{Pitot supersonique, formule de Rayleigh}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un choc détaché se tient devant la sonde : elle lit la pression d'arrêt $p_{02}$ d'après le choc, non $p_{01}$.}
+  \formule{\frac{p_{02}}{p_1}=\frac{\left(\frac{\gamma+1}{2}\,Ma_1^2\right)^{\frac{\gamma}{\gamma-1}}}{\left(\frac{2\,\gamma}{\gamma+1}\,Ma_1^2-\frac{\gamma-1}{\gamma+1}\right)^{\frac{1}{\gamma-1}}}}
+  \formule{\begin{array}{l|cccccc}Ma_1&1&1{,}5&2&2{,}5&3&5\\ \hline p_{02}/p_1&1{,}89&3{,}41&5{,}64&8{,}53&12{,}1&32{,}7\end{array}}
+  \texte{Mesurer $p_{02}$ et $p_1$ donne $Ma_1$. Sous $Ma_1=1$, pas de choc : formule isentropique.}
+  \avec{$p_1$ pression statique en amont, prise sur le côté. Tableau : air, $\gamma=1{,}4$.}
+  \condition{gaz parfait, $Ma_1\geq1$ ; choc droit juste devant le nez.}
+  \dessin{Physique/gaz_pitot}
+  \voir{fluides-pitot, fluides-choc-droit, fluides-choc-entropie}
+  \motscles{sonde de vitesse, choc détaché, anémométrie, machmètre, soufflerie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-choc-oblique}{Choc oblique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un dièdre dévie l'écoulement de $\theta$ par un choc incliné de $\beta$. Seule la vitesse normale au choc change ; la tangentielle se conserve.}
+  \formule{\tan\theta=\frac{2}{\tan\beta}\;\frac{Ma_1^2\sin^2\beta-1}{Ma_1^2\,(\gamma+\cos2\beta)+2}}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Rapports du choc droit, avec}{}{Ma_{1n}=Ma_1\sin\beta}{}
+  \ligne{Mach en aval}{}{Ma_2=\frac{Ma_{2n}}{\sin(\beta-\theta)}}{}
+  \ligne{Inclinaison possible}{}{\arcsin\frac{1}{Ma_1}\leq\beta\leq90^\circ}{}
+  \texte{Deux solutions pour un même $\theta$ : la faible, celle qu'on observe, et la forte. Au-delà de $\theta_{max}$, le choc se détache du nez. Air : $\theta_{max}=12{,}1^\circ$ à $Ma_1=1{,}5$ ; $23{,}0^\circ$ à $2$ ; $34{,}1^\circ$ à $3$ ; jamais plus de $45{,}6^\circ$.}
+  \texte{$Ma_1=2$, $\theta=10^\circ$ : $\beta=39{,}3^\circ$, $\frac{p_2}{p_1}=1{,}71$, $Ma_2=1{,}64$.}
+  \avec{$\theta$ déviation, $\beta$ angle du choc avec la vitesse amont ; indice $n$ : composante normale au choc. Le pointillé du dessin joint les $\theta_{max}$.}
+  \dessin{Physique/gaz_choc_oblique}
+  \voir{fluides-choc-droit, son-mach, fluides-prandtl-meyer}
+  \motscles{dièdre, coin, prise d'air, choc attaché, choc détaché, déviation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-prandtl-meyer}{Détente autour d'un angle, Prandtl-Meyer}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un écoulement supersonique tourne autour d'un angle sortant par un éventail d'ondes, sans choc : il accélère, la pression baisse.}
+  \formule{\nu(Ma)=\sqrt{\frac{\gamma+1}{\gamma-1}}\,\arctan\sqrt{\frac{\gamma-1}{\gamma+1}\,(Ma^2-1)}-\arctan\sqrt{Ma^2-1}}
+  \formule{\nu(Ma_2)=\nu(Ma_1)+\theta}
+  \formule{\begin{array}{l|cccccc}Ma&1&1{,}5&2&2{,}5&3&5\\ \hline \nu\ (^\circ)&0&11{,}9&26{,}4&39{,}1&49{,}8&76{,}9\end{array}}
+  \texte{Isentropique : $p_0$ et $T_0$ se conservent, d'où $\frac{p_2}{p_1}$. L'éventail va de l'angle de Mach $\arcsin\frac{1}{Ma_1}$, compté sur la première paroi, à $\arcsin\frac{1}{Ma_2}$, compté sur la seconde.}
+  \texte{$Ma_1=1{,}5$, $\theta=20^\circ$ : $Ma_2=2{,}21$, $\frac{p_2}{p_1}=0{,}34$. Au plus, $\nu=130{,}5^\circ$ : détente jusqu'au vide.}
+  \avec{$\theta$ déviation de la paroi ; valeurs pour $\gamma=1{,}4$.}
+  \dessin{Physique/gaz_detente}
+  \voir{fluides-choc-oblique, fluides-compressible, son-mach}
+  \motscles{éventail de détente, angle sortant, tuyère, accélération supersonique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-choc-mobile}{Choc qui avance, souffle d'une explosion}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Surpression $\Delta p$ derrière un front qui avance dans l'air au repos, $p_1$, $c_1$ :}
+  \colonnes{Grandeur}{Expression}{$\Delta p=1\ \mathrm{bar}$}
+  \ligne{Vitesse du front}{}{U=c_1\,\sqrt{1+\frac{\gamma+1}{2\,\gamma}\,\frac{\Delta p}{p_1}}}{$462\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Vent derrière le front}{}{u=\frac{\Delta p}{\rho_1\,U}}{$177\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Échauffement}{}{\text{choc droit, avec }Ma_1=\frac{U}{c_1}}{$+66\ \mathrm K$}
+  \ligne{Rayon du souffle, Taylor et Sedov}{}{R(t)=1{,}03\left(\frac{E\,t^2}{\rho_1}\right)^{1/5}}{}
+  \texte{Un choc va toujours plus vite que le son ; très faible, il devient un son, $\Delta p=\rho_1\,c_1\,u$. Premier essai nucléaire : $R=140\ \mathrm m$ à $25\ \mathrm{ms}$, donc $E=9\cdot10^{13}\ \mathrm J$, vingt mille tonnes de TNT.}
+  \avec{$E$ énergie de l'explosion. Valeurs : air à $15\ ^\circ\mathrm C$, $p_1=1{,}013\ \mathrm{bar}$, $c_1=340\ \mathrm{m\cdot s^{-1}}$, $\gamma=1{,}4$.}
+  \condition{Taylor et Sedov : explosion ponctuelle, tant que la surpression reste grande devant $p_1$.}
+  \dessin{Physique/gaz_choc_mobile}
+  \voir{fluides-choc-droit, analyse-dimensionnelle, son-impedance, edp-choc}
+  \motscles{onde de souffle, blast, tube à choc, Taylor, Sedov, surpression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-conduite-gaz}{Gaz dans une longue conduite}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Cas}{Relation}{}
+  \ligne{Gazoduc, isotherme}{}{p_1^2-p_2^2=\frac{\Lambda\,L}{D}\,\frac{R\,T}{M}\left(\frac{D_m}{S}\right)^2}{}
+  \ligne{Calorifugée, longueur jusqu'à $Ma=1$ (Fanno)}{}{\frac{\Lambda\,L_*}{D}=\frac{1-Ma^2}{\gamma\,Ma^2}+\frac{\gamma+1}{2\,\gamma}\,\ln\frac{(\gamma+1)\,Ma^2}{2+(\gamma-1)\,Ma^2}}{}
+  \ligne{Chauffée, sans frottement (Rayleigh)}{}{\frac{T_0}{T_{0*}}=\frac{(\gamma+1)\,Ma^2\left[2+(\gamma-1)\,Ma^2\right]}{(1+\gamma\,Ma^2)^2}}{}
+  \texte{Frottement ou chauffage : les deux poussent l'écoulement vers $Ma=1$, d'où qu'il vienne. Une fois $Ma=1$ à la sortie, la conduite est bloquée : l'allonger ou chauffer plus fait baisser le débit.}
+  \texte{Air entrant à $Ma=0{,}3$, $\Lambda=0{,}02$ : bloqué au bout de $265$ diamètres. Gazoduc de $1\ \mathrm m$ et $100\ \mathrm{km}$, $\Lambda=0{,}01$, de $70$ à $50\ \mathrm{bar}$ : $315\ \mathrm{kg\cdot s^{-1}}$ de méthane à $15\ ^\circ\mathrm C$.}
+  \avec{$\Lambda$ coefficient de perte de charge, $D$ diamètre, $D_m$ débit massique ; $T_{0*}$ température d'arrêt là où $Ma=1$ ; gazoduc : $L\gg D$, vitesses petites devant $c$.}
+  \dessin{Physique/gaz_conduite}
+  \voir{fluides-pertes-de-charge, fluides-compressible}
+  \motscles{Fanno, Rayleigh, gazoduc, blocage sonique, écoulement isotherme}
+  \ajout
+\end{fiche}
+
+\Rubrique{Canaux à surface libre}
+
+\begin{fiche}{fluides-canal}{Régimes d'un canal, hauteur critique}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Froude}{}{Fr=\frac{v}{\sqrt{g\,h}}}{$<1$ fluvial, $>1$ torrentiel}
+  \ligne{Énergie spécifique}{}{E=h+\frac{v^2}{2\,g}=h+\frac{q^2}{2\,g\,h^2}}{en m, depuis le fond}
+  \ligne{Hauteur critique}{}{h_c=\left(\frac{q^2}{g}\right)^{1/3}}{$Fr=1$, $E_{min}=\frac32\,h_c$}
+  \ligne{Pente uniforme, Manning-Strickler}{}{v=K_s\,R_H^{2/3}\,\sqrt i}{régime établi, turbulent rugueux}
+  \ligne{Déversoir à paroi mince}{}{D_v=\tfrac23\,C_d\,\ell\,\sqrt{2\,g}\;h_d^{3/2}}{$C_d\simeq0{,}6$}
+  \texte{Même énergie, deux hauteurs possibles : l'une lente et profonde, l'autre rapide et mince. Sur un seuil, le niveau baisse en fluvial, monte en torrentiel.}
+  \avec{canal rectangulaire, $q=v\,h$ débit par mètre de largeur ; $R_H=\frac{S}{\text{périmètre mouillé}}$, $i$ pente ; $K_s$ : béton lisse $75$, rivière $30$, en $\mathrm{m^{1/3}\cdot s^{-1}}$ ; $\ell$ largeur, $h_d$ hauteur d'eau au-dessus du seuil.}
+  \dessin{Physique/fluides_energie_specifique}
+  \voir{fluides-ressaut, fluides-nombres, vague-dispersion}
+  \motscles{Froude, fluvial, torrentiel, Strickler, déversoir, rivière, surface libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-ressaut}{Ressaut hydraulique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Passage brusque de torrentiel à fluvial, comme le cercle au fond d'un évier. Quantité de mouvement conservée, énergie dissipée dans le rouleau :}
+  \formule{\frac{h_2}{h_1}=\frac{\sqrt{1+8\,Fr_1^2}-1}{2}}
+  \formule{\Delta H=E_1-E_2=\frac{(h_2-h_1)^3}{4\,h_1\,h_2}}
+  \texte{Démarche : débit $v_1h_1=v_2h_2$, puis bilan $\frac12\rho g\,(h_1^2-h_2^2)=\rho\,v_1h_1\,(v_2-v_1)$, par mètre de largeur. Bernoulli ne s'applique pas.}
+  \avec{$Fr_1=\frac{v_1}{\sqrt{gh_1}}>1$ ; fond horizontal, frottement au fond négligé. $Fr_1=3$ : $\frac{h_2}{h_1}=3{,}8$, un quart de l'énergie perdue.}
+  \dessin{Physique/fluides_ressaut}
+  \voir{fluides-canal, fluides-bilan-quantite-mouvement}
+  \motscles{Bélanger, évier, hauteurs conjuguées, mascaret, barrage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Son dans un fluide}
+
+\begin{fiche}{son-equation}{Équation des ondes sonores}
+  \nature{loi}
+  \texte{Petites perturbations autour du repos : surpression $p$, vitesse $\vv v$. Équations linéarisées :}
+  \colonnes{Équation}{Expression}{}
+  \ligne{Dynamique}{}{\rho_0\,\frac{\dpar\vv v}{\dpar t}=-\grad p}{}
+  \ligne{Conservation de la masse}{}{\frac{\dpar\rho_1}{\dpar t}+\rho_0\,\dive\vv v=0}{}
+  \ligne{Compression isentropique}{}{\rho_1=\rho_0\,\chi_S\,p}{}
+  \ligne{Propagation, d'Alembert}{}{\lap p=\frac{1}{c^2}\,\frac{\dpar^2p}{\dpar t^2}}{}
+  \ligne{Célérité}{}{c=\frac{1}{\sqrt{\rho_0\,\chi_S}}}{}
+  \texte{$\rho_1$ et $\vv v$ suivent la même équation de d'Alembert.}
+  \condition{fluide parfait au repos, pesanteur négligée, $v\ll c$.}
+  \avec{pression totale $P_0+p$, masse volumique $\rho_0+\rho_1$ ; $\chi_S=\frac1\rho\left(\frac{\dpar\rho}{\dpar P}\right)_S$, en $\mathrm{Pa^{-1}}$ ; $\xi$ déplacement, $v=\frac{\dpar\xi}{\dpar t}$.}
+  \dessin{Physique/son_tranche}
+  \voir{son-technique-linearisation, son-celerite}
+  \motscles{acoustique, d'Alembert, surpression, compressibilité, onde longitudinale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-celerite}{Célérité du son}
+  \nature{formule}
+  \colonnes{Milieu}{Célérité}{Valeur}
+  \ligne{Gaz parfait}{}{c=\sqrt{\frac{\gamma\,R\,T}{M}}}{air à $20\ ^\circ\mathrm C$ : $343\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Air, $T$ en kelvins}{}{c\simeq20{,}05\,\sqrt T}{$331\ \mathrm{m\cdot s^{-1}}$ à $0\ ^\circ\mathrm C$}
+  \ligne{Liquide}{}{c=\frac{1}{\sqrt{\rho_0\,\chi_S}}}{eau : $1480\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Barre solide mince}{}{c=\sqrt{\frac E\rho}}{acier : $5200\ \mathrm{m\cdot s^{-1}}$}
+  \texte{Gaz : ne dépend que de la température, pas de la pression. Compression isentropique et non isotherme : avec $\gamma=1$, on trouverait $290\ \mathrm{m\cdot s^{-1}}$ dans l'air, comme Newton. Distance d'un orage : $1\ \mathrm{km}$ toutes les $3\ \mathrm s$.}
+  \avec{$M$ masse molaire, en $\mathrm{kg\cdot mol^{-1}}$ ; $E$ module d'Young. Hélium : $1007\ \mathrm{m\cdot s^{-1}}$.}
+  \dessin{Physique/son_celerite_air}
+  \voir{constantes-son-air-eau, son-equation, thermo-laplace}
+  \motscles{vitesse du son, Laplace, Newton, orage, module d'Young}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-impedance}{Impédance acoustique}
+  \nature{formule}
+  \texte{Onde plane progressive : surpression et vitesse en phase, même forme.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Onde vers $x$ croissants}{}{p=+Z\,v}{}
+  \ligne{Onde vers $x$ décroissants}{}{p=-Z\,v}{}
+  \ligne{Impédance}{}{Z=\rho_0\,c=\sqrt{\frac{\rho_0}{\chi_S}}}{}
+  \ligne{Déplacement, amplitudes}{}{\xi_m=\frac{v_m}{\omega}=\frac{p_m}{Z\,\omega}}{}
+  \avec{$v$ algébrique, selon $x$ ; $Z$ en $\mathrm{Pa\cdot s\cdot m^{-1}}$ : air $413$, eau $1{,}5\cdot10^{6}$, acier massif $4{,}6\cdot10^{7}$. Dans une conduite de section $S$ : $\frac{p}{S\,v}=\frac ZS$.}
+  \texte{À $60\ \mathrm{dB}$ dans l'air : $p=20\ \mathrm{mPa}$, $v=0{,}05\ \mathrm{mm\cdot s^{-1}}$ ; à $1\ \mathrm{kHz}$, $\xi=8\ \mathrm{nm}$ (valeurs efficaces).}
+  \dessin{Physique/son_onde}
+  \voir{son-equation, son-reflexion}
+  \motscles{onde plane progressive, surpression, vitesse, déplacement, rho c}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-intensite}{Énergie et intensité du son}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Unité}
+  \ligne{Vecteur densité de courant}{}{\vv\Pi=p\,\vv v}{$\mathrm{W\cdot m^{-2}}$}
+  \ligne{Énergie volumique}{}{e=\tfrac12\,\rho_0\,v^2+\tfrac12\,\chi_S\,p^2}{$\mathrm{J\cdot m^{-3}}$}
+  \ligne{Bilan local}{}{\frac{\dpar e}{\dpar t}+\dive\vv\Pi=0}{$\mathrm{W\cdot m^{-3}}$}
+  \ligne{Intensité}{}{I=\langle\norme{\vv\Pi}\rangle=\frac{p_{eff}^2}{Z}=Z\,v_{eff}^2}{$\mathrm{W\cdot m^{-2}}$}
+  \ligne{Puissance reçue}{}{\mathcal P=I\,S}{W}
+  \texte{Onde progressive : les deux moitiés de l'énergie sont égales, et $\norme{\vv\Pi}=e\,c$. Onde stationnaire : puissance moyenne nulle.}
+  \condition{intensité : onde plane progressive ; $p_{eff}=\frac{p_m}{\sqrt2}$ si elle est sinusoïdale.}
+  \dessin{Physique/son_energie_tube}
+  \voir{son-impedance, son-decibels, onde-em-energie}
+  \motscles{puissance sonore, vecteur de Poynting acoustique, densité d'énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{son-decibels}{Niveau sonore, décibels}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Niveau}{}{L=10\,\log\frac{I}{I_0}=20\,\log\frac{p_{eff}}{p_0}}{}
+  \ligne{Intensité de référence}{}{I_0=10^{-12}\ \mathrm{W\cdot m^{-2}}}{}
+  \ligne{Pression de référence, air}{}{p_0=20\ \mu\mathrm{Pa}}{}
+  \ligne{Sources indépendantes}{}{L=10\,\log\sum_{k=1}^{n}10^{L_k/10}}{}
+  \ligne{$n$ sources identiques}{}{L=L_1+10\,\log n}{}
+  \texte{Énergie doublée : $+3\ \mathrm{dB}$. Dix fois plus : $+10\ \mathrm{dB}$, perçu comme deux fois plus fort. Deux niveaux différents : le plus fort domine, $60$ et $70\ \mathrm{dB}$ donnent $70{,}4$.}
+  \avec{$\log$ décimal ; on ajoute les intensités, jamais les décibels.}
+  \dessin{Physique/son_decibels}
+  \voir{son-intensite, elec-decibels, son-technique-decibels, son-ponderation-a}
+  \motscles{dB, seuil d'audition, bruit, addition des niveaux, douleur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-onde-spherique}{Onde sonore sphérique}
+  \nature{formule}
+  \texte{Source petite, qui rayonne partout de la même façon :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Surpression}{}{p=\frac Ar\,\cos(\omega\,t-k\,r)}{}
+  \ligne{Vitesse}{}{v_r=\frac{A}{Z\,r}\left[\cos(\omega\,t-k\,r)+\frac{\sin(\omega\,t-k\,r)}{k\,r}\right]}{}
+  \ligne{Intensité}{}{I=\frac{\mathcal P}{4\pi\,r^2}}{}
+  \ligne{Niveau, en dB}{}{L(r)=L_W-20\,\log\frac{r}{1\ \mathrm m}-11}{}
+  \texte{Loin, $k\,r\gg1$ : localement plane, $p=Z\,v_r$. Distance doublée : $-6\ \mathrm{dB}$.}
+  \avec{$\mathcal P$ puissance de la source, $L_W=10\log\frac{\mathcal P}{10^{-12}\ \mathrm W}$ ; champ libre, sans écho ni absorption.}
+  \dessin{Physique/son_spherique}
+  \voir{son-intensite, onde-em-solutions}
+  \motscles{source ponctuelle, champ proche, champ lointain, décroissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-reflexion}{Réflexion et transmission du son}
+  \nature{formule}
+  \texte{Incidence normale, du milieu $1$ vers le milieu $2$. À l'interface : $p$ et $v$ continues.}
+  \colonnes{Coefficient}{Expression}{Air vers eau}
+  \ligne{Réflexion, surpression}{}{r_p=\frac{Z_2-Z_1}{Z_2+Z_1}}{$+1$}
+  \ligne{Transmission, surpression}{}{t_p=\frac{2\,Z_2}{Z_1+Z_2}}{$2$}
+  \ligne{Réflexion, vitesse}{}{r_v=-r_p}{$-1$}
+  \ligne{Transmission, vitesse}{}{t_v=\frac{2\,Z_1}{Z_1+Z_2}}{$6\cdot10^{-4}$}
+  \ligne{Énergie réfléchie}{}{R=\left(\frac{Z_2-Z_1}{Z_2+Z_1}\right)^2}{$0{,}999$}
+  \ligne{Énergie transmise}{}{T=\frac{4\,Z_1\,Z_2}{(Z_1+Z_2)^2}=1-R}{$0{,}001$, soit $-30\ \mathrm{dB}$}
+  \texte{Paroi rigide : $r_p=+1$. Bout ouvert d'un tuyau : $r_p=-1$. Tout passe si $Z_1=Z_2$ ; sinon, une couche quart d'onde d'impédance $\sqrt{Z_1Z_2}$ adapte les deux milieux. D'où le gel de l'échographie.}
+  \dessin{Physique/son_reflexion}
+  \voir{son-impedance, onde-em-dioptre}
+  \motscles{adaptation d'impédance, échographie, écho, coefficient de réflexion, quart d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-doppler}{Effet Doppler}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Source et observateur sur une même droite, vitesses comptées positives de la source vers l'observateur.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Fréquence reçue}{}{f'=f\,\frac{c-v_O}{c-v_S}}{}
+  \ligne{Longueur d'onde devant}{}{\lambda_{av}=\frac{c-v_S}{f}}{}
+  \ligne{Longueur d'onde derrière}{}{\lambda_{ar}=\frac{c+v_S}{f}}{}
+  \ligne{Écho sur une cible lente}{}{\Delta f\simeq\frac{2\,v}{c}\,f\,\cos\theta}{}
+  \avec{vitesses par rapport à l'air, $\abs{v_S}<c$ ; écho (radar, échographie) : cible qui approche à $v\ll c$, $\theta$ angle entre sa vitesse et la ligne de visée. Sirène de $440\ \mathrm{Hz}$ à $25\ \mathrm{m\cdot s^{-1}}$ : $475$ puis $410\ \mathrm{Hz}$.}
+  \dessin{Physique/son_doppler}
+  \voir{son-mach, son-doppler-oblique, son-technique-doppler}
+  \motscles{sirène, radar, fréquence perçue, échographie, décalage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-mach}{Cône de Mach}
+  \nature{formule}
+  \texte{Source plus rapide que le son : les fronts d'onde s'accumulent sur un cône, le son arrive d'un bloc après son passage (bang).}
+  \formule{\sin\alpha=\frac{c}{v_S}=\frac{1}{Ma}}
+  \avec{$\alpha$ demi-angle au sommet. $Ma=2$ : $\alpha=30^\circ$. Avion à l'altitude $h$ : on l'entend quand il est déjà à la distance horizontale $\frac{h}{\tan\alpha}$.}
+  \dessin{Physique/son_mach}
+  \voir{son-doppler, fluides-choc-droit}
+  \motscles{supersonique, bang, onde de choc, Tcherenkov, angle de Mach}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{son-tuyaux}{Tuyaux sonores}
+  \nature{formule}
+  \texte{Bout ouvert : nœud de surpression, ventre de vitesse. Bout fermé : l'inverse.}
+  \colonnes{Tuyau}{Fréquences propres}{$n$ entier, $n\geq1$}
+  \ligne{Ouvert aux deux bouts}{}{f_n=\frac{n\,c}{2\,L}}{toutes les harmoniques}
+  \ligne{Fermé aux deux bouts}{}{f_n=\frac{n\,c}{2\,L}}{toutes les harmoniques}
+  \ligne{Fermé, ouvert}{}{f_n=\frac{(2\,n-1)\,c}{4\,L}}{harmoniques impaires}
+  \avec{bout ouvert réel : ajouter $0{,}6\,R$ à $L$ pour chaque bout. $L=34\ \mathrm{cm}$ : $504\ \mathrm{Hz}$ ouvert, $252\ \mathrm{Hz}$ fermé à un bout. Traits du dessin : surpression, à deux instants séparés d'une demi-période.}
+  \dessin{Physique/son_tuyaux}
+  \voir{son-reflexion, son-instruments-vent, son-impedance-ramenee}
+  \motscles{flûte, clarinette, orgue, harmonique, mode propre, onde stationnaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-helmholtz}{Résonateur de Helmholtz}
+  \nature{formule}
+  \texte{L'air du col est une masse, l'air de la bouteille un ressort :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Masse du col}{}{m=\rho_0\,S\,L}{}
+  \ligne{Raideur de l'air enfermé}{}{k=\frac{\rho_0\,c^2\,S^2}{V}}{}
+  \ligne{Fréquence propre}{}{f=\frac{c}{2\pi}\,\sqrt{\frac{S}{V\,L}}}{}
+  \condition{$\lambda$ bien plus grande que la bouteille.}
+  \avec{$S$, $L$ section et longueur du col, à allonger de $1{,}2$ à $1{,}7$ fois son rayon ; $V$ volume. Bouteille de $75\ \mathrm{cL}$, col de $8\ \mathrm{cm}$ et $19\ \mathrm{mm}$ de diamètre : $f\simeq120\ \mathrm{Hz}$ sans la correction.}
+  \dessin{Physique/son_helmholtz}
+  \voir{point-pulsations}
+  \motscles{bouteille, caisse de résonance, enceinte bass-reflex, silencieux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{son-technique-linearisation}{Linéariser les équations du son}
+  \nature{méthode}
+  \texte{1. Écrire $P=P_0+p$, $\rho=\rho_0+\rho_1$, $\vv v$ petit. 2. Ne garder que l'ordre $1$ : $\rho_1\vv v$ et $(\vv v\cdot\grad)\vv v$ disparaissent. 3. Éliminer $\rho_1$, puis $\vv v$ : divergence de la première, dérivée en temps de la seconde.}
+  \formule{\rho_0\,\frac{\dpar}{\dpar t}\dive\vv v=-\lap p}
+  \formule{\chi_S\,\frac{\dpar p}{\dpar t}=-\dive\vv v}
+  \texte{Il reste une seule équation :}
+  \formule{\lap p=\rho_0\,\chi_S\,\frac{\dpar^2p}{\dpar t^2}}
+  \texte{Terme convectif sur terme local : $\frac vc$, soit $10^{-7}$ à $60\ \mathrm{dB}$. Gaz parfait isentropique : $\chi_S=\frac{1}{\gamma\,P_0}$, donc $c^2=\frac{\gamma P_0}{\rho_0}$.}
+  \voir{son-equation, fluides-navier-stokes-termes}
+  \motscles{approximation acoustique, premier ordre, perturbation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ondes de surface et instabilités}
+
+\begin{fiche}{vague-dispersion}{Vagues, relation de dispersion}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\omega^2=\left(g\,k+\frac{\gamma\,k^3}{\rho}\right)\th(k\,h)}
+  \colonnes{Régime}{Vitesse de phase}{Vitesse de groupe}
+  \ligne{Eau profonde, $h>\frac\lambda2$}{}{v_\varphi=\sqrt{\frac gk}=\sqrt{\frac{g\,\lambda}{2\pi}}}{$v_g=\frac12\,v_\varphi$}
+  \ligne{Eau peu profonde, $h<\frac{\lambda}{20}$}{}{v_\varphi=\sqrt{g\,h}}{$v_g=v_\varphi$, pas de dispersion}
+  \ligne{Rides capillaires}{}{v_\varphi=\sqrt{\frac{\gamma\,k}{\rho}}}{$v_g=\frac32\,v_\varphi$}
+  \ligne{Vitesse minimale}{}{v_{min}=\left(\frac{4\,g\,\gamma}{\rho}\right)^{1/4}}{à $\lambda=2\pi\,\ell_c$}
+  \texte{Houle de $100\ \mathrm m$ : $12{,}5\ \mathrm{m\cdot s^{-1}}$, période $8\ \mathrm s$. Eau : $v_{min}=0{,}23\ \mathrm{m\cdot s^{-1}}$ à $\lambda=1{,}7\ \mathrm{cm}$ ; au-dessous, la capillarité l'emporte.}
+  \condition{fluide parfait, irrotationnel, amplitude petite devant $\lambda$ et $h$.}
+  \avec{$h$ profondeur, $\gamma$ tension superficielle, $\ell_c$ longueur capillaire.}
+  \dessin{Physique/vague_dispersion}
+  \voir{vague-orbites, vague-peu-profonde, fluides-tension-superficielle}
+  \motscles{houle, onde de gravité, capillarité, vitesse de groupe, dispersion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{vague-orbites}{Mouvement de l'eau sous une vague}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La forme avance, l'eau tourne sur place. Surface $a\cos(\omega t-kx)$ ; demi-axes de l'orbite à l'altitude $z\leq0$ :}
+  \colonnes{Profondeur}{Horizontal}{Vertical}
+  \ligne{Quelconque}{}{a\,\frac{\ch k(z+h)}{\sh k\,h}}{$a\,\dfrac{\sh k(z+h)}{\sh k\,h}$}
+  \ligne{Grande : cercles}{}{a\,\e^{k\,z}}{$a\,\e^{k\,z}$}
+  \ligne{Faible : ellipses plates}{}{\frac{a}{k\,h}}{$a\left(1+\dfrac zh\right)$}
+  \texte{À la profondeur $\frac\lambda2$, il reste $4\ \%$ du mouvement : un sous-marin ne sent pas la houle.}
+  \formule{\phi=-\frac{a\,\omega}{k}\,\frac{\ch k(z+h)}{\sh k\,h}\,\sin(\omega\,t-k\,x)}
+  \avec{$\vv v=\grad\phi$ ; $a$ amplitude, $h$ profondeur.}
+  \dessin{Physique/vague_orbites}
+  \voir{vague-dispersion, fluides-potentiel-vitesses}
+  \motscles{houle, trajectoire circulaire, potentiel, sous-marin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{vague-peu-profonde}{Tsunami, énergie des vagues}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Vitesse, eau peu profonde}{}{c=\sqrt{g\,h}}{$h=4\ \mathrm{km}$ : $710\ \mathrm{km\cdot h^{-1}}$}
+  \ligne{Énergie par unité d'aire}{}{e=\tfrac12\,\rho\,g\,a^2}{$a=1\ \mathrm m$ : $5\ \mathrm{kJ\cdot m^{-2}}$}
+  \ligne{Puissance par mètre de crête}{}{\mathcal P=e\,v_g}{houle de $8\ \mathrm s$, $a=1\ \mathrm m$ : $31\ \mathrm{kW\cdot m^{-1}}$}
+  \ligne{Remontée du fond, Green}{}{a\propto h^{-1/4}}{de $4\ \mathrm{km}$ à $10\ \mathrm m$ : $4{,}5$ fois plus haut}
+  \texte{La période se conserve ; près de la côte, l'onde ralentit, raccourcit et grossit. Les crêtes tournent pour devenir parallèles au rivage : loi de la réfraction. Déferlement quand la hauteur atteint $0{,}8\,h$ environ.}
+  \avec{$a$ amplitude, moitié de la hauteur de crête à creux ; $h$ profondeur ; Green : pente douce, sans réflexion ni perte. Eau de mer : $\rho=1\,025\ \mathrm{kg\cdot m^{-3}}$.}
+  \dessin{Physique/vague_cote}
+  \voir{vague-dispersion}
+  \motscles{tsunami, Green, houlomoteur, déferlement, réfraction des vagues}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{vague-sillage}{Sillage d'un bateau}
+  \nature{formule}
+  \niveau{L3}
+  \texte{En eau profonde, le sillage tient dans un coin dont l'angle ne dépend pas de la vitesse (Kelvin) :}
+  \formule{\sin\alpha=\frac{v_g}{v_\varphi}\,\frac{1}{2-v_g/v_\varphi}=\frac13}
+  \texte{Soit $\alpha=19{,}5^\circ$. Longueur d'onde dans l'axe, des vagues qui suivent le bateau :}
+  \formule{\lambda=\frac{2\pi\,V^2}{g}}
+  \texte{Quand $\lambda$ atteint la longueur $L$ du bateau, il monte sa propre vague : vitesse limite de carène, $V\simeq0{,}4\,\sqrt{g\,L}$.}
+  \avec{$V$ vitesse du bateau. Voilier, $L=10\ \mathrm m$ : $4\ \mathrm{m\cdot s^{-1}}$, $8$ nœuds.}
+  \dessin{Physique/vague_sillage}
+  \voir{vague-dispersion, son-mach}
+  \motscles{Kelvin, vitesse de carène, Froude, canard, étrave}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fluides-instabilites}{Instabilités d'une interface}
+  \nature{formule}
+  \niveau{M}
+  \texte{Une petite ondulation de nombre d'onde $k$ grandit comme $\e^{\sigma t}$ si $\sigma^2>0$. Fluides parfaits et profonds.}
+  \colonnes{Instabilité}{Taux de croissance}{Instable si}
+  \ligne{Rayleigh-Taylor, lourd dessus}{}{\sigma^2=\frac{(\rho_2-\rho_1)\,g\,k-\gamma\,k^3}{\rho_1+\rho_2}}{$\lambda>2\pi\,\sqrt{\dfrac{\gamma}{(\rho_2-\rho_1)\,g}}$}
+  \ligne{Kelvin-Helmholtz, même fluide}{}{\sigma=\frac{k\,\abs{U_2-U_1}}{2}}{toujours}
+  \ligne{Vent sur l'eau, sans tension}{}{\sigma^2=\frac{\rho_1\,\rho_2\,k^2\,(U_2-U_1)^2}{(\rho_1+\rho_2)^2}-\frac{(\rho_1-\rho_2)\,g\,k}{\rho_1+\rho_2}}{$\sigma^2>0$}
+  \ligne{Plateau-Rayleigh, filet d'eau}{}{\sigma_{max}\simeq0{,}34\,\sqrt{\frac{\gamma}{\rho\,a^3}}}{$\lambda>2\pi\,a$, la plus rapide à $9{,}0\,a$}
+  \avec{$2$ fluide du dessus, $1$ du dessous ; $U$ vitesses, $a$ rayon du filet, qui se casse en gouttes de rayon $1{,}9\,a$. Eau retenue au plafond : $\lambda=1{,}7\ \mathrm{cm}$.}
+  \dessin{Physique/fluides_instabilites}
+  \voir{fluides-tension-superficielle, vague-dispersion}
+  \motscles{Rayleigh-Taylor, Kelvin-Helmholtz, Plateau, jet, gouttes, nuages}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}[large]{fluides-technique-bilan}{Système fermé entre $t$ et $t+\dd t$}
+  \nature{méthode}
+  \texte{À $t$ : volume de contrôle, plus la masse $\dd m_e$ qui va entrer. À $t+\dd t$ : le même volume, plus la masse $\dd m_s$ qui vient de sortir. Stationnaire : $\dd m_e=\dd m_s=D_m\,\dd t$, et la partie commune se simplifie.}
+  \formule{\vv p(t+\dd t)-\vv p(t)=D_m\,\dd t\,(\vv{v_s}-\vv{v_e})}
+  \texte{Même démarche pour l'énergie cinétique, le moment cinétique, l'enthalpie.}
+  \dessin{Physique/fluides_volume_controle}
+  \voir{fluides-bilan-quantite-mouvement}
+  \motscles{système ouvert, surface de contrôle, régime stationnaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-technique-bernoulli}{Appliquer Bernoulli}
+  \nature{méthode}
+  \texte{Vérifier les hypothèses, puis choisir une ligne de courant dont un bout est facile : surface libre ($p_{atm}$, $v\simeq0$), jet à l'air libre ($p_{atm}$), point d'arrêt ($v=0$). La seconde équation est la conservation du débit, $S_1\,v_1=S_2\,v_2$.}
+  \formule{p_1+\tfrac12\,\rho\,v_1^2=p_2+\tfrac12\,\rho\,v_2^2}
+  \formule{v_1=\sqrt{\frac{2\,(p_1-p_2)}{\rho\left(\frac{S_1^2}{S_2^2}-1\right)}}}
+  \voir{fluides-bernoulli}
+  \motscles{ligne de courant, surface libre, Venturi, point d'arrêt}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-technique-poiseuille}{Trouver un profil de Poiseuille}
+  \nature{méthode}
+  \texte{Symétries et écoulement établi : $\vv v=v(r)\,\vv{u_z}$, donc $(\vv v\cdot\grad)\vv v=\vv 0$. L'équation sépare $z$ et $r$ : chaque membre est constant.}
+  \formule{\frac{\dd p}{\dd z}=\frac\eta r\,\frac{\dd}{\dd r}\!\left(r\,\frac{\dd v}{\dd r}\right)=-\frac{\Delta p}{L}}
+  \texte{Intégrer deux fois ; pas de $\ln r$, car $v$ est finie en $r=0$ ; puis $v(R)=0$ :}
+  \formule{v(r)=\frac{\Delta p}{4\,\eta\,L}\,(R^2-r^2)}
+  \texte{Raccourci : équilibre d'un cylindre de fluide de rayon $r$, $\pi r^2\,\Delta p=-2\pi r\,L\,\eta\,\frac{\dd v}{\dd r}$.}
+  \dessin{Physique/fluides_poiseuille_bilan}
+  \voir{fluides-poiseuille}
+  \motscles{séparation des variables, Navier-Stokes, tube, symétrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-technique-archimede}{Théorème d'Archimède sans calcul}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Remplacer le corps par du fluide : il serait en équilibre, donc la résultante des forces de pression compense son poids. Ces forces ne dépendent que de la forme de la surface.}
+  \formule{\oint_\Sigma(-p)\;\dd^2\vv S=-\iiint_V\grad p\;\dd\tau=-\rho_f\,V\,\vv g}
+  \texte{Ne s'applique pas à un corps posé au fond sans fluide dessous, ni à un bouchon.}
+  \avec{$\dd^2\vv S$ vers l'extérieur du corps.}
+  \dessin{Physique/fluides_corps_remplace}
+  \voir{fluides-archimede, analyse-vectorielle-autres-integrales}
+  \motscles{gradient, résultante des pressions, bouchon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-technique-barrage}{Résultante et moment sur un barrage}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Découper en bandes horizontales de largeur $L$ : la pression y est uniforme. La pression atmosphérique, des deux côtés, disparaît.}
+  \formule{F=\int_0^h\rho\,g\,(h-z)\,L\,\dd z=\tfrac12\,\rho\,g\,L\,h^2}
+  \formule{\mathcal M=\int_0^hz\,\rho\,g\,(h-z)\,L\,\dd z=\tfrac16\,\rho\,g\,L\,h^3=F\,\frac h3}
+  \avec{$z$ depuis le fond, moment par rapport au pied du barrage.}
+  \dessin{Physique/fluides_bandes}
+  \voir{fluides-paroi}
+  \motscles{centre de poussée, intégrale de pression, bandes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-technique-betz}{Limite de Betz}
+  \nature{méthode}
+  \texte{Deux bilans sur le tube de courant qui traverse l'éolienne. Quantité de mouvement : $F=D_m(v_1-v_2)$. Énergie : $\mathcal P=\frac12D_m(v_1^2-v_2^2)=F\,v$. D'où la vitesse aux pales, $v=\frac{v_1+v_2}{2}$, puis le maximum en $x=\frac{v_2}{v_1}$ :}
+  \formule{\mathcal P=\tfrac12\,\rho\,S\,v_1^3\;\frac{(1+x)(1-x^2)}{2}}
+  \formule{x=\tfrac13\ \Rightarrow\ \mathcal P_{max}=\tfrac{16}{27}\;\tfrac12\,\rho\,S\,v_1^3}
+  \avec{$v_1$ loin devant, $v_2$ loin derrière, $S$ surface balayée.}
+  \dessin{Physique/fluides_betz_courbe}
+  \voir{fluides-machines}
+  \motscles{éolienne, rendement maximal, tube de courant, hélice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fluides-technique-vidange-gaz}{Durée de vidange d'une bouteille de gaz}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{\textbf{1.} Tant que $p>1{,}89\,p_{atm}$ (air), le trou est sonique : le débit ne dépend que de l'intérieur. \textbf{2.} Écrire ce débit, puis la conservation de la masse.}
+  \formule{D_m=C\,S\,\frac{p}{\sqrt{r\,T}}\qquad C=\sqrt\gamma\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}}
+  \formule{V\,\frac{\dd\rho}{\dd t}=-D_m\qquad\tau=\frac{V}{C\,S\,\sqrt{r\,T_i}}}
+  \texte{\textbf{3.} Vidange lente, température constante :}
+  \formule{p=p_i\,\e^{-t/\tau}}
+  \texte{Vidange rapide, le gaz resté dedans se détend sans chaleur reçue :}
+  \formule{p=p_i\left(1+\frac{\gamma-1}{2}\,\frac t\tau\right)^{-\frac{2\,\gamma}{\gamma-1}}}
+  \texte{Air, $10\ \mathrm L$ à $200\ \mathrm{bar}$, trou de $1\ \mathrm{mm^2}$ : $\tau=50\ \mathrm s$, quatre minutes pour tomber à $2\ \mathrm{bar}$.}
+  \avec{$r=\frac RM$ ; $C=0{,}685$ pour $\gamma=1{,}4$ ; $S$ aire du trou, un peu moins si le jet se contracte ; $p_i$, $T_i$ à $t=0$.}
+  \dessin{Physique/gaz_vidange}
+  \voir{fluides-compressible, thermo-laplace, fluides-duree-vidange}
+  \motscles{débit sonique, fuite, réservoir, bouteille de plongée, crevaison}
+  \ajout
+\end{fiche}

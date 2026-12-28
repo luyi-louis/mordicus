@@ -1,0 +1,1008 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Thermodynamique}{Thermodynamique}
+
+\Rubrique{Gaz parfait}
+
+\begin{fiche}{thermo-gaz-parfait}{Équation d'état du gaz parfait}
+  \nature{loi}
+  \colonnes{Écriture}{Équation}{Grandeur propre}
+  \ligne{Molaire}{}{P\,V=n\,R\,T}{$n$ en mol}
+  \ligne{Particulaire}{}{P=n_v\,k_{\mathrm B}\,T}{$n_v=N/V$ en $\mathrm{m^{-3}}$}
+  \ligne{Massique}{}{P=\rho\,r\,T}{$r=R/M$ ; air : $287\ \mathrm{J\cdot K^{-1}\cdot kg^{-1}}$}
+  \texte{Modèle : particules ponctuelles, sans interaction à distance, chocs parfaitement élastiques. Bon pour un gaz réel à basse pression.}
+  \avec{$P$ en Pa ; $V$ en $\mathrm{m^3}$ ; $T$ en K ; $\rho$ en $\mathrm{kg\cdot m^{-3}}$ ; $R\simeq8{,}314\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$ ; $k_{\mathrm B}=R/N_{\mathrm A}$ ; $M$ en $\mathrm{kg\cdot mol^{-1}}$.}
+  \voir{constantes-universelles, thermo-van-der-waals}
+  \motscles{PV=nRT, GP, hypothèses, constante des gaz}
+\end{fiche}
+
+\begin{fiche}{thermo-gaz-capacites}{Capacités thermiques du gaz parfait}
+  \nature{formule}
+  \colonnes{Capacité}{Totale}{Massique}
+  \ligne{À volume constant}{C_V}{\frac{n\,R}{\gamma-1}}{$c_V=\dfrac{r}{\gamma-1}$}
+  \ligne{À pression constante}{C_P}{\frac{\gamma\,n\,R}{\gamma-1}}{$c_P=\dfrac{\gamma\,r}{\gamma-1}$}
+  \formule{\begin{array}{c|ccc}\text{Gaz}&C_V&C_P&\gamma\\ \hline \text{monoatomique}&3nR/2&5nR/2&5/3\\ \text{diatomique}&5nR/2&7nR/2&7/5\\ \text{diatomique, }T\text{ très élevée}&7nR/2&9nR/2&9/7\\ \text{polyatomique non linéaire}&3nR&4nR&4/3\end{array}}
+  \avec{$C$ en $\mathrm{J\cdot K^{-1}}$ ; $\gamma=C_P/C_V$, sans unité ; $r=R/M$.}
+  \voir{thermo-equipartition, thermo-coefficients}
+  \motscles{Cv, Cp, monoatomique, diatomique, chaleur spécifique}
+\end{fiche}
+
+\begin{fiche}{thermo-mayer}{Relation de Mayer}
+  \nature{formule}
+  \formule{C_P-C_V=n\,R}
+  \formule{c_P-c_V=r=\frac{R}{M}}
+  \condition{gaz parfait.}
+  \voir{thermo-lien-coefficients}
+  \motscles{Mayer, Cp moins Cv}
+\end{fiche}
+
+\begin{fiche}{thermo-gaz-energie-enthalpie}{Énergie interne et enthalpie du gaz parfait}
+  \nature{formule}
+  \colonnes{Fonction}{Variation}{$C$ constante}
+  \ligne{Énergie interne}{}{\dd U=C_V\,\dd T}{$\Delta U=C_V\,\Delta T$}
+  \ligne{Enthalpie}{}{\dd H=C_P\,\dd T}{$\Delta H=C_P\,\Delta T$}
+  \ligne{Énergie interne, monoatomique}{}{U=\tfrac32\,n\,R\,T=\tfrac32\,N\,k_{\mathrm B}\,T}{}
+  \texte{Vrai pour toute transformation, isochore, isobare ou non : $U$ et $H$ ne dépendent que de $T$.}
+  \voir{thermo-lois-joule, thermo-gaz-capacites}
+  \motscles{dU, dH, première loi de Joule}
+\end{fiche}
+
+\begin{fiche}{thermo-lois-joule}{Lois de Joule}
+  \nature{loi}
+  \texte{L'énergie interne et l'enthalpie d'un gaz parfait ne dépendent que de la température.}
+  \formule{U=U(T)}
+  \formule{H=H(T)}
+  \motscles{première loi de Joule, seconde loi de Joule}
+\end{fiche}
+
+\begin{fiche}{thermo-gaz-entropie}{Variation d'entropie du gaz parfait}
+  \nature{formule}
+  \colonnes{Variables}{$\Delta S$ de l'état $1$ à l'état $2$}{}
+  \ligne{Température, volume}{T,\,V}{\frac{nR}{\gamma-1}\,\ln\frac{T_2}{T_1}+nR\,\ln\frac{V_2}{V_1}}{}
+  \ligne{Température, pression}{T,\,P}{\frac{\gamma\,nR}{\gamma-1}\,\ln\frac{T_2}{T_1}-nR\,\ln\frac{P_2}{P_1}}{}
+  \ligne{Pression, volume}{P,\,V}{\frac{nR}{\gamma-1}\,\ln\frac{P_2}{P_1}+\frac{\gamma\,nR}{\gamma-1}\,\ln\frac{V_2}{V_1}}{}
+  \condition{$\gamma$ constant, $n$ constant.}
+  \voir{thermo-entropie-variations}
+  \motscles{entropie, logarithme, fonction d'état}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-laplace}{Lois de Laplace}
+  \nature{loi}
+  \colonnes{Variables}{Invariant}{}
+  \ligne{Pression, volume}{P,\,V}{P\,V^{\gamma}=\text{cte}}{}
+  \ligne{Température, volume}{T,\,V}{T\,V^{\gamma-1}=\text{cte}}{}
+  \ligne{Température, pression}{T,\,P}{T^{\gamma}\,P^{1-\gamma}=\text{cte}}{}
+  \condition{gaz parfait, transformation adiabatique et réversible (isentropique), $\gamma$ constant.}
+  \texte{En un point du diagramme $(P,V)$, l'isentropique est $\gamma$ fois plus pentue que l'isotherme.}
+  \dessin[.42\linewidth]{Physique/thermo_laplace}
+  \voir{thermo-travaux}
+  \motscles{isentropique, adiabatique réversible, PV gamma}
+\end{fiche}
+
+\begin{fiche}{thermo-melange-gaz}{Mélange idéal de gaz parfaits}
+  \nature{loi}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Loi de Dalton}{}{P=\sum_{i=1}^{k}P_i}{}
+  \ligne{Pression partielle}{}{P_i=\frac{n_i\,R\,T}{V}=x_i\,P}{}
+  \ligne{Masse molaire}{}{M=\sum_{i=1}^{k}x_i\,M_i}{}
+  \texte{Chaque gaz se comporte comme s'il était seul dans tout le volume.}
+  \avec{$P_i$ pression partielle ; $x_i=n_i/n$ fraction molaire ; $M$ masse molaire du mélange.}
+  \dessin[.42\linewidth]{Physique/thermo_melange}
+  \motscles{Dalton, pression partielle, fraction molaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-atmosphere-adiabatique}{Gradient adiabatique de l'atmosphère}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\frac{\dd T}{\dd z}=-\frac{\gamma-1}{\gamma}\,\frac{M\,g}{R}=-\frac{g}{c_P}}
+  \condition{air sec, gaz parfait, équilibre mécanique ; l'air monte trop vite pour échanger de la chaleur.}
+  \texte{Air sec : $-9{,}8\ \mathrm{K\cdot km^{-1}}$. Air saturé : la vapeur se condense et le réchauffe, $-4$ à $-7\ \mathrm{K\cdot km^{-1}}$ ; moyenne de l'atmosphère : $-6{,}5$.}
+  \texte{Stable si la température réelle baisse moins vite que celle de l'air qui monte ; sinon il continue de monter (orages).}
+  \avec{$c_P=1005\ \mathrm{J\cdot K^{-1}\cdot kg^{-1}}$ ; $M$ masse molaire de l'air, $z$ vers le haut.}
+  \dessin{Physique/thermo_atmosphere_adiabatique}
+  \voir{fluides-statique, thermo-laplace, etat-air-humide}
+  \motscles{convection, stabilité, foehn, altitude, météorologie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-principe-zero}{Température et principe zéro}
+  \nature{loi}
+  \texte{Deux corps en équilibre thermique avec un même troisième le sont entre eux : ils ont la même température.}
+  \texte{Thermomètre à gaz, à volume constant : tous les gaz donnent la même température quand leur pression tend vers $0$.}
+  \formule{T=273{,}16\ \mathrm K\times\lim_{P_t\to0}\frac{P}{P_t}}
+  \formule{T\,(\mathrm K)=\theta\,(\text{°C})+273{,}15}
+  \avec{$P$ pression du gaz à la température mesurée, $P_t$ au point triple de l'eau. Figure : eau bouillante sous $1$ atm, gaz de van der Waals.}
+  \dessin{Physique/thermo_thermometre_gaz}
+  \voir{constantes-exactes, constantes-temperatures}
+  \motscles{échelle Kelvin, Celsius, thermomètre à gaz, équilibre thermique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Premier principe}
+
+\begin{fiche}{thermo-premier-principe}{Premier principe, système fermé}
+  \nature{loi}
+  \formule{\Delta U+\Delta E_c+\Delta E_p=W+Q}
+  \formule{\dd U+\dd E_c+\dd E_p=\delta W+\delta Q}
+  \texte{$W$ et $Q$ sont comptés positifs quand le système les reçoit. $U$ est une fonction d'état, $W$ et $Q$ dépendent du chemin.}
+  \avec{$E_c$ énergie cinétique macroscopique ; $E_p$ énergie potentielle extérieure ; $W$ travail des autres forces ; tout en J.}
+  \dessin{Physique/thermo_premier_principe}
+  \voir{thermo-premier-principe-ecoulement}
+  \motscles{conservation de l'énergie, énergie interne, bilan}
+\end{fiche}
+
+\begin{fiche}{thermo-travail-pression}{Travail des forces de pression}
+  \nature{formule}
+  \formule{\delta W=-P_{\text{ext}}\,\dd V}
+  \formule{W=-\int_{V_1}^{V_2}P\,\dd V\quad\text{si réversible, }P=P_{\text{ext}}}
+  \texte{$W>0$ : le gaz est comprimé, il reçoit du travail. $W<0$ : il se détend, il en fournit (moteur).}
+  \avec{$P_{\text{ext}}$ pression exercée par l'extérieur sur la frontière, en Pa.}
+  \dessin{Physique/thermo_piston}
+  \voir{thermo-paliers, etat-diagramme-clapeyron}
+  \motscles{piston, PdV, compression, détente}
+\end{fiche}
+
+\begin{fiche}{thermo-travaux}{Travail et transfert thermique par transformation}
+  \nature{formule}
+  \colonnes{Transformation}{Travail reçu $W$}{Chaleur reçue $Q$}
+  \ligne{Isochore}{}{0}{$C_V\,\Delta T$}
+  \ligne{Isobare}{}{-P\,(V_2-V_1)}{$C_P\,\Delta T=\Delta H$}
+  \ligne{Monobare}{}{-P_{\text{ext}}\,(V_2-V_1)}{$\Delta U-W$}
+  \ligne{Isotherme réversible}{}{-nRT\,\ln\frac{V_2}{V_1}=nRT\,\ln\frac{P_2}{P_1}}{$-W$}
+  \ligne{Adiabatique}{}{C_V\,\Delta T=\frac{P_2V_2-P_1V_1}{\gamma-1}}{$0$}
+  \ligne{Polytropique, exposant k}{}{\frac{P_2V_2-P_1V_1}{k-1}}{$\dfrac{(k-\gamma)\,nR\,\Delta T}{(\gamma-1)(k-1)}$}
+  \condition{gaz parfait, $\gamma$ constant ; seules les forces de pression travaillent. Polytropique : $PV^k$ constant, $k\neq1$.}
+  \dessin[.42\linewidth]{Physique/thermo_transformations}
+  \voir{thermo-laplace, thermo-vocabulaire-transformations}
+  \motscles{isochore, isobare, isotherme, adiabatique, polytropique}
+\end{fiche}
+
+\begin{fiche}{thermo-bilans-transformations}{$\Delta U$, $\Delta H$ et $\Delta S$ par transformation}
+  \nature{formule}
+  \formule{\begin{array}{l|ccc}\text{Transformation}&\Delta U&\Delta H&\Delta S\\ \hline \text{isochore}&C_V\,\Delta T&C_P\,\Delta T&C_V\,\ln(T_2/T_1)\\ \text{isobare}&C_V\,\Delta T&C_P\,\Delta T&C_P\,\ln(T_2/T_1)\\ \text{isotherme}&0&0&nR\,\ln(V_2/V_1)\\ \text{isentropique}&C_V\,\Delta T&C_P\,\Delta T&0\\ \text{polytropique}&C_V\,\Delta T&C_P\,\Delta T&C_k\,\ln(T_2/T_1)\\ \text{détente dans le vide}&0&0&nR\,\ln(V_2/V_1)\end{array}}
+  \condition{gaz parfait, $\gamma$ constant.}
+  \texte{Des fonctions d'état : seuls comptent les états initial et final. $W$ et $Q$, eux, dépendent du chemin.}
+  \avec{$C_k=\dfrac{(k-\gamma)\,nR}{(\gamma-1)(k-1)}$ pour $PV^k$ constant ; $C_k<0$ si $1<k<\gamma$ : le gaz chauffe en cédant de la chaleur.}
+  \voir{thermo-travaux, thermo-gaz-entropie}
+  \motscles{tableau, isochore, isobare, isotherme, isentropique, polytropique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-isobare}{Transformation isobare ou monobare}
+  \nature{formule}
+  \formule{\Delta H=Q}
+  \condition{$P_1=P_2=P_{\text{ext}}$, aucun travail autre que celui de la pression, $\Delta E_c=\Delta E_p=0$.}
+  \texte{C'est la relation de la calorimétrie : à l'air libre, la chaleur reçue est la variation d'enthalpie. Avec un autre travail $W'$ : $\Delta H=Q+W'$.}
+  \voir{thermo-calorimetrie}
+  \motscles{enthalpie, chaleur à pression constante, Qp}
+\end{fiche}
+
+\begin{fiche}{thermo-calorimetrie}{Calorimétrie}
+  \nature{formule}
+  \formule{\sum_{i=1}^{N}C_i\,(T_f-T_i)=0}
+  \formule{T_f=\frac{\sum_{i}C_i\,T_i}{\sum_{i}C_i}}
+  \condition{enceinte calorifugée, pression constante, $C_i=m_i\,c_i$ constantes, aucun changement d'état.}
+  \texte{Un changement d'état ajoute $m\,\ell$ à la somme. Le calorimètre compte pour une masse d'eau $\mu$, sa valeur en eau.}
+  \avec{$C_i$ capacités thermiques, en $\mathrm{J\cdot K^{-1}}$ ; $T_f$ température finale.}
+  \dessin{Physique/thermo_calorimetre}
+  \voir{etat-chaleur-latente}
+  \motscles{calorimètre, méthode des mélanges, valeur en eau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-joule-gay-lussac}{Détente de Joule et Gay-Lussac}
+  \nature{formule}
+  \formule{\Delta U=0}
+  \texte{Un gaz se détend dans le vide, enceinte rigide et calorifugée : $W=0$ et $Q=0$. Transformation irréversible.}
+  \texte{Gaz parfait : $\Delta T=0$ et $\Delta S=nR\,\ln\frac{V_2}{V_1}>0$. Gaz de van der Waals : il se refroidit.}
+  \formule{\Delta T=\frac{n^2a}{C_V}\left(\frac{1}{V_2}-\frac{1}{V_1}\right)<0}
+  \dessin{Physique/thermo_joule_gay_lussac}
+  \voir{thermo-van-der-waals}
+  \motscles{détente dans le vide, isoénergétique, irréversible}
+\end{fiche}
+
+\begin{fiche}{thermo-joule-thomson}{Détente de Joule et Thomson}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\Delta h=0}
+  \texte{Écoulement permanent, calorifugé, sans pièce mobile, à travers un étranglement ou un bouchon poreux : détente isenthalpique.}
+  \formule{\left(\frac{\dpar T}{\dpar P}\right)_H=\frac{V\,(\alpha\,T-1)}{C_P}}
+  \texte{Gaz parfait : $T$ ne change pas. Gaz réel : il se refroidit au-dessous de sa température d'inversion (azote $620$ K, hydrogène $200$ K, à basse pression).}
+  \avec{$\alpha$ coefficient de dilatation isobare, en $\mathrm{K^{-1}}$.}
+  \dessin{Physique/thermo_joule_thomson}
+  \voir{thermo-premier-principe-ecoulement, machine-organes}
+  \motscles{Kelvin, isenthalpique, détendeur, température d'inversion}
+\end{fiche}
+
+\begin{fiche}{thermo-inversion-joule-thomson}{Courbe d'inversion de Joule et Thomson}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Gaz de van der Waals}{Domaine}
+  \ligne{Coefficient de Joule-Thomson}{}{\mu_{JT}=\left(\frac{\dpar T}{\dpar P}\right)_H\simeq\frac{1}{C_{P,m}}\left(\frac{2\,a}{R\,T}-b\right)}{basse pression}
+  \ligne{Température d'inversion}{}{T_i=\frac{2\,a}{R\,b}=\frac{27}{4}\,T_c}{basse pression}
+  \ligne{Courbe d'inversion}{}{\frac{P}{P_c}=24\sqrt{\frac{3\,T}{T_c}}-\frac{12\,T}{T_c}-27}{toute pression, $\mu_{JT}=0$}
+  \texte{Dans la zone grise la détente refroidit : c'est là qu'on liquéfie. L'hydrogène et l'hélium doivent d'abord être refroidis sous leur $T_i$.}
+  \avec{$C_{P,m}$ capacité molaire. La courbe passe par un maximum, $P=9\,P_c$ à $T=3\,T_c$ ; en bleu, la courbe de vaporisation, jusqu'au point critique $C$. Le modèle surestime $T_i$ : azote $850$ K calculés, $620$ K mesurés.}
+  \dessin[.42\linewidth]{Physique/thermo_inversion}
+  \voir{thermo-joule-thomson, thermo-vdw-valeurs, machine-linde}
+  \motscles{température d'inversion, liquéfaction, coefficient de Joule-Thomson, hélium}
+  \ajout
+\end{fiche}
+
+\Rubrique{Second principe et potentiels}
+
+\begin{fiche}{thermo-second-principe}{Second principe, système fermé}
+  \nature{loi}
+  \colonnes{Entropie}{Expression}{Signe}
+  \ligne{Variation}{}{\Delta S=S_e+S_c}{quelconque}
+  \ligne{Échangée}{}{S_e=\int\frac{\delta Q}{T_{\text{ext}}}}{celui de $Q$}
+  \ligne{Créée}{}{S_c\geq0}{nulle si et seulement si la transformation est réversible}
+  \texte{$S$ est une fonction d'état extensive ; $S_e$ et $S_c$ dépendent du chemin.}
+  \avec{$S_e$ entropie échangée, $S_c$ entropie créée, en $\mathrm{J\cdot K^{-1}}$ ; $T_{\text{ext}}$ température de la frontière, là où passe $\delta Q$.}
+  \dessin[.42\linewidth]{Physique/thermo_entropie_echange}
+  \voir{thermo-methode-bilan-entropie}
+  \motscles{entropie créée, entropie échangée, irréversibilité, réversible}
+\end{fiche}
+
+\begin{fiche}{thermo-clausius}{Inégalité de Clausius}
+  \nature{loi}
+  \formule{\sum_{i=1}^{N}\frac{Q_i}{T_i}\leq0}
+  \formule{\oint\frac{\delta Q}{T_{\text{ext}}}\leq0}
+  \texte{Pour un cycle ; égalité si et seulement s'il est réversible.}
+  \avec{$Q_i$ chaleur reçue de la source $i$, à la température $T_i$.}
+  \dessin{Physique/thermo_clausius}
+  \voir{machine-bilan-cycle}
+  \motscles{Carnot, Clausius, cycle, sources}
+\end{fiche}
+
+\begin{fiche}{thermo-enonces-historiques}{Énoncés de Clausius et de Kelvin}
+  \nature{loi}
+  \texte{\textbf{Clausius} : la chaleur ne passe pas d'elle-même d'un corps froid à un corps chaud.}
+  \texte{\textbf{Kelvin} : un cycle en contact avec une seule source ne peut pas fournir de travail.}
+  \avec{figure : ces deux machines sont interdites.}
+  \dessin{Physique/thermo_enonces}
+  \voir{machine-monotherme}
+  \motscles{moteur monotherme, sens de la chaleur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-troisieme-principe}{Troisième principe}
+  \nature{loi}
+  \formule{S\to0\quad\text{quand}\quad T\to0\ \mathrm{K}}
+  \condition{corps pur cristallisé, à l'équilibre.}
+  \texte{Il fixe l'origine des entropies ; conséquence : les capacités thermiques tendent vers $0$ avec $T$.}
+  \avec{figure : une mole d'argon sous $1$ atm ; l'entropie saute à la fusion et à l'ébullition.}
+  \dessin{Physique/thermo_troisieme}
+  \motscles{Nernst, zéro absolu, entropie absolue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-identites}{Identités thermodynamiques et potentiels}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Fonction}{Différentielle}{Définition}
+  \ligne{Énergie interne}{U}{\dd U=T\,\dd S-P\,\dd V}{}
+  \ligne{Enthalpie}{H}{\dd H=T\,\dd S+V\,\dd P}{$H=U+PV$}
+  \ligne{Énergie libre}{F}{\dd F=-S\,\dd T-P\,\dd V}{$F=U-TS$}
+  \ligne{Enthalpie libre}{G}{\dd G=-S\,\dd T+V\,\dd P}{$G=H-TS$}
+  \condition{système fermé, sans réaction chimique, soumis aux seules forces de pression.}
+  \texte{Elles relient des fonctions d'état : vraies même si la transformation est irréversible. Avec réactions, ajouter $\sum_{i}\mu_i\,\dd n_i$.}
+  \avec{$F$, $G$ en J ; $\mu_i$ potentiel chimique, en $\mathrm{J\cdot mol^{-1}}$.}
+  \voir{thermo-energie-interne, thermo-relations-maxwell}
+  \motscles{dU=TdS-PdV, Gibbs, Helmholtz, énergie libre, enthalpie libre}
+\end{fiche}
+
+\begin{fiche}{thermo-derivees-potentiels}{Grandeurs tirées d'un potentiel}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Potentiel}{Dérivé par la première variable}{Par la seconde}
+  \ligne{Énergie interne}{U(S,V)}{T=\left(\frac{\dpar U}{\dpar S}\right)_V}{$P=-\left(\dfrac{\dpar U}{\dpar V}\right)_S$}
+  \ligne{Enthalpie}{H(S,P)}{T=\left(\frac{\dpar H}{\dpar S}\right)_P}{$V=\left(\dfrac{\dpar H}{\dpar P}\right)_S$}
+  \ligne{Énergie libre}{F(T,V)}{S=-\left(\frac{\dpar F}{\dpar T}\right)_V}{$P=-\left(\dfrac{\dpar F}{\dpar V}\right)_T$}
+  \ligne{Enthalpie libre}{G(T,P)}{S=-\left(\frac{\dpar G}{\dpar T}\right)_P}{$V=\left(\dfrac{\dpar G}{\dpar P}\right)_T$}
+  \ligne{Entropie}{S(U,V)}{\frac1T=\left(\frac{\dpar S}{\dpar U}\right)_V}{$\dfrac PT=\left(\dfrac{\dpar S}{\dpar V}\right)_U$}
+  \texte{Un potentiel écrit avec ses variables naturelles contient tout : l'équation d'état, les capacités, les coefficients. La dernière ligne définit la température en physique statistique.}
+  \voir{thermo-identites, thermo-relations-maxwell}
+  \motscles{variables naturelles, équation d'état, température thermodynamique, dérivées partielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-entropie-variations}{Variations d'entropie usuelles}
+  \nature{formule}
+  \colonnes{Situation}{$\Delta S$}{Conditions}
+  \ligne{Phase condensée}{}{C\,\ln\frac{T_2}{T_1}}{$C$ constante}
+  \ligne{Thermostat}{}{\frac{Q_{\text{th}}}{T_{\text{th}}}}{$Q_{\text{th}}$ reçue par lui}
+  \ligne{Changement d'état}{}{\frac{m\,\ell_{1\to2}}{T}}{à $P$ et $T$ constantes}
+  \ligne{Détente dans le vide}{}{nR\,\ln\frac{V_2}{V_1}}{gaz parfait}
+  \ligne{Mélange de gaz}{}{-nR\,\sum_{i=1}^{k}x_i\,\ln x_i}{même $P$, même $T$}
+  \ligne{Isentropique}{}{0}{adiabatique réversible}
+  \voir{thermo-gaz-entropie, etat-chaleur-latente}
+  \motscles{entropie d'un solide, entropie de mélange, source}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-creation-entropie}{Entropie créée, cas usuels}
+  \nature{formule}
+  \colonnes{Cause}{Entropie créée}{Conditions}
+  \ligne{Chaleur du chaud au froid}{}{S_c=Q\left(\frac{1}{T_f}-\frac{1}{T_c}\right)}{$Q$ passe de $T_c$ à $T_f$}
+  \ligne{Paroi traversée par un flux}{}{\sigma_c=\Phi\left(\frac{1}{T_f}-\frac{1}{T_c}\right)}{régime permanent}
+  \ligne{Conduction, par unité de volume}{}{\frac{\lambda\,\norme{\grad T}^2}{T^2}}{loi de Fourier}
+  \ligne{Résistance électrique}{}{\sigma_c=\frac{R_e\,I^2}{T}}{température $T$ constante}
+  \ligne{Frottement solide}{}{\sigma_c=\frac{f\,v}{T}}{force $f$, vitesse $v$}
+  \ligne{Étranglement}{}{\sigma_c=D_m\,r\,\ln\frac{P_e}{P_s}}{gaz parfait, Joule et Thomson}
+  \texte{Paroi entre $20$ et $0\ ^\circ\mathrm{C}$, $\Phi=100$ W : $\sigma_c=0{,}025\ \mathrm{W\cdot K^{-1}}$. Le flux thermique se conserve, le flux d'entropie augmente.}
+  \avec{$S_c$ en $\mathrm{J\cdot K^{-1}}$ ; $\sigma_c$ par seconde, en $\mathrm{W\cdot K^{-1}}$ ; $\lambda$ conductivité thermique ; $R_e$ résistance.}
+  \dessin[.42\linewidth]{Physique/thermo_creation_mur}
+  \voir{thermo-second-principe, thermo-entropie-variations, thermo-exergie}
+  \motscles{irréversibilité, conduction, effet Joule, frottement, production d'entropie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-gibbs-helmholtz}{Relations de Gibbs-Helmholtz}
+  \nature{formule}
+  \niveau{L2}
+  \formule{H=-T^2\left(\frac{\dpar\,(G/T)}{\dpar T}\right)_P}
+  \formule{U=-T^2\left(\frac{\dpar\,(F/T)}{\dpar T}\right)_V}
+  \texte{Connaître $G(T,P)$ ou $F(T,V)$ suffit : l'enthalpie ou l'énergie interne s'en déduit. En chimie : la loi de van 't Hoff.}
+  \avec{$G=H-TS$ et $S=-\left(\frac{\dpar G}{\dpar T}\right)_P$ ; $F=U-TS$ et $S=-\left(\frac{\dpar F}{\dpar T}\right)_V$.}
+  \motscles{enthalpie libre, énergie libre, van 't Hoff}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-relations-maxwell}{Relations de Maxwell}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Tirée de}{Relation}{}
+  \ligne{Énergie interne}{U}{\left(\frac{\dpar T}{\dpar V}\right)_S=-\left(\frac{\dpar P}{\dpar S}\right)_V}{}
+  \ligne{Enthalpie}{H}{\left(\frac{\dpar T}{\dpar P}\right)_S=\left(\frac{\dpar V}{\dpar S}\right)_P}{}
+  \ligne{Énergie libre}{F}{\left(\frac{\dpar S}{\dpar V}\right)_T=\left(\frac{\dpar P}{\dpar T}\right)_V}{}
+  \ligne{Enthalpie libre}{G}{\left(\frac{\dpar S}{\dpar P}\right)_T=-\left(\frac{\dpar V}{\dpar T}\right)_P}{}
+  \texte{Elles disent que les dérivées croisées d'un potentiel sont égales. Carré : le coefficient de $\dd X$ est au bout de la diagonale partie de $X$, signe $+$ dans le sens de la flèche, $-$ sinon.}
+  \dessin[.3\linewidth]{Physique/thermo_carre}
+  \voir{thermo-identites}
+  \motscles{dérivées croisées, Schwarz, carré thermodynamique, Born}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-chaleurs-latentes-clapeyron}{Coefficients calorimétriques}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Chaleur, variables T et V}{}{\delta Q=C_V\,\dd T+T\left(\frac{\dpar P}{\dpar T}\right)_V\dd V}{}
+  \ligne{Chaleur, variables T et P}{}{\delta Q=C_P\,\dd T-T\left(\frac{\dpar V}{\dpar T}\right)_P\dd P}{}
+  \ligne{Énergie interne à T constante}{}{\left(\frac{\dpar U}{\dpar V}\right)_T=T\left(\frac{\dpar P}{\dpar T}\right)_V-P}{}
+  \ligne{Enthalpie à T constante}{}{\left(\frac{\dpar H}{\dpar P}\right)_T=V-T\left(\frac{\dpar V}{\dpar T}\right)_P}{}
+  \condition{transformation réversible pour $\delta Q$ ; les deux dernières toujours.}
+  \motscles{Clapeyron, chaleur de dilatation, équation d'état, l et k}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-travail-maximal}{Travail récupérable maximal}
+  \nature{formule}
+  \niveau{L2}
+  \formule{-W_u\leq-\left(\Delta U+P_0\,\Delta V-T_0\,\Delta S\right)}
+  \condition{système fermé en contact avec la seule atmosphère, à $T_0$ et $P_0$ constantes.}
+  \texte{Égalité si réversible. À $T=T_0$ et $V$ constant, la borne est $-\Delta F$ ; à $T=T_0$ et $P=P_0$, c'est $-\Delta G$.}
+  \avec{$W_u$ travail utile reçu, celui de l'atmosphère mis à part.}
+  \motscles{exergie, énergie utilisable, potentiel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-potentiels-evolution}{Potentiels thermodynamiques et sens d'évolution}
+  \nature{loi}
+  \niveau{L2}
+  \colonnes{Ce qui est imposé}{Évolution spontanée}{Équilibre}
+  \ligne{U et V, système isolé}{U,\ V}{\dd S\geq0}{$S$ maximale}
+  \ligne{T et V, thermostat}{T,\ V}{\dd F\leq0}{$F$ minimale}
+  \ligne{T et P, thermostat et atmosphère}{T,\ P}{\dd G\leq0}{$G$ minimale}
+  \ligne{S et V}{S,\ V}{\dd U\leq0}{$U$ minimale}
+  \ligne{S et P}{S,\ P}{\dd H\leq0}{$H$ minimale}
+  \texte{Le potentiel est une fonction d'état qui ne peut que diminuer (l'entropie : augmenter). Au contact de l'atmosphère à $T_0$, $P_0$, sans autre travail, c'est toujours $G^*=U+P_0V-T_0S$, même si $T$ et $P$ du système varient.}
+  \texte{Minimum le plus bas : état stable. Minimum plus haut : état métastable, qui dure tant qu'une fluctuation ne passe pas la barrière.}
+  \dessin[.42\linewidth]{Physique/thermo_potentiel_minimum}
+  \voir{thermo-identites, thermo-travail-maximal, etat-surfusion}
+  \motscles{stable, métastable, minimum de G, évolution spontanée, condition d'équilibre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-exergie}{Exergie, travail perdu}
+  \nature{formule}
+  \niveau{L3}
+  \formule{W_u=W_{u,\text{rév}}+T_0\,S_c}
+  \texte{Théorème de Gouy et Stodola : créer l'entropie $S_c$, c'est perdre le travail $T_0\,S_c$.}
+  \colonnes{Réserve}{Exergie : travail récupérable au mieux}{}
+  \ligne{Chaleur Q venue d'une source à T}{Q\text{ à }T}{Q\left(1-\frac{T_0}{T}\right)}{}
+  \ligne{Système fermé}{}{(U-U_0)+P_0\,(V-V_0)-T_0\,(S-S_0)}{}
+  \ligne{Corps de capacité C}{}{C\left(T-T_0-T_0\,\ln\frac{T}{T_0}\right)}{}
+  \ligne{Fluide en écoulement, par kilogramme}{}{h-h_0-T_0\,(s-s_0)}{}
+  \texte{Un litre d'eau à $60\ ^\circ\mathrm{C}$ dans une pièce à $20\ ^\circ\mathrm{C}$ : $167$ kJ de chaleur, $10$ kJ d'exergie. Un corps plus froid que le milieu en a aussi.}
+  \avec{$T_0$, $P_0$ milieu ambiant ; indice $0$ : le système en équilibre avec lui ; $W_u$ travail utile reçu.}
+  \dessin[.42\linewidth]{Physique/thermo_exergie}
+  \voir{thermo-travail-maximal, thermo-creation-entropie}
+  \motscles{Gouy-Stodola, énergie utilisable, rendement exergétique, anergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-autres-travaux}{Travail élémentaire selon le système}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Système}{$\delta W$ reçu}{Grandeurs}
+  \ligne{Fluide}{}{-P\,\dd V}{pression, volume}
+  \ligne{Fil, ressort, élastique}{}{f\,\dd L}{tension, longueur}
+  \ligne{Film, interface}{}{\gamma\,\dd A}{tension superficielle, aire (un film a deux faces)}
+  \ligne{Arbre tournant}{}{\Gamma\,\dd\theta}{couple, angle}
+  \ligne{Pile, condensateur}{}{e\,\dd q}{tension, charge reçue}
+  \ligne{Diélectrique}{}{\vv E\cdot\dd\vv p}{champ, moment dipolaire}
+  \ligne{Aimant}{}{\vv B\cdot\dd\vv m}{champ appliqué, moment magnétique}
+  \texte{Partout la même forme, $\dd U=T\,\dd S+X\,\dd Y$, donc la relation de Maxwell}
+  \formule{\left(\frac{\dpar S}{\dpar Y}\right)_T=-\left(\frac{\dpar X}{\dpar T}\right)_Y}
+  \texte{Surface d'eau agrandie à $T$ constante, $20\ ^\circ\mathrm{C}$ : elle reçoit la chaleur $-T\,\frac{\dd\gamma}{\dd T}=44\ \mathrm{mJ\cdot m^{-2}}$, en plus du travail $\gamma=73\ \mathrm{mJ\cdot m^{-2}}$.}
+  \condition{transformation réversible ; dans les deux dernières lignes, énergie du champ dans le vide mise à part.}
+  \voir{thermo-relations-maxwell, fluides-tension-superficielle}
+  \motscles{élastique, film de savon, aimantation, polarisation, travail généralisé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-euler-gibbs-duhem}{Relations d'Euler et de Gibbs-Duhem}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Nom}{Relation}{}
+  \ligne{Euler}{}{U=T\,S-P\,V+\sum_{i=1}^{k}\mu_i\,n_i}{}
+  \ligne{Gibbs-Duhem}{}{S\,\dd T-V\,\dd P+\sum_{i=1}^{k}n_i\,\dd\mu_i=0}{}
+  \ligne{Grand potentiel}{}{J=U-T\,S-\sum_{i=1}^{k}\mu_i\,n_i=-P\,V}{}
+  \ligne{Sa différentielle}{}{\dd J=-S\,\dd T-P\,\dd V-\sum_{i=1}^{k}n_i\,\dd\mu_i}{}
+  \texte{Elles disent que $U$ est extensive en $S$, $V$ et $n_i$. Les grandeurs intensives $T$, $P$, $\mu_i$ ne sont donc pas toutes indépendantes.}
+  \avec{$\mu_i$ potentiel chimique, en $\mathrm{J\cdot mol^{-1}}$ ; $J$, aussi noté $\Omega$, décroît vers son minimum à $T$, $V$ et $\mu_i$ imposés.}
+  \voir{thermochimie-potentiel-chimique, thermo-identites}
+  \motscles{extensivité, fonction homogène, grand potentiel, système ouvert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-legendre}{Transformation de Legendre}
+  \nature{formule}
+  \niveau{L3}
+  \formule{F(T,V)=\min_S\left[U(S,V)-T\,S\right]}
+  \formule{g(p)=f(x)-p\,x\qquad p=f'(x)}
+  \formule{g'(p)=-x}
+  \texte{Remplacer une variable par la dérivée, sans rien perdre. $F$ est l'ordonnée à l'origine de la tangente à $U(S)$, dont la pente est $T$.}
+  \colonnes{Passage}{On retranche}{}
+  \ligne{De U à F}{U\to F}{T\,S}{}
+  \ligne{De U à H}{U\to H}{-P\,V}{}
+  \ligne{De U à G}{U\to G}{T\,S-P\,V}{}
+  \condition{$f$ convexe. En mécanique, au signe près : $H=p\,\dot q-L$.}
+  \dessin[.42\linewidth]{Physique/thermo_legendre}
+  \voir{thermo-identites}
+  \motscles{tangente, variables naturelles, convexité, énergie libre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Coefficients et phases condensées}
+
+\begin{fiche}{thermo-coefficients}{Coefficients thermoélastiques et capacités}
+  \nature{formule}
+  \colonnes{Coefficient}{Définition}{Gaz parfait}
+  \ligne{Capacité thermique à volume constant}{C_V}{\left(\frac{\dpar U}{\dpar T}\right)_V=T\left(\frac{\dpar S}{\dpar T}\right)_V}{$\dfrac{nR}{\gamma-1}$}
+  \ligne{Capacité thermique à pression constante}{C_P}{\left(\frac{\dpar H}{\dpar T}\right)_P=T\left(\frac{\dpar S}{\dpar T}\right)_P}{$\dfrac{\gamma\,nR}{\gamma-1}$}
+  \ligne{Coefficient isentropique}{\gamma}{\frac{C_P}{C_V}}{$1<\gamma\leq\dfrac53$}
+  \ligne{Dilatation isobare}{\alpha}{\frac1V\left(\frac{\dpar V}{\dpar T}\right)_P}{$\dfrac1T$}
+  \ligne{Augmentation de pression isochore}{\beta}{\frac1P\left(\frac{\dpar P}{\dpar T}\right)_V}{$\dfrac1T$}
+  \ligne{Compressibilité isotherme}{\chi_T}{-\frac1V\left(\frac{\dpar V}{\dpar P}\right)_T}{$\dfrac1P$}
+  \ligne{Compressibilité isentropique}{\chi_S}{-\frac1V\left(\frac{\dpar V}{\dpar P}\right)_S}{$\dfrac{1}{\gamma\,P}$}
+  \avec{$C$ en $\mathrm{J\cdot K^{-1}}$ ; $\alpha$, $\beta$ en $\mathrm{K^{-1}}$ ; $\chi$ en $\mathrm{Pa^{-1}}$. L'indice dit ce qui reste constant.}
+  \voir{thermo-gaz-capacites, thermo-phases-condensees}
+  \motscles{alpha, bêta, chi, dilatation, compressibilité, Cp, Cv, gamma}
+\end{fiche}
+
+\begin{fiche}{thermo-lien-coefficients}{Relations entre coefficients}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Nom}{Relation}{}
+  \ligne{Relation cyclique}{}{\alpha=P\,\beta\,\chi_T}{}
+  \ligne{Mayer généralisée}{}{C_P-C_V=\frac{T\,V\,\alpha^2}{\chi_T}\geq0}{}
+  \ligne{Reech}{}{\gamma=\frac{C_P}{C_V}=\frac{\chi_T}{\chi_S}}{}
+  \ligne{Variation de volume}{}{\frac{\dd V}{V}=\alpha\,\dd T-\chi_T\,\dd P}{}
+  \texte{Vraies pour tout corps homogène, gaz ou phase condensée.}
+  \motscles{Reech, Mayer, coefficients thermoélastiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-phases-condensees}{Phase condensée peu dilatable et peu compressible}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Volume}{}{V\simeq V_0\left[1+\alpha\,(T-T_0)-\chi_T\,(P-P_0)\right]}{}
+  \ligne{Énergie interne, enthalpie}{}{\dd U\simeq\dd H\simeq C\,\dd T}{}
+  \ligne{Entropie}{}{\dd S\simeq C\,\frac{\dd T}{T}}{}
+  \texte{Une seule capacité thermique : $C_P\simeq C_V=C$.}
+  \texte{Eau à $20\ ^\circ\mathrm{C}$ : $\alpha=2{,}1\cdot10^{-4}\ \mathrm{K^{-1}}$, $\chi_T=4{,}6\cdot10^{-10}\ \mathrm{Pa^{-1}}$. Un solide s'allonge de $\alpha_L\,L\,\Delta T$, avec $\alpha_L=\alpha/3$ ; acier : $1{,}2\cdot10^{-5}\ \mathrm{K^{-1}}$.}
+  \avec{figure : eau sous $1$ atm ; la formule linéaire, prise à $20\ ^\circ\mathrm{C}$, ne vaut qu'autour. Volume minimal à $4\ ^\circ\mathrm{C}$.}
+  \dessin[.42\linewidth]{Physique/thermo_dilatation_eau}
+  \voir{thermo-coefficients}
+  \motscles{liquide, solide, incompressible, dilatation linéique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Gaz réels}
+
+\begin{fiche}{thermo-van-der-waals}{Gaz de van der Waals}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation d'état}{}{\left(P+\frac{n^2a}{V^2}\right)(V-n\,b)=n\,R\,T}{}
+  \ligne{Covolume molaire}{}{b=4\,N_{\mathrm A}\cdot\frac43\pi r^3}{}
+  \ligne{Énergie interne, capacité constante}{}{U=C_V\,T-\frac{n^2a}{V}+\text{cte}}{}
+  \texte{$a$ traduit l'attraction entre molécules, $b$ (covolume molaire) leur volume propre. Sous $T_c$, le palier de liquéfaction remplace la partie ondulée : il découpe deux aires égales (Maxwell).}
+  \avec{$a$ en $\mathrm{Pa\cdot m^6\cdot mol^{-2}}$ ; $b$ en $\mathrm{m^3\cdot mol^{-1}}$ ; $r$ rayon d'une molécule assimilée à une sphère dure. Azote : $a=0{,}137$, $b=3{,}87\cdot10^{-5}$.}
+  \dessin[.42\linewidth]{Physique/thermo_vdw_isothermes}
+  \voir{thermo-point-critique-vdw}
+  \motscles{gaz réel, covolume, pression interne, van der Waals}
+\end{fiche}
+
+\begin{fiche}{thermo-point-critique-vdw}{Point critique d'un gaz de van der Waals}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Valeur}{}
+  \ligne{Volume}{V_c}{3\,n\,b}{}
+  \ligne{Température}{T_c}{\frac{8\,a}{27\,R\,b}}{}
+  \ligne{Pression}{P_c}{\frac{a}{27\,b^2}}{}
+  \ligne{Facteur de compressibilité}{Z_c}{\frac{P_c\,V_c}{n\,R\,T_c}=\frac38}{}
+  \texte{L'isotherme critique y a une tangente horizontale et un point d'inflexion. En coordonnées réduites $x=V/V_c$, $y=P/P_c$, $t=T/T_c$, l'équation est la même pour tous les gaz :}
+  \formule{\left(y+\frac{3}{x^2}\right)(3\,x-1)=8\,t}
+  \motscles{états correspondants, coordonnées réduites, isotherme critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-vdw-valeurs}{Constantes $a$ et $b$ de gaz usuels}
+  \nature{formule}
+  \niveau{L2}
+  \formule{a=\frac{27\,R^2\,T_c^2}{64\,P_c}}
+  \formule{b=\frac{R\,T_c}{8\,P_c}}
+  \formule{\begin{array}{l|cc|cc}&T_c\ (\mathrm K)&P_c\ (\text{bar})&a\ (\mathrm{Pa\cdot m^6\cdot mol^{-2}})&b\ (10^{-5}\,\mathrm{m^3\cdot mol^{-1}})\\ \hline \text{hélium}&5{,}20&2{,}27&0{,}0035&2{,}4\\ \text{dihydrogène}&33{,}1&12{,}96&0{,}025&2{,}7\\ \text{diazote}&126{,}2&34{,}0&0{,}137&3{,}9\\ \text{dioxygène}&154{,}6&50{,}4&0{,}138&3{,}2\\ \text{dioxyde de carbone}&304{,}1&73{,}8&0{,}366&4{,}3\\ \text{eau}&647{,}1&220{,}6&0{,}554&3{,}0\end{array}}
+  \texte{$a$ mesure l'attraction : grand pour les molécules polaires ou grosses, presque nul pour l'hélium. $b$ varie peu.}
+  \voir{thermo-van-der-waals, thermo-point-critique-vdw}
+  \motscles{azote, oxygène, CO2, eau, hélium, covolume}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-viriel}{Développement du viriel}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\frac{P\,V_m}{R\,T}=1+\sum_{k=2}^{\infty}\frac{B_k(T)}{V_m^{\,k-1}}}
+  \formule{\frac{P\,V_m}{R\,T}=1+\frac{B_2(T)}{V_m}+\frac{B_3(T)}{V_m^{\,2}}+\cdots}
+  \texte{Van der Waals : $B_2=b-\frac{a}{RT}$, nul à la température de Mariotte $T_M=\frac{a}{Rb}$, où le gaz se rapproche le plus du gaz parfait.}
+  \avec{$V_m$ volume molaire, en $\mathrm{m^3\cdot mol^{-1}}$. Figure : gaz de van der Waals, $T_M=\frac{27}{8}\,T_c$.}
+  \dessin{Physique/thermo_amagat}
+  \motscles{gaz réel, facteur de compressibilité, Amagat, Boyle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-stabilite}{Stabilité d'un fluide, double tangente}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Stabilité}{Condition}{}
+  \ligne{Thermique}{}{C_V>0}{}
+  \ligne{Mécanique}{}{\chi_T>0\ \Leftrightarrow\ \left(\frac{\dpar P}{\dpar V}\right)_T<0}{}
+  \ligne{Capacités}{}{C_P\geq C_V}{}
+  \ligne{Compressibilités}{}{\chi_T\geq\chi_S}{}
+  \texte{Isotherme de van der Waals sous $T_c$ : là où $P$ augmente avec $V$, entre les deux cercles, le fluide est instable et se sépare. Entre un cercle et le point $L$ ou $V$, il est métastable : liquide surchauffé, vapeur sursaturée.}
+  \texte{Deux phases coexistent aux points de contact d'une même tangente à $F(V)$ : même pente, donc même pression, et même enthalpie libre. C'est la règle des aires de Maxwell.}
+  \avec{figure : $T=0{,}9\,T_c$ ; ajouter $P_{\text{sat}}V$ rend la double tangente horizontale.}
+  \dessin[.42\linewidth]{Physique/thermo_double_puits}
+  \voir{thermo-van-der-waals, thermo-potentiels-evolution}
+  \motscles{spinodale, binodale, métastable, convexité, aires de Maxwell}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorie cinétique et statistique}
+
+\begin{fiche}{thermo-cinetique}{Théorie cinétique du gaz parfait}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse quadratique moyenne}{}{u=\sqrt{\left\langle v^2\right\rangle}=\sqrt{\frac{3\,k_{\mathrm B}T}{m}}=\sqrt{\frac{3\,RT}{M}}}{}
+  \ligne{Pression cinétique}{}{P=\frac13\,n_v\,m\,u^2=n_v\,k_{\mathrm B}\,T}{}
+  \ligne{Température cinétique}{}{\frac12\,m\,u^2=\frac32\,k_{\mathrm B}\,T}{}
+  \ligne{Constante de Boltzmann}{}{k_{\mathrm B}=\frac{R}{N_{\mathrm A}}}{}
+  \avec{$m$ masse d'une particule, en kg ; $n_v$ particules par unité de volume, en $\mathrm{m^{-3}}$ ; $M$ en $\mathrm{kg\cdot mol^{-1}}$. Diazote à $300$ K : $u\simeq517\ \mathrm{m\cdot s^{-1}}$.}
+  \dessin[.42\linewidth]{Physique/thermo_gaz_cinetique}
+  \voir{thermo-vitesses-maxwell, thermo-gaz-parfait}
+  \motscles{agitation thermique, chocs, pression cinétique, température cinétique}
+\end{fiche}
+
+\begin{fiche}{thermo-vitesses-maxwell}{Distribution des vitesses de Maxwell}
+  \nature{loi}
+  \niveau{L2}
+  \colonnes{Variable}{Densité de probabilité}{}
+  \ligne{Une composante}{v_x\mapsto}{p_{V_x}(v_x)=\sqrt{\frac{m}{2\pi k_{\mathrm B}T}}\ \exp\left(-\frac{m\,v_x^2}{2\,k_{\mathrm B}T}\right)}{}
+  \ligne{Norme de la vitesse}{v\mapsto}{p_V(v)=4\pi\left(\frac{m}{2\pi k_{\mathrm B}T}\right)^{3/2}v^2\,\exp\left(-\frac{m\,v^2}{2\,k_{\mathrm B}T}\right)}{}
+  \ligne{Vitesse la plus probable}{}{\sqrt{\frac{2\,k_{\mathrm B}T}{m}}}{}
+  \ligne{Vitesse moyenne}{}{\E(V)=\sqrt{\frac{8\,k_{\mathrm B}T}{\pi\,m}}}{}
+  \ligne{Vitesse quadratique moyenne}{}{u=\sqrt{\frac{3\,k_{\mathrm B}T}{m}}}{}
+  \texte{$\vv V$ est la vitesse d'une molécule prise au hasard, une variable aléatoire, $V$ sa norme et $V_x$ sa composante ; $v$ et $v_x$ sont des valeurs possibles. Une densité n'est pas une probabilité : c'est $p_V(v)\,\dd v$ qui en est une.}
+  \avec{densités en $\mathrm{s\cdot m^{-1}}$ ; $m$ masse d'une molécule ; $v\geq0$. Figure : norme de la vitesse, diazote ; $u$ à $300$ K.}
+  \dessin[.42\linewidth]{Physique/thermo_maxwell_vitesses}
+  \motscles{Maxwell-Boltzmann, vitesse la plus probable, vitesse moyenne, gaussienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-boltzmann}{Facteur de Boltzmann}
+  \nature{loi}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Probabilité d'un niveau}{}{\Pro(E=E_i)=\frac{g_i}{Z}\,\exp\left(-\frac{E_i}{k_{\mathrm B}T}\right)}{}
+  \ligne{Fonction de partition}{}{Z=\sum_{i}g_i\,\exp\left(-\frac{E_i}{k_{\mathrm B}T}\right)}{}
+  \ligne{Rapport de deux populations}{}{\frac{N_j}{N_i}=\frac{g_j}{g_i}\,\exp\left(-\frac{E_j-E_i}{k_{\mathrm B}T}\right)}{}
+  \ligne{Énergie moyenne}{}{\E(E)=-\frac{\dpar\ln Z}{\dpar\beta}}{}
+  \condition{particules indépendantes et discernables, en équilibre avec un thermostat à $T$.}
+  \texte{Variable continue : la densité est proportionnelle à $\exp\left(-\frac{E}{k_{\mathrm B}T}\right)$. Atmosphère isotherme : $n_v(z)=n_v(0)\,\exp\left(-\frac{mgz}{k_{\mathrm B}T}\right)$.}
+  \avec{$E$ énergie d'une particule, variable aléatoire ; $E_i$ niveau, $g_i$ sa dégénérescence, $N_i$ sa population ; $\beta=\frac{1}{k_{\mathrm B}T}$. Figure : deux niveaux non dégénérés.}
+  \dessin[.42\linewidth]{Physique/thermo_boltzmann}
+  \voir{thermo-deux-niveaux, fluides-statique}
+  \motscles{fonction de partition, niveaux, population, canonique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-deux-niveaux}{Système à deux niveaux}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Niveau haut}{}{\Pro(E=E_1)=\frac{1}{1+\exp\left(\frac{\Delta E}{k_{\mathrm B}T}\right)}}{}
+  \ligne{Énergie moyenne}{}{\E(E)=E_0+\frac{\Delta E}{1+\exp\left(\frac{\Delta E}{k_{\mathrm B}T}\right)}}{}
+  \ligne{Capacité thermique}{}{C=N\,k_{\mathrm B}\left(\frac{\Delta E}{k_{\mathrm B}T}\right)^2\frac{\exp\left(\frac{\Delta E}{k_{\mathrm B}T}\right)}{\left[1+\exp\left(\frac{\Delta E}{k_{\mathrm B}T}\right)\right]^2}}{}
+  \texte{À basse température, tout est dans l'état fondamental ; à haute température, les niveaux se partagent à égalité, jamais plus. La capacité passe par un maximum, $0{,}44\,N\,k_{\mathrm B}$, à $k_{\mathrm B}T=0{,}42\,\Delta E$ (anomalie de Schottky).}
+  \condition{$N$ particules indépendantes, niveaux $E_0$ et $E_1=E_0+\Delta E$ non dégénérés.}
+  \dessin[.42\linewidth]{Physique/thermo_deux_niveaux}
+  \voir{thermo-boltzmann}
+  \motscles{Schottky, populations, spin, capacité thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-libre-parcours}{Libre parcours moyen}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\ell=\frac{1}{\sqrt2\,n_v\,\pi\,d^2}}
+  \texte{Distance moyenne entre deux chocs. Air dans les conditions usuelles : $\ell\simeq70\ \mathrm{nm}$, un choc toutes les $0{,}1$ à $0{,}2$ ns.}
+  \avec{$d$ diamètre d'une molécule ; $\pi d^2$ section efficace de choc, en $\mathrm{m^2}$.}
+  \dessin{Physique/thermo_libre_parcours}
+  \motscles{collision, section efficace, choc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-effusion}{Molécules reçues par une paroi, effusion}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{Conditions}
+  \ligne{Flux reçu par la paroi}{}{\Phi_n=\frac14\,n_v\,\E(V)=\frac{P}{\sqrt{2\pi\,m\,k_{\mathrm B}T}}}{}
+  \ligne{Deux gaz (Graham)}{}{\frac{\Phi_{n,1}}{\Phi_{n,2}}=\sqrt{\frac{M_2}{M_1}}}{mêmes $P$ et $T$}
+  \ligne{Molécules restantes}{}{N(t)=N(0)\,\e^{-t/\tau}}{trou $S$, vide au-dehors}
+  \ligne{Durée de la fuite}{}{\tau=\frac{4\,V_0}{S\,\E(V)}}{$T$ constante}
+  \condition{trou petit devant le libre parcours moyen : $S\ll\ell^2$.}
+  \texte{Air à $20\ ^\circ\mathrm{C}$ et $1$ atm : $2{,}9\cdot10^{27}$ chocs par $\mathrm{m^2}$ et par seconde. Le gaz léger sort plus vite : enrichissement de l'uranium, facteur $1{,}0043$ par étage. Les molécules sorties emportent en moyenne $2\,k_{\mathrm B}T$, plus que $\frac32\,k_{\mathrm B}T$.}
+  \avec{$\Phi_n$ en $\mathrm{m^{-2}\cdot s^{-1}}$ ; $V_0$ volume du récipient, $V$ norme de la vitesse ; $\ell$ libre parcours moyen.}
+  \dessin[.42\linewidth]{Physique/thermo_effusion}
+  \voir{thermo-vitesses-maxwell, thermo-libre-parcours}
+  \motscles{loi de Graham, flux de particules, fuite, séparation isotopique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-transport-gaz}{Diffusion, viscosité, conductivité d'un gaz}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Ce qui est transporté}{Coefficient}{Air mesuré, $20\ ^\circ\mathrm{C}$}
+  \ligne{Particules}{}{D=\frac13\,\ell\,\E(V)}{$2{,}0\cdot10^{-5}\ \mathrm{m^2\cdot s^{-1}}$}
+  \ligne{Quantité de mouvement}{}{\eta=\frac13\,\rho\,\ell\,\E(V)}{$1{,}8\cdot10^{-5}\ \mathrm{Pa\cdot s}$}
+  \ligne{Énergie}{}{\lambda=\frac13\,\rho\,c_V\,\ell\,\E(V)}{$0{,}026\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$}
+  \texte{Ordres de grandeur, à un facteur $3$ près. Comme $\rho\,\ell$ ne dépend pas de la pression, $\eta$ et $\lambda$ n'en dépendent pas non plus, et augmentent comme $\sqrt T$ : un gaz chaud est plus visqueux.}
+  \condition{gaz dilué, récipient grand devant $\ell$. Dans un vide poussé, $\ell$ est la taille du récipient : la conduction chute avec $P$ (bouteille isotherme).}
+  \voir{thermo-libre-parcours, transfert-fourier, fluides-viscosite, diffusion-fick}
+  \motscles{phénomènes de transport, viscosité d'un gaz, vase Dewar, théorie cinétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-entropie-boltzmann}{Entropie statistique}
+  \nature{loi}
+  \niveau{L2}
+  \formule{S=k_{\mathrm B}\,\ln\Omega}
+  \formule{S=-k_{\mathrm B}\sum_{i}\Pro(E=E_i)\,\ln\Pro(E=E_i)}
+  \avec{$\Omega$ nombre de configurations microscopiques, équiprobables pour un système isolé ; seconde forme : états $i$ non dégénérés, de probabilités quelconques.}
+  \motscles{Boltzmann, désordre, microétats, Gibbs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-equipartition}{Équipartition de l'énergie}
+  \nature{théorème}
+  \texte{À l'équilibre, chaque terme quadratique et indépendant de l'énergie vaut en moyenne $\frac12\,k_{\mathrm B}T$.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Énergie interne}{}{U=\frac f2\,N\,k_{\mathrm B}\,T}{}
+  \ligne{Capacité thermique}{}{C_V=\frac f2\,n\,R}{}
+  \ligne{Coefficient isentropique d'un gaz}{}{\gamma=1+\frac2f}{}
+  \condition{$k_{\mathrm B}T$ grand devant l'écart entre les niveaux d'énergie.}
+  \texte{$f=3$ (monoatomique), $5$ (diatomique, vibration gelée), $7$ (avec vibration). Solide : $f=6$, $C_{V,m}=3R\simeq25\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$ (Dulong et Petit).}
+  \avec{$f$ nombre de termes quadratiques par particule. Figure : dihydrogène, calcul quantique.}
+  \dessin[.42\linewidth]{Physique/thermo_cv_hydrogene}
+  \motscles{degrés de liberté, Dulong et Petit, translation, rotation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Écoulement permanent}
+
+\begin{fiche}{thermo-premier-principe-ecoulement}{Premier principe pour un fluide en écoulement}
+  \nature{loi}
+  \niveau{L2}
+  \colonnes{Bilan}{Expression}{}
+  \ligne{Par seconde}{}{D_m\left(\Delta h+\Delta e_c+\Delta e_p\right)=\mathcal P_{\text{th}}+\mathcal P_i}{}
+  \ligne{Par kilogramme}{}{\Delta h+\Delta e_c+\Delta e_p=q+w_i}{}
+  \ligne{Plusieurs entrées ou sorties}{}{\sum_{\text{sorties}}D_m\,e_t-\sum_{\text{entrées}}D_m\,e_t=\mathcal P_{\text{th}}+\mathcal P_i}{}
+  \condition{régime permanent ; $\Delta$ : sortie moins entrée ; débits conservés, $\sum_{\text{entrées}}D_m=\sum_{\text{sorties}}D_m$.}
+  \avec{$D_m=\rho\,c\,S$ débit massique, en $\mathrm{kg\cdot s^{-1}}$ ; $e_c=\frac{c^2}{2}$, $e_p=g\,z$, $h$, $e_t=h+e_c+e_p$ en $\mathrm{J\cdot kg^{-1}}$ ; $\mathcal P_{\text{th}}=\frac{\delta Q}{\dd t}$ ; $\mathcal P_i$ puissance reçue des pièces mobiles (arbre, pales) ; $q$, $w_i$ : les mêmes, par kilogramme.}
+  \dessin[.42\linewidth]{Physique/thermo_ecoulement}
+  \voir{machine-organes, thermo-joule-thomson}
+  \motscles{système ouvert, débit massique, machine, travail indiqué, enthalpie massique}
+\end{fiche}
+
+\begin{fiche}{thermo-second-principe-ecoulement}{Second principe pour un fluide en écoulement}
+  \nature{loi}
+  \niveau{L2}
+  \colonnes{Bilan}{Expression}{Signe}
+  \ligne{Par seconde}{}{D_m\,\Delta s=\sum_{k}\frac{\mathcal P_{\text{th},k}}{T_k}+\sigma_c}{$\sigma_c\geq0$}
+  \ligne{Par kilogramme}{}{\Delta s=s_e+s_c}{$s_c\geq0$}
+  \ligne{Entropie échangée}{}{s_e=\sum_{k}\frac{q_k}{T_k}}{quelconque}
+  \condition{régime permanent, une entrée et une sortie.}
+  \avec{$s$ en $\mathrm{J\cdot K^{-1}\cdot kg^{-1}}$ ; $\sigma_c$ entropie créée par seconde, en $\mathrm{W\cdot K^{-1}}$ ; $T_k$ température de la source $k$.}
+  \motscles{entropie massique, système ouvert, création d'entropie}
+\end{fiche}
+
+\begin{fiche}{thermo-travail-ecoulement}{Travail indiqué réversible}
+  \nature{formule}
+  \niveau{L2}
+  \formule{w_i=\int_{P_e}^{P_s}v\,\dd P+\Delta e_c+\Delta e_p}
+  \condition{écoulement permanent réversible.}
+  \texte{Liquide incompressible : $\int v\,\dd P=\frac{P_s-P_e}{\rho}$ ; sans travail, c'est la relation de Bernoulli. Dans un diagramme $(P,v)$, l'aire se lit du côté de l'axe des pressions.}
+  \avec{$v=1/\rho$ volume massique, en $\mathrm{m^3\cdot kg^{-1}}$.}
+  \dessin{Physique/thermo_aire_vdp}
+  \motscles{pompe, compresseur, vdP, Bernoulli}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vocabulaire}
+
+\begin{fiche}{thermo-systeme}{Système thermodynamique}
+  \nature{définition}
+  \texte{Corps ou ensemble de corps comptant un très grand nombre de particules, séparé du reste (l'extérieur) par une frontière.}
+  \formule{\begin{array}{c|cc}\text{Échanges}&\text{matière}&\text{énergie}\\ \hline \text{ouvert}&\text{oui}&\text{oui}\\ \text{fermé}&\text{non}&\text{oui}\\ \text{isolé}&\text{non}&\text{non}\end{array}}
+  \dessin{Physique/thermo_systemes}
+  \motscles{ouvert, fermé, isolé, frontière, extérieur}
+\end{fiche}
+
+\begin{fiche}{thermo-variable-etat}{Variable d'état, fonction d'état}
+  \nature{définition}
+  \texte{\textbf{Variable d'état} : grandeur qui sert à décrire l'état du système, comme $P$, $V$, $T$, $n$.}
+  \texte{\textbf{Fonction d'état} : grandeur fixée par ces variables ; sa variation ne dépend que des états initial et final ($U$, $H$, $S$), au contraire de $W$ et de $Q$.}
+  \texte{\textbf{Équation d'état} : relation entre variables d'état à l'équilibre.}
+  \avec{figure : même $\Delta U$ par les deux chemins ; $-W$ est l'aire sous chacun.}
+  \dessin{Physique/thermo_chemins}
+  \motscles{paramètre d'état, équation d'état, différentielle exacte}
+\end{fiche}
+
+\begin{fiche}{thermo-equilibre}{Équilibre thermodynamique}
+  \nature{définition}
+  \texte{Trois équilibres à la fois :}
+  \texte{\textbf{mécanique} : les actions sur chaque partie se compensent ;}
+  \texte{\textbf{thermique} : la température est uniforme, égale à celle des corps en contact ;}
+  \texte{\textbf{chimique} : la composition ne change plus.}
+  \motscles{équilibre mécanique, équilibre thermique, équilibre chimique}
+\end{fiche}
+
+\begin{fiche}{thermo-extensive-intensive}{Grandeur extensive, grandeur intensive}
+  \nature{définition}
+  \texte{\textbf{Extensive} : proportionnelle à la quantité de matière ; elle s'additionne quand on réunit deux systèmes. Masse, volume, énergie, enthalpie, entropie.}
+  \texte{\textbf{Intensive} : indépendante de la quantité de matière, définie en chaque point. Pression, température, masse volumique.}
+  \dessin{Physique/thermo_extensive}
+  \voir{thermo-grandeur-massique}
+  \motscles{additivité, proportionnel à la matière}
+\end{fiche}
+
+\begin{fiche}{thermo-grandeur-massique}{Grandeur massique, grandeur molaire}
+  \nature{définition}
+  \formule{x=\frac{X}{m}}
+  \formule{X_m=\frac{X}{n}=M\,x}
+  \texte{$X$ est extensive ; $x$ et $X_m$ sont intensives. La minuscule désigne la grandeur massique, l'indice $m$ la grandeur molaire.}
+  \avec{$x$ dans l'unité de $X$ par kilogramme, $X_m$ par mole.}
+  \motscles{volume massique, enthalpie massique, molaire}
+\end{fiche}
+
+\begin{fiche}{thermo-phase}{Phase, phase condensée}
+  \nature{définition}
+  \texte{\textbf{Phase} : partie d'un système où les grandeurs intensives varient de façon continue. Un saut (de masse volumique, d'indice) marque la frontière entre deux phases.}
+  \texte{\textbf{Phase condensée} : solide ou liquide ; particules au contact, presque indilatable et presque incompressible.}
+  \voir{thermo-phases-condensees, etat-changements}
+  \motscles{solide, liquide, gaz, homogène}
+\end{fiche}
+
+\begin{fiche}{thermo-energie-interne}{Énergie interne, enthalpie, entropie}
+  \nature{définition}
+  \formule{U=E_{c,\text{micro}}+E_{p,\text{int}}}
+  \formule{H=U+P\,V}
+  \texte{$U$ : énergie cinétique d'agitation des particules, plus énergie potentielle de leurs interactions. $H$ : la fonction commode à pression constante et en écoulement. $S$ : mesure du désordre microscopique, $\dd S=\frac{\delta Q_{\text{rév}}}{T}$.}
+  \avec{$U$, $H$ en J ; $S$ en $\mathrm{J\cdot K^{-1}}$ ; toutes trois extensives.}
+  \voir{thermo-identites, thermo-entropie-boltzmann}
+  \motscles{fonctions d'état, U, H, S, énergie microscopique}
+\end{fiche}
+
+\begin{fiche}{thermo-vocabulaire-transformations}{Noms des transformations}
+  \nature{définition}
+  \colonnes{Transformation}{Ce qui la définit}{}
+  \ligne{Isochore}{}{V=\text{cte}}{}
+  \ligne{Isobare}{}{P=\text{cte}}{}
+  \ligne{Isotherme}{}{T=\text{cte}}{}
+  \ligne{Monobare}{}{P_{\text{ext}}=\text{cte}}{}
+  \ligne{Monotherme}{}{T_{\text{ext}}=\text{cte : un seul thermostat}}{}
+  \ligne{Adiabatique}{}{\delta Q=0}{}
+  \ligne{Isentropique}{}{S=\text{cte}}{}
+  \ligne{Isenthalpique}{}{H=\text{cte}}{}
+  \ligne{Polytropique}{}{\exists\,k\in\R,\ P\,V^k=\text{cte, en général }k\neq\gamma}{}
+  \ligne{Cyclique}{}{\text{état final = état initial}}{}
+  \texte{Adiabatique et réversible : isentropique. Polytropique, gaz parfait : $k=0$ isobare, $k=1$ isotherme, $k=\gamma$ isentropique, $k\to\infty$ isochore.}
+  \voir{thermo-reversible, thermo-travaux}
+  \motscles{isochore, isobare, isotherme, monobare, monotherme, cycle}
+\end{fiche}
+
+\begin{fiche}{thermo-reversible}{Transformation quasi statique, réversible}
+  \nature{définition}
+  \texte{\textbf{Quasi statique} : assez lente pour être une suite continue d'états d'équilibre du système.}
+  \texte{\textbf{Réversible} : quasi statique et sans déséquilibre avec l'extérieur ($P=P_{\text{ext}}$, $T=T_{\text{ext}}$) ni frottement ; en inversant les contraintes extérieures, le système et l'extérieur repassent par les mêmes états.}
+  \texte{Causes d'irréversibilité : frottements, écart de température ou de pression, mélange, réaction chimique.}
+  \voir{thermo-paliers}
+  \motscles{irréversible, lente, frottement, équilibre}
+\end{fiche}
+
+\begin{fiche}{thermo-thermostat}{Thermostat}
+  \nature{définition}
+  \texte{Corps capable d'échanger de la chaleur sans que sa température change : sa capacité thermique est très grande devant celle du système. Un corps pur qui change d'état à pression constante en est un.}
+  \motscles{source de chaleur, réservoir, température constante}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{thermo-methode-bilan-entropie}{Entropie créée, en trois temps}
+  \nature{méthode}
+  \texte{1. $\Delta S$ entre les deux états, par la formule de la fonction d'état, sans s'occuper du chemin réel. 2. $S_e=\frac{Q}{T_{\text{ext}}}$, avec le $Q$ réel. 3. $S_c=\Delta S-S_e$, qui doit sortir positive.}
+  \texte{Exemple : un solide de capacité $C$ passe de $T_1$ à $T_0$ au contact d'un thermostat à $T_0$.}
+  \colonnes{Étape}{Exemple}{}
+  \ligne{1. Variation}{}{\Delta S=C\,\ln\frac{T_0}{T_1}}{}
+  \ligne{2. Échange}{}{S_e=\frac{C\,(T_0-T_1)}{T_0}}{}
+  \ligne{3. Création}{}{S_c=C\left(\frac{T_1}{T_0}-1-\ln\frac{T_1}{T_0}\right)\geq0}{}
+  \texte{Corps plus chaud ou plus froid que le thermostat : $\Delta S$ et $S_e$ changent de signe, $S_c$ reste positive.}
+  \dessin[.42\linewidth]{Physique/thermo_bilan_entropie}
+  \voir{thermo-second-principe, thermo-entropie-variations}
+  \motscles{bilan entropique, contact thermique, irréversible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-pression-cinetique}{Retrouver la pression cinétique}
+  \nature{méthode}
+  \texte{Modèle : toutes les molécules vont à $u$, un sixième vers chaque face. 1. Celles qui heurtent $S$ pendant $\dd t$ sont dans le cylindre de longueur $u\,\dd t$. 2. Chacune y laisse $2\,m\,u$. 3. Force par unité d'aire :}
+  \formule{P=\frac{1}{S\,\dd t}\times\frac{n_v\,S\,u\,\dd t}{6}\times2\,m\,u=\frac13\,n_v\,m\,u^2}
+  \texte{Avec les vraies vitesses, dans toutes les directions, le résultat est le même si $u$ est la vitesse quadratique moyenne : $\left\langle v_x^2\right\rangle=\frac13\,u^2$.}
+  \dessin{Physique/thermo_choc_paroi}
+  \voir{thermo-cinetique}
+  \motscles{chocs sur la paroi, démonstration, quantité de mouvement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-denombrement}{Entropie par le dénombrement}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Chaque molécule a un nombre de places proportionnel à $V$ : $\Omega\propto V^N$. Doubler le volume multiplie $\Omega$ par $2^N$ :}
+  \formule{\Delta S=k_{\mathrm B}\,\ln\frac{\Omega_2}{\Omega_1}=N\,k_{\mathrm B}\,\ln\frac{V_2}{V_1}}
+  \texte{C'est l'entropie de la détente dans le vide. Le retour n'est pas interdit, il est improbable : $N_g$ molécules dans la moitié gauche,}
+  \formule{\Pro(N_g=k)=\binom Nk\,\frac{1}{2^N}}
+  \formule{\frac{\sigma_{N_g}}{\E(N_g)}=\frac{1}{\sqrt N}}
+  \texte{Toutes à gauche : $10^{-3}$ pour $10$ molécules, $10^{-30}$ pour $100$. Une mole : écart relatif de $10^{-12}$.}
+  \dessin{Physique/thermo_repartition}
+  \voir{thermo-entropie-boltzmann, thermo-joule-gay-lussac, denombrement-coefficient-binomial}
+  \motscles{microétats, fluctuations, probabilité, irréversibilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-equation-etat}{Énergie et entropie à partir de l'équation d'état}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{L'équation d'état donne la dépendance en $V$, la capacité $C_V$ celle en $T$. Dériver $P$, puis intégrer.}
+  \colonnes{Fonction}{Expression}{}
+  \ligne{Énergie interne, tout fluide}{}{\dd U=C_V\,\dd T+\left[T\left(\frac{\dpar P}{\dpar T}\right)_V-P\right]\dd V}{}
+  \ligne{Entropie, tout fluide}{}{\dd S=\frac{C_V}{T}\,\dd T+\left(\frac{\dpar P}{\dpar T}\right)_V\dd V}{}
+  \ligne{Énergie interne, van der Waals}{}{U=C_V\,T-\frac{n^2a}{V}+\text{cte}}{}
+  \ligne{Entropie, van der Waals}{}{S=C_V\,\ln T+nR\,\ln(V-n\,b)+\text{cte}}{}
+  \ligne{Isentropique, van der Waals}{}{T\,(V-n\,b)^{nR/C_V}=\text{cte}}{}
+  \condition{trois dernières lignes : $C_V$ constante.}
+  \voir{thermo-chaleurs-latentes-clapeyron, thermo-van-der-waals}
+  \motscles{relations de Clapeyron, entropie d'un gaz réel, isentropique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-alpha-chi}{Équation d'état à partir de $\alpha$ et $\chi_T$}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Écrire la différentielle, vérifier que les dérivées croisées sont égales, puis intégrer une variable après l'autre :}
+  \formule{\dd\ln V=\alpha\,\dd T-\chi_T\,\dd P}
+  \formule{\left(\frac{\dpar\alpha}{\dpar P}\right)_T=-\left(\frac{\dpar\chi_T}{\dpar T}\right)_P}
+  \texte{Exemple : $\alpha=\frac1T$ et $\chi_T=\frac1P$ donnent $\ln V=\ln T-\ln P+\text{cte}$, donc $PV=nRT$.}
+  \texte{Exemple : $\alpha=\frac{R}{P\,V_m}$ et $\chi_T=\frac{R\,T}{P^2\,V_m}$ donnent}
+  \formule{P\,(V_m-b)=R\,T}
+  \voir{thermo-coefficients, thermo-lien-coefficients}
+  \motscles{coefficients thermoélastiques, intégration, différentielle exacte, Schwarz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-capacite}{Mesurer une capacité thermique}
+  \nature{méthode}
+  \colonnes{Mesure}{Résultat}{Conditions}
+  \ligne{Mélanges}{}{c=\frac{(m_1+\mu)\,c_e\,(T_f-T_1)}{m_2\,(T_2-T_f)}}{solide $m_2$ à $T_2$ dans l'eau $m_1$ à $T_1$}
+  \ligne{Chauffage électrique}{}{m\,c+\mu\,c_e=\frac{U\,I\,\Delta t}{\Delta T}}{pertes négligées}
+  \ligne{Écoulement permanent}{}{c=\frac{U\,I}{D_m\,(T_s-T_e)}}{pertes négligées}
+  \texte{Se défaire des pertes $\mathcal P_p$ : deux mesures avec les mêmes températures et deux débits, puis soustraire.}
+  \formule{c=\frac{U_1I_1-U_2I_2}{(D_{m1}-D_{m2})\,(T_s-T_e)}}
+  \avec{$\mu$ valeur en eau du calorimètre ; $c_e$ capacité massique de l'eau.}
+  \dessin[.42\linewidth]{Physique/thermo_calorimetre_debit}
+  \voir{thermo-calorimetrie}
+  \motscles{calorimètre, méthode des mélanges, méthode électrique, débit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-compression-brutale}{Compression brutale d'un gaz calorifugé}
+  \nature{méthode}
+  \texte{Ne pas prendre Laplace : la transformation est irréversible. Écrire $\Delta U=W=-P_2\,(V_2-V_1)$, avec la pression extérieure $P_2$, puis remplacer les volumes par l'équation d'état.}
+  \formule{\frac{nR}{\gamma-1}\,(T_2-T_1)=-nR\left(T_2-T_1\,\frac{P_2}{P_1}\right)}
+  \formule{\frac{T_2}{T_1}=\frac1\gamma\left[1+(\gamma-1)\,\frac{P_2}{P_1}\right]}
+  \texte{$P_2=10\,P_1$ et $\gamma=1{,}4$ : $T_2=3{,}57\,T_1$, contre $1{,}93\,T_1$ si la compression est réversible.}
+  \avec{figure : $P_2=3\,P_1$, $\gamma=1{,}4$ ; l'aire grise est le travail reçu dans la compression brutale.}
+  \dessin{Physique/thermo_compression_brutale}
+  \voir{thermo-laplace}
+  \motscles{masse posée sur le piston, adiabatique irréversible, monobare}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-paliers}{Travail d'une compression par paliers}
+  \nature{méthode}
+  \texte{Une masse posée d'un coup fixe $P_{\text{ext}}$ : le travail reçu est l'aire du rectangle. En partageant la masse en petites charges, on se rapproche de la courbe réversible, le travail le plus faible.}
+  \formule{W_{1\text{ palier}}=nRT_0\left(\frac{P_1}{P_0}-1\right)\geq W_{\text{rév}}=nRT_0\,\ln\frac{P_1}{P_0}}
+  \condition{compression monotherme d'un gaz parfait, de $P_0$ à $P_1$, à la température finale $T_0$.}
+  \dessin{Physique/thermo_paliers}
+  \motscles{aire, travail minimal, réversible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-remplissage}{Remplissage d'un récipient vide}
+  \nature{méthode}
+  \texte{Prendre pour système fermé le gaz qui finira dedans. L'atmosphère le pousse à $P_0$ constante et fournit $P_0v_0=nRT_0$ ; le vide ne fournit rien.}
+  \formule{\Delta U=\frac{nR}{\gamma-1}\,(T_f-T_0)=nRT_0}
+  \formule{T_f=\gamma\,T_0}
+  \condition{parois calorifugées, remplissage rapide, gaz parfait.}
+  \texte{Air à $300$ K : il finit à $420$ K.}
+  \dessin{Physique/thermo_remplissage}
+  \motscles{système fermé, bouteille vide, travail de transvasement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-deux-corps}{Deux corps mis en contact}
+  \nature{méthode}
+  \texte{Système isolé formé des deux corps, de même capacité $C$ : énergie conservée pour $T_f$, puis somme des entropies.}
+  \formule{T_f=\frac{T_1+T_2}{2}}
+  \formule{S_c=C\,\ln\frac{(T_1+T_2)^2}{4\,T_1\,T_2}\geq0}
+  \texte{Avec un moteur réversible entre les deux, c'est l'entropie qui se conserve : $T_f=\sqrt{T_1T_2}$.}
+  \voir{machine-sources-finies}
+  \motscles{température d'équilibre, moyenne géométrique, isolé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{thermo-methode-gamma}{Mesurer $\gamma$}
+  \nature{méthode}
+  \texte{\textbf{Rüchhardt} : une bille de masse $m$ oscille dans le tube, de section $S$, d'un flacon de volume $V_0$. Linéariser $PV^\gamma=\text{cte}$ :}
+  \formule{\omega^2=\frac{\gamma\,P_0\,S^2}{m\,V_0}}
+  \texte{\textbf{Clément et Desormes} : surpression $h_1$, ouverture brève (isentropique), puis retour isochore à $T_0$ avec la surpression $h_2$ :}
+  \formule{\gamma=\frac{h_1}{h_1-h_2}}
+  \condition{petites surpressions devant $P_0$, frottements négligés.}
+  \dessin{Physique/thermo_ruchhardt}
+  \motscles{Rüchhardt, Clément-Desormes, oscillations, bille}
+  \ajout
+\end{fiche}

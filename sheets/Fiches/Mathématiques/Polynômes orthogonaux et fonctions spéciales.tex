@@ -1,0 +1,1324 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Polynômes orthogonaux et fonctions spéciales}
+
+\Rubrique{Décomposer une fonction sur une famille}
+
+\begin{fiche}{ortho-decomposition}{Décomposer une fonction sur une famille orthogonale}
+  \nature{formule}
+  \texte{Comme un vecteur dans un repère : chaque composante se calcule seule, par un produit scalaire.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Développement}{}{f(x)=\sum_{n=0}^{+\infty}c_n\,\varphi_n(x)}{}
+  \ligne{Coefficient}{}{c_n=\frac{\ps{\varphi_n}{f}}{h_n}=\frac{1}{h_n}\int_a^b\varphi_n(x)\,f(x)\,w(x)\,\dd x}{}
+  \ligne{Produit scalaire à poids}{}{\ps{g}{f}=\int_a^bg(x)\,f(x)\,w(x)\,\dd x}{}
+  \ligne{Famille orthogonale}{}{\ps{\varphi_m}{\varphi_n}=0\qquad(m\neq n)}{}
+  \ligne{Norme au carré}{}{h_n=\norme{\varphi_n}^2=\int_a^b\varphi_n(x)^2\,w(x)\,\dd x}{}
+  \ligne{Somme partielle}{}{S_N(x)=\sum_{n=0}^{N}c_n\,\varphi_n(x)}{}
+  \texte{Dessin : $\abs x$ sur les polynômes de Legendre ; $S_{10}$ ne s'en écarte plus qu'à la pointe. En bas, les coefficients.}
+  \condition{famille complète, $\int_a^bf^2\,w$ finie ; la somme converge alors en moyenne quadratique.}
+  \avec{$w$ poids, positif sur $]a\,;b[$. Famille normée : $h_n=1$. Fonctions complexes : conjuguer $\varphi_n$ sous l'intégrale ; Fourier en est le cas $\varphi_n=\e^{\ii n\omega t}$, $w=1$.}
+  \dessin{Mathématiques/ortho_sommes_partielles}
+  \voir{polynomes-orthogonaux-poids, ortho-famille-complete, serie-fourier-complexe, projection-orthogonale}
+  \motscles{base orthogonale, coefficient, développement, projection, série de fonctions, L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ortho-ecart}{Écart entre une fonction et sa somme partielle}
+  \nature{formule}
+  \formule{\norme{f-S_N}^2=\norme f^2-\sum_{n=0}^{N}h_n\,c_n^2=\sum_{n=N+1}^{+\infty}h_n\,c_n^2}
+  \texte{Plus $f$ est régulière, plus vite l'écart tombe. Avec les polynômes de Legendre : en $N^{-1/2}$ pour un saut, en $N^{-3/2}$ pour une pointe, plus vite que toute puissance de $N$ pour une fonction lisse.}
+  \condition{seconde égalité : famille complète.}
+  \avec{$S_N$ somme partielle, $c_n$ coefficients, $h_n$ normes au carré ; $\norme f^2=\int_a^bf^2\,w$. Graphe : $\norme{f-S_N}/\norme f$.}
+  \dessin{Mathématiques/ortho_convergence}
+  \voir{ortho-decomposition, ortho-parseval, serie-fourier-decroissance}
+  \motscles{erreur, convergence, troncature, régularité, moindres carrés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ortho-sturm-liouville}{D'où viennent les familles}
+  \nature{formule}
+  \texte{Chacune est la suite des modes d'une équation de Sturm-Liouville ; le poids se lit dans l'équation.}
+  \formule{-\frac{\dd}{\dd x}\left(p\,\frac{\dd y}{\dd x}\right)+q\,y=\lambda\,w\,y}
+  \colonnes{Famille}{$p$ et $w$}{$\lambda_n$}
+  \ligne{Sinus, corde de longueur L}{\sin\frac{n\pi x}{L}}{p=1\qquad w=1}{$\dfrac{n^2\pi^2}{L^2}$}
+  \ligne{Legendre}{\text{Legendre }P_n}{p=1-x^2\qquad w=1}{$n(n+1)$}
+  \ligne{Tchebychev}{\text{Tchebychev }T_n}{p=\sqrt{1-x^2}\qquad w=\frac{1}{\sqrt{1-x^2}}}{$n^2$}
+  \ligne{Laguerre}{\text{Laguerre }L_n}{p=x\,\e^{-x}\qquad w=\e^{-x}}{$n$}
+  \ligne{Hermite}{\text{Hermite }H_n}{p=\e^{-x^2}\qquad w=\e^{-x^2}}{$2n$}
+  \ligne{Bessel}{J_m\left(j_{m,n}\tfrac rR\right)}{p=r\qquad w=r\qquad q=\frac{m^2}{r}}{$\dfrac{j_{m,n}^2}{R^2}$}
+  \texte{L'orthogonalité vient des bornes :}
+  \formule{(\lambda_m-\lambda_n)\int_a^by_m\,y_n\,w\,\dd x=\Bigl[\,p\,(y_m\,y_n'-y_n\,y_m')\Bigr]_a^b=0}
+  \condition{crochet nul : bord fixe, bord libre, ou $p=0$ à la borne, comme pour les polynômes.}
+  \avec{$q=0$ sauf pour Bessel ; $j_{m,n}$ zéro de $J_m$, disque tenu au bord $r=R$.}
+  \voir{separation-sturm-liouville, polynomes-orthogonaux-equations, bessel-orthogonalite, corde-modes}
+  \motscles{valeur propre, fonction propre, opérateur autoadjoint, modes propres, orthogonalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ortho-meilleure-approximation}{Meilleure approximation par une somme finie}
+  \nature{théorème}
+  \formule{\norme{f-S_N}=\min_{a_0,\dots,a_N}\norme{f-\sum_{n=0}^{N}a_n\,\varphi_n}}
+  \texte{Le minimum est atteint pour $a_n=c_n$, et là seulement. $S_N$ est la projection orthogonale de $f$ sur $\Vect(\varphi_0,\dots,\varphi_N)$ : c'est un ajustement par moindres carrés.}
+  \texte{Ajouter un terme ne change pas les coefficients déjà calculés. Avec une famille non orthogonale ($1,x,x^2\dots$), ils changent tous.}
+  \voir{projection-orthogonale, systeme-moindres-carres, ortho-ecart}
+  \motscles{moindres carrés, projection, ajustement polynomial, distance minimale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ortho-parseval}{Inégalité de Bessel, égalité de Parseval}
+  \nature{théorème}
+  \colonnes{Énoncé}{Formule}{Quand}
+  \ligne{Bessel}{}{\sum_{n=0}^{N}h_n\,c_n^2\leq\int_a^bf^2\,w\,\dd x}{toujours}
+  \ligne{Parseval}{}{\sum_{n=0}^{+\infty}h_n\,c_n^2=\int_a^bf^2\,w\,\dd x}{famille complète}
+  \ligne{Parseval, deux fonctions}{}{\sum_{n=0}^{+\infty}h_n\,c_n\,d_n=\int_a^bf\,g\,w\,\dd x}{famille complète}
+  \texte{L'énergie est la somme des énergies des composantes. $h_n\,c_n^2$ rapporté au total : la part du terme $n$.}
+  \avec{$c_n$, $d_n$ coefficients de $f$ et de $g$. Fonctions complexes : $\abs{c_n}^2$, et $\overline{c_n}\,d_n$ avec $\overline f\,g$.}
+  \voir{serie-fourier-parseval, fourier-parseval, ortho-ecart}
+  \motscles{énergie, somme de carrés, Pythagore, puissance de chaque mode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ortho-famille-complete}{Famille complète}
+  \nature{définition}
+  \texte{Une famille orthogonale est \textbf{complète} (totale, base hilbertienne une fois normée) si seule la fonction nulle est orthogonale à toutes. Alors :}
+  \formule{\int_a^bf^2\,w\,\dd x<+\infty\implies\norme{f-S_N}\underset{N\to+\infty}{\longrightarrow}0}
+  \texte{Les polynômes orthogonaux forment une famille complète sur tout intervalle borné ; sur un intervalle non borné, il suffit que $\int\e^{c\abs x}\,w(x)\,\dd x$ soit finie pour un $c>0$ : Laguerre, Hermite.}
+  \texte{Piège : une famille infinie n'est pas toujours complète. Les seuls $\sin nx$ sur $[0\,;2\pi]$ sont orthogonaux entre eux, mais ne donnent jamais la constante.}
+  \voir{ortho-decomposition, ortho-parseval}
+  \motscles{base hilbertienne, famille totale, convergence en moyenne quadratique, Hilbert}
+  \ajout
+\end{fiche}
+
+\Rubrique{Polynômes orthogonaux : les tableaux}
+
+\begin{fiche}{polynomes-orthogonaux-poids}{Intervalle, poids, norme}
+  \nature{formule}
+  \colonnes{Famille}{Intervalle et poids $w(x)$}{$h_n=\int\varphi_n^2\,w\,\dd x$}
+  \ligne{Legendre}{\text{Legendre }P_n}{[-1\,;1]\qquad w=1}{$\dfrac{2}{2n+1}$}
+  \ligne{Tchebychev, première espèce}{\text{Tchebychev }T_n}{\left]-1\,;1\right[\qquad w=\frac{1}{\sqrt{1-x^2}}}{$\pi$ si $n=0$, sinon $\dfrac\pi2$}
+  \ligne{Tchebychev, seconde espèce}{\text{Tchebychev }U_n}{[-1\,;1]\qquad w=\sqrt{1-x^2}}{$\dfrac\pi2$}
+  \ligne{Laguerre}{\text{Laguerre }L_n}{[0\,;+\infty[\qquad w=\e^{-x}}{$1$}
+  \ligne{Laguerre associé}{L_n^{(\alpha)}}{]0\,;+\infty[\qquad w=x^\alpha\,\e^{-x}}{$\dfrac{\Gamma(n+\alpha+1)}{n!}$}
+  \ligne{Hermite, physiciens}{\text{Hermite }H_n}{\R\qquad w=\e^{-x^2}}{$2^n\,n!\,\sqrt\pi$}
+  \ligne{Hermite, probabilistes}{He_n}{\R\qquad w=\e^{-x^2/2}}{$n!\,\sqrt{2\pi}$}
+  \texte{Dessin : les fonctions $\sqrt{w/h_n}\;\varphi_n$, orthogonales et normées pour l'intégrale ordinaire. La $n$-ième s'annule $n$ fois.}
+  \avec{$\alpha>-1$ ; $\Gamma$ fonction gamma, $\Gamma(k+1)=k!$.}
+  \dessin[13cm]{Mathématiques/ortho_familles}
+  \voir{polynomes-orthogonaux-jacobi, zernike-definition, ortho-decomposition}
+  \motscles{Legendre, Tchebychev, Laguerre, Hermite, normalisation, orthogonalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-equations}{Équations différentielles des polynômes orthogonaux}
+  \nature{formule}
+  \colonnes{Famille}{Équation vérifiée par $y$}{}
+  \ligne{Legendre}{\text{Legendre }P_n}{(1-x^2)\,y''-2x\,y'+n(n+1)\,y=0}{}
+  \ligne{Legendre associé}{P_\ell^m}{(1-x^2)\,y''-2x\,y'+\left[\ell(\ell+1)-\frac{m^2}{1-x^2}\right]y=0}{}
+  \ligne{Tchebychev, première espèce}{\text{Tchebychev }T_n}{(1-x^2)\,y''-x\,y'+n^2\,y=0}{}
+  \ligne{Tchebychev, seconde espèce}{\text{Tchebychev }U_n}{(1-x^2)\,y''-3x\,y'+n(n+2)\,y=0}{}
+  \ligne{Laguerre associé}{L_n^{(\alpha)}}{x\,y''+(\alpha+1-x)\,y'+n\,y=0}{}
+  \ligne{Hermite, physiciens}{\text{Hermite }H_n}{y''-2x\,y'+2n\,y=0}{}
+  \ligne{Hermite, probabilistes}{He_n}{y''-x\,y'+n\,y=0}{}
+  \ligne{Zernike radial}{R_n^m(\rho)}{(1-\rho^2)\,y''+\left(\frac1\rho-3\rho\right)y'+\left[n(n+2)-\frac{m^2}{\rho^2}\right]y=0}{}
+  \texte{$L_n$ : prendre $\alpha=0$. Seul $n$ entier donne une solution finie partout (Legendre) ou de norme finie (Laguerre, Hermite) : c'est de là que vient la quantification.}
+  \voir{ortho-sturm-liouville, equadiff-serie-entiere}
+  \motscles{équation de Legendre, équation de Laguerre, équation d'Hermite, équation de Tchebychev}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-recurrences}{Relations de récurrence}
+  \nature{formule}
+  \colonnes{Famille}{Du degré $n$ au degré $n+1$}{Deux premiers}
+  \ligne{Legendre}{\text{Legendre }P_n}{(n+1)\,P_{n+1}=(2n+1)\,x\,P_n-n\,P_{n-1}}{$1$, $x$}
+  \ligne{Tchebychev, première espèce}{\text{Tchebychev }T_n}{T_{n+1}=2x\,T_n-T_{n-1}}{$1$, $x$}
+  \ligne{Tchebychev, seconde espèce}{\text{Tchebychev }U_n}{U_{n+1}=2x\,U_n-U_{n-1}}{$1$, $2x$}
+  \ligne{Laguerre}{\text{Laguerre }L_n}{(n+1)\,L_{n+1}=(2n+1-x)\,L_n-n\,L_{n-1}}{$1$, $1-x$}
+  \ligne{Laguerre associé}{L_n^{(\alpha)}}{\begin{aligned}(n+1)\,L_{n+1}^{(\alpha)}&=(2n+1+\alpha-x)\,L_n^{(\alpha)}\\&\quad-(n+\alpha)\,L_{n-1}^{(\alpha)}\end{aligned}}{$1$, $1+\alpha-x$}
+  \ligne{Hermite, physiciens}{\text{Hermite }H_n}{H_{n+1}=2x\,H_n-2n\,H_{n-1}}{$1$, $2x$}
+  \ligne{Hermite, probabilistes}{He_n}{He_{n+1}=x\,He_n-n\,He_{n-1}}{$1$, $x$}
+  \ligne{Legendre associé}{P_\ell^m}{(\ell-m+1)\,P_{\ell+1}^m=(2\ell+1)\,x\,P_\ell^m-(\ell+m)\,P_{\ell-1}^m}{$P_{m-1}^m=0$, $P_m^m$}
+  \texte{La façon de calculer une valeur : rapide et sans les grands coefficients alternés de la forme développée.}
+  \voir{polynomes-orthogonaux-recurrence-generale, technique-element-matrice-hermite}
+  \motscles{calcul numérique, trois termes, degré suivant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-rodrigues}{Formules de Rodrigues}
+  \nature{formule}
+  \colonnes{Famille}{Dérivée $n$-ième}{}
+  \ligne{Legendre}{\text{Legendre }P_n(x)}{\frac{1}{2^n\,n!}\,\frac{\dd^n}{\dd x^n}(x^2-1)^n}{}
+  \ligne{Tchebychev, première espèce}{\text{Tchebychev }T_n(x)}{\frac{(-2)^n\,n!}{(2n)!}\,\sqrt{1-x^2}\;\frac{\dd^n}{\dd x^n}(1-x^2)^{n-1/2}}{}
+  \ligne{Tchebychev, seconde espèce}{\text{Tchebychev }U_n(x)}{\frac{(-2)^n\,(n+1)!}{(2n+1)!}\,\frac{1}{\sqrt{1-x^2}}\;\frac{\dd^n}{\dd x^n}(1-x^2)^{n+1/2}}{}
+  \ligne{Laguerre}{\text{Laguerre }L_n(x)}{\frac{\e^{x}}{n!}\,\frac{\dd^n}{\dd x^n}\left(x^n\,\e^{-x}\right)}{}
+  \ligne{Laguerre associé}{L_n^{(\alpha)}(x)}{\frac{x^{-\alpha}\,\e^{x}}{n!}\,\frac{\dd^n}{\dd x^n}\left(x^{n+\alpha}\,\e^{-x}\right)}{}
+  \ligne{Hermite, physiciens}{\text{Hermite }H_n(x)}{(-1)^n\,\e^{x^2}\,\frac{\dd^n}{\dd x^n}\,\e^{-x^2}}{}
+  \ligne{Hermite, probabilistes}{He_n(x)}{(-1)^n\,\e^{x^2/2}\,\frac{\dd^n}{\dd x^n}\,\e^{-x^2/2}}{}
+  \texte{Même forme partout : $\frac1w\,\frac{\dd^n}{\dd x^n}\bigl(w\,Q^n\bigr)$, avec $Q=1-x^2$, $x$ ou $1$. Sert à intégrer par parties $n$ fois.}
+  \voir{technique-rodrigues-parties}
+  \motscles{dérivée n-ième, Rodrigues, définition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-generatrices}{Fonctions génératrices}
+  \nature{formule}
+  \colonnes{Série en $t$}{Somme}{}
+  \ligne{Legendre}{\sum_{n=0}^{+\infty}P_n(x)\,t^n}{\frac{1}{\sqrt{1-2xt+t^2}}}{}
+  \ligne{Tchebychev, première espèce}{\sum_{n=0}^{+\infty}T_n(x)\,t^n}{\frac{1-xt}{1-2xt+t^2}}{}
+  \ligne{Tchebychev, seconde espèce}{\sum_{n=0}^{+\infty}U_n(x)\,t^n}{\frac{1}{1-2xt+t^2}}{}
+  \ligne{Laguerre associé}{\sum_{n=0}^{+\infty}L_n^{(\alpha)}(x)\,t^n}{\frac{1}{(1-t)^{\alpha+1}}\,\exp\left(-\frac{x\,t}{1-t}\right)}{}
+  \ligne{Hermite, physiciens}{\sum_{n=0}^{+\infty}H_n(x)\,\frac{t^n}{n!}}{\e^{2xt-t^2}}{}
+  \ligne{Hermite, probabilistes}{\sum_{n=0}^{+\infty}He_n(x)\,\frac{t^n}{n!}}{\e^{xt-t^2/2}}{}
+  \ligne{Bessel}{\sum_{n=-\infty}^{+\infty}J_n(x)\,t^n}{\exp\left[\frac x2\left(t-\frac1t\right)\right]}{}
+  \condition{$\abs t<1$ pour les quatre premières lignes, avec $\abs x\leq1$ dans les trois premières ; tout $t$ pour Hermite, $t\neq0$ pour Bessel.}
+  \avec{$L_n$ : $\alpha=0$.}
+  \voir{technique-generatrice, legendre-multipoles, bessel-jacobi-anger}
+  \motscles{série génératrice, série entière, potentiel, somme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-usages}{Quelle famille pour quel problème}
+  \nature{formule}
+  \colonnes{Géométrie}{Fonctions de base}{On les rencontre}
+  \ligne{Intervalle, période}{\text{Période}}{\e^{\ii n\omega t}}{signaux, corde, cristal}
+  \ligne{Sphère, symétrie de révolution}{\text{Sphère, axe}}{r^\ell\,P_\ell(\cos\theta)\qquad\frac{P_\ell(\cos\theta)}{r^{\ell+1}}}{potentiels, multipôles, Terre aplatie}
+  \ligne{Sphère, toutes directions}{\text{Sphère}}{Y_\ell^m(\theta,\varphi)}{atome, antennes, géoïde, fond cosmologique}
+  \ligne{Disque ou cylindre, bord fixe}{\text{Cylindre}}{J_m(k\,r)\,\e^{\ii m\theta}}{fibre, tambour, cavité, chaleur dans un barreau}
+  \ligne{Pupille circulaire}{\text{Pupille}}{Z_n^m(\rho,\theta)}{aberrations, optique adaptative}
+  \ligne{Droite, puits parabolique}{\text{Droite}}{H_n(x)\,\e^{-x^2/2}}{oscillateur quantique, modes d'Hermite-Gauss}
+  \ligne{Demi-droite, puits en 1/r}{\text{Rayon}}{\rho^\ell\,L_{n-\ell-1}^{(2\ell+1)}(\rho)\,\e^{-\rho/2}}{hydrogène}
+  \ligne{Plan, puits parabolique}{\text{Plan}}{\rho^{\abs\ell}\,L_p^{(\abs\ell)}(\rho^2)\,\e^{-\rho^2/2}\,\e^{-\ii\ell\theta}}{modes de Laguerre-Gauss}
+  \ligne{Segment, fonction à calculer vite}{\text{Segment}}{T_n(x)}{interpolation, filtres, fonctions des calculatrices}
+  \texte{On prend la famille qui a la symétrie du problème et respecte déjà les conditions aux bords : peu de termes suffisent.}
+  \voir{separation-familles, ortho-sturm-liouville, membrane-modes, gaussien-hermite, gaussien-laguerre}
+  \motscles{choisir, séparation des variables, symétrie, modes, base adaptée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-derivees}{Dériver un polynôme orthogonal}
+  \nature{formule}
+  \colonnes{Famille}{Dérivée}{}
+  \ligne{Legendre}{\text{Legendre }P_n}{(1-x^2)\,P_n'=n\,(P_{n-1}-x\,P_n)}{}
+  \ligne{Legendre, primitive}{\text{Legendre }P_n}{(2n+1)\,P_n=P_{n+1}'-P_{n-1}'}{}
+  \ligne{Tchebychev, première espèce}{\text{Tchebychev }T_n}{T_n'=n\,U_{n-1}}{}
+  \ligne{Tchebychev, seconde espèce}{\text{Tchebychev }U_n}{(x^2-1)\,U_n'=(n+1)\,T_{n+1}-x\,U_n}{}
+  \ligne{Laguerre}{\text{Laguerre }L_n}{x\,L_n'=n\,(L_n-L_{n-1})}{}
+  \ligne{Laguerre associé}{L_n^{(\alpha)}}{\left(L_n^{(\alpha)}\right)'=-L_{n-1}^{(\alpha+1)}}{}
+  \ligne{Hermite, physiciens}{\text{Hermite }H_n}{H_n'=2n\,H_{n-1}}{}
+  \ligne{Hermite, probabilistes}{He_n}{He_n'=n\,He_{n-1}}{}
+  \condition{$n\geq1$.}
+  \motscles{dérivation, primitive, abaisser le degré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-valeurs}{Valeurs aux bornes, coefficient dominant, parité}
+  \nature{formule}
+  \formule{\begin{array}{c|ccc}&\text{en }x=1&\text{en }x=0,\ n=2k&\text{coefficient de }x^n\\ \hline P_n&1&\dfrac{(-1)^k\,(2k)!}{4^k\,(k!)^2}&\dfrac{(2n)!}{2^n\,(n!)^2}\\[9pt] T_n&1&(-1)^k&2^{n-1}\ \ (n\geq1)\\[3pt] U_n&n+1&(-1)^k&2^n\\[3pt] H_n&&\dfrac{(-1)^k\,(2k)!}{k!}&2^n\\[9pt] He_n&&\dfrac{(-1)^k\,(2k)!}{2^k\,k!}&1\end{array}}
+  \formule{L_n^{(\alpha)}(0)=\binom{n+\alpha}{n}\qquad L_n(0)=1}
+  \texte{Legendre, Tchebychev, Hermite ont la parité de leur degré :}
+  \formule{\varphi_n(-x)=(-1)^n\,\varphi_n(x)}
+  \texte{Une fonction paire n'a donc que des coefficients d'indice pair. Laguerre n'a pas de parité ; coefficient de $x^n$ : $\frac{(-1)^n}{n!}$.}
+  \motscles{valeur en 1, valeur en 0, terme de plus haut degré, pair, impair}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-jacobi}{Jacobi et Gegenbauer, les familles qui contiennent les autres}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Jacobi $P_n^{(\alpha,\beta)}$ et Gegenbauer $C_n^{(\lambda)}$}{}
+  \ligne{Jacobi, poids}{}{w=(1-x)^\alpha\,(1+x)^\beta}{}
+  \ligne{Jacobi, Rodrigues}{}{P_n^{(\alpha,\beta)}=\frac{(-1)^n}{2^n\,n!\,w}\,\frac{\dd^n}{\dd x^n}\left[(1-x)^{n+\alpha}(1+x)^{n+\beta}\right]}{}
+  \ligne{Jacobi, norme}{}{h_n=\frac{2^{\alpha+\beta+1}}{2n+\alpha+\beta+1}\,\frac{\Gamma(n+\alpha+1)\,\Gamma(n+\beta+1)}{n!\,\Gamma(n+\alpha+\beta+1)}}{}
+  \ligne{Gegenbauer, poids}{}{w=(1-x^2)^{\lambda-1/2}}{}
+  \ligne{Gegenbauer, série génératrice}{}{\sum_{n=0}^{+\infty}C_n^{(\lambda)}(x)\,t^n=\frac{1}{(1-2xt+t^2)^\lambda}}{}
+  \ligne{Gegenbauer, récurrence}{}{(n+1)\,C_{n+1}^{(\lambda)}=2(n+\lambda)\,x\,C_n^{(\lambda)}-(n+2\lambda-1)\,C_{n-1}^{(\lambda)}}{}
+  \ligne{Gegenbauer, norme}{}{h_n=\frac{\pi\,2^{1-2\lambda}\,\Gamma(n+2\lambda)}{n!\,(n+\lambda)\,\Gamma(\lambda)^2}}{}
+  \ligne{Legendre}{}{P_n=P_n^{(0,0)}=C_n^{(1/2)}}{}
+  \ligne{Tchebychev, première espèce}{}{T_n=\frac n2\,\lim_{\lambda\to0}\frac{C_n^{(\lambda)}}{\lambda}}{}
+  \ligne{Tchebychev, seconde espèce}{}{U_n=C_n^{(1)}}{}
+  \ligne{Zernike radial}{}{R_n^m(\rho)=(-1)^{\frac{n-m}{2}}\,\rho^m\,P_{\frac{n-m}{2}}^{(m,0)}(1-2\rho^2)}{}
+  \condition{intervalle $[-1\,;1]$ ; $\alpha,\beta>-1$ ; $\lambda>-\frac12$ et $\lambda\neq0$ ; $n\geq1$ pour $T_n$.}
+  \avec{$R_n^m$ polynôme radial de Zernike. Gegenbauer (ultrasphériques) : harmoniques sphériques en dimension $2\lambda+2$.}
+  \voir{polynomes-orthogonaux-poids, hypergeometrique}
+  \motscles{ultrasphérique, Jacobi, Gegenbauer, cas général}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-zeros}{Zéros d'un polynôme orthogonal}
+  \nature{théorème}
+  \texte{Le polynôme de degré $n$ a $n$ zéros réels, simples, tous dans l'intervalle ouvert $]a\,;b[$.}
+  \texte{Entre deux zéros voisins du degré $n+1$, il y a exactement un zéro du degré $n$ : ils sont \textbf{entrelacés}.}
+  \texte{Dessin, Legendre : une ligne par degré ; les zéros se serrent près des bornes. Ce sont les points de la quadrature de Gauss.}
+  \dessin{Mathématiques/ortho_zeros}
+  \voir{quadrature-gauss, tchebychev-points, bessel-zeros}
+  \motscles{racines, noeuds, entrelacement, séparation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-recurrence-generale}{Récurrence à trois termes, somme de Christoffel-Darboux}
+  \nature{théorème}
+  \niveau{M}
+  \texte{Quel que soit le poids, les polynômes orthogonaux \textbf{unitaires} $\pi_n$ suivent :}
+  \formule{\pi_{n+1}=(x-a_n)\,\pi_n-b_n\,\pi_{n-1}\qquad a_n=\frac{\ps{x\,\pi_n}{\pi_n}}{h_n}\qquad b_n=\frac{h_n}{h_{n-1}}}
+  \texte{D'où une somme sans calcul des termes :}
+  \formule{\sum_{k=0}^{n}\frac{\pi_k(x)\,\pi_k(y)}{h_k}=\frac{\pi_{n+1}(x)\,\pi_n(y)-\pi_n(x)\,\pi_{n+1}(y)}{h_n\,(x-y)}}
+  \texte{C'est le noyau de la projection : $S_n(x)=\int_a^b\sum_{k=0}^{n}\frac{\pi_k(x)\,\pi_k(y)}{h_k}\,f(y)\,w(y)\,\dd y$.}
+  \avec{$h_n=\ps{\pi_n}{\pi_n}$ ; $\pi_{-1}=0$, $\pi_0=1$. Poids pair sur un intervalle centré : $a_n=0$.}
+  \voir{polynomes-orthogonaux-recurrences, technique-famille-d-un-poids}
+  \motscles{Favard, noyau, matrice de Jacobi, tridiagonale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polynomes-orthogonaux-definition}{Suite de polynômes orthogonaux}
+  \nature{définition}
+  \texte{Un intervalle et un poids étant fixés : une suite $(\varphi_n)$ où $\varphi_n$ est de degré $n$ exactement et}
+  \formule{\int_a^b\varphi_m(x)\,\varphi_n(x)\,w(x)\,\dd x=0\qquad(m\neq n)}
+  \texte{Elle est unique, à un facteur près par polynôme : c'est Gram-Schmidt appliqué à $1,x,x^2,\dots$ Le facteur est affaire de convention, d'où les pièges d'un livre à l'autre.}
+  \texte{$\varphi_n$ est orthogonal à \textbf{tout} polynôme de degré inférieur à $n$.}
+  \condition{$\int_a^b\abs x^n\,w(x)\,\dd x$ finie pour tout $n$.}
+  \voir{gram-schmidt, technique-famille-d-un-poids, polynomes-orthogonaux-poids}
+  \motscles{famille, poids, normalisation, unicité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Legendre et harmoniques sphériques}
+
+\begin{fiche}{legendre-premiers}{Polynômes de Legendre}
+  \nature{formule}
+  \formule{P_n(x)=\frac{1}{2^n}\sum_{k=0}^{\lfloor n/2\rfloor}(-1)^k\binom nk\binom{2n-2k}{n}\,x^{n-2k}}
+  \colonnes{Degré}{$P_n(x)$}{$P_n(\cos\theta)$}
+  \ligne{Degré 0}{0}{1}{$1$}
+  \ligne{Degré 1}{1}{x}{$\cos\theta$}
+  \ligne{Degré 2}{2}{\tfrac12\,(3x^2-1)}{$\frac14\,(3\cos2\theta+1)$}
+  \ligne{Degré 3}{3}{\tfrac12\,(5x^3-3x)}{$\frac18\,(5\cos3\theta+3\cos\theta)$}
+  \ligne{Degré 4}{4}{\tfrac18\,(35x^4-30x^2+3)}{$\frac{1}{64}\,(35\cos4\theta+20\cos2\theta+9)$}
+  \ligne{Degré 5}{5}{\tfrac18\,(63x^5-70x^3+15x)}{}
+  \ligne{Degré 6}{6}{\tfrac{1}{16}\,(231x^6-315x^4+105x^2-5)}{}
+  \texte{$P_n(1)=1$ et $\abs{P_n(x)}\leq1$ sur $[-1\,;1]$. Coefficient de $f$ : $c_n=\frac{2n+1}{2}\int_{-1}^{1}f\,P_n\,\dd x$.}
+  \dessin{Mathématiques/legendre_courbes}
+  \voir{polynomes-orthogonaux-poids, legendre-integrales, technique-legendre-valeur-absolue, denombrement-coefficient-binomial}
+  \motscles{Legendre, P2, P3, cosinus, colatitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{legendre-integrales}{Intégrales avec un polynôme de Legendre}
+  \nature{formule}
+  \colonnes{Intégrale}{Valeur}{}
+  \ligne{Moyenne}{\int_{-1}^{1}P_n\,\dd x}{0\qquad(n\geq1)}{}
+  \ligne{Puissance inférieure}{\int_{-1}^{1}x^k\,P_n\,\dd x}{0\qquad(k<n)}{}
+  \ligne{Même degré}{\int_{-1}^{1}x^n\,P_n\,\dd x}{\frac{2^{n+1}\,(n!)^2}{(2n+1)!}}{}
+  \ligne{Calotte}{\int_{x}^{1}P_n\,\dd u}{\frac{P_{n-1}(x)-P_{n+1}(x)}{2n+1}\qquad(n\geq1)}{}
+  \ligne{Demi-intervalle, degré impair}{\int_0^1P_{2k+1}\,\dd x}{\frac{(-1)^k\,(2k)!}{2^{2k+1}\,k!\,(k+1)!}}{}
+  \ligne{Représentation de Laplace}{P_n(\cos\theta)}{\frac1\pi\int_0^\pi\left(\cos\theta+\ii\sin\theta\cos u\right)^n\,\dd u}{}
+  \texte{Demi-intervalle, pour $P_1$, $P_3$, $P_5$, $P_7$ : $\frac12$, $-\frac18$, $\frac1{16}$, $-\frac5{128}$ ; degré pair non nul : $0$.}
+  \voir{legendre-premiers, technique-rodrigues-parties}
+  \motscles{intégrer, calotte sphérique, moment, échelon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{legendre-associes}{Fonctions associées de Legendre}
+  \nature{formule}
+  \formule{P_\ell^m(x)=(1-x^2)^{m/2}\,\frac{\dd^mP_\ell}{\dd x^m}\qquad0\leq m\leq\ell}
+  \formule{\int_{-1}^{1}P_\ell^m\,P_{\ell'}^m\,\dd x=\begin{cases}\dfrac{2}{2\ell+1}\,\dfrac{(\ell+m)!}{(\ell-m)!}&\text{si}\ \ell=\ell'\\[6pt]0&\text{sinon}\end{cases}}
+  \texte{En $x=\cos\theta$ :}
+  \formule{\begin{array}{c|ccc}\ell&m=1&m=2&m=3\\ \hline 1&\sin\theta&&\\ 2&3\sin\theta\cos\theta&3\sin^2\theta&\\ 3&\frac32\sin\theta\,(5\cos^2\theta-1)&15\sin^2\theta\cos\theta&15\sin^3\theta\end{array}}
+  \texte{$P_\ell^0=P_\ell$. Ce ne sont des polynômes que si $m$ est pair.}
+  \avec{ici sans le facteur $(-1)^m$ de Condon et Shortley, à la française ; graphe : $\ell=3$, fonctions normées sur $[-1\,;1]$.}
+  \dessin{Mathématiques/legendre_associes}
+  \voir{harmoniques-spheriques, harmoniques-spheriques-conventions}
+  \motscles{Plm, Legendre associé, ordre, degré, colatitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{harmoniques-spheriques}{Harmoniques sphériques}
+  \nature{formule}
+  \formule{Y_\ell^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2\ell+1}{4\pi}\,\frac{(\ell-m)!}{(\ell+m)!}}\;P_\ell^m(\cos\theta)\,\e^{\ii m\varphi}\qquad(m\geq0)}
+  \formule{Y_\ell^{-m}=(-1)^m\,\overline{Y_\ell^m}}
+  \colonnes{Harmonique}{Expression}{}
+  \ligne{l = 0}{Y_0^0}{\sqrt{\frac{1}{4\pi}}}{}
+  \ligne{l = 1, m = 0}{Y_1^0}{\sqrt{\frac{3}{4\pi}}\,\cos\theta}{}
+  \ligne{l = 1, m = 1}{Y_1^{\pm1}}{\mp\sqrt{\frac{3}{8\pi}}\,\sin\theta\,\e^{\pm\ii\varphi}}{}
+  \ligne{l = 2, m = 0}{Y_2^0}{\sqrt{\frac{5}{16\pi}}\,(3\cos^2\theta-1)}{}
+  \ligne{l = 2, m = 1}{Y_2^{\pm1}}{\mp\sqrt{\frac{15}{8\pi}}\,\sin\theta\cos\theta\,\e^{\pm\ii\varphi}}{}
+  \ligne{l = 2, m = 2}{Y_2^{\pm2}}{\sqrt{\frac{15}{32\pi}}\,\sin^2\theta\,\e^{\pm2\ii\varphi}}{}
+  \ligne{l = 3, m = 0}{Y_3^0}{\sqrt{\frac{7}{16\pi}}\,(5\cos^3\theta-3\cos\theta)}{}
+  \texte{Dessin : parties réelles, $P_\ell^m(\cos\theta)\cos m\varphi$. $\ell$ lignes nodales : $m$ cercles par les pôles, $\ell-m$ parallèles.}
+  \avec{$\ell\in\N$, $m$ entier de $-\ell$ à $\ell$ ; $\theta$ colatitude, $\varphi$ longitude.}
+  \dessin[9cm]{Mathématiques/harmoniques_spheres}
+  \voir{harmoniques-spheriques-regles, legendre-associes, atome-orbitales, quantique-moment-cinetique}
+  \motscles{Ylm, sphère, moment cinétique, orbitale, lignes nodales}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{harmoniques-spheriques-regles}{Décomposer sur la sphère}
+  \nature{formule}
+  \colonnes{Propriété}{Formule}{}
+  \ligne{Développement}{}{f(\theta,\varphi)=\sum_{\ell=0}^{+\infty}\sum_{m=-\ell}^{\ell}c_{\ell m}\,Y_\ell^m(\theta,\varphi)}{}
+  \ligne{Coefficient}{}{c_{\ell m}=\int_0^{2\pi}\!\!\int_0^\pi\overline{Y_\ell^m}\,f\,\sin\theta\,\dd\theta\,\dd\varphi}{}
+  \ligne{Parseval}{}{\iint\abs f^2\sin\theta\,\dd\theta\,\dd\varphi=\sum_{\ell,m}\abs{c_{\ell m}}^2}{}
+  \ligne{Laplacien}{}{r^2\,\lap Y_\ell^m=-\ell(\ell+1)\,Y_\ell^m}{}
+  \ligne{Moment cinétique}{}{\widehat{L}^2\,Y_\ell^m=\hbar^2\,\ell(\ell+1)\,Y_\ell^m}{}
+  \ligne{Moment cinétique selon z}{}{\widehat{L}_z\,Y_\ell^m=\hbar\,m\,Y_\ell^m}{}
+  \ligne{Parité}{}{Y_\ell^m(\pi-\theta,\varphi+\pi)=(-1)^\ell\,Y_\ell^m(\theta,\varphi)}{}
+  \ligne{Théorème d'addition}{}{P_\ell(\cos\gamma)=\frac{4\pi}{2\ell+1}\sum_{m=-\ell}^{\ell}\overline{Y_\ell^m(\theta',\varphi')}\,Y_\ell^m(\theta,\varphi)}{}
+  \ligne{Somme sur m}{}{\sum_{m=-\ell}^{\ell}\abs{Y_\ell^m}^2=\frac{2\ell+1}{4\pi}}{}
+  \texte{Famille orthonormée et complète. S'arrêter à $\ell$ donne des détails de $180^\circ/\ell$ environ. Dessin : calotte de $40^\circ$ ; seuls les $m=0$ servent.}
+  \avec{$\gamma$ angle entre les directions $(\theta,\varphi)$ et $(\theta',\varphi')$. La dernière ligne : une sous-couche pleine est sphérique.}
+  \dessin{Mathématiques/harmoniques_calotte}
+  \voir{ortho-decomposition, harmoniques-spheriques, analyse-vectorielle-laplacien}
+  \motscles{addition, laplacien angulaire, développement sur la sphère, géoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{legendre-multipoles}{Développement multipolaire}
+  \nature{formule}
+  \formule{\frac{1}{\norme{\vv r-\vv{r'}}}=\sum_{\ell=0}^{+\infty}\frac{r'^{\,\ell}}{r^{\,\ell+1}}\,P_\ell(\cos\gamma)\qquad(r>r')}
+  \texte{Potentiel loin d'une distribution de charges, terme après terme :}
+  \formule{V(\vv r)=\frac{1}{4\pi\varepsilon_0}\left[\frac Qr+\frac{\vv p\cdot\vv{u_r}}{r^2}+\frac{1}{2\,r^3}\sum_{i,j}Q_{ij}\,u_i\,u_j+\cdots\right]}
+  \formule{\vv p=\sum_kq_k\,\vv{r_k}\qquad Q_{ij}=\sum_kq_k\left(3\,x_{k,i}\,x_{k,j}-r_k^2\,\delta_{ij}\right)}
+  \texte{De loin, seul compte le premier terme non nul ; lui seul ne dépend pas de l'origine choisie. Dessin : charges, puis $\abs{P_\ell(\cos\theta)}$ en polaires, bleu positif, orange négatif.}
+  \condition{point plus loin que toutes les charges ; pour $r<r'$, échanger $r$ et $r'$.}
+  \avec{$\gamma$ angle entre $\vv r$ et $\vv{r'}$ ; $u_i$ composantes de $\vv{u_r}$ ; $Q_{ij}$ symétrique, de trace nulle. Gravitation : même forme, sans dipôle si l'origine est le centre d'inertie ; Terre aplatie : terme en $P_2$, $J_2=1{,}083\cdot10^{-3}$.}
+  \dessin[13cm]{Mathématiques/legendre_multipoles}
+  \voir{electrostatique-dipole, polynomes-orthogonaux-generatrices, legendre-laplace}
+  \motscles{monopôle, dipôle, quadrupôle, octupôle, potentiel lointain, J2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{legendre-laplace}{Équation de Laplace en symétrie de révolution}
+  \nature{formule}
+  \texte{Dans une zone sans charge, tout potentiel qui ne dépend que de $r$ et de $\theta$ s'écrit :}
+  \formule{V(r,\theta)=\sum_{\ell=0}^{+\infty}\left(A_\ell\,r^\ell+\frac{B_\ell}{r^{\ell+1}}\right)P_\ell(\cos\theta)}
+  \texte{Zone qui contient l'origine : $B_\ell=0$. Zone qui va à l'infini, potentiel nul loin : $A_\ell=0$. Le reste se lit sur la sphère où $V$ ou $E_r$ est donné, par projection sur $P_\ell$.}
+  \texte{Sans symétrie de révolution, remplacer $P_\ell$ par $Y_\ell^m$, avec une somme sur $m$.}
+  \texte{Astuce : connaître $V$ sur l'axe suffit. L'y développer en puissances de $r$, puis ajouter les $P_\ell(\cos\theta)$.}
+  \condition{zone limitée par des sphères centrées à l'origine : boule, couronne, extérieur.}
+  \voir{technique-legendre-hemispheres, separation-sphere-champ, separation-solutions, legendre-multipoles}
+  \motscles{Laplace, potentiel axisymétrique, harmoniques solides, séparation des variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{harmoniques-spheriques-conventions}{Phase de Condon-Shortley}
+  \nature{propriété}
+  \texte{Le facteur $(-1)^m$ se met une fois, soit dans $P_\ell^m$, soit dans $Y_\ell^m$. Mis deux fois ou oublié, il change le signe des harmoniques de $m$ impair.}
+  \formule{\begin{array}{c|cc}&(-1)^m\text{ dans }P_\ell^m&(-1)^m\text{ dans }Y_\ell^m\\ \hline \text{ici, livres français}&\text{non}&\text{oui}\\ \text{logiciels, livres américains}&\text{oui}&\text{non}\\ \text{géodésie, magnétisme}&\text{non}&\text{non}\end{array}}
+  \texte{Les deux premières lignes donnent le même $Y_\ell^m$, celui de la mécanique quantique. La géodésie prend en outre d'autres normes et des fonctions réelles, en $\cos m\varphi$ et $\sin m\varphi$.}
+  \texte{Autre piège, l'ordre des arguments : $\theta$ est la colatitude chez les physiciens, la longitude dans bien des livres de mathématiques et des logiciels.}
+  \texte{Contrôle rapide : $P_1^1(0)=1$ ici, $-1$ avec la phase.}
+  \voir{harmoniques-spheriques, legendre-associes}
+  \motscles{signe, convention, Condon, Shortley, SciPy}
+  \ajout
+\end{fiche}
+
+\Rubrique{Tchebychev}
+
+\begin{fiche}[large]{tchebychev-premiers}{Polynômes de Tchebychev des deux espèces}
+  \nature{formule}
+  \formule{T_n(x)=\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n}{2k}\,x^{n-2k}\,(x^2-1)^k}
+  \formule{U_n(x)=\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n+1}{2k+1}\,x^{n-2k}\,(x^2-1)^k}
+  \colonnes{Degré}{Première espèce $T_n(x)$}{Seconde espèce $U_n(x)$}
+  \ligne{Degré 0}{0}{1}{$1$}
+  \ligne{Degré 1}{1}{x}{$2x$}
+  \ligne{Degré 2}{2}{2x^2-1}{$4x^2-1$}
+  \ligne{Degré 3}{3}{4x^3-3x}{$8x^3-4x$}
+  \ligne{Degré 4}{4}{8x^4-8x^2+1}{$16x^4-12x^2+1$}
+  \ligne{Degré 5}{5}{16x^5-20x^3+5x}{$32x^5-32x^3+6x$}
+  \ligne{Degré 6}{6}{32x^6-48x^4+18x^2-1}{$64x^6-80x^4+24x^2-1$}
+  \texte{Sur $[-1\,;1]$, $T_n$ oscille entre $-1$ et $1$, toujours avec la même hauteur ; $U_n$ grandit vers les bords, jusqu'à $n+1$.}
+  \dessin[13cm]{Mathématiques/tchebychev_courbes}
+  \voir{trigo-tchebychev, tchebychev-relations, polynomes-orthogonaux-poids}
+  \motscles{Chebyshev, Tn, Un, première espèce, seconde espèce}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{tchebychev-relations}{Tchebychev : du polynôme au cosinus}
+  \nature{formule}
+  \colonnes{Relation}{Formule}{Où}
+  \ligne{Première espèce, dans l'intervalle}{}{T_n(x)=\cos(n\arccos x)}{$\abs x\leq1$}
+  \ligne{Première espèce, au-delà}{}{T_n(x)=\ch(n\operatorname{argch}x)}{$x\geq1$}
+  \ligne{Seconde espèce}{}{U_n(\cos\theta)=\frac{\sin(n+1)\theta}{\sin\theta}}{$\theta\notin\pi\Z$}
+  \ligne{Avec une racine}{}{T_n=\frac{(x+\sqrt{x^2-1})^n+(x-\sqrt{x^2-1})^n}{2}}{$\abs x\geq1$}
+  \ligne{D'une espèce à l'autre}{}{2\,T_n=U_n-U_{n-2}}{$n\geq2$}
+  \ligne{Produit}{}{2\,T_m\,T_n=T_{m+n}+T_{\abs{m-n}}}{}
+  \ligne{Composée}{}{T_m\bigl(T_n(x)\bigr)=T_{mn}(x)}{}
+  \ligne{Pythagore}{}{T_n^2+(1-x^2)\,U_{n-1}^2=1}{$n\geq1$}
+  \texte{Poser $x=\cos\theta$ change toute question sur $T_n$ en trigonométrie ; une série de Tchebychev est une série de Fourier en cosinus.}
+  \voir{trigo-tchebychev, tchebychev-serie}
+  \motscles{cosinus, arccos, argch, identités}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{tchebychev-points}{Points de Tchebychev, phénomène de Runge}
+  \nature{formule}
+  \texte{Zéros de $T_n$, puis points où $T_n=\pm1$ :}
+  \formule{x_k=\cos\frac{(2k+1)\,\pi}{2n}\qquad k=0,\dots,n-1}
+  \formule{x_k=\cos\frac{k\,\pi}{n}\qquad k=0,\dots,n}
+  \texte{Sur $[a\,;b]$, prendre $\frac{a+b}{2}+\frac{b-a}{2}\,x_k$. Interpoler en $n$ zéros laisse un écart d'au plus :}
+  \formule{\abs{f(x)-P(x)}\leq\frac{1}{2^{n-1}\,n!}\,\max_{[-1;1]}\abs{f^{(n)}}}
+  \texte{En bas, onze points sur $\frac{1}{1+25x^2}$. Équidistants : écart $1{,}9$ près des bords, qui croît sans fin avec le degré (Runge). De Tchebychev : $0{,}11$, qui tend vers $0$.}
+  \condition{$f$ de classe $\mathcal{C}^n$ sur $[-1\,;1]$ ; $P$ de degré au plus $n-1$.}
+  \dessin{Mathématiques/tchebychev_points}
+  \voir{technique-interpolation, tchebychev-ecart-minimal, tchebychev-serie}
+  \motscles{interpolation, Runge, noeuds, équidistants, Lagrange}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{tchebychev-serie}{Série de Tchebychev}
+  \nature{formule}
+  \formule{f(x)=\frac{c_0}{2}+\sum_{n=1}^{+\infty}c_n\,T_n(x)\qquad c_n=\frac2\pi\int_0^\pi f(\cos\theta)\cos n\theta\,\dd\theta}
+  \colonnes{Fonction}{Série sur $[-1\,;1]$}{}
+  \ligne{Exponentielle}{\e^x}{I_0(1)+2\sum_{n=1}^{+\infty}I_n(1)\,T_n(x)}{}
+  \ligne{Valeur absolue}{\abs x}{\frac2\pi+\frac4\pi\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}}{4n^2-1}\,T_{2n}(x)}{}
+  \ligne{Demi-cercle}{\sqrt{1-x^2}}{\frac2\pi-\frac4\pi\sum_{n=1}^{+\infty}\frac{1}{4n^2-1}\,T_{2n}(x)}{}
+  \texte{Tronquée, elle est presque la meilleure approximation au sens de l'écart maximal, que les moindres carrés de Legendre ne visent pas. $\e^x$ : cinq termes, écart $6\cdot10^{-4}$.}
+  \avec{$I_n$ fonctions de Bessel modifiées. Coefficient $\frac{c_0}2$ : la norme de $T_0$ est double.}
+  \voir{technique-tchebychev-coefficients, bessel-modifiees, serie-fourier-coefficients}
+  \motscles{développement, approximation uniforme, Clenshaw, transformée en cosinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{tchebychev-filtre}{Filtre passe-bas de Tchebychev}
+  \nature{formule}
+  \formule{\abs{H(\jj\omega)}=\frac{1}{\sqrt{1+\varepsilon^2\,T_n^2\!\left(\dfrac{\omega}{\omega_c}\right)}}}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Ondulation en bande passante, en dB}{}{10\log(1+\varepsilon^2)}{}
+  \ligne{Atténuation au-delà, en dB}{}{\simeq20\log\varepsilon+6(n-1)+20\,n\log\frac{\omega}{\omega_c}}{}
+  \ligne{Ordre nécessaire}{}{n\geq\frac{\operatorname{argch}\sqrt{\dfrac{10^{A_s/10}-1}{10^{A_p/10}-1}}}{\operatorname{argch}(\omega_s/\omega_c)}}{}
+  \ligne{Pôles}{}{\frac{p_k}{\omega_c}=-\sh a\,\sin u_k+\jj\,\ch a\,\cos u_k}{}
+  \texte{Ordre $5$ et $1$ dB, à $2\,\omega_c$ : $-45$ dB, contre $-30$ dB pour Butterworth. Le prix : l'ondulation, et une phase moins linéaire.}
+  \condition{atténuation : $\omega\gg\omega_c$.}
+  \avec{$\varepsilon=0{,}509$ pour $1$ dB ; $A_p$ ondulation à $\omega_c$, $A_s$ atténuation voulue en $\omega_s$, en dB ; $u_k=\frac{(2k-1)\pi}{2n}$, $k=1,\dots,n$, et $a=\frac1n\operatorname{argsh}\frac1\varepsilon$ : pôles sur une ellipse.}
+  \dessin{Mathématiques/tchebychev_filtre}
+  \voir{tchebychev-relations}
+  \motscles{ondulation, Butterworth, ordre, gabarit, coupure raide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{tchebychev-ecart-minimal}{Le polynôme qui s'écarte le moins de zéro}
+  \nature{théorème}
+  \texte{De tous les polynômes de degré $n$ et de coefficient dominant $1$, celui dont le maximum de la valeur absolue sur $[-1\,;1]$ est le plus petit est}
+  \formule{\frac{T_n(x)}{2^{n-1}}\qquad\text{de maximum}\ \frac{1}{2^{n-1}}}
+  \texte{Il atteint ce maximum $n+1$ fois, en alternant les signes. D'où : retirer $\frac{T_n}{2^{n-1}}$ à $x^n$ l'abaisse d'un degré au moindre écart. Ici $x^4\approx x^2-\frac18$, à $\frac18$ près.}
+  \condition{$n\geq1$.}
+  \dessin{Mathématiques/tchebychev_minimax}
+  \voir{tchebychev-points}
+  \motscles{minimax, équioscillation, norme infinie, économisation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Hermite}
+
+\begin{fiche}{hermite-premiers}{Polynômes d'Hermite}
+  \nature{formule}
+  \formule{H_n(x)=n!\sum_{k=0}^{\lfloor n/2\rfloor}\frac{(-1)^k}{k!\,(n-2k)!}\,(2x)^{n-2k}}
+  \colonnes{Degré}{Physiciens $H_n(x)$}{Probabilistes $He_n(x)$}
+  \ligne{Degré 0}{0}{1}{$1$}
+  \ligne{Degré 1}{1}{2x}{$x$}
+  \ligne{Degré 2}{2}{4x^2-2}{$x^2-1$}
+  \ligne{Degré 3}{3}{8x^3-12x}{$x^3-3x$}
+  \ligne{Degré 4}{4}{16x^4-48x^2+12}{$x^4-6x^2+3$}
+  \ligne{Degré 5}{5}{32x^5-160x^3+120x}{$x^5-10x^3+15x$}
+  \texte{Ce sont les dérivées successives de la gaussienne :}
+  \formule{\frac{\dd^n}{\dd x^n}\,\e^{-x^2}=(-1)^n\,H_n(x)\,\e^{-x^2}}
+  \dessin{Mathématiques/hermite_courbes}
+  \voir{hermite-conventions, hermite-fonctions, polynomes-orthogonaux-poids}
+  \motscles{Hermite, dérivées de la gaussienne, physiciens, probabilistes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermite-conventions}{Hermite des physiciens, Hermite des probabilistes}
+  \nature{formule}
+  \formule{H_n(x)=2^{n/2}\,He_n(\sqrt2\,x)\qquad He_n(x)=2^{-n/2}\,H_n\!\left(\frac{x}{\sqrt2}\right)}
+  \formule{\begin{array}{c|cc}&H_n&He_n\\ \hline \text{poids}&\e^{-x^2}&\e^{-x^2/2}\\ \text{coefficient dominant}&2^n&1\\ \text{norme au carré}&2^n\,n!\,\sqrt\pi&n!\,\sqrt{2\pi}\\ \text{récurrence}&2x\,H_n-2n\,H_{n-1}&x\,He_n-n\,He_{n-1}\\ \text{dérivée}&2n\,H_{n-1}&n\,He_{n-1}\end{array}}
+  \texte{Piège : beaucoup de livres de probabilités écrivent $H_n$ pour $He_n$. Regarder le degré $2$ : $4x^2-2$ ou $x^2-1$.}
+  \texte{Si $X\hookrightarrow\mathcal N(0,1)$ : $\E\bigl(He_m(X)\,He_n(X)\bigr)=n!$ si $m=n$, $0$ sinon.}
+  \voir{hermite-premiers}
+  \motscles{normalisation, convention, loi normale, piège}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{hermite-fonctions}{Fonctions d'Hermite}
+  \nature{formule}
+  \colonnes{Propriété}{Formule}{}
+  \ligne{Définition}{}{\psi_n(x)=\frac{1}{\sqrt{2^n\,n!\,\sqrt\pi}}\,H_n(x)\,\e^{-x^2/2}}{}
+  \ligne{Orthonormées}{}{\int_{-\infty}^{+\infty}\psi_m\,\psi_n\,\dd x=\begin{cases}1&\text{si}\ m=n\\0&\text{sinon}\end{cases}}{}
+  \ligne{Équation}{}{-\psi_n''+x^2\,\psi_n=(2n+1)\,\psi_n}{}
+  \ligne{Multiplier par x}{}{x\,\psi_n=\sqrt{\tfrac{n+1}{2}}\,\psi_{n+1}+\sqrt{\tfrac n2}\,\psi_{n-1}}{}
+  \ligne{Dériver}{}{\psi_n'=\sqrt{\tfrac n2}\,\psi_{n-1}-\sqrt{\tfrac{n+1}{2}}\,\psi_{n+1}}{}
+  \ligne{Transformée de Fourier}{}{\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\psi_n(t)\,\e^{-\ii\omega t}\,\dd t=(-\ii)^n\,\psi_n(\omega)}{}
+  \ligne{Étendue}{}{\int_{-\infty}^{+\infty}x^2\,\psi_n^2\,\dd x=n+\tfrac12}{}
+  \texte{Base orthonormée des fonctions de carré intégrable sur $\R$. Chacune est sa propre transformée de Fourier, à un facteur près : un mode d'Hermite-Gauss garde sa forme de près comme de loin. À droite, $\psi_{12}$ oscille entre $\pm\sqrt{2n+1}=\pm5$, puis s'éteint.}
+  \avec{oscillateur quantique : $x=X\sqrt{m\omega/\hbar}$ ; faisceau : $x=\sqrt2\,X/w$.}
+  \dessin[13cm]{Mathématiques/hermite_fonctions}
+  \voir{quantique-oscillateur, gaussien-hermite, technique-element-matrice-hermite, fourier-table-decroissantes}
+  \motscles{oscillateur harmonique, création, annihilation, Hermite-Gauss, vecteur propre de Fourier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermite-faisceau-decale}{Faisceau gaussien mal aligné, décomposé en modes}
+  \nature{formule}
+  \niveau{M}
+  \texte{Un faisceau gaussien décalé ou penché, écrit dans les modes d'Hermite-Gauss du faisceau bien aligné : la part de puissance du mode $n$ suit une loi de Poisson.}
+  \formule{\abs{c_n}^2=\e^{-N}\,\frac{N^n}{n!}\qquad N=\left(\frac dw\right)^2+\left(\frac{\pi\,w\,\alpha}{\lambda}\right)^2}
+  \texte{$n=0$ : c'est le couplage dans une fibre monomode, $\e^{-N}$. Décalage $d=0{,}5\,w$ : $78\,\%$, soit $1{,}1$ dB de perte ; $d=w$ : $37\,\%$.}
+  \texte{Même calcul en mécanique quantique : l'état cohérent, gaussienne décalée dans un puits parabolique, a $N$ quanta en moyenne.}
+  \condition{même col $w$ ; décalage et inclinaison pris au col ; petits angles.}
+  \avec{$w$ rayon du champ à $1/\e$ ; $d$ décalage, $\alpha$ inclinaison en rad, tous deux selon $x$.}
+  \dessin{Mathématiques/hermite_decale}
+  \voir{hermite-fonctions, gaussien-hermite, fibre-mode-gaussien}
+  \motscles{alignement, couplage, état cohérent, Poisson, perte d'insertion}
+  \ajout
+\end{fiche}
+
+\Rubrique{Laguerre}
+
+\begin{fiche}{laguerre-premiers}{Polynômes de Laguerre et de Laguerre associés}
+  \nature{formule}
+  \formule{L_n^{(\alpha)}(x)=\sum_{k=0}^{n}(-1)^k\binom{n+\alpha}{n-k}\,\frac{x^k}{k!}\qquad L_n=L_n^{(0)}=\sum_{k=0}^{n}\binom nk\frac{(-x)^k}{k!}}
+  \colonnes{Polynôme}{Expression}{}
+  \ligne{L1}{L_1}{1-x}{}
+  \ligne{L2}{L_2}{\tfrac12\,(x^2-4x+2)}{}
+  \ligne{L3}{L_3}{\tfrac16\,(-x^3+9x^2-18x+6)}{}
+  \ligne{L4}{L_4}{\tfrac1{24}\,(x^4-16x^3+72x^2-96x+24)}{}
+  \ligne{L1 associé}{L_1^{(\alpha)}}{\alpha+1-x}{}
+  \ligne{L2 associé}{L_2^{(\alpha)}}{\tfrac12\,\bigl[x^2-2(\alpha+2)\,x+(\alpha+1)(\alpha+2)\bigr]}{}
+  \texte{$L_0=L_0^{(\alpha)}=1$. De l'un à l'autre :}
+  \formule{L_n^{(m)}(x)=(-1)^m\,\frac{\dd^m}{\dd x^m}\,L_{n+m}(x)\qquad(m\in\N)}
+  \texte{Piège : d'anciens livres de mécanique quantique multiplient par $n!$, ou notent $L_{n+m}^{m}$ ce polynôme de degré $n$. Vérifier que $L_n(0)=1$ et que l'indice du bas est le degré.}
+  \dessin{Mathématiques/laguerre_courbes}
+  \voir{polynomes-orthogonaux-poids, laguerre-hydrogene, gaussien-laguerre}
+  \motscles{Laguerre, généralisés, associés, convention}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{laguerre-hydrogene}{Fonctions radiales de l'hydrogène}
+  \nature{formule}
+  \formule{R_{n\ell}(r)=\sqrt{\left(\frac{2Z}{n\,a_0}\right)^{3}\frac{(n-\ell-1)!}{2n\,(n+\ell)!}}\;\e^{-\rho/2}\,\rho^\ell\,L_{n-\ell-1}^{(2\ell+1)}(\rho)\qquad\rho=\frac{2\,Z\,r}{n\,a_0}}
+  \colonnes{Orbitale}{$a_0^{3/2}\,R_{n\ell}$, avec $x=r/a_0$ et $Z=1$}{Distance moyenne}
+  \ligne{1s}{1\mathrm s}{2\,\e^{-x}}{$1{,}5\,a_0$}
+  \ligne{2s}{2\mathrm s}{\frac{1}{\sqrt2}\left(1-\frac x2\right)\e^{-x/2}}{$6\,a_0$}
+  \ligne{2p}{2\mathrm p}{\frac{1}{2\sqrt6}\,x\,\e^{-x/2}}{$5\,a_0$}
+  \ligne{3s}{3\mathrm s}{\frac{2}{3\sqrt3}\left(1-\frac{2x}{3}+\frac{2x^2}{27}\right)\e^{-x/3}}{$13{,}5\,a_0$}
+  \ligne{3p}{3\mathrm p}{\frac{8}{27\sqrt6}\,x\left(1-\frac x6\right)\e^{-x/3}}{$12{,}5\,a_0$}
+  \ligne{3d}{3\mathrm d}{\frac{4}{81\sqrt{30}}\,x^2\,\e^{-x/3}}{$10{,}5\,a_0$}
+  \formule{\begin{array}{l|l}\text{Orbitale}&\psi_{n\ell m}=R_{n\ell}(r)\,Y_\ell^m(\theta,\varphi)\\[2pt] \text{Densité de la distance}&p_R(r)=r^2\,R_{n\ell}(r)^2\\[2pt] \text{Distance moyenne}&\E(R)=\dfrac{a_0}{2Z}\,\bigl[3n^2-\ell(\ell+1)\bigr]\end{array}}
+  \texte{$L_{n-\ell-1}^{(2\ell+1)}$ a $n-\ell-1$ zéros : autant de sphères où l'électron n'est jamais.}
+  \avec{$R$ distance de l'électron au noyau, variable aléatoire, $r$ une valeur possible, $p_R$ sa densité ; $R_{n\ell}$ fonction radiale, avec $\int_0^{+\infty}r^2R_{n\ell}^2\,\dd r=1$ ; $a_0$ rayon de Bohr, noyau supposé fixe.}
+  \dessin[13cm]{Mathématiques/laguerre_hydrogene}
+  \voir{quantique-orbitale-1s, atome-hydrogenoide, harmoniques-spheriques, laguerre-premiers}
+  \motscles{orbitale, densité radiale, 2s, 2p, 3d, hydrogénoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{laguerre-hermite-passage}{D'Hermite-Gauss à Laguerre-Gauss}
+  \nature{formule}
+  \niveau{M}
+  \texte{Deux bases du même espace de faisceaux : à ordre total égal, $m+n=2p+\abs\ell$, un mode de l'une est une somme de modes de l'autre.}
+  \colonnes{Mode voulu}{Somme de modes normés}{}
+  \ligne{LG 0, 1}{\mathrm{LG}_{0,\pm1}}{\frac{1}{\sqrt2}\left(\mathrm{HG}_{10}\mp\ii\,\mathrm{HG}_{01}\right)}{}
+  \ligne{LG 0, 2}{\mathrm{LG}_{0,\pm2}}{\frac12\left(\mathrm{HG}_{20}-\mathrm{HG}_{02}\right)\mp\frac{\ii}{\sqrt2}\,\mathrm{HG}_{11}}{}
+  \ligne{LG 1, 0}{\mathrm{LG}_{1,0}}{-\frac{1}{\sqrt2}\left(\mathrm{HG}_{20}+\mathrm{HG}_{02}\right)}{}
+  \ligne{HG 1, 0 tourné de 45 degrés}{\mathrm{HG}_{10}\text{ à }45^\circ}{\frac{1}{\sqrt2}\left(\mathrm{HG}_{10}+\mathrm{HG}_{01}\right)}{}
+  \texte{Même ordre, donc même phase de Gouy : la somme garde sa forme en se propageant. Le facteur $\ii$, un quart de période, est ce que donnent deux lentilles cylindriques à un mode tourné de $45^\circ$.}
+  \avec{$\mathrm{LG}_{p,\ell}$ : $p$ anneaux noirs, phase $\e^{-\ii\ell\theta}$, donc $+\ell\,\hbar$ par photon avec une onde en $\e^{+\ii(\omega t-kz)}$ ; $\mathrm{HG}_{mn}$ : $H_m(\sqrt2x/w)\,H_n(\sqrt2y/w)$. Chacun est normé, de même col $w$.}
+  \dessin[9.5cm]{Mathématiques/laguerre_hermite_modes}
+  \voir{gaussien-hermite, gaussien-laguerre, hermite-fonctions}
+  \motscles{convertisseur de modes, vortex, changement de base, doughnut, phase de Gouy}
+  \ajout
+\end{fiche}
+
+\Rubrique{Zernike}
+
+\begin{fiche}{zernike-definition}{Polynômes de Zernike}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Polynôme}{}{Z_n^m(\rho,\theta)=\begin{cases}R_n^m(\rho)\cos m\theta&(m\geq0)\\ R_n^{\abs m}(\rho)\sin\abs m\theta&(m<0)\end{cases}}{}
+  \ligne{Partie radiale}{}{R_n^m(\rho)=\sum_{k=0}^{\frac{n-m}{2}}\frac{(-1)^k\,(n-k)!}{k!\left(\frac{n+m}{2}-k\right)!\left(\frac{n-m}{2}-k\right)!}\,\rho^{n-2k}}{}
+  \ligne{Orthogonalité}{}{\int_0^1R_n^m\,R_{n'}^m\,\rho\,\dd\rho=\begin{cases}\dfrac{1}{2(n+1)}&\text{si}\ n=n'\\0&\text{sinon}\end{cases}}{}
+  \texte{Famille orthogonale et complète sur le disque unité : la base des défauts d'un front d'onde sur une pupille circulaire. $R_n^m(1)=1$.}
+  \condition{$n-\abs m$ pair et positif ou nul. Pupille annulaire ou carrée, éclairement non uniforme : elles ne sont plus orthogonales.}
+  \avec{$\rho=\frac rR$, $R$ rayon de la pupille ; $\theta$ compté ici depuis l'axe $x$.}
+  \dessin{Mathématiques/zernike_radiaux}
+  \voir{zernike-aberrations, polynomes-orthogonaux-jacobi}
+  \motscles{pupille, front d'onde, disque, polynôme radial}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{zernike-aberrations}{Aberrations et polynômes de Zernike}
+  \nature{formule}
+  \colonnes{Polynôme}{Expression}{Facteur $\mathcal N_n^m$, nom}
+  \ligne{Piston}{Z_0^0}{1}{$1$ ; piston}
+  \ligne{Bascule}{Z_1^{\pm1}}{\rho\cos\theta\qquad\rho\sin\theta}{$2$ ; bascule}
+  \ligne{Défocalisation}{Z_2^0}{2\rho^2-1}{$\sqrt3$ ; défocalisation}
+  \ligne{Astigmatisme}{Z_2^{\pm2}}{\rho^2\cos2\theta\qquad\rho^2\sin2\theta}{$\sqrt6$ ; astigmatisme}
+  \ligne{Coma}{Z_3^{\pm1}}{(3\rho^3-2\rho)\cos\theta\qquad(3\rho^3-2\rho)\sin\theta}{$\sqrt8$ ; coma}
+  \ligne{Trèfle}{Z_3^{\pm3}}{\rho^3\cos3\theta\qquad\rho^3\sin3\theta}{$\sqrt8$ ; trèfle}
+  \ligne{Aberration sphérique}{Z_4^0}{6\rho^4-6\rho^2+1}{$\sqrt5$ ; sphérique}
+  \ligne{Astigmatisme secondaire}{Z_4^{\pm2}}{(4\rho^4-3\rho^2)\cos2\theta\quad\text{ou}\ \sin2\theta}{$\sqrt{10}$ ; astigmatisme secondaire}
+  \ligne{Tétrafeuille}{Z_4^{\pm4}}{\rho^4\cos4\theta\qquad\rho^4\sin4\theta}{$\sqrt{10}$ ; tétrafeuille}
+  \ligne{Aberration sphérique secondaire}{Z_6^0}{20\rho^6-30\rho^4+12\rho^2-1}{$\sqrt7$ ; sphérique secondaire}
+  \texte{$\mathcal N_n^m\,Z_n^m$ a un écart quadratique moyen de $1$ sur la pupille : $\mathcal N=\sqrt{n+1}$ si $m=0$, $\sqrt{2n+2}$ sinon.}
+  \texte{Dessin : noir $-1$, blanc $+1$. Les termes en $\rho^2$ du sphérique ou en $\rho$ du coma sont la mise au point et la bascule qui réduisent le plus le défaut.}
+  \dessin[13.5cm]{Mathématiques/zernike_cartes}
+  \voir{zernike-definition, zernike-strehl, zernike-images}
+  \motscles{défocalisation, astigmatisme, coma, trèfle, sphérique, front d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{zernike-strehl}{Écart quadratique et rapport de Strehl}
+  \nature{formule}
+  \texte{Front d'onde décomposé sur les polynômes normés :}
+  \formule{W=\sum_{n,m}a_n^m\,\mathcal N_n^m\,Z_n^m\qquad\sigma^2=\sum_{(n,m)\neq(0,0)}\left(a_n^m\right)^2}
+  \texte{Éclairement au centre de l'image, rapporté à celui de l'instrument parfait :}
+  \formule{S\simeq\exp\left[-\left(\frac{2\pi\,\sigma}{\lambda}\right)^2\right]}
+  \formule{\begin{array}{c|ccccc}\sigma&\lambda/50&\lambda/20&\lambda/14&\lambda/10&\lambda/8\\ \hline S&0{,}98&0{,}91&0{,}82&0{,}67&0{,}54\end{array}}
+  \texte{Critère de Maréchal : $\sigma\leq\frac{\lambda}{14}$, soit $S\geq0{,}8$, instrument limité par la diffraction. Critère de Rayleigh : $\frac\lambda4$ de creux à crête ; pour une défocalisation, c'est $\sigma=\frac{\lambda}{13{,}9}$, la même exigence.}
+  \condition{petits défauts, $S\geq0{,}3$.}
+  \avec{$W$ et $\sigma$ en longueur ; bascule à retirer si l'image se recentre. $\sigma$ : écart quadratique moyen sur la pupille.}
+  \voir{zernike-aberrations, ortho-parseval, diffraction-airy}
+  \motscles{RMS, Maréchal, limité par la diffraction, qualité optique, creux à crête}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{zernike-images}{Image d'un point avec aberrations}
+  \nature{formule}
+  \niveau{M}
+  \formule{\mathcal E(u,v)\propto\abs{\iint_{\text{pupille}}\e^{\frac{2\ii\pi}{\lambda}W(x,y)}\,\e^{2\ii\pi(ux+vy)}\,\dd x\,\dd y}^2}
+  \texte{Dessin : $W=\frac\lambda2\,Z_n^m$ pour quatre aberrations. Anneaux pour la défocalisation, croix pour l'astigmatisme entre ses deux droites focales, comète pour la coma, halo pour la sphérique. Éclairement maximal, rapporté à l'instrument parfait : $0{,}05$ ; $0{,}18$ ; $0{,}28$ ; $0{,}12$.}
+  \texte{Défocalisation : $\lambda$ de creux à crête, le centre est exactement noir.}
+  \avec{$(u,v)$ position dans l'image divisée par $\lambda$ et par la distance ; $D$ diamètre de la pupille ; du noir au blanc, racine de l'éclairement. Changer le signe de $W$ retourne la figure.}
+  \dessin[13cm]{Mathématiques/zernike_images}
+  \voir{zernike-strehl, fourier-airy, diffraction-lentille-fourier}
+  \motscles{tache image, fonction d'étalement, PSF, étoile, coma}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{zernike-numerotation}{Numéroter les polynômes de Zernike}
+  \nature{formule}
+  \niveau{M}
+  \formule{j_{\text{ANSI}}=\frac{n(n+2)+m}{2}}
+  \formule{\begin{array}{c|cccccccc}&Z_1^{-1}&Z_1^{1}&Z_2^{-2}&Z_2^0&Z_2^2&Z_3^{-1}&Z_3^1&Z_4^0\\ \hline \text{ANSI, OSA}&1&2&3&4&5&7&8&12\\ \text{Noll}&3&2&5&4&6&7&8&11\end{array}}
+  \texte{Noll commence à $1$ pour le piston, ANSI à $0$. Chez Noll, $j$ pair : cosinus ; $j$ impair : sinus.}
+  \texte{Avant de comparer deux mesures, vérifier trois choses : la numérotation, le facteur de norme $\mathcal N_n^m$, l'axe d'où part $\theta$ (des livres d'optique le prennent depuis $y$).}
+  \voir{zernike-aberrations}
+  \motscles{indice, Noll, ANSI, OSA, ordre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fonctions de Bessel}
+
+\begin{fiche}{bessel-equations}{Équations de Bessel et leurs solutions}
+  \nature{formule}
+  \colonnes{Fonctions}{Équation}{Allure}
+  \ligne{Première et seconde espèce}{J_\nu,\ Y_\nu}{x^2y''+x\,y'+(x^2-\nu^2)\,y=0}{oscillent ; $Y_\nu$ infinie en $0$}
+  \ligne{Modifiées}{I_\nu,\ K_\nu}{x^2y''+x\,y'-(x^2+\nu^2)\,y=0}{$I_\nu$ croît, $K_\nu$ décroît, infinie en $0$}
+  \ligne{Sphériques}{j_\ell,\ y_\ell}{x^2y''+2x\,y'+\left[x^2-\ell(\ell+1)\right]y=0}{oscillent ; $y_\ell$ infinie en $0$}
+  \ligne{Avec une échelle}{J_m(kr)}{r^2R''+r\,R'+(k^2r^2-m^2)\,R=0}{partie radiale de $\lap f+k^2f=0$ en cylindriques}
+  \texte{Solution finie sur l'axe : $J$, $I$ ou $j$ seulement. Nulle à l'infini en milieu évanescent : $K$ seulement.}
+  \formule{Y_\nu=\frac{J_\nu\cos\nu\pi-J_{-\nu}}{\sin\nu\pi}\qquad K_\nu=\frac\pi2\,\frac{I_{-\nu}-I_\nu}{\sin\nu\pi}}
+  \texte{Dessin : à gauche $J_0$ à $J_3$, à droite $Y_0$ à $Y_3$.}
+  \avec{$\nu$ réel ; pour $\nu=n$ entier, passer à la limite ; $J_{-n}=(-1)^nJ_n$ et $I_{-n}=I_n$. $Y$ s'écrit aussi $N$ (Neumann).}
+  \dessin[13cm]{Mathématiques/bessel_premiere_seconde}
+  \voir{bessel-series, bessel-modifiees, bessel-spheriques, technique-bessel-reconnaitre}
+  \motscles{Bessel, Neumann, cylindrique, J0, J1, Helmholtz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-series}{Fonctions de Bessel : séries}
+  \nature{formule}
+  \colonnes{Fonction}{Série}{Premiers termes}
+  \ligne{J}{J_\nu(x)}{\sum_{k=0}^{+\infty}\frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}\left(\frac x2\right)^{2k+\nu}}{$J_0=1-\dfrac{x^2}{4}+\dfrac{x^4}{64}-\cdots$}
+  \ligne{J1}{J_1(x)}{\sum_{k=0}^{+\infty}\frac{(-1)^k}{k!\,(k+1)!}\left(\frac x2\right)^{2k+1}}{$J_1=\dfrac x2-\dfrac{x^3}{16}+\dfrac{x^5}{384}-\cdots$}
+  \ligne{I}{I_\nu(x)}{\sum_{k=0}^{+\infty}\frac{1}{k!\,\Gamma(k+\nu+1)}\left(\frac x2\right)^{2k+\nu}}{$I_0=1+\dfrac{x^2}{4}+\dfrac{x^4}{64}+\cdots$}
+  \ligne{De J à I}{I_n(x)}{\ii^{-n}\,J_n(\ii x)}{$n\in\Z$}
+  \texte{Rayon de convergence infini. $J_n$ a la parité de $n$.}
+  \avec{pour $\nu=n$ entier, $\Gamma(k+n+1)=(k+n)!$.}
+  \voir{equadiff-serie-entiere, bessel-limites}
+  \motscles{série entière, développement, J0, J1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-recurrences}{Récurrences et dérivées des fonctions de Bessel}
+  \nature{formule}
+  \colonnes{Fonctions}{Trois ordres voisins}{Dérivée}
+  \ligne{J et Y}{J,\ Y}{J_{\nu-1}+J_{\nu+1}=\frac{2\nu}{x}\,J_\nu}{$2\,J_\nu'=J_{\nu-1}-J_{\nu+1}$}
+  \ligne{I}{I}{I_{\nu-1}-I_{\nu+1}=\frac{2\nu}{x}\,I_\nu}{$2\,I_\nu'=I_{\nu-1}+I_{\nu+1}$}
+  \ligne{K}{K}{K_{\nu+1}-K_{\nu-1}=\frac{2\nu}{x}\,K_\nu}{$-2\,K_\nu'=K_{\nu-1}+K_{\nu+1}$}
+  \ligne{Sphériques}{j,\ y}{j_{\ell-1}+j_{\ell+1}=\frac{2\ell+1}{x}\,j_\ell}{$j_\ell'=\dfrac{\ell\,j_{\ell-1}-(\ell+1)\,j_{\ell+1}}{2\ell+1}$}
+  \ligne{Produit par une puissance}{}{\left(x^\nu J_\nu\right)'=x^\nu J_{\nu-1}}{$\left(x^{-\nu}J_\nu\right)'=-x^{-\nu}J_{\nu+1}$}
+  \ligne{Ordres 0 et 1}{}{\left(x\,J_1\right)'=x\,J_0}{$J_0'=-J_1$ ; $I_0'=I_1$ ; $K_0'=-K_1$ ; $j_0'=-j_1$}
+  \ligne{Wronskien}{}{J_\nu\,Y_\nu'-J_\nu'\,Y_\nu=\frac{2}{\pi x}}{$I_\nu\,K_\nu'-I_\nu'\,K_\nu=-\dfrac1x$}
+  \texte{Piège numérique : en montant les ordres au-delà de $\nu\simeq x$, l'erreur sur $J$ explose. Partir d'un ordre élevé et descendre, puis normer par $J_0+2\sum_{k\geq1}J_{2k}=1$. $Y$ et $K$ se montent sans risque.}
+  \avec{$Y$ suit les mêmes relations que $J$, $y_\ell$ les mêmes que $j_\ell$.}
+  \voir{bessel-equations, technique-bessel-disque}
+  \motscles{dérivée, wronskien, Miller, relations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-limites}{Fonctions de Bessel près de zéro et à l'infini}
+  \nature{formule}
+  \colonnes{Fonction}{Quand $x\to0^+$}{Quand $x\to+\infty$}
+  \ligne{J}{J_\nu}{\frac{1}{\Gamma(\nu+1)}\left(\frac x2\right)^\nu}{$\sqrt{\dfrac{2}{\pi x}}\cos\left(x-\dfrac{\nu\pi}{2}-\dfrac\pi4\right)$}
+  \ligne{Y0}{Y_0}{\frac2\pi\left(\ln\frac x2+\gamma\right)}{$\sqrt{\dfrac{2}{\pi x}}\sin\left(x-\dfrac\pi4\right)$}
+  \ligne{Y}{Y_\nu}{-\frac{\Gamma(\nu)}{\pi}\left(\frac2x\right)^\nu}{$\sqrt{\dfrac{2}{\pi x}}\sin\left(x-\dfrac{\nu\pi}{2}-\dfrac\pi4\right)$}
+  \ligne{I}{I_\nu}{\frac{1}{\Gamma(\nu+1)}\left(\frac x2\right)^\nu}{$\dfrac{\e^{x}}{\sqrt{2\pi x}}$}
+  \ligne{K0}{K_0}{-\ln\frac x2-\gamma}{$\sqrt{\dfrac{\pi}{2x}}\;\e^{-x}$}
+  \ligne{K}{K_\nu}{\frac{\Gamma(\nu)}{2}\left(\frac2x\right)^\nu}{$\sqrt{\dfrac{\pi}{2x}}\;\e^{-x}$}
+  \ligne{j sphérique}{j_\ell}{\frac{x^\ell}{1\cdot3\cdot5\cdots(2\ell+1)}}{$\dfrac1x\sin\left(x-\dfrac{\ell\pi}{2}\right)$}
+  \texte{Loin, une onde cylindrique décroît en $\frac{1}{\sqrt r}$. Onde qui s'éloigne, en $\e^{+\ii\omega t}$ : $H_\nu^{(2)}=J_\nu-\ii\,Y_\nu\underset{x\to+\infty}{\sim}\sqrt{\frac{2}{\pi x}}\,\e^{-\ii\left(x-\frac{\nu\pi}{2}-\frac\pi4\right)}$ ; $H_\nu^{(1)}=J_\nu+\ii\,Y_\nu$ avec l'autre signe.}
+  \condition{$\nu\geq0$ ; $\nu>0$ pour les lignes $Y_\nu$ et $K_\nu$. À l'infini : $x\gg1$ et $x\gg\nu^2$.}
+  \avec{$\gamma\approx0{,}5772$, constante d'Euler ; $H_\nu^{(1)}$, $H_\nu^{(2)}$ fonctions de Hankel.}
+  \voir{bessel-series, bessel-equations, onde-em-solutions}
+  \motscles{asymptotique, équivalent, Hankel, onde cylindrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-zeros}{Zéros des fonctions de Bessel}
+  \nature{formule}
+  \formule{\begin{array}{c|cccc}J_n=0&k=1&k=2&k=3&k=4\\ \hline n=0&2{,}405&5{,}520&8{,}654&11{,}792\\ n=1&3{,}832&7{,}016&10{,}173&13{,}324\\ n=2&5{,}136&8{,}417&11{,}620&14{,}796\\ n=3&6{,}380&9{,}761&13{,}015&16{,}223\end{array}}
+  \formule{\begin{array}{c|cccc}J_n'=0&k=1&k=2&k=3&k=4\\ \hline n=0&3{,}832&7{,}016&10{,}173&13{,}324\\ n=1&1{,}841&5{,}331&8{,}536&11{,}706\\ n=2&3{,}054&6{,}706&9{,}969&13{,}170\\ n=3&4{,}201&8{,}015&11{,}346&14{,}586\end{array}}
+  \formule{\begin{array}{c|ccc}j_\ell=0&k=1&k=2&k=3\\ \hline \ell=0&\pi&2\pi&3\pi\\ \ell=1&4{,}493&7{,}725&10{,}904\\ \ell=2&5{,}763&9{,}095&12{,}323\end{array}}
+  \texte{Grands rangs, zéro de $J_n$, avec $b=\left(k+\frac n2-\frac14\right)\pi$ :}
+  \formule{j_{n,k}\simeq b-\frac{4n^2-1}{8\,b}}
+  \texte{Déjà juste à $0{,}2\,\%$ pour le premier zéro de $J_0$. L'écart entre deux zéros tend vers $\pi$.}
+  \avec{$j_{n,k}$ : $k$-ième zéro positif de $J_n$, à ne pas confondre avec $j_\ell$, sphérique. Zéro de $J_0'$ en $0$ non compté.}
+  \voir{membrane-modes, guide-circulaire, fibre-modes-lp, fourier-airy}
+  \motscles{racines, 2.405, 3.832, 1.841, coupure, McMahon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-integrales}{Fonctions de Bessel et intégrales}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Représentation intégrale}{}{J_n(x)=\frac1\pi\int_0^\pi\cos(n\theta-x\sin\theta)\,\dd\theta}{}
+  \ligne{Moyenne sur un tour}{}{J_0(x)=\frac{1}{2\pi}\int_0^{2\pi}\e^{\ii x\cos\theta}\,\dd\theta}{}
+  \ligne{Modifiée I}{}{I_n(x)=\frac1\pi\int_0^\pi\e^{x\cos\theta}\cos n\theta\,\dd\theta}{}
+  \ligne{Modifiée K}{}{K_\nu(x)=\int_0^{+\infty}\e^{-x\ch t}\ch(\nu t)\,\dd t}{}
+  \ligne{Primitive, disque}{}{\int_0^xt\,J_0(t)\,\dd t=x\,J_1(x)}{}
+  \ligne{Primitive, moment}{}{\int_0^xt^3\,J_0(t)\,\dd t=x^3J_1(x)-2x^2J_2(x)}{}
+  \ligne{Aire}{}{\int_0^{+\infty}J_n(t)\,\dd t=1}{}
+  \ligne{Aire, divisée par t}{}{\int_0^{+\infty}\frac{J_n(t)}{t}\,\dd t=\frac1n}{}
+  \ligne{Avec une exponentielle}{}{\int_0^{+\infty}\e^{-at}J_0(bt)\,\dd t=\frac{1}{\sqrt{a^2+b^2}}}{}
+  \ligne{Avec une gaussienne}{}{\int_0^{+\infty}\e^{-a^2t^2}J_0(bt)\,t\,\dd t=\frac{1}{2a^2}\,\e^{-\frac{b^2}{4a^2}}}{}
+  \condition{$n\in\N$, $n\geq1$ pour $\frac1n$ ; $x>0$ pour $K_\nu$ ; $a>0$, $b\geq0$.}
+  \voir{fourier-hankel, laplace-table-speciales, bessel-jacobi-anger}
+  \motscles{Hansen, représentation intégrale, primitive, disque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{bessel-orthogonalite}{Séries de Fourier-Bessel}
+  \nature{formule}
+  \texte{Sur un disque de rayon $R$, à $n$ fixé, une fonction de $r$ se décompose sur les $J_n(j_{n,k}\,r/R)$, nulles au bord :}
+  \formule{f(r)=\sum_{k=1}^{+\infty}c_k\,J_n\!\left(j_{n,k}\,\frac rR\right)\qquad c_k=\frac{2}{R^2\,J_{n+1}(j_{n,k})^2}\int_0^Rf(r)\,J_n\!\left(j_{n,k}\,\frac rR\right)r\,\dd r}
+  \formule{\int_0^RJ_n\!\left(j_{n,k}\,\frac rR\right)J_n\!\left(j_{n,k'}\,\frac rR\right)r\,\dd r=\begin{cases}\dfrac{R^2}{2}\,J_{n+1}(j_{n,k})^2&\text{si}\ k=k'\\0&\text{sinon}\end{cases}}
+  \texte{Le poids est $r$, celui des polaires. Bord libre, dérivée nulle : prendre les zéros $j'_{n,k}$ de $J_n'$, avec la norme}
+  \formule{\frac{R^2}{2}\left(1-\frac{n^2}{j_{n,k}'^{\,2}}\right)J_n(j'_{n,k})^2}
+  \texte{Dessin : à droite, la constante $1$, qui n'est pas nulle au bord ; les sommes y dépassent toujours, comme pour Gibbs.}
+  \condition{$f$ de carré intégrable avec le poids $r$. Bord libre et $n=0$ : ajouter la constante.}
+  \dessin[13cm]{Mathématiques/bessel_fourier}
+  \voir{ortho-decomposition, membrane-modes, technique-cylindre-refroidi, bessel-zeros}
+  \motscles{disque, développement, modes radiaux, conditions aux limites}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-jacobi-anger}{Développement de Jacobi-Anger}
+  \nature{formule}
+  \texte{Une exponentielle de sinus est une série de Fourier dont les coefficients sont des $J_n$ :}
+  \colonnes{Fonction}{Développement}{}
+  \ligne{Exponentielle de sinus}{\e^{\ii x\sin\theta}}{\sum_{n=-\infty}^{+\infty}J_n(x)\,\e^{\ii n\theta}}{}
+  \ligne{Exponentielle de cosinus}{\e^{\ii x\cos\theta}}{\sum_{n=-\infty}^{+\infty}\ii^n\,J_n(x)\,\e^{\ii n\theta}}{}
+  \ligne{Cosinus de sinus}{\cos(x\sin\theta)}{J_0(x)+2\sum_{k=1}^{+\infty}J_{2k}(x)\cos2k\theta}{}
+  \ligne{Sinus de sinus}{\sin(x\sin\theta)}{2\sum_{k=0}^{+\infty}J_{2k+1}(x)\sin(2k+1)\theta}{}
+  \ligne{Exponentielle réelle}{\e^{x\cos\theta}}{I_0(x)+2\sum_{n=1}^{+\infty}I_n(x)\cos n\theta}{}
+  \ligne{Un, avec t = 0}{1}{\sum_{n=-\infty}^{+\infty}J_n(x)}{}
+  \ligne{Un, par Parseval}{1}{\sum_{n=-\infty}^{+\infty}J_n(x)^2}{}
+  \ligne{Addition}{J_n(x+y)}{\sum_{k=-\infty}^{+\infty}J_k(x)\,J_{n-k}(y)}{}
+  \texte{Le deuxième développement, avec $x=-kr$, écrit une onde plane $\e^{-\ii kr\cos\theta}$ comme une somme d'ondes cylindriques.}
+  \voir{bessel-modulation-phase, serie-fourier-complexe, bessel-spheriques}
+  \motscles{série de Fourier, onde plane, ondes cylindriques, Jacobi, Anger}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-modulation-phase}{Spectre d'une modulation de phase}
+  \nature{formule}
+  \formule{\e^{\ii(\omega_0t+\beta\sin\Omega t)}=\sum_{n=-\infty}^{+\infty}J_n(\beta)\,\e^{\ii(\omega_0+n\Omega)t}}
+  \texte{Raies en $\omega_0+n\Omega$, de puissance $J_n(\beta)^2$, de somme $1$ : la modulation déplace la puissance, elle n'en ajoute pas.}
+  \formule{\begin{array}{c|l}\beta\ll1&\text{deux raies latérales de }\beta^2/4\text{ chacune}\\ 1{,}435&\text{porteuse et premières raies égales, }30\,\%\\ 1{,}841&\text{premières raies au plus haut, }33{,}9\,\%\\ 2{,}405&\text{porteuse éteinte}\end{array}}
+  \texte{Largeur occupée, règle de Carson, environ $99\,\%$ de la puissance :}
+  \formule{\Delta\omega\simeq2\,(\beta+1)\,\Omega}
+  \texte{Modulation de fréquence d'excursion $\Delta\omega_{\max}$ : $\beta=\Delta\omega_{\max}/\Omega$.}
+  \avec{$\beta$ indice de modulation, en rad ; $\Omega$ pulsation du signal modulant, sinusoïdal.}
+  \dessin{Mathématiques/bessel_modulation}
+  \voir{bessel-jacobi-anger, reseau-efficacite}
+  \motscles{FM, bandes latérales, porteuse, Carson, modulateur électro-optique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-modifiees}{Fonctions de Bessel modifiées}
+  \nature{formule}
+  \texte{Ce que deviennent $J$ et $Y$ quand l'onde est évanescente ou que le phénomène diffuse :}
+  \formule{\lap f=\kappa^2f\ \Rightarrow\ f=\left[A\,I_m(\kappa r)+B\,K_m(\kappa r)\right]\e^{\ii m\theta}}
+  \formule{\begin{array}{c|cccc}x&I_0&I_1&K_0&K_1\\ \hline 0{,}5&1{,}063&0{,}258&0{,}924&1{,}656\\ 1&1{,}266&0{,}565&0{,}421&0{,}602\\ 2&2{,}280&1{,}591&0{,}114&0{,}140\\ 3&4{,}881&3{,}953&0{,}035&0{,}040\end{array}}
+  \texte{$I$ dedans, $K$ dehors : gaine d'une fibre, ailette circulaire, potentiel écranté autour d'un fil. Au loin, $K_m$ tombe en $\e^{-\kappa r}/\sqrt r$.}
+  \avec{$\kappa>0$, inverse d'une longueur. $I_0$ donne aussi la norme de $\e^{x\cos\theta}$ : $\int_0^{2\pi}\e^{x\cos\theta}\,\dd\theta=2\pi\,I_0(x)$.}
+  \dessin{Mathématiques/bessel_modifiees}
+  \voir{bessel-equations, fibre-modes-lp, bessel-limites}
+  \motscles{évanescent, gaine, diffusion, écrantage, MacDonald}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{bessel-spheriques}{Fonctions de Bessel sphériques}
+  \nature{formule}
+  \formule{j_\ell(x)=\sqrt{\frac{\pi}{2x}}\,J_{\ell+1/2}(x)=(-x)^\ell\left(\frac1x\,\frac{\dd}{\dd x}\right)^{\ell}\frac{\sin x}{x}}
+  \colonnes{Ordre}{Régulière $j_\ell(x)$}{Infinie en 0 $y_\ell(x)$}
+  \ligne{Ordre 0}{0}{\frac{\sin x}{x}}{$-\dfrac{\cos x}{x}$}
+  \ligne{Ordre 1}{1}{\frac{\sin x}{x^2}-\frac{\cos x}{x}}{$-\dfrac{\cos x}{x^2}-\dfrac{\sin x}{x}$}
+  \ligne{Ordre 2}{2}{\left(\frac{3}{x^3}-\frac1x\right)\sin x-\frac{3\cos x}{x^2}}{$\left(\dfrac1x-\dfrac3{x^3}\right)\cos x-\dfrac{3\sin x}{x^2}$}
+  \texte{Partie radiale de $\lap f+k^2f=0$ en sphériques : $f=j_\ell(kr)\,Y_\ell^m(\theta,\varphi)$. Onde plane en ondes sphériques (Rayleigh) :}
+  \formule{\e^{-\ii\vv k\cdot\vv r}=\sum_{\ell=0}^{+\infty}(2\ell+1)\,(-\ii)^\ell\,j_\ell(kr)\,P_\ell(\cos\gamma)}
+  \formule{\int_0^Rj_\ell\!\left(z_{\ell,k}\,\frac rR\right)^2r^2\,\dd r=\frac{R^3}{2}\,j_{\ell+1}(z_{\ell,k})^2}
+  \avec{$\gamma$ angle entre $\vv k$ et $\vv r$ ; avec $\e^{+\ii\vv k\cdot\vv r}$, prendre $\ii^\ell$ ; $z_{\ell,k}$ $k$-ième zéro de $j_\ell$. Puits sphérique infini : $E=\frac{\hbar^2z_{\ell,k}^2}{2mR^2}$.}
+  \dessin[13cm]{Mathématiques/bessel_spheriques}
+  \voir{bessel-zeros, harmoniques-spheriques, fourier-3d}
+  \motscles{ondes partielles, diffusion, puits sphérique, cavité, demi-entier, Mie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{bessel-peau-fil}{Effet de peau dans un fil rond}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Où}
+  \ligne{Densité de courant}{}{\frac{\underline j(r)}{\underline j(a)}=\frac{J_0(\underline k\,r)}{J_0(\underline k\,a)}}{$\underline k=\dfrac{1-\jj}{\delta}$}
+  \ligne{Impédance}{}{\frac{\underline Z}{R_0}=\frac{\underline k\,a}{2}\,\frac{J_0(\underline k\,a)}{J_1(\underline k\,a)}}{}
+  \ligne{Résistance, fil fin}{}{\frac{R}{R_0}\simeq1+\frac{1}{48}\left(\frac a\delta\right)^4}{$a<\delta$}
+  \ligne{Résistance, gros fil}{}{\frac{R}{R_0}\simeq\frac{a}{2\,\delta}+\frac14}{$a>2\,\delta$}
+  \formule{\begin{array}{c|cccccc}a/\delta&1&1{,}5&2&3&5&10\\ \hline R/R_0&1{,}02&1{,}10&1{,}26&1{,}77&2{,}77&5{,}26\end{array}}
+  \texte{En dessous de $a=\delta$, rien à craindre. Au-delà, seule une couronne d'épaisseur $\delta$ conduit : fils divisés (Litz), tubes creux, dépôt d'argent. Dessin : $\abs{\underline j}$ dans la section, blanc comme au bord, noir nul.}
+  \avec{$a$ rayon du fil, $\delta=\sqrt{\frac{2}{\mu_0\gamma\omega}}$ ; $\underline j$ densité de courant ; $R_0=\frac{\ell}{\gamma\pi a^2}$ résistance en continu, $\underline Z=R+\jj L_i\omega$ avec la seule inductance interne ; convention $\e^{+\jj\omega t}$. Cuivre : $\delta=9{,}2$ mm à $50$ Hz, $0{,}21$ mm à $100$ kHz.}
+  \dessin[13cm]{Mathématiques/bessel_peau}
+  \voir{onde-em-effet-de-peau, bessel-equations}
+  \motscles{fil de Litz, résistance alternative, conducteur cylindrique, courant de surface}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bessel-usages}{Où servent les fonctions de Bessel}
+  \nature{formule}
+  \colonnes{Situation}{Formule}{Zéro ou valeur utile}
+  \ligne{Tache d'Airy}{}{\left(\frac{2\,J_1(x)}{x}\right)^2}{$3{,}832$, d'où $1{,}22\,\lambda/D$}
+  \ligne{Fibre monomode}{}{J_\ell\left(\frac{u\,r}{a}\right)\ \text{puis}\ K_\ell\left(\frac{w\,r}{a}\right)}{$V<2{,}405$}
+  \ligne{Membrane circulaire}{}{J_m\left(j_{m,k}\,\frac rR\right)\cos m\theta}{$2{,}405$ ; $3{,}832$ ; $5{,}136$}
+  \ligne{Guide circulaire}{}{J_1'(\chi)=0}{$1{,}841$}
+  \ligne{Modulation de phase}{}{J_n(\beta)^2}{porteuse éteinte à $2{,}405$}
+  \ligne{Réseau de phase sinusoïdal}{}{J_1(\varphi_m)^2}{$33{,}9\,\%$ à $1{,}841$}
+  \ligne{Effet de peau, fil rond}{}{J_0\left(\frac{(1-\jj)\,r}{\delta}\right)}{argument complexe}
+  \ligne{Faisceau de Bessel, sans diffraction}{}{J_0(k_\perp r)\,\e^{-\ii k_zz}}{tache $2{,}405/k_\perp$}
+  \ligne{Barreau qui refroidit}{}{J_0\left(j_{0,k}\frac rR\right)\e^{-D\,j_{0,k}^2\,t/R^2}}{$\tau=\dfrac{R^2}{5{,}78\,D}$}
+  \texte{Le signe commun : un cercle, un laplacien, et une onde ou une diffusion.}
+  \avec{Airy : $x=\frac{\pi D\sin\theta}{\lambda}$, $D$ diamètre ; fibre : $a$ rayon du cœur, $u^2+w^2=V^2$ ; guide de rayon $a$ : $\chi=\frac{2\pi a}{\lambda_c}$ ; $\beta$, $\varphi_m$ amplitudes de phase en rad ; barreau : $D$ diffusivité, $\tau$ du premier mode.}
+  \voir{fourier-airy, fibre-modes-lp, membrane-modes, guide-circulaire, bessel-modulation-phase, reseau-efficacite}
+  \motscles{applications, Airy, fibre, tambour, cylindre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Autres fonctions spéciales}
+
+\begin{fiche}{primitives-speciales}{Primitives qui sortent des fonctions usuelles}
+  \nature{formule}
+  \colonnes{Intégrale}{Fonction spéciale}{Nom}
+  \ligne{Gaussienne}{\int_0^x\e^{-t^2}\,\dd t}{\frac{\sqrt\pi}{2}\,\operatorname{erf}x}{erreur}
+  \ligne{Exponentielle de t carré}{\int_0^x\e^{t^2}\,\dd t}{\e^{x^2}\,D(x)}{Dawson}
+  \ligne{Sinus sur t}{\int_0^x\frac{\sin t}{t}\,\dd t}{\operatorname{Si}(x)}{sinus intégral}
+  \ligne{Exponentielle sur t}{\int_x^{+\infty}\frac{\e^{-t}}{t}\,\dd t}{E_1(x)}{exponentielle intégrale}
+  \ligne{Un sur logarithme}{\int_0^x\frac{\dd t}{\ln t}}{\operatorname{li}(x)}{logarithme intégral}
+  \ligne{Cosinus de t carré}{\int_0^x\cos t^2\,\dd t}{\sqrt{\frac\pi2}\;C\!\left(x\sqrt{\tfrac2\pi}\right)}{Fresnel}
+  \ligne{Puissance et exponentielle}{\int_0^xt^{a-1}\,\e^{-t}\,\dd t}{\gamma(a,x)}{gamma incomplète}
+  \ligne{Racine d'un degré 3 ou 4}{\int_0^\varphi\frac{\dd u}{\sqrt{1-k^2\sin^2u}}}{F(\varphi,k)}{elliptique}
+  \ligne{Logarithme sur t}{-\int_0^x\frac{\ln(1-t)}{t}\,\dd t}{\operatorname{Li}_2(x)=\sum_{n=1}^{+\infty}\frac{x^n}{n^2}}{dilogarithme}
+  \texte{Aucune de ces primitives ne s'écrit avec puissances, exponentielles, logarithmes et fonctions trigonométriques : inutile de chercher.}
+  \condition{$a>0$ non entier et $0<k<1$ : sinon la primitive est usuelle. $x>0$ pour $E_1$ ; $x<1$, ou valeur principale en $t=1$, pour $\operatorname{li}$ ; $\abs x\leq1$ pour la série.}
+  \voir{integrale-fonction-erreur, sinus-integral, fresnel-fonctions, elliptiques-completes}
+  \motscles{primitive impossible, Liouville, non élémentaire, erf, Si, li}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sinus-cardinal}{Sinus cardinal}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Écriture}{Formule}{}
+  \ligne{Définition}{}{\operatorname{sinc}x=\frac{\sin x}{x}\qquad\operatorname{sinc}0=1}{}
+  \ligne{Série}{}{\operatorname{sinc}x=\sum_{k=0}^{+\infty}\frac{(-1)^k\,x^{2k}}{(2k+1)!}}{}
+  \ligne{Produit sur les zéros}{}{\operatorname{sinc}x=\prod_{k=1}^{+\infty}\left(1-\frac{x^2}{k^2\pi^2}\right)}{}
+  \ligne{Produit de cosinus}{}{\operatorname{sinc}x=\prod_{k=1}^{+\infty}\cos\frac{x}{2^k}}{}
+  \ligne{Aire}{}{\int_{-\infty}^{+\infty}\operatorname{sinc}x\,\dd x=\int_{-\infty}^{+\infty}\operatorname{sinc}^2x\,\dd x=\pi}{}
+  \formule{\begin{array}{c|ccc}&\operatorname{sinc}x&\operatorname{sinc}^2x&\text{en}\\ \hline \text{zéros}&0&0&\pm\pi,\,\pm2\pi\ldots\\ \text{mi-hauteur}&0{,}5&&\pm1{,}895\\ \text{mi-hauteur}&&0{,}5&\pm1{,}392\\ \text{premier rebond}&-0{,}217&4{,}7\,\%&\pm4{,}493\\ \text{deuxième}&0{,}128&1{,}6\,\%&\pm7{,}725\end{array}}
+  \texte{Extrémums : solutions de $\tan x=x$. Les $\operatorname{sinc}\bigl(\pi(t-n)\bigr)$, $n\in\Z$, sont orthonormés : la base des signaux échantillonnés.}
+  \avec{piège : en traitement du signal et dans les logiciels, $\operatorname{sinc}x=\frac{\sin\pi x}{\pi x}$, nul aux entiers.}
+  \dessin{Mathématiques/speciale_sinc}
+  \voir{fourier-table-bornes, diffraction-fente, echantillonnage-interpolation}
+  \motscles{sinc, fente, porte, lobes, Shannon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sinus-integral}{Sinus intégral, cosinus intégral, exponentielle intégrale}
+  \nature{formule}
+  \colonnes{Fonction}{Définition et série}{Limite, équivalent}
+  \ligne{Sinus intégral}{\operatorname{Si}(x)}{\int_0^x\frac{\sin t}{t}\,\dd t=\sum_{k=0}^{+\infty}\frac{(-1)^k\,x^{2k+1}}{(2k+1)\,(2k+1)!}}{$\dfrac\pi2-\dfrac{\cos x}{x}$}
+  \ligne{Cosinus intégral}{\operatorname{Ci}(x)}{-\int_x^{+\infty}\frac{\cos t}{t}\,\dd t=\gamma+\ln x+\sum_{k=1}^{+\infty}\frac{(-1)^k\,x^{2k}}{2k\,(2k)!}}{$\dfrac{\sin x}{x}$}
+  \ligne{Exponentielle intégrale}{E_1(x)}{\int_x^{+\infty}\frac{\e^{-t}}{t}\,\dd t=-\gamma-\ln x-\sum_{k=1}^{+\infty}\frac{(-x)^k}{k\,k!}}{$\dfrac{\e^{-x}}{x}$}
+  \ligne{Exponentielle intégrale, autre forme}{\operatorname{Ei}(x)}{\gamma+\ln x+\sum_{k=1}^{+\infty}\frac{x^k}{k\,k!}}{$\dfrac{\e^{x}}{x}$}
+  \formule{\operatorname{li}(x)=\int_0^x\frac{\dd t}{\ln t}=\operatorname{Ei}(\ln x)}
+  \texte{$\operatorname{Si}(\pi)=1{,}852$, son maximum, donne le dépassement de Gibbs. $\operatorname{Ci}$ sert aux antennes, $E_1$ aux puits et aux nappes, $\operatorname{li}(x)$ aux nombres premiers : elle en prévoit $78\,628$ jusqu'à $10^6$, il y en a $78\,498$.}
+  \condition{$x>0$ ; dernière colonne : $x\to+\infty$. $\operatorname{Ei}$ et $\operatorname{li}$ : valeurs principales.}
+  \avec{$\gamma\approx0{,}5772$, constante d'Euler.}
+  \dessin{Mathématiques/speciale_si_ci}
+  \voir{serie-fourier-gibbs, primitives-speciales, integrale-valeur-principale}
+  \motscles{Si, Ci, Ei, E1, li, Gibbs, antenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fresnel-fonctions}{Intégrales de Fresnel}
+  \nature{formule}
+  \colonnes{Fonction}{Définition et série}{Quand $x\to+\infty$}
+  \ligne{C, cosinus}{C(x)}{\int_0^x\cos\frac{\pi t^2}{2}\,\dd t=\sum_{n=0}^{+\infty}\frac{(-1)^n\left(\frac\pi2\right)^{2n}}{(2n)!\,(4n+1)}\,x^{4n+1}}{$\dfrac12+\dfrac{1}{\pi x}\sin\dfrac{\pi x^2}{2}$}
+  \ligne{S, sinus}{S(x)}{\int_0^x\sin\frac{\pi t^2}{2}\,\dd t=\sum_{n=0}^{+\infty}\frac{(-1)^n\left(\frac\pi2\right)^{2n+1}}{(2n+1)!\,(4n+3)}\,x^{4n+3}}{$\dfrac12-\dfrac{1}{\pi x}\cos\dfrac{\pi x^2}{2}$}
+  \formule{C(x)+\ii\,S(x)=\frac{1+\ii}{2}\,\operatorname{erf}\left(\frac{\sqrt\pi}{2}\,(1-\ii)\,x\right)}
+  \texte{Impaires, maximums $C(1)=0{,}780$ et $S(\sqrt2)=0{,}714$. Le point $\bigl(C(x),S(x)\bigr)$ décrit la spirale de Cornu, ou clothoïde ; $x$ est la longueur parcourue.}
+  \avec{autre définition courante, sans $\frac\pi2$ : $\int_0^x\cos t^2\,\dd t$, de limite $\sqrt{\frac\pi8}=0{,}627$.}
+  \dessin{Mathématiques/speciale_fresnel}
+  \voir{galerie-clothoide, diffraction-bord-ecran, integrale-valeurs}
+  \motscles{Cornu, clothoïde, diffraction, chirp, phase stationnaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{airy-fonctions}{Fonctions d'Airy $\operatorname{Ai}$ et $\operatorname{Bi}$}
+  \nature{formule}
+  \texte{Solutions de $y''=x\,y$ : oscillent d'un côté, exponentielles de l'autre.}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Intégrale}{}{\operatorname{Ai}(x)=\frac1\pi\int_0^{+\infty}\cos\left(\frac{t^3}{3}+x\,t\right)\dd t}{}
+  \ligne{Ai, vers la droite}{}{\operatorname{Ai}(x)\underset{x\to+\infty}{\sim}\frac{\e^{-\frac23x^{3/2}}}{2\sqrt\pi\,x^{1/4}}}{}
+  \ligne{Bi, vers la droite}{}{\operatorname{Bi}(x)\underset{x\to+\infty}{\sim}\frac{\e^{\frac23x^{3/2}}}{\sqrt\pi\,x^{1/4}}}{}
+  \ligne{Ai, vers la gauche}{}{\operatorname{Ai}(-x)\simeq\frac{1}{\sqrt\pi\,x^{1/4}}\,\sin\left(\frac23\,x^{3/2}+\frac\pi4\right)}{}
+  \ligne{En zéro}{}{\operatorname{Ai}(0)=\frac{1}{3^{2/3}\,\Gamma(2/3)}\approx0{,}355}{}
+  \ligne{Pente en zéro}{}{\operatorname{Ai}'(0)=-\frac{1}{3^{1/3}\,\Gamma(1/3)}\approx-0{,}259}{}
+  \ligne{Zéros}{}{a_1=-2{,}338\quad a_2=-4{,}088\quad a_3=-5{,}521}{}
+  \ligne{Zéro de rang n}{}{a_n\simeq-\left[\frac{3\pi\,(4n-1)}{8}\right]^{2/3}}{}
+  \ligne{Avec Bessel}{}{\operatorname{Ai}(x)=\frac1\pi\sqrt{\frac x3}\;K_{1/3}\left(\frac23\,x^{3/2}\right)}{}
+  \texte{C'est une onde face à une pente : point de rebroussement (WKB), arc-en-ciel, caustique. Bille quantique sur un miroir : $E_n=\abs{a_n}\left(\frac{m\,g^2\hbar^2}{2}\right)^{1/3}$ ; un neutron, $1{,}4$ peV et $14$ microns de haut.}
+  \condition{$x\to+\infty$ pour les équivalents, $x>0$ avec Bessel.}
+  \dessin{Mathématiques/speciale_airy}
+  \voir{equadiff-serie-entiere, bessel-equations}
+  \motscles{Ai, Bi, caustique, arc-en-ciel, WKB, neutron}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elliptiques-completes}{Intégrales elliptiques complètes}
+  \nature{formule}
+  \formule{K(k)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2u}}=\frac\pi2\sum_{n=0}^{+\infty}\left[\frac{(2n)!}{4^n\,(n!)^2}\right]^2k^{2n}}
+  \formule{E(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2u}\;\dd u=\frac\pi2\sum_{n=0}^{+\infty}\left[\frac{(2n)!}{4^n\,(n!)^2}\right]^2\frac{k^{2n}}{1-2n}}
+  \formule{\begin{array}{c|cccccc}k&0&0{,}5&0{,}707&0{,}9&0{,}99&1\\ \hline K&1{,}571&1{,}686&1{,}854&2{,}281&3{,}357&+\infty\\ E&1{,}571&1{,}467&1{,}351&1{,}172&1{,}028&1\end{array}}
+  \colonnes{Propriété}{Formule}{}
+  \ligne{K, près de k = 1}{}{K\simeq\ln\frac{4}{\sqrt{1-k^2}}}{}
+  \ligne{Dérivée de K}{}{\frac{\dd K}{\dd k}=\frac{E}{k(1-k^2)}-\frac Kk}{}
+  \ligne{Dérivée de E}{}{\frac{\dd E}{\dd k}=\frac{E-K}{k}}{}
+  \ligne{Moyenne arithmético-géométrique}{}{K(k)=\frac{\pi}{2\,M\!\left(1,\sqrt{1-k^2}\right)}}{}
+  \ligne{Périmètre de l'ellipse}{}{4\,a\,E(e)}{}
+  \texte{La période du pendule, second graphe, est $\frac2\pi K\!\left(\sin\frac{\theta_0}2\right)$ fois celle des petites oscillations. Piège : beaucoup de logiciels attendent $m=k^2$.}
+  \avec{$0\leq k<1$ ; $M(a,b)$ : limite commune de $a\leftarrow\frac{a+b}2$, $b\leftarrow\sqrt{ab}$, dix chiffres en quatre tours ; $a$ demi-grand axe, $e$ excentricité.}
+  \dessin{Mathématiques/speciale_elliptiques}
+  \voir{nonlineaire-pendule-exact, magnetostatique-spire-hors-axe, elliptiques-jacobi}
+  \motscles{K, E, Legendre, pendule, ellipse, AGM}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elliptiques-jacobi}{Fonctions elliptiques de Jacobi}
+  \nature{formule}
+  \niveau{M}
+  \texte{Des sinus et cosinus déformés : on inverse $u=\int_0^\varphi\frac{\dd\theta}{\sqrt{1-k^2\sin^2\theta}}$ et on pose}
+  \formule{\operatorname{sn}u=\sin\varphi\qquad\operatorname{cn}u=\cos\varphi\qquad\operatorname{dn}u=\sqrt{1-k^2\sin^2\varphi}}
+  \colonnes{Dérivée}{Équation vérifiée par $y$}{$k\to0$ ; $k\to1$}
+  \ligne{sn}{\operatorname{sn}'=\operatorname{cn}\operatorname{dn}}{y=\operatorname{sn}\ :\quad y''=-(1+k^2)\,y+2k^2y^3}{$\sin u$ ; $\th u$}
+  \ligne{cn}{\operatorname{cn}'=-\operatorname{sn}\operatorname{dn}}{y=\operatorname{cn}\ :\quad y''=-(1-2k^2)\,y-2k^2y^3}{$\cos u$ ; $\dfrac{1}{\ch u}$}
+  \ligne{dn}{\operatorname{dn}'=-k^2\operatorname{sn}\operatorname{cn}}{y=\operatorname{dn}\ :\quad y''=(2-k^2)\,y-2y^3}{$1$ ; $\dfrac{1}{\ch u}$}
+  \texte{Périodes : $4K(k)$ pour $\operatorname{sn}$ et $\operatorname{cn}$, $2K(k)$ pour $\operatorname{dn}$. Solutions exactes du pendule, des oscillateurs à raideur cubique et des trains d'ondes non linéaires ; $k=1$ donne le soliton.}
+  \condition{$0\leq k<1$.}
+  \dessin{Mathématiques/speciale_jacobi}
+  \voir{elliptiques-completes, nonlineaire-pendule-exact, nonlineaire-duffing}
+  \motscles{sn, cn, dn, cnoïdale, Duffing, soliton, pendule exact}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gamma-prolongement}{Fonction gamma : prolongement, duplication, digamma}
+  \nature{formule}
+  \colonnes{Relation}{Formule}{}
+  \ligne{Vers les réels négatifs}{}{\Gamma(x)=\frac{\Gamma(x+n+1)}{x\,(x+1)\cdots(x+n)}}{}
+  \ligne{Demi-entiers négatifs}{}{\Gamma\!\left(\tfrac12-n\right)=\frac{(-4)^n\,n!}{(2n)!}\,\sqrt\pi}{}
+  \ligne{Près d'un pôle}{}{\Gamma(x)\underset{x\to-n}{\sim}\frac{(-1)^n}{n!\,(x+n)}}{}
+  \ligne{Duplication de Legendre}{}{\Gamma(x)\,\Gamma\!\left(x+\tfrac12\right)=2^{1-2x}\sqrt\pi\;\Gamma(2x)}{}
+  \ligne{Produit de Weierstrass}{}{\frac{1}{\Gamma(x)}=x\,\e^{\gamma x}\prod_{n=1}^{+\infty}\left(1+\frac xn\right)\e^{-x/n}}{}
+  \ligne{Digamma}{}{\psi(x)=\frac{\Gamma'(x)}{\Gamma(x)}}{}
+  \ligne{Digamma, de proche en proche}{}{\psi(x+1)=\psi(x)+\frac1x}{}
+  \ligne{Digamma aux entiers}{}{\psi(n+1)=-\gamma+\sum_{k=1}^{n}\frac1k}{}
+  \ligne{Gamma incomplète}{}{\Gamma(n+1,x)=\int_x^{+\infty}t^n\,\e^{-t}\,\dd t=n!\,\e^{-x}\sum_{k=0}^{n}\frac{x^k}{k!}}{}
+  \texte{$\Gamma(-\frac12)=-2\sqrt\pi$ ; $\Gamma(-\frac32)=\frac43\sqrt\pi$ ; $\psi(1)=-\gamma$. Pôles en $0,-1,-2,\dots$ ; $\Gamma$ ne s'annule jamais. La relation des compléments vaut pour tout $x$ non entier.}
+  \condition{$x$ et $x+k$ non nuls ; $n\in\N$.}
+  \avec{$\gamma\approx0{,}5772$, constante d'Euler.}
+  \dessin{Mathématiques/speciale_gamma}
+  \voir{integrale-gamma, integrale-gamma-valeurs, integrale-beta}
+  \motscles{pôle, Weierstrass, digamma, incomplète, factorielle négative}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{erreur-complements}{Fonction d'erreur : développement à l'infini, Dawson}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Loin}{}{\operatorname{erfc}x\simeq\frac{\e^{-x^2}}{x\sqrt\pi}\left(1+\sum_{k\geq1}(-1)^k\,\frac{1\cdot3\cdots(2k-1)}{(2x^2)^k}\right)}{}
+  \ligne{Moitié}{}{\operatorname{erf}x=\tfrac12\ \Leftrightarrow\ x\approx0{,}4769}{}
+  \ligne{Primitive, diffusion}{}{\int_x^{+\infty}\operatorname{erfc}t\,\dd t=\frac{\e^{-x^2}}{\sqrt\pi}-x\,\operatorname{erfc}x}{}
+  \ligne{Dawson}{}{D(x)=\e^{-x^2}\int_0^x\e^{t^2}\,\dd t}{}
+  \ligne{Dérivée de Dawson}{}{D'(x)=1-2x\,D(x)}{}
+  \ligne{Faddeeva}{}{\mathrm w(z)=\e^{-z^2}\operatorname{erfc}(-\ii z)}{}
+  \ligne{Faddeeva, x réel}{}{\mathrm w(x)=\e^{-x^2}+\frac{2\ii}{\sqrt\pi}\,D(x)}{}
+  \texte{La série ne converge pas : s'arrêter au plus petit terme. Dawson : maximum $0{,}541$ en $x=0{,}924$, puis $\frac{1}{2x}$.}
+  \condition{première ligne : $x\gg1$.}
+  \voir{integrale-erreur-serie, integrale-fonction-erreur, profil-voigt}
+  \motscles{erfc, asymptotique, Faddeeva, plasma, ierfc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{profil-voigt}{Profil de Voigt}
+  \nature{formule}
+  \niveau{M}
+  \texte{Raie élargie à la fois par une gaussienne (Doppler) et une lorentzienne (collisions, durée de vie) : leur convolution.}
+  \formule{V(x)=\frac{\operatorname{Re}\,\mathrm w(z)}{\sigma\sqrt{2\pi}}\qquad z=\frac{x+\ii\,\gamma}{\sigma\sqrt2}}
+  \texte{Largeur totale à mi-hauteur, à $0{,}03\,\%$ près :}
+  \formule{\Delta_V\simeq0{,}5346\,\Delta_L+\sqrt{0{,}2166\,\Delta_L^2+\Delta_G^2}}
+  \texte{Le cœur ressemble à la gaussienne, les ailes à la lorentzienne, qui tombe seulement en $\frac{1}{x^2}$.}
+  \avec{$\sigma$ écart type de la gaussienne, $\Delta_G=2\sqrt{2\ln2}\;\sigma$ ; $\gamma$ demi-largeur de la lorentzienne, $\Delta_L=2\gamma$ ; $\mathrm w$ fonction de Faddeeva ; aire de $V$ : $1$. Graphe : $\Delta_L=\Delta_G$, largeur finale commune $w$.}
+  \dessin{Mathématiques/speciale_voigt}
+  \voir{erreur-complements, fourier-convolution}
+  \motscles{raie spectrale, Doppler, élargissement, spectroscopie, convolution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lambert-w}{Fonction W de Lambert}
+  \nature{formule}
+  \texte{Réciproque de $w\mapsto w\,\e^w$ : elle résout les équations où l'inconnue est dans l'exponentielle et dehors.}
+  \formule{w\,\e^w=x\iff w=W(x)}
+  \formule{W_0(x)=\sum_{n=1}^{+\infty}\frac{(-n)^{n-1}}{n!}\,x^n=x-x^2+\frac32\,x^3-\cdots\qquad\left(\abs x<\frac1\e\right)}
+  \colonnes{Équation}{Solution}{}
+  \ligne{Affine et exponentielle}{x=a+b\,\e^{cx}}{x=a-\frac1c\,W\!\left(-b\,c\,\e^{ac}\right)}{}
+  \ligne{Produit}{x\,a^x=b}{x=\frac{W(b\ln a)}{\ln a}}{}
+  \ligne{Loi de Wien}{(5-x)\,\e^x=5}{x=5+W_0(-5\,\e^{-5})\approx4{,}965}{}
+  \ligne{Diode et résistance en série}{I=I_s\left(\e^{\frac{U-RI}{V_T}}-1\right)}{I=\frac{V_T}{R}\,W_0\!\left(\frac{R\,I_s}{V_T}\,\e^{\frac{U+R\,I_s}{V_T}}\right)-I_s}{}
+  \texte{$W(1)=0{,}567$, $W(\e)=1$. Pour $-\frac1\e<x<0$, deux solutions : $W_0\geq-1$ et $W_{-1}\leq-1$ ; les deux répondent à l'équation, le problème choisit.}
+  \formule{W'(x)=\frac{W(x)}{x\,\bigl(1+W(x)\bigr)}}
+  \avec{$V_T$ tension thermique, $26$ mV à $300$ K ; $b\neq0$, $c\neq0$ ; $a>0$, $a\neq1$ dans la deuxième ligne.}
+  \dessin{Mathématiques/speciale_lambert}
+  \voir{rayonnement-wien}
+  \motscles{équation transcendante, exponentielle, Wien, diode, omega}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hypergeometrique}{Série hypergéométrique}
+  \nature{formule}
+  \niveau{M}
+  \texte{Une seule série qui contient presque toutes les autres :}
+  \formule{{}_2F_1(a,b\,;c\,;x)=\sum_{n=0}^{+\infty}\frac{(a)_n\,(b)_n}{(c)_n}\,\frac{x^n}{n!}\qquad{}_1F_1(a\,;c\,;x)=\sum_{n=0}^{+\infty}\frac{(a)_n}{(c)_n}\,\frac{x^n}{n!}}
+  \colonnes{Fonction}{Écriture hypergéométrique}{}
+  \ligne{Legendre}{P_n(x)}{{}_2F_1\!\left(-n,n+1\,;1\,;\tfrac{1-x}{2}\right)}{}
+  \ligne{Tchebychev}{T_n(x)}{{}_2F_1\!\left(-n,n\,;\tfrac12\,;\tfrac{1-x}{2}\right)}{}
+  \ligne{Laguerre associé}{L_n^{(\alpha)}(x)}{\binom{n+\alpha}{n}\,{}_1F_1(-n\,;\alpha+1\,;x)}{}
+  \ligne{Hermite, degré pair}{H_{2n}(x)}{(-1)^n\,\frac{(2n)!}{n!}\,{}_1F_1\!\left(-n\,;\tfrac12\,;x^2\right)}{}
+  \ligne{Elliptique}{K(k)}{\frac\pi2\,{}_2F_1\!\left(\tfrac12,\tfrac12\,;1\,;k^2\right)}{}
+  \ligne{Erreur}{\operatorname{erf}x}{\frac{2x}{\sqrt\pi}\,{}_1F_1\!\left(\tfrac12\,;\tfrac32\,;-x^2\right)}{}
+  \ligne{Logarithme}{\ln(1+x)}{x\,{}_2F_1(1,1\,;2\,;-x)}{}
+  \ligne{Arc tangente}{\arctan x}{x\,{}_2F_1\!\left(\tfrac12,1\,;\tfrac32\,;-x^2\right)}{}
+  \texte{$a=-n$, entier négatif : la série s'arrête, c'est un polynôme de degré $n$.}
+  \condition{${}_2F_1$ : $\abs x<1$, ou série finie ; ${}_1F_1$ : tout $x$ ; $c\notin\{0,-1,-2,\dots\}$.}
+  \avec{$(a)_n=a(a+1)\cdots(a+n-1)=\frac{\Gamma(a+n)}{\Gamma(a)}$, et $(a)_0=1$.}
+  \voir{polynomes-orthogonaux-jacobi, elliptiques-completes}
+  \motscles{Gauss, Kummer, confluente, Pochhammer, unification}
+  \ajout
+\end{fiche}
+
+\Rubrique{Quadrature de Gauss}
+
+\begin{fiche}{quadrature-gauss}{Quadrature de Gauss}
+  \nature{formule}
+  \formule{\int_a^bf(x)\,w(x)\,\dd x\simeq\sum_{i=1}^{n}w_i\,f(x_i)}
+  \texte{$x_i$ : zéros du polynôme orthogonal de degré $n$ pour le poids $w$. Exact pour tout polynôme de degré $\leq2n-1$ ; aucune formule à $n$ points ne fait mieux.}
+  \colonnes{Poids}{Points et poids $w_i$}{Écart}
+  \ligne{Legendre}{1\ \text{sur}\ [-1\,;1]}{P_n(x_i)=0\qquad w_i=\frac{2}{(1-x_i^2)\,P_n'(x_i)^2}}{$\dfrac{2^{2n+1}(n!)^4}{(2n+1)\,(2n)!^3}\,f^{(2n)}(\xi)$}
+  \ligne{Tchebychev}{\frac{1}{\sqrt{1-x^2}}}{x_i=\cos\frac{(2i-1)\,\pi}{2n}\qquad w_i=\frac\pi n}{$\dfrac{2\,\pi}{4^n\,(2n)!}\,f^{(2n)}(\xi)$}
+  \ligne{Laguerre}{\e^{-x}\ \text{sur}\ [0\,;+\infty[}{L_n(x_i)=0\qquad w_i=\frac{x_i}{(n+1)^2\,L_{n+1}(x_i)^2}}{$\dfrac{(n!)^2}{(2n)!}\,f^{(2n)}(\xi)$}
+  \ligne{Hermite}{\e^{-x^2}\ \text{sur}\ \R}{H_n(x_i)=0\qquad w_i=\frac{2^{n-1}\,n!\,\sqrt\pi}{n^2\,H_{n-1}(x_i)^2}}{$\dfrac{n!\,\sqrt\pi}{2^n\,(2n)!}\,f^{(2n)}(\xi)$}
+  \texte{Sur un segment quelconque, poids $1$ :}
+  \formule{\int_a^bf(x)\,\dd x\simeq\frac{b-a}{2}\sum_{i=1}^{n}w_i\,f\!\left(\frac{a+b}{2}+\frac{b-a}{2}\,x_i\right)}
+  \texte{Graphe : $\int_0^1\e^{-x^2}\dd x$. Trapèzes : trois chiffres avec vingt points. Gauss : dix chiffres avec six.}
+  \condition{écart : $f$ de classe $\mathcal C^{2n}$ ; $\xi$ dans l'intervalle.}
+  \dessin{Mathématiques/quadrature_erreur}
+  \voir{quadrature-gauss-legendre, integrale-methodes-numeriques, polynomes-orthogonaux-zeros}
+  \motscles{intégration numérique, noeuds, poids, Gauss-Legendre, Gauss-Hermite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadrature-gauss-legendre}{Points et poids de Gauss-Legendre}
+  \nature{formule}
+  \formule{\begin{array}{c|cc}n&x_i&w_i\\ \hline 1&0&2\\ 2&\pm\frac{1}{\sqrt3}=\pm0{,}577350&1\\ 3&0&\frac89\\ &\pm\sqrt{\frac35}=\pm0{,}774597&\frac59\\ 4&\pm0{,}339981&0{,}652145\\ &\pm0{,}861136&0{,}347855\\ 5&0&\frac{128}{225}=0{,}568889\\ &\pm0{,}538469&0{,}478629\\ &\pm0{,}906180&0{,}236927\end{array}}
+  \texte{Les poids sont positifs, de somme $2$. Aucun point aux bornes : une singularité au bord ne bloque pas le calcul, elle le ralentit.}
+  \texte{Fonction peu régulière : couper l'intervalle et prendre trois à cinq points par morceau, plutôt que monter $n$.}
+  \dessin{Mathématiques/quadrature_noeuds}
+  \voir{quadrature-gauss, technique-gauss-deux-points}
+  \motscles{abscisses, noeuds, table, deux points, trois points}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-legendre-valeur-absolue}{Développer $\abs x$ sur les polynômes de Legendre}
+  \nature{méthode}
+  \texte{\textbf{1.} Parité : $\abs x$ est paire, donc $c_1=c_3=\dots=0$. \textbf{2.} Doubler l'intégrale sur $[0\,;1]$, où $\abs x=x$. \textbf{3.} Diviser par $h_n=\frac{2}{2n+1}$ :}
+  \formule{c_0=\frac12\qquad c_2=\frac52\cdot2\int_0^1x\,\frac{3x^2-1}{2}\,\dd x=\frac58\qquad c_4=-\frac{3}{16}}
+  \formule{S_2(x)=\frac12+\frac58\cdot\frac{3x^2-1}{2}=\frac{15\,x^2+3}{16}}
+  \texte{De même le signe de $x$, impair : $\frac32P_1-\frac78P_3+\frac{11}{16}P_5-\cdots$}
+  \texte{Pièges : oublier de diviser par $h_n$ ; vouloir la valeur exacte en un point : l'égalité est en moyenne.}
+  \voir{ortho-decomposition, legendre-premiers, legendre-integrales}
+  \motscles{exemple, coefficients, parité, projection}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-legendre-monomes}{Écrire $x^n$ avec les polynômes de Legendre}
+  \nature{méthode}
+  \texte{Sans intégrale : tirer $x^n$ de $P_n$, puis recommencer avec les puissances qui restent.}
+  \formule{x^n=\sum_{k=0}^{\lfloor n/2\rfloor}\frac{(2n-4k+1)\,n!}{2^k\,k!\;1\cdot3\cdot5\cdots(2n-2k+1)}\,P_{n-2k}(x)}
+  \formule{x^2=\frac{P_0+2P_2}{3}\qquad x^3=\frac{3P_1+2P_3}{5}\qquad x^4=\frac{7P_0+20P_2+8P_4}{35}}
+  \texte{Contrôle : en $x=1$, tous les $P_n$ valent $1$, la somme des coefficients aussi. Sert à lire les $\ell$ présents dans $\cos^2\theta$ : $\ell=0$ et $\ell=2$ seulement.}
+  \voir{legendre-premiers, harmoniques-spheriques-regles}
+  \motscles{monôme, cos carré, changement de base, identification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-rodrigues-parties}{Intégrer contre $P_n$ avec Rodrigues}
+  \nature{méthode}
+  \texte{Remplacer $P_n$ par sa dérivée $n$-ième et intégrer $n$ fois par parties : les crochets sont nuls, car $(x^2-1)^n$ s'annule $n$ fois en $\pm1$.}
+  \formule{\int_{-1}^{1}f(x)\,P_n(x)\,\dd x=\frac{1}{2^n\,n!}\int_{-1}^{1}(1-x^2)^n\,f^{(n)}(x)\,\dd x}
+  \texte{Aussitôt : $0$ pour tout polynôme de degré inférieur à $n$, et pour $f=x^n$ :}
+  \formule{\int_{-1}^{1}x^n\,P_n\,\dd x=\frac{1}{2^n}\int_{-1}^{1}(1-x^2)^n\,\dd x=\frac{2^{n+1}\,(n!)^2}{(2n+1)!}}
+  \texte{Même recette avec Laguerre et Hermite, sous leur poids.}
+  \condition{$f$ de classe $\mathcal C^n$ sur $[-1\,;1]$.}
+  \voir{polynomes-orthogonaux-rodrigues, integrale-par-parties, integrale-wallis}
+  \motscles{par parties, orthogonalité, coefficient}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-element-matrice-hermite}{Intégrales avec $x$ et deux fonctions d'Hermite}
+  \nature{méthode}
+  \texte{Ne rien intégrer : remplacer $x\,\psi_n$ par la récurrence, puis lire l'orthogonalité.}
+  \formule{x\,\psi_n=\sqrt{\tfrac{n+1}{2}}\,\psi_{n+1}+\sqrt{\tfrac n2}\,\psi_{n-1}\ \Rightarrow\ \int_{-\infty}^{+\infty}\psi_{n+1}\,x\,\psi_n\,\dd x=\sqrt{\tfrac{n+1}{2}}}
+  \texte{Tous les autres sont nuls : l'oscillateur ne change que d'un niveau à la fois. Et par Parseval, en ajoutant les carrés :}
+  \formule{\int_{-\infty}^{+\infty}x^2\,\psi_n^2\,\dd x=\frac{n+1}{2}+\frac n2=n+\frac12}
+  \texte{La même astuce, avec la récurrence des $P_\ell^m$, donne la règle $\Delta\ell=\pm1$.}
+  \voir{hermite-fonctions, quantique-oscillateur, polynomes-orthogonaux-recurrences}
+  \motscles{règle de sélection, élément de matrice, dipôle, transition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-generatrice}{Calculer une norme avec la fonction génératrice}
+  \nature{méthode}
+  \texte{Multiplier deux fonctions génératrices, intégrer avec le poids, identifier les puissances. Pour Hermite :}
+  \formule{\int_{-\infty}^{+\infty}\e^{2xs-s^2}\,\e^{2xt-t^2}\,\e^{-x^2}\,\dd x=\sqrt\pi\;\e^{2st}=\sqrt\pi\,\sum_{n=0}^{+\infty}\frac{2^n\,s^n\,t^n}{n!}}
+  \texte{Il n'y a que des termes $s^n\,t^n$ : l'orthogonalité. Le coefficient donne la norme :}
+  \formule{\int_{-\infty}^{+\infty}H_m\,H_n\,\e^{-x^2}\,\dd x=\begin{cases}2^n\,n!\,\sqrt\pi&\text{si}\ m=n\\0&\text{sinon}\end{cases}}
+  \texte{Dériver la génératrice par rapport à $t$ donne la récurrence ; par rapport à $x$, la dérivée.}
+  \voir{polynomes-orthogonaux-generatrices, integrale-gauss}
+  \motscles{série génératrice, identification, norme, orthogonalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-famille-d-un-poids}{Fabriquer les polynômes orthogonaux d'un poids}
+  \nature{méthode}
+  \texte{Poids nouveau, intervalle nouveau : Gram-Schmidt sur $1,x,x^2,\dots$, ou la récurrence à trois termes. Exemple, poids $1$ sur $[0\,;1]$ :}
+  \formule{\pi_0=1\qquad\pi_1=x-\frac{\int_0^1x\,\dd x}{\int_0^1\dd x}=x-\frac12}
+  \formule{\pi_2=x^2-\frac13-\frac{\int_0^1x^2\left(x-\frac12\right)\dd x}{\int_0^1\left(x-\frac12\right)^2\dd x}\left(x-\frac12\right)=x^2-x+\frac16}
+  \texte{Vérifier avant de calculer si un changement de variable affine ramène à une famille connue : ici $x\to2x-1$, et $\pi_2=\frac16\,P_2(2x-1)$, Legendre décalé.}
+  \voir{gram-schmidt, polynomes-orthogonaux-recurrence-generale, polynomes-orthogonaux-definition}
+  \motscles{Gram-Schmidt, Legendre décalé, moment, unitaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-legendre-hemispheres}{Deux hémisphères à $+V_0$ et $-V_0$}
+  \nature{méthode}
+  \texte{Le potentiel est donné sur une sphère de rayon $a$ : le projeter sur les $P_\ell$. \textbf{1.} $V(a,\theta)$ est impair en $\cos\theta$ : $\ell$ impairs seulement. \textbf{2.} $c_\ell=(2\ell+1)\,V_0\int_0^1P_\ell(x)\,\dd x$, table des intégrales. \textbf{3.} Dedans, coller $\left(\frac ra\right)^\ell$ à chaque terme :}
+  \formule{\frac{V}{V_0}=\frac32\,\frac ra\,P_1-\frac78\left(\frac ra\right)^{3}P_3+\frac{11}{16}\left(\frac ra\right)^{5}P_5-\cdots}
+  \texte{Dehors, $\left(\frac ar\right)^{\ell+1}$ à la place de $\left(\frac ra\right)^\ell$. On lit aussitôt :}
+  \formule{\norme{\vv E(0)}=\frac{3\,V_0}{2\,a}\qquad p=4\pi\varepsilon_0\cdot\frac32\,V_0\,a^2}
+  \texte{Même calcul en thermique, une moitié chaude, une moitié froide. Près de la fente, la série converge mal : c'est là que le champ est grand.}
+  \avec{$P_\ell$ pris en $\cos\theta$ ; $p$ moment dipolaire vu de loin ; dessin : $V/V_0=\pm0{,}1$ ; $\pm0{,}3$ ; $\pm0{,}5$ ; $\pm0{,}7$ ; $\pm0{,}9$, dedans et dehors.}
+  \dessin{Mathématiques/legendre_hemispheres}
+  \voir{legendre-laplace, legendre-integrales, separation-sphere-champ}
+  \motscles{sphère, potentiel imposé, projection, série de Legendre, Laplace}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-tchebychev-coefficients}{Coefficients de Tchebychev sans intégrale}
+  \nature{méthode}
+  \texte{Évaluer $f$ aux $N$ points de Tchebychev et sommer des cosinus, en une transformée rapide si $N$ est grand :}
+  \formule{c_n\simeq\frac2N\sum_{j=0}^{N-1}f\!\left(\cos\theta_j\right)\cos n\theta_j\qquad\theta_j=\frac{\pi\,(2j+1)}{2N}}
+  \texte{Garder les $c_n$ plus grands que la précision voulue. Puis évaluer la somme sans former les $T_n$ (Clenshaw), en descendant depuis $b_{M+1}=b_{M+2}=0$ :}
+  \formule{b_n=2x\,b_{n+1}-b_{n+2}+c_n\qquad\frac{c_0}{2}+\sum_{n=1}^{M}c_n\,T_n(x)=\frac{b_0-b_2}{2}}
+  \texte{Sur $[a\,;b]$, remplacer $x$ par $\frac{2x-a-b}{b-a}$.}
+  \avec{$M<N$ : dernier degré gardé ; $b_0$ se calcule avec $c_0$ entier.}
+  \voir{tchebychev-serie, tchebychev-points, fourier-discrete}
+  \motscles{DCT, Clenshaw, approximation, table de fonction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-bessel-reconnaitre}{Ramener une équation à celle de Bessel}
+  \nature{méthode}
+  \texte{Chercher $a$, $b$, $c$ et $\nu$ pour que l'équation s'écrive}
+  \formule{x^2\,y''+(1-2a)\,x\,y'+\left(b^2c^2\,x^{2c}+a^2-\nu^2c^2\right)y=0}
+  \formule{y=x^a\left[A\,J_\nu\!\left(b\,x^c\right)+B\,Y_\nu\!\left(b\,x^c\right)\right]}
+  \texte{Exemples :}
+  \formule{y''+x\,y=0\ \Rightarrow\ y=\sqrt x\left[A\,J_{1/3}\!\left(\tfrac23x^{3/2}\right)+B\,Y_{1/3}\!\left(\tfrac23x^{3/2}\right)\right]}
+  \formule{(x\,y')'+\frac{\omega^2}{g}\,y=0\ \Rightarrow\ y=A\,J_0\!\left(2\,\omega\sqrt{\frac xg}\right)}
+  \texte{Le second : chaîne pendante de longueur $\ell$, $x$ compté depuis le bas. Fixée en haut, $J_0=0$ donne $\omega_1=\frac{2{,}405}{2}\sqrt{\frac g\ell}$.}
+  \condition{$x>0$, $b$ et $c$ non nuls ; signe $-$ devant $b^2$ : prendre $I_\nu$ et $K_\nu$.}
+  \voir{bessel-equations, airy-fonctions, bessel-zeros}
+  \motscles{changement de variable, chaîne pendante, flambement, équation de Lommel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-bessel-disque}{Transformée d'un disque uniforme}
+  \nature{méthode}
+  \texte{\textbf{1.} Polaires ; l'intégrale sur l'angle est $J_0$. \textbf{2.} $(x\,J_1)'=x\,J_0$ intègre le reste.}
+  \formule{\int_0^R\!\!\int_0^{2\pi}\e^{\ii kr\cos\theta}\,r\,\dd\theta\,\dd r=2\pi\int_0^RJ_0(kr)\,r\,\dd r=\pi R^2\,\frac{2\,J_1(kR)}{kR}}
+  \texte{Couronne entre $R_1$ et $R_2$, télescope à miroir central : la différence de deux disques. Premier zéro à $kR=3{,}832$.}
+  \texte{Même méthode pour un profil en $r^2$, par $(x^2J_2)'=x^2J_1$ :}
+  \formule{2\pi\int_0^R\left(1-\frac{r^2}{R^2}\right)J_0(kr)\,r\,\dd r=\pi R^2\,\frac{4\,J_2(kR)}{(kR)^2}}
+  \voir{fourier-airy, bessel-integrales, fourier-hankel}
+  \motscles{Airy, pupille, couronne, apodisation, polaires}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-cylindre-refroidi}{Refroidir un barreau : série de Fourier-Bessel}
+  \nature{méthode}
+  \texte{Barreau long, de rayon $R$, à $T_1$ partout, plongé à $t=0$ dans un bain à $T_0$. \textbf{1.} $T-T_0=u(r)\,\e^{-Dk^2t}$ donne $J_0(kr)$. \textbf{2.} Bord à $T_0$ : $k=j_{0,n}/R$. \textbf{3.} Projeter la constante de départ :}
+  \formule{\frac{T-T_0}{T_1-T_0}=\sum_{n=1}^{+\infty}\frac{2}{j_{0,n}\,J_1(j_{0,n})}\,J_0\!\left(j_{0,n}\,\frac rR\right)\e^{-j_{0,n}^2\,Dt/R^2}}
+  \texte{Très vite, seul le premier terme reste. Sur l'axe :}
+  \formule{\frac{T-T_0}{T_1-T_0}\simeq1{,}60\,\e^{-t/\tau}\qquad\tau=\frac{R^2}{5{,}78\,D}}
+  \texte{Acier, $R=5$ cm, $D=1{,}2\cdot10^{-5}\ \mathrm{m^2\cdot s^{-1}}$ : $\tau=36$ s.}
+  \condition{échange parfait au bord ; premier terme seul dès $t>\tau$, à $1\,\%$ près.}
+  \avec{$D$ diffusivité thermique ; $j_{0,n}$ zéros de $J_0$.}
+  \voir{bessel-orthogonalite, separation-temps, transfert-plaque-modes, bessel-zeros}
+  \motscles{diffusion, chaleur, trempe, cylindre, modes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-gauss-deux-points}{Une intégrale en deux évaluations}
+  \nature{méthode}
+  \texte{Deux points de Gauss suffisent souvent à la main. Exemple, $\int_0^1\e^x\,\dd x=\e-1=1{,}71828$ : sur $[0\,;1]$, les points sont $\frac12\pm\frac{1}{2\sqrt3}$, de poids $\frac12$.}
+  \formule{\frac12\left(\e^{0{,}21132}+\e^{0{,}78868}\right)=1{,}71790}
+  \texte{Écart : $-4\cdot10^{-4}$. Simpson, avec trois évaluations : $1{,}71886$, écart $+6\cdot10^{-4}$. Gauss à trois points : $-8\cdot10^{-7}$.}
+  \texte{Retenir : $\pm\frac{1}{\sqrt3}$, poids $1$ ; exact jusqu'au degré $3$, comme Simpson.}
+  \voir{quadrature-gauss-legendre, integrale-methodes-numeriques}
+  \motscles{calcul à la main, estimation, Simpson, degré de précision}
+  \ajout
+\end{fiche}

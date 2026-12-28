@@ -1,0 +1,619 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Systèmes et matrices}
+
+\Rubrique{Déterminant et inverse}
+
+\begin{fiche}{determinant-ordre-2}{Déterminant d'ordre 2}
+  \nature{formule}
+  \formule{\begin{vmatrix}a&b\\ c&d\end{vmatrix}=ad-bc}
+  \motscles{det, matrice 2x2}
+\end{fiche}
+
+\begin{fiche}{determinant-ordre-3}{Déterminant d'ordre 3}
+  \nature{formule}
+  \texte{De la matrice $\begin{pmatrix}a&b&c\\ d&e&f\\ g&h&i\end{pmatrix}$ :}
+  \colonnes{Méthode}{Déterminant}{}
+  \ligne{Selon la première colonne}{}{a\begin{vmatrix}e&f\\ h&i\end{vmatrix}-d\begin{vmatrix}b&c\\ h&i\end{vmatrix}+g\begin{vmatrix}b&c\\ e&f\end{vmatrix}}{}
+  \ligne{Selon la première ligne}{}{a\begin{vmatrix}e&f\\ h&i\end{vmatrix}-b\begin{vmatrix}d&f\\ g&i\end{vmatrix}+c\begin{vmatrix}d&e\\ g&h\end{vmatrix}}{}
+  \ligne{Règle de Sarrus, ordre 3 seulement}{}{aei+bfg+cdh-ceg-bdi-afh}{}
+  \dessin[6cm]{Mathématiques/determinant_sarrus}
+  \motscles{det, Sarrus, matrice 3x3, développement}
+\end{fiche}
+
+\begin{fiche}{determinant-ordre-n}{Déterminant d'ordre $n$}
+  \nature{formule}
+  \texte{Développement selon la colonne $j$, ou selon la ligne $i$, à choisir pour ses zéros :}
+  \formule{\det A=\sum_{i=1}^{n}(-1)^{i+j}\,a_{ij}\,\Delta_{ij}=\sum_{j=1}^{n}(-1)^{i+j}\,a_{ij}\,\Delta_{ij}}
+  \avec{$\Delta_{ij}$ mineur : déterminant de $A$ privée de la ligne $i$ et de la colonne $j$.}
+  \texte{Formule explicite, somme sur les $n!$ permutations de $\intervalle{1}{n}$ :}
+  \formule{\det A=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{j=1}^{n}a_{\sigma(j)\,j}}
+  \avec{$\varepsilon(\sigma)=\pm1$ signature de $\sigma$.}
+  \motscles{Laplace, Leibniz, cofacteur, mineur, ligne, colonne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{determinant-regles}{Règles du déterminant}
+  \nature{formule}
+  \colonnes{Matrice}{Déterminant}{}
+  \ligne{Produit}{}{\det(AB)=\det A\,\det B}{}
+  \ligne{Multiple}{}{\det(\lambda\,A)=\lambda^n\det A}{}
+  \ligne{Transposée}{}{\det{}^{t}\!A=\det A}{}
+  \ligne{Puissance}{}{\det(A^p)=(\det A)^p}{}
+  \ligne{Changement de base}{}{\det(P^{-1}AP)=\det A}{}
+  \condition{$A,B\in\mathcal{M}_n(\K)$, $\lambda\in\K$, $p\in\N$. En général $\det(A+B)\neq\det A+\det B$.}
+  \voir{matrice-regles-inverse, determinant-volume}
+  \motscles{produit, scalaire, transposée}
+\end{fiche}
+
+\begin{fiche}{determinant-par-blocs}{Déterminant triangulaire par blocs}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{vmatrix}A&B\\0&D\end{vmatrix}=\det A\,\det D}
+  \condition{$A$ et $D$ carrées. Rien de tel avec quatre blocs quelconques : $\det A\det D-\det B\det C$ est faux en général.}
+  \motscles{blocs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{determinant-vandermonde}{Déterminant de Vandermonde}
+  \nature{formule}
+  \formule{\begin{vmatrix}1&x_1&x_1^2&\cdots&x_1^{n-1}\\1&x_2&x_2^2&\cdots&x_2^{n-1}\\\vdots&\vdots&\vdots&&\vdots\\1&x_n&x_n^2&\cdots&x_n^{n-1}\end{vmatrix}=\prod_{1\leq i<j\leq n}(x_j-x_i)}
+  \texte{Non nul si et seulement si les $x_i$ sont distincts : un seul polynôme de degré au plus $n-1$ passe par $n$ points d'abscisses différentes.}
+  \motscles{interpolation, polynôme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-inverse-ordre-2}{Inverse d'ordre 2}
+  \nature{formule}
+  \formule{\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}
+  \condition{$ad-bc\neq0$.}
+  \motscles{matrice 2x2, inverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-inverse-comatrice}{Inverse par la comatrice}
+  \nature{formule}
+  \formule{A\;{}^{t}\!\operatorname{Com}A={}^{t}\!\operatorname{Com}A\;A=(\det A)\,I_n}
+  \formule{A^{-1}=\frac{1}{\det A}\;{}^{t}\!\operatorname{Com}A}
+  \avec{$(\operatorname{Com}A)_{ij}=(-1)^{i+j}\,\Delta_{ij}$, cofacteur ; $\Delta_{ij}$ mineur.}
+  \condition{$\det A\neq0$ pour la seconde.}
+  \motscles{comatrice, cofacteurs, matrice 3x3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-regles-inverse}{Règles de l'inverse}
+  \nature{formule}
+  \colonnes{Inverse de}{Formule}{}
+  \ligne{Un produit}{}{(AB)^{-1}=B^{-1}A^{-1}}{}
+  \ligne{La transposée}{}{\bigl({}^{t}\!A\bigr)^{-1}={}^{t}\bigl(A^{-1}\bigr)}{}
+  \ligne{L'inverse}{}{\bigl(A^{-1}\bigr)^{-1}=A}{}
+  \ligne{Un multiple}{}{(\lambda\,A)^{-1}=\frac{1}{\lambda}\,A^{-1}}{}
+  \ligne{Une puissance}{}{(A^p)^{-1}=(A^{-1})^p}{}
+  \ligne{Déterminant}{}{\det(A^{-1})=\frac{1}{\det A}}{}
+  \condition{$A,B\in\mathrm{GL}_n(\K)$, $\lambda\neq0$. $AB$, ${}^{t}\!A$ et $A^p$ sont alors inversibles ; $A+B$ ne l'est pas toujours.}
+  \motscles{inverse d'un produit, inverse de la transposée, déterminant de l'inverse}
+\end{fiche}
+
+\begin{fiche}{determinant-operations}{Déterminant et opérations}
+  \nature{propriété}
+  \texte{Sur les lignes comme sur les colonnes :}
+  \texte{échanger deux lignes change le signe ; multiplier une ligne par $\lambda$ multiplie $\det A$ par $\lambda$ ; $L_i\leftarrow L_i+\lambda\,L_j$ ($j\neq i$) ne change rien.}
+  \formule{\det A=(-1)^{s}\prod_{i=1}^{n}t_{ii}}
+  \avec{$t_{ii}$ diagonale de la forme échelonnée obtenue par $s$ échanges et des ajouts de lignes seulement.}
+  \texte{$\det A=0$ dès que deux lignes sont proportionnelles, ou plus généralement liées.}
+  \motscles{opérations élémentaires, alterné, multilinéaire, calcul pratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{determinant-volume}{Déterminant, aire et volume}
+  \nature{propriété}
+  \texte{Une application linéaire de matrice $A$ multiplie toutes les aires du plan, tous les volumes de l'espace, par $\abs{\det A}$ :}
+  \formule{\operatorname{volume}(f(D))=\abs{\det A}\ \operatorname{volume}(D)}
+  \texte{Le carré, ou le cube, bâti sur la base devient le parallélogramme, ou le parallélépipède, bâti sur les colonnes de $A$. $\det A<0$ : l'orientation est renversée. $\det A=0$ : la figure est aplatie, $A$ n'est pas inversible.}
+  \dessin[12.5cm]{Mathématiques/determinant_volume}
+  \voir{plan-aires-et-determinant, espace-produit-mixte}
+  \motscles{parallélogramme, parallélépipède, orientation, jacobien, interprétation géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-inverse-un-cote}{Un seul côté suffit}
+  \nature{propriété}
+  \formule{AB=I_n\implies BA=I_n\quad\text{et}\quad B=A^{-1}}
+  \condition{$A$ et $B$ carrées d'ordre $n$.}
+  \motscles{inverse à gauche, inverse à droite}
+\end{fiche}
+
+\begin{fiche}{matrice-inversible-criteres}{Reconnaître une matrice inversible}
+  \nature{théorème}
+  \texte{Pour $A\in\mathcal{M}_n(\K)$, dire l'un, c'est dire tous les autres :}
+  \formule{\det A\neq0\iff\rg A=n\iff\bigl(AX=0\Rightarrow X=0\bigr)\iff AX=Y\ \text{de Cramer pour tout }Y}
+  \texte{De même : les colonnes de $A$ forment une base de $\K^n$ ; ses lignes aussi ; $0$ n'est pas valeur propre ; ${}^{t}\!A$ est inversible.}
+  \motscles{critère, caractérisation, noyau nul, Cramer}
+\end{fiche}
+
+\Rubrique{Produit, transposée, trace}
+
+\begin{fiche}{matrice-produit}{Produit de matrices}
+  \nature{formule}
+  \texte{Ligne $i$ de $A$ contre colonne $j$ de $B$ :}
+  \formule{(AB)_{ij}=\sum_{k=1}^{p}a_{ik}\,b_{kj}}
+  \condition{$A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathcal{M}_{p,q}(\K)$ : autant de colonnes dans $A$ que de lignes dans $B$. Alors $AB\in\mathcal{M}_{n,q}(\K)$, avec $i\in\intervalle{1}{n}$ et $j\in\intervalle{1}{q}$.}
+  \dessin{Mathématiques/matrice_produit}
+  \motscles{multiplication, ligne par colonne, tailles}
+\end{fiche}
+
+\begin{fiche}{matrice-somme}{Somme et multiplication par un scalaire}
+  \nature{formule}
+  \formule{(A+B)_{ij}=a_{ij}+b_{ij}}
+  \formule{(\lambda\,A)_{ij}=\lambda\,a_{ij}}
+  \condition{$A$ et $B$ de même taille $n\times p$, $\lambda\in\K$ ; pour tous $i\in\intervalle{1}{n}$ et $j\in\intervalle{1}{p}$.}
+  \motscles{addition, scalaire, combinaison linéaire}
+\end{fiche}
+
+\begin{fiche}{matrice-regles-produit}{Règles du produit}
+  \nature{formule}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Distributivité, somme à gauche}{}{(A+B)\,C=AC+BC}{}
+  \ligne{Distributivité, somme à droite}{}{A\,(C+D)=AC+AD}{}
+  \ligne{Associativité}{}{(AC)\,E=A\,(CE)}{}
+  \ligne{Scalaire}{}{(\lambda\,A)\,C=A\,(\lambda\,C)=\lambda\,(AC)}{}
+  \ligne{Élément neutre}{}{I_n\,A=A\,I_p=A}{}
+  \condition{$A,B$ de taille $n\times p$ ; $C,D$ de taille $p\times q$ ; $E$ de taille $q\times r$.}
+  \motscles{distributivité, associativité, élément neutre}
+\end{fiche}
+
+\begin{fiche}{matrice-regles-somme}{Règles de la somme}
+  \nature{formule}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Associativité}{}{(A+B)+C=A+(B+C)}{}
+  \ligne{Commutativité}{}{A+B=B+A}{}
+  \ligne{Matrice nulle}{}{A+0_{n,p}=A}{}
+  \ligne{Opposée}{}{A+(-A)=0_{n,p}}{}
+  \ligne{Scalaire sur une somme}{}{\lambda\,(A+B)=\lambda\,A+\lambda\,B}{}
+  \ligne{Somme de scalaires}{}{(\lambda+\mu)\,A=\lambda\,A+\mu\,A}{}
+  \ligne{Produit de scalaires}{}{\lambda\,(\mu\,A)=(\lambda\,\mu)\,A}{}
+  \voir{espace-vectoriel-definition}
+  \motscles{associativité, commutativité, élément neutre, opposé, espace vectoriel}
+\end{fiche}
+
+\begin{fiche}{matrice-produit-colonnes}{Lire un produit par colonnes}
+  \nature{formule}
+  \colonnes{Morceau}{Formule}{}
+  \ligne{Produit par une colonne}{}{AX=\sum_{j=1}^{p}x_j\,C_j(A)}{}
+  \ligne{Colonne du produit}{}{C_j(AB)=A\,C_j(B)}{}
+  \ligne{Ligne du produit}{}{L_i(AB)=L_i(A)\,B}{}
+  \avec{$C_j(A)$ colonne $j$ de $A$, $L_i(A)$ sa ligne $i$ ; $A$ a $p$ colonnes, $X$ est la colonne des $x_j$.}
+  \texte{$AX$ est une combinaison linéaire des colonnes de $A$ ; $A\,E_j$, avec $E_j$ la $j$-ième colonne de $I_p$, est la colonne $j$ de $A$.}
+  \motscles{combinaison de colonnes, image}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-par-blocs}{Produit par blocs}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{pmatrix}A&B\\ C&D\end{pmatrix}\begin{pmatrix}A'&B'\\ C'&D'\end{pmatrix}=\begin{pmatrix}AA'+BC'&AB'+BD'\\ CA'+DC'&CB'+DD'\end{pmatrix}}
+  \condition{les découpages rendent chaque produit possible ; l'ordre des facteurs est à respecter.}
+  \motscles{blocs, matrice par blocs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-transposee}{Transposée}
+  \nature{formule}
+  \texte{Les lignes deviennent les colonnes. $A$ de taille $n\times p$ donne ${}^{t}\!A$ de taille $p\times n$, notée aussi $A^{T}$.}
+  \formule{\bigl({}^{t}\!A\bigr)_{ij}=a_{ji}\qquad i\in\intervalle{1}{p},\ j\in\intervalle{1}{n}}
+  \motscles{transposition, lignes et colonnes}
+\end{fiche}
+
+\begin{fiche}{matrice-regles-transposee}{Règles de la transposée}
+  \nature{formule}
+  \colonnes{Transposée de}{Formule}{}
+  \ligne{Une transposée}{}{{}^{t}\bigl({}^{t}\!A\bigr)=A}{}
+  \ligne{Une combinaison linéaire}{}{{}^{t}(\lambda\,A+\mu\,B)=\lambda\,{}^{t}\!A+\mu\,{}^{t}\!B}{}
+  \ligne{Un produit}{}{{}^{t}(AC)={}^{t}C\;{}^{t}\!A}{}
+  \ligne{$m$ facteurs}{}{{}^{t}\Bigl(\prod_{k=1}^{m}A_k\Bigr)=\prod_{k=1}^{m}{}^{t}\!A_{m+1-k}={}^{t}\!A_m\cdots{}^{t}\!A_2\,{}^{t}\!A_1}{}
+  \condition{$A$ et $B$ de taille $n\times p$, $C$ de taille $p\times q$. L'ordre s'inverse.}
+  \motscles{transposée d'un produit, ordre inversé}
+\end{fiche}
+
+\begin{fiche}{matrice-trace}{Trace}
+  \nature{formule}
+  \texte{Somme des coefficients de la diagonale d'une matrice carrée.}
+  \colonnes{Trace de}{Formule}{Condition}
+  \ligne{Une matrice}{}{\tr M=\sum_{i=1}^{n}m_{ii}}{$M$ carrée d'ordre $n$}
+  \ligne{Une combinaison linéaire}{}{\tr(\lambda\,A+\mu\,B)=\lambda\tr A+\mu\tr B}{}
+  \ligne{La transposée}{}{\tr{}^{t}\!A=\tr A}{}
+  \ligne{Un produit}{}{\tr(AB)=\tr(BA)=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{ij}\,b_{ji}}{$A$ de taille $n\times p$, $B$ de taille $p\times n$}
+  \ligne{Une matrice semblable}{}{\tr(P^{-1}AP)=\tr A}{}
+  \ligne{Un carré scalaire}{}{\tr\bigl({}^{t}\!A\,A\bigr)=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{ij}^2}{$A$ de taille $n\times p$}
+  \texte{Dans un produit, seules les permutations circulaires sont permises : $\tr(ABC)=\tr(BCA)=\tr(CAB)$, mais en général $\neq\tr(ACB)$.}
+  \motscles{diagonale, linéarité, permutation circulaire, invariant}
+\end{fiche}
+
+\begin{fiche}{matrice-base-canonique}{Matrices élémentaires $E_{ij}$}
+  \nature{formule}
+  \texte{$E_{ij}$ : un $1$ en ligne $i$, colonne $j$, des $0$ ailleurs.}
+  \formule{A=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{ij}\,E_{ij}}
+  \formule{E_{ij}\,E_{kl}=\delta_{jk}\,E_{il}}
+  \avec{$\delta_{jk}=1$ si $j=k$, $0$ sinon (symbole de Kronecker).}
+  \voir{dimension-usuelles}
+  \motscles{base canonique, Kronecker, unités matricielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-partie-symetrique}{Parties symétrique et antisymétrique}
+  \nature{formule}
+  \texte{Toute matrice carrée s'écrit d'une seule façon comme somme d'une symétrique et d'une antisymétrique :}
+  \formule{A=\frac{A+{}^{t}\!A}{2}+\frac{A-{}^{t}\!A}{2}}
+  \motscles{décomposition, somme directe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-regles-produit-pieges}{Pièges du produit}
+  \nature{propriété}
+  \texte{En général $AB\neq BA$. $AB=0$ n'entraîne ni $A=0$ ni $B=0$. $AB=AC$ n'entraîne $B=C$ que si $A$ est inversible.}
+  \formule{\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}1&0\\0&0\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}}
+  \formule{\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}=\begin{pmatrix}0&1\\0&0\end{pmatrix}}
+  \motscles{non commutatif, diviseurs de zéro, simplifier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-egalite}{Égalité de deux matrices}
+  \nature{propriété}
+  \formule{\bigl(\forall X\in\mathcal{M}_{p,1}(\K),\ AX=BX\bigr)\implies A=B}
+  \condition{$A$ et $B$ de même taille $n\times p$.}
+  \texte{Il suffit de l'essayer sur les $p$ colonnes de $I_p$ : on retrouve une à une les colonnes de $A$ et de $B$.}
+  \motscles{identification, lemme, colonnes}
+\end{fiche}
+
+\Rubrique{Puissances}
+
+\begin{fiche}{matrice-puissance}{Puissance d'une matrice}
+  \nature{formule}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Définition}{}{A^p=\prod_{k=1}^{p}A=\underbrace{A\times\cdots\times A}_{p\text{ fois}}}{}
+  \ligne{Exposant nul}{}{A^0=I_n}{}
+  \ligne{Produit}{}{A^p\,A^q=A^{p+q}}{}
+  \ligne{Puissance de puissance}{}{(A^p)^q=A^{pq}}{}
+  \condition{$A$ carrée, $p,q\in\N$. $(AB)^p=A^p\,B^p$ dès que $AB=BA$ ; faux en général sinon.}
+  \motscles{exposant, itération}
+\end{fiche}
+
+\begin{fiche}{matrice-diagonale}{Matrice diagonale}
+  \nature{formule}
+  \formule{D=\begin{pmatrix}\lambda_1&&0\\&\ddots&\\0&&\lambda_n\end{pmatrix}\implies D^p=\begin{pmatrix}\lambda_1^p&&0\\&\ddots&\\0&&\lambda_n^p\end{pmatrix}}
+  \texte{$D$ est inversible si aucun $\lambda_i$ n'est nul ; $D^p$ vaut alors aussi pour $p$ entier négatif. Deux matrices diagonales commutent. $DA$ multiplie la ligne $i$ de $A$ par $\lambda_i$, $AD$ sa colonne $i$.}
+  \motscles{diagonale, puissance, inverse}
+\end{fiche}
+
+\begin{fiche}{matrice-puissance-changement-de-base}{Puissance par changement de base}
+  \nature{formule}
+  \formule{A=P^{-1}BP\implies A^p=P^{-1}\,B^p\,P}
+  \condition{$P$ inversible, $p\in\N$ ; $p\in\Z$ si $A$ est inversible.}
+  \texte{Avec $B$ diagonale, $A^p$ se calcule en élevant chaque $\lambda_i$ à la puissance $p$. Convention inverse, tout aussi courante : $A=PBP^{-1}$, d'où $A^p=PB^pP^{-1}$.}
+  \motscles{matrices semblables, diagonalisation, puissance}
+\end{fiche}
+
+\begin{fiche}{matrice-binome-de-newton}{Formule du binôme}
+  \nature{formule}
+  \formule{(A+B)^p=\sum_{k=0}^{p}\binom{p}{k}\,A^k\,B^{p-k}}
+  \condition{$AB=BA$, $p\in\N$. Sans cela, déjà $(A+B)^2=A^2+AB+BA+B^2$.}
+  \voir{denombrement-coefficient-binomial, matrice-puissance-par-binome}
+  \motscles{Newton, binôme, commutent}
+\end{fiche}
+
+\begin{fiche}{matrice-factorisation-puissances}{Différence de puissances}
+  \nature{formule}
+  \formule{A^p-B^p=(A-B)\sum_{k=0}^{p-1}A^{p-1-k}\,B^{k}}
+  \formule{I_n-A^p=(I_n-A)\sum_{k=0}^{p-1}A^{k}}
+  \condition{$AB=BA$, $p\geq1$.}
+  \motscles{Bernoulli, somme géométrique, factorisation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Résoudre un système}
+
+\begin{fiche}{systeme-formules-de-cramer}{Formules de Cramer}
+  \nature{formule}
+  \colonnes{Inconnue}{Valeur}{Système}
+  \ligne{Cas général}{x_j}{\frac{\det A_j}{\det A}}{$AX=Y$, $j\in\intervalle{1}{n}$}
+  \ligne{Première inconnue, ordre 2}{x_1}{\frac{1}{\det A}\begin{vmatrix}y_1&b\\ y_2&d\end{vmatrix}=\frac{d\,y_1-b\,y_2}{ad-bc}}{$A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$}
+  \ligne{Seconde inconnue, ordre 2}{x_2}{\frac{1}{\det A}\begin{vmatrix}a&y_1\\ c&y_2\end{vmatrix}=\frac{a\,y_2-c\,y_1}{ad-bc}}{}
+  \ligne{Première inconnue, ordre 3}{x_1}{\frac{1}{\det A}\begin{vmatrix}y_1&b&c\\ y_2&e&f\\ y_3&h&i\end{vmatrix}}{$A=\begin{pmatrix}a&b&c\\ d&e&f\\ g&h&i\end{pmatrix}$}
+  \ligne{Deuxième inconnue, ordre 3}{x_2}{\frac{1}{\det A}\begin{vmatrix}a&y_1&c\\ d&y_2&f\\ g&y_3&i\end{vmatrix}}{}
+  \ligne{Troisième inconnue, ordre 3}{x_3}{\frac{1}{\det A}\begin{vmatrix}a&b&y_1\\ d&e&y_2\\ g&h&y_3\end{vmatrix}}{}
+  \avec{$A_j$ matrice $A$ dont la colonne $j$ est remplacée par le second membre $Y$.}
+  \condition{$A$ carrée et $\det A\neq0$.}
+  \texte{Commode pour $n=2$ ou $3$, ou avec des paramètres ; au-delà, le pivot est bien plus rapide.}
+  \motscles{Cramer, déterminants, système 2x2, système 3x3}
+\end{fiche}
+
+\begin{fiche}{systeme-moindres-carres}{Trop d'équations : moindres carrés}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Système incompatible ($n>p$) : le $X$ qui rend $\norme{AX-B}^2=\sum_{i=1}^{n}\bigl(\sum_{j=1}^{p}a_{ij}\,x_j-b_i\bigr)^2$ minimale vérifie les équations normales :}
+  \formule{{}^{t}\!A\,A\,X={}^{t}\!A\,B}
+  \formule{X=\bigl({}^{t}\!A\,A\bigr)^{-1}\,{}^{t}\!A\,B}
+  \texte{$AX$ est la projection orthogonale de $B$ sur l'espace des colonnes de $A$.}
+  \condition{$A$ réelle et $\rg A=p$ ; dans $\C$, remplacer ${}^{t}\!A$ par ${}^{t}\overline{A}$.}
+  \voir{projection-orthogonale, covariance-regression}
+  \motscles{régression, ajustement, équations normales, surdéterminé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{systeme-nombre-de-solutions}{Aucune, une ou une infinité de solutions}
+  \nature{théorème}
+  \texte{Une fois le système échelonné : une ligne $0=b_i$ avec $b_i\neq0$ le rend incompatible ; sinon, s'il reste des inconnues secondaires, il a une infinité de solutions ; sinon, une seule.}
+  \formule{\begin{cases}\rg A<\rg(A\mid B)&\text{aucune solution}\\\rg A=\rg(A\mid B)=p&\text{une seule}\\\rg A=\rg(A\mid B)<p&\text{une infinité, à }p-\rg A\text{ paramètres}\end{cases}}
+  \avec{$(A\mid B)$ matrice augmentée : $A$ suivie de la colonne $B$ ; $\K=\R$ ou $\C$.}
+  \texte{Deux équations à deux inconnues : deux droites du plan. Trois équations à trois inconnues : trois plans de l'espace, et leurs points communs.}
+  \dessin[12cm]{Mathématiques/systeme_deux_droites}
+  \dessin[12.5cm]{Mathématiques/systeme_trois_plans}
+  \motscles{incompatible, unique, infinité, Rouché, Fontené, matrice augmentée, trois plans}
+\end{fiche}
+
+\begin{fiche}{systeme-structure-des-solutions}{Forme générale des solutions}
+  \nature{théorème}
+  \texte{Solution générale = une solution particulière + la solution générale du système homogène associé.}
+  \formule{AX=B\iff X=X_0+X_h\qquad\text{avec}\quad AX_0=B\ \text{ et }\ AX_h=0}
+  \texte{Les $X_h$ forment un espace vectoriel, $\Ker A$, de dimension $p-\rg A$.}
+  \condition{le système est compatible.}
+  \motscles{solution particulière, système homogène, superposition, noyau}
+\end{fiche}
+
+\begin{fiche}{systeme-de-cramer-critere}{Reconnaître un système de Cramer}
+  \nature{théorème}
+  \formule{AX=B\ \text{de Cramer}\iff\rg A=n\iff\det A\neq0\iff A\ \text{inversible}}
+  \texte{Son unique solution est $X=A^{-1}B$.}
+  \condition{$n$ équations, $n$ inconnues ; vrai alors pour tout second membre.}
+  \motscles{déterminant non nul, solution unique, système inversible}
+\end{fiche}
+
+\begin{fiche}{systeme-equivalents-solutions}{Solutions de systèmes équivalents}
+  \nature{propriété}
+  \texte{Deux systèmes équivalents ont le même ensemble de solutions.}
+  \motscles{équivalence, ensemble des solutions}
+\end{fiche}
+
+\begin{fiche}{systeme-superposition}{Superposition}
+  \nature{propriété}
+  \formule{AX_k=B_k\ (1\leq k\leq m)\implies A\Bigl(\sum_{k=1}^{m}\lambda_k\,X_k\Bigr)=\sum_{k=1}^{m}\lambda_k\,B_k}
+  \motscles{linéarité, combinaison de solutions}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{systeme-pivot-de-gauss}{Résoudre par le pivot de Gauss}
+  \nature{méthode}
+  \texte{Choisir un pivot $a_{kj}\neq0$, monter sa ligne, annuler tout ce qui est dessous ; recommencer sur le reste, puis remonter. Coût pour $n=p$ : environ $2\,n^3/3$ opérations.}
+  \formule{L_i\leftarrow L_i-\frac{a_{ij}}{a_{kj}}\,L_k\qquad i>k}
+  \formule{\begin{cases}x+y+z=6\\ x+2y-z=2\\2x-y+z=3\end{cases}\iff\begin{cases}x+y+z=6\\ y-2z=-4\\-7z=-21\end{cases}\iff(x\,;y\,;z)=(1\,;2\,;3)}
+  \motscles{élimination, méthode, remontée, exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{systeme-operations-elementaires}{Opérations élémentaires sur les lignes}
+  \nature{méthode}
+  \colonnes{Opération}{Écriture}{Condition}
+  \ligne{Échange}{}{L_i\leftrightarrow L_j}{}
+  \ligne{Dilatation}{}{L_i\leftarrow\lambda\,L_i}{$\lambda\neq0$}
+  \ligne{Transvection}{}{L_i\leftarrow L_i+\lambda\,L_j}{$i\neq j$}
+  \texte{$L_i\leftarrow L_i+\lambda\,L_j$ se lit : $L_i$ reçoit $L_i+\lambda\,L_j$. Le second membre suit la ligne. Chaque opération se défait par une opération du même type.}
+  \motscles{échange, dilatation, transvection, lignes}
+\end{fiche}
+
+\begin{fiche}{matrice-operations-elementaires}{Opérations élémentaires et produit}
+  \nature{méthode}
+  \texte{Une opération sur les lignes de $A$ = un produit à gauche par la matrice qu'elle donne à partir de $I_n$. Pour la transvection $L_i\leftarrow L_i+\lambda\,L_j$ :}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Effet}{}{A\mapsto T_{ij}(\lambda)\,A}{}
+  \ligne{Matrice}{}{T_{ij}(\lambda)=I_n+\lambda\,E_{ij}}{}
+  \ligne{Inverse}{}{T_{ij}(\lambda)^{-1}=T_{ij}(-\lambda)}{}
+  \texte{À droite, on agit sur les colonnes : $A\,T_{ij}(\lambda)$ fait $C_j\leftarrow C_j+\lambda\,C_i$.}
+  \condition{$i\neq j$.}
+  \motscles{transvection, dilatation, permutation, lignes, colonnes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-inverse-gauss-jordan}{Inverser par le pivot}
+  \nature{méthode}
+  \texte{Écrire $A$ et $I_n$ côte à côte, mener $A$ à $I_n$ par des opérations sur les lignes seulement. Un pivot manque : $A$ n'est pas inversible.}
+  \formule{(A\mid I_n)\ \longrightarrow\ (I_n\mid A^{-1})}
+  \formule{\left(\begin{array}{cc|cc}1&2&1&0\\3&5&0&1\end{array}\right)\to\left(\begin{array}{cc|cc}1&2&1&0\\0&-1&-3&1\end{array}\right)\to\left(\begin{array}{cc|cc}1&0&-5&2\\0&1&3&-1\end{array}\right)}
+  \motscles{Gauss, Jordan, calcul de l'inverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-inverse-polynome-annulateur}{Inverser par un polynôme annulateur}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Isoler $I_n$ dans une relation entre puissances de $A$, puis mettre $A$ en facteur.}
+  \formule{A^2-3A+2\,I_n=0\implies A\;\frac{3\,I_n-A}{2}=I_n\implies A^{-1}=\frac{3\,I_n-A}{2}}
+  \voir{reduction-cayley-hamilton}
+  \motscles{relation polynomiale, factoriser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-puissance-par-binome}{Puissance par le binôme}
+  \nature{méthode}
+  \texte{Écrire $A=\lambda\,I_n+N$ avec $N$ nilpotente : la somme n'a que quelques termes.}
+  \formule{\begin{pmatrix}2&1\\0&2\end{pmatrix}^p=(2\,I_2+N)^p=2^p\,I_2+p\,2^{p-1}N=\begin{pmatrix}2^p&p\,2^{p-1}\\0&2^p\end{pmatrix}}
+  \voir{matrice-binome-de-newton, reduction-puissances}
+  \motscles{nilpotente, puissance n-ième}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{determinant-somme-des-colonnes}{Déterminant à diagonale constante}
+  \nature{méthode}
+  \texte{Toutes les lignes ont la même somme : ajouter toutes les colonnes à la première, factoriser, puis soustraire la première ligne aux autres.}
+  \formule{\begin{vmatrix}a&b&\cdots&b\\ b&a&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\ b&\cdots&b&a\end{vmatrix}=\bigl(a+(n-1)\,b\bigr)\,(a-b)^{n-1}}
+  \motscles{somme des colonnes, factoriser, matrice pleine de b}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{determinant-tridiagonal}{Déterminant tridiagonal}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Développer deux fois selon la première ligne donne une récurrence d'ordre 2.}
+  \formule{D_n=\begin{vmatrix}a&b&&0\\ c&a&\ddots&\\&\ddots&\ddots&b\\0&&c&a\end{vmatrix}=a\,D_{n-1}-b\,c\,D_{n-2}\qquad D_1=a,\ D_0=1}
+  \formule{a=2,\ b=c=1\ :\ D_n=n+1}
+  \voir{suite-recurrence-lineaire-ordre-2}
+  \motscles{récurrence, développement, tridiagonale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vocabulaire des systèmes}
+
+\begin{fiche}{systeme-equation-lineaire}{Équation linéaire}
+  \nature{définition}
+  \texte{Équation du premier degré à $p$ inconnues :}
+  \formule{\sum_{j=1}^{p}a_j\,x_j=b\qquad\text{soit}\qquad a_1\,x_1+a_2\,x_2+\cdots+a_p\,x_p=b}
+  \avec{$a_j$ coefficients et $b$ second membre, dans $\K$ ($\R$ ou $\C$) ; $x_j$ inconnues.}
+  \texte{Une solution est un $p$-uplet $(x_1,\dots,x_p)\in\K^p$ qui vérifie l'égalité.}
+  \motscles{équation du premier degré, coefficients, second membre, inconnues}
+\end{fiche}
+
+\begin{fiche}{systeme-definition}{Système d'équations linéaires}
+  \nature{définition}
+  \texte{$n$ équations $L_1,\dots,L_n$ à vérifier ensemble, $p$ inconnues :}
+  \formule{\sum_{j=1}^{p}a_{ij}\,x_j=b_i\qquad i\in\intervalle{1}{n}}
+  \formule{\begin{cases}a_{11}\,x_1+a_{12}\,x_2+\cdots+a_{1p}\,x_p=b_1\\\qquad\vdots\\ a_{n1}\,x_1+a_{n2}\,x_2+\cdots+a_{np}\,x_p=b_n\end{cases}\iff AX=B}
+  \avec{$a_{ij}$ coefficient de la ligne $i$ et de l'inconnue $j$ ; $A=(a_{ij})$ à $n$ lignes et $p$ colonnes, $X$ et $B$ colonnes des $x_j$ et des $b_i$.}
+  \motscles{système linéaire, écriture matricielle, AX=B}
+\end{fiche}
+
+\begin{fiche}{systeme-vocabulaire}{Vocabulaire des systèmes}
+  \nature{définition}
+  \texte{\textbf{Compatible} : au moins une solution ; \textbf{incompatible} : aucune.}
+  \texte{\textbf{Homogène} : tous les $b_i$ sont nuls. Toujours compatible : $(0,\dots,0)$ est solution. Système homogène associé : même membre de gauche, second membre remplacé par $0$.}
+  \texte{\textbf{Carré} : autant d'équations que d'inconnues, $n=p$. \textbf{Triangulaire supérieur} : carré, avec $a_{ij}=0$ pour $j<i$.}
+  \formule{\begin{cases}2\,x_1+4\,x_2=2\\ x_1+x_2=5\end{cases}\ \text{carré, compatible : }(9\,;-4)}
+  \motscles{compatible, incompatible, homogène, carré, triangulaire, solution nulle}
+\end{fiche}
+
+\begin{fiche}{systeme-equivalents}{Systèmes équivalents}
+  \nature{définition}
+  \texte{Deux systèmes qu'une suite d'opérations élémentaires fait passer de l'un à l'autre.}
+  \voir{systeme-operations-elementaires, systeme-equivalents-solutions}
+  \motscles{équivalence, opérations élémentaires}
+\end{fiche}
+
+\begin{fiche}{systeme-echelonne}{Système échelonné et pivots}
+  \nature{définition}
+  \texte{\textbf{Échelonné} : chaque ligne commence par strictement plus de zéros que la précédente ; les lignes entièrement nulles sont en bas.}
+  \texte{\textbf{Pivot} : premier coefficient non nul d'une ligne. \textbf{Échelonné réduit} : pivots égaux à $1$ et seuls non nuls dans leur colonne.}
+  \dessin{Mathématiques/matrice_echelonnee}
+  \motscles{échelonnement, pivot, forme réduite, escalier}
+\end{fiche}
+
+\begin{fiche}{systeme-rang}{Rang d'un système}
+  \nature{définition}
+  \texte{Nombre $r$ de pivots après échelonnement. $r$ inconnues principales, celles des pivots ; $p-r$ inconnues secondaires, qui servent de paramètres ; $n-r$ conditions de compatibilité.}
+  \voir{matrice-rang, rang-relations}
+  \motscles{pivots, inconnues principales, inconnues secondaires, paramètres}
+\end{fiche}
+
+\begin{fiche}{systeme-de-cramer}{Système de Cramer}
+  \nature{définition}
+  \texte{Système carré qui a une solution et une seule.}
+  \voir{systeme-de-cramer-critere, systeme-formules-de-cramer}
+  \motscles{Cramer, solution unique}
+\end{fiche}
+
+\Rubrique{Matrices particulières}
+
+\begin{fiche}{matrice-definition}{Matrice}
+  \nature{définition}
+  \texte{Tableau de $n$ lignes et $p$ colonnes d'éléments de $\K$ :}
+  \formule{A=(a_{ij})_{\substack{1\leq i\leq n\\1\leq j\leq p}}=\begin{pmatrix}a_{11}&\cdots&a_{1p}\\\vdots&&\vdots\\ a_{n1}&\cdots&a_{np}\end{pmatrix}\in\mathcal{M}_{n,p}(\K)}
+  \avec{$i$ ligne, $j$ colonne ; $\mathcal{M}_n(\K)$ matrices carrées d'ordre $n$ ; $0_{n,p}$ matrice nulle ; $I_n$ identité, $1$ sur la diagonale et $0$ ailleurs.}
+  \motscles{taille, lignes, colonnes, matrice carrée, identité}
+\end{fiche}
+
+\begin{fiche}{matrice-inversible}{Matrice inversible}
+  \nature{définition}
+  \texte{$A$ carrée d'ordre $n$ est inversible s'il existe $B$, alors unique et notée $A^{-1}$, telle que}
+  \formule{AB=BA=I_n}
+  \texte{Les matrices inversibles d'ordre $n$ forment le groupe linéaire $\mathrm{GL}_n(\K)$.}
+  \motscles{inverse, groupe linéaire, GLn, régulière}
+\end{fiche}
+
+\begin{fiche}{matrice-rang}{Rang d'une matrice}
+  \nature{définition}
+  \texte{Rang du système $AX=0$ : nombre de pivots après échelonnement. C'est aussi la dimension de l'espace des colonnes, et celle de l'espace des lignes.}
+  \voir{systeme-rang, rang-relations, theoreme-du-rang}
+  \motscles{pivots, système associé, lignes, colonnes}
+\end{fiche}
+
+\begin{fiche}{matrice-symetrique}{Matrice symétrique}
+  \nature{définition}
+  \formule{{}^{t}S=S\iff\forall(i,j)\in\intervalle{1}{n}^2,\ s_{ij}=s_{ji}}
+  \formule{S=\begin{pmatrix}s_{11}&s_{12}&\cdots&s_{1n}\\ s_{12}&s_{22}&\ddots&\vdots\\\vdots&\ddots&\ddots&s_{n-1,n}\\ s_{1n}&\cdots&s_{n-1,n}&s_{nn}\end{pmatrix}}
+  \voir{reduction-symetrique-reelle}
+  \motscles{symétrie, égale à sa transposée}
+\end{fiche}
+
+\begin{fiche}{matrice-antisymetrique}{Matrice antisymétrique}
+  \nature{définition}
+  \formule{{}^{t}\!A=-A\iff\forall(i,j)\in\intervalle{1}{n}^2,\ a_{ij}=-a_{ji}}
+  \formule{A=\begin{pmatrix}0&a_{12}&\cdots&a_{1n}\\-a_{12}&0&\ddots&\vdots\\\vdots&\ddots&\ddots&a_{n-1,n}\\-a_{1n}&\cdots&-a_{n-1,n}&0\end{pmatrix}}
+  \motscles{antisymétrie, opposée de sa transposée}
+\end{fiche}
+
+\begin{fiche}{matrice-triangulaire}{Matrice triangulaire}
+  \nature{définition}
+  \formule{T=\begin{pmatrix}t_{11}&\cdots&t_{1n}\\&\ddots&\vdots\\0&&t_{nn}\end{pmatrix}\qquad t_{ij}=0\ \text{ si }i>j}
+  \texte{Triangulaire supérieure ; inférieure si $t_{ij}=0$ pour $i<j$.}
+  \motscles{triangulaire supérieure, triangulaire inférieure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-orthogonale}{Matrice orthogonale}
+  \nature{définition}
+  \niveau{L2}
+  \formule{{}^{t}\!A\,A=I_n\iff\sum_{k=1}^{n}a_{ki}\,a_{kj}=\delta_{ij}}
+  \condition{$A\in\mathcal{M}_n(\R)$.}
+  \voir{plan-transformations, espace-rotations}
+  \motscles{isométrie, base orthonormée, groupe orthogonal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-hermitienne-unitaire}{Matrices hermitienne et unitaire}
+  \nature{définition}
+  \niveau{L3}
+  \colonnes{Matrice complexe}{Définition}{Cas réel}
+  \ligne{Adjointe}{}{A^{*}={}^{t}\overline{A}}{transposée}
+  \ligne{Hermitienne}{}{H^{*}=H}{symétrique}
+  \ligne{Unitaire}{}{U^{*}\,U=I_n}{orthogonale}
+  \texte{L'adjointe est notée avec une dague en physique.}
+  \motscles{adjointe, dague, complexe, quantique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-symetries-proprietes}{Symétriques et antisymétriques}
+  \nature{propriété}
+  \texte{La diagonale d'une matrice antisymétrique est nulle, car $a_{ii}=-a_{ii}$ ; si $n$ est impair, son déterminant est nul.}
+  \texte{Le produit de deux matrices symétriques est symétrique si et seulement si elles commutent.}
+  \motscles{diagonale nulle, ordre impair, produit symétrique}
+\end{fiche}
+
+\begin{fiche}{matrice-triangulaire-proprietes}{Opérations sur les triangulaires}
+  \nature{propriété}
+  \texte{Somme, produit et inverse de triangulaires supérieures le sont encore. Diagonale de $TT'$ : les $t_{ii}\,t'_{ii}$.}
+  \formule{T\ \text{inversible}\iff\prod_{i=1}^{n}t_{ii}\neq0}
+  \motscles{produit, inverse, diagonale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-orthogonale-proprietes}{Propriétés des matrices orthogonales}
+  \nature{propriété}
+  \niveau{L2}
+  \colonnes{Quantité}{Propriété}{}
+  \ligne{Inverse}{}{A^{-1}={}^{t}\!A}{}
+  \ligne{Déterminant}{}{\det A=\pm1}{}
+  \ligne{Longueurs}{}{\norme{AX}=\norme{X}}{}
+  \texte{Lignes et colonnes forment des bases orthonormées. $\det A=1$ : rotation ; $-1$ : l'orientation est renversée.}
+  \voir{base-orthonormee}
+  \motscles{rotation, conserve les longueurs, conserve les angles}
+  \ajout
+\end{fiche}

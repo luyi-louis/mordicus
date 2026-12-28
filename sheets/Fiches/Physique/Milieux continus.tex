@@ -1,0 +1,824 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Matériaux et structures}{Milieux continus}
+
+\Rubrique{Contraintes}
+
+\begin{fiche}{milieux-cauchy}{Tenseur des contraintes de Cauchy}
+  \nature{formule}
+  \texte{Force par unité d'aire sur une facette de normale $\vv n$, exercée par la matière vers laquelle pointe $\vv n$ :}
+  \formule{\vv T=\sigma\,\vv n\qquad T_i=\sum_j\sigma_{ij}\,n_j}
+  \formule{\sigma=\begin{pmatrix}\sigma_{xx}&\sigma_{xy}&\sigma_{xz}\\ \sigma_{xy}&\sigma_{yy}&\sigma_{yz}\\ \sigma_{xz}&\sigma_{yz}&\sigma_{zz}\end{pmatrix}}
+  \texte{Contrainte normale et cission sur la facette :}
+  \formule{\sigma_n=\vv n\cdot\sigma\,\vv n\qquad\tau=\sqrt{T^2-\sigma_n^2}}
+  \avec{contraintes en Pa ; $\sigma_{ij}$ : composante $i$ sur la facette de normale $j$ ; symétrique, par l'équilibre des moments. $\sigma_n>0$ : traction ; $\sigma_n<0$ : compression.}
+  \dessin{Physique/milieux_cube}
+  \voir{milieux-facette, milieux-principales, maxwell-tenseur}
+  \motscles{Cauchy, facette, vecteur contrainte, tenseur symétrique, traction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-principales}{Contraintes principales}
+  \nature{formule}
+  \texte{Trois facettes perpendiculaires n'ont pas de cission : valeurs propres et vecteurs propres de $\sigma$.}
+  \formule{\det(\sigma-\sigma_p\,I)=0\qquad\sigma_1\geq\sigma_2\geq\sigma_3}
+  \texte{Dans le plan $(x,y)$, si $z$ est déjà principale :}
+  \formule{\sigma_{\pm}=\frac{\sigma_x+\sigma_y}{2}\pm\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau^2}}
+  \formule{\tan2\theta_p=\frac{2\,\tau}{\sigma_x-\sigma_y}}
+  \texte{Cission maximale, à $45^\circ$ des directions extrêmes : $\tau_{max}=\frac{\sigma_1-\sigma_3}{2}$.}
+  \avec{$\sigma_x=\sigma_{xx}$, $\sigma_y=\sigma_{yy}$, $\tau=\sigma_{xy}$. Figure : $50$, $-30$ et $30\ \mathrm{MPa}$ donnent $60$ et $-40\ \mathrm{MPa}$ à $18{,}4^\circ$.}
+  \dessin{Physique/milieux_principales}
+  \voir{reduction-symetrique-reelle, milieux-mohr, milieux-technique-principales}
+  \motscles{valeurs propres, directions principales, cission maximale, isostatiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-mohr}{Cercle de Mohr}
+  \nature{formule}
+  \texte{Quand la facette tourne de $\theta$, le point $(\sigma_n\,;\tau)$ parcourt un cercle, d'un angle $2\theta$.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Centre}{}{C=\frac{\sigma_x+\sigma_y}{2}}{}
+  \ligne{Rayon}{}{R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau^2}}{}
+  \ligne{Contrainte normale}{}{\sigma_n(\theta)=C+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau\sin2\theta}{}
+  \ligne{Cission}{}{\tau_{nt}(\theta)=-\frac{\sigma_x-\sigma_y}{2}\sin2\theta+\tau\cos2\theta}{}
+  \avec{$\theta$ angle de $\vv n$ avec $x$, sens direct ; $\vv t$ directement perpendiculaire à $\vv n$. Figure : ordonnée $-\tau_{nt}$, pour tourner dans le même sens que la facette ; $X$ facette de normale $x$, $Y$ de normale $y$.}
+  \dessin{Physique/milieux_mohr}
+  \voir{milieux-principales, milieux-mohr-usuels}
+  \motscles{construction graphique, facette inclinée, rotation, cission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{milieux-mohr-usuels}{États de contrainte usuels}
+  \nature{formule}
+  \formule{\begin{array}{l|ccc}&\text{Contraintes principales}&\tau_{max}&\text{von Mises}\\ \hline
+    \text{Traction}&\sigma,\ 0,\ 0&\sigma/2&\sigma\\
+    \text{Cisaillement pur}&\tau_0,\ 0,\ -\tau_0&\tau_0&\sqrt3\,\tau_0\\
+    \text{Pression}&-p,\ -p,\ -p&0&0\\
+    \text{Tube mince sous pression}&\sigma_\theta,\ \sigma_\theta/2,\ 0&\sigma_\theta/2&\frac{\sqrt3}{2}\,\sigma_\theta\\
+    \text{Traction et cisaillement}&\frac{\sigma}{2}\pm\sqrt{\frac{\sigma^2}{4}+\tau^2},\ 0&\sqrt{\frac{\sigma^2}{4}+\tau^2}&\sqrt{\sigma^2+3\,\tau^2}\end{array}}
+  \texte{Le cisaillement pur est une traction et une compression égales à $45^\circ$ : une craie tordue casse en hélice, perpendiculairement à la traction.}
+  \dessin[13cm]{Physique/milieux_mohr_usuels}
+  \voir{milieux-mohr, milieux-von-mises, rdm-reservoir, rdm-technique-arbre}
+  \motscles{traction simple, cisaillement pur, pression hydrostatique, cercles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{milieux-deviateur}{Partie sphérique, déviateur}
+  \nature{formule}
+  \formule{\sigma=\frac{\tr\sigma}{3}\,I+s\qquad\tr s=0}
+  \texte{Sphérique : change le volume. Déviateur : change la forme, et plastifie les métaux.}
+  \texte{Même découpage : $\varepsilon=\frac{\tr\varepsilon}{3}\,I+e$.}
+  \avec{pression $p=-\frac{\tr\sigma}{3}$. Mêmes directions principales pour $\sigma$ et $s$.}
+  \dessin[8cm]{Physique/milieux_deviateur}
+  \voir{milieux-invariants, milieux-hooke, milieux-von-mises}
+  \motscles{pression moyenne, tenseur sphérique, décomposition, forme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-invariants}{Invariants}
+  \nature{formule}
+  \colonnes{Invariant}{Expression}{En contraintes principales}
+  \ligne{$I_1$}{}{\tr\sigma}{$\sigma_1+\sigma_2+\sigma_3$}
+  \ligne{$I_2$}{}{\tfrac12\left[(\tr\sigma)^2-\tr\sigma^2\right]}{$\sigma_1\sigma_2+\sigma_2\sigma_3+\sigma_3\sigma_1$}
+  \ligne{$I_3$}{}{\det\sigma}{$\sigma_1\sigma_2\sigma_3$}
+  \ligne{$J_2$, du déviateur}{}{\tfrac12\,\tr s^2=\tfrac{I_1^2}{3}-I_2}{$\frac13\,\sigma_{VM}^2$, von Mises}
+  \ligne{$J_3$, du déviateur}{}{\det s}{$s_1s_2s_3$}
+  \texte{Équation aux contraintes principales : $\sigma_p^3-I_1\,\sigma_p^2+I_2\,\sigma_p-I_3=0$. Facette octaédrique, $\vv n=\frac{1}{\sqrt3}(1,1,1)$ : $\sigma_{oct}=\frac{I_1}{3}$, $\tau_{oct}=\sqrt{\frac23\,J_2}$.}
+  \avec{les mêmes dans tout repère ; un critère isotrope ne dépend que d'eux.}
+  \dessin{Physique/milieux_octaedrique}
+  \voir{milieux-deviateur, reduction-trace-determinant}
+  \motscles{trace, déterminant, J2, octaédrique, équation caractéristique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-mohr-3d}{Tricercle de Mohr}
+  \nature{propriété}
+  \texte{Pour toutes les facettes possibles, le point $(\sigma_n\,;\abs{\tau})$ reste entre les trois cercles.}
+  \formule{\tau_{max}=\frac{\sigma_1-\sigma_3}{2}}
+  \texte{Ne pas oublier la troisième contrainte : en contraintes planes $\sigma_1$, $\sigma_2>0$, c'est $\sigma_3=0$ qui fixe $\tau_{max}=\frac{\sigma_1}2$.}
+  \avec{figure : $60$, $20$, $-40\ \mathrm{MPa}$, donc $\tau_{max}=50\ \mathrm{MPa}$.}
+  \dessin{Physique/milieux_mohr_3d}
+  \voir{milieux-mohr, milieux-tresca}
+  \motscles{trois cercles, cisaillement maximal, facette quelconque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-facette}{Vecteur contrainte sur une facette}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Couper le solide par la pensée : la partie 2 agit sur la partie 1 par une densité surfacique.}
+  \formule{\dd\vv F_{2\to1}=\vv T(M,\vv n)\,\dd S=(\sigma_n\,\vv n+\tau\,\vv t)\,\dd S}
+  \texte{$\vv T(M,-\vv n)=-\vv T(M,\vv n)$ : action et réaction.}
+  \avec{$\vv n$ sort de la partie 1. Fluide au repos : $\vv T=-p\,\vv n$, donc $\sigma=-p\,I$.}
+  \dessin{Physique/milieux_facette}
+  \voir{milieux-cauchy, fluides-forces}
+  \motscles{coupure, cission, contrainte normale, densité de force}
+  \ajout
+\end{fiche}
+
+\Rubrique{Déformations}
+
+\begin{fiche}{milieux-deformation}{Petites déformations}
+  \nature{formule}
+  \formule{\varepsilon_{ij}=\frac12\left(\frac{\dpar u_i}{\dpar x_j}+\frac{\dpar u_j}{\dpar x_i}\right)}
+  \texte{Diagonale : allongements relatifs. Hors diagonale : moitié de la perte d'angle droit, $\varepsilon_{xy}=\frac{\gamma_{xy}}2$.}
+  \formule{\frac{\Delta V}{V}=\tr\varepsilon=\dive\vv u}
+  \texte{Dans la direction $\vv n$ : $\varepsilon_n=\vv n\cdot\varepsilon\,\vv n$. Cercle de Mohr aussi, avec $\frac\gamma2$ en ordonnée.}
+  \condition{$\abs{\frac{\dpar u_i}{\dpar x_j}}\ll1$ : petites déformations \textbf{et} petites rotations.}
+  \avec{$\vv u$ déplacement, en m ; $\varepsilon$ sans unité. Rotation locale : $\frac12\,\rot\vv u$.}
+  \dessin{Physique/milieux_deformation}
+  \voir{milieux-gradient, milieux-coordonnees, fluides-deformation}
+  \motscles{gradient de déplacement, distorsion, allongement, dilatation volumique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-gradient}{Gradient de la transformation}
+  \nature{formule}
+  \niveau{M}
+  \texte{Point matériel $\vv X$ au départ, en $\vv x(\vv X,t)=\vv X+\vv u$ à l'instant $t$.}
+  \colonnes{Grandeur}{Du départ à l'instant $t$}{}
+  \ligne{Gradient}{}{F_{ij}=\frac{\dpar x_i}{\dpar X_j}=\delta_{ij}+\frac{\dpar u_i}{\dpar X_j}}{}
+  \ligne{Petit vecteur}{}{\dd\vv x=F\,\dd\vv X}{}
+  \ligne{Volume}{}{\dd v=J\,\dd V\qquad J=\det F>0}{}
+  \ligne{Surface, Nanson}{}{\vv n\,\dd s=J\;{}^{t}\!F^{-1}\,\vv N\,\dd S}{}
+  \ligne{Masse volumique}{}{\rho\,J=\rho_0}{}
+  \ligne{Gradient des vitesses}{}{L=\dot F\,F^{-1}}{}
+  \avec{$J=1$ : volume conservé ; $D$ partie symétrique de $L$. Majuscules : au départ (Lagrange) ; minuscules : à l'instant $t$ (Euler).}
+  \dessin{Physique/milieux_gradient}
+  \voir{fluides-euler-lagrange, milieux-grandes-deformations, milieux-transformations}
+  \motscles{jacobien, Nanson, configuration de référence, description lagrangienne, vecteur matériel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{milieux-transformations}{Transformations homogènes simples}
+  \nature{formule}
+  \niveau{M}
+  \dessin[13cm]{Physique/milieux_transformations}
+  \texte{Cisaillement simple : volume conservé, $J=1$, mais avec rotation ; en petit, $\varepsilon_{xy}=\frac\gamma2$. Cisaillement pur : le même sans rotation, $\gamma\simeq2a$.}
+  \texte{Rotation : $C=I$, donc aucune déformation, alors que $\varepsilon_{xx}=\cos\varphi-1\neq0$ : le tenseur linéarisé ne vaut plus rien dès que l'objet tourne beaucoup.}
+  \avec{$\lambda_1$, $\lambda_2$ élongations, rapport de la longueur finale à la longueur de départ ; $\gamma$ glissement.}
+  \voir{milieux-gradient, milieux-grandes-deformations}
+  \motscles{cisaillement simple, cisaillement pur, extension, rotation rigide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-grandes-deformations}{Grandes déformations}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Tenseur}{Définition}{Traction, élongation $\lambda$}
+  \ligne{Cauchy-Green à droite}{}{C={}^{t}\!F\,F}{$\lambda^2$}
+  \ligne{Cauchy-Green à gauche}{}{B=F\;{}^{t}\!F}{$\lambda^2$}
+  \ligne{Green-Lagrange}{}{E=\tfrac12\,(C-I)}{$\dfrac{\lambda^2-1}{2}$}
+  \ligne{Euler-Almansi}{}{A=\tfrac12\,(I-B^{-1})}{$\dfrac{1-\lambda^{-2}}{2}$}
+  \ligne{Hencky, logarithmique}{}{H=\ln U}{$\ln\lambda$}
+  \texte{Décomposition polaire : $F=R\,U$, étirer puis tourner ; $U=\sqrt C$ symétrique positif, $R$ rotation.}
+  \texte{Longueurs : $\dd\ell^2-\dd L^2=2\;{}^{t}\!\dd\vv X\,E\,\dd\vv X$. $E=0$ pour toute rotation.}
+  \avec{$\lambda=2$ : $E=1{,}5$, $A=0{,}375$, $\ln\lambda=0{,}69$, $\lambda-1=1$ ; tous valent $\lambda-1$ quand $\lambda\to1$. Seuls les logarithmes s'ajoutent d'un étirage à l'autre.}
+  \dessin{Physique/milieux_polaire}
+  \voir{milieux-gradient, milieux-caoutchouc}
+  \motscles{Green-Lagrange, Almansi, Hencky, décomposition polaire, Cauchy-Green}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-coordonnees}{Déformations en cylindriques}
+  \nature{formule}
+  \colonnes{Composante}{Coordonnées $(r,\theta,z)$}{}
+  \ligne{$\varepsilon_{rr}$}{}{\frac{\dpar u_r}{\dpar r}}{}
+  \ligne{$\varepsilon_{\theta\theta}$}{}{\frac1r\,\frac{\dpar u_\theta}{\dpar\theta}+\frac{u_r}{r}}{}
+  \ligne{$\varepsilon_{zz}$}{}{\frac{\dpar u_z}{\dpar z}}{}
+  \ligne{$\varepsilon_{r\theta}$}{}{\frac12\left(\frac1r\,\frac{\dpar u_r}{\dpar\theta}+\frac{\dpar u_\theta}{\dpar r}-\frac{u_\theta}{r}\right)}{}
+  \ligne{$\varepsilon_{rz}$}{}{\frac12\left(\frac{\dpar u_r}{\dpar z}+\frac{\dpar u_z}{\dpar r}\right)}{}
+  \ligne{$\varepsilon_{\theta z}$}{}{\frac12\left(\frac{\dpar u_\theta}{\dpar z}+\frac1r\,\frac{\dpar u_z}{\dpar\theta}\right)}{}
+  \avec{$\frac{u_r}{r}$ : un cercle qui grossit s'allonge, même sans $u_\theta$.}
+  \dessin{Physique/milieux_anneau}
+  \voir{milieux-deformation, milieux-coordonnees-spheriques, milieux-equilibre-coordonnees}
+  \motscles{cylindriques, déformation circonférentielle, tenseur des déformations, axisymétrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-coordonnees-spheriques}{Déformations en sphériques}
+  \nature{formule}
+  \colonnes{Composante}{Coordonnées $(r,\theta,\varphi)$}{}
+  \ligne{$\varepsilon_{rr}$}{}{\frac{\dpar u_r}{\dpar r}}{}
+  \ligne{$\varepsilon_{\theta\theta}$}{}{\frac1r\,\frac{\dpar u_\theta}{\dpar\theta}+\frac{u_r}{r}}{}
+  \ligne{$\varepsilon_{\varphi\varphi}$}{}{\frac{1}{r\sin\theta}\,\frac{\dpar u_\varphi}{\dpar\varphi}+\frac{u_r}{r}+\frac{u_\theta}{r\tan\theta}}{}
+  \ligne{$\varepsilon_{r\theta}$}{}{\frac12\left(\frac1r\,\frac{\dpar u_r}{\dpar\theta}+\frac{\dpar u_\theta}{\dpar r}-\frac{u_\theta}{r}\right)}{}
+  \ligne{$\varepsilon_{r\varphi}$}{}{\frac12\left(\frac{1}{r\sin\theta}\,\frac{\dpar u_r}{\dpar\varphi}+\frac{\dpar u_\varphi}{\dpar r}-\frac{u_\varphi}{r}\right)}{}
+  \ligne{$\varepsilon_{\theta\varphi}$}{}{\frac12\left(\frac{1}{r\sin\theta}\,\frac{\dpar u_\theta}{\dpar\varphi}+\frac1r\,\frac{\dpar u_\varphi}{\dpar\theta}-\frac{u_\varphi}{r\tan\theta}\right)}{}
+  \texte{Symétrie sphérique, $\vv u=u(r)\,\vv{u_r}$ : $\varepsilon_{rr}=u'$, $\varepsilon_{\theta\theta}=\varepsilon_{\varphi\varphi}=\frac ur$.}
+  \avec{$\theta$ compté depuis l'axe $z$, $\varphi$ autour de cet axe.}
+  \dessin{Physique/analyse_volume_spherique}
+  \voir{milieux-deformation, milieux-coordonnees, milieux-equilibre-spheriques, milieux-technique-spherique}
+  \motscles{sphériques, tenseur des déformations, symétrie sphérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-jauges}{Jauges et rosettes}
+  \nature{formule}
+  \texte{Jauge collée : $\frac{\Delta R}{R}=k\,\varepsilon$, avec $k\simeq2$ pour un métal. Trois jauges donnent les trois inconnues du plan.}
+  \texte{Rosette à $45^\circ$, jauges $a$, $b$, $c$ à $0$, $45$ et $90^\circ$ :}
+  \formule{\varepsilon_{xx}=\varepsilon_a\quad\varepsilon_{yy}=\varepsilon_c\quad\varepsilon_{xy}=\varepsilon_b-\frac{\varepsilon_a+\varepsilon_c}{2}}
+  \texte{Rosette à $0$, $60$ et $120^\circ$ :}
+  \formule{\varepsilon_{yy}=\frac{2\varepsilon_{60}+2\varepsilon_{120}-\varepsilon_0}{3}\quad\varepsilon_{xy}=\frac{\varepsilon_{60}-\varepsilon_{120}}{\sqrt3}}
+  \avec{puis diagonaliser $\varepsilon$, et Hooke en contraintes planes. Acier à $100\ \mathrm{MPa}$ : $\varepsilon=4{,}8\cdot10^{-4}$, $\Delta R=0{,}11\ \Omega$ sur $120\ \Omega$.}
+  \dessin{Physique/milieux_rosette}
+  \voir{elec-wheatstone, milieux-plan, fibre-reseau-bragg}
+  \motscles{extensométrie, rosette, jauge de contrainte, facteur de jauge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-compatibilite}{Compatibilité des déformations}
+  \nature{propriété}
+  \texte{Un champ $\varepsilon$ quelconque ne vient pas toujours d'un déplacement : les morceaux déformés doivent se raccorder. Dans le plan :}
+  \formule{\frac{\dpar^2\varepsilon_{xx}}{\dpar y^2}+\frac{\dpar^2\varepsilon_{yy}}{\dpar x^2}=2\,\frac{\dpar^2\varepsilon_{xy}}{\dpar x\,\dpar y}}
+  \texte{En trois dimensions : six équations de Saint-Venant. Sans elles, trous ou recouvrements : c'est ce qui crée des contraintes sans force extérieure.}
+  \condition{nécessaire, et suffisante sans trou dans le domaine.}
+  \avec{échauffement non uniforme : $\varepsilon=\alpha\,T\,I$ n'est compatible que si $T$ est affine en $x$, $y$, $z$.}
+  \dessin{Physique/milieux_compatibilite}
+  \voir{milieux-airy, milieux-thermoelasticite}
+  \motscles{Saint-Venant, intégrabilité, contraintes résiduelles}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équilibre et mouvement}
+
+\begin{fiche}{milieux-equilibre}{Équation du mouvement}
+  \nature{loi}
+  \formule{\vv\dive\,\sigma+\vv f=\rho\,\vv a}
+  \formule{\frac{\dpar\sigma_{xx}}{\dpar x}+\frac{\dpar\sigma_{xy}}{\dpar y}+\frac{\dpar\sigma_{xz}}{\dpar z}+f_x=\rho\,a_x}
+  \texte{Deux autres en permutant. Au bord : $\sigma\,\vv n=\vv T^{\,d}$, effort imposé ; surface libre : $\sigma\,\vv n=\vv 0$.}
+  \avec{$\vv f$ force par unité de volume, $\rho\,\vv g$ pour le poids ; $\vv a$ accélération, nulle à l'équilibre. Six inconnues, trois équations : la statique ne suffit pas, il faut la loi du matériau.}
+  \dessin{Physique/milieux_equilibre}
+  \voir{milieux-cauchy, milieux-equilibre-coordonnees, fluides-euler}
+  \motscles{divergence du tenseur, équilibre local, conditions aux limites, surface libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-equilibre-coordonnees}{Équilibre en cylindriques}
+  \nature{formule}
+  \colonnes{Direction}{Coordonnées $(r,\theta,z)$}{}
+  \ligne{Selon $r$}{}{\frac{\dpar\sigma_{rr}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{r\theta}}{\dpar\theta}+\frac{\dpar\sigma_{rz}}{\dpar z}+\frac{\sigma_{rr}-\sigma_{\theta\theta}}{r}+f_r=0}{}
+  \ligne{Selon $\theta$}{}{\frac{\dpar\sigma_{r\theta}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{\theta\theta}}{\dpar\theta}+\frac{\dpar\sigma_{\theta z}}{\dpar z}+\frac{2\,\sigma_{r\theta}}{r}+f_\theta=0}{}
+  \ligne{Selon $z$}{}{\frac{\dpar\sigma_{rz}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{\theta z}}{\dpar\theta}+\frac{\dpar\sigma_{zz}}{\dpar z}+\frac{\sigma_{rz}}{r}+f_z=0}{}
+  \avec{termes en $\frac1r$ sans dérivée : les faces $\theta$ ne sont pas parallèles, et la face extérieure est plus grande. En mouvement : $\rho\,\vv a$ au lieu de $0$.}
+  \dessin{Physique/milieux_cylindrique}
+  \voir{milieux-equilibre, milieux-equilibre-spheriques, milieux-coordonnees, milieux-tube-epais}
+  \motscles{cylindriques, divergence du tenseur, axisymétrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-equilibre-spheriques}{Équilibre en sphériques}
+  \nature{formule}
+  \colonnes{Direction}{Coordonnées $(r,\theta,\varphi)$}{}
+  \ligne{Selon $r$}{}{\begin{aligned}&\frac{\dpar\sigma_{rr}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{r\theta}}{\dpar\theta}+\frac{1}{r\sin\theta}\,\frac{\dpar\sigma_{r\varphi}}{\dpar\varphi}\\&+\frac{2\sigma_{rr}-\sigma_{\theta\theta}-\sigma_{\varphi\varphi}}{r}+\frac{\sigma_{r\theta}}{r\tan\theta}+f_r=0\end{aligned}}{}
+  \ligne{Selon $\theta$}{}{\begin{aligned}&\frac{\dpar\sigma_{r\theta}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{\theta\theta}}{\dpar\theta}+\frac{1}{r\sin\theta}\,\frac{\dpar\sigma_{\theta\varphi}}{\dpar\varphi}\\&+\frac{3\,\sigma_{r\theta}}{r}+\frac{\sigma_{\theta\theta}-\sigma_{\varphi\varphi}}{r\tan\theta}+f_\theta=0\end{aligned}}{}
+  \ligne{Selon $\varphi$}{}{\begin{aligned}&\frac{\dpar\sigma_{r\varphi}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{\theta\varphi}}{\dpar\theta}+\frac{1}{r\sin\theta}\,\frac{\dpar\sigma_{\varphi\varphi}}{\dpar\varphi}\\&+\frac{3\,\sigma_{r\varphi}}{r}+\frac{2\,\sigma_{\theta\varphi}}{r\tan\theta}+f_\varphi=0\end{aligned}}{}
+  \texte{Symétrie sphérique, une seule équation :}
+  \formule{\frac{\dd\sigma_{rr}}{\dd r}+\frac{2\,(\sigma_{rr}-\sigma_{\theta\theta})}{r}+f_r=0}
+  \avec{$\theta$ compté depuis l'axe $z$. En mouvement : $\rho\,\vv a$ au lieu de $0$.}
+  \dessin{Physique/milieux_volume_spherique}
+  \voir{milieux-equilibre, milieux-equilibre-coordonnees, milieux-coordonnees-spheriques, milieux-technique-spherique}
+  \motscles{sphériques, divergence du tenseur, symétrie sphérique, réservoir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-bilans}{Lois de conservation}
+  \nature{loi}
+  \niveau{M}
+  \colonnes{Bilan}{Forme locale}{Remarque}
+  \ligne{Masse}{}{\frac{\mathrm D\rho}{\mathrm Dt}+\rho\,\dive\vv v=0}{$\rho\,J=\rho_0$}
+  \ligne{Quantité de mouvement}{}{\rho\,\frac{\mathrm D\vv v}{\mathrm Dt}=\vv\dive\,\sigma+\vv f}{}
+  \ligne{Moment cinétique}{}{\sigma={}^{t}\!\sigma}{}
+  \ligne{Énergie}{}{\rho\,\frac{\mathrm De}{\mathrm Dt}=\sigma:D-\dive\vv q+r}{premier principe}
+  \ligne{Entropie}{}{\rho\,\frac{\mathrm Ds}{\mathrm Dt}+\dive\frac{\vv q}{T}-\frac rT\geq0}{second principe}
+  \texte{Avec l'énergie libre $\psi=e-T\,s$, inégalité de Clausius-Duhem :}
+  \formule{\sigma:D-\rho\left(\frac{\mathrm D\psi}{\mathrm Dt}+s\,\frac{\mathrm DT}{\mathrm Dt}\right)-\frac{\vv q}{T}\cdot\grad T\geq0}
+  \avec{$\sigma:D=\sum_{i,j}\sigma_{ij}D_{ij}$ puissance reçue par déformation, en $\mathrm{W\cdot m^{-3}}$ ; $\vv q$ flux thermique ; $r$ source de chaleur ; $e$, $s$ par kilogramme.}
+  \voir{fluides-reynolds-transport, fluides-continuite, fluides-deformation}
+  \motscles{Clausius-Duhem, continuité, bilan d'énergie, dissipation, second principe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-piola}{Contraintes de Piola-Kirchhoff}
+  \nature{formule}
+  \niveau{M}
+  \texte{Force actuelle rapportée à l'aire de départ :}
+  \formule{P=J\,\sigma\;{}^{t}\!F^{-1}\qquad\dd\vv F=P\,\vv N\,\dd S}
+  \texte{Second tenseur, symétrique : $S=F^{-1}\,P$. Puissance par unité de volume de départ :}
+  \formule{J\,\sigma:D=P:\dot F=S:\dot E}
+  \avec{traction d'un incompressible : $P=\frac\sigma\lambda$, la contrainte conventionnelle $\frac{F}{S_0}$ des essais ; $E$ Green-Lagrange. Matériau hyperélastique : $S=\frac{\dpar W}{\dpar E}$.}
+  \dessin{Physique/milieux_piola}
+  \voir{milieux-gradient, milieux-caoutchouc, rdm-courbe-traction}
+  \motscles{Boussinesq, contrainte nominale, hyperélastique, configuration de référence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-puissances-virtuelles}{Principe des puissances virtuelles}
+  \nature{théorème}
+  \niveau{M}
+  \texte{Pour tout champ de vitesses virtuel $\vv{v}^*$, régulier :}
+  \formule{\int_V\sigma:D^*\,\dd V=\int_V(\vv f-\rho\,\vv a)\cdot\vv{v}^*\,\dd V+\int_{\dpar V}\vv T\cdot\vv{v}^*\,\dd S}
+  \texte{Équivaut à l'équation du mouvement, avec un seul ordre de dérivation : c'est la base des éléments finis.}
+  \texte{Élasticité, à l'équilibre : le déplacement vrai rend minimale l'énergie potentielle, énergie élastique moins travail des efforts donnés.}
+  \avec{$D^*$ partie symétrique du gradient de $\vv{v}^*$ ; $\vv{v}^*=\vv 0$ là où le déplacement est imposé.}
+  \dessin{Physique/milieux_virtuel}
+  \voir{milieux-equilibre, milieux-technique-elements-finis, rdm-castigliano}
+  \motscles{travaux virtuels, formulation faible, minimum de l'énergie, éléments finis}
+  \ajout
+\end{fiche}
+
+\Rubrique{Élasticité linéaire}
+
+\begin{fiche}{milieux-hooke}{Loi de Hooke}
+  \nature{loi}
+  \colonnes{Écriture}{Loi}{}
+  \ligne{Contraintes}{}{\sigma=\lambda\,(\tr\varepsilon)\,I+2\,\mu\,\varepsilon}{}
+  \ligne{Déformations}{}{\varepsilon=\frac{1+\nu}{E}\,\sigma-\frac\nu E\,(\tr\sigma)\,I}{}
+  \ligne{Un allongement}{}{\varepsilon_{xx}=\frac1E\left[\sigma_{xx}-\nu\,(\sigma_{yy}+\sigma_{zz})\right]}{}
+  \ligne{Un angle}{}{\varepsilon_{xy}=\frac{\sigma_{xy}}{2\,G}}{}
+  \ligne{Volume seul}{}{\tr\sigma=3\,K\,\tr\varepsilon}{}
+  \ligne{Forme seule}{}{s=2\,G\,e}{}
+  \condition{matériau homogène, isotrope, petites déformations.}
+  \avec{$\lambda$, $\mu$ coefficients de Lamé, en Pa, $\mu=G$ ; $K$ module de compression ; $s$ et $e$ déviateurs de $\sigma$ et de $\varepsilon$. Mêmes directions principales pour $\sigma$ et $\varepsilon$.}
+  \dessin[11cm]{Physique/milieux_hooke}
+  \voir{milieux-modules, milieux-anisotrope, rdm-hooke}
+  \motscles{Lamé, élasticité isotrope, loi de comportement, module de compression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{milieux-modules}{Passage entre modules}
+  \nature{formule}
+  \formule{\begin{array}{c|ccccc}\text{Connus}&E&\nu&G=\mu&K&\lambda\\ \hline
+    \vphantom{\Bigg|}E,\ \nu&E&\nu&\dfrac{E}{2(1+\nu)}&\dfrac{E}{3(1-2\nu)}&\dfrac{E\,\nu}{(1+\nu)(1-2\nu)}\\[8pt]
+    \lambda,\ \mu&\dfrac{\mu\,(3\lambda+2\mu)}{\lambda+\mu}&\dfrac{\lambda}{2(\lambda+\mu)}&\mu&\lambda+\dfrac{2\mu}{3}&\lambda\\[8pt]
+    K,\ G&\dfrac{9\,K\,G}{3K+G}&\dfrac{3K-2G}{2(3K+G)}&G&K&K-\dfrac{2\,G}{3}\\[8pt]
+    E,\ G&E&\dfrac{E}{2G}-1&G&\dfrac{E\,G}{3(3G-E)}&\dfrac{G\,(E-2G)}{3G-E}\\[8pt]
+    E,\ K&E&\dfrac{3K-E}{6K}&\dfrac{3\,K\,E}{9K-E}&K&\dfrac{3K\,(3K-E)}{9K-E}\end{array}}
+  \texte{Deux modules suffisent. Sans déformation latérale : $M=\lambda+2\mu=K+\frac43\,G=\frac{E\,(1-\nu)}{(1+\nu)(1-2\nu)}$.}
+  \avec{$E>0$, $G>0$, $K>0$ imposent $-1<\nu<\frac12$ ; $\nu\to\frac12$ : $K\to\infty$, incompressible, $E=3\,G$. Acier : $E=210$, $\nu=0{,}30$, $G=81$, $K=175$, $\lambda=121$, $M=283\ \mathrm{GPa}$.}
+  \dessin[12cm]{Physique/milieux_modules}
+  \voir{milieux-hooke, rdm-materiaux}
+  \motscles{Lamé, Young, Poisson, compression, cisaillement, conversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-plan}{Contraintes planes, déformations planes}
+  \nature{formule}
+  \colonnes{Grandeur}{Contraintes planes, tôle mince}{Déformations planes, ouvrage long}
+  \ligne{Hypothèse}{}{\sigma_{zz}=0}{$\varepsilon_{zz}=0$}
+  \ligne{Selon $z$}{}{\varepsilon_{zz}=-\frac{\nu}{1-\nu}\,(\varepsilon_{xx}+\varepsilon_{yy})}{$\sigma_{zz}=\nu\,(\sigma_{xx}+\sigma_{yy})$}
+  \ligne{Contrainte}{}{\sigma_{xx}=\frac{E}{1-\nu^2}\,(\varepsilon_{xx}+\nu\,\varepsilon_{yy})}{la même, avec $\dfrac{E}{1-\nu^2}$ pour $E$ et $\dfrac{\nu}{1-\nu}$ pour $\nu$}
+  \ligne{Cission}{}{\sigma_{xy}=2\,G\,\varepsilon_{xy}}{la même}
+  \avec{$\sigma_{yy}$ : permuter $x$ et $y$.}
+  \dessin[8.5cm]{Physique/milieux_plans}
+  \voir{milieux-hooke, milieux-airy}
+  \motscles{plaque mince, barrage, problème plan, bidimensionnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-navier}{Équation de Navier}
+  \nature{loi}
+  \formule{(\lambda+\mu)\,\grad(\dive\vv u)+\mu\,\lap\vv u+\vv f=\rho\,\frac{\dpar^2\vv u}{\dpar t^2}}
+  \texte{Même équation, volume et rotation séparés :}
+  \formule{(\lambda+2\mu)\,\grad(\dive\vv u)-\mu\,\rot(\rot\vv u)+\vv f=\rho\,\frac{\dpar^2\vv u}{\dpar t^2}}
+  \texte{Hooke et la définition de $\varepsilon$ mis dans l'équation du mouvement : trois équations pour trois inconnues.}
+  \condition{homogène, isotrope, petites déformations.}
+  \avec{équilibre sans force : $\dive\vv u$ est harmonique, et chaque composante de $\vv u$ biharmonique.}
+  \voir{milieux-ondes, milieux-technique-ondes, analyse-vectorielle-laplacien-vectoriel}
+  \motscles{Lamé-Navier, équilibre en déplacement, élastodynamique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-ondes}{Ondes de volume et de surface}
+  \nature{formule}
+  \colonnes{Onde}{Célérité}{Mouvement de la matière}
+  \ligne{$P$, compression}{}{c_P=\sqrt{\frac{\lambda+2\mu}{\rho}}}{dans la direction de propagation}
+  \ligne{$S$, cisaillement}{}{c_S=\sqrt{\frac\mu\rho}}{en travers ; absente des liquides}
+  \ligne{Rayleigh, en surface}{}{c_R\simeq\frac{0{,}87+1{,}12\,\nu}{1+\nu}\,c_S}{ellipses, sur une longueur d'onde de profondeur}
+  \ligne{Barre mince}{}{c=\sqrt{\frac E\rho}}{la barre se contracte librement}
+  \formule{\frac{c_P}{c_S}=\sqrt{\frac{2\,(1-\nu)}{1-2\,\nu}}}
+  \formule{\begin{array}{l|cccc}&\text{Acier}&\text{Aluminium}&\text{Silice}&\text{Granite}\\ \hline
+    c_P\ (\mathrm{m\cdot s^{-1}})&6000&6200&5970&5200\\
+    c_S\ (\mathrm{m\cdot s^{-1}})&3210&3120&3770&3000\end{array}}
+  \avec{$\nu=\frac14$ : $c_P=\sqrt3\,c_S$ ; toujours $c_P>\sqrt2\,c_S$ si $\nu>0$. Impédance $\rho\,c$ : réflexion comme pour le son.}
+  \dessin{Physique/milieux_ondes}
+  \voir{milieux-technique-seisme, son-celerite, son-reflexion}
+  \motscles{séisme, ultrasons, onde longitudinale, onde transversale, Rayleigh}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-energie}{Énergie élastique}
+  \nature{formule}
+  \colonnes{Écriture}{Énergie par unité de volume}{}
+  \ligne{Générale}{}{w=\frac12\,\sigma:\varepsilon=\frac12\sum_{i,j}\sigma_{ij}\,\varepsilon_{ij}}{}
+  \ligne{Par les contraintes}{}{w=\frac{1+\nu}{2\,E}\,\tr\sigma^2-\frac{\nu}{2\,E}\,(\tr\sigma)^2}{}
+  \ligne{Volume et forme}{}{w=\frac{(\tr\sigma)^2}{18\,K}+\frac{J_2}{2\,G}}{}
+  \ligne{Traction}{}{w=\frac{\sigma^2}{2\,E}}{}
+  \ligne{Cisaillement}{}{w=\frac{\tau^2}{2\,G}}{}
+  \ligne{Pression}{}{w=\frac{p^2}{2\,K}}{}
+  \avec{$w$ en $\mathrm{J\cdot m^{-3}}$ ; $J_2=\frac12\,\tr s^2$. Acier à $300\ \mathrm{MPa}$ : $0{,}2\ \mathrm{MJ\cdot m^{-3}}$, soit $27\ \mathrm{J\cdot kg^{-1}}$.}
+  \dessin[9cm]{Physique/milieux_energie}
+  \voir{rdm-energie, milieux-von-mises, milieux-invariants}
+  \motscles{énergie volumique, énergie de distorsion, travail de déformation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{milieux-anisotrope}{Élasticité des cristaux}
+  \nature{formule}
+  \niveau{M}
+  \formule{\sigma_{ij}=\sum_{k,l}C_{ijkl}\,\varepsilon_{kl}}
+  \texte{Notation de Voigt, $1$ à $6$ pour $xx,yy,zz,yz,xz,xy$, avec $\gamma=2\,\varepsilon$. Cubique :}
+  \formule{\begin{pmatrix}\sigma_1\\ \sigma_2\\ \sigma_3\\ \sigma_4\\ \sigma_5\\ \sigma_6\end{pmatrix}=\begin{pmatrix}C_{11}&C_{12}&C_{12}&&&\\ C_{12}&C_{11}&C_{12}&&&\\ C_{12}&C_{12}&C_{11}&&&\\ &&&C_{44}&&\\ &&&&C_{44}&\\ &&&&&C_{44}\end{pmatrix}\begin{pmatrix}\varepsilon_1\\ \varepsilon_2\\ \varepsilon_3\\ \gamma_4\\ \gamma_5\\ \gamma_6\end{pmatrix}}
+  \texte{Constantes indépendantes : triclinique $21$, orthotrope $9$, hexagonal $5$, cubique $3$, isotrope $2$, avec alors $C_{44}=\frac{C_{11}-C_{12}}2=\mu$.}
+  \avec{silicium : $C_{11}=165{,}7$, $C_{12}=63{,}9$, $C_{44}=79{,}6\ \mathrm{GPa}$, donc $E=130$ selon $[100]$, $169$ selon $[110]$, $188$ selon $[111]$. Anisotropie : $A=\frac{2\,C_{44}}{C_{11}-C_{12}}=1{,}56$.}
+  \dessin[5.2cm]{Physique/milieux_silicium}
+  \voir{milieux-hooke, milieux-stoney}
+  \motscles{Voigt, tenseur d'élasticité, silicium, orthotrope, cubique, composite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-thermoelasticite}{Thermoélasticité}
+  \nature{formule}
+  \formule{\varepsilon=\frac{1+\nu}{E}\,\sigma-\frac\nu E\,(\tr\sigma)\,I+\alpha\,\Delta T\,I}
+  \formule{\sigma=\lambda\,(\tr\varepsilon)\,I+2\,\mu\,\varepsilon-3\,K\,\alpha\,\Delta T\,I}
+  \texte{Surface chauffée de $\Delta T$, tenue par le cœur resté froid :}
+  \formule{\sigma=-\frac{E\,\alpha\,\Delta T}{1-\nu}}
+  \texte{Choc thermique admis : $\Delta T_{max}=\frac{\sigma_R\,(1-\nu)}{E\,\alpha}$. Verre $60$ K, borosilicate $190$ K, silice $1000$ K, pour $\sigma_R=50\ \mathrm{MPa}$.}
+  \avec{$\alpha$ dilatation linéique, $3\,\alpha$ en volume. Refroidir la surface la met en traction : un verre chaud casse sous l'eau froide. Figure, verre trempé : faces comprimées, il résiste mieux ; la moyenne des contraintes est nulle.}
+  \dessin{Physique/milieux_trempe}
+  \voir{rdm-thermique, thermo-phases-condensees, milieux-compatibilite}
+  \motscles{choc thermique, verre trempé, dilatation, contraintes internes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-tube-epais}{Tube et sphère épais, Lamé}
+  \nature{formule}
+  \texte{Rayons $a$ et $b$, pression intérieure $p$, aucune à l'extérieur.}
+  \colonnes{Contrainte}{Expression}{À la paroi intérieure}
+  \ligne{Tube, $\sigma_{rr}$}{}{\sigma_{rr}=\frac{p\,a^2}{b^2-a^2}\left(1-\frac{b^2}{r^2}\right)}{$-p$}
+  \ligne{Tube, $\sigma_{\theta\theta}$}{}{\sigma_{\theta\theta}=\frac{p\,a^2}{b^2-a^2}\left(1+\frac{b^2}{r^2}\right)}{$p\,\dfrac{b^2+a^2}{b^2-a^2}$}
+  \ligne{Sphère, $\sigma_{rr}$}{}{\sigma_{rr}=\frac{p\,a^3}{b^3-a^3}\left(1-\frac{b^3}{r^3}\right)}{$-p$}
+  \ligne{Sphère, $\sigma_{\theta\theta}$}{}{\sigma_{\theta\theta}=\frac{p\,a^3}{b^3-a^3}\left(1+\frac{b^3}{2\,r^3}\right)}{$p\,\dfrac{b^3+2a^3}{2\,(b^3-a^3)}$}
+  \texte{La paroi intérieure cède la première. Tube : $\sigma_{\theta\theta}-\sigma_{rr}=\frac{2\,p\,b^2}{b^2-a^2}$ y reste au-dessus de $2\,p$, si épais soit-il.}
+  \avec{$\sigma_{rr}$ contrainte radiale, $\sigma_{\theta\theta}$ circonférentielle ; indépendantes du matériau ; tube mince : on retrouve $\frac{p\,R}{e}$. Figure : tube, $b=2\,a$.}
+  \dessin{Physique/milieux_tube}
+  \voir{rdm-reservoir, milieux-technique-spherique, milieux-tresca}
+  \motscles{cylindre épais, canon, frettage, haute pression, enceinte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-kirsch}{Plaque percée, Kirsch}
+  \nature{formule}
+  \texte{Trou de rayon $a$, traction $\sigma_0$ selon $x$.}
+  \colonnes{Contrainte}{Expression}{Au bord, $r=a$}
+  \ligne{$\sigma_{rr}$}{}{\frac{\sigma_0}{2}\left(1-\frac{a^2}{r^2}\right)+\frac{\sigma_0}{2}\left(1-\frac{4a^2}{r^2}+\frac{3a^4}{r^4}\right)\cos2\theta}{$0$}
+  \ligne{$\sigma_{\theta\theta}$}{}{\frac{\sigma_0}{2}\left(1+\frac{a^2}{r^2}\right)-\frac{\sigma_0}{2}\left(1+\frac{3a^4}{r^4}\right)\cos2\theta}{$\sigma_0\,(1-2\cos2\theta)$}
+  \ligne{$\sigma_{r\theta}$}{}{-\frac{\sigma_0}{2}\left(1+\frac{2a^2}{r^2}-\frac{3a^4}{r^4}\right)\sin2\theta}{$0$}
+  \texte{Au bord : $3\,\sigma_0$ pour $\theta=\pm90^\circ$, $-\sigma_0$ dans l'axe de traction.}
+  \condition{plaque infinie, élastique.}
+  \avec{$\theta$ compté depuis $x$. Traction égale dans les deux directions : $2\,\sigma_0$ partout au bord ; cisaillement pur : $4\,\tau_0$.}
+  \dessin{Physique/milieux_kirsch}
+  \voir{rdm-concentration, milieux-airy}
+  \motscles{trou circulaire, concentration de contraintes, plaque trouée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-airy}{Fonction d'Airy}
+  \nature{formule}
+  \niveau{M}
+  \texte{Problème plan sans force de volume : l'équilibre est assuré d'office par}
+  \formule{\sigma_{xx}=\frac{\dpar^2\phi}{\dpar y^2}\quad\sigma_{yy}=\frac{\dpar^2\phi}{\dpar x^2}\quad\sigma_{xy}=-\frac{\dpar^2\phi}{\dpar x\,\dpar y}}
+  \texte{La compatibilité donne l'équation :}
+  \formule{\lap\lap\phi=0}
+  \colonnes{Fonction}{Contraintes}{Problème}
+  \ligne{$\frac{\sigma_0\,y^2}{2}$}{}{\sigma_{xx}=\sigma_0}{traction}
+  \ligne{$-\tau_0\,x\,y$}{}{\sigma_{xy}=\tau_0}{cisaillement pur}
+  \ligne{$A\,y^3$}{}{\sigma_{xx}=6\,A\,y}{flexion pure}
+  \ligne{$A\,\ln r$}{}{\sigma_{rr}=-\sigma_{\theta\theta}=\frac{A}{r^2}}{trou sous pression, plaque infinie}
+  \condition{matériau homogène isotrope ; les contraintes planes ne dépendent alors ni de $E$, ni de $\nu$ si l'on impose les forces.}
+  \dessin[12cm]{Physique/milieux_airy}
+  \voir{milieux-compatibilite, milieux-plan, milieux-kirsch}
+  \motscles{biharmonique, bilaplacien, potentiel des contraintes, élasticité plane}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-stoney}{Couche mince sur un substrat, Stoney}
+  \nature{formule}
+  \niveau{M}
+  \formule{\sigma_c=\frac{E_s\,h_s^2}{6\,(1-\nu_s)\,h_c}\left(\frac1R-\frac1{R_0}\right)}
+  \texte{La courbure du substrat donne la contrainte de la couche, sans connaître son module.}
+  \condition{$h_c\ll h_s$, plaque mince libre de se courber.}
+  \avec{$h_s$, $h_c$ épaisseurs du substrat et de la couche ; $R_0$ rayon de courbure avant dépôt. Couche en traction : le substrat se creuse de son côté. Silicium de $500\ \mu\mathrm m$, couche de $1\ \mu\mathrm m$, $R=50$ m : $150\ \mathrm{MPa}$. Refroidissement après dépôt : $\sigma_c=\frac{E_c}{1-\nu_c}\,(\alpha_s-\alpha_c)\,\Delta T$, avec $\Delta T<0$.}
+  \dessin{Physique/milieux_stoney}
+  \voir{milieux-thermoelasticite, rdm-plaque}
+  \motscles{dépôt, wafer, contrainte résiduelle, courbure, traitement de miroir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-caoutchouc}{Caoutchouc, néo-hookéen}
+  \nature{loi}
+  \niveau{M}
+  \formule{W=\frac G2\,\left(\lambda_1^2+\lambda_2^2+\lambda_3^2-3\right)\qquad\lambda_1\lambda_2\lambda_3=1}
+  \texte{Traction, force sur la section de départ :}
+  \formule{\frac{F}{S_0}=G\left(\lambda-\frac{1}{\lambda^2}\right)}
+  \texte{Élasticité d'entropie : $G=n\,R\,T$ ; étiré, il se rétracte quand on le chauffe.}
+  \avec{$\lambda=\frac{L}{L_0}$ ; $n$ quantité de chaînes par unité de volume : $400\ \mathrm{mol\cdot m^{-3}}$ donne $1\ \mathrm{MPa}$ ; $E=3\,G$ au départ. Au-delà de $\lambda\simeq4$, les chaînes tendues durcissent : Mooney-Rivlin, Ogden.}
+  \dessin{Physique/milieux_caoutchouc}
+  \voir{milieux-ballon, milieux-grandes-deformations, milieux-piola}
+  \motscles{hyperélasticité, élastomère, élasticité entropique, Mooney-Rivlin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-ballon}{Gonfler un ballon}
+  \nature{formule}
+  \niveau{M}
+  \formule{p=\frac{2\,G\,e_0}{R_0}\left(\frac1\lambda-\frac1{\lambda^7}\right)\qquad\lambda=\frac{R}{R_0}}
+  \texte{Maximum à $\lambda=7^{1/6}=1{,}38$ : passé ce rayon, la pression baisse et le ballon grossit tout seul. Le début est le plus dur.}
+  \texte{Deux ballons reliés, inégalement gonflés : le petit peut se vider dans le grand.}
+  \avec{$e_0$, $R_0$ épaisseur et rayon au repos ; Laplace pour une membrane : $p=\frac{2\,\sigma\,e}{R}$, avec $\sigma=G\,(\lambda^2-\lambda^{-4})$ et $e=\frac{e_0}{\lambda^2}$.}
+  \dessin{Physique/milieux_ballon}
+  \voir{milieux-caoutchouc, rdm-reservoir, fluides-tension-superficielle}
+  \motscles{membrane, instabilité, baudruche, pression maximale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Limite élastique et rupture}
+
+\begin{fiche}{milieux-von-mises}{Critère de von Mises}
+  \nature{loi}
+  \texte{Le métal se plastifie quand l'énergie de changement de forme atteint celle de l'essai de traction : $\sigma_{VM}=R_e$.}
+  \colonnes{État}{Contrainte équivalente}{}
+  \ligne{Quelconque}{}{\sigma_{VM}=\sqrt{3\,J_2}=\sqrt{\tfrac32\,s:s}}{}
+  \ligne{Contraintes principales}{}{\sigma_{VM}^2=\tfrac12\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]}{}
+  \ligne{Contraintes planes}{}{\sigma_{VM}=\sqrt{\sigma_x^2+\sigma_y^2-\sigma_x\,\sigma_y+3\,\tau^2}}{}
+  \ligne{Traction, cisaillement}{}{\sigma_{VM}=\sqrt{\sigma^2+3\,\tau^2}}{}
+  \ligne{Cisaillement seul}{}{\tau_e=\frac{R_e}{\sqrt3}}{}
+  \avec{une pression uniforme ne plastifie pas. Critère des calculs par éléments finis ; suit mieux les essais sur métaux que Tresca.}
+  \dessin{Physique/milieux_criteres}
+  \voir{milieux-tresca, milieux-energie, rdm-securite}
+  \motscles{contrainte équivalente, énergie de distorsion, plastification, Huber}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-tresca}{Critère de Tresca}
+  \nature{loi}
+  \texte{La plastification commence quand la cission maximale atteint celle de l'essai de traction.}
+  \colonnes{État}{Condition pour rester élastique}{}
+  \ligne{Quelconque}{}{\sigma_1-\sigma_3\leq R_e}{}
+  \ligne{Traction, cisaillement}{}{\sqrt{\sigma^2+4\,\tau^2}\leq R_e}{}
+  \ligne{Cisaillement seul}{}{\tau\leq\frac{R_e}{2}}{}
+  \texte{Plus prudent que von Mises, de $15\,\%$ au plus, en cisaillement pur ; égal en traction simple.}
+  \texte{Dans l'espace des contraintes : prisme hexagonal inscrit dans le cylindre de von Mises, de rayon $\sqrt{\frac23}\,R_e$, autour de la droite $\sigma_1=\sigma_2=\sigma_3$.}
+  \avec{$\sigma_1$ et $\sigma_3$ la plus grande et la plus petite, zéro compris en contraintes planes.}
+  \dessin{Physique/milieux_criteres_3d}
+  \voir{milieux-von-mises, milieux-mohr-3d}
+  \motscles{cission maximale, contrainte équivalente, prisme hexagonal, plastification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-mohr-coulomb}{Critère de Mohr-Coulomb}
+  \nature{loi}
+  \texte{Sols, roches, béton : glissement quand la cission dépasse la cohésion et le frottement interne.}
+  \formule{\abs\tau=c+\sigma_n\,\tan\varphi}
+  \formule{\sigma_{max}=K_p\,\sigma_{min}+2\,c\,\sqrt{K_p}}
+  \formule{K_p=\tan^2\left(\frac\pi4+\frac\varphi2\right)=\frac{1+\sin\varphi}{1-\sin\varphi}}
+  \texte{Plan de rupture à $\frac\pi4+\frac\varphi2$ du plan le plus chargé.}
+  \avec{ici, \textbf{compressions positives}, comme en mécanique des sols ; $c$ cohésion, $\varphi$ angle de frottement : sable sec $c=0$, $\varphi=30$ à $40^\circ$, et l'angle d'un tas vaut $\varphi$ ; argile $c=5$ à $50\ \mathrm{kPa}$. Poussée d'un sable sur un mur : $K_a=\frac1{K_p}$, soit $\frac13$ à $30^\circ$.}
+  \dessin{Physique/milieux_mohr_coulomb}
+  \voir{milieux-mohr, point-frottement-solide}
+  \motscles{sols, cohésion, frottement interne, talus, Rankine, poussée des terres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-plasticite}{Plasticité}
+  \nature{loi}
+  \niveau{M}
+  \texte{La déformation se partage : l'élastique revient, la plastique reste.}
+  \formule{\varepsilon=\varepsilon^e+\varepsilon^p\qquad\sigma=\lambda\,(\tr\varepsilon^e)\,I+2\,\mu\,\varepsilon^e}
+  \texte{Écoulement normal au critère $f=\sigma_{VM}-R$ :}
+  \formule{\dot\varepsilon^p=\dot\Lambda\,\frac{\dpar f}{\dpar\sigma}=\frac32\,\frac{\dot p}{\sigma_{VM}}\,s}
+  \texte{Donc sans changement de volume, $\tr\varepsilon^p=0$. Décharge élastique : au rechargement, la limite est $R_e'>R_e$, c'est l'écrouissage.}
+  \avec{$\dot p=\sqrt{\frac23\,\dot\varepsilon^p:\dot\varepsilon^p}$ ; écrouissage isotrope : $R(p)$ grandit, le critère gonfle ; cinématique : il se déplace, d'où l'effet Bauschinger.}
+  \dessin{Physique/milieux_plasticite}
+  \voir{milieux-von-mises, rdm-courbe-traction, rdm-rotule-plastique}
+  \motscles{écrouissage, Prandtl-Reuss, normalité, déformation résiduelle, Bauschinger}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-fluage}{Fluage}
+  \nature{loi}
+  \texte{Sous contrainte constante, la déformation continue. Fluage secondaire, Norton :}
+  \formule{\dot\varepsilon=A\,\sigma^n\,\exp\left(-\frac{Q}{R\,T}\right)}
+  \texte{Sensible dès $0{,}3$ à $0{,}4\,T_f$ pour un métal. Diffusion : $n=1$ ; dislocations : $n=3$ à $8$.}
+  \avec{$T$ et $T_f$, température de fusion, en K ; $Q$ énergie d'activation, en $\mathrm{J\cdot mol^{-1}}$. I primaire, II secondaire, III avant la rupture. Plomb à $20\ ^\circ\mathrm C$ : $0{,}49\,T_f$, il flue ; aube de turbine : monocristal, sans joints de grains.}
+  \dessin{Physique/milieux_fluage}
+  \voir{milieux-viscoelastique, rdm-courbe-traction}
+  \motscles{Norton, Arrhenius, haute température, fluage secondaire, relaxation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fluides newtoniens et viscoélasticité}
+
+\begin{fiche}{milieux-fluide-newtonien}{Fluide newtonien}
+  \nature{loi}
+  \formule{\sigma=-p\,I+\lambda_v\,(\dive\vv v)\,I+2\,\eta\,D}
+  \texte{Incompressible : $\sigma=-p\,I+2\,\eta\,D$. Porté dans $\rho\,\frac{\mathrm D\vv v}{\mathrm Dt}=\vv\dive\,\sigma+\vv f$, avec $\eta$ uniforme :}
+  \formule{\rho\,\frac{\mathrm D\vv v}{\mathrm Dt}=-\grad p+\eta\,\lap\vv v+\vv f}
+  \texte{Compressible : ajouter $(\lambda_v+\eta)\,\grad(\dive\vv v)$.}
+  \avec{$D$ taux de déformation, en $\mathrm{s^{-1}}$ ; $\eta$ viscosité, en $\mathrm{Pa\cdot s}$ ; hypothèse de Stokes : $\lambda_v=-\frac23\,\eta$. Comme Hooke, avec des vitesses au lieu des déplacements. Puissance dissipée, incompressible : $2\,\eta\,D:D$ par unité de volume.}
+  \dessin{Physique/fluides_viscosite}
+  \voir{fluides-navier-stokes, fluides-deformation, fluides-rheologie, milieux-hooke}
+  \motscles{Navier-Stokes, viscosité, seconde viscosité, dissipation, loi de comportement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-viscoelastique}{Maxwell, Kelvin-Voigt, Zener}
+  \nature{loi}
+  \colonnes{Modèle}{Équation}{Montage}
+  \ligne{Maxwell}{}{\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\sigma}{\eta}}{en série : un liquide}
+  \ligne{Kelvin-Voigt}{}{\sigma=E\,\varepsilon+\eta\,\dot\varepsilon}{en parallèle : un solide}
+  \ligne{Zener}{}{\sigma+\tau\,\dot\sigma=E_1\,\varepsilon+(E_1+E_2)\,\tau\,\dot\varepsilon}{Maxwell en parallèle avec $E_1$, $\tau=\dfrac{\eta}{E_2}$}
+  \texte{Temps caractéristique $\tau=\frac\eta E$. Sollicité vite, un matériau de Maxwell est élastique ; lentement, il coule. Pâte de silicone : elle rebondit, puis s'étale.}
+  \avec{$E$ ressort, en Pa ; $\eta$ amortisseur, en $\mathrm{Pa\cdot s}$. Nombre de Deborah : $De=\frac{\tau}{t_{obs}}$, solide si $De\gg1$.}
+  \dessin[12cm]{Physique/milieux_visco_modeles}
+  \voir{milieux-visco-reponses, milieux-module-complexe}
+  \motscles{amortisseur, ressort, polymère, Deborah, solide linéaire standard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-visco-reponses}{Relaxation et fluage}
+  \nature{formule}
+  \colonnes{Modèle}{Relaxation, $\varepsilon_0$ imposée}{Fluage, $\sigma_0$ imposée}
+  \ligne{Maxwell}{}{\sigma=E\,\varepsilon_0\,\e^{-t/\tau}}{$\varepsilon=\dfrac{\sigma_0}{E}\left(1+\dfrac t\tau\right)$}
+  \ligne{Kelvin-Voigt}{}{\sigma=E\,\varepsilon_0,\ \text{après une pointe}}{$\varepsilon=\dfrac{\sigma_0}{E}\left(1-\e^{-t/\tau}\right)$}
+  \ligne{Zener}{}{\sigma=\varepsilon_0\left(E_1+E_2\,\e^{-t/\tau}\right)}{de $\frac{\sigma_0}{E_1+E_2}$ à $\frac{\sigma_0}{E_1}$, en $\tau_f=\tau\,\frac{E_1+E_2}{E_1}$}
+  \texte{Maxwell décrit la relaxation, Kelvin-Voigt le fluage, Zener les deux. Matériau réel : plusieurs temps, $E(t)=E_\infty+\sum_iE_i\,\e^{-t/\tau_i}$ (Prony).}
+  \avec{figure : $E$ module à $t=0$ ; Zener avec $E_1=E_2=\frac E2$.}
+  \dessin[13cm]{Physique/milieux_visco_reponses}
+  \voir{milieux-viscoelastique, milieux-boltzmann}
+  \motscles{relaxation, fluage, temps de relaxation, série de Prony, exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-boltzmann}{Superposition de Boltzmann}
+  \nature{formule}
+  \niveau{M}
+  \texte{Chaque petite marche de déformation laisse sa propre relaxation ; elles s'ajoutent.}
+  \formule{\sigma(t)=\int_{-\infty}^{t}E(t-s)\,\dot\varepsilon(s)\,\dd s}
+  \formule{\varepsilon(t)=\int_{-\infty}^{t}J(t-s)\,\dot\sigma(s)\,\dd s}
+  \texte{Laplace : $\overline\sigma=p\,\overline E\,\overline\varepsilon$ et $p^2\,\overline E\,\overline J=1$. Correspondance : résoudre le problème élastique, puis remplacer $E$ par $p\,\overline E(p)$.}
+  \condition{viscoélasticité linéaire, matériau qui ne vieillit pas.}
+  \avec{$E(t)$ module de relaxation, en Pa ; $J(t)$ complaisance de fluage, en $\mathrm{Pa^{-1}}$ ; en général $E(t)\,J(t)\neq1$.}
+  \dessin{Physique/milieux_boltzmann}
+  \voir{milieux-visco-reponses, milieux-module-complexe}
+  \motscles{convolution, mémoire, complaisance, principe de correspondance, Laplace}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-module-complexe}{Module complexe, amortissement}
+  \nature{formule}
+  \formule{E^*(\omega)=\frac{\underline\sigma}{\underline\varepsilon}=E'+\ii\,E''\qquad\tan\delta=\frac{E''}{E'}}
+  \colonnes{Modèle}{$E'$, conservation}{$E''$, perte}
+  \ligne{Maxwell}{}{E\,\frac{\omega^2\tau^2}{1+\omega^2\tau^2}}{$E\,\dfrac{\omega\tau}{1+\omega^2\tau^2}$}
+  \ligne{Kelvin-Voigt}{}{E}{$\eta\,\omega$}
+  \ligne{Zener}{}{E_1+E_2\,\frac{\omega^2\tau^2}{1+\omega^2\tau^2}}{$E_2\,\dfrac{\omega\tau}{1+\omega^2\tau^2}$}
+  \texte{Énergie perdue par cycle et par unité de volume, aire de la boucle $\sigma(\varepsilon)$ :}
+  \formule{w_{cycle}=\pi\,E''\,\varepsilon_0^2}
+  \avec{$\sigma$ en avance de $\delta$ sur $\varepsilon$, en $\e^{+\ii\omega t}$. Peu d'amortissement : $\tan\delta=\frac1Q$. Acier $10^{-4}$, caoutchouc $0{,}1$ à $1$. Figure : Zener, $E_1=0{,}1$, $E_2=0{,}9$ ; maximum de $\tan\delta$ avant celui de $E''$.}
+  \dessin{Physique/milieux_module_complexe}
+  \voir{milieux-hysteresis, milieux-viscoelastique}
+  \motscles{module de conservation, module de perte, angle de perte, facteur de qualité, DMA}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-wlf}{Température et temps, WLF}
+  \nature{loi}
+  \niveau{M}
+  \texte{Chauffer un polymère revient à attendre plus longtemps : une seule courbe, décalée de $\log a_T$.}
+  \formule{\log a_T=\frac{-17{,}4\,(T-T_g)}{51{,}6+T-T_g}}
+  \texte{Hors de cet intervalle, Arrhenius :}
+  \formule{\ln a_T=\frac{Q}{R}\left(\frac1T-\frac1{T_0}\right)}
+  \condition{WLF : entre $T_g$ et $T_g+100$ K.}
+  \avec{$\tau(T)=a_T\,\tau(T_g)$ ; $\log$ décimal ; $T_g$ transition vitreuse, $T_0$ température de référence, en K. À $T_g+20$ K, tout va $7\cdot10^4$ fois plus vite.}
+  \dessin{Physique/milieux_wlf}
+  \voir{milieux-module-complexe, milieux-fluage}
+  \motscles{transition vitreuse, Williams-Landel-Ferry, équivalence temps-température, polymère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-hysteresis}{Boucle contrainte, déformation}
+  \nature{propriété}
+  \texte{En régime sinusoïdal, $\sigma(\varepsilon)$ est une ellipse parcourue une fois par période.}
+  \formule{\varepsilon=\varepsilon_0\cos\omega t\qquad\sigma=\sigma_0\cos(\omega t+\delta)}
+  \formule{\oint\sigma\,\dd\varepsilon=\pi\,\sigma_0\,\varepsilon_0\,\sin\delta}
+  \texte{Purement élastique : un segment. Purement visqueux : ellipse d'axes parallèles aux axes. Plasticité : boucle à coins, dont l'aire ne dépend pas de la fréquence.}
+  \avec{chaleur dégagée dans le matériau, en $\mathrm{J\cdot m^{-3}}$ par cycle : pneu, silentbloc, fatigue. Figure : $\delta=30^\circ$.}
+  \dessin{Physique/milieux_hysteresis}
+  \voir{milieux-module-complexe}
+  \motscles{hystérésis, dissipation, amortissement, énergie par cycle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Notations}
+
+\begin{fiche}{milieux-notations}{Notations tensorielles}
+  \nature{définition}
+  \colonnes{Écriture}{Sens}{}
+  \ligne{Convention d'Einstein}{}{a_i\,b_i=\sum_ia_i\,b_i}{}
+  \ligne{Double contraction}{}{\sigma:\varepsilon=\sum_{i,j}\sigma_{ij}\,\varepsilon_{ij}=\tr(\sigma\,{}^{t}\!\varepsilon)}{}
+  \ligne{Dérivée}{}{u_{i,j}=\frac{\dpar u_i}{\dpar x_j}}{}
+  \ligne{Divergence d'un tenseur}{}{(\vv\dive\,\sigma)_i=\sum_j\frac{\dpar\sigma_{ij}}{\dpar x_j}}{}
+  \ligne{Changement de base}{}{\sigma'={}^{t}\!P\,\sigma\,P}{}
+  \texte{\textbf{Milieu continu} : la matière vue à une échelle grande devant les grains et les atomes, petite devant la pièce ; $\rho$, $\vv u$, $\sigma$ y sont des fonctions de la position.}
+  \avec{$\delta_{ij}=1$ si $i=j$, $0$ sinon ; $P$ matrice de passage entre bases orthonormées ; volume élémentaire : $0{,}1$ mm pour un métal, $10$ cm pour un béton.}
+  \voir{fluides-particule-de-fluide, milieux-cauchy}
+  \motscles{Einstein, indices répétés, symbole de Kronecker, volume élémentaire représentatif}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{milieux-technique-principales}{D'une matrice au coefficient de sécurité}
+  \nature{méthode}
+  \texte{Une direction déjà principale se lit : ligne et colonne vides. Il reste une matrice $2\times2$.}
+  \formule{\sigma=\begin{pmatrix}50&30&0\\ 30&-30&0\\ 0&0&20\end{pmatrix}\ \mathrm{MPa}}
+  \texte{Dans le plan $(x,y)$ : centre $10$, rayon $\sqrt{40^2+30^2}=50$ : $60$ et $-40$ ; avec $20$, ranger $\sigma_1=60$, $\sigma_2=20$, $\sigma_3=-40$.}
+  \texte{Tresca : $60+40=100\ \mathrm{MPa}$. Von Mises : $\sqrt{\frac{40^2+60^2+100^2}{2}}=87\ \mathrm{MPa}$. Acier S235 : $s=2{,}35$ ou $2{,}70$.}
+  \avec{contrôles : trace $40=60+20-40$ ; déterminant $-48\,000=60\times20\times(-40)$. Direction de $\sigma_1$ : $\tan2\theta_p=\frac{60}{80}$, $\theta_p=18{,}4^\circ$.}
+  \dessin{Physique/milieux_mohr_3d}
+  \voir{milieux-principales, milieux-von-mises, milieux-tresca}
+  \motscles{diagonaliser, exemple numérique, contrainte équivalente, contrôle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-technique-oedometre}{Compression sans gonflement latéral}
+  \nature{méthode}
+  \texte{Bloc serré dans une enceinte rigide, ou couche de sol étendue : $\varepsilon_{yy}=\varepsilon_{zz}=0$, et non $\sigma_{yy}=0$. Écrire Hooke avec cette condition.}
+  \formule{\sigma_{yy}=\sigma_{zz}=\frac{\nu}{1-\nu}\,\sigma_{xx}}
+  \formule{\sigma_{xx}=\frac{E\,(1-\nu)}{(1+\nu)(1-2\nu)}\,\varepsilon_{xx}}
+  \texte{Plus raide que $E$ : $1{,}35$ fois pour $\nu=0{,}3$, infiniment pour $\nu=\frac12$. Un joint de caoutchouc mince et collé ne s'écrase pas.}
+  \avec{ce module $\lambda+2\mu$ est celui des ondes $P$ : la matière voisine y empêche le gonflement.}
+  \dessin{Physique/milieux_oedometre}
+  \voir{milieux-modules, milieux-hooke, milieux-ondes}
+  \motscles{œdomètre, module œdométrique, enceinte rigide, tassement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-technique-spherique}{Sphère ou tube creux par le déplacement}
+  \nature{méthode}
+  \texte{Déplacement radial : $\rot\vv u=\vv0$, donc Navier se réduit à $\dive\vv u$ constante.}
+  \formule{\text{sphère : }u=A\,r+\frac{B}{r^2}\qquad\text{tube : }u=A\,r+\frac Br}
+  \texte{Hooke, puis deux conditions : $\sigma_{rr}(a)=-p$ et $\sigma_{rr}(b)=0$. Sphère :}
+  \formule{\sigma_{rr}=3\,K\,A-\frac{4\,G\,B}{r^3}}
+  \formule{B=\frac{p}{4\,G}\,\frac{a^3b^3}{b^3-a^3}\qquad A=\frac{p}{3\,K}\,\frac{a^3}{b^3-a^3}}
+  \texte{Cavité dans un milieu infini : $u=\frac{p\,a^3}{4\,G\,r^2}$, qui ne dépend que de $G$ : pur changement de forme, volume conservé.}
+  \avec{tube en déformations planes : $\sigma_{rr}=2\,(\lambda+\mu)\,A-\frac{2\,\mu\,B}{r^2}$.}
+  \dessin{Physique/milieux_sphere_creuse}
+  \voir{milieux-tube-epais, milieux-navier, milieux-coordonnees-spheriques}
+  \motscles{symétrie sphérique, cavité, constantes d'intégration, déplacement radial}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-technique-ondes}{Séparer les ondes $P$ et $S$}
+  \nature{méthode}
+  \texte{Prendre la divergence de l'équation de Navier, puis son rotationnel ; $\dive\rot=0$ et $\rot\grad=\vv0$ font le tri.}
+  \formule{\frac{\dpar^2(\dive\vv u)}{\dpar t^2}=\frac{\lambda+2\mu}{\rho}\,\lap(\dive\vv u)}
+  \formule{\frac{\dpar^2(\rot\vv u)}{\dpar t^2}=\frac{\mu}{\rho}\,\lap(\rot\vv u)}
+  \texte{Volume et rotation se propagent chacun à sa vitesse. Onde plane : $\vv u$ parallèle à $\vv k$ pour $P$, perpendiculaire pour $S$.}
+  \texte{À une surface, une onde $P$ donne en général une $P$ et une $S$ réfléchies : $\frac{\sin i_P}{c_P}=\frac{\sin i_S}{c_S}$.}
+  \avec{sans force de volume ; même idée que pour les équations de Maxwell.}
+  \dessin{Physique/milieux_conversion}
+  \voir{milieux-navier, milieux-ondes, analyse-vectorielle-compositions}
+  \motscles{divergence, rotationnel, d'Alembert, onde plane, conversion de mode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-technique-seisme}{Distance d'un séisme}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Les ondes $P$ arrivent avant les $S$ ; leur retard donne la distance, sans connaître l'heure du séisme.}
+  \formule{\Delta t=\frac{d}{c_S}-\frac{d}{c_P}\ \Rightarrow\ d=\frac{c_P\,c_S}{c_P-c_S}\,\Delta t}
+  \texte{Croûte, $c_P=6{,}0$ et $c_S=3{,}5\ \mathrm{km\cdot s^{-1}}$ : $8{,}4$ km par seconde de retard. $12$ s : $100$ km.}
+  \texte{Trois stations : trois cercles, qui se coupent à l'épicentre. L'orage, en mieux : pas besoin de l'éclair.}
+  \avec{$\Delta t$ lu sur le sismogramme. Foyer proche de la surface, distances courtes ; au-delà de $1000$ km, tables qui tiennent compte du manteau.}
+  \dessin{Physique/milieux_seisme}
+  \voir{milieux-ondes}
+  \motscles{sismogramme, épicentre, retard, ondes P, ondes S}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{milieux-technique-elements-finis}{Éléments finis sur une barre}
+  \nature{méthode}
+  \niveau{M}
+  \texte{Découper, supposer $u$ affine sur chaque élément de longueur $\ell$, écrire l'énergie. Raideur d'un élément :}
+  \formule{k=\frac{E\,S}{\ell}\begin{pmatrix}1&-1\\ -1&1\end{pmatrix}}
+  \texte{Assembler en ajoutant les termes au nœud commun ; barrer lignes et colonnes des nœuds bloqués. Deux éléments, encastré à gauche, $F$ au bout :}
+  \formule{\frac{E\,S}{\ell}\begin{pmatrix}2&-1\\ -1&1\end{pmatrix}\begin{pmatrix}u_1\\ u_2\end{pmatrix}=\begin{pmatrix}0\\ F\end{pmatrix}}
+  \formule{u_1=\frac{F\,\ell}{E\,S}\qquad u_2=\frac{2\,F\,\ell}{E\,S}}
+  \texte{En général : $K\,U=F$, avec $K=\int{}^{t}\!B\,C\,B\,\dd V$.}
+  \avec{$B$ dérivées des fonctions de forme, $C$ matrice de Hooke. Contrainte moins précise que le déplacement ; à un angle rentrant, elle croît sans limite quand on raffine.}
+  \dessin{Physique/milieux_elements_finis}
+  \voir{milieux-puissances-virtuelles, rdm-hooke, milieux-anisotrope}
+  \motscles{matrice de raideur, assemblage, fonctions de forme, maillage}
+  \ajout
+\end{fiche}

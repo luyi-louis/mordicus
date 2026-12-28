@@ -1,0 +1,815 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Séries}
+
+\Rubrique{Développements usuels}
+
+\begin{fiche}{dse-usuels}{Développements en série entière usuels}
+  \nature{formule}
+  \colonnes{Fonction}{Développement}{Valable pour}
+  \ligne{Exponentielle}{\e^z}{\sum_{n=0}^{+\infty}\frac{z^n}{n!}}{$z\in\C$}
+  \ligne{Exponentielle de base a}{a^x}{\sum_{n=0}^{+\infty}\frac{(\ln a)^n}{n!}\,x^n}{$x\in\R$, $a>0$}
+  \ligne{Cosinus}{\cos x}{\sum_{n=0}^{+\infty}(-1)^n\,\frac{x^{2n}}{(2n)!}}{$x\in\R$}
+  \ligne{Sinus}{\sin x}{\sum_{n=0}^{+\infty}(-1)^n\,\frac{x^{2n+1}}{(2n+1)!}}{$x\in\R$}
+  \ligne{Cosinus hyperbolique}{\ch x}{\sum_{n=0}^{+\infty}\frac{x^{2n}}{(2n)!}}{$x\in\R$}
+  \ligne{Sinus hyperbolique}{\sh x}{\sum_{n=0}^{+\infty}\frac{x^{2n+1}}{(2n+1)!}}{$x\in\R$}
+  \ligne{Inverse, série géométrique}{\frac{1}{1-z}}{\sum_{n=0}^{+\infty}z^n}{$\abs{z}<1$}
+  \ligne{Inverse, série géométrique alternée}{\frac{1}{1+z}}{\sum_{n=0}^{+\infty}(-1)^n\,z^n}{$\abs{z}<1$}
+  \ligne{Inverse du carré}{\frac{1}{(1-z)^2}}{\sum_{n=0}^{+\infty}(n+1)\,z^n}{$\abs{z}<1$}
+  \ligne{Puissance négative entière}{\frac{1}{(1-z)^{p+1}}}{\sum_{n=0}^{+\infty}\binom{n+p}{p}\,z^n}{$\abs{z}<1$, $p\in\N$}
+  \ligne{Fraction de pôle a}{\frac{1}{a-z}}{\sum_{n=0}^{+\infty}\frac{z^n}{a^{n+1}}}{$\abs{z}<\abs{a}$, $a\neq0$}
+  \ligne{Inverse de un plus x carré}{\frac{1}{1+x^2}}{\sum_{n=0}^{+\infty}(-1)^n\,x^{2n}}{$x\in\,]{-}1\,;1[$}
+  \ligne{Puissance réelle, série du binôme}{(1+x)^a}{\sum_{n=0}^{+\infty}\binom{a}{n}\,x^n}{$x\in\,]{-}1\,;1[$, $a\in\R$ ; $x\in\R$ si $a\in\N$}
+  \ligne{Racine carrée}{\sqrt{1+x}}{\sum_{n=0}^{+\infty}\frac{(-1)^{n-1}}{2n-1}\,\frac{(2n)!}{4^n\,(n!)^2}\,x^n}{$x\in[-1\,;1]$}
+  \ligne{Inverse de la racine carrée}{\frac{1}{\sqrt{1+x}}}{\sum_{n=0}^{+\infty}(-1)^n\,\frac{(2n)!}{4^n\,(n!)^2}\,x^n}{$x\in\,]{-}1\,;1]$}
+  \ligne{Inverse de la racine carrée de un moins x carré}{\frac{1}{\sqrt{1-x^2}}}{\sum_{n=0}^{+\infty}\frac{(2n)!}{4^n\,(n!)^2}\,x^{2n}}{$x\in\,]{-}1\,;1[$}
+  \ligne{Logarithme}{\ln(1+x)}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{x^n}{n}}{$x\in\,]{-}1\,;1]$}
+  \ligne{Logarithme, signe moins}{\ln(1-x)}{-\sum_{n=1}^{+\infty}\frac{x^n}{n}}{$x\in[-1\,;1[$}
+  \ligne{Argument tangente hyperbolique}{\operatorname{argth}x}{\sum_{n=0}^{+\infty}\frac{x^{2n+1}}{2n+1}}{$x\in\,]{-}1\,;1[$ ; vaut $\frac12\ln\frac{1+x}{1-x}$}
+  \ligne{Arctangente}{\arctan x}{\sum_{n=0}^{+\infty}(-1)^n\,\frac{x^{2n+1}}{2n+1}}{$x\in[-1\,;1]$}
+  \ligne{Arcsinus}{\arcsin x}{\sum_{n=0}^{+\infty}\frac{(2n)!}{4^n\,(n!)^2}\,\frac{x^{2n+1}}{2n+1}}{$x\in[-1\,;1]$}
+  \ligne{Argument sinus hyperbolique}{\operatorname{argsh}x}{\sum_{n=0}^{+\infty}(-1)^n\,\frac{(2n)!}{4^n\,(n!)^2}\,\frac{x^{2n+1}}{2n+1}}{$x\in[-1\,;1]$}
+  \ligne{Tangente}{\tan x}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{4^n\,(4^n-1)\,B_{2n}}{(2n)!}\,x^{2n-1}}{$x\in\,]{-}\frac{\pi}{2}\,;\frac{\pi}{2}[$}
+  \ligne{Tangente hyperbolique}{\th x}{\sum_{n=1}^{+\infty}\frac{4^n\,(4^n-1)\,B_{2n}}{(2n)!}\,x^{2n-1}}{$x\in\,]{-}\frac{\pi}{2}\,;\frac{\pi}{2}[$}
+  \texte{$\cos$, $\sin$, $\ch$ et $\sh$ s'étendent à $\C$ par les mêmes séries. Le rayon de convergence est la demi-largeur du domaine : $+\infty$, $1$, $\abs{a}$ ou $\frac{\pi}{2}$.}
+  \avec{$B_{2n}$ nombres de Bernoulli : $B_2=\frac16$, $B_4=-\frac1{30}$, $B_6=\frac1{42}$, $B_8=-\frac1{30}$.}
+  \voir{dl-usuels, denombrement-coefficient-binomial}
+  \motscles{DSE, tableau, série du binôme, rayon de convergence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Séries de référence et sommes à connaître}
+
+\begin{fiche}{serie-reference}{Séries de référence : nature}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Série}{Converge si et seulement si}{Nom}
+  \ligne{Série géométrique}{\sum q^n}{\abs{q}<1}{Géométrique, $q\in\C$}
+  \ligne{Série de Riemann}{\sum\frac{1}{n^\alpha}}{\alpha>1}{Riemann, $\alpha\in\R$}
+  \ligne{Série de Bertrand}{\sum\frac{1}{n^\alpha\,(\ln n)^\beta}}{\alpha>1,\quad\text{ou }\alpha=1\text{ et }\beta>1}{Bertrand, $n\geq2$}
+  \ligne{Série de Riemann alternée}{\sum\frac{(-1)^n}{n^\alpha}}{\alpha>0}{Absolument si $\alpha>1$ seulement}
+  \ligne{Série trigonométrique}{\sum\frac{\e^{\ii n\theta}}{n^\alpha}}{\alpha>0}{$\theta\notin2\pi\Z$ ; absolument si $\alpha>1$ seulement}
+  \ligne{Puissance fois géométrique}{\sum n^\alpha\,q^n}{\abs{q}<1}{$\alpha\geq0$, $q\in\C$}
+  \ligne{Série exponentielle}{\sum\frac{z^n}{n!}}{\text{toujours}}{Exponentielle, $z\in\C$}
+  \texte{La série harmonique $\sum\frac1n$ est le cas limite : elle diverge.}
+  \motscles{série géométrique, série de Riemann, Bertrand, série harmonique, convergence}
+\end{fiche}
+
+\begin{fiche}{serie-sommes}{Sommes de séries à connaître}
+  \nature{formule}
+  \colonnes{Série}{Somme}{Condition}
+  \ligne{Somme géométrique}{\sum_{n=0}^{+\infty}q^n}{\frac{1}{1-q}}{$\abs{q}<1$}
+  \ligne{Somme géométrique à partir du rang p}{\sum_{n=p}^{+\infty}q^n}{\frac{q^p}{1-q}}{$\abs{q}<1$}
+  \ligne{Somme géométrique dérivée}{\sum_{n=1}^{+\infty}n\,q^{n-1}}{\frac{1}{(1-q)^2}}{$\abs{q}<1$}
+  \ligne{Somme géométrique dérivée deux fois}{\sum_{n=2}^{+\infty}n(n-1)\,q^{n-2}}{\frac{2}{(1-q)^3}}{$\abs{q}<1$}
+  \ligne{Somme géométrique dérivée p fois, binomiale négative}{\sum_{n=0}^{+\infty}\binom{n+p}{p}\,q^n}{\frac{1}{(1-q)^{p+1}}}{$\abs{q}<1$, $p\in\N$}
+  \ligne{Somme de n carré q puissance n}{\sum_{n=1}^{+\infty}n^2\,q^n}{\frac{q\,(1+q)}{(1-q)^3}}{$\abs{q}<1$}
+  \ligne{Exponentielle}{\sum_{n=0}^{+\infty}\frac{z^n}{n!}}{\e^z}{$z\in\C$}
+  \ligne{Harmonique alternée}{\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n}}{\ln2}{}
+  \ligne{Leibniz}{\sum_{n=0}^{+\infty}\frac{(-1)^n}{2n+1}}{\frac{\pi}{4}}{}
+  \ligne{Somme des inverses des carrés, Euler, problème de Bâle}{\sum_{n=1}^{+\infty}\frac{1}{n^2}}{\frac{\pi^2}{6}}{}
+  \ligne{Inverses des carrés, alternée}{\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n^2}}{\frac{\pi^2}{12}}{}
+  \ligne{Inverses des carrés impairs}{\sum_{n=0}^{+\infty}\frac{1}{(2n+1)^2}}{\frac{\pi^2}{8}}{}
+  \ligne{Inverses des puissances quatrièmes}{\sum_{n=1}^{+\infty}\frac{1}{n^4}}{\frac{\pi^4}{90}}{}
+  \ligne{Inverses des puissances paires, zêta}{\sum_{n=1}^{+\infty}\frac{1}{n^{2p}}}{(-1)^{p+1}\,\frac{(2\pi)^{2p}\,B_{2p}}{2\,(2p)!}}{$p\in\N^*$, $B_{2p}$ de Bernoulli}
+  \ligne{Télescopique, deux facteurs}{\sum_{n=1}^{+\infty}\frac{1}{n(n+1)}}{1}{}
+  \ligne{Télescopique, trois facteurs}{\sum_{n=1}^{+\infty}\frac{1}{n(n+1)(n+2)}}{\frac14}{}
+  \voir{denombrement-coefficient-binomial, dse-usuels}
+  \motscles{somme géométrique, pi carré sur 6, ln 2, Leibniz, zêta}
+\end{fiche}
+
+\begin{fiche}{serie-equivalents-sommes}{Sommes partielles et restes : équivalents}
+  \nature{formule}
+  \colonnes{Somme}{Quand $n\to+\infty$}{Condition}
+  \ligne{Série harmonique, constante d'Euler}{\sum_{k=1}^{n}\frac1k}{\ln n+\gamma+\frac{1}{2n}+\ordre{\frac1n}}{$\gamma\approx0{,}5772$}
+  \ligne{Somme partielle de Riemann}{\sum_{k=1}^{n}\frac{1}{k^\alpha}}{\underset{n\to+\infty}{\sim}\frac{n^{1-\alpha}}{1-\alpha}}{$\alpha<1$}
+  \ligne{Reste de Riemann}{\sum_{k=n+1}^{+\infty}\frac{1}{k^\alpha}}{\underset{n\to+\infty}{\sim}\frac{1}{(\alpha-1)\,n^{\alpha-1}}}{$\alpha>1$}
+  \ligne{Somme de Bertrand}{\sum_{k=2}^{n}\frac{1}{k\ln k}}{\underset{n\to+\infty}{\sim}\ln(\ln n)}{}
+  \ligne{Reste géométrique}{\sum_{k=n+1}^{+\infty}q^k}{=\frac{q^{n+1}}{1-q}}{$\abs{q}<1$, exact}
+  \ligne{Reste de l'exponentielle}{\sum_{k=n+1}^{+\infty}\frac{1}{k!}}{\underset{n\to+\infty}{\sim}\frac{1}{n\;n!}}{}
+  \texte{Ils viennent de la comparaison à une intégrale, ou de la sommation des équivalents.}
+  \voir{serie-sommation-comparaisons, integrale-comparaison-serie}
+  \motscles{série harmonique, constante d'Euler, reste, vitesse de convergence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Séries entières, rayon de convergence}
+
+\begin{fiche}{serie-entiere-calcul-rayon}{Calcul du rayon de convergence}
+  \nature{formule}
+  \formule{\abs{\frac{a_{n+1}}{a_n}}\to L\ \text{ ou }\ \sqrt[n]{\abs{a_n}}\to L\implies R=\frac1L}
+  \condition{$L\in[0\,;+\infty]$, avec $R=+\infty$ si $L=0$ et $R=0$ si $L=+\infty$ ; $a_n\neq0$ à partir d'un certain rang pour le quotient.}
+  \texte{Si des termes manquent, comme dans $\sum a_n\,z^{2n}$, appliquer la règle de d'Alembert au terme entier, $\abs{a_n\,z^{2n}}$. Toujours vrai (Cauchy-Hadamard) :}
+  \formule{\frac1R=\operatorname*{lim\,sup}_{n\to+\infty}\sqrt[n]{\abs{a_n}}}
+  \voir{serie-alembert}
+  \motscles{d'Alembert, Cauchy, Hadamard, série lacunaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-entiere-rayons}{Rayon de convergence : comparaison, opérations}
+  \nature{formule}
+  \colonnes{Série entière}{Rayon $R$}{Condition}
+  \ligne{Comparaison des coefficients}{\sum a_n\,z^n}{R_a\geq R_b}{$\abs{a_n}\leq\abs{b_n}$ à partir d'un certain rang, ou $a_n=O(b_n)$}
+  \ligne{Coefficients équivalents}{\sum a_n\,z^n}{R_a=R_b}{$\abs{a_n}\underset{n\to+\infty}{\sim}\abs{b_n}$}
+  \ligne{Terme général n a_n}{\sum n\,a_n\,z^n}{R=R_a}{Aussi pour $n^\alpha\,a_n$, $\alpha\in\R$}
+  \ligne{Multiple d'une série entière}{\sum\lambda\,a_n\,z^n}{R=R_a}{$\lambda\neq0$ ; $R=+\infty$ si $\lambda=0$}
+  \ligne{Somme de deux séries entières}{\sum(a_n+b_n)\,z^n}{R=\min(R_a,R_b)}{$R_a\neq R_b$ ; si $R_a=R_b$, $R\geq R_a$}
+  \ligne{Produit de Cauchy de deux séries entières}{\sum c_n\,z^n}{R\geq\min(R_a,R_b)}{$c_n=\sum_{k=0}^{n}a_k\,b_{n-k}$}
+  \ligne{Changement d'échelle}{\sum a_n\,\lambda^n\,z^n}{R=\frac{R_a}{\abs{\lambda}}}{$\lambda\neq0$}
+  \ligne{Série en z carré}{\sum a_n\,z^{2n}}{R=\sqrt{R_a}}{}
+  \ligne{Division par la factorielle}{\sum\frac{a_n}{n!}\,z^n}{R=+\infty}{$R_a>0$}
+  \avec{$R_a$ et $R_b$ rayons de $\sum a_n\,z^n$ et $\sum b_n\,z^n$.}
+  \motscles{somme, produit de Cauchy, comparaison, équivalent, minimum des rayons}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-abel}{Lemme d'Abel}
+  \nature{théorème}
+  \formule{(a_n\,z_0^{\,n})\text{ bornée},\quad\abs{z}<\abs{z_0}\implies \sum a_n\,z^n\text{ converge absolument}}
+  \texte{Car $\abs{a_n\,z^n}\leq M\,\abs{z/z_0}^n$, terme d'une série géométrique convergente.}
+  \motscles{suite bornée, convergence absolue}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-convergence}{Convergence d'une série entière selon $\abs{z}$}
+  \nature{théorème}
+  \formule{\begin{cases}\abs{z}<R&\text{converge absolument}\\ \abs{z}>R&\text{diverge grossièrement}\\ \abs{z}=R&\text{tout est possible}\end{cases}}
+  \texte{Sur le cercle, pour $R=1$ : $\sum z^n$ diverge partout, $\sum\frac{z^n}{n^2}$ converge partout, $\sum\frac{z^n}{n}$ converge sauf en $z=1$.}
+  \dessin{Mathématiques/serie_entiere_disque}
+  \motscles{cercle d'incertitude, disque de convergence, bord}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-encadrement-rayon}{Encadrer le rayon de convergence}
+  \nature{propriété}
+  \formule{\begin{cases}\sum a_n\,z_0^{\,n}\text{ converge}&\Rightarrow\ \abs{z_0}\leq R\\ \sum a_n\,z_0^{\,n}\text{ diverge}&\Rightarrow\ \abs{z_0}\geq R\\ \sum a_n\,z_0^{\,n}\text{ semi-convergente}&\Rightarrow\ \abs{z_0}=R\end{cases}}
+  \texte{De même, si $(a_n\,z_0^{\,n})$ est bornée, $\abs{z_0}\leq R$ ; si elle ne l'est pas, $\abs{z_0}\geq R$.}
+  \motscles{valeur particulière, semi-convergence}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-definition}{Série entière, somme}
+  \nature{définition}
+  \texte{Série de la forme $\sum a_n\,z^n$, $z$ réel ou complexe. Les $a_n\in\K$ sont ses coefficients. Sa somme est la fonction}
+  \formule{f:z\mapsto\sum_{n=0}^{+\infty}a_n\,z^n}
+  \texte{\textbf{Domaine de convergence} : ensemble des $z$ où la série converge. Il contient toujours $0$.}
+  \motscles{coefficients, domaine de convergence, fonction somme}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-rayon}{Rayon de convergence}
+  \nature{définition}
+  \formule{R=\sup\left\{r\geq0,\ (a_n\,r^n)_{n\in\N}\text{ bornée}\right\}\in[0\,;+\infty]}
+  \motscles{borne supérieure, suite bornée}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-disque}{Disque et intervalle de convergence}
+  \nature{définition}
+  \texte{\textbf{Disque ouvert} de convergence, variable complexe : $D(0,R)=\{z\in\C,\ \abs{z}<R\}$.}
+  \texte{\textbf{Intervalle ouvert} de convergence, variable réelle : $]{-}R\,;R[$.}
+  \texte{Le domaine de convergence contient le disque ouvert, et peut contenir en plus des points du cercle.}
+  \motscles{disque ouvert, intervalle ouvert, domaine}
+\end{fiche}
+
+\Rubrique{Séries de Fourier}
+
+\begin{fiche}{serie-fourier-coefficients}{Coefficients de Fourier réels}
+  \nature{formule}
+  \formule{S(f)(t)=a_0+\sum_{n=1}^{+\infty}\left(a_n\cos(n\omega t)+b_n\sin(n\omega t)\right)}
+  \formule{a_0=\frac1T\int_0^T f(t)\,\dd t\qquad a_n=\frac2T\int_0^T f(t)\cos(n\omega t)\,\dd t\qquad b_n=\frac2T\int_0^T f(t)\sin(n\omega t)\,\dd t}
+  \condition{$f$ $T$-périodique, continue par morceaux ; $n\geq1$ pour $a_n$ et $b_n$. L'intégrale peut se prendre sur toute période.}
+  \avec{$\omega=\frac{2\pi}{T}$ pulsation du fondamental ; $a_0$ valeur moyenne. Certains cours notent $\frac{a_0}{2}$ cette moyenne.}
+  \motscles{Fourier, harmoniques, fondamental, valeur moyenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-complexe}{Coefficients de Fourier complexes}
+  \nature{formule}
+  \formule{S(f)(t)=\sum_{n=-\infty}^{+\infty}c_n\,\e^{\ii n\omega t}\qquad c_n=\frac1T\int_0^T f(t)\,\e^{-\ii n\omega t}\,\dd t}
+  \formule{c_0=a_0\qquad c_n=\frac{a_n-\ii\,b_n}{2}\qquad c_{-n}=\frac{a_n+\ii\,b_n}{2}\qquad a_n=c_n+c_{-n}\qquad b_n=\ii\,(c_n-c_{-n})}
+  \condition{$n\geq1$ dans les relations de la seconde ligne.}
+  \texte{$f$ réelle : $c_{-n}=\overline{c_n}$. L'harmonique $n$ a pour amplitude $\sqrt{a_n^2+b_n^2}=2\,\abs{c_n}$.}
+  \motscles{Fourier, forme exponentielle, amplitude, spectre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-symetries}{Symétries et coefficients de Fourier}
+  \nature{formule}
+  \colonnes{Symétrie}{Coefficients}{}
+  \ligne{Fonction paire}{f\text{ paire}}{b_n=0\qquad a_0=\frac2T\int_0^{T/2}f(t)\,\dd t\qquad a_n=\frac4T\int_0^{T/2}f(t)\cos(n\omega t)\,\dd t}{}
+  \ligne{Fonction impaire}{f\text{ impaire}}{a_0=a_n=0\qquad b_n=\frac4T\int_0^{T/2}f(t)\sin(n\omega t)\,\dd t}{}
+  \ligne{Symétrie de glissement, harmoniques impaires}{f\left(t+\tfrac T2\right)=-f(t)}{a_0=0,\quad a_n=b_n=0\ \text{ pour }n\text{ pair}}{}
+  \ligne{Période moitié, harmoniques paires}{f\left(t+\tfrac T2\right)=f(t)}{a_n=b_n=0\ \text{ pour }n\text{ impair}}{}
+  \motscles{Fourier, parité, paire, impaire, glissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-signaux}{Séries de Fourier de signaux usuels}
+  \nature{formule}
+  \colonnes{Signal}{Série de Fourier}{Sur une période}
+  \ligne{Créneau, signal carré}{\text{Créneau}}{\frac{4E}{\pi}\sum_{p=0}^{+\infty}\frac{\sin\left((2p+1)\omega t\right)}{2p+1}}{$E$ sur $]0\,;\frac T2[$, $-E$ sur $]\frac T2\,;T[$}
+  \ligne{Triangle}{\text{Triangle}}{\frac{8E}{\pi^2}\sum_{p=0}^{+\infty}\frac{\cos\left((2p+1)\omega t\right)}{(2p+1)^2}}{Pair, de $E$ en $0$ à $-E$ en $\frac T2$}
+  \ligne{Dent de scie}{\text{Dent de scie}}{\frac{2E}{\pi}\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\sin(n\omega t)}{n}}{$\frac{2E\,t}{T}$ sur $]{-}\frac T2\,;\frac T2[$}
+  \ligne{Impulsions, rapport cyclique}{\text{Impulsions}}{\alpha\,E+\frac{2E}{\pi}\sum_{n=1}^{+\infty}\frac{\sin(n\pi\alpha)}{n}\cos(n\omega t)}{$E$ si $\abs{t}<\frac{\alpha T}{2}$, $0$ ailleurs ; $0<\alpha<1$}
+  \ligne{Redressement double alternance}{E\,\abs{\sin\omega t}}{\frac{2E}{\pi}-\frac{4E}{\pi}\sum_{n=1}^{+\infty}\frac{\cos(2n\omega t)}{4n^2-1}}{Sa période est $\frac T2$}
+  \ligne{Redressement simple alternance}{E\,\max(\sin\omega t,0)}{\frac{E}{\pi}+\frac E2\sin\omega t-\frac{2E}{\pi}\sum_{n=1}^{+\infty}\frac{\cos(2n\omega t)}{4n^2-1}}{}
+  \texte{Discontinuité : coefficients en $\frac1n$. Fonction continue à pente discontinue : en $\frac{1}{n^2}$.}
+  \texte{Sur le dessin : créneau, triangle, dent de scie ; en tirets, la somme des trois premières harmoniques non nulles.}
+  \dessin[.45\linewidth]{Mathématiques/fourier_signaux}
+  \motscles{Fourier, carré, créneau, triangle, dent de scie, redressement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-operations}{Opérations et coefficients de Fourier}
+  \nature{formule}
+  \colonnes{Fonction}{Coefficient complexe}{Condition}
+  \ligne{Dérivée}{f'(t)}{\ii\,n\,\omega\;c_n(f)}{$f$ continue, $\mathcal{C}^1$ par morceaux}
+  \ligne{Retard}{f(t-\tau)}{\e^{-\ii n\omega\tau}\;c_n(f)}{}
+  \ligne{Renversement du temps}{f(-t)}{c_{-n}(f)}{}
+  \ligne{Conjugué}{\overline{f(t)}}{\overline{c_{-n}(f)}}{}
+  \ligne{Modulation, décalage en fréquence}{\e^{\ii p\omega t}\,f(t)}{c_{n-p}(f)}{$p\in\Z$}
+  \ligne{Convolution périodique}{\frac1T\int_0^T f(s)\,g(t-s)\,\dd s}{c_n(f)\;c_n(g)}{$f$, $g$ de période $T$}
+  \ligne{Produit}{f(t)\,g(t)}{\sum_{k=-\infty}^{+\infty}c_k(f)\;c_{n-k}(g)}{}
+  \motscles{Fourier, dérivée, retard, convolution, modulation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-dirichlet}{Théorème de Dirichlet}
+  \nature{théorème}
+  \texte{La série de Fourier converge en tout $t$, vers la moyenne des limites à gauche et à droite :}
+  \formule{S(f)(t)=\frac{f(t^-)+f(t^+)}{2}}
+  \condition{$f$ $T$-périodique, $\mathcal{C}^1$ par morceaux.}
+  \texte{Donc $S(f)(t)=f(t)$ partout où $f$ est continue. Si $f$ est continue sur $\R$, la convergence est normale.}
+  \motscles{Fourier, convergence, discontinuité, demi-somme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-parseval}{Égalité de Parseval}
+  \nature{théorème}
+  \formule{\frac1T\int_0^T\abs{f(t)}^2\,\dd t=\sum_{n=-\infty}^{+\infty}\abs{c_n}^2=a_0^2+\frac12\sum_{n=1}^{+\infty}\left(a_n^2+b_n^2\right)}
+  \condition{$f$ $T$-périodique, continue par morceaux ; réelle pour la dernière forme.}
+  \texte{La puissance moyenne est la somme de celles des harmoniques. Le carré de la valeur efficace est le membre de gauche.}
+  \motscles{Fourier, puissance, valeur efficace, énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-decroissance}{Décroissance des coefficients de Fourier}
+  \nature{propriété}
+  \formule{c_n\to0\quad(\abs{n}\to+\infty)\qquad f\text{ de classe }\mathcal{C}^k\implies c_n=\ordre{\frac{1}{n^k}}}
+  \condition{$f$ $T$-périodique ; continue par morceaux pour la première.}
+  \texte{Plus $f$ est régulière, plus vite ses harmoniques s'éteignent.}
+  \motscles{Fourier, Riemann-Lebesgue, régularité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-gibbs}{Phénomène de Gibbs}
+  \nature{propriété}
+  \texte{Près d'une discontinuité, la somme partielle $S_N$ dépasse le signal. Le pic se resserre quand $N$ augmente, mais sa hauteur ne tend pas vers $0$. Pour un créneau entre $-E$ et $E$ :}
+  \formule{\max S_N\to\frac{2E}{\pi}\int_0^\pi\frac{\sin u}{u}\,\dd u\approx1{,}179\,E}
+  \texte{Soit un dépassement de $9\,\%$ du saut, à chaque discontinuité. La convergence n'y est donc pas uniforme.}
+  \dessin{Mathématiques/fourier_gibbs}
+  \motscles{Fourier, dépassement, discontinuité, somme partielle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Convergence d'une série numérique}
+
+\begin{fiche}{serie-comparaison}{Comparaison de séries à termes positifs}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{0\leq u_n\leq v_n\implies \begin{cases}\sum v_n\text{ converge}&\Rightarrow\ \sum u_n\text{ converge}\\ \sum u_n\text{ diverge}&\Rightarrow\ \sum v_n\text{ diverge}\end{cases}}
+  \condition{inégalités vraies à partir d'un certain rang.}
+  \texte{Si elles sont vraies pour tout $n\in\N$, et si $\sum v_n$ converge, on compare aussi les sommes :}
+  \formule{\sum_{n=0}^{+\infty}u_n\leq\sum_{n=0}^{+\infty}v_n}
+  \motscles{majoration, minoration, série à termes positifs}
+\end{fiche}
+
+\begin{fiche}{serie-equivalents}{Équivalents et séries à termes positifs}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{u_n\underset{n\to+\infty}{\sim} v_n,\quad v_n\geq0\implies \sum u_n\text{ et }\sum v_n\text{ de même nature}}
+  \condition{$v_n\geq0$ à partir d'un certain rang.}
+  \texte{Un signe constant à partir d'un certain rang suffit. Sans lui, c'est faux : $\frac{(-1)^n}{\sqrt n}+\frac1n\underset{n\to+\infty}{\sim}\frac{(-1)^n}{\sqrt n}$, mais la première série diverge et la seconde converge.}
+  \motscles{même nature, signe constant}
+\end{fiche}
+
+\begin{fiche}{serie-somme-partielle-majoree}{Série à termes positifs majorée}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Une série à termes positifs converge si et seulement si ses sommes partielles sont majorées. Sinon, $S_n\to+\infty$.}
+  \formule{u_n\geq0,\quad \forall n\in\N,\ S_n\leq M\implies \sum u_n\text{ converge et }\sum_{n=0}^{+\infty}u_n\leq M}
+  \motscles{série à termes positifs, limite monotone}
+\end{fiche}
+
+\begin{fiche}{serie-alembert}{Règle de d'Alembert}
+  \nature{théorème}
+  \formule{\frac{u_{n+1}}{u_n}\to\ell\implies \begin{cases}\sum u_n\text{ converge}&\text{si }\ell<1\\ \sum u_n\text{ diverge grossièrement}&\text{si }\ell>1\\ \text{on ne peut pas conclure}&\text{si }\ell=1\end{cases}}
+  \condition{$u_n>0$ à partir d'un certain rang, $\ell\in[0\,;+\infty]$. Pour une série quelconque, l'appliquer à $\abs{u_n}$.}
+  \texte{Adaptée aux factorielles et aux puissances. Toujours en échec sur une fraction rationnelle en $n$ : la limite est $1$.}
+  \motscles{quotient, critère de convergence, factorielle}
+\end{fiche}
+
+\begin{fiche}{serie-cauchy}{Règle de Cauchy}
+  \nature{théorème}
+  \formule{\sqrt[n]{u_n}\to\ell\implies \begin{cases}\sum u_n\text{ converge}&\text{si }\ell<1\\ \sum u_n\text{ diverge grossièrement}&\text{si }\ell>1\\ \text{on ne peut pas conclure}&\text{si }\ell=1\end{cases}}
+  \condition{$u_n\geq0$, $\ell\in[0\,;+\infty]$.}
+  \motscles{racine n-ième, critère de convergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-regle-puissance}{Règle $n^\alpha u_n$}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{\begin{cases}n^\alpha\,u_n\to0\text{ avec }\alpha>1&\Rightarrow\ \sum u_n\text{ converge absolument}\\ n\,u_n\to\ell\neq0\text{ ou }\pm\infty&\Rightarrow\ \sum u_n\text{ diverge}\end{cases}}
+  \texte{C'est la comparaison à une série de Riemann. Exemple : $\sum n^5\,\e^{-\sqrt n}$ converge, car $n^2\,u_n=n^7\,\e^{-\sqrt n}\to0$.}
+  \motscles{comparaison à Riemann, critère de convergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-raabe-duhamel}{Règle de Raabe-Duhamel}
+  \nature{théorème}
+  \formule{\frac{u_{n+1}}{u_n}=1-\frac an+\ordre{\frac1n}\implies \begin{cases}\sum u_n\text{ converge}&\text{si }a>1\\ \sum u_n\text{ diverge}&\text{si }a<1\end{cases}}
+  \condition{$u_n>0$ à partir d'un certain rang.}
+  \texte{Sert quand d'Alembert donne $1$. Si le reste est $O\left(\frac{1}{n^2}\right)$, alors $u_n\underset{n\to+\infty}{\sim}\frac{K}{n^a}$ avec $K>0$ : la série converge si et seulement si $a>1$.}
+  \motscles{cas douteux, d'Alembert, critère de convergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-grand-o}{Règle du grand $O$}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{u_n=O\!\left(v_n\right),\quad v_n\geq0,\quad\sum v_n\text{ converge}\implies \sum u_n\text{ converge absolument}}
+  \texte{Vrai aussi avec $u_n=\ordre{v_n}$. $u_n$ peut être de signe quelconque, ou complexe.}
+  \motscles{domination, petit o, comparaison}
+\end{fiche}
+
+\begin{fiche}{serie-convergence-absolue-theoreme}{La convergence absolue entraîne la convergence}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{\sum\abs{u_n}\text{ converge}\implies \sum u_n\text{ converge}}
+  \texte{Vrai pour toute série réelle ou complexe. La réciproque est fausse : $\sum\frac{(-1)^n}{n}$.}
+  \motscles{absolument convergente, valeur absolue, module}
+\end{fiche}
+
+\begin{fiche}{serie-inegalite-triangulaire}{Inégalité triangulaire pour une série}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\abs{\sum_{n=0}^{+\infty}u_n}\leq\sum_{n=0}^{+\infty}\abs{u_n}}
+  \condition{$\sum u_n$ converge absolument.}
+  \motscles{majoration, valeur absolue d'une somme}
+\end{fiche}
+
+\begin{fiche}{serie-alternees-critere}{Critère spécial des séries alternées}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{$\sum(-1)^n\alpha_n$ converge, et la somme $S$ est entre deux sommes partielles successives :}
+  \formule{\abs{S-S_n}\leq\alpha_{n+1}}
+  \texte{L'erreur est plus petite que le premier terme négligé, et de même signe.}
+  \condition{$(\alpha_n)$ positive, décroissante, de limite nulle.}
+  \texte{Sur le dessin : $\sum_{k=0}^{n}\frac{(-1)^k}{k+1}$, de limite $\ln2$.}
+  \dessin{Mathématiques/serie_alternee}
+  \motscles{Leibniz, CSSA, majoration du reste}
+\end{fiche}
+
+\begin{fiche}{serie-regle-abel}{Règle d'Abel}
+  \nature{théorème}
+  \formule{\begin{gathered}(a_n)\text{ décroissante},\quad a_n\to0,\quad\abs{\sum_{k=0}^{n}b_k}\leq M\ \text{ pour tout }n\\ \implies \sum a_n\,b_n\text{ converge}\end{gathered}}
+  \texte{Avec $b_n=(-1)^n$ : le critère des séries alternées. Avec $b_n=\e^{\ii n\theta}$, $\theta\notin2\pi\Z$ :}
+  \formule{\abs{\sum_{k=0}^{n}\e^{\ii k\theta}}\leq\frac{1}{\abs{\sin\frac\theta2}}}
+  \texte{Transformation d'Abel, l'intégration par parties des sommes, avec $B_n=\sum_{k=0}^{n}b_k$ :}
+  \formule{\sum_{k=0}^{n}a_k\,b_k=a_n\,B_n+\sum_{k=0}^{n-1}(a_k-a_{k+1})\,B_k}
+  \motscles{transformation d'Abel, Dirichlet, série trigonométrique, semi-convergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-sommation-comparaisons}{Sommer des équivalents}
+  \nature{théorème}
+  \formule{u_n\underset{n\to+\infty}{\sim} v_n,\quad v_n\geq0\implies \begin{cases}\displaystyle\sum_{k=n+1}^{+\infty}u_k\underset{n\to+\infty}{\sim}\sum_{k=n+1}^{+\infty}v_k&\text{si }\sum v_n\text{ converge}\\ \displaystyle\sum_{k=0}^{n}u_k\underset{n\to+\infty}{\sim}\sum_{k=0}^{n}v_k&\text{si }\sum v_n\text{ diverge}\end{cases}}
+  \texte{Restes si la série converge, sommes partielles si elle diverge. Vrai aussi avec $o$ et $O$ à la place de $\sim$.}
+  \motscles{relations de comparaison, reste, sommes partielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-produit-cauchy}{Produit de Cauchy}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{\left(\sum_{n=0}^{+\infty}u_n\right)\left(\sum_{n=0}^{+\infty}v_n\right)=\sum_{n=0}^{+\infty}w_n\qquad w_n=\sum_{k=0}^{n}u_k\,v_{n-k}}
+  \condition{$\sum u_n$ et $\sum v_n$ convergent absolument ; $\sum w_n$ aussi, alors.}
+  \texte{Exemple : $\e^a\,\e^b=\e^{a+b}$. Il suffit que l'une des deux converge absolument et l'autre simplement (Mertens), mais $\sum w_n$ peut alors n'être que convergente. Deux semi-convergentes ne suffisent pas : $u_n=v_n=\frac{(-1)^n}{\sqrt{n+1}}$ donne $\abs{w_n}\geq1$.}
+  \motscles{produit de deux séries, Mertens, convolution}
+\end{fiche}
+
+\begin{fiche}{serie-double}{Interversion de deux sommes}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{\sum_{p=0}^{+\infty}\sum_{q=0}^{+\infty}a_{p,q}=\sum_{q=0}^{+\infty}\sum_{p=0}^{+\infty}a_{p,q}}
+  \condition{tous les $a_{p,q}\geq0$ (somme finie ou non), ou famille sommable : $\sum_{p}\sum_{q}\abs{a_{p,q}}<+\infty$.}
+  \texte{Somme finie sur un triangle, toujours vrai :}
+  \formule{\sum_{p=0}^{n}\sum_{q=0}^{p}a_{p,q}=\sum_{q=0}^{n}\sum_{p=q}^{n}a_{p,q}}
+  \motscles{Fubini, somme double, famille sommable, sommation par paquets}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-condition-necessaire}{Condition nécessaire, divergence grossière}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\sum u_n\text{ converge}\implies u_n\to0}
+  \texte{Si $u_n$ ne tend pas vers $0$, la série diverge \emph{grossièrement}. La réciproque est fausse : $\frac1n\to0$, mais $\sum\frac1n$ diverge.}
+  \motscles{terme général, divergence}
+\end{fiche}
+
+\begin{fiche}{serie-telescopique}{Série télescopique, lien suite-série}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{(u_n)\text{ converge}\iff\sum(u_{n+1}-u_n)\text{ converge}\qquad\sum_{n=0}^{+\infty}(u_{n+1}-u_n)=\lim_{n\to+\infty}u_n-u_0}
+  \texte{Sert dans les deux sens : calculer une somme, $\frac{1}{n(n+1)}=\frac1n-\frac1{n+1}$, ou prouver qu'une suite converge par les critères des séries.}
+  \motscles{télescopage, différence de termes successifs}
+\end{fiche}
+
+\begin{fiche}{serie-operations}{Opérations sur les séries}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\sum_{n=0}^{+\infty}(u_n+v_n)=\sum_{n=0}^{+\infty}u_n+\sum_{n=0}^{+\infty}v_n\qquad\sum_{n=0}^{+\infty}\lambda\,u_n=\lambda\sum_{n=0}^{+\infty}u_n}
+  \condition{$\sum u_n$ et $\sum v_n$ convergent, $\lambda\in\C$.}
+  \texte{Convergente plus divergente : divergente. Divergente plus divergente : on ne sait pas. On ne coupe donc une somme infinie en deux qu'après avoir vérifié que chaque morceau converge.}
+  \motscles{somme, linéarité, multiple}
+\end{fiche}
+
+\begin{fiche}{serie-nature}{Trouver la nature d'une série}
+  \nature{méthode}
+  \texte{1. $u_n$ ne tend pas vers $0$ : elle diverge. 2. Signe constant : équivalent simple, puis Riemann ou géométrique. 3. Factorielles, puissances : d'Alembert ; $n^\alpha\,u_n$ si exponentielles et logarithmes se mêlent. 4. Signe quelconque : essayer $\sum\abs{u_n}$. 5. Sinon, critère des séries alternées, ou développement limité de $u_n$ jusqu'à un terme absolument convergent. 6. $u_n=v_{n+1}-v_n$ : télescoper.}
+  \voir{serie-condition-necessaire, serie-equivalents, serie-reference, serie-alembert, serie-regle-puissance, serie-alternees-critere, serie-telescopique}
+  \motscles{plan d'étude, démarche, critères}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-definition}{Série numérique, somme}
+  \nature{définition}
+  \niveau{L1}
+  \texte{La série de terme général $u_n$, notée $\sum u_n$, est la suite $(S_n)$ de ses sommes partielles. Elle converge si $S_n$ a une limite finie, sa somme $S$.}
+  \formule{S_n=\sum_{k=0}^{n}u_k\qquad S=\sum_{n=0}^{+\infty}u_n=\lim_{n\to+\infty}S_n}
+  \texte{\textbf{Nature} : convergente ou divergente. Changer un nombre fini de termes change la somme, pas la nature. $\sum_{n=0}^{+\infty}u_n$ ne s'écrit que si la série converge.}
+  \motscles{somme partielle, terme général, nature}
+\end{fiche}
+
+\begin{fiche}{serie-reste}{Reste d'une série}
+  \nature{définition}
+  \niveau{L1}
+  \formule{R_n=S-S_n=\sum_{k=n+1}^{+\infty}u_k}
+  \condition{$\sum u_n$ converge. Alors $R_n\to0$.}
+  \texte{C'est l'erreur faite en remplaçant la somme par $S_n$.}
+  \motscles{erreur, approximation, vitesse de convergence}
+\end{fiche}
+
+\begin{fiche}{serie-vocabulaire}{Absolument convergente, semi-convergente, alternée}
+  \nature{définition}
+  \niveau{L1}
+  \colonnes{Série $\sum u_n$}{Définition}{}
+  \ligne{Série à termes positifs}{\text{à termes positifs}}{\forall n\in\N,\quad u_n\geq0}{}
+  \ligne{Série absolument convergente}{\begin{aligned}&\text{absolument}\\ &\text{convergente}\end{aligned}}{\sum\abs{u_n}\text{ converge}}{}
+  \ligne{Série semi-convergente}{\text{semi-convergente}}{\sum u_n\text{ converge},\quad\sum\abs{u_n}\text{ diverge}}{}
+  \ligne{Série alternée}{\text{alternée}}{u_n=(-1)^n\,\alpha_n,\quad\alpha_n\text{ de signe constant}}{}
+  \texte{Semi-convergente : la somme dépend de l'ordre des termes. Absolument convergente : elle n'en dépend pas.}
+  \motscles{convergence absolue, semi-convergence, série alternée, termes positifs}
+\end{fiche}
+
+\Rubrique{Somme d'une série entière}
+
+\begin{fiche}{serie-entiere-derivation}{Dériver une série entière}
+  \nature{théorème}
+  \formule{f'(x)=\sum_{n=1}^{+\infty}n\,a_n\,x^{n-1}\qquad f^{(p)}(x)=\sum_{n=p}^{+\infty}\frac{n!}{(n-p)!}\,a_n\,x^{n-p}}
+  \condition{$x\in\,]{-}R\,;R[$. La série dérivée a le même rayon $R$.}
+  \motscles{série dérivée, dérivée p-ième}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-integration}{Intégrer une série entière}
+  \nature{théorème}
+  \formule{F(x)=F(0)+\sum_{n=0}^{+\infty}\frac{a_n}{n+1}\,x^{n+1}\qquad\int_0^x f(t)\,\dd t=\sum_{n=0}^{+\infty}\frac{a_n}{n+1}\,x^{n+1}}
+  \condition{$x\in\,]{-}R\,;R[$, $F$ primitive de $f$. La série a le même rayon $R$.}
+  \motscles{primitive, série primitive}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-produit}{Produit de deux séries entières}
+  \nature{théorème}
+  \formule{\left(\sum_{n=0}^{+\infty}a_n\,z^n\right)\left(\sum_{n=0}^{+\infty}b_n\,z^n\right)=\sum_{n=0}^{+\infty}\left(\sum_{k=0}^{n}a_k\,b_{n-k}\right)z^n}
+  \condition{$\abs{z}<\min(R_a,R_b)$.}
+  \motscles{produit de Cauchy, coefficients du produit}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-continuite}{Continuité d'une série entière}
+  \nature{théorème}
+  \texte{La somme d'une série entière est continue sur son disque ouvert de convergence, donc sur $]{-}R\,;R[$ pour une variable réelle.}
+  \texte{La convergence est normale sur tout disque fermé $\abs{z}\leq r$ avec $r<R$, pas toujours sur le disque ouvert entier.}
+  \motscles{convergence normale, intervalle ouvert}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-abel-radial}{Théorème d'Abel radial}
+  \nature{théorème}
+  \formule{\sum a_n\,R^n\text{ converge}\implies \lim_{x\to R^-}\sum_{n=0}^{+\infty}a_n\,x^n=\sum_{n=0}^{+\infty}a_n\,R^n}
+  \condition{$0<R<+\infty$.}
+  \texte{Prolonge un développement jusqu'au bord : $\ln(1+x)$ en $x=1$ donne $\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n}=\ln2$.}
+  \motscles{bord, limite radiale, extrémité de l'intervalle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dse-taylor}{Série de Taylor d'une fonction développable}
+  \nature{théorème}
+  \texte{Si $f$ est développable en série entière sur $]{-}r\,;r[$, elle y est de classe $\mathcal{C}^\infty$, et c'est sa série de Taylor en $0$ :}
+  \formule{f(x)=\sum_{n=0}^{+\infty}\frac{f^{(n)}(0)}{n!}\,x^n}
+  \texte{Réciproque fausse : $f(x)=\e^{-1/x^2}$, $f(0)=0$, est de classe $\mathcal{C}^\infty$, toutes ses dérivées sont nulles en $0$, et $f$ n'est pas nulle.}
+  \motscles{Maclaurin, dérivées en zéro, classe C infini}
+\end{fiche}
+
+\begin{fiche}{dse-condition}{Quand la série de Taylor redonne $f$}
+  \nature{théorème}
+  \formule{f(x)=\sum_{n=0}^{+\infty}\frac{f^{(n)}(0)}{n!}\,x^n\iff\int_0^x\frac{(x-t)^n}{n!}\,f^{(n+1)}(t)\,\dd t\underset{n\to+\infty}{\longrightarrow}0}
+  \condition{$f$ de classe $\mathcal{C}^\infty$ sur $]{-}r\,;r[$, $\abs{x}<r$.}
+  \texte{Il suffit de trouver $M$ et $A$ tels que $\abs{f^{(n)}(t)}\leq M\,A^n$ pour tout $n$ et tout $t\in\,]{-}r\,;r[$.}
+  \motscles{reste intégral, reste de Taylor, développable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dse-unicite}{Unicité du développement en série entière}
+  \nature{propriété}
+  \formule{\forall x\in\,]{-}r\,;r[,\ \sum_{n=0}^{+\infty}a_n\,x^n=\sum_{n=0}^{+\infty}b_n\,x^n\implies \forall n\in\N,\ a_n=b_n}
+  \condition{$r>0$, aussi petit qu'on veut.}
+  \texte{C'est ce qui permet d'identifier les coefficients.}
+  \motscles{identification, coefficients égaux}
+\end{fiche}
+
+\begin{fiche}{dse-parite}{Parité et développement}
+  \nature{propriété}
+  \formule{f\text{ paire}\iff\forall n,\ a_{2n+1}=0\qquad f\text{ impaire}\iff\forall n,\ a_{2n}=0}
+  \condition{$f(x)=\sum_{n=0}^{+\infty}a_n\,x^n$ sur $]{-}r\,;r[$.}
+  \motscles{paire, impaire, puissances paires, puissances impaires}
+\end{fiche}
+
+\begin{fiche}{serie-entiere-integrale-cauchy}{Coefficients d'une série entière par une intégrale}
+  \nature{propriété}
+  \formule{a_n\,r^n=\frac{1}{2\pi}\int_0^{2\pi}f(r\,\e^{\ii\theta})\,\e^{-\ii n\theta}\,\dd\theta\qquad\sum_{n=0}^{+\infty}\abs{a_n}^2\,r^{2n}=\frac{1}{2\pi}\int_0^{2\pi}\abs{f(r\,\e^{\ii\theta})}^2\,\dd\theta}
+  \condition{$0<r<R$.}
+  \texte{Ce sont les coefficients de Fourier de $\theta\mapsto f(r\,\e^{\ii\theta})$ et l'égalité de Parseval.}
+  \voir{serie-fourier-complexe, serie-fourier-parseval}
+  \motscles{formule de Cauchy, Parseval, Fourier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dse-definition}{Fonction développable en série entière}
+  \nature{définition}
+  \texte{$f$ est développable en série entière sur $]{-}r\,;r[$, $r>0$, s'il existe une série entière de rayon $R\geq r$ telle que}
+  \formule{\forall x\in\,]{-}r\,;r[,\quad f(x)=\sum_{n=0}^{+\infty}a_n\,x^n}
+  \motscles{DSE, au voisinage de 0}
+\end{fiche}
+
+\begin{fiche}{dse-methodes}{Développer une fonction en série entière}
+  \nature{méthode}
+  \texte{\textbf{Opérations} sur les développements usuels : somme, produit, $x\mapsto x^p$. \textbf{Fraction rationnelle} : éléments simples, puis $\frac{1}{a-x}$. \textbf{Dériver, développer, intégrer} : pour $\ln$, $\arctan$, $\arcsin$.}
+  \texte{\textbf{Équation différentielle} : trouver celle que vérifie $f$, y reporter $\sum a_n\,x^n$, en tirer une récurrence sur $a_n$, calculer $R$, puis conclure par l'unicité de la solution qui a les mêmes conditions en $0$.}
+  \voir{dse-usuels, dse-unicite}
+  \motscles{démarche, éléments simples, récurrence sur les coefficients}
+  \ajout
+\end{fiche}
+
+\Rubrique{Suites et séries de fonctions}
+
+\begin{fiche}{serie-fonctions-continuite}{Continuité d'une limite uniforme}
+  \nature{théorème}
+  \texte{Une limite uniforme de fonctions continues est continue. Pour une série :}
+  \formule{u_n\text{ continues},\ \sum u_n\text{ converge uniformément}\implies \sum_{n=0}^{+\infty}u_n\text{ continue}}
+  \texte{La continuité est locale : il suffit que la convergence soit uniforme sur tout segment de $I$.}
+  \motscles{convergence uniforme, transfert de continuité, sur tout segment}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-double-limite}{Théorème de la double limite}
+  \nature{théorème}
+  \formule{\lim_{x\to a}\sum_{n=0}^{+\infty}u_n(x)=\sum_{n=0}^{+\infty}\lim_{x\to a}u_n(x)}
+  \condition{$\sum u_n$ converge uniformément sur $I$, chaque $u_n$ a une limite finie en $a$ ; $a$ est un point ou une borne de $I$, infinie au besoin.}
+  \texte{Ici, la convergence sur tout segment ne suffit pas : elle doit être uniforme jusqu'à $a$.}
+  \motscles{interversion de limites, limite en l'infini}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-derivation}{Dérivation terme à terme, séries de fonctions}
+  \nature{théorème}
+  \formule{\left(\sum_{n=0}^{+\infty}u_n\right)'=\sum_{n=0}^{+\infty}u_n'}
+  \condition{$u_n$ de classe $\mathcal{C}^1$ sur $I$, $\sum u_n$ converge simplement sur $I$, $\sum u_n'$ converge uniformément sur tout segment de $I$.}
+  \texte{La somme est alors de classe $\mathcal{C}^1$. Classe $\mathcal{C}^p$ : convergence simple de $\sum u_n^{(k)}$ pour $k<p$, uniforme sur tout segment pour $\sum u_n^{(p)}$.}
+  \motscles{classe C1, dérivée d'une somme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-integration-segment}{Intégration terme à terme sur un segment}
+  \nature{théorème}
+  \formule{\int_a^b\sum_{n=0}^{+\infty}u_n(t)\,\dd t=\sum_{n=0}^{+\infty}\int_a^b u_n(t)\,\dd t}
+  \condition{$u_n$ continues sur le segment $[a\,;b]$, $\sum u_n$ converge uniformément sur $[a\,;b]$.}
+  \texte{De même, si $f_n\to f$ uniformément sur $[a\,;b]$, $\int_a^b f_n\to\int_a^b f$.}
+  \motscles{interversion série et intégrale, convergence uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-integration-intervalle}{Intégration terme à terme sur un intervalle}
+  \nature{théorème}
+  \formule{\int_I\sum_{n=0}^{+\infty}u_n(t)\,\dd t=\sum_{n=0}^{+\infty}\int_I u_n(t)\,\dd t}
+  \condition{$u_n$ continues par morceaux et intégrables sur $I$, $\sum u_n$ converge simplement vers une fonction continue par morceaux, et $\sum\int_I\abs{u_n}$ converge.}
+  \texte{Exemple : $\int_0^{+\infty}\frac{t}{\e^t-1}\,\dd t=\sum_{n=1}^{+\infty}\int_0^{+\infty}t\,\e^{-nt}\,\dd t=\sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$.}
+  \motscles{interversion série et intégrale, intégrale impropre, Fubini}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-dominee}{Théorème de convergence dominée}
+  \nature{théorème}
+  \formule{\lim_{n\to+\infty}\int_I f_n(t)\,\dd t=\int_I\lim_{n\to+\infty}f_n(t)\,\dd t}
+  \condition{$f_n$ et leur limite simple continues par morceaux sur $I$, et $\abs{f_n(t)}\leq\varphi(t)$ pour tout $n$ et tout $t$, avec $\varphi$ intégrable sur $I$ et indépendante de $n$.}
+  \texte{Sans domination, c'est faux : $f_n(t)=n^2\,t\,\e^{-nt}$ tend vers $0$ sur $[0\,;+\infty[$, mais son intégrale vaut $1$ pour tout $n$.}
+  \motscles{domination, Lebesgue, interversion limite et intégrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-weierstrass}{Approximation par des polynômes (Weierstrass)}
+  \nature{théorème}
+  \texte{Toute fonction continue sur un segment est limite uniforme de polynômes. Sur $[0\,;1]$, les polynômes de Bernstein conviennent :}
+  \formule{B_n(f)(x)=\sum_{k=0}^{n}\binom nk\,f\!\left(\frac kn\right)x^k\,(1-x)^{n-k}}
+  \motscles{Bernstein, densité, approximation uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-liens}{Lien entre les convergences}
+  \nature{propriété}
+  \formule{\text{normale}\implies \begin{cases}\text{uniforme}\\ \text{absolue en tout }x\end{cases}\implies \text{simple}}
+  \texte{Aucune réciproque n'est vraie. Méthode : chercher d'abord la convergence normale, sur $I$ ou sur tout segment de $I$ ; sinon majorer le reste, par exemple par le critère des séries alternées.}
+  \motscles{normale, uniforme, absolue, simple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-zeta}{Fonction zêta de Riemann}
+  \nature{propriété}
+  \formule{\zeta(x)=\sum_{n=1}^{+\infty}\frac{1}{n^x}\qquad\zeta^{(p)}(x)=\sum_{n=1}^{+\infty}\frac{(-\ln n)^p}{n^x}\qquad(x>1)}
+  \texte{De classe $\mathcal{C}^\infty$ sur $]1\,;+\infty[$, décroissante, convexe. Limites et valeurs :}
+  \formule{\zeta(x)\underset{x\to1^+}{\sim}\frac{1}{x-1}\qquad\lim_{x\to+\infty}\zeta(x)=1\qquad\zeta(2)=\frac{\pi^2}{6}\qquad\zeta(3)\approx1{,}2021\qquad\zeta(4)=\frac{\pi^4}{90}}
+  \motscles{série de Riemann, zêta}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-simple}{Convergence simple}
+  \nature{définition}
+  \texte{$(f_n)$ converge simplement vers $f$ sur $I$ si, pour chaque $x$ fixé,}
+  \formule{f_n(x)\underset{n\to+\infty}{\longrightarrow}f(x)}
+  \texte{Une série $\sum u_n$ converge simplement si $\sum u_n(x)$ converge pour chaque $x\in I$.}
+  \texte{Elle ne garde pas la continuité : sur $[0\,;1]$, $x^n$ tend vers $0$ si $x<1$, et vers $1$ en $x=1$.}
+  \dessin{Mathématiques/fonctions_convergence_simple}
+  \motscles{limite simple, point par point, suite de fonctions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-uniforme}{Convergence uniforme}
+  \nature{définition}
+  \texte{$(f_n)$ converge uniformément vers $f$ sur $I$ si}
+  \formule{\sup_{x\in I}\abs{f_n(x)-f(x)}\underset{n\to+\infty}{\longrightarrow}0}
+  \texte{À partir d'un certain rang, tout le graphe de $f_n$ est dans une bande de demi-largeur $\varepsilon$ autour de celui de $f$.}
+  \texte{Série : $\sum u_n$ converge uniformément si ses sommes partielles le font, soit $\sup_I\abs{R_n}\to0$.}
+  \dessin{Mathématiques/fonctions_convergence_uniforme}
+  \motscles{norme infinie, borne supérieure, suite de fonctions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-normale}{Convergence normale}
+  \nature{définition}
+  \formule{\sum\sup_{x\in I}\abs{u_n(x)}\text{ converge}}
+  \texte{En pratique : trouver $\alpha_n$ indépendant de $x$, avec $\abs{u_n(x)}\leq\alpha_n$ sur $I$ et $\sum\alpha_n$ convergente.}
+  \motscles{norme infinie, majoration, série de fonctions}
+  \ajout
+\end{fiche}
+
+\Rubrique{Développement décimal d'un réel}
+
+\begin{fiche}{serie-decimal-approximation}{Approximation décimale}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\xi_n=\sum_{k=0}^{n}\frac{a_k}{10^k}=\frac{\lfloor10^n\,x\rfloor}{10^n}\qquad\xi_n\leq x<\xi_n+\frac{1}{10^n}}
+  \condition{$(a_n)$ développement décimal propre de $x$.}
+  \texte{$\xi_n$ approche $x$ par défaut, $\xi_n+10^{-n}$ par excès, à $10^{-n}$ près.}
+  \motscles{par défaut, par excès, arrondi, précision}
+\end{fiche}
+
+\begin{fiche}{serie-decimal-rationnel}{Développement décimal : unicité, rationnels}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Tout réel a un seul développement propre. Un nombre décimal en a aussi un impropre : $1=0{,}999\ldots$}
+  \texte{$x$ est rationnel si et seulement si son développement est périodique à partir d'un certain rang : $\frac17=0{,}142857\,142857\ldots$}
+  \motscles{0,999, périodique, rationnel, irrationnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-decimal}{Développement décimal, développement propre}
+  \nature{définition}
+  \niveau{L1}
+  \formule{x=\sum_{n=0}^{+\infty}\frac{a_n}{10^n}\qquad a_0\in\Z,\quad a_n\in\{0,1,\ldots,9\}\ \text{ pour }n\geq1}
+  \texte{\textbf{Propre} : les chiffres ne sont pas tous égaux à $9$ à partir d'un certain rang. Alors $a_0=\lfloor x\rfloor$ et, pour $n\geq1$,}
+  \formule{a_n=\lfloor10^n\,x\rfloor-10\,\lfloor10^{n-1}\,x\rfloor}
+  \texte{Pour $x<0$, $a_0$ est la partie entière, pas le nombre écrit avant la virgule : $-1{,}3=-2+0{,}7$.}
+  \voir{fonction-partie-entiere}
+  \motscles{écriture décimale, chiffres, décimales}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-serie-elements-simples}{Somme de $\frac{1}{n(n+1)(n+2)}$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Fraction rationnelle : éléments simples, ou mieux, différence de deux termes successifs.}
+  \formule{\frac{1}{n(n+1)(n+2)}=\frac12\left(\frac{1}{n(n+1)}-\frac{1}{(n+1)(n+2)}\right)\implies \sum_{n=1}^{+\infty}\frac{1}{n(n+1)(n+2)}=\frac14}
+  \motscles{éléments simples, télescopage, fraction rationnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-arctangente}{Somme de $\arctan\frac{1}{n^2+n+1}$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Lire à l'envers la formule de $\tan(a-b)$, avec $\tan a=n+1$ et $\tan b=n$.}
+  \formule{\arctan\frac{1}{n^2+n+1}=\arctan(n+1)-\arctan n\implies \sum_{n=0}^{+\infty}\arctan\frac{1}{n^2+n+1}=\frac\pi2}
+  \motscles{télescopage, arctangente, formule d'addition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-developpement-limite}{Nature de $\sum\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Signe variable : l'équivalent ne suffit pas. Développer jusqu'à un reste absolument convergent.}
+  \formule{\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)=\frac{(-1)^n}{\sqrt n}-\frac{1}{2n}+O\!\left(\frac{1}{n^{3/2}}\right)\quad(n\geq2)}
+  \texte{Le premier terme donne une série convergente (alternée), le dernier aussi, celui du milieu diverge : la série diverge.}
+  \motscles{développement asymptotique, série alternée, divergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-sinus-racine}{Nature de $\sum\sin\left(\pi\sqrt{n^2+1}\right)$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Retirer $n\pi$ de l'angle pour faire sortir $(-1)^n$, puis développer.}
+  \formule{\sin\left(\pi\sqrt{n^2+1}\right)=(-1)^n\sin\left(\frac{\pi}{\sqrt{n^2+1}+n}\right)=(-1)^n\,\frac{\pi}{2n}+O\!\left(\frac{1}{n^3}\right)}
+  \texte{La série est semi-convergente.}
+  \motscles{quantité conjuguée, série alternée, semi-convergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-polynome-factorielle}{Somme de $\frac{P(n)}{n!}\,x^n$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Écrire $P(n)$ avec $1$, $n$, $n(n-1)$, $n(n-1)(n-2)$… : chacun se simplifie avec $n!$. Exemple, $n^2=n(n-1)+n$.}
+  \formule{\sum_{n=0}^{+\infty}\frac{n(n-1)\cdots(n-p+1)}{n!}\,x^n=x^p\,\e^x\qquad\sum_{n=0}^{+\infty}\frac{n^2}{n!}\,x^n=(x^2+x)\,\e^x}
+  \motscles{exponentielle, polynôme, espérance d'une loi de Poisson}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-deriver-integrer}{Somme de $\frac{x^n}{n(n+1)}$}
+  \nature{méthode}
+  \texte{Un $n$ au numérateur : dériver une série connue. Au dénominateur : l'intégrer, ou séparer en éléments simples.}
+  \formule{\sum_{n=1}^{+\infty}\frac{x^n}{n(n+1)}=\sum_{n=1}^{+\infty}\frac{x^n}{n}-\frac1x\sum_{n=1}^{+\infty}\frac{x^{n+1}}{n+1}=1+\frac{1-x}{x}\,\ln(1-x)}
+  \condition{$0<\abs{x}<1$.}
+  \texte{Une somme de nombres se lit comme la valeur d'une série entière : $\sum_{n=1}^{+\infty}\frac{1}{n\,2^n}=-\ln\left(1-\frac12\right)=\ln2$.}
+  \motscles{dériver, intégrer, logarithme, série entière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-passage-complexe}{Sommes de $r^n\cos n\theta$ et de $\frac{\cos n\theta}{n!}$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Prendre la partie réelle de la série en $z=r\,\e^{\ii\theta}$ ; la partie imaginaire donne les sinus.}
+  \formule{\sum_{n=0}^{+\infty}r^n\cos n\theta=\frac{1-r\cos\theta}{1-2r\cos\theta+r^2}\qquad\sum_{n=0}^{+\infty}r^n\sin n\theta=\frac{r\sin\theta}{1-2r\cos\theta+r^2}}
+  \formule{\sum_{n=0}^{+\infty}\frac{\cos n\theta}{n!}=\operatorname{Re}\left(\e^{\e^{\ii\theta}}\right)=\e^{\cos\theta}\cos(\sin\theta)}
+  \condition{$0\leq r<1$ pour la première ligne.}
+  \motscles{partie réelle, exponentielle complexe, série géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-generatrice}{Fibonacci par une série entière}
+  \nature{méthode}
+  \texte{Série génératrice : multiplier la récurrence par $x^n$, sommer, reconnaître une fraction, la décomposer en éléments simples, puis identifier.}
+  \formule{\sum_{n=0}^{+\infty}F_{n+1}\,x^n=\frac{1}{1-x-x^2}\qquad R=\frac1\varphi\approx0{,}618}
+  \voir{suite-fibonacci}
+  \motscles{fonction génératrice, récurrence linéaire, éléments simples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-equation-differentielle}{Développement de $\arcsin^2x$}
+  \nature{méthode}
+  \texte{Trouver une équation différentielle linéaire, y reporter $\sum a_n\,x^n$, résoudre la récurrence.}
+  \formule{(1-x^2)\,y''-x\,y'=2\implies (n+1)(n+2)\,a_{n+2}=n^2\,a_n\quad(n\geq1),\quad a_2=1}
+  \formule{(\arcsin x)^2=\sum_{n=1}^{+\infty}\frac{2^{2n-1}\,(n!)^2}{n^2\,(2n)!}\,x^{2n}\qquad R=1}
+  \motscles{équation différentielle, récurrence sur les coefficients, arcsinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-fourier-zeta}{Somme de $\frac{1}{n^2}$ et de $\frac{1}{n^4}$ par Fourier}
+  \nature{méthode}
+  \texte{Développer une fonction simple, puis prendre une valeur de $t$ bien choisie (Dirichlet) ou la puissance moyenne (Parseval). Avec $f(t)=t^2$ sur $[-\pi\,;\pi]$, de période $2\pi$ :}
+  \formule{t^2=\frac{\pi^2}{3}+4\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2}\cos nt}
+  \formule{t=\pi\implies \sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}\qquad\text{Parseval : }\frac{\pi^4}{5}=\frac{\pi^4}{9}+8\sum_{n=1}^{+\infty}\frac{1}{n^4}\implies \sum_{n=1}^{+\infty}\frac{1}{n^4}=\frac{\pi^4}{90}}
+  \voir{serie-fourier-dirichlet, serie-fourier-parseval}
+  \motscles{Fourier, zêta, Parseval, pi carré sur 6}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-integrale}{Intégrale par une série}
+  \nature{méthode}
+  \texte{Développer la fonction en série, puis intégrer terme à terme.}
+  \formule{\int_0^1\frac{\ln(1+t)}{t}\,\dd t=\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n^2}=\frac{\pi^2}{12}\qquad\int_0^1 t^{-t}\,\dd t=\sum_{n=1}^{+\infty}\frac{1}{n^n}\approx1{,}2913}
+  \voir{serie-fonctions-integration-intervalle}
+  \motscles{intégration terme à terme, pi carré sur 12, Bernoulli}
+  \ajout
+\end{fiche}

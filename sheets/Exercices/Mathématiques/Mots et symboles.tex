@@ -1,0 +1,219 @@
+% Le mot juste et la bonne écriture, en mathématiques. Demandé par ℓouis le 2026-12-28 : « on projette sur quelque chose » ; $F+G$ et $F\oplus G$ ne disent pas la même chose.
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Mots et symboles}{Espaces vectoriels et applications linéaires}{L1, L2, L3}{}
+
+% ----- Niveau 1 -----
+\begin{exercice}{projection-orthogonale}{1}{mot}
+  \enonce{On projette le vecteur $\vec u$}
+  \juste{sur la droite $D$}
+  \faux{dans la droite $D$}{On projette sur quelque chose. « Dans » dit où se trouve le résultat.}
+  \faux{à la droite $D$}{On projette sur quelque chose. C'est orthogonal qui se construit avec « à ».}
+  \faux{en la droite $D$}{« En » s'emploie pour un point : une valeur prise en $a$.}
+  \gag{gag_projeter}
+\end{exercice}
+\begin{exercice}{plan-positions-de-droites}{1}{mot}
+  \enonce{Deux droites du plan qui ne sont pas parallèles}
+  \juste{se coupent en un point}
+  \faux{se touchent en un point}{On garde « toucher » pour une tangente : elle touche le cercle sans le traverser.}
+  \faux{sont tangentes en un point}{Une droite est tangente à une courbe.}
+  \faux{interceptent un point}{Un angle intercepte un arc. Deux droites se coupent : elles sont sécantes.}
+  \gag{gag_intercepter}
+\end{exercice}
+\begin{exercice}{somme-directe-caracterisation}{1}{ecriture}
+  \enonce{$F$ et $G$ sont deux sous-espaces en somme directe, et leur somme est $E$.}
+  \juste{E=F\oplus G}
+  \faux{E=F+G}{Somme tout court : la décomposition d'un vecteur existe, mais rien ne la dit unique.}
+  \faux{E=F\cup G}{Une réunion n'est pas une somme : $x+y$ n'est en général ni dans $F$ ni dans $G$.}
+  \faux{E=F\times G}{C'est l'ensemble des couples $(x,y)$, pas des sommes $x+y$.}
+\end{exercice}
+\begin{exercice}{ensemble-regles}{1}{ecriture}
+  \enonce{$x$ est un élément de l'ensemble $A$.}
+  \juste{x\in A}
+  \faux{x\subset A}{L'inclusion relie deux ensembles. On pourrait écrire $\{x\}\subset A$.}
+  \faux{\{x\}\in A}{L'élément serait l'ensemble $\{x\}$, pas $x$.}
+  \faux{x=A}{Un élément n'est pas l'ensemble qui le contient.}
+\end{exercice}
+\begin{exercice}{sous-espace-caracterisation}{1}{ecriture}
+  \enonce{Tous les vecteurs de $F$ sont dans $E$.}
+  \juste{F\subset E}
+  \faux{F\in E}{$F$ est un ensemble de vecteurs, pas un vecteur de $E$.}
+  \faux{E\subset F}{C'est l'inverse : tous les vecteurs de $E$ seraient dans $F$.}
+  \faux{F\cap E=\{0\}}{Ils n'auraient que le vecteur nul en commun.}
+\end{exercice}
+\begin{exercice}{espace-produit-scalaire}{1}{ecriture}
+  \enonce{Le produit scalaire de deux vecteurs de l'espace.}
+  \juste{\vv{u}\cdot\vv{v}}
+  \faux{\vv{u}\wedge\vv{v}}{C'est le produit vectoriel : un vecteur, pas un nombre.}
+  \faux{\vv{u}\,\vv{v}}{Côte à côte, deux vecteurs n'ont pas de sens.}
+  \faux{\norme{\vv{u}}\,\norme{\vv{v}}}{Il manque le cosinus de l'angle.}
+  \gag{gag_cote_a_cote}
+\end{exercice}
+\begin{exercice}{comparaison-definition}{1}{ecriture}
+  \enonce{$f$ et $g$ sont équivalentes en $0$.}
+  \juste{f(x)\underset{x\to0}{\sim}g(x)}
+  \faux{f(x)\sim g(x)}{Équivalentes, mais où ? Le point s'écrit sous le signe : $x+x^2\sim x$ est vrai en $0$, faux en $+\infty$.}
+  \faux{f(x)\underset{x\to0}{\approx}g(x)}{C'est une valeur approchée, sans définition précise.}
+  \faux{f(x)\underset{x\to0}{=}\ordre{g(x)}}{$f$ serait négligeable devant $g$.}
+  \faux{f(x)\underset{x\to0}{\Leftrightarrow}g(x)}{Une équivalence logique relie deux phrases, pas deux fonctions.}
+\end{exercice}
+\begin{exercice}{plan-droite-points}{1}{mot}
+  \enonce{Trois points situés sur une même droite sont}
+  \juste{alignés}
+  \faux{colinéaires}{Ce sont les vecteurs qui sont colinéaires.}
+  \faux{parallèles}{Ce sont les droites qui sont parallèles.}
+  \faux{confondus}{Ils seraient au même endroit.}
+\end{exercice}
+\begin{exercice}{serie-nature}{1}{mot}
+  \enonce{Quand la suite de ses sommes partielles a une limite finie, une série}
+  \juste{converge}
+  \faux{tend vers $0$}{C'est son terme général qui tend vers $0$.}
+  \faux{est finie}{C'est la somme qui est finie. La série, elle, a une infinité de termes.}
+  \faux{est bornée}{Des sommes partielles bornées ne suffisent pas : $1-1+1-1+\dots$}
+\end{exercice}
+\begin{exercice}{primitive-definition}{1}{mot}
+  \enonce{Sur $\R$, la fonction $x\mapsto x^2$ est}
+  \juste{une primitive de $x\mapsto2x$}
+  \faux{la primitive de $x\mapsto2x$}{« La » : il y en a une infinité, à une constante près.}
+  \faux{la dérivée de $x\mapsto2x$}{C'est l'inverse.}
+  \faux{l'intégrale de $x\mapsto2x$}{Une intégrale a des bornes : c'est un nombre.}
+  \gag{gag_primitive}
+\end{exercice}
+\begin{exercice}{matrice-inversible}{1}{mot}
+  \enonce{Une matrice carrée de déterminant non nul est}
+  \juste{inversible}
+  \faux{bijective}{C'est l'application linéaire associée qui est bijective.}
+  \faux{positive}{Un déterminant non nul peut être négatif.}
+  \faux{singulière}{Singulière : non inversible, justement.}
+\end{exercice}
+\begin{exercice}{limite-definition}{1}{ecriture}
+  \enonce{Tout réel a un carré positif ou nul.}
+  \juste{\forall x\in\R,\ x^2\geq0}
+  \faux{\exists x\in\R,\ x^2\geq0}{Un seul suffirait.}
+  \faux{\forall x^2\geq0,\ x\in\R}{On quantifie $x$, puis on énonce la propriété.}
+  \faux{\forall x\in\R\Rightarrow x^2\geq0}{« Pour tout $x$ » n'est pas une phrase : rien à impliquer.}
+\end{exercice}
+
+% ----- Niveau 2 -----
+\begin{exercice}{sous-espaces-supplementaires}{2}{mot}
+  \enonce{$F+G=E$ et $F\cap G=\{0\}$. Dans $E$, les sous-espaces $F$ et $G$ sont}
+  \juste{supplémentaires}
+  \faux{complémentaires}{Le complémentaire de $F$ ne contient pas $0$ : ce n'est pas un sous-espace.}
+  \faux{disjoints}{Ils ont toujours $0$ en commun.}
+  \faux{orthogonaux}{C'est un cas particulier, et il faut un produit scalaire.}
+\end{exercice}
+\begin{exercice}{orthogonal-sous-espace}{2}{ecriture}
+  \enonce{$E$ est la somme directe de $F$ et de son orthogonal.}
+  \juste{E=F\oplus F^\perp}
+  \faux{E=F+F^\perp}{Vrai, mais le mot « directe » est perdu.}
+  \faux{E=F\perp F^\perp}{Au programme, c'est une phrase, « $F$ est orthogonal à $F^\perp$ » : elle n'est égale à rien.}
+  \faux{E=F\cup F^\perp}{$x+y$ n'est en général ni dans l'un ni dans l'autre.}
+\end{exercice}
+\begin{exercice}{application-lineaire-noyau}{2}{ecriture}
+  \enonce{Le noyau de l'application linéaire $f:E\to F$.}
+  \juste{\{x\in E,\ f(x)=0\}}
+  \faux{\{f(x),\ x\in E\}}{C'est l'image de $f$.}
+  \faux{\{x\in E,\ f(x)=x\}}{Ce sont les vecteurs invariants, et il faudrait $E=F$.}
+  \faux{f(0)}{C'est le vecteur nul de $F$, pas un ensemble.}
+\end{exercice}
+\begin{exercice}{probabilite-independance-incompatibilite}{2}{mot}
+  \enonce{Deux événements qui ne peuvent pas se produire ensemble, $A\cap B=\varnothing$, sont}
+  \juste{incompatibles}
+  \faux{indépendants}{Au contraire : savoir que $A$ s'est produit dit tout sur $B$.}
+  \faux{contraires}{Il faudrait en plus que l'un des deux se produise toujours.}
+  \faux{équiprobables}{Équiprobables : de même probabilité.}
+\end{exercice}
+\begin{exercice}{probabilite-conditionnelle}{2}{ecriture}
+  \enonce{Probabilité de $A$, sachant que $B$ s'est produit.}
+  \juste{\mathbb P_B(A)}
+  \faux{\mathbb P_A(B)}{C'est celle de $B$ sachant $A$.}
+  \faux{\mathbb P(A\cap B)}{C'est celle que les deux se produisent.}
+  \faux{\mathbb P(A)\,\mathbb P(B)}{C'est celle de $A\cap B$, si $A$ et $B$ sont indépendants.}
+\end{exercice}
+\begin{exercice}{reduction-polynome-endomorphisme}{2}{ecriture}
+  \enonce{Le polynôme $X^2+X+1$, évalué en la matrice carrée $A$.}
+  \juste{A^2+A+I}
+  \faux{A^2+A+1}{On n'ajoute pas un nombre à une matrice.}
+  \faux{\det(A)^2+\det(A)+1}{C'est un nombre. Le résultat est une matrice.}
+  \faux{A^2+A}{La constante $1$ devient $1\cdot A^0=I$, elle ne disparaît pas.}
+\end{exercice}
+\begin{exercice}{base-extraite}{2}{mot}
+  \enonce{D'une famille génératrice finie, on peut toujours}
+  \juste{extraire une base}
+  \faux{compléter une base}{On complète une famille libre.}
+  \faux{prolonger une base}{On prolonge une fonction.}
+  \faux{décomposer une base}{On décompose un vecteur dans une base.}
+\end{exercice}
+\begin{exercice}{reduction-valeur-propre}{2}{mot}
+  \enonce{$x\neq0$ et $A\,x=\lambda\,x$. Alors $x$ est}
+  \juste{un vecteur propre associé à $\lambda$}
+  \faux{le vecteur propre associé à $\lambda$}{« Le » : $2x$ en est un autre.}
+  \faux{une valeur propre associée à $\lambda$}{La valeur propre, c'est $\lambda$.}
+  \faux{un vecteur propre orthogonal à $\lambda$}{$\lambda$ est un nombre : rien ne lui est orthogonal.}
+\end{exercice}
+\begin{exercice}{matrices-semblables}{2}{mot}
+  \enonce{$B=P^{-1}A\,P$. Les matrices $A$ et $B$ sont}
+  \juste{semblables}
+  \faux{congruentes}{C'est $B={}^{t}\!P\,A\,P$ : une forme quadratique dans une autre base.}
+  \faux{égales}{Elles représentent le même endomorphisme, dans deux bases.}
+  \faux{inverses l'une de l'autre}{Ce serait $AB=I$.}
+\end{exercice}
+\begin{exercice}{fonction-injection-surjection-bijection}{2}{mot}
+  \enonce{$f:E\to F$ atteint tous les éléments de $F$. Elle est donc}
+  \juste{surjective}
+  \faux{injective}{Injective : deux éléments distincts ont deux images distinctes.}
+  \faux{bijective}{Il faudrait en plus qu'elle soit injective.}
+  \faux{définie sur $F$}{Elle est définie sur $E$, à valeurs dans $F$.}
+  \gag{gag_chaises}
+\end{exercice}
+
+% ----- Niveau 3 -----
+\begin{exercice}{continuite-uniforme}{3}{ecriture}
+  \enonce{Continuité uniforme : les quantificateurs qui précèdent $\abs{x-y}\leq\eta\Rightarrow\abs{f(x)-f(y)}\leq\varepsilon$, avec $\varepsilon>0$ et $\eta>0$.}
+  \juste{\forall\varepsilon\ \ \exists\eta\ \ \forall x\ \ \forall y}
+  \faux{\forall\varepsilon\ \ \forall x\ \ \exists\eta\ \ \forall y}{$\eta$ dépend de $x$ : continuité en chaque point, sans plus.}
+  \faux{\exists\eta\ \ \forall\varepsilon\ \ \forall x\ \ \forall y}{Le même $\eta$ pour tout $\varepsilon$ : $f$ est constante sur tout intervalle.}
+  \faux{\forall\varepsilon\ \ \exists\eta\ \ \exists x\ \ \forall y}{$x$ dépend de $\varepsilon$ : ce n'est même pas la continuité en un point, $\exists x\ \forall\varepsilon\ \exists\eta\ \forall y$.}
+\end{exercice}
+\begin{exercice}{somme-directe-caracterisation}{3}{ecriture}
+  \enonce{En dimension finie, condition nécessaire et suffisante pour que $F_1$, $F_2$ et $F_3$ soient en somme directe.}
+  \juste{\dim(F_1+F_2+F_3)=\dim F_1+\dim F_2+\dim F_3}
+  \faux{F_1\cap F_2\cap F_3=\{0\}}{Trois droites d'un plan la vérifient, et leur somme n'est pas directe.}
+  \faux{F_1\cap F_2=F_1\cap F_3=F_2\cap F_3=\{0\}}{Insuffisant : trois droites d'un plan la vérifient aussi.}
+  \faux{F_1+F_2+F_3=E}{La somme remplit $E$, sans que la décomposition soit unique.}
+\end{exercice}
+\begin{exercice}{mesure-nulle}{3}{ecriture}
+  \enonce{$f$ et $g$ sont égales presque partout.}
+  \juste{\mu(\{f\neq g\})=0}
+  \faux{\mu(\{f=g\})=0}{Elles seraient différentes presque partout.}
+  \faux{\{f\neq g\}=\varnothing}{Elles seraient égales partout.}
+  \faux{\{f\neq g\}=0}{Un ensemble n'est pas un nombre : c'est sa mesure qui est nulle.}
+\end{exercice}
+\begin{exercice}{variable-convergences}{3}{mot}
+  \enonce{$F_{X_n}(x)\to F_X(x)$ en tout point $x$ où $F_X$ est continue. La suite $(X_n)$ converge vers $X$}
+  \juste{en loi}
+  \faux{en probabilité}{Ce serait $\mathbb P(\abs{X_n-X}>\varepsilon)\to0$, plus fort.}
+  \faux{presque sûrement}{Ce serait $X_n(\omega)\to X(\omega)$ pour presque tout $\omega$, plus fort.}
+  \faux{en moyenne}{Ce serait $\E(\abs{X_n-X})\to0$, plus fort.}
+\end{exercice}
+\begin{exercice}{fonctions-etudier-uniforme}{3}{mot}
+  \enonce{$\sup\limits_{x\in I}\abs{f_n(x)-f(x)}\to0$. Sur $I$, la suite $(f_n)$ converge vers $f$}
+  \juste{uniformément}
+  \faux{simplement, sans plus}{Simplement : $f_n(x)\to f(x)$ pour chaque $x$, à des vitesses différentes.}
+  \faux{absolument}{Ce mot est réservé aux séries et aux intégrales.}
+  \faux{normalement}{Ce mot est réservé aux séries de fonctions.}
+\end{exercice}
+\begin{exercice}{variables-ferme-borne}{3}{mot}
+  \enonce{Le complémentaire de $A$ est ouvert. Donc $A$ est}
+  \juste{fermé}
+  \faux{non ouvert}{$\varnothing$ et $\R$ sont à la fois ouverts et fermés.}
+  \faux{borné}{$[0,+\infty[$ est fermé, et non borné.}
+  \faux{compact}{Dans $\R^n$, il faudrait en plus qu'il soit borné.}
+  \gag{gag_porte}
+\end{exercice}
+\begin{exercice}{equadiff-cauchy-lipschitz}{3}{mot}
+  \enonce{Une solution que l'on ne peut prolonger à aucun intervalle plus grand est}
+  \juste{maximale}
+  \faux{globale}{Globale : définie sur tout l'intervalle d'étude. Une solution maximale peut exploser avant.}
+  \faux{unique}{C'est une autre propriété, que donne le théorème de Cauchy-Lipschitz.}
+  \faux{bornée}{Sans rapport : $\e^t$ est maximale sur $\R$.}
+\end{exercice}

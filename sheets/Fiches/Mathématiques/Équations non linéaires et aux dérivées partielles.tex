@@ -1,0 +1,1239 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Équations non linéaires et aux dérivées partielles}
+
+\Rubrique{Équations linéaires aux dérivées partielles}
+
+\begin{fiche}{edp-lineaires}{Grandes équations linéaires}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Nom}{Équation}{Décrit}
+  \ligne{Transport}{}{\frac{\dpar u}{\dpar t}+c\,\frac{\dpar u}{\dpar x}=0}{Forme gardée, $u=f(x-ct)$}
+  \ligne{D'Alembert}{}{\frac{\dpar^2u}{\dpar t^2}=c^2\,\lap u}{Corde, son, lumière}
+  \ligne{Chaleur, diffusion}{}{\frac{\dpar u}{\dpar t}=D\,\lap u}{Température, concentration}
+  \ligne{Convection et diffusion}{}{\frac{\dpar u}{\dpar t}+\vv v\cdot\grad u=D\,\lap u}{Polluant emporté, $\dive\vv v=0$}
+  \ligne{Laplace}{}{\lap u=0}{Potentiel sans charge, régime permanent}
+  \ligne{Poisson}{}{\lap u=f}{Potentiel, $f=-\rho/\varepsilon_0$}
+  \ligne{Helmholtz}{}{\lap u+k^2\,u=0}{Onde en $\e^{\ii\omega t}$, modes}
+  \ligne{Klein-Gordon}{}{\frac{\dpar^2u}{\dpar t^2}=c^2\,\lap u-\omega_0^2\,u}{Plasma, guide, particule relativiste}
+  \ligne{Schrödinger}{}{\ii\hbar\,\frac{\dpar\psi}{\dpar t}=-\frac{\hbar^2}{2m}\,\lap\psi+V\,\psi}{Particule quantique}
+  \ligne{Enveloppe paraxiale}{}{\frac{\dpar A}{\dpar z}=-\frac{\ii}{2k}\,\lap_\perp A}{Faisceau, champ $A\,\e^{\ii(\omega t-kz)}$}
+  \ligne{Poutre qui vibre}{}{\rho S\,\frac{\dpar^2u}{\dpar t^2}+E\,I\,\frac{\dpar^4u}{\dpar x^4}=0}{Flexion}
+  \avec{$c$ célérité, en $\mathrm{m\cdot s^{-1}}$ ; $D$ coefficient de diffusion, en $\mathrm{m^2\cdot s^{-1}}$ ; $k=\omega/c$ ; $\lap_\perp$ laplacien dans le plan $(x\,;y)$ ; $E\,I$ rigidité en flexion.}
+  \texte{Linéaires et homogènes, sauf Poisson : toute combinaison de solutions est une solution.}
+  \voir{corde-equation, onde-em-equation, transfert-equation-chaleur, electrostatique-poisson, quantique-schrodinger, gaussien-champ, ligne-telegraphistes, analyse-vectorielle-laplacien}
+  \motscles{EDP, équations de la physique, propagation, advection, tableau des équations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-dispersion}{Relation de dispersion d'une équation}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Porter $u=\e^{\ii(\omega t-kx)}$ dans l'équation : $\frac{\dpar}{\dpar t}\to\ii\omega$, $\frac{\dpar}{\dpar x}\to-\ii k$.}
+  \colonnes{Équation}{Relation}{Effet}
+  \ligne{D'Alembert}{}{\omega=c\,k}{Aucune déformation}
+  \ligne{Klein-Gordon}{}{\omega^2=\omega_0^2+c^2k^2}{Rien ne passe sous $\omega_0$}
+  \ligne{Schrödinger, particule libre}{}{\hbar\omega=\frac{\hbar^2k^2}{2m}}{Le paquet s'étale}
+  \ligne{Poutre}{}{\omega=k^2\sqrt{\frac{E\,I}{\rho S}}}{Les aigus vont plus vite}
+  \ligne{Korteweg-de Vries, linéaire}{}{\omega=c_0\,k-\beta\,k^3}{Les courtes trainent}
+  \ligne{Diffusion}{}{\ii\omega=-D\,k^2}{S'éteint en $\e^{-Dk^2t}$}
+  \formule{v_\varphi=\frac{\omega}{k}\qquad v_g=\frac{\dd\omega}{\dd k}}
+  \texte{$\omega$ proportionnel à $k$ : pas de dispersion. $\omega$ complexe pour $k$ réel : amortissement, ou instabilité.}
+  \avec{Schrödinger : signe de la mécanique quantique, $\psi=\e^{\ii(kx-\omega t)}$ ; Korteweg-de Vries : $\frac{\dpar u}{\dpar t}+c_0\,\frac{\dpar u}{\dpar x}+\beta\,\frac{\dpar^3u}{\dpar x^3}=0$. Dessin en unités réduites.}
+  \dessin{Mathématiques/edp_dispersion}
+  \voir{onde-em-dispersion, onde-em-paquet, vague-dispersion}
+  \motscles{vitesse de phase, vitesse de groupe, coupure, onde plane, étalement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-alembert}{Formule de d'Alembert, une dimension}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Solution générale, deux ondes qui se croisent, puis solution connaissant l'état à $t=0$ :}
+  \formule{u(x,t)=f(x-ct)+g(x+ct)}
+  \formule{u(x,t)=\frac{u_0(x-ct)+u_0(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}v_0(s)\,\dd s}
+  \texte{Bouts fixes en $0$ et $L$ : prolonger $u_0$ et $v_0$ en fonctions impaires, de période $2L$.}
+  \condition{$\frac{\dpar^2u}{\dpar t^2}=c^2\,\frac{\dpar^2u}{\dpar x^2}$ sur $\R$, $u_0$ de classe $\mathcal{C}^2$, $v_0$ de classe $\mathcal{C}^1$.}
+  \avec{$u_0(x)=u(x,0)$, $v_0(x)=\frac{\dpar u}{\dpar t}(x,0)$. Dessin : $v_0=0$.}
+  \dessin{Mathématiques/edp_alembert}
+  \voir{variables-edp-changement, corde-pincee, onde-em-solutions}
+  \motscles{conditions initiales, onde progressive, corde infinie, cône de lumière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-harmonique}{Fonctions harmoniques, solutions de $\lap u=0$}
+  \nature{propriété}
+  \texte{\textbf{Moyenne} : $u(M)$ est la moyenne de $u$ sur tout cercle, ou toute sphère, de centre $M$.}
+  \formule{u(M)=\frac{1}{2\pi}\int_0^{2\pi}u(M+r\,\vv{e_r})\,\dd\theta}
+  \texte{\textbf{Maximum} : ni sommet ni creux à l'intérieur ; les extrêmes sont sur le bord.}
+  \texte{\textbf{Unicité} : $u$ donnée sur tout le bord fixe $u$ à l'intérieur ; donc deux solutions égales au bord le sont partout.}
+  \texte{\textbf{Liouville} : harmonique et bornée sur tout l'espace, elle est constante.}
+  \texte{Conséquences : une charge ne tient pas en équilibre stable dans un champ électrostatique (Earnshaw) ; le potentiel est constant dans une cavité vide d'un conducteur.}
+  \condition{moyenne : disque ou boule contenus dans le domaine ; maximum et unicité : domaine borné et connexe, $u$ continue jusqu'au bord.}
+  \dessin{Mathématiques/edp_harmonique}
+  \voir{electrostatique-poisson, electrostatique-cavite}
+  \motscles{principe du maximum, valeur moyenne, Earnshaw, Liouville, unicité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{edp-classification}{Elliptique, parabolique, hyperbolique}
+  \nature{définition}
+  \texte{Second ordre, deux variables : $a\,\frac{\dpar^2u}{\dpar x^2}+2b\,\frac{\dpar^2u}{\dpar x\,\dpar y}+c\,\frac{\dpar^2u}{\dpar y^2}+\cdots=0$. Signe de $b^2-ac$ :}
+  \colonnes{Type}{Modèle}{À donner}
+  \ligne{Hyperbolique, $b^2-ac>0$}{}{\frac{\dpar^2u}{\dpar t^2}=c^2\,\frac{\dpar^2u}{\dpar x^2}}{$u$ et $\dfrac{\dpar u}{\dpar t}$ à $t=0$, puis le bord}
+  \ligne{Parabolique, $b^2-ac=0$}{}{\frac{\dpar u}{\dpar t}=D\,\frac{\dpar^2u}{\dpar x^2}}{$u$ à $t=0$, puis le bord}
+  \ligne{Elliptique, $b^2-ac<0$}{}{\frac{\dpar^2u}{\dpar x^2}+\frac{\dpar^2u}{\dpar y^2}=0}{Une condition sur tout le bord}
+  \texte{Hyperbolique : vitesse finie, les fronts restent nets. Parabolique : tout se lisse aussitôt, sens du temps imposé. Elliptique : chaque point dépend de tout le bord.}
+  \avec{$a$, $b$, $c$ fonctions de $x$ et $y$ : le type peut changer d'une région à l'autre (écoulement subsonique, puis supersonique). Dessin : ce dont dépend $u(M)$, et ce que $M$ influence.}
+  \dessin{Mathématiques/edp_classification}
+  \voir{variables-edp}
+  \motscles{nature d'une EDP, discriminant, domaine de dépendance, problème bien posé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-conditions}{Conditions aux limites}
+  \nature{définition}
+  \niveau{L2}
+  \colonnes{Nom}{Au bord}{Exemple}
+  \ligne{Dirichlet}{}{u=g}{Température imposée, conducteur à $V_0$, corde fixée}
+  \ligne{Neumann}{}{\frac{\dpar u}{\dpar n}=g}{Flux imposé ; paroi isolante si $g=0$}
+  \ligne{Robin, ou Fourier}{}{\frac{\dpar u}{\dpar n}+h\,u=g}{Convection de Newton, $h=h_c/\lambda$}
+  \ligne{Périodique}{}{u(x+L)=u(x)}{Anneau, angle, cristal}
+  \ligne{Interface}{}{u_1=u_2,\qquad\lambda_1\,\frac{\dpar u_1}{\dpar n}=\lambda_2\,\frac{\dpar u_2}{\dpar n}}{Contact parfait, deux matériaux}
+  \ligne{Rayonnement, Sommerfeld}{}{r\left(\frac{\dpar u}{\dpar r}+\ii k\,u\right)\to0}{Onde qui sort, trois dimensions, $r\to+\infty$, en $\e^{\ii\omega t}$}
+  \avec{$\frac{\dpar u}{\dpar n}=\grad u\cdot\vv n$, normale vers l'extérieur ; $h_c$ coefficient d'échange, $\lambda$ conductivité.}
+  \texte{Laplace avec Neumann partout : solution à une constante près, et seulement si le flux total de $g$ est nul.}
+  \dessin{Mathématiques/edp_conditions}
+  \voir{transfert-conditions-limites, electrostatique-conducteur}
+  \motscles{condition au bord, flux imposé, paroi isolée, bien posé}
+  \ajout
+\end{fiche}
+
+\Rubrique{Séparer les variables}
+
+\begin{fiche}[large]{separation-segment}{Modes d'un segment}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$X''+k^2X=0$ sur $[0\,;L]$ : les conditions aux bouts choisissent les $k_n$.}
+  \colonnes{Aux bouts}{Fonctions propres}{Valeurs de $n$}
+  \ligne{Dirichlet, nulle aux deux bouts}{}{X_n=\sin\frac{n\pi x}{L}}{$n\geq1$}
+  \ligne{Neumann, pente nulle aux deux bouts}{}{X_n=\cos\frac{n\pi x}{L}}{$n\geq0$}
+  \ligne{Nulle en $0$, pente nulle en $L$}{}{X_n=\sin\frac{(2n+1)\pi x}{2L}}{$n\geq0$}
+  \ligne{Nulle en $0$, Robin en $L$}{}{X_n=\sin(k_nx),\qquad\tan(k_nL)=-\frac{k_n}{h}}{$n\geq1$, $X'+h\,X=0$ en $L$}
+  \ligne{Périodique}{}{X_n=\e^{2\ii\pi nx/L}}{$n\in\Z$}
+  \texte{Développer une fonction, cas de Dirichlet :}
+  \formule{f(x)=\sum_{n=1}^{+\infty}b_n\sin\frac{n\pi x}{L}\qquad b_n=\frac2L\int_0^Lf(x)\,\sin\frac{n\pi x}{L}\,\dd x}
+  \condition{$h>0$ ; $f$ de carré intégrable.}
+  \dessin{Mathématiques/separation_segment}
+  \voir{corde-modes, serie-fourier-coefficients, quantique-puits-infini}
+  \motscles{fonctions propres, mode propre, Dirichlet, Neumann, série de sinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{separation-temps}{Évolution mode par mode}
+  \nature{formule}
+  \niveau{L2}
+  \formule{u(x,t)=\sum_nb_n\,T_n(t)\,X_n(x)}
+  \texte{$X_n$ mode de l'espace, $\lap X_n=-k_n^2X_n$. Le temps, ou la direction restante, suit :}
+  \colonnes{Équation}{$T_n$}{Comportement}
+  \ligne{Chaleur}{}{\e^{-Dk_n^2t}}{Les modes fins meurent les premiers}
+  \ligne{Onde}{}{\cos(ck_nt)\ \text{ou}\ \frac{\sin(ck_nt)}{ck_n}}{Lâché sans vitesse, ou frappé}
+  \ligne{Onde amortie}{}{\e^{-\gamma t}\cos(\omega_nt),\quad\e^{-\gamma t}\sin(\omega_nt)}{$\omega_n^2=c^2k_n^2-\gamma^2>0$}
+  \ligne{Schrödinger}{}{\e^{-\ii\hbar k_n^2t/2m}}{Énergie $\hbar^2k_n^2/2m$}
+  \ligne{Laplace, selon $y$}{}{\ch(k_ny),\quad\sh(k_ny)}{Écrantage en $\e^{-k_ny}$}
+  \texte{Plaque froide aux bords : après $t\approx L^2/(\pi^2D)$, il ne reste que le premier mode.}
+  \avec{$b_n$ coefficients de l'état initial sur les $X_n$ ; onde amortie : $\frac{\dpar^2u}{\dpar t^2}+2\gamma\,\frac{\dpar u}{\dpar t}=c^2\,\lap u$. Dessin : même départ, bouts à zéro.}
+  \dessin{Mathématiques/separation_evolution}
+  \voir{transfert-plaque-modes, corde-pincee, quantique-etats-stationnaires}
+  \motscles{conditions initiales, relaxation, vibration, superposition de modes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{separation-familles}{Quelle famille de fonctions}
+  \nature{formule}
+  \texte{Chaque variable séparée donne une équation connue.}
+  \colonnes{Variable}{Équation}{Solutions}
+  \ligne{Cartésienne, $x$}{}{X''+k^2X=0}{$\cos kx$, $\sin kx$ : Fourier}
+  \ligne{Angle autour d'un axe, $\varphi$}{}{\Phi''+m^2\Phi=0}{$\e^{\pm\ii m\varphi}$, $m\in\Z$ par périodicité}
+  \ligne{Rayon, cylindre, $r$}{}{r^2R''+r\,R'+(k^2r^2-m^2)\,R=0}{$J_m(kr)$, $Y_m(kr)$ : Bessel}
+  \ligne{Même, onde évanescente}{}{r^2R''+r\,R'-(k^2r^2+m^2)\,R=0}{$I_m(kr)$, $K_m(kr)$ : Bessel modifiées}
+  \ligne{Rayon, sphère, $r$}{}{r^2R''+2r\,R'+\big(k^2r^2-\ell(\ell+1)\big)R=0}{$j_\ell(kr)$, $y_\ell(kr)$ ; $j_0(s)=\dfrac{\sin s}{s}$}
+  \ligne{Angle avec l'axe, sphère, $\theta$}{}{(1-s^2)\,P''-2s\,P'+\ell(\ell+1)\,P=0}{$P_\ell(s)$, $s=\cos\theta$ : Legendre}
+  \ligne{Oscillateur, faisceau}{}{H''-2x\,H'+2n\,H=0}{$H_n(x)$ : Hermite}
+  \texte{$Y_m$, $K_m$, $y_\ell$ divergent en $r=0$ : à écarter si l'axe ou le centre est dans le domaine.}
+  \avec{angle autour de l'axe : $\varphi$ en sphériques, noté $\theta$ en cylindriques, comme sur le dessin. Dessin : une solution par famille.}
+  \condition{$m$, $\ell$, $n$ entiers $\geq0$ dans les fonctions.}
+  \dessin{Mathématiques/separation_familles}
+  \voir{polynomes-orthogonaux-usages, bessel-equations, bessel-spheriques, polynomes-orthogonaux-equations, harmoniques-spheriques}
+  \motscles{Bessel, Legendre, harmoniques sphériques, coordonnées cylindriques, fonctions spéciales}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{separation-solutions}{Solutions séparées de Laplace et de Helmholtz}
+  \nature{formule}
+  \colonnes{Coordonnées}{$\lap u=0$}{$\lap u+k^2u=0$}
+  \ligne{Cartésiennes}{}{\e^{\pm\ii ax}\,\e^{\pm\ii by}\,\e^{\pm\sqrt{a^2+b^2}\,z}}{$\e^{-\ii(k_xx+k_yy+k_zz)}$, $k_x^2+k_y^2+k_z^2=k^2$}
+  \ligne{Polaires, plan}{}{\begin{cases}1,\ \ln r\\ r^{\pm m}\,\e^{\pm\ii m\theta}\end{cases}}{$J_m(kr)\,\e^{\pm\ii m\theta}$}
+  \ligne{Cylindriques}{}{\begin{cases}J_m(ar)\,\e^{\pm\ii m\theta}\,\e^{\pm az}\\ I_m(ar)\,\e^{\pm\ii m\theta}\,\e^{\pm\ii az}\end{cases}}{$J_m\!\left(\sqrt{k^2-k_z^2}\,r\right)\e^{\pm\ii m\theta}\,\e^{-\ii k_zz}$}
+  \ligne{Sphériques, autour d'un axe}{}{\begin{cases}r^\ell\,P_\ell(\cos\theta)\\ r^{-\ell-1}\,P_\ell(\cos\theta)\end{cases}}{$j_\ell(kr)\,P_\ell(\cos\theta)$}
+  \texte{Solution générale : somme de ces produits, avec un coefficient chacun. Plan :}
+  \formule{u=A_0+B_0\ln r+\sum_{m=1}^{+\infty}\left(A_m\,r^m+\frac{B_m}{r^m}\right)\cos m\theta+\left(C_m\,r^m+\frac{D_m}{r^m}\right)\sin m\theta}
+  \texte{Sphère, premiers termes : constante, $\frac1r$ (charge), $r\cos\theta=z$ (champ uniforme), $\frac{\cos\theta}{r^2}$ (dipôle).}
+  \condition{$k_z^2>k^2$ : remplacer $J_m$ par $I_m$ ou $K_m$, onde évanescente.}
+  \voir{legendre-laplace, legendre-multipoles, electrostatique-technique-laplace, fluides-ecoulements-potentiels}
+  \motscles{solution générale, multipôles, harmoniques cylindriques, développement en modes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{separation-rectangle}{Laplace dans un rectangle}
+  \nature{formule}
+  \texte{Trois côtés à $0$, le quatrième, $y=b$, à $V_0$ :}
+  \formule{u(x,y)=\frac{4V_0}{\pi}\sum_{p=0}^{+\infty}\frac{1}{2p+1}\,\sin\frac{(2p+1)\pi x}{a}\ \frac{\sh\frac{(2p+1)\pi y}{a}}{\sh\frac{(2p+1)\pi b}{a}}}
+  \texte{Premier terme, déjà bon loin du côté chaud :}
+  \formule{u\approx\frac{4V_0}{\pi}\,\sin\frac{\pi x}{a}\,\frac{\sh(\pi y/a)}{\sh(\pi b/a)}}
+  \texte{Centre d'un carré : exactement $V_0/4$, car les quatre problèmes tournés s'ajoutent en $V_0$. Quatre côtés différents : ajouter quatre solutions.}
+  \avec{$0\leq x\leq a$, $0\leq y\leq b$. Dessin : $b=2a/3$, lignes de $0{,}1\,V_0$ en $0{,}1\,V_0$.}
+  \dessin{Mathématiques/separation_rectangle}
+  \voir{serie-fourier-coefficients, electrostatique-technique-laplace}
+  \motscles{plaque, potentiel, température, série de sinus, superposition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{separation-disque}{Laplace dans un disque, Poisson}
+  \nature{formule}
+  \texte{$u=g(\theta)$ donnée sur le cercle de rayon $R$, solution à l'intérieur :}
+  \colonnes{Forme}{Solution}{}
+  \ligne{Série}{}{u(r,\theta)=\frac{a_0}{2}+\sum_{n=1}^{+\infty}\left(\frac rR\right)^{n}\big(a_n\cos n\theta+b_n\sin n\theta\big)}{}
+  \ligne{Intégrale de Poisson}{}{u(r,\theta)=\frac{1}{2\pi}\int_0^{2\pi}\frac{R^2-r^2}{R^2-2Rr\cos(\theta-\alpha)+r^2}\ g(\alpha)\,\dd\alpha}{}
+  \ligne{Demi-cercles à $+V_0$ et $-V_0$}{}{u=\frac{2V_0}{\pi}\,\arctan\frac{2Rr\sin\theta}{R^2-r^2}}{}
+  \texte{À l'extérieur, $u$ bornée : $R/r$ au lieu de $r/R$.}
+  \avec{$a_n$, $b_n$ coefficients de Fourier de $g$ ; $r<R$. Dessin : lignes $u/V_0$ des deux demi-cercles.}
+  \dessin{Mathématiques/separation_disque}
+  \voir{edp-harmonique, serie-fourier-coefficients}
+  \motscles{noyau de Poisson, problème de Dirichlet, cercle, polaires}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{separation-sphere-champ}{Sphère dans un champ uniforme}
+  \nature{formule}
+  \texte{Loin, $\vv E=E_0\,\vv{e_z}$. Seul $\ell=1$ reste : champ uniforme et dipôle.}
+  \colonnes{Sphère de rayon $a$}{Conductrice}{Diélectrique, $\varepsilon_r$}
+  \ligne{Potentiel dehors}{}{-E_0\left(r-\frac{a^3}{r^2}\right)\cos\theta}{$-E_0\left(r-\alpha\,\dfrac{a^3}{r^2}\right)\cos\theta$}
+  \ligne{Champ dedans}{}{0}{$\dfrac{3}{\varepsilon_r+2}\,E_0$, uniforme}
+  \ligne{Moment dipolaire}{}{4\pi\varepsilon_0\,a^3E_0}{$4\pi\varepsilon_0\,\alpha\,a^3E_0$}
+  \ligne{Champ au pôle, dehors}{}{3\,E_0}{$\dfrac{3\,\varepsilon_r}{\varepsilon_r+2}\,E_0$}
+  \formule{\alpha=\frac{\varepsilon_r-1}{\varepsilon_r+2}}
+  \texte{Conducteur : $\sigma=3\,\varepsilon_0E_0\cos\theta$. Cylindre conducteur en travers du champ : $-E_0\left(r-\frac{a^2}{r}\right)\cos\theta$, champ $2E_0$ au sommet.}
+  \condition{sphère neutre, dans le vide ; ou petite devant la longueur d'onde (Rayleigh, plasmon si $\varepsilon_r=-2$).}
+  \dessin{Mathématiques/separation_sphere}
+  \voir{legendre-laplace, electrostatique-conducteur, electrostatique-dielectriques, onde-em-rayleigh, onde-em-lorentz-lorenz}
+  \motscles{Clausius-Mossotti, polarisabilité, effet de pointe, paratonnerre, dipôle induit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{separation-modes-propres}{Valeurs propres du laplacien}
+  \nature{formule}
+  \texte{$-\lap u=\lambda\,u$, avec $u=0$ au bord. La plus petite, $\lambda_1$, fixe le fondamental.}
+  \colonnes{Domaine}{Valeurs propres}{$\lambda_1$}
+  \ligne{Segment $L$}{}{\frac{n^2\pi^2}{L^2}}{$\dfrac{9{,}87}{L^2}$}
+  \ligne{Rectangle $a\times b$}{}{\pi^2\left(\frac{n^2}{a^2}+\frac{p^2}{b^2}\right)}{$\dfrac{19{,}7}{a^2}$ pour un carré}
+  \ligne{Pavé $a\times b\times c$}{}{\pi^2\left(\frac{n^2}{a^2}+\frac{p^2}{b^2}+\frac{q^2}{c^2}\right)}{$\dfrac{29{,}6}{a^2}$ pour un cube}
+  \ligne{Disque de rayon $R$}{}{\frac{j_{m,n}^2}{R^2}}{$\dfrac{5{,}78}{R^2}$, $j_{0,1}=2{,}405$}
+  \ligne{Boule de rayon $R$, symétrie sphérique}{}{\frac{n^2\pi^2}{R^2}}{$\dfrac{9{,}87}{R^2}$}
+  \ligne{Cylindre $R$, hauteur $H$}{}{\frac{j_{m,n}^2}{R^2}+\frac{p^2\pi^2}{H^2}}{$\dfrac{5{,}78}{R^2}+\dfrac{9{,}87}{H^2}$}
+  \texte{Une seule table pour quatre problèmes :}
+  \formule{\begin{array}{c|c|c|c}\text{onde}&\text{diffusion}&\text{particule}&\text{réaction en chaîne}\\ \hline \omega=c\sqrt\lambda\vphantom{\Big|}&\frac1\tau=D\,\lambda&E=\frac{\hbar^2}{2m}\,\lambda&\text{taille critique : }B^2=\lambda_1\end{array}}
+  \texte{À aire égale, le disque a le plus petit $\lambda_1$ (Faber-Krahn).}
+  \avec{$n$, $p$, $q$ entiers $\geq1$ ; $j_{m,n}$ $n$-ième zéro positif de $J_m$, $m\geq0$ ; $B^2$ laplacien matière, en $\mathrm{m^{-2}}$.}
+  \dessin{Mathématiques/separation_membrane}
+  \voir{membrane-modes, bessel-zeros, diffusion-taille-critique, onde-em-cavite, quantique-puits-infini}
+  \motscles{fréquences propres, tambour, cavité, temps de relaxation, taille critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{separation-sturm-liouville}{Sturm-Liouville}
+  \nature{théorème}
+  \formule{-\frac{\dd}{\dd x}\left(p\,\frac{\dd y}{\dd x}\right)+q\,y=\lambda\,w\,y}
+  \texte{Avec une condition de Dirichlet, Neumann ou Robin à chaque bout :}
+  \texte{1. les valeurs propres sont réelles, simples, $\lambda_1<\lambda_2<\cdots\to+\infty$ ;}
+  \texte{2. $y_n$ s'annule $n-1$ fois à l'intérieur ;}
+  \texte{3. deux modes différents sont orthogonaux pour le poids $w$ ;}
+  \texte{4. toute fonction se développe sur les $y_n$ :}
+  \formule{f=\sum_{n=1}^{+\infty}c_n\,y_n\qquad c_n=\frac{\displaystyle\int_a^bf\,y_n\,w\,\dd x}{\displaystyle\int_a^by_n^2\,w\,\dd x}}
+  \condition{$p$ de classe $\mathcal{C}^1$, $q$, $w$ continues, $p>0$ et $w>0$ sur $[a\,;b]$ ; $f$ de carré intégrable avec le poids $w$.}
+  \avec{dessin : corde fixée aux bouts, plus lourde à droite, $p=1$, $q=0$, $w=1+6x$ ; points noirs, les nœuds.}
+  \dessin{Mathématiques/separation_sturm}
+  \voir{ortho-sturm-liouville, separation-segment, separation-familles}
+  \motscles{fonctions propres, orthogonalité, poids, développement, nœuds}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{separation-methode}{Séparer les variables, la marche à suivre}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{1. Rendre les conditions au bord nulles : retrancher le régime permanent.}
+  \texte{2. Chercher $u=X(x)\,T(t)$, diviser par $X\,T$ : chaque membre est une constante, notée $-k^2$.}
+  \texte{3. Les bords donnent les $k_n$ et les $X_n$ ; le temps donne $T_n$.}
+  \texte{4. Sommer, puis tirer les coefficients de l'état initial par orthogonalité.}
+  \texte{Exemple : barre de température initiale $f$, bouts tenus à $T_1$ et $T_2$.}
+  \formule{T(x,t)=T_1+(T_2-T_1)\,\frac xL+\sum_{n=1}^{+\infty}b_n\,\e^{-Dn^2\pi^2t/L^2}\,\sin\frac{n\pi x}{L}}
+  \formule{b_n=\frac2L\int_0^L\left(f(x)-T_1-(T_2-T_1)\,\frac xL\right)\sin\frac{n\pi x}{L}\,\dd x}
+  \condition{équation linéaire, bords portés par les coordonnées choisies.}
+  \avec{dessin : $f=T_1$ partout au départ ; courbes marquées par $Dt/L^2$.}
+  \dessin{Mathématiques/separation_barre}
+  \voir{separation-segment, separation-temps, transfert-plaque-modes}
+  \motscles{méthode de Fourier, produit de fonctions, régime permanent, orthogonalité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fonctions de Green}
+
+\begin{fiche}{green-statiques}{Fonctions de Green, sans le temps}
+  \nature{formule}
+  \texte{$L\,G=\delta$, espace entier, à une, deux et trois dimensions :}
+  \formule{\begin{array}{c|ccc}&\text{1D}&\text{2D}&\text{3D}\\ \hline \lap\vphantom{\dfrac{A^{A^A}}{A}}&\dfrac{\abs x}{2}&\dfrac{\ln r}{2\pi}&-\dfrac{1}{4\pi r}\\[3mm] \lap-\kappa^2&-\dfrac{\e^{-\kappa\abs x}}{2\kappa}&-\dfrac{K_0(\kappa r)}{2\pi}&-\dfrac{\e^{-\kappa r}}{4\pi r}\\[3mm] \lap+k^2&\dfrac{\ii}{2k}\,\e^{-\ii k\abs x}&\dfrac{\ii}{4}\,H_0^{(2)}(kr)&-\dfrac{\e^{-\ii kr}}{4\pi r}\end{array}}
+  \avec{$\lap-\kappa^2$ : écrantage de Yukawa ou de Debye, longueur $1/\kappa$ ; $\lap+k^2$ : onde qui sort, en $\e^{\ii\omega t}$ ; $H_0^{(2)}=J_0-\ii\,Y_0$. Une et deux dimensions, $\lap$ : à une constante près. Dessin : trois dimensions, partie réelle pour Helmholtz, $\ell$ longueur unité.}
+  \dessin{Mathématiques/green_statiques}
+  \voir{electrostatique-poisson, onde-em-spherique}
+  \motscles{source ponctuelle, solution élémentaire, Yukawa, Helmholtz, Hankel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{green-ondes}{Fonctions de Green, avec le temps}
+  \nature{formule}
+  \texte{Réponse à une impulsion en $r=0$, $t=0$ ; nulle pour $t<0$.}
+  \colonnes{Opérateur}{$G(r,t)$}{Dimension}
+  \ligne{Chaleur}{\frac{\dpar}{\dpar t}-D\,\lap}{\frac{1}{(4\pi Dt)^{d/2}}\,\e^{-r^2/4Dt}}{$d$ quelconque}
+  \ligne{Onde, une dimension}{\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}-\lap}{\frac c2\quad\text{si }\abs x<ct,\quad0\text{ sinon}}{$1$}
+  \ligne{Onde, deux dimensions}{\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}-\lap}{\frac{c}{2\pi\sqrt{c^2t^2-r^2}}\quad\text{si }r<ct}{$2$}
+  \ligne{Onde, trois dimensions}{\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}-\lap}{\frac{1}{4\pi r}\,\delta\!\left(t-\frac rc\right)}{$3$}
+  \ligne{Schrödinger, propagateur}{\ii\hbar\frac{\dpar}{\dpar t}+\frac{\hbar^2}{2m}\lap}{\left(\frac{m}{2\ii\pi\hbar t}\right)^{d/2}\e^{\ii mr^2/2\hbar t}}{$d$ ; $\psi(t)=G*\psi(0)$}
+  \texte{Un claquement de mains s'entend net à trois dimensions ; sur un tambour ou un étang, il traine.}
+  \dessin{Mathématiques/green_ondes}
+  \voir{transfert-gaussienne, diffusion-point-source, technique-fourier-diffusion}
+  \motscles{noyau de la chaleur, propagateur, réponse impulsionnelle, Huygens, potentiel retardé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{green-solution}{Solution par la fonction de Green}
+  \nature{formule}
+  \texte{Source $f$ quelconque, espace entier, une somme de sources ponctuelles :}
+  \formule{L\,u=f\ \Rightarrow\ u(\vv r)=\int G(\vv r-\vv{r'})\,f(\vv{r'})\,\dd^3r'}
+  \colonnes{Problème}{Solution}{}
+  \ligne{Potentiel électrostatique}{}{V(\vv r)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vv{r'})}{\norme{\vv r-\vv{r'}}}\,\dd^3r'}{}
+  \ligne{Potentiel retardé}{}{V(\vv r,t)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho\!\left(\vv{r'},\,t-\frac{\norme{\vv r-\vv{r'}}}{c}\right)}{\norme{\vv r-\vv{r'}}}\,\dd^3r'}{}
+  \ligne{Chaleur, départ $u_0$, une dimension}{}{u(x,t)=\int_{-\infty}^{+\infty}\frac{\e^{-(x-s)^2/4Dt}}{\sqrt{4\pi Dt}}\,u_0(s)\,\dd s}{}
+  \texte{Domaine borné, $\lap u=f$ dedans :}
+  \formule{u(M)=\int G\,f\,\dd\mathcal V+\oint\left(u\,\frac{\dpar G}{\dpar n}-G\,\frac{\dpar u}{\dpar n}\right)\dd S}
+  \texte{Dirichlet : choisir $G$ nulle au bord, le dernier terme disparait.}
+  \condition{$L$ linéaire et invariant par translation, sauf la dernière formule.}
+  \voir{fourier-convolution, analyse-vectorielle-ostrogradski, green-statiques, green-ondes}
+  \motscles{convolution, superposition, Duhamel, potentiels retardés, identité de Green}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{green-images}{Méthode des images}
+  \nature{formule}
+  \texte{Remplacer la paroi par des charges fictives, de l'autre côté :}
+  \colonnes{Paroi}{Image}{Place}
+  \ligne{Plan conducteur à $V=0$}{}{-q}{Symétrique, à $d$ derrière}
+  \ligne{Sphère de rayon $R$ à $V=0$}{}{-\frac{R}{d}\,q}{À $R^2/d$ du centre, sur l'axe}
+  \ligne{Cylindre de rayon $R$, fil $\lambda$}{}{-\lambda}{À $R^2/d$ de l'axe}
+  \ligne{Paroi étanche ou isolante}{}{+q}{Symétrique}
+  \texte{Force qui attire la charge vers le plan :}
+  \formule{F=\frac{q^2}{16\pi\varepsilon_0\,d^2}}
+  \texte{La charge du plan vaut $-q$ en tout. Deux plans à angle droit : trois images.}
+  \condition{image toujours hors du domaine étudié ; $d$ distance de $q$ au plan, au centre ou à l'axe.}
+  \dessin{Mathématiques/green_images}
+  \voir{electrostatique-poisson, electrostatique-conducteur}
+  \motscles{charge image, plan de masse, Dirichlet, antenne au sol, influence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{green-definition}{Fonction de Green}
+  \nature{définition}
+  \texte{Réponse d'un opérateur linéaire $L$ à une source ponctuelle :}
+  \formule{L\,G(\vv r,\vv{r'})=\delta(\vv r-\vv{r'})}
+  \texte{avec les conditions aux limites du problème. Milieu infini et homogène : $G$ ne dépend que de $\vv r-\vv{r'}$.}
+  \texte{$G$ est à l'espace ce que la réponse impulsionnelle est au temps. Avec le temps : prendre la solution causale, nulle avant l'impulsion.}
+  \texte{Développée sur les modes $u_n$ normés, $L\,u_n=\lambda_n\,u_n$ :}
+  \formule{G(\vv r,\vv{r'})=\sum_n\frac{u_n(\vv r)\,\overline{u_n(\vv{r'})}}{\lambda_n}}
+  \condition{développement : $L$ autoadjoint, aucune $\lambda_n$ nulle.}
+  \voir{dirac-definition, fourier-convolution}
+  \motscles{réponse impulsionnelle, source ponctuelle, noyau, causalité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équations différentielles non linéaires}
+
+\begin{fiche}{nonlineaire-clairaut}{Clairaut, Lagrange}
+  \nature{formule}
+  \niveau{L2}
+  \texte{\textbf{Clairaut}, $y=x\,y'+f(y')$ : une famille de droites, et leur enveloppe.}
+  \formule{y=C\,x+f(C)}
+  \formule{\begin{cases}x=-f'(p)\\ y=f(p)-p\,f'(p)\end{cases}}
+  \texte{Dessin, $y=x\,y'-y'^2$ : droites $y=C\,x-C^2$, enveloppe $y=\frac{x^2}{4}$.}
+  \texte{\textbf{Lagrange}, $y=x\,\varphi(y')+\psi(y')$ : poser $p=y'$, l'équation devient linéaire en $x(p)$.}
+  \formule{\big(\varphi(p)-p\big)\,\frac{\dd x}{\dd p}+\varphi'(p)\,x=-\psi'(p)}
+  \condition{$f$, $\varphi$, $\psi$ dérivables ; enveloppe : $f''\neq0$.}
+  \avec{$C$ constante. L'enveloppe est une solution singulière : aucune valeur de $C$ ne la donne.}
+  \dessin{Mathématiques/nonlineaire_clairaut}
+  \voir{courbe-enveloppe, equadiff-ordre-1}
+  \motscles{solution singulière, famille de droites, enveloppe, paramètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-riccati}{Riccati rendue linéaire}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$y'=a\,y^2+b\,y+c$ : sans solution connue, passer à l'ordre 2.}
+  \formule{y=-\frac{u'}{a\,u}\ \Rightarrow\ u''-\left(b+\frac{a'}{a}\right)u'+a\,c\,u=0}
+  \texte{Coefficients constants, chute dans l'air partie de $v_0$ :}
+  \formule{v'=g\left(1-\frac{v^2}{v_\infty^2}\right)}
+  \formule{v=v_\infty\,\frac{v_0+v_\infty\,\th(t/\tau)}{v_\infty+v_0\,\th(t/\tau)}\qquad\tau=\frac{v_\infty}{g}}
+  \condition{$a$ de classe $\mathcal{C}^1$, sans zéro ; $b$, $c$ continues. $v_0\geq0$.}
+  \avec{$v_\infty$ vitesse limite. Autres exemples : paramètre $q$ d'un faisceau, commande optimale.}
+  \dessin{Mathématiques/nonlineaire_riccati}
+  \voir{equadiff-changements-usuels, point-chute-frottement, gaussien-parametre-q}
+  \motscles{linéarisation, vitesse limite, frottement quadratique, Bernoulli}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-profils}{Profils exacts de $y''=f(y)$}
+  \nature{formule}
+  \colonnes{Équation}{Solution}{Où}
+  \ligne{Bosse}{y''=y-2y^3}{\frac{1}{\ch x}}{Soliton de fibre, séparatrice du double puits}
+  \ligne{Bosse}{y''=4y-6y^2}{\frac{1}{\ch^2x}}{Soliton d'eau peu profonde}
+  \ligne{Paroi}{y''=2y^3-2y}{\th x}{Soliton noir, paroi de Ginzburg-Landau}
+  \ligne{Paroi}{y''=\sin y}{4\arctan\e^{x}}{Paroi de sine-Gordon, pendule}
+  \ligne{Gaz dans son champ}{y''=-2\,\e^{y}}{-2\ln\ch x}{Couche isotherme}
+  \ligne{Ions près d'une paroi}{y''=\sh y}{4\operatorname{argth}\left(\th\frac{y_0}{4}\ \e^{-x}\right)}{Double couche, $y_0=y(0)$}
+  \texte{Autre largeur, autre hauteur : poser $y(x)=A\,g(x/\ell)$ et identifier $A$ et $\ell$. Toute translatée est aussi solution.}
+  \voir{equadiff-integrale-premiere, nls-soliton, edp-kdv, edp-sine-gordon, edp-poisson-boltzmann}
+  \motscles{solution localisée, sécante hyperbolique, tangente hyperbolique, soliton, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-pendule-exact}{Pendule simple, solution exacte}
+  \nature{formule}
+  \texte{$\ddot\theta+\omega_0^2\sin\theta=0$, lâché de $\theta_0$ sans vitesse ; $T_0=\frac{2\pi}{\omega_0}$ et $k=\sin\frac{\theta_0}{2}$.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Période}{}{\frac{T}{T_0}=\frac2\pi\int_0^{\pi/2}\frac{\dd\varphi}{\sqrt{1-k^2\sin^2\varphi}}}{}
+  \ligne{En série}{}{\frac{T}{T_0}=\sum_{n=0}^{+\infty}\left[\frac{(2n)!}{4^n\,(n!)^2}\right]^2k^{2n}}{}
+  \ligne{Développement}{}{\frac{T}{T_0}=1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\cdots}{}
+  \ligne{Mouvement}{}{\sin\frac\theta2=k\,\operatorname{sn}\!\left(\omega_0t+\frac{\pi\,T}{2\,T_0},\,k\right)}{}
+  \ligne{Séparatrice}{}{\theta=4\arctan\left(\e^{\omega_0t}\right)-\pi}{}
+  \texte{Séparatrice : il monte à la verticale en un temps infini. À la main, en trois pas : $\frac{T}{T_0}=\frac{1}{M}$, $M$ moyenne arithmético-géométrique de $1$ et $\cos\frac{\theta_0}{2}$.}
+  \formule{\begin{array}{c|ccccc}\theta_0&10^\circ&30^\circ&60^\circ&90^\circ&170^\circ\\ \hline T/T_0&1{,}002&1{,}017&1{,}073&1{,}180&2{,}439\end{array}}
+  \avec{$\theta_0<\pi$, en rad dans le développement ; $\operatorname{sn}$ sinus elliptique de module $k$.}
+  \dessin{Mathématiques/nonlineaire_pendule_exact}
+  \voir{elliptiques-completes, elliptiques-jacobi, point-pendule-simple, point-portrait-phase}
+  \motscles{intégrale elliptique, Borda, grandes amplitudes, séparatrice, isochronisme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-duffing}{Oscillateur de Duffing}
+  \nature{formule}
+  \texte{Ressort qui durcit, $\beta>0$, ou qui mollit, $\beta<0$ : la fréquence dépend de l'amplitude $A$.}
+  \formule{\ddot x+\frac{\omega_0}{Q}\,\dot x+\omega_0^2\,x+\beta\,x^3=F\cos\omega t}
+  \colonnes{Grandeur}{Expression}{Cas}
+  \ligne{Fréquence propre}{}{\omega\simeq\omega_0+\frac{3\,\beta A^2}{8\,\omega_0}}{Libre, sans amortissement}
+  \ligne{Amplitude forcée}{}{\left[\left(\omega_0^2-\omega^2+\tfrac34\,\beta A^2\right)^2+\left(\frac{\omega_0\,\omega}{Q}\right)^2\right]A^2=F^2}{Une ou trois solutions $A$}
+  \ligne{Seuil de bistabilité}{}{F_c\simeq\omega_0^3\,\sqrt{\frac{32}{9\sqrt3\,\abs\beta\,Q^3}}}{$Q\gg1$}
+  \texte{La résonance penche. Au-delà de $F_c$, trois amplitudes possibles : saut et hystérésis. Pendule : $\beta=-\frac{\omega_0^2}{6}$, on retrouve Borda.}
+  \condition{$\abs\beta A^2\ll\omega_0^2$.}
+  \avec{$F$ force par unité de masse. Dessin : $\omega_0=1$, $\beta=1$, $Q=20$, $F=\frac{F_c}{2}$ et $2\,F_c$.}
+  \dessin{Mathématiques/nonlineaire_duffing}
+  \voir{point-resonance, point-pendule-simple}
+  \motscles{résonance non linéaire, bistabilité, hystérésis, saut, ressort durcissant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-double-puits}{Double puits}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\ddot x=a\,x-b\,x^3\qquad E_p=-\frac a2\,x^2+\frac b4\,x^4}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équilibres stables}{}{x=\pm\sqrt{\frac ab}}{}
+  \ligne{Équilibre instable}{}{x=0}{}
+  \ligne{Petites oscillations}{}{\omega=\sqrt{2a}}{}
+  \ligne{Hauteur de la barrière}{}{\frac{a^2}{4b}}{}
+  \ligne{Séparatrice}{}{x=\pm\sqrt{\frac{2a}{b}}\ \frac{1}{\ch(\sqrt a\,t)}}{}
+  \texte{Sous la barrière, il reste dans un puits ; au-dessus, il fait le tour des deux.}
+  \avec{$a>0$, $b>0$ ; énergie par unité de masse. Dessin : $a=b=1$.}
+  \dessin{Mathématiques/nonlineaire_double_puits}
+  \voir{point-portrait-phase, point-equilibre, nonlineaire-bifurcations}
+  \motscles{barrière, bistable, flambage, molécule d'ammoniac, séparatrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nonlineaire-van-der-pol}{Van der Pol, cycle limite}
+  \nature{formule}
+  \formule{\ddot x-\varepsilon\,(1-x^2)\,\dot x+x=0}
+  \texte{Amorti si $\abs x>1$, entretenu si $\abs x<1$. Quel que soit le départ, sauf l'équilibre $0$ : même oscillation, le cycle limite.}
+  \colonnes{Régime}{Période}{Allure}
+  \ligne{Faible, $\varepsilon\ll1$}{\varepsilon\ll1}{T\simeq2\pi\left(1+\frac{\varepsilon^2}{16}\right)}{Presque sinusoïdale, amplitude $2$}
+  \ligne{Fort, $\varepsilon\gg1$}{\varepsilon\gg1}{T\simeq(3-2\ln2)\,\varepsilon+\frac{7{,}01}{\varepsilon^{1/3}}}{Relaxation : lente, puis saut}
+  \texte{Calculé : $T=6{,}66$ pour $\varepsilon=1$ ; $11{,}6$ pour $\varepsilon=5$. Exemples : oscillateur électronique, corde frottée, battement du cœur.}
+  \condition{$\varepsilon>0$, temps réduit $\omega_0t$.}
+  \dessin{Mathématiques/nonlineaire_van_der_pol}
+  \voir{nonlineaire-poincare-bendixson, technique-nonlineaire-moyenne}
+  \motscles{oscillation de relaxation, auto-oscillation, cycle limite, multivibrateur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Systèmes modèles}
+
+\begin{fiche}[large]{nonlineaire-lotka-volterra}{Lotka-Volterra, proies et prédateurs}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{cases}x'=a\,x-b\,x\,y\\ y'=-c\,y+d\,x\,y\end{cases}}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Équilibre}{}{x^*=\frac cd\qquad y^*=\frac ab}{Centre}
+  \ligne{Quantité conservée}{}{d\,x-c\ln x+b\,y-a\ln y}{Orbites fermées}
+  \ligne{Moyennes sur un tour}{}{\langle x\rangle=x^*\qquad\langle y\rangle=y^*}{Quel que soit le départ}
+  \ligne{Période, petites oscillations}{}{T=\frac{2\pi}{\sqrt{a\,c}}}{Plus longue ensuite}
+  \texte{Pêcher les deux espèces autant diminue $a$ et augmente $c$ : plus de proies en moyenne, moins de prédateurs (Volterra).}
+  \avec{$x$ proies, $y$ prédateurs ; $a$, $b$, $c$, $d>0$. Dessin : $a=c$.}
+  \dessin{Mathématiques/nonlineaire_lotka}
+  \voir{equadiff-stabilite-lineaire, equadiff-integrale-premiere}
+  \motscles{proie prédateur, écologie, orbite fermée, populations, cycle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-sir}{Épidémie, modèle SIR}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{cases}s'=-\beta\,s\,i\\ i'=\beta\,s\,i-\gamma\,i\\ g'=\gamma\,i\end{cases}\qquad R_0=\frac\beta\gamma}
+  \colonnes{Grandeur}{Expression}{$R_0=2{,}5$}
+  \ligne{Départ de l'épidémie}{}{R_0>1}{oui}
+  \ligne{Maximum d'infectés}{}{i_{\max}=1-\frac{1+\ln R_0}{R_0}}{$23\ \%$}
+  \ligne{Jamais touchés}{}{s_\infty=\e^{-R_0(1-s_\infty)}}{$11\ \%$}
+  \ligne{Immunité suffisante}{}{1-\frac{1}{R_0}}{$60\ \%$}
+  \ligne{Début, exponentiel}{}{i\simeq i_0\,\e^{(\beta-\gamma)t}}{}
+  \condition{population constante et mélangée, $s\simeq1$ au départ.}
+  \avec{$s$, $i$, $g$ fractions de sensibles, infectés, guéris ; $\frac1\gamma$ durée de la maladie ; $R_0$ personnes contaminées par le premier malade.}
+  \dessin{Mathématiques/nonlineaire_sir}
+  \voir{equadiff-logistique, lambert-w}
+  \motscles{épidémiologie, taux de reproduction, immunité collective, contagion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nonlineaire-lorenz}{Système de Lorenz}
+  \nature{formule}
+  \niveau{M}
+  \formule{\begin{cases}x'=\sigma\,(y-x)\\ y'=r\,x-y-x\,z\\ z'=x\,y-b\,z\end{cases}}
+  \colonnes{Chauffage $r$}{Régime}{$\sigma=10$, $b=\frac83$}
+  \ligne{Repos}{r<1}{(0\,;0\,;0)\ \text{seul équilibre, stable}}{Conduction}
+  \ligne{Deux équilibres}{1<r<r_H}{x=y=\pm\sqrt{b\,(r-1)},\quad z=r-1}{Rouleaux de convection, stables}
+  \ligne{Seuil d'instabilité}{r=r_H}{r_H=\frac{\sigma\,(\sigma+b+3)}{\sigma-b-1}}{Fin de leur stabilité, $24{,}74$}
+  \ligne{Chaos}{r=28}{\text{attracteur étrange}}{Exposant de Lyapounov $0{,}91$}
+  \texte{Volumes contractés à taux constant : la divergence vaut $-(\sigma+1+b)$. Deux départs voisins s'écartent d'un facteur 10 toutes les $2{,}5$ unités de temps : prévision limitée. Le dessin part de deux points écartés de $10^{-6}$.}
+  \condition{$r_H$ existe si $\sigma>b+1$.}
+  \dessin{Mathématiques/nonlineaire_lorenz}
+  \voir{nonlineaire-exposant-lyapounov, onl-maxwell-bloch}
+  \motscles{chaos, attracteur étrange, convection, sensibilité aux conditions initiales, papillon}
+  \ajout
+\end{fiche}
+
+\Rubrique{Stabilité, bifurcations, chaos}
+
+\begin{fiche}[large]{nonlineaire-bifurcations}{Bifurcations usuelles}
+  \nature{formule}
+  \texte{Ce qui change quand un paramètre $\mu$ traverse $0$, forme normale :}
+  \colonnes{Nom}{Équation}{Exemple}
+  \ligne{Nœud-col}{}{x'=\mu-x^2}{Deux équilibres naissent ; décrochage d'une boucle, d'un saut}
+  \ligne{Transcritique}{}{x'=\mu\,x-x^2}{Ils échangent leur stabilité ; seuil d'un laser, épidémie}
+  \ligne{Fourche supercritique}{}{x'=\mu\,x-x^3}{$x=\pm\sqrt\mu$ ; flambage, anneau qui tourne}
+  \ligne{Fourche sous-critique}{}{x'=\mu\,x+x^3-x^5}{Saut et hystérésis, dès $\mu=-\frac14$ au retour}
+  \ligne{Hopf}{}{\begin{cases}r'=\mu\,r-r^3\\ \varphi'=\omega\end{cases}}{Cycle de rayon $\sqrt\mu$ ; oscillateur électronique}
+  \texte{Valeur propre réelle qui s'annule : les quatre premières. Deux valeurs propres $\pm\ii\omega$ : Hopf. La symétrie $x\to-x$ impose la fourche.}
+  \texte{Près d'un seuil, le retour à l'équilibre ralentit : temps en $\frac{1}{\abs\mu}$, sauf pour le nœud-col, en $\frac{1}{\sqrt\mu}$.}
+  \dessin{Mathématiques/nonlineaire_bifurcations}
+  \voir{equadiff-stabilite-lineaire, analytique-technique-anneau, nonlineaire-van-der-pol}
+  \motscles{forme normale, seuil, diagramme de bifurcation, hystérésis, ralentissement critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nonlineaire-suite-logistique}{Suite logistique, vers le chaos}
+  \nature{formule}
+  \niveau{L2}
+  \formule{x_{n+1}=r\,x_n\,(1-x_n)\qquad0\leq r\leq4}
+  \colonnes{$r$}{Comportement}{}
+  \ligne{$0<r\leq1$}{}{x_n\to0}{}
+  \ligne{$1<r\leq3$}{}{x_n\to1-\frac1r}{}
+  \ligne{$3<r\leq1+\sqrt6$}{}{\text{alterne entre }\frac{r+1\pm\sqrt{(r+1)(r-3)}}{2\,r}}{}
+  \ligne{Doublements en cascade}{}{\frac{r_n-r_{n-1}}{r_{n+1}-r_n}\to\delta=4{,}669}{}
+  \ligne{Fin de la cascade}{}{r_\infty=3{,}5699}{}
+  \ligne{Fenêtre de période 3}{}{1+\sqrt8\approx3{,}828\leq r\leq3{,}841}{}
+  \ligne{$r=4$}{}{x_n=\sin^2(2^n\theta_0)\ \text{: chaos}}{}
+  \texte{$\delta$, constante de Feigenbaum, est la même pour toute suite $x_{n+1}=f(x_n)$ à un maximum parabolique : circuits, lasers, robinet qui goutte.}
+  \condition{$0<x_0<1$, hors départs exceptionnels.}
+  \dessin{Mathématiques/nonlineaire_suite_logistique}
+  \voir{suite-recurrente, suite-point-fixe-attractif, equadiff-logistique}
+  \motscles{doublement de période, Feigenbaum, chaos, diagramme de bifurcation, itération}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-exposant-lyapounov}{Exposant de Lyapounov, horizon de prévision}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Écart entre deux trajectoires voisines}{}{\delta(t)\simeq\delta_0\,\e^{\lambda t}}{}
+  \ligne{Horizon de prévision}{}{t_{\mathrm{prev}}\simeq\frac1\lambda\,\ln\frac{\Delta}{\delta_0}}{}
+  \ligne{Suite $x_{n+1}=f(x_n)$}{}{\lambda=\lim_{N\to+\infty}\frac1N\sum_{n=0}^{N-1}\ln\abs{f'(x_n)}}{}
+  \texte{$\lambda>0$ et trajectoire bornée : chaos. Diviser l'erreur de départ par 10 n'ajoute que $\frac{2{,}3}{\lambda}$ à la prévision. Suite logistique, $r=4$ : $\lambda=\ln2$, l'écart double à chaque pas.}
+  \avec{$\delta_0$ écart initial, $\Delta$ erreur tolérée ; $\lambda$ en $\mathrm{s^{-1}}$, ou par pas pour une suite. Dessin : système de Lorenz, $r=28$, $\lambda=0{,}91$.}
+  \dessin{Mathématiques/nonlineaire_exposant}
+  \voir{nonlineaire-lorenz, nonlineaire-suite-logistique}
+  \motscles{sensibilité aux conditions initiales, chaos, prévisibilité, météorologie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-equilibres-1d}{Équilibres de $x'=f(x)$}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Lire le graphe de $f$ : $x$ croît où $f>0$, décroît où $f<0$.}
+  \formule{\begin{cases}f(x^*)=0,\ f'(x^*)<0&\text{stable}\\ f(x^*)=0,\ f'(x^*)>0&\text{instable}\\ f'(x^*)=0&\text{regarder le signe de }f\end{cases}}
+  \texte{Retour en $\e^{-t/\tau}$, avec $\tau=\frac{1}{\abs{f'(x^*)}}$.}
+  \texte{Une variable seule : ni oscillation, ni chaos ; $x$ est monotone.}
+  \condition{$f$ de classe $\mathcal{C}^1$, sans dépendance directe en $t$. Dessin : $f=x-x^3$.}
+  \dessin{Mathématiques/nonlineaire_equilibres_1d}
+  \voir{equadiff-variables-separables, equadiff-logistique}
+  \motscles{point fixe, ligne de phase, attracteur, temps de retour}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-poincare-bendixson}{Poincaré-Bendixson}
+  \nature{théorème}
+  \texte{Système plan $X'=F(X)$. Une trajectoire qui reste dans une région $K$ fermée, bornée et sans équilibre s'enroule sur un cycle, ou en est un.}
+  \texte{En pratique : trouver une couronne où le champ entre par les deux bords ; elle contient un cycle.}
+  \texte{Conséquence : pas de chaos avec deux variables ; il en faut trois, ou une force qui dépend du temps.}
+  \condition{$F$ de classe $\mathcal{C}^1$, deux dimensions, sans dépendance directe en $t$.}
+  \dessin{Mathématiques/nonlineaire_bendixson}
+  \voir{nonlineaire-van-der-pol, equadiff-cauchy-lipschitz}
+  \motscles{cycle limite, orbite périodique, région piège, plan de phase}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-bendixson-dulac}{Bendixson-Dulac, absence de cycle}
+  \nature{théorème}
+  \formule{\begin{cases}x'=f(x,y)\\ y'=g(x,y)\end{cases}\qquad\frac{\dpar(\rho f)}{\dpar x}+\frac{\dpar(\rho g)}{\dpar y}}
+  \texte{Si cette quantité garde un signe strict dans une région sans trou, aucun cycle n'y tient.}
+  \texte{Oscillateur amorti, $x'=y$, $y'=-\omega_0^2\sin x-2\lambda\,y$, avec $\rho=1$ : elle vaut $-2\lambda<0$, donc aucune oscillation périodique.}
+  \condition{$f$, $g$, $\rho$ de classe $\mathcal{C}^1$ ; $\rho$ au choix, souvent $1$ ou $\frac{1}{xy}$.}
+  \voir{variables-green-riemann, nonlineaire-poincare-bendixson}
+  \motscles{critère, divergence, orbite périodique, système dissipatif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-lyapounov}{Fonction de Lyapounov}
+  \nature{théorème}
+  \texte{$X^*$ équilibre de $X'=F(X)$ ; $V$ minimale strictement en $X^*$.}
+  \formule{\dot V=\grad V\cdot F(X)}
+  \texte{$\dot V\leq0$ autour de $X^*$ : stable. $\dot V<0$ sauf en $X^*$ : asymptotiquement stable.}
+  \texte{$\dot V\leq0$ seulement : encore asymptotiquement stable si aucune autre trajectoire ne reste dans $\dot V=0$ (LaSalle).}
+  \texte{Candidate : l'énergie. Oscillateur amorti, $V=\frac12\,\dot x^2+\frac12\,\omega_0^2x^2$ et $\dot V=-2\lambda\,\dot x^2$ : LaSalle conclut.}
+  \condition{$V$ de classe $\mathcal{C}^1$, $V(X)>V(X^*)$ près de $X^*$. Conclut là où la linéarisation se tait.}
+  \dessin{Mathématiques/nonlineaire_lyapounov}
+  \voir{equadiff-stabilite-lineaire}
+  \motscles{stabilité, énergie, LaSalle, bassin d'attraction, commande}
+  \ajout
+\end{fiche}
+
+\Rubrique{Schrödinger non linéaire dans une fibre}
+
+\begin{fiche}{nls-optique}{Équation de Schrödinger non linéaire}
+  \nature{formule}
+  \niveau{M}
+  \texte{Enveloppe $A(z,T)$ d'une impulsion, champ $\propto A\,\e^{\ii(\omega_0t-\beta_0z)}$ :}
+  \formule{\frac{\dpar A}{\dpar z}=-\frac\alpha2\,A+\ii\,\frac{\beta_2}{2}\,\frac{\dpar^2A}{\dpar T^2}+\frac{\beta_3}{6}\,\frac{\dpar^3A}{\dpar T^3}-\ii\,\gamma\,\abs A^2A}
+  \colonnes{Terme}{Coefficient}{Fibre standard, $1{,}55\ \mu\mathrm m$}
+  \ligne{Pertes}{}{\alpha}{$0{,}2\ \mathrm{dB\cdot km^{-1}}$, soit $0{,}046\ \mathrm{km^{-1}}$}
+  \ligne{Dispersion de vitesse de groupe}{}{\beta_2=-\frac{\lambda^2}{2\pi c}\,D}{$-22\ \mathrm{ps^2\cdot km^{-1}}$}
+  \ligne{Dispersion d'ordre 3}{}{\beta_3=\frac{\dd\beta_2}{\dd\omega}}{$0{,}13\ \mathrm{ps^3\cdot km^{-1}}$}
+  \ligne{Effet Kerr}{}{\gamma=\frac{2\pi\,n_2}{\lambda\,A_{\mathrm{eff}}}}{$1{,}3\ \mathrm{W^{-1}\cdot km^{-1}}$}
+  \texte{Convention $\e^{-\ii\omega t}$ de nombreux livres : prendre le conjugué, $\ii\to-\ii$. Mêmes puissances.}
+  \avec{$\abs A^2$ puissance, en W ; $T=t-\beta_1z$ temps dans le repère de l'impulsion ; $\alpha$ pour la puissance ; $n_2=2{,}6\cdot10^{-20}\ \mathrm{m^2\cdot W^{-1}}$, $A_{\mathrm{eff}}=80\ \mu\mathrm{m^2}$.}
+  \condition{enveloppe lente, un seul mode, une polarisation ; plus de $1\ \mathrm{ps}$ environ, sinon ajouter l'effet Raman et le raidissement.}
+  \voir{fibre-dispersion-chromatique, onde-em-etalement, fibre-attenuation, onl-kerr}
+  \motscles{NLSE, enveloppe, effet Kerr, dispersion, propagation d'impulsion, Agrawal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nls-longueurs}{Longueurs de dispersion et non linéaire}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Longueur}{Expression}{Impulsion de $10\ \mathrm{ps}$, $1\ \mathrm W$}
+  \ligne{Dispersion}{}{L_D=\frac{T_0^2}{\abs{\beta_2}}}{$1{,}5\ \mathrm{km}$}
+  \ligne{Non linéaire}{}{L_{NL}=\frac{1}{\gamma P_0}}{$0{,}77\ \mathrm{km}$}
+  \ligne{Efficace, avec pertes}{}{L_{\mathrm{eff}}=\frac{1-\e^{-\alpha L}}{\alpha}}{$22\ \mathrm{km}$ au plus}
+  \formule{N^2=\frac{L_D}{L_{NL}}=\frac{\gamma\,P_0\,T_0^2}{\abs{\beta_2}}}
+  \texte{$N\ll1$ : la dispersion domine. $N\gg1$ : l'effet Kerr domine. $N\approx1$ : les deux, soliton si $\beta_2<0$. $L\ll L_D$ et $L\ll L_{NL}$ : rien ne change.}
+  \avec{$P_0$ puissance de crête ; $T_0$ demi-durée à $\frac1\e$ (gaussienne) ou largeur du $\frac1\ch$ ; durée à mi-hauteur : $1{,}665\,T_0$ et $1{,}763\,T_0$. Exemple en $\frac1\ch$, $T_0=5{,}7\ \mathrm{ps}$. Dessin : fibre standard.}
+  \dessin{Mathématiques/nls_regimes}
+  \voir{onde-em-etalement, nls-optique}
+  \motscles{régime dispersif, longueur efficace, puissance de crête, ordre du soliton}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nls-automodulation}{Automodulation de phase}
+  \nature{formule}
+  \niveau{M}
+  \texte{Sans dispersion, la puissance tourne sa propre phase ; $\abs A^2$ garde sa forme, le spectre s'élargit.}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Champ}{}{A(L,T)=A(0,T)\,\e^{-\alpha L/2}\,\e^{-\ii\varphi(T)}}{}
+  \ligne{Phase non linéaire}{}{\varphi(T)=\gamma\,L_{\mathrm{eff}}\,\abs{A(0,T)}^2}{$\varphi_{\max}=\gamma P_0L_{\mathrm{eff}}$}
+  \ligne{Écart de pulsation}{}{\delta\omega=-\frac{\dd\varphi}{\dd T}}{Front vers le rouge, traine vers le bleu}
+  \ligne{Écart maximal, gaussienne}{}{\delta\omega_{\max}=\sqrt{\frac2\e}\ \frac{\varphi_{\max}}{T_0}=0{,}86\,\frac{\varphi_{\max}}{T_0}}{$0{,}77$ pour $\dfrac{1}{\ch^2}$}
+  \ligne{Nombre de pics du spectre}{}{\varphi_{\max}\simeq\left(M-\frac12\right)\pi}{$M$ pics}
+  \ligne{Largeur efficace du spectre}{}{\frac{\Delta\omega}{\Delta\omega_0}=\sqrt{1+\frac{4}{3\sqrt3}\,\varphi_{\max}^2}}{Gaussienne}
+  \condition{$L\ll L_D$, impulsion sans glissement de fréquence au départ, $n_2>0$.}
+  \dessin{Mathématiques/nls_automodulation}
+  \voir{nls-longueurs, onl-kerr, fourier-duree-largeur}
+  \motscles{SPM, élargissement spectral, glissement de fréquence, chirp, compression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nls-soliton}{Soliton fondamental}
+  \nature{formule}
+  \niveau{M}
+  \texte{Dispersion et effet Kerr se compensent : la forme ne change plus.}
+  \formule{A(z,T)=\frac{\sqrt{P_0}}{\ch(T/T_0)}\ \e^{-\ii\gamma P_0z/2}}
+  \colonnes{Grandeur}{Expression}{$10\ \mathrm{ps}$, fibre standard}
+  \ligne{Puissance de crête}{}{P_0=\frac{\abs{\beta_2}}{\gamma\,T_0^2}}{$0{,}53\ \mathrm W$}
+  \ligne{Durée à mi-hauteur}{}{\Delta T=2\ln(1+\sqrt2)\,T_0=1{,}763\,T_0}{$T_0=5{,}7\ \mathrm{ps}$}
+  \ligne{Énergie}{}{W=2\,P_0T_0=\frac{2\,\abs{\beta_2}}{\gamma\,T_0}}{$6{,}0\ \mathrm{pJ}$}
+  \texte{Fréquence décalée de $\delta\omega$ : même forme, retard $\beta_2\,\delta\omega\,z$. Pertes lentes : il s'élargit, $T_0\propto\frac1W$.}
+  \condition{$\beta_2<0$, dispersion anormale ; $\alpha=0$ et $\beta_3=0$.}
+  \avec{$T_0$ largeur, voir les longueurs de dispersion. Dessin : après $z=4\,L_D$, avec et sans effet Kerr.}
+  \dessin{Mathématiques/nls_soliton}
+  \voir{nls-optique, nonlineaire-profils, edp-kdv}
+  \motscles{sécante hyperbolique, dispersion anormale, impulsion invariante, soliton brillant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nls-soliton-ordre}{Solitons d'ordre $N$}
+  \nature{formule}
+  \niveau{M}
+  \formule{A(0,T)=\frac{\sqrt{P_0}}{\ch(T/T_0)}\qquad P_0=N^2\,\frac{\abs{\beta_2}}{\gamma\,T_0^2}}
+  \texte{$N$ entier : l'impulsion se comprime, se divise, puis revient, avec la période}
+  \formule{z_0=\frac\pi2\,L_D=\frac{\pi\,T_0^2}{2\,\abs{\beta_2}}}
+  \texte{$N=2$, au milieu de la période : pic quatre fois plus haut.}
+  \formule{A=\sqrt{P_1}\ \frac{4\left(\ch3\tau+3\,\e^{-4\ii\zeta}\ch\tau\right)\e^{-\ii\zeta/2}}{\ch4\tau+4\ch2\tau+3\cos4\zeta}\qquad\tau=\frac{T}{T_0},\ \zeta=\frac{z}{L_D}}
+  \texte{$N$ quelconque entre $\frac12$ et $\frac32$ : l'impulsion se change en soliton fondamental, l'excédent se disperse.}
+  \condition{$\beta_2<0$, sans pertes. En pratique, $\beta_3$ et l'effet Raman le séparent en $N$ solitons.}
+  \avec{$P_1=\frac{\abs{\beta_2}}{\gamma T_0^2}$. Dessin : clair où la puissance est forte, chaque carte rapportée à son maximum.}
+  \dessin{Mathématiques/nls_solitons_ordre}
+  \voir{nls-soliton, nls-longueurs}
+  \motscles{soliton d'ordre supérieur, période du soliton, compression, fission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nls-soliton-noir}{Soliton noir}
+  \nature{formule}
+  \niveau{M}
+  \texte{Dispersion normale : un trou stable dans un fond continu, avec un saut de phase de $\pi$.}
+  \formule{A(z,T)=\sqrt{P_0}\ \th\!\left(\frac{T}{T_0}\right)\e^{-\ii\gamma P_0z}\qquad P_0=\frac{\beta_2}{\gamma\,T_0^2}}
+  \condition{$\beta_2>0$, sans pertes.}
+  \avec{phase deux fois plus rapide que celle du soliton brillant.}
+  \dessin{Mathématiques/nls_soliton_noir}
+  \voir{nls-soliton, nonlineaire-profils}
+  \motscles{dispersion normale, tangente hyperbolique, saut de phase, soliton sombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nls-instabilite}{Instabilité de modulation}
+  \nature{formule}
+  \niveau{M}
+  \texte{Une onde continue de puissance $P$ amplifie toute petite ondulation de pulsation $\Omega$, et se casse en train d'impulsions.}
+  \formule{g(\Omega)=\abs{\beta_2\,\Omega}\,\sqrt{\Omega_c^2-\Omega^2}\qquad\Omega_c=\sqrt{\frac{4\,\gamma P}{\abs{\beta_2}}}}
+  \formule{g_{\max}=2\,\gamma P\quad\text{en}\quad\Omega_{\max}=\sqrt{\frac{2\,\gamma P}{\abs{\beta_2}}}}
+  \texte{Fibre standard, $1\ \mathrm W$ : bandes latérales à $55\ \mathrm{GHz}$, gain $2{,}6\ \mathrm{km^{-1}}$.}
+  \condition{$\beta_2<0$ et $\abs\Omega<\Omega_c$ ; $\beta_2>0$ : stable. Sans pertes.}
+  \avec{$g$ gain en puissance, en $\mathrm{m^{-1}}$. Dessin : axes rapportés au cas $P=1\ \mathrm W$.}
+  \dessin{Mathématiques/nls_instabilite}
+  \voir{nls-optique, onl-trois-ondes}
+  \motscles{Benjamin-Feir, bandes latérales, train d'impulsions, mélange à quatre ondes, vague scélérate}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nls-invariants}{Quantités conservées}
+  \nature{propriété}
+  \niveau{M}
+  \colonnes{Quantité}{Intégrale sur le temps}{}
+  \ligne{Énergie}{}{\int_{-\infty}^{+\infty}\abs A^2\,\dd T}{}
+  \ligne{Fréquence moyenne}{}{\operatorname{Im}\int_{-\infty}^{+\infty}\overline A\,\frac{\dpar A}{\dpar T}\,\dd T}{}
+  \ligne{Hamiltonien}{}{\int_{-\infty}^{+\infty}\left(\frac{\beta_2}{2}\,\abs{\frac{\dpar A}{\dpar T}}^2+\frac\gamma2\,\abs A^4\right)\dd T}{}
+  \texte{À surveiller dans un calcul : une dérive dit que le pas est trop grand.}
+  \condition{$\alpha=0$, $\beta_3=0$, $A$ nulle à l'infini.}
+  \voir{nls-optique, nls-pas-fractionnes}
+  \motscles{conservation, invariant, contrôle numérique, énergie de l'impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nls-pas-fractionnes}{Résoudre par pas fractionnés}
+  \nature{méthode}
+  \niveau{M}
+  \texte{Sur un petit pas $h$ : la dispersion est un simple produit en fréquence, l'effet Kerr un simple produit en temps. Les alterner.}
+  \formule{A(z+h)=\mathcal F^{-1}D\,\mathcal F\ \mathcal N\ \mathcal F^{-1}D\,\mathcal F\,A(z)}
+  \formule{D(\Omega)=\exp\left[-\left(\frac\alpha2+\ii\,\frac{\beta_2}{2}\,\Omega^2+\ii\,\frac{\beta_3}{6}\,\Omega^3\right)\frac h2\right]\qquad\mathcal N=\exp\left(-\ii\gamma\abs A^2h\right)}
+  \texte{Erreur finale en $h^2$ ; en $h$ seulement si l'on ne coupe pas la dispersion en deux moitiés.}
+  \texte{Choisir : $h$ petit devant $L_D$ et $L_{NL}$ (phase Kerr sous $0{,}05\ \mathrm{rad}$ par pas) ; fenêtre large, car la FFT la referme sur elle-même ; pas de temps assez fin pour tout le spectre. Contrôler : diviser $h$ par deux, suivre l'énergie.}
+  \avec{$\mathcal F$ transformée de Fourier directe, en $\e^{-\ii\Omega T}$ ; $\Omega$ écart à $\omega_0$ ; $\abs A^2$ pris juste avant $\mathcal N$.}
+  \dessin{Mathématiques/nls_pas_fractionnes}
+  \voir{fourier-discrete, nls-optique, nls-invariants}
+  \motscles{split-step, méthode de Strang, simulation, FFT, propagation numérique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Optique non linéaire et laser}
+
+\begin{fiche}{onl-polarisation}{Polarisation non linéaire}
+  \nature{formule}
+  \formule{P=\varepsilon_0\sum_{n=1}^{+\infty}\chi^{(n)}E^n}
+  \formule{P=\varepsilon_0\left(\chi^{(1)}E+\chi^{(2)}E^2+\chi^{(3)}E^3+\cdots\right)}
+  \texte{Champ $E=E_0\cos\omega t$, fréquences créées :}
+  \colonnes{Ordre}{Terme de $P/\varepsilon_0$}{Effet}
+  \ligne{$\chi^{(2)}$}{\chi^{(2)}}{\frac{\chi^{(2)}E_0^2}{2}\,(1+\cos2\omega t)}{Champ continu, et doublage}
+  \ligne{$\chi^{(3)}$}{\chi^{(3)}}{\frac{\chi^{(3)}E_0^3}{4}\,(3\cos\omega t+\cos3\omega t)}{Effet Kerr, et triplage}
+  \texte{$\chi^{(2)}=0$ dans un milieu à centre de symétrie : verre, gaz, liquide. Un champ continu ajouté à $\chi^{(2)}$ change l'indice : effet Pockels.}
+  \formule{d=\frac{\chi^{(2)}}{2}\qquad n_2=\frac{3\,\chi^{(3)}}{4\,\varepsilon_0c\,n_0^2}}
+  \avec{$\chi^{(2)}$ en $\mathrm{m\cdot V^{-1}}$, $\chi^{(3)}$ en $\mathrm{m^2\cdot V^{-2}}$ ; quartz $d\approx0{,}3\ \mathrm{pm\cdot V^{-1}}$, niobate de lithium jusqu'à $25\ \mathrm{pm\cdot V^{-1}}$.}
+  \condition{réponse instantanée, loin d'une résonance ; écriture scalaire.}
+  \dessin{Mathématiques/onl_polarisation}
+  \voir{electrostatique-dielectriques, onl-doublage, onl-kerr}
+  \motscles{susceptibilité, chi 2, chi 3, harmoniques, Pockels, centrosymétrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-doublage}{Doublage de fréquence}
+  \nature{formule}
+  \niveau{M}
+  \texte{$A_1$ à $\omega$, $A_2$ à $2\omega$, dans un cristal :}
+  \formule{\begin{cases}\dfrac{\dd A_1}{\dd z}=-\ii\,\dfrac{\omega\,d}{n_1c}\,A_2\,\overline{A_1}\,\e^{-\ii\Delta k\,z}\\[3mm] \dfrac{\dd A_2}{\dd z}=-\ii\,\dfrac{\omega\,d}{n_2c}\,A_1^2\,\e^{\ii\Delta k\,z}\end{cases}}
+  \colonnes{Grandeur}{Expression}{Cas}
+  \ligne{Désaccord}{}{\Delta k=k_2-2k_1=\frac{4\pi}{\lambda}\,(n_2-n_1)}{}
+  \ligne{Rendement après $L$}{}{\eta=\frac{I_2(L)}{I_1(0)}=\th^2(\Gamma L)}{Accord de phase, $\Delta k=0$}
+  \ligne{Gain}{}{\Gamma^2=\frac{8\pi^2\,d^2\,I_1(0)}{\varepsilon_0c\,n_1^2\,n_2\,\lambda^2}}{}
+  \texte{$1064\ \mathrm{nm}$, $100\ \mathrm{MW\cdot cm^{-2}}$, $L=1\ \mathrm{cm}$ : LBO, $d=0{,}85\ \mathrm{pm\cdot V^{-1}}$, $35\ \%$ ; KTP, $3{,}2\ \mathrm{pm\cdot V^{-1}}$, $95\ \%$.}
+  \avec{$E=\operatorname{Re}\left(A_1\,\e^{\ii(\omega t-k_1z)}+A_2\,\e^{\ii(2\omega t-k_2z)}\right)$ ; $n_1$, $n_2$ indices à $\omega$ et $2\omega$ ; $\lambda$ dans le vide, à $\omega$ ; $d$ coefficient non linéaire effectif ; $I_1(0)$ éclairement d'entrée.}
+  \condition{ondes planes, sans pertes, $A_2(0)=0$.}
+  \dessin{Mathématiques/onl_doublage}
+  \voir{onl-accord, onl-quasi-accord, onl-polarisation}
+  \motscles{seconde harmonique, SHG, laser vert, cristal, conversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-accord}{Accord de phase, longueur de cohérence}
+  \nature{formule}
+  \niveau{M}
+  \texte{Faible conversion :}
+  \formule{\eta=\Gamma^2L^2\left(\frac{\sin(\Delta k\,L/2)}{\Delta k\,L/2}\right)^2}
+  \texte{Désaccord : l'énergie va et vient, au mieux sur la longueur de cohérence}
+  \formule{L_c=\frac{\pi}{\abs{\Delta k}}=\frac{\lambda}{4\,\abs{n_{2\omega}-n_\omega}}}
+  \texte{Niobate de lithium, $1064\ \mathrm{nm}$, $n=2{,}156$ et $2{,}234$ : $L_c=3{,}4\ \mu\mathrm m$.}
+  \texte{Obtenir $n_{2\omega}=n_\omega$ : cristal biréfringent, polarisations croisées, réglage par l'angle ou la température.}
+  \condition{conversion faible, ondes planes.}
+  \avec{$\Gamma$ : voir le doublage. Dessin : unité, $I_{2\omega}$ obtenu à $L_c$ avec accord.}
+  \dessin{Mathématiques/onl_accord}
+  \voir{onl-doublage, onl-quasi-accord}
+  \motscles{désaccord, sinus cardinal, biréfringence, longueur de cohérence, walk-off}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-quasi-accord}{Quasi-accord de phase}
+  \nature{formule}
+  \niveau{M}
+  \texte{Retourner le cristal tous les $L_c$ : à chaque fois que l'énergie allait repartir, le signe change.}
+  \colonnes{Domaines}{Pas}{Coefficient}
+  \ligne{Ordre 1}{}{\Lambda=2\,L_c=\frac{2\pi}{\abs{\Delta k}}}{$d_{\mathrm{eff}}=\dfrac2\pi\,d$}
+  \ligne{Ordre $m$ impair, plus larges}{}{\Lambda_m=2\,m\,L_c}{$d_{\mathrm{eff}}=\dfrac{2}{m\pi}\,d$}
+  \texte{Niobate de lithium, $1064\ \mathrm{nm}$ : $\Lambda=6{,}8\ \mu\mathrm m$. Le plus fort coefficient sert, toutes les polarisations parallèles.}
+  \condition{domaines d'égale largeur ; $L\gg\Lambda$.}
+  \avec{$\Lambda$ pas du réseau de domaines ; remplacer $d$ par $d_{\mathrm{eff}}$ dans le rendement du doublage.}
+  \dessin{Mathématiques/onl_quasi_accord}
+  \voir{onl-accord, onl-doublage}
+  \motscles{PPLN, QPM, retournement de domaines, polarisation périodique, réseau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{onl-trois-ondes}{Mélange à trois ondes, Manley-Rowe}
+  \nature{formule}
+  \niveau{M}
+  \texte{$\omega_3=\omega_1+\omega_2$, $\Delta k=k_3-k_1-k_2$, $\abs{a_j}^2$ proportionnel au flux de photons $I_j/\omega_j$ :}
+  \formule{\begin{cases}\dfrac{\dd a_1}{\dd z}=-\ii\kappa\,a_3\,\overline{a_2}\,\e^{-\ii\Delta k\,z}\\[3mm] \dfrac{\dd a_2}{\dd z}=-\ii\kappa\,a_3\,\overline{a_1}\,\e^{-\ii\Delta k\,z}\\[3mm] \dfrac{\dd a_3}{\dd z}=-\ii\kappa\,a_1\,a_2\,\e^{\ii\Delta k\,z}\end{cases}}
+  \colonnes{Grandeur}{Expression}{Sens}
+  \ligne{Photons 1 et 3}{}{\frac{I_1}{\omega_1}+\frac{I_3}{\omega_3}=\text{constante}}{Un photon 3 pour un photon 1}
+  \ligne{Photons 2 et 3}{}{\frac{I_2}{\omega_2}+\frac{I_3}{\omega_3}=\text{constante}}{Un photon 3 pour un photon 2}
+  \ligne{Photons 1 et 2}{}{\frac{I_1}{\omega_1}-\frac{I_2}{\omega_2}=\text{constante}}{Créés par paires}
+  \ligne{Gain paramétrique}{}{I_1(L)=I_1(0)\,\ch^2(\kappa\abs{a_3}L)}{Pompe forte, $\Delta k=0$, $I_2(0)=0$}
+  \texte{Énergie : $\omega_3=\omega_1+\omega_2$. Impulsion : $\vv{k_3}=\vv{k_1}+\vv{k_2}$ à l'accord.}
+  \condition{milieu sans pertes, à $\chi^{(2)}$.}
+  \dessin{Mathématiques/onl_trois_ondes}
+  \voir{onl-doublage, onl-polarisation}
+  \motscles{somme de fréquences, différence de fréquences, amplification paramétrique, OPO, photons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-ondes-couplees}{Ondes couplées, linéaires}
+  \nature{formule}
+  \texte{Deux guides voisins, ou deux modes, dans le même sens :}
+  \formule{\begin{cases}a_1'=-\ii\beta_1\,a_1-\ii\kappa\,a_2\\ a_2'=-\ii\beta_2\,a_2-\ii\kappa\,a_1\end{cases}}
+  \colonnes{Cas}{Puissance passée}{}
+  \ligne{Même sens}{}{\frac{P_2(z)}{P_1(0)}=\frac{\kappa^2}{\kappa^2+\delta^2}\,\sin^2\!\left(\sqrt{\kappa^2+\delta^2}\,z\right)}{}
+  \ligne{Transfert complet, $\delta=0$}{}{L=\frac{\pi}{2\,\kappa}}{}
+  \ligne{Sens opposés, réseau de Bragg}{}{R=\frac{\kappa^2\,\sh^2(sL)}{s^2\,\ch^2(sL)+\delta^2\,\sh^2(sL)}}{}
+  \ligne{Sens opposés, $\delta=0$}{}{R=\th^2(\kappa L)}{}
+  \avec{$\delta=\frac{\beta_1-\beta_2}{2}$ désaccord, même sens. Sens opposés : signes changés dans la seconde équation, $a_1'=-\ii\delta\,a_1-\ii\kappa\,a_2$ et $a_2'=\ii\delta\,a_2+\ii\kappa\,a_1$, $\delta$ écart à la condition de Bragg, $s=\sqrt{\kappa^2-\delta^2}$ ; $\kappa$ réel, en $\mathrm{m^{-1}}$.}
+  \condition{couplage faible devant $\beta$, sans pertes, $a_2(0)=0$ ; sens opposés : rien n'entre par le bout $L$.}
+  \dessin{Mathématiques/onl_ondes_couplees}
+  \voir{fibre-reseau-bragg, oscillateurs-couples}
+  \motscles{coupleur directionnel, modes couplés, réseau de Bragg, battement, transfert de puissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-kerr}{Effet Kerr optique, autofocalisation}
+  \nature{formule}
+  \formule{n=n_0+n_2\,I}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Phase non linéaire}{}{B=\frac{2\pi}{\lambda}\int_0^Ln_2\,I\,\dd z}{Garder $B<1$ à $3$ dans un amplificateur}
+  \ligne{Lentille de Kerr, lame mince}{}{f=\frac{w^2}{4\,n_2\,I_0\,L}}{Faisceau gaussien, près de l'axe}
+  \ligne{Puissance critique}{}{P_{\mathrm{cr}}\simeq0{,}15\,\frac{\lambda^2}{n_0\,n_2}}{Indépendante du rayon}
+  \ligne{Rayon du faisceau}{}{w^2(z)=w_0^2\left[1+\left(1-\frac{P}{P_c}\right)\frac{z^2}{z_R^2}\right]}{$P_c=\dfrac{\lambda^2}{2\pi\,n_0n_2}$}
+  \formule{\begin{array}{c|ccc}&\text{air, }0{,}8\ \mu\mathrm m&\text{silice, }1{,}06\ \mu\mathrm m&\text{CS}_2,\ 1{,}06\ \mu\mathrm m\\ \hline n_2\text{, en }\mathrm{m^2\cdot W^{-1}}\vphantom{\Big|}&3\cdot10^{-23}&2{,}7\cdot10^{-20}&3\cdot10^{-18}\\ P_{\mathrm{cr}}&3\ \mathrm{GW}&4\ \mathrm{MW}&35\ \mathrm{kW}\end{array}}
+  \texte{Au-dessus de $P_{\mathrm{cr}}$ : le faisceau s'effondre, puis filamente ou casse le verre.}
+  \avec{$I$ éclairement, $I_0$ sur l'axe ; $w$ rayon à $\frac{1}{\e^2}$ ; $z_R$ longueur de Rayleigh. La parabole est la loi exacte du rayon quadratique moyen, col en $z=0$ ; le foyer sur l'axe vient avant.}
+  \condition{$n_2>0$, faisceau gaussien, onde continue ou impulsion longue.}
+  \dessin{Mathématiques/onl_autofocalisation}
+  \voir{onl-polarisation, nls-automodulation, gaussien-champ, laser-verrouillage}
+  \motscles{indice non linéaire, intégrale B, puissance critique, filamentation, lentille de Kerr}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-absorbant}{Absorbant saturable}
+  \nature{formule}
+  \texte{Une lumière faible est absorbée, une lumière forte passe.}
+  \colonnes{Cas}{Loi}{}
+  \ligne{Absorption, régime permanent}{}{\alpha=\frac{\alpha_0}{1+I/I_{\mathrm{sat}}}+\alpha_{\mathrm{ns}}}{}
+  \ligne{Lame d'épaisseur $L$}{}{\ln\frac{\mathcal T}{\mathcal T_0}=(1-\mathcal T)\,\frac{I(0)}{I_{\mathrm{sat}}}\qquad\mathcal T_0=\e^{-\alpha_0L}}{}
+  \ligne{Impulsion brève}{}{J(L)=J_{\mathrm{sat}}\,\ln\left[1+\mathcal T_0\left(\e^{J(0)/J_{\mathrm{sat}}}-1\right)\right]}{}
+  \ligne{Énergie de saturation}{}{J_{\mathrm{sat}}=\frac{h\nu}{\sigma}}{}
+  \texte{La loi de l'impulsion vaut aussi pour un amplificateur, avec un gain $G_0>1$ à la place de $\mathcal T_0$ (Frantz-Nodvik).}
+  \avec{$\mathcal T=\frac{I(L)}{I(0)}$ transmission ; $\alpha_{\mathrm{ns}}$ pertes qui ne saturent pas ; $J$ énergie par unité d'aire ; $\sigma$ section efficace. Dessin : $\alpha_0L=1{,}2$.}
+  \condition{milieu homogène ; lame et impulsion : $\alpha_{\mathrm{ns}}=0$ ; impulsion plus courte que le retour à l'équilibre.}
+  \dessin{Mathématiques/onl_absorbant}
+  \voir{laser-saturation, laser-declenche, laser-verrouillage, onde-em-absorption}
+  \motscles{SESAM, blanchiment, profondeur de modulation, impulsions brèves, Frantz-Nodvik}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{onl-maxwell-bloch}{Laser, équations de Maxwell-Bloch}
+  \nature{formule}
+  \niveau{M}
+  \texte{Champ $E$, polarisation $P$, inversion $D$, à résonance, grandeurs réduites :}
+  \formule{\begin{cases}\dot E=-\kappa\,(E-P)\\ \dot P=-\gamma_\perp\,(P-E\,D)\\ \dot D=-\gamma_\parallel\,(D-r+E\,P)\end{cases}}
+  \texte{Éteint : $E=0$, $D=r$. Allumé dès $r>1$ : $D=1$, $E^2=r-1$.}
+  \colonnes{Classe}{Durées}{Ce qui reste}
+  \ligne{A}{\text{A}}{\kappa\ll\gamma_\perp,\,\gamma_\parallel}{$E$ seul : hélium-néon, colorant}
+  \ligne{B}{\text{B}}{\gamma_\parallel\ll\kappa\ll\gamma_\perp}{$E$ et $D$, équations cinétiques : Nd-YAG, diode, fibre}
+  \ligne{C}{\text{C}}{\kappa,\,\gamma_\perp,\,\gamma_\parallel\ \text{comparables}}{Les trois : chaos possible}
+  \texte{Classe A, près du seuil :}
+  \formule{\dot E=\kappa\,(r-1-E^2)\,E}
+  \texte{Même système que Lorenz, avec $\sigma=\frac{\kappa}{\gamma_\perp}$ et $b=\frac{\gamma_\parallel}{\gamma_\perp}$ (Haken). Second seuil, chaos : seulement si $\kappa>\gamma_\perp+\gamma_\parallel$.}
+  \avec{$\kappa$ pertes de la cavité, $\gamma_\perp$ et $\gamma_\parallel$ relaxations, en $\mathrm{s^{-1}}$ ; $r$ pompage rapporté au seuil. Dessin : photons $\Phi\propto E^2$ ; bleu, stable, magenta, instable.}
+  \condition{un seul mode, raie homogène, $\kappa$ taux pour le champ, moitié de celui des photons.}
+  \dessin{Mathématiques/onl_laser_seuil}
+  \voir{laser-equations-cinetiques, laser-relaxation, nonlineaire-lorenz, nonlineaire-bifurcations}
+  \motscles{Lorenz-Haken, classe A, classe B, seuil laser, dynamique des lasers, inversion}
+  \ajout
+\end{fiche}
+
+\Rubrique{Chocs, solitons, fronts et motifs}
+
+\begin{fiche}[large]{edp-non-lineaires}{Grandes équations non linéaires}
+  \nature{formule}
+  \colonnes{Nom}{Équation}{Décrit}
+  \ligne{Burgers}{}{\frac{\dpar u}{\dpar t}+u\,\frac{\dpar u}{\dpar x}=\nu\,\frac{\dpar^2u}{\dpar x^2}}{Choc, trafic, son intense}
+  \ligne{Korteweg-de Vries}{}{\frac{\dpar u}{\dpar t}+6u\,\frac{\dpar u}{\dpar x}+\frac{\dpar^3u}{\dpar x^3}=0}{Soliton, eau peu profonde}
+  \ligne{Schrödinger non linéaire}{}{\frac{\dpar A}{\dpar z}=\ii\,\frac{\beta_2}{2}\,\frac{\dpar^2A}{\dpar T^2}-\ii\,\gamma\,\abs A^2A}{Fibre, condensat}
+  \ligne{Sine-Gordon}{}{\frac{\dpar^2\varphi}{\dpar t^2}-c^2\,\frac{\dpar^2\varphi}{\dpar x^2}+\omega_0^2\sin\varphi=0}{Pendules couplés, jonction Josephson}
+  \ligne{Fisher}{}{\frac{\dpar u}{\dpar t}=D\,\frac{\dpar^2u}{\dpar x^2}+r\,u\,(1-u)}{Front, flamme, invasion}
+  \ligne{Ginzburg-Landau}{}{\frac{\dpar A}{\dpar t}=\mu\,A+(1+\ii c_1)\,\lap A-(1+\ii c_3)\,\abs A^2A}{Toute oscillation près de son seuil}
+  \ligne{Poisson-Boltzmann}{}{\lap\psi=\kappa^2\,\sh\psi}{Ions près d'une paroi}
+  \ligne{Navier-Stokes}{}{\rho\left(\frac{\dpar\vv v}{\dpar t}+(\vv v\cdot\grad)\,\vv v\right)=-\grad p+\eta\,\lap\vv v+\rho\,\vv g}{Fluide, avec $\dive\vv v=0$}
+  \texte{Plus de superposition : la somme de deux solutions n'en est pas une. Dessin : une onde de forme constante pour chacune des quatre.}
+  \dessin{Mathématiques/edp_quatre_ondes}
+  \voir{fluides-navier-stokes, nls-optique, edp-burgers, edp-kdv, edp-sine-gordon, edp-fisher, edp-ginzburg-landau, edp-poisson-boltzmann}
+  \motscles{EDP non linéaire, onde solitaire, tableau des équations, onde progressive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-burgers}{Burgers}
+  \nature{formule}
+  \formule{\frac{\dpar u}{\dpar t}+u\,\frac{\dpar u}{\dpar x}=\nu\,\frac{\dpar^2u}{\dpar x^2}}
+  \texte{Le haut de l'onde rattrape le bas : elle se raidit, puis casse, sauf si la viscosité l'arrête. Choc de forme constante, $u_1$ à gauche, $u_2<u_1$ à droite :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Profil du choc}{}{u=\frac{u_1+u_2}{2}-\frac{u_1-u_2}{2}\,\th\frac{(u_1-u_2)(x-vt)}{4\,\nu}}{}
+  \ligne{Vitesse}{}{v=\frac{u_1+u_2}{2}}{}
+  \ligne{Demi-épaisseur}{}{\frac{4\,\nu}{u_1-u_2}}{}
+  \ligne{Hopf-Cole, retour à la chaleur}{}{u=-\frac{2\,\nu}{\varphi}\,\frac{\dpar\varphi}{\dpar x}\qquad\frac{\dpar\varphi}{\dpar t}=\nu\,\frac{\dpar^2\varphi}{\dpar x^2}}{}
+  \avec{$\nu>0$, en $\mathrm{m^2\cdot s^{-1}}$. Dessin : départ $\e^{-x^2}$, $\nu=0{,}02$, $t^*=1{,}17$ instant du choc sans viscosité.}
+  \dessin{Mathématiques/edp_burgers}
+  \voir{edp-choc, technique-edp-caracteristiques, transfert-gaussienne}
+  \motscles{raidissement, onde de choc, Hopf-Cole, viscosité, déferlement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-choc}{Lois de conservation, vitesse d'un choc}
+  \nature{formule}
+  \formule{\frac{\dpar u}{\dpar t}+\frac{\dpar f(u)}{\dpar x}=0}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse d'une valeur $u$}{}{c(u)=f'(u)}{}
+  \ligne{Instant du choc}{}{t^*=\frac{-1}{\min\limits_x\,\dfrac{\dd}{\dd x}\,c\big(u_0(x)\big)}}{}
+  \ligne{Vitesse du choc}{}{v=\frac{f(u_g)-f(u_d)}{u_g-u_d}}{}
+  \ligne{Choc admis}{}{f'(u_g)>v>f'(u_d)}{}
+  \ligne{Détente, $f'(u_g)<f'(u_d)$}{}{f'(u)=\frac xt\quad\text{en éventail}}{}
+  \texte{Trafic, $f=v_{\max}\,\rho\left(1-\frac{\rho}{\rho_{\max}}\right)$ : le choc est la queue du bouchon ; elle remonte la route si $\rho_g+\rho_d>\rho_{\max}$.}
+  \condition{$f$ convexe ou concave, pour le choc admis et la détente ; choc si $c(u_0)$ décroît quelque part.}
+  \avec{$u_g$, $u_d$ valeurs à gauche et à droite du choc ; $u_0$ profil de départ. Dessin, trafic : pente de la corde, vitesse du choc ; pentes des tangentes, $c(\rho_g)$ et $c(\rho_d)$.}
+  \dessin{Mathématiques/edp_choc}
+  \voir{edp-burgers, technique-edp-caracteristiques, fluides-choc-droit}
+  \motscles{Rankine-Hugoniot, discontinuité, trafic routier, bouchon, entropie, détente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-kdv}{Korteweg-de Vries, soliton}
+  \nature{formule}
+  \formule{\frac{\dpar u}{\dpar t}+6u\,\frac{\dpar u}{\dpar x}+\frac{\dpar^3u}{\dpar x^3}=0}
+  \colonnes{Grandeur}{Expression}{Cas}
+  \ligne{Soliton}{}{u=\frac{v}{2}\ \frac{1}{\ch^2\left(\frac{\sqrt v}{2}\,(x-vt)\right)}}{Équation réduite}
+  \ligne{Vague solitaire}{}{\eta=\frac{a}{\ch^2\left(\frac{x-Vt}{\ell}\right)}}{Canal de profondeur $h$, hauteur $a$}
+  \ligne{Sa vitesse}{}{V=\sqrt{gh}\left(1+\frac{a}{2h}\right)}{$4{,}8\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Sa demi-longueur}{}{\ell=\sqrt{\frac{4\,h^3}{3\,a}}}{$6\ \mathrm m$}
+  \texte{Plus haut : plus rapide et plus étroit. Deux solitons se traversent et gardent leur forme ; seul reste un décalage.}
+  \condition{$v>0$ ; vague longue et basse, $a\ll h\ll\ell$.}
+  \avec{$\eta$ dénivelé de la surface ; valeurs pour $h=2\ \mathrm m$, $a=0{,}3\ \mathrm m$.}
+  \dessin{Mathématiques/edp_kdv}
+  \voir{vague-peu-profonde, technique-edp-onde-progressive, nls-soliton, fluides-ressaut}
+  \motscles{onde solitaire, Russell, tsunami, mascaret, collision de solitons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-sine-gordon}{Sine-Gordon}
+  \nature{formule}
+  \formule{\frac{\dpar^2\varphi}{\dpar t^2}-c^2\,\frac{\dpar^2\varphi}{\dpar x^2}+\omega_0^2\,\sin\varphi=0}
+  \colonnes{Solution}{Expression}{}
+  \ligne{Paroi, un tour de $0$ à $2\pi$}{}{\varphi=4\arctan\exp\left(\frac{x-vt}{\ell}\right)}{}
+  \ligne{Sa largeur}{}{\ell=\frac{c}{\omega_0}\sqrt{1-\frac{v^2}{c^2}}}{}
+  \ligne{Respiration, $0<\omega<\omega_0$}{}{\varphi=4\arctan\left[\frac{\sqrt{\omega_0^2-\omega^2}}{\omega}\ \frac{\sin\omega t}{\ch\left(\sqrt{\omega_0^2-\omega^2}\ x/c\right)}\right]}{}
+  \texte{La paroi se contracte et son énergie croît comme une particule relativiste, en $\frac{1}{\sqrt{1-v^2/c^2}}$. Tour dans l'autre sens : signe $-$ dans l'exponentielle. Respiration : paroi et antiparoi liées. Petits angles : Klein-Gordon.}
+  \condition{$\abs v<c$.}
+  \avec{pendules de pulsation propre $\omega_0$, couplés par un fil de torsion ; $c$ célérité sans pesanteur. Aussi : jonction Josephson, dislocation, paroi magnétique.}
+  \dessin{Mathématiques/edp_sine_gordon}
+  \voir{oscillateurs-chaine, nonlineaire-pendule-exact, edp-lineaires}
+  \motscles{kink, soliton topologique, Josephson, breather, dislocation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-fisher}{Fisher, front qui avance}
+  \nature{formule}
+  \formule{\frac{\dpar u}{\dpar t}=D\,\frac{\dpar^2u}{\dpar x^2}+r\,u\,(1-u)}
+  \texte{L'état $u=1$ envahit $u=0$. Épaisseur du front : quelques $\sqrt{D/r}$.}
+  \colonnes{Réaction}{Front}{Vitesse}
+  \ligne{Fisher, $r\,u\,(1-u)$}{}{\text{profil sans forme simple}}{$v=2\,\sqrt{r\,D}$}
+  \ligne{Fisher, profil exact}{}{u=\frac{1}{\left[1+\exp\left(\sqrt{\frac{r}{6D}}\,(x-vt)\right)\right]^2}}{$v=5\,\sqrt{\dfrac{r\,D}{6}}$}
+  \ligne{Bistable, $r\,u\,(1-u)(u-s)$}{}{u=\frac{1}{1+\exp\left(\sqrt{\frac{r}{2D}}\,(x-vt)\right)}}{$v=(1-2s)\,\sqrt{\dfrac{r\,D}{2}}$}
+  \texte{Bistable : une seule vitesse, et un seuil $s$ à franchir (influx nerveux).}
+  \condition{$0\leq u\leq1$ ; vitesse $2\sqrt{rD}$ si le départ est nul assez loin, approchée par en dessous.}
+  \avec{$r$ taux de croissance, en $\mathrm{s^{-1}}$ ; $D$ diffusion ; $0<s<1$. Dessin : Fisher, départ d'une petite bosse.}
+  \dessin{Mathématiques/edp_fisher}
+  \voir{equadiff-logistique, diffusion-point-source, technique-edp-onde-progressive}
+  \motscles{KPP, invasion, flamme, réaction-diffusion, influx nerveux, onde progressive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-ginzburg-landau}{Ginzburg-Landau}
+  \nature{formule}
+  \niveau{M}
+  \texte{Amplitude lente d'une oscillation près de son seuil, unités réduites :}
+  \formule{\frac{\dpar A}{\dpar t}=\mu\,A+(1+\ii c_1)\,\lap A-(1+\ii c_3)\,\abs A^2A}
+  \colonnes{Solution}{Expression}{}
+  \ligne{Onde plane}{}{A=\sqrt{\mu-q^2}\ \e^{\ii(\omega t-qx)}}{}
+  \ligne{Sa pulsation}{}{\omega=-c_3\,\mu+(c_3-c_1)\,q^2}{}
+  \ligne{Paroi, cas réel}{}{A=\sqrt\mu\ \th\left(x\,\sqrt{\frac\mu2}\right)}{}
+  \ligne{Temps, longueur}{}{\frac{1}{\mu}\qquad\frac{1}{\sqrt\mu}}{}
+  \texte{Toutes les ondes planes sont instables, turbulence de phase, si $1+c_1c_3<0$ (Benjamin-Feir).}
+  \texte{$c_1=c_3=0$ : supraconducteur, transition de phase. $c_1$, $c_3\to\infty$ : Schrödinger non linéaire. Laser à modes verrouillés : même équation, avec gain, pertes, dispersion et Kerr.}
+  \condition{$\mu>0$, $q^2<\mu$.}
+  \avec{$\mu$ écart au seuil ; $c_1$ dispersion, $c_3$ décalage non linéaire de fréquence. Dessin : $\mu=1$, $c_1=0$, $c_3=1{,}2$, à gauche noir pour $-1$, à droite noir pour $0$, blanc pour $1$.}
+  \dessin{Mathématiques/nonlineaire_ginzburg}
+  \voir{nonlineaire-bifurcations, technique-nonlineaire-moyenne, nls-optique}
+  \motscles{équation d'amplitude, onde spirale, supraconductivité, défauts, Benjamin-Feir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-poisson-boltzmann}{Poisson-Boltzmann, double couche}
+  \nature{formule}
+  \texte{Ions $\pm z$ à l'équilibre thermique, potentiel réduit $\psi=\frac{z\,e\,V}{k_BT}$ :}
+  \formule{\lap\psi=\kappa^2\,\sh\psi\qquad\frac1\kappa=\sqrt{\frac{\varepsilon\,k_BT}{2\,z^2e^2\,n_0}}}
+  \colonnes{Cas}{Solution}{}
+  \ligne{Faible potentiel, plan}{}{\psi=\psi_s\,\e^{-\kappa x}}{}
+  \ligne{Faible potentiel, sphère $a$}{}{\psi=\psi_s\,\frac ar\,\e^{-\kappa(r-a)}}{}
+  \ligne{Exact, plan (Gouy-Chapman)}{}{\th\frac\psi4=\th\frac{\psi_s}{4}\ \e^{-\kappa x}}{}
+  \ligne{Charge de la surface (Grahame)}{}{\sigma=\sqrt{8\,\varepsilon\,k_BT\,n_0}\ \sh\frac{\psi_s}{2}}{}
+  \ligne{Concentrations}{}{n_\pm=n_0\,\e^{\mp\psi}}{}
+  \texte{Eau, $25\ ^\circ\mathrm{C}$, sel $1:1$ de concentration $C$ en $\mathrm{mol\cdot L^{-1}}$ : $\frac1\kappa=\frac{0{,}304}{\sqrt C}\ \mathrm{nm}$, soit $0{,}96\ \mathrm{nm}$ à $0{,}1$.}
+  \condition{ions ponctuels, un seul $z$. Linéariser : $\abs{V}\ll\frac{k_BT}{z\,e}$, $25{,}7\ \mathrm{mV}$ pour $z=1$.}
+  \avec{$n_0$ ions de chaque signe par unité de volume, loin ; $\varepsilon$ permittivité du milieu ; $\psi_s$ à la surface. Dessin : $\psi_s=5$.}
+  \dessin{Mathématiques/nonlineaire_poisson_boltzmann}
+  \voir{onde-em-debye, solution-debye-huckel, electrostatique-poisson}
+  \motscles{longueur de Debye, électrolyte, colloïde, écrantage, Gouy-Chapman}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{edp-turing}{Motifs de Turing}
+  \nature{formule}
+  \niveau{M}
+  \formule{\begin{cases}\dfrac{\dpar u}{\dpar t}=f(u,v)+D_u\,\lap u\\[3mm] \dfrac{\dpar v}{\dpar t}=g(u,v)+D_v\,\lap v\end{cases}}
+  \texte{L'équilibre, stable sans diffusion, devient instable avec elle :}
+  \colonnes{Condition}{Expression}{}
+  \ligne{Stable sans diffusion}{}{f_u+g_v<0\qquad f_ug_v-f_vg_u>0}{}
+  \ligne{Instable avec elle}{}{D_vf_u+D_ug_v>2\sqrt{D_uD_v\,(f_ug_v-f_vg_u)}}{}
+  \ligne{Écart entre taches ou rayures}{}{\ell=\frac{2\pi}{k_c}\qquad k_c^4=\frac{f_ug_v-f_vg_u}{D_uD_v}}{}
+  \texte{Il faut un activateur $u$ lent et un inhibiteur $v$ qui diffuse plus vite.}
+  \avec{$f_u=\frac{\dpar f}{\dpar u}$, etc., à l'équilibre ; $\ell$ exacte au seuil. Dessin, modèle de Schnakenberg : $f=a-u+u^2v$, $g=b-u^2v$, $D_u=1$, $D_v=20$, $a=0{,}05$, $b=1$ puis $1{,}6$ ; clair où $u$ est grand.}
+  \dessin{Mathématiques/nonlineaire_turing}
+  \voir{equadiff-stabilite, nonlineaire-bifurcations, edp-fisher}
+  \motscles{réaction-diffusion, morphogenèse, activateur, inhibiteur, pelage, rayures}
+  \ajout
+\end{fiche}
+
+\Rubrique{Résolution numérique}
+
+\begin{fiche}[large]{edp-schemas}{Schémas aux différences finies}
+  \nature{formule}
+  \texte{Grille $x_j=j\,\Delta x$, $t_n=n\,\Delta t$ ; $u_j^n$ valeur approchée ; $\delta^2u_j=u_{j+1}-2u_j+u_{j-1}$.}
+  \colonnes{Équation, schéma}{Récurrence}{Stable si}
+  \ligne{Chaleur, explicite}{}{u_j^{n+1}=u_j^n+s\,\delta^2u_j^n}{$s\leq\dfrac12$}
+  \ligne{Chaleur, implicite}{}{u_j^{n+1}-s\,\delta^2u_j^{n+1}=u_j^n}{Toujours}
+  \ligne{Chaleur, Crank-Nicolson}{}{u_j^{n+1}-\frac s2\,\delta^2u_j^{n+1}=u_j^n+\frac s2\,\delta^2u_j^n}{Toujours, erreur en $\Delta t^2$}
+  \ligne{Onde, saute-mouton}{}{u_j^{n+1}=2u_j^n-u_j^{n-1}+C^2\,\delta^2u_j^n}{$C\leq1$}
+  \ligne{Transport, décentré amont}{}{u_j^{n+1}=u_j^n-C\,(u_j^n-u_{j-1}^n)}{$0\leq C\leq1$}
+  \ligne{Laplace, itéré}{}{u_{i,j}=\frac{u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}}{4}}{Converge, lentement}
+  \formule{s=\frac{D\,\Delta t}{\Delta x^2}\qquad C=\frac{c\,\Delta t}{\Delta x}}
+  \texte{Critère de Von Neumann : porter $u_j^n=g^n\,\e^{-\ii kj\Delta x}$, exiger $\abs g\leq1$ pour tout $k$. Chaleur explicite :}
+  \formule{g=1-4\,s\,\sin^2\frac{k\,\Delta x}{2}}
+  \texte{$C\leq1$, condition de Courant : l'onde ne saute pas plus d'une maille par pas. Chaleur explicite à $d$ dimensions : $s\leq\frac{1}{2d}$. Implicite : un système tridiagonal par pas.}
+  \dessin{Mathématiques/edp_schemas}
+  \voir{equadiff-euler-schema, derivation-approximation, nls-pas-fractionnes}
+  \motscles{CFL, Courant, Crank-Nicolson, stabilité numérique, Von Neumann, simulation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques classiques de calcul}
+
+\begin{fiche}{technique-edp-onde-progressive}{Chercher une onde progressive}
+  \nature{méthode}
+  \texte{Poser $u(x,t)=U(\xi)$, $\xi=x-vt$ : $\frac{\dpar}{\dpar x}\to\frac{\dd}{\dd\xi}$, $\frac{\dpar}{\dpar t}\to-v\,\frac{\dd}{\dd\xi}$. Il reste une équation différentielle.}
+  \texte{Exemple, Korteweg-de Vries, onde nulle à l'infini, intégrée deux fois :}
+  \formule{U''=v\,U-3\,U^2}
+  \formule{\frac{U'^2}{2}+W(U)=0\qquad W(U)=U^3-\frac v2\,U^2}
+  \texte{Une bille dans le relief $W$, partie du sommet $U=0$ : elle va jusqu'à $\frac v2$ et revient. Hauteur du soliton : $\frac v2$.}
+  \texte{Aller et retour : bosse. D'un sommet à un autre de même hauteur : paroi. Avec frottement : front, choc.}
+  \dessin{Mathématiques/edp_bille}
+  \voir{edp-kdv, edp-fisher, equadiff-integrale-premiere}
+  \motscles{onde solitaire, réduction, repère mobile, analogie mécanique, soliton}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-edp-similitude}{Chercher une solution autosemblable}
+  \nature{méthode}
+  \texte{Aucune longueur imposée : le profil garde sa forme et change d'échelle.}
+  \formule{u(x,t)=t^{-a}\,F(\xi)\qquad\xi=\frac{x}{t^b}}
+  \texte{1. L'équation fixe un lien entre $a$ et $b$. 2. La quantité conservée donne l'autre. 3. Résoudre pour $F$.}
+  \texte{Chaleur, quantité conservée : $a=b=\frac12$, $F=\e^{-\xi^2/4D}$. Chaleur, bord imposé : $a=0$, $b=\frac12$, fonction erreur.}
+  \texte{Milieu poreux, $\frac{\dpar u}{\dpar t}=\frac{\dpar^2(u^2)}{\dpar x^2}$ : $a=b=\frac13$, front net, au contraire de la chaleur (Barenblatt).}
+  \formule{u=\frac{1}{t^{1/3}}\left(C-\frac{x^2}{12\,t^{2/3}}\right)\ \text{si positif},\quad0\text{ sinon}}
+  \avec{$C$ fixée par la quantité $\int u\,\dd x$. Dessin : $C=1$.}
+  \dessin{Mathématiques/edp_similitude}
+  \voir{transfert-gaussienne, transfert-face-imposee, fluides-couche-limite}
+  \motscles{autosimilaire, analyse dimensionnelle, Barenblatt, loi d'échelle, front}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-edp-caracteristiques}{Suivre les caractéristiques}
+  \nature{méthode}
+  \texte{Premier ordre, $\frac{\dpar u}{\dpar t}+c\,\frac{\dpar u}{\dpar x}=s$, où $c$ et $s$ dépendent de $x$, $t$, $u$ :}
+  \formule{\text{sur}\quad\frac{\dd x}{\dd t}=c,\qquad\frac{\dd u}{\dd t}=s}
+  \texte{1. Partir du point $x_0$ avec $u_0(x_0)$. 2. Résoudre ces deux équations. 3. Éliminer $x_0$.}
+  \texte{$c=x$, $s=0$ : $x=x_0\,\e^t$, donc $u(x,t)=u_0(x\,\e^{-t})$.}
+  \texte{Burgers sans viscosité, $c=u$ : droites parcourues à la vitesse $u_0(x_0)$, solution implicite}
+  \formule{u=u_0(x-u\,t)}
+  \texte{Elles se croisent en $t^*=-\frac{1}{\min u_0'}$ : naissance d'un choc.}
+  \dessin{Mathématiques/edp_caracteristiques}
+  \voir{variables-edp-changement, edp-choc, edp-burgers}
+  \motscles{équation de transport, premier ordre, croisement, droites caractéristiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-edp-changement-fonction}{Faire disparaitre un terme}
+  \nature{méthode}
+  \texte{Un bon changement ramène à la chaleur ou à d'Alembert.}
+  \colonnes{Terme gênant}{Poser}{Il reste}
+  \ligne{Pertes, $-\lambda u$}{}{u=\e^{-\lambda t}\,w}{L'équation sans pertes}
+  \ligne{Entrainement, $v\,\dfrac{\dpar u}{\dpar x}$}{}{\xi=x-vt}{La diffusion seule}
+  \ligne{Laplacien sphérique}{}{u=\frac{w(r,t)}{r}}{$\lap u=\dfrac1r\,\dfrac{\dpar^2w}{\dpar r^2}$}
+  \ligne{Amortissement, $2\gamma\,\dfrac{\dpar u}{\dpar t}$}{}{u=\e^{-\gamma t}\,w}{Klein-Gordon, $\omega_0^2=-\gamma^2$}
+  \ligne{Diffusion en $D(t)$}{}{\tau=\int_0^tD(s)\,\dd s}{$\dfrac{\dpar u}{\dpar\tau}=\lap u$}
+  \ligne{Burgers, $u\,\dfrac{\dpar u}{\dpar x}$}{}{u=-2\nu\,\frac{\dpar\ln\varphi}{\dpar x}}{Chaleur pour $\varphi$}
+  \condition{coefficients constants, sauf $D(t)$, qui ne dépend que du temps.}
+  \voir{variables-edp-changement, onde-em-spherique, edp-burgers, diffusion-disparition}
+  \motscles{changement de variable, changement de fonction, réduction, simplifier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-edp-adimensionner}{Réduire une équation}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{1. Écrire chaque grandeur comme une échelle fois un nombre : $x=L\,\hat x$, $t=\tau\,\hat t$, $u=U\,\hat u$. 2. Choisir les échelles pour que le plus de coefficients possible vaillent $1$. 3. Ceux qui restent sont les vrais paramètres.}
+  \texte{Exemple, $\frac{\dpar u}{\dpar t}=D\,\frac{\dpar^2u}{\dpar x^2}+r\,u\left(1-\frac uK\right)$ : trois paramètres, puis aucun.}
+  \formule{U=K\qquad\tau=\frac1r\qquad L=\sqrt{\frac Dr}\ \Rightarrow\ \frac{\dpar\hat u}{\dpar\hat t}=\frac{\dpar^2\hat u}{\dpar\hat x^2}+\hat u\,(1-\hat u)}
+  \texte{Sans résoudre : temps en $\frac1r$, épaisseur en $\sqrt{\frac Dr}$, vitesse en $\sqrt{rD}$.}
+  \voir{edp-fisher, fluides-nombres, analyse-dimensionnelle}
+  \motscles{adimensionner, échelles, nombre sans dimension, ordre de grandeur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-nonlineaire-isoclines}{Tracer un portrait de phase}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{$x'=f(x,y)$, $y'=g(x,y)$ :}
+  \texte{1. Tracer les \textbf{isoclines nulles} : $f=0$, traversée à la verticale ; $g=0$, à l'horizontale.}
+  \texte{2. Leurs croisements sont les équilibres ; la jacobienne donne leur nature.}
+  \texte{3. Entre elles, les signes de $f$ et $g$ donnent la direction des flèches, à un quart de tour près.}
+  \texte{4. Tracer quelques trajectoires, qui ne se coupent jamais, et celles qui entrent au col : elles séparent les bassins.}
+  \texte{Exemple, deux espèces en compétition :}
+  \formule{\begin{cases}x'=x\,(3-x-2y)\\ y'=y\,(2-x-y)\end{cases}}
+  \texte{$(0\,;0)$ repousse, $(3\,;0)$ et $(0\,;2)$ attirent, $(1\,;1)$ est un col : une espèce élimine l'autre, le départ décide.}
+  \dessin{Mathématiques/nonlineaire_isoclines}
+  \voir{equadiff-stabilite, equadiff-stabilite-lineaire, variables-jacobienne, point-portrait-phase}
+  \motscles{nullclines, plan de phase, bassin d'attraction, compétition, séparatrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-nonlineaire-moyenne}{Moyenner sur une période}
+  \nature{méthode}
+  \texte{Oscillateur presque harmonique, $\ddot x+x=\varepsilon\,h(x,\dot x)$ : chercher $x=a\cos(t+\varphi)$, avec $a$ et $\varphi$ lents.}
+  \formule{\dot a=-\frac{\varepsilon}{2\pi}\int_0^{2\pi}h\,\sin s\,\dd s}
+  \formule{\dot\varphi=-\frac{\varepsilon}{2\pi\,a}\int_0^{2\pi}h\,\cos s\,\dd s}
+  \texte{où $h=h(a\cos s,\,-a\sin s)$. Van der Pol, $h=(1-x^2)\,\dot x$ :}
+  \formule{\dot a=\frac{\varepsilon\,a}{2}\left(1-\frac{a^2}{4}\right)}
+  \formule{a(t)=\frac{2}{\sqrt{1+\left(\frac{4}{a_0^2}-1\right)\e^{-\varepsilon t}}}\to2}
+  \texte{Duffing, $h=-x^3$ : $\dot a=0$ et $\dot\varphi=\frac{3\,\varepsilon a^2}{8}$, la fréquence change avec l'amplitude.}
+  \condition{$\abs\varepsilon\ll1$ ; valable jusqu'à $t\sim\frac{1}{\abs\varepsilon}$.}
+  \avec{$a_0=a(0)$. Dessin : van der Pol, $\varepsilon=0{,}1$, $a_0=0{,}3$.}
+  \dessin{Mathématiques/nonlineaire_moyenne}
+  \voir{nonlineaire-van-der-pol, nonlineaire-duffing}
+  \motscles{Krylov-Bogolioubov, échelles multiples, enveloppe lente, équation d'amplitude}
+  \ajout
+\end{fiche}

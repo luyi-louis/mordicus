@@ -1,0 +1,209 @@
+% Assemblages et guidages : ajustements, encastrement, vis, clavettes, roulements, paliers, étanchéité. Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Sciences industrielles}{Conception}{Assemblages et guidages}
+\Rubrique{Ajustements}
+\begin{fiche}{conception-ajustement}{Jeu et serrage d'un ajustement}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Sens}
+  \ligne{Jeu maximal}{}{ES-ei}{alésage le plus grand, arbre le plus petit}
+  \ligne{Jeu minimal}{}{EI-es}{négatif : c'est un serrage}
+  \ligne{Tolérance de l'ajustement}{}{IT_{\text{alésage}}+IT_{\text{arbre}}}{jeu maximal moins jeu minimal}
+  \texte{\textbf{$\varnothing20$ H7/g6} : alésage $^{+21}_{0}$, arbre $^{-7}_{-20}$, en µm. Jeu de $7$ à $41$ µm : l'arbre tourne.}
+  \texte{\textbf{$\varnothing20$ H7/p6} : arbre $^{+35}_{+22}$. Jeu de $-35$ à $-1$ µm : toujours serré.}
+  \avec{$ES$, $EI$ écarts supérieur et inférieur de l'alésage (majuscules) ; $es$, $ei$ ceux de l'arbre (minuscules) ; $IT$ intervalle de tolérance.}
+  \dessin{SI/ajustement_h7}
+  \voir{conception-ajustements-usuels, conception-tolerance}
+  \motscles{H7g6, H7p6, alésage, arbre, tolérance, cote}
+  \ajout
+\end{fiche}
+\begin{fiche}{conception-ajustements-usuels}{Ajustements usuels}
+  \nature{formule}
+  \colonnes{Usage}{Ajustement}{Montage}
+  \ligne{Tourne librement}{}{\text{H8/f7}}{palier lisse graissé}
+  \ligne{Glisse ou tourne avec précision}{}{\text{H7/g6}}{à la main}
+  \ligne{Se centre, se démonte}{}{\text{H7/h6}}{à la main ; jeu nul possible}
+  \ligne{Se positionne sans jeu sensible}{}{\text{H7/m6}}{au maillet ; pions de centrage}
+  \ligne{Transmet un petit effort}{}{\text{H7/p6}}{à la presse}
+  \ligne{Transmet un couple}{}{\text{H7/s6}}{à la presse, ou alésage chauffé}
+  \texte{Alésage $H$ : écart inférieur nul. On garde l'alésage, fait à l'outil, et l'on choisit l'arbre.}
+  \voir{conception-ajustement}
+  \motscles{jeu, serrage, incertain, frettage, emmanchement, pion}
+\end{fiche}
+\begin{fiche}{conception-tolerance}{Largeur d'une tolérance}
+  \nature{formule}
+  \niveau{L2}
+  \formule{i=0{,}45\,\sqrt[3]{D}+0{,}001\,D}
+  \formule{\begin{array}{c|ccccccc} \text{Qualité} & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\ \hline IT/i & 7 & 10 & 16 & 25 & 40 & 64 & 100 \end{array}}
+  \texte{De $18$ à $30$ mm : $D=\sqrt{18\times30}=23{,}2$ mm, $i=1{,}31$ µm, donc $IT7=21$ µm. Cinq qualités de plus : dix fois plus large.}
+  \avec{$i$ en µm, $D$ en mm, moyenne géométrique des bornes de la tranche.}
+  \condition{jusqu'à $500$ mm. Rectifier : qualité $5$ ou $6$. Tourner, fraiser : $7$ à $9$. Percer : $10$ à $12$.}
+  \voir{procedes-qualites}
+  \motscles{IT7, ISO 286, tranche, qualité, rugosité}
+  \ajout
+\end{fiche}
+\Rubrique{Encastrement}
+\begin{fiche}{conception-vis}{Serrer une vis}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Couple à la clé pour tendre la vis de $F_0$ :}
+  \formule{C\simeq F_0\,(0{,}16\,p+0{,}58\,\mu\,d_2+\mu\,r_m)}
+  \texte{À peine huilée, $\mu\simeq0{,}15$ : $C\simeq0{,}2\,F_0\,d$. M10, $F_0=25$ kN : $C\simeq50$ N·m. Le pas ne prend qu'un dixième du couple ; le reste part en frottement.}
+  \texte{\textbf{Bien graissée}, $\mu\simeq0{,}10$ : $C\simeq0{,}14\,F_0\,d$, soit $35$ N·m. Lui en mettre $50$ la fait dépasser $R_e$.}
+  \texte{Tenir par adhérence, $n$ vis, une surface de contact :}
+  \formule{T\leq n\,f\,F_0}
+  \avec{$p$ pas, $d_2$ diamètre sur flancs, $r_m$ rayon moyen sous la tête, $d$ diamètre nominal, en m ; $\mu$ frottement au filet et sous la tête ; $f$ adhérence entre les pièces ; $T$ effort transversal, en N. Dans $T$, prendre la tension $F_0$ la plus faible : à la clé, elle varie d'un quart à un tiers.}
+  \condition{classe $8.8$ : $R_m=800$ MPa, $R_e=0{,}8\times800=640$ MPa. Implanter sur une longueur $d$ dans l'acier, $1{,}5\,d$ dans la fonte, $2\,d$ dans l'aluminium.}
+  \dessin{SI/vis_couple}
+  \voir{frottement-vis, rdm-assemblages}
+  \motscles{couple de serrage, précontrainte, classe 8.8, boulon, goujon, implantation}
+  \ajout
+\end{fiche}
+\begin{fiche}{conception-clavette}{Longueur d'une clavette}
+  \nature{formule}
+  \niveau{L2}
+  \formule{p=\frac{4\,C}{d\,h\,\ell}\leq p_{adm}\ \Rightarrow\ \ell\geq\frac{4\,C}{d\,h\,p_{adm}}}
+  \texte{Arbre de $30$ mm, clavette $8\times7$, $C=100$ N·m, $p_{adm}=80$ MPa : $\ell\geq24$ mm. Elle a $4$ mm dans l'arbre et $3$ dans le moyeu : sur ces $3$ mm, il en faut $28$.}
+  \texte{Le matage des flancs limite presque toujours avant le cisaillement.}
+  \avec{$C$ couple, en N·mm si les longueurs sont en mm et $p$ en MPa ; $d$ diamètre de l'arbre ; $h$ hauteur de la clavette, comptée à moitié dans l'arbre ; $\ell$ longueur utile ; $p_{adm}$ de $40$ à $100$ MPa pour un moyeu fixe, bien moins s'il glisse sous charge.}
+  \dessin{SI/clavette}
+  \voir{rdm-assemblages}
+  \motscles{matage, moyeu, rainure, pression admissible, arbre}
+  \ajout
+\end{fiche}
+\begin{fiche}{conception-centrages}{Mise en position : court ou long}
+  \nature{propriété}
+  \texte{Une liaison encastrement se fait en deux temps : \textbf{mise en position} (les surfaces en contact), puis \textbf{maintien en position} (ce qui serre).}
+  \colonnes{Contact}{Degrés supprimés}{Montage}
+  \ligne{Centrage court}{}{2}{$\frac LD\leq0{,}5$ environ ; il lui faut un grand appui plan.}
+  \ligne{Centrage long}{}{4}{$\frac LD\geq1$ environ ; un épaulement suffit pour buter.}
+  \ligne{Appui plan}{}{3}{Large devant l'épaisseur.}
+  \texte{Appui plan et centrage court : $3+2=5$. Il reste une rotation, que l'adhérence, un pion ou une clavette supprime.}
+  \avec{$L$ longueur du contact, $D$ son diamètre. Entre les deux, on évite.}
+  \condition{appui plan \textbf{et} centrage long : $7$ degrés pour $5$, hyperstatique ; il faut une perpendicularité serrée.}
+  \dessin[13cm]{SI/centrages}
+  \voir{liaison-serie-parallele, conception-encastrement}
+  \motscles{MIP, MAP, appui plan, épaulement, bride, hyperstatique}
+\end{fiche}
+\begin{fiche}{conception-encastrement}{Choisir une liaison encastrement}
+  \nature{définition}
+  \colonnes{Mise en position}{Maintien}{Quand}
+  \ligne{Appui plan, centrage court}{}{\text{vis}}{Brides, couvercles. L'adhérence porte l'effort dans le plan.}
+  \ligne{Appui plan, deux pions}{}{\text{vis}}{Contour compliqué : carters.}
+  \ligne{Cylindre, épaulement, clavette}{}{\text{vis ou écrou en bout}}{Roue ou poulie sur un arbre.}
+  \ligne{Cylindre fendu}{}{\text{pincement par vis}}{Réglable. Petits efforts.}
+  \ligne{Cylindre serré}{}{\text{frettage}}{Ni clavette ni vis. Difficile à démonter.}
+  \texte{Non démontable : soudage, collage, rivetage.}
+  \texte{Arrêt axial, de l'effort le plus faible au plus fort : vis de pression, anneau élastique, écrou, épaulement. Couple : goupille, clavette, cannelures.}
+  \voir{conception-centrages, conception-vis, conception-clavette}
+  \motscles{frettage, pincement, goupille, circlips, cannelures, démontable}
+\end{fiche}
+\begin{fiche}{conception-visserie}{Vis, boulon, goujon}
+  \nature{définition}
+  \colonnes{Montage}{Ce qui est taraudé}{Quand}
+  \ligne{Vis d'assemblage}{}{\text{la dernière pièce}}{Accès d'un seul côté.}
+  \ligne{Boulon}{}{\text{l'écrou seul}}{Accès des deux côtés. Rien à tarauder dans les pièces.}
+  \ligne{Goujon}{}{\text{la dernière pièce}}{Implanté une fois pour toutes ; pièce en matériau tendre.}
+  \texte{La pièce du dessus a toujours un trou lisse, plus grand que la vis. Sans ce jeu, la vis ne serre rien.}
+  \texte{Contre le desserrage : écrou freiné, frein-filet, contre-écrou, et surtout assez de tension.}
+  \dessin[13cm]{SI/visserie}
+  \voir{conception-vis}
+  \motscles{taraudage, trou lisse, écrou, contre-écrou, frein filet}
+\end{fiche}
+\Rubrique{Guidage en rotation}
+\begin{fiche}{conception-duree-roulement}{Durée d'un roulement chargé en biais}
+  \nature{formule}
+  \niveau{L2}
+  \formule{P=X\,F_r+Y\,F_a}
+  \formule{L_{10h}=\frac{10^6}{60\,N}\left(\frac CP\right)^n}
+  \texte{$C=20$ kN, $P=2$ kN, billes, $1500$ tr/min : $1000$ millions de tours, $11\,100$ h. Doubler la charge divise la durée par $8$.}
+  \avec{$F_r$, $F_a$ charges radiale et axiale ; $X$, $Y$ lus au catalogue, $1$ et $0$ si l'axial est faible ; $C$ charge de base ; $N$ en tr/min ; $n=3$ pour des billes, $\frac{10}{3}$ pour des rouleaux.}
+  \condition{$90\,\%$ des roulements dépassent cette durée ; charge et vitesse constantes.}
+  \voir{roulement-billes, contact-hertz}
+  \motscles{L10, charge équivalente, charge dynamique, catalogue, fiabilité}
+  \ajout
+\end{fiche}
+\begin{fiche}{conception-coussinet}{Coussinet : pression et vitesse}
+  \nature{formule}
+  \niveau{L2}
+  \formule{p=\frac{F}{D\,L}\leq p_{max}\qquad V=\frac{\pi\,D\,N}{60}\leq V_{max}}
+  \formule{p\,V\leq(p\,V)_{max}}
+  \texte{Le produit $pV$ mesure la chaleur du frottement par unité de surface. Bronze fritté huilé : $(pV)_{max}$ autour de $1{,}8\ \mathrm{MPa\cdot m\cdot s^{-1}}$.}
+  \avec{$F$ charge radiale, en N ; $D$ diamètre de l'arbre, $L$ longueur du coussinet : en mm pour $p$ en MPa, $D$ en m pour $V$ en $\mathrm{m\cdot s^{-1}}$ ; $N$ en tr/min.}
+  \condition{pression supposée uniforme sur la surface projetée $D\,L$.}
+  \voir{lubrification-palier, conception-guidages}
+  \motscles{palier lisse, bronze fritté, PTFE, facteur PV, échauffement}
+  \ajout
+\end{fiche}
+\begin{fiche}{conception-bagues}{Quelle bague serrer}
+  \nature{propriété}
+  \texte{La bague qui \textbf{tourne par rapport à la charge} se monte serrée. Sinon elle roule dans son logement et l'use. L'autre se monte glissante.}
+  \colonnes{Cas}{Bague serrée}{Tolérances}
+  \ligne{Arbre tournant, charge fixe}{}{\text{intérieure}}{arbre k6 ou m6, logement H7}
+  \ligne{Moyeu tournant, charge fixe}{}{\text{extérieure}}{logement N7 ou P7, arbre g6 ou h6}
+  \texte{Poulie sur son arbre moteur : premier cas. Roue avant d'un vélo : second.}
+  \dessin{SI/roulement_bagues}
+  \voir{conception-ajustements-usuels, conception-montage-roulements}
+  \motscles{arbre tournant, moyeu tournant, bague intérieure, alésage tournant}
+\end{fiche}
+\begin{fiche}{conception-montage-roulements}{Arrêts axiaux de deux roulements}
+  \nature{propriété}
+  \texte{\textbf{Roulements rigides à billes, montage fixe et libre.} Les deux bagues serrées sont arrêtées des deux côtés, soit quatre arrêts. Des deux autres, une seule est arrêtée des deux côtés, soit deux arrêts ; l'autre coulisse et laisse l'arbre se dilater.}
+  \texte{\textbf{Roulements à contact oblique}, par paire et en opposition :}
+  \colonnes{Montage}{Bagues réglées}{Quand}
+  \ligne{En X, ou direct}{}{\text{extérieures}}{Arbre tournant. Simple à régler.}
+  \ligne{En O, ou indirect}{}{\text{intérieures}}{Moyeu tournant, charge en porte-à-faux : les centres de poussée s'écartent, l'ensemble est plus raide.}
+  \texte{Un épaulement, un anneau élastique, un écrou à encoches, une entretoise ou un couvercle font un arrêt.}
+  \dessin[13cm]{SI/roulements_x_o}
+  \voir{conception-bagues, liaison-cas-types}
+  \motscles{montage en X, montage en O, contact oblique, rouleaux coniques, dilatation}
+\end{fiche}
+\begin{fiche}{conception-types-roulements}{Types de roulements}
+  \nature{définition}
+  \colonnes{Type}{Charges}{Remarque}
+  \ligne{Rigide à billes}{}{\text{radiale, un peu axiale}}{Le moins cher. À essayer d'abord.}
+  \ligne{À billes à contact oblique}{}{\text{radiale et axiale, un seul sens}}{Par paire.}
+  \ligne{À rouleaux coniques}{}{\text{radiale et axiale fortes}}{Par paire. Moyeux, réducteurs.}
+  \ligne{À rouleaux cylindriques}{}{\text{radiale forte}}{Charge axiale nulle ou faible, selon les épaulements.}
+  \ligne{À rotule}{}{\text{radiale, un peu axiale}}{Accepte un défaut d'alignement de $2$ à $3^\circ$.}
+  \ligne{À aiguilles}{}{\text{radiale}}{Très peu encombrant.}
+  \ligne{Butée à billes}{}{\text{axiale seule}}{Vitesse limitée.}
+  \voir{conception-duree-roulement, contact-hertz}
+  \motscles{billes, rouleaux, aiguilles, rotule, butée}
+\end{fiche}
+\begin{fiche}{conception-guidages}{Quatre façons de guider en rotation}
+  \nature{définition}
+  \colonnes{Solution}{Frottement}{Quand}
+  \ligne{Contact direct}{}{0{,}1\ \text{à}\ 0{,}3}{Lent, peu chargé, bon marché.}
+  \ligne{Coussinet}{}{0{,}04\ \text{à}\ 0{,}2}{Silencieux, peu encombrant.}
+  \ligne{Roulements}{}{0{,}001\ \text{à}\ 0{,}005}{Précis, rapides, chargés.}
+  \ligne{Palier hydrodynamique}{}{0{,}001\ \text{à}\ 0{,}01}{L'huile porte l'arbre. Turbines, vilebrequins.}
+  \voir{conception-coussinet, lubrification-palier}
+  \motscles{pivot, palier, coussinet, frottement, bague}
+  \ajout
+\end{fiche}
+\begin{fiche}{conception-etancheite}{Étanchéité et graissage}
+  \nature{définition}
+  \colonnes{Joint}{Type de contact}{Usage}
+  \ligne{Torique}{}{\text{fixe, ou lente translation}}{Couvercles, vérins. Écrasé de $10$ à $25\,\%$.}
+  \ligne{Plat}{}{\text{fixe}}{Carters, brides.}
+  \ligne{À lèvre}{}{\text{arbre tournant}}{La lèvre est tournée vers ce qu'il faut retenir.}
+  \ligne{Chicane}{}{\text{arbre tournant, sans contact}}{Grande vitesse ; graisse seulement.}
+  \texte{Lèvre vers l'intérieur : garde l'huile. Vers l'extérieur : arrête la poussière. Les deux à la fois : joint à deux lèvres. Roulement étanche : graissé à vie.}
+  \voir{conception-guidages}
+  \motscles{joint torique, joint à lèvre, chicane, lubrification, graisse, huile}
+\end{fiche}
+\Rubrique{Techniques}
+\begin{fiche}{conception-technique-chaine}{Chaîne de cotes}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Tracer le jeu $J$ comme un vecteur, puis revenir de son origine à son extrémité par les cotes des pièces, de contact en contact. Les cotes dans le sens de $J$ comptent en plus, les autres en moins.}
+  \formule{J_{max}=\sum a_{max}-\sum b_{min}}
+  \formule{J_{min}=\sum a_{min}-\sum b_{max}}
+  \formule{IT_J=\sum IT_{\text{cotes}}}
+  \texte{Boîte de $50^{+0{,}1}_{0}$, pièce de $49{,}8^{\,0}_{-0{,}1}$ : $J$ de $0{,}2$ à $0{,}4$ mm. La chaîne la plus courte laisse les tolérances les plus larges.}
+  \avec{$a$ cotes de même sens que $J$, $b$ cotes de sens contraire. Une seule cote par pièce.}
+  \dessin{SI/chaine_cotes}
+  \voir{conception-ajustement}
+  \motscles{cotation fonctionnelle, jeu, cote condition, tolérance}
+  \ajout
+\end{fiche}

@@ -1,0 +1,257 @@
+% Procédés de fabrication : usinage, déformation, moulage, soudage, ajout de matière, coût. Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Sciences industrielles}{Procédés de fabrication}{Procédés de fabrication}
+\Rubrique{Usinage}
+\begin{fiche}{procedes-vitesse-coupe}{Vitesse de coupe, vitesse d'avance}
+  \nature{formule}
+  \formule{N=\frac{1000\,V_c}{\pi\,D}}
+  \colonnes{Avance}{Vitesse d'avance}{Machine}
+  \ligne{Par tour}{}{V_f=N\,f}{tour, perceuse}
+  \ligne{Par dent}{}{V_f=N\,Z\,f_z}{fraiseuse}
+  \texte{Acier, outil carbure, $V_c=200$ m/min, $D=40$ mm : $N=1592$ tr/min.}
+  \texte{Outil carbure, en m/min : aluminium $300$ à $1000$, acier $150$ à $250$, inox $100$ à $180$, titane $40$ à $60$. Outil en acier rapide : cinq fois moins.}
+  \avec{$N$ en tr/min ; $V_c$ en m/min ; $D$ en mm, diamètre de la \textbf{pièce} au tour, de \textbf{l'outil} à la fraiseuse ; $f$ avance par tour, $f_z$ par dent, en mm ; $Z$ nombre de dents.}
+  \voir{procedes-tournage, procedes-fraisage, procedes-taylor}
+  \motscles{fréquence de rotation, avance, tournage, fraisage, broche}
+\end{fiche}
+\begin{fiche}{procedes-puissance}{Effort, puissance et temps de coupe}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Tournage}{Unité}
+  \ligne{Effort de coupe}{}{F_c=k_c\,a_p\,f}{N}
+  \ligne{Puissance de coupe}{}{P_c=\frac{F_c\,V_c}{60}}{W}
+  \ligne{Débit de copeaux}{}{Q=a_p\,f\,V_c}{$\mathrm{cm^3/min}$}
+  \ligne{Temps de coupe}{}{t=\frac{L}{N\,f}}{min}
+  \texte{$k_c=2000$ MPa, $a_p=2$ mm, $f=0{,}2$ mm, $V_c=200$ m/min : $F_c=800$ N, $P_c=2{,}7$ kW, $Q=80\ \mathrm{cm^3/min}$.}
+  \avec{$k_c$ pression spécifique de coupe : environ $2000$ MPa pour un acier, $700$ pour un aluminium ; $a_p$ profondeur de passe et $f$ en mm ; $V_c$ en m/min ; $L$ longueur usinée en mm.}
+  \voir{procedes-vitesse-coupe}
+  \motscles{pression spécifique, passe, copeau, débit, puissance de broche}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-taylor}{Durée de vie d'un outil, loi de Taylor}
+  \nature{loi}
+  \niveau{L2}
+  \formule{V_c\,T^{\,n}=C_T}
+  \formule{\frac{T_2}{T_1}=\left(\frac{V_1}{V_2}\right)^{1/n}}
+  \texte{Carbure, $n=0{,}25$ : couper $20\,\%$ plus vite use l'outil deux fois plus vite.}
+  \avec{$T$ durée de vie, en min ; $C_T$ vitesse qui use l'outil en une minute ; $n\simeq0{,}12$ pour l'acier rapide, $0{,}25$ pour le carbure, $0{,}6$ pour la céramique.}
+  \condition{loi ajustée sur des mesures, avance et profondeur fixées.}
+  \dessin{SI/taylor_outil}
+  \voir{procedes-vitesse-coupe, contact-usure}
+  \motscles{usure, carbure, acier rapide, vitesse de coupe économique}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-rugosite}{Rugosité laissée par l'outil}
+  \nature{formule}
+  \niveau{L2}
+  \formule{R_t\simeq\frac{f^2}{8\,r_\varepsilon}\qquad R_a\simeq\frac{R_t}{4}}
+  \texte{$f=0{,}2$ mm, $r_\varepsilon=0{,}8$ mm : $R_t=6{,}3$ µm, $R_a=1{,}6$ µm. Avance deux fois plus petite : surface quatre fois plus lisse.}
+  \avec{$f$ avance par tour, $r_\varepsilon$ rayon du bec ; $R_t$ hauteur totale du profil, $R_a$ écart moyen à la ligne moyenne.}
+  \condition{$f<r_\varepsilon$, sans vibration ni arrachement : c'est un minimum.}
+  \dessin{SI/rugosite_bec}
+  \voir{procedes-qualites}
+  \motscles{Ra, Rt, état de surface, bec, tournage, finition}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-qualites}{Précision des procédés}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Procédé}{Qualité}{$R_a$ usuelle}
+  \ligne{Moulage au sable}{}{IT\,14\ \text{à}\ 16}{$12$ à $25$ µm}
+  \ligne{Perçage}{}{IT\,10\ \text{à}\ 12}{$3$ à $12$ µm}
+  \ligne{Tournage, fraisage}{}{IT\,7\ \text{à}\ 9}{$0{,}8$ à $6$ µm}
+  \ligne{Alésoir}{}{IT\,7}{$0{,}8$ à $1{,}6$ µm}
+  \ligne{Rectification}{}{IT\,5\ \text{à}\ 6}{$0{,}2$ à $0{,}8$ µm}
+  \ligne{Rodage, polissage}{}{IT\,3\ \text{à}\ 5}{$0{,}02$ à $0{,}2$ µm}
+  \texte{Chaque qualité gagnée coûte plus cher que la précédente : ne serrer que les surfaces qui travaillent.}
+  \avec{ordres de grandeur, réglage soigné.}
+  \voir{conception-tolerance, procedes-rugosite}
+  \motscles{tolérance, état de surface, rectification, alésage, IT}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-tournage}{Tournage}
+  \nature{définition}
+  \texte{\textbf{La pièce tourne}, l'outil avance. Pièces de révolution.}
+  \colonnes{Opération}{Surface obtenue}{Avance de l'outil}
+  \ligne{Chariotage}{}{\text{cylindre extérieur}}{parallèle à l'axe}
+  \ligne{Dressage}{}{\text{plan}}{perpendiculaire à l'axe}
+  \ligne{Alésage}{}{\text{cylindre intérieur}}{parallèle à l'axe}
+  \ligne{Gorge, tronçonnage}{}{\text{rainure, séparation}}{perpendiculaire à l'axe}
+  \ligne{Filetage}{}{\text{hélice}}{d'un pas par tour}
+  \texte{Un trou dans l'axe se perce au tour, foret immobile.}
+  \dessin[13cm]{SI/tour_fraiseuse}
+  \voir{procedes-vitesse-coupe, procedes-fraisage}
+  \motscles{tour, mandrin, chariotage, dressage, filetage, révolution}
+\end{fiche}
+\begin{fiche}{procedes-fraisage}{Fraisage, perçage}
+  \nature{définition}
+  \texte{\textbf{L'outil tourne}, la pièce avance devant lui, ou l'inverse. Formes prismatiques.}
+  \colonnes{Opération}{Surface obtenue}{Outil}
+  \ligne{Surfaçage}{}{\text{plan}}{fraise à surfacer}
+  \ligne{Rainurage, poche}{}{\text{rainure, creux}}{fraise deux tailles}
+  \ligne{Contournage}{}{\text{profil}}{flanc d'une fraise deux tailles}
+  \ligne{Perçage}{}{\text{trou}}{foret}
+  \ligne{Lamage}{}{\text{logement plat d'une tête de vis}}{fraise à lamer}
+  \ligne{Taraudage}{}{\text{filet intérieur}}{taraud}
+  \texte{Trou précis : percer, aléser, passer l'alésoir. Un angle intérieur a au moins le rayon de la fraise.}
+  \voir{procedes-vitesse-coupe, procedes-tournage}
+  \motscles{fraise, poche, surfaçage, lamage, taraud, commande numérique}
+\end{fiche}
+\begin{fiche}{procedes-autres-usinages}{Usiner sans arête coupante}
+  \nature{définition}
+  \colonnes{Procédé}{Ce qui enlève}{Quand}
+  \ligne{Rectification}{}{\text{grains abrasifs}}{Finition, métal trempé.}
+  \ligne{Électroérosion}{}{\text{étincelles}}{Conducteurs très durs, angles vifs, moules. Lente.}
+  \ligne{Jet d'eau}{}{\text{eau et abrasif, environ } 4000\ \text{bar}}{Tout matériau, sans l'échauffer.}
+  \ligne{Laser}{}{\text{fusion et gaz}}{Tôles minces, vite.}
+  \voir{procedes-qualites}
+  \motscles{meule, abrasif, étincelage, découpe laser}
+\end{fiche}
+\Rubrique{Déformation}
+\begin{fiche}{procedes-emboutissage}{Emboutir un godet}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Même aire, même épaisseur : diamètre du flan d'un godet cylindrique.}
+  \formule{D=\sqrt{d^2+4\,d\,h}}
+  \formule{\beta=\frac Dd\leq2\ \text{environ}\qquad F_{max}\simeq\pi\,d\,e\,R_m}
+  \texte{$d=50$ mm, $h=40$ mm : $D=102$ mm, $\beta=2{,}05$. Trop pour une passe : il en faut deux.}
+  \avec{$d$, $h$ diamètre et hauteur du godet, $e$ épaisseur de la tôle ; $\beta$ rapport d'emboutissage ; $F_{max}$ effort qui arrache le fond.}
+  \condition{rayons négligés, première passe, acier doux.}
+  \dessin{SI/emboutissage}
+  \voir{rdm-courbe-traction}
+  \motscles{flan, poinçon, matrice, serre-flan, tôle, grande série}
+\end{fiche}
+\begin{fiche}{procedes-pliage}{Longueur développée d'un pli}
+  \nature{formule}
+  \formule{L=a+b+\alpha\,(R+k\,e)}
+  \texte{Pli à $90^\circ$, $R=2$ mm, $e=2$ mm, $k=0{,}4$ : l'arrondi prend $4{,}4$ mm de tôle.}
+  \texte{Le pli se rouvre d'un degré ou deux au relâchement : on plie un peu plus.}
+  \avec{$a$, $b$ longueurs droites ; $\alpha$ angle de pliage, en radians ; $R$ rayon intérieur ; $e$ épaisseur ; $k$ place de la fibre neutre, $0{,}33$ pour un pli serré, $0{,}5$ pour un pli large.}
+  \dessin{SI/pliage}
+  \voir{rdm-flexion, materiaux-ecrouissage}
+  \motscles{tôlerie, fibre neutre, facteur k, retour élastique, plieuse}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-deformation}{Procédés par déformation}
+  \nature{définition}
+  \colonnes{Procédé}{Principe}{Produits}
+  \ligne{Forgeage, estampage}{}{\text{frappe à chaud}}{Bielles, vilebrequins. Les fibres suivent la forme.}
+  \ligne{Laminage}{}{\text{passage entre deux cylindres}}{Tôles, profilés.}
+  \ligne{Extrusion}{}{\text{poussée à travers une filière}}{Profilés d'aluminium.}
+  \ligne{Tréfilage}{}{\text{traction à travers une filière}}{Fils.}
+  \ligne{Emboutissage}{}{\text{poinçon et matrice, à froid}}{Carrosseries, casseroles.}
+  \texte{À froid : précis, et le métal s'écrouit. À chaud : grandes déformations, peu d'effort, calamine en surface.}
+  \voir{materiaux-ecrouissage, procedes-emboutissage}
+  \motscles{forge, laminoir, filière, filage, estampage}
+\end{fiche}
+\Rubrique{Moulage}
+\begin{fiche}{procedes-chvorinov}{Durée de solidification, règle de Chvorinov}
+  \nature{loi}
+  \niveau{L2}
+  \formule{t_s=K\left(\frac VA\right)^2}
+  \texte{Module $\frac VA$ : cube de côté $a$, $\frac a6$ ; plaque d'épaisseur $e$, $\frac e2$ ; cylindre long de diamètre $d$, $\frac d4$.}
+  \texte{\textbf{Masselotte} : réserve de métal qui doit figer la dernière. Son module dépasse d'environ $20\,\%$ celui de la zone à nourrir.}
+  \avec{$V$ volume, $A$ aire refroidie, $K$ constante du moule et du métal.}
+  \condition{moule massif, isolant devant le métal (sable). La loi en carré vient de la diffusion de la chaleur.}
+  \voir{procedes-moulage-sable, transfert-duree-coeur}
+  \motscles{module, masselotte, retassure, solidification, fonderie}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-retrait}{Retrait au moulage}
+  \nature{formule}
+  \formule{L_{\text{moule}}=\frac{L}{1-r}\simeq L\,(1+r)}
+  \texte{$r$ : fonte grise $1\,\%$, aluminium $1{,}3\,\%$, acier $2\,\%$. Pièce en acier de $300$ mm : moule de $306$ mm.}
+  \texte{Dessiner une pièce moulée : épaisseur constante, congés dans les angles, dépouille de $1$ à $3^\circ$ pour sortir le modèle, surépaisseur là où l'on usinera.}
+  \avec{$r$ retrait linéaire, du métal solide jusqu'à l'ambiante ; $L$ cote de la pièce froide.}
+  \voir{rdm-thermique, procedes-moulage-sable}
+  \motscles{dépouille, congé, modèle, surépaisseur, plan de joint}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-moulage-sable}{Moulage au sable}
+  \nature{définition}
+  \texte{Un modèle laisse son empreinte dans le sable de deux châssis. On le retire, on ferme, on coule. Le moule est détruit à chaque pièce, le modèle ressert.}
+  \colonnes{Élément}{Rôle}{Remarque}
+  \ligne{Noyau}{}{\text{réserve un creux}}{En sable durci, posé dans sa portée.}
+  \ligne{Trou de coulée}{}{\text{amène le métal}}{Descend au plan de joint, puis un canal mène à la pièce.}
+  \ligne{Évent}{}{\text{laisse sortir l'air}}{}
+  \ligne{Masselotte}{}{\text{nourrit le retrait}}{Sans elle, un creux : la retassure.}
+  \ligne{Plan de joint}{}{\text{sépare les deux châssis}}{Placé à la plus grande section.}
+  \dessin[13cm]{SI/moulage_sable}
+  \voir{procedes-chvorinov, procedes-moulages}
+  \motscles{châssis, noyau, évent, coulée, empreinte, fonderie}
+\end{fiche}
+\begin{fiche}{procedes-moulages}{Choisir un moulage}
+  \nature{définition}
+  \colonnes{Procédé}{Moule}{Quand}
+  \ligne{Au sable}{}{\text{perdu}}{De une à quelques milliers de pièces, toute taille, tout métal.}
+  \ligne{À la cire perdue}{}{\text{perdu, céramique}}{Formes fines : aubes, bijoux, prothèses.}
+  \ligne{En coquille}{}{\text{métallique}}{Moyenne série, alliages légers.}
+  \ligne{Sous pression}{}{\text{métallique}}{Grande série, parois minces, aluminium, zinc.}
+  \ligne{Injection plastique}{}{\text{métallique}}{Très grande série. Le moule coûte cher, la pièce presque rien.}
+  \voir{procedes-cout, procedes-moulage-sable}
+  \motscles{coquille, cire perdue, injection, série, moule permanent}
+  \ajout
+\end{fiche}
+\Rubrique{Soudage et ajout de matière}
+\begin{fiche}{procedes-soudabilite}{Carbone équivalent}
+  \nature{formule}
+  \niveau{L2}
+  \formule{C_{eq}=C+\frac{Mn}{6}+\frac{Cr+Mo+V}{5}+\frac{Ni+Cu}{15}}
+  \colonnes{Valeur}{Soudage}{Précaution}
+  \ligne{Sous $0{,}40$}{}{\text{facile}}{aucune}
+  \ligne{De $0{,}40$ à $0{,}60$}{}{\text{délicat}}{préchauffer, refroidir lentement}
+  \ligne{Au-dessus}{}{\text{à éviter}}{préchauffer fort, traiter après}
+  \texte{Le métal voisin du cordon chauffe puis refroidit vite : c'est une trempe. Trop de carbone équivalent, et la zone affectée fissure.}
+  \avec{teneurs en pourcentage de masse.}
+  \condition{aciers non et faiblement alliés, à plus de $0{,}18\,\%$ de carbone. Seuils usuels, plus bas pour des pièces épaisses.}
+  \voir{materiaux-trempe}
+  \motscles{soudabilité, zone affectée thermiquement, ZAT, préchauffage, fissuration à froid}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-energie-soudage}{Énergie de soudage}
+  \nature{formule}
+  \niveau{L2}
+  \formule{E=\eta\,\frac{U\,I}{v}}
+  \texte{$24$ V, $180$ A, $5$ mm/s, $\eta=0{,}8$ : $E=0{,}69$ kJ/mm. Peu d'énergie : refroidissement vif, risque de trempe. Trop : gros grain, déformations.}
+  \avec{$E$ énergie par longueur de cordon, en $\mathrm{J\cdot mm^{-1}}$ avec $v$ en $\mathrm{mm\cdot s^{-1}}$ ; $\eta$ rendement : $0{,}8$ en MIG-MAG et à l'électrode, $0{,}6$ en TIG.}
+  \voir{procedes-soudabilite, procedes-soudages}
+  \motscles{arc, cordon, apport de chaleur, vitesse d'avance}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-soudages}{Procédés de soudage}
+  \nature{définition}
+  \colonnes{Procédé}{Source}{Usage}
+  \ligne{TIG}{}{\text{arc, électrode de tungstène}}{Argon. Soigné, lent : inox, aluminium, tubes.}
+  \ligne{MIG, MAG}{}{\text{arc, fil fusible}}{Gaz neutre ou actif. Rapide, se robotise.}
+  \ligne{Électrode enrobée}{}{\text{arc, baguette}}{Chantier. L'enrobage protège le bain.}
+  \ligne{Par points}{}{\text{effet Joule au contact}}{Tôles : carrosseries.}
+  \ligne{Friction}{}{\text{frottement}}{Sans fusion. Alliages d'aluminium.}
+  \ligne{Brasage}{}{\text{seul l'apport fond}}{Métaux différents, électronique, plomberie.}
+  \voir{procedes-energie-soudage}
+  \motscles{TIG, MIG, MAG, brasure, arc électrique, soudure par points}
+  \ajout
+\end{fiche}
+\begin{fiche}{procedes-additive}{Fabrication additive}
+  \nature{définition}
+  \texte{La pièce monte couche par couche. Ni moule ni outillage ; une forme compliquée ne coûte pas plus cher.}
+  \colonnes{Procédé}{Matière}{Remarque}
+  \ligne{Dépôt de fil}{}{\text{thermoplastique fondu}}{Le moins cher. Faible entre les couches.}
+  \ligne{Stéréolithographie}{}{\text{résine durcie par la lumière}}{Fine, cassante.}
+  \ligne{Frittage laser}{}{\text{poudre de polyamide}}{Sans support : la poudre tient la pièce.}
+  \ligne{Fusion laser sur lit de poudre}{}{\text{poudre de métal}}{Pièces de service ; surfaces utiles à reprendre en usinage.}
+  \voir{procedes-cout}
+  \motscles{impression 3D, FDM, SLA, SLS, SLM, prototype}
+  \ajout
+\end{fiche}
+\Rubrique{Coût}
+\begin{fiche}{procedes-cout}{Quel procédé pour quelle série}
+  \nature{formule}
+  \formule{c(n)=c_v+\frac{C_f}{n}}
+  \formule{n^*=\frac{C_{f2}-C_{f1}}{c_{v1}-c_{v2}}}
+  \texte{Impression à $12$ par pièce sans outillage, injection à $0{,}50$ par pièce et $11\,500$ de moule : l'injection gagne dès $1000$ pièces.}
+  \avec{$C_f$ coût fixe (moule, réglages, programme) ; $c_v$ coût de chaque pièce ; $n$ nombre de pièces ; $n^*$ série où deux procédés se valent. Nombres inventés, en unités de coût.}
+  \dessin{SI/cout_serie}
+  \voir{procedes-moulages, procedes-additive}
+  \motscles{série économique, amortissement, outillage, prix de revient}
+  \ajout
+\end{fiche}

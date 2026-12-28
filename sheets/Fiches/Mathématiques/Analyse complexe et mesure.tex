@@ -1,0 +1,961 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Analyse complexe et mesure}
+
+\Rubrique{Résidus et calcul d'intégrales}
+
+\begin{fiche}{residus-calcul}{Calculer un résidu}
+  \nature{formule}
+  \colonnes{$f$ en $a$}{$\operatorname{Res}(f,a)$}{}
+  \ligne{Pôle simple}{}{\lim_{z\to a}\,(z-a)\,f(z)}{}
+  \ligne{Quotient $\frac{P}{Q}$, pôle simple}{}{\frac{P(a)}{Q'(a)}}{}
+  \ligne{Pôle double}{}{\lim_{z\to a}\frac{\dd}{\dd z}\left[(z-a)^2f(z)\right]}{}
+  \ligne{Pôle d'ordre $m$}{}{\frac{1}{(m-1)!}\,\lim_{z\to a}\frac{\dd^{m-1}}{\dd z^{m-1}}\left[(z-a)^mf(z)\right]}{}
+  \ligne{Cas général}{}{c_{-1}}{}
+  \ligne{$\frac{f'}{f}$, zéro de $f$}{}{m}{}
+  \ligne{$\frac{f'}{f}$, pôle de $f$}{}{-m}{}
+  \ligne{À l'infini}{}{-\operatorname{Res}\left(\frac{1}{w^2}\,f\left(\frac1w\right),0\right)}{}
+  \condition{$P(a)\neq0$, $Q(a)=0$ et $Q'(a)\neq0$ pour le quotient ; $m$ ordre du zéro ou du pôle.}
+  \texte{$c_{-1}$ : coefficient de $\frac{1}{z-a}$ dans la série de Laurent. Si les singularités sont en nombre fini, la somme de tous les résidus, infini compris, est nulle.}
+  \texte{Exemples : $\frac{1}{1+z^2}$ en $\ii$, $\frac{1}{2\ii}$ ; $\e^{1/z}$ en $0$, $1$ ; $\frac{\sin z}{z^4}$ en $0$, $-\frac16$, lu sur le développement limité.}
+  \voir{residus-theoreme, laurent-serie, singularites-nature}
+  \motscles{pôle simple, pôle double, résidu, coefficient de Laurent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-integrales}{Intégrales sur $\R$ par les résidus}
+  \nature{formule}
+  \colonnes{Intégrale}{Valeur}{Hypothèse}
+  \ligne{Fraction rationnelle sur R}{\int_{-\infty}^{+\infty}R(x)\,\dd x}{2\ii\pi\sum_{\operatorname{Im}a>0}\operatorname{Res}(R,a)}{$\operatorname{deg}R\leq-2$}
+  \ligne{Fraction et exponentielle, type Fourier}{\int_{-\infty}^{+\infty}R(x)\,\e^{\ii kx}\,\dd x}{2\ii\pi\sum_{\operatorname{Im}a>0}\operatorname{Res}\left(R(z)\,\e^{\ii kz},a\right)}{$k>0$, $\operatorname{deg}R\leq-1$}
+  \ligne{La même, k négatif}{k<0}{-2\ii\pi\sum_{\operatorname{Im}a<0}\operatorname{Res}\left(R(z)\,\e^{\ii kz},a\right)}{$\operatorname{deg}R\leq-1$}
+  \ligne{Pôles simples réels, valeur principale}{\text{pôles réels}}{\text{ajouter }\ \ii\pi\sum_{a\in\R}\operatorname{Res}\quad(k\geq0)}{Pôles simples ; valeur principale}
+  \avec{$R$ fraction rationnelle, sans pôle réel sauf dernière ligne ; $\operatorname{deg}R$ : degré du numérateur moins celui du dénominateur.}
+  \dessin[.45\linewidth]{Mathématiques/residus_contours_axe}
+  \voir{residus-theoreme, residus-arcs, residus-integrales-suite, technique-residus-fraction}
+  \motscles{contour, demi-cercle, Fourier, valeur principale, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-integrales-suite}{Intégrales sur une période, sur $\R_+$ par les résidus}
+  \nature{formule}
+  \colonnes{Intégrale}{Valeur}{Hypothèse}
+  \ligne{Cosinus et sinus sur une période}{\int_0^{2\pi}R(\cos\theta,\sin\theta)\,\dd\theta}{2\pi\sum_{\abs a<1}\operatorname{Res}(g,a)}{$g(z)=\frac1z\,R\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2\ii}\right)$, sans pôle sur $\abs z=1$}
+  \ligne{Puissance réelle, trou de serrure}{\int_0^{+\infty}x^{s-1}\,R(x)\,\dd x}{-\frac{\pi\,\e^{-\ii\pi s}}{\sin\pi s}\sum_{a\neq0}\operatorname{Res}\left(z^{s-1}\,R(z),a\right)}{$0<s<-\operatorname{deg}R$, $s\notin\N$, $\arg z\in\left]0\,;2\pi\right[$}
+  \ligne{Fraction rationnelle sur R plus}{\int_0^{+\infty}R(x)\,\dd x}{-\sum_{a}\operatorname{Res}\left(R(z)\ln z,a\right)}{$\operatorname{deg}R\leq-2$, $\arg z\in\left]0\,;2\pi\right[$}
+  \avec{$R$ fraction rationnelle sans pôle sur le chemin d'intégration ; $\operatorname{deg}R$ : degré du numérateur moins celui du dénominateur.}
+  \dessin[.45\linewidth]{Mathématiques/residus_contours}
+  \voir{residus-integrales, technique-residus-cercle, technique-residus-serrure, technique-residus-rectangle}
+  \motscles{cercle unité, trou de serrure, logarithme, Mellin, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-valeurs}{Intégrales de $-\infty$ à $+\infty$ par les résidus}
+  \nature{formule}
+  \colonnes{$f(x)$}{$\int_{-\infty}^{+\infty}f(x)\,\dd x$}{Condition}
+  \ligne{Cosinus et lorentzienne}{\frac{\cos kx}{x^2+a^2}}{\frac\pi a\,\e^{-a\abs k}}{$k\in\R$}
+  \ligne{Sinus et lorentzienne}{\frac{x\sin kx}{x^2+a^2}}{\pi\,\e^{-ak}}{$k>0$}
+  \ligne{Carré de la lorentzienne}{\frac{1}{(x^2+a^2)^2}}{\frac{\pi}{2a^3}}{}
+  \ligne{Produit de deux lorentziennes}{\frac{1}{(x^2+a^2)(x^2+b^2)}}{\frac{\pi}{ab\,(a+b)}}{$b>0$}
+  \ligne{Inverse de x puissance 4}{\frac{1}{x^4+a^4}}{\frac{\pi}{\sqrt2\,a^3}}{}
+  \ligne{x carré sur x puissance 4}{\frac{x^2}{x^4+a^4}}{\frac{\pi}{\sqrt2\,a}}{}
+  \condition{$a>0$ partout.}
+  \voir{integrale-valeurs, fourier-table-decroissantes, technique-residus-fourier}
+  \motscles{lorentzienne, valeurs d'intégrales, fraction rationnelle, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-valeurs-positives}{Intégrales de $0$ à $+\infty$ par les résidus}
+  \nature{formule}
+  \colonnes{$f(x)$}{$\int_0^{+\infty}f(x)\,\dd x$}{Condition}
+  \ligne{Puissance sur un plus x puissance n}{\frac{x^{s-1}}{1+x^n}}{\frac{\pi/n}{\sin(\pi s/n)}}{$0<s<n$}
+  \ligne{Puissance sur un moins x, valeur principale}{\frac{x^{s-1}}{1-x}}{\pi\cotan(\pi s)}{$0<s<1$, valeur principale}
+  \ligne{Logarithme et lorentzienne}{\frac{\ln x}{x^2+a^2}}{\frac{\pi\ln a}{2a}}{$a>0$}
+  \ligne{Cosinus et sécante hyperbolique}{\frac{\cos kx}{\ch x}}{\frac{\pi/2}{\ch(\pi k/2)}}{$k\in\R$}
+  \voir{technique-residus-serrure, technique-residus-rectangle, integrale-gamma-valeurs}
+  \motscles{puissance, logarithme, sécante hyperbolique, Mellin, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-valeurs-periode}{Intégrales sur une période par les résidus}
+  \nature{formule}
+  \colonnes{$f(\theta)$}{$\int_0^{2\pi}f(\theta)\,\dd\theta$}{Condition}
+  \ligne{Inverse de a plus b cosinus}{\frac{1}{a+b\cos\theta}}{\frac{2\pi}{\sqrt{a^2-b^2}}}{$a>\abs b$}
+  \ligne{Inverse du carré de a plus b cosinus}{\frac{1}{(a+b\cos\theta)^2}}{\frac{2\pi a}{(a^2-b^2)^{3/2}}}{$a>\abs b$}
+  \ligne{Harmonique du noyau de Poisson}{\frac{\cos n\theta}{1-2r\cos\theta+r^2}}{\frac{2\pi\,r^n}{1-r^2}}{$0\leq r<1$, $n\in\N$}
+  \texte{La deuxième donne la troisième loi de Kepler, la troisième les harmoniques de la fonction d'Airy d'un Fabry-Perot.}
+  \voir{technique-residus-cercle, fonctions-noyaux}
+  \motscles{noyau de Poisson, Kepler, Fabry-Perot, trigonométrie, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-sommes}{Somme d'une série par les résidus}
+  \nature{formule}
+  \texte{$\pi\cotan(\pi z)$ a un pôle simple en chaque entier, de résidu $1$ ; $\frac{\pi}{\sin\pi z}$ aussi, de résidu $(-1)^n$ :}
+  \formule{\sum_{n=-\infty}^{+\infty}f(n)=-\sum_{a}\operatorname{Res}\left(\pi\cotan(\pi z)\,f(z),a\right)}
+  \formule{\sum_{n=-\infty}^{+\infty}(-1)^n\,f(n)=-\sum_{a}\operatorname{Res}\left(\frac{\pi\,f(z)}{\sin\pi z},a\right)}
+  \condition{$f$ fraction rationnelle, $\operatorname{deg}f\leq-2$, de pôles $a$ non entiers.}
+  \texte{Avec $f(z)=\frac{1}{z^2+a^2}$, pôles $\pm\ii a$ :}
+  \formule{\sum_{n=-\infty}^{+\infty}\frac{1}{n^2+a^2}=\frac\pi a\coth(\pi a)}
+  \formule{\sum_{n=-\infty}^{+\infty}\frac{(-1)^n}{n^2+a^2}=\frac{\pi}{a\,\sh(\pi a)}}
+  \texte{Un pôle en $0$, comme pour $\frac{1}{n^2}$ : l'ôter de la somme et ajouter son résidu, $-\frac{\pi^2}{3}$, d'où $2\,\zeta(2)=\frac{\pi^2}{3}$.}
+  \dessin{Mathématiques/residus_sommes}
+  \voir{fonctions-euler, serie-sommes}
+  \motscles{cotangente, série, zêta, carré, Matsubara}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-theoreme}{Théorème des résidus}
+  \nature{théorème}
+  \formule{\oint_\gamma f(z)\,\dd z=2\ii\pi\sum_{k}\operatorname{Res}(f,a_k)}
+  \condition{$f$ holomorphe sur $\gamma$ et à l'intérieur, sauf en un nombre fini de points $a_k$, tous à l'intérieur ; $\gamma$ fermée, sans point double, parcourue dans le sens direct.}
+  \texte{Sens horaire : changer le signe. Courbe quelconque : multiplier chaque résidu par l'indice de $\gamma$ autour de $a_k$.}
+  \texte{Sur le dessin, $a_4$ ne compte pas.}
+  \dessin{Mathématiques/residus_theoreme}
+  \voir{residus-calcul, cauchy-indice, cauchy-theoreme}
+  \motscles{Cauchy, contour fermé, intégrale complexe, pôles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{residus-arcs}{Lemme de Jordan, grands et petits arcs}
+  \nature{théorème}
+  \texte{\textbf{Grand arc}, de rayon $R\to+\infty$ :}
+  \formule{z\,f(z)\to0\implies\int_{\gamma_R}f(z)\,\dd z\to0}
+  \texte{\textbf{Jordan} : avec $\e^{\ii kz}$, il suffit de $f(z)\to0$,}
+  \formule{\int_{\gamma_R}f(z)\,\e^{\ii kz}\,\dd z\to0}
+  \texte{l'arc étant en haut si $k>0$, en bas si $k<0$.}
+  \texte{\textbf{Petit arc} d'angle $\alpha$ autour d'un pôle \textbf{simple} $a$, rayon $\varepsilon\to0$ :}
+  \formule{\int_{\gamma_\varepsilon}f(z)\,\dd z\to\ii\alpha\operatorname{Res}(f,a)}
+  \texte{$\alpha>0$ dans le sens direct. Demi-cercle parcouru dans le sens horaire, comme sur le dessin : $-\ii\pi\operatorname{Res}(f,a)$.}
+  \condition{limites uniformes par rapport à $\arg z$.}
+  \dessin{Mathématiques/residus_arcs}
+  \voir{residus-integrales, technique-residus-dirichlet}
+  \motscles{demi-cercle, contourner un pôle, majorer, fermer le contour}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fonctions d'une variable complexe}
+
+\begin{fiche}{holomorphe-usuelles}{Exponentielle, sinus, cosinus complexes}
+  \nature{formule}
+  \colonnes{Fonction}{Avec $z=x+\ii y$}{Zéros}
+  \ligne{Exponentielle}{\e^z}{\e^x\,(\cos y+\ii\sin y)}{Aucun zéro ; période $2\ii\pi$}
+  \ligne{Sinus}{\sin z}{\sin x\,\ch y+\ii\cos x\,\sh y}{Zéros : $k\pi$}
+  \ligne{Cosinus}{\cos z}{\cos x\,\ch y-\ii\sin x\,\sh y}{Zéros : $\frac\pi2+k\pi$}
+  \ligne{Module du sinus}{\abs{\sin z}^2}{\sin^2x+\sh^2y}{}
+  \ligne{Module du cosinus}{\abs{\cos z}^2}{\cos^2x+\sh^2y}{}
+  \texte{$\sin z=\frac{\e^{\ii z}-\e^{-\ii z}}{2\ii}$, $\cos z=\frac{\e^{\ii z}+\e^{-\ii z}}{2}$. Trigonométrie inchangée, mais $\sin$ et $\cos$ ne sont plus bornés.}
+  \avec{$x$, $y$ réels, $k\in\Z$.}
+  \dessin[.45\linewidth]{Mathématiques/complexe_sinus_relief}
+  \voir{holomorphe-hyperboliques, holomorphe-logarithme}
+  \motscles{partie réelle, partie imaginaire, module, période imaginaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-hyperboliques}{Tangente, fonctions hyperboliques complexes}
+  \nature{formule}
+  \colonnes{Fonction}{Avec $z=x+\ii y$}{Zéros}
+  \ligne{Tangente}{\tan z}{\frac{\sin2x+\ii\sh2y}{\cos2x+\ch2y}}{Zéros : $k\pi$ ; pôles : $\frac\pi2+k\pi$}
+  \ligne{Sinus hyperbolique}{\sh z}{\sh x\cos y+\ii\ch x\sin y}{Zéros : $\ii k\pi$}
+  \ligne{Cosinus hyperbolique}{\ch z}{\ch x\cos y+\ii\sh x\sin y}{Zéros : $\ii\left(\frac\pi2+k\pi\right)$}
+  \ligne{Tangente hyperbolique}{\th z}{\frac{\sh2x+\ii\sin2y}{\ch2x+\cos2y}}{Zéros : $\ii k\pi$ ; pôles : $\ii\left(\frac\pi2+k\pi\right)$}
+  \avec{$x$, $y$ réels, $k\in\Z$.}
+  \texte{La dernière forme sert à l'épaisseur de peau et aux ondes thermiques : $\th\left((1+\ii)\,u\right)=\frac{\sh2u+\ii\sin2u}{\ch2u+\cos2u}$.}
+  \voir{holomorphe-usuelles, hyperbolique-lien-circulaire}
+  \motscles{partie réelle, partie imaginaire, épaisseur de peau, onde thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-logarithme}{Logarithme complexe}
+  \nature{formule}
+  \formule{\operatorname{Ln}z=\ln\abs z+\ii\operatorname{Arg}z\qquad-\pi<\operatorname{Arg}z\leq\pi}
+  \formule{\operatorname{Ln}'z=\frac1z}
+  \condition{$z\neq0$ ; dérivable hors de la coupure $\left]-\infty\,;0\right]$.}
+  \texte{Les autres solutions de $\e^w=z$ sont $\operatorname{Ln}z+2\ii k\pi$, $k\in\Z$. À travers la coupure, pour $x>0$, le saut est}
+  \formule{\operatorname{Ln}(-x+\ii0)-\operatorname{Ln}(-x-\ii0)=2\ii\pi}
+  \texte{La coupure se place où l'on veut, mais il en faut une : sur le dessin, un tour autour de $0$ change d'étage.}
+  \texte{Piège : $\operatorname{Ln}(z_1z_2)=\operatorname{Ln}z_1+\operatorname{Ln}z_2$ à $2\ii\pi$ près seulement.}
+  \dessin{Mathématiques/complexe_logarithme_surface}
+  \voir{complexe-equation-exponentielle, holomorphe-puissances, technique-residus-serrure}
+  \motscles{coupure, détermination, argument, surface de Riemann, point de branchement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-puissances}{Puissance, racine, arcsinus complexes}
+  \nature{formule}
+  \colonnes{Fonction}{Détermination principale}{Coupure}
+  \ligne{Puissance}{z^s}{\e^{s\operatorname{Ln}z}}{Coupure : $\left]-\infty\,;0\right]$}
+  \ligne{Racine}{\sqrt z}{\sqrt{\abs z}\;\e^{\frac{\ii}{2}\operatorname{Arg}z}\qquad\operatorname{Re}\sqrt z\geq0}{Coupure : $\left]-\infty\,;0\right]$}
+  \ligne{Arcsinus}{\arcsin z}{-\ii\operatorname{Ln}\left(\ii z+\sqrt{1-z^2}\right)}{Coupures : réels, $\abs z>1$}
+  \ligne{Arccosinus}{\arccos z}{\frac\pi2-\arcsin z}{Coupures : réels, $\abs z>1$}
+  \ligne{Arctangente}{\arctan z}{\frac{1}{2\ii}\left[\operatorname{Ln}(1+\ii z)-\operatorname{Ln}(1-\ii z)\right]}{Coupures : $\ii y$, $\abs y\geq1$}
+  \texte{Exemples : $\ii^{\ii}=\e^{-\pi/2}\approx0{,}208$ ; $\arcsin2=\frac\pi2-\ii\ln\left(2+\sqrt3\right)$, ou son conjugué de l'autre côté de la coupure.}
+  \texte{Piège : $\sqrt{z_1z_2}=\pm\sqrt{z_1}\,\sqrt{z_2}$ ; dans un milieu absorbant ou au-delà de l'angle limite, le signe de la racine se choisit pour que l'onde s'éteigne.}
+  \voir{holomorphe-logarithme, complexe-racines-carrees, holomorphe-usuelles}
+  \motscles{racine complexe, arcsinus, arctangente, onde évanescente, i puissance i}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-cauchy-riemann}{Conditions de Cauchy-Riemann}
+  \nature{formule}
+  \formule{\frac{\dpar P}{\dpar x}=\frac{\dpar Q}{\dpar y}\qquad\frac{\dpar P}{\dpar y}=-\frac{\dpar Q}{\dpar x}}
+  \texte{En polaires, $z=r\,\e^{\ii\theta}$, et la dérivée :}
+  \formule{\frac{\dpar P}{\dpar r}=\frac1r\,\frac{\dpar Q}{\dpar\theta}\qquad\frac{\dpar Q}{\dpar r}=-\frac1r\,\frac{\dpar P}{\dpar\theta}}
+  \formule{f'(z)=\frac{\dpar P}{\dpar x}+\ii\,\frac{\dpar Q}{\dpar x}=\frac{\dpar Q}{\dpar y}-\ii\,\frac{\dpar P}{\dpar y}}
+  \avec{$f(x+\ii y)=P(x,y)+\ii\,Q(x,y)$. Avec $P$ et $Q$ de classe $\mathcal{C}^1$, ces conditions équivalent à $f$ holomorphe, soit $\frac{\dpar f}{\dpar\overline z}=0$.}
+  \texte{La jacobienne est une similitude : rotation d'angle $\arg f'(z)$, rapport $\abs{f'(z)}$ ; le jacobien vaut $\abs{f'(z)}^2$.}
+  \dessin{Mathématiques/complexe_cauchy_riemann}
+  \voir{holomorphe-definition, variables-jacobienne, plan-similitude}
+  \motscles{holomorphe, dérivée complexe, similitude, jacobienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-transformations}{Transformations conformes usuelles}
+  \nature{formule}
+  \colonnes{$w=f(z)$}{Transforme}{En}
+  \ligne{Puissance}{z^n}{\text{secteur }0<\arg z<\tfrac\pi n}{Devient le demi-plan supérieur}
+  \ligne{Exponentielle}{\e^z}{\text{bande }0<\operatorname{Im}z<\pi}{Devient le demi-plan supérieur ; inverse : $\operatorname{Ln}$}
+  \ligne{Inversion}{\frac1z}{\text{cercles et droites}}{Restent des cercles et des droites ; dedans et dehors échangés}
+  \ligne{Cayley}{\frac{z-\ii}{z+\ii}}{\text{demi-plan supérieur}}{Devient le disque unité}
+  \ligne{Automorphisme du disque}{\frac{z-a}{1-\overline a\,z}}{\text{disque unité},\ \abs a<1}{Reste le disque unité ; $a$ va en $0$}
+  \ligne{Joukowski}{z+\frac1z}{\text{dehors du disque unité}}{Devient le plan privé du segment $[-2\,;2]$}
+  \ligne{Sinus}{\sin z}{\text{demi-bande }\abs{\operatorname{Re}z}<\tfrac\pi2,\ \operatorname{Im}z>0}{Devient le demi-plan supérieur}
+  \texte{Théorème de Riemann : tout domaine sans trou, autre que le plan entier, se transforme ainsi en disque.}
+  \voir{holomorphe-conforme, holomorphe-homographie, holomorphe-schwarz-christoffel}
+  \motscles{application conforme, Joukowski, Cayley, demi-plan, disque, bande}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-homographie}{Homographie}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Définition}{}{w=\frac{az+b}{cz+d}\qquad ad-bc\neq0}{}
+  \ligne{Réciproque}{}{z=\frac{dw-b}{-cw+a}}{}
+  \ligne{Composée}{}{\begin{pmatrix}a&b\\ c&d\end{pmatrix}\begin{pmatrix}a'&b'\\ c'&d'\end{pmatrix}\quad\text{produit des matrices}}{}
+  \ligne{Birapport, conservé}{}{\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}}{}
+  \ligne{Trois points et leurs images}{}{\frac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}}{}
+  \texte{Conforme ; envoie cercles et droites sur cercles et droites. Trois points et leurs images la déterminent. Dessin : $w=\frac{z-\ii}{z+\ii}$, le demi-plan devient un disque, comme dans l'abaque de Smith.}
+  \dessin[.5\linewidth]{Mathématiques/complexe_homographie}
+  \voir{suite-homographique, ligne-smith, gaussien-parametre-q}
+  \motscles{Möbius, birapport, cercle, matrice ABCD, Smith}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-coin}{Champ dans un coin, sur une arête}
+  \nature{formule}
+  \texte{Vide d'angle $\alpha$ entre deux faces d'un conducteur, $\theta=0$ et $\theta=\alpha$. $z^{\pi/\alpha}$ le déplie en demi-plan :}
+  \formule{V-V_0=C\,r^{\pi/\alpha}\sin\left(\frac{\pi\theta}{\alpha}\right)}
+  \formule{\norme{\vv E}=\frac{\pi\,\abs C}{\alpha}\;r^{\frac\pi\alpha-1}}
+  \colonnes{Vide d'angle $\alpha$}{$\norme{\vv E}$ varie comme}{}
+  \ligne{Fond d'un coin, $\frac\pi2$}{}{r}{}
+  \ligne{Plan, $\pi$}{}{\text{uniforme}}{}
+  \ligne{Arête d'équerre, $\frac{3\pi}{2}$}{}{r^{-1/3}}{}
+  \ligne{Bord d'une feuille, $2\pi$}{}{r^{-1/2}}{}
+  \condition{près du sommet, sans charge dans le vide ; $V_0$ potentiel du conducteur ; $C$ dépend de tout le reste.}
+  \dessin{Mathématiques/complexe_coins}
+  \voir{holomorphe-conforme, holomorphe-schwarz-christoffel, fluides-potentiel-complexe}
+  \motscles{effet de pointe, arête vive, coin, équipotentielles, singularité du champ}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-schwarz-christoffel}{Demi-plan vers un polygone, Schwarz-Christoffel}
+  \nature{formule}
+  \niveau{M}
+  \formule{f(z)=A\int_{z_0}^{z}\prod_{k=1}^{n}(\zeta-x_k)^{\frac{\alpha_k}{\pi}-1}\,\dd\zeta+B}
+  \texte{$f$ envoie le demi-plan supérieur dans le polygone de sommets $f(x_k)$, d'angles intérieurs $\alpha_k$. Entre deux $x_k$, $\arg f'$ est constant : un côté droit ; en $x_k$, il saute de $\pi-\alpha_k$ : un sommet.}
+  \condition{$x_1<x_2<\cdots<x_n$ réels, trois au choix, les autres à calculer. Un sommet image de l'infini n'a pas de facteur.}
+  \texte{Dessin, la demi-bande : $x_1=-1$, $x_2=1$, $\alpha_1=\alpha_2=\frac\pi2$,}
+  \formule{f(z)=\int_0^z\frac{\dd\zeta}{\sqrt{1-\zeta^2}}=\arcsin z}
+  \texte{Sert aux bords de condensateur, aux lignes à ruban, aux écoulements sur une marche.}
+  \dessin{Mathématiques/complexe_schwarz_christoffel}
+  \voir{holomorphe-transformations, holomorphe-coin, technique-complexe-potentiel}
+  \motscles{polygone, transformation conforme, demi-bande, condensateur, microruban}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-harmonique}{Parties réelle et imaginaire harmoniques}
+  \nature{propriété}
+  \formule{f=P+\ii\,Q\text{ holomorphe}\implies\lap P=\lap Q=0}
+  \texte{Les lignes $P=\text{cte}$ et $Q=\text{cte}$ se coupent à angle droit, sauf où $f'=0$ : équipotentielles et lignes de champ d'un problème plan.}
+  \texte{Réciproque : sur un domaine sans trou, toute fonction harmonique est la partie réelle d'une fonction holomorphe, unique à $\ii C$ près. Avec un trou, non : $\ln r$ mène à $\ln z$, à plusieurs valeurs.}
+  \texte{Dessin : $z^2=x^2-y^2+2\ii xy$.}
+  \dessin{Mathématiques/complexe_harmoniques}
+  \voir{technique-complexe-retrouver, fluides-potentiel-complexe}
+  \motscles{Laplace, potentiel, lignes de champ, harmonique conjuguée, orthogonales}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-conforme}{Transformation conforme}
+  \nature{propriété}
+  \texte{Là où $f'(z)\neq0$, $f$ holomorphe conserve les angles et leur sens : les courbes qui passent en $z$ tournent toutes de $\arg f'(z)$. Là où $f'$ a un zéro d'ordre $m$, les angles sont multipliés par $m+1$.}
+  \texte{\textbf{Laplace est conservé} : avec $w=f(z)$ et $V(z)=\Phi(f(z))$,}
+  \formule{\lap V=\abs{f'(z)}^2\,(\lap\Phi)(w)}
+  \texte{Un potentiel plan se cherche donc dans une géométrie simple, puis se rapporte à la vraie.}
+  \dessin{Mathématiques/complexe_transformations}
+  \voir{holomorphe-transformations, holomorphe-coin, technique-complexe-potentiel}
+  \motscles{conserver les angles, équation de Laplace, électrostatique plane}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-definition}{Fonction holomorphe, méromorphe}
+  \nature{définition}
+  \texte{\textbf{Holomorphe} sur un ouvert : dérivable au sens complexe en chaque point,}
+  \formule{f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}{h}}
+  \texte{la même limite quelle que soit la direction de $h\in\C$. Une seule dérivée suffit : $f$ est alors indéfiniment dérivable.}
+  \texte{\textbf{Entière} : holomorphe sur tout $\C$ ($\e^z$, $\sin z$, polynômes). \textbf{Méromorphe} : holomorphe sauf en des pôles isolés ($\tan z$, $\Gamma$, fractions rationnelles).}
+  \texte{Somme, produit, quotient, composée : règles usuelles. Ne sont holomorphes nulle part : $\overline z$, $\abs z$, $\operatorname{Re}z$, $\operatorname{Arg}z$.}
+  \voir{holomorphe-cauchy-riemann, holomorphe-analytique}
+  \motscles{dérivable au sens complexe, entière, analytique, C-dérivable}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorèmes de Cauchy}
+
+\begin{fiche}{cauchy-formule}{Formule intégrale de Cauchy}
+  \nature{formule}
+  \formule{f(a)=\frac{1}{2\ii\pi}\oint_\gamma\frac{f(z)}{z-a}\,\dd z}
+  \formule{f^{(n)}(a)=\frac{n!}{2\ii\pi}\oint_\gamma\frac{f(z)}{(z-a)^{n+1}}\,\dd z}
+  \condition{$f$ holomorphe sur $\gamma$ et à l'intérieur, $a$ à l'intérieur, sens direct. Si $a$ est dehors, l'intégrale est nulle.}
+  \texte{Sur un cercle de centre $a$ et de rayon $r$ : $f(a)$ est la moyenne de $f$, et ses dérivées sont majorées,}
+  \formule{f(a)=\frac{1}{2\pi}\int_0^{2\pi}f\left(a+r\,\e^{\ii\theta}\right)\dd\theta}
+  \formule{\abs{f^{(n)}(a)}\leq\frac{n!}{r^n}\,\max_{\abs{z-a}=r}\abs f}
+  \texte{Une fonction harmonique aussi vaut, au centre d'un disque, sa moyenne sur le cercle.}
+  \dessin{Mathématiques/cauchy_formule}
+  \voir{serie-entiere-integrale-cauchy, residus-theoreme}
+  \motscles{valeur moyenne, dérivées, inégalités de Cauchy, représentation intégrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cauchy-puissances}{Intégrale de $(z-a)^n$ sur un cercle}
+  \nature{formule}
+  \formule{\oint_{\abs{z-a}=r}(z-a)^n\,\dd z=\begin{cases}2\ii\pi&\text{si }n=-1\\0&\text{si }n\in\Z,\ n\neq-1\end{cases}}
+  \texte{Ne dépend pas du rayon. Poser $z=a+r\,\e^{\ii\theta}$. Seul $\frac{1}{z-a}$ n'a pas de primitive autour de $a$ : son logarithme gagne $2\ii\pi$ par tour. Tout le calcul des résidus vient de là.}
+  \voir{holomorphe-integrale, laurent-serie}
+  \motscles{deux i pi, cercle, primitive, puissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cauchy-theoreme}{Théorème de Cauchy, déformer un contour}
+  \nature{théorème}
+  \formule{\oint_\gamma f(z)\,\dd z=0}
+  \condition{$f$ holomorphe sur $\gamma$ et partout à l'intérieur.}
+  \texte{\textbf{Déformation} : si $f$ est holomorphe entre deux contours de même sens, sur les deux, et quoi qu'il y ait dans le petit,}
+  \formule{\oint_\Gamma f(z)\,\dd z=\oint_\gamma f(z)\,\dd z}
+  \texte{\textbf{Primitive} : sur un ouvert sans trou, l'intégrale de $A$ à $B$ ne dépend pas du chemin. \textbf{Morera}, la réciproque : $f$ continue, d'intégrale nulle sur tout triangle, est holomorphe.}
+  \dessin{Mathématiques/cauchy_deformation}
+  \voir{variables-green-riemann, variables-poincare, residus-theoreme}
+  \motscles{Goursat, Morera, simplement connexe, primitive, chemin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-analytique}{Holomorphe, donc développable en série}
+  \nature{théorème}
+  \formule{f(z)=\sum_{n=0}^{+\infty}\frac{f^{(n)}(a)}{n!}\,(z-a)^n}
+  \condition{$f$ holomorphe sur le disque $\abs{z-a}<R$.}
+  \texte{Le rayon de convergence est la \textbf{distance de $a$ à la singularité la plus proche}, même si elle n'est pas réelle : $\frac{1}{1+x^2}$ n'a aucun défaut sur $\R$, mais ses pôles $\pm\ii$ limitent la série à $\abs x<1$ autour de $0$, à $\abs{x-1}<\sqrt2$ autour de $1$.}
+  \texte{De même : $\tan$, rayon $\frac\pi2$ ; $\frac{z}{\e^z-1}$, rayon $2\pi$.}
+  \dessin{Mathématiques/complexe_rayon}
+  \voir{dse-taylor, serie-entiere-calcul-rayon, laurent-serie}
+  \motscles{analytique, Taylor, rayon de convergence, pôle le plus proche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-liouville}{Théorème de Liouville}
+  \nature{théorème}
+  \texte{Une fonction holomorphe sur tout $\C$ et bornée est constante. Plus généralement,}
+  \formule{\abs{f(z)}\leq A+B\,\abs z^n\implies f\text{ est un polynôme de degré }\leq n}
+  \condition{$f$ holomorphe sur tout $\C$, $A$ et $B$ constantes.}
+  \texte{Conséquence, le théorème de d'Alembert-Gauss : sans racine dans $\C$, $\frac1P$ serait entière et bornée, donc constante.}
+  \texte{\textbf{Picard} : une fonction entière non constante prend toutes les valeurs complexes, sauf une au plus ($0$ pour $\e^z$).}
+  \voir{polynome-alembert-gauss, cauchy-formule, singularites-nature}
+  \motscles{fonction entière, bornée, constante, Picard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-maximum}{Principe du maximum}
+  \nature{théorème}
+  \texte{Sur un ouvert borné, $f$ holomorphe dedans et continue jusqu'au bord : $\abs f$ atteint son maximum \textbf{sur le bord}. S'il est atteint aussi à l'intérieur d'un domaine connexe, $f$ est constante.}
+  \formule{\max_{\overline{D}}\abs f=\max_{\dpar D}\abs f}
+  \texte{Un minimum intérieur de $\abs f$, $f$ non constante, est un zéro de $f$. Une fonction harmonique non constante n'a dedans ni maximum ni minimum : pas de piège électrostatique stable dans le vide.}
+  \texte{\textbf{Schwarz} : $\abs f\leq1$ sur le disque unité et $f(0)=0$ donnent $\abs{f(z)}\leq\abs z$.}
+  \texte{Dessin : $\abs{z^2+0{,}8\,z}$ sur le disque unité.}
+  \dessin{Mathématiques/complexe_maximum_relief}
+  \voir{holomorphe-harmonique, cauchy-formule}
+  \motscles{module maximum, bord, Schwarz, Earnshaw, fonction harmonique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-prolongement}{Zéros isolés, prolongement analytique}
+  \nature{théorème}
+  \texte{Deux fonctions holomorphes sur un ouvert connexe, égales sur un petit segment, ou sur une suite de points distincts qui converge dans l'ouvert, sont égales partout. En particulier, les zéros d'une fonction non nulle sont isolés.}
+  \texte{Une identité vraie sur $\R$ reste donc vraie dans $\C$ : $\cos^2z+\sin^2z=1$.}
+  \texte{\textbf{Prolonger} : s'il existe, le prolongement holomorphe à un ouvert connexe plus grand est unique. $\sum z^n$ ne converge que pour $\abs z<1$, mais se prolonge par $\frac{1}{1-z}$ partout sauf en $1$. Autres : $\Gamma$ et $\zeta$.}
+  \texte{Dessin : de disque en disque, en contournant le pôle.}
+  \dessin{Mathématiques/complexe_prolongement}
+  \voir{gamma-prolongement, serie-fonctions-zeta, holomorphe-analytique}
+  \motscles{unicité, principe des zéros isolés, zêta, gamma, identité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-argument}{Principe de l'argument}
+  \nature{théorème}
+  \formule{\frac{1}{2\ii\pi}\oint_\gamma\frac{f'(z)}{f(z)}\,\dd z=Z-P}
+  \texte{C'est le nombre de tours que fait $f(z)$ autour de $0$ quand $z$ parcourt $\gamma$ une fois.}
+  \condition{$f$ méromorphe à l'intérieur de $\gamma$, sans zéro ni pôle sur $\gamma$ ; $\gamma$ sans point double, sens direct.}
+  \avec{$Z$ zéros et $P$ pôles à l'intérieur, comptés avec leur ordre.}
+  \texte{Dessin : deux zéros (ronds), un pôle (croix), donc un tour. C'est la source du critère de Nyquist.}
+  \dessin{Mathématiques/complexe_argument}
+  \voir{auto-nyquist, cauchy-indice, holomorphe-rouche}
+  \motscles{nombre de zéros, nombre de tours, dérivée logarithmique, Nyquist}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-rouche}{Théorème de Rouché}
+  \nature{théorème}
+  \formule{\abs{g(z)}<\abs{f(z)}\text{ sur }\gamma\implies f\text{ et }f+g\text{ ont autant de zéros dedans}}
+  \condition{$f$ et $g$ holomorphes sur $\gamma$ et à l'intérieur ; zéros comptés avec leur ordre.}
+  \texte{Pour localiser des racines : prendre pour $f$ le terme qui domine sur le cercle. Exemple, $z^7-5z^3+12$ :}
+  \texte{sur $\abs z=1$, $12$ domine ($1+5<12$) : aucune racine dedans ;}
+  \texte{sur $\abs z=2$, $z^7$ domine ($128>40+12$) : sept racines dedans.}
+  \texte{Elles sont donc toutes dans la couronne $1<\abs z<2$.}
+  \voir{holomorphe-argument}
+  \motscles{localiser des racines, terme dominant, polynôme, couronne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-integrale}{Intégrale le long d'un chemin}
+  \nature{définition}
+  \formule{\int_\gamma f(z)\,\dd z=\int_{t_1}^{t_2}f(\gamma(t))\,\gamma'(t)\,\dd t}
+  \avec{$\gamma:[t_1\,;t_2]\to\C$ chemin $\mathcal{C}^1$ par morceaux, $f$ continue.}
+  \texte{Ne dépend pas du paramétrage ; change de signe avec le sens. Si $f=F'$, elle vaut $F(B)-F(A)$, et $0$ sur un contour fermé. Majoration :}
+  \formule{\abs{\int_\gamma f(z)\,\dd z}\leq L(\gamma)\;\sup_{\gamma}\abs f}
+  \texte{Avec $f=v_x-\ii\,v_y$, la partie réelle est la circulation du champ $\vv v$, la partie imaginaire son flux vers la droite du chemin, sortant pour un contour direct.}
+  \voir{variables-integrale-curviligne, cauchy-puissances}
+  \motscles{intégrale curviligne, contour, longueur, circulation, flux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cauchy-indice}{Indice d'un point}
+  \nature{définition}
+  \texte{Nombre de tours, comptés positifs dans le sens direct, que fait $\gamma$ autour de $a$ :}
+  \formule{\operatorname{Ind}(\gamma,a)=\frac{1}{2\ii\pi}\oint_\gamma\frac{\dd z}{z-a}\in\Z}
+  \condition{$\gamma$ fermée, $a\notin\gamma$.}
+  \texte{Constant dans chaque région que découpe $\gamma$, nul à l'extérieur. Traverser la courbe de droite à gauche, pour qui la parcourt, l'augmente de $1$.}
+  \dessin{Mathématiques/cauchy_indice}
+  \voir{residus-theoreme, holomorphe-argument}
+  \motscles{nombre de tours, enroulement, winding number, lacet}
+  \ajout
+\end{fiche}
+
+\Rubrique{Série de Laurent, singularités}
+
+\begin{fiche}{laurent-serie}{Série de Laurent}
+  \nature{formule}
+  \formule{f(z)=\sum_{n=-\infty}^{+\infty}c_n\,(z-a)^n}
+  \formule{c_n=\frac{1}{2\ii\pi}\oint_\gamma\frac{f(z)}{(z-a)^{n+1}}\,\dd z}
+  \condition{$f$ holomorphe sur la couronne $r<\abs{z-a}<R$, avec $0\leq r<R\leq+\infty$ ; $\gamma$ y fait un tour, sens direct.}
+  \texte{Unique dans une couronne donnée ; une autre couronne donne une autre série. Les puissances négatives forment la \textbf{partie principale}. Si $r=0$, $c_{-1}$ est le résidu en $a$.}
+  \texte{Sur $\abs z=1$, avec $z=\e^{\ii\theta}$, c'est une série de Fourier.}
+  \dessin{Mathématiques/laurent_couronne}
+  \voir{technique-laurent, residus-calcul, serie-fourier-complexe, z-definition}
+  \motscles{couronne, partie principale, puissances négatives, coefficients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laurent-usuels}{Développements de Laurent usuels}
+  \nature{formule}
+  \colonnes{Fonction}{Développement en $0$}{Valable pour}
+  \ligne{Exponentielle de 1 sur z}{\e^{1/z}}{\sum_{n=0}^{+\infty}\frac{1}{n!\,z^n}}{$z\neq0$}
+  \ligne{Cotangente}{\cotan z}{\sum_{n=0}^{+\infty}\frac{(-1)^n\,4^n\,B_{2n}}{(2n)!}\,z^{2n-1}}{$0<\abs z<\pi$}
+  \ligne{Cotangente, premiers termes}{\cotan z}{\frac1z-\frac z3-\frac{z^3}{45}-\frac{2\,z^5}{945}-\cdots}{}
+  \ligne{Inverse du sinus}{\frac{1}{\sin z}}{\sum_{n=0}^{+\infty}\frac{(-1)^{n-1}\,2\,(2^{2n-1}-1)\,B_{2n}}{(2n)!}\,z^{2n-1}}{$0<\abs z<\pi$}
+  \ligne{Inverse du sinus, premiers termes}{\frac{1}{\sin z}}{\frac1z+\frac z6+\frac{7\,z^3}{360}+\cdots}{}
+  \ligne{Bose, Bernoulli}{\frac{1}{\e^z-1}}{\sum_{n=0}^{+\infty}\frac{B_n}{n!}\,z^{n-1}}{$0<\abs z<2\pi$}
+  \ligne{Bose, premiers termes}{\frac{1}{\e^z-1}}{\frac1z-\frac12+\frac{z}{12}-\frac{z^3}{720}+\cdots}{}
+  \avec{$B_n$ nombres de Bernoulli : $B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, $B_4=-\frac1{30}$, $B_6=\frac1{42}$ ; $B_3=B_5=\cdots=0$.}
+  \voir{dse-usuels, dl-usuels}
+  \motscles{Bernoulli, cotangente, singularité, corps noir, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{singularites-nature}{Nature d'une singularité isolée}
+  \nature{propriété}
+  \colonnes{Nature}{Partie principale}{Près de $a$}
+  \ligne{Apparente, éliminable}{}{\text{nulle}}{$f$ bornée ; se prolonge. $\frac{\sin z}{z}$}
+  \ligne{Pôle d'ordre $m$}{}{\frac{c_{-m}}{(z-a)^m}+\cdots+\frac{c_{-1}}{z-a}\quad(c_{-m}\neq0)}{$\abs f\to+\infty$. $\frac{1}{z^m}$}
+  \ligne{Essentielle}{}{\text{une infinité de termes}}{Aucune limite. $\e^{1/z}$}
+  \texte{\textbf{Picard} : près d'une singularité essentielle, si petit que soit le voisinage, $f$ prend toutes les valeurs complexes une infinité de fois, sauf une au plus.}
+  \texte{Un point de branchement ($\sqrt z$, $\ln z$ en $0$) n'est pas isolé : pas de série de Laurent. Dessin : $\abs f$ autour de $0$, coupé en hauteur.}
+  \dessin[.45\linewidth]{Mathématiques/singularites_reliefs}
+  \voir{laurent-serie, holomorphe-ordre, holomorphe-logarithme}
+  \motscles{pôle, singularité essentielle, éliminable, Casorati-Weierstrass, Picard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-ordre}{Ordre d'un zéro, d'un pôle}
+  \nature{définition}
+  \texte{$a$ est un \textbf{zéro d'ordre} $m$ de $f$ si, près de $a$,}
+  \formule{f(z)=(z-a)^m\,g(z)\qquad g\text{ holomorphe},\ g(a)\neq0}
+  \texte{c'est-à-dire $f(a)=\cdots=f^{(m-1)}(a)=0$ et $f^{(m)}(a)\neq0$. C'est un \textbf{pôle d'ordre} $m$ si c'est un zéro d'ordre $m$ de $\frac1f$.}
+  \texte{Produit : les ordres s'ajoutent, ceux des pôles comptés négatifs. Exemple : $\frac{1-\cos z}{z^5}$ a en $0$ un pôle d'ordre $5-2=3$, pas $5$.}
+  \voir{singularites-nature, residus-calcul}
+  \motscles{multiplicité, zéro simple, pôle simple, pôle multiple}
+  \ajout
+\end{fiche}
+
+\Rubrique{Mesure et intégrale de Lebesgue}
+
+\begin{fiche}{mesure-exemples}{Mesures usuelles et leurs intégrales}
+  \nature{formule}
+  \colonnes{Mesure $\mu$}{$\int\varphi\,\dd\mu$}{$\mu(A)$}
+  \ligne{Longueur, mesure de Lebesgue}{}{\int\varphi(x)\,\dd x}{$\mu(A)$ : longueur, aire, volume}
+  \ligne{Comptage sur $\N$}{}{\sum_{n=0}^{+\infty}\varphi(n)}{$\mu(A)$ : nombre d'éléments}
+  \ligne{Dirac en $a$}{}{\varphi(a)}{$\mu(A)=1$ si $a\in A$, $0$ sinon}
+  \ligne{À densité $g\geq0$}{}{\int\varphi(x)\,g(x)\,\dd x}{$\mu(A)=\int_A g(x)\,\dd x$}
+  \ligne{Loi $\Pro_X$ d'une variable $X$}{}{\E\left(\varphi(X)\right)}{$\mu(A)=\Pro(X\in A)$}
+  \texte{Une somme de série est une intégrale, une espérance aussi : un même théorème sert aux trois.}
+  \condition{$\varphi\geq0$, ou $\int\abs\varphi\,\dd\mu<+\infty$.}
+  \voir{mesure-definition, dirac-definition, variable-loi, esperance-definition}
+  \motscles{comptage, Dirac, densité, loi, intégrale par rapport à une mesure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-tranches}{Intégrer par tranches horizontales}
+  \nature{formule}
+  \formule{\int f\,\dd\mu=\int_0^{+\infty}\mu(f>t)\,\dd t}
+  \formule{\int f^p\,\dd\mu=p\int_0^{+\infty}t^{p-1}\,\mu(f>t)\,\dd t}
+  \condition{$f\geq0$ mesurable, $p>0$, $\mu$ $\sigma$-finie.}
+  \avec{$\mu(f>t)$ mesure de l'ensemble des $x$ où $f(x)>t$.}
+  \texte{Variable positive : $\E(X)=\int_0^{+\infty}\Pro(X>t)\,\dd t$.}
+  \dessin{Mathématiques/lebesgue_queue}
+  \voir{lebesgue-fubini, esperance-calcul}
+  \motscles{fonction de répartition, gâteau, Cavalieri, queue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-lp-inegalites}{Inégalités dans $L^p$}
+  \nature{formule}
+  \colonnes{Nom}{Inégalité}{Condition}
+  \ligne{Hölder}{}{\int\abs{f\,g}\leq\norme f_p\,\norme g_q}{$\frac1p+\frac1q=1$ ; Cauchy-Schwarz si $p=q=2$}
+  \ligne{Minkowski}{}{\norme{f+g}_p\leq\norme f_p+\norme g_p}{$p\geq1$}
+  \ligne{Mesure finie}{}{\norme f_p\leq\mu(E)^{\frac1p-\frac1q}\,\norme f_q}{$p\leq q$}
+  \ligne{Interpolation}{}{\norme f_r\leq\norme f_p^{\,\theta}\,\norme f_q^{\,1-\theta}}{$\frac1r=\frac\theta p+\frac{1-\theta}{q}$, $0\leq\theta\leq1$}
+  \ligne{Young, convolution}{}{\norme{f*g}_r\leq\norme f_p\,\norme g_q}{$1+\frac1r=\frac1p+\frac1q$, sur $\R$}
+  \ligne{Markov}{}{\mu\left(\abs f\geq t\right)\leq\frac{\norme f_p^{\,p}}{t^p}}{$t>0$}
+  \avec{$\norme f_p=\left(\int\abs f^p\,\dd\mu\right)^{1/p}$ ; $p,q,r\in[1\,;+\infty]$, avec $\frac1\infty=0$ ; $p$ fini pour Markov ; $E$ l'espace entier.}
+  \voir{lebesgue-lp, integrale-cauchy-schwarz, fourier-convolution}
+  \motscles{Hölder, Minkowski, Young, exposants conjugués, interpolation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-monotone}{Convergence monotone, Beppo Levi}
+  \nature{théorème}
+  \formule{0\leq f_n\leq f_{n+1}\implies\lim_{n\to+\infty}\int f_n\,\dd\mu=\int\lim_{n\to+\infty}f_n\,\dd\mu}
+  \formule{u_n\geq0\implies\int\sum_{n=0}^{+\infty}u_n\,\dd\mu=\sum_{n=0}^{+\infty}\int u_n\,\dd\mu}
+  \condition{fonctions mesurables ; les deux membres peuvent valoir $+\infty$.}
+  \texte{Aucune autre hypothèse : avec des fonctions positives, on intervertit d'abord, on regarde si c'est fini ensuite. Pour $u_n$ de signe quelconque, l'appliquer à $\abs{u_n}$, puis conclure par la convergence dominée.}
+  \texte{Suite décroissante : il faut en plus $\int f_0<+\infty$. Sinon c'est faux : $f_n=\mathbf{1}_{[n;+\infty[}$.}
+  \voir{serie-fonctions-integration-intervalle, lebesgue-dominee}
+  \motscles{série de fonctions positives, limite croissante, interversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-dominee}{Convergence dominée, version de Lebesgue}
+  \nature{théorème}
+  \formule{\begin{cases}f_n\to f&\text{presque partout}\\\abs{f_n}\leq\varphi&\text{presque partout}\\\int\varphi\,\dd\mu<+\infty\end{cases}\implies\int\abs{f_n-f}\,\dd\mu\to0}
+  \texte{Donc $\int f_n\to\int f$. Par rapport à la version de deuxième année : les fonctions ne sont plus supposées continues par morceaux, seulement mesurables, et tout s'entend presque partout. La domination, elle, reste indispensable.}
+  \texte{Les théorèmes sur les intégrales à paramètre s'étendent de même. Mesure finie et $\abs{f_n}\leq M$ : dominer par la constante $M$.}
+  \voir{serie-fonctions-convergence-dominee, integrale-parametre-continuite, integrale-parametre-derivation, lebesgue-fatou}
+  \motscles{domination, presque partout, interversion limite et intégrale, L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-fatou}{Lemme de Fatou, où part la masse}
+  \nature{théorème}
+  \formule{\int\operatorname*{lim\,inf}_{n\to+\infty}f_n\,\dd\mu\leq\operatorname*{lim\,inf}_{n\to+\infty}\int f_n\,\dd\mu}
+  \condition{$f_n\geq0$ mesurables. Rien à dominer.}
+  \texte{À la limite, on peut perdre de l'aire, jamais en gagner. Les trois façons de la perdre, sur $\R_+$ : dans chaque cas $\int f_n=1$ et $f_n\to0$ presque partout. C'est ce que la domination interdit.}
+  \texte{Sert à borner une limite : $\int f_n\leq C$ et $f_n\to f$ presque partout donnent $\int f\leq C$.}
+  \dessin{Mathématiques/lebesgue_masse_perdue}
+  \voir{lebesgue-dominee, lebesgue-monotone}
+  \motscles{limite inférieure, bosse glissante, concentration, étalement, contre-exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-egorov-lusin}{Théorèmes d'Egorov et de Lusin}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{\textbf{Egorov} : sur un espace de mesure finie, si $f_n\to f$ presque partout, la convergence est \textbf{uniforme} hors d'un ensemble $A$ aussi petit qu'on veut :}
+  \formule{\forall\varepsilon>0,\ \exists A,\quad\mu(A)\leq\varepsilon\ \text{ et }\ \sup_{E\setminus A}\abs{f_n-f}\to0}
+  \texte{\textbf{Lusin} : une fonction mesurable sur $[a\,;b]$ est égale à une fonction continue, hors d'un ensemble aussi petit qu'on veut.}
+  \condition{$f_n$, $f$ mesurables, finies presque partout.}
+  \texte{Mesure infinie : Egorov est faux, $\mathbf{1}_{[n;n+1]}$ sur $\R$. Dessin : $x^n$, l'ensemble $A$ en orange.}
+  \dessin{Mathématiques/mesure_egorov}
+  \voir{mesure-convergences, mesure-fonction-mesurable}
+  \motscles{convergence presque uniforme, presque partout, continue, Littlewood}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-fubini}{Théorèmes de Tonelli et de Fubini}
+  \nature{théorème}
+  \formule{\iint f(x,y)\,\dd\mu(x)\,\dd\nu(y)=\int\left(\int f\,\dd\mu(x)\right)\dd\nu(y)}
+  \formule{\int\left(\int f\,\dd\mu(x)\right)\dd\nu(y)=\int\left(\int f\,\dd\nu(y)\right)\dd\mu(x)}
+  \texte{\textbf{Tonelli} : $f\geq0$, sans autre condition ; valeur finie ou non. \textbf{Fubini} : $f$ quelconque avec $\iint\abs f<+\infty$, ce que Tonelli permet de vérifier.}
+  \condition{$f$ mesurable, $\mu$ et $\nu$ $\sigma$-finies. Mesures de comptage : interversion de deux sommes.}
+  \texte{Sans l'hypothèse, les deux ordres peuvent différer :}
+  \formule{\int_0^1\!\int_0^1\frac{x^2-y^2}{(x^2+y^2)^2}\,\dd y\,\dd x=\frac\pi4}
+  \formule{\int_0^1\!\int_0^1\frac{x^2-y^2}{(x^2+y^2)^2}\,\dd x\,\dd y=-\frac\pi4}
+  \voir{variables-fubini, serie-double, lebesgue-tranches}
+  \motscles{intégrale double, ordre d'intégration, interversion, mesure produit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-riemann}{Riemann ou Lebesgue}
+  \nature{théorème}
+  \texte{$f$ bornée sur un segment est intégrable au sens de Riemann si et seulement si ses points de discontinuité forment un ensemble négligeable. Les deux intégrales sont alors égales.}
+  \colonnes{Fonction}{Riemann}{Lebesgue}
+  \ligne{Continue par morceaux sur $[a\,;b]$}{}{\text{Riemann : oui}}{Lebesgue : oui, même valeur}
+  \ligne{Indicatrice de $\mathbb Q$ sur $[0\,;1]$}{}{\text{Riemann : non}}{Lebesgue : oui, vaut $0$}
+  \ligne{$\frac{1}{\sqrt t}$ sur $\left]0\,;1\right]$}{}{\text{en intégrale impropre}}{Lebesgue : oui, vaut $2$}
+  \ligne{$\frac{\sin t}{t}$ sur $\R_+$}{}{\text{en intégrale impropre, vaut }\frac\pi2}{Lebesgue : non, $\int\abs f=+\infty$}
+  \texte{L'intégrale de Lebesgue est toujours absolue. Son avantage n'est pas d'intégrer plus de fonctions, mais de passer à la limite sans convergence uniforme.}
+  \voir{lebesgue-construction, integrale-semi-convergence, mesure-nulle}
+  \motscles{fonction de Dirichlet, indicatrice des rationnels, semi-convergente, discontinuités}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-changement-variable}{Mesure image, changement de variable}
+  \nature{théorème}
+  \texte{\textbf{Mesure image} de $\mu$ par $T$ : $\mu_T(B)=\mu\left(T^{-1}(B)\right)$. Alors}
+  \formule{\int\varphi\,\dd\mu_T=\int\varphi\left(T(x)\right)\dd\mu(x)}
+  \texte{C'est la formule de transfert : $\mu=\Pro$, $T=X$ et $\mu_T=\Pro_X$ donnent $\E(\varphi(X))=\int\varphi\,\dd\Pro_X$.}
+  \texte{\textbf{Dans $\R^d$}, $T:U\to V$ bijective, de classe $\mathcal{C}^1$ ainsi que sa réciproque :}
+  \formule{\int_V f(y)\,\dd y=\int_U f\left(T(x)\right)\abs{\det J_T(x)}\,\dd x}
+  \condition{$f\geq0$ mesurable, ou intégrable. Un ensemble négligeable peut être ôté : l'axe $\theta=0$ en polaires.}
+  \voir{variables-changement-variables, variable-loi}
+  \motscles{transfert, jacobien, mesure transportée, difféomorphisme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-lp-complet}{Les espaces $L^p$ sont complets}
+  \nature{théorème}
+  \texte{\textbf{Riesz-Fischer} : pour $1\leq p\leq+\infty$, toute suite de Cauchy de $L^p$ converge dans $L^p$ ; une suite extraite converge aussi presque partout. $L^2$ est un espace de Hilbert, de produit scalaire}
+  \formule{\ps fg=\int\overline{f}\,g\,\dd\mu}
+  \texte{\textbf{Densité} : pour $p<+\infty$, tout $f\in L^p(\R)$ est limite de fonctions continues nulles hors d'un segment.}
+  \texte{\textbf{Dualité} : pour $1\leq p<+\infty$, $\mu$ $\sigma$-finie, les formes linéaires continues sur $L^p$ sont les $f\mapsto\int fg$, avec $g\in L^q$, $\frac1p+\frac1q=1$.}
+  \voir{ortho-famille-complete, lebesgue-lp, fonctions-cauchy-uniforme}
+  \motscles{Hilbert, Banach, Riesz, dual, densité, complétude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-radon-nikodym}{Densité d'une mesure, Radon-Nikodym}
+  \nature{théorème}
+  \texte{$\nu$ a une densité $g$ par rapport à $\mu$ si et seulement si $\mu(A)=0$ entraîne $\nu(A)=0$ :}
+  \formule{\nu(A)=\int_A g\,\dd\mu\qquad g=\frac{\dd\nu}{\dd\mu}}
+  \condition{$\mu$ et $\nu$ $\sigma$-finies. $g$ est unique presque partout.}
+  \texte{\textbf{Décomposition} : toute mesure finie sur $\R$ est la somme d'une partie à densité, d'atomes (les sauts de $F$) et d'une partie singulière sans atome, comme celle de Cantor. Exemple d'une loi mixte : $\Pro_X$ n'a pas de densité $p_X$ dès qu'une valeur a une probabilité non nulle.}
+  \avec{$F(x)=\mu\left(\left]-\infty\,;x\right]\right)$.}
+  \dessin{Mathématiques/mesure_decomposition}
+  \voir{mesure-cantor, variable-discrete-ou-densite, dirac-saut}
+  \motscles{absolument continue, atome, partie singulière, loi mixte, dérivée d'une mesure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-infinie}{Masse infinie : les pièges}
+  \nature{propriété}
+  \texte{Une mesure se calcule comme une probabilité : croissance, réunion disjointe, sous-additivité, limite croissante. Deux règles demandent en plus une mesure \textbf{finie} :}
+  \colonnes{Règle}{Égalité}{Condition}
+  \ligne{Différence}{}{\mu(A\setminus B)=\mu(A)-\mu(B)}{$B\subset A$, $\mu(B)<+\infty$}
+  \ligne{Limite décroissante}{}{\mu\left(\bigcap_{n=0}^{+\infty}A_n\right)=\lim_{n\to+\infty}\mu(A_n)}{$A_{n+1}\subset A_n$, $\mu(A_0)<+\infty$}
+  \texte{Contre-exemple : $A_n=[n\,;+\infty[$ est toujours de longueur infinie, et l'intersection est vide.}
+  \voir{probabilite-continuite-monotone, probabilite-sous-additivite, mesure-definition}
+  \motscles{mesure infinie, limite décroissante, différence d'ensembles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-cantor}{Ensemble de Cantor, escalier du diable}
+  \nature{propriété}
+  \texte{Retirer de $[0\,;1]$ le tiers central, puis celui de chaque morceau, sans fin. Ce qui reste :}
+  \formule{K=\left\{\sum_{n=1}^{+\infty}\frac{a_n}{3^n},\ a_n\in\{0,2\}\right\}}
+  \texte{est \textbf{négligeable}, de longueur $\lim\left(\frac23\right)^n=0$, mais aussi nombreux que $\R$. Dimension fractale $\frac{\ln2}{\ln3}\approx0{,}63$.}
+  \texte{L'\textbf{escalier}, limite des fonctions qui montent uniformément sur les morceaux restants, est continu et croît de $0$ à $1$, avec une dérivée nulle presque partout :}
+  \formule{\int_0^1F'(x)\,\dd x=0\neq F(1)-F(0)}
+  \dessin{Mathématiques/mesure_cantor}
+  \voir{mesure-nulle, mesure-radon-nikodym}
+  \motscles{fractale, non dénombrable, mesure nulle, contre-exemple, fonction singulière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-convergences}{Presque partout, en mesure, dans $L^p$}
+  \nature{propriété}
+  \colonnes{De}{Vers}{Condition}
+  \ligne{Dans $L^p$}{}{\text{en mesure}}{Toujours}
+  \ligne{En mesure}{}{\text{presque partout, pour une suite extraite}}{Toujours}
+  \ligne{Presque partout}{}{\text{en mesure}}{Si la mesure est finie}
+  \ligne{Presque partout}{}{\text{dans }L^1}{Si $\abs{f_n}\leq\varphi$, $\varphi$ intégrable}
+  \ligne{Dans $L^q$}{}{\text{dans }L^p,\ p\leq q}{Si la mesure est finie}
+  \avec{en mesure : $\mu(\abs{f_n-f}\geq\varepsilon)\to0$ pour tout $\varepsilon>0$.}
+  \texte{$L^p$ n'entraîne pas presque partout, la \og machine à écrire\fg{} du dessin : $\int f_n\to0$, mais $f_n(x)=1$ une infinité de fois en chaque $x$.}
+  \dessin[.35\linewidth]{Mathématiques/mesure_machine}
+  \voir{variable-convergences-liens, mesure-egorov-lusin}
+  \motscles{convergence en mesure, convergence en moyenne, suite extraite, machine à écrire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-definition}{Mesure, espace mesuré}
+  \nature{définition}
+  \texte{Application $\mu:\mathcal{A}\to[0\,;+\infty]$, définie sur une tribu $\mathcal{A}$ de parties de $E$ :}
+  \formule{\mu(\varnothing)=0}
+  \formule{\mu\left(\bigcup_{n=0}^{+\infty}A_n\right)=\sum_{n=0}^{+\infty}\mu(A_n)}
+  \condition{$A_n\in\mathcal{A}$, deux à deux disjoints.}
+  \texte{$(E,\mathcal{A},\mu)$ est un espace mesuré. \textbf{Finie} si $\mu(E)<+\infty$, probabilité si $\mu(E)=1$, \textbf{$\sigma$-finie} si $E$ est réunion dénombrable d'ensembles de mesure finie.}
+  \texte{\textbf{Boréliens} : la plus petite tribu qui contient les intervalles. \textbf{Mesure de Lebesgue} : la seule, sur les boréliens de $\R$, qui donne $b-a$ à $[a\,;b]$. Elle ne change pas par translation.}
+  \voir{probabilite-tribu, probabilite-definition, mesure-exemples}
+  \motscles{sigma-additive, borélien, sigma-finie, longueur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-nulle}{Ensemble négligeable, presque partout}
+  \nature{définition}
+  \texte{\textbf{Négligeable} : contenu dans un ensemble de mesure nulle. \textbf{Presque partout} : vrai sauf sur un ensemble négligeable.}
+  \texte{Pour la longueur, $A$ est négligeable si on peut, pour tout $\varepsilon>0$, le recouvrir par une suite d'intervalles de longueur totale au plus $\varepsilon$. Tout ensemble dénombrable l'est, dont $\mathbb Q$.}
+  \texte{Changer $f$ sur un ensemble négligeable ne change pas son intégrale. Pour $f\geq0$ :}
+  \formule{\int f\,\dd\mu=0\iff f=0\text{ presque partout}}
+  \formule{\int f\,\dd\mu<+\infty\implies f<+\infty\text{ presque partout}}
+  \voir{probabilite-negligeable, mesure-cantor, integrale-nullite}
+  \motscles{mesure nulle, dénombrable, rationnels, presque toujours}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-fonction-mesurable}{Fonction mesurable}
+  \nature{définition}
+  \texte{$f:E\to\R$ est mesurable si $\{f>t\}\in\mathcal{A}$ pour tout réel $t$ ; alors $f^{-1}(B)\in\mathcal{A}$ pour tout borélien $B$. Une variable aléatoire est une fonction mesurable.}
+  \texte{Le sont : fonctions continues, monotones, indicatrices d'ensembles de $\mathcal{A}$ ; sommes, produits, composées par une fonction continue ; bornes supérieures et \textbf{limites simples} de suites.}
+  \texte{En pratique, toute fonction qu'on sait écrire est mesurable ; en construire une qui ne l'est pas demande l'axiome du choix (Vitali).}
+  \avec{$\{f>t\}=\{x\in E,\ f(x)>t\}$ ; $\mathcal{A}$ tribu sur $E$.}
+  \voir{mesure-definition, variable-loi}
+  \motscles{borélienne, image réciproque, limite simple, variable aléatoire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-construction}{Intégrale de Lebesgue}
+  \nature{définition}
+  \texte{\textbf{1. Étagée}, un nombre fini de valeurs $\alpha_i\geq0$, sur $A_i$ :}
+  \formule{\int\sum_{i}\alpha_i\,\mathbf{1}_{A_i}\,\dd\mu=\sum_{i}\alpha_i\,\mu(A_i)}
+  \texte{\textbf{2. Positive} mesurable : la borne supérieure, finie ou non,}
+  \formule{\int f\,\dd\mu=\sup\left\{\int\varphi\,\dd\mu,\ \varphi\text{ étagée},\ 0\leq\varphi\leq f\right\}}
+  \texte{\textbf{3. Signe quelconque} : intégrable si $\int\abs f\,\dd\mu<+\infty$, et}
+  \formule{\int f\,\dd\mu=\int f^+\,\dd\mu-\int f^-\,\dd\mu}
+  \avec{$\mathbf{1}_A$ vaut $1$ sur $A$, $0$ ailleurs ; $f^+=\max(f,0)$, $f^-=\max(-f,0)$.}
+  \dessin{Mathématiques/lebesgue_construction}
+  \voir{lebesgue-riemann, integrale-escalier, mesure-fonction-mesurable}
+  \motscles{fonction étagée, tranches horizontales, intégrable, partie positive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-lp}{Espaces $L^p$}
+  \nature{définition}
+  \formule{f\in L^p\iff\norme f_p=\left(\int\abs f^p\,\dd\mu\right)^{1/p}<+\infty}
+  \formule{\norme f_\infty=\min\left\{M,\ \abs f\leq M\text{ presque partout}\right\}}
+  \condition{$1\leq p<+\infty$ ; $f$ mesurable, réelle ou complexe.}
+  \texte{Deux fonctions égales presque partout y sont confondues. $L^1$ : intégrables. $L^2$ : énergie finie. Suites : $\ell^p$, avec la mesure de comptage.}
+  \texte{Inclusions : elles dépendent de l'espace.}
+  \dessin{Mathématiques/lebesgue_lp_inclusions}
+  \voir{lebesgue-lp-inegalites, lebesgue-lp-complet, integrale-carre-integrable}
+  \motscles{L1, L2, Lp, sup essentiel, carré intégrable, énergie finie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-residus-fraction}{Intégrale de $\frac{1}{1+x^4}$}
+  \nature{méthode}
+  \texte{\textbf{1.} Demi-cercle de rayon $R$ ; le grand arc disparaît, car $z\,f(z)\to0$.}
+  \texte{\textbf{2.} Garder les pôles d'en haut, $a=\e^{\ii\pi/4}$ et $a=\e^{3\ii\pi/4}$. Pôles simples, avec $a^4=-1$ :}
+  \formule{\operatorname{Res}(f,a)=\frac{1}{4a^3}=-\frac a4}
+  \texte{\textbf{3.} Sommer : $-\frac14\left(\e^{\ii\pi/4}+\e^{3\ii\pi/4}\right)=-\frac{\ii\sqrt2}{4}$, donc}
+  \formule{\int_{-\infty}^{+\infty}\frac{\dd x}{1+x^4}=2\ii\pi\left(-\frac{\ii\sqrt2}{4}\right)=\frac{\pi}{\sqrt2}}
+  \texte{Contrôle : le résultat doit être réel, et positif ici.}
+  \dessin{Mathématiques/residus_quartique}
+  \voir{residus-integrales, residus-arcs}
+  \motscles{demi-cercle, fraction rationnelle, pôles simples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-residus-fourier}{Transformée de Fourier par les résidus}
+  \nature{méthode}
+  \texte{De quel côté fermer ? Là où l'exponentielle s'éteint. $\e^{-\ii\omega z}$ a pour module $\e^{\omega\operatorname{Im}z}$ : en \textbf{bas} si $\omega>0$, en haut si $\omega<0$. En bas, on tourne dans le sens horaire, d'où un signe moins.}
+  \formule{\omega>0:\quad\int_{-\infty}^{+\infty}\frac{\e^{-\ii\omega x}}{x^2+a^2}\,\dd x=-2\ii\pi\,\frac{\e^{-\omega a}}{-2\ii a}=\frac\pi a\,\e^{-a\omega}}
+  \texte{Par parité, $\frac\pi a\,\e^{-a\abs\omega}$ pour tout $\omega$ : la lorentzienne et l'exponentielle bilatérale.}
+  \texte{Même raisonnement pour un signal causal : tous les pôles de $\hat f(\omega)$ sont du même côté, en haut avec cette convention.}
+  \dessin{Mathématiques/residus_fourier}
+  \voir{residus-arcs, fourier-table-decroissantes, onde-em-kramers-kronig}
+  \motscles{fermer en bas, Jordan, lorentzienne, causalité, sens horaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-residus-cercle}{Intégrale de $\frac{1}{a+b\cos\theta}$}
+  \nature{méthode}
+  \texte{Poser $z=\e^{\ii\theta}$ : l'intervalle $[0\,;2\pi]$ devient le cercle unité.}
+  \formule{\cos\theta=\frac{z+z^{-1}}{2}\quad\sin\theta=\frac{z-z^{-1}}{2\ii}\quad\dd\theta=\frac{\dd z}{\ii z}}
+  \formule{\int_0^{2\pi}\frac{\dd\theta}{a+b\cos\theta}=\frac2\ii\oint\frac{\dd z}{b\,z^2+2a\,z+b}}
+  \texte{Le produit des racines vaut $1$ : une seule est dedans, $z_1=\frac{-a+\sqrt{a^2-b^2}}{b}$, de résidu $\frac{1}{2b\,z_1+2a}=\frac{1}{2\sqrt{a^2-b^2}}$.}
+  \formule{\int_0^{2\pi}\frac{\dd\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}}
+  \condition{$a>\abs b>0$.}
+  \texte{Application, la transmission moyenne d'un Fabry-Perot :}
+  \formule{\frac{1}{2\pi}\int_0^{2\pi}\frac{\dd\varphi}{1+F\sin^2(\varphi/2)}=\frac{1}{\sqrt{1+F}}}
+  \dessin{Mathématiques/residus_cercle}
+  \voir{residus-integrales, fabry-perot}
+  \motscles{cercle unité, exponentielle, période, fonction d'Airy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-residus-serrure}{Intégrale de $\frac{x^{s-1}}{1+x}$, trou de serrure}
+  \nature{méthode}
+  \texte{\textbf{1.} Couper le plan le long de $\R_+$, avec $0<\arg z<2\pi$.}
+  \texte{\textbf{2.} Au-dessus, $z^{s-1}=x^{s-1}$ ; au-dessous, au retour, $z^{s-1}=x^{s-1}\,\e^{2\ii\pi s}$. Les deux cercles disparaissent si $0<s<1$. Résidu en $-1$ : $\e^{\ii\pi(s-1)}$.}
+  \formule{\left(1-\e^{2\ii\pi s}\right)\int_0^{+\infty}\frac{x^{s-1}}{1+x}\,\dd x=2\ii\pi\,\e^{\ii\pi(s-1)}}
+  \formule{\int_0^{+\infty}\frac{x^{s-1}}{1+x}\,\dd x=\frac{\pi}{\sin\pi s}}
+  \texte{Piège : dans cette coupure, $-1=\e^{\ii\pi}$, et un pôle du bas a un argument entre $\pi$ et $2\pi$.}
+  \texte{Fonction sans puissance, sur $\R_+$ : multiplier par $\ln z$ joue le même rôle.}
+  \dessin{Mathématiques/residus_serrure}
+  \voir{holomorphe-logarithme, residus-integrales, integrale-gamma-valeurs}
+  \motscles{coupure, compléments, puissance, Mellin, keyhole}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-residus-rectangle}{Intégrale de $\frac{\e^{sx}}{1+\e^x}$, rectangle}
+  \nature{méthode}
+  \texte{Fonction dont le dénominateur est périodique selon $\ii$ : prendre un rectangle dont la hauteur est la période, ici $2\pi$. Le côté du haut redonne l'intégrale, à un facteur près ; un seul pôle au lieu d'une infinité, $\ii\pi$, de résidu $-\e^{\ii\pi s}$.}
+  \formule{\left(1-\e^{2\ii\pi s}\right)\int_{-\infty}^{+\infty}\frac{\e^{sx}}{1+\e^x}\,\dd x=-2\ii\pi\,\e^{\ii\pi s}}
+  \formule{\int_{-\infty}^{+\infty}\frac{\e^{sx}}{1+\e^x}\,\dd x=\frac{\pi}{\sin\pi s}}
+  \condition{$0<s<1$ ; les côtés verticaux disparaissent.}
+  \texte{Même contour, de hauteur $\pi$, pour $\frac{\cos kx}{\ch x}$. Avec $\e^{-z^2}$, sans pôle, le rectangle prouve qu'on peut décaler l'axe : $\int_{-\infty}^{+\infty}\e^{-(x+\ii b)^2}\,\dd x=\sqrt\pi$.}
+  \dessin{Mathématiques/residus_rectangle}
+  \voir{fourier-table-decroissantes, technique-residus-serrure}
+  \motscles{période imaginaire, gaussienne décalée, sécante hyperbolique, Fermi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-residus-dirichlet}{Intégrale de $\frac{\sin x}{x}$ par un contour}
+  \nature{méthode}
+  \texte{\textbf{1.} Ne pas prendre $\sin z$, qui explose des deux côtés, mais $\e^{\ii z}$, petite en haut.}
+  \texte{\textbf{2.} $\frac{\e^{\ii z}}{z}$ a un pôle en $0$, sur le chemin : le contourner par un petit demi-cercle, dans le sens horaire.}
+  \formule{\operatorname{vp}\!\int_{-\infty}^{+\infty}\frac{\e^{\ii x}}{x}\,\dd x-\ii\pi\operatorname{Res}(f,0)=0}
+  \texte{\textbf{3.} Le résidu vaut $1$. Prendre la partie imaginaire :}
+  \formule{\int_{-\infty}^{+\infty}\frac{\sin x}{x}\,\dd x=\pi}
+  \texte{Pour $\frac{\sin^2x}{x^2}$, partir de $\frac{1-\e^{2\ii z}}{2z^2}$, qui n'a plus qu'un pôle simple.}
+  \voir{residus-arcs, integrale-valeurs, integrale-valeur-principale}
+  \motscles{Dirichlet, contourner un pôle, petit demi-cercle, valeur principale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-residus-fresnel}{Intégrales de Fresnel par un secteur}
+  \nature{méthode}
+  \texte{$\e^{\ii z^2}$ n'a pas de pôle : l'intégrale sur le secteur est nulle. Le tourner de $\frac\pi4$ change l'oscillation en gaussienne, car $\left(r\,\e^{\ii\pi/4}\right)^2=\ii\,r^2$ ; l'arc disparaît.}
+  \formule{\int_0^{+\infty}\e^{\ii x^2}\,\dd x=\e^{\ii\pi/4}\int_0^{+\infty}\e^{-r^2}\,\dd r=\frac{\sqrt\pi}{2}\,\e^{\ii\pi/4}}
+  \formule{\int_0^{+\infty}\cos(x^2)\,\dd x=\int_0^{+\infty}\sin(x^2)\,\dd x=\frac12\sqrt{\frac\pi2}}
+  \texte{De même, avec un secteur d'angle $\frac{\pi}{2n}$, $n\geq2$ entier :}
+  \formule{\int_0^{+\infty}\e^{\ii x^n}\,\dd x=\Gamma\left(1+\frac1n\right)\e^{\ii\pi/(2n)}}
+  \dessin{Mathématiques/residus_secteur}
+  \voir{fresnel-fonctions, integrale-gauss, holomorphe-phase-stationnaire}
+  \motscles{rotation du contour, gaussienne complexe, secteur, diffraction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laurent}{Développer en série de Laurent}
+  \nature{méthode}
+  \texte{\textbf{1.} Éléments simples. \textbf{2.} Repérer la couronne. \textbf{3.} Mettre en facteur, dans chaque terme, le plus grand en module, puis série géométrique. Exemple :}
+  \formule{\frac{1}{(z-1)(z-2)}=\frac{1}{z-2}-\frac{1}{z-1}}
+  \colonnes{Couronne}{Développement}{}
+  \ligne{$\abs z<1$}{}{\sum_{n=0}^{+\infty}\left(1-\frac{1}{2^{n+1}}\right)z^n}{}
+  \ligne{$1<\abs z<2$}{}{-\sum_{n=0}^{+\infty}\frac{z^n}{2^{n+1}}-\sum_{n=1}^{+\infty}\frac{1}{z^n}}{}
+  \ligne{$\abs z>2$}{}{\sum_{n=1}^{+\infty}\frac{2^{n-1}-1}{z^n}}{}
+  \texte{Seule la série valable tout près d'un pôle donne son résidu : ici, aucune des trois.}
+  \dessin{Mathématiques/laurent_zones}
+  \voir{laurent-serie, z-table}
+  \motscles{éléments simples, série géométrique, couronne, mettre en facteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-complexe-retrouver}{Retrouver $f$ à partir de sa partie réelle}
+  \nature{méthode}
+  \texte{\textbf{Par Cauchy-Riemann} : $f'(z)=\frac{\dpar P}{\dpar x}-\ii\,\frac{\dpar P}{\dpar y}$ ; y faire $y=0$, remplacer $x$ par $z$, intégrer.}
+  \texte{\textbf{Sans intégrer}, si $P$ est définie près de $0$ :}
+  \formule{f(z)=2\,P\left(\frac z2,\frac{z}{2\ii}\right)-P(0,0)+\ii C}
+  \texte{Exemple : $P(x,y)=\e^x\cos y$. $\frac{\dpar P}{\dpar x}=\e^x\cos y$ et $\frac{\dpar P}{\dpar y}=-\e^x\sin y$, donc $f'(x)=\e^x$ et}
+  \formule{f(z)=\e^z+\ii C}
+  \formule{Q(x,y)=\e^x\sin y+C}
+  \condition{$\lap P=0$, à vérifier d'abord. $C$ constante réelle.}
+  \voir{holomorphe-cauchy-riemann, holomorphe-harmonique}
+  \motscles{Milne-Thomson, harmonique conjuguée, partie imaginaire, fonction de courant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-complexe-potentiel}{Potentiel d'une bande par une transformation}
+  \nature{méthode}
+  \texte{Plan conducteur au potentiel $0$, sauf une bande $-a<x<a$ à $V_0$. Demi-espace $y>0$, sans charge.}
+  \texte{\textbf{1.} $w=\operatorname{Ln}\frac{z-a}{z+a}$ transforme le demi-plan en une bande $0<\operatorname{Im}w<\pi$ : un condensateur plan.}
+  \texte{\textbf{2.} Le potentiel y est linéaire : $\frac{V_0}{\pi}\operatorname{Im}w$. \textbf{3.} Revenir à $z$ :}
+  \formule{V(z)=\frac{V_0}{\pi}\left[\operatorname{Arg}(z-a)-\operatorname{Arg}(z+a)\right]}
+  \texte{$V$ est l'angle sous lequel on voit la bande, en fraction de $\pi$ : les équipotentielles sont des arcs de cercle passant par $\pm a$. Loin, $V\simeq\frac{V_0}{\pi}\,\frac{2a\,y}{x^2+y^2}$.}
+  \texte{Même méthode en thermique et en fluides.}
+  \dessin{Mathématiques/complexe_potentiel_bande}
+  \voir{holomorphe-conforme, holomorphe-transformations}
+  \motscles{électrostatique, Laplace plan, équipotentielles, angle, transformation conforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-phase-stationnaire}{Phase stationnaire}
+  \nature{méthode}
+  \texte{Oscillation rapide : les contributions se compensent, sauf où la phase ne varie plus, $\varphi'(t_0)=0$.}
+  \formule{I(\lambda)=\int_a^b g(t)\,\e^{\ii\lambda\varphi(t)}\,\dd t}
+  \formule{I(\lambda)\underset{\lambda\to+\infty}{\sim} g(t_0)\,\e^{\ii\lambda\varphi(t_0)}\,\sqrt{\frac{2\pi}{\lambda\,\abs{\varphi''(t_0)}}}\;\e^{\pm\ii\pi/4}}
+  \condition{$\lambda\to+\infty$, $t_0\in\left]a\,;b\right[$ seul point stationnaire, $g(t_0)\neq0$ ; $\pm$ est le signe de $\varphi''(t_0)$. Au bord : moitié. Plusieurs points : ajouter. Aucun : $O\left(\frac1\lambda\right)$.}
+  \texte{La zone utile a pour largeur $\sqrt{2\pi/(\lambda\abs{\varphi''})}$, en orange sur le dessin. En optique : le rayon de Fermat, la vitesse de groupe, le chirp d'une impulsion après une fibre.}
+  \dessin{Mathématiques/complexe_phase_stationnaire}
+  \voir{technique-fonctions-laplace, holomorphe-col, fresnel-fonctions}
+  \motscles{Fermat, vitesse de groupe, asymptotique, oscillation rapide, diffraction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{holomorphe-col}{Méthode du col}
+  \nature{méthode}
+  \niveau{M}
+  \texte{\textbf{1.} Chercher le col : $h'(z_0)=0$. \textbf{2.} Déformer le contour pour qu'il y passe selon la plus grande pente, $\operatorname{Im}h$ constante. \textbf{3.} Il reste une gaussienne :}
+  \formule{\int_\gamma g(z)\,\e^{\lambda h(z)}\,\dd z\underset{\lambda\to+\infty}{\sim} g(z_0)\,\e^{\lambda h(z_0)}\,\sqrt{\frac{2\pi}{-\lambda\,h''(z_0)}}}
+  \condition{$\lambda\to+\infty$, $h''(z_0)\neq0$. La racine a l'argument de la direction de passage.}
+  \texte{$\operatorname{Re}h$ n'a ni maximum ni minimum, seulement des cols. Exemple, la fonction d'Airy, $x\to+\infty$ : $h=\ii\left(\frac{t^3}{3}+t\right)$, $\lambda=x^{3/2}$, col en $t_0=\ii$,}
+  \formule{\operatorname{Ai}(x)\underset{x\to+\infty}{\sim}\frac{\e^{-\frac23x^{3/2}}}{2\sqrt\pi\;x^{1/4}}}
+  \texte{Dessin : $\operatorname{Re}h$ autour du col.}
+  \dessin{Mathématiques/complexe_col}
+  \voir{technique-fonctions-laplace, holomorphe-phase-stationnaire, airy-fonctions}
+  \motscles{descente la plus rapide, point selle, Debye, asymptotique, Airy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesure-dominee}{Limite de $\int_0^{+\infty}\frac{n\sin(x/n)}{x(1+x^2)}\,\dd x$}
+  \nature{méthode}
+  \texte{\textbf{1. Limite simple}, à $x$ fixé : $n\sin\frac xn\to x$. \textbf{2. Domination}, par une fonction sans $n$ : $\abs{\sin u}\leq u$ donne}
+  \formule{\abs{\frac{n\sin(x/n)}{x\,(1+x^2)}}\leq\frac{1}{1+x^2}\qquad\text{intégrable}}
+  \texte{\textbf{3. Échanger} :}
+  \formule{\lim_{n\to+\infty}\int_0^{+\infty}\frac{n\sin(x/n)}{x\,(1+x^2)}\,\dd x=\int_0^{+\infty}\frac{\dd x}{1+x^2}=\frac\pi2}
+  \texte{Majorants usuels : $\abs{\sin u}\leq\abs u$, $\ln(1+u)\leq u$, $\left(1-\frac xn\right)^n\leq\e^{-x}$ pour $x\leq n$, $\frac{1}{1+x^n}\leq\frac{1}{x^2}$ pour $x\geq1$ et $n\geq2$. Le meilleur majorant possible est $\sup_n\abs{f_n(x)}$ : s'il n'est pas intégrable, le théorème ne s'applique pas.}
+  \voir{lebesgue-dominee, technique-fonctions-gamma}
+  \motscles{convergence dominée, majorant, limite d'intégrale, trouver une domination}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesure-boule}{Volume de la boule en dimension $n$}
+  \nature{méthode}
+  \texte{Calculer $\int_{\R^n}\e^{-\norme x^2}\,\dd x$ de deux façons. Par Tonelli, c'est un produit de $n$ intégrales de Gauss ; par tranches sphériques, avec $V_n(r)=V_n\,r^n$ :}
+  \formule{\pi^{n/2}=\int_0^{+\infty}\e^{-r^2}\,n\,V_n\,r^{n-1}\,\dd r=V_n\,\Gamma\left(\frac n2+1\right)}
+  \formule{V_n=\frac{\pi^{n/2}}{\Gamma\left(\frac n2+1\right)}\qquad S_n=n\,V_n}
+  \formule{\begin{array}{c|cccccc}n&1&2&3&4&5&6\\ \hline V_n&2&\pi&\frac{4\pi}{3}&\frac{\pi^2}{2}&\frac{8\pi^2}{15}&\frac{\pi^3}{6}\end{array}}
+  \avec{boule de rayon $1$ : $V_n$ volume, $S_n$ aire de la sphère.}
+  \texte{Maximum en dimension $5$, puis $V_n\to0$ : presque tout le cube est alors dans ses coins. Sert à compter les états en physique statistique.}
+  \dessin{Mathématiques/mesure_volume_boule}
+  \voir{lebesgue-fubini, integrale-gauss}
+  \motscles{hypersphère, gaussienne, espace des phases, grande dimension, Gamma}
+  \ajout
+\end{fiche}

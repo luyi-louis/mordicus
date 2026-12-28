@@ -1,0 +1,382 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Outils et constantes}{Constantes et ordres de grandeur}
+
+\Rubrique{Constantes}
+
+\begin{fiche}{constantes-universelles}{Constantes fondamentales}
+  \nature{formule}
+  \valeur{Célérité de la lumière dans le vide}{c}{2{,}998\cdot10^{8}}{m\cdot s^{-1}}
+  \valeur{Constante de Planck}{h}{6{,}626\cdot10^{-34}}{J\cdot s}
+  \valeur{Constante de Planck réduite}{\hbar}{1{,}055\cdot10^{-34}}{J\cdot s}
+  \valeur{Charge élémentaire}{e}{1{,}602\cdot10^{-19}}{C}
+  \valeur{Constante de Boltzmann}{k_{\mathrm B}}{1{,}381\cdot10^{-23}}{J\cdot K^{-1}}
+  \valeur{Constante d'Avogadro}{N_{\mathrm A}}{6{,}022\cdot10^{23}}{mol^{-1}}
+  \valeur{Constante de la gravitation}{G}{6{,}674\cdot10^{-11}}{N\cdot m^{2}\cdot kg^{-2}}
+  \valeur{Constante des gaz parfaits}{R}{8{,}314}{J\cdot K^{-1}\cdot mol^{-1}}
+  \valeur{Constante de Faraday}{F}{9{,}649\cdot10^{4}}{C\cdot mol^{-1}}
+  \valeur{Constante de Stefan-Boltzmann}{\sigma}{5{,}670\cdot10^{-8}}{W\cdot m^{-2}\cdot K^{-4}}
+  \formule{R=N_{\mathrm A}\,k_{\mathrm B}\qquad F=N_{\mathrm A}\,e\qquad\hbar=\frac{h}{2\pi}}
+  \avec{valeurs de CODATA 2022, arrondies à quatre chiffres.}
+  \voir{constantes-exactes}
+  \motscles{vitesse de la lumière, Planck, Avogadro, Boltzmann, Faraday, CODATA}
+\end{fiche}
+
+\begin{fiche}{constantes-vide}{Constantes électromagnétiques du vide}
+  \nature{formule}
+  \valeur{Permittivité du vide}{\varepsilon_0}{8{,}854\cdot10^{-12}}{F\cdot m^{-1}}
+  \valeur{Perméabilité du vide}{\mu_0}{1{,}257\cdot10^{-6}}{H\cdot m^{-1}}
+  \valeur{Constante de Coulomb}{\frac{1}{4\pi\varepsilon_0}}{8{,}988\cdot10^{9}}{N\cdot m^{2}\cdot C^{-2}}
+  \valeur{Impédance du vide}{Z_0}{376{,}7}{\Omega}
+  \formule{\varepsilon_0\,\mu_0\,c^2=1\qquad Z_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}=\mu_0\,c}
+  \texte{En calcul : $\mu_0=4\pi\cdot10^{-7}\ \mathrm{H\cdot m^{-1}}$ et $\frac{1}{4\pi\varepsilon_0}=\frac{c^2}{10^7}\simeq9\cdot10^9$.}
+  \motscles{epsilon zéro, mu zéro, permittivité, perméabilité, Coulomb}
+\end{fiche}
+
+\begin{fiche}{constantes-atome}{Atome et particules}
+  \nature{formule}
+  \valeur{Masse de l'électron}{m_e}{9{,}109\cdot10^{-31}}{kg}
+  \valeur{Masse du proton}{m_p}{1{,}6726\cdot10^{-27}}{kg}
+  \valeur{Masse du neutron}{m_n}{1{,}6749\cdot10^{-27}}{kg}
+  \valeur{Unité de masse atomique}{\mathrm u}{1{,}6605\cdot10^{-27}}{kg}
+  \valeur{Énergie d'ionisation de l'hydrogène}{E_I}{13{,}6}{eV}
+  \valeur{Rayon de Bohr}{a_0}{5{,}292\cdot10^{-11}}{m}
+  \valeur{Constante de Rydberg}{R_\infty}{1{,}0974\cdot10^{7}}{m^{-1}}
+  \valeur{Constante de structure fine}{\alpha}{1/137{,}04}{}
+  \valeur{Magnéton de Bohr}{\mu_{\mathrm B}}{9{,}274\cdot10^{-24}}{J\cdot T^{-1}}
+  \texte{De tête : $m_p\simeq\frac{1}{N_{\mathrm A}}$ en grammes, $\frac{m_p}{m_e}=1836$. Énergies de masse : électron $0{,}511$ MeV, proton $938{,}3$ MeV, neutron $939{,}6$ MeV, $1\ \mathrm u=931{,}5$ MeV.}
+  \motscles{masse de l'électron, masse du proton, rayon de Bohr, neutron, énergie de masse}
+\end{fiche}
+
+\begin{fiche}{constantes-calcul-rapide}{Combinaisons à savoir}
+  \nature{formule}
+  \colonnes{Combinaison}{Valeur}{Sert à}
+  \ligne{$h\,c$}{}{1240\ \mathrm{eV\cdot nm}}{énergie d'un photon}
+  \ligne{$k_{\mathrm B}T$ à $300$ K}{}{25{,}9\ \mathrm{meV}\simeq\frac{1}{40}\ \mathrm{eV}}{agitation thermique}
+  \ligne{$R\,T$ à $25\ ^\circ\mathrm{C}$}{}{2{,}48\ \mathrm{kJ\cdot mol^{-1}}}{chimie}
+  \ligne{$\frac{R\,T}{F}\ln10$ à $25\ ^\circ\mathrm{C}$}{}{0{,}0592\ \mathrm V}{formule de Nernst}
+  \ligne{$\frac{e^2}{4\pi\varepsilon_0}$}{}{1{,}44\ \mathrm{eV\cdot nm}}{énergie de deux charges $e$}
+  \ligne{$1$ eV par particule}{}{96{,}5\ \mathrm{kJ\cdot mol^{-1}}}{liaison chimique}
+  \ligne{$1$ eV, en $\frac{E}{k_{\mathrm B}}$}{}{11\,600\ \mathrm K}{plasma}
+  \ligne{Une année}{}{3{,}16\cdot10^7\ \mathrm s\simeq\pi\cdot10^7\ \mathrm s}{astronomie}
+  \motscles{hc, kT, électronvolt, Nernst, 0,06 V, calcul de tête}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{constantes-planck}{Unités de Planck}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Valeur}
+  \ligne{Longueur}{}{\ell_P=\sqrt{\frac{\hbar\,G}{c^3}}}{$1{,}62\cdot10^{-35}$ m}
+  \ligne{Durée}{}{t_P=\sqrt{\frac{\hbar\,G}{c^5}}}{$5{,}39\cdot10^{-44}$ s}
+  \ligne{Masse}{}{m_P=\sqrt{\frac{\hbar\,c}{G}}}{$2{,}18\cdot10^{-8}$ kg}
+  \texte{Seules grandeurs qu'on peut former avec $\hbar$, $G$ et $c$ : échelles où gravitation et quantique comptent ensemble.}
+  \motscles{longueur de Planck, temps de Planck, gravité quantique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{constantes-exactes}{Constantes fixées, base du SI depuis 2019}
+  \nature{définition}
+  \formule{\begin{array}{l|l|l}\text{Unité}&\text{Constante fixée}&\text{Valeur exacte}\\ \hline \text{seconde}&\Delta\nu_{\mathrm{Cs}}&9\,192\,631\,770\ \mathrm{Hz}\\ \text{mètre}&c&299\,792\,458\ \mathrm{m\cdot s^{-1}}\\ \text{kilogramme}&h&6{,}626\,070\,15\cdot10^{-34}\ \mathrm{J\cdot s}\\ \text{ampère}&e&1{,}602\,176\,634\cdot10^{-19}\ \mathrm C\\ \text{kelvin}&k_{\mathrm B}&1{,}380\,649\cdot10^{-23}\ \mathrm{J\cdot K^{-1}}\\ \text{mole}&N_{\mathrm A}&6{,}022\,140\,76\cdot10^{23}\ \mathrm{mol^{-1}}\\ \text{candela}&K_{\mathrm{cd}}&683\ \mathrm{lm\cdot W^{-1}}\end{array}}
+  \texte{Ces nombres n'ont pas d'incertitude : ils définissent les unités. $R$, $F$ et $\sigma$, qui s'en déduisent, sont exactes aussi ; $G$ reste la moins bien connue, à $2\cdot10^{-5}$ près.}
+  \motscles{système international, définition du kilogramme, césium, mole}
+  \ajout
+\end{fiche}
+
+\Rubrique{Unités}
+
+\begin{fiche}{unites-derivees}{Unités dérivées}
+  \nature{formule}
+  \colonnes{Grandeur, unité}{Autres écritures}{En unités de base}
+  \ligne{Force, newton}{}{\mathrm N}{$\mathrm{kg\cdot m\cdot s^{-2}}$}
+  \ligne{Pression, pascal}{}{\mathrm{Pa}=\mathrm{N\cdot m^{-2}}=\mathrm{J\cdot m^{-3}}}{$\mathrm{kg\cdot m^{-1}\cdot s^{-2}}$}
+  \ligne{Énergie, joule}{}{\mathrm J=\mathrm{N\cdot m}}{$\mathrm{kg\cdot m^2\cdot s^{-2}}$}
+  \ligne{Puissance, watt}{}{\mathrm W=\mathrm{J\cdot s^{-1}}=\mathrm{V\cdot A}}{$\mathrm{kg\cdot m^2\cdot s^{-3}}$}
+  \ligne{Charge, coulomb}{}{\mathrm C}{$\mathrm{A\cdot s}$}
+  \ligne{Tension, volt}{}{\mathrm V=\mathrm{J\cdot C^{-1}}}{$\mathrm{kg\cdot m^2\cdot s^{-3}\cdot A^{-1}}$}
+  \ligne{Résistance, ohm}{}{\Omega=\mathrm{V\cdot A^{-1}}=\mathrm{S^{-1}}}{$\mathrm{kg\cdot m^2\cdot s^{-3}\cdot A^{-2}}$}
+  \ligne{Capacité, farad}{}{\mathrm F=\mathrm{C\cdot V^{-1}}}{$\mathrm{kg^{-1}\cdot m^{-2}\cdot s^4\cdot A^2}$}
+  \ligne{Inductance, henry}{}{\mathrm H=\mathrm{V\cdot s\cdot A^{-1}}}{$\mathrm{kg\cdot m^2\cdot s^{-2}\cdot A^{-2}}$}
+  \ligne{Champ magnétique, tesla}{}{\mathrm T=\mathrm{Wb\cdot m^{-2}}=\mathrm{V\cdot s\cdot m^{-2}}}{$\mathrm{kg\cdot s^{-2}\cdot A^{-1}}$}
+  \motscles{newton, pascal, joule, volt, farad, henry, tesla, homogénéité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{unites-prefixes}{Préfixes}
+  \nature{formule}
+  \formule{\begin{array}{llr|llr}\text{déca}&\mathrm{da}&10^{1}&\text{déci}&\mathrm d&10^{-1}\\ \text{hecto}&\mathrm h&10^{2}&\text{centi}&\mathrm c&10^{-2}\\ \text{kilo}&\mathrm k&10^{3}&\text{milli}&\mathrm m&10^{-3}\\ \text{méga}&\mathrm M&10^{6}&\text{micro}&\mu&10^{-6}\\ \text{giga}&\mathrm G&10^{9}&\text{nano}&\mathrm n&10^{-9}\\ \text{téra}&\mathrm T&10^{12}&\text{pico}&\mathrm p&10^{-12}\\ \text{péta}&\mathrm P&10^{15}&\text{femto}&\mathrm f&10^{-15}\\ \text{exa}&\mathrm E&10^{18}&\text{atto}&\mathrm a&10^{-18}\\ \text{zetta}&\mathrm Z&10^{21}&\text{zepto}&\mathrm z&10^{-21}\\ \text{yotta}&\mathrm Y&10^{24}&\text{yocto}&\mathrm y&10^{-24}\\ \text{ronna}&\mathrm R&10^{27}&\text{ronto}&\mathrm r&10^{-27}\\ \text{quetta}&\mathrm Q&10^{30}&\text{quecto}&\mathrm q&10^{-30}\end{array}}
+  \texte{Une puissance porte aussi sur le préfixe : $1\ \mathrm{cm^3}=(10^{-2}\ \mathrm m)^3=10^{-6}\ \mathrm{m^3}$.}
+  \motscles{micro, nano, pico, femto, giga, puissances de dix}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{unites-conversions}{Conversions}
+  \nature{formule}
+  \colonnes{Unité}{En unités SI}{Précision}
+  \ligne{Électronvolt}{}{1\ \mathrm{eV}=1{,}602\cdot10^{-19}\ \mathrm J}{}
+  \ligne{Calorie}{}{1\ \mathrm{cal}=4{,}184\ \mathrm J}{énergie qui chauffe $1$ g d'eau de $1\ ^\circ\mathrm{C}$}
+  \ligne{Kilowattheure}{}{1\ \mathrm{kWh}=3{,}6\cdot10^{6}\ \mathrm J}{}
+  \ligne{Tonne équivalent pétrole}{}{1\ \mathrm{tep}=4{,}187\cdot10^{10}\ \mathrm J}{$11{,}6$ MWh}
+  \ligne{Cheval-vapeur}{}{1\ \mathrm{ch}=735{,}5\ \mathrm W}{}
+  \ligne{Bar}{}{1\ \mathrm{bar}=10^5\ \mathrm{Pa}}{}
+  \ligne{Atmosphère}{}{1\ \mathrm{atm}=101\,325\ \mathrm{Pa}=760\ \mathrm{mmHg}}{exact}
+  \ligne{Millimètre de mercure}{}{1\ \mathrm{mmHg}=133{,}3\ \mathrm{Pa}}{}
+  \ligne{Degré Celsius}{}{T\,(\mathrm K)=\theta\,(\text{°C})+273{,}15}{exact}
+  \ligne{Degré Fahrenheit}{}{\theta\,(\text{°F})=1{,}8\,\theta\,(\text{°C})+32}{exact}
+  \ligne{Kilomètre par heure}{}{1\ \mathrm{m\cdot s^{-1}}=3{,}6\ \mathrm{km\cdot h^{-1}}}{exact}
+  \ligne{Litre}{}{1\ \mathrm L=10^{-3}\ \mathrm{m^3}}{}
+  \ligne{Ångström}{}{1\ \text{Å}=10^{-10}\ \mathrm m}{}
+  \ligne{Gauss}{}{1\ \mathrm G=10^{-4}\ \mathrm T}{}
+  \ligne{Seconde d'arc}{}{1''=4{,}85\cdot10^{-6}\ \mathrm{rad}}{$1\text{°}=0{,}01745$ rad}
+  \motscles{calorie, kWh, cheval, bar, Fahrenheit, eV en joules}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{unites-base}{Unités de base}
+  \nature{définition}
+  \formule{\begin{array}{l|l|l}\text{Grandeur}&\text{Dimension}&\text{Unité}\\ \hline \text{longueur}&\mathrm L&\text{mètre, }\mathrm m\\ \text{masse}&\mathrm M&\text{kilogramme, }\mathrm{kg}\\ \text{temps}&\mathrm T&\text{seconde, }\mathrm s\\ \text{intensité électrique}&\mathrm I&\text{ampère, }\mathrm A\\ \text{température}&\Theta&\text{kelvin, }\mathrm K\\ \text{quantité de matière}&\mathrm N&\text{mole, }\mathrm{mol}\\ \text{intensité lumineuse}&\mathrm J&\text{candela, }\mathrm{cd}\end{array}}
+  \texte{Le radian et le stéradian sont sans dimension.}
+  \voir{constantes-exactes}
+  \motscles{mètre, kilogramme, seconde, ampère, kelvin, dimension}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ordres de grandeur}
+
+\begin{fiche}{constantes-longueurs}{Échelle des longueurs}
+  \nature{formule}
+  \texte{De proche en proche, un facteur $10^{42}$ entre un proton et l'Univers observable.}
+  \avec{échelle logarithmique ; diamètres, sauf mention contraire.}
+  \valeur{Noyau}{}{10^{-15}\ \text{à}\ 10^{-14}}{m}
+  \valeur{Atome}{}{10^{-10}}{m}
+  \valeur{Virus ; bactérie ; cheveu}{}{0{,}1\ ;\ 1\ ;\ 70\ \mu\mathrm m}{}
+  \valeur{Année-lumière}{}{9{,}461\cdot10^{15}}{m}
+  \valeur{Parsec}{}{3{,}086\cdot10^{16}}{m}
+  \dessin{Physique/constantes_longueurs}
+  \motscles{taille d'un atome, année-lumière, parsec, échelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{constantes-energies}{Échelle des énergies}
+  \nature{formule}
+  \texte{Par particule, en électronvolts : agitation thermique au centième, chimie à quelques unités, noyau au million.}
+  \valeur{Liaison d'un nucléon}{}{8}{MeV}
+  \valeur{Ionisation d'un atome}{}{4\ \text{à}\ 25}{eV}
+  \valeur{Photon visible}{}{1{,}65\ \text{à}\ 3{,}1}{eV}
+  \dessin{Physique/constantes_energies}
+  \voir{constantes-calcul-rapide}
+  \motscles{eV, MeV, liaison, ionisation, agitation thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{constantes-chimie}{Chimie}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur}{Précision}
+  \ligne{Liaison covalente}{}{150\ \text{à}\ 1100\ \mathrm{kJ\cdot mol^{-1}}}{$\mathrm{H{-}H}$ : $436$ ; $\mathrm{C{-}H}$ : $413$}
+  \ligne{Liaison hydrogène}{}{\sim20\ \mathrm{kJ\cdot mol^{-1}}}{}
+  \ligne{Liaison de van der Waals}{}{\sim2\ \mathrm{kJ\cdot mol^{-1}}}{}
+  \ligne{Entropie molaire d'un gaz}{}{\sim200\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}}{$25\ ^\circ\mathrm{C}$, $1$ bar}
+  \ligne{Volume molaire d'un gaz}{}{22{,}4\ \mathrm{L\cdot mol^{-1}}}{$0\ ^\circ\mathrm{C}$, $1$ atm ; $24{,}5$ à $25\ ^\circ\mathrm{C}$}
+  \ligne{Potentiel standard $\mathrm{H^+/H_2}$}{}{E^\circ=0\ \mathrm V}{par convention}
+  \ligne{Potentiel standard $\mathrm{O_2/H_2O}$}{}{E^\circ=1{,}23\ \mathrm V}{$25\ ^\circ\mathrm{C}$, pH $0$}
+  \ligne{Produit ionique de l'eau}{}{K_e=1{,}0\cdot10^{-14}}{$25\ ^\circ\mathrm{C}$}
+  \voir{molecule-types-liaisons, molecule-liaisons-valeurs}
+  \motscles{énergie de liaison, liaison hydrogène, potentiel standard, volume molaire}
+\end{fiche}
+
+\begin{fiche}{constantes-electromagnetisme}{Électricité et magnétisme}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur}{Précision}
+  \ligne{Conductivité de l'argent}{}{6{,}3\cdot10^{7}\ \mathrm{S\cdot m^{-1}}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Conductivité du cuivre}{}{6{,}0\cdot10^{7}\ \mathrm{S\cdot m^{-1}}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Conductivité de l'aluminium}{}{3{,}8\cdot10^{7}\ \mathrm{S\cdot m^{-1}}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Champ disruptif de l'air sec}{}{30\ \mathrm{kV\cdot cm^{-1}}}{$3\ \mathrm{MV\cdot m^{-1}}$}
+  \ligne{Champ magnétique terrestre}{}{5\cdot10^{-5}\ \mathrm T}{au sol, en France}
+  \ligne{Petit aimant ordinaire}{}{\sim10^{-2}\ \mathrm T}{près de sa surface}
+  \ligne{Aimant au néodyme}{}{\sim0{,}5\ \mathrm T}{près de sa surface}
+  \ligne{Appareil d'IRM}{}{1{,}5\ \text{à}\ 3\ \mathrm T}{}
+  \avec{conductivité $\gamma$ en siemens par mètre, $1\ \mathrm S=1\ \Omega^{-1}$.}
+  \dessin[.42\linewidth]{Physique/constantes_conductivites}
+  \motscles{conductivité du cuivre, champ de claquage, aimant, champ terrestre}
+\end{fiche}
+
+\begin{fiche}{constantes-conductivites-thermiques}{Conductivités thermiques}
+  \nature{formule}
+  \colonnes{Matériau}{$\lambda$, en $\mathrm{W\cdot m^{-1}\cdot K^{-1}}$}{Précision}
+  \ligne{Diamant}{}{2000}{}
+  \ligne{Cuivre}{}{400}{argent : $430$}
+  \ligne{Aluminium}{}{237}{}
+  \ligne{Fer}{}{80}{acier inoxydable : $15$}
+  \ligne{Glace}{}{2{,}2}{}
+  \ligne{Béton}{}{1{,}7}{}
+  \ligne{Verre}{}{1}{}
+  \ligne{Eau}{}{0{,}6}{}
+  \ligne{Bois}{}{0{,}15}{en travers des fibres}
+  \ligne{Laine de verre}{}{0{,}04}{de l'air immobilisé}
+  \ligne{Air}{}{0{,}026}{gaz : $\sim0{,}02$}
+  \avec{vers $20\ ^\circ\mathrm{C}$. Métaux purs : bons conducteurs de l'électricité et de la chaleur à la fois.}
+  \voir{transfert-fourier}
+  \motscles{isolant, cuivre, verre, laine de verre, conductivité de l'air}
+\end{fiche}
+
+\begin{fiche}{constantes-thermiques}{Capacités et masses volumiques}
+  \nature{formule}
+  \formule{\begin{array}{l|cc}&\rho\ (\mathrm{kg\cdot m^{-3}})&c_P\ (\mathrm{kJ\cdot K^{-1}\cdot kg^{-1}})\\ \hline \text{eau}&1000&4{,}18\\ \text{glace}&917&2{,}1\\ \text{éthanol}&789&2{,}4\\ \text{air, 20 °C, 1 atm}&1{,}20&1{,}005\\ \text{aluminium}&2700&0{,}90\\ \text{fer}&7870&0{,}45\\ \text{cuivre}&8960&0{,}385\\ \text{plomb}&11\,340&0{,}13\\ \text{mercure}&13\,550&0{,}14\\ \text{or}&19\,300&0{,}13\end{array}}
+  \motscles{chaleur massique de l'eau, densité, masse volumique, fer, mercure}
+\end{fiche}
+
+\begin{fiche}{constantes-temperatures}{Températures repères}
+  \nature{formule}
+  \colonnes{Repère}{Température}{Précision}
+  \ligne{Rayonnement fossile}{}{2{,}73\ \mathrm K}{}
+  \ligne{Hélium liquide}{}{4{,}2\ \mathrm K}{$1$ atm}
+  \ligne{Azote liquide}{}{77{,}4\ \mathrm K}{$1$ atm}
+  \ligne{Zéro de l'échelle Celsius}{}{273{,}15\ \mathrm K}{exact}
+  \ligne{Point triple de l'eau}{}{273{,}16\ \mathrm K}{$612$ Pa}
+  \ligne{Fusion du fer}{}{1811\ \mathrm K}{}
+  \ligne{Filament de lampe}{}{2700\ \mathrm K}{}
+  \ligne{Surface du Soleil}{}{5772\ \mathrm K}{}
+  \ligne{Cœur du Soleil}{}{1{,}5\cdot10^{7}\ \mathrm K}{}
+  \voir{rayonnement-wien, etat-point-triple-critique}
+  \motscles{zéro absolu, azote liquide, Soleil, point triple}
+\end{fiche}
+
+\begin{fiche}{constantes-terre}{Terre}
+  \nature{formule}
+  \valeur{Rayon}{R_T}{6371}{km}
+  \valeur{Masse}{M_T}{5{,}972\cdot10^{24}}{kg}
+  \valeur{Champ de pesanteur}{g}{9{,}81}{m\cdot s^{-2}}
+  \valeur{Jour sidéral}{}{86\,164}{s}
+  \valeur{Distance au Soleil}{}{1{,}496\cdot10^{8}}{km}
+  \valeur{Vitesse sur son orbite}{}{29{,}8}{km\cdot s^{-1}}
+  \valeur{Inclinaison de l'axe}{}{23{,}4\text{°}}{}
+  \valeur{Âge}{}{4{,}54\cdot10^{9}\ \text{ans}}{}
+  \texte{L'inclinaison se compte depuis la perpendiculaire au plan de l'orbite, l'écliptique : elle fait les saisons. Le jour sidéral, un tour sur elle-même, dure $4$ min de moins que le jour, car la Terre avance sur son orbite.}
+  \dessin{Physique/constantes_inclinaison}
+  \motscles{rayon de la Terre, unité astronomique, jour sidéral, écliptique, pesanteur}
+\end{fiche}
+
+\begin{fiche}{constantes-soleil-lune}{Soleil et Lune}
+  \nature{formule}
+  \formule{\begin{array}{l|cc}&\text{Soleil}&\text{Lune}\\ \hline \text{rayon}&6{,}957\cdot10^{5}\ \mathrm{km}=109\,R_T&1737\ \mathrm{km}=0{,}27\,R_T\\ \text{masse}&1{,}989\cdot10^{30}\ \mathrm{kg}&7{,}35\cdot10^{22}\ \mathrm{kg}\\ \text{distance à la Terre}&1{,}496\cdot10^{8}\ \mathrm{km}&3{,}844\cdot10^{5}\ \mathrm{km}\\ \text{diamètre apparent}&0{,}53\text{°}&0{,}52\text{°}\\ \text{pesanteur}&274\ \mathrm{m\cdot s^{-2}}&1{,}62\ \mathrm{m\cdot s^{-2}}\\ \text{âge (milliards d'années)}&4{,}6&4{,}5\end{array}}
+  \texte{Presque le même diamètre apparent : d'où les éclipses totales. Le Soleil rayonne $3{,}83\cdot10^{26}$ W, soit $1361\ \mathrm{W\cdot m^{-2}}$ en haut de l'atmosphère.}
+  \motscles{masse du Soleil, rayon de la Lune, distance Terre-Lune, éclipse, constante solaire}
+\end{fiche}
+
+\begin{fiche}{constantes-astronomie}{Satellites, étoiles, Univers}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur}{Précision}
+  \ligne{Première vitesse cosmique}{}{7{,}9\ \mathrm{km\cdot s^{-1}}}{orbite au ras du sol}
+  \ligne{Deuxième vitesse cosmique}{}{11{,}2\ \mathrm{km\cdot s^{-1}}}{libération}
+  \ligne{Satellite géostationnaire}{}{35\,786\ \mathrm{km}}{altitude ; rayon $42\,164$ km}
+  \ligne{Étoile la plus proche}{}{4{,}24\ \text{années-lumière}}{Proxima ; $\alpha$ du Centaure : $4{,}37$}
+  \ligne{Diamètre de la Voie lactée}{}{10^5\ \text{années-lumière}}{}
+  \ligne{Âge de l'Univers}{}{13{,}8\cdot10^{9}\ \text{ans}}{}
+  \dessin[.42\linewidth]{Physique/constantes_geostationnaire}
+  \voir{point-orbite-circulaire, point-kepler}
+  \motscles{vitesse de libération, géostationnaire, Proxima, âge de l'Univers}
+\end{fiche}
+
+\begin{fiche}{constantes-son-air-eau}{Son, air, eau}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur}{Précision}
+  \ligne{Sons audibles}{}{16\ \text{à}\ 20\,000\ \mathrm{Hz}}{}
+  \ligne{Son dans l'air, $20\ ^\circ\mathrm{C}$}{}{343\ \mathrm{m\cdot s^{-1}}}{$340$ à $15\ ^\circ\mathrm{C}$}
+  \ligne{Son dans l'eau}{}{1480\ \mathrm{m\cdot s^{-1}}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Son dans l'acier}{}{5900\ \mathrm{m\cdot s^{-1}}}{ondes longitudinales}
+  \ligne{Masse molaire de l'air}{}{29\ \mathrm{g\cdot mol^{-1}}}{$28{,}96$}
+  \ligne{Viscosité de l'air}{}{1{,}8\cdot10^{-5}\ \mathrm{Pa\cdot s}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Viscosité de l'eau}{}{1{,}0\cdot10^{-3}\ \mathrm{Pa\cdot s}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Tension superficielle de l'eau}{}{73\ \mathrm{mN\cdot m^{-1}}}{$20\ ^\circ\mathrm{C}$}
+  \ligne{Permittivité relative de l'eau}{}{80}{statique, $20\ ^\circ\mathrm{C}$}
+  \motscles{vitesse du son, masse molaire de l'air, viscosité, fréquences audibles}
+\end{fiche}
+
+\begin{fiche}{constantes-optique}{Lumière et œil}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur}{Précision}
+  \ligne{Lumière visible}{}{0{,}4\ \text{à}\ 0{,}75\ \mu\mathrm m}{}
+  \ligne{Bleu}{}{0{,}45\ \mu\mathrm m}{}
+  \ligne{Vert-jaune}{}{0{,}55\ \mu\mathrm m}{maximum de l'œil, de jour}
+  \ligne{Jaune-orangé}{}{0{,}60\ \mu\mathrm m}{}
+  \ligne{Rouge}{}{0{,}65\ \mu\mathrm m}{}
+  \ligne{Indice de l'eau}{}{1{,}33}{}
+  \ligne{Indice du verre ordinaire}{}{1{,}5}{}
+  \ligne{Persistance rétinienne}{}{\sim0{,}1\ \mathrm s}{}
+  \ligne{Résolution de l'œil}{}{1'=3\cdot10^{-4}\ \mathrm{rad}}{$1$ mm à $3$ m}
+  \voir{optique-spectre-visible, indice-valeurs, onde-em-spectre}
+  \motscles{spectre visible, couleurs, indice de l'eau, pouvoir séparateur}
+\end{fiche}
+
+\begin{fiche}{constantes-pressions}{Pressions repères}
+  \nature{formule}
+  \colonnes{Repère}{Pression}{Précision}
+  \ligne{Ultravide}{}{<10^{-7}\ \mathrm{Pa}}{}
+  \ligne{Sommet de l'Everest}{}{0{,}33\ \mathrm{bar}}{}
+  \ligne{Atmosphère normale}{}{1{,}013\ \mathrm{bar}}{$760$ mmHg}
+  \ligne{Sous $10$ m d'eau}{}{2\ \mathrm{bar}}{$1$ bar de plus tous les $10$ m}
+  \ligne{Bouteille de plongée}{}{200\ \mathrm{bar}}{}
+  \ligne{Fosse des Mariannes}{}{1{,}1\cdot10^{3}\ \mathrm{bar}}{$11$ km de fond}
+  \ligne{Centre de la Terre}{}{3{,}6\cdot10^{6}\ \mathrm{bar}}{}
+  \motscles{pression atmosphérique, vide, plongée, mmHg}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{constantes-puissances}{Puissances repères}
+  \nature{formule}
+  \colonnes{Source}{Puissance}{}
+  \ligne{Pointeur laser}{}{1\ \mathrm{mW}}{}
+  \ligne{Corps humain au repos}{}{100\ \mathrm W}{}
+  \ligne{Soleil au sol, ciel clair}{}{1\ \mathrm{kW\cdot m^{-2}}}{}
+  \ligne{Bouilloire}{}{2\ \mathrm{kW}}{}
+  \ligne{Voiture}{}{\sim100\ \mathrm{kW}}{}
+  \ligne{Éolienne}{}{2\ \text{à}\ 15\ \mathrm{MW}}{}
+  \ligne{Réacteur nucléaire}{}{0{,}9\ \text{à}\ 1{,}6\ \mathrm{GW}\ \text{électriques}}{}
+  \ligne{Soleil}{}{3{,}83\cdot10^{26}\ \mathrm W}{}
+  \motscles{watt, réacteur, éolienne, métabolisme}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{analyse-dimensionnelle}{Trouver une loi par les dimensions}
+  \nature{méthode}
+  \texte{1. Lister les grandeurs qui comptent. 2. Écrire $X=C\,a^\alpha\,b^\beta\,c^\gamma$. 3. Égaler les exposants de chaque dimension. Le facteur sans dimension $C$ reste inconnu. Pendule :}
+  \formule{T=C\,\ell^\alpha\,g^\beta\,m^\gamma\ \Rightarrow\ \alpha+\beta=0,\ -2\beta=1,\ \gamma=0\ \Rightarrow\ T=C\,\sqrt{\frac{\ell}{g}}}
+  \texte{Souffle d'une explosion d'énergie $E$, dans un air de masse volumique $\rho$ :}
+  \formule{R(t)=C\left(\frac{E\,t^2}{\rho}\right)^{1/5}}
+  \texte{Théorème de Vaschy-Buckingham : $n$ grandeurs et $k$ dimensions indépendantes laissent $n-k$ nombres sans dimension.}
+  \voir{fluides-nombres, unites-derivees}
+  \motscles{homogénéité, équation aux dimensions, Vaschy-Buckingham, pi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-homogeneite}{Contrôler une formule}
+  \nature{méthode}
+  \texte{\textbf{Homogénéité} : mêmes dimensions des deux côtés ; l'argument d'un $\exp$, d'un $\ln$, d'un $\sin$ est sans dimension. \textbf{Cas limites} : faire tendre une grandeur vers $0$ ou l'infini. \textbf{Signe et sens} : si $m$ augmente, le résultat doit-il augmenter ? \textbf{Symétrie} : échanger les deux corps ne doit pas changer le résultat. \textbf{Ordre de grandeur} : comparer à une valeur connue.}
+  \motscles{vérification, erreur de calcul, dimension, cas limite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-type-b}{Incertitude d'une mesure unique}
+  \nature{méthode}
+  \texte{Une seule mesure : traduire la notice en incertitude-type $u$ (évaluation de type B).}
+  \colonnes{Information}{Incertitude-type}{Loi supposée}
+  \ligne{Tolérance $\pm a$}{}{u=\frac{a}{\sqrt3}}{uniforme}
+  \ligne{Graduation ou dernier chiffre $q$}{}{u=\frac{q}{\sqrt{12}}}{uniforme, de largeur $q$}
+  \ligne{Plusieurs causes indépendantes}{}{u=\sqrt{\sum_{k=1}^{n}u_k^2}}{}
+  \texte{Exemple : pied à coulisse au $\frac{1}{50}$ de mm : $u=0{,}006$ mm.}
+  \voir{estimation-intervalle, variables-incertitude}
+  \motscles{type B, tolérance, résolution, incertitude-type, notice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-comparer}{Comparer deux résultats}
+  \nature{méthode}
+  \texte{Deux mesures $x_1$ et $x_2$ de la même grandeur, d'incertitudes-types $u_1$ et $u_2$. Calculer l'écart normalisé :}
+  \formule{z=\frac{\abs{x_1-x_2}}{\sqrt{u_1^2+u_2^2}}}
+  \texte{$z\leq2$ : compatibles. Sinon, chercher une erreur systématique ou une incertitude sous-estimée. Comparer à une valeur de référence : $u_2$ est la sienne, souvent négligeable.}
+  \texte{Écriture : $u$ avec deux chiffres significatifs, le résultat arrondi au même rang : $g=9{,}79\pm0{,}12\ \mathrm{m\cdot s^{-2}}$.}
+  \motscles{écart normalisé, z-score, compatibilité, chiffres significatifs}
+  \ajout
+\end{fiche}

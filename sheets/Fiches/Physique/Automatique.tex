@@ -1,0 +1,1149 @@
+\Formulaire{Physique}{Automatique}{Automatique}
+
+\Rubrique{Boucle fermée et schéma-blocs}
+
+\begin{fiche}{auto-boucle-fermee}{Boucle fermée, formule de Black}
+  \nature{formule}
+  \colonnes{Transfert}{Expression}{Ce qu'on veut}
+  \ligne{Boucle ouverte}{}{H_{BO}=C\,G\,B}{grand gain aux basses fréquences}
+  \ligne{Consigne vers sortie}{}{\frac SE=\frac{C\,G}{1+C\,G\,B}}{$\frac1B$ si $\abs{H_{BO}}\gg1$}
+  \ligne{Consigne vers écart}{}{\frac\varepsilon E=\frac{1}{1+C\,G\,B}}{petit}
+  \ligne{Consigne vers commande}{}{\frac UE=\frac{C}{1+C\,G\,B}}{sans saturer l'actionneur}
+  \ligne{Perturbation vers sortie}{}{\frac SD=\frac{G}{1+C\,G\,B}}{petit}
+  \ligne{Bruit de mesure vers sortie}{}{\frac SN=-\frac{C\,G}{1+C\,G\,B}}{petit aux hautes fréquences}
+  \ligne{Retour unitaire}{}{H_{BF}=\frac{H_{BO}}{1+H_{BO}}}{$B=1$}
+  \texte{Règle : le chemin direct, divisé par un plus le gain de boucle. Même dénominateur partout. Si le retour s'ajoute au lieu de se retrancher : $1-C\,G\,B$.}
+  \condition{système linéaire invariant ; un bloc ne charge pas le précédent.}
+  \avec{$C$ correcteur, $G$ procédé, $B$ capteur, tous fonctions de $p$, variable de Laplace.}
+  \dessin{Physique/auto_boucle}
+  \voir{auto-equation-caracteristique, laplace-reponses, elec-barkhausen, elec-ali-gain-bande}
+  \motscles{FTBF, FTBO, rétroaction, contre-réaction, asservissement, perturbation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-bouclages-usuels}{Ce que donne une boucle à retour unitaire}
+  \nature{formule}
+  \colonnes{Boucle ouverte}{Boucle fermée}{Bilan}
+  \ligne{Premier ordre}{\frac{K}{1+\tau p}}{\text{gain }\frac{K}{1+K},\quad\tau'=\frac{\tau}{1+K}}{$1+K$ fois plus rapide}
+  \ligne{Intégrateur}{\frac Kp}{\text{gain }1,\quad\tau'=\frac1K}{premier ordre, sans erreur statique}
+  \ligne{Second ordre}{\frac{K}{1+\frac{2\xi}{\omega_0}p+\frac{p^2}{\omega_0^2}}}{\omega_0'=\omega_0\sqrt{1+K},\quad\xi'=\frac{\xi}{\sqrt{1+K}}}{plus rapide, moins amorti ; gain $\frac{K}{1+K}$}
+  \ligne{Intégrateur et premier ordre}{\frac{K}{p\,(1+\tau p)}}{\omega_0'=\sqrt{\frac K\tau},\quad\xi'=\frac{1}{2\sqrt{K\tau}}}{gain $1$ ; $\xi'=\frac{1}{\sqrt2}$ pour $K=\frac{1}{2\tau}$}
+  \avec{$\tau'$, $\omega_0'$, $\xi'$ : valeurs en boucle fermée. Dessin : premier ordre, $K=4$, consigne égale à la valeur visée.}
+  \dessin{Physique/auto_effet_boucle}
+  \voir{auto-boucle-fermee, auto-second-ordre, auto-erreurs}
+  \motscles{constante de temps en boucle fermée, amortissement, gain, bouclage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-regles-blocs}{Simplifier un schéma-blocs}
+  \nature{formule}
+  \colonnes{Transformation}{Équivalent}{}
+  \ligne{Blocs en série}{}{G\,H}{}
+  \ligne{Blocs en parallèle}{}{G+H}{}
+  \ligne{Boucle}{}{\frac{G}{1+G\,B}}{}
+  \ligne{Retour ramené à l'unité}{}{\frac1B\times\frac{G\,B}{1+G\,B}}{}
+  \ligne{Prélèvement passé en aval de G}{}{\text{bloc }\frac1G\text{ sur la branche}}{}
+  \ligne{Prélèvement passé en amont de G}{}{\text{bloc }G\text{ sur la branche}}{}
+  \ligne{Sommateur passé en aval de G}{}{\text{bloc }G\text{ sur l'entrée déplacée}}{}
+  \ligne{Sommateur passé en amont de G}{}{\text{bloc }\frac1G\text{ sur l'entrée déplacée}}{}
+  \texte{Boucles imbriquées : déplacer un prélèvement ou un sommateur pour les séparer, puis réduire de l'intérieur vers l'extérieur. Deux sommateurs voisins s'échangent ; un sommateur et un prélèvement, non.}
+  \dessin{Physique/auto_regles_blocs}
+  \voir{auto-boucle-fermee, auto-mason}
+  \motscles{schéma fonctionnel, comparateur, point de prélèvement, réduction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-mason}{Règle de Mason}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Le transfert d'un schéma à plusieurs boucles, sans le transformer :}
+  \formule{\frac SE=\frac1\Delta\sum_{k}P_k\,\Delta_k}
+  \formule{\Delta=1-\sum_{i}L_i+\sum_{i<j}L_i\,L_j-\cdots}
+  \texte{Les produits ne prennent que des boucles sans point commun. Sur le dessin, les deux boucles se touchent en $G_2$ :}
+  \formule{\frac SE=\frac{G_1\,G_2\,G_3}{1+G_1G_2H_1+G_2G_3H_2}}
+  \avec{$P_k$ gain du chemin direct $k$ ; $L_i$ gain de la boucle $i$, signe du sommateur compris ; $\Delta_k$ : $\Delta$ sans les boucles qui touchent le chemin $k$.}
+  \dessin{Physique/auto_mason}
+  \voir{auto-regles-blocs}
+  \motscles{graphe de fluence, boucles imbriquées, chemin direct}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réponses du premier et du second ordre}
+
+\begin{fiche}{auto-premier-ordre}{Premier ordre : échelon et rampe}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Fonction de transfert}{}{H(p)=\frac{K}{1+\tau p}}{pôle $-\frac1\tau$}
+  \ligne{Échelon $E_0$}{}{s(t)=K\,E_0\left(1-\e^{-t/\tau}\right)}{tangente à l'origine : atteint $K\,E_0$ à $\tau$}
+  \ligne{Temps de réponse}{}{t_{5\%}=\tau\ln20\approx3\,\tau}{à $5\ \%$ ; $63\ \%$ à $\tau$}
+  \ligne{Rampe $v\,t$}{}{s(t)=K\,v\left[t-\tau\left(1-\e^{-t/\tau}\right)\right]}{suit $K\,v\,(t-\tau)$}
+  \ligne{Trainage}{}{K\,v\,\tau}{retard $\tau$ sur la rampe $K\,v\,t$}
+  \ligne{Impulsion d'aire A}{}{s(t)=\frac{K\,A}{\tau}\,\e^{-t/\tau}}{}
+  \condition{repos avant $t=0$, $\tau>0$.}
+  \avec{$K$ gain statique ; $\tau$ constante de temps, en s.}
+  \dessin{Physique/auto_premier_ordre}
+  \voir{elec-premier-ordre, elec-bode-ordre-1, laplace-table-fractions}
+  \motscles{constante de temps, temps de réponse, trainage, réponse indicielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-second-ordre}{Second ordre : réponse à un échelon}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Fonction de transfert}{}{H(p)=\frac{K}{1+\dfrac{2\xi}{\omega_0}\,p+\dfrac{p^2}{\omega_0^2}}}{}
+  \ligne{Pôles}{}{-\xi\omega_0\pm\jj\,\omega_0\sqrt{1-\xi^2}}{$\xi<1$}
+  \ligne{Pôles réels}{}{-\omega_0\left(\xi\pm\sqrt{\xi^2-1}\right)}{$\xi\geq1$}
+  \ligne{Pseudo-pulsation}{}{\omega_p=\omega_0\sqrt{1-\xi^2}=\frac{2\pi}{T}}{$\xi<1$}
+  \ligne{Temps de montée}{}{t_m=\frac{\pi-\arccos\xi}{\omega_p}}{premier passage à la valeur finale, $\xi<1$}
+  \ligne{Premier maximum}{}{t_1=\frac{\pi}{\omega_p}}{$\xi<1$}
+  \ligne{Premier dépassement}{}{D_1=\exp\left(-\frac{\pi\,\xi}{\sqrt{1-\xi^2}}\right)}{relatif à la valeur finale}
+  \ligne{Dépassements suivants}{}{D_k=D_1^{\,k}\quad\text{à}\quad t_k=k\,\frac{\pi}{\omega_p}}{au-dessus ($k$ impair), au-dessous ($k$ pair)}
+  \ligne{Amortissement mesuré}{}{\xi=\frac{-\ln D_1}{\sqrt{\pi^2+\ln^2D_1}}}{}
+  \texte{$\omega_0$ règle la durée, $\xi$ la forme. Expression de $s(t)$ : table de Laplace.}
+  \avec{$K$ gain statique ; $\xi=\frac{1}{2Q}$ amortissement, noté aussi $m$ ou $z$ ; $\omega_0$ pulsation propre, en $\mathrm{rad\cdot s^{-1}}$. Dessin : $\xi=0{,}3$ à gauche.}
+  \dessin{Physique/auto_second_ordre}
+  \voir{laplace-table-fractions, elec-lien-si, elec-echelon-rlc, auto-temps-reponse}
+  \motscles{dépassement, amortissement, pseudo-période, temps de montée, réponse indicielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-temps-reponse}{Temps de réponse du second ordre}
+  \nature{formule}
+  \texte{Instant où la réponse entre dans la bande de $\pm5\ \%$ et n'en sort plus.}
+  \formule{\omega_0\,t_{5\%}\approx\frac3\xi\quad(\xi\leq0{,}6)}
+  \formule{\omega_0\,t_{5\%}\approx6\,\xi\quad(\xi\geq1{,}5)}
+  \texte{Le plus court : $\omega_0\,t_{5\%}=2{,}86$ pour $\xi=0{,}69$, avec un dépassement de $5\ \%$. D'où le réglage visé, $\xi\approx0{,}7$.}
+  \formule{\begin{array}{c|cccc}
+    \xi&D_1\ [\%]&\omega_0\,t_{5\%}&\text{résonance [dB]}&M_\varphi\\ \hline
+    0{,}1&73&29&14&11^\circ\\
+    0{,}2&53&14&8{,}1&23^\circ\\
+    0{,}3&37&10&4{,}8&33^\circ\\
+    0{,}4&25&7{,}6&2{,}7&43^\circ\\
+    0{,}5&16&5{,}3&1{,}2&52^\circ\\
+    0{,}6&9{,}5&5{,}2&0{,}4&59^\circ\\
+    0{,}7&4{,}6&2{,}9&0&65^\circ\\
+    1&0&4{,}7&0&76^\circ
+  \end{array}}
+  \texte{La courbe exacte avance par sauts : chaque fois qu'une oscillation rentre dans la bande. Écart de $\frac3\xi$ : de $-4$ à $+33\ \%$, le pire vers $\xi=0{,}43$ ; de $6\,\xi$ : $9\ \%$ au plus.}
+  \avec{résonance : maximum du gain rapporté au gain statique ; $M_\varphi$ : marge de phase de la boucle $\frac{\omega_0^2}{p\,(p+2\xi\omega_0)}$ qui donne ce second ordre.}
+  \dessin{Physique/auto_abaque_5}
+  \voir{auto-second-ordre, auto-marge-amortissement}
+  \motscles{abaque, rapidité, dépassement, réglage optimal, surtension}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-retard-pur}{Retard pur}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Fonction de transfert}{}{s(t)=e(t-T)\iff H(p)=\e^{-Tp}}{}
+  \ligne{Gain}{}{\abs{H(\jj\omega)}=1}{$0$ dB partout}
+  \ligne{Phase}{}{\varphi=-\omega T\ \text{rad}=-57{,}3^\circ\,\omega T}{baisse sans fin}
+  \ligne{Padé, ordre 1}{}{\e^{-Tp}\approx\frac{1-\frac{Tp}{2}}{1+\frac{Tp}{2}}}{phase à $4^\circ$ près jusqu'à $\omega T=1$}
+  \ligne{Padé, ordre 2}{}{\e^{-Tp}\approx\frac{1-\frac{Tp}{2}+\frac{(Tp)^2}{12}}{1+\frac{Tp}{2}+\frac{(Tp)^2}{12}}}{à $2^\circ$ près jusqu'à $\omega T=2$}
+  \ligne{Marge de phase perdue}{}{\Delta M_\varphi=57{,}3^\circ\;\omega_{0\mathrm{dB}}\,T}{}
+  \texte{Un retard ne change pas le gain : il ne coûte que de la phase, d'autant plus que la boucle est rapide. Sources : transport ($T=\frac Lv$), calcul, blocage numérique ($\frac{T_e}{2}$).}
+  \dessin{Physique/auto_retard}
+  \voir{auto-marges, auto-smith, auto-bloqueur}
+  \motscles{temps mort, transport, Padé, déphasage, exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-zero}{Effet d'un zéro}
+  \nature{formule}
+  \formule{H(p)=(1+b\,p)\,H_0(p)\implies s(t)=s_0(t)+b\,\frac{\dd s_0}{\dd t}}
+  \texte{$b>0$, zéro à gauche : départ plus vif, dépassement plus grand. $b<0$, zéro à droite : la sortie part à l'envers.}
+  \texte{Zéro à droite, ou retard : système à phase non minimale. La boucle doit rester lente devant $\frac{1}{\abs b}$.}
+  \avec{$s_0$ réponse sans le zéro ; dessin : $\xi=0{,}7$, $b$ en unités de $\frac{1}{\omega_0}$.}
+  \dessin{Physique/auto_zero}
+  \voir{laplace-poles, alim-modele-moyen}
+  \motscles{phase non minimale, zéro instable, réponse inverse, dépassement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-zone-poles}{Cahier des charges dans le plan des pôles}
+  \nature{formule}
+  \texte{Où placer les pôles dominants de la boucle fermée :}
+  \formule{\operatorname{Re}(p)\leq-\frac{3}{t_{5\%}}}
+  \formule{\cos\psi\geq\xi_{\min}}
+  \texte{Première droite : rapidité. Secteur : amortissement ; $\xi\geq0{,}43$ limite le dépassement à $22\ \%$, $\xi\geq0{,}69$ à $5\ \%$. Trop loin à gauche : grandes commandes, saturation, bruit.}
+  \avec{$\psi$ angle du pôle depuis l'axe réel négatif, $\abs p=\omega_0$.}
+  \dessin{Physique/auto_zone_poles}
+  \voir{laplace-poles, auto-second-ordre, auto-evans, auto-retour-etat}
+  \motscles{placement de pôles, secteur, marge de stabilité, pôles dominants}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-poles-dominants}{Réduire un modèle à ses pôles dominants}
+  \nature{méthode}
+  \texte{Garder les pôles les plus proches de l'axe imaginaire. Négliger ceux qui sont cinq à dix fois plus loin, sans toucher au gain statique ; remplacer leurs constantes de temps par un retard égal à leur somme.}
+  \formule{\frac{K}{(1+\tau_1p)\prod_{i\geq2}(1+\tau_ip)}\approx\frac{K\,\e^{-Tp}}{1+\tau_1p}}
+  \formule{T=\sum_{i\geq2}\tau_i}
+  \condition{$\tau_1\gg\tau_i$ ; pour une boucle, seulement si $\omega_{0\mathrm{dB}}\,T\ll1$.}
+  \avec{dessin : $1$ ; $0{,}2$ ; $0{,}1$ s, donc $T=0{,}3$ s.}
+  \dessin{Physique/auto_poles_dominants}
+  \voir{laplace-poles, auto-retard-pur}
+  \motscles{simplifier, modèle réduit, petites constantes de temps, ordre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-identifier}{Trouver un modèle sur un essai}
+  \nature{méthode}
+  \texte{Appliquer un échelon $\Delta e$ autour du point de fonctionnement. Le gain d'abord : $K=\frac{\Delta s}{\Delta e}$, en régime établi. Puis, selon l'allure :}
+  \colonnes{Allure}{À calculer}{À mesurer}
+  \ligne{Départ oblique, sans dépassement}{}{\frac{K}{1+\tau p}}{$\tau$, instant à $63\ \%$}
+  \ligne{Dépassement}{}{\begin{aligned}&\xi=\frac{-\ln D_1}{\sqrt{\pi^2+\ln^2D_1}}\\&\omega_0=\frac{\pi}{t_1\sqrt{1-\xi^2}}\end{aligned}}{$D_1$ et $t_1$}
+  \ligne{En S, modèle de Broïda}{}{\begin{aligned}&\frac{K\,\e^{-Tp}}{1+\tau p}\\&\tau=5{,}5\,(t_{40}-t_{28})\\&T=2{,}8\,t_{28}-1{,}8\,t_{40}\end{aligned}}{instants à $28\ \%$ et $40\ \%$}
+  \ligne{Rampe}{}{\frac{K_v}{p}}{pente $K_v\,\Delta e$ : le procédé intègre}
+  \texte{Choisir $\Delta e$ assez grand pour sortir du bruit, assez petit pour rester linéaire.}
+  \avec{dessin : $\frac{1}{(1+p)^3}$, soit $T=1{,}0$ s et $\tau=2{,}5$ s.}
+  \dessin{Physique/auto_broida}
+  \voir{auto-second-ordre, auto-ziegler-indiciel, elec-decrement}
+  \motscles{identification, Broïda, essai indiciel, modèle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Stabilité}
+
+\begin{fiche}{auto-marges}{Marges de stabilité}
+  \nature{formule}
+  \colonnes{Marge}{Expression}{Valeur visée}
+  \ligne{De phase}{}{M_\varphi=180^\circ+\arg H_{BO}(\jj\omega_{0\mathrm{dB}})}{$45^\circ$ à $60^\circ$}
+  \ligne{De gain}{}{M_G=-20\log\abs{H_{BO}(\jj\omega_{-180})}}{$8$ à $15$ dB}
+  \ligne{De retard}{}{M_T=\frac{\pi}{180}\,\frac{M_\varphi}{\omega_{0\mathrm{dB}}}}{plus que les retards oubliés}
+  \ligne{De module}{}{M_M=\min_\omega\abs{1+H_{BO}(\jj\omega)}}{$\geq0{,}5$}
+  \texte{La marge de module est la distance du lieu de Nyquist au point $-1$. $M_M\geq0{,}5$ garantit $M_G\geq6$ dB et $M_\varphi\geq29^\circ$.}
+  \condition{boucle ouverte stable, un intégrateur ou deux admis, gain qui ne passe qu'une fois par $0$ dB. Sinon, critère de Nyquist.}
+  \avec{$\omega_{0\mathrm{dB}}$ : $\abs{H_{BO}}=1$ ; $\omega_{-180}$ : phase de $-180^\circ$. Dessin : $\frac{5}{p\,(p+1)(p+4)}$, $\omega_{0\mathrm{dB}}=0{,}90$ et $\omega_{-180}=2\ \mathrm{rad\cdot s^{-1}}$, soit $M_T=0{,}68$ s.}
+  \dessin{Physique/auto_marges}
+  \voir{auto-revers, auto-nyquist, auto-marge-amortissement, elec-bode-asymptotes}
+  \motscles{marge de phase, marge de gain, robustesse, Bode, pulsation de coupure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-marge-amortissement}{Marge de phase et amortissement}
+  \nature{formule}
+  \formule{M_\varphi=\arctan\frac{2\,\xi}{\sqrt{\sqrt{1+4\xi^4}-2\xi^2}}}
+  \formule{M_\varphi\approx100^\circ\times\xi\qquad(\xi\leq0{,}6)}
+  \formule{\omega_{0\mathrm{dB}}=\omega_0\sqrt{\sqrt{1+4\xi^4}-2\xi^2}}
+  \texte{$M_\varphi=45^\circ$ : $\xi\approx0{,}42$, environ $23\ \%$ de dépassement.}
+  \condition{exact pour la boucle ouverte $\frac{\omega_0^2}{p\,(p+2\xi\omega_0)}$ à retour unitaire ; ordre de grandeur pour les autres.}
+  \dessin{Physique/auto_marge_amortissement}
+  \voir{auto-marges, auto-temps-reponse}
+  \motscles{règle des cent, dépassement, second ordre équivalent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-conditions-ordres}{Conditions de stabilité jusqu'à l'ordre 4}
+  \nature{formule}
+  \colonnes{Ordre}{Stable si, avec tous les $a_k>0$}{}
+  \ligne{1 et 2}{}{\text{rien de plus}}{}
+  \ligne{3}{}{a_2\,a_1>a_3\,a_0}{}
+  \ligne{4}{}{a_3\,a_2\,a_1>a_4\,a_1^2+a_3^2\,a_0}{}
+  \texte{À l'égalité, ordre $3$ ou $4$, deux pôles sur l'axe imaginaire : le système oscille à $\omega=\sqrt{\frac{a_1}{a_3}}$.}
+  \avec{$\Delta(p)=\sum_{k=0}^{n}a_k\,p^k$ dénominateur de la boucle fermée, $a_n>0$.}
+  \voir{auto-routh, elec-stabilite}
+  \motscles{Routh, Hurwitz, troisième ordre, coefficients positifs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-limites-usuelles}{Gain limite de boucles usuelles}
+  \nature{formule}
+  \colonnes{Boucle ouverte}{Gain limite}{Pulsation d'oscillation}
+  \ligne{Un ou deux pôles stables}{\frac{K}{(1+T_1p)(1+T_2p)}}{+\infty}{jamais instable}
+  \ligne{Intégrateur et deux constantes de temps}{\frac{K}{p\,(1+T_1p)(1+T_2p)}}{\frac{1}{T_1}+\frac{1}{T_2}}{$\dfrac{1}{\sqrt{T_1T_2}}$}
+  \ligne{Trois constantes de temps}{\frac{K}{\prod_{i=1}^{3}(1+T_ip)}}{\sum_{i=1}^{3}T_i\ \sum_{i=1}^{3}\frac{1}{T_i}-1}{$\sqrt{\dfrac{T_1+T_2+T_3}{T_1T_2T_3}}$}
+  \ligne{n constantes égales}{\frac{K}{(1+Tp)^n}}{\frac{1}{\cos^n\frac\pi n}}{$\dfrac1T\tan\dfrac\pi n$ ; $n=3$ : $8$, $n=4$ : $4$}
+  \ligne{Intégrateur et retard}{\frac{K\,\e^{-Tp}}{p}}{\frac{\pi}{2\,T}}{$\dfrac{\pi}{2\,T}$}
+  \ligne{Premier ordre et retard}{\frac{K\,\e^{-Tp}}{1+\tau p}}{\approx\frac{\pi\,\tau}{2\,T}+\frac2\pi}{$\approx\dfrac{\pi}{2\,T}+\dfrac{2}{\pi\,\tau}$, si $T\ll\tau$}
+  \condition{retour unitaire, $n\geq3$, $K>0$, constantes positives.}
+  \texte{Une constante de temps isolée très grande aide : le gain limite grandit quand les constantes s'écartent.}
+  \voir{auto-routh, auto-ziegler-nichols}
+  \motscles{gain critique, oscillation, juste oscillant, pompage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-evans}{Lieu d'Evans}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Trajet des pôles de la boucle fermée quand $K$ va de $0$ à $+\infty$ : $D(p)+K\,N(p)=0$.}
+  \colonnes{Règle}{Relation}{Remarque}
+  \ligne{Départ et arrivée}{}{\begin{aligned}&K=0:\ p_i\\&K\to+\infty:\ z_j\text{ ou l'infini}\end{aligned}}{$n$ branches, $n-m$ à l'infini}
+  \ligne{Condition d'angle}{}{\sum_{j}\arg(p-z_j)-\sum_{i}\arg(p-p_i)=(2k+1)\,\pi}{dit si $p$ est sur le lieu}
+  \ligne{Gain en un point}{}{K=\frac{\prod_i\abs{p-p_i}}{\prod_j\abs{p-z_j}}}{}
+  \ligne{Axe réel}{}{\text{nombre impair de }p_i,\,z_j\text{ réels à droite}}{alors le point est sur le lieu}
+  \ligne{Asymptotes}{}{\begin{aligned}&\theta_k=\frac{(2k+1)\,\pi}{n-m}\\&\sigma_a=\frac{\sum_ip_i-\sum_jz_j}{n-m}\end{aligned}}{se croisent en $\sigma_a$, réel}
+  \ligne{Séparation}{}{\frac{\dd}{\dd p}\left(\frac{D}{N}\right)=0}{départ à angle droit de l'axe}
+  \ligne{Départ d'un pôle complexe}{}{\pi+\sum_{j}\arg(p_k-z_j)-\sum_{i\neq k}\arg(p_k-p_i)}{}
+  \ligne{Axe imaginaire}{}{p=\jj\omega}{gain limite, par Routh}
+  \texte{Un zéro attire les branches. Placé dans le demi-plan gauche, il les écarte de l'axe imaginaire (dessin de droite) : c'est l'action dérivée.}
+  \avec{$H_{BO}=K\,\frac{N(p)}{D(p)}$, $N$ et $D$ de coefficient dominant $1$ ; $p_i$ pôles ($n$), $z_j$ zéros ($m$). Dessin de gauche : $\sigma_a=-\frac53$, séparation en $-0{,}46$ pour $K=0{,}88$, axe franchi en $\pm2\,\jj$ pour $K=20$.}
+  \dessin{Physique/auto_evans}
+  \voir{auto-zone-poles, auto-routh-exemple, laplace-poles}
+  \motscles{lieu des racines, asymptotes, root locus, pôles en boucle fermée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-equation-caracteristique}{Pôles de la boucle fermée}
+  \nature{propriété}
+  \texte{Ce sont les zéros de $1+H_{BO}(p)$. Avec $H_{BO}=\frac ND$ :}
+  \formule{\Delta(p)=D(p)+N(p)=0}
+  \texte{La boucle est stable si et seulement si toutes ces racines ont une partie réelle strictement négative. Une boucle ouverte instable peut donner une boucle fermée stable, et l'inverse.}
+  \texte{Consigne, perturbation, bruit : mêmes pôles, donc même stabilité. Un pôle instable du procédé ne se compense jamais par un zéro du correcteur.}
+  \voir{laplace-stabilite, auto-routh, auto-nyquist}
+  \motscles{équation caractéristique, polynôme caractéristique, stabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-routh}{Critère de Routh}
+  \nature{théorème}
+  \texte{Ranger les coefficients de $\Delta(p)$ sur deux lignes, puis calculer chaque ligne avec les deux précédentes :}
+  \formule{\begin{array}{c|ccc}
+    p^n&a_n&a_{n-2}&a_{n-4}\\
+    p^{n-1}&a_{n-1}&a_{n-3}&a_{n-5}\\ \hline
+    p^{n-2}&b_1&b_2&\cdots\\
+    p^{n-3}&c_1&c_2&\cdots\\
+    \vdots&\vdots&&\\
+    p^0&a_0&&
+  \end{array}}
+  \formule{b_j=\frac{a_{n-1}\,a_{n-2j}-a_n\,a_{n-2j-1}}{a_{n-1}}}
+  \formule{c_j=\frac{b_1\,a_{n-2j-1}-a_{n-1}\,b_{j+1}}{b_1}}
+  \texte{Stable si et seulement si la première colonne n'a que des termes strictement positifs. Sinon, le nombre de changements de signe est le nombre de racines à partie réelle positive.}
+  \texte{À regarder d'abord : un coefficient nul ou négatif suffit à perdre la stabilité.}
+  \condition{$\Delta(p)=\sum_{k=0}^{n}a_k\,p^k$, $a_n>0$, coefficients réels ; case absente : zéro. Un retard pur s'approche d'abord par Padé.}
+  \voir{auto-routh-exemple, auto-routh-zero, auto-conditions-ordres, auto-equation-caracteristique}
+  \motscles{Routh-Hurwitz, tableau, première colonne, critère algébrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-routh-exemple}{Gain limite par Routh}
+  \nature{méthode}
+  \texte{Boucle ouverte $\frac{K}{p\,(p+1)(p+4)}$, retour unitaire. Écrire $\Delta=D+N$, puis le tableau :}
+  \formule{\Delta(p)=p^3+5\,p^2+4\,p+K}
+  \formule{\begin{array}{c|cc}
+    p^3&1&4\\
+    p^2&5&K\\ \hline
+    p^1&4-K/5&0\\
+    p^0&K&
+  \end{array}}
+  \texte{Stable pour $0<K<20$. À la limite, la ligne $p^1$ est nulle ; la ligne au-dessus donne la pulsation :}
+  \formule{5\,p^2+20=0\implies\omega=2\ \mathrm{rad\cdot s^{-1}}}
+  \texte{Contrôle : $K=5$ est à $12$ dB sous la limite, la marge de gain lue sur Bode.}
+  \dessin{Physique/auto_routh_reponses}
+  \voir{auto-routh, auto-marges, auto-limites-usuelles}
+  \motscles{exemple, juste oscillant, gain critique, troisième ordre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-routh-compter}{Compter les pôles instables}
+  \nature{méthode}
+  \texte{Tous les coefficients positifs ne suffisent pas à partir de l'ordre $3$. Exemple :}
+  \formule{\Delta(p)=p^4+2\,p^3+3\,p^2+4\,p+5}
+  \formule{\begin{array}{c|ccc}
+    p^4&1&3&5\\
+    p^3&2&4&0\\ \hline
+    p^2&1&5&\\
+    p^1&-6&0&\\
+    p^0&5&&
+  \end{array}}
+  \texte{Première colonne $1,\ 2,\ 1,\ -6,\ 5$ : deux changements de signe, deux pôles à droite. Contrôle numérique : $0{,}29\pm1{,}42\,\jj$ et $-1{,}29\pm0{,}86\,\jj$.}
+  \texte{Multiplier une ligne par un nombre positif ne change rien : le faire pour éviter les fractions.}
+  \voir{auto-routh}
+  \motscles{changement de signe, exemple, quatrième ordre, demi-plan droit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-routh-zero}{Routh : un zéro dans la première colonne}
+  \nature{méthode}
+  \texte{\textbf{Un zéro seul} : le remplacer par $\eta>0$ très petit et continuer. $p^4+p^3+2p^2+2p+3$ :}
+  \formule{\begin{array}{c|ccc}
+    p^4&1&2&3\\
+    p^3&1&2&0\\ \hline
+    p^2&\eta&3&\\
+    p^1&2-3/\eta&0&\\
+    p^0&3&&
+  \end{array}}
+  \texte{$2-\frac3\eta<0$ : deux changements de signe, deux pôles à droite.}
+  \texte{\textbf{Une ligne entière de zéros} : la remplacer par la dérivée du polynôme de la ligne au-dessus. $p^3+2p^2+4p+8$ :}
+  \formule{\begin{array}{c|cc}
+    p^3&1&4\\
+    p^2&2&8\\ \hline
+    p^1&0\to4&0\\
+    p^0&8&
+  \end{array}}
+  \formule{\frac{\dd}{\dd p}\left(2\,p^2+8\right)=4\,p}
+  \texte{Aucun changement de signe : rien à droite, mais les racines de $2p^2+8$, $\pm2\,\jj$, sont des pôles. Le système oscille sans fin : il n'est pas stable.}
+  \voir{auto-routh, auto-routh-exemple}
+  \motscles{cas particulier, polynôme auxiliaire, epsilon, ligne nulle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-routh-decale}{Routh décalé : imposer une rapidité}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Pour que tous les pôles soient à gauche de $-\sigma$, poser $p=q-\sigma$ et appliquer Routh en $q$. Boucle ouverte $\frac{K}{p\,(p+1)(p+4)}$, retour unitaire, $\sigma=0{,}25\ \mathrm{s^{-1}}$ :}
+  \formule{q^3+\frac{17}{4}\,q^2+\frac{27}{16}\,q+K-\frac{45}{64}}
+  \texte{Ordre $3$ : termes positifs et $\frac{17}{4}\cdot\frac{27}{16}>K-\frac{45}{64}$, d'où}
+  \formule{0{,}70<K<7{,}9}
+  \texte{Les transitoires s'éteignent alors au moins aussi vite que $\e^{-\sigma t}$.}
+  \voir{auto-routh, auto-routh-exemple, auto-zone-poles}
+  \motscles{degré de stabilité, marge absolue, changement de variable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-revers}{Critère du revers}
+  \nature{théorème}
+  \texte{La boucle fermée est stable si, en parcourant le lieu de $H_{BO}(\jj\omega)$ dans le sens des $\omega$ croissants, on laisse le point $-1$ :}
+  \colonnes{Lieu}{Point critique}{Côté}
+  \ligne{Nyquist}{}{-1}{à gauche}
+  \ligne{Black}{}{(-180^\circ,\ 0\ \mathrm{dB})}{à droite}
+  \ligne{Bode}{}{\varphi(\omega_{0\mathrm{dB}})>-180^\circ}{marge de phase positive}
+  \condition{aucun pôle ni zéro de $H_{BO}$ à partie réelle strictement positive ; un gain qui ne croise $0$ dB qu'une fois pour la lecture sur Bode.}
+  \avec{dessin : $\frac{K}{p\,(p+1)(p+4)}$ : stable pour $K=5$, limite pour $20$, instable pour $40$.}
+  \dessin{Physique/auto_revers}
+  \voir{auto-nyquist, auto-marges, auto-black}
+  \motscles{règle du revers, point critique, lieu de Nyquist, stabilité graphique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-nyquist}{Critère de Nyquist}
+  \nature{théorème}
+  \niveau{L3}
+  \formule{Z=P-N}
+  \texte{La boucle fermée est stable si et seulement si $Z=0$ : le lieu complet de $H_{BO}$, $\omega$ de $-\infty$ à $+\infty$, doit faire autour de $-1$ autant de tours, dans le sens trigonométrique, que la boucle ouverte a de pôles instables.}
+  \texte{Pôle sur l'axe imaginaire : le contourner par la droite. Chaque intégrateur ajoute un demi-tour de très grand rayon, dans le sens horaire. Un retard se traite sans approximation.}
+  \texte{Exemple, $H_{BO}=\frac{K}{p-1}$, $P=1$. Pour $K=2$, un tour autour de $-1$ : $Z=0$, stable. Pour $K=0{,}5$, aucun : $Z=1$, instable. Contrôle : pôle fermé en $1-K$.}
+  \avec{$Z$ pôles instables de la boucle fermée, $P$ de la boucle ouverte ; $N$ tours autour de $-1$, comptés positifs dans le sens trigonométrique.}
+  \dessin{Physique/auto_nyquist}
+  \voir{auto-revers, auto-nyquist-trace, auto-equation-caracteristique}
+  \motscles{nombre de tours, principe de l'argument, Cauchy, boucle ouverte instable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-nyquist-trace}{Tracer un lieu de Nyquist}
+  \nature{propriété}
+  \texte{Quand $\omega\to0$, la classe décide :}
+  \formule{\begin{array}{c|cc}
+    \text{classe}&\text{gain}&\text{phase}\\ \hline
+    0&K&0\\
+    1&\infty&-90^\circ\\
+    2&\infty&-180^\circ
+  \end{array}}
+  \texte{Classe $1$, asymptote verticale d'abscisse}
+  \formule{x_a=K\left(\sum_jT_j'-\sum_iT_i\right)}
+  \texte{Quand $\omega\to+\infty$ : arrivée à l'origine sous l'angle $-(n-m)\,90^\circ$. Pour $\omega<0$, le symétrique par rapport à l'axe réel.}
+  \condition{ni pôle, ni zéro à droite, ni retard, $K>0$.}
+  \avec{$T_j'$, $T_i$ constantes de temps du numérateur et du dénominateur ; $n-m$ : degré du dénominateur moins celui du numérateur.}
+  \dessin{Physique/auto_nyquist_depart}
+  \voir{auto-forme-canonique, auto-nyquist}
+  \motscles{lieu de transfert, asymptote, allure, diagramme polaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-black}{Plan de Black, abaque de Nichols}
+  \nature{méthode}
+  \texte{Tracer $H_{BO}$ : phase en abscisse, gain en dB en ordonnée. Changer $K$ translate la courbe verticalement. Les contours de l'abaque donnent le gain de la boucle fermée :}
+  \formule{\abs{\frac{H_{BO}}{1+H_{BO}}}=M}
+  \texte{\textbf{Réglage} : monter $K$ jusqu'à ce que la courbe touche le contour $2{,}3$ dB sans le couper. La boucle fermée a alors $\xi\approx0{,}42$, $M_\varphi\approx45^\circ$, environ $23\ \%$ de dépassement.}
+  \texte{Dans le plan de Nyquist, ces contours sont des cercles, de centre $-\frac{M^2}{M^2-1}$ et de rayon $\frac{M}{\abs{M^2-1}}$ ; pour $M=1$, la droite d'abscisse $-\frac12$.}
+  \condition{retour unitaire.}
+  \avec{dessin, $\frac{K}{p\,(p+1)(p+4)}$ : le contact a lieu pour $K=3{,}5$ ; marge de gain $15$ dB. Pour $K=10$, la courbe coupe les contours : résonance.}
+  \dessin{Physique/auto_black}
+  \voir{auto-revers, auto-marges, auto-temps-reponse}
+  \motscles{Black-Nichols, contour de Hall, facteur de résonance, 2,3 dB, abaque}
+  \ajout
+\end{fiche}
+
+\Rubrique{Précision, rapidité, perturbations}
+
+\begin{fiche}[large]{auto-erreurs}{Erreur en régime permanent selon la classe}
+  \nature{formule}
+  \formule{\varepsilon(+\infty)=\lim_{p\to0}\frac{p\,E(p)}{1+H_{BO}(p)}}
+  \formule{\begin{array}{c|cccc}
+    \text{consigne}&\text{classe }0&\text{classe }1&\text{classe }2&\text{classe }3\\ \hline
+    \text{échelon }E_0&E_0/(1+K)&0&0&0\\
+    \text{rampe }v\,t&\infty&v/K&0&0\\
+    \text{parabole }a\,t^2/2&\infty&\infty&a/K&0
+  \end{array}}
+  \texte{Trois noms : erreur \textbf{statique} (échelon), de \textbf{trainage} (rampe), d'\textbf{accélération} (parabole). Chaque intégrateur de la boucle annule une erreur de plus, et coûte $90^\circ$ de phase.}
+  \condition{boucle fermée stable, à vérifier d'abord ; retour unitaire.}
+  \avec{classe : nombre d'intégrateurs de $H_{BO}\underset{p\to0}{\sim}\frac{K}{p^\alpha}$ ; $K$ en $\mathrm{s}^{-\alpha}$. Dessin : consigne $e$ en noir, sortie $s$ en bleu.}
+  \dessin{Physique/auto_erreurs}
+  \voir{auto-forme-canonique, laplace-valeur-finale, auto-perturbation}
+  \motscles{erreur statique, erreur de trainage, erreur de position, de vitesse, précision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-perturbation}{Rejet d'une perturbation}
+  \nature{formule}
+  \texte{$H_1$ avant la perturbation $D$, $H_2$ après :}
+  \formule{\varepsilon_D=-\frac{H_2}{1+H_1\,H_2}\,D}
+  \texte{Échelon $D_0$, avec $H_1\underset{p\to0}{\sim}\frac{K_1}{p^{\alpha_1}}$ et $H_2\underset{p\to0}{\sim}\frac{K_2}{p^{\alpha_2}}$ :}
+  \formule{\begin{array}{cc|c}
+    \alpha_1&\alpha_2&\varepsilon_D(+\infty)\\ \hline
+    0&0&-K_2\,D_0/(1+K_1K_2)\\
+    0&\geq1&-D_0/K_1\\
+    \geq1&\text{tous}&0
+  \end{array}}
+  \texte{Seuls comptent les intégrateurs placés avant la perturbation : d'où l'action intégrale dans le correcteur, même si le procédé intègre déjà.}
+  \condition{boucle stable, retour unitaire.}
+  \avec{dessin : $\frac{2}{1+5p}$, $D_0=-0{,}3$ ; P : $K_p=2{,}5$ ; PI : même gain, $T_i=5$ s.}
+  \dessin{Physique/auto_perturbation}
+  \voir{auto-erreurs, auto-boucle-fermee, auto-anticipation}
+  \motscles{régulation, couple résistant, action intégrale, charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-rapidite}{Rapidité et bande passante}
+  \nature{formule}
+  \colonnes{Lien}{Relation}{Domaine}
+  \ligne{Temps de réponse}{}{t_{5\%}\approx\frac{3}{\omega_{0\mathrm{dB}}}}{le $3$ va de $1{,}9$ à $4{,}2$ pour $\xi\geq0{,}5$}
+  \ligne{Bande passante}{}{\omega_{BF}\approx1{,}6\ \omega_{0\mathrm{dB}}}{$0{,}4\leq\xi\leq0{,}7$}
+  \ligne{Temps de montée}{}{t_{10-90}\approx\frac{2{,}2}{\omega_{BF}}}{exact au premier ordre}
+  \texte{Aux basses fréquences, $\abs{H_{BO}}\gg1$ : $H_{BF}\approx1$, la sortie suit. Aux hautes, $H_{BF}\approx H_{BO}$ : la boucle ne peut plus rien. La frontière est $\omega_{0\mathrm{dB}}$.}
+  \avec{$\omega_{0\mathrm{dB}}$ pulsation où $\abs{H_{BO}}=1$ ; $\omega_{BF}$ bande passante à $-3$ dB de la boucle fermée, retour unitaire. Dessin : $\frac{5}{p\,(p+1)(p+4)}$, $\omega_{0\mathrm{dB}}=0{,}90$ et $\omega_{BF}=1{,}5\ \mathrm{rad\cdot s^{-1}}$.}
+  \dessin{Physique/auto_rapidite}
+  \voir{auto-temps-reponse, auto-marges, auto-sensibilite}
+  \motscles{bande passante, temps de montée, coupure, vitesse de réponse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-sensibilite}{Fonctions de sensibilité}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Sensibilité}{}{\mathcal S=\frac{1}{1+L}}{petite : consigne suivie, perturbations effacées}
+  \ligne{Sensibilité complémentaire}{}{\mathcal T=\frac{L}{1+L}}{petite : bruit de mesure arrêté}
+  \ligne{Somme}{}{\mathcal S+\mathcal T=1}{jamais petites à la même fréquence}
+  \ligne{Erreur de modèle}{}{\frac{\delta H_{BF}}{H_{BF}}=\mathcal S\,\frac{\delta G}{G}}{réduite par la boucle}
+  \ligne{Maximum}{}{\max_\omega\abs{\mathcal S(\jj\omega)}=\frac{1}{M_M}}{sous $2$, soit $6$ dB}
+  \ligne{Intégrale de Bode}{}{\int_0^{+\infty}\ln\abs{\mathcal S(\jj\omega)}\,\dd\omega=0}{gagné à une fréquence, perdu à une autre}
+  \condition{intégrale : $L$ stable, qui décroît au moins comme $\frac{1}{p^2}$.}
+  \avec{$L=H_{BO}$, retour unitaire ; $M_M$ marge de module ; dessin : $L=\frac{5}{p\,(p+1)(p+4)}$.}
+  \dessin{Physique/auto_sensibilite}
+  \voir{auto-marges, auto-boucle-fermee}
+  \motscles{robustesse, intégrale de Bode, matelas d'eau, sensibilité complémentaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-compromis}{Précision, rapidité, stabilité : le compromis}
+  \nature{propriété}
+  \texte{Quand on augmente :}
+  \formule{\begin{array}{c|cccc}
+    &\text{précision}&\text{rapidité}&\text{marges}&\text{bruit}\\ \hline
+    K_p&\nearrow&\nearrow&\searrow&\nearrow\\
+    1/T_i&\text{erreur nulle}&\nearrow&\searrow&=\\
+    T_d&=&\nearrow&\nearrow&\nearrow\\
+    \text{retard}&=&=&\searrow&=
+  \end{array}}
+  \texte{Un gain seul ne donne pas tout : trop faible, la boucle est lente et imprécise ; trop fort, elle oscille.}
+  \condition{tendances autour d'un réglage courant. Trop de $T_d$ fait rebaisser les marges, surtout avec un retard.}
+  \avec{dessin : $\frac{K}{p\,(p+1)(p+4)}$, gain limite $20$.}
+  \dessin{Physique/auto_compromis}
+  \voir{auto-correcteurs, auto-choisir-correcteur, auto-marges}
+  \motscles{réglage, dilemme, gain, oscillation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Correcteurs}
+
+\begin{fiche}{auto-correcteurs}{Correcteurs P, PI, PD, PID}
+  \nature{formule}
+  \colonnes{Correcteur}{$C(p)$}{Effet}
+  \ligne{P}{}{K_p}{réduit l'erreur, sans l'annuler en classe $0$}
+  \ligne{PI}{}{K_p\left(1+\frac{1}{T_i\,p}\right)}{une classe de plus ; phase perdue sous $\frac{1}{T_i}$}
+  \ligne{PD filtré}{}{K_p\,\frac{1+T_d\,p}{1+\frac{T_d}{N}\,p}}{ajoute de la phase ; amplifie le bruit}
+  \ligne{PID}{}{K_p\left(1+\frac{1}{T_i\,p}+\frac{T_d\,p}{1+\frac{T_d}{N}\,p}\right)}{les deux ; $N=8$ à $20$}
+  \ligne{PID, forme parallèle}{}{K_p+\frac{K_i}{p}+K_d\,p}{$K_i=\frac{K_p}{T_i}$, $K_d=K_p\,T_d$}
+  \ligne{PID, forme série}{}{K_s\left(1+\frac{1}{T_1p}\right)(1+T_2p)}{$K_p=K_s\frac{T_1+T_2}{T_1}$, $T_i=T_1+T_2$, $T_d=\frac{T_1T_2}{T_1+T_2}$}
+  \formule{u(t)=K_p\left[\varepsilon(t)+\frac{1}{T_i}\int_0^t\varepsilon(t')\,\dd t'+T_d\,\frac{\dd\varepsilon}{\dd t}\right]}
+  \texte{Proportionnel : le présent. Intégral : le passé. Dérivé : la tendance. Dériver la mesure plutôt que l'écart évite un pic de commande à chaque échelon de consigne.}
+  \avec{$T_i$, $T_d$ en s ; $N$ filtre la dérivée. Dessin : $K_p=1$, $N=10$ ; PD : $T_d=T_i$ ; PID : $T_d=\frac{T_i}{4}$.}
+  \dessin{Physique/auto_correcteurs}
+  \voir{auto-ziegler-nichols, auto-reglages-modele, auto-pid-numerique, auto-compromis}
+  \motscles{régulateur, proportionnel intégral dérivé, action intégrale, action dérivée, bande proportionnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-avance-phase}{Correcteur à avance de phase}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Fonction de transfert}{}{C(p)=K_c\,\frac{1+a\,T\,p}{1+T\,p}}{$a>1$}
+  \ligne{Phase maximale}{}{\varphi_m=\arcsin\frac{a-1}{a+1}}{à $\omega_m$}
+  \ligne{Rapport à choisir}{}{a=\frac{1+\sin\varphi_m}{1-\sin\varphi_m}}{pour gagner $\varphi_m$}
+  \ligne{Pulsation du maximum}{}{\omega_m=\frac{1}{T\sqrt a}}{à placer sur la nouvelle $\omega_{0\mathrm{dB}}$}
+  \ligne{Gain à cette pulsation}{}{20\log K_c+10\log a}{$K_c\sqrt a$}
+  \ligne{Gain aux hautes fréquences}{}{20\log K_c+20\log a}{$K_c\,a$ : bruit amplifié}
+  \formule{\begin{array}{c|ccccc}
+    a&3&4&5{,}8&10&14\\ \hline
+    \varphi_m&30^\circ&37^\circ&45^\circ&55^\circ&60^\circ
+  \end{array}}
+  \texte{Au-delà de $a\approx10$, mettre deux cellules : le bruit devient trop amplifié.}
+  \avec{$a\,T$ et $T$ constantes de temps, en s ; gains en dB. Dessin : $K_c=1$, $a=4$.}
+  \dessin{Physique/auto_avance}
+  \voir{auto-technique-avance, auto-marges, auto-correcteurs}
+  \motscles{lead, PD filtré, marge de phase, phase maximale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-retard-phase}{Correcteur à retard de phase}
+  \nature{formule}
+  \formule{C(p)=a\,\frac{1+T\,p}{1+a\,T\,p}}
+  \texte{Gain $a$ aux basses fréquences, $1$ aux hautes : l'erreur statique est divisée par $a$ environ, sans toucher à $\omega_{0\mathrm{dB}}$.}
+  \formule{\frac1T\approx\frac{\omega_{0\mathrm{dB}}}{10}}
+  \texte{Il coûte alors moins de $6^\circ$ de marge. La phase minimale, $-\arcsin\frac{a-1}{a+1}$ à $\frac{1}{T\sqrt a}$, reste loin de la coupure. Prix : une fin de réponse lente, de constante proche de $T$.}
+  \condition{$a>1$.}
+  \avec{dessin : $a=10$. Quand $a\to+\infty$ à $T$ fixé, c'est un PI, $T_i=T$.}
+  \dessin{Physique/auto_retard_phase}
+  \voir{auto-erreurs, auto-correcteurs, auto-avance-phase}
+  \motscles{lag, précision statique, gain en basse fréquence, PI approché}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-ziegler-nichols}{Ziegler et Nichols, par oscillation}
+  \nature{formule}
+  \texte{Essai en boucle fermée, correcteur proportionnel seul : monter le gain jusqu'à l'oscillation entretenue. Relever ce gain $K_u$ et la période $T_u$.}
+  \formule{\begin{array}{c|ccc}
+    &K_p&T_i&T_d\\ \hline
+    \text{P}&0{,}5\,K_u&&\\
+    \text{PI}&0{,}45\,K_u&0{,}83\,T_u&\\
+    \text{PID}&0{,}6\,K_u&0{,}5\,T_u&0{,}125\,T_u
+  \end{array}}
+  \texte{Un point de départ, vif et peu amorti : ici $41\ \%$ de dépassement avec le PID. Réduire ensuite $K_p$, augmenter $T_d$ ou $T_i$.}
+  \condition{procédé qui supporte l'oscillation.}
+  \avec{PID sous la forme $K_p\left(1+\frac{1}{T_ip}+T_dp\right)$. Dessins : procédé $\frac{1}{(1+p)^3}$, donc $K_u=8$ et $T_u=3{,}63$ s ; en haut à $K_p=K_u$, en bas avec les trois réglages.}
+  \dessin{Physique/auto_pompage}
+  \dessin{Physique/auto_ziegler_reponses}
+  \voir{auto-ziegler-indiciel, auto-correcteurs, auto-limites-usuelles, auto-reglages-modele}
+  \motscles{réglage empirique, méthode du pompage, gain critique, période critique, PID}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-ziegler-indiciel}{Ziegler et Nichols, par essai indiciel}
+  \nature{formule}
+  \texte{Essai en boucle ouverte, échelon unité. Tracer la tangente au point d'inflexion : retard apparent $T$, montée $\tau$ ; gain statique $K$.}
+  \formule{\begin{array}{c|ccc}
+    &K_p&T_i&T_d\\ \hline
+    \text{P}&\tau/(K\,T)&&\\
+    \text{PI}&0{,}9\,\tau/(K\,T)&3{,}3\,T&\\
+    \text{PID}&1{,}2\,\tau/(K\,T)&2\,T&0{,}5\,T
+  \end{array}}
+  \texte{Aussi vif que par oscillation : ici $52\ \%$ de dépassement avec le PID. Réduire ensuite $K_p$.}
+  \condition{procédé stable, réponse en S, $\frac T\tau$ entre $0{,}1$ et $0{,}5$ environ.}
+  \avec{PID sous la forme $K_p\left(1+\frac{1}{T_ip}+T_dp\right)$. Dessin : $\frac{1}{(1+p)^3}$, donc $K=1$, $T=0{,}81$ s, $\tau=3{,}69$ s.}
+  \dessin{Physique/auto_ziegler}
+  \voir{auto-ziegler-nichols, auto-identifier, auto-correcteurs, auto-reglages-modele}
+  \motscles{réglage empirique, tangente au point d'inflexion, retard apparent, boucle ouverte, PID}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-reglages-modele}{Réglages tirés d'un modèle}
+  \nature{formule}
+  \colonnes{Procédé}{Réglage}{Résultat}
+  \ligne{Premier ordre, compensation du pôle}{\frac{K}{1+\tau p}}{T_i=\tau,\quad K_p=\frac{\tau}{K\,\tau'}}{premier ordre, constante $\tau'$ choisie}
+  \ligne{Premier ordre, deux pôles choisis}{\frac{K}{1+\tau p}}{K_p=\frac{2\xi\omega_0\tau-1}{K},\quad T_i=\frac{2\xi\omega_0\tau-1}{\omega_0^2\,\tau}}{PI ; $\xi$, $\omega_0$ choisis, plus un zéro}
+  \ligne{Premier ordre et retard}{\frac{K\,\e^{-Tp}}{1+\tau p}}{T_i=\tau,\quad K_p=\frac{\tau}{2\,K\,T}}{PI ; marges $61^\circ$ et $9{,}9$ dB}
+  \ligne{Intégrateur et premier ordre}{\frac{K}{p\,(1+\tau p)}}{K_p=\frac{1}{2\,K\,\tau}}{P ; $\xi=\frac{1}{\sqrt2}$, dépassement $4{,}3\ \%$}
+  \ligne{Deux constantes de temps, optimum du module}{\frac{K}{(1+\tau_1p)(1+\tau_2p)}}{T_i=\tau_1,\quad K_p=\frac{\tau_1}{2\,K\,\tau_2}}{PI, $\tau_1>\tau_2$ ; même réponse}
+  \ligne{Intégrateur et premier ordre, optimum symétrique}{\frac{K}{p\,(1+\tau p)}}{T_i=a^2\,\tau,\quad K_p=\frac{1}{a\,K\,\tau}}{PI, classe $2$ ; $\sin M_\varphi=\frac{a^2-1}{a^2+1}$}
+  \texte{Compenser un pôle lent : la consigne est bien suivie, mais une perturbation s'efface encore à la vitesse de ce pôle.}
+  \condition{retour unitaire, PI de la forme $K_p\left(1+\frac{1}{T_ip}\right)$.}
+  \avec{dessin : optimum symétrique, $a=2{,}4$, marge $45^\circ$ à $\omega=\frac{1}{a\tau}$.}
+  \dessin{Physique/auto_optimum_symetrique}
+  \voir{auto-correcteurs, auto-bouclages-usuels, auto-cascade}
+  \motscles{compensation de pôle, placement de pôles, optimum symétrique, optimum du module, modèle interne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-anticipation}{Anticipation et compensation d'une perturbation}
+  \nature{formule}
+  \colonnes{Anticiper}{Transfert}{Choix idéal}
+  \ligne{La consigne}{}{\frac SE=\frac{(C+F)\,G}{1+C\,G}}{$F=\frac1G$ : $S=E$}
+  \ligne{Une perturbation}{}{\frac SD=\frac{G_d+F_d\,G}{1+C\,G}}{$F_d=-\frac{G_d}{G}$ : $S$ ne dépend plus de $D$}
+  \texte{La commande agit avant que l'écart n'apparaisse. Le dénominateur ne change pas : la stabilité non plus. La boucle corrige ce que le modèle ignore.}
+  \condition{perturbation mesurée ; $\frac1G$ réalisable : $G$ sans retard ni zéro à droite, inverse filtré. À défaut, le gain statique seul aide déjà : $F=\frac{1}{G(0)}$.}
+  \avec{$F$ et $F_d$ anticipations, $G_d$ effet de $D$ sur la sortie.}
+  \dessin{Physique/auto_anticipation}
+  \voir{auto-perturbation, auto-boucle-fermee, auto-cascade}
+  \motscles{feedforward, précommande, boucle de tendance, action directe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-smith}{Prédicteur de Smith}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un modèle calcule la sortie sans attendre le retard ; régler $C$ comme si le retard n'existait pas.}
+  \formule{\frac SE=\frac{C\,G}{1+C\,G}\,\e^{-Tp}}
+  \formule{C_{eq}(p)=\frac{C}{1+C\,G\left(1-\e^{-Tp}\right)}}
+  \texte{Le retard sort de la boucle, mais reste : la sortie ne peut pas répondre avant $T$. Utile quand $T$ dépasse la constante de temps du procédé.}
+  \condition{procédé stable et bien connu ; une erreur sur $T$ peut suffire à déstabiliser un réglage vif.}
+  \avec{courbes : $\frac{\e^{-2p}}{1+p}$ ; PI seul, $K_p=0{,}25$ ; avec prédicteur, $K_p=2$ ; $T_i=1$ s.}
+  \dessin{Physique/auto_smith}
+  \dessin{Physique/auto_smith_reponse}
+  \voir{auto-retard-pur, auto-reglages-modele}
+  \motscles{temps mort, retard long, modèle interne, prédiction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-choisir-correcteur}{Choisir un correcteur}
+  \nature{méthode}
+  \colonnes{Défaut constaté}{Remède}{Pourquoi}
+  \ligne{Erreur statique}{}{\text{action intégrale : PI}}{gain infini à fréquence nulle}
+  \ligne{Erreur trop grande, sans intégrer}{}{\text{retard de phase}}{gain relevé en bas seulement}
+  \ligne{Dépassement, oscillations}{}{\text{avance de phase, PD, ou gain plus faible}}{marge de phase}
+  \ligne{Trop lent, marges bonnes}{}{\text{gain plus fort}}{$\omega_{0\mathrm{dB}}$ monte}
+  \ligne{Trop lent, marges justes}{}{\text{avance de phase}}{gagne des deux côtés}
+  \ligne{Commande agitée}{}{\text{filtrer ou retirer la dérivée}}{bruit de mesure}
+  \ligne{Perturbation mesurable}{}{\text{anticipation}}{agit avant l'écart}
+  \ligne{Grandeur interne mesurable}{}{\text{boucles en cascade}}{corrige au plus près}
+  \ligne{Retard long}{}{\text{prédicteur de Smith}}{retard hors de la boucle}
+  \ligne{Dépassement après saturation}{}{\text{geler l'intégrale}}{emballement}
+  \texte{Ordre de travail : stabilité, puis précision, puis rapidité.}
+  \voir{auto-compromis, auto-correcteurs, auto-avance-phase, auto-cascade}
+  \motscles{diagnostic, démarche, réglage, cahier des charges}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-cascade}{Boucles en cascade : courant, vitesse, position}
+  \nature{méthode}
+  \texte{La boucle extérieure donne sa consigne à la boucle intérieure. Régler de l'intérieur vers l'extérieur ; chaque boucle, cinq à dix fois plus rapide que celle qui l'entoure, y est vue comme un gain $1$.}
+  \colonnes{Boucle}{Réglage}{Exemple}
+  \ligne{Courant, PI}{}{T_i=\frac LR,\quad K_p=\frac{L}{\tau_i}}{$\tau_i=1$ ms : $T_i=10$ ms, $K_p=10\ \mathrm{V\cdot A^{-1}}$}
+  \ligne{Vitesse, P}{}{C_\Omega=\frac{J\,\omega_v}{K}}{$\omega_v=100\ \mathrm{rad\cdot s^{-1}}$ : $C_\Omega=7{,}1\ \mathrm{A\cdot s\cdot rad^{-1}}$}
+  \ligne{Position, P}{}{C_\theta=\omega_\theta}{$\omega_\theta=20\ \mathrm{rad\cdot s^{-1}}$ : $C_\theta=20\ \mathrm{s^{-1}}$}
+  \formule{\frac{1}{\tau_i}\gg\omega_v\gg\omega_\theta}
+  \texte{Ce qu'on y gagne : borner $i_c$ limite le courant et le couple ; borner $\Omega_c$ limite la vitesse ; une perturbation est corrigée avant d'atteindre la position. Un PI de vitesse annule l'effet d'un couple $C_r$ constant.}
+  \condition{flux constant ; f.é.m. $K\Omega$ compensée, ou lente devant la boucle de courant ; frottement négligé.}
+  \avec{machine à courant continu, $R=1\ \Omega$, $L=10$ mH, $K=1{,}4\ \mathrm{V\cdot s\cdot rad^{-1}}$, $J=0{,}10\ \mathrm{kg\cdot m^2}$ ; $\tau_i$ constante de la boucle de courant, $\omega_v$ et $\omega_\theta$ bandes passantes voulues. Convertisseur et capteurs de gain $1$.}
+  \dessin{Physique/auto_cascade}
+  \voir{mcc-equations-dynamiques, mcc-fonction-de-transfert, auto-reglages-modele, synchrone-autopilotage}
+  \motscles{asservissement de position, boucle de courant, boucle de vitesse, variateur, servomoteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-emballement}{Emballement de l'intégrale}
+  \nature{méthode}
+  \texte{Commande en butée : la boucle est ouverte, mais l'intégrale continue de monter. Il faut ensuite un long écart de l'autre signe pour la vider.}
+  \texte{\textbf{Remède} : ne plus intégrer tant que la commande sature, ou ramener l'intégrale par l'excès de commande :}
+  \formule{\frac{\dd I}{\dd t}=\frac{K_p}{T_i}\,\varepsilon+\frac{1}{T_t}\,(u_{\mathrm{sat}}-u)}
+  \avec{$I$ terme intégral ; $u$ commande calculée, $u_{\mathrm{sat}}$ appliquée ; $T_t$ de l'ordre de $T_i$. Dessin : $\frac{2}{1+5p}$, $K_p=2{,}5$, $T_i=1{,}5$ s, $\abs u\leq0{,}75$.}
+  \dessin{Physique/auto_emballement}
+  \voir{auto-correcteurs, auto-pid-numerique}
+  \motscles{anti-windup, saturation, butée, dépassement, intégrale gelée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-technique-avance}{Régler une avance de phase}
+  \nature{méthode}
+  \texte{Procédé $\frac{1}{p\,(1+p)}$. Cahier des charges : trainage de $0{,}1$ s, marge d'environ $50^\circ$.}
+  \texte{\textbf{1.} Le gain, par la précision : $K_c=10$. Alors $\omega_{0\mathrm{dB}}=3{,}1\ \mathrm{rad\cdot s^{-1}}$ et $M_\varphi=18^\circ$.}
+  \texte{\textbf{2.} Phase à ajouter : $50-18+5=37^\circ$, donc $a=4$.}
+  \texte{\textbf{3.} Nouvelle coupure, là où le gain vaut $-10\log a=-6$ dB : $\omega_m=4{,}4\ \mathrm{rad\cdot s^{-1}}$.}
+  \texte{\textbf{4.} $T=\frac{1}{\omega_m\sqrt a}=0{,}11$ s :}
+  \formule{C(p)=10\,\frac{1+0{,}45\,p}{1+0{,}11\,p}}
+  \texte{\textbf{5.} Contrôle : $M_\varphi=50^\circ$ ; dépassement de $60\ \%$ à $22\ \%$, temps de réponse de $5{,}3$ à $1{,}1$ s.}
+  \texte{Les $5^\circ$ de l'étape 2 paient la hausse de $\omega_{0\mathrm{dB}}$ ; en prendre $10$ ou plus si la phase chute vite.}
+  \dessin{Physique/auto_avance_exemple}
+  \voir{auto-avance-phase, auto-erreurs, auto-marges}
+  \motscles{exemple, calcul de correcteur, marge de phase, trainage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Espace d'état}
+
+\begin{fiche}{auto-etat}{Représentation d'état}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{cases}\dot x=A\,x+B\,u\\ y=C\,x+D\,u\end{cases}}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Matrice de transfert}{}{H(p)=C\,(p\,I_n-A)^{-1}B+D}{unique}
+  \ligne{Pôles}{}{\det(p\,I_n-A)=0}{valeurs propres de $A$}
+  \ligne{Stabilité}{}{\operatorname{Re}(\lambda_i)<0}{pour toute valeur propre $\lambda_i$}
+  \ligne{Solution}{}{x(t)=\e^{tA}\,x(0)+\int_0^t\e^{(t-t')A}\,B\,u(t')\,\dd t'}{}
+  \ligne{Régime permanent}{}{x_\infty=-A^{-1}B\,u_\infty}{$A$ inversible, système stable}
+  \ligne{Autre base, $x=T\,\tilde x$}{}{\tilde A=T^{-1}A\,T,\quad\tilde B=T^{-1}B,\quad\tilde C=C\,T}{même transfert}
+  \texte{L'état $x$ résume le passé : le connaître à $t_0$, avec $u$ ensuite, suffit pour prévoir. Choix naturel : les grandeurs qui portent l'énergie, courant d'une bobine, tension d'un condensateur, position et vitesse d'une masse.}
+  \avec{$x\in\R^n$ état, $u\in\R^m$ commandes, $y\in\R^r$ sorties ; $A$ $n\times n$, $B$ $n\times m$, $C$ $r\times n$, $D$ $r\times m$, le plus souvent nulle.}
+  \dessin{Physique/auto_etat}
+  \voir{equadiff-systeme-exponentielle, auto-etat-formes, laplace-poles}
+  \motscles{vecteur d'état, matrice d'évolution, équation d'état, multivariable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-etat-formes}{Modèles d'état usuels}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Modèle}{$A$ et $B$}{État, sortie}
+  \ligne{Masse, ressort, amortisseur}{}{\begin{pmatrix}0&1\\[4pt]-\dfrac km&-\dfrac fm\end{pmatrix},\ \begin{pmatrix}0\\[4pt]\dfrac1m\end{pmatrix}}{position, vitesse ; $C=(1\ \ 0)$}
+  \ligne{Machine à courant continu}{}{\begin{pmatrix}-\dfrac RL&-\dfrac KL\\[8pt]\dfrac KJ&-\dfrac fJ\end{pmatrix},\ \begin{pmatrix}\dfrac1L\\[8pt]0\end{pmatrix}}{courant, vitesse ; $C=(0\ \ 1)$}
+  \ligne{Forme commandable}{}{\begin{pmatrix}0&1&0\\0&0&1\\-a_0&-a_1&-a_2\end{pmatrix},\ \begin{pmatrix}0\\0\\1\end{pmatrix}}{$C=(b_0\ \ b_1\ \ b_2)$}
+  \ligne{Forme observable}{}{\begin{pmatrix}0&0&-a_0\\1&0&-a_1\\0&1&-a_2\end{pmatrix},\ \begin{pmatrix}b_0\\ b_1\\ b_2\end{pmatrix}}{$C=(0\ \ 0\ \ 1)$}
+  \ligne{Forme modale}{}{\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{pmatrix},\ \begin{pmatrix}\beta_1\\\beta_2\\\beta_3\end{pmatrix}}{$H(p)=\sum_i\frac{c_i\,\beta_i}{p-\lambda_i}$}
+  \texte{Les formes commandable et observable réalisent le même transfert ; ordre $n$ : même motif.}
+  \formule{H(p)=\frac{b_0+b_1\,p+b_2\,p^2}{a_0+a_1\,p+a_2\,p^2+p^3}}
+  \voir{auto-etat, mcc-equations-dynamiques, reduction-polynomes-caracteristiques-usuels}
+  \motscles{forme canonique, matrice compagnon, réalisation, forme modale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-retour-etat}{Retour d'état, placement de pôles}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Étape}{Relation}{Remarque}
+  \ligne{Commande}{}{u=-K\,x+N\,e}{$K$ ligne à $n$ termes}
+  \ligne{Boucle fermée}{}{\dot x=(A-B\,K)\,x+B\,N\,e}{}
+  \ligne{Équation des gains}{}{\det\left(p\,I_n-A+B\,K\right)=\prod_{i=1}^{n}(p-p_i)}{identifier les coefficients}
+  \ligne{Forme commandable}{}{K_i=\alpha_i-a_i}{immédiat}
+  \ligne{Ackermann}{}{K=(0\ \cdots\ 0\ \ 1)\;\mathcal C^{-1}\,\alpha(A)}{$\mathcal C=(B\ \ AB\ \cdots\ A^{n-1}B)$}
+  \ligne{Précompensation}{}{N=-\frac{1}{C\,(A-B\,K)^{-1}B}}{gain statique $1$}
+  \texte{Tous les pôles se choisissent, les zéros restent. $N$ n'annule l'erreur que si le modèle est juste : pour le garantir, ajouter à l'état l'intégrale de l'écart.}
+  \condition{$(A,B)$ commandable, une seule commande, $D=0$.}
+  \avec{$\alpha(p)=\prod_i(p-p_i)=p^n+\sum_{i=0}^{n-1}\alpha_i\,p^i$ polynôme voulu ; $K_i$ coefficient de la variable de rang $i+1$.}
+  \dessin{Physique/auto_retour_etat}
+  \voir{auto-commandabilite, auto-observateur, auto-pendule-inverse, auto-zone-poles}
+  \motscles{commande modale, Ackermann, feedback d'état, gain statique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-observateur}{Observateur de Luenberger}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Reconstruire l'état à partir de $u$ et de $y$ : un modèle du procédé, recalé sur la mesure.}
+  \formule{\dot{\hat x}=A\,\hat x+B\,u+L\,(y-C\,\hat x)}
+  \texte{L'erreur d'estimation $\tilde x=x-\hat x$ s'éteint toute seule :}
+  \formule{\dot{\tilde x}=(A-L\,C)\,\tilde x}
+  \texte{Choisir les pôles de $A-LC$ trois à dix fois plus rapides que ceux de $A-BK$ ; plus loin, l'estimation suit le bruit.}
+  \texte{\textbf{Séparation} : avec $u=-K\hat x+N\,e$, les pôles de l'ensemble sont ceux de $A-BK$ et ceux de $A-LC$. Les deux réglages se font séparément.}
+  \condition{$(A,C)$ observable, modèle exact, $D=0$.}
+  \avec{$\hat x$ état estimé ; $L$ gain, colonne à $n$ termes s'il n'y a qu'une sortie.}
+  \dessin{Physique/auto_observateur}
+  \voir{auto-observabilite, auto-retour-etat, auto-kalman}
+  \motscles{estimateur, reconstructeur d'état, principe de séparation, capteur logiciel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-lq}{Commande quadratique}
+  \nature{formule}
+  \niveau{M}
+  \texte{Le retour d'état qui minimise un coût, au lieu de pôles choisis :}
+  \formule{J=\int_0^{+\infty}\left({}^{t}\!x\,Q\,x+{}^{t}\!u\,R\,u\right)\dd t}
+  \formule{u=-K\,x=-R^{-1}\;{}^{t}\!B\,\Pi\,x}
+  \formule{{}^{t}\!A\,\Pi+\Pi\,A-\Pi\,B\,R^{-1}\;{}^{t}\!B\,\Pi+Q=0}
+  \texte{$Q$ grand : rapide. $R$ grand : commande économe. Double intégrateur $\ddot x=u$, coût $\int(q\,x^2+r\,u^2)\,\dd t$ :}
+  \formule{K=\left(\sqrt{\tfrac qr}\quad\sqrt2\,\sqrt[4]{\tfrac qr}\right)}
+  \texte{La boucle fermée est un second ordre : $\omega_0=\sqrt[4]{\frac qr}$, $\xi=\frac{1}{\sqrt2}$ toujours.}
+  \condition{$Q$ symétrique positive, $R$ symétrique définie positive, $(A,B)$ commandable, tout mode instable pesé par $Q$ ; $\Pi$, la solution positive qui rend $A-B\,K$ stable.}
+  \avec{une commande : marge de phase d'au moins $60^\circ$ garantie. Dessin : $x(0)=1$ et $\dot x(0)=0$, $q/r$ en $\mathrm{s^{-4}}$.}
+  \dessin{Physique/auto_lq}
+  \voir{auto-retour-etat, auto-kalman}
+  \motscles{LQR, Riccati, commande optimale, pondération}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-kalman}{Filtre de Kalman}
+  \nature{formule}
+  \niveau{M}
+  \texte{L'observateur dont le gain est recalculé à chaque mesure, selon les bruits :}
+  \formule{x_{n+1}=A\,x_n+B\,u_n+w_n}
+  \formule{y_n=C\,x_n+v_n}
+  \colonnes{Étape}{Calcul}{}
+  \ligne{Prédire l'état}{}{\hat x_n^-=A\,\hat x_{n-1}+B\,u_{n-1}}{}
+  \ligne{Prédire l'incertitude}{}{\Sigma_n^-=A\,\Sigma_{n-1}\;{}^{t}\!A+Q}{}
+  \ligne{Gain}{}{K_n=\Sigma_n^-\;{}^{t}\!C\left(C\,\Sigma_n^-\;{}^{t}\!C+R\right)^{-1}}{}
+  \ligne{Corriger l'état}{}{\hat x_n=\hat x_n^-+K_n\left(y_n-C\,\hat x_n^-\right)}{}
+  \ligne{Corriger l'incertitude}{}{\Sigma_n=\left(I-K_n\,C\right)\Sigma_n^-}{}
+  \texte{$R$ grand devant $Q$ : on croit le modèle. L'inverse : on croit la mesure.}
+  \condition{bruits $w_n$ et $v_n$ blancs, centrés, indépendants, de matrices de covariance $Q$ et $R$. Meilleur estimateur linéaire ; le meilleur tout court si les bruits sont gaussiens.}
+  \avec{$x_n$, $y_n$, $w_n$, $v_n$ : vecteurs aléatoires, en minuscules par usage ; $\Sigma_n$ matrice de covariance de l'erreur $x_n-\hat x_n$. Dessin : seule la position est mesurée, dix fois par seconde ; la vitesse est déduite.}
+  \dessin{Physique/auto_kalman}
+  \voir{auto-observateur, auto-lq}
+  \motscles{estimation, fusion de capteurs, covariance, prédiction, innovation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-commandabilite}{Commandabilité}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Commandable : une commande bien choisie mène l'état de n'importe quel point à n'importe quel autre, en un temps fini.}
+  \formule{(A,B)\text{ commandable}\iff\rg\begin{pmatrix}B&AB&\cdots&A^{n-1}B\end{pmatrix}=n}
+  \texte{Forme modale à valeurs propres distinctes : aucun $\beta_i$ nul. Sur le dessin, le mode 2 échappe à la commande.}
+  \texte{Un mode non commandable mais stable s'éteint seul : le système reste stabilisable. Instable, rien ne le rattrape.}
+  \condition{critère de Kalman, $A$ de taille $n$, système linéaire invariant.}
+  \avec{une seule commande : matrice carrée, de déterminant non nul. Dessin : $\beta_i$ entrées et $c_i$ sorties des modes.}
+  \dessin{Physique/auto_modes}
+  \voir{auto-observabilite, auto-retour-etat, auto-etat-formes}
+  \motscles{critère de Kalman, gouvernabilité, stabilisable, rang}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-observabilite}{Observabilité}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Observable : $u$ et $y$ relevés pendant un temps fini suffisent pour retrouver l'état de départ.}
+  \formule{(A,C)\text{ observable}\iff\rg\begin{pmatrix}C\\ CA\\ \vdots\\ CA^{n-1}\end{pmatrix}=n}
+  \texte{Forme modale à valeurs propres distinctes : aucun $c_i$ nul. Sur le dessin, le mode 3 ne se voit pas à la sortie.}
+  \texte{\textbf{Dualité} : $(A,C)$ observable équivaut à $({}^{t}\!A,{}^{t}C)$ commandable. Un pôle simplifié par un zéro dans $C(pI_n-A)^{-1}B$ : un mode non commandable ou non observable.}
+  \condition{critère de Kalman, système linéaire invariant.}
+  \dessin{Physique/auto_modes}
+  \voir{auto-commandabilite, auto-observateur}
+  \motscles{critère de Kalman, dualité, mode caché, capteur, détectable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-lyapounov}{Équation de Lyapounov}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Pour $\dot x=A\,x$, une fonction de Lyapounov se calcule. Choisir $Q$ symétrique définie positive, par exemple $I_n$, et résoudre :}
+  \formule{{}^{t}\!A\,\Pi+\Pi\,A=-Q}
+  \texte{$A$ est stable si et seulement si la solution $\Pi$ existe et est définie positive ; elle est alors unique. Et :}
+  \formule{V={}^{t}\!x\,\Pi\,x\implies\dot V=-{}^{t}\!x\,Q\,x<0}
+  \formule{\int_0^{+\infty}{}^{t}\!x\,Q\,x\;\dd t={}^{t}\!x_0\,\Pi\,x_0}
+  \texte{Exemple : $\ddot y+0{,}6\,\dot y+y=0$ et $Q=I_2$ donnent}
+  \formule{\Pi=\begin{pmatrix}1{,}97&0{,}50\\0{,}50&1{,}67\end{pmatrix}}
+  \texte{valeurs propres $1{,}29$ et $2{,}34$ : stable.}
+  \condition{$Q$ et $\Pi$ symétriques, $x\neq0$ pour l'inégalité ; l'intégrale vaut si $A$ est stable, $x_0=x(0)$.}
+  \avec{dessin : $x=(y,\dot y)$ ; la trajectoire traverse chaque ellipse $V=$ cte vers l'intérieur.}
+  \dessin{Physique/auto_lyapounov}
+  \voir{nonlineaire-lyapounov, equadiff-stabilite-lineaire, auto-etat, auto-lq}
+  \motscles{fonction de Lyapounov, forme quadratique, énergie, stabilité, Sylvester}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-pendule-inverse}{Stabiliser un pendule inversé}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{\textbf{1.} Linéariser autour de la verticale, avec $x=(\theta,\dot\theta)$, $u=\frac{C}{m\,\ell^2}$ et $\Omega^2=\frac g\ell$ :}
+  \formule{\ddot\theta=\Omega^2\,\theta+u}
+  \formule{\dot x=\begin{pmatrix}0&1\\\Omega^2&0\end{pmatrix}x+\begin{pmatrix}0\\1\end{pmatrix}u}
+  \texte{\textbf{2.} Pôles $\pm\Omega$ : instable. $\det(B\ \ AB)=-1$ : commandable.}
+  \texte{\textbf{3.} $u=-k_1\,\theta-k_2\,\dot\theta$, identifier à $p^2+2\xi\omega_0\,p+\omega_0^2$ :}
+  \formule{p^2+k_2\,p+k_1-\Omega^2=0}
+  \formule{k_1=\Omega^2+\omega_0^2}
+  \formule{k_2=2\,\xi\,\omega_0}
+  \texte{Le retour de position seul, $k_2=0$, ne stabilise pas : il fait osciller. $\ell=1$ m, $\omega_0=2\Omega$, $\xi=0{,}7$ : $k_1=49\ \mathrm{s^{-2}}$, $k_2=8{,}8\ \mathrm{s^{-1}}$.}
+  \condition{petits angles, masse ponctuelle au bout d'une tige légère.}
+  \avec{$C$ couple au pivot, compté positif dans le sens de $\theta$.}
+  \dessin{Physique/auto_pendule_inverse}
+  \voir{auto-retour-etat, equadiff-stabilite-lineaire}
+  \motscles{équilibre instable, gyropode, linéarisation, placement de pôles, exemple}
+  \ajout
+\end{fiche}
+
+\Rubrique{Systèmes échantillonnés}
+
+\begin{fiche}{auto-bloqueur}{Procédé vu du calculateur}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La commande est maintenue entre deux instants $nT_e$ (bloqueur d'ordre zéro) :}
+  \formule{G(z)=\frac{z-1}{z}\;\mathcal Z\left[\frac{G(p)}{p}\right]}
+  \colonnes{$G(p)$}{$G(z)$, exact}{}
+  \ligne{Intégrateur}{\frac Kp}{\frac{K\,T_e}{z-1}}{}
+  \ligne{Premier ordre}{\frac{K}{1+\tau p}}{K\,\frac{1-a}{z-a}}{}
+  \ligne{Double intégrateur}{\frac{K}{p^2}}{\frac{K\,T_e^2}{2}\,\frac{z+1}{(z-1)^2}}{}
+  \ligne{Intégrateur et premier ordre}{\frac{K}{p\,(1+\tau p)}}{K\,\frac{\left[T_e-\tau(1-a)\right]z+\tau(1-a)-a\,T_e}{(z-1)(z-a)}}{}
+  \ligne{Retard de k périodes}{\e^{-kT_ep}\,G(p)}{z^{-k}\,G(z)}{}
+  \formule{B_0(p)=\frac{1-\e^{-T_ep}}{p}\approx T_e\,\e^{-\frac{T_e}{2}p}}
+  \texte{Le blocage retarde le signal de $\frac{T_e}{2}$ en moyenne : c'est sa part de marge de phase perdue.}
+  \avec{$T_e$ période d'échantillonnage, $a=\e^{-T_e/\tau}$, $\mathcal Z[F(p)]$ transformée en $z$ des échantillons de l'original de $F$. Approximation valable pour $\omega\,T_e\ll1$.}
+  \dessin{Physique/auto_bloqueur}
+  \voir{z-table, z-laplace, technique-z-filtre, echantillonnage-interpolation, auto-boucle-numerique}
+  \motscles{bloqueur d'ordre zéro, BOZ, CNA, fonction de transfert en z, échantillonné}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-boucle-numerique}{Boucle numérique}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Remarque}
+  \ligne{Boucle fermée}{}{\frac{S(z)}{E(z)}=\frac{C(z)\,G(z)}{1+C(z)\,G(z)}}{Black, en $z$}
+  \ligne{Erreur statique}{}{\frac{E_0}{1+\lim_{z\to1}C(z)\,G(z)}}{nulle si un pôle vaut $1$}
+  \ligne{Erreur de trainage}{}{\frac{v\,T_e}{\lim_{z\to1}(z-1)\,C(z)\,G(z)}}{classe $1$ : un pôle en $1$}
+  \ligne{Phase perdue}{}{57{,}3^\circ\;\omega_{0\mathrm{dB}}\left(\frac{T_e}{2}+T_c\right)}{blocage et calcul}
+  \ligne{Choix de la période}{}{\omega_e=\frac{2\pi}{T_e}\geq20\ \omega_{0\mathrm{dB}}}{moins de $9^\circ$ perdus par le blocage}
+  \texte{Un pôle en $z=1$ est un intégrateur. Filtrer avant d'échantillonner, à $\frac{\omega_e}{2}$ au plus : le bruit replié ne se retire plus, et la phase de ce filtre compte dans la marge.}
+  \condition{boucle stable, tous les pôles de module $<1$ ; retour unitaire, consigne échantillonnée.}
+  \avec{$T_c$ durée du calcul, du convertisseur d'entrée à la sortie ; $e=E_0$ ou $e=v\,t$.}
+  \dessin{Physique/auto_boucle_numerique}
+  \voir{z-stabilite, auto-bloqueur, auto-jury, elec-shannon}
+  \motscles{commande numérique, période d'échantillonnage, microcontrôleur, CAN, repliement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-pid-numerique}{PID numérique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Forme de position :}
+  \formule{u_n=K_p\left[\varepsilon_n+\frac{T_e}{T_i}\sum_{k=0}^{n}\varepsilon_k+\frac{T_d}{T_e}\,(\varepsilon_n-\varepsilon_{n-1})\right]}
+  \texte{Forme incrémentale, sans somme à garder :}
+  \formule{u_n=u_{n-1}+q_0\,\varepsilon_n+q_1\,\varepsilon_{n-1}+q_2\,\varepsilon_{n-2}}
+  \colonnes{Coefficient}{Valeur}{}
+  \ligne{Écart présent}{q_0}{K_p\left(1+\frac{T_e}{T_i}+\frac{T_d}{T_e}\right)}{}
+  \ligne{Écart précédent}{q_1}{-K_p\left(1+\frac{2\,T_d}{T_e}\right)}{}
+  \ligne{Écart d'avant}{q_2}{K_p\,\frac{T_d}{T_e}}{}
+  \formule{C(z)=\frac{q_0+q_1\,z^{-1}+q_2\,z^{-2}}{1-z^{-1}}}
+  \texte{La forme incrémentale s'arrête d'elle-même de compter si l'on garde pour $u_{n-1}$ la valeur bornée, réellement appliquée.}
+  \condition{$T_e\ll T_d$ et $T_i$ ; dérivée et intégrale par rectangles en arrière.}
+  \voir{auto-correcteurs, auto-emballement, z-laplace}
+  \motscles{algorithme, récurrence, programme, forme incrémentale, discrétisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-jury-ordres}{Jury : conditions jusqu'à l'ordre 3}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Racines de $P$ toutes de module $<1$ :}
+  \colonnes{$P(z)$}{Conditions}{}
+  \ligne{Ordre 1}{z+a_0}{\abs{a_0}<1}{}
+  \ligne{Ordre 2}{z^2+a_1z+a_0}{\begin{aligned}&\abs{a_0}<1\\&1+a_1+a_0>0\\&1-a_1+a_0>0\end{aligned}}{}
+  \ligne{Ordre 3}{z^3+a_2z^2+a_1z+a_0}{\begin{aligned}&\abs{a_0}<1\\&1+a_2+a_1+a_0>0\\&1-a_2+a_1-a_0>0\\&\abs{a_0^2-1}>\abs{a_0a_2-a_1}\end{aligned}}{}
+  \texte{Ordre 2 : l'intérieur d'un triangle. Franchir $P(1)=0$ : une réponse qui diverge sans osciller. $P(-1)=0$ : oscillation d'un échantillon à l'autre. $a_0=1$ : deux pôles complexes sortent du cercle.}
+  \avec{coefficients réels. En tirets, $a_0=\frac{a_1^2}{4}$ : au-dessus, pôles complexes.}
+  \dessin{Physique/auto_jury}
+  \voir{auto-jury, z-stabilite}
+  \motscles{triangle de stabilité, cercle unité, second ordre échantillonné}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-jury}{Critère de Jury}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Le critère de Routh des systèmes échantillonnés. $P(z)=\sum_{k=0}^{n}a_k\,z^k$, $a_n>0$. Écrire chaque ligne, puis la même à l'envers :}
+  \formule{\begin{array}{cccccc}
+    a_0&a_1&a_2&\cdots&a_{n-1}&a_n\\
+    a_n&a_{n-1}&a_{n-2}&\cdots&a_1&a_0\\ \hline
+    b_0&b_1&b_2&\cdots&b_{n-1}&\\
+    b_{n-1}&b_{n-2}&b_{n-3}&\cdots&b_0&\\ \hline
+    c_0&c_1&\cdots&c_{n-2}&&
+  \end{array}}
+  \formule{b_k=a_0\,a_k-a_n\,a_{n-k}}
+  \formule{c_k=b_0\,b_k-b_{n-1}\,b_{n-1-k}}
+  \texte{Continuer jusqu'à une ligne de trois termes. Toutes les racines ont un module $<1$ si et seulement si :}
+  \colonnes{À vérifier}{Condition}{}
+  \ligne{En z = 1}{z=1}{P(1)>0}{}
+  \ligne{En z = -1}{z=-1}{(-1)^n\,P(-1)>0}{}
+  \ligne{Coefficients}{}{\abs{a_0}<a_n}{}
+  \ligne{Première ligne calculée}{}{\abs{b_0}>\abs{b_{n-1}}}{}
+  \ligne{Suivantes, de même}{}{\abs{c_0}>\abs{c_{n-2}},\ \ldots}{}
+  \texte{Autre voie : poser $z=\frac{1+w}{1-w}$, réduire au même dénominateur, appliquer Routh au numérateur en $w$.}
+  \condition{coefficients réels.}
+  \voir{auto-jury-ordres, auto-routh, z-stabilite}
+  \motscles{stabilité échantillonnée, tableau, cercle unité, transformation bilinéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-technique-echantillonne}{Échantillonner peut déstabiliser}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Un premier ordre bouclé par un gain est stable quel que soit ce gain. Par un calculateur, non. Avec $a=\e^{-T_e/\tau}$ :}
+  \formule{C\,G(z)=\frac{K\,(1-a)}{z-a}}
+  \texte{Pôle de la boucle fermée, puis $\abs{z_1}<1$ :}
+  \formule{z_1=a-(1-a)\,K}
+  \formule{K<\frac{1+a}{1-a}\approx\frac{2\,\tau}{T_e}}
+  \texte{$0\leq z_1<1$ : comme en continu. $-1<z_1<0$ : la sortie saute autour de sa limite. $z_1<-1$ : elle diverge.}
+  \condition{approximation pour $T_e\ll\tau$.}
+  \avec{$K$ gain de boucle, correcteur compris ; dessin : $T_e=\frac\tau2$, gain limite $4{,}08$.}
+  \dessin{Physique/auto_echantillonne}
+  \voir{auto-bloqueur, auto-boucle-numerique, auto-jury-ordres}
+  \motscles{gain limite, premier ordre, période trop longue, exemple}
+  \ajout
+\end{fiche}
+
+\Rubrique{Organes non linéaires}
+
+\begin{fiche}{auto-gains-equivalents}{Gains équivalents au premier harmonique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Entrée $X\sin(\omega t)$ ; on ne garde de la sortie que son fondamental, d'amplitude $\abs{N}\,X$, déphasé de $\arg N$.}
+  \colonnes{Organe}{$N(X)$}{Condition}
+  \ligne{Relais}{}{\frac{4\,M}{\pi\,X}}{}
+  \ligne{Relais à seuil}{}{\frac{4\,M}{\pi\,X}\sqrt{1-\frac{h^2}{X^2}}}{$X>h$, sinon $0$}
+  \ligne{Relais à hystérésis}{}{\frac{4\,M}{\pi\,X}\left(\sqrt{1-\frac{h^2}{X^2}}-\jj\,\frac hX\right)}{$X>h$}
+  \ligne{Saturation}{}{N_s(X)=\frac{2\,k}{\pi}\left[\arcsin\frac hX+\frac hX\sqrt{1-\frac{h^2}{X^2}}\right]}{$X>h$, sinon $k$}
+  \ligne{Zone morte}{}{k-N_s(X)}{$X>h$, sinon $0$}
+  \ligne{Cubique}{u=k\,\varepsilon^3}{\frac34\,k\,X^2}{}
+  \texte{Le relais à seuil a un gain maximal : $\frac{2M}{\pi h}$, pour $X=h\sqrt2$.}
+  \avec{$M$ hauteur, $h$ seuil, $k$ pente, notés sur les caractéristiques.}
+  \dessin{Physique/auto_non_linearites}
+  \dessin{Physique/auto_gain_equivalent}
+  \voir{auto-premier-harmonique, serie-fourier-coefficients}
+  \motscles{fonction descriptive, gain complexe équivalent, saturation, zone morte, relais, jeu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-tout-ou-rien}{Régulation tout ou rien}
+  \nature{formule}
+  \texte{Procédé du premier ordre, chauffé sous $T_b$, arrêté au-dessus de $T_h$ :}
+  \formule{t_{\text{marche}}=\tau\,\ln\frac{T_\infty-T_b}{T_\infty-T_h}}
+  \formule{t_{\text{arrêt}}=\tau\,\ln\frac{T_h-T_a}{T_b-T_a}}
+  \texte{Période : la somme. Elle est proportionnelle à $T_h-T_b$ si l'hystérésis est étroite. Resserrer les seuils : température plus régulière, organe qui commute plus souvent.}
+  \condition{$T_a<T_b<T_h<T_\infty$ ; un retard ferait déborder des seuils.}
+  \avec{$T_\infty$ température finale si l'on chauffait toujours, $T_a$ température extérieure. Dessin : $\tau=1$ h, $T_a=10$ °C, $T_b=19$ °C, $T_h=21$ °C, $T_\infty=40$ °C : marche $6$ min, arrêt $12$ min.}
+  \dessin{Physique/auto_thermostat}
+  \voir{elec-hysteresis-inverseur, auto-premier-ordre, auto-premier-harmonique}
+  \motscles{thermostat, hystérésis, chauffage, on-off, commutation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-premier-harmonique}{Prévoir une oscillation : premier harmonique}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Remplacer l'organe non linéaire par son gain $N(X)$, puis chercher une oscillation entretenue :}
+  \formule{1+N(X)\,H(\jj\omega)=0\iff H(\jj\omega)=-\frac{1}{N(X)}}
+  \texte{\textbf{1.} Tracer le lieu de Nyquist de $H$, gradué en $\omega$.}
+  \texte{\textbf{2.} Tracer le lieu critique $-\frac{1}{N(X)}$, gradué en $X$.}
+  \texte{\textbf{3.} À l'intersection, lire $\omega$ et $X$.}
+  \texte{\textbf{4.} Le cycle est stable si, quand $X$ augmente, le lieu critique passe du côté stable du lieu de $H$, à sa gauche.}
+  \texte{Exemple : relais $M=1$ et $H=\frac{20}{p\,(p+1)(p+4)}$. Phase de $-180^\circ$ à $\omega=2\ \mathrm{rad\cdot s^{-1}}$, où $\abs H=1$ :}
+  \formule{X=\frac{4\,M}{\pi}\,\abs{H(2\,\jj)}=1{,}27}
+  \texte{La simulation donne $1{,}33$ et une période de $3{,}24$ s, au lieu de $3{,}14$. Une hystérésis abaisse le lieu critique : oscillation plus lente et plus ample. Pour $h=0{,}3$, la simulation donne $1{,}94$ et $3{,}93$ s.}
+  \condition{$H$ passe-bas, qui arrête les harmoniques ; organe symétrique, sans composante continue.}
+  \dessin{Physique/auto_cycle_limite}
+  \voir{auto-gains-equivalents, auto-revers, elec-barkhausen, nonlineaire-van-der-pol}
+  \motscles{cycle limite, pompage, lieu critique, fonction descriptive, auto-oscillation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{auto-plan-de-phase}{Asservissement à relais dans le plan de phase}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Procédé $\ddot\varepsilon=\mp M$, comme un satellite et ses tuyères. Entre deux commutations, éliminer le temps : des arcs de parabole.}
+  \formule{\dot\varepsilon\,\frac{\dd\dot\varepsilon}{\dd\varepsilon}=\mp M\implies\dot\varepsilon^2=\dot\varepsilon_0^2\mp2\,M\,(\varepsilon-\varepsilon_0)}
+  \texte{\textbf{Relais seul}, qui commute en $\varepsilon=0$ : trajectoires fermées, oscillation sans fin, d'amplitude fixée par le départ.}
+  \texte{\textbf{Relais sur $\varepsilon+T_d\,\dot\varepsilon$} : la ligne de commutation penche, chaque arc rapproche de zéro. Près de l'origine, l'état glisse le long de la ligne :}
+  \formule{\varepsilon=\varepsilon_1\,\e^{-t/T_d}}
+  \texte{\textbf{Temps minimal} : une seule commutation, sur la parabole qui mène à l'origine.}
+  \formule{\varepsilon=-\frac{\dot\varepsilon\,\abs{\dot\varepsilon}}{2\,M}}
+  \formule{t_{\min}=2\sqrt{\frac{\abs{\varepsilon_0}}{M}}}
+  \condition{$\varepsilon_0$ de départ, vitesse nulle, pour $t_{\min}$ ; glissement si $\abs{\dot\varepsilon}<M\,T_d$ sur la ligne.}
+  \avec{signe $-$ quand le relais est positif. Dessin : $M=1$, $T_d=0{,}5$.}
+  \dessin{Physique/auto_plan_de_phase}
+  \voir{point-portrait-phase, equadiff-stabilite, nonlineaire-lyapounov, auto-premier-harmonique}
+  \motscles{commutation, mode glissant, temps minimal, bang-bang, satellite}
+  \ajout
+\end{fiche}
+
+\Rubrique{Vocabulaire}
+
+\begin{fiche}[large]{auto-vocabulaire}{Asservissement, régulation}
+  \nature{définition}
+  \texte{\textbf{Boucle ouverte} : la commande ne regarde pas le résultat. \textbf{Boucle fermée} : elle dépend de l'écart entre la consigne et la mesure.}
+  \texte{\textbf{Asservissement}, ou poursuite : la consigne varie, la sortie doit la suivre. \textbf{Régulation} : la consigne est fixe, il faut effacer les perturbations.}
+  \texte{\textbf{Correcteur} : calcule la commande. \textbf{Actionneur} : apporte la puissance. \textbf{Procédé} : ce qu'on pilote. \textbf{Capteur} : sa précision borne celle de l'ensemble, car la boucle ne corrige pas une erreur de mesure.}
+  \texte{\textbf{Stable} : revient au repos quand on le laisse. \textbf{Précis} : écart final faible. \textbf{Rapide} : écart vite réduit.}
+  \dessin{Physique/auto_chaine}
+  \voir{auto-boucle-fermee, laplace-stabilite}
+  \motscles{consigne, écart, mesure, commande, chaîne directe, chaîne de retour}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{auto-forme-canonique}{Forme canonique, classe, ordre, pôles et zéros}
+  \nature{définition}
+  \formule{H(p)=\frac{K}{p^{\alpha}}\;\frac{\prod_{j}(1+T_j'\,p)}{\prod_{i}(1+T_i\,p)}}
+  \texte{\textbf{Classe} $\alpha$ : nombre d'intégrateurs. \textbf{Gain} $K$ : statique si $\alpha=0$, en vitesse si $\alpha=1$, en accélération si $\alpha=2$. \textbf{Ordre} : degré du dénominateur, $p^\alpha$ compris. \textbf{Pôles} : racines du dénominateur. \textbf{Zéros} : racines du numérateur.}
+  \texte{Pour lire $K$, tous les facteurs doivent valoir $1$ en $p=0$ :}
+  \formule{\frac{5}{p\,(p+1)(p+4)}=\frac{1{,}25}{p\,(1+p)(1+0{,}25\,p)}}
+  \texte{Ordre $3$, classe $1$, $K=1{,}25\ \mathrm{s^{-1}}$ ; pôles $0$, $-1$, $-4$.}
+  \texte{Deux pôles conjugués donnent un facteur $1+\frac{2\xi}{\omega_0}p+\frac{p^2}{\omega_0^2}$, d'ordre $2$.}
+  \voir{laplace-reponses, laplace-poles, auto-erreurs}
+  \motscles{fonction de transfert, intégrateur, gain statique, type}
+  \ajout
+\end{fiche}

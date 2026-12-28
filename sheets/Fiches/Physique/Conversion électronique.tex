@@ -1,0 +1,478 @@
+\Formulaire{Physique}{Électronique}{Conversion électronique}
+
+\Rubrique{Hacheurs}
+
+\begin{fiche}{conv-hacheurs}{Rapport des tensions des hacheurs}
+  \nature{formule}
+  \colonnes{Hacheur}{Tension de sortie}{Ondulation du courant $\Delta i_L$}
+  \ligne{Série, dévolteur, buck}{}{\langle U_c\rangle=\alpha\,e}{$\dfrac{\alpha(1-\alpha)\,e}{L\,f}$}
+  \ligne{Parallèle, survolteur, boost}{}{U_c=\frac{e}{1-\alpha}}{$\dfrac{\alpha\,e}{L\,f}$}
+  \ligne{Stockage inductif, dévolteur-survolteur, buck-boost}{}{U_c=-\frac{\alpha}{1-\alpha}\,e}{$\dfrac{\alpha\,e}{L\,f}$}
+  \ligne{Stockage capacitif, Cuk}{}{U_c=-\frac{\alpha}{1-\alpha}\,e}{$\dfrac{\alpha\,e}{L\,f}$, bobine d'entrée}
+  \ligne{Pont en H, quatre quadrants}{}{\langle u\rangle=(2\alpha-1)\,E}{$\dfrac{2\,\alpha(1-\alpha)\,E}{L\,f}$}
+  \condition{interrupteurs idéaux, conduction continue, tensions constantes sur une période.}
+  \avec{$\alpha$ rapport cyclique de l'interrupteur commandé, $f=1/T$ fréquence de découpage ; signe $-$ : sortie de polarité inversée.}
+  \dessin{Physique/conv_rapports}
+  \voir{conv-hacheur-serie, conv-hacheur-parallele, conv-hacheur-inductif, conv-quatre-quadrants}
+  \motscles{buck, boost, buck-boost, dévolteur, survolteur, rapport de transformation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-hacheur-serie}{Hacheur série (dévolteur)}
+  \nature{formule}
+  \texte{L'interrupteur commandé est en série entre la source de tension $e$ et la charge, source de courant $I$.}
+  \colonnes{Grandeur}{$0<t<\alpha T$}{$\alpha T<t<T$}
+  \ligne{Interrupteurs}{}{K_1\ \text{fermé},\ K_2\ \text{ouvert}}{$K_1$ ouvert, $K_2$ fermé}
+  \ligne{Tension de K1}{}{u_{K_1}=0}{$u_{K_1}=e$}
+  \ligne{Tension de K2}{}{u_{K_2}=-e}{$u_{K_2}=0$}
+  \ligne{Tension de la charge}{}{U_c=e}{$U_c=0$}
+  \ligne{Puissance fournie}{}{p=e\,I}{$p=0$}
+  \texte{En moyenne :}
+  \formule{\langle U_c\rangle=\alpha\,e\qquad P=\alpha\,e\,I}
+  \texte{$K_1$ : transistor. $K_2$ : diode, dite de roue libre. $\langle U_c\rangle<e$ : la tension est abaissée.}
+  \avec{$p$ puissance fournie à la charge ; $\langle i_{K_1}\rangle=\alpha I$, courant moyen débité par $e$.}
+  \dessin{Physique/conv_hacheur_serie}
+  \dessin{Physique/conv_serie_chronogrammes}
+  \voir{conv-technique-interrupteurs, conv-serie-bobine}
+  \motscles{buck, dévolteur, diode de roue libre, transistor, abaisseur}
+\end{fiche}
+
+\begin{fiche}{conv-hacheur-parallele}{Hacheur parallèle (survolteur)}
+  \nature{formule}
+  \texte{Transistor et diode échangent leurs places par rapport au hacheur série : le transistor est en parallèle avec la source de courant $i$.}
+  \colonnes{Grandeur}{$0<t<\alpha T$}{$\alpha T<t<T$}
+  \ligne{Interrupteurs}{}{\text{transistor passant, diode bloquée}}{transistor bloqué, diode passante}
+  \ligne{Tension du transistor}{}{u=0}{$u=U_c$}
+  \ligne{Courant du transistor}{}{i_K=i}{$i_K=0$}
+  \ligne{Courant de la charge}{}{i_c=0}{$i_c=i$}
+  \ligne{Tension de la diode}{}{u_D=-U_c}{$u_D=0$}
+  \texte{En moyenne :}
+  \formule{\langle u\rangle=(1-\alpha)\,U_c\qquad\langle i_c\rangle=(1-\alpha)\,i}
+  \texte{La puissance va de la source de courant vers la source de tension : $P=(1-\alpha)\,U_c\,i$.}
+  \dessin{Physique/conv_hacheur_parallele}
+  \voir{conv-parallele-bobine, conv-hacheur-serie}
+  \motscles{boost, survolteur, élévateur, freinage par récupération}
+\end{fiche}
+
+\begin{fiche}{conv-serie-bobine}{Hacheur série entre deux sources de tension}
+  \nature{formule}
+  \texte{La bobine $L$ en série avec la charge en fait une source de courant.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Tension de sortie}{}{U_c=\alpha\,e}{}
+  \ligne{Ondulation du courant}{}{\Delta i_L=\frac{\alpha(1-\alpha)\,e}{L\,f}\leq\frac{e}{4\,L\,f}}{}
+  \ligne{Ondulation de la tension, avec C}{}{\Delta U_c\approx\frac{\Delta i_L}{8\,C\,f}=\frac{\alpha(1-\alpha)\,e}{8\,L\,C\,f^2}}{}
+  \texte{L'ondulation du courant est maximale pour $\alpha=\frac12$.}
+  \avec{$C$ condensateur en parallèle sur la charge $R$ ; $f=\frac1T$.}
+  \condition{conduction continue ; $\Delta U_c\ll U_c$ pour la dernière formule.}
+  \dessin{Physique/conv_serie_bobine}
+  \voir{conv-ondulation, conv-conduction-continue}
+  \motscles{buck, modification de la charge, filtre LC, ondulation de tension}
+\end{fiche}
+
+\begin{fiche}{conv-parallele-bobine}{Hacheur parallèle entre deux sources de tension}
+  \nature{formule}
+  \texte{La bobine $L$ en série avec la source en fait une source de courant.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Tension de sortie}{}{U_c=\frac{e}{1-\alpha}}{}
+  \ligne{Courant de la bobine}{}{i_L=\frac{I_c}{1-\alpha}}{}
+  \ligne{Ondulation du courant}{}{\Delta i_L=\frac{\alpha\,e}{L\,f}}{}
+  \ligne{Ondulation de la tension, avec C}{}{\Delta U_c\approx\frac{\alpha\,I_c}{C\,f}}{}
+  \texte{En réalité, la résistance de la bobine et les seuils bornent $U_c$ quand $\alpha\to1$.}
+  \avec{$i_L$ et $I_c$ courants moyens de la bobine et de la charge ; $C$ condensateur en parallèle sur la charge ; $f=\frac1T$.}
+  \condition{conduction continue. Ne jamais laisser la sortie à vide : $U_c$ monterait sans limite.}
+  \dessin{Physique/conv_parallele_bobine}
+  \motscles{boost, modification de la source, élévateur de tension}
+\end{fiche}
+
+\begin{fiche}{conv-hacheur-inductif}{Hacheur à stockage inductif}
+  \nature{formule}
+  \colonnes{Grandeur}{$0<t<\alpha T$}{$\alpha T<t<T$}
+  \ligne{Interrupteurs}{}{K_1\ \text{fermé},\ K_2\ \text{ouvert}}{$K_1$ ouvert, $K_2$ fermé}
+  \ligne{Rôle de la bobine}{}{\text{se charge sur }e}{alimente la charge}
+  \ligne{Sa tension}{}{u=L\,\frac{\dd i_1}{\dd t}=e}{$u=L\,\dfrac{\dd i_1}{\dd t}=U_c$}
+  \texte{En régime établi, la tension moyenne de la bobine est nulle :}
+  \formule{\alpha\,e+(1-\alpha)\,U_c=0\Rightarrow U_c=-\frac{\alpha}{1-\alpha}\,e}
+  \texte{$\alpha<\frac12$ abaisse, $\alpha>\frac12$ élève. Avec les flèches de la figure, $U_c<0$ et $i_2=-i_1<0$ : la charge reçoit bien $U_c\,i_2>0$.}
+  \avec{$K_1$ transistor, $K_2$ diode passante de la charge vers la bobine ; énergie transférée par période : $\frac12L\,(I_{\max}^2-I_{\min}^2)$.}
+  \dessin{Physique/conv_hacheur_inductif}
+  \motscles{buck-boost, stockage d'énergie, accumulation, inverseur de polarité}
+\end{fiche}
+
+\begin{fiche}{conv-ondulation}{Ondulation du courant}
+  \nature{formule}
+  \texte{À tension constante sur chaque phase, le courant est formé de segments.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Définition}{}{\Delta i_L=I_{\max}-I_{\min}}{}
+  \ligne{Depuis la tension de la bobine}{}{\Delta i_L=\frac{u_{L,1}}{L}\,\alpha T=-\frac{u_{L,2}}{L}\,(1-\alpha)T}{}
+  \ligne{Valeur moyenne}{}{\langle i_L\rangle=\frac{I_{\max}+I_{\min}}{2}}{}
+  \ligne{Valeur efficace}{}{I_{\mathrm{eff}}^2=\langle i_L\rangle^2+\frac{\Delta i_L^2}{12}}{}
+  \avec{$u_{L,1}$, $u_{L,2}$ tension de la bobine pendant chaque phase. Certains auteurs notent $\Delta i_L$ la moitié de cet écart.}
+  \dessin{Physique/conv_ondulation}
+  \motscles{courant triangulaire, valeur efficace, lissage, inductance}
+\end{fiche}
+
+\begin{fiche}{conv-conduction-continue}{Limite de la conduction continue}
+  \nature{formule}
+  \formule{\langle i_L\rangle\geq\frac{\Delta i_L}{2}}
+  \colonnes{Hacheur, sur une résistance $R$}{Condition}{}
+  \ligne{Série}{}{L\,f\geq\frac{(1-\alpha)\,R}{2}}{}
+  \ligne{Parallèle}{}{L\,f\geq\frac{\alpha\,(1-\alpha)^2\,R}{2}}{}
+  \ligne{À stockage inductif}{}{L\,f\geq\frac{(1-\alpha)^2\,R}{2}}{}
+  \texte{En dessous, le courant s'annule avant la fin de la période, la diode se bloque, et le rapport des tensions dépend de la charge.}
+  \voir{conv-ondulation, alim-discontinue}
+  \motscles{conduction discontinue, inductance critique, charge faible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-quatre-quadrants}{Pont en H, hacheur quatre quadrants}
+  \nature{formule}
+  \texte{$K_1$ et $K_4$ fermés pendant $\alpha T$, puis $K_2$ et $K_3$ : $u=+E$ puis $-E$.}
+  \formule{\langle u\rangle=(2\alpha-1)\,E}
+  \texte{$\alpha>\frac12$ : tension positive ; $\alpha<\frac12$ : négative. Le courant peut avoir les deux signes : la charge, un moteur par exemple, tourne et freine dans les deux sens.}
+  \condition{jamais $K_1$ et $K_2$ fermés ensemble, ni $K_3$ et $K_4$ : la source serait en court-circuit.}
+  \avec{chaque interrupteur : transistor et diode antiparallèles.}
+  \dessin{Physique/conv_pont_en_h}
+  \voir{conv-onduleur, conv-reversibilite}
+  \motscles{réversible, moteur à courant continu, temps mort}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-hacheur-direct}{Hacheur direct}
+  \nature{définition}
+  \texte{Aucun élément de stockage d'énergie, ni bobine ni condensateur, entre la source et la charge. Il ne relie que deux sources de nature différente : tension vers courant (série), courant vers tension (parallèle).}
+  \voir{conv-regles-sources, conv-hacheur-serie, conv-hacheur-parallele}
+  \motscles{conversion directe, sources de nature différente}
+\end{fiche}
+
+\begin{fiche}{conv-hacheur-indirect}{Hacheur indirect}
+  \nature{définition}
+  \texte{Un élément de stockage s'intercale et permet de relier deux sources de même nature : une bobine entre deux sources de tension, un condensateur entre deux sources de courant.}
+  \texte{Trois façons : modifier la charge, modifier la source, ou stocker puis restituer l'énergie.}
+  \voir{conv-serie-bobine, conv-parallele-bobine, conv-hacheur-inductif}
+  \motscles{stockage inductif, stockage capacitif, sources de même nature}
+\end{fiche}
+
+\Rubrique{Hachage, rendement, pertes}
+
+\begin{fiche}{conv-hachage}{Tension et puissance hachées, charge résistive}
+  \nature{formule}
+  \formule{\big(u(t),\,p(t)\big)=\begin{cases}\left(E,\,\frac{E^2}{R}\right) & 0<t<\alpha T\\ (0,\,0) & \alpha T<t<T\end{cases}}
+  \formule{\langle u\rangle=\frac{1}{T}\int_0^{\alpha T}E\,\dd t=\alpha\,E}
+  \formule{P=\frac{1}{T}\int_0^{\alpha T}\frac{E^2}{R}\,\dd t=\alpha\,\frac{E^2}{R}}
+  \texte{$P=\frac{U_{\mathrm{eff}}^2}{R}$ avec $U_{\mathrm{eff}}=\sqrt{\alpha}\,E$, et non $\frac{\langle u\rangle^2}{R}$.}
+  \dessin{Physique/conv_hachage}
+  \voir{conv-rapport-cyclique, elec-valeurs-signaux}
+  \motscles{valeur moyenne, puissance moyenne, créneau, découpage}
+\end{fiche}
+
+\begin{fiche}{conv-diviseur}{Pourquoi commuter : rendement du rhéostat}
+  \nature{formule}
+  \texte{Abaisser une tension par une résistance variable $R'$ en série :}
+  \formule{\eta=\frac{P_u}{P_c}=\frac{U\,i}{e\,i}=\frac{U}{e}=\frac{R}{R+R'}}
+  \texte{De $12$ V à $3$ V : $25\ \%$, le reste chauffe $R'$. Un interrupteur idéal, lui, ne dissipe rien.}
+  \avec{$P_u$ puissance reçue par la charge $R$, $P_c$ puissance fournie par la source $e$.}
+  \dessin{Physique/conv_diviseur}
+  \voir{conv-commutation}
+  \motscles{rhéostat, diviseur de tension, pertes, nécessité de la commutation}
+\end{fiche}
+
+\begin{fiche}{conv-puissance-moyenne}{Puissance moyenne sur une période}
+  \nature{formule}
+  \formule{P=\langle u\,i\rangle}
+  \texte{Si $u=U$ est constante, $P=U\,\langle i\rangle$ ; si $i=I$ est constant, $P=\langle u\rangle\,I$. Sinon, le produit des moyennes est faux. Convertisseur sans pertes, d'où le rapport des courants :}
+  \formule{e\,\langle i_e\rangle=U_c\,\langle i_c\rangle\Rightarrow\frac{\langle i_c\rangle}{\langle i_e\rangle}=\frac{e}{U_c}}
+  \motscles{bilan de puissance, rendement, valeur moyenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-pertes}{Pertes d'un interrupteur réel}
+  \nature{formule}
+  \colonnes{Pertes}{Puissance}{}
+  \ligne{Conduction, diode ou IGBT}{}{P_{\text{cond}}=V_0\,\langle i\rangle+r\,I_{\mathrm{eff}}^2}{}
+  \ligne{Conduction, transistor MOS}{}{P_{\text{cond}}=R_{DS}\,I_{\mathrm{eff}}^2}{}
+  \ligne{Commutation, charge inductive}{}{P_{\text{com}}=\frac12\,E\,I\,(t_f+t_o)\,f}{}
+  \texte{Celles de commutation sont proportionnelles à $f$ : une fréquence haute réduit $L$ et $C$, mais chauffe les interrupteurs.}
+  \avec{$V_0$ tension de seuil, $r$ résistance dynamique ; $t_f$, $t_o$ durées de fermeture et d'ouverture.}
+  \dessin{Physique/conv_pertes}
+  \motscles{échauffement, rendement, fréquence de découpage, dissipation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-commutation}{Intérêt de la commutation}
+  \nature{propriété}
+  \texte{Un interrupteur idéal a toujours $u=0$ ou $i=0$ : il ne dissipe rien. La charge reçoit de l'énergie par morceaux, pendant $\alpha T$, et rien n'est consommé quand sa tension est nulle.}
+  \texte{Pour qu'elle ne voie que la moyenne, son temps caractéristique doit être grand devant la période de découpage :}
+  \formule{\tau=\frac{L}{R}\gg T=\frac1f}
+  \texte{D'où des fréquences élevées : $10$ kHz à $1$ MHz.}
+  \voir{conv-diviseur, conv-pertes}
+  \motscles{découpage, haute fréquence, constante de temps, rendement}
+\end{fiche}
+
+\begin{fiche}{conv-rapport-cyclique}{Rapport cyclique}
+  \nature{définition}
+  \texte{Fraction de la période pendant laquelle l'interrupteur commandé est fermé.}
+  \formule{\alpha=\frac{t_{\text{fermé}}}{T}\qquad0\leq\alpha\leq1}
+  \motscles{alpha, découpage, commande}
+\end{fiche}
+
+\Rubrique{Redresseurs, de l'alternatif au continu}
+
+\begin{fiche}{conv-redresseurs}{Tension moyenne des redresseurs}
+  \nature{formule}
+  \colonnes{Montage}{Tension moyenne}{Tension inverse d'une diode}
+  \ligne{Une diode, simple alternance}{}{\frac{V_m}{\pi}\approx0{,}32\,V_m}{$V_m$}
+  \ligne{Pont de Graetz, double alternance}{}{\frac{2V_m}{\pi}\approx0{,}64\,V_m}{$V_m$}
+  \ligne{Trois diodes, triphasé simple alternance, P3}{}{\frac{3\sqrt3}{2\pi}\,V_m\approx0{,}83\,V_m}{$\sqrt3\,V_m$}
+  \ligne{Pont triphasé à six diodes, PD3}{}{\frac{3\sqrt3}{\pi}\,V_m\approx1{,}65\,V_m}{$\sqrt3\,V_m$}
+  \condition{diodes idéales, sans condensateur ; conduction continue en triphasé.}
+  \avec{$V_m$ amplitude de la tension d'entrée, tension simple en triphasé. Diodes réelles : retirer $V_0$ par diode traversée, deux dans un pont. Figure : simple, puis double alternance, moyenne en tirets.}
+  \dessin{Physique/conv_redressement}
+  \voir{elec-valeurs-signaux, conv-graetz}
+  \motscles{redressement, simple alternance, double alternance, triphasé, PD3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-filtrage-capacitif}{Lissage par un condensateur}
+  \nature{formule}
+  \texte{Condensateur en parallèle sur la charge :}
+  \colonnes{Redressement}{Ondulation}{Tension inverse d'une diode}
+  \ligne{Double alternance, pont}{}{\Delta U\approx\frac{I}{2\,f\,C}}{$V_m$}
+  \ligne{Simple alternance}{}{\Delta U\approx\frac{I}{f\,C}}{$2V_m$}
+  \texte{Tension moyenne :}
+  \formule{\langle u\rangle\approx V_m-\frac{\Delta U}{2}}
+  \condition{$\Delta U\ll V_m$ ; $I$ courant de charge à peu près constant.}
+  \avec{$f$ fréquence de la tension d'entrée. Les diodes ne conduisent plus que par impulsions brèves et fortes.}
+  \texte{Exemple : $I=1$ A, $f=50$ Hz, $C=4{,}7$ mF : $\Delta U\approx2{,}1$ V.}
+  \dessin{Physique/conv_filtrage_capacitif}
+  \motscles{filtrage, ondulation, condensateur de tête, alimentation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-redresseur-commande}{Pont à thyristors, gradateur}
+  \nature{formule}
+  \colonnes{Montage monophasé}{Tension de sortie}{}
+  \ligne{Pont, charge résistive}{}{\langle u\rangle=\frac{V_m}{\pi}(1+\cos\psi)}{}
+  \ligne{Pont, conduction continue}{}{\langle u\rangle=\frac{2V_m}{\pi}\cos\psi}{}
+  \ligne{Gradateur, charge résistive}{}{U_{\mathrm{eff}}=\frac{V_m}{\sqrt2}\sqrt{1-\frac{\psi}{\pi}+\frac{\sin2\psi}{2\pi}}}{}
+  \texte{$\psi>90$° en conduction continue : tension négative, le pont rend de l'énergie au réseau (onduleur assisté).}
+  \avec{$\psi$ angle de retard à l'amorçage, compté depuis le passage par zéro, de $0$ à $\pi$. Dessin, $\psi=45$° : le pont, sur charge résistive puis en conduction continue.}
+  \dessin{Physique/conv_redresseur_commande}
+  \motscles{thyristor, triac, angle d'amorçage, variateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-graetz}{Pont de Graetz}
+  \nature{propriété}
+  \texte{$v>0$ : $D_1$ et $D_4$ conduisent. $v<0$ : $D_2$ et $D_3$. Le courant traverse la charge toujours dans le même sens :}
+  \formule{u=\abs{v}\qquad\text{diodes réelles : }u\approx\abs{v}-2V_0}
+  \avec{$V_0\approx0{,}6$ V ; $u=0$ tant que $\abs{v}<2V_0$.}
+  \dessin{Physique/conv_graetz}
+  \voir{conv-redresseurs}
+  \motscles{pont de diodes, double alternance, redressement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Onduleurs, du continu à l'alternatif}
+
+\begin{fiche}{conv-thd}{Taux de distorsion, facteur de puissance}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Taux de distorsion}{}{\text{THD}=\frac{\sqrt{\sum_{n\geq2}I_n^2}}{I_1}}{}
+  \ligne{Courant efficace}{}{I_{\mathrm{eff}}=I_1\sqrt{1+\text{THD}^2}}{}
+  \ligne{Puissance active}{}{P=U\,I_1\cos\varphi_1}{}
+  \ligne{Facteur de puissance}{}{k=\frac{P}{S}=\frac{\cos\varphi_1}{\sqrt{1+\text{THD}^2}}}{}
+  \texte{Tension sinusoïdale, courant déformé : seul le fondamental transporte de la puissance.}
+  \avec{$I_n$ valeur efficace de l'harmonique $n$, sans composante continue ; $\varphi_1$ déphasage du fondamental.}
+  \voir{elec-puissances-active-reactive, serie-fourier-parseval}
+  \motscles{harmoniques, pollution du réseau, distorsion, puissance déformante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-onduleur}{Onduleur en pont : pleine onde, commande décalée}
+  \nature{formule}
+  \texte{Pleine onde, $u=\pm E$ :}
+  \formule{u(t)=\sum_{k=0}^{\infty}\frac{4E}{(2k+1)\,\pi}\sin\big((2k+1)\,\omega t\big)}
+  \colonnes{Grandeur}{Pleine onde}{Commande décalée de $\beta$}
+  \ligne{Amplitude de l'harmonique n impair}{}{b_n=\frac{4E}{n\pi}}{$b_n=\dfrac{4E}{n\pi}\cos(n\beta)$}
+  \ligne{Valeur efficace}{}{U_{\mathrm{eff}}=E}{$U_{\mathrm{eff}}=E\sqrt{1-\dfrac{2\beta}{\pi}}$}
+  \ligne{Fondamental}{}{1{,}27\,E}{$1{,}10\,E$ si $\beta=30$°}
+  \ligne{Taux de distorsion}{}{\text{THD}=\sqrt{\frac{\pi^2}{8}-1}\approx48\ \%}{$31\ \%$ si $\beta=30$°}
+  \texte{Commande décalée : $u=0$ sur un angle $\beta$ de part et d'autre de chaque passage par zéro. $\beta=30$° supprime les harmoniques $3$, $9$, $15$…}
+  \avec{$b_n$ nulle pour $n$ pair. En tirets sur la figure : le fondamental, pleine onde puis $\beta=30$°.}
+  \dessin{Physique/conv_onduleur_formes}
+  \voir{serie-fourier-signaux, conv-thd, conv-quatre-quadrants}
+  \motscles{harmoniques, Fourier, créneau, pont en H}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-mli}{Modulation de largeur d'impulsion (MLI)}
+  \nature{formule}
+  \texte{$u=+E$ quand la sinusoïde de référence dépasse un triangle de fréquence $f_d$, $-E$ sinon.}
+  \formule{\langle u\rangle_{T_d}=r\,E\sin\omega t}
+  \texte{L'amplitude du fondamental est $r\,E$, réglable par la commande.}
+  \texte{Les harmoniques sont rejetés autour de $f_d$, $2f_d$… : une petite bobine suffit à les arrêter.}
+  \condition{$0\leq r\leq1$ et $f_d\gg f$.}
+  \avec{$r$ rapport des amplitudes, référence sur triangle ; $\langle u\rangle_{T_d}$ moyenne sur une période du triangle ; $f$ fréquence de la sinusoïde. En tirets sur la figure, $r=0{,}8$ : la référence, puis cette moyenne.}
+  \dessin{Physique/conv_mli}
+  \motscles{PWM, porteuse triangulaire, variateur de vitesse, harmoniques}
+  \ajout
+\end{fiche}
+
+\Rubrique{Interrupteurs}
+
+\begin{fiche}{conv-diode-reelle}{Diode réelle}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Valeur}
+  \ligne{Loi de Shockley}{}{i=I_s\left(\exp\left(\frac{u}{m\,V_T}\right)-1\right)}{$+60$ mV par décade de $i$}
+  \ligne{Tension thermique}{}{V_T=\frac{k_B\,T}{e}}{$26$ mV à $300$ K}
+  \ligne{Résistance dynamique}{}{r_d=\frac{m\,V_T}{i}}{$26\ \Omega$ à $1$ mA}
+  \ligne{Modèle à seuil}{}{u=V_0+r\,i\ \ (i>0)}{bloquée si $u<V_0$}
+  \avec{$I_s$ courant de saturation, $1<m<2$ facteur d'idéalité ($m=1$ pour les valeurs), $k_B$ constante de Boltzmann, $e$ charge élémentaire, $T$ température en K. $V_0\approx0{,}6$ V (silicium), $0{,}3$ V (Schottky), $1{,}8$ à $3$ V (diode électroluminescente).}
+  \dessin{Physique/conv_diode_reelle}
+  \voir{elec-technique-point-fonctionnement, conv-diode, diode-types, diode-petits-signaux}
+  \motscles{Shockley, tension de seuil, résistance dynamique, LED, silicium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-interrupteurs-usuels}{Segments et commande des interrupteurs usuels}
+  \nature{propriété}
+  \colonnes{Interrupteur}{États possibles}{Commande}
+  \ligne{Diode}{}{i\geq0,\ u=0\qquad u\leq0,\ i=0}{Aucune, spontanée}
+  \ligne{Transistor}{}{i\geq0,\ u=0\qquad u\geq0,\ i=0}{Fermeture et ouverture}
+  \ligne{Thyristor}{}{i\geq0,\ u=0\qquad u\ \text{quelconque},\ i=0}{Fermeture seule ; s'ouvre quand $i$ s'annule}
+  \ligne{Transistor et diode antiparallèles}{\text{T}\parallel\text{D}}{i\ \text{quelconque},\ u=0\qquad u\geq0,\ i=0}{Bidirectionnel en courant : pont en H}
+  \ligne{Transistor et diode en série}{\text{T}+\text{D}}{i\geq0,\ u=0\qquad u\ \text{quelconque},\ i=0}{Bidirectionnel en tension}
+  \condition{composants idéaux, convention récepteur.}
+  \dessin{Physique/conv_composants}
+  \voir{conv-technique-interrupteurs, transistor-types, diode-types}
+  \motscles{quadrants, thyristor, IGBT, MOSFET, bidirectionnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-interrupteur-ideal}{Interrupteur idéal, passant ou bloqué}
+  \nature{définition}
+  \texte{\textbf{Passant} (fermé) : $u=0$, le courant est imposé par le reste du circuit. \textbf{Bloqué} (ouvert) : $i=0$, la tension est imposée par le reste du circuit.}
+  \texte{Dans les deux cas $u\,i=0$ : aucune perte.}
+  \dessin{Physique/conv_interrupteur_etats}
+  \motscles{états, fermé, ouvert, caractéristique}
+\end{fiche}
+
+\begin{fiche}{conv-diode}{Diode idéale}
+  \nature{définition}
+  \formule{\text{Passante : }u=0,\ i>0\qquad\text{bloquée : }u<0,\ i=0}
+  \texte{Commutation spontanée : elle se ferme dès que $u$ deviendrait positive, s'ouvre dès que $i$ deviendrait négatif.}
+  \dessin{Physique/conv_diode}
+  \voir{conv-diode-reelle, conv-technique-diodes}
+  \motscles{commutation spontanée, unidirectionnelle, roue libre}
+\end{fiche}
+
+\begin{fiche}{conv-transistor}{Transistor idéal en commutation}
+  \nature{définition}
+  \formule{\text{Passant : }u=0,\ i>0\qquad\text{bloqué : }u>0,\ i=0}
+  \texte{Fermeture et ouverture commandées, par la grille (MOS, IGBT) ou la base (bipolaire).}
+  \avec{MOS : tensions jusqu'à quelques centaines de volts, plus de $100$ kHz. IGBT : fortes puissances, jusqu'à quelques dizaines de kHz.}
+  \dessin{Physique/conv_transistor}
+  \voir{transistor-types, transistor-saturer, interrupteur-mos-igbt}
+  \motscles{commutation commandée, MOSFET, IGBT, bipolaire}
+\end{fiche}
+
+\Rubrique{Sources et lissage}
+
+\begin{fiche}{conv-source-tension}{Source de tension, idéale et réelle}
+  \nature{définition}
+  \texte{\textbf{Idéale} : tension imposée quel que soit le courant. \textbf{Réelle} : résistance interne $R$ en série.}
+  \formule{u=e\qquad u=e-R\,i\iff i=\frac{e-u}{R}}
+  \texte{S'améliore par un condensateur en parallèle : sa tension ne peut sauter.}
+  \avec{convention générateur.}
+  \dessin{Physique/conv_source_tension}
+  \voir{elec-thevenin-norton, conv-modifier-source}
+  \motscles{générateur, résistance interne, caractéristique, condensateur}
+\end{fiche}
+
+\begin{fiche}{conv-source-courant}{Source de courant, idéale et réelle}
+  \nature{définition}
+  \texte{\textbf{Idéale} : courant imposé quelle que soit la tension. \textbf{Réelle} : résistance interne $R$ en parallèle.}
+  \formule{i=\eta\qquad i=\eta-\frac{u}{R}}
+  \texte{S'améliore par une bobine en série : son courant ne peut sauter.}
+  \avec{convention générateur.}
+  \dessin{Physique/conv_source_courant}
+  \voir{elec-thevenin-norton, conv-modifier-source}
+  \motscles{générateur, résistance interne, caractéristique, bobine}
+\end{fiche}
+
+\begin{fiche}{conv-modifier-source}{Changer la nature d'une source}
+  \nature{propriété}
+  \texte{Source quelconque et bobine en série : source de courant. Source quelconque et condensateur en parallèle : source de tension.}
+  \condition{à l'échelle de la période de découpage : $L$ et $C$ assez grands pour que $i_L$ ou $u_C$ varie peu pendant $T$.}
+  \dessin{Physique/conv_modifier_source}
+  \voir{elec-continuite, conv-ondulation}
+  \motscles{bobine en série, condensateur en parallèle, source équivalente}
+\end{fiche}
+
+\begin{fiche}{conv-regles-sources}{Règles d'association des sources}
+  \nature{propriété}
+  \texte{Une source de tension ne se met jamais en court-circuit. Une source de courant ne s'ouvre jamais.}
+  \texte{Donc, à travers des interrupteurs : jamais deux sources de tension différentes en parallèle, ni deux sources de courant différentes en série. Seules des sources de nature différente se relient directement.}
+  \texte{Ouvrir une bobine parcourue par un courant crée une surtension $L\,\frac{\dd i}{\dd t}$ : prévoir une diode de roue libre.}
+  \dessin{Physique/conv_regles_sources}
+  \voir{conv-hacheur-direct, conv-hacheur-indirect}
+  \motscles{court-circuit, circuit ouvert, surtension, étincelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-reversibilite}{Source réversible}
+  \nature{définition}
+  \texte{\textbf{Réversible en courant} : le courant peut changer de signe (batterie). \textbf{Réversible en tension} : la tension peut changer de signe (bobine). Réversible en puissance : l'un des deux suffit.}
+  \texte{Machine à courant continu, réseau alternatif : les deux, donc quatre quadrants.}
+  \voir{conv-quatre-quadrants, mcc-quatre-quadrants}
+  \motscles{quadrants, récupération, moteur, générateur}
+\end{fiche}
+
+\begin{fiche}{conv-lissage}{Bobine de lissage}
+  \nature{définition}
+  \texte{Bobine en série avec la charge, pour réduire l'ondulation du courant et le rendre presque continu.}
+  \formule{\abs{\frac{\dd i}{\dd t}}=\frac{\abs{u_L}}{L}}
+  \texte{Un condensateur en parallèle joue le même rôle pour la tension.}
+  \voir{conv-ondulation}
+  \motscles{lisser, filtrage, courant continu, inductance}
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{conv-technique-moyenne}{Rapport des tensions par la moyenne nulle}
+  \nature{méthode}
+  \texte{En régime périodique, la tension moyenne d'une bobine et le courant moyen d'un condensateur sont nuls :}
+  \formule{\langle u_L\rangle=\frac{L}{T}\,\big[i_L(T)-i_L(0)\big]=0\qquad\langle i_C\rangle=0}
+  \texte{Il suffit d'écrire $u_L$ sur chaque phase. Hacheur parallèle : $u_L=e$ pendant $\alpha T$, puis $u_L=e-U_c$.}
+  \formule{\alpha\,e+(1-\alpha)(e-U_c)=0\Rightarrow U_c=\frac{e}{1-\alpha}}
+  \voir{conv-hacheurs}
+  \motscles{régime périodique, valeur moyenne, bobine, démarche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-technique-interrupteurs}{Choisir diode ou transistor}
+  \nature{méthode}
+  \texte{Pour chaque interrupteur, relever son courant quand il est fermé et sa tension quand il est ouvert ; placer les deux points dans le plan $(u,i)$ ; prendre le composant dont les segments les contiennent. Hacheur série :}
+  \formule{K_1:\ \text{fermé }i=I>0,\ \text{ouvert }u=e>0\Rightarrow\text{transistor}}
+  \formule{K_2:\ \text{fermé }i=I>0,\ \text{ouvert }u=-e<0\Rightarrow\text{diode}}
+  \voir{conv-interrupteurs-usuels, conv-hacheur-serie}
+  \motscles{choix des composants, segments, point de fonctionnement, quadrants}
+\end{fiche}
+
+\begin{fiche}{conv-technique-diodes}{État d'une diode : supposer, puis vérifier}
+  \nature{méthode}
+  \texte{La supposer bloquée ($i=0$), calculer $u$ : l'hypothèse tient si $u<V_0$. Sinon, la remplacer par $V_0$, calculer $i$, vérifier $i>0$. Plusieurs diodes à cathodes communes : conduit celle dont l'anode est au potentiel le plus haut.}
+  \formule{\text{Une diode, charge }R:\quad u_R=\begin{cases}v-V_0 & \text{si}\ v>V_0\\ 0 & \text{sinon}\end{cases}}
+  \motscles{hypothèse, diode passante, diode bloquée, redressement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{conv-technique-ondulation}{Dimensionner la bobine d'un hacheur série}
+  \nature{méthode}
+  \texte{Prendre le pire cas, $\alpha=\frac12$, et une ondulation de $10$ à $30\ \%$ du courant de charge.}
+  \formule{L\geq\frac{e}{4\,f\,\Delta i_L}}
+  \texte{Exemple : $e=24$ V, $f=50$ kHz, $\Delta i_L=0{,}4$ A donnent $L\geq300\ \mu\mathrm{H}$.}
+  \voir{conv-serie-bobine, conv-ondulation}
+  \motscles{choix de l'inductance, ondulation, conception}
+  \ajout
+\end{fiche}

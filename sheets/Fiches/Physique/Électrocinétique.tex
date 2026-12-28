@@ -1,0 +1,1481 @@
+\Formulaire{Physique}{Électronique}{Électrocinétique}
+
+\Rubrique{Dipôles, impédances, puissances}
+
+\begin{fiche}{elec-dipoles}{Résistance, condensateur, bobine}
+  \nature{formule}
+  \colonnes{Dipôle}{Relation entre $u$ et $i$}{Puissance ou énergie}
+  \ligne{Résistance, loi d'Ohm}{R}{u=R\,i}{$P=R\,i^2=\frac{u^2}{R}$, dissipée par effet Joule}
+  \ligne{Condensateur}{C}{q=C\,u\qquad i=\frac{\dd q}{\dd t}=C\,\frac{\dd u}{\dd t}}{$\mathcal{E}=\frac12\,C\,u^2$, stockée}
+  \ligne{Bobine idéale}{L}{u=L\,\frac{\dd i}{\dd t}}{$\mathcal{E}=\frac12\,L\,i^2$, stockée}
+  \ligne{Bobine réelle}{L,\ r}{u=L\,\frac{\dd i}{\dd t}+r\,i}{$P=r\,i^2$ dissipée}
+  \avec{convention récepteur ; $R$ en $\Omega$, $C$ en F, $L$ en H, $q$ en C charge de l'armature par laquelle $i$ arrive, $\mathcal{E}$ en J.}
+  \dessin{Physique/elec_dipoles}
+  \voir{elec-conventions, elec-impedances}
+  \motscles{loi d'Ohm, effet Joule, capacité, inductance, énergie stockée}
+\end{fiche}
+
+\begin{fiche}{elec-impedances}{Impédances complexes}
+  \nature{formule}
+  \colonnes{Dipôle}{Impédance}{Basse, puis haute fréquence}
+  \ligne{Résistance}{R}{\underline{Z}_R=R\qquad\arg\underline{Z}_R=0}{Inchangée}
+  \ligne{Condensateur}{C}{\underline{Z}_C=\frac{1}{\jj C\omega}\qquad\arg\underline{Z}_C=-\frac{\pi}{2}}{Interrupteur ouvert, puis fil}
+  \ligne{Bobine}{L}{\underline{Z}_L=\jj L\omega\qquad\arg\underline{Z}_L=+\frac{\pi}{2}}{Fil, puis interrupteur ouvert}
+  \condition{régime sinusoïdal établi, de pulsation $\omega$ ; signaux complexes en $\e^{+\jj\omega t}$ ; convention récepteur.}
+  \avec{$\underline{Z}$ en $\Omega$, $\omega=2\pi f$ en $\mathrm{rad\cdot s^{-1}}$ ; admittance $\underline{Y}=1/\underline{Z}$ en S.}
+  \texte{Dessin : $R=1$ k$\Omega$, $C=100$ nF, $L=100$ mH.}
+  \dessin{Physique/elec_impedances}
+  \voir{elec-loi-ohm-complexe, elec-notation-complexe}
+  \motscles{impédance, admittance, capacité, inductance, comportement asymptotique}
+\end{fiche}
+
+\begin{fiche}{elec-associations}{Association en série, en parallèle}
+  \nature{formule}
+  \colonnes{Dipôles}{En série}{En parallèle}
+  \ligne{Résistances}{R_k}{R_{\mathrm{eq}}=\sum_{k=1}^{n}R_k}{$\frac{1}{R_{\mathrm{eq}}}=\sum_{k=1}^{n}\frac{1}{R_k}$}
+  \ligne{Bobines}{L_k}{L_{\mathrm{eq}}=\sum_{k=1}^{n}L_k}{$\frac{1}{L_{\mathrm{eq}}}=\sum_{k=1}^{n}\frac{1}{L_k}$}
+  \ligne{Condensateurs}{C_k}{\frac{1}{C_{\mathrm{eq}}}=\sum_{k=1}^{n}\frac{1}{C_k}}{$C_{\mathrm{eq}}=\sum_{k=1}^{n}C_k$}
+  \ligne{Impédances}{\underline{Z}_k}{\underline{Z}_{\mathrm{eq}}=\sum_{k=1}^{n}\underline{Z}_k}{$\underline{Y}_{\mathrm{eq}}=\sum_{k=1}^{n}\underline{Y}_k$}
+  \texte{Deux résistances en parallèle, puis $n$ résistances égales en parallèle :}
+  \formule{R_{\mathrm{eq}}=\frac{R_1\,R_2}{R_1+R_2}\qquad R_{\mathrm{eq}}=\frac{R}{n}}
+  \condition{bobines sans couplage magnétique entre elles.}
+  \dessin{Physique/elec_associations}
+  \voir{elec-pont-tension, elec-triangle-etoile}
+  \motscles{résistance équivalente, dérivation, capacité équivalente, inductance équivalente}
+\end{fiche}
+
+\begin{fiche}{elec-loi-ohm-complexe}{Loi d'Ohm en complexes}
+  \nature{loi}
+  \formule{\underline{u}=\underline{Z}\,\underline{i}\qquad \underline{i}=\underline{Y}\,\underline{u}}
+  \formule{\abs{\underline{Z}}=\frac{U_m}{I_m}=\frac{U}{I}\qquad \arg\underline{Z}=\varphi_u-\varphi_i}
+  \avec{$\underline{Z}$ impédance complexe ; $U_m$, $I_m$ amplitudes ; $U$, $I$ valeurs efficaces. $\arg\underline{Z}>0$ : tension en avance sur le courant, dipôle inductif.}
+  \voir{elec-impedances}
+  \motscles{impédance complexe, déphasage tension courant, inductif, capacitif}
+\end{fiche}
+
+\begin{fiche}{elec-puissance}{Puissance électrique}
+  \nature{formule}
+  \texte{Puissance instantanée reçue, en W :}
+  \formule{p(t)=u(t)\,i(t)}
+  \texte{Puissance moyenne, sur une période :}
+  \formule{P=\langle p\rangle=\frac{1}{T}\int_0^T u\,i\,\dd t}
+  \texte{En régime sinusoïdal :}
+  \formule{P=\frac12\operatorname{Re}\left(\underline{u}\,\underline{i}^{*}\right)=\frac12\,U_m\,I_m\cos\varphi=U\,I\cos\varphi}
+  \avec{convention récepteur ; $\varphi=\varphi_u-\varphi_i$ ; $U=U_m/\sqrt2$, $I=I_m/\sqrt2$. Énergie reçue : $\int p\,\dd t$, en J ; $1\ \mathrm{kWh}=3{,}6\ \mathrm{MJ}$.}
+  \texte{Dessin : courant en retard de $60^\circ$ ; en tirets, la moyenne.}
+  \dessin{Physique/elec_puissance}
+  \voir{elec-puissances-active-reactive}
+  \motscles{puissance instantanée, puissance moyenne, cos phi, watt, énergie}
+\end{fiche}
+
+\begin{fiche}{elec-puissances-active-reactive}{Puissances active, réactive, apparente}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Unité}
+  \ligne{Puissance active}{}{P=U\,I\cos\varphi}{W}
+  \ligne{Puissance réactive}{}{Q_r=U\,I\sin\varphi}{VAR}
+  \ligne{Puissance apparente}{}{S=U\,I=\sqrt{P^2+Q_r^2}}{VA}
+  \ligne{Facteur de puissance}{}{k=\frac{P}{S}=\cos\varphi}{sans unité}
+  \ligne{Réactive d'une bobine}{}{Q_r=L\omega\,I^2>0}{VAR}
+  \ligne{Réactive d'un condensateur}{}{Q_r=-C\omega\,U^2<0}{VAR}
+  \texte{Boucherot : dans un réseau, les $P$ s'ajoutent, les $Q_r$ aussi ; pas les $S$.}
+  \avec{$U$, $I$ valeurs efficaces ; $\varphi$ avance de $u$ sur $i$.}
+  \condition{régime sinusoïdal, convention récepteur.}
+  \dessin{Physique/elec_puissances}
+  \motscles{facteur de puissance, voltampère, VAR, Boucherot, triangle des puissances}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-relever-facteur-puissance}{Relever le facteur de puissance}
+  \nature{formule}
+  \texte{Condensateur en parallèle sur une charge inductive, pour passer de $\varphi$ à $\varphi'$ à puissance $P$ inchangée :}
+  \formule{C=\frac{P\,(\tan\varphi-\tan\varphi')}{\omega\,U^2}}
+  \texte{Le courant de ligne passe de $\frac{P}{U\cos\varphi}$ à $\frac{P}{U\cos\varphi'}$ ; les pertes Joule de la ligne varient comme son carré.}
+  \dessin{Physique/elec_facteur_puissance}
+  \voir{elec-puissances-active-reactive}
+  \motscles{compensation, cos phi, condensateur, pertes en ligne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-triphase}{Triphasé équilibré}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Tensions simples}{}{v_k(t)=V\sqrt2\,\cos\left(\omega t-\frac{2\pi\,(k-1)}{3}\right)\quad(k=1,2,3)}{}
+  \ligne{Somme}{}{\sum_{k=1}^{3}v_k=0}{}
+  \ligne{Tension composée}{}{U=\sqrt3\,V}{}
+  \ligne{Puissance active}{}{P=3\,V\,I\cos\varphi=\sqrt3\,U\,I\cos\varphi}{}
+  \avec{$V$ tension efficace entre phase et neutre, $U$ entre deux phases ; $I$ courant de ligne ; $\varphi$ déphasage entre $v_k$ et $i_k$. La puissance instantanée totale est constante.}
+  \texte{Réseau français : $V=230\ \mathrm{V}$, $U=400\ \mathrm{V}$, $f=50\ \mathrm{Hz}$.}
+  \dessin{Physique/elec_triphase}
+  \voir{elec-deux-wattmetres, asynchrone-couplage, triphase-onduleur}
+  \motscles{tension composée, tension simple, neutre, 400 V}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-deux-wattmetres}{Puissances en triphasé : deux wattmètres}
+  \nature{formule}
+  \texte{Trois fils, sans neutre : deux mesures suffisent. Le premier lit $u_{13}$ et $i_1$, le second $u_{23}$ et $i_2$.}
+  \formule{P=P_1+P_2}
+  \formule{Q_r=\sqrt3\,(P_1-P_2)\qquad\tan\varphi=\sqrt3\,\frac{P_1-P_2}{P_1+P_2}}
+  \texte{$\cos\varphi<\frac12$ : l'un des deux lit une valeur négative, à garder avec son signe.}
+  \condition{$P$ : toujours, puisque $i_1+i_2+i_3=0$. $Q_r$ et $\varphi$ : régime équilibré, sinusoïdal.}
+  \avec{$P_1=UI\cos(\varphi-30^\circ)$, $P_2=UI\cos(\varphi+30^\circ)$ en équilibré.}
+  \dessin{Physique/elec_deux_wattmetres}
+  \voir{elec-triphase, elec-puissances-active-reactive}
+  \motscles{mesure de puissance, triphasé, wattmètre, réactive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-valeurs-signaux}{Valeurs moyenne et efficace de signaux usuels}
+  \nature{formule}
+  \colonnes{Signal}{Valeur moyenne}{Valeur efficace}
+  \ligne{Sinus}{V_m\sin\omega t}{0}{$\frac{V_m}{\sqrt2}$}
+  \ligne{Sinus redressé, double alternance}{V_m\abs{\sin\omega t}}{\frac{2V_m}{\pi}\approx0{,}637\,V_m}{$\frac{V_m}{\sqrt2}$}
+  \ligne{Sinus redressé, simple alternance}{\max(V_m\sin\omega t,\,0)}{\frac{V_m}{\pi}\approx0{,}318\,V_m}{$\frac{V_m}{2}$}
+  \ligne{Créneau symétrique}{\text{Créneau }\pm V_m}{0}{$V_m$}
+  \ligne{Créneau de rapport cyclique}{\text{Créneau }0,\,E}{\alpha\,E}{$\sqrt{\alpha}\,E$}
+  \ligne{Triangle}{\text{Triangle }\pm V_m}{0}{$\frac{V_m}{\sqrt3}$}
+  \ligne{Composante continue et sinus}{V_0+V_m\sin\omega t}{V_0}{$\sqrt{V_0^2+\frac{V_m^2}{2}}$}
+  \avec{$\alpha$ fraction de la période où le créneau vaut $E$.}
+  \texte{Dessin, pour $1$ V : moyenne en tirets orange, valeur efficace en pointillés magenta.}
+  \dessin{Physique/elec_valeurs_signaux}
+  \voir{elec-valeur-efficace}
+  \motscles{RMS, créneau, triangle, sinus redressé, rapport cyclique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-valeur-efficace}{Valeur moyenne, valeur efficace}
+  \nature{définition}
+  \texte{Valeur efficace : tension continue qui dissiperait la même puissance moyenne dans une résistance.}
+  \formule{\langle u\rangle=\frac{1}{T}\int_0^T u\,\dd t\qquad U_{\mathrm{eff}}=\sqrt{\langle u^2\rangle}}
+  \formule{U_{\mathrm{eff}}^2=\langle u\rangle^2+\sum_{n\geq1}\frac{U_{m,n}^2}{2}}
+  \avec{$U_{m,n}$ amplitude de l'harmonique $n$ (égalité de Parseval).}
+  \voir{serie-fourier-parseval, elec-valeurs-signaux}
+  \motscles{RMS, moyenne quadratique, Parseval}
+  \ajout
+\end{fiche}
+
+\Rubrique{Lois des circuits}
+
+\begin{fiche}{elec-loi-noeuds}{Loi des nœuds}
+  \nature{loi}
+  \formule{\sum_{k=1}^{n}\varepsilon_k\,i_k=0}
+  \avec{$\varepsilon_k=+1$ si $i_k$ arrive au nœud, $-1$ s'il en part. Sur la figure : $i_1+i_2-i_3-i_4=0$.}
+  \condition{régime continu ou quasi stationnaire. Vraie aussi sur les $\underline{i}_k$, pas sur les amplitudes.}
+  \dessin{Physique/elec_loi_noeuds}
+  \motscles{Kirchhoff, conservation de la charge, courants}
+\end{fiche}
+
+\begin{fiche}{elec-loi-mailles}{Loi des mailles}
+  \nature{loi}
+  \formule{\sum_{k=1}^{n}\varepsilon_k\,u_k=0}
+  \avec{$\varepsilon_k=+1$ si la flèche de $u_k$ suit le sens de parcours choisi, $-1$ sinon. Sur la figure : $u_1-u_2-u_3+u_4=0$.}
+  \condition{régime quasi stationnaire ; toute force électromotrice induite est représentée par un générateur.}
+  \dessin{Physique/elec_loi_mailles}
+  \motscles{Kirchhoff, additivité des tensions, maille}
+\end{fiche}
+
+\begin{fiche}{elec-pont-tension}{Pont diviseur de tension}
+  \nature{formule}
+  \formule{\frac{\underline{u}'}{\underline{u}}=\frac{\underline{Z}'}{\underline{Z}+\underline{Z}'}}
+  \texte{Pour $n$ dipôles en série, tension aux bornes du dipôle $k$ :}
+  \formule{\underline{u}_k=\frac{\underline{Z}_k}{\sum_{p=1}^{n}\underline{Z}_p}\,\underline{u}}
+  \condition{même courant dans tous les dipôles : la sortie ne débite pas, $i=0$. Avec une charge $\underline{Z}_c$ en sortie, remplacer $\underline{Z}'$ par $\underline{Z}'$ en parallèle avec $\underline{Z}_c$.}
+  \dessin{Physique/elec_pont_tension}
+  \voir{elec-technique-thevenin}
+  \motscles{diviseur de tension, série, sortie à vide}
+\end{fiche}
+
+\begin{fiche}{elec-pont-courant}{Pont diviseur de courant}
+  \nature{formule}
+  \formule{\frac{\underline{i}_k}{\underline{i}}=\frac{\underline{Y}_k}{\sum_{p=1}^{n}\underline{Y}_p}\qquad \underline{Y}_p=\frac{1}{\underline{Z}_p}}
+  \texte{Deux résistances : le courant préfère la plus petite.}
+  \formule{i_1=\frac{R_2}{R_1+R_2}\,i\qquad i_2=\frac{R_1}{R_1+R_2}\,i}
+  \avec{dipôles tous en parallèle ; pour des résistances, $Y_p=G_p=1/R_p$, conductance en S.}
+  \dessin{Physique/elec_pont_courant}
+  \motscles{diviseur de courant, parallèle, conductance, admittance}
+\end{fiche}
+
+\begin{fiche}{elec-thevenin-norton}{Générateurs de Thévenin et de Norton}
+  \nature{formule}
+  \formule{\text{Thévenin : }u=e-r\,i\qquad\text{Norton : }i=\eta-\frac{u}{r}}
+  \texte{Les deux sont équivalents, avec la même résistance $r$, si}
+  \formule{e=r\,\eta}
+  \avec{convention générateur ; $e$ force électromotrice (tension à vide), en V ; $\eta$ courant électromoteur (de court-circuit), en A ; $r$ résistance interne.}
+  \dessin{Physique/elec_thevenin_norton}
+  \voir{elec-theoreme-thevenin, conv-source-tension, conv-source-courant}
+  \motscles{générateur réel, force électromotrice, résistance interne, équivalence}
+\end{fiche}
+
+\begin{fiche}{elec-adaptation}{Puissance maximale fournie à une charge}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Puissance reçue, continu}{}{P=\frac{R\,e^2}{(R+r)^2}}{}
+  \ligne{Maximum, pour R = r}{}{P_{\max}=\frac{e^2}{4\,r}}{}
+  \ligne{Adaptation, sinusoïdal}{}{\underline{Z}=\underline{Z}_g^{*}}{}
+  \ligne{Maximum, sinusoïdal}{}{P_{\max}=\frac{E^2}{4\,R_g}}{}
+  \texte{Au maximum, le rendement n'est que de $50\ \%$.}
+  \avec{$e$, $r$ générateur continu ; $E$ valeur efficace, $\underline{Z}_g=R_g+\jj X_g$ impédance interne ; $R$, $\underline{Z}$ charge.}
+  \dessin{Physique/elec_adaptation}
+  \voir{elec-technique-demi-tension, cascade-effet-de-charge}
+  \motscles{adaptation d'impédance, transfert de puissance, rendement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-wheatstone}{Pont de Wheatstone}
+  \nature{formule}
+  \formule{u=E\left(\frac{R_2}{R_1+R_2}-\frac{R_4}{R_3+R_4}\right)}
+  \formule{u=0\iff R_1\,R_4=R_2\,R_3}
+  \texte{Trois résistances $R$ et $R_4=R+\delta R$, $\delta R\ll R$ :}
+  \formule{u\approx-\frac{E}{4}\,\frac{\delta R}{R}}
+  \condition{détecteur entre $M$ et $N$ de grande résistance.}
+  \dessin{Physique/elec_wheatstone}
+  \motscles{pont équilibré, jauge de contrainte, mesure de résistance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-triangle-etoile}{Triangle et étoile (Kennelly)}
+  \nature{formule}
+  \texte{Triangle vers étoile : produit des deux côtés voisins, divisé par la somme.}
+  \formule{r_A=\frac{R_{AB}\,R_{CA}}{R_{AB}+R_{BC}+R_{CA}}}
+  \texte{Étoile vers triangle :}
+  \formule{R_{AB}=r_A+r_B+\frac{r_A\,r_B}{r_C}}
+  \texte{Les autres par permutation. Trois résistances égales : $R=3\,r$.}
+  \dessin{Physique/elec_triangle_etoile}
+  \motscles{Kennelly, transformation, réseau non réductible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-noeuds}{Potentiels de nœuds, forme matricielle}
+  \nature{formule}
+  \texte{Une masse, puis la loi des nœuds partout ailleurs : autant d'équations que de potentiels inconnus.}
+  \formule{\sum_{l}Y_{kl}\,V_l=I_k}
+  \texte{$Y_{kk}$ : somme des admittances reliées au nœud $k$. $Y_{kl}$, $k\neq l$ : moins l'admittance entre $k$ et $l$. $I_k$ : courant injecté par les sources, $E/R$ pour une source $E$ en série avec $R$.}
+  \formule{\begin{pmatrix}\frac{1}{R_1}+\frac{1}{R_2}+\frac{1}{R_3}&-\frac{1}{R_3}\\[4pt]-\frac{1}{R_3}&\frac{1}{R_3}+\frac{1}{R_4}\end{pmatrix}\begin{pmatrix}V_A\\ V_B\end{pmatrix}=\begin{pmatrix}\frac{E}{R_1}\\[4pt]\eta\end{pmatrix}}
+  \texte{$E=6$ V, $\eta=1$ mA, $R_1=1$ k$\Omega$, les autres $2$ k$\Omega$ : $V_A=3{,}71$ V, $V_B=2{,}86$ V.}
+  \texte{Un seul nœud : c'est Millman. Matrice symétrique sans source commandée ; c'est ce que résout un simulateur.}
+  \dessin{Physique/elec_noeuds}
+  \voir{elec-millman, elec-loi-noeuds, elec-superposition}
+  \motscles{admittances, matrice, système linéaire, simulateur, SPICE}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-millman}{Théorème de Millman}
+  \nature{théorème}
+  \formule{\underline{V}=\frac{\sum_{k=1}^{n}\frac{\underline{V}_k}{\underline{Z}_k}}{\sum_{k=1}^{n}\frac{1}{\underline{Z}_k}}}
+  \texte{C'est la loi des nœuds écrite avec les potentiels. Un courant $\underline{\eta}$ injecté au nœud s'ajoute au numérateur.}
+  \avec{tous les potentiels par rapport à la même masse ; une branche reliée à la masse compte avec $\underline{V}_k=0$ : elle reste au dénominateur.}
+  \condition{ne pas l'écrire à la sortie d'un ALI : son courant est inconnu.}
+  \dessin{Physique/elec_millman}
+  \motscles{loi des nœuds en potentiel, potentiel d'un nœud}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-theoreme-thevenin}{Théorèmes de Thévenin et de Norton}
+  \nature{théorème}
+  \texte{Vu de deux bornes, un réseau linéaire équivaut à un seul générateur, avec}
+  \formule{e=u_{\text{à vide}}\qquad \eta=i_{\text{court-circuit}}\qquad r=\frac{e}{\eta}}
+  \texte{$r$ est aussi la résistance vue des bornes, sources indépendantes éteintes : sources de tension remplacées par un fil, sources de courant ouvertes. Les sources commandées restent.}
+  \voir{elec-thevenin-norton, elec-technique-thevenin}
+  \motscles{réseau linéaire, générateur équivalent, éteindre les sources}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{elec-superposition}{Superposition}
+  \nature{théorème}
+  \texte{Dans un circuit linéaire à plusieurs sources indépendantes, tout courant ou toute tension est la somme de ceux que crée chaque source seule, les autres éteintes.}
+  \texte{Sert aussi à séparer la composante continue et chaque harmonique. Les puissances ne se superposent pas, sauf leurs moyennes entre pulsations différentes.}
+  \dessin{Physique/elec_superposition}
+  \voir{elec-theoreme-thevenin, elec-noeuds}
+  \motscles{linéarité, sources éteintes, harmoniques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-tellegen}{Théorème de Tellegen}
+  \nature{théorème}
+  \niveau{L3}
+  \formule{\sum_{k}u_k\,i_k=0}
+  \texte{Somme sur tous les dipôles, en convention récepteur : ce que les uns fournissent, les autres le reçoivent.}
+  \texte{Reste vrai avec les tensions d'un instant et les courants d'un autre, ou de deux circuits de même schéma : $\sum u_k\,i'_k=0$. D'où la réciprocité des quadripôles passifs.}
+  \condition{lois des nœuds et des mailles seulement ; dipôles quelconques, même non linéaires.}
+  \voir{elec-loi-noeuds, elec-loi-mailles, quadripole-matrices}
+  \motscles{conservation de la puissance, bilan, réciprocité, réseau}
+  \ajout
+\end{fiche}
+
+\Rubrique{Régimes transitoires}
+
+\begin{fiche}{elec-premier-ordre}{Circuits du premier ordre}
+  \nature{formule}
+  \colonnes{Circuit}{Réponse à partir de $t=0$}{Constante de temps}
+  \ligne{Charge d'un condensateur}{}{u_C=E\left(1-\e^{-t/\tau}\right)\qquad i=\frac{E}{R}\,\e^{-t/\tau}}{$\tau=RC$}
+  \ligne{Décharge d'un condensateur}{}{u_C=U_0\,\e^{-t/\tau}\qquad i=-\frac{U_0}{R}\,\e^{-t/\tau}}{$\tau=RC$}
+  \ligne{Établissement du courant dans une bobine}{}{i=\frac{E}{R}\left(1-\e^{-t/\tau}\right)\qquad u_L=E\,\e^{-t/\tau}}{$\tau=\frac{L}{R}$}
+  \ligne{Rupture du courant dans une bobine}{}{i=I_0\,\e^{-t/\tau}\qquad u_L=-R\,I_0\,\e^{-t/\tau}}{$\tau=\frac{L}{R}$}
+  \texte{Écart à la valeur finale : $37\ \%$ à $\tau$, $5\ \%$ à $3\tau$, $1\ \%$ à $4{,}6\,\tau$. Temps de montée de $10$ à $90\ \%$ : $t_m=\tau\ln9\approx2{,}2\,\tau=0{,}35/f_c$.}
+  \avec{$\tau$ en s ; $R$ résistance vue par le condensateur ou la bobine, sources éteintes ; condensateur déchargé, ou courant nul, avant l'échelon $E$.}
+  \dessin{Physique/elec_premier_ordre}
+  \voir{equadiff-premier-ordre-constant, elec-continuite}
+  \motscles{RC, RL, constante de temps, charge, décharge, temps de montée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-charge-rc}{Bilan d'énergie de la charge}
+  \nature{formule}
+  \texte{Condensateur chargé de $0$ à $E$ à travers $R$ :}
+  \formule{\underbrace{C\,E^2}_{\text{source}}=\underbrace{\tfrac12\,C\,E^2}_{\text{condensateur}}+\underbrace{\tfrac12\,C\,E^2}_{\text{Joule}}}
+  \texte{La moitié est perdue, quelle que soit $R$. En $n$ paliers égaux de $E/n$, la perte tombe à $\frac{C\,E^2}{2n}$.}
+  \avec{$\tau=RC$. Dessin : énergies fournie, stockée et dissipée depuis $t=0$.}
+  \dessin{Physique/elec_charge_rc}
+  \voir{elec-premier-ordre}
+  \motscles{rendement de charge, effet Joule, échelon de tension}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-rlc}{Oscillateur RLC}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Équation réduite}{}{\ddot{s}+\frac{\omega_0}{Q}\,\dot{s}+\omega_0^2\,s=\omega_0^2\,s_\infty}{}
+  \ligne{Pulsation propre}{}{\omega_0=\frac{1}{\sqrt{LC}}}{}
+  \ligne{Facteur de qualité, RLC série}{}{Q=\frac{L\omega_0}{R}=\frac{1}{RC\omega_0}=\frac1R\sqrt{\frac{L}{C}}}{}
+  \ligne{Facteur de qualité, RLC parallèle}{}{Q=\frac{R}{L\omega_0}=RC\omega_0=R\sqrt{\frac{C}{L}}}{}
+  \ligne{Résistance critique, RLC série}{}{R_c=2\sqrt{\frac LC}}{}
+  \ligne{Pseudo-période}{}{T=\frac{2\pi}{\omega_0\sqrt{1-\frac{1}{4Q^2}}}}{}
+  \texte{$Q<\frac12$ apériodique, $Q=\frac12$ critique, $Q>\frac12$ pseudo-périodique, d'amplitude en $\e^{-\omega_0t/2Q}$.}
+  \avec{$s$ : $u_C$, $q$ ou $i$ ; $s_\infty$ valeur finale ; $R$ résistance totale.}
+  \voir{equadiff-regimes, elec-facteur-qualite, elec-echelon-rlc}
+  \motscles{second ordre, pulsation propre, régime critique, pseudo-période, résistance critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-echelon-rlc}{Réponse d'un RLC à un échelon}
+  \nature{formule}
+  \texte{$u_C(0)=0$, $i(0)=0$, $Q>\frac12$ :}
+  \formule{u_C=E\left[1-\e^{-\frac{\omega_0t}{2Q}}\left(\cos\Omega t+\frac{\omega_0}{2Q\,\Omega}\sin\Omega t\right)\right]}
+  \formule{\Omega=\omega_0\sqrt{1-\frac{1}{4Q^2}}}
+  \texte{Premier dépassement relatif, à $t=\pi/\Omega$ :}
+  \formule{D=\exp\left(-\frac{\pi}{\sqrt{4Q^2-1}}\right)}
+  \dessin{Physique/elec_echelon_rlc}
+  \voir{elec-rlc, auto-second-ordre}
+  \motscles{dépassement, réponse indicielle, régime pseudo-périodique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-facteur-qualite}{Facteur de qualité}
+  \nature{formule}
+  \formule{Q=\omega_0\,\tau\qquad\text{avec}\qquad\ddot{s}+\frac{\dot{s}}{\tau}+\omega_0^2\,s=0}
+  \texte{RLC série : $\tau=L/R$. RLC parallèle : $\tau=RC$. L'énergie décroît en $\e^{-t/\tau}$, l'amplitude en $\e^{-t/2\tau}$.}
+  \formule{Q\approx2\pi\,\frac{\text{énergie stockée}}{\text{énergie dissipée en une période}}\qquad(Q\gg1)}
+  \texte{Grand $Q$ : oscillateur peu amorti (environ $Q$ oscillations visibles), filtre sélectif.}
+  \voir{elec-rlc, elec-bande-passante, elec-lien-si}
+  \motscles{amortissement, sélectivité, énergie, constante de temps}
+\end{fiche}
+
+\begin{fiche}{elec-decrement}{Décrément logarithmique}
+  \nature{formule}
+  \formule{\delta=\frac1n\ln\frac{s(t)-s_\infty}{s(t+nT)-s_\infty}=\frac{\omega_0\,T}{2Q}=\frac{2\pi}{\sqrt{4Q^2-1}}}
+  \texte{D'où $Q$, mesuré sur deux maximums séparés de $n$ pseudo-périodes :}
+  \formule{Q=\frac12\sqrt{1+\frac{4\pi^2}{\delta^2}}\approx\frac{\pi}{\delta}\qquad(Q\gg1)}
+  \condition{régime pseudo-périodique, $Q>\frac12$.}
+  \avec{$T$ pseudo-période, $s_\infty$ valeur finale (souvent $0$).}
+  \dessin{Physique/elec_decrement}
+  \voir{elec-rlc}
+  \motscles{amortissement, pseudo-période, mesure du facteur de qualité}
+\end{fiche}
+
+\begin{fiche}{elec-continuite}{Grandeurs continues}
+  \nature{propriété}
+  \texte{La tension d'un condensateur et le courant d'une bobine ne sautent jamais : un saut demanderait une puissance infinie.}
+  \formule{u_C(0^+)=u_C(0^-)\qquad i_L(0^+)=i_L(0^-)}
+  \texte{Le courant d'un condensateur, la tension d'une bobine et la tension d'une résistance peuvent sauter.}
+  \condition{aucun condensateur branché sans résistance sur une source de tension, aucune bobine ouverte brusquement.}
+  \texte{Dessin : $E$ branché à $t=0$ sur $R$ et $C$ en série.}
+  \dessin{Physique/elec_continuite}
+  \motscles{conditions initiales, discontinuité, commutation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Régime sinusoïdal et résonance}
+
+\begin{fiche}{elec-resonance-intensite}{Résonance en intensité, RLC série}
+  \nature{formule}
+  \formule{I_m=\frac{E_m}{\sqrt{R^2+\left(L\omega-\frac{1}{C\omega}\right)^2}}=\frac{E_m/R}{\sqrt{1+Q^2\left(x-\frac1x\right)^2}}}
+  \formule{\varphi_i=-\arctan\left[Q\left(x-\frac1x\right)\right]}
+  \texte{Maximum en $\omega=\omega_0$ quel que soit $Q$ : $I_m=E_m/R$, courant en phase avec la source. En ce point, bobine et condensateur portent chacun $Q\,E_m$.}
+  \formule{\Delta\omega=\frac{\omega_0}{Q}=\frac{R}{L}}
+  \avec{$x=\omega/\omega_0$, $\omega_0=1/\sqrt{LC}$, $Q=L\omega_0/R$ ; $\varphi_i$ phase de $i$ par rapport à $e$ ; $\Delta\omega$ bande passante à $-3$ dB.}
+  \dessin{Physique/elec_resonances}
+  \motscles{RLC série, impédance minimale, surtension, bande passante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-resonance-tension}{Résonance en tension aux bornes du condensateur}
+  \nature{formule}
+  \formule{U_{C,m}=\frac{E_m}{\sqrt{(1-x^2)^2+\frac{x^2}{Q^2}}}}
+  \texte{Maximum seulement si $Q>\frac{1}{\sqrt2}$ :}
+  \formule{\omega_r=\omega_0\sqrt{1-\frac{1}{2Q^2}}\qquad\frac{U_{C,\max}}{E_m}=\frac{Q}{\sqrt{1-\frac{1}{4Q^2}}}}
+  \texte{$Q\gg1$ : $\omega_r\approx\omega_0$, surtension $\approx Q$. Exactement en $\omega_0$ : $U_{C,m}=Q\,E_m$, $u_C$ en retard de $\frac{\pi}{2}$.}
+  \avec{$x=\omega/\omega_0$.}
+  \voir{elec-resonance-intensite, elec-lien-si}
+  \motscles{surtension, pulsation de résonance, condensateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-lien-si}{Facteur de qualité et amortissement}
+  \nature{formule}
+  \texte{Avec le coefficient d'amortissement $m$ des sciences de l'ingénieur (noté aussi $\xi$ ou $z$) :}
+  \formule{Q=\frac{1}{2m}\qquad\omega_r=\omega_0\sqrt{1-2m^2}}
+  \formule{\lambda_{\text{surtension}}=\frac{H_{\max}}{H_0}=\frac{1}{2m\sqrt{1-m^2}}}
+  \condition{résonance seulement pour $m<\frac{1}{\sqrt2}$, soit $Q>\frac{1}{\sqrt2}$ ; oscillations libres pour $m<1$.}
+  \voir{elec-resonance-tension, equadiff-regimes}
+  \motscles{amortissement, résonance, surtension, sciences de l'ingénieur}
+\end{fiche}
+
+\begin{fiche}{elec-notation-complexe}{Notation complexe}
+  \nature{méthode}
+  \formule{u=U_m\cos(\omega t+\varphi)\ \leftrightarrow\ \underline{u}=U_m\,\e^{\jj(\omega t+\varphi)}}
+  \formule{\frac{\dd}{\dd t}\to\jj\omega\qquad\int\dd t\to\frac{1}{\jj\omega}\qquad\frac{\dd^2}{\dd t^2}\to-\omega^2}
+  \texte{Revenir au signal : prendre la partie réelle. Fresnel : le module est la longueur du vecteur, l'argument son angle. Figure : RLC série au-dessus de $\omega_0$, tension en avance.}
+  \condition{circuit linéaire, régime sinusoïdal établi. Un produit (puissance) ne se calcule pas ainsi.}
+  \dessin{Physique/elec_fresnel}
+  \motscles{Fresnel, amplitude complexe, dérivation, régime forcé}
+  \ajout
+\end{fiche}
+
+\Rubrique{Filtres}
+
+\begin{fiche}{elec-filtres-ordre-1}{Filtres du premier ordre}
+  \nature{formule}
+  \colonnes{Filtre}{Fonction de transfert}{Réalisation, $H_0=1$}
+  \ligne{Passe-bas du premier ordre}{}{\underline{H}=\frac{H_0}{1+\jj x}}{RC, sortie sur $C$ : $\omega_c=\frac{1}{RC}$. RL, sortie sur $R$ : $\omega_c=\frac{R}{L}$}
+  \ligne{Passe-haut du premier ordre}{}{\underline{H}=\frac{H_0\,\jj x}{1+\jj x}=\frac{H_0}{1-\frac{\jj}{x}}}{RC, sortie sur $R$ : $\omega_c=\frac{1}{RC}$. RL, sortie sur $L$ : $\omega_c=\frac{R}{L}$}
+  \ligne{Déphaseur, passe-tout}{}{\underline{H}=H_0\,\frac{1-\jj x}{1+\jj x}}{Avec un ALI : gain constant, phase de $0$ à $-180$°}
+  \avec{$x=\omega/\omega_c$ ; $\omega_c$ pulsation de coupure à $-3$ dB, sauf pour le déphaseur.}
+  \dessin{Physique/elec_filtres_ordre1}
+  \voir{elec-bode-ordre-1, elec-filtre-coupure}
+  \motscles{RC, RL, passe-bas, passe-haut, passe-tout, fonction de transfert}
+\end{fiche}
+
+\begin{fiche}{elec-filtres-ordre-2}{Filtres du second ordre}
+  \nature{formule}
+  \colonnes{Filtre}{Fonction de transfert}{RLC série, sortie sur}
+  \ligne{Passe-bas du second ordre}{}{\underline{H}=\frac{H_0}{1-x^2+\jj\frac{x}{Q}}}{le condensateur}
+  \ligne{Passe-haut du second ordre}{}{\underline{H}=\frac{-H_0\,x^2}{1-x^2+\jj\frac{x}{Q}}}{la bobine}
+  \ligne{Passe-bande}{}{\underline{H}=\frac{H_0\,\jj\frac{x}{Q}}{1-x^2+\jj\frac{x}{Q}}=\frac{H_0}{1+\jj Q\left(x-\frac1x\right)}}{la résistance}
+  \ligne{Coupe-bande, réjecteur}{}{\underline{H}=\frac{H_0\,(1-x^2)}{1-x^2+\jj\frac{x}{Q}}}{bobine et condensateur ensemble ; ou circuit bouchon}
+  \avec{$x=\omega/\omega_0$ ; RLC série : $H_0=1$, $\omega_0=1/\sqrt{LC}$, $Q=\frac1R\sqrt{L/C}$.}
+  \dessin{Physique/elec_filtres_rlc}
+  \voir{elec-bode-ordre-2, elec-bode-bande, elec-bouchon}
+  \motscles{RLC, passe-bas, passe-haut, passe-bande, coupe-bande, forme canonique}
+\end{fiche}
+
+\begin{fiche}{elec-bouchon}{Circuit bouchon}
+  \nature{formule}
+  \texte{Bobine et condensateur en parallèle, en série avec $R$, sortie sur $R$ : coupe-bande.}
+  \formule{\underline{H}=\frac{1-x^2}{1-x^2+\jj\frac{x}{Q}}\qquad Q=\frac{R}{L\omega_0}=R\sqrt{\frac{C}{L}}}
+  \formule{\underline{Z}_{LC}=\frac{\jj L\omega}{1-LC\,\omega^2}\to\infty\ \text{en}\ \omega_0=\frac{1}{\sqrt{LC}}}
+  \avec{$x=\omega/\omega_0$ ; bobine sans résistance.}
+  \dessin{Physique/elec_bouchon}
+  \motscles{réjecteur, coupe-bande, LC parallèle, antirésonance}
+\end{fiche}
+
+\begin{fiche}{elec-gain-phase}{Gain et phase}
+  \nature{formule}
+  \formule{G(x)=20\log\abs{\underline{H}(x)}\qquad\varphi(x)=\arg\underline{H}(x)}
+  \texte{Amplitude de sortie : $\abs{\underline{H}}$ fois celle d'entrée. $\varphi>0$ : sortie en avance.}
+  \avec{$G$ en dB, logarithme décimal ; gain en puissance : $10\log\frac{P_s}{P_e}$.}
+  \voir{elec-decibels, elec-technique-argument}
+  \motscles{décibel, gain, argument, diagramme de Bode}
+\end{fiche}
+
+\begin{fiche}{elec-filtre-coupure}{Pulsation de coupure}
+  \nature{formule}
+  \formule{\abs{\underline{H}(\omega_c)}=\frac{H_{\max}}{\sqrt2}\iff G(\omega_c)=G_{\max}-3\ \mathrm{dB}}
+  \texte{Puissance transmise divisée par $2$. Passe-bas du second ordre :}
+  \formule{x_c^2=1-\frac{1}{2Q^2}+\sqrt{\left(1-\frac{1}{2Q^2}\right)^2+1}}
+  \texte{$Q=\frac{1}{\sqrt2}$ : $x_c=1$, gain le plus plat (Butterworth).}
+  \condition{cette dernière formule compare au gain en continu $H_0$ : elle donne la coupure pour $Q\leq\frac{1}{\sqrt2}$, où $H_{\max}=H_0$.}
+  \voir{filtre-butterworth, filtre-gabarit}
+  \motscles{fréquence de coupure, moins 3 dB, Butterworth, bande passante}
+\end{fiche}
+
+\begin{fiche}{elec-bande-passante}{Bande passante et sélectivité}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Bande passante}{}{\Delta f=f_2-f_1}{}
+  \ligne{Facteur de qualité}{}{Q=\frac{f_0}{\Delta f}}{}
+  \ligne{Coupures}{}{f_{1,2}=f_0\left(\sqrt{1+\frac{1}{4Q^2}}\mp\frac{1}{2Q}\right)}{}
+  \ligne{Leur produit}{}{f_1\,f_2=f_0^2}{}
+  \avec{$f_0$ fréquence du gain maximal ; $f_1$, $f_2$ coupures à $-3$ dB. Exact pour un passe-bande du second ordre, quel que soit $Q$ ; même largeur pour la bande coupée d'un coupe-bande.}
+  \dessin{Physique/elec_bande_passante}
+  \voir{elec-facteur-qualite}
+  \motscles{sélectivité, largeur de bande, passe-bande, fréquence centrale}
+\end{fiche}
+
+\begin{fiche}{elec-bode-ordre-1}{Bode, premier ordre}
+  \nature{formule}
+  \texte{Passe-bas, puis passe-haut :}
+  \formule{G=-10\log\left(1+x^2\right)\qquad\varphi=-\arctan x}
+  \formule{G=-10\log\left(1+\frac{1}{x^2}\right)\quad\varphi=\frac{\pi}{2}-\arctan x}
+  \texte{En $x=1$ : $G=-3$ dB, $\varphi=\mp45$°. À une décade de la coupure, l'écart à l'asymptote est de $0{,}04$ dB.}
+  \avec{$H_0=1$ ; sinon ajouter $20\log H_0$.}
+  \dessin{Physique/elec_bode_ordre1}
+  \motscles{diagramme de Bode, asymptotes, passe-bas, passe-haut}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{elec-bode-ordre-2}{Bode, passe-bas et passe-haut du second ordre}
+  \nature{formule}
+  \formule{G_{\text{bas}}=-10\log\left[(1-x^2)^2+\frac{x^2}{Q^2}\right]\qquad G_{\text{haut}}=G_{\text{bas}}+40\log x}
+  \texte{En $x=1$ : $G=20\log Q$, à lire directement comme l'écart à l'intersection des asymptotes ; $\varphi=-90$° (bas), $+90$° (haut).}
+  \avec{$H_0=1$, $x=\omega/\omega_0$. $\varphi_{\text{haut}}=\varphi_{\text{bas}}+180$°.}
+  \dessin{Physique/elec_bode_ordre2}
+  \motscles{diagramme de Bode, résonance, facteur de qualité, quarante décibels par décade}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{elec-bode-bande}{Bode, passe-bande et coupe-bande}
+  \nature{formule}
+  \formule{G_{\text{passe}}=-10\log\left[1+Q^2\left(x-\frac1x\right)^2\right]\qquad\varphi=-\arctan\left[Q\left(x-\frac1x\right)\right]}
+  \formule{G_{\text{coupe}}=-10\log\left[1+\frac{x^2}{Q^2(1-x^2)^2}\right]\qquad\varphi=-\arctan\frac{x}{Q(1-x^2)}}
+  \texte{Passe-bande : les asymptotes se coupent en $x=1$, à $-20\log Q$. Coupe-bande : la phase saute de $-90$° à $+90$° en $x=1$, où $\abs{\underline{H}}=0$.}
+  \avec{$H_0=1$, $x=\omega/\omega_0$.}
+  \dessin{Physique/elec_bode_bande}
+  \motscles{diagramme de Bode, réjecteur, sélectivité, facteur de qualité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-bode-asymptotes}{Asymptotes et phases limites}
+  \nature{formule}
+  \colonnes{Filtre}{Gain pour $x\ll1$, puis $x\gg1$}{Phase, de $x\to0$ à $x\to\infty$}
+  \ligne{Passe-bas du premier ordre}{}{0\ \text{puis}\ {-20}\log x}{$0$° à $-90$°}
+  \ligne{Passe-haut du premier ordre}{}{20\log x\ \text{puis}\ 0}{$+90$° à $0$°}
+  \ligne{Passe-bas du second ordre}{}{0\ \text{puis}\ {-40}\log x}{$0$° à $-180$°}
+  \ligne{Passe-haut du second ordre}{}{40\log x\ \text{puis}\ 0}{$+180$° à $0$°}
+  \ligne{Passe-bande}{}{20\log x-20\log Q\ \text{puis}\ {-20}\log x-20\log Q}{$+90$° à $-90$°}
+  \ligne{Coupe-bande}{}{0\ \text{puis}\ 0}{$0$° à $-90$°, puis $+90$° à $0$°}
+  \texte{$\pm20\log x$ : pente de $\pm20$ dB par décade, soit $\pm6$ dB par octave. Un terme $(\jj x)^n$ donne $20\,n$ dB par décade et une phase de $n\cdot90$°.}
+  \avec{$H_0=1$. Dessin : deux passe-bas du premier ordre en cascade, coupures $f_1$ et $f_2=100\,f_1$ ; les pentes s'ajoutent.}
+  \dessin{Physique/elec_bode_asymptotes}
+  \motscles{pente, décibels par décade, octave, diagramme asymptotique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-decibels}{Décibels à connaître}
+  \nature{formule}
+  \colonnes{Amplitude}{Gain}{Puissance}
+  \ligne{Trois décibels}{\times\sqrt2}{+3\ \mathrm{dB}}{$\times2$}
+  \ligne{Six décibels}{\times2}{+6\ \mathrm{dB}}{$\times4$}
+  \ligne{Dix décibels}{\times\sqrt{10}\approx3{,}16}{+10\ \mathrm{dB}}{$\times10$}
+  \ligne{Vingt décibels}{\times10}{+20\ \mathrm{dB}}{$\times100$}
+  \ligne{Quarante décibels}{\times100}{+40\ \mathrm{dB}}{$\times10^4$}
+  \texte{Diviser au lieu de multiplier : changer le signe. Les gains de filtres en cascade s'ajoutent.}
+  \motscles{dB, logarithme, rapport, conversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-filtrer-periodique}{Filtrer un signal périodique}
+  \nature{formule}
+  \formule{e(t)=E_0+\sum_{n=1}^{\infty}E_n\cos(n\omega t+\varphi_n)}
+  \formule{s(t)=H_0\,E_0+\sum_{n=1}^{\infty}H_n\,E_n\cos(n\omega t+\varphi_n+\psi_n)}
+  \avec{$H_n=\abs{\underline{H}(n\omega)}$ gain et $\psi_n=\arg\underline{H}(n\omega)$ phase du filtre à l'harmonique $n$ ; $H_0=\underline{H}(0)$.}
+  \texte{Passe-bas avec $f_c\ll f$ : il ne reste que la valeur moyenne. Passe-bande étroit centré sur $nf$ : l'harmonique $n$ seul. Aucun filtre linéaire ne crée de fréquence.}
+  \dessin{Physique/elec_filtrage_creneau}
+  \voir{serie-fourier-signaux, elec-integrateur-derivateur}
+  \motscles{Fourier, harmoniques, moyenneur, spectre, créneau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-integrateur-derivateur}{Caractère intégrateur, dérivateur}
+  \nature{propriété}
+  \texte{Là où $\underline{H}\approx\frac{K}{\jj\omega}$ (pente $-20$ dB par décade, phase $-90$°), le filtre intègre ; là où $\underline{H}\approx K\,\jj\omega$ (pente $+20$, phase $+90$°), il dérive.}
+  \formule{\text{RC passe-bas, }\omega\gg\omega_c:\quad u_s\approx\frac{1}{RC}\int u_e\,\dd t}
+  \formule{\text{RC passe-haut, }\omega\ll\omega_c:\quad u_s\approx RC\,\frac{\dd u_e}{\dd t}}
+  \texte{Un créneau y devient un triangle, un triangle un créneau, d'amplitude faible.}
+  \condition{signal de moyenne nulle pour l'intégrateur ; tous les harmoniques importants dans la zone.}
+  \motscles{intégration, dérivation, créneau, triangle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-cascade}{Filtres en cascade}
+  \nature{propriété}
+  \formule{\underline{H}=\prod_{k=1}^{n}\underline{H}_k\qquad G=\sum_{k=1}^{n}G_k\qquad\varphi=\sum_{k=1}^{n}\varphi_k}
+  \condition{chaque étage ne charge pas le précédent : impédance d'entrée grande devant l'impédance de sortie de l'étage d'avant. Sinon, intercaler un suiveur.}
+  \voir{elec-technique-deux-rc, elec-ali-suiveur, cascade-effet-de-charge, cascade-bande, filtre-cellules}
+  \motscles{association de filtres, impédance d'entrée, impédance de sortie, suiveur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ordre-filtre}{Fonction de transfert, ordre}
+  \nature{définition}
+  \texte{Fonction de transfert d'un quadripôle à vide : rapport de la sortie à l'entrée, en régime sinusoïdal établi.}
+  \formule{\underline{H}(\jj\omega)=\frac{\underline{u}_s}{\underline{u}_e}}
+  \texte{Ordre : degré en $\omega$ du dénominateur, la fraction étant simplifiée ; égal à l'ordre de l'équation différentielle. Pulsation réduite $x$ : $\omega/\omega_c$ au premier ordre, $\omega/\omega_0$ au second.}
+  \motscles{transmittance, pulsation réduite, quadripôle, sortie ouverte}
+\end{fiche}
+
+\Rubrique{Signaux : modulation, échantillonnage}
+
+\begin{fiche}{elec-modulation}{Modulation d'amplitude}
+  \nature{formule}
+  \formule{s(t)=A\big(1+m\cos(2\pi f_mt)\big)\cos(2\pi f_pt)}
+  \texte{Spectre : une raie $f_p$ d'amplitude $A$, deux raies $f_p\pm f_m$ d'amplitude $\frac{m\,A}{2}$ ; largeur $2f_m$.}
+  \formule{m=\frac{S_{\max}-S_{\min}}{S_{\max}+S_{\min}}}
+  \texte{Démodulation synchrone : multiplier par $\cos(2\pi f_pt)$, puis passe-bas entre $f_m$ et $2f_p-f_m$ ; reste $\frac{A}{2}\big(1+m\cos(2\pi f_mt)\big)$. Détection d'enveloppe : $m<1$ seulement.}
+  \avec{$f_p$ porteuse, $f_m\ll f_p$ signal utile ; $m$ indice de modulation ; $S_{\max}$, $S_{\min}$ extrêmes de l'enveloppe.}
+  \dessin{Physique/elec_modulation}
+  \voir{elec-modulation-frequence, elec-detection-synchrone, diode-crete}
+  \motscles{porteuse, enveloppe, démodulation synchrone, bandes latérales}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-numerisation}{Spectre et quantification d'un signal numérisé}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Durée d'acquisition}{}{T_a=\frac{N}{f_e}}{}
+  \ligne{Pas en fréquence}{}{\delta f=\frac{1}{T_a}=\frac{f_e}{N}}{}
+  \ligne{Pas de quantification}{}{q=\frac{\Delta U}{2^{n}}}{}
+  \ligne{Incertitude type associée}{}{u(q)=\frac{q}{2\sqrt3}}{}
+  \texte{Spectre calculé par transformée de Fourier discrète : de $0$ à $f_e/2$, un point tous les $\delta f$.}
+  \avec{$N$ nombre de points, $f_e$ fréquence d'échantillonnage ; $\Delta U$ étendue du calibre, $n$ nombre de bits.}
+  \voir{elec-bruit-quantification, elec-can}
+  \motscles{FFT, résolution, nombre de bits, convertisseur analogique numérique, CAN}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-modulation-frequence}{Modulation de fréquence, de phase}
+  \nature{formule}
+  \niveau{L3}
+  \formule{s(t)=A\cos\big(2\pi f_pt+\beta\sin(2\pi f_mt)\big)\qquad\beta=\frac{\Delta f}{f_m}}
+  \texte{Une infinité de raies, espacées de $f_m$ :}
+  \formule{s(t)=A\sum_{n=-\infty}^{+\infty}J_n(\beta)\,\cos\big(2\pi\,(f_p+n\,f_m)\,t\big)}
+  \texte{Largeur utile, règle de Carson, qui garde $96$ à $100\,\%$ de la puissance :}
+  \formule{B\approx2\,(\Delta f+f_m)}
+  \texte{Radio : $75$ kHz et $15$ kHz, $B=180$ kHz. $\beta\ll1$ : $B\approx2f_m$, comme en amplitude. La porteuse s'annule pour $\beta=2{,}40$.}
+  \texte{Amplitude constante : insensible à la saturation. En phase, $\beta$ est l'excursion de phase.}
+  \avec{$f_p$ porteuse, $f_m$ signal utile, $\Delta f$ excursion de fréquence, $J_n$ fonctions de Bessel. Dessin : $\beta=5$, $f_p=20\,f_m$ ; en orange, le signal utile.}
+  \dessin{Physique/elec_modulation_frequence}
+  \voir{elec-modulation, elec-pll, bessel-modulation-phase}
+  \motscles{FM, Carson, indice de modulation, Bessel, excursion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-modulations-numeriques}{Modulations numériques}
+  \nature{formule}
+  \niveau{L3}
+  \formule{D=\frac{\log_2M}{T_s}\qquad B=\frac{1+\alpha}{T_s}}
+  \colonnes{Modulation}{Taux d'erreur par bit}{$E_b/N_0$ pour $10^{-5}$}
+  \ligne{$2$ phases, BPSK}{}{\frac12\operatorname{erfc}\sqrt{\frac{E_b}{N_0}}}{$9{,}6$ dB, $1$ bit par symbole}
+  \ligne{$4$ phases, QPSK}{}{\frac12\operatorname{erfc}\sqrt{\frac{E_b}{N_0}}}{$9{,}6$ dB, $2$ bits}
+  \ligne{$8$ phases}{}{\approx\frac13\operatorname{erfc}\left(\sqrt{\frac{3E_b}{N_0}}\,\sin\frac{\pi}{8}\right)}{$13{,}0$ dB, $3$ bits}
+  \ligne{$16$ états, 16-QAM}{}{\approx\frac38\operatorname{erfc}\sqrt{\frac{2E_b}{5N_0}}}{$13{,}4$ dB, $4$ bits}
+  \texte{Plus d'états : plus de débit dans la même bande, mais des points plus proches, donc plus de puissance.}
+  \condition{bruit blanc gaussien, réception cohérente, codage de Gray.}
+  \avec{$M$ nombre d'états, $T_s$ durée d'un symbole, $D$ débit, $\alpha$ de $0$ à $1$ arrondi du filtre ; $E_b$ énergie par bit, $N_0$ densité de bruit ; $I$ en phase, $Q$ en quadrature.}
+  \dessin{Physique/elec_constellations}
+  \voir{elec-capacite-canal, elec-detection-synchrone}
+  \motscles{constellation, QPSK, QAM, taux d'erreur, symbole}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-bruit-quantification}{Bruit de quantification}
+  \nature{formule}
+  \texte{L'arrondi ajoute une erreur de moyenne nulle et de variance}
+  \formule{\sigma_q^2=\frac{q^2}{12}}
+  \colonnes{Rapport signal sur bruit, en dB}{Expression}{Exemple}
+  \ligne{Sinusoïde de pleine échelle, $n$ bits}{}{6{,}02\,n+1{,}76}{$12$ bits : $74$ dB}
+  \ligne{Suréchantillonner, puis filtrer}{}{+10\log\frac{f_e}{2B}}{$f_e$ doublée : un demi-bit}
+  \ligne{Plafond dû à l'horloge}{}{-20\log(2\pi f\,\sigma_t)}{$10$ MHz et $1$ ps : $84$ dB, $13{,}7$ bits}
+  \texte{$8$ bits : $50$ dB ; $10$ : $62$ ; $16$ : $98$ ; $24$ : $146$.}
+  \avec{$q$ pas de quantification ; $B$ bande du signal, $f_e$ fréquence d'échantillonnage, $\sigma_t$ écart type des instants. Dessin : $3$ bits, $q=1$ V.}
+  \dessin{Physique/elec_quantification}
+  \voir{elec-numerisation, elec-can}
+  \motscles{rapport signal sur bruit, nombre de bits effectif, suréchantillonnage, gigue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-cna}{Convertisseur numérique analogique}
+  \nature{formule}
+  \formule{V_s=V_{\mathrm{ref}}\,\sum_{k=0}^{n-1}\frac{b_k}{2^{\,n-k}}=V_{\mathrm{ref}}\,\frac{N}{2^n}}
+  \texte{Réseau R-2R : vue de chaque nœud, toute la partie gauche vaut $2R$, autant que la branche de son bit ; chaque nœud franchi divise donc par $2$. Deux valeurs de résistance suffisent.}
+  \texte{Résistance de sortie $R$, quel que soit le nombre. Pas : $V_{\mathrm{ref}}/2^n$, maximum $V_{\mathrm{ref}}\left(1-\frac{1}{2^n}\right)$.}
+  \texte{En sortie : marches d'escalier, à lisser par un passe-bas.}
+  \avec{$b_k$ relié à $V_{\mathrm{ref}}$ ($1$) ou à la masse ($0$), $b_{n-1}$ bit de poids fort ; $N$ nombre à convertir.}
+  \dessin{Physique/elec_r2r}
+  \voir{elec-can, elec-ali-sommateur, elec-technique-echelle}
+  \motscles{CNA, DAC, réseau R-2R, bit de poids fort, reconstruction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-moyenne-glissante}{Moyenne glissante}
+  \nature{formule}
+  \formule{s_n=\frac1N\sum_{k=0}^{N-1}e_{n-k}\qquad\abs{H}=\abs{\frac{\sin(N\pi f\,T_e)}{N\sin(\pi f\,T_e)}}}
+  \texte{Zéros aux multiples de $\frac{1}{NT_e}$, sauf ceux de $\frac{1}{T_e}$ : moyenner sur $20$ ms efface le $50$ Hz et ses harmoniques.}
+  \formule{f_c\approx\frac{0{,}44}{N\,T_e}\qquad\text{retard}=\frac{(N-1)\,T_e}{2}}
+  \texte{Bruit blanc divisé par $\sqrt N$. Phase linéaire : aucune déformation, seulement un retard.}
+  \avec{$T_e$ période d'échantillonnage. Dessin : $T_e=1$ ms.}
+  \dessin{Physique/elec_filtre_numerique}
+  \voir{technique-z-filtre, elec-shannon, filtre-retard-groupe}
+  \motscles{filtre numérique, RIF, rejet du 50 Hz, lissage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-detection-synchrone}{Détection synchrone}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Le signal cherché est modulé à $f_0$, et on ne garde que ce qui bat avec la référence :}
+  \formule{X=\frac A2\cos\varphi\qquad Y=\frac A2\sin\varphi}
+  \formule{A=2\sqrt{X^2+Y^2}\qquad\tan\varphi=\frac YX}
+  \texte{$Y$ : même montage, référence en quadrature, $-\sin(2\pi f_0t)$. Équivaut à un passe-bande de largeur $2f_c$ centré sur $f_0$, aussi étroit qu'on veut : $f_c=0{,}1$ Hz à $1$ kHz.}
+  \texte{Choisir $f_0$ au-dessus du bruit en $1/f$, loin de $50$ Hz et de ses multiples. Temps de réponse : quelques $\frac{1}{2\pi f_c}$.}
+  \avec{$s(t)=A\cos(2\pi f_0t+\varphi)+$ bruit ; $f_c$ coupure du passe-bas.}
+  \dessin{Physique/elec_detection_synchrone}
+  \voir{elec-modulation, bruit-sources}
+  \motscles{lock-in, hacheur optique, signal noyé dans le bruit, quadrature}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-shannon}{Théorème de Shannon, repliement}
+  \nature{théorème}
+  \texte{Un signal dont le spectre s'arrête à $f_{\max}$ se reconstruit à partir de ses échantillons si}
+  \formule{f_e>2f_{\max}}
+  \texte{Sinon, repliement : une composante $f$ apparaît à la fréquence}
+  \formule{f'=\abs{f-k\,f_e}\qquad k\ \text{entier tel que}\ f'\leq\frac{f_e}{2}}
+  \texte{Remède : un passe-bas analogique avant l'échantillonneur, jamais après.}
+  \dessin{Physique/elec_repliement}
+  \voir{elec-numerisation, elec-capacite-canal}
+  \motscles{échantillonnage, Nyquist, filtre anti-repliement, aliasing}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-capacite-canal}{Débit maximal d'un canal (Shannon et Hartley)}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Un codage sans erreur existe tant que le débit reste sous}
+  \formule{C=B\,\log_2\left(1+\frac{P}{N_0\,B}\right)}
+  \texte{En énergie par bit, à $D=C$ :}
+  \formule{\frac{E_b}{N_0}\geq\frac{2^{D/B}-1}{D/B}\;\xrightarrow[D/B\to0]{}\;\ln2=-1{,}59\ \text{dB}}
+  \texte{Sous $-1{,}59$ dB, rien ne passe, même à bande infinie. Téléphone, $3$ kHz et $30$ dB : $30\ \mathrm{kbit\cdot s^{-1}}$.}
+  \condition{bruit blanc gaussien.}
+  \avec{$B$ bande en Hz, $C$ en bits par seconde ; $P$ puissance reçue, $N_0B$ celle du bruit ; $E_b=P/D$ énergie par bit. Dessin, carrés : taux d'erreur de $10^{-5}$ sans codage, $2$, $4$, $16$ et $64$ états.}
+  \dessin{Physique/elec_capacite_canal}
+  \voir{elec-modulations-numeriques, elec-shannon}
+  \motscles{capacité, débit, codage, limite de Shannon, efficacité spectrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-can}{Convertisseurs analogique numérique}
+  \nature{propriété}
+  \colonnes{Type}{Durée d'une conversion}{Précision, emploi}
+  \ligne{Parallèle, flash}{}{1\ \text{coup d'horloge},\quad2^n-1\ \text{comparateurs}}{$6$ à $8$ bits ; oscilloscope}
+  \ligne{Approximations successives}{}{n\ \text{coups d'horloge}}{$8$ à $18$ bits ; microcontrôleur, acquisition}
+  \ligne{Double rampe}{}{\text{jusqu'à}\ 2^{n+1}\ \text{coups d'horloge}}{Très précis, lent ; multimètre}
+  \ligne{Sigma-delta}{}{\text{suréchantillonnage, puis moyenne}}{$16$ à $24$ bits ; son, capteurs}
+  \texte{Approximations successives : essayer chaque bit, du plus fort au plus faible, le garder si l'essai reste sous l'entrée. $5{,}3$ V sur $6$ bits, pleine échelle $8$ V : $101010$, soit $5{,}25$ V.}
+  \texte{Double rampe : charger pendant une durée fixe, décharger par une référence ; $R$ et $C$ s'éliminent, et $20$ ms de charge effacent le $50$ Hz.}
+  \texte{Devant : filtre anti-repliement, puis échantillonneur-bloqueur.}
+  \dessin{Physique/elec_approximations}
+  \voir{elec-numerisation, elec-bruit-quantification, elec-cna, elec-shannon}
+  \motscles{CAN, ADC, flash, approximations successives, sigma-delta}
+  \ajout
+\end{fiche}
+
+\Rubrique{Amplificateur linéaire intégré (ALI)}
+
+\begin{fiche}{elec-ali-ordres-grandeur}{Ordres de grandeur d'un ALI}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur courante}{Modèle idéal}
+  \ligne{Gain statique}{\mu_0}{10^5}{$\infty$}
+  \ligne{Impédance d'entrée}{Z_{\text{entrée}}}{10^{12}\ \Omega\ \text{(effet de champ)}\qquad10^{6}\ \Omega\ \text{(bipolaire)}}{$\infty$}
+  \ligne{Courants de polarisation}{i_+,\ i_-}{10\ \mathrm{pA}\ \text{à}\ 100\ \mathrm{nA}}{$0$}
+  \ligne{Impédance de sortie}{Z_{\text{sortie}}}{100\ \Omega}{$0$}
+  \ligne{Tension d'alimentation}{V_{cc}}{\pm15\ \mathrm{V}}{}
+  \ligne{Tension de saturation}{V_{\mathrm{sat}}}{\pm13\ \text{à}\ {\pm}14\ \mathrm{V}}{$\pm V_{cc}$}
+  \ligne{Courant de sortie maximal}{I_{\mathrm{sat}}}{20\ \mathrm{mA}}{$\infty$}
+  \ligne{Vitesse de balayage}{\sigma}{0{,}5\ \text{à}\ 10\ \mathrm{V}\cdot\mu\mathrm{s}^{-1}}{$\infty$}
+  \ligne{Produit gain-bande}{\mu_0f_0}{1\ \text{à}\ 10\ \mathrm{MHz}}{$\infty$}
+  \dessin{Physique/elec_ali_symbole}
+  \voir{elec-ali-ideal, elec-ali-defauts}
+  \motscles{amplificateur opérationnel, AOP, slew rate, entrée inverseuse, alimentation}
+\end{fiche}
+
+\begin{fiche}{elec-ali-gain}{Tension de sortie, réponse en fréquence}
+  \nature{formule}
+  \formule{\underline{V}_s=\underline{\mu}\,(\underline{V}_+-\underline{V}_-)\qquad\underline{\mu}=\frac{\mu_0}{1+\jj\tau\omega}}
+  \texte{Soit, dans le temps :}
+  \formule{\tau\,\frac{\dd V_s}{\dd t}+V_s=\mu_0\,\varepsilon\qquad\varepsilon=V_+-V_-}
+  \condition{régime linéaire, $\abs{V_s}<V_{\mathrm{sat}}$.}
+  \avec{passe-bas du premier ordre ; $\mu_0\sim10^5$ gain statique, $\tau\sim10$ ms, $f_0=\frac{1}{2\pi\tau}\sim10$ Hz.}
+  \voir{elec-ali-gain-bande, elec-ali-caracteristique}
+  \motscles{gain différentiel, tension différentielle, passe-bas, modèle réel}
+\end{fiche}
+
+\begin{fiche}{elec-ali-gain-bande}{Produit gain-bande}
+  \nature{formule}
+  \texte{Amplificateur non inverseur de gain $H_0=1+\frac{R_2}{R_1}$, ALI réel :}
+  \formule{\underline{H}\approx\frac{H_0}{1+\jj\frac{f}{f_c}}\qquad H_0\,f_c=\mu_0\,f_0}
+  \texte{Gain dix fois plus grand, bande dix fois plus étroite. Suiveur : $f_c=\mu_0f_0$.}
+  \condition{$H_0\ll\mu_0$.}
+  \avec{$\mu_0f_0$ : $1$ à $10$ MHz, donné par le constructeur.}
+  \dessin{Physique/elec_ali_gain_bande}
+  \motscles{bande passante, rétroaction, fréquence de transition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-slew-rate}{Vitesse de balayage (slew rate)}
+  \nature{formule}
+  \formule{\sigma=\max\abs{\frac{\dd V_s}{\dd t}}}
+  \texte{Sortie sinusoïdale d'amplitude $V_m$ non déformée :}
+  \formule{2\pi f\,V_m\leq\sigma}
+  \texte{Au-delà, elle devient triangulaire, de pente $\pm\sigma$. Pour $\sigma=10\ \mathrm{V}\cdot\mu\mathrm{s}^{-1}$ et $f=100$ kHz : $V_m\leq16$ V.}
+  \texte{Dessin : $10$ V demandés à $100$ kHz, $\sigma=3\ \mathrm{V}\cdot\mu\mathrm{s}^{-1}$.}
+  \dessin{Physique/elec_slew_rate}
+  \voir{elec-ali-gain-bande, elec-ali-defauts}
+  \motscles{slew rate, triangulation, vitesse maximale}
+\end{fiche}
+
+\begin{fiche}{elec-ali-defauts}{Décalage, courants d'entrée, mode commun}
+  \nature{formule}
+  \texte{Entrées à la masse, la sortie n'est pas nulle :}
+  \formule{V_s=\left(1+\frac{R_2}{R_1}\right)(V_d-R_3\,i_+)+R_2\,i_-}
+  \texte{Choisir $R_3=R_1\parallel R_2$ : ne reste que la différence des courants,}
+  \formule{V_s=\left(1+\frac{R_2}{R_1}\right)V_d+R_2\,(i_--i_+)}
+  \texte{Tension commune aux deux entrées :}
+  \formule{V_s=\mu\left[(V_+-V_-)+\frac{1}{\rho}\,\frac{V_++V_-}{2}\right]}
+  \texte{$\text{TRMC}=20\log\rho$. Soustracteur de gain $G$, résistances à $\pm t$ : au pire $\rho=\frac{1+G}{4t}$ ; $1\,\%$ et $G=10$ : $49$ dB seulement.}
+  \avec{$V_d$ tension de décalage, $10$ µV à $5$ mV ; $i_\pm$ courants de polarisation ; TRMC taux de réjection du mode commun, $80$ à $120$ dB pour l'ALI seul.}
+  \dessin{Physique/elec_ali_decalage}
+  \voir{elec-ali-ordres-grandeur, elec-ali-soustracteur, transistor-paire-differentielle}
+  \motscles{offset, courant de polarisation, TRMC, CMRR, précision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-caracteristique}{Caractéristique statique}
+  \nature{propriété}
+  \texte{\textbf{Linéaire}, si $\abs{\varepsilon}<\frac{V_{\mathrm{sat}}}{\mu}$ : $V_s=\mu\,\varepsilon$.}
+  \texte{\textbf{Saturé}, sinon : $V_s=+V_{\mathrm{sat}}$ si $\varepsilon>\frac{V_{\mathrm{sat}}}{\mu}$, $-V_{\mathrm{sat}}$ si $\varepsilon<-\frac{V_{\mathrm{sat}}}{\mu}$.}
+  \avec{$\varepsilon=V_+-V_-$ ; la zone linéaire fait à peine $0{,}3$ mV de large : la pente est très exagérée sur la figure.}
+  \dessin{Physique/elec_ali_caracteristique}
+  \motscles{saturation, régime linéaire, transfert statique}
+\end{fiche}
+
+\begin{fiche}{elec-ali-regimes}{Régime linéaire ou saturé}
+  \nature{propriété}
+  \texte{\textbf{Rétroaction sur l'entrée inverseuse seule} : régime linéaire possible, et pour l'ALI idéal}
+  \formule{\underline{V}_+=\underline{V}_-}
+  \texte{\textbf{Aucune rétroaction, ou sur l'entrée non inverseuse seule} : l'ALI sature.}
+  \formule{V_s=\begin{cases}+V_{\mathrm{sat}} & \text{tant que}\ V_+>V_-\\ -V_{\mathrm{sat}} & \text{tant que}\ V_+<V_-\end{cases}}
+  \texte{Retour sur les deux entrées : linéaire si le retour négatif l'emporte, à vérifier par la stabilité.}
+  \condition{en régime linéaire, vérifier à la fin $\abs{V_s}<V_{\mathrm{sat}}$.}
+  \voir{elec-technique-saturation, elec-stabilite}
+  \motscles{contre-réaction, rétroaction, saturation, comparateur, mode non linéaire}
+\end{fiche}
+
+\begin{fiche}{elec-stabilite}{Stabilité d'un système linéaire}
+  \nature{propriété}
+  \texte{Ordre $1$ ou $2$ : stable si et seulement si tous les coefficients de l'équation différentielle homogène sont de même signe, aucun nul.}
+  \formule{a\,\ddot{s}+b\,\dot{s}+c\,s=0\quad\text{stable}\iff a,\,b,\,c\ \text{de même signe}}
+  \texte{Ordre $3$ et plus : condition nécessaire, pas suffisante. Règle générale : toutes les racines de l'équation caractéristique à partie réelle strictement négative.}
+  \voir{equadiff-regimes}
+  \motscles{système stable, divergence, équation caractéristique, Routh}
+\end{fiche}
+
+\begin{fiche}{elec-ali-ideal}{ALI idéal}
+  \nature{définition}
+  \formule{\underline{\mu}\to\infty\qquad\underline{Z}_{\text{entrée}}\to\infty\qquad\underline{Z}_{\text{sortie}}=0}
+  \texte{Conséquences : $i_+=i_-=0$ toujours ; $V_+=V_-$ en régime linéaire ; $V_s$ ne dépend pas du courant de sortie.}
+  \voir{elec-ali-ordres-grandeur, elec-ali-regimes}
+  \motscles{amplificateur opérationnel idéal, AOP, courants d'entrée nuls}
+\end{fiche}
+
+\Rubrique{Montages à ALI en régime linéaire}
+
+\begin{fiche}{elec-ali-montages}{Sortie et impédance d'entrée des montages}
+  \nature{formule}
+  \colonnes{Montage}{Tension de sortie}{Impédance d'entrée}
+  \ligne{Suiveur}{}{V_s=V_e}{$\infty$}
+  \ligne{Amplificateur non inverseur}{}{V_s=\left(1+\frac{R_2}{R_1}\right)V_e}{$\infty$}
+  \ligne{Amplificateur inverseur}{}{V_s=-\frac{R_2}{R_1}\,V_e}{$R_1$}
+  \ligne{Sommateur inverseur}{}{V_s=-R\sum_{k=1}^{n}\frac{V_k}{R_k}}{$R_k$ sur l'entrée $k$}
+  \ligne{Soustracteur}{}{V_s=\frac{R}{R_1}\,(V_2-V_1)}{$R_1$ sur $V_1$ si $V_2=0$ ; $R_2+R_g$ sur $V_2$}
+  \ligne{Dérivateur}{}{V_s=-RC\,\frac{\dd V_e}{\dd t}}{$\frac{1}{\jj C\omega}$}
+  \ligne{Intégrateur}{}{V_s=-\frac{1}{RC}\int V_e\,\dd t}{$R$}
+  \ligne{Convertisseur courant-tension}{}{V_s=-R\,i}{$0$}
+  \ligne{Déphaseur}{}{\underline V_s=\frac{1-\jj RC\omega}{1+\jj RC\omega}\,\underline V_e}{$(R\parallel R_1)\left(1+\frac{1}{\jj RC\omega}\right)$}
+  \condition{ALI idéal, régime linéaire. Soustracteur : $R_2=R_1$ et $R_g=R$.}
+  \texte{Impédance de sortie nulle pour tous.}
+  \motscles{amplificateur opérationnel, montages de base, récapitulatif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-suiveur}{Suiveur}
+  \nature{formule}
+  \formule{V_s=V_e}
+  \texte{Ne prélève aucun courant à la source ($i_+=0$) et en fournit à la charge : c'est l'alimentation de l'ALI qui paie. Se place entre deux étages.}
+  \dessin{Physique/elec_ali_suiveur}
+  \voir{elec-cascade}
+  \motscles{adaptation d'impédance, étage tampon, buffer}
+\end{fiche}
+
+\begin{fiche}{elec-ali-non-inverseur}{Amplificateur non inverseur}
+  \nature{formule}
+  \formule{V_-=\frac{R_1}{R_1+R_2}\,V_s\qquad V_+=V_e}
+  \formule{V_s=\frac{R_1+R_2}{R_1}\,V_e=\left(1+\frac{R_2}{R_1}\right)V_e}
+  \dessin{Physique/elec_ali_non_inverseur}
+  \voir{elec-ali-gain-bande}
+  \motscles{gain positif, amplification, pont diviseur}
+\end{fiche}
+
+\begin{fiche}{elec-ali-inverseur}{Amplificateur inverseur}
+  \nature{formule}
+  \formule{V_-=\frac{R_1\,V_s+R_2\,V_e}{R_1+R_2}\qquad V_+=0}
+  \formule{V_s=-\frac{R_2}{R_1}\,V_e}
+  \texte{Avec des impédances quelconques : $\underline{H}=-\underline{Z}_2/\underline{Z}_1$. L'entrée $-$ est une masse virtuelle.}
+  \dessin{Physique/elec_ali_inverseur}
+  \motscles{gain négatif, masse virtuelle, amplification}
+\end{fiche}
+
+\begin{fiche}{elec-ali-sommateur}{Sommateur inverseur}
+  \nature{formule}
+  \formule{V_-=\frac{\frac{V_s}{R}+\sum_{k=1}^{n}\frac{V_k}{R_k}}{\frac1R+\sum_{k=1}^{n}\frac{1}{R_k}}\qquad V_+=0}
+  \formule{V_s=-R\sum_{k=1}^{n}\frac{V_k}{R_k}}
+  \texte{$R_k=R$ pour tout $k$ : $V_s=-(V_1+\dots+V_n)$.}
+  \dessin{Physique/elec_ali_sommateur}
+  \motscles{addition, mélangeur, convertisseur numérique analogique}
+\end{fiche}
+
+\begin{fiche}{elec-ali-soustracteur}{Soustracteur}
+  \nature{formule}
+  \formule{V_-=\frac{R_1\,V_s+R\,V_1}{R+R_1}\qquad V_+=\frac{R_g}{R_g+R_2}\,V_2}
+  \formule{V_s=\frac{1}{R_1}\left(\frac{R+R_1}{R_g+R_2}\,R_g\,V_2-R\,V_1\right)}
+  \texte{Vraie différence seulement si $\frac{R_g}{R_2}=\frac{R}{R_1}$ :}
+  \formule{V_s=\frac{R}{R_1}\,(V_2-V_1)}
+  \dessin{Physique/elec_ali_soustracteur}
+  \motscles{amplificateur de différence, mode commun, différentiel}
+\end{fiche}
+
+\begin{fiche}{elec-ali-derivateur}{Dérivateur}
+  \nature{formule}
+  \formule{V_s=-RC\,\frac{\dd V_e}{\dd t}\qquad\underline{H}=-\jj RC\,\omega}
+  \texte{Amplifie le bruit de haute fréquence : ajouter une petite résistance en série avec $C$.}
+  \dessin{Physique/elec_ali_derivateur}
+  \motscles{dérivation, bruit, passe-haut}
+\end{fiche}
+
+\begin{fiche}{elec-ali-integrateur}{Intégrateur}
+  \nature{formule}
+  \formule{V_s(t)=V_s(0)-\frac{1}{RC}\int_0^tV_e(t')\,\dd t'\quad\underline{H}=-\frac{1}{\jj RC\,\omega}}
+  \texte{Toute composante continue, même un décalage de l'ALI, le fait saturer. Avec $R'$ en parallèle sur $C$ (en orange), il devient un passe-bas, intégrateur pour $\omega\gg\frac{1}{R'C}$ :}
+  \formule{\underline{H}=-\frac{R'}{R}\,\frac{1}{1+\jj R'C\,\omega}}
+  \dessin{Physique/elec_ali_integrateur}
+  \motscles{intégration, pseudo-intégrateur, dérive, saturation, passe-bas actif}
+\end{fiche}
+
+\begin{fiche}{elec-ali-courant-tension}{Convertisseur courant-tension}
+  \nature{formule}
+  \formule{V_s=-R\,i}
+  \texte{Entrée à la masse virtuelle : la source de courant ne voit aucune tension. Montage habituel d'une photodiode.}
+  \dessin{Physique/elec_ali_courant_tension}
+  \voir{diode-photodiode, elec-ali-source-courant}
+  \motscles{transimpédance, photodiode, masse virtuelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{elec-ali-instrumentation}{Amplificateur d'instrumentation}
+  \nature{formule}
+  \formule{V_s=\left(1+\frac{2R}{R_g}\right)\frac{R_3}{R_2}\,(V_2-V_1)}
+  \texte{Impédances d'entrée infinies ; une seule résistance, $R_g$, règle le gain ; tension commune à $V_1$ et $V_2$ rejetée si les $R_2$ et les $R_3$ sont bien appariées.}
+  \dessin{Physique/elec_ali_instrumentation}
+  \motscles{différentiel, mode commun, capteur, pont de jauges}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-sallen-key}{Cellule de Sallen et Key, passe-bas}
+  \nature{formule}
+  \formule{\underline{H}=\frac{K}{1-x^2+\jj\frac{x}{Q}}\qquad x=RC\,\omega\qquad Q=\frac{1}{3-K}}
+  \texte{Second ordre sans bobine, $Q$ réglé par $K$ : $K=1{,}59$ donne $Q=\frac{1}{\sqrt2}$.}
+  \condition{$K<3$ ; au-delà, instable. Composants égaux.}
+  \avec{$K=1+R_2/R_1$ gain d'un amplificateur non inverseur (triangle gris).}
+  \dessin{Physique/elec_ali_sallen_key}
+  \voir{elec-filtres-ordre-2, elec-ali-non-inverseur, filtre-rauch, filtre-technique-dimensionner}
+  \motscles{filtre actif, second ordre, sans inductance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-dephaseur}{Déphaseur}
+  \nature{formule}
+  \formule{\underline H=\frac{1-\jj RC\omega}{1+\jj RC\omega}}
+  \formule{\abs{\underline H}=1\qquad\varphi=-2\arctan(RC\omega)}
+  \texte{Toutes les fréquences passent, seule la phase tourne : de $0$ à $-180^\circ$, $-90^\circ$ en $\omega=\frac{1}{RC}$.}
+  \texte{$R$ et $C$ échangés : $\underline H$ change de signe, $\varphi$ va de $180^\circ$ à $0$.}
+  \avec{les deux résistances $R_1$ sont égales, de valeur quelconque.}
+  \dessin{Physique/elec_ali_dephaseur}
+  \voir{filtre-retard-groupe, elec-ali-soustracteur}
+  \motscles{passe-tout, déphasage réglable, quadrature, retard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-gyrateur}{Inductance simulée (Antoniou)}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Cinq impédances en ligne, deux ALI :}
+  \formule{\underline Z_e=\frac{\underline Z_1\,\underline Z_3\,\underline Z_5}{\underline Z_2\,\underline Z_4}}
+  \texte{Un condensateur à la place $4$, des résistances ailleurs :}
+  \formule{L=\frac{R_1\,R_3\,R_5}{R_2}\,C}
+  \texte{Résistances de $10$ k$\Omega$ et $10$ nF : $1$ H, sans fer ni bobinage. Une borne est à la masse.}
+  \condition{ALI idéaux, régime linéaire ; fréquence très inférieure au produit gain-bande.}
+  \dessin{Physique/elec_ali_gyrateur}
+  \voir{elec-ali-sallen-key, filtre-echelle-lc, elec-resistance-negative}
+  \motscles{gyrateur, convertisseur d'impédance, GIC, bobine active}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-log}{Amplificateurs logarithmique et exponentiel}
+  \nature{formule}
+  \formule{V_s=-V_T\,\ln\frac{V_e}{R\,I_s}\qquad(V_e>0)}
+  \formule{V_s=-R\,I_s\,\e^{V_e/V_T}}
+  \texte{$-60$ mV par décade : un signal de $1$ mV à $10$ V tient dans $0{,}24$ V. Log, somme, exponentielle : multiplication de deux signaux.}
+  \condition{$V_e\gg R\,I_s$, régime linéaire.}
+  \avec{$V_T=26$ mV, $I_s$ courant de saturation de la diode ; les deux varient avec la température. En pratique, un transistor remplace la diode, un second, apparié, compense $I_s$.}
+  \dessin{Physique/elec_ali_log}
+  \voir{conv-diode-reelle, elec-ali-inverseur, elec-ali-sommateur}
+  \motscles{logarithme, exponentielle, multiplieur, compression, décade}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-redresseur}{Redresseur sans seuil, détecteur de crête}
+  \nature{formule}
+  \formule{V_s=\max(V_e,\,0)}
+  \texte{La diode est dans la boucle : son seuil est divisé par le gain de l'ALI, $\frac{V_0}{\mu_0}\approx6$ µV.}
+  \texte{Avec $C$ (orange), la sortie garde le maximum :}
+  \formule{V_s=\max_{t'\leq t}V_e(t')}
+  \texte{oublié en quelques $RC$. Sans $R$, il faut un interrupteur de remise à zéro.}
+  \condition{fréquence modérée : à chaque alternance négative, l'ALI sature et met du temps à revenir.}
+  \avec{$V_0\approx0{,}6$ V. Dessin : entrée de $1$ V.}
+  \dessin{Physique/elec_ali_redresseur}
+  \dessin{Physique/elec_ali_redresseur_signal}
+  \voir{diode-crete, conv-redresseurs, elec-ali-suiveur}
+  \motscles{diode idéale, valeur absolue, valeur maximale, redressement de précision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-ali-source-courant}{Convertisseur tension-courant}
+  \nature{formule}
+  \texte{\textbf{Charge flottante}, à la place de $R_2$ d'un montage inverseur ou non inverseur :}
+  \formule{i=\frac{V_e}{R_1}}
+  \texte{\textbf{Charge à la masse}, montage de Howland, quatre résistances égales :}
+  \formule{i=\frac{V_e}{R}\qquad V_s=2\,v}
+  \texte{Dans les deux cas, $i$ ne dépend pas de la charge.}
+  \condition{ALI non saturé : pour Howland, tension $v$ de la charge inférieure à $\frac{V_{\mathrm{sat}}}{2}$. Résistances bien appariées, sinon la source n'est plus parfaite.}
+  \dessin{Physique/elec_ali_howland}
+  \voir{elec-ali-courant-tension, transistor-source-courant, elec-resistance-negative}
+  \motscles{Howland, transconductance, source de courant commandée, charge flottante}
+  \ajout
+\end{fiche}
+
+\Rubrique{Comparateurs}
+
+\begin{fiche}{elec-comparateur}{Comparateur simple}
+  \nature{formule}
+  \formule{V_+>V_-\Rightarrow V_s=+V_{\mathrm{sat}}\qquad V_+<V_-\Rightarrow V_s=-V_{\mathrm{sat}}}
+  \texte{Référence nulle : \textbf{positif}, $V_e$ sur l'entrée $+$, $V_e>0$ donne $+V_{\mathrm{sat}}$ ; \textbf{négatif}, $V_e$ sur l'entrée $-$, $V_e>0$ donne $-V_{\mathrm{sat}}$.}
+  \texte{Autour du seuil, le bruit fait basculer la sortie sans cesse : l'hystérésis y remédie.}
+  \dessin{Physique/elec_ali_comparateur}
+  \voir{elec-hysteresis-non-inverseur, elec-hysteresis-inverseur, elec-comparateur-fenetre}
+  \motscles{saturation, seuil, détecteur de signe, tout ou rien}
+\end{fiche}
+
+\begin{fiche}{elec-hysteresis-non-inverseur}{Comparateur à hystérésis non inverseur (trigger de Schmitt)}
+  \nature{formule}
+  \formule{V_+=\frac{R_2\,V_e+R_1\,V_s}{R_1+R_2}\qquad V_-=0}
+  \formule{V_{\mathrm{seuil}}=\pm\frac{R_1}{R_2}\,V_{\mathrm{sat}}}
+  \texte{Bascule vers $+V_{\mathrm{sat}}$ quand $V_e$, croissante, passe $+V_{\mathrm{seuil}}$ ; vers $-V_{\mathrm{sat}}$ quand $V_e$, décroissante, passe $-V_{\mathrm{seuil}}$. Largeur du cycle : $2\frac{R_1}{R_2}V_{\mathrm{sat}}$.}
+  \dessin{Physique/elec_hysteresis_non_inverseur}
+  \voir{elec-hysteresis-inverseur, elec-astable-triangle}
+  \motscles{Schmitt, seuils, cycle, mémoire, bascule}
+\end{fiche}
+
+\begin{fiche}{elec-hysteresis-inverseur}{Comparateur à hystérésis inverseur}
+  \nature{formule}
+  \formule{V_+=\frac{R_1}{R_1+R_2}\,V_s\qquad V_-=V_e}
+  \formule{V_{\mathrm{seuil}}=\pm\frac{R_1}{R_1+R_2}\,V_{\mathrm{sat}}}
+  \texte{Bascule vers $-V_{\mathrm{sat}}$ quand $V_e$, croissante, passe $+V_{\mathrm{seuil}}$ ; vers $+V_{\mathrm{sat}}$ quand $V_e$, décroissante, passe $-V_{\mathrm{seuil}}$.}
+  \texte{$R_1$ reliée à une tension $V_0$ au lieu de la masse : cycle centré sur $\frac{R_2}{R_1+R_2}V_0$.}
+  \dessin{Physique/elec_hysteresis_inverseur}
+  \voir{elec-hysteresis-non-inverseur, elec-astable-compact}
+  \motscles{Schmitt, seuils, cycle, bascule}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-comparateur-fenetre}{Comparateur à fenêtre}
+  \nature{formule}
+  \formule{V_{\mathrm{bas}}<V_e<V_{\mathrm{haut}}\iff V_s\ \text{au niveau haut}}
+  \texte{Deux comparateurs, un par seuil, et une porte ET. Les deux seuils viennent d'un pont de trois résistances.}
+  \texte{Surveillance d'une alimentation, tri de composants, thermostat à deux limites.}
+  \dessin{Physique/elec_comparateur_fenetre}
+  \voir{elec-comparateur, elec-can}
+  \motscles{deux seuils, porte ET, surveillance, tri}
+  \ajout
+\end{fiche}
+
+\Rubrique{Oscillateurs}
+
+\begin{fiche}{elec-oscillateurs}{Oscillateurs usuels}
+  \nature{formule}
+  \colonnes{Oscillateur}{Fréquence}{Condition, domaine}
+  \ligne{Pont de Wien}{}{f=\frac{1}{2\pi RC}}{Gain $3$ ; $1$ Hz à $1$ MHz}
+  \ligne{À déphasage, trois RC}{}{f=\frac{\sqrt6}{2\pi RC}}{Gain $-29$ ; basse fréquence}
+  \ligne{Colpitts}{}{f=\frac{1}{2\pi}\sqrt{\frac{C_1+C_2}{L\,C_1C_2}}}{$g_mR\geq\frac{C_2}{C_1}$ ; $100$ kHz à quelques GHz}
+  \ligne{À quartz}{}{f\approx\frac{1}{2\pi\sqrt{L\,C_1}}}{Stable à $10^{-5}$ ; $32$ kHz à $100$ MHz}
+  \ligne{Relaxation, un ALI}{}{f=\frac{1}{2RC\ln(1+2R_1/R_2)}}{Créneau ; jusqu'à $1$ MHz}
+  \ligne{Temporisateur 555}{}{f=\frac{1{,}44}{(R_A+2R_B)\,C}}{Créneau ; jusqu'à $100$ kHz}
+  \ligne{En anneau, $N$ inverseurs}{}{f=\frac{1}{2\,N\,t_p}}{$N$ impair ; sur une puce, quelques GHz}
+  \avec{déphasage : cellules passe-bas ; passe-haut, $f=\frac{1}{2\pi\sqrt6\,RC}$. $t_p$ temps de propagation d'une porte.}
+  \voir{elec-barkhausen, elec-wien, elec-dephasage, elec-colpitts, elec-quartz}
+  \motscles{récapitulatif, fréquence d'oscillation, sinusoïdal, relaxation, anneau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-barkhausen}{Condition de Barkhausen}
+  \nature{formule}
+  \texte{Boucle dont le retour s'ajoute à l'entrée : oscillation sinusoïdale spontanée à la pulsation $\omega$ telle que}
+  \formule{\underline{G}(\jj\omega)\,\underline{H}(\jj\omega)=1}
+  \texte{Module égal à $1$ : condition d'amplitude. Argument nul : condition de phase, elle fixe la fréquence. Si le retour se retranche, $\underline{G}\,\underline{H}=-1$.}
+  \texte{Démarrage : $\abs{\underline{G}\,\underline{H}}$ un peu plus grand que $1$ ; la saturation de l'ALI borne ensuite l'amplitude.}
+  \avec{$\underline{G}$ amplificateur, $\underline{H}$ filtre sélectif.}
+  \dessin{Physique/elec_oscillateur_boucle}
+  \voir{elec-oscillateurs}
+  \motscles{oscillateur quasi sinusoïdal, bouclage, démarrage, auto-oscillation}
+\end{fiche}
+
+\begin{fiche}[large]{elec-wien}{Oscillateur à pont de Wien}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Filtre passe-bande}{}{\underline{K}=\frac{\underline{v}_2}{\underline{v}_1}=\frac{\jj RC\omega}{1+3\jj RC\omega-(RC\omega)^2}}{}
+  \ligne{Forme réduite, Q = 1/3}{}{\underline{K}=\frac{\frac13}{1+\frac{\jj}{3}\left(RC\omega-\frac{1}{RC\omega}\right)}}{}
+  \ligne{Amplificateur}{}{A=\frac{\underline{v}_1}{\underline{v}_2}=1+\frac{R_2}{R_1}}{}
+  \ligne{Équation différentielle}{}{\ddot{v}+\frac{3-A}{RC}\,\dot{v}+\frac{v}{(RC)^2}=0}{}
+  \ligne{Oscillation}{}{A\,\underline{K}=1\iff R_2=2\,R_1\ \text{et}\ \omega=\frac{1}{RC}}{}
+  \texte{En pratique $R_2$ un peu plus grand que $2R_1$, sinon rien ne démarre ; trop grand, la sinusoïde s'écrête.}
+  \dessin{Physique/elec_wien}
+  \voir{elec-barkhausen, elec-ali-non-inverseur}
+  \motscles{oscillateur quasi sinusoïdal, passe-bande, démarrage, écrêtage}
+\end{fiche}
+
+\begin{fiche}[large]{elec-astable-triangle}{Oscillateur de relaxation, créneau et triangle}
+  \nature{formule}
+  \texte{Comparateur à hystérésis non inverseur (sortie $s=\pm V_{\mathrm{sat}}$) suivi d'un intégrateur (sortie $e$), rebouclés.}
+  \colonnes{Grandeur}{Expression}{Quand}
+  \ligne{Seuil du comparateur}{}{V_{\mathrm{seuil}}=\frac{R_1}{R_2}\,V_{\mathrm{sat}}}{}
+  \ligne{Intégrateur}{}{e(t)=e(t_0)-\frac{1}{RC}\int_{t_0}^{t}s\,\dd t'}{}
+  \ligne{Départ, s haut}{}{e=-\frac{V_{\mathrm{sat}}}{RC}\,t}{$0<t<t_1$}
+  \ligne{Montée, s bas}{}{e=-V_{\mathrm{seuil}}+\frac{V_{\mathrm{sat}}}{RC}\,(t-t_1)}{$t_1<t<t_2$}
+  \ligne{Descente, s haut}{}{e=+V_{\mathrm{seuil}}-\frac{V_{\mathrm{sat}}}{RC}\,(t-t_2)}{$t_2<t<t_3$}
+  \ligne{Période}{}{T=4\,RC\,\frac{R_1}{R_2}}{pente : $\frac{V_{\mathrm{sat}}}{RC}=\frac{4\,V_{\mathrm{seuil}}}{T}$}
+  \condition{$R_1<R_2$, pour que le triangle atteigne les seuils sans saturer l'intégrateur ; départ $e=0$, $s=+V_{\mathrm{sat}}$.}
+  \dessin{Physique/elec_astable_triangle}
+  \dessin{Physique/elec_astable_signaux}
+  \voir{elec-hysteresis-non-inverseur, elec-ali-integrateur}
+  \motscles{multivibrateur astable, générateur de fonctions, triangle, créneau, relaxation}
+\end{fiche}
+
+\begin{fiche}{elec-astable-compact}{Astable à un seul ALI}
+  \nature{formule}
+  \texte{Comparateur à hystérésis inverseur ; $C$ se charge à travers $R$ vers $V_s$.}
+  \formule{T=2\,RC\ln\left(1+\frac{2R_1}{R_2}\right)}
+  \formule{V_{\mathrm{seuil}}=\frac{R_1}{R_1+R_2}\,V_{\mathrm{sat}}}
+  \texte{La période ne dépend pas de $V_{\mathrm{sat}}$. $R_1=R_2$ : $T=2{,}2\,RC$.}
+  \dessin{Physique/elec_astable_compact}
+  \voir{elec-hysteresis-inverseur, elec-premier-ordre, elec-temporisateur}
+  \motscles{multivibrateur, relaxation, horloge, charge exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-resistance-negative}{Montage à résistance négative}
+  \nature{formule}
+  \colonnes{Régime}{Relation}{Quand}
+  \ligne{Linéaire, entrée non inverseuse}{}{V_+=\frac{R_0}{R_1+R_0}\,V_s}{$\abs{i}<I_{\max}$}
+  \ligne{Linéaire, entrée inverseuse}{}{V_-=u\ \ \text{et}\ \ u-V_s=R_1\,i}{$\abs{i}<I_{\max}$}
+  \ligne{Résistance négative}{}{u=-R_0\,i}{$\abs{i}<I_{\max}$}
+  \ligne{Tension limite}{}{U_{\max}=\frac{R_0\,V_{\mathrm{sat}}}{R_1+R_0}}{}
+  \ligne{Courant limite}{}{I_{\max}=\frac{V_{\mathrm{sat}}}{R_1+R_0}}{}
+  \ligne{Saturé haut}{}{i=\frac{u-V_{\mathrm{sat}}}{R_1}}{$u<U_{\max}$, $i<-I_{\max}$}
+  \ligne{Saturé bas}{}{i=\frac{u+V_{\mathrm{sat}}}{R_1}}{$u>-U_{\max}$, $i>I_{\max}$}
+  \avec{$i$ entre dans le montage en $A$ ; les deux résistances de retour sont égales à $R_1$. Sinon, $R_a$ entre $A$ et la sortie, $R_b$ sur l'entrée $+$ : $u=-\frac{R_a}{R_b}R_0\,i$.}
+  \dessin{Physique/elec_resistance_negative_caracteristique}
+  \voir{elec-oscillateur-resistance-negative}
+  \motscles{dipôle actif, caractéristique en S, compensation des pertes}
+\end{fiche}
+
+\begin{fiche}{elec-oscillateur-resistance-negative}{Oscillateur à résistance négative}
+  \nature{formule}
+  \formule{\frac{\dd^2i}{\dd t^2}+\frac{R-R_0}{L}\,\frac{\dd i}{\dd t}+\frac{i}{LC}=0}
+  \formule{\omega_0^2=\frac{1}{LC}\qquad\xi=\frac{R-R_0}{2}\sqrt{\frac{C}{L}}}
+  \texte{$R_0<R$ : oscillations amorties. $R_0=R$ : sinusoïde entretenue. $R_0$ un peu plus grand que $R$ : l'amplitude croît depuis le bruit, puis la saturation la fixe.}
+  \condition{ALI linéaire, bobine de résistance comprise dans $R$.}
+  \dessin{Physique/elec_resistance_negative}
+  \voir{elec-resistance-negative, elec-rlc}
+  \motscles{entretien des oscillations, RLC, démarrage, dipôle actif}
+\end{fiche}
+
+\begin{fiche}{elec-dephasage}{Oscillateur à déphasage}
+  \nature{formule}
+  \texte{Trois cellules RC déphasent de $180^\circ$, l'amplificateur inverseur de $180^\circ$ encore.}
+  \formule{\underline H=\frac{1}{1-5q^2+\jj q\,(6-q^2)}\qquad q=RC\omega}
+  \formule{\omega=\frac{\sqrt6}{RC}\qquad A=29}
+  \texte{Cellules passe-haut, $R$ et $C$ échangés : $\omega=\frac{1}{\sqrt6\,RC}$, même gain.}
+  \condition{cellules identiques, qui se chargent l'une l'autre ; entrée de l'amplificateur sans courant.}
+  \dessin{Physique/elec_dephasage}
+  \voir{elec-barkhausen, elec-technique-deux-rc, quadripole-charge}
+  \motscles{phase shift, trois cellules RC, basse fréquence, gain 29}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-colpitts}{Oscillateurs de Colpitts et de Hartley}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un transistor, un circuit LC à prise intermédiaire :}
+  \colonnes{Montage}{Pulsation}{Démarrage}
+  \ligne{Colpitts, prise capacitive}{}{\omega^2=\frac{C_1+C_2}{L\,C_1C_2}}{$g_m\,R\geq\frac{C_2}{C_1}$}
+  \ligne{Hartley, prise inductive}{}{\omega^2=\frac{1}{(L_1+L_2)\,C}}{$g_m\,R\geq\frac{L_1}{L_2}$}
+  \texte{La capacité des deux condensateurs en série accorde $L$. Avec un quartz à la place de $L$ : oscillateur de Pierce, celui des horloges.}
+  \condition{petits signaux ; deux bobines sans couplage ; courant d'entrée du transistor négligé.}
+  \avec{$C_1$, $L_1$ côté sortie du transistor, $C_2$, $L_2$ côté commande ; $R$ résistance totale à la sortie, $g_m$ transconductance.}
+  \dessin{Physique/elec_colpitts}
+  \voir{transistor-petits-signaux, elec-quartz, elec-barkhausen}
+  \motscles{oscillateur LC, trois points, Pierce, radiofréquence, démarrage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-quartz}{Quartz}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Résonance mécanique très fine, entre deux fréquences toutes proches :}
+  \formule{f_s=\frac{1}{2\pi\sqrt{L\,C_1}}\qquad f_p=f_s\sqrt{1+\frac{C_1}{C_0}}}
+  \formule{Q=\frac{2\pi f_s\,L}{R}\sim10^4\ \text{à}\ 10^6}
+  \texte{Entre $f_s$ et $f_p$, il est inductif : c'est là que l'oscillateur se cale, d'où sa stabilité.}
+  \texte{$10$ MHz, $C_1=20$ fF, $C_0=5$ pF, $R=20\ \Omega$ : $L=12{,}7$ mH, $Q=4\cdot10^4$, $f_p-f_s=20$ kHz.}
+  \avec{$L$, $C_1$, $R$ traduisent la vibration ; $C_0$ capacité des électrodes. Montre : $32\,768$ Hz $=2^{15}$ Hz.}
+  \dessin{Physique/elec_quartz_schema}
+  \dessin{Physique/elec_quartz_reactance}
+  \voir{elec-colpitts, elec-facteur-qualite}
+  \motscles{piézoélectrique, résonance série, résonance parallèle, horloge, stabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-temporisateur}{Temporisateur NE555}
+  \nature{formule}
+  \texte{Bascule entre $\frac13$ et $\frac23$ de $V_{CC}$.}
+  \texte{\textbf{Astable} :}
+  \formule{T=\ln2\,(R_A+2R_B)\,C\qquad\alpha=\frac{R_A+R_B}{R_A+2R_B}}
+  \texte{\textbf{Monostable}, une impulsion par déclenchement :}
+  \formule{T=\ln3\,RC\approx1{,}1\,RC}
+  \texte{Ni $T$ ni $\alpha$ ne dépendent de $V_{CC}$. $\alpha>\frac12$, sauf diode en parallèle sur $R_B$.}
+  \avec{$\alpha$ part de la période au niveau haut ; charge par $R_A+R_B$, décharge par $R_B$ seule. Dessin : $R_A=R_B$.}
+  \dessin{Physique/elec_temporisateur}
+  \dessin{Physique/elec_temporisateur_signaux}
+  \voir{elec-astable-compact, elec-premier-ordre}
+  \motscles{555, monostable, astable, impulsion, rapport cyclique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-pll}{Boucle à verrouillage de phase}
+  \nature{formule}
+  \niveau{L3}
+  \texte{L'oscillateur commandé suit la phase de la référence ; une fois verrouillé :}
+  \formule{f_s=N\,f_{\mathrm{ref}}}
+  \texte{Filtre $F(p)=\frac{1+\tau_2p}{\tau_1p}$ : asservissement du second ordre, sans erreur de phase,}
+  \formule{\omega_n=\sqrt{\frac{K_dK_o}{N\,\tau_1}}\qquad\xi=\frac{\omega_n\,\tau_2}{2}}
+  \texte{Synthèse de fréquence à partir d'un quartz, démodulation de fréquence, reconstitution d'horloge, tours d'un moteur.}
+  \avec{$K_d$ gain du comparateur de phase, en $\mathrm{V\cdot rad^{-1}}$ ; $K_o$ de l'oscillateur, en $\mathrm{rad\cdot s^{-1}\cdot V^{-1}}$.}
+  \dessin{Physique/elec_pll}
+  \voir{elec-modulation-frequence, auto-second-ordre, diode-capacites}
+  \motscles{PLL, VCO, synthèse de fréquence, verrouillage, diviseur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{elec-technique-thevenin}{Courant dans une charge, par Thévenin}
+  \nature{méthode}
+  \texte{Retirer la charge, remplacer le reste par son générateur de Thévenin, remettre la charge. Exemple : source $E$, pont $R_1$, $R_2$, charge $R$ en parallèle sur $R_2$.}
+  \formule{e=\frac{R_2}{R_1+R_2}\,E\qquad r=\frac{R_1R_2}{R_1+R_2}}
+  \formule{i=\frac{e}{r+R}=\frac{R_2\,E}{R_1R_2+R\,(R_1+R_2)}}
+  \voir{elec-theoreme-thevenin, elec-pont-tension}
+  \motscles{générateur équivalent, pont chargé, simplification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-echelle}{Résistance d'une échelle infinie}
+  \nature{méthode}
+  \texte{Ajouter une cellule à une échelle infinie ne la change pas : la résistance cherchée apparaît des deux côtés. Garder la racine positive.}
+  \formule{R_\infty=R+\frac{R\,R_\infty}{R+R_\infty}}
+  \formule{R_\infty=\frac{1+\sqrt5}{2}\,R\approx1{,}62\,R}
+  \dessin{Physique/elec_echelle}
+  \motscles{réseau infini, nombre d'or, autosimilarité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-cube}{Résistance d'un cube, par symétrie}
+  \nature{méthode}
+  \texte{Des sommets échangés par une symétrie du montage sont au même potentiel ; des arêtes échangées portent le même courant. Cube d'arêtes $R$, entre sommets opposés, le long d'un chemin :}
+  \formule{u=R\left(\frac{i}{3}+\frac{i}{6}+\frac{i}{3}\right)\Rightarrow R_{AB}=\frac56\,R}
+  \texte{Entre deux sommets d'une même face, en diagonale : $\frac34R$ ; aux bouts d'une arête : $\frac{7}{12}R$.}
+  \dessin{Physique/elec_cube}
+  \motscles{résistance équivalente, symétrie, équipotentielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-conditions}{Valeurs à $t=0^+$ et en régime permanent}
+  \nature{méthode}
+  \texte{\textbf{À $t=0^+$} : remplacer chaque condensateur par une source de tension $u_C(0^-)$ (un fil s'il est déchargé), chaque bobine par une source de courant $i_L(0^-)$ (une coupure si $i_L=0$).}
+  \texte{\textbf{Régime permanent continu} : condensateur ouvert, bobine remplacée par un fil.}
+  \texte{Exemple, RLC série, échelon $E$, repos initial :}
+  \formule{u_C(0^+)=0\qquad\frac{\dd u_C}{\dd t}(0^+)=\frac{i(0^+)}{C}=0\qquad u_C(\infty)=E}
+  \voir{elec-continuite}
+  \motscles{conditions initiales, valeur finale, circuit équivalent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-energie}{Bilan d'énergie depuis la loi des mailles}
+  \nature{méthode}
+  \texte{Multiplier la loi des mailles par $i$ et reconnaître des dérivées. RLC série :}
+  \formule{E\,i=R\,i^2+\frac{\dd}{\dd t}\left(\frac12\,L\,i^2+\frac12\,C\,u_C^2\right)}
+  \texte{Puis intégrer entre deux instants. Circuit parallèle : multiplier la loi des nœuds par $u$.}
+  \motscles{puissance, effet Joule, énergie stockée, intégration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-limites}{Nature d'un filtre sans calcul}
+  \nature{méthode}
+  \texte{Redessiner le circuit à basse fréquence ($C$ ouvert, $L$ fil), puis à haute fréquence ($C$ fil, $L$ ouvert), et lire $\underline{u}_s$ dans chaque cas.}
+  \texte{$\underline{u}_s=0$ en bas seulement : passe-haut ; en haut seulement : passe-bas ; aux deux : passe-bande ; nulle part : coupe-bande ou passe-tout.}
+  \texte{Exemple, RLC série, sortie sur $R$ : $C$ ouvert en bas, $L$ ouverte en haut, $i=0$ aux deux : passe-bande.}
+  \voir{elec-impedances}
+  \motscles{comportement asymptotique, basse fréquence, haute fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-canonique}{Lire $H_0$, $\omega_0$ et $Q$ sur un dénominateur}
+  \nature{méthode}
+  \texte{Mettre le terme constant du dénominateur à $1$, puis identifier terme à terme.}
+  \formule{1-LC\,\omega^2+\jj RC\,\omega\equiv1-\frac{\omega^2}{\omega_0^2}+\jj\frac{\omega}{Q\,\omega_0}}
+  \formule{\omega_0=\frac{1}{\sqrt{LC}}\qquad Q=\frac{1}{RC\,\omega_0}=\frac1R\sqrt{\frac{L}{C}}}
+  \texte{Passe-bande : diviser plutôt par le terme en $\jj\omega$, pour faire apparaître $1+\jj Q\left(x-\frac1x\right)$.}
+  \motscles{forme canonique, identification, second ordre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-equation}{De la fonction de transfert à l'équation différentielle}
+  \nature{méthode}
+  \texte{Produit en croix, puis $\jj\omega\to\frac{\dd}{\dd t}$ et $-\omega^2\to\frac{\dd^2}{\dd t^2}$. Exemple, passe-bas du second ordre :}
+  \formule{\left(1-\frac{\omega^2}{\omega_0^2}+\jj\frac{\omega}{Q\omega_0}\right)\underline{u}_s=H_0\,\underline{u}_e}
+  \formule{\frac{1}{\omega_0^2}\,\ddot{u}_s+\frac{1}{Q\,\omega_0}\,\dot{u}_s+u_s=H_0\,u_e}
+  \texte{Souvent plus rapide que les lois de Kirchhoff dans le temps, même pour un transitoire.}
+  \motscles{régime transitoire, opérateur, dérivation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-argument}{Phase d'un filtre du second ordre}
+  \nature{méthode}
+  \texte{$\arctan$ ne rend qu'un angle entre $-90$° et $+90$° : ajouter $\pi$ dès que la partie réelle est négative, ou sortir $\jj$ du dénominateur. Passe-bas, pour tout $x>0$ :}
+  \formule{1-x^2+\jj\frac{x}{Q}=\jj\,\frac{x}{Q}\left[1+\jj Q\left(x-\frac1x\right)\right]}
+  \formule{\varphi=-\frac{\pi}{2}-\arctan\left[Q\left(x-\frac1x\right)\right]}
+  \motscles{argument, arctangente, déphasage, passe-bas}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-deux-rc}{Deux cellules RC à la suite}
+  \nature{méthode}
+  \texte{La seconde cellule charge la première : le résultat n'est pas le carré d'un passe-bas. Écrire Millman au nœud du milieu, puis le pont diviseur.}
+  \formule{\underline{H}=\frac{1}{1-x^2+3\,\jj x}\qquad x=RC\,\omega\qquad Q=\frac13}
+  \texte{Avec un suiveur entre les deux : $\frac{1}{(1+\jj x)^2}=\frac{1}{1-x^2+2\,\jj x}$, $Q=\frac12$.}
+  \dessin{Physique/elec_rc_cascade}
+  \voir{elec-cascade, elec-millman}
+  \motscles{cascade, impédance d'entrée, suiveur, Millman}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-ali-lineaire}{Résoudre un montage à ALI linéaire}
+  \nature{méthode}
+  \texte{Vérifier la rétroaction sur l'entrée $-$. Écrire Millman à chaque entrée, avec $i_+=i_-=0$ ; poser $V_+=V_-$ ; en tirer $V_s$ ; vérifier $\abs{V_s}<V_{\mathrm{sat}}$. Amplificateur inverseur :}
+  \formule{V_-=\frac{\frac{V_e}{R_1}+\frac{V_s}{R_2}}{\frac{1}{R_1}+\frac{1}{R_2}}=V_+=0\Rightarrow V_s=-\frac{R_2}{R_1}\,V_e}
+  \voir{elec-millman, elec-ali-regimes}
+  \motscles{Millman, régime linéaire, démarche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-saturation}{Seuils d'un comparateur : supposer, puis chercher la limite}
+  \nature{méthode}
+  \texte{Supposer $V_s=+V_{\mathrm{sat}}$ ; écrire $V_+$ et $V_-$ ; l'hypothèse tient tant que $V_+>V_-$ : l'égalité donne le seuil. Refaire avec $V_s=-V_{\mathrm{sat}}$. Tracer $V_s=f(V_e)$. Comparateur à hystérésis non inverseur :}
+  \formule{V_s=+V_{\mathrm{sat}}:\ R_2\,V_e+R_1\,V_{\mathrm{sat}}>0\iff V_e>-\frac{R_1}{R_2}\,V_{\mathrm{sat}}}
+  \formule{V_s=-V_{\mathrm{sat}}:\ R_2\,V_e-R_1\,V_{\mathrm{sat}}<0\iff V_e<+\frac{R_1}{R_2}\,V_{\mathrm{sat}}}
+  \voir{elec-hysteresis-non-inverseur, elec-ali-regimes}
+  \motscles{caractéristique de transfert, hypothèse, bascule, régime saturé}
+\end{fiche}
+
+\begin{fiche}{elec-technique-dephasage}{Mesurer un déphasage à l'oscilloscope}
+  \nature{méthode}
+  \formule{\abs{\varphi}=2\pi\,\frac{\Delta t}{T}=360^\circ\,\frac{\Delta t}{T}}
+  \texte{$\Delta t$ : écart entre deux passages par zéro dans le même sens. Le signal qui passe le premier est en avance. En mode XY, sans décalage continu : $\abs{\sin\varphi}=\frac{y(x=0)}{y_{\max}}$ ; droite : phase $0$ ou $\pi$.}
+  \dessin{Physique/elec_dephasage_mesure}
+  \motscles{oscilloscope, avance, retard, Lissajous}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-demi-tension}{Mesurer une résistance interne par la demi-tension}
+  \nature{méthode}
+  \texte{Résistance de sortie : mesurer $u$ à vide, brancher une résistance réglable $R$, la baisser jusqu'à $u/2$. Alors $R=r$.}
+  \formule{u=\frac{R}{R+r}\,e=\frac{e}{2}\iff R=r}
+  \texte{Résistance d'entrée : même démarche, résistance réglable en série. Ordres de grandeur : générateur de laboratoire $50\ \Omega$, oscilloscope $1\ \mathrm{M}\Omega$, voltmètre $10\ \mathrm{M}\Omega$.}
+  \dessin{Physique/elec_demi_tension}
+  \motscles{impédance de sortie, impédance d'entrée, travaux pratiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-technique-point-fonctionnement}{Point de fonctionnement d'un dipôle non linéaire}
+  \nature{méthode}
+  \texte{Tracer sur un même graphe la caractéristique du dipôle et la droite de charge du générateur ; le point commun donne $u$ et $i$.}
+  \formule{i=f(u)\qquad i=\frac{e-u}{r}}
+  \texte{Exemple, diode de seuil $V_0$, source $e>V_0$ : $u\approx V_0$, $i\approx\frac{e-V_0}{r}$ ; pour $e=5$ V, $V_0=0{,}6$ V, $r=220\ \Omega$ : $i=20$ mA.}
+  \texte{Dessin, même circuit, diode réelle : $0{,}82$ V et $19$ mA.}
+  \dessin{Physique/elec_point_fonctionnement}
+  \voir{conv-diode-reelle, diode-petits-signaux, transistor-bipolaire}
+  \motscles{droite de charge, caractéristique, diode, intersection}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions et conventions}
+
+\begin{fiche}{elec-courant}{Courant électrique}
+  \nature{définition}
+  \texte{Débit de charge à travers une section du conducteur, compté dans le sens de la flèche de $i$.}
+  \formule{i=\frac{\dd q}{\dd t}}
+  \avec{$i$ en A, $q$ en C ; $1\ \mathrm{A}=1\ \mathrm{C\cdot s^{-1}}$. Des électrons qui vont vers la gauche font un courant positif vers la droite.}
+  \motscles{intensité, ampère, charge, débit}
+\end{fiche}
+
+\begin{fiche}{elec-tension}{Tension électrique}
+  \nature{définition}
+  \texte{Différence de potentiel entre deux points ; la flèche va de $B$ vers $A$.}
+  \formule{U_{AB}=V_A-V_B\qquad U_{AC}=U_{AB}+U_{BC}}
+  \avec{$U$ et $V$ en V ; seule la différence se mesure, $V=0$ à la masse par choix.}
+  \motscles{différence de potentiel, volt, masse, additivité}
+\end{fiche}
+
+\begin{fiche}{elec-conventions}{Conventions récepteur et générateur}
+  \nature{définition}
+  \texte{\textbf{Récepteur} : flèches de $u$ et $i$ de sens contraires ; $u\,i$ est la puissance reçue. \textbf{Générateur} : flèches de même sens ; $u\,i$ est la puissance fournie.}
+  \texte{Passer de l'une à l'autre change un signe : $u=R\,i$ devient $u=-R\,i$, $i=C\frac{\dd u}{\dd t}$ devient $i=-C\frac{\dd u}{\dd t}$.}
+  \dessin{Physique/elec_conventions}
+  \motscles{sens des flèches, puissance reçue, puissance fournie, signe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{elec-arqs}{Régime quasi stationnaire}
+  \nature{définition}
+  \texte{Le courant est le même au même instant tout le long d'une branche : la propagation est négligée. C'est le cadre de toutes les lois ci-dessus.}
+  \formule{\ell\ll\lambda=\frac{c}{f}\iff\frac{\ell}{c}\ll T}
+  \avec{$\ell$ taille du circuit, en m ; $c$ célérité des ondes électromagnétiques. À $50$ Hz : $\lambda=6\,000$ km ; à $1\ \mathrm{GHz}$ : $30$ cm.}
+  \motscles{ARQS, propagation, approximation, longueur d'onde}
+  \ajout
+\end{fiche}

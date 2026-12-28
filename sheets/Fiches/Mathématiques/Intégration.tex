@@ -1,0 +1,971 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Intégration}
+
+\Rubrique{Primitives}
+
+\begin{fiche}{primitive-usuelles}{Primitives usuelles}
+  \nature{formule}
+  \colonnes{Fonction}{Primitive}{Condition}
+  \ligne{Puissance, racine carrée}{x^{\alpha}}{\frac{x^{\alpha+1}}{\alpha+1}}{$\alpha\neq-1$ ; $\sqrt x$ : $\alpha=\frac12$}
+  \ligne{Inverse}{\frac1x}{\ln\abs{x}}{}
+  \ligne{Inverse du carré}{\frac{1}{x^2}}{-\frac1x}{}
+  \ligne{Inverse de la racine carrée}{\frac{1}{\sqrt x}}{2\sqrt x}{}
+  \ligne{Exponentielle}{\e^{ax}}{\frac{\e^{ax}}{a}}{$a\neq0$}
+  \ligne{Exponentielle de base b}{b^x}{\frac{b^x}{\ln b}}{$b>0$, $b\neq1$}
+  \ligne{Logarithme}{\ln x}{x\ln x-x}{}
+  \ligne{Cosinus}{\cos x}{\sin x}{}
+  \ligne{Sinus}{\sin x}{-\cos x}{}
+  \ligne{Tangente}{\tan x}{-\ln\abs{\cos x}}{}
+  \ligne{Cotangente}{\cotan x}{\ln\abs{\sin x}}{}
+  \ligne{Inverse du cosinus au carré}{\frac{1}{\cos^2x}}{\tan x}{aussi de $1+\tan^2x$}
+  \ligne{Inverse du sinus au carré}{\frac{1}{\sin^2x}}{-\cotan x}{aussi de $1+\cotan^2x$}
+  \ligne{Cosinus hyperbolique}{\ch x}{\sh x}{}
+  \ligne{Sinus hyperbolique}{\sh x}{\ch x}{}
+  \ligne{Tangente hyperbolique}{\th x}{\ln(\ch x)}{}
+  \ligne{Inverse du cosinus hyperbolique au carré}{\frac{1}{\ch^2x}}{\th x}{aussi de $1-\th^2x$}
+  \ligne{Inverse du sinus hyperbolique au carré}{\frac{1}{\sh^2x}}{-\frac{1}{\th x}}{}
+  \ligne{Vers arctangente}{\frac{1}{1+x^2}}{\arctan x}{}
+  \ligne{Vers argument tangente hyperbolique}{\frac{1}{1-x^2}}{\frac12\,\ln\abs{\frac{1+x}{1-x}}}{$\operatorname{argth}x$ si $\abs x<1$}
+  \ligne{Vers arcsinus}{\frac{1}{\sqrt{1-x^2}}}{\arcsin x}{ou $-\arccos x$}
+  \ligne{Vers argument sinus hyperbolique}{\frac{1}{\sqrt{x^2+1}}}{\ln\left(x+\sqrt{x^2+1}\right)}{$=\operatorname{argsh}x$}
+  \ligne{Vers argument cosinus hyperbolique}{\frac{1}{\sqrt{x^2-1}}}{\ln\abs{x+\sqrt{x^2-1}}}{$\operatorname{argch}x$ si $x>1$}
+  \texte{Chaque primitive est donnée à une constante près, et vaut sur tout intervalle où la fonction est définie.}
+  \voir{derivee-usuelles, primitive-definition, primitive-composees}
+  \motscles{tableau des primitives, intégrer, antidérivée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-suite}{Autres primitives à retrouver}
+  \nature{formule}
+  \colonnes{Fonction}{Primitive}{}
+  \ligne{Inverse du cosinus}{\frac{1}{\cos x}}{\ln\abs{\tan\!\left(\frac x2+\frac\pi4\right)}}{}
+  \ligne{Inverse du sinus}{\frac{1}{\sin x}}{\ln\abs{\tan\frac x2}}{}
+  \ligne{Cosinus au carré}{\cos^2x}{\frac x2+\frac{\sin2x}{4}}{}
+  \ligne{Sinus au carré}{\sin^2x}{\frac x2-\frac{\sin2x}{4}}{}
+  \ligne{Tangente au carré}{\tan^2x}{\tan x-x}{}
+  \ligne{Inverse du cosinus hyperbolique}{\frac{1}{\ch x}}{2\arctan(\e^x)}{}
+  \ligne{Inverse du sinus hyperbolique}{\frac{1}{\sh x}}{\ln\abs{\th\frac x2}}{}
+  \ligne{Cosinus hyperbolique au carré}{\ch^2x}{\frac{\sh2x}{4}+\frac x2}{}
+  \ligne{Sinus hyperbolique au carré}{\sh^2x}{\frac{\sh2x}{4}-\frac x2}{}
+  \ligne{Puissance et logarithme}{x^{\alpha}\ln x}{\frac{x^{\alpha+1}}{\alpha+1}\left(\ln x-\frac{1}{\alpha+1}\right)\qquad(\alpha\neq-1)}{}
+  \ligne{Arctangente}{\arctan x}{x\arctan x-\frac12\ln(1+x^2)}{}
+  \ligne{Arcsinus}{\arcsin x}{x\arcsin x+\sqrt{1-x^2}}{}
+  \ligne{Arccosinus}{\arccos x}{x\arccos x-\sqrt{1-x^2}}{}
+  \ligne{Argument sinus hyperbolique}{\operatorname{argsh}x}{x\operatorname{argsh}x-\sqrt{x^2+1}}{}
+  \ligne{Argument cosinus hyperbolique}{\operatorname{argch}x}{x\operatorname{argch}x-\sqrt{x^2-1}}{}
+  \ligne{Argument tangente hyperbolique}{\operatorname{argth}x}{x\operatorname{argth}x+\frac12\ln(1-x^2)}{}
+  \voir{primitive-inverse-cosinus, primitive-par-parties-cachee, integrale-produits-trigonometriques}
+  \motscles{sécante, linéariser, fonctions réciproques, primitives difficiles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-carres}{Primitives avec $x^2$ et $a^2$}
+  \nature{formule}
+  \colonnes{Fonction}{Primitive}{}
+  \ligne{Lorentzienne}{\frac{1}{x^2+a^2}}{\frac1a\arctan\frac xa}{}
+  \ligne{Différence de deux carrés}{\frac{1}{x^2-a^2}}{\frac{1}{2a}\ln\abs{\frac{x-a}{x+a}}}{}
+  \ligne{Lorentzienne au carré}{\frac{1}{(x^2+a^2)^2}}{\frac{1}{2a^2}\left(\frac{x}{x^2+a^2}+\frac1a\arctan\frac xa\right)}{}
+  \ligne{Inverse de racine, a carré moins x carré}{\frac{1}{\sqrt{a^2-x^2}}}{\arcsin\frac xa}{}
+  \ligne{Inverse de racine, x carré plus ou moins a carré}{\frac{1}{\sqrt{x^2\pm a^2}}}{\ln\abs{x+\sqrt{x^2\pm a^2}}}{}
+  \ligne{Racine, a carré moins x carré}{\sqrt{a^2-x^2}}{\frac x2\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin\frac xa}{}
+  \ligne{Racine, x carré plus ou moins a carré}{\sqrt{x^2\pm a^2}}{\frac x2\sqrt{x^2\pm a^2}\pm\frac{a^2}{2}\ln\abs{x+\sqrt{x^2\pm a^2}}}{}
+  \condition{$a>0$ ; prendre le même signe dans toute la ligne.}
+  \motscles{racine, arctangente, arcsinus, argsh, argch}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-composees}{Primitives de fonctions composées}
+  \nature{formule}
+  \colonnes{Forme}{Primitive}{Condition}
+  \ligne{Forme générale}{u'\,f(u)}{F(u)}{$F$ primitive de $f$}
+  \ligne{Fonction affine à l'intérieur}{f(ax+b)}{\frac1a\,F(ax+b)}{$a\neq0$}
+  \ligne{Puissance de u}{u'\,u^{\alpha}}{\frac{u^{\alpha+1}}{\alpha+1}}{$\alpha\neq-1$}
+  \ligne{Dérivée logarithmique}{\frac{u'}{u}}{\ln\abs u}{$u\neq0$}
+  \ligne{Inverse du carré de u}{\frac{u'}{u^2}}{-\frac1u}{$u\neq0$}
+  \ligne{Inverse de la racine de u}{\frac{u'}{\sqrt u}}{2\sqrt u}{$u>0$}
+  \ligne{Exponentielle de u}{u'\,\e^u}{\e^u}{}
+  \ligne{Cosinus de u}{u'\cos u}{\sin u}{}
+  \ligne{Sinus de u}{u'\sin u}{-\cos u}{}
+  \ligne{Arctangente de u}{\frac{u'}{1+u^2}}{\arctan u}{}
+  \ligne{Arcsinus de u}{\frac{u'}{\sqrt{1-u^2}}}{\arcsin u}{$\abs u<1$}
+  \voir{derivee-composees-usuelles, primitive-reconnaitre}
+  \motscles{u prime, composée, forme u'f(u)}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-trinome}{Primitive de l'inverse d'un trinôme}
+  \nature{formule}
+  \formule{\int\frac{\dd x}{a\,x^2+b\,x+c}=\begin{cases}\dfrac{1}{\sqrt\Delta}\,\ln\abs{\dfrac{2ax+b-\sqrt\Delta}{2ax+b+\sqrt\Delta}} & \text{si}\ \Delta>0\\[3mm] -\dfrac{2}{2ax+b} & \text{si}\ \Delta=0\\[3mm] \dfrac{2}{\sqrt{-\Delta}}\,\arctan\dfrac{2ax+b}{\sqrt{-\Delta}} & \text{si}\ \Delta<0\end{cases}}
+  \formule{\int\frac{\alpha x+\beta}{ax^2+bx+c}\,\dd x=\frac{\alpha}{2a}\,\ln\abs{ax^2+bx+c}+\left(\beta-\frac{\alpha b}{2a}\right)\int\frac{\dd x}{ax^2+bx+c}}
+  \avec{$\Delta=b^2-4ac$, $a\neq0$.}
+  \voir{primitive-forme-canonique, integrale-fraction-rationnelle}
+  \motscles{second degré, arctangente, discriminant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-exponentielle-produit}{Exponentielle par polynôme, par cosinus}
+  \nature{formule}
+  \formule{\int P(x)\,\e^{ax}\,\dd x=\e^{ax}\sum_{k=0}^{n}(-1)^k\,\frac{P^{(k)}(x)}{a^{k+1}}}
+  \formule{\int\e^{ax}\cos(bx)\,\dd x=\frac{\e^{ax}}{a^2+b^2}\,\big(a\cos(bx)+b\sin(bx)\big)}
+  \formule{\int\e^{ax}\sin(bx)\,\dd x=\frac{\e^{ax}}{a^2+b^2}\,\big(a\sin(bx)-b\cos(bx)\big)}
+  \avec{$P$ polynôme de degré $n$, $a\neq0$.}
+  \voir{primitive-exponentielle-complexe}
+  \motscles{exponentielle, polynôme, sinus amorti}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transformer une intégrale}
+
+\begin{fiche}{integrale-par-parties}{Intégration par parties}
+  \nature{formule}
+  \formule{\int_a^b u'(t)\,v(t)\,\dd t=\Big[u(t)\,v(t)\Big]_a^b-\int_a^b u(t)\,v'(t)\,\dd t}
+  \condition{$u$ et $v$ de classe $\mathcal{C}^1$ sur $[a\,;b]$.}
+  \texte{Répétée $n$ fois, $u$ et $v$ de classe $\mathcal{C}^n$ :}
+  \formule{\int_a^b u^{(n)}\,v=\left[\sum_{k=0}^{n-1}(-1)^k\,u^{(n-1-k)}\,v^{(k)}\right]_a^b+(-1)^n\int_a^b u\,v^{(n)}}
+  \voir{primitive-par-parties-cachee, integrale-generalisee-par-parties}
+  \motscles{IPP, par parties, crochet}
+\end{fiche}
+
+\begin{fiche}{integrale-changement-variable}{Changement de variable}
+  \nature{formule}
+  \formule{\int_{\varphi(a)}^{\varphi(b)}f(t)\,\dd t=\int_a^b f(\varphi(u))\,\varphi'(u)\,\dd u}
+  \texte{Poser $t=\varphi(u)$, remplacer $\dd t$ par $\varphi'(u)\,\dd u$, changer les bornes.}
+  \condition{$f$ continue sur un intervalle $J$, $\varphi:[a\,;b]\to J$ de classe $\mathcal{C}^1$. Pour revenir à une primitive, il faut aussi $\varphi$ bijective.}
+  \voir{integrale-changements-usuels, integrale-generalisee-changement-variable}
+  \motscles{substitution, poser, bornes}
+\end{fiche}
+
+\begin{fiche}{integrale-bornes-variables}{Dérivée quand les bornes varient}
+  \nature{formule}
+  \formule{\frac{\dd}{\dd x}\int_{u(x)}^{v(x)}f(t)\,\dd t=v'(x)\,f(v(x))-u'(x)\,f(u(x))}
+  \condition{$f$ continue sur un intervalle, $u$ et $v$ dérivables, à valeurs dans cet intervalle.}
+  \voir{integrale-parametre-bornes}
+  \motscles{bornes variables, dérivée d'une intégrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-theoreme-fondamental}{Théorème fondamental de l'analyse}
+  \nature{théorème}
+  \texte{$F$ est l'unique primitive de $f$ qui s'annule en $a$ :}
+  \formule{F(x)=\int_a^x f(t)\,\dd t\qquad F'(x)=f(x)}
+  \texte{Pour $G$ primitive quelconque de $f$ :}
+  \formule{\int_a^b f(t)\,\dd t=\Big[G(t)\Big]_a^b=G(b)-G(a)}
+  \condition{$f$ continue sur un intervalle qui contient $a$, $b$ et $x$.}
+  \voir{primitive-definition, taylor-reste-integral}
+  \motscles{primitive nulle en a, crochet, Newton-Leibniz}
+\end{fiche}
+
+\Rubrique{Aires, longueurs, volumes}
+
+\begin{fiche}{integrale-aire-entre-courbes}{Aire entre deux courbes}
+  \nature{formule}
+  \formule{\mathcal{A}=\int_a^b\abs{f(x)-g(x)}\,\dd x}
+  \texte{Couper $[a\,;b]$ aux points où les courbes se croisent, puis intégrer sur chaque morceau la fonction du haut moins celle du bas.}
+  \condition{$f$ et $g$ continues, $a\leq b$.}
+  \avec{$\mathcal{A}$ en unités d'aire.}
+  \dessin{Mathématiques/integrale_entre_courbes}
+  \motscles{aire, surface, unité d'aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-aire-polaire}{Aire en coordonnées polaires}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\mathcal{A}=\frac12\int_{\theta_1}^{\theta_2}r(\theta)^2\,\dd\theta}
+  \texte{Aire balayée par le rayon vecteur entre $\theta_1$ et $\theta_2$ : somme de secteurs d'aire $\frac12\,r^2\,\dd\theta$.}
+  \condition{$r$ continue, $\theta_1\leq\theta_2\leq\theta_1+2\pi$, $\theta$ en radians.}
+  \dessin{Mathématiques/integrale_polaire}
+  \motscles{aire balayée, secteur, loi des aires}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-longueur-arc}{Longueur d'un arc}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Courbe $y=f(x)$, puis courbe paramétrée, puis courbe polaire :}
+  \formule{L=\int_a^b\sqrt{1+f'(x)^2}\,\dd x}
+  \formule{L=\int_{t_1}^{t_2}\sqrt{x'(t)^2+y'(t)^2}\,\dd t}
+  \formule{L=\int_{\theta_1}^{\theta_2}\sqrt{r(\theta)^2+r'(\theta)^2}\,\dd\theta}
+  \condition{fonctions de classe $\mathcal{C}^1$ ; dans l'espace, ajouter $z'(t)^2$.}
+  \dessin{Mathématiques/integrale_longueur_arc}
+  \motscles{abscisse curviligne, arc, courbe paramétrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-revolution}{Volume par tranches, solide de révolution}
+  \nature{formule}
+  \texte{$S(x)$ aire de la section du solide par le plan d'abscisse $x$ :}
+  \formule{V=\int_a^b S(x)\,\dd x}
+  \texte{Révolution de $y=f(x)$ autour de $(Ox)$, volume et aire latérale :}
+  \formule{V=\pi\int_a^b f(x)^2\,\dd x}
+  \formule{\mathcal{A}=2\pi\int_a^b\abs{f(x)}\,\sqrt{1+f'(x)^2}\,\dd x}
+  \texte{Révolution autour de $(Oy)$ de la surface sous la courbe :}
+  \formule{V=2\pi\int_a^b x\,f(x)\,\dd x}
+  \condition{$f$ continue, de classe $\mathcal{C}^1$ pour l'aire ; pour la dernière, $0\leq a\leq b$ et $f\geq0$.}
+  \dessin{Mathématiques/integrale_revolution}
+  \motscles{volume, tranches, disques, aire latérale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-centre-surface}{Centre d'une surface plane}
+  \nature{formule}
+  \niveau{L2}
+  \formule{x_G=\frac{1}{\mathcal{A}}\int_a^b x\,f(x)\,\dd x\qquad y_G=\frac{1}{2\mathcal{A}}\int_a^b f(x)^2\,\dd x}
+  \avec{surface homogène comprise entre $y=0$ et $y=f(x)$, d'aire $\mathcal{A}=\int_a^bf(x)\,\dd x$.}
+  \condition{$f\geq0$ continue. Demi-disque de rayon $R$ posé sur son diamètre : $y_G=\frac{4R}{3\pi}$.}
+  \voir{variables-aire-volume}
+  \motscles{centre de masse, barycentre, demi-disque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-guldin}{Théorèmes de Guldin}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{Une surface plane d'aire $\mathcal{A}$, ou un arc plan de longueur $L$, fait un tour autour d'un axe de son plan qu'il ne traverse pas. Volume engendré, puis aire engendrée :}
+  \formule{V=2\pi\,d_G\,\mathcal{A}\qquad\mathcal{S}=2\pi\,d_G\,L}
+  \avec{$d_G$ distance à l'axe du centre de la surface, ou du centre de l'arc, homogènes.}
+  \voir{espace-volumes, integrale-centre-surface}
+  \motscles{Pappus, tore, volume engendré}
+  \ajout
+\end{fiche}
+
+\Rubrique{Intégrales à connaître}
+
+\begin{fiche}{integrale-gauss}{Intégrales avec une exponentielle}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Intégrale}{Valeur}{}
+  \ligne{Gauss}{\int_{-\infty}^{+\infty}\e^{-ax^2}\,\dd x}{\sqrt{\frac\pi a}}{}
+  \ligne{Gauss avec terme linéaire}{\int_{-\infty}^{+\infty}\e^{-ax^2+bx}\,\dd x}{\sqrt{\frac\pi a}\;\e^{b^2/(4a)}}{}
+  \ligne{Gauss, moment d'ordre 2}{\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x}{\frac{1}{2a}\sqrt{\frac\pi a}}{}
+  \ligne{Gauss, moments pairs}{\int_{-\infty}^{+\infty}x^{2n}\,\e^{-ax^2}\,\dd x}{\frac{(2n)!}{4^n\,n!}\,\frac{\sqrt\pi}{a^{n+1/2}}}{}
+  \ligne{Gauss, moments impairs}{\int_0^{+\infty}x^{2n+1}\,\e^{-ax^2}\,\dd x}{\frac{n!}{2\,a^{n+1}}\qquad\text{pour}\ n=0\ :\ \frac{1}{2a}}{}
+  \ligne{Exponentielle, puissance et exponentielle}{\int_0^{+\infty}t^n\,\e^{-at}\,\dd t}{\frac{n!}{a^{n+1}}\qquad\text{pour}\ n=0\ :\ \frac1a}{}
+  \ligne{Cosinus amorti}{\int_0^{+\infty}\e^{-at}\cos(bt)\,\dd t}{\frac{a}{a^2+b^2}}{}
+  \ligne{Sinus amorti}{\int_0^{+\infty}\e^{-at}\sin(bt)\,\dd t}{\frac{b}{a^2+b^2}}{}
+  \ligne{Bose, corps noir}{\int_0^{+\infty}\frac{t^{s-1}}{\e^t-1}\,\dd t}{\Gamma(s)\,\zeta(s)\qquad s=2\ :\ \frac{\pi^2}{6}\qquad s=4\ :\ \frac{\pi^4}{15}}{}
+  \ligne{Fermi}{\int_0^{+\infty}\frac{t^{s-1}}{\e^t+1}\,\dd t}{\left(1-2^{1-s}\right)\Gamma(s)\,\zeta(s)}{}
+  \condition{$a>0$, $n\in\N$, $s>1$ ; $b\in\R$, ou $b\in\C$ dans la deuxième ligne.}
+  \avec{$\zeta(s)=\sum_{n=1}^{+\infty}\frac{1}{n^s}$ ; $\Gamma$ fonction gamma, $\Gamma(n)=(n-1)!$.}
+  \voir{integrale-gauss-polaires, integrale-deriver-parametre, serie-fonctions-zeta}
+  \motscles{gaussienne, loi normale, Maxwell-Boltzmann, Planck, durée de vie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-valeurs}{Autres intégrales classiques}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Intégrale}{Valeur}{}
+  \ligne{Dirichlet, sinus cardinal}{\int_0^{+\infty}\frac{\sin t}{t}\,\dd t}{\frac\pi2}{}
+  \ligne{Sinus cardinal au carré}{\int_0^{+\infty}\frac{\sin^2t}{t^2}\,\dd t}{\frac\pi2}{}
+  \ligne{Fresnel}{\int_0^{+\infty}\cos(t^2)\,\dd t}{\frac12\sqrt{\frac\pi2}\qquad\text{de même}\ \int_0^{+\infty}\sin(t^2)\,\dd t}{}
+  \ligne{Lorentzienne}{\int_{-\infty}^{+\infty}\frac{\dd t}{t^2+a^2}}{\frac\pi a}{}
+  \ligne{Puissance de lorentzienne}{\int_{-\infty}^{+\infty}\frac{\dd t}{(t^2+a^2)^{n+1}}}{\frac{(2n)!}{4^n\,(n!)^2}\,\frac{\pi}{a^{2n+1}}}{}
+  \ligne{Un sur un plus t puissance alpha}{\int_0^{+\infty}\frac{\dd t}{1+t^\alpha}}{\frac{\pi/\alpha}{\sin(\pi/\alpha)}}{}
+  \ligne{Compléments}{\int_0^{+\infty}\frac{t^{s-1}}{1+t}\,\dd t}{\frac{\pi}{\sin(\pi s)}}{}
+  \ligne{Arcsinus}{\int_{-1}^{1}\frac{\dd t}{\sqrt{1-t^2}}}{\pi}{}
+  \ligne{Demi-disque}{\int_{-1}^{1}\sqrt{1-t^2}\,\dd t}{\frac\pi2}{}
+  \ligne{Puissance et logarithme}{\int_0^1t^\beta\,(\ln t)^n\,\dd t}{\frac{(-1)^n\,n!}{(\beta+1)^{n+1}}}{}
+  \ligne{Logarithme sur un moins t}{\int_0^1\frac{\ln t}{1-t}\,\dd t}{-\frac{\pi^2}{6}}{}
+  \ligne{Logarithme sur un plus t}{\int_0^1\frac{\ln t}{1+t}\,\dd t}{-\frac{\pi^2}{12}}{}
+  \ligne{Euler, logarithme du sinus}{\int_0^{\pi/2}\ln(\sin t)\,\dd t}{-\frac\pi2\ln2\qquad\text{de même avec}\ \ln(\cos t)}{}
+  \condition{$a>0$, $n\in\N$, $\alpha>1$, $0<s<1$, $\beta>-1$.}
+  \motscles{valeurs d'intégrales, diffraction, Euler, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-wallis}{Intégrales de Wallis}
+  \nature{formule}
+  \formule{W_n=\int_0^{\pi/2}\sin^nt\,\dd t=\int_0^{\pi/2}\cos^nt\,\dd t\qquad W_{n+2}=\frac{n+1}{n+2}\,W_n}
+  \formule{W_{2p}=\frac{\pi}{2}\prod_{k=1}^{p}\frac{2k-1}{2k}=\frac{(2p)!}{4^p\,(p!)^2}\,\frac\pi2}
+  \formule{W_{2p+1}=\prod_{k=1}^{p}\frac{2k}{2k+1}=\frac{4^p\,(p!)^2}{(2p+1)!}}
+  \formule{(n+1)\,W_n\,W_{n+1}=\frac\pi2\qquad W_n\underset{n\to+\infty}{\sim}\sqrt{\frac{\pi}{2n}}}
+  \avec{$W_0=\frac\pi2$, $W_1=1$, $W_2=\frac\pi4$, $W_3=\frac23$.}
+  \voir{integrale-recurrence}
+  \motscles{puissance de sinus, récurrence, factorielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-orthogonalite}{Orthogonalité des cosinus et des sinus}
+  \nature{formule}
+  \formule{\int_0^{2\pi}\cos(mx)\cos(nx)\,\dd x=\int_0^{2\pi}\sin(mx)\sin(nx)\,\dd x=\begin{cases}\pi & \text{si}\ m=n\\ 0 & \text{sinon}\end{cases}}
+  \formule{\int_0^{2\pi}\cos(mx)\sin(nx)\,\dd x=0\qquad\int_0^{2\pi}\e^{\ii(m-n)x}\,\dd x=\begin{cases}2\pi & \text{si}\ m=n\\ 0 & \text{sinon}\end{cases}}
+  \condition{$m$ et $n$ entiers naturels non nuls ; $m,n\in\Z$ pour l'exponentielle. Même résultat sur tout intervalle de longueur $2\pi$.}
+  \motscles{Fourier, produit scalaire, période, modes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-gamma-valeurs}{Fonction gamma : relations et valeurs}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\Gamma(x+1)=x\,\Gamma(x)\qquad\Gamma(n+1)=n!}
+  \formule{\Gamma\!\left(\tfrac12\right)=\sqrt\pi\qquad\Gamma\!\left(n+\tfrac12\right)=\frac{(2n)!}{4^n\,n!}\sqrt\pi}
+  \formule{\Gamma(x)\,\Gamma(1-x)=\frac{\pi}{\sin(\pi x)}\qquad(0<x<1)}
+  \formule{\Gamma^{(k)}(x)=\int_0^{+\infty}(\ln t)^k\,t^{x-1}\,\e^{-t}\,\dd t}
+  \formule{\Gamma(x+1)\underset{x\to+\infty}{\sim}\sqrt{2\pi x}\left(\frac{x}{\e}\right)^x\qquad\Gamma(x)\underset{x\to0^+}{\sim}\frac1x}
+  \condition{$x>0$, $n\in\N$, $k\in\N$.}
+  \voir{integrale-gamma, integrale-beta}
+  \motscles{Euler, factorielle, demi-entier, Stirling, compléments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-beta}{Fonction bêta d'Euler}
+  \nature{formule}
+  \niveau{L2}
+  \formule{B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}\,\dd t=\frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}}
+  \formule{B(p,q)=2\int_0^{\pi/2}(\sin\theta)^{2p-1}(\cos\theta)^{2q-1}\,\dd\theta}
+  \formule{\int_0^1t^m(1-t)^n\,\dd t=\frac{m!\,n!}{(m+n+1)!}}
+  \condition{$p,q>0$ ; $m$ et $n$ entiers naturels.}
+  \motscles{Euler, gamma, loi bêta}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-erreur-serie}{Fonction d'erreur : série, équivalent, valeurs}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\operatorname{erf}x=\frac{2}{\sqrt\pi}\sum_{n=0}^{+\infty}\frac{(-1)^n\,x^{2n+1}}{n!\,(2n+1)}\qquad1-\operatorname{erf}x\underset{x\to+\infty}{\sim}\frac{\e^{-x^2}}{x\sqrt\pi}}
+  \texte{$\operatorname{erf}1\approx0{,}843$ ; $\operatorname{erf}2\approx0{,}995$. Loi normale, à moins de $k$ écarts types : $\operatorname{erf}(k/\sqrt2)$.}
+  \voir{integrale-fonction-erreur}
+  \motscles{erf, erfc, gaussienne, loi normale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Intégrales de référence pour la convergence}
+
+\begin{fiche}{integrale-riemann}{Convergence : Riemann, Bertrand, logarithme, exponentielle}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Intégrale}{Converge si et seulement si}{Valeur}
+  \ligne{Riemann en 0}{\int_0^1\frac{\dd t}{t^\alpha}}{\alpha<1}{$\frac{1}{1-\alpha}$}
+  \ligne{Riemann en l'infini}{\int_1^{+\infty}\frac{\dd t}{t^\alpha}}{\alpha>1\qquad\text{de }0\text{ à }+\infty\ :\ \text{jamais}}{$\frac{1}{\alpha-1}$}
+  \ligne{Riemann en une borne finie b}{\int_a^b\frac{\dd t}{(b-t)^\alpha}}{\alpha<1}{$\frac{(b-a)^{1-\alpha}}{1-\alpha}$}
+  \ligne{Logarithme en 0}{\int_0^1\ln t\,\dd t}{\text{converge}}{$-1$}
+  \ligne{Exponentielle}{\int_0^{+\infty}\e^{-\alpha t}\,\dd t}{\alpha>0}{$\frac1\alpha$}
+  \ligne{Bertrand en l'infini}{\int_{\e}^{+\infty}\frac{\dd t}{t^\alpha\,(\ln t)^\beta}}{\alpha>1,\ \text{ou}\ \alpha=1\ \text{et}\ \beta>1}{$\frac{1}{\beta-1}$ si $\alpha=1$}
+  \ligne{Bertrand en 0}{\int_0^{1/\e}\frac{\dd t}{t^\alpha\,\abs{\ln t}^\beta}}{\alpha<1,\ \text{ou}\ \alpha=1\ \text{et}\ \beta>1}{$\frac{1}{\beta-1}$ si $\alpha=1$}
+  \dessin{Mathématiques/integrale_puissances}
+  \voir{integrale-generalisee, integrale-nature, integrale-comparaison}
+  \motscles{Riemann, Bertrand, puissance, critère, divergence}
+\end{fiche}
+
+\Rubrique{Intégrales à paramètre}
+
+\begin{fiche}{integrale-parametre-bornes}{Paramètre dans la fonction et dans les bornes}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\frac{\dd}{\dd x}\int_{u(x)}^{v(x)}f(x,t)\,\dd t=v'(x)\,f(x,v(x))-u'(x)\,f(x,u(x))+\int_{u(x)}^{v(x)}\frac{\dpar f}{\dpar x}(x,t)\,\dd t}
+  \condition{$f$ et $\frac{\dpar f}{\dpar x}$ continues par rapport au couple $(x,t)$, $u$ et $v$ de classe $\mathcal{C}^1$, bornes finies.}
+  \motscles{règle de Leibniz, bornes variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-continuite}{Continuité sous l'intégrale}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{$g:x\mapsto\int_Jf(x,t)\,\dd t$ est définie et continue sur $I$ si :}
+  \texte{\textbf{1.} pour tout $t\in J$, $x\mapsto f(x,t)$ est continue sur $I$ ;}
+  \texte{\textbf{2.} pour tout $x\in I$, $t\mapsto f(x,t)$ est continue par morceaux sur $J$ ;}
+  \texte{\textbf{3.} \textbf{domination} : pour tout segment $K\subset I$, il existe $\varphi_K$ intégrable sur $J$ telle que}
+  \formule{\forall(x,t)\in K\times J,\quad\abs{f(x,t)}\leq\varphi_K(t)}
+  \texte{$\varphi_K$ ne dépend pas de $x$ ; un même majorant $\varphi$ valable sur $I$ entier convient aussi. On échange alors limite et intégrale, $x_0\in I$ :}
+  \formule{\lim_{x\to x_0}\int_J f(x,t)\,\dd t=\int_J f(x_0,t)\,\dd t=\int_J\lim_{x\to x_0}f(x,t)\,\dd t}
+  \voir{serie-fonctions-convergence-dominee}
+  \motscles{domination, interversion, segment}
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-segment}{Continuité, intégration sur un segment}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{f\ \text{continue sur}\ I\times[a\,;b]\implies x\mapsto\int_a^b f(x,t)\,\dd t\ \text{continue sur}\ I}
+  \texte{La domination est automatique : pour tout segment $[c\,;d]\subset I$, $f$ est continue sur le fermé borné $[c\,;d]\times[a\,;b]$, donc bornée, et une constante est intégrable sur $[a\,;b]$.}
+  \formule{\exists M\geq0,\quad\forall(x,t)\in[c\,;d]\times[a\,;b],\quad\abs{f(x,t)}\leq M}
+  \condition{$f$ continue par rapport au \textbf{couple} $(x,t)$, $I$ intervalle quelconque.}
+  \voir{variables-ferme-borne}
+  \motscles{majoration, borne, fermé borné}
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-derivation}{Dérivation sous l'intégrale}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{g(x)=\int_Jf(x,t)\,\dd t\implies g'(x)=\int_J\frac{\dpar f}{\dpar x}(x,t)\,\dd t}
+  \texte{$g$ est de classe $\mathcal{C}^1$ sur $I$ si :}
+  \texte{\textbf{1.} pour tout $t\in J$, $x\mapsto f(x,t)$ est de classe $\mathcal{C}^1$ sur $I$ ;}
+  \texte{\textbf{2.} pour tout $x\in I$, $t\mapsto f(x,t)$ est intégrable et $t\mapsto\frac{\dpar f}{\dpar x}(x,t)$ continue par morceaux sur $J$ ;}
+  \texte{\textbf{3.} \textbf{domination de la dérivée} : pour tout segment $K\subset I$, il existe $\varphi_K$ intégrable sur $J$ telle que}
+  \formule{\forall(x,t)\in K\times J,\quad\abs{\frac{\dpar f}{\dpar x}(x,t)}\leq\varphi_K(t)}
+  \texte{La domination porte sur $\frac{\dpar f}{\dpar x}$, pas sur $f$. Elle est automatique si $J$ est un segment et si $\frac{\dpar f}{\dpar x}$ est continue sur $I\times J$.}
+  \voir{integrale-deriver-parametre}
+  \motscles{Leibniz, dériver sous l'intégrale, domination}
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-classe-n}{Classe $\mathcal{C}^n$ sous l'intégrale}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{g^{(k)}(x)=\int_J\frac{\dpar^kf}{\dpar x^k}(x,t)\,\dd t\qquad0\leq k\leq n}
+  \condition{$x\mapsto f(x,t)$ de classe $\mathcal{C}^n$ sur $I$ ; pour $k<n$, $t\mapsto\frac{\dpar^kf}{\dpar x^k}(x,t)$ intégrable sur $J$ ; pour $k=n$, continue par morceaux et dominée sur tout segment de $I$.}
+  \motscles{dérivées successives, domination, classe infinie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-parametre}{Intégrale à paramètre}
+  \nature{définition}
+  \niveau{L2}
+  \formule{g(x)=\int_J f(x,t)\,\dd t\qquad x\in I}
+  \avec{$x$ paramètre, $t$ variable d'intégration, $f:I\times J\to\K$, $I$ et $J$ intervalles.}
+  \motscles{paramètre, fonction définie par une intégrale}
+\end{fiche}
+
+\Rubrique{Calcul approché}
+
+\begin{fiche}[large]{integrale-methodes-numeriques}{Point milieu, trapèzes, Simpson}
+  \nature{formule}
+  \colonnes{Méthode}{Valeur approchée}{Erreur, au plus}
+  \ligne{Point milieu, rectangles}{\text{Point milieu}}{R_n=h\sum_{k=0}^{n-1}f(m_k)}{$\frac{(b-a)^3}{24\,n^2}\,M_2$}
+  \ligne{Trapèzes}{\text{Trapèzes}}{T_n=h\sum_{k=0}^{n-1}\frac{f(x_k)+f(x_{k+1})}{2}}{$\frac{(b-a)^3}{12\,n^2}\,M_2$}
+  \ligne{Simpson}{\text{Simpson}}{S_n=\frac h6\sum_{k=0}^{n-1}\left(f(x_k)+4\,f(m_k)+f(x_{k+1})\right)}{$\frac{(b-a)^5}{2880\,n^4}\,M_4$}
+  \avec{$h=\frac{b-a}{n}$ pas ; $x_k=a+k\,h$ ; $m_k=\frac{x_k+x_{k+1}}{2}$ ; $M_j=\sup_{[a\,;b]}\abs{f^{(j)}}$.}
+  \condition{$f$ de classe $\mathcal{C}^2$ (point milieu, trapèzes) ou $\mathcal{C}^4$ (Simpson).}
+  \texte{Exacts jusqu'au degré $1$ (point milieu, trapèzes) et $3$ (Simpson). $S_n=\frac{2R_n+T_n}{3}$.}
+  \dessin{Mathématiques/integrale_methodes_numeriques}
+  \motscles{méthode des rectangles, quadrature, erreur, intégration numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-somme-riemann}{Sommes de Riemann}
+  \nature{théorème}
+  \formule{\frac{b-a}{n}\sum_{k=0}^{n-1}f\!\left(a+k\,\frac{b-a}{n}\right)\xrightarrow[n\to+\infty]{}\int_a^b f(t)\,\dd t}
+  \texte{Sur $[0\,;1]$ :}
+  \formule{\frac1n\sum_{k=0}^{n-1}f\!\left(\frac kn\right)\xrightarrow[n\to+\infty]{}\int_0^1 f(t)\,\dd t}
+  \condition{$f$ continue sur $[a\,;b]$. Même limite pour $k$ de $1$ à $n$.}
+  \texte{Si $f$ est de classe $\mathcal{C}^1$, l'erreur est au plus $\frac{(b-a)^2}{2n}\,\sup_{[a\,;b]}\abs{f'}$.}
+  \dessin{Mathématiques/integrale_somme_riemann}
+  \voir{integrale-limite-somme}
+  \motscles{somme de Riemann, limite de somme, rectangles, pas}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{primitive-reconnaitre}{Reconnaître $u'\,f(u)$}
+  \nature{méthode}
+  \texte{Avant tout calcul, chercher une fonction $u$ dont la dérivée est en facteur, à une constante près.}
+  \colonnes{Fonction}{Écriture}{Primitive}
+  \ligne{x sur un plus x carré}{\frac{x}{1+x^2}}{\frac12\,\frac{u'}{u}\qquad u=1+x^2}{$\frac12\ln(1+x^2)$}
+  \ligne{Logarithme sur x}{\frac{\ln x}{x}}{u'\,u\qquad u=\ln x}{$\frac12(\ln x)^2$}
+  \ligne{Un sur x logarithme de x}{\frac{1}{x\ln x}}{\frac{u'}{u}\qquad u=\ln x}{$\ln\abs{\ln x}$}
+  \ligne{Tangente}{\tan x}{-\frac{u'}{u}\qquad u=\cos x}{$-\ln\abs{\cos x}$}
+  \ligne{x exponentielle de moins x carré}{x\,\e^{-x^2}}{-\frac12\,u'\,\e^u\qquad u=-x^2}{$-\frac12\,\e^{-x^2}$}
+  \ligne{x sur racine}{\frac{x}{\sqrt{1-x^2}}}{-\frac12\,\frac{u'}{\sqrt u}\qquad u=1-x^2}{$-\sqrt{1-x^2}$}
+  \voir{primitive-composees}
+  \motscles{forme composée, à vue, dérivée en facteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-inverse-cosinus}{Primitives de $1/\cos x$ et $1/\sin x$}
+  \nature{méthode}
+  \texte{Multiplier haut et bas par $\cos x$, faire apparaître $\cos^2x=1-\sin^2x$, puis poser $u=\sin x$.}
+  \formule{\int\frac{\dd x}{\cos x}=\int\frac{\cos x\,\dd x}{1-\sin^2x}=\int\frac{\dd u}{1-u^2}=\frac12\ln\frac{1+\sin x}{1-\sin x}}
+  \texte{De même avec $\sin x$ et $u=\cos x$ :}
+  \formule{\int\frac{\dd x}{\sin x}=\int\frac{\sin x\,\dd x}{1-\cos^2x}=\frac12\ln\frac{1-\cos x}{1+\cos x}}
+  \voir{primitive-suite}
+  \motscles{sécante, multiplier haut et bas, u = sin x}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-inverse-ch}{Primitive de $1/\ch x$}
+  \nature{méthode}
+  \texte{Poser $u=\e^x$, ou multiplier haut et bas par $\ch x$ et poser $u=\sh x$. Les deux résultats diffèrent d'une constante.}
+  \formule{\int\frac{\dd x}{\ch x}=\int\frac{2\,\e^x\,\dd x}{\e^{2x}+1}=2\arctan(\e^x)\qquad\int\frac{\ch x\,\dd x}{1+\sh^2x}=\arctan(\sh x)}
+  \formule{2\arctan(\e^x)=\arctan(\sh x)+\frac\pi2}
+  \motscles{hyperbolique, u = exp x, fraction en exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-par-parties-cachee}{Primitives de $\ln x$ et $\arctan x$}
+  \nature{méthode}
+  \texte{Écrire $f=1\times f$ et intégrer par parties : on intègre $1$, on dérive $f$, dont la dérivée est plus simple.}
+  \formule{\int\ln x\,\dd x=x\ln x-\int x\cdot\frac1x\,\dd x=x\ln x-x}
+  \formule{\int\arctan x\,\dd x=x\arctan x-\int\frac{x}{1+x^2}\,\dd x=x\arctan x-\frac12\ln(1+x^2)}
+  \texte{Ordre pour choisir la fonction à dériver : logarithme, fonction réciproque, polynôme ; à intégrer : exponentielle, cosinus, sinus.}
+  \voir{integrale-par-parties}
+  \motscles{par parties, facteur 1, que dériver}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-exponentielle-complexe}{Primitive de $\e^{ax}\cos(bx)$}
+  \nature{méthode}
+  \texte{Passer en complexe : $\e^{ax}\cos(bx)$ est la partie réelle de $\e^{(a+\ii b)x}$, qui s'intègre à vue. La partie imaginaire donne le sinus.}
+  \formule{\int\e^{(a+\ii b)x}\,\dd x=\frac{\e^{(a+\ii b)x}}{a+\ii b}=\frac{(a-\ii b)\,\e^{ax}}{a^2+b^2}\,\big(\cos(bx)+\ii\sin(bx)\big)}
+  \formule{\int\e^x\cos x\,\dd x=\frac{\e^x}{2}\,(\cos x+\sin x)}
+  \texte{Autre voie : deux intégrations par parties, l'intégrale de départ revient et on la résout comme une inconnue.}
+  \voir{primitive-exponentielle-produit}
+  \motscles{complexe, partie réelle, deux fois par parties}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-produits-trigonometriques}{Primitive de $\cos^px\,\sin^qx$}
+  \nature{méthode}
+  \texte{\textbf{Un exposant impair} : garder un facteur pour $\dd u$, exprimer le reste par $\cos^2+\sin^2=1$. $p$ impair, $u=\sin x$ ; $q$ impair, $u=\cos x$.}
+  \formule{\int\cos^3x\,\dd x=\int(1-\sin^2x)\cos x\,\dd x=\sin x-\frac{\sin^3x}{3}}
+  \texte{\textbf{Deux exposants pairs} : linéariser, par $\cos x=\frac{\e^{\ii x}+\e^{-\ii x}}{2}$ et le binôme.}
+  \formule{\cos^4x=\frac{\cos4x+4\cos2x+3}{8}\qquad\int\cos^4x\,\dd x=\frac{\sin4x}{32}+\frac{\sin2x}{4}+\frac{3x}{8}}
+  \motscles{linéarisation, puissances de cosinus, Euler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-changements-usuels}{Racines : quel changement de variable}
+  \nature{méthode}
+  \colonnes{On voit}{On pose}{On obtient}
+  \ligne{Racine de a carré moins x carré}{\sqrt{a^2-x^2}}{x=a\sin t,\quad t\in\left[-\frac\pi2\,;\frac\pi2\right]}{$\sqrt{a^2-x^2}=a\cos t$}
+  \ligne{Racine de x carré plus a carré}{\sqrt{x^2+a^2}}{x=a\sh t}{$\sqrt{x^2+a^2}=a\ch t$}
+  \ligne{Racine de x carré moins a carré}{\sqrt{x^2-a^2}}{x=\pm a\ch t,\quad t\geq0}{$\sqrt{x^2-a^2}=a\sh t$}
+  \ligne{x carré plus a carré, sans racine}{x^2+a^2}{x=a\tan t,\quad t\in\left]-\frac\pi2\,;\frac\pi2\right[}{$x^2+a^2=\frac{a^2}{\cos^2t}$}
+  \ligne{Racine d'une fraction ou de x}{\sqrt{\frac{\alpha x+\beta}{\gamma x+\delta}}}{u=\text{la racine entière}}{une fraction en $u$}
+  \condition{$a>0$.}
+  \texte{Exemples :}
+  \formule{\int_0^1\sqrt{1-x^2}\,\dd x=\int_0^{\pi/2}\cos^2t\,\dd t=\frac\pi4\qquad\int\frac{\sqrt x}{1+x}\,\dd x=2\sqrt x-2\arctan\sqrt x}
+  \motscles{substitution trigonométrique, substitution hyperbolique, racine carrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-tangente-moitie}{Fraction en $\cos x$ et $\sin x$ : $t=\tan(x/2)$}
+  \nature{méthode}
+  \texte{Marche toujours sur $\left]-\pi\,;\pi\right[$ : il reste une fraction rationnelle en $t$.}
+  \formule{\cos x=\frac{1-t^2}{1+t^2}\qquad\sin x=\frac{2t}{1+t^2}\qquad\tan x=\frac{2t}{1-t^2}\qquad\dd x=\frac{2\,\dd t}{1+t^2}}
+  \formule{\int\frac{\dd x}{2+\cos x}=\int\frac{2\,\dd t}{3+t^2}=\frac{2}{\sqrt3}\arctan\left(\frac{1}{\sqrt3}\tan\frac x2\right)}
+  \voir{integrale-bioche}
+  \motscles{tangente de l'angle moitié, fraction trigonométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-bioche}{Règles de Bioche}
+  \nature{méthode}
+  \texte{Fraction $f(x)$ en $\cos x$ et $\sin x$ : regarder ce qui laisse $f(x)\,\dd x$ inchangé, \textbf{$\dd x$ compris} ($\dd x$ devient $-\dd x$ dans les deux premiers cas).}
+  \colonnes{Changement}{Poser}{Exemple}
+  \ligne{x en moins x}{x\mapsto-x}{t=\cos x}{$\int\frac{\sin x}{1+\cos^2x}\,\dd x$}
+  \ligne{x en pi moins x}{x\mapsto\pi-x}{t=\sin x}{$\int\frac{\dd x}{\cos x}$}
+  \ligne{x en pi plus x}{x\mapsto\pi+x}{t=\tan x}{$\int\frac{\dd x}{1+\cos^2x}$}
+  \ligne{Deux des trois}{\text{deux des trois}}{t=\cos2x}{$\int\frac{\dd x}{\tan x}$}
+  \ligne{Aucun}{\text{aucun}}{t=\tan\frac x2}{$\int\frac{\dd x}{2+\sin x}$}
+  \formule{\int\frac{\dd x}{1+\cos^2x}=\int\frac{\dd t}{2+t^2}=\frac{1}{\sqrt2}\arctan\left(\frac{\tan x}{\sqrt2}\right)\quad\text{sur}\ \left]-\frac\pi2\,;\frac\pi2\right[}
+  \motscles{cosinus, sinus, invariance, changement de variable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-fraction-rationnelle}{Fraction rationnelle : éléments simples}
+  \nature{méthode}
+  \texte{Division euclidienne, décomposition en éléments simples, puis intégration terme à terme.}
+  \formule{\frac{P(x)}{Q(x)}=E(x)+\sum_{i}\sum_{j=1}^{m_i}\frac{a_{ij}}{(x-x_i)^j}+\sum_{i}\sum_{j=1}^{n_i}\frac{b_{ij}\,x+c_{ij}}{(x^2+p_i\,x+q_i)^j}}
+  \avec{$E$ quotient de $P$ par $Q$ ; $x_i$ pôle réel d'ordre $m_i$ ; $x^2+p_i\,x+q_i$ facteur sans racine réelle, d'ordre $n_i$. Pôle simple : $a_{i1}=\frac{P(x_i)}{Q'(x_i)}$.}
+  \formule{\int\frac{\dd x}{x\,(x^2+1)}=\int\left(\frac1x-\frac{x}{x^2+1}\right)\dd x=\ln\abs x-\frac12\ln(x^2+1)}
+  \voir{primitive-trinome}
+  \motscles{pôle, décomposition, résidu, quotient de polynômes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-forme-canonique}{Trinôme : mettre sous forme canonique}
+  \nature{méthode}
+  \texte{Écrire $x^2+px+q=\left(x+\frac p2\right)^2+q-\frac{p^2}{4}$, puis poser $u=x+\frac p2$ : on retombe sur $u^2\pm a^2$.}
+  \formule{\int\frac{\dd x}{x^2+x+1}=\int\frac{\dd u}{u^2+\frac34}=\frac{2}{\sqrt3}\arctan\frac{2x+1}{\sqrt3}}
+  \formule{\int\frac{\dd x}{\sqrt{2x-x^2}}=\int\frac{\dd u}{\sqrt{1-u^2}}=\arcsin(x-1)}
+  \voir{primitive-carres, primitive-trinome}
+  \motscles{second degré, compléter le carré, racine d'un trinôme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{primitive-lorentzienne-carre}{Primitive de $1/(1+x^2)^2$}
+  \nature{méthode}
+  \texte{Écrire $1=(1+x^2)-x^2$, puis intégrer par parties $x\cdot\frac{x}{(1+x^2)^2}$.}
+  \formule{\int\frac{\dd x}{(1+x^2)^2}=\int\frac{\dd x}{1+x^2}-\int\frac{x^2\,\dd x}{(1+x^2)^2}=\frac12\arctan x+\frac{x}{2\,(1+x^2)}}
+  \texte{Même astuce pour descendre de $\frac{1}{(1+x^2)^{n+1}}$ à $\frac{1}{(1+x^2)^n}$. Autre voie : $x=\tan t$.}
+  \motscles{faire apparaître le dénominateur, récurrence, arctangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-recurrence}{Suite d'intégrales $I_n$}
+  \nature{méthode}
+  \texte{Intégrer par parties pour relier $I_{n+1}$, ou $I_{n+2}$, à $I_n$. Pour Wallis, isoler un $\sin t$ et remplacer $\cos^2$ par $1-\sin^2$ :}
+  \formule{W_{n+2}=\int_0^{\pi/2}\sin^{n+1}t\,\sin t\,\dd t=(n+1)\int_0^{\pi/2}\sin^nt\,\cos^2t\,\dd t=(n+1)\,(W_n-W_{n+2})}
+  \texte{Autre exemple, $I_n=\int_0^1t^n\,\e^{-t}\,\dd t$ :}
+  \formule{I_{n+1}=(n+1)\,I_n-\frac1\e\qquad I_0=1-\frac1\e}
+  \voir{integrale-wallis}
+  \motscles{dépend de n, relation de récurrence, Wallis}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-symetrie}{Retourner l'intervalle : $x\mapsto a+b-x$}
+  \nature{méthode}
+  \texte{Écrire l'intégrale des deux façons, puis additionner : le quotient se simplifie souvent.}
+  \formule{\int_a^bf(x)\,\dd x=\int_a^bf(a+b-x)\,\dd x}
+  \formule{I=\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,\dd x=\int_0^{\pi/2}\frac{\cos x}{\cos x+\sin x}\,\dd x\implies2I=\frac\pi2,\quad I=\frac\pi4}
+  \motscles{symétrie, changement de variable, additionner}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-inversion}{Changer $x$ en $1/x$}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Sur $\left]0\,;+\infty\right[$, poser $x=1/u$, puis additionner les deux écritures. Avec $v=x-\frac1x$ :}
+  \formule{I=\int_0^{+\infty}\frac{\dd x}{1+x^4}=\int_0^{+\infty}\frac{x^2\,\dd x}{1+x^4}\implies2I=\int_{-\infty}^{+\infty}\frac{\dd v}{v^2+2},\quad I=\frac{\pi}{2\sqrt2}}
+  \formule{\int_0^{+\infty}\frac{\ln x}{1+x^2}\,\dd x=-\int_0^{+\infty}\frac{\ln x}{1+x^2}\,\dd x=0}
+  \motscles{inverse, symétrie, additionner}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-gauss-polaires}{Intégrale de Gauss par les polaires}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Élever au carré, passer à une intégrale double, puis aux coordonnées polaires, où $r$ fournit la dérivée manquante.}
+  \formule{\left(\int_{-\infty}^{+\infty}\e^{-x^2}\,\dd x\right)^{\!2}=\iint_{\R^2}\e^{-x^2-y^2}\,\dd x\,\dd y=\int_0^{2\pi}\dd\theta\int_0^{+\infty}r\,\e^{-r^2}\,\dd r=\pi}
+  \voir{variables-changement-variables, integrale-gauss}
+  \motscles{gaussienne, carré, intégrale double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-deriver-parametre}{Dériver par rapport à un paramètre}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Introduire un paramètre, dériver sous le signe $\int$, et lire de nouvelles intégrales sans les calculer.}
+  \formule{\int_{-\infty}^{+\infty}\e^{-ax^2}\,\dd x=\sqrt{\frac\pi a}\implies\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x=-\frac{\dd}{\dd a}\sqrt{\frac\pi a}=\frac{1}{2a}\sqrt{\frac\pi a}}
+  \formule{\int_0^{+\infty}\e^{-at}\,\dd t=\frac1a\implies\int_0^{+\infty}t^n\,\e^{-at}\,\dd t=(-1)^n\,\frac{\dd^n}{\dd a^n}\left(\frac1a\right)=\frac{n!}{a^{n+1}}}
+  \texte{Ou le paramètre fait disparaître le dénominateur, $x>0$ :}
+  \formule{g(x)=\int_0^{+\infty}\frac{\sin t}{t}\,\e^{-xt}\,\dd t\implies g'(x)=\frac{-1}{1+x^2}\implies g(x)=\frac\pi2-\arctan x}
+  \voir{integrale-parametre-derivation}
+  \motscles{Feynman, moments, sous le signe intégral}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-limite-somme}{Limite d'une somme par une intégrale}
+  \nature{méthode}
+  \texte{Mettre $\frac1n$ en facteur et faire apparaître $\frac kn$ : c'est une somme de Riemann sur $[0\,;1]$.}
+  \formule{\sum_{k=1}^{n}\frac{1}{n+k}=\frac1n\sum_{k=1}^{n}\frac{1}{1+\frac kn}\xrightarrow[n\to+\infty]{}\int_0^1\frac{\dd t}{1+t}=\ln2}
+  \texte{Un produit : prendre d'abord le logarithme.}
+  \voir{integrale-somme-riemann}
+  \motscles{somme de Riemann, limite d'une suite, k sur n, facteur 1 sur n, ln 2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-nature}{Nature d'une intégrale généralisée}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{\textbf{1.} Repérer les bornes à problème, couper s'il y en a deux. \textbf{2.} Fonction de signe constant près de la borne : équivalent, comparaison, ou $t^\alpha f(t)$. \textbf{3.} Sinon : convergence absolue. \textbf{4.} Sinon : intégration par parties, pour gagner une puissance.}
+  \formule{\int_1^{+\infty}\frac{\sin t}{t}\,\dd t=\cos1-\int_1^{+\infty}\frac{\cos t}{t^2}\,\dd t\qquad\abs{\frac{\cos t}{t^2}}\leq\frac{1}{t^2}\ :\ \text{converge}}
+  \voir{integrale-riemann, integrale-equivalents, integrale-regle-puissances}
+  \motscles{convergence, étudier, démarche}
+  \ajout
+\end{fiche}
+
+\Rubrique{Propriétés sur un segment}
+
+\begin{fiche}{integrale-proprietes}{Propriétés générales}
+  \nature{propriété}
+  \texte{\textbf{Linéarité}, \textbf{relation de Chasles} ($c$ peut être hors de $[a\,;b]$) :}
+  \formule{\int_a^b(\lambda f+g)=\lambda\int_a^b f+\int_a^b g\qquad\int_a^b f=\int_a^c f+\int_c^b f}
+  \texte{\textbf{Positivité}, \textbf{croissance}, si $a\leq b$ :}
+  \formule{f\geq0\implies\int_a^b f\geq0\qquad f\leq g\implies\int_a^b f\leq\int_a^b g}
+  \texte{\textbf{Inégalité triangulaire}, si $a\leq b$ :}
+  \formule{\abs{\int_a^b f}\leq\int_a^b\abs{f}}
+  \condition{$f$ et $g$ continues par morceaux, $\lambda$ constante.}
+  \texte{L'intégrale d'un produit n'est pas le produit des intégrales.}
+  \motscles{linéarité, Chasles, positivité, croissance, inégalité triangulaire}
+\end{fiche}
+
+\begin{fiche}{integrale-nullite}{Intégrale nulle}
+  \nature{propriété}
+  \formule{\int_a^b f=0\iff f=0\ \text{sur}\ [a\,;b]}
+  \condition{$a<b$, $f$ continue et de signe constant sur $[a\,;b]$.}
+  \texte{Les deux hypothèses comptent : $\int_0^{2\pi}\sin t\,\dd t=0$ sans que $\sin$ soit nulle.}
+  \motscles{nullité, positive et continue, stricte positivité}
+\end{fiche}
+
+\begin{fiche}{integrale-formule-moyenne}{Formule de la moyenne}
+  \nature{théorème}
+  \texte{Il existe $c\in[a\,;b]$ tel que}
+  \formule{\int_a^b f(t)\,g(t)\,\dd t=f(c)\int_a^b g(t)\,\dd t}
+  \condition{$f$ continue ; $g$ continue de signe constant sur $[a\,;b]$. Avec $g=1$ : $f$ atteint sa valeur moyenne.}
+  \voir{integrale-valeur-moyenne}
+  \motscles{théorème de la moyenne, valeur atteinte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{integrale-parite-periodicite}{Parité et périodicité}
+  \nature{propriété}
+  \formule{\text{paire : }\int_{-a}^{a}f=2\int_0^a f\qquad\text{impaire : }\int_{-a}^{a}f=0}
+  \formule{\text{de période }T\text{ : }\int_{a+T}^{b+T}f=\int_a^b f\qquad\int_a^{a+T}f=\int_0^T f}
+  \condition{$f$ continue par morceaux sur les intervalles écrits.}
+  \dessin{Mathématiques/integrale_parite}
+  \motscles{fonction paire, fonction impaire, période, symétrie}
+\end{fiche}
+
+\begin{fiche}{integrale-cauchy-schwarz}{Inégalités de Cauchy-Schwarz et de Minkowski}
+  \nature{théorème}
+  \formule{\abs{\int_a^b f\,g}\leq\sqrt{\int_a^b f^2}\;\sqrt{\int_a^b g^2}}
+  \formule{\sqrt{\int_a^b(f+g)^2}\leq\sqrt{\int_a^b f^2}+\sqrt{\int_a^b g^2}}
+  \condition{$f$ et $g$ réelles et continues, $a<b$ ; à valeurs complexes, prendre $\abs{f}^2$ et $\abs{g}^2$.}
+  \texte{Égalité dans la première si et seulement si $f$ et $g$ sont proportionnelles.}
+  \motscles{produit scalaire de fonctions, norme quadratique, majorer une intégrale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Convergence des intégrales généralisées}
+
+\begin{fiche}{integrale-comparaison}{Comparaison de fonctions positives}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\int_I g\ \text{converge}\implies\int_I f\ \text{converge}\quad\text{et}\quad\int_I f\leq\int_I g}
+  \formule{\int_I f\ \text{diverge}\implies\int_I g\ \text{diverge}}
+  \condition{$0\leq f\leq g$ sur $I$, $f$ et $g$ continues par morceaux. Pour la seule nature, l'inégalité près de la borne à problème suffit.}
+  \texte{Fonction positive : l'intégrale converge si et seulement si $x\mapsto\int_a^x f$ est majorée.}
+  \motscles{majoration, minoration, positive, nature}
+\end{fiche}
+
+\begin{fiche}{integrale-equivalents}{Équivalents}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{f(t)\underset{t\to b^-}{\sim}g(t)\implies\int_a^b f\ \text{et}\ \int_a^b g\ \text{sont de même nature}}
+  \condition{$f$ et $g$ continues par morceaux sur $[a\,;b[$, de signe constant près de $b$.}
+  \texte{Faux sans le signe constant : $\frac{\sin t}{\sqrt t}\underset{t\to+\infty}{\sim}\frac{\sin t}{\sqrt t}+\frac{\sin^2t}{t}$, mais la première converge et la seconde diverge.}
+  \motscles{équivalent, même nature, signe constant}
+\end{fiche}
+
+\begin{fiche}{integrale-absolue-convergence}{Absolue convergence}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\int_I\abs{f}\ \text{converge}\implies\int_I f\ \text{converge}\quad\text{et}\quad\abs{\int_I f}\leq\int_I\abs{f}}
+  \condition{$f:I\to\K$ continue par morceaux ; réciproque fausse.}
+  \texte{Fonction de signe constant : converger et converger absolument reviennent au même.}
+  \voir{integrale-fonction-integrable, integrale-semi-convergence}
+  \motscles{absolument convergente, inégalité triangulaire}
+\end{fiche}
+
+\begin{fiche}{integrale-domination}{Lemme de domination}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\forall t\in I,\ \abs{f(t)}\leq\varphi(t)\quad\text{et}\quad\varphi\ \text{intégrable sur}\ I\implies f\ \text{intégrable sur}\ I}
+  \condition{$f:I\to\K$ et $\varphi:I\to\R_+$ continues par morceaux.}
+  \motscles{dominée, majorant intégrable}
+\end{fiche}
+
+\begin{fiche}{integrale-petit-o-grand-o}{Comparaison par $o$ et $O$}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{f\underset{b^-}{=}o(g)\ \text{ou}\ f\underset{b^-}{=}O(g),\quad g\ \text{intégrable}\implies f\ \text{intégrable sur}\ [a\,;b[}
+  \condition{$f$ et $g$ continues par morceaux sur $[a\,;b[$.}
+  \motscles{négligeable, dominée, domination}
+\end{fiche}
+
+\begin{fiche}{integrale-regle-puissances}{Règle $t^\alpha f(t)$}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{En $+\infty$ :}
+  \formule{t^\alpha f(t)\to0\ \text{avec}\ \alpha>1\implies f\ \text{intégrable en}\ +\infty}
+  \formule{t\,f(t)\to\ell\neq0\ \text{ou}\ \pm\infty\implies\int^{+\infty}f\ \text{diverge}}
+  \texte{En $0$ : mêmes règles, avec $\alpha<1$ dans la première.}
+  \condition{$f$ continue par morceaux.}
+  \voir{integrale-riemann}
+  \motscles{règle de Riemann, puissance, critère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-divergence-grossiere}{Divergence grossière}
+  \nature{propriété}
+  \niveau{L2}
+  \formule{f(t)\xrightarrow[t\to+\infty]{}\ell\neq0\ \text{ou}\ \pm\infty\implies\int_a^{+\infty}f(t)\,\dd t\ \text{diverge}}
+  \condition{$f$ continue par morceaux sur $[a\,;+\infty[$.}
+  \texte{Tendre vers $0$ ne suffit pas ($1/t$), et n'est pas nécessaire : $\int_0^{+\infty}\sin(t^2)\,\dd t$ converge sans que $\sin(t^2)$ ait une limite.}
+  \motscles{diverge, limite non nulle, condition nécessaire}
+\end{fiche}
+
+\begin{fiche}{integrale-faussement-impropre}{Intégrale faussement impropre}
+  \nature{propriété}
+  \niveau{L2}
+  \formule{f(t)\xrightarrow[t\to b^-]{}\ell\in\R\implies\int_a^b f\ \text{converge}\quad\text{et}\quad\int_a^b f=\int_a^b\tilde f}
+  \avec{$\tilde f$ prolongement de $f$ par continuité, $\tilde f(b)=\ell$.}
+  \condition{$f$ continue sur $[a\,;b[$ et $b$ \textbf{fini} ; faux en $+\infty$.}
+  \motscles{prolongement par continuité, borne finie}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-proprietes}{Propriétés conservées}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Linéarité, relation de Chasles, positivité et croissance, comme sur un segment, \textbf{dès que toutes les intégrales écrites convergent}.}
+  \formule{f\geq0\ \text{continue et}\ \int_I f=0\implies f=0\ \text{sur}\ I}
+  \texte{Si $\int_I f$ converge et $\int_I g$ diverge, alors $\int_I(f+g)$ diverge. Si les deux divergent, on ne sait pas : ne pas séparer une intégrale convergente en deux divergentes.}
+  \voir{integrale-proprietes}
+  \motscles{linéarité, Chasles, nullité, séparer}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-complexe}{Fonction à valeurs complexes}
+  \nature{propriété}
+  \niveau{L2}
+  \formule{\int_I f\ \text{converge}\iff\int_I\operatorname{Re}(f)\ \text{et}\ \int_I\operatorname{Im}(f)\ \text{convergent}}
+  \formule{\int_I f=\int_I\operatorname{Re}(f)+\ii\int_I\operatorname{Im}(f)}
+  \motscles{partie réelle, partie imaginaire, complexe}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-changement-variable}{Changement de variable, borne ouverte}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\int_a^b f(t)\,\dd t\ \text{et}\ \int_\alpha^\beta f(\varphi(u))\,\varphi'(u)\,\dd u}
+  \texte{sont de même nature, et égales si elles convergent.}
+  \condition{$f$ continue sur $\left]a\,;b\right[$, $\varphi:\left]\alpha\,;\beta\right[\to\left]a\,;b\right[$ bijective, de classe $\mathcal{C}^1$, strictement croissante.}
+  \texte{Si $\varphi$ est strictement décroissante, remplacer $\varphi'$ par $\abs{\varphi'}$.}
+  \motscles{bijection, substitution, même nature}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-par-parties}{Intégration par parties, borne ouverte}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\int_a^b u'\,v=\lim_{x\to b^-}\Big[u\,v\Big]_a^x-\int_a^b u\,v'}
+  \condition{$u$ et $v$ de classe $\mathcal{C}^1$ sur $[a\,;b[$, et $u\,v$ a une limite finie en $b$ : les deux intégrales sont alors de même nature.}
+  \motscles{IPP, crochet, limite du crochet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-comparaison-serie}{Comparaison série-intégrale}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\int_k^{k+1}f(t)\,\dd t\leq f(k)\leq\int_{k-1}^{k}f(t)\,\dd t}
+  \formule{\sum_{n\geq a}f(n)\ \text{et}\ \int_a^{+\infty}f(t)\,\dd t\ \text{sont de même nature}}
+  \condition{$f$ continue, positive et décroissante sur $[a\,;+\infty[$ ; à gauche $k\geq a$, à droite $k-1\geq a$.}
+  \texte{Encadrement du reste, si la série converge :}
+  \formule{\int_{n+1}^{+\infty}f(t)\,\dd t\leq\sum_{k=n+1}^{+\infty}f(k)\leq\int_n^{+\infty}f(t)\,\dd t}
+  \dessin{Mathématiques/integrale_serie}
+  \motscles{série, décroissante, reste, rectangles}
+\end{fiche}
+
+\begin{fiche}{integrale-relations-comparaison}{Intégrer un équivalent}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{$g$ positive, $f$ et $g$ continues par morceaux sur $[a\,;b[$, $f\underset{b}{\sim}g$.}
+  \formule{\int_a^b g\ \text{converge}\implies\int_x^b f\underset{x\to b^-}{\sim}\int_x^b g}
+  \formule{\int_a^b g\ \text{diverge}\implies\int_a^x f\underset{x\to b^-}{\sim}\int_a^x g}
+  \texte{Même énoncé avec $f=o(g)$ ou $f=O(g)$. Restes si convergence, intégrales partielles si divergence.}
+  \motscles{équivalent d'une intégrale, reste, intégrale partielle, relations de comparaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-carre-integrable}{Fonctions de carré intégrable}
+  \nature{propriété}
+  \niveau{L2}
+  \formule{\abs f^2\ \text{et}\ \abs g^2\ \text{intégrables sur}\ I\implies f\,g\ \text{intégrable sur}\ I}
+  \formule{\left(\int_I\abs{f\,g}\right)^2\leq\int_I\abs{f}^2\int_I\abs{g}^2}
+  \condition{$f$ et $g$ continues par morceaux sur $I$.}
+  \texte{Sur un intervalle borné, de carré intégrable entraîne intégrable ; faux sur un intervalle non borné : $1/t$ sur $[1\,;+\infty[$.}
+  \motscles{L2, Cauchy-Schwarz, énergie finie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{primitive-definition}{Primitive}
+  \nature{définition}
+  \formule{F\ \text{primitive de}\ f\ \text{sur}\ I\iff\forall x\in I,\quad F'(x)=f(x)}
+  \avec{$I$ intervalle, $F$ dérivable sur $I$ ; notation $\int f(x)\,\dd x=F(x)+C$.}
+  \voir{primitive-unicite, integrale-theoreme-fondamental}
+  \motscles{antidérivée, constante d'intégration, intégrale indéfinie}
+\end{fiche}
+
+\begin{fiche}{primitive-unicite}{Existence et unicité des primitives}
+  \nature{propriété}
+  \texte{Une fonction continue sur un intervalle y a des primitives, et deux d'entre elles diffèrent d'une constante. Sur une réunion d'intervalles disjoints, une constante par intervalle.}
+  \formule{\int\frac{\dd x}{x}=\begin{cases}\ln x+C_1 & \text{si}\ x>0\\ \ln(-x)+C_2 & \text{si}\ x<0\end{cases}}
+  \motscles{constante, intervalle, à une constante près}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-escalier}{Fonction en escalier et son intégrale}
+  \nature{définition}
+  \texte{Fonction constante, égale à $\lambda_k$, sur chaque intervalle ouvert $\left]a_k\,;a_{k+1}\right[$ d'une subdivision $a=a_0<a_1<\cdots<a_n=b$.}
+  \formule{\int_a^b f=\sum_{k=0}^{n-1}(a_{k+1}-a_k)\,\lambda_k}
+  \texte{Le résultat ne dépend ni de la subdivision, ni des valeurs prises aux points $a_k$.}
+  \dessin{Mathématiques/integrale_escalier}
+  \motscles{escalier, subdivision, palier, rectangles}
+\end{fiche}
+
+\begin{fiche}{integrale-segment}{Intégrale d'une fonction continue}
+  \nature{définition}
+  \texte{Aire algébrique entre la courbe et l'axe des abscisses : positive au-dessus de l'axe, négative au-dessous.}
+  \formule{\int_a^b f(t)\,\dd t=\lim_{n\to+\infty}\int_a^b\varphi_n(t)\,\dd t}
+  \avec{$\varphi_n$ fonctions en escalier telles que $\sup_{[a\,;b]}\abs{f-\varphi_n}\to0$.}
+  \condition{$f$ continue par morceaux sur le segment $[a\,;b]$.}
+  \formule{\int_b^a f=-\int_a^b f\qquad\int_a^a f=0}
+  \dessin{Mathématiques/integrale_aire_algebrique}
+  \motscles{intégrale définie, aire sous la courbe, aire algébrique, Riemann}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-valeur-moyenne}{Valeur moyenne, valeur efficace}
+  \nature{définition}
+  \formule{\mu=\frac{1}{b-a}\int_a^b f(t)\,\dd t}
+  \texte{Valeur efficace d'une fonction de période $T$ :}
+  \formule{f_{\mathrm{eff}}=\sqrt{\frac1T\int_0^T f(t)^2\,\dd t}}
+  \texte{Sinusoïde d'amplitude $A$ et de moyenne nulle : $f_{\mathrm{eff}}=A/\sqrt2$.}
+  \dessin{Mathématiques/integrale_valeur_moyenne}
+  \voir{integrale-formule-moyenne}
+  \motscles{moyenne, efficace, RMS}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee}{Intégrale généralisée (ou impropre)}
+  \nature{définition}
+  \niveau{L2}
+  \formule{\int_a^b f(t)\,\dd t=\lim_{x\to b^-}\int_a^x f(t)\,\dd t}
+  \condition{$f$ continue par morceaux sur $[a\,;b[$, avec $b\in\R$ ou $b=+\infty$.}
+  \texte{Limite finie : l'intégrale \textbf{converge}. Sinon, elle \textbf{diverge}.}
+  \texte{Deux bornes à problème, $f$ continue sur $\left]a\,;b\right[$ : couper en un point $c$ ; il faut que $\int_a^c f$ et $\int_c^b f$ convergent toutes les deux. Un seul $c$ suffit.}
+  \motscles{impropre, convergence, divergence, borne infinie}
+\end{fiche}
+
+\begin{fiche}{integrale-fonction-integrable}{Fonction intégrable}
+  \nature{définition}
+  \niveau{L2}
+  \formule{f\ \text{intégrable sur}\ I\iff\int_I\abs{f(t)}\,\dd t\ \text{converge}}
+  \texte{On dit aussi que $\int_If$ est absolument convergente.}
+  \condition{$f:I\to\K$ continue par morceaux.}
+  \voir{integrale-absolue-convergence}
+  \motscles{sommable, absolument convergente, L1}
+\end{fiche}
+
+\begin{fiche}{integrale-semi-convergence}{Intégrale semi-convergente}
+  \nature{définition}
+  \niveau{L2}
+  \texte{$\int_I f$ converge sans converger absolument : $\int_I\abs{f}$ diverge.}
+  \formule{\int_0^{+\infty}\frac{\sin t}{t}\,\dd t=\frac\pi2\qquad\int_0^{+\infty}\abs{\frac{\sin t}{t}}\,\dd t=+\infty}
+  \dessin{Mathématiques/integrale_dirichlet}
+  \voir{integrale-nature}
+  \motscles{semi-convergence, Dirichlet, sinus cardinal, oscillant}
+\end{fiche}
+
+\begin{fiche}{integrale-valeur-principale}{Valeur principale de Cauchy}
+  \nature{définition}
+  \niveau{L3}
+  \formule{\operatorname{vp}\!\int_a^b f(t)\,\dd t=\lim_{\varepsilon\to0^+}\left(\int_a^{c-\varepsilon}f(t)\,\dd t+\int_{c+\varepsilon}^b f(t)\,\dd t\right)}
+  \avec{$c\in\left]a\,;b\right[$ point où $f$ n'est pas bornée. Exemple, $a$ et $b$ positifs : $\operatorname{vp}\!\int_{-a}^{b}\frac{\dd t}{t}=\ln\frac ba$.}
+  \texte{Elle peut exister alors que l'intégrale diverge : ce n'est pas une intégrale convergente.}
+  \motscles{vp, singularité, coupure symétrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-gamma}{Fonction gamma d'Euler}
+  \nature{définition}
+  \niveau{L2}
+  \formule{\Gamma(x)=\int_0^{+\infty}t^{x-1}\,\e^{-t}\,\dd t\qquad(x>0)}
+  \texte{Prolonge la factorielle : aux points magenta, $\Gamma(n+1)=n!$. Minimum : $0{,}886$ en $x\approx1{,}462$.}
+  \dessin{Mathématiques/integrale_gamma}
+  \voir{integrale-gamma-valeurs}
+  \motscles{Euler, factorielle, gamma}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-fonction-erreur}{Fonction d'erreur}
+  \nature{définition}
+  \niveau{L2}
+  \formule{\operatorname{erf}x=\frac{2}{\sqrt\pi}\int_0^x\e^{-t^2}\,\dd t}
+  \formule{\operatorname{erfc}x=1-\operatorname{erf}x=\frac{2}{\sqrt\pi}\int_x^{+\infty}\e^{-t^2}\,\dd t}
+  \texte{Impaire, croissante, de limites $\pm1$. La primitive de $\e^{-x^2}$ ne s'écrit pas avec les fonctions usuelles.}
+  \dessin{Mathématiques/integrale_erreur}
+  \voir{integrale-erreur-serie}
+  \motscles{erf, erfc, gaussienne, diffusion}
+  \ajout
+\end{fiche}

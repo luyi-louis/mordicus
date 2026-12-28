@@ -1,0 +1,373 @@
+\Formulaire{Chimie}{Structure de la matière}{Cristallographie}
+
+\Rubrique{Structures métalliques}
+
+\begin{fiche}[large]{cristal-structures}{Mailles usuelles}
+  \nature{formule}
+  \formule{\begin{array}{c|ccccc} \text{Structure} & N & \text{Contact} & \text{Coord.} & \text{Compacité} & \text{Exemples}\\ \hline \text{Cubique simple} & 1 & a=2r & 6 & \pi/6=0{,}52 & \mathrm{Po}\\ \text{Cubique centré} & 2 & a\sqrt3=4r & 8 & \pi\sqrt3/8=0{,}68 & \mathrm{Fe}_\alpha,\ \mathrm{Na}\\ \text{Cubique à faces centrées} & 4 & a\sqrt2=4r & 12 & \pi\sqrt2/6=0{,}74 & \mathrm{Cu},\ \mathrm{Al}\\ \text{Hexagonal compact} & 2 & a=2r,\,c=a\sqrt{8/3} & 12 & \pi\sqrt2/6=0{,}74 & \mathrm{Mg},\ \mathrm{Ti}\\ \text{Diamant} & 8 & a\sqrt3=8r & 4 & \pi\sqrt3/16=0{,}34 & \mathrm{C},\,\mathrm{Si},\,\mathrm{Ge} \end{array}}
+  \avec{$N$ atomes par maille (prisme à base losange pour l'hexagonal, volume $a^2c\,\frac{\sqrt3}{2}$) ; $a$ paramètre de maille ; $r$ rayon de l'atome.}
+  \dessin{Chimie/cristal_reseaux}
+  \voir{cristal-population, cristal-contacts}
+  \motscles{CFC, CC, HC, compacité, coordinence, multiplicité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-compacite}{Compacité et masse volumique}
+  \nature{formule}
+  \formule{C=\frac{N\,\frac43\pi r^3}{V_{\text{maille}}}\qquad \rho=\frac{N\,M}{N_{\mathrm A}\,V_{\text{maille}}}}
+  \avec{$V_{\text{maille}}=a^3$ en cubique ; $M$ masse molaire du motif, en $\mathrm{kg\cdot mol^{-1}}$ ; $\rho$ en $\mathrm{kg\cdot m^{-3}}$. Compacité maximale de sphères identiques : $0{,}7405$.}
+  \voir{cristal-masse-volumique-exemple}
+  \motscles{taux de remplissage, densité, sphères dures}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-hexagonal}{Hexagonal compact}
+  \nature{formule}
+  \formule{c=a\sqrt{\frac83}=1{,}633\,a\qquad a=2r}
+  \formule{V_{\text{losange}}=\frac{\sqrt3}{2}\,a^2c\qquad V_{\text{prisme}}=3\,V_{\text{losange}}}
+  \texte{Maille à base losange, en magenta : atomes en $(0,0,0)$ et $\left(\frac23,\frac13,\frac12\right)$. Prisme :}
+  \formule{N=12\times\frac16+2\times\frac12+3=6}
+  \avec{$\frac ca$ idéal, sphères dures. Mesuré : $\mathrm{Mg}$ $1{,}62$ ; $\mathrm{Ti}$ $1{,}59$ ; $\mathrm{Zn}$ $1{,}86$.}
+  \dessin{Chimie/cristal_hexagonal}
+  \voir{cristal-structures, cristal-empilement}
+  \motscles{HC, prisme, losange, rapport c sur a, magnésium, zinc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-contacts}{Contacts entre atomes}
+  \nature{propriété}
+  \texte{Sphères dures : les atomes se touchent le long de la diagonale d'une face dans le CFC, le long de la diagonale du cube dans le CC, le long de l'arête dans le cubique simple.}
+  \dessin{Chimie/cristal_contacts}
+  \dessin{Chimie/cristal_spheres}
+  \motscles{tangence, diagonale, sphères dures, rayon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-empilement}{Empilements compacts}
+  \nature{définition}
+  \texte{Couche plane compacte $A$ : chaque sphère en touche six. La couche $B$ se pose dans un creux sur deux.}
+  \texte{$ABAB\ldots$ : hexagonal compact. $ABCABC\ldots$ : cubique à faces centrées, couches perpendiculaires à la diagonale du cube.}
+  \dessin{Chimie/cristal_empilement}
+  \dessin{Chimie/cristal_empilement_3d}
+  \motscles{couches, ABC, hexagonal compact, plan (111)}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-coordinence}{Coordinence}
+  \nature{définition}
+  \texte{Nombre des plus proches voisins d'un atome, tous à la même distance. Pour un cristal ionique, $x:y$ : le cation a $x$ anions voisins, l'anion $y$ cations.}
+  \texte{CC : huit premiers voisins à $\frac{a\sqrt3}{2}$, puis six autres à $a$, seulement $15$ \% plus loin.}
+  \dessin{Chimie/cristal_coordinence}
+  \voir{cristal-structures, cristal-ioniques}
+  \motscles{premiers voisins, polyèdre, octaèdre, tétraèdre, cuboctaèdre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Sites interstitiels}
+
+\begin{fiche}{cristal-sites}{Sites tétraédriques et octaédriques}
+  \nature{formule}
+  \formule{\begin{array}{c|cc|cc} & \text{CFC, }T & \text{CFC, }O & \text{CC, }T & \text{CC, }O\\ \hline \text{Par maille} & 8 & 4 & 12 & 6\\ r_s/r & 0{,}225 & 0{,}414 & 0{,}291 & 0{,}155 \end{array}}
+  \formule{\text{CFC}:\ r_T=\left(\sqrt{\frac32}-1\right)r\qquad r_O=(\sqrt2-1)\,r}
+  \avec{$r_s$ rayon de la plus grosse sphère qui entre sans déformer. CFC : $T$ au centre des huit petits cubes, $O$ au centre et au milieu des arêtes. Dans le CC, les sites $T$ et $O$ ne sont pas réguliers.}
+  \dessin{Chimie/cristal_sites}
+  \voir{cristal-site-exemple}
+  \motscles{interstice, habitabilité, insertion, carbone dans le fer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-sites-cc-hc}{Sites du cubique centré et de l'hexagonal compact}
+  \nature{formule}
+  \formule{\begin{array}{c|cc|cc} & \text{CC, }O & \text{CC, }T & \text{HC, }O & \text{HC, }T\\ \hline \text{Par maille} & 6 & 12 & 2 & 4\\ \text{Place} & \left(\frac12,1,\frac12\right) & \left(1,\frac12,\frac14\right) & \left(\frac13,\frac23,\frac14\right) & \left(0,0,\frac38\right)\\[4pt] \text{Voisin à} & \dfrac a2 & \dfrac{a\sqrt5}{4} & \dfrac{a}{\sqrt2} & \dfrac{3c}{8}\\[8pt] \dfrac{r_s}{r} & \dfrac{2}{\sqrt3}-1 & \sqrt{\dfrac53}-1 & \sqrt2-1 & \sqrt{\dfrac32}-1 \end{array}}
+  \texte{Dans tout empilement compact, CFC ou HC : un site $O$ et deux sites $T$ par atome. Dans le CC, le plus grand site est le tétraédrique.}
+  \dessin{Chimie/cristal_sites_autres}
+  \voir{cristal-sites, cristal-site-exemple}
+  \motscles{interstice, octaédrique, tétraédrique, fer alpha, hexagonal}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-alliages}{Alliages de substitution et d'insertion}
+  \nature{définition}
+  \texte{Substitution : un atome $\mathrm{B}$ prend la place d'un $\mathrm{A}$, de rayon voisin ; laiton, cuivre-nickel. Insertion : un petit atome ($\mathrm{H}$, $\mathrm{B}$, $\mathrm{C}$, $\mathrm{N}$) se loge dans un site ; acier.}
+  \formule{\rho=\frac{N\,M+N_i\,M_i}{N_{\mathrm A}\,V_{\text{maille}}}}
+  \avec{insertion : $N_i$ atomes insérés par maille, en plus des $N$ du métal.}
+  \texte{Carbone dans le fer CFC : site $O$ de $53$ pm pour un atome de $77$ pm ; la maille se dilate et le métal durcit. Au plus $2{,}1$ \% en masse.}
+  \dessin{Chimie/cristal_alliages}
+  \voir{melange-solution-solide, cristal-sites}
+  \motscles{acier, laiton, austénite, solution solide, durcissement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cristaux ioniques}
+
+\begin{fiche}[large]{cristal-ioniques}{Structures ioniques types}
+  \nature{formule}
+  \formule{\begin{array}{c|cccc} \text{Structure} & \text{Motifs} & \text{Contact cation-anion} & \text{Coordinence} & \text{Stable si }x=\frac{r_+}{r_-}\\ \hline \mathrm{CsCl} & 1 & a\sqrt3=2(r_++r_-) & 8:8 & x\geq0{,}732\\ \mathrm{NaCl} & 4 & a=2(r_++r_-) & 6:6 & 0{,}414\leq x<0{,}732\\ \mathrm{ZnS}\text{ blende} & 4 & a\sqrt3=4(r_++r_-) & 4:4 & 0{,}225\leq x<0{,}414\\ \mathrm{CaF_2} & 4 & a\sqrt3=4(r_++r_-) & 8:4 & x\geq0{,}732 \end{array}}
+  \avec{bornes exactes : $\sqrt3-1$, $\sqrt2-1$, $\sqrt{\frac32}-1$. En dessous, les anions se toucheraient et l'ion perdrait le contact. Critère géométrique, avec des exceptions.}
+  \dessin{Chimie/cristal_ioniques}
+  \motscles{sel, chlorure de sodium, chlorure de césium, blende, fluorine, rapport des rayons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-energie-reticulaire}{Énergie réticulaire}
+  \nature{formule}
+  \texte{Modèle de Born-Landé, formation du cristal à partir des ions gazeux :}
+  \formule{E_{\mathrm{ret}}=-\frac{N_{\mathrm A}\,\mathcal{M}\,\abs{z_+z_-}\,e^2}{4\pi\varepsilon_0\,d}\left(1-\frac1n\right)}
+  \formule{\begin{array}{c|ccc} & \mathrm{NaCl} & \mathrm{CsCl} & \mathrm{ZnS}\\ \hline \mathcal{M} & 1{,}748 & 1{,}763 & 1{,}638 \end{array}}
+  \avec{$\mathcal{M}$ constante de Madelung ; $d$ distance cation-anion ; $n$ exposant de Born, de $5$ à $12$.}
+  \texte{$\mathrm{NaCl}$ : $d=282$ pm, $n=9$, $E_{\mathrm{ret}}=-765\ \mathrm{kJ\cdot mol^{-1}}$ ; cycle de Born-Haber : $-787$.}
+  \niveau{L2}
+  \voir{thermochimie-born-haber}
+  \motscles{Madelung, Born-Landé, énergie de réseau, cohésion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-wurtzite}{Structure wurtzite}
+  \nature{formule}
+  \formule{r_++r_-=\frac{3c}{8}=a\sqrt{\frac38}\qquad c=a\sqrt{\frac83}}
+  \texte{Anions en hexagonal compact, cations dans un site tétraédrique sur deux : coordinence $4:4$, deux motifs par maille à base losange. Mêmes voisins que la blende, empilement $ABAB$ au lieu de $ABCABC$.}
+  \texte{$\mathrm{ZnO}$, $\mathrm{GaN}$ ($a=319$ pm, $c=519$ pm, liaison de $195$ pm), $\mathrm{ZnS}$ au-dessus de $1020\ ^\circ\mathrm{C}$.}
+  \dessin{Chimie/cristal_wurtzite}
+  \voir{cristal-ioniques, cristal-hexagonal}
+  \motscles{nitrure de gallium, oxyde de zinc, hexagonal, sulfure de zinc}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-perovskite}{Structure pérovskite}
+  \nature{formule}
+  \texte{$\mathrm{ABO_3}$, un motif par maille cubique. Tous les contacts réalisés, cas idéal :}
+  \formule{a=2\,(r_B+r_O)=\sqrt2\,(r_A+r_O)}
+  \formule{t=\frac{r_A+r_O}{\sqrt2\,(r_B+r_O)}}
+  \avec{$t$ facteur de Goldschmidt ; la structure tient pour $0{,}8\leq t\leq1{,}05$, environ, cubique près de $1$. Coordinences : $\mathrm{A}$ $12$, $\mathrm{B}$ $6$.}
+  \texte{$\mathrm{SrTiO_3}$ : $t=1{,}00$, $a=390{,}5$ pm. $\mathrm{BaTiO_3}$ : $t=1{,}06$, l'ion $\mathrm{Ti^{4+}}$ a du jeu, il se décentre ; ferroélectrique.}
+  \dessin{Chimie/cristal_perovskite}
+  \motscles{Goldschmidt, titanate, oxyde mixte, octaèdre, ferroélectrique}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réseau et diffraction}
+
+\begin{fiche}{cristal-bragg}{Loi de Bragg}
+  \nature{loi}
+  \formule{2\,d_{hkl}\sin\theta=p\,\lambda\qquad p=1,2,\ldots}
+  \texte{Réseau cubique :}
+  \formule{d_{hkl}=\frac{a}{\sqrt{h^2+k^2+l^2}}}
+  \avec{$\theta$ angle entre le rayon et les plans, pas avec la normale ; le rayon est dévié de $2\theta$. $\lambda\leq2d$ : rayons X, $\lambda\approx0{,}1$ nm.}
+  \dessin{Chimie/cristal_bragg}
+  \voir{cristal-extinctions, cristal-miller}
+  \motscles{rayons X, diffraction, distance interréticulaire, plans}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-distances}{Distance entre plans, autres systèmes}
+  \nature{formule}
+  \colonnes{Système}{Inverse du carré de la distance}{}
+  \ligne{Quadratique}{}{\frac{1}{d_{hkl}^2}=\frac{h^2+k^2}{a^2}+\frac{l^2}{c^2}}{}
+  \ligne{Orthorhombique}{}{\frac{1}{d_{hkl}^2}=\frac{h^2}{a^2}+\frac{k^2}{b^2}+\frac{l^2}{c^2}}{}
+  \ligne{Hexagonal}{}{\frac{1}{d_{hkl}^2}=\frac43\,\frac{h^2+hk+k^2}{a^2}+\frac{l^2}{c^2}}{}
+  \texte{Volume d'une maille quelconque :}
+  \formule{V=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}}
+  \voir{cristal-systemes, cristal-miller}
+  \motscles{distance interréticulaire, dhkl, quadratique, hexagonal, volume de maille}
+  \niveau{L3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-extinctions}{Raies présentes en cubique}
+  \nature{formule}
+  \colonnes{Réseau}{Raies observées}{Premières raies}
+  \ligne{Cubique simple}{}{\text{toutes}}{100, 110, 111, 200}
+  \ligne{Cubique centré}{}{h+k+l\text{ pair}}{110, 200, 211}
+  \ligne{Cubique à faces centrées}{}{h,\,k,\,l\text{ de même parité}}{111, 200, 220, 311}
+  \ligne{Diamant}{}{\text{impairs, ou pairs et }h+k+l\in4\Z}{111, 220, 311}
+  \niveau{L3}
+  \voir{solide-facteur-structure, cristal-bragg}
+  \motscles{extinction, facteur de structure, diffractogramme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-poudre}{Diffraction d'une poudre}
+  \nature{formule}
+  \texte{Réseau cubique, raie $(hkl)$ à l'angle de déviation $2\theta$ :}
+  \formule{\sin^2\theta=\frac{\lambda^2}{4a^2}\,(h^2+k^2+l^2)}
+  \texte{Taille des grains, relation de Scherrer :}
+  \formule{D=\frac{0{,}9\,\lambda}{\beta\,\cos\theta}}
+  \avec{$\beta$ largeur de la raie à mi-hauteur, en radians, sur l'axe $2\theta$, celle de l'appareil déduite ; $D$ inférieur à $100$ nm, environ.}
+  \texte{$\lambda=154$ pm, $2\theta=43^\circ$, $\beta=0{,}5^\circ$ : $D=17$ nm.}
+  \dessin{Chimie/cristal_diffractogramme}
+  \voir{cristal-indexation}
+  \motscles{Debye-Scherrer, diffractogramme, taille de grain, cuivre}
+  \niveau{L3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-maille}{Réseau, motif, maille}
+  \nature{définition}
+  \texte{Réseau : ensemble des nœuds $\vv{OM}=u\,\vv a+v\,\vv b+w\,\vv c$, avec $u,v,w\in\Z$. Motif : groupe d'atomes répété à chaque nœud. Maille : parallélépipède qui, translaté, remplit l'espace.}
+  \texte{Maille primitive : un seul nœud en propre. Maille multiple : plusieurs, choisie pour montrer la symétrie ; le cube du CFC en contient quatre.}
+  \dessin{Chimie/cristal_maille}
+  \voir{cristal-systemes, cristal-population}
+  \motscles{nœud, translation, maille primitive, maille conventionnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-miller}{Indices de Miller}
+  \nature{définition}
+  \texte{Le plan $(hkl)$ le plus proche de l'origine coupe les axes en $\frac{\vv a}{h}$, $\frac{\vv b}{k}$, $\frac{\vv c}{l}$. Indice nul : plan parallèle à cet axe. Indice négatif : barre au-dessus, $\bar1$.}
+  \texte{En cubique, et là seulement, la direction $[hkl]$ est perpendiculaire au plan $(hkl)$.}
+  \dessin{Chimie/cristal_miller}
+  \niveau{L2}
+  \motscles{plan réticulaire, hkl, direction, rangée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Types de cristaux}
+
+\begin{fiche}{cristal-types}{Quatre familles de cristaux}
+  \nature{propriété}
+  \colonnes{Cristal}{Fusion, en $^\circ\mathrm{C}$}{Cohésion et propriétés}
+  \ligne{Métallique : fer}{}{1538}{Électrons libres ; conducteur, ductile}
+  \ligne{Ionique : sel, NaCl}{}{801}{Coulomb ; dur, cassant, isolant, conducteur fondu}
+  \ligne{Covalent : silicium}{}{1414}{Liaisons dirigées ; très dur, isolant ou semi-conducteur}
+  \ligne{Moléculaire : diiode}{}{114}{Van der Waals, liaison hydrogène ; mou, fond bas}
+  \voir{molecule-types-liaisons}
+  \motscles{métal, sel, covalent, moléculaire, température de fusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-diamant}{Structure du diamant}
+  \nature{propriété}
+  \texte{Réseau CFC, plus un atome dans un site tétraédrique sur deux : chaque atome a quatre voisins à la distance $\frac{a\sqrt3}{4}$, soit $154$ pm pour le carbone. Même structure : $\mathrm{Si}$ ($a=543$ pm), $\mathrm{Ge}$.}
+  \dessin{Chimie/cristal_diamant}
+  \voir{cristal-graphite}
+  \motscles{carbone, silicium, liaison covalente, allotropie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-graphite}{Structure du graphite}
+  \nature{propriété}
+  \texte{Feuillets hexagonaux, liaisons de $142$ pm, distants de $335$ pm, empilés $ABAB$. Covalent dans le plan, van der Waals entre les feuillets : mou, clivable, conducteur dans le plan. Un seul feuillet : graphène.}
+  \texte{Maille à base losange de quatre atomes, $a=142\sqrt3=246$ pm, $c=671$ pm :}
+  \formule{\rho=\frac{4\,M}{N_{\mathrm A}\,a^2c\,\frac{\sqrt3}{2}}=2{,}27\cdot10^3\ \mathrm{kg\cdot m^{-3}}}
+  \dessin{Chimie/cristal_graphite}
+  \voir{cristal-diamant, molecule-van-der-waals}
+  \motscles{carbone, graphène, feuillet, lubrifiant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-systemes}{Sept systèmes cristallins}
+  \nature{définition}
+  \formule{\begin{array}{c|ccc} \text{Système} & \text{Longueurs} & \text{Angles} & \text{Réseaux}\\ \hline \text{Cubique} & a=b=c & \alpha=\beta=\gamma=90^\circ & P,\,I,\,F\\ \text{Quadratique} & a=b\neq c & \alpha=\beta=\gamma=90^\circ & P,\,I\\ \text{Orthorhombique} & a\neq b\neq c & \alpha=\beta=\gamma=90^\circ & P,\,I,\,F,\,C\\ \text{Hexagonal} & a=b\neq c & \alpha=\beta=90^\circ,\ \gamma=120^\circ & P\\ \text{Rhomboédrique} & a=b=c & \alpha=\beta=\gamma\neq90^\circ & R\\ \text{Monoclinique} & a\neq b\neq c & \alpha=\gamma=90^\circ\neq\beta & P,\,C\\ \text{Triclinique} & a\neq b\neq c & \alpha\neq\beta\neq\gamma & P \end{array}}
+  \texte{Quatorze réseaux de Bravais. $P$ primitif, $I$ centré, $F$ à faces centrées, $C$ à une base centrée.}
+  \dessin{Chimie/cristal_bravais}
+  \niveau{L3}
+  \motscles{Bravais, réseau, maille, système cristallin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-defauts}{Défauts d'un cristal}
+  \nature{propriété}
+  \texte{Ponctuels : lacune, interstitiel, impureté. Linéaires : dislocations, qui se déplacent et rendent le métal ductile. Plans : joints de grains.}
+  \texte{Lacunes à l'équilibre, $N$ sites :}
+  \formule{\frac{n_l}{N}=\e^{-\frac{E_l}{k_{\mathrm B}T}}}
+  \avec{$E_l$ énergie de formation d'une lacune, environ $1$ eV. Cuivre, $1{,}28$ eV : $10^{-5}$ à $1300$ K, $3\cdot10^{-22}$ à $300$ K.}
+  \condition{$n_l\ll N$.}
+  \dessin{Chimie/cristal_defauts}
+  \voir{solide-technique-lacunes}
+  \motscles{lacune, dislocation, joint de grain, impureté, ductilité}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{cristal-population}{Compter les atomes d'une maille}
+  \nature{méthode}
+  \texte{Un atome partagé entre $k$ mailles compte pour $\frac1k$ : sommet $\frac18$, arête $\frac14$, face $\frac12$, intérieur $1$.}
+  \formule{\text{CFC}:\ N=8\times\frac18+6\times\frac12=4}
+  \formule{\text{CC}:\ N=8\times\frac18+1=2}
+  \dessin{Chimie/cristal_population}
+  \motscles{multiplicité, population, sommet, face, arête}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-compacite-methode}{Compacité à partir du contact}
+  \nature{méthode}
+  \texte{\textbf{1.} Écrire le contact, qui donne $\frac ra$. \textbf{2.} Compter $N$. \textbf{3.} Remplacer dans $C$ : $a$ se simplifie.}
+  \formule{\text{CFC}:\ C=4\times\frac43\pi\left(\frac{\sqrt2}{4}\right)^3=\frac{\pi\sqrt2}{6}}
+  \formule{\text{CC}:\ C=2\times\frac43\pi\left(\frac{\sqrt3}{4}\right)^3=\frac{\pi\sqrt3}{8}}
+  \formule{\text{HC}:\ C=\frac{2\times\frac43\pi\left(\frac a2\right)^3}{\frac{\sqrt3}{2}\,a^3\sqrt{\frac83}}=\frac{\pi\sqrt2}{6}}
+  \voir{cristal-contacts, cristal-compacite}
+  \motscles{taux de remplissage, étapes, calcul}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-masse-volumique-exemple}{Masse volumique du cuivre}
+  \nature{méthode}
+  \texte{Structure CFC, $N=4$, $a=361{,}5$ pm, $M=63{,}55\ \mathrm{g\cdot mol^{-1}}$ ; mettre $a$ en mètres et $M$ en kilogrammes.}
+  \formule{\rho=\frac{4\times63{,}55\cdot10^{-3}}{6{,}022\cdot10^{23}\times(361{,}5\cdot10^{-12})^3}=8{,}94\cdot10^{3}\ \mathrm{kg\cdot m^{-3}}}
+  \formule{r=\frac{a\sqrt2}{4}=128\ \mathrm{pm}}
+  \motscles{densité, cuivre, rayon métallique, exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-site-exemple}{Rayon d'un site interstitiel}
+  \nature{méthode}
+  \texte{Écrire deux contacts : celui des atomes du réseau, qui donne $a$, et celui de l'atome inséré avec ses voisins.}
+  \formule{\text{Site }O\text{ du CFC, le long de l'arête}:\ 2r+2r_O=a=2\sqrt2\,r}
+  \formule{\text{Site }T\text{ du CFC, quart de diagonale}:\ r+r_T=\frac{a\sqrt3}{4}=\sqrt{\frac32}\,r}
+  \motscles{interstice, contact, octaédrique, tétraédrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{cristal-limite-rayons}{Rapport limite des rayons}
+  \nature{méthode}
+  \texte{La structure tient tant que le cation touche ses anions. Cas limite : les anions se touchent aussi ; deux contacts, deux équations.}
+  \formule{\mathrm{CsCl}:\ a=2r_-,\quad a\sqrt3=2(r_++r_-)\ \Rightarrow\ \frac{r_+}{r_-}=\sqrt3-1}
+  \formule{\mathrm{NaCl}:\ a\sqrt2=4r_-,\quad a=2(r_++r_-)\ \Rightarrow\ \frac{r_+}{r_-}=\sqrt2-1}
+  \formule{\mathrm{ZnS}:\ a\sqrt2=4r_-,\quad a\sqrt3=4(r_++r_-)\ \Rightarrow\ \frac{r_+}{r_-}=\sqrt{\frac32}-1}
+  \dessin{Chimie/cristal_limites}
+  \voir{cristal-ioniques}
+  \motscles{stabilité, contact anion-anion, coordinence, rapport des rayons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-ionique-exemple}{Vérifier la structure de $\mathrm{NaCl}$}
+  \nature{méthode}
+  \texte{Rayons $102$ et $181$ pm, $M=58{,}44\ \mathrm{g\cdot mol^{-1}}$. \textbf{1.} Rapport des rayons. \textbf{2.} Paramètre par le contact. \textbf{3.} Masse volumique, à comparer à la mesure.}
+  \formule{\frac{r_+}{r_-}=0{,}56\in[0{,}414\,;\,0{,}732]}
+  \formule{a=2\,(102+181)=566\ \mathrm{pm}\qquad\text{mesuré : }564}
+  \formule{\rho=\frac{4\times58{,}44\cdot10^{-3}}{6{,}022\cdot10^{23}\times(564\cdot10^{-12})^3}=2{,}16\cdot10^3\ \mathrm{kg\cdot m^{-3}}}
+  \voir{cristal-ioniques, atome-rayons}
+  \motscles{sel, exemple, masse volumique, rapport des rayons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-miller-methode}{Trouver les indices d'un plan}
+  \nature{méthode}
+  \texte{\textbf{1.} Lire où le plan coupe les axes, en fractions de $a$, $b$, $c$ ; $\infty$ s'il est parallèle. \textbf{2.} Prendre les inverses. \textbf{3.} Multiplier pour obtenir des entiers premiers entre eux.}
+  \formule{\left(\frac12,\,1,\,\frac13\right)\ \to\ (2\ 1\ 3)}
+  \texte{Plan qui passe par l'origine : prendre un plan parallèle voisin.}
+  \dessin{Chimie/cristal_miller_213}
+  \voir{cristal-miller}
+  \motscles{Miller, hkl, intersection, étapes}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cristal-indexation}{Indexer un diagramme de poudre}
+  \nature{méthode}
+  \texte{\textbf{1.} Former $\sin^2\theta$ pour chaque raie. \textbf{2.} Diviser par le premier. \textbf{3.} Comparer aux suites de $h^2+k^2+l^2$ :}
+  \formule{\begin{array}{c|l} \text{Cubique simple} & 1:2:3:4:5:6:8\\ \text{Cubique centré} & 2:4:6:8:10:12:14\\ \text{CFC} & 3:4:8:11:12:16 \end{array}}
+  \texte{Cuivre, $\lambda=154{,}06$ pm, $2\theta=43{,}3$ ; $50{,}4$ ; $74{,}1$ ; $89{,}9$ ; $95{,}1^\circ$ :}
+  \formule{1:1{,}33:2{,}67:3{,}67:4{,}00=\frac{3:4:8:11:12}{3}\ \Rightarrow\ \text{CFC}}
+  \formule{a=\frac{\lambda\sqrt3}{2\sin\theta_1}=361{,}5\ \mathrm{pm}}
+  \voir{cristal-poudre, cristal-extinctions}
+  \motscles{Debye-Scherrer, raies, cuivre, paramètre de maille}
+  \niveau{L3}
+  \ajout
+\end{fiche}

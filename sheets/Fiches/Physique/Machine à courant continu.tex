@@ -1,0 +1,405 @@
+\Formulaire{Physique}{Conversion d'énergie}{Machine à courant continu}
+
+\Rubrique{Équations de la machine}
+
+\begin{fiche}{mcc-equations}{Équations de la machine à courant continu}
+  \nature{loi}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{F.é.m. de l'induit}{}{E=k\,\Phi\,\Omega}{}
+  \ligne{Couple électromagnétique}{}{C_{em}=k\,\Phi\,I}{}
+  \ligne{Moteur}{}{U=E+R\,I}{}
+  \ligne{Génératrice}{}{U=E-R\,I}{}
+  \ligne{Puissance convertie}{}{E\,I=C_{em}\,\Omega}{}
+  \ligne{Inducteur}{}{U_e=R_e\,I_e}{}
+  \condition{régime permanent ; $I$ en convention récepteur pour le moteur, générateur pour la génératrice ; chute aux balais négligée, $1$ à $2$ V en tout.}
+  \avec{$\Omega=\frac{2\pi\,n}{60}$ en $\mathrm{rad\cdot s^{-1}}$, $n$ en tours par minute ; $\Phi$ flux d'un pôle, en Wb ; $k$ constante de construction ; $k\,\Phi$ en $\mathrm{V\cdot s\cdot rad^{-1}}$, ou en $\mathrm{N\cdot m\cdot A^{-1}}$ : la même unité ; $R$ résistance de l'induit, $R_e$ de l'inducteur.}
+  \texte{Machine prise en exemple dans tout ce formulaire : $U=240$ V, $I=20$ A, $R=1\ \Omega$, $1500$ tours par minute. D'où $E=220$ V, $k\Phi=1{,}40\ \mathrm{V\cdot s\cdot rad^{-1}}$, $C_{em}=28\ \mathrm{N\cdot m}$.}
+  \dessin{Physique/mcc_schemas}
+  \voir{induction-puissance-laplace, elec-conventions}
+  \motscles{MCC, dynamo, moteur électrique, induit, force contre-électromotrice, couple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-puissances}{Bilan de puissances}
+  \nature{formule}
+  \colonnes{Puissance}{Moteur}{Génératrice}
+  \ligne{Reçue par l'induit}{}{U\,I}{$C_m\,\Omega$, mécanique}
+  \ligne{Perdue par effet Joule}{}{R\,I^2}{$R\,I^2$}
+  \ligne{Convertie}{}{E\,I=C_{em}\,\Omega}{$E\,I=C_{em}\,\Omega$}
+  \ligne{Pertes collectives}{}{P_c=P_{\text{fer}}+P_{\text{méca}}=C_p\,\Omega}{les mêmes}
+  \ligne{Utile}{}{P_u=E\,I-P_c=C_u\,\Omega}{$P_u=U\,I=E\,I-R\,I^2$}
+  \ligne{Couple sur l'arbre}{}{C_u=C_{em}-C_p}{$C_m=C_{em}+C_p$}
+  \texte{S'y ajoute la puissance de l'inducteur, $P_e=U_e\,I_e=R_e\,I_e^2$, toute perdue en chaleur ; nulle avec des aimants permanents.}
+  \avec{$C_p$ couple de pertes ; $P_{\text{fer}}$ : hystérésis et courants de Foucault dans le rotor.}
+  \dessin{Physique/mcc_puissances}
+  \voir{magnetostatique-hysteresis, induction-foucault}
+  \motscles{pertes collectives, pertes fer, pertes Joule, couple utile, couple de pertes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-rendement}{Rendement et charge optimale}
+  \nature{formule}
+  \colonnes{Machine}{Rendement}{}
+  \ligne{Moteur}{}{\eta=\frac{U\,I-R\,I^2-P_c}{U\,I+P_e}}{}
+  \ligne{Génératrice}{}{\eta=\frac{U\,I}{U\,I+R\,I^2+P_c+P_e}}{}
+  \ligne{Maximum}{}{R\,I^2=P_c+P_e}{}
+  \texte{Règle générale : le rendement est le meilleur quand les pertes qui varient comme $I^2$ égalent les pertes fixes.}
+  \condition{$U$ et $\Omega$ constantes. Moteur : exact si $P_e=0$, très approché si $P_e\ll U\,I$.}
+  \avec{Figure : $P_c=200$ W, $P_e=100$ W ; maximum $86\ \%$ à $17$ A.}
+  \dessin{Physique/mcc_rendement}
+  \voir{transfo-rendement}
+  \motscles{rendement maximal, pertes constantes, pertes variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-constante}{Constante de la machine}
+  \nature{formule}
+  \texte{$n$ en tours par seconde, puis $\Omega$ en radians par seconde :}
+  \formule{E=\frac pa\,N\,n\,\Phi\qquad k=\frac{p\,N}{2\pi\,a}}
+  \texte{Aimants permanents : la fiche technique donne $K=k\Phi$ en volts pour $1000$ tours par minute. $1\ \mathrm V$ pour $1000$ tours par minute vaut $9{,}55\ \mathrm{mN\cdot m\cdot A^{-1}}$.}
+  \avec{$p$ paires de pôles, $N$ conducteurs actifs de l'induit, $a$ paires de voies d'enroulement en parallèle.}
+  \motscles{constante de couple, constante de vitesse, nombre de conducteurs, voies d'enroulement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Caractéristiques}
+
+\begin{fiche}{mcc-caracteristique}{Vitesse et couple à flux constant}
+  \nature{formule}
+  \formule{\Omega=\frac{U}{k\Phi}-\frac{R}{(k\Phi)^2}\,C_{em}}
+  \formule{C_{em}=\frac{k\Phi}{R}\,(U-k\Phi\,\Omega)}
+  \texte{La tension fixe la vitesse, la charge fixe le courant. La vitesse baisse peu en charge : ici $1636$ tours par minute à vide, $1500$ au nominal.}
+  \condition{excitation séparée ou aimants, sans réaction d'induit.}
+  \dessin{Physique/mcc_caracteristique}
+  \voir{mcc-point-de-fonctionnement, mcc-reglage-vitesse}
+  \motscles{caractéristique mécanique, vitesse à vide, droite, chute de vitesse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-reglage-vitesse}{Régler la vitesse}
+  \nature{formule}
+  \colonnes{Réglage}{Effet}{Limite}
+  \ligne{Tension d'induit}{}{\Omega\approx\frac{U}{k\Phi}}{$0<\Omega<\Omega_n$ ; couple maximal constant}
+  \ligne{Flux, par $I_e$}{}{\Omega\approx\frac{U_n}{k\Phi}}{$\Omega>\Omega_n$ ; puissance maximale constante}
+  \ligne{Rhéostat $R_h$ sur l'induit}{}{\Omega=\frac{U}{k\Phi}-\frac{(R+R_h)\,C_{em}}{(k\Phi)^2}}{chauffe ; dépend de la charge}
+  \texte{Au-dessus de la vitesse nominale, le couple possible décroit : $C_{\max}\approx C_n\,\frac{\Omega_n}{\Omega}$.}
+  \condition{courant limité à $I_n$ dans tous les cas.}
+  \dessin{Physique/mcc_couple_puissance}
+  \voir{mcc-convertisseurs, conv-diviseur}
+  \motscles{défluxage, variation de vitesse, couple constant, puissance constante, rhéostat}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-excitations}{Quatre excitations}
+  \nature{formule}
+  \colonnes{Excitation}{Flux et couple}{Emploi}
+  \ligne{Séparée, ou aimants}{}{\Phi\ \text{constant},\quad C\propto I}{vitesse stable, asservissement}
+  \ligne{Parallèle (shunt)}{}{I_e=\frac{U}{R_e},\quad I_{\text{ligne}}=I+I_e}{à $U$ constante, comme la séparée}
+  \ligne{Série}{}{I_e=I,\quad C\propto I^2}{fort couple au démarrage : traction, démarreur}
+  \ligne{Composée}{}{\Phi=\Phi_{\text{sép}}+\Phi_{\text{série}}}{entre les deux}
+  \texte{Ne jamais couper l'excitation d'un moteur alimenté, ni faire tourner à vide un moteur série : le flux s'effondre, la vitesse s'emballe.}
+  \avec{$C\propto I^2$ : sans saturation. Figure : même point nominal, composée à $60\ \%$ de flux séparé.}
+  \dessin{Physique/mcc_excitations}
+  \voir{mcc-moteur-serie}
+  \motscles{shunt, série, compound, emballement, traction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-moteur-serie}{Moteur série, moteur universel}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Flux}{}{k\Phi=\kappa\,I}{}
+  \ligne{Couple}{}{C_{em}=\kappa\,I^2}{}
+  \ligne{Vitesse}{}{\Omega=\frac{U}{\kappa\,I}-\frac{R_t}{\kappa}}{}
+  \ligne{Couple selon la vitesse}{}{C_{em}=\frac{\kappa\,U^2}{(R_t+\kappa\,\Omega)^2}}{}
+  \ligne{En alternatif}{}{\langle C_{em}\rangle=\kappa\,I_{\mathrm{eff}}^2}{}
+  \texte{$C$ ne change pas de signe avec $I$ : le moteur tourne aussi en alternatif (perceuse, aspirateur). Inverser le sens : croiser l'inducteur seul.}
+  \condition{circuit magnétique non saturé.}
+  \avec{$\kappa$ en $\mathrm{N\cdot m\cdot A^{-2}}$ ; $R_t$ résistance totale, induit et inducteur.}
+  \motscles{moteur universel, traction, perceuse, emballement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-a-vide}{F.é.m. à vide et saturation}
+  \nature{formule}
+  \texte{Une seule courbe, relevée à $n_0$, donne toutes les autres : à $I_e$ fixé, $E$ est proportionnelle à la vitesse.}
+  \formule{E(I_e,n)=E(I_e,n_0)\;\frac{n}{n_0}}
+  \texte{Droite d'abord, l'entrefer commande ; puis coude et saturation du fer, où se place le point nominal. $E_r$ : f.é.m. due au champ rémanent, quelques pour cent de $E_n$.}
+  \avec{Figure : point nominal $0{,}8$ A, $219$ V ; en tireté fin, la droite de l'entrefer.}
+  \dessin{Physique/mcc_saturation}
+  \voir{mcc-generatrice-charge, magnetostatique-hysteresis, magnetostatique-circuit-magnetique}
+  \motscles{caractéristique interne, caractéristique à vide, coude de saturation, rémanent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-autoexcitation}{Amorçage d'une dynamo}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La génératrice shunt alimente son propre inducteur. À vide, $I_e$ se fixe là où la courbe à vide coupe la droite :}
+  \formule{E(I_e)=R_t\,I_e\qquad R_t=R+R_e+R_h}
+  \texte{Trois conditions : un champ rémanent ; un inducteur branché dans le sens qui le renforce ; $R_t<R_c$, pente à l'origine de la courbe. Sinon la tension reste à quelques volts.}
+  \avec{$R_h$ rhéostat d'excitation ; $R_c$ résistance critique, proportionnelle à la vitesse. L'escalier montre la montée de la tension.}
+  \dessin{Physique/mcc_amorcage}
+  \voir{mcc-a-vide, mcc-generatrice-charge}
+  \motscles{auto-excitation, génératrice shunt, résistance critique, rémanent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-generatrice-charge}{Génératrice en charge}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Excitation}{Tension aux bornes}{Quand $I$ augmente}
+  \ligne{Séparée}{}{U=E(I_e)-R\,I}{baisse un peu}
+  \ligne{Shunt}{}{U=E(I_e)-R\,(I+I_e),\quad I_e=\frac{U}{R_e+R_h}}{baisse plus vite, puis s'effondre}
+  \ligne{Série}{}{U=E(I)-(R+R_s)\,I}{monte, puis plafonne}
+  \texte{Shunt : quand $U$ baisse, l'excitation baisse aussi. Le courant passe par un maximum, et il n'est plus que $\frac{E_r}{R}$ en court-circuit.}
+  \condition{vitesse constante, réaction d'induit négligée.}
+  \avec{$I$ courant débité ; $R_h$ rhéostat, $R_s$ résistance de l'inducteur série. Figure : machine de la courbe à vide, $1500$ tours par minute, $R=1\ \Omega$, $R_s=0{,}5\ \Omega$. À $20$ A : $199$, $179$ et $189$ V.}
+  \dessin{Physique/mcc_generatrice}
+  \voir{mcc-a-vide, mcc-autoexcitation, mcc-excitations}
+  \motscles{caractéristique externe, dynamo, génératrice shunt, court-circuit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-point-de-fonctionnement}{Point de fonctionnement d'un moteur et sa charge}
+  \nature{formule}
+  \texte{Équilibre des couples, puis condition de stabilité :}
+  \formule{C_u(\Omega_0)=C_r(\Omega_0)}
+  \formule{\left.\frac{\dd C_u}{\dd\Omega}\right|_{\Omega_0}<\left.\frac{\dd C_r}{\dd\Omega}\right|_{\Omega_0}}
+  \colonnes{Charge}{Couple résistant}{Exemple}
+  \ligne{Levage}{}{C_r=\text{constante}}{treuil, ascenseur, tapis}
+  \ligne{Visqueuse}{}{C_r=f\,\Omega}{frein à courants de Foucault}
+  \ligne{Turbulente}{}{C_r\propto\Omega^2}{pompe, ventilateur, hélice}
+  \ligne{Puissance constante}{}{C_r\propto\frac1\Omega}{enrouleur, tour}
+  \texte{Démarrer demande $C_u(0)>C_r(0)$. Valable pour tout moteur.}
+  \dessin{Physique/mcc_charges}
+  \voir{fluides-point-de-fonctionnement, induction-frein-foucault}
+  \motscles{couple résistant, stabilité, ventilateur, charge, équilibre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Démarrer, freiner, inverser}
+
+\begin{fiche}{mcc-demarrage}{Démarrage}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Courant à l'arrêt}{}{I_d=\frac UR}{$240$ A, douze fois $I_n$}
+  \ligne{Couple à l'arrêt}{}{C_d=k\Phi\,\frac UR}{$336\ \mathrm{N\cdot m}$}
+  \ligne{Rhéostat pour limiter à $I_{\max}$}{}{R_h=\frac{U}{I_{\max}}-R}{$5\ \Omega$ pour $2\,I_n$}
+  \ligne{Tension réduite}{}{U_d=R\,I_{\max}}{$40$ V pour $2\,I_n$}
+  \ligne{Tension minimale}{}{U_{\min}=\frac{R\,C_r}{k\Phi}}{$20$ V à $C_r=C_n$}
+  \texte{À l'arrêt $E=0$ : seule $R$ limite le courant. Aujourd'hui, le variateur monte $U$ en rampe et borne $I$. L'inducteur s'alimente toujours en premier.}
+  \avec{Figure : démarrage direct à vide, puis charge nominale à $0{,}6$ s ; $L=10$ mH et $J=0{,}1\ \mathrm{kg\cdot m^2}$ ramènent la pointe à $184$ A.}
+  \dessin{Physique/mcc_echelon}
+  \voir{mcc-reponses}
+  \motscles{courant de démarrage, rhéostat de démarrage, surintensité, rampe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-freinage}{Freinages électriques}
+  \nature{formule}
+  \colonnes{Freinage}{Courant}{À savoir}
+  \ligne{Par récupération}{}{I=\frac{U-E}{R}<0}{$U$ baissée sous $E$ ; énergie rendue à la source, réversible}
+  \ligne{Rhéostatique}{}{I=-\frac{E}{R+R_f}}{couple $\propto\Omega$ : nul à l'arrêt}
+  \ligne{À contre-courant}{}{I=-\frac{U+E}{R+R_f}}{fort jusqu'à l'arrêt ; couper à $\Omega=0$, sinon il repart à l'envers}
+  \texte{Rhéostatique, sans autre couple :}
+  \formule{\Omega(t)=\Omega_0\,\e^{-t/\tau}\qquad\tau=\frac{J\,(R+R_f)}{(k\Phi)^2}}
+  \avec{$I$ en convention récepteur ; $R_f$ résistance de freinage ; $J$ moment d'inertie total. Figure : $240$ V, $R=1\ \Omega$, $k\Phi=1{,}4\ \mathrm{V\cdot s\cdot rad^{-1}}$, $J=0{,}10\ \mathrm{kg\cdot m^2}$ ; $R_f=4{,}5$ puis $10{,}5\ \Omega$, soit $40$ A au départ. Pointillé : on n'a pas coupé.}
+  \dessin{Physique/mcc_freinage}
+  \voir{mcc-quatre-quadrants, induction-frein-foucault}
+  \motscles{récupération, freinage dynamique, résistance de freinage, contre-courant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-convertisseurs}{Quel convertisseur pour quels quadrants}
+  \nature{formule}
+  \colonnes{Convertisseur}{Tension moyenne}{Quadrants}
+  \ligne{Hacheur série}{}{\alpha\,E_s}{1 : un sens, sans freinage}
+  \ligne{Bras réversible en courant}{}{\alpha\,E_s}{1 et 4 : un sens, freinage par récupération}
+  \ligne{Pont en H}{}{(2\alpha-1)\,E_s}{les quatre}
+  \ligne{Pont à thyristors}{}{\frac{2V_m}{\pi}\cos\psi}{1 et 2 : $U$ change de signe, pas $I$}
+  \condition{conduction continue.}
+  \avec{$E_s$ tension continue d'entrée, $\alpha$ rapport cyclique, $V_m$ amplitude du réseau, $\psi$ retard à l'amorçage. L'inductance de l'induit lisse le courant.}
+  \voir{conv-hacheur-serie, puissance-bras-reversible, conv-quatre-quadrants, conv-redresseur-commande}
+  \motscles{variateur, hacheur, réversibilité, alimentation d'un moteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-quatre-quadrants}{Quatre quadrants}
+  \nature{propriété}
+  \texte{La machine est réversible : le signe de $E\,I=C_{em}\,\Omega$ dit le sens de l'énergie. Positif, moteur ; négatif, frein, donc génératrice.}
+  \texte{Inverser la rotation : changer le signe de $U$, ou celui du flux, mais pas les deux.}
+  \condition{convention récepteur, flux constant ; alors $E$ suit $\Omega$ et $I$ suit $C$.}
+  \dessin{Physique/mcc_quadrants}
+  \voir{mcc-freinage, conv-reversibilite}
+  \motscles{réversibilité, moteur, génératrice, marche avant, marche arrière}
+  \ajout
+\end{fiche}
+
+\Rubrique{Modèle dynamique}
+
+\begin{fiche}{mcc-equations-dynamiques}{Équations en régime variable}
+  \nature{loi}
+  \colonnes{Domaine}{Équation}{}
+  \ligne{Électrique}{}{u=R\,i+L\,\frac{\dd i}{\dd t}+e}{}
+  \ligne{Mécanique}{}{J\,\frac{\dd\Omega}{\dd t}=C_{em}-f\,\Omega-C_r}{}
+  \ligne{Couplage}{}{e=K\,\Omega\qquad C_{em}=K\,i}{}
+  \ligne{Énergie}{}{u\,i=R\,i^2+f\,\Omega^2+C_r\,\Omega+\frac{\dd}{\dd t}\left(\frac12L\,i^2+\frac12J\,\Omega^2\right)}{}
+  \condition{flux constant.}
+  \avec{$K=k\Phi$ ; $L$ inductance de l'induit ; $J$ inertie ramenée à l'arbre, en $\mathrm{kg\cdot m^2}$ ; $f$ frottement visqueux, en $\mathrm{N\cdot m\cdot s}$ ; $C_r$ autres couples résistants. Dans le schéma, $p$ est la variable de Laplace.}
+  \dessin{Physique/mcc_schema_blocs}
+  \voir{solide-reducteur, induction-haut-parleur}
+  \motscles{schéma-blocs, équation mécanique, équation électrique, asservissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-fonction-de-transfert}{Fonction de transfert}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\Omega(p)=\frac{K\,U(p)-(R+L\,p)\,C_r(p)}{(R+L\,p)(f+J\,p)+K^2}}
+  \texte{Si $f$ est négligeable :}
+  \formule{\frac{\Omega(p)}{U(p)}=\frac{1/K}{1+\tau_m\,p+\tau_m\tau_e\,p^2}}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Constante de temps électrique}{}{\tau_e=\frac LR}{$10$ ms}
+  \ligne{Constante électromécanique}{}{\tau_m=\frac{R\,J}{K^2}}{$51$ ms}
+  \ligne{Pulsation propre}{}{\omega_0=\frac{K}{\sqrt{L\,J}}}{$44\ \mathrm{rad\cdot s^{-1}}$}
+  \ligne{Facteur de qualité}{}{Q=\sqrt{\frac{\tau_e}{\tau_m}}}{$0{,}44$}
+  \texte{$\tau_m>4\tau_e$ : pas d'oscillation. $\tau_m\gg\tau_e$ : premier ordre, de constante $\tau_m$.}
+  \avec{$p$ variable de Laplace ; $C_r$ indépendant de $\Omega$.}
+  \voir{mcc-equations-dynamiques, auto-cascade, elec-facteur-qualite}
+  \motscles{constante de temps mécanique, second ordre, pôles, Laplace, asservissement de vitesse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-reponses}{Mise en vitesse et coup de charge}
+  \nature{formule}
+  \colonnes{Cas}{Réponse}{}
+  \ligne{Échelon de tension, à vide}{}{\Omega(t)=\frac UK\left(1-\e^{-t/\tau_m}\right)}{}
+  \ligne{Courant correspondant}{}{i(t)=\frac UR\,\e^{-t/\tau_m}}{}
+  \ligne{Couple résistant ajouté}{}{\Omega(t)=\frac UK-\frac{R\,C_r}{K^2}\left(1-\e^{-t/\tau_m}\right)}{}
+  \ligne{À courant limité}{}{\Omega(t)=\frac{K\,I_{\max}-C_r}{J}\,t}{}
+  \ligne{Énergie perdue au démarrage direct}{}{W_J=\frac12\,J\,\Omega_f^2}{}
+  \texte{Lancer une inertie à tension constante perd dans $R$ autant d'énergie qu'on en donne au rotor, quelle que soit $R$.}
+  \condition{$\tau_e\ll\tau_m$, frottements négligés ; départ arrêté, sauf pour le couple ajouté.}
+  \avec{$\tau_m=\frac{RJ}{K^2}$ ; $\Omega_f=\frac UK$.}
+  \voir{mcc-demarrage, elec-charge-rc}
+  \motscles{échelon, accélération, temps de démarrage, régime transitoire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-condensateur-equivalent}{Le moteur vu du circuit : un condensateur}
+  \nature{formule}
+  \colonnes{Mécanique}{Équivalent électrique}{Exemple}
+  \ligne{Inertie $J$}{}{C_{eq}=\frac{J}{K^2}}{$51$ mF}
+  \ligne{Frottement $f$}{}{R_f=\frac{K^2}{f}}{en parallèle}
+  \ligne{Couple résistant $C_r$}{}{i_r=\frac{C_r}{K}}{source de courant}
+  \texte{Même énergie des deux côtés, $\frac12C_{eq}\,e^2=\frac12J\,\Omega^2$, et même équation que la charge d'un circuit $RC$ : $\tau_m=R\,C_{eq}$.}
+  \condition{flux constant.}
+  \dessin{Physique/mcc_condensateur}
+  \voir{elec-premier-ordre, mcc-equations-dynamiques}
+  \motscles{analogie électromécanique, capacité équivalente, inertie, impédance d'un moteur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Constitution et essais}
+
+\begin{fiche}[large]{mcc-constitution}{Constitution}
+  \nature{définition}
+  \texte{\textbf{Inducteur}, au stator : bobines ou aimants, il crée le champ. \textbf{Induit}, au rotor : les conducteurs où passe $I$, sièges de la f.é.m. et des forces de Laplace. \textbf{Collecteur et balais} : contact glissant qui inverse le courant de chaque conducteur quand il change de pôle.}
+  \texte{Points faibles : usure des balais, étincelles, vitesse limitée. D'où les machines sans balais.}
+  \dessin{Physique/mcc_constitution}
+  \voir{mcc-collecteur, synchrone-sans-balais, magnetostatique-laplace}
+  \motscles{stator, rotor, inducteur, induit, balais, collecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-collecteur}{Rôle du collecteur}
+  \nature{propriété}
+  \texte{Sans lui, le couple d'une spire changerait de signe à chaque demi-tour. Il inverse le courant sur la ligne neutre : le couple devient $\propto\abs{\sin\theta}$.}
+  \dessin{Physique/mcc_spire}
+  \dessin{Physique/mcc_ondulation_couple}
+  \texte{Avec $m$ bobines décalées de $\frac\pi m$, l'ondulation s'efface vite :}
+  \formule{\frac{C_{\min}}{C_{\max}}=\cos\frac{\pi}{2m}}
+  \texte{$m=2$ : $0{,}71$ ; $m=6$ : $0{,}97$. La f.é.m. suit la même loi : en génératrice, le collecteur est un redresseur mécanique.}
+  \avec{$\theta$ angle entre la normale à la spire et le champ. Courbes : $m=1$, $2$, $6$ bobines.}
+  \voir{mcc-constitution, induction-spire-tournante}
+  \motscles{commutation, redresseur mécanique, ondulation du couple, ligne neutre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-reaction-induit}{Réaction d'induit}
+  \nature{propriété}
+  \texte{Le courant d'induit crée son propre champ, en travers de celui de l'inducteur. Une corne polaire sature, l'autre se vide : le flux total baisse un peu, la ligne neutre tourne, les balais crachent.}
+  \texte{Remèdes : pôles auxiliaires de commutation, en série avec l'induit, entre les pôles ; enroulements de compensation dans les pôles des grosses machines.}
+  \formule{U=E(I_e)-\varepsilon(I)-R\,I}
+  \avec{génératrice ; $\varepsilon(I)$ chute de f.é.m. due à la réaction d'induit, en V, nulle si la machine est compensée. Figure : entrefer constant sous le pôle ; ici, la ligne neutre tourne de $13$°.}
+  \dessin{Physique/mcc_reaction_induit}
+  \voir{mcc-collecteur, mcc-generatrice-charge}
+  \motscles{pôles auxiliaires, commutation, compensation, étincelles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-plaque}{Lire une plaque signalétique}
+  \nature{méthode}
+  \texte{La puissance écrite est la puissance \textbf{utile}, sur l'arbre d'un moteur, aux bornes d'une génératrice. Moteur, dans l'ordre :}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Couple utile}{}{C_{un}=\frac{60\,P_{un}}{2\pi\,n_n}}{$26{,}7\ \mathrm{N\cdot m}$}
+  \ligne{F.é.m.}{}{E_n=U_n-R\,I_n}{$220$ V}
+  \ligne{Rendement}{}{\eta_n=\frac{P_{un}}{U_n\,I_n+U_e\,I_e}}{$86\ \%$}
+  \ligne{Pertes constantes}{}{P_c=E_n\,I_n-P_{un}}{$200$ W}
+  \texte{Exemple : $4{,}2$ kW, $240$ V, $20$ A, $1500$ tours par minute, $R=1\ \Omega$, inducteur $100$ W.}
+  \voir{mcc-puissances}
+  \motscles{valeurs nominales, puissance utile, plaque, régime nominal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-essais}{Essais : mesurer R, les pertes, le rendement}
+  \nature{méthode}
+  \colonnes{Essai}{Ce qu'il donne}{Conditions}
+  \ligne{1. Rotor arrêté}{}{R=\frac{U_1}{I_1}}{à chaud, inducteur coupé, tension très réduite}
+  \ligne{2. À vide}{}{P_c=U_0\,I_0-R\,I_0^2}{vitesse et flux nominaux}
+  \ligne{3. Pertes séparées}{}{\eta=\frac{U\,I-R\,I^2-P_c}{U\,I+P_e}}{calcul, sans atteler de charge}
+  \texte{$P_c$ ne dépend que de $n$ et du flux : la valeur à vide sert en charge. Mêmes $P_c$ à flux constant et vitesse variable, tracées en $\frac{P_c}{n}$ : ordonnée à l'origine pour hystérésis et frottement sec, pente pour Foucault et frottement visqueux.}
+  \voir{mcc-ralentissement, mcc-puissances}
+  \motscles{essai à vide, méthode des pertes séparées, résistance d'induit, rotor bloqué}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-ralentissement}{Essai de ralentissement}
+  \nature{méthode}
+  \texte{Lancer le moteur à vide, couper l'induit, laisser l'inducteur, relever $\Omega(t)$. Seules les pertes freinent :}
+  \formule{J\,\frac{\dd\Omega}{\dd t}=-C_p\quad\Rightarrow\quad J=\frac{P_c}{\Omega\,\abs{\frac{\dd\Omega}{\dd t}}}}
+  \texte{$P_c$ vient de l'essai à vide, la pente de la tangente à la vitesse nominale. Exemple : $200$ W à $1500$ tours par minute et une tangente qui coupe l'axe à $12{,}4$ s donnent $J=0{,}10\ \mathrm{kg\cdot m^2}$.}
+  \texte{Second essai, inducteur coupé aussi : plus de pertes fer. La différence des deux les donne.}
+  \dessin{Physique/mcc_ralentissement}
+  \voir{mcc-essais}
+  \motscles{moment d'inertie, mesure, tangente, lâcher}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-technique-nouveau-point}{Changer un paramètre, trouver la nouvelle vitesse}
+  \nature{méthode}
+  \texte{Un seul ordre marche toujours : \textbf{charge} $\to$ couple $\to$ courant $\to$ f.é.m. $\to$ vitesse.}
+  \formule{I'=\frac{C'}{k\Phi'}}
+  \formule{\Omega'=\frac{E'}{k\Phi'}=\frac{U'-R\,I'}{k\Phi'}}
+  \texte{Exemple, même couple, flux réduit de $20\ \%$ : $I'=25$ A, $E'=215$ V, $\frac{\Omega'}{\Omega}=\frac{215}{0{,}8\cdot220}=1{,}22$, soit $1832$ tours par minute. Le courant dépasse $I_n$ : bref seulement.}
+  \texte{Même couple, tension moitié : $I'=20$ A, $E'=100$ V, $682$ tours par minute.}
+  \voir{mcc-reglage-vitesse, mcc-equations}
+  \motscles{exercice type, couple constant, variation de tension, variation de flux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mcc-technique-treuil}{Choisir un moteur : treuil}
+  \nature{méthode}
+  \texte{1. Vitesse au moteur. 2. Couple en régime établi. 3. Couple d'accélération, inertie ramenée à l'arbre. 4. Moteur : $C_n$ couvre le régime établi, $C_{\max}$ l'accélération.}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Vitesse}{}{\Omega=\frac{v}{k\,r}}{$1432$ tours par minute}
+  \ligne{Régime établi}{}{C_1=\frac{m\,g\,k\,r}{\eta_r}}{$7{,}7\ \mathrm{N\cdot m}$, soit $1{,}15$ kW}
+  \ligne{Accélération}{}{C_2=C_1+\left(J_m+\frac{m\,(k\,r)^2}{\eta_r}\right)\frac{\dd\Omega}{\dd t}}{$10{,}0\ \mathrm{N\cdot m}$}
+  \avec{$r$ rayon du tambour, $k=\frac{\Omega_{\text{tambour}}}{\Omega}$ rapport de réduction, $\eta_r$ rendement du réducteur, $J_m$ inertie du moteur.}
+  \texte{$m=200$ kg, $v=0{,}5\ \mathrm{m\cdot s^{-1}}$, $r=10$ cm, $k=\frac1{30}$, $\eta_r=0{,}85$, $J_m=5\cdot10^{-3}\ \mathrm{kg\cdot m^2}$, mise en vitesse en $0{,}5$ s.}
+  \dessin{Physique/mcc_treuil}
+  \voir{solide-reducteur, solide-transmissions}
+  \motscles{dimensionnement, réducteur, levage, inertie ramenée, couple d'accélération}
+  \ajout
+\end{fiche}

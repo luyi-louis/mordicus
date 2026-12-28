@@ -1,0 +1,475 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Électromagnétisme}{Magnétostatique}
+
+\Rubrique{Champs usuels}
+
+\begin{fiche}{magnetostatique-champs-usuels}{Champ créé par les courants usuels}
+  \nature{formule}
+  \colonnes{Source}{Champ $\vv B$}{Où}
+  \ligne{Fil infini}{}{\frac{\mu_0\,I}{2\pi\,r}\,\vv{u_\theta}}{$I$ selon $+\vv{u_z}$ ; aussi hors d'un cylindre}
+  \ligne{Cylindre plein, dedans}{}{\frac{\mu_0\,I\,r}{2\pi\,R^2}\,\vv{u_\theta}}{$r\leq R$, courant uniforme}
+  \ligne{Segment de fil}{}{\frac{\mu_0\,I}{4\pi\,d}\left(\sin\alpha_2-\sin\alpha_1\right)\vv{u_\theta}}{$d$ distance au fil ; angles des extrémités, comptés depuis la perpendiculaire}
+  \ligne{Spire, au centre}{}{\frac{\mu_0\,I}{2\,R}\,\vv{u_z}}{$N$ spires : $\times N$}
+  \ligne{Spire, sur l'axe}{}{\frac{\mu_0\,I}{2\,R}\,\sin^3\alpha\;\vv{u_z}=\frac{\mu_0\,I\,R^2}{2\,(R^2+z^2)^{3/2}}\,\vv{u_z}}{$\alpha$ demi-angle sous lequel on voit la spire}
+  \ligne{Solénoïde infini}{}{\mu_0\,n\,I\,\vv{u_z}}{dedans ; $\vv 0$ dehors}
+  \ligne{Solénoïde fini, sur l'axe}{}{\frac{\mu_0\,n\,I}{2}\left(\cos\alpha_2-\cos\alpha_1\right)\vv{u_z}}{$\alpha_1$, $\alpha_2$ : angles, vus de $M$, entre $+\vv{u_z}$ et les bords gauche et droit ; au bout d'un long solénoïde, $\frac{\mu_0nI}{2}$}
+  \ligne{Tore}{}{\frac{\mu_0\,N\,I}{2\pi\,r}\,\vv{u_\theta}}{dedans ; $\vv 0$ dehors}
+  \ligne{Nappe plane}{}{\frac{\mu_0}{2}\,\vv{j_s}\wedge\vv n}{$\vv n$ de la nappe vers $M$}
+  \ligne{Bobines de Helmholtz, au centre}{}{\left(\frac45\right)^{3/2}\frac{\mu_0\,N\,I}{R}\,\vv{u_z}}{deux bobines à la distance $R$}
+  \avec{$B$ en teslas, T ; $n$ nombre de spires par mètre ; $N$ nombre de spires ; $j_s$ en $\mathrm{A\cdot m^{-1}}$ ; $\mu_0\simeq4\pi\cdot10^{-7}\ \mathrm{H\cdot m^{-1}}$. Sens de $\vv B$ : main droite.}
+  \dessin{Physique/magnetostatique_fil}
+  \voir{magnetostatique-choix-contour, magnetostatique-solenoide-fini, magnetostatique-solenoide-epais, magnetostatique-helmholtz, magnetostatique-tore, magnetostatique-autres-spires}
+  \motscles{fil, spire, solénoïde, tore, Helmholtz, bobine, champ usuel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-ordres-de-grandeur}{Ordres de grandeur du champ magnétique}
+  \nature{formule}
+  \colonnes{Source}{Champ}{}
+  \ligne{Cerveau}{}{10^{-13}\ \mathrm T}{}
+  \ligne{Terre, au sol}{}{(3\ \text{à}\ 6)\cdot10^{-5}\ \mathrm T}{}
+  \ligne{Fil, 10 A, à 1 cm}{}{2\cdot10^{-4}\ \mathrm T}{}
+  \ligne{Aimant de tous les jours}{}{0{,}01\ \text{à}\ 1\ \mathrm T}{}
+  \ligne{IRM}{}{1{,}5\ \text{à}\ 7\ \mathrm T}{}
+  \ligne{Étoile à neutrons}{}{10^{4}\ \text{à}\ 10^{11}\ \mathrm T}{}
+  \avec{Ancienne unité : $1\ \mathrm{gauss}=10^{-4}\ \mathrm T$.}
+  \motscles{tesla, gauss, champ terrestre, aimant, IRM}
+  \ajout
+\end{fiche}
+
+\Rubrique{Bobines et solénoïdes}
+
+\begin{fiche}[large]{magnetostatique-solenoide-fini}{Solénoïde fini, une couche}
+  \nature{formule}
+  \formule{B_z(z)=\frac{\mu_0\,n\,I}{2}\left[\frac{\frac L2+z}{\sqrt{R^2+\left(\frac L2+z\right)^2}}+\frac{\frac L2-z}{\sqrt{R^2+\left(\frac L2-z\right)^2}}\right]}
+  \texte{Sur l'axe, $z$ compté depuis le milieu. Au centre : $\mu_0nI\,\frac{L}{\sqrt{L^2+4R^2}}$, soit $98\,\%$ du solénoïde infini dès $L=10R$.}
+  \avec{$L$ longueur, $R$ rayon, $n$ spires par mètre. $\alpha_1$, $\alpha_2$ : angles, vus de $M$, entre $+\vv{u_z}$ et les bords gauche et droit.}
+  \dessin{Physique/magnetostatique_solenoide_fini}
+  \dessin{Physique/magnetostatique_solenoide_graphe}
+  \voir{magnetostatique-somme-de-spires, magnetostatique-solenoide-ecart, magnetostatique-solenoide-hors-axe}
+  \motscles{bobine longue, effets de bord, axe, profil du champ}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-solenoide-ecart}{Quand un solénoïde est-il long ?}
+  \nature{formule}
+  \colonnes{Grandeur}{Sur l'axe, une couche}{}
+  \ligne{Au centre}{}{\frac{B(0)}{\mu_0\,n\,I}=\frac{L}{\sqrt{L^2+4R^2}}}{}
+  \ligne{Au bout}{}{\frac{B(L/2)}{\mu_0\,n\,I}=\frac{L}{2\,\sqrt{L^2+R^2}}}{}
+  \ligne{Écart relatif au centre, bobine longue}{}{\varepsilon=1-\frac{B(0)}{\mu_0\,n\,I}\simeq\frac{2\,R^2}{L^2}}{}
+  \ligne{Longueur pour un écart donné}{}{\frac LR\geq\sqrt{\frac{2}{\varepsilon}}}{}
+  \ligne{Bobine courte, au centre}{}{B(0)\simeq\frac{\mu_0\,N\,I}{2\,R}}{}
+  \formule{\begin{array}{c|ccccc}L/R&1&2&5&10&20\\ \hline \text{centre}&0{,}447&0{,}707&0{,}928&0{,}981&0{,}995\\ \text{bout}&0{,}354&0{,}447&0{,}490&0{,}498&0{,}499\end{array}}
+  \texte{Écart de $5\,\%$ à $L=6\,R$, de $1\,\%$ à $L=14\,R$. Au bout, la moitié du champ du centre dès que la bobine est longue.}
+  \avec{$L$ longueur, $R$ rayon, $n=\frac NL$ spires par mètre ; tableau : champ divisé par $\mu_0nI$.}
+  \dessin{Physique/magnetostatique_solenoide_ecart}
+  \motscles{solénoïde infini, rapport longueur sur rayon, effets de bord, approximation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-solenoide-hors-axe}{Solénoïde fini, hors de l'axe}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Où}{Champ}{}
+  \ligne{Partout, somme de N spires}{}{\vv B(r,z)=\sum_{k=1}^{N}\vv{B}_{\text{spire}}(r,z-z_k)}{}
+  \ligne{Section du bout, bobine longue}{}{B_z=\frac{\mu_0\,n\,I}{2}\quad\text{pour tout }r<R}{}
+  \ligne{Dehors, deux pôles}{}{\vv B\simeq\frac{\mu_0\,n\,I\,R^2}{4}\left(\frac{\vv{u_1}}{r_1^2}-\frac{\vv{u_2}}{r_2^2}\right)}{}
+  \ligne{Très loin, dipôle}{}{\vv m=N\,I\,\pi R^2\,\vv{u_z}}{}
+  \condition{deux pôles : bobine longue, à plus de $4R$ des bouts, à $5\,\%$ près.}
+  \avec{$z_k$ position de la spire $k$ ; $r_1$ distance au bout d'où $\vv B$ sort (pôle nord), $r_2$ à l'autre, $\vv{u_1}$ et $\vv{u_2}$ de chaque bout vers $M$.}
+  \dessin{Physique/magnetostatique_solenoide_lignes}
+  \voir{magnetostatique-spire-hors-axe, magnetostatique-dipole}
+  \motscles{lignes de champ, champ extérieur, pôle nord, barreau aimanté}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-solenoide-epais}{Bobine épaisse, à plusieurs couches}
+  \nature{formule}
+  \colonnes{Grandeur}{Sur l'axe}{}
+  \ligne{Densité de courant moyenne}{}{j=\frac{N\,I}{L\,(R_2-R_1)}}{}
+  \ligne{Au centre}{}{B(0)=\frac{\mu_0\,j\,L}{2}\,\ln\frac{R_2+\sqrt{R_2^2+\frac{L^2}{4}}}{R_1+\sqrt{R_1^2+\frac{L^2}{4}}}}{}
+  \ligne{En z}{}{B(z)=\frac{\mu_0\,j}{2}\left[F\!\left(z+\tfrac L2\right)-F\!\left(z-\tfrac L2\right)\right]}{}
+  \ligne{Fonction F}{}{F(x)=x\,\ln\frac{R_2+\sqrt{R_2^2+x^2}}{R_1+\sqrt{R_1^2+x^2}}}{}
+  \ligne{Couche par couche, au centre}{}{B(0)=\mu_0\,n\,I\,\sum_{i=1}^{p}\frac{L}{\sqrt{L^2+4\,R_i^2}}}{}
+  \ligne{Bobine plate, au centre}{}{B(0)=\frac{\mu_0\,N\,I}{2\,(R_2-R_1)}\,\ln\frac{R_2}{R_1}}{}
+  \avec{$R_1$, $R_2$ rayons intérieur et extérieur, $L$ longueur ; $N$ spires en tout, $p$ couches de rayons $R_i$ à $n$ spires par mètre chacune.}
+  \dessin{Physique/magnetostatique_solenoide_epais}
+  \voir{magnetostatique-solenoide-fini, magnetostatique-bobine-puissance, induction-solenoide-court}
+  \motscles{multicouche, électroaimant, bobinage, bobine plate}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-bobine-puissance}{Champ d'une bobine pour une puissance donnée}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ au centre}{}{B(0)=G\,\mu_0\,\sqrt{\frac{\lambda\,\mathcal P}{\rho\,R_1}}}{}
+  \ligne{Facteur de forme}{}{G=\sqrt{\frac{\beta}{2\pi\,(\alpha^2-1)}}\;\ln\frac{\alpha+\sqrt{\alpha^2+\beta^2}}{1+\sqrt{1+\beta^2}}}{}
+  \formule{\begin{array}{c|ccccc}\alpha=R_2/R_1&1{,}5&2&3&3&5\\ \hline \beta=L/(2R_1)&1&2&1&2&3\\ \hline G&0{,}112&0{,}130&0{,}132&0{,}142&0{,}135\end{array}}
+  \texte{Maximum plat, $G\simeq0{,}14$ pour $R_2\simeq3R_1$ et $L\simeq4R_1$. Quatre fois plus de puissance ne donne que deux fois plus de champ. Cuivre, $R_1=2\ \mathrm{cm}$, $\lambda=0{,}7$, $20\ \mathrm{kW}$ : $1{,}1\ \mathrm T$.}
+  \condition{courant uniforme dans la section, sans fer.}
+  \avec{$R_1$, $R_2$ rayons intérieur et extérieur, $L$ longueur ; $\lambda$ part du cuivre dans la section, $\rho$ sa résistivité, en $\mathrm{\Omega\cdot m}$ ; $\mathcal P$ puissance Joule, en W.}
+  \voir{magnetostatique-solenoide-epais}
+  \motscles{facteur de Fabry, électroaimant, puissance Joule, champ intense, refroidissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-helmholtz}{Bobines de Helmholtz}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Sur l'axe}{}{B(z)=\frac{\mu_0\,N\,I\,R^2}{2}\sum_{s=\pm1}\left[R^2+\left(z+s\,\tfrac R2\right)^2\right]^{-3/2}}{}
+  \ligne{Au centre}{}{B(0)=\left(\frac45\right)^{3/2}\frac{\mu_0\,N\,I}{R}\simeq0{,}716\,\frac{\mu_0\,N\,I}{R}}{}
+  \ligne{Près du centre}{}{B(z)\simeq B(0)\left[1-\frac{144}{125}\left(\frac zR\right)^4\right]}{}
+  \ligne{Courants opposés, gradient}{}{B(z)\simeq\frac{48\sqrt3}{49\sqrt7}\,\frac{\mu_0\,N\,I}{R^2}\,z\simeq0{,}641\,\frac{\mu_0\,N\,I}{R^2}\,z}{}
+  \texte{Une distance égale au rayon annule la dérivée seconde : champ uniforme à $1\,\%$ sur l'axe pour $\abs z\leq0{,}3\,R$. Courants opposés : champ nul au centre et gradient uniforme (la dérivée troisième s'annule), pour piéger des atomes ou coder une image d'IRM.}
+  \texte{$N=100$, $R=15\ \mathrm{cm}$, $I=1\ \mathrm A$ : $0{,}6\ \mathrm{mT}$, douze fois le champ terrestre.}
+  \avec{deux bobines plates de même axe, $N$ spires chacune ; distance $R$ et courants de même sens, sauf à la dernière ligne, distance $R\sqrt3$ ; $z$ depuis le milieu $O$.}
+  \dessin{Physique/magnetostatique_helmholtz}
+  \dessin{Physique/magnetostatique_helmholtz_graphe}
+  \voir{magnetostatique-bobines-maxwell}
+  \motscles{champ uniforme, champ homogène, anti-Helmholtz, gradient, compensation du champ terrestre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-bobines-maxwell}{Trois bobines de Maxwell}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Valeur}{}
+  \ligne{Bobine centrale}{}{\text{rayon }R,\quad N\text{ spires},\quad z=0}{}
+  \ligne{Bobines latérales}{}{\text{rayon }\sqrt{\frac47}\,R,\quad\frac{49}{64}\,N\text{ spires},\quad z=\pm\sqrt{\frac37}\,R}{}
+  \ligne{Champ au centre}{}{B(0)=\frac{15}{16}\,\frac{\mu_0\,N\,I}{R}}{}
+  \ligne{Près du centre}{}{B(z)\simeq B(0)\left[1-\frac{143}{70}\left(\frac zR\right)^6\right]}{}
+  \texte{Les dérivées seconde et quatrième s'annulent : uniforme à $1\,\%$ jusqu'à $0{,}43\,R$, au lieu de $0{,}31\,R$ pour Helmholtz.}
+  \avec{même courant $I$ et même sens partout ; les trois bobines sont sur une même sphère de rayon $R$.}
+  \dessin{Physique/magnetostatique_bobines_maxwell}
+  \voir{magnetostatique-helmholtz}
+  \motscles{champ uniforme, sphère, homogénéité, trois bobines}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-tore}{Tore, section rectangulaire ou circulaire}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ dedans}{}{\vv B=\frac{\mu_0\,N\,I}{2\pi\,r}\,\vv{u_\theta}}{}
+  \ligne{Rapport des champs aux deux bords}{}{\frac{B(R_1)}{B(R_2)}=\frac{R_2}{R_1}}{}
+  \ligne{Flux dans une spire, section rectangulaire}{}{\phi=\frac{\mu_0\,N\,I\,h}{2\pi}\,\ln\frac{R_2}{R_1}}{}
+  \ligne{Flux dans une spire, section circulaire}{}{\phi=\mu_0\,N\,I\left(R_0-\sqrt{R_0^2-a^2}\right)}{}
+  \ligne{Tore mince}{}{B\simeq\frac{\mu_0\,N\,I}{2\pi\,R_0}=\mu_0\,n\,I}{}
+  \texte{Le champ ne dépend pas de la forme de la section, le flux si. Dehors, $\vv B=\vv 0$ : pas de fuite, d'où son usage dans les alimentations et les capteurs. $N=500$, $I=2\ \mathrm A$, $r=10\ \mathrm{cm}$ : $2\ \mathrm{mT}$ ; avec un noyau, multiplier par $\mu_r$.}
+  \condition{spires serrées et régulières ; tore mince : $a\ll R_0$.}
+  \avec{$r$ distance à l'axe ; section circulaire de rayon $a$ centrée à $R_0$ ; $n=\frac{N}{2\pi R_0}$. Coefficient $L=\frac{N\phi}{I}$.}
+  \dessin{Physique/magnetostatique_tore}
+  \dessin{Physique/magnetostatique_tore_graphe}
+  \voir{magnetostatique-choix-contour, induction-inductances-usuelles}
+  \motscles{bobine torique, tore, flux, noyau torique, confinement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-spire-hors-axe}{Spire, hors de l'axe}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Module}{}{k^2=\frac{4\,R\,r}{(R+r)^2+z^2}}{}
+  \ligne{Composante axiale}{}{B_z=\frac{\mu_0\,I}{2\pi\sqrt{(R+r)^2+z^2}}\left[K+\frac{R^2-r^2-z^2}{(R-r)^2+z^2}\,E\right]}{}
+  \ligne{Composante radiale}{}{B_r=\frac{\mu_0\,I\,z}{2\pi\,r\sqrt{(R+r)^2+z^2}}\left[\frac{R^2+r^2+z^2}{(R-r)^2+z^2}\,E-K\right]}{}
+  \ligne{Potentiel vecteur}{}{A_\theta=\frac{\mu_0\,I}{\pi\,k}\sqrt{\frac Rr}\left[\left(1-\frac{k^2}{2}\right)K-E\right]}{}
+  \ligne{Première intégrale elliptique}{}{K=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2u}}}{}
+  \ligne{Seconde intégrale elliptique}{}{E=\int_0^{\pi/2}\sqrt{1-k^2\sin^2u}\;\dd u}{}
+  \texte{Piège : la plupart des logiciels prennent $m=k^2$ pour argument, non $k$. Sur l'axe, $k=0$, $K=E=\frac\pi2$, et on retrouve la formule de la spire. Graphe : à $0{,}5\,R$ du plan, $B_z$ ne varie presque pas jusqu'à $r=0{,}5\,R$, d'où la place des bobines de Helmholtz.}
+  \avec{$r$ distance à l'axe, $z$ au plan de la spire ; graphe : $B_0=\frac{\mu_0I}{2R}$, champ au centre.}
+  \dessin{Physique/magnetostatique_spire_profil}
+  \voir{magnetostatique-pres-de-l-axe, magnetostatique-solenoide-hors-axe}
+  \motscles{intégrales elliptiques, spire circulaire, champ hors axe, Biot et Savart}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-autres-spires}{Arc, carré, polygone : champ au centre}
+  \nature{formule}
+  \colonnes{Circuit}{Champ au centre}{Où}
+  \ligne{Arc de cercle}{}{\frac{\mu_0\,I\,\beta}{4\pi\,R}}{$\beta$ en radians}
+  \ligne{Demi-cercle}{}{\frac{\mu_0\,I}{4\,R}}{}
+  \ligne{Fil radial}{}{0}{$\vv{\dd\ell}$ parallèle à $\vv{PM}$}
+  \ligne{Carré}{}{\frac{2\sqrt2\,\mu_0\,I}{\pi\,a}}{côté $a$}
+  \ligne{Polygone régulier}{}{\frac{\mu_0\,q\,I}{2\pi\,R}\,\tan\frac\pi q}{$q$ côtés, sommets sur le cercle de rayon $R$}
+  \texte{Polygone : $q$ segments vus sous l'angle $\frac{2\pi}{q}$, à la distance $R\cos\frac\pi q$. Avec $q\to\infty$, on retrouve la spire circulaire, $\frac{\mu_0I}{2R}$.}
+  \dessin{Physique/magnetostatique_autres_spires}
+  \voir{magnetostatique-biot-savart, magnetostatique-champs-usuels}
+  \motscles{demi-spire, cadre carré, hexagone, arc de cercle, Biot et Savart}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courants}
+
+\begin{fiche}{magnetostatique-densite-de-courant}{Densité de courant et intensité}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Densité, une sorte de porteurs}{}{\vv j=n\,q\,\vv v=\rho_m\,\vv v}{}
+  \ligne{Densité, plusieurs porteurs}{}{\vv j=\sum_{k}n_k\,q_k\,\vv{v_k}}{}
+  \ligne{Intensité}{}{I=\iint_S\vv j\cdot\vv{\dd S}=\frac{\dd q}{\dd t}}{}
+  \ligne{Intensité, courant surfacique}{}{I=\int\vv{j_s}\cdot\vv{n}\,\dd\ell}{}
+  \ligne{Élément de courant}{}{I\,\vv{\dd\ell}\ \leftrightarrow\ \vv{j_s}\,\dd S\ \leftrightarrow\ \vv j\,\dd\tau}{}
+  \avec{$n$ porteurs par $\mathrm{m^3}$, de charge $q$ et de vitesse $\vv v$ ; $\rho_m$ densité de la seule charge mobile, non nulle dans un métal pourtant neutre ; $j$ en $\mathrm{A\cdot m^{-2}}$ ; $\vv n$ normale à la ligne, dans la nappe.}
+  \dessin{Physique/magnetostatique_tube_de_courant}
+  \motscles{vecteur densité de courant, porteurs, ampère, intensité}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-conservation-charge}{Conservation de la charge}
+  \nature{loi}
+  \formule{\frac{\dpar\rho}{\dpar t}+\dive\vv j=0\iff\frac{\dd Q_{\text{int}}}{\dd t}=-\oint_\Sigma\vv j\cdot\vv{\dd S}}
+  \texte{Régime stationnaire : $\dive\vv j=0$, l'intensité est la même dans toute section d'un tube de courant ; c'est la loi des nœuds.}
+  \avec{$\Sigma$ surface fermée fixe, orientée vers l'extérieur.}
+  \dessin{Physique/magnetostatique_conservation_charge}
+  \voir{maxwell-technique-conservation-charge}
+  \motscles{équation de continuité, loi des nœuds, bilan de charge}
+\end{fiche}
+
+\Rubrique{Lois du champ}
+
+\begin{fiche}{magnetostatique-biot-savart}{Loi de Biot et Savart}
+  \nature{loi}
+  \formule{\vv B(M)=\frac{\mu_0}{4\pi}\oint_{P\in\mathcal C}\frac{I\,\vv{\dd\ell}\wedge\vv{PM}}{PM^3}}
+  \texte{Courant volumique : remplacer $I\,\vv{\dd\ell}$ par $\vv j\,\dd\tau$.}
+  \condition{régime stationnaire, ou ARQS ; circuit fermé.}
+  \avec{$P$ point du circuit $\mathcal C$, $\vv{\dd\ell}$ dans le sens de $I$ ; $M$ point où l'on calcule.}
+  \dessin{Physique/magnetostatique_biot_savart}
+  \voir{magnetostatique-axe-spire}
+  \motscles{Biot, Savart, élément de courant, circuit fermé}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-flux-conservatif}{Conservation du flux magnétique}
+  \nature{loi}
+  \formule{\oint_{\Sigma}\vv B\cdot\vv{\dd S}=0\iff\dive\vv B=0}
+  \texte{Loi de Maxwell-Thomson : pas de charge magnétique, les lignes de champ se referment. Vraie aussi en régime variable.}
+  \avec{$\Sigma$ surface fermée.}
+  \voir{analyse-vectorielle-solenoidal}
+  \motscles{Maxwell-Thomson, Maxwell-flux, monopôle, tube de champ}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-potentiel-vecteur}{Potentiel vecteur}
+  \nature{formule}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Lien avec le champ}{}{\vv B=\rot\vv A}{}
+  \ligne{Flux}{}{\iint_S\vv B\cdot\vv{\dd S}=\oint_\Gamma\vv A\cdot\vv{\dd\ell}}{}
+  \ligne{Poisson}{}{\lap\vv A=-\mu_0\,\vv j}{}
+  \ligne{Laplace, sans courant}{}{\lap\vv A=\vv 0}{}
+  \ligne{Circuit filiforme}{}{\vv A(M)=\frac{\mu_0}{4\pi}\oint\frac{I\,\vv{\dd\ell}}{PM}}{}
+  \ligne{Courant volumique}{}{\vv A(M)=\frac{\mu_0}{4\pi}\iiint\frac{\vv j\,\dd\tau}{PM}}{}
+  \ligne{Changement de jauge}{}{\vv A\to\vv A+\grad f}{}
+  \condition{Poisson et intégrales : régime stationnaire, jauge de Coulomb $\dive\vv A=0$, courants d'extension finie.}
+  \avec{$A$ en $\mathrm{T\cdot m}$ ou $\mathrm{Wb\cdot m^{-1}}$ ; $\Gamma$ bord de $S$. $\vv A$ a les symétries des courants, comme $\vv E$ celles des charges.}
+  \voir{maxwell-potentiels}
+  \motscles{potentiel vecteur, jauge de Coulomb, Poisson, Laplace}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-potentiels-vecteurs-usuels}{Potentiels vecteurs usuels}
+  \nature{formule}
+  \colonnes{Source}{Potentiel $\vv A$}{Où}
+  \ligne{Champ uniforme}{}{\frac12\,\vv B\wedge\vv{OM}}{}
+  \ligne{Fil infini}{}{-\frac{\mu_0\,I}{2\pi}\,\ln\frac{r}{r_0}\;\vv{u_z}}{nul en $r_0$}
+  \ligne{Solénoïde infini, dedans}{}{\frac{\mu_0\,n\,I\,r}{2}\,\vv{u_\theta}}{$r\leq R$}
+  \ligne{Solénoïde infini, dehors}{}{\frac{\mu_0\,n\,I\,R^2}{2\,r}\,\vv{u_\theta}}{$r\geq R$, où $\vv B=\vv 0$}
+  \ligne{Dipôle}{}{\frac{\mu_0}{4\pi}\,\frac{\vv m\wedge\vv{u_r}}{r^2}}{loin}
+  \dessin{Physique/magnetostatique_potentiel_solenoide}
+  \voir{magnetostatique-technique-potentiel}
+  \motscles{potentiel vecteur, solénoïde, fil, Aharonov-Bohm}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-ampere}{Théorème d'Ampère}
+  \nature{théorème}
+  \colonnes{Régime}{Théorème d'Ampère}{}
+  \ligne{Stationnaire, ou ARQS}{}{\oint_\Gamma\vv B\cdot\vv{\dd\ell}=\mu_0\,I_{\text{enlacé}}}{}
+  \ligne{De même, forme locale}{}{\rot\vv B=\mu_0\,\vv j}{}
+  \ligne{Variable, théorème généralisé}{}{\oint_\Gamma\vv B\cdot\vv{\dd\ell}=\mu_0\,(I_{\text{enlacé}}+I_D)}{}
+  \ligne{Courant de déplacement}{}{I_D=\varepsilon_0\iint_S\frac{\dpar\vv E}{\dpar t}\cdot\vv{\dd S}}{}
+  \avec{$\Gamma$ contour fermé orienté, bord de $S$ ; $I_{\text{enlacé}}$ algébrique, positif dans le sens de $\vv{\dd S}$ (main droite).}
+  \dessin{Physique/magnetostatique_ampere}
+  \voir{magnetostatique-choix-contour, maxwell-courant-de-deplacement}
+  \motscles{circulation, courant enlacé, Maxwell-Ampère, contour fermé}
+\end{fiche}
+
+\Rubrique{Moment magnétique et dipôle}
+
+\begin{fiche}{magnetostatique-moment}{Moment magnétique}
+  \nature{formule}
+  \colonnes{Distribution}{Moment $\vv m$}{}
+  \ligne{Circuit filiforme plan}{}{I\,\vv S}{}
+  \ligne{Circuit quelconque}{}{\frac I2\oint\vv{OP}\wedge\vv{\dd\ell}}{}
+  \ligne{Courant surfacique}{}{\frac12\iint\vv{OP}\wedge\vv{j_s}\,\dd S}{}
+  \ligne{Courant volumique}{}{\frac12\iiint\vv{OP}\wedge\vv j\,\dd\tau}{}
+  \ligne{Électron sur son orbite}{}{-\frac{e}{2\,m_e}\,\vv L}{}
+  \avec{$m$ en $\mathrm{A\cdot m^2}$ ; $\vv S$ vecteur surface, orienté par $I$ (main droite) ; $\vv L$ moment cinétique orbital. Magnéton de Bohr : $\mu_B=\frac{e\hbar}{2m_e}\simeq9{,}274\cdot10^{-24}\ \mathrm{J\cdot T^{-1}}$.}
+  \motscles{moment dipolaire magnétique, spire, magnéton de Bohr, gyromagnétique}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-dipole}{Champ d'un dipôle magnétique}
+  \nature{formule}
+  \colonnes{Composante}{Expression}{}
+  \ligne{Radiale}{}{B_r=\frac{\mu_0}{4\pi}\,\frac{2\,m\cos\theta}{r^3}}{}
+  \ligne{Orthoradiale}{}{B_\theta=\frac{\mu_0}{4\pi}\,\frac{m\sin\theta}{r^3}}{}
+  \ligne{Sans coordonnées}{}{\vv B=\frac{\mu_0}{4\pi}\,\frac{3(\vv m\cdot\vv{u_r})\,\vv{u_r}-\vv m}{r^3}}{}
+  \condition{$r$ grand devant la taille du circuit.}
+  \texte{Mêmes formules que le dipôle électrique, avec $\frac{p}{\varepsilon_0}\to\mu_0m$. De près tout change : les lignes de $\vv B$ traversent la spire et se referment.}
+  \dessin{Physique/magnetostatique_spire_lignes}
+  \voir{electrostatique-dipole}
+  \motscles{spire, aimant, pôle nord, champ lointain, Terre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-dipole-actions}{Dipôle magnétique dans un champ extérieur}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Couple}{}{\vv\Gamma=\vv m\wedge\vv B}{}
+  \ligne{Énergie potentielle, moment constant}{}{E_p=-\vv m\cdot\vv B}{}
+  \ligne{Force}{}{\vv F=\grad(\vv m\cdot\vv B)}{}
+  \ligne{Petites oscillations}{}{\omega_0=\sqrt{\frac{m\,B}{J}}}{}
+  \ligne{Précession de Larmor}{}{\vv{\omega_L}=-\gamma\,\vv B}{}
+  \texte{Le couple aligne $\vv m$ sur $\vv B$ : équilibre stable dans le sens de $\vv B$, instable en sens contraire. Champ uniforme : pas de force.}
+  \avec{$J$ moment d'inertie de l'aiguille ; $\gamma$ rapport gyromagnétique, $\vv m=\gamma\vv L$.}
+  \dessin{Physique/magnetostatique_couple}
+  \motscles{moment des forces de Laplace, boussole, moteur, Larmor}
+\end{fiche}
+
+\Rubrique{Force de Laplace}
+
+\begin{fiche}{magnetostatique-laplace}{Force de Laplace}
+  \nature{loi}
+  \formule{\vv{F_L}=\int_{\mathcal C}I\,\vv{\dd\ell}\wedge\vv B=\iiint\vv j\wedge\vv B\;\dd\tau}
+  \formule{\text{Tige rectiligne, champ uniforme : }\ \vv{F_L}=I\,\vv\ell\wedge\vv B}
+  \texte{Champ uniforme : la résultante sur un circuit fermé est nulle, il reste le couple $\vv m\wedge\vv B$.}
+  \avec{$\vv\ell$ dans le sens de $I$ ; $\vv B$ champ extérieur au conducteur étudié.}
+  \dessin{Physique/magnetostatique_laplace}
+  \voir{magnetostatique-dipole-actions, induction-puissance-laplace}
+  \motscles{force magnétique, tige, rails, main droite}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-deux-fils}{Force entre deux fils parallèles}
+  \nature{formule}
+  \formule{\frac{F}{\ell}=\frac{\mu_0\,I_1\,I_2}{2\pi\,d}}
+  \texte{Attraction si les courants ont le même sens, répulsion sinon. $1\ \mathrm A$ dans chaque fil à $1\ \mathrm m$ : $2\cdot10^{-7}\ \mathrm{N\cdot m^{-1}}$, ancienne définition de l'ampère.}
+  \avec{$d$ distance des fils, $\ell$ longueur, $d\ll\ell$.}
+  \dessin{Physique/magnetostatique_deux_fils}
+  \motscles{définition de l'ampère, attraction, fils parallèles}
+  \ajout
+\end{fiche}
+
+\Rubrique{Milieux aimantés}
+
+\begin{fiche}{magnetostatique-milieux}{Milieu magnétique}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Aimantation}{}{\vv M=\frac{\dd\vv m}{\dd\tau}}{}
+  \ligne{Courants d'aimantation, volume}{}{\vv{j_M}=\rot\vv M}{}
+  \ligne{Courants d'aimantation, surface}{}{\vv{j_{s,M}}=\vv M\wedge\vv n}{}
+  \ligne{Excitation magnétique}{}{\vv H=\frac{\vv B}{\mu_0}-\vv M}{}
+  \ligne{Ampère dans la matière}{}{\rot\vv H=\vv{j}_{\text{libre}}\iff\oint_\Gamma\vv H\cdot\vv{\dd\ell}=I_{\text{libre}}}{}
+  \ligne{Aimantation, milieu linéaire}{}{\vv M=\chi_m\,\vv H}{}
+  \ligne{Champ, milieu linéaire}{}{\vv B=\mu_0\,\mu_r\,\vv H}{}
+  \ligne{Perméabilité relative}{}{\mu_r=1+\chi_m}{}
+  \avec{$\vv n$ sortant ; $H$ et $M$ en $\mathrm{A\cdot m^{-1}}$. Diamagnétique : $\chi_m\simeq-10^{-5}$ ; paramagnétique : $10^{-5}$ à $10^{-3}$ ; fer doux : $\mu_r$ de $10^3$ à $10^4$.}
+  \condition{Ampère écrit en régime stationnaire ou ARQS.}
+  \motscles{aimantation, excitation, perméabilité, diamagnétique, paramagnétique, ferromagnétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-circuit-magnetique}{Circuit magnétique avec entrefer}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Loi d'Hopkinson}{}{N\,I=\mathcal R\,\Phi}{}
+  \ligne{Réluctance d'un tronçon}{}{\mathcal R=\frac{\ell}{\mu_0\,\mu_r\,S}}{}
+  \ligne{Champ dans l'entrefer}{}{B=\frac{\mu_0\,N\,I}{e+\ell/\mu_r}}{}
+  \ligne{Force sur une face}{}{F=\frac{B^2\,S}{2\,\mu_0}}{}
+  \texte{Réluctances en série : elles s'ajoutent, le flux étant le même partout. L'entrefer, quoique mince, compte le plus.}
+  \condition{fer linéaire, sans fuite, même section $S$ partout, $e\ll\sqrt S$.}
+  \avec{$\ell$ longueur moyenne dans le fer, $e$ entrefer ; $\mathcal R$ en $\mathrm{H^{-1}}$ ; $\Phi$ en Wb.}
+  \dessin{Physique/magnetostatique_circuit}
+  \motscles{électroaimant, réluctance, Hopkinson, fer, ampères-tours}
+  \ajout
+\end{fiche}
+
+\Rubrique{Symétries et propriétés}
+
+\begin{fiche}{magnetostatique-symetries}{Symétries et invariances du champ magnétique}
+  \nature{propriété}
+  \texte{\textbf{Plan de symétrie} $\Pi$ des courants :}
+  \formule{\vv B\left(S_\Pi(M)\right)=-S_\Pi\left(\vv B(M)\right)}
+  \texte{\textbf{Plan d'antisymétrie} $\Pi^*$, où les courants changent de sens :}
+  \formule{\vv B\left(S_{\Pi^*}(M)\right)=S_{\Pi^*}\left(\vv B(M)\right)}
+  \texte{D'où : en un point de $\Pi$, $\vv B$ lui est \emph{perpendiculaire} ; en un point de $\Pi^*$, $\vv B$ est dedans. L'inverse du champ électrique : $\vv B$ est un pseudo-vecteur.}
+  \dessin{Physique/magnetostatique_symetries}
+  \voir{electrostatique-symetries}
+  \motscles{plan de symétrie, antisymétrie, pseudo-vecteur, vecteur axial, Curie}
+\end{fiche}
+
+\begin{fiche}{magnetostatique-hysteresis}{Cycle d'hystérésis}
+  \nature{définition}
+  \texte{Dans un ferromagnétique, $B$ dépend de $H$ et du passé. Champ rémanent $B_r$ : ce qui reste quand $H=0$. Excitation coercitive $H_c$ : ce qu'il faut pour ramener $B$ à zéro.}
+  \formule{\mathcal A_{\text{cycle}}=\oint H\,\dd B}
+  \texte{C'est l'énergie perdue par cycle et par unité de volume.}
+  \texte{Matériau doux, cycle étroit : transformateurs, moteurs. Matériau dur, cycle large : aimants permanents. Au-dessus de la température de Curie ($1043\ \mathrm K$ pour le fer), paramagnétique.}
+  \avec{Aire en $\mathrm{J\cdot m^{-3}}$.}
+  \dessin{Physique/magnetostatique_hysteresis}
+  \motscles{rémanent, coercitif, ferromagnétique, Curie, aimant permanent}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}[large]{magnetostatique-choix-contour}{Choisir le contour d'Ampère}
+  \nature{méthode}
+  \texte{Symétries d'abord, pour la direction de $\vv B$, puis invariances ; ensuite un contour où $\vv B$ est soit parallèle et constant, soit perpendiculaire.}
+  \colonnes{Source}{Circulation de $\vv B$}{}
+  \ligne{Fil}{}{2\pi r\,B=\mu_0\,I}{}
+  \ligne{Tore}{}{2\pi r\,B=\mu_0\,N\,I}{}
+  \ligne{Solénoïde infini}{}{B\,\ell=\mu_0\,n\,\ell\,I}{}
+  \texte{Solénoïde : rectangle à cheval sur les spires ; le champ extérieur, uniforme, est nul car nul à l'infini. Spire ou segment : pas assez de symétries, prendre Biot et Savart.}
+  \dessin{Physique/magnetostatique_contours}
+  \motscles{cercle, rectangle, solénoïde, tore, fil, symétrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-axe-spire}{Champ sur l'axe d'une spire}
+  \nature{méthode}
+  \texte{Tout plan qui contient l'axe est d'antisymétrie des courants : $\vv B$ est selon l'axe. Ne garder que la projection, facteur $\sin\alpha$.}
+  \formule{\dd B_z=\frac{\mu_0I}{4\pi}\,\frac{\dd\ell}{PM^2}\,\sin\alpha\qquad\sin\alpha=\frac{R}{PM}}
+  \formule{B_z=\frac{\mu_0I}{4\pi}\,\frac{\sin^3\alpha}{R^2}\,2\pi R=\frac{\mu_0I}{2R}\,\sin^3\alpha}
+  \dessin{Physique/magnetostatique_axe_spire}
+  \motscles{Biot et Savart, projection, spire circulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-pres-de-l-axe}{Champ près de l'axe, à partir du champ sur l'axe}
+  \nature{méthode}
+  \texte{Flux nul à travers un petit cylindre de rayon $r$ posé sur l'axe : ce qui manque en haut est sorti par le côté.}
+  \formule{\pi r^2\left[B_z(z+\dd z)-B_z(z)\right]+2\pi r\,\dd z\,B_r=0}
+  \formule{B_r\simeq-\frac r2\,\frac{\dd B_z}{\dd z}}
+  \texte{Puis $\rot\vv B=\vv 0$ hors des fils, soit $\frac{\dpar B_z}{\dpar r}=\frac{\dpar B_r}{\dpar z}$ :}
+  \formule{B_z(r,z)\simeq B_z(0,z)-\frac{r^2}{4}\,\frac{\dd^2B_z}{\dd z^2}}
+  \condition{symétrie autour de l'axe, $r$ petit devant la taille de la bobine.}
+  \dessin{Physique/magnetostatique_pres_axe}
+  \voir{magnetostatique-flux-conservatif, magnetostatique-spire-hors-axe}
+  \motscles{composante radiale, conservation du flux, lignes qui divergent, lentille magnétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-somme-de-spires}{Du champ d'une spire à celui d'un solénoïde}
+  \nature{méthode}
+  \texte{Une tranche $\dd z$ porte $n\,\dd z$ spires. Tout exprimer avec l'angle $\alpha$ : $z=\frac{R}{\tan\alpha}$.}
+  \formule{\dd B_z=\frac{\mu_0nI}{2R}\,\sin^3\alpha\,\dd z\qquad\dd z=-\frac{R}{\sin^2\alpha}\,\dd\alpha}
+  \formule{B_z=\frac{\mu_0nI}{2}\int_{\alpha_1}^{\alpha_2}(-\sin\alpha)\,\dd\alpha=\frac{\mu_0nI}{2}\left(\cos\alpha_2-\cos\alpha_1\right)}
+  \texte{Solénoïde infini : $\alpha_1=\pi$, $\alpha_2=0$, d'où $\mu_0nI$.}
+  \avec{$z$ position de la tranche par rapport à $M$ ; $\alpha_1$ bord gauche, $\alpha_2$ bord droit.}
+  \voir{magnetostatique-solenoide-fini}
+  \motscles{changement de variable, angle, bobine, intégration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetostatique-technique-potentiel}{Potentiel vecteur par le flux}
+  \nature{méthode}
+  \texte{La circulation de $\vv A$ est le flux de $\vv B$ : même démarche que le théorème d'Ampère, un cran plus haut.}
+  \formule{\text{Solénoïde, }r\leq R\ :\ 2\pi r\,A=\pi r^2\,\mu_0nI\ \Rightarrow\ A=\frac{\mu_0nI\,r}{2}}
+  \formule{\text{Solénoïde, }r\geq R\ :\ 2\pi r\,A=\pi R^2\,\mu_0nI\ \Rightarrow\ A=\frac{\mu_0nI\,R^2}{2\,r}}
+  \motscles{circulation, flux, solénoïde, analogie}
+  \ajout
+\end{fiche}

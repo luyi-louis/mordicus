@@ -1,0 +1,717 @@
+\Formulaire{Physique}{Optique}{Optique géométrique}
+
+\Rubrique{Réflexion et réfraction}
+
+\begin{fiche}{refraction-snell-descartes}{Lois de Snell-Descartes}
+  \nature{loi}
+  \formule{n_1\sin i_1=n_2\sin i_2\qquad i_1'=i_1}
+  \texte{Rayon incident, rayon réfléchi, rayon réfracté et normale sont dans un même plan, le plan d'incidence. Le rayon se rapproche de la normale en entrant dans le milieu de plus grand indice.}
+  \condition{milieux homogènes, transparents et isotropes de part et d'autre du dioptre.}
+  \avec{$i_1$, $i_1'$, $i_2$ angles entre la normale et les rayons incident, réfléchi, réfracté.}
+  \dessin{Physique/optique_refraction}
+  \voir{refraction-angle-limite, refraction-petits-angles, optique-fermat}
+  \motscles{réfraction, réflexion, dioptre, angle d'incidence}
+\end{fiche}
+
+\begin{fiche}{refraction-angle-limite}{Angle limite et réflexion totale}
+  \nature{formule}
+  \texte{Vers un indice plus grand, l'angle réfracté ne dépasse pas une valeur maximale :}
+  \formule{i_{2,\max}=\arcsin\left(\frac{n_1}{n_2}\right)\qquad(n_1<n_2)}
+  \texte{Vers un indice plus petit, réflexion totale dès que :}
+  \formule{i_1>i_{\lim}=\arcsin\left(\frac{n_2}{n_1}\right)\qquad(n_1>n_2)}
+  \texte{Vers l'air : $48{,}6^\circ$ depuis l'eau, $41{,}8^\circ$ depuis un verre d'indice 1,5, $24{,}4^\circ$ depuis le diamant.}
+  \avec{$n_1$ milieu d'incidence, $n_2$ milieu de réfraction.}
+  \dessin{Physique/optique_reflexion_totale}
+  \voir{refraction-snell-descartes, fibre-ouverture-numerique}
+  \motscles{réflexion totale, angle maximal de réfraction, angle critique, réfraction limite}
+\end{fiche}
+
+\begin{fiche}{indice-et-longueur-onde}{Indice et longueur d'onde}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Unité}
+  \ligne{Indice optique}{}{n(\omega)=\frac{c}{v_\varphi(\omega)}}{sans dimension}
+  \ligne{Longueur d'onde dans un milieu}{}{\lambda=\frac{\lambda_0}{n(\omega)}\qquad\lambda_0=\frac{c}{\nu}}{$\mathrm{m}$}
+  \ligne{Nombre d'onde}{}{k=\frac{2\pi}{\lambda}=\frac{n\,\omega}{c}}{$\mathrm{rad\cdot m^{-1}}$}
+  \ligne{Pulsation}{}{\omega=2\pi\,\nu=\frac{2\pi\,c}{\lambda_0}}{$\mathrm{rad\cdot s^{-1}}$}
+  \avec{$v_\varphi$ vitesse de phase ; $\lambda_0$ longueur d'onde dans le vide. D'un milieu à l'autre, $\nu$ et $\omega$ ne changent pas, $\lambda$ change.}
+  \motscles{indice de réfraction, vitesse de phase, vecteur d'onde, fréquence}
+\end{fiche}
+
+\begin{fiche}{indice-valeurs}{Indices usuels}
+  \nature{formule}
+  \colonnes{Milieu}{Indice}{Constringence}
+  \ligne{Air}{}{1{,}00028}{$15\,^\circ\mathrm{C}$, 1 atm}
+  \ligne{Glace}{}{1{,}31}{}
+  \ligne{Eau}{}{1{,}333}{$\nu=56$ ; $20\,^\circ\mathrm{C}$}
+  \ligne{Éthanol}{}{1{,}361}{}
+  \ligne{Silice fondue}{}{1{,}4585}{$\nu=68$}
+  \ligne{Plexiglas, PMMA}{}{1{,}49}{}
+  \ligne{Verre crown, N-BK7}{}{1{,}5168}{$\nu=64$}
+  \ligne{Verre flint, F2}{}{1{,}6200}{$\nu=36$}
+  \ligne{Verre flint lourd, N-SF11}{}{1{,}7847}{$\nu=26$}
+  \ligne{Saphir}{}{1{,}768}{rayon ordinaire}
+  \ligne{Diamant}{}{2{,}417}{$\nu=55$}
+  \avec{Raie jaune de l'hélium, $\lambda_0=587{,}6\ \mathrm{nm}$.}
+  \voir{indice-constringence}
+  \motscles{indice de l'eau, indice du verre, tableau des indices, diamant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{indice-cauchy}{Loi de Cauchy}
+  \nature{loi}
+  \formule{n(\lambda_0)=A+\frac{B}{\lambda_0^2}}
+  \texte{Dispersion normale : l'indice décroît quand la longueur d'onde croît, le bleu est plus dévié que le rouge. Verre N-BK7 : $A=1{,}5045$, $B=4{,}22\cdot10^{-3}\ \mu\mathrm{m}^2$.}
+  \condition{milieu transparent, loin d'une bande d'absorption ; domaine visible.}
+  \dessin{Physique/optique_dispersion_verre}
+  \motscles{dispersion, verre, Sellmeier, arc-en-ciel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{indice-constringence}{Constringence}
+  \nature{formule}
+  \formule{\nu=\frac{n_{\mathrm d}-1}{n_{\mathrm F}-n_{\mathrm C}}}
+  \texte{Grande : verre peu dispersif (crown, $\nu>50$). Petite : verre dispersif (flint, $\nu<50$).}
+  \avec{raies F ($486{,}1\ \mathrm{nm}$), d ($587{,}6\ \mathrm{nm}$) et C ($656{,}3\ \mathrm{nm}$).}
+  \voir{association-achromat, lentille-aberration-chromatique}
+  \motscles{nombre d'Abbe, pouvoir dispersif, crown, flint}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{refraction-petits-angles}{Réfraction aux petits angles}
+  \nature{formule}
+  \formule{n_1\,i_1\approx n_2\,i_2}
+  \condition{angles petits, en radians ; $\sin i$ et $i$ diffèrent de moins de 1 \% jusqu'à $14^\circ$.}
+  \motscles{loi de Kepler, approximation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{refraction-lame-parallele}{Lame à faces parallèles}
+  \nature{formule}
+  \texte{Rayon émergent parallèle au rayon incident, décalé de :}
+  \formule{d=\frac{e\,\sin(i-r)}{\cos r}=e\,\sin i\left(1-\frac{\cos i}{\sqrt{n^2-\sin^2i}}\right)}
+  \texte{Aux petits angles, l'image se rapproche de :}
+  \formule{\overline{AA'}=e\left(1-\frac{1}{n}\right)}
+  \condition{lame d'indice $n$ et d'épaisseur $e$ dans l'air.}
+  \dessin{Physique/optique_lame_parallele}
+  \motscles{vitre, décalage latéral, translation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-ouverture-numerique}{Ouverture numérique d'une fibre}
+  \nature{formule}
+  \formule{\mathrm{ON}=n_0\,\sin\theta_{\max}=\sqrt{n_1^2-n_2^2}}
+  \texte{Un rayon entré sous un angle inférieur à $\theta_{\max}$ est guidé par réflexion totale.}
+  \condition{fibre à saut d'indice, rayon dans un plan contenant l'axe.}
+  \avec{$n_1$ cœur, $n_2$ gaine, $n_0$ milieu d'entrée. Exemple : 1,450 et 1,445 donnent $\mathrm{ON}=0{,}12$ et $\theta_{\max}=6{,}9^\circ$ dans l'air.}
+  \dessin{Physique/optique_fibre}
+  \voir{refraction-angle-limite}
+  \motscles{fibre optique, saut d'indice, cône d'acceptance, guidage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dispersion-intermodale}{Étalement dans une fibre à saut d'indice}
+  \nature{formule}
+  \formule{\Delta t=\frac{n_1\,L}{c}\left(\frac{n_1}{n_2}-1\right)}
+  \texte{Écart entre le rayon axial et le rayon le plus incliné : il limite le débit. Avec 1,450 et 1,445 : 17 ns par kilomètre.}
+  \avec{$L$ longueur de la fibre, en m.}
+  \motscles{dispersion intermodale, débit, retard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{refraction-milieu-stratifie}{Milieu stratifié, mirage}
+  \nature{formule}
+  \formule{n(z)\,\sin i(z)=\mathrm{cte}}
+  \texte{Le rayon se courbe vers les indices croissants. Il rebrousse chemin là où $n(z)$ tombe à la valeur de la constante.}
+  \formule{\frac{\dd}{\dd s}\left(n\,\vv{u}\right)=\grad n}
+  \avec{$i$ angle avec la direction $z$ du gradient d'indice ; $\vv{u}$ vecteur unitaire tangent au rayon, $s$ abscisse curviligne.}
+  \dessin{Physique/optique_milieu_stratifie}
+  \motscles{gradient d'indice, équation des rayons, mirage inférieur, courbure}
+  \ajout
+\end{fiche}
+
+\Rubrique{Conjugaison et grandissement}
+
+\begin{fiche}{conjugaison-tableau}{Formules de conjugaison}
+  \nature{formule}
+  \colonnes{Système}{Conjugaison}{Grandissement}
+  \ligne{Lentille mince, origine au centre}{}{\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=\frac{1}{f'}}{$\gamma=\dfrac{\overline{OA'}}{\overline{OA}}$}
+  \ligne{Lentille mince, origines aux foyers}{}{\overline{FA}\cdot\overline{F'A'}=-f'^2}{$\gamma=\dfrac{f'}{\overline{FA}}=-\dfrac{\overline{F'A'}}{f'}$}
+  \ligne{Miroir plan}{}{\overline{HA}+\overline{HA'}=0}{$\gamma=1$}
+  \ligne{Miroir sphérique, origine au sommet}{}{\frac{1}{\overline{SA'}}+\frac{1}{\overline{SA}}=\frac{2}{\overline{SC}}}{$\gamma=-\dfrac{\overline{SA'}}{\overline{SA}}$}
+  \ligne{Miroir sphérique, origine au centre}{}{\frac{1}{\overline{CA'}}+\frac{1}{\overline{CA}}=\frac{2}{\overline{CS}}}{$\gamma=\dfrac{\overline{CA'}}{\overline{CA}}$}
+  \ligne{Miroir sphérique, origine au foyer}{}{\overline{FA}\cdot\overline{FA'}=f'^2}{$\gamma=-\dfrac{f'}{\overline{FA}}=-\dfrac{\overline{FA'}}{f'}$}
+  \ligne{Dioptre plan}{}{\frac{\overline{HA'}}{n_2}=\frac{\overline{HA}}{n_1}}{$\gamma=1$}
+  \ligne{Dioptre sphérique}{}{\frac{n_2}{\overline{SA'}}-\frac{n_1}{\overline{SA}}=\frac{n_2-n_1}{\overline{SC}}}{$\gamma=\dfrac{n_1\,\overline{SA'}}{n_2\,\overline{SA}}$}
+  \avec{conditions de Gauss, longueurs algébriques, axe orienté dans le sens de la lumière incidente. $f'=\overline{OF'}$ pour la lentille, $f'=\overline{SF'}=\frac{\overline{SC}}{2}$ pour le miroir.}
+  \voir{optique-conditions-de-gauss}
+  \motscles{relation de conjugaison, Descartes, Newton, lentille, miroir, dioptre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lentille-conjugaison}{Relation de conjugaison de Descartes}
+  \nature{formule}
+  \formule{\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=\frac{1}{f'}=V}
+  \formule{\overline{OA'}=\frac{f'\,\overline{OA}}{f'+\overline{OA}}}
+  \condition{lentille mince dans l'air, conditions de Gauss.}
+  \avec{$V$ vergence, en dioptries ($\mathrm{m^{-1}}$).}
+  \dessin{Physique/optique_lentille_grandissement}
+  \voir{conjugaison-tableau, lentille-newton, lentille-positions}
+  \motscles{lentille mince, position de l'image, formule au centre}
+\end{fiche}
+
+\begin{fiche}{lentille-newton}{Relation de conjugaison de Newton}
+  \nature{formule}
+  \formule{\overline{FA}\cdot\overline{F'A'}=f\,f'=-f'^2}
+  \condition{lentille mince dans l'air, conditions de Gauss.}
+  \avec{$f=\overline{OF}=-f'$ focale objet.}
+  \voir{lentille-conjugaison}
+  \motscles{formule aux foyers, lentille mince}
+\end{fiche}
+
+\begin{fiche}{lentille-grandissement}{Grandissement transversal}
+  \nature{formule}
+  \formule{\gamma=\frac{\overline{A'B'}}{\overline{AB}}=\frac{\overline{OA'}}{\overline{OA}}=\frac{f'}{\overline{FA}}=-\frac{\overline{F'A'}}{f'}}
+  \texte{$\gamma>0$ : image droite ; $\gamma<0$ : renversée. $\abs{\gamma}>1$ : agrandie.}
+  \condition{lentille mince, conditions de Gauss.}
+  \motscles{agrandissement, image droite, image renversée, taille de l'image}
+\end{fiche}
+
+\begin{fiche}{miroir-plan}{Miroir plan}
+  \nature{formule}
+  \formule{\overline{HA}+\overline{HA'}=0\qquad\gamma=1}
+  \texte{Image symétrique de l'objet par rapport au plan du miroir, de même taille ; virtuelle si l'objet est réel. Stigmatisme et aplanétisme rigoureux, pour tous les points.}
+  \avec{$H$ projeté orthogonal de $A$ sur le miroir.}
+  \dessin{Physique/optique_miroir_plan}
+  \motscles{réflexion, symétrie, image virtuelle}
+\end{fiche}
+
+\begin{fiche}{miroir-spherique}{Miroir sphérique}
+  \nature{formule}
+  \formule{\frac{1}{\overline{SA'}}+\frac{1}{\overline{SA}}=\frac{2}{\overline{SC}}=\frac{1}{f'}\qquad\gamma=-\frac{\overline{SA'}}{\overline{SA}}}
+  \texte{Foyers objet et image confondus, au milieu de $[SC]$. Concave : $\overline{SC}<0$, convergent. Convexe : $\overline{SC}>0$, divergent, image d'un objet réel toujours virtuelle, droite et réduite.}
+  \condition{conditions de Gauss.}
+  \dessin{Physique/optique_miroir_concave}
+  \voir{conjugaison-tableau}
+  \motscles{miroir concave, miroir convexe, sommet, centre, distance focale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dioptre-plan}{Dioptre plan}
+  \nature{formule}
+  \formule{\frac{\overline{HA'}}{n_2}=\frac{\overline{HA}}{n_1}}
+  \texte{Vu de l'air, un objet dans l'eau paraît aux trois quarts de sa profondeur.}
+  \condition{conditions de Gauss ; lumière du milieu 1 vers le milieu 2.}
+  \dessin{Physique/optique_dioptre_plan}
+  \motscles{profondeur apparente, eau, relèvement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{miroir-champ}{Champ d'un miroir plan}
+  \nature{formule}
+  \texte{Partie de l'espace vue dans le miroir : cône de sommet $O'$, symétrique de l'œil, appuyé sur le bord du miroir. À la distance $L$ du miroir, largeur vue :}
+  \formule{\ell=h\,\frac{d+L}{d}}
+  \texte{Se voir en entier demande un miroir de la moitié de sa taille, à toute distance.}
+  \avec{$h$ largeur du miroir, $d$ distance de l'œil au miroir.}
+  \dessin{Physique/optique_miroir_champ}
+  \motscles{champ de vision, rétroviseur, miroir plan}
+\end{fiche}
+
+\begin{fiche}{miroir-rotation}{Miroir plan tourné, deux miroirs}
+  \nature{formule}
+  \formule{\alpha_r=2\,\alpha\qquad D=2\,\theta}
+  \texte{Le miroir tourne de $\alpha$, le rayon réfléchi de $\alpha_r$. Réfléchi une fois sur chacun de deux miroirs faisant l'angle $\theta$, un rayon est dévié de $D$, quelle que soit l'incidence ; à $\theta=90^\circ$, il repart d'où il vient.}
+  \condition{rayon dans le plan perpendiculaire à l'axe de rotation, ou à l'arête commune.}
+  \dessin{Physique/optique_miroir_rotation}
+  \motscles{galvanomètre, sextant, coin de miroirs, catadioptre, déviation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Lentilles minces}
+
+\begin{fiche}{lentille-vergence}{Vergence}
+  \nature{formule}
+  \formule{V=\frac{1}{f'}=-\frac{1}{f}}
+  \texte{Convergente : $f'>0$, bords minces. Divergente : $f'<0$, bords épais.}
+  \avec{$V$ en dioptries, $1\ \delta=1\ \mathrm{m^{-1}}$ ; $f'=\overline{OF'}$, en m.}
+  \motscles{dioptrie, distance focale, convergente, divergente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lentille-rayons-de-courbure}{Vergence et rayons de courbure}
+  \nature{formule}
+  \formule{\frac{1}{f'}=(n-1)\left(\frac{1}{R_1}-\frac{1}{R_2}\right)}
+  \texte{Dans un milieu d'indice $n_{\mathrm{ext}}$, remplacer $n$ par $n/n_{\mathrm{ext}}$ : une lentille de verre converge bien moins dans l'eau.}
+  \condition{lentille mince dans l'air.}
+  \avec{$R_1=\overline{S_1C_1}$ et $R_2=\overline{S_2C_2}$ algébriques ; lentille biconvexe : $R_1>0$, $R_2<0$.}
+  \voir{lentille-mince}
+  \motscles{formule des opticiens, fabricant de lentilles, biconvexe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lentille-distance-minimale}{Distance minimale entre objet et écran}
+  \nature{formule}
+  \formule{D=\overline{AA'}\geq4f'}
+  \texte{Égalité pour $\overline{OA}=-2f'$, $\overline{OA'}=2f'$ et $\gamma=-1$.}
+  \condition{lentille convergente, objet réel et image réelle.}
+  \voir{focometrie-bessel, focometrie-silbermann, technique-discriminant-projection}
+  \motscles{projection, image réelle, 4f'}
+\end{fiche}
+
+\begin{fiche}{lentille-aberration-chromatique}{Aberration chromatique}
+  \nature{formule}
+  \formule{f'_{\mathrm C}-f'_{\mathrm F}\approx\frac{f'}{\nu}}
+  \texte{Le bleu converge avant le rouge.}
+  \condition{lentille simple, $\nu\gg1$.}
+  \avec{$\nu$ constringence du verre.}
+  \dessin{Physique/optique_aberration_chromatique}
+  \voir{indice-constringence, association-achromat}
+  \motscles{irisation, dispersion, foyer bleu, foyer rouge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lentille-positions}{Position et nature de l'image}
+  \nature{propriété}
+  \colonnes{Objet}{Image}{Nature}
+  \ligne{Objet à l'infini}{\overline{OA}\to-\infty}{\overline{OA'}=f'}{réelle, dans le plan focal}
+  \ligne{Objet au-delà de 2f'}{\overline{OA}<-2f'}{f'<\overline{OA'}<2f'}{réelle, renversée, réduite}
+  \ligne{Objet à 2f'}{\overline{OA}=-2f'}{\overline{OA'}=2f'}{réelle, $\gamma=-1$}
+  \ligne{Objet entre 2f' et f'}{-2f'<\overline{OA}<-f'}{\overline{OA'}>2f'}{réelle, renversée, agrandie}
+  \ligne{Objet au foyer}{\overline{OA}=-f'}{\overline{OA'}\to\infty}{à l'infini}
+  \ligne{Objet entre F et O, loupe}{-f'<\overline{OA}<0}{\overline{OA'}<0}{virtuelle, droite, agrandie}
+  \ligne{Objet virtuel}{\overline{OA}>0}{0<\overline{OA'}<f'}{réelle, droite, réduite}
+  \ligne{Lentille divergente, objet réel}{f'<0,\ \overline{OA}<0}{f'<\overline{OA'}<0}{virtuelle, droite, réduite}
+  \avec{lentille convergente, sauf à la dernière ligne.}
+  \dessin[6.5cm]{Physique/optique_lentille_position_image}
+  \voir{lentille-conjugaison}
+  \motscles{image réelle, image virtuelle, loupe, projecteur, objet virtuel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{lentille-construction}{Construire une image}
+  \nature{méthode}
+  \texte{Deux rayons issus de $B$ suffisent, le troisième vérifie. \textbf{1} : parallèle à l'axe, il émerge en passant par $F'$. \textbf{2} : par le centre $O$, il n'est pas dévié. \textbf{3} : par $F$, il émerge parallèle à l'axe.}
+  \texte{$B'$ est à leur croisement, ou à celui de leurs prolongements ; $A'$ est son projeté sur l'axe.}
+  \dessin{Physique/optique_lentille_construction}
+  \voir{lentille-rayon-quelconque, optique-retour-inverse}
+  \motscles{tracé de rayons, centre optique, règles de construction, foyer}
+\end{fiche}
+
+\begin{fiche}{lentille-rayon-quelconque}{Tracer un rayon quelconque}
+  \nature{méthode}
+  \texte{Mener par $O$ la parallèle au rayon incident : elle coupe le plan focal image en $\varphi'$, foyer secondaire. Le rayon émergent, ou son prolongement si la lentille diverge, passe par $\varphi'$.}
+  \dessin{Physique/optique_lentille_rayon_quelconque}
+  \voir{optique-foyers-secondaires}
+  \motscles{foyer secondaire, plan focal, faisceau parallèle incliné}
+  \ajout
+\end{fiche}
+
+\Rubrique{Prisme}
+
+\begin{fiche}[large]{prisme-formules}{Formules du prisme}
+  \nature{formule}
+  \colonnes{Où}{Relation}{}
+  \ligne{Face d'entrée}{}{\sin i_1=n\,\sin r}{}
+  \ligne{Face de sortie}{}{\sin i_2=n\,\sin r'}{}
+  \ligne{Dans le prisme}{}{A=r+r'}{}
+  \ligne{Déviation totale}{}{D=(i_1-r)+(i_2-r')=i_1+i_2-A}{}
+  \ligne{Angle limite dans le verre}{}{r_{\lim}=\arcsin\left(\frac{1}{n}\right)}{}
+  \condition{prisme d'indice $n$ dans l'air, rayon dans un plan perpendiculaire à l'arête.}
+  \avec{$A$ angle au sommet ; $r$ et $r'$ au plus égaux à $r_{\lim}$.}
+  \dessin{Physique/optique_prisme}
+  \voir{prisme-emergence, prisme-deviation-minimale}
+  \motscles{angle au sommet, déviation, réfraction, goniomètre}
+\end{fiche}
+
+\begin{fiche}{prisme-deviation-minimale}{Minimum de déviation}
+  \nature{formule}
+  \formule{n=\frac{\sin\left(\dfrac{A+D_m}{2}\right)}{\sin\left(\dfrac{A}{2}\right)}}
+  \formule{i_1=i_2=\frac{A+D_m}{2}\qquad r=r'=\frac{A}{2}}
+  \texte{Trajet symétrique par rapport au plan bissecteur du prisme.}
+  \avec{$D_m$ déviation minimale. Mesurer $A$ et $D_m$ au goniomètre donne $n$.}
+  \dessin{Physique/optique_prisme_deviation}
+  \voir{technique-minimum-deviation}
+  \motscles{déviation minimale, mesure d'indice, goniomètre}
+\end{fiche}
+
+\begin{fiche}{prisme-emergence}{Conditions d'émergence}
+  \nature{formule}
+  \formule{A\leq2\,\arcsin\left(\frac{1}{n}\right)}
+  \formule{i_1\geq i_0\qquad\sin i_0=n\,\sin\left(A-r_{\lim}\right)}
+  \texte{Sinon, réflexion totale sur la seconde face. Pour $n=1{,}5$ : $A\leq83{,}6^\circ$, et $i_0=27{,}9^\circ$ si $A=60^\circ$.}
+  \avec{$r_{\lim}=\arcsin\frac1n$.}
+  \motscles{réflexion totale, incidence rasante, prisme à réflexion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{prisme-petit-angle}{Prisme de petit angle}
+  \nature{formule}
+  \formule{D\approx(n-1)\,A}
+  \condition{$A$ et $i_1$ petits, en radians ; la déviation ne dépend plus de l'incidence.}
+  \voir{young-dispositifs, technique-petits-angles-prisme}
+  \motscles{biprisme, coin de verre, petite déviation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{prisme-dispersion}{Dispersion par un prisme}
+  \nature{formule}
+  \formule{\frac{\dd D}{\dd\lambda_0}=\frac{\sin A}{\cos r\,\cos i_2}\,\frac{\dd n}{\dd\lambda_0}}
+  \texte{Au minimum de déviation :}
+  \formule{\frac{\dd D}{\dd\lambda_0}=\frac{2\,\sin(A/2)}{\cos\left(\frac{A+D_m}{2}\right)}\,\frac{\dd n}{\dd\lambda_0}\qquad\frac{\lambda_0}{\Delta\lambda}=b\,\abs{\frac{\dd n}{\dd\lambda_0}}}
+  \avec{$b$ longueur de la base du prisme, éclairé en entier ; $\frac{\dd n}{\dd\lambda_0}<0$, le violet est le plus dévié.}
+  \voir{indice-cauchy, reseau-dispersion}
+  \motscles{spectroscope, arc-en-ciel, pouvoir de résolution, spectre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Instruments d'optique}
+
+\begin{fiche}{instrument-grossissements}{Grossissement des instruments}
+  \nature{formule}
+  \colonnes{Instrument}{Grossissement}{Image}
+  \ligne{Loupe}{}{G=\frac{d_m}{f'}}{droite, à l'infini}
+  \ligne{Microscope}{}{\abs{G}=\frac{\Delta}{f_1'}\cdot\frac{d_m}{f_2'}=\abs{\gamma_{\mathrm{ob}}}\cdot G_{\mathrm{oc}}}{renversée}
+  \ligne{Lunette astronomique, Kepler}{}{G=-\frac{f_1'}{f_2'}}{renversée, $f_1'>f_2'>0$}
+  \ligne{Lunette de Galilée}{}{G=-\frac{f_1'}{f_2'}}{droite, $f_2'<0$}
+  \ligne{Télescope à miroir}{}{\abs{G}=\frac{f'_{\mathrm{ob}}}{f'_{\mathrm{oc}}}}{objectif : miroir concave}
+  \avec{image finale à l'infini ; $d_m=25\ \mathrm{cm}$ distance minimale de vision distincte ; $\Delta=\overline{F_1'F_2}$ intervalle optique du microscope.}
+  \voir{instrument-grossissement}
+  \motscles{loupe, microscope, lunette astronomique, télescope, grossissement commercial}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{instrument-grossissement}{Grossissement}
+  \nature{formule}
+  \formule{G=\frac{\alpha'}{\alpha}}
+  \avec{$\alpha'$ angle sous lequel l'œil voit l'objet à travers l'instrument, $\alpha$ angle à l'œil nu. $G>0$ : image droite. Pour une loupe ou un microscope, $\alpha=\frac{AB}{d_m}$ avec $d_m=25\ \mathrm{cm}$.}
+  \voir{instrument-puissance, instrument-grossissements}
+  \motscles{angle apparent, instrument, œil nu}
+\end{fiche}
+
+\begin{fiche}{instrument-puissance}{Puissance optique}
+  \nature{formule}
+  \formule{P=\abs{\frac{\alpha'}{AB}}\qquad G=P\,d_m}
+  \texte{Loupe, image à l'infini : $P=1/f'$. Microscope : $P=\frac{\Delta}{f_1'\,f_2'}$.}
+  \avec{$P$ en dioptries, $\alpha'$ en radians ; $d_m=0{,}25\ \mathrm m$.}
+  \motscles{dioptrie, loupe, microscope}
+\end{fiche}
+
+\begin{fiche}{instrument-diametre-apparent}{Diamètre apparent}
+  \nature{formule}
+  \formule{\alpha=2\,\arctan\left(\frac{d}{2D}\right)\approx\frac{d}{D}\qquad d\approx\alpha\,D}
+  \condition{pour l'approximation : $d\ll D$, $\alpha$ en radians.}
+  \avec{$d$ taille de l'objet, $D$ distance à l'œil. Lune et Soleil : environ $0{,}5^\circ$.}
+  \dessin{Physique/optique_diametre_apparent}
+  \motscles{diamètre angulaire, taille apparente, Lune, Soleil}
+\end{fiche}
+
+\begin{fiche}{instrument-loupe}{Loupe}
+  \nature{formule}
+  \formule{\alpha'=\frac{AB}{f'}\qquad G=\frac{d_m}{f'}=\frac{0{,}25}{f'}}
+  \texte{Objet dans le plan focal objet : image à l'infini, vue sans accommoder. $f'=5\ \mathrm{cm}$ donne $G=5$, notée $\times5$.}
+  \dessin{Physique/optique_loupe}
+  \motscles{oculaire, grossissement commercial, vision sans fatigue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{instrument-lunette}{Lunette astronomique}
+  \nature{formule}
+  \formule{\overline{O_1O_2}=f_1'+f_2'\qquad G=\frac{\alpha'}{\alpha}=-\frac{f_1'}{f_2'}\qquad d_{\mathrm{CO}}=\frac{D_1}{\abs{G}}}
+  \avec{objectif de focale $f_1'$ et de diamètre $D_1$, oculaire de focale $f_2'$ ; $d_{\mathrm{CO}}$ diamètre du cercle oculaire, image de l'objectif par l'oculaire, où placer la pupille de l'œil.}
+  \dessin{Physique/optique_lunette}
+  \voir{association-doublet-afocal, diffraction-pouvoir-separateur}
+  \motscles{Kepler, objectif, oculaire, cercle oculaire, afocal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{instrument-microscope}{Microscope}
+  \nature{formule}
+  \formule{\gamma_{\mathrm{ob}}=-\frac{\Delta}{f_1'}\qquad P=\frac{\Delta}{f_1'\,f_2'}\qquad\abs{G}=\frac{\Delta}{f_1'}\cdot\frac{d_m}{f_2'}}
+  \texte{L'objectif forme une image réelle agrandie dans le plan focal objet de l'oculaire, qui sert de loupe. $\Delta=16\ \mathrm{cm}$, $f_1'=4\ \mathrm{mm}$, $f_2'=25\ \mathrm{mm}$ : $\abs{G}=40\times10=400$.}
+  \dessin{Physique/optique_microscope}
+  \voir{instrument-loupe, diffraction-pouvoir-separateur}
+  \motscles{objectif, oculaire, intervalle optique, image intermédiaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{instrument-oeil}{Œil}
+  \nature{formule}
+  \valeur{Punctum proximum}{d_m}{0{,}25}{m}
+  \valeur{Punctum remotum, œil normal}{}{\infty}{}
+  \valeur{Pouvoir séparateur}{\varepsilon}{3\cdot10^{-4}}{rad}
+  \valeur{Diamètre de la pupille}{}{2\text{ à }8}{mm}
+  \valeur{Focale équivalente dans l'air, au repos}{}{17}{mm}
+  \formule{V_{\max}-V_{\min}=\frac{1}{d_m}-\frac{1}{d_{\max}}}
+  \avec{amplitude d'accommodation, $4$ dioptries pour l'œil normal ; $d_{\max}$ distance du punctum remotum. $3\cdot10^{-4}\ \mathrm{rad}$ font une minute d'arc, 1 mm à 3 m.}
+  \motscles{accommodation, PP, PR, rétine, acuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{instrument-objectif-photo}{Objectif photographique}
+  \nature{formule}
+  \formule{N=\frac{f'}{D}\qquad2\theta=2\,\arctan\left(\frac{h}{2f'}\right)}
+  \formule{H=\frac{f'^2}{N\,c}}
+  \texte{Éclairement du capteur en $1/N^2$ : un diaphragme divise la lumière par deux, $N$ est multiplié par $\sqrt2$. Mise au point à $H$ : net de $H/2$ à l'infini.}
+  \avec{$N$ nombre d'ouverture, $D$ diamètre de la pupille d'entrée, $2\theta$ champ, $h$ taille du capteur, $H$ hyperfocale, $c$ diamètre de flou accepté. 50 mm, $N=8$, $c=30\ \mu\mathrm{m}$ : $H=10\ \mathrm m$.}
+  \motscles{nombre d'ouverture, diaphragme, profondeur de champ, hyperfocale, angle de champ}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{instrument-defauts-oeil}{Défauts de l'œil}
+  \nature{propriété}
+  \colonnes{Défaut}{Œil au repos}{Correction}
+  \ligne{Myopie}{}{\text{trop convergent}}{lentille divergente, $V=-1/d_{\max}$}
+  \ligne{Hypermétropie}{}{\text{pas assez convergent}}{lentille convergente}
+  \ligne{Presbytie}{}{\text{normal, accommode peu}}{lentille convergente, de près}
+  \ligne{Astigmatisme}{}{\text{vergence selon le méridien}}{verre cylindrique ou torique}
+  \avec{myope qui voit net jusqu'à $d_{\max}=0{,}5\ \mathrm m$ : $V=-2\ \delta$, verre proche de l'œil.}
+  \motscles{lunettes, myope, hypermétrope, presbyte}
+  \ajout
+\end{fiche}
+
+\Rubrique{Systèmes associés}
+
+\begin{fiche}{association-doublet-afocal}{Doublet afocal}
+  \nature{formule}
+  \texte{Le foyer image de la première lentille est le foyer objet de la seconde : un faisceau parallèle ressort parallèle.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Foyers confondus}{}{F_1'=F_2}{}
+  \ligne{Distance des lentilles}{}{\overline{O_1O_2}=f_1'+f_2'}{}
+  \ligne{Grandissement}{}{\gamma=-\frac{f_2'}{f_1'}}{}
+  \ligne{Grossissement}{}{G=-\frac{f_1'}{f_2'}=\frac{1}{\gamma}}{}
+  \avec{$\gamma$ ne dépend pas de la position de l'objet ; un faisceau de largeur $\ell$ ressort de largeur $\abs{\gamma}\,\ell$.}
+  \voir{instrument-lunette}
+  \motscles{système afocal, élargisseur de faisceau, télescope}
+\end{fiche}
+
+\begin{fiche}{association-lentilles-accolees}{Lentilles accolées}
+  \nature{formule}
+  \formule{V=\sum_{k=1}^{N}V_k\qquad\frac{1}{f'}=\frac{1}{f_1'}+\frac{1}{f_2'}}
+  \condition{lentilles minces, centres confondus.}
+  \motscles{vergences, somme, doublet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{association-gullstrand}{Lentilles séparées, formule de Gullstrand}
+  \nature{formule}
+  \formule{V=V_1+V_2-e\,V_1\,V_2}
+  \formule{\overline{O_2F'}=\frac{f_2'\,(f_1'-e)}{f_1'+f_2'-e}}
+  \avec{$e=\overline{O_1O_2}$ ; $V=0$ pour $e=f_1'+f_2'$, système afocal.}
+  \motscles{doublet, vergence, focale équivalente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{association-achromat}{Doublet achromatique}
+  \nature{formule}
+  \formule{\frac{V_1}{\nu_1}+\frac{V_2}{\nu_2}=0}
+  \formule{V_1=\frac{\nu_1}{\nu_1-\nu_2}\,V\qquad V_2=-\frac{\nu_2}{\nu_1-\nu_2}\,V}
+  \condition{lentilles minces accolées de constringences $\nu_1$ et $\nu_2$, même foyer pour les raies F et C.}
+  \texte{Une convergente en crown, une divergente en flint.}
+  \voir{indice-constringence, lentille-aberration-chromatique}
+  \motscles{achromat, aberration chromatique, crown, flint}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-transfert}{Matrices de transfert}
+  \nature{formule}
+  \colonnes{Élément}{Matrice}{Où}
+  \ligne{Propagation}{}{\begin{pmatrix}1&L\\0&1\end{pmatrix}}{$L$ distance parcourue}
+  \ligne{Lentille mince}{}{\begin{pmatrix}1&0\\-\dfrac{1}{f'}&1\end{pmatrix}}{}
+  \ligne{Dioptre plan}{}{\begin{pmatrix}1&0\\0&\dfrac{n_1}{n_2}\end{pmatrix}}{de $n_1$ vers $n_2$}
+  \ligne{Dioptre sphérique}{}{\begin{pmatrix}1&0\\-\dfrac{n_2-n_1}{n_2\,R}&\dfrac{n_1}{n_2}\end{pmatrix}}{$R=\overline{SC}$}
+  \ligne{Miroir sphérique}{}{\begin{pmatrix}1&0\\\dfrac{2}{R}&1\end{pmatrix}}{$R=\overline{SC}$, trajet déplié}
+  \formule{\begin{pmatrix}y'\\\theta'\end{pmatrix}=\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}y\\\theta\end{pmatrix}\qquad M=M_N\cdots M_2\,M_1}
+  \texte{Plans conjugués : $B=0$, alors $\gamma=A$. Système afocal : $C=0$. Sinon, focale image $f'=-1/C$. Le premier élément traversé est à droite.}
+  \avec{$y$ hauteur du rayon, $\theta$ angle avec l'axe, en radians ; conditions de Gauss.}
+  \motscles{matrice ABCD, optique matricielle, système centré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{association-lagrange-helmholtz}{Relation de Lagrange-Helmholtz}
+  \nature{formule}
+  \formule{n\,\overline{AB}\,\alpha=n'\,\overline{A'B'}\,\alpha'\qquad\gamma\,G=\frac{n}{n'}}
+  \condition{conditions de Gauss, plans conjugués.}
+  \avec{$\alpha$, $\alpha'$ inclinaisons d'un rayon passant par $A$ puis $A'$, $G=\frac{\alpha'}{\alpha}$. Une image plus petite reçoit un faisceau plus ouvert.}
+  \motscles{invariant, grandissement angulaire, étendue}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques et mesures de focale}
+
+\begin{fiche}{focometrie-autocollimation}{Autocollimation}
+  \nature{méthode}
+  \texte{Accoler un miroir plan à la lentille et déplacer l'ensemble jusqu'à ce que l'image se forme nette dans le plan de l'objet. L'objet est alors dans le plan focal objet, et la distance objet-lentille vaut $f'$.}
+  \texte{L'image est renversée, de même taille : $\gamma=-1$, où que soit le miroir.}
+  \dessin{Physique/optique_autocollimation}
+  \motscles{plan focal, miroir, mesure de f', collimateur}
+\end{fiche}
+
+\begin{fiche}{focometrie-bessel}{Méthode de Bessel}
+  \nature{méthode}
+  \texte{Objet et écran fixes, distants de $D>4f'$ : deux positions de la lentille, distantes de $d$, donnent une image nette.}
+  \formule{\overline{OA'}=\frac{D\pm\sqrt{D^2-4f'D}}{2}\qquad d=\sqrt{D^2-4f'D}}
+  \formule{f'=\frac{D^2-d^2}{4D}\qquad\gamma_1\,\gamma_2=1}
+  \dessin{Physique/optique_bessel}
+  \voir{lentille-distance-minimale}
+  \motscles{mesure de distance focale, deux positions, focométrie}
+\end{fiche}
+
+\begin{fiche}{focometrie-silbermann}{Méthode de Silbermann}
+  \nature{méthode}
+  \texte{Écarter objet et écran de façon symétrique autour de la lentille jusqu'à une image de même taille que l'objet, renversée.}
+  \formule{\gamma=-1\qquad\overline{OA'}=-\overline{OA}=2f'\qquad f'=\frac{D}{4}}
+  \voir{lentille-distance-minimale, focometrie-bessel}
+  \motscles{mesure de distance focale, 4f', focométrie}
+\end{fiche}
+
+\begin{fiche}{focometrie-badal}{Méthode de Badal}
+  \nature{méthode}
+  \texte{Pour une lentille divergente. $L_1$ donne d'un point un faisceau parallèle, $L_2$ le concentre en $F_2'$. Placer la lentille inconnue dans le plan focal objet de $L_2$ : l'image recule de $d$.}
+  \formule{f'=-\frac{f_2'^{\,2}}{d}}
+  \avec{$d>0$ si l'image s'éloigne de $L_2$, lentille divergente ; formule de Newton pour $L_2$.}
+  \voir{lentille-newton}
+  \motscles{lentille divergente, mesure de distance focale, focométrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-image-deux-lentilles}{Image par deux lentilles}
+  \nature{méthode}
+  \texte{L'image de la première est l'objet de la seconde. Changer d'origine par Chasles, multiplier les grandissements.}
+  \formule{\overline{O_2A_1}=\overline{O_1A_1}-\overline{O_1O_2}\qquad\gamma=\gamma_1\,\gamma_2}
+  \texte{Exemple, en cm : $f_1'=10$, $f_2'=5$, $\overline{O_1O_2}=20$, $\overline{O_1A}=-15$.}
+  \formule{\overline{O_1A_1}=30\qquad\overline{O_2A_1}=10\qquad\overline{O_2A'}=\frac{10}{3}\qquad\gamma=(-2)\times\frac13=-\frac23}
+  \motscles{doublet, objet virtuel, chaîne d'images, calcul}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-discriminant-projection}{Trouver $D\geq4f'$ par un discriminant}
+  \nature{méthode}
+  \texte{Écrire la conjugaison avec la seule inconnue $x=\overline{OA'}$ et $\overline{OA}=x-D$ ; une image existe si l'équation a une racine réelle.}
+  \formule{\frac1x-\frac{1}{x-D}=\frac{1}{f'}\ \Rightarrow\ x^2-D\,x+f'D=0}
+  \formule{D^2-4f'D\geq0\ \Rightarrow\ D\geq4f'}
+  \voir{lentille-distance-minimale, focometrie-bessel}
+  \motscles{équation du second degré, projection, condition d'existence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-minimum-deviation}{Trouver le minimum de déviation du prisme}
+  \nature{méthode}
+  \texte{Différentier les quatre relations du prisme et annuler $\dd D=\dd i_1+\dd i_2$, avec $\dd r+\dd r'=0$.}
+  \formule{\cos i_1\,\dd i_1=n\,\cos r\,\dd r\qquad\cos i_2\,\dd i_2=n\,\cos r'\,\dd r'}
+  \formule{\frac{\cos r}{\cos i_1}=\frac{\cos r'}{\cos i_2}\ \Rightarrow\ i_1=i_2\qquad r=r'=\frac A2}
+  \texte{Contrôle : par retour inverse de la lumière, $i_1$ et $i_2$ donnent la même déviation ; un minimum unique impose $i_1=i_2$.}
+  \voir{prisme-deviation-minimale}
+  \motscles{différentielle, prisme, retour inverse, extremum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-petits-angles-prisme}{Linéariser aux petits angles}
+  \nature{méthode}
+  \texte{Remplacer chaque sinus par son angle dès la première ligne. Exemple, le prisme de petit angle :}
+  \formule{i_1=n\,r\qquad i_2=n\,r'\ \Rightarrow\ D=n\,(r+r')-A=(n-1)\,A}
+  \voir{prisme-petit-angle, refraction-petits-angles}
+  \motscles{approximation, sinus, Gauss, premier ordre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions et approximations}
+
+\begin{fiche}{optique-retour-inverse}{Retour inverse de la lumière}
+  \nature{propriété}
+  \texte{Le trajet suivi par la lumière entre deux points ne dépend pas du sens de parcours : un rayon renvoyé sur lui-même refait son chemin à l'envers.}
+  \condition{milieux transparents et isotropes.}
+  \voir{optique-fermat}
+  \motscles{réversibilité, trajet inverse, principe}
+\end{fiche}
+
+\begin{fiche}{optique-propagation-rectiligne}{Propagation rectiligne}
+  \nature{propriété}
+  \texte{Dans un milieu homogène, transparent et isotrope, la lumière va en ligne droite, et les rayons sont indépendants les uns des autres.}
+  \condition{obstacles et ouvertures grands devant la longueur d'onde ; sinon, diffraction.}
+  \voir{diffraction-figures}
+  \motscles{rayon lumineux, approximation géométrique, ombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{optique-stigmatisme}{Stigmatisme}
+  \nature{définition}
+  \texte{Un système est rigoureusement stigmatique pour $A$ et $A'$ si tout rayon issu de $A$ qui le traverse passe par $A'$ : à un point objet correspond un seul point image.}
+  \formule{\forall M\quad\exists!\,M'}
+  \texte{Stigmatisme approché : les rayons passent assez près de $A'$ pour que la tache soit plus petite que le grain du détecteur.}
+  \voir{optique-conditions-de-gauss, chemin-points-conjugues}
+  \motscles{image d'un point, stigmatisme rigoureux, stigmatisme approché, conjugués}
+\end{fiche}
+
+\begin{fiche}{optique-aplanetisme}{Aplanétisme}
+  \nature{définition}
+  \texte{Un objet plan perpendiculaire à l'axe a une image plane perpendiculaire à l'axe.}
+  \formule{AB\perp\Delta\ \Rightarrow\ A'B'\perp\Delta}
+  \avec{$\Delta$ axe optique, $A$ sur l'axe, $B$ voisin de $A$.}
+  \motscles{objet plan, aplanétisme rigoureux, image plane}
+\end{fiche}
+
+\begin{fiche}{optique-systeme-centre}{Système centré}
+  \nature{définition}
+  \texte{Système optique qui a un axe de symétrie de révolution, l'axe optique $\Delta$, orienté dans le sens de la lumière incidente.}
+  \motscles{axe optique, révolution, symétrie}
+\end{fiche}
+
+\begin{fiche}{optique-objet-image}{Objet et image, réels ou virtuels}
+  \nature{définition}
+  \texte{\textbf{Point source}, ou point objet : point d'où partent les rayons qui arrivent sur le système. \textbf{Point image} : point où se croisent les rayons qui en sortent.}
+  \texte{\textbf{Réel} : les rayons y passent vraiment ; une image réelle se voit sur un écran. \textbf{Virtuel} : seuls leurs prolongements y passent.}
+  \dessin{Physique/optique_objet_image}
+  \motscles{point source, image virtuelle, image réelle, écran}
+\end{fiche}
+
+\begin{fiche}{optique-foyers}{Foyers principaux}
+  \nature{définition}
+  \texte{\textbf{Foyer image} $F'$ : image d'un point situé à l'infini sur l'axe. \textbf{Foyer objet} $F$ : point de l'axe dont l'image est à l'infini sur l'axe.}
+  \texte{Lentille mince dans l'air : $F$ et $F'$ symétriques par rapport à $O$. Miroir sphérique : $F$ et $F'$ confondus.}
+  \voir{optique-foyers-secondaires}
+  \motscles{foyer image, foyer objet, infini, conjugué}
+\end{fiche}
+
+\begin{fiche}{optique-foyers-secondaires}{Plans focaux et foyers secondaires}
+  \nature{définition}
+  \texte{\textbf{Plan focal} : plan perpendiculaire à l'axe en $F$ ou en $F'$. \textbf{Foyer secondaire} : point d'un plan focal hors de l'axe, conjugué d'un point à l'infini hors de l'axe.}
+  \formule{\overline{F'\varphi'}=f'\,\tan\alpha\approx f'\,\alpha}
+  \avec{$\alpha$ inclinaison du faisceau parallèle sur l'axe.}
+  \voir{lentille-rayon-quelconque}
+  \motscles{plan focal image, plan focal objet, faisceau incliné}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{optique-conditions-de-gauss}{Conditions de Gauss}
+  \nature{définition}
+  \texte{Système centré, rayons \textbf{paraxiaux} : proches de l'axe optique et peu inclinés sur lui. Il y a alors stigmatisme et aplanétisme approchés.}
+  \texte{En pratique : diaphragmer, garder des objets proches de l'axe et petits devant la distance au système.}
+  \motscles{rayon paraxial, approximation de Gauss, diaphragme}
+\end{fiche}
+
+\begin{fiche}{lentille-mince}{Lentille mince}
+  \nature{définition}
+  \texte{Lentille dont l'épaisseur au centre est très petite devant les rayons de courbure et la distance des deux centres :}
+  \formule{e=S_1S_2\ll\abs{R_1},\ \abs{R_2},\ C_1C_2}
+  \texte{$S_1$ et $S_2$ se confondent alors avec le centre optique $O$.}
+  \avec{$C_1$, $C_2$ centres des faces, $S_1$, $S_2$ leurs sommets, $R_1=\overline{S_1C_1}$, $R_2=\overline{S_2C_2}$.}
+  \dessin{Physique/optique_lentille_mince}
+  \voir{lentille-rayons-de-courbure}
+  \motscles{épaisseur, centre optique, rayon de courbure, approximation}
+\end{fiche}
+
+\begin{fiche}{optique-caustique}{Caustique}
+  \nature{définition}
+  \texte{Surface à laquelle sont tangents tous les rayons issus d'un point objet après traversée du système : leur enveloppe, où la lumière se concentre.}
+  \texte{Système stigmatique : elle se réduit au point image. Miroir sphérique éclairé par un faisceau parallèle : elle a un point de rebroussement au foyer $F$.}
+  \dessin{Physique/optique_caustique}
+  \motscles{enveloppe des rayons, aberration sphérique, tasse de café}
+\end{fiche}
+
+\begin{fiche}{optique-aberrations}{Aberrations}
+  \nature{définition}
+  \texte{Écarts à l'image parfaite. \textbf{Chromatique} : la focale dépend de la longueur d'onde. \textbf{Géométriques} : hors des conditions de Gauss.}
+  \texte{Aberration sphérique : les rayons du bord convergent avant ceux du centre. Coma et astigmatisme : points loin de l'axe. Courbure de champ : image nette sur une surface courbe. Distorsion : grandissement variable, en barillet ou en coussinet.}
+  \voir{lentille-aberration-chromatique, optique-caustique}
+  \motscles{coma, distorsion, astigmatisme, aberration sphérique, courbure de champ}
+  \ajout
+\end{fiche}

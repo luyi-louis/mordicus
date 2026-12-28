@@ -1,0 +1,1444 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% Ce fichier est la source : ne pas relancer sandbox/2026-12-28_assemble-quantum-mechanics-sheet.py, qui l'écraserait.
+\Formulaire{Physique}{Quantique et atomes}{Mécanique quantique}
+
+\Rubrique{Notation de Dirac et opérateurs}
+
+\begin{fiche}{mq-dirac}{Notation de Dirac}
+  \nature{formule}
+  \colonnes{Objet}{Écriture}{Remarque}
+  \ligne{Ket, l'état}{}{\lvert \psi\rangle=\sum_{n}c_n\,\lvert n\rangle}{colonne des $c_n$}
+  \ligne{Bra, son adjoint}{}{\langle \psi\rvert=\sum_{n}c_n^*\,\langle n\rvert}{ligne des $c_n^*$}
+  \ligne{Produit scalaire}{}{\ps{\varphi}{\psi}=\sum_{n}b_n^*\,c_n}{$\ps{\psi}{\varphi}=\ps{\varphi}{\psi}^*$}
+  \ligne{Composante}{}{c_n=\ps{n}{\psi}}{}
+  \ligne{Norme}{}{\ps{\psi}{\psi}=\sum_{n}\abs{c_n}^2=1}{état normé}
+  \texte{Un bra puis un ket : un nombre. Un ket puis un bra : un opérateur. Le produit scalaire est linéaire à droite, antilinéaire à gauche : $c\,\lvert \psi\rangle$ a pour adjoint $c^*\langle \psi\rvert$.}
+  \condition{base orthonormée $(\lvert n\rangle)$ ; $\lvert \varphi\rangle=\sum_nb_n\,\lvert n\rangle$. Base continue : une intégrale au lieu de la somme.}
+  \avec{$c^*$ conjugué de $c$.}
+  \voir{mq-dirac-operateurs, mq-representations}
+  \motscles{bra, ket, produit scalaire, composantes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-dirac-operateurs}{Opérateurs en notation de Dirac}
+  \nature{formule}
+  \colonnes{Objet}{Écriture}{Remarque}
+  \ligne{Relation de fermeture}{}{\sum_{n}\lvert n\rangle\langle n\rvert=\hat I}{à glisser où l'on veut}
+  \ligne{Projecteur}{}{\hat P_n=\lvert n\rangle\langle n\rvert}{$\hat P_n^2=\hat P_n$}
+  \ligne{Opérateur}{}{\hat A=\sum_{m,n}A_{mn}\,\lvert m\rangle\langle n\rvert}{ligne $m$, colonne $n$}
+  \ligne{Élément de matrice}{}{A_{mn}=\langle m\rvert \hat A\lvert n\rangle}{}
+  \ligne{Adjoint}{}{\langle \varphi\rvert \hat A^{\text{†}}\lvert \psi\rangle=\langle \psi\rvert \hat A\lvert \varphi\rangle^*}{matrice transposée et conjuguée}
+  \ligne{Adjoint d'un produit}{}{(\hat A\,\hat B)^{\text{†}}=\hat B^{\text{†}}\,\hat A^{\text{†}}}{l'ordre s'inverse}
+  \condition{base orthonormée $(\lvert n\rangle)$. Base continue : une intégrale au lieu de la somme.}
+  \avec{$\hat I$ identité ; $\text{†}$ se lit \og dague \fg{}.}
+  \voir{mq-dirac, matrice-hermitienne-unitaire, mq-observable}
+  \motscles{fermeture, projecteur, dague, élément de matrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-operateurs}{Opérateurs des grandeurs usuelles}
+  \nature{formule}
+  \colonnes{Grandeur}{Opérateur, sur $\psi(\vv r)$}{}
+  \ligne{Position}{}{\hat x=x}{}
+  \ligne{Impulsion}{}{\hat p_x=-\ii\hbar\,\frac{\dpar}{\dpar x}\qquad\hat{\vv p}=-\ii\hbar\,\grad}{}
+  \ligne{Énergie cinétique}{}{\frac{\hat p^2}{2\,m}=-\frac{\hbar^2}{2\,m}\,\lap}{}
+  \ligne{Énergie, hamiltonien}{}{\hat H=-\frac{\hbar^2}{2\,m}\,\lap+V(\vv r)}{}
+  \ligne{Charge dans un champ}{}{\hat H=\frac{1}{2\,m}\left(-\ii\hbar\,\grad-q\,\vv A\right)^2+q\,U}{}
+  \ligne{Moment cinétique}{}{\hat L_z=\hat x\,\hat p_y-\hat y\,\hat p_x=-\ii\hbar\,\frac{\dpar}{\dpar\varphi}}{}
+  \ligne{Parité}{}{\hat\Pi\,\psi(\vv r)=\psi(-\vv r)}{}
+  \texte{Recette : écrire la grandeur classique avec $x$ et $p$, puis mettre les chapeaux. Un produit $x\,p$ devient $\frac12(\hat x\,\hat p+\hat p\,\hat x)$, pour rester hermitien.}
+  \avec{$V$ énergie potentielle ; $U$ potentiel électrique, $\vv A$ potentiel vecteur, $q$ charge ; $\varphi$ angle autour de $z$.}
+  \voir{analytique-hamiltoniens, mq-moment-orbital}
+  \motscles{quantification, impulsion, hamiltonien, observable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-commutateurs}{Commutateurs}
+  \nature{formule}
+  \colonnes{Commutateur}{Valeur}{}
+  \ligne{Définition}{[\hat A,\hat B]}{\hat A\,\hat B-\hat B\,\hat A=-[\hat B,\hat A]}{}
+  \ligne{Produit}{[\hat A,\hat B\,\hat C]}{[\hat A,\hat B]\,\hat C+\hat B\,[\hat A,\hat C]}{}
+  \ligne{Position et impulsion}{[\hat x,\hat p_x]}{\ii\hbar}{}
+  \ligne{Position et impulsion, deux axes}{[\hat x,\hat p_y]}{0}{}
+  \ligne{Position et fonction de l'impulsion}{[\hat x,G(\hat p_x)]}{\ii\hbar\,G'(\hat p_x)}{}
+  \ligne{Impulsion et fonction de la position}{[\hat p_x,F(\hat x)]}{-\ii\hbar\,F'(\hat x)}{}
+  \ligne{Position et hamiltonien}{[\hat x,\hat H]}{\frac{\ii\hbar}{m}\,\hat p_x}{}
+  \ligne{Impulsion et hamiltonien}{[\hat p_x,\hat H]}{-\ii\hbar\,\frac{\dpar V}{\dpar x}}{}
+  \ligne{Moment cinétique}{[\hat L_x,\hat L_y]}{\ii\hbar\,\hat L_z}{}
+  \ligne{Moment cinétique et position}{[\hat L_z,\hat x]}{\ii\hbar\,\hat y}{}
+  \texte{Commutateur nul : l'ordre des mesures est indifférent. Moment cinétique : permuter $x$, $y$, $z$ en cercle. Lignes avec $\hat H$ : $\hat H=\frac{\hat p^2}{2m}+V$.}
+  \voir{analytique-crochets-usuels, mq-compatibles, mq-heisenberg-general, mq-exponentielles}
+  \motscles{commuter, relation canonique, crochet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-exponentielles}{Exponentielles d'opérateurs}
+  \nature{formule}
+  \formule{\e^{\hat A}\,\hat B\,\e^{-\hat A}=\hat B+[\hat A,\hat B]+\frac{1}{2!}\,\bigl[\hat A,[\hat A,\hat B]\bigr]+\cdots}
+  \formule{\e^{\hat A}\,\e^{\hat B}=\e^{\hat A+\hat B}\;\e^{\frac12[\hat A,\hat B]}}
+  \colonnes{Emploi}{Résultat}{}
+  \ligne{Translation de $a$}{}{\e^{\ii a\hat p/\hbar}\;\hat x\;\e^{-\ii a\hat p/\hbar}=\hat x+a}{}
+  \ligne{Oscillateur qui évolue}{}{\e^{\ii\omega t\,\hat N}\;\hat a\;\e^{-\ii\omega t\,\hat N}=\hat a\,\e^{-\ii\omega t}}{}
+  \ligne{Déplacement, $\lvert 0\rangle\to\lvert \alpha\rangle$}{}{\e^{\alpha\,\hat a^{\text{†}}-\alpha^*\hat a}=\e^{-\abs\alpha^2/2}\,\e^{\alpha\,\hat a^{\text{†}}}\,\e^{-\alpha^*\hat a}}{}
+  \texte{Piège : $\e^{\hat A}\,\e^{\hat B}\neq\e^{\hat A+\hat B}$ dès que $\hat A$ et $\hat B$ ne commutent pas.}
+  \condition{$[\hat A,\hat B]$ commute avec $\hat A$ et avec $\hat B$, pour la formule de Glauber ; la première est toujours vraie.}
+  \avec{$\hat N=\hat a^{\text{†}}\hat a$ ; $a$ longueur, $\alpha$ nombre complexe, $\lvert \alpha\rangle$ état cohérent.}
+  \voir{mq-commutateurs, mq-symetries, mq-coherent, mq-coherent-mouvement}
+  \motscles{Baker-Campbell-Hausdorff, Glauber, opérateur de translation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-representations}{Position ou impulsion : deux écritures d'un état}
+  \nature{formule}
+  \formule{\begin{array}{l|c|c}\text{Objet}&\text{En position}&\text{En impulsion}\\ \hline \text{Fonction}&\psi(x)=\ps{x}{\psi}&\tilde\psi(p)=\ps{p}{\psi}\\[4pt] \text{Densité}&p_X(x)=\abs{\psi(x)}^2&p_P(p)=\abs{\tilde\psi(p)}^2\\[4pt] \hat x&x&\ii\hbar\,\dfrac{\dd}{\dd p}\\[8pt] \hat p&-\ii\hbar\,\dfrac{\dd}{\dd x}&p\\[8pt] \text{Base}&\ps{x}{x'}=\delta(x-x')&\ps{p}{p'}=\delta(p-p')\\[4pt] \hat I&\displaystyle\int\lvert x\rangle\langle x\rvert\,\dd x&\displaystyle\int\lvert p\rangle\langle p\rvert\,\dd p\end{array}}
+  \texte{Même état, deux bases : les vecteurs propres de $\hat x$ ou ceux de $\hat p$. On calcule là où l'opérateur est le plus simple : $V(\hat x)$ en position, $\frac{\hat p^2}{2m}$ en impulsion.}
+  \avec{$X$ et $P$ position et impulsion mesurées, variables aléatoires ; $x$ et $p$ des valeurs possibles ; $p_X$ et $p_P$ leurs densités, qui ne sont pas des probabilités ; $\hat I$ identité ; intégrales de $-\infty$ à $+\infty$.}
+  \voir{quantique-fonction-onde, mq-passage-impulsion}
+  \motscles{représentation, fonction d'onde, base continue, fermeture}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-passage-impulsion}{De la position à l'impulsion, par Fourier}
+  \nature{formule}
+  \formule{\tilde\psi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\psi(x)\,\e^{-\ii px/\hbar}\,\dd x}
+  \formule{\psi(x)=\frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\tilde\psi(p)\,\e^{\ii px/\hbar}\,\dd p}
+  \formule{\ps{x}{p}=\frac{1}{\sqrt{2\pi\hbar}}\,\e^{\ii px/\hbar}}
+  \texte{Étroite en position, large en impulsion.}
+  \avec{$p_X$, $p_P$ densités de la position et de l'impulsion. À trois dimensions : $(2\pi\hbar)^{3/2}$ et $\vv p\cdot\vv r$. Figure : boîte, état $n=3$ ; tirets, $\pm\frac{3\pi\hbar}{L}$.}
+  \dessin{Physique/mq_boite_impulsion}
+  \voir{mq-representations, fourier-definition, dirac-regles}
+  \motscles{Fourier, onde plane, espace des impulsions, transformée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-observable}{Observable, décomposition spectrale}
+  \nature{théorème}
+  \texte{Un opérateur hermitien, $\hat A^{\text{†}}=\hat A$, a des valeurs propres réelles et une base orthonormée de vecteurs propres. Deux valeurs propres différentes : deux vecteurs orthogonaux.}
+  \formule{\hat A=\sum_{n}a_n\,\hat P_n\qquad G(\hat A)=\sum_{n}G(a_n)\,\hat P_n}
+  \formule{\sum_{n}\hat P_n=\hat I\qquad\hat P_m\,\hat P_n=\delta_{mn}\,\hat P_n}
+  \texte{Une évolution ou un changement de base est unitaire, $\hat U^{\text{†}}\hat U=\hat I$ : normes et produits scalaires gardés, valeurs propres de module $1$. Si $\hat A$ est hermitien, $\e^{\ii\hat A}$ est unitaire.}
+  \avec{$a_n$ valeurs propres distinctes ; $\hat P_n$ projecteur sur le sous-espace propre, $\sum_k\lvert n,k\rangle\langle n,k\rvert$ si $a_n$ est dégénérée ; $\delta_{mn}=1$ si $m=n$, $0$ sinon.}
+  \voir{reduction-symetrique-reelle, matrice-hermitienne-unitaire}
+  \motscles{hermitien, valeur propre réelle, spectre, fonction d'un opérateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-heisenberg-general}{Relation d'indétermination générale}
+  \nature{théorème}
+  \formule{\Delta A\;\Delta B\geq\frac12\,\abs{\langle[\hat A,\hat B]\rangle}}
+  \colonnes{Grandeurs}{Inégalité}{}
+  \ligne{Position, impulsion}{}{\Delta x\,\Delta p_x\geq\frac\hbar2}{}
+  \ligne{Deux composantes d'un moment cinétique}{}{\Delta L_x\,\Delta L_y\geq\frac\hbar2\,\abs{\langle\hat L_z\rangle}}{}
+  \ligne{Énergie, grandeur $A$}{}{\Delta E\,\Delta A\geq\frac\hbar2\,\abs{\frac{\dd\langle\hat A\rangle}{\dd t}}}{}
+  \texte{Le second membre dépend de l'état : il peut être nul sans que les grandeurs soient compatibles. Dernière ligne : avec $\tau=\Delta A/\abs{\frac{\dd\langle\hat A\rangle}{\dd t}}$, durée pour que la moyenne bouge d'un écart type, $\Delta E\;\tau\geq\frac\hbar2$.}
+  \texte{Forme complète (Schrödinger) :}
+  \formule{(\Delta A)^2(\Delta B)^2\geq\frac14\,\abs{\langle[\hat A,\hat B]\rangle}^2+\left(\frac{\langle\hat A\hat B+\hat B\hat A\rangle}{2}-\langle\hat A\rangle\langle\hat B\rangle\right)^2}
+  \avec{$\Delta A$ écart type des résultats, $\langle\hat A\rangle$ moyenne, dans le même état ; ligne de l'énergie : $\hat A$ sans le temps.}
+  \voir{quantique-heisenberg, quantique-energie-temps, mq-valeurs-moyennes}
+  \motscles{Robertson, Heisenberg, écart type, énergie-temps}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-compatibles}{Grandeurs compatibles, ECOC}
+  \nature{théorème}
+  \formule{[\hat A,\hat B]=0\iff\text{une base commune de vecteurs propres}}
+  \texte{Mesurer $A$ puis $B$ ne brouille alors pas $A$. Un \textbf{ensemble complet d'observables qui commutent} (ECOC) étiquette chaque état sans ambiguïté : hydrogène, $\hat H$, $\hat L^2$, $\hat L_z$, $\hat S_z$, d'où $n$, $\ell$, $m_\ell$, $m_s$.}
+  \condition{$\hat A$ et $\hat B$ hermitiens.}
+  \voir{reduction-simultanee, mq-stern-gerlach, atome-nombres-quantiques}
+  \motscles{diagonalisation simultanée, nombres quantiques, commuter}
+  \ajout
+\end{fiche}
+
+\Rubrique{Mesure}
+
+\begin{fiche}{mq-postulats}{Postulats de la mécanique quantique}
+  \nature{loi}
+  \colonnes{Postulat}{Énoncé}{Remarque}
+  \ligne{1. État}{}{\lvert \psi\rangle,\quad\ps{\psi}{\psi}=1}{$\e^{\ii\alpha}\lvert \psi\rangle$ est le même état}
+  \ligne{2. Grandeur}{}{\hat A=\hat A^{\text{†}}=\sum_na_n\,\hat P_n}{un opérateur hermitien}
+  \ligne{3. Résultat}{}{A\in\{a_1,\,a_2,\ldots\}}{toujours une valeur propre}
+  \ligne{4. Probabilité}{}{\Pro(A=a_n)=\langle \psi\rvert \hat P_n\lvert \psi\rangle}{règle de Born}
+  \ligne{5. Après la mesure}{}{\lvert \psi\rangle\to\frac{\hat P_n\,\lvert \psi\rangle}{\sqrt{\Pro(A=a_n)}}}{refaite aussitôt : encore $a_n$}
+  \ligne{6. Évolution}{}{\ii\hbar\,\frac{\dd}{\dd t}\lvert \psi\rangle=\hat H\,\lvert \psi\rangle}{sans mesure}
+  \texte{La phase globale ne se voit jamais ; la phase entre deux termes d'une somme, si : ce sont les interférences.}
+  \avec{$\hat A$ l'opérateur ; $A$ le résultat de la mesure, une variable aléatoire ; $a_n$ une valeur possible ; $\hat P_n$ projecteur sur l'espace propre de $a_n$.}
+  \voir{mq-mesure, quantique-schrodinger, mq-observable}
+  \motscles{axiomes, règle de Born, observable, état}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-mesure}{Probabilité d'un résultat, état après la mesure}
+  \nature{loi}
+  \colonnes{Valeur propre}{Formule}{}
+  \ligne{Non dégénérée}{}{\Pro(A=a_n)=\abs{\ps{n}{\psi}}^2}{}
+  \ligne{Dégénérée}{}{\Pro(A=a_n)=\sum_{k}\abs{\ps{n,k}{\psi}}^2}{}
+  \ligne{Continue, la position}{}{\Pro(a\leq X\leq b)=\int_a^b\abs{\ps{x}{\psi}}^2\,\dd x}{}
+  \texte{Après la mesure, l'état est la projection sur l'espace propre, remise à la norme $1$ : $\lvert n\rangle$, à une phase près, si $a_n$ n'est pas dégénérée.}
+  \avec{$\lvert n,k\rangle$ base orthonormée de l'espace propre de $a_n$. Dessin : deux résultats possibles, $c_n=\ps{a_n}{\psi}$.}
+  \dessin[.40\linewidth]{Physique/mq_projection}
+  \voir{mq-postulats, quantique-fonction-onde}
+  \motscles{réduction du paquet d'ondes, projection, règle de Born, dégénérescence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-valeurs-moyennes}{Moyenne et écart type d'une grandeur}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Moyenne}{}{\E(A)=\langle\hat A\rangle=\langle \psi\rvert \hat A\lvert \psi\rangle=\sum_{n}a_n\,\Pro(A=a_n)}{}
+  \ligne{Écart type}{}{\Delta A=\sigma_A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}}{}
+  \ligne{Position}{}{\E(X)=\int_{-\infty}^{+\infty}x\,\abs{\psi(x)}^2\,\dd x}{}
+  \ligne{Impulsion}{}{\E(P)=-\ii\hbar\int_{-\infty}^{+\infty}\psi^*(x)\,\psi'(x)\,\dd x}{}
+  \ligne{Énergie cinétique}{}{\E(E_c)=\frac{\hbar^2}{2\,m}\int_{-\infty}^{+\infty}\abs{\psi'(x)}^2\,\dd x}{}
+  \texte{$\Delta A=0$ si et seulement si $\lvert \psi\rangle$ est un vecteur propre de $\hat A$. Pièges : $\psi$ réelle donne $\E(P)=0$, pas $P=0$ ; la moyenne n'est en général pas un résultat possible.}
+  \avec{$\psi$ normée. Moyenne sur beaucoup de systèmes préparés dans le même état, une mesure chacun.}
+  \voir{esperance-transfert, variance-koenig-huygens, mq-postulats}
+  \motscles{espérance, valeur attendue, écart quadratique, dispersion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-stern-gerlach}{Stern et Gerlach en série}
+  \nature{propriété}
+  \texte{Mesurer deux fois selon $z$ : même résultat. Intercaler une mesure selon $x$ efface le premier : $\hat S_x$ et $\hat S_z$ ne commutent pas.}
+  \texte{Spin $\lvert +\rangle$ selon $z$, appareil penché de $\theta$ :}
+  \formule{\Pro\left(S_\theta=+\tfrac\hbar2\right)=\cos^2\frac\theta2}
+  \texte{$90^\circ$ : $\frac12$ ; $180^\circ$ : $0$. Le demi-angle est la marque du spin $\frac12$ ; pour la polarisation d'un photon, c'est $\cos^2\theta$ (Malus).}
+  \avec{chaque boîte sépare en deux faisceaux ; celui du bas est arrêté, sauf au dernier appareil.}
+  \dessin{Physique/mq_stern_gerlach_serie}
+  \voir{quantique-spin, mq-spin-demi, optique-malus}
+  \motscles{mesures successives, incompatibles, demi-angle, filtre de spin}
+  \ajout
+\end{fiche}
+
+\Rubrique{Évolution dans le temps}
+
+\begin{fiche}{mq-evolution}{Évolution d'un état}
+  \nature{formule}
+  \formule{\lvert \psi(t)\rangle=\sum_{n}c_n\,\e^{-\ii E_nt/\hbar}\,\lvert n\rangle\qquad c_n=\ps{n}{\psi(0)}}
+  \colonnes{Opérateur d'évolution}{Formule}{}
+  \ligne{Rôle}{}{\lvert \psi(t)\rangle=\hat U(t)\,\lvert \psi(0)\rangle}{}
+  \ligne{$\hat H$ constant}{}{\hat U(t)=\e^{-\ii\hat Ht/\hbar}=\sum_n\e^{-\ii E_nt/\hbar}\,\lvert n\rangle\langle n\rvert}{}
+  \ligne{Cas général}{}{\ii\hbar\,\frac{\dd\hat U}{\dd t}=\hat H(t)\,\hat U}{}
+  \ligne{Unitaire}{}{\hat U^{\text{†}}(t)\,\hat U(t)=\hat I}{}
+  \ligne{Retour, $\hat H$ constant}{}{\hat U^{\text{†}}(t)=\hat U(-t)}{}
+  \texte{Les probabilités des énergies, $\abs{c_n}^2$, ne bougent pas. Celles d'une autre grandeur oscillent aux fréquences de Bohr $\frac{\abs{E_n-E_m}}{h}$ présentes dans l'état.}
+  \avec{$\lvert n\rangle$ vecteur propre de $\hat H$, d'énergie $E_n$ ; première formule pour $\hat H$ constant.}
+  \voir{quantique-etats-stationnaires, quantique-superposition}
+  \motscles{propagation, unitaire, exponentielle, fréquence de Bohr}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-points-de-vue}{Schrödinger, Heisenberg, interaction}
+  \nature{formule}
+  \formule{\begin{array}{l|l|l}\text{Point de vue}&\text{État}&\text{Grandeur}\\ \hline \text{Schrödinger}&\lvert \psi(t)\rangle=\hat U\,\lvert \psi(0)\rangle&\hat A\\ \text{Heisenberg}&\lvert \psi(0)\rangle&\hat A_H=\hat U^{\text{†}}\hat A\,\hat U\\ \text{Interaction}&\lvert \psi_I\rangle=\hat U_0^{\text{†}}\,\lvert \psi(t)\rangle&\hat A_I=\hat U_0^{\text{†}}\hat A\,\hat U_0\end{array}}
+  \formule{\hat H=\hat H_0+\hat V\qquad\hat U_0=\e^{-\ii\hat H_0t/\hbar}}
+  \texte{Qui bouge : l'état, les grandeurs, ou chacun une partie. Mêmes moyennes, mêmes probabilités. L'interaction sert quand $\hat H_0$ est résolu et $\hat V$ petit : seule la petite partie fait bouger l'état.}
+  \avec{$\hat U$ opérateur d'évolution ; $\hat A$ sans le temps ; $\hat H_0$ constant. Dessin : bleu, l'état ; orange, les axes attachés aux opérateurs ; clair et gris, à $t=0$.}
+  \dessin{Physique/mq_points_de_vue}
+  \voir{mq-evolution, mq-points-de-vue-equations}
+  \motscles{représentation, image, picture, tournant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-points-de-vue-equations}{Équations de Heisenberg et d'interaction}
+  \nature{formule}
+  \colonnes{Ce qui évolue}{Équation}{}
+  \ligne{Heisenberg, grandeur}{}{\ii\hbar\,\frac{\dd\hat A_H}{\dd t}=[\hat A_H,\hat H_H]}{}
+  \ligne{Interaction, grandeur}{}{\ii\hbar\,\frac{\dd\hat A_I}{\dd t}=[\hat A_I,\hat H_0]}{}
+  \ligne{Interaction, état}{}{\ii\hbar\,\frac{\dd}{\dd t}\lvert \psi_I\rangle=\hat V_I\,\lvert \psi_I\rangle}{}
+  \ligne{Oscillateur, position}{}{\hat x_H(t)=\hat x\cos\omega t+\frac{\hat p}{m\,\omega}\,\sin\omega t}{}
+  \ligne{Oscillateur, impulsion}{}{\hat p_H(t)=\hat p\cos\omega t-m\,\omega\,\hat x\sin\omega t}{}
+  \texte{Heisenberg redonne les équations classiques avec des chapeaux : le commutateur divisé par $\ii\hbar$ tient la place du crochet de Poisson.}
+  \condition{$\hat A$ sans le temps.}
+  \avec{indice $H$ ou $I$ : grandeur écrite dans ce point de vue ; $\hat x$ et $\hat p$ à $t=0$.}
+  \voir{mq-points-de-vue, mq-perturbation-temps, analytique-crochets}
+  \motscles{équation de Heisenberg, crochet de Poisson, commutateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-propagateur}{Propagateur}
+  \nature{formule}
+  \niveau{M}
+  \formule{\psi(x,t)=\int_{-\infty}^{+\infty}K(x,x',t)\,\psi(x',0)\,\dd x'}
+  \colonnes{Propagateur}{Expression}{}
+  \ligne{Définition}{}{K(x,x',t)=\langle x\rvert \e^{-\ii\hat Ht/\hbar}\lvert x'\rangle}{}
+  \ligne{Sur les états propres}{}{\sum_n\varphi_n(x)\,\varphi_n^*(x')\,\e^{-\ii E_nt/\hbar}}{}
+  \ligne{Particule libre}{}{\sqrt{\frac{m}{2\pi\,\ii\,\hbar\,t}}\;\exp\left(\frac{\ii\,m\,(x-x')^2}{2\,\hbar\,t}\right)}{}
+  \ligne{Chemins (Feynman)}{}{\int\mathcal D[x]\;\e^{\ii S[x]/\hbar}}{}
+  \texte{C'est l'intégrale de Fresnel : la particule libre s'étale dans le temps comme une onde lumineuse se diffracte dans l'espace, $\frac{\hbar t}{m}$ jouant le rôle de $\frac{\lambda z}{2\pi}$, au signe de $\ii$ près.}
+  \avec{$S[x]$ action du chemin $x(t')$, de $x'$ à $x$ en un temps $t$. Autour du chemin classique, $S$ est stationnaire : les autres s'annulent dès que $S\gg\hbar$.}
+  \voir{quantique-dispersion-matiere, analytique-hamilton-jacobi, green-ondes}
+  \motscles{fonction de Green, noyau, intégrale de chemin, Fresnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-ehrenfest}{Théorème d'Ehrenfest}
+  \nature{théorème}
+  \formule{\frac{\dd\langle\hat A\rangle}{\dd t}=\frac{1}{\ii\hbar}\,\langle[\hat A,\hat H]\rangle+\left\langle\frac{\dpar\hat A}{\dpar t}\right\rangle}
+  \colonnes{Moyenne de}{Évolution}{}
+  \ligne{Position}{}{\frac{\dd\langle\hat x\rangle}{\dd t}=\frac{\langle\hat p\rangle}{m}}{}
+  \ligne{Impulsion}{}{\frac{\dd\langle\hat p\rangle}{\dd t}=-\langle V'(\hat x)\rangle}{}
+  \ligne{Grandeur conservée}{}{[\hat A,\hat H]=0\ \Rightarrow\ \langle\hat A\rangle=\text{cte}}{}
+  \texte{Piège : le paquet d'ondes suit la loi de Newton seulement si $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$. Exact pour $V$ de degré $2$ au plus (libre, pesanteur, oscillateur) ; approché si le paquet est étroit devant les variations de la force.}
+  \avec{ligne \og grandeur conservée \fg{} : $\hat A$ sans le temps.}
+  \voir{analytique-crochets, mq-coherent-mouvement}
+  \motscles{limite classique, valeur moyenne, constante du mouvement, Newton}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-viriel}{Théorème du viriel}
+  \nature{théorème}
+  \formule{2\,\langle\hat E_c\rangle=\langle\vv r\cdot\grad V\rangle}
+  \colonnes{Potentiel}{Partage de l'énergie}{}
+  \ligne{$V\propto r^k$}{}{2\,\langle\hat E_c\rangle=k\,\langle V\rangle}{}
+  \ligne{Oscillateur, $k=2$}{}{\langle\hat E_c\rangle=\langle V\rangle=\frac E2}{}
+  \ligne{Coulomb, $k=-1$ : cinétique}{}{\langle\hat E_c\rangle=-E}{}
+  \ligne{Coulomb : potentielle}{}{\langle V\rangle=2\,E}{}
+  \condition{état lié stationnaire.}
+  \texte{Hydrogène, fondamental : $13{,}6$ eV d'énergie cinétique, $-27{,}2$ eV d'énergie potentielle. Vaut aussi en mécanique classique, en moyenne dans le temps.}
+  \voir{point-viriel, mq-hydrogene, mq-valeurs-moyennes}
+  \motscles{énergie cinétique, énergie potentielle, partage, moyenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-symetries}{Symétries et grandeurs conservées}
+  \nature{propriété}
+  \colonnes{Invariance par}{Opérateur}{Se conserve}
+  \ligne{Translation de $\vv a$}{}{\e^{-\ii\,\vv a\cdot\hat{\vv p}/\hbar}}{impulsion $\vv p$}
+  \ligne{Rotation de $\alpha$ autour de $\vv n$}{}{\e^{-\ii\,\alpha\,\vv n\cdot\hat{\vv J}/\hbar}}{moment cinétique $\vv n\cdot\vv J$}
+  \ligne{Changement d'origine du temps}{}{\e^{-\ii\,\hat H\,t/\hbar}}{énergie}
+  \ligne{Symétrie par rapport à un point}{}{\hat\Pi}{parité, $+1$ ou $-1$}
+  \ligne{Translation du réseau cristallin}{}{\e^{-\ii\,\vv R\cdot\hat{\vv p}/\hbar}}{vecteur d'onde de Bloch}
+  \texte{Le système est invariant si l'opérateur commute avec $\hat H$ : états propres communs, règles de sélection, niveaux dégénérés.}
+  \avec{$\vv n$ vecteur unitaire. $\e^{-\ii a\hat p/\hbar}\,\psi(x)=\psi(x-a)$.}
+  \voir{mq-compatibles, analytique-integrales-premieres}
+  \motscles{Noether, générateur, translation, rotation, parité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Système à deux niveaux}
+
+\begin{fiche}{mq-pauli}{Matrices de Pauli}
+  \nature{formule}
+  \formule{\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}\qquad\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}\qquad\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}}
+  \colonnes{Règle}{Formule}{}
+  \ligne{Carré}{}{\sigma_x^2=\sigma_y^2=\sigma_z^2=I_2}{}
+  \ligne{Produit}{}{\sigma_x\,\sigma_y=\ii\,\sigma_z=-\sigma_y\,\sigma_x}{}
+  \ligne{Commutateur}{}{[\sigma_x,\sigma_y]=2\,\ii\,\sigma_z}{}
+  \ligne{Valeurs propres}{}{+1\ \text{et}\ -1}{}
+  \ligne{Trace}{}{\tr\sigma_i=0}{}
+  \ligne{Déterminant}{}{\det\sigma_i=-1}{}
+  \texte{Hermitiennes et unitaires à la fois. Produit et commutateur : permuter $x$, $y$, $z$ en cercle. Avec $I_2$, elles forment une base des matrices $2\times2$.}
+  \avec{$i=x$, $y$ ou $z$ ; $I_2$ identité. Sans rapport avec un écart type.}
+  \voir{mq-pauli-vecteurs, mq-spin-demi}
+  \motscles{sigma, spin, qubit, SU(2)}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-pauli-vecteurs}{Calculer avec les matrices de Pauli}
+  \nature{formule}
+  \colonnes{Pour}{Formule}{}
+  \ligne{Un vecteur unitaire}{}{(\vv n\cdot\vv\sigma)^2=I_2}{}
+  \ligne{Deux vecteurs}{}{(\vv a\cdot\vv\sigma)(\vv b\cdot\vv\sigma)=(\vv a\cdot\vv b)\,I_2+\ii\,(\vv a\wedge\vv b)\cdot\vv\sigma}{}
+  \ligne{Tourner de $\alpha$ autour de $\vv n$}{}{\e^{-\ii\alpha\,\vv n\cdot\vv\sigma/2}=\cos\frac\alpha2\;I_2-\ii\sin\frac\alpha2\;\vv n\cdot\vv\sigma}{}
+  \ligne{Décomposer $M$, $2\times2$}{}{M=\frac12\left[\tr(M)\,I_2+\sum_i\tr(M\,\sigma_i)\,\sigma_i\right]}{}
+  \texte{Un tour complet, $\alpha=2\pi$, change le signe d'un spin $\frac12$ : il en faut deux pour revenir. Vu à l'interféromètre à neutrons.}
+  \avec{$\vv a\cdot\vv\sigma=a_x\,\sigma_x+a_y\,\sigma_y+a_z\,\sigma_z$ ; $\vv a$, $\vv b$ vecteurs ordinaires, $\vv n$ unitaire.}
+  \voir{mq-pauli, mq-technique-pauli, mq-symetries}
+  \motscles{rotation d'un spin, demi-angle, décomposition, exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-bloch}{Sphère de Bloch}
+  \nature{formule}
+  \formule{\lvert \psi\rangle=\cos\frac\theta2\,\lvert +\rangle+\e^{\ii\varphi}\sin\frac\theta2\,\lvert -\rangle}
+  \formule{\vv r=\begin{pmatrix}\langle\sigma_x\rangle\\\langle\sigma_y\rangle\\\langle\sigma_z\rangle\end{pmatrix}=\begin{pmatrix}\sin\theta\cos\varphi\\\sin\theta\sin\varphi\\\cos\theta\end{pmatrix}}
+  \formule{\Pro(\text{trouver}\ \vv n)=\frac{1+\vv r\cdot\vv n}{2}=\cos^2\frac\gamma2}
+  \texte{Tout état pur de deux niveaux est un point de la sphère. Pôles : les deux niveaux. Équateur : moitié-moitié, seule la phase change. États orthogonaux : points opposés.}
+  \avec{$\gamma$ angle entre $\vv r$ et la direction de mesure $\vv n$, unitaire.}
+  \dessin{Physique/mq_bloch}
+  \voir{polarisation-poincare, mq-melange, mq-populations}
+  \motscles{qubit, superposition, phase relative, spin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-deux-niveaux}{Deux niveaux couplés}
+  \nature{formule}
+  \formule{\hat H=\begin{pmatrix}E_1&W\\ W&E_2\end{pmatrix}\qquad E_m=\frac{E_1+E_2}{2}}
+  \formule{E_\pm=E_m\pm\frac12\sqrt{(E_1-E_2)^2+4\,W^2}}
+  \texte{Les niveaux se repoussent et ne se croisent plus : écart minimal $2W$, quand $E_1=E_2$. Loin du croisement, chacun est décalé de $\pm\frac{W^2}{E_1-E_2}$.}
+  \avec{$W=\langle 1\rvert \hat H\lvert 2\rangle$ couplage, réel et positif ; complexe, mettre $\abs W$. Comme deux pendules couplés.}
+  \dessin{Physique/mq_anticroisement}
+  \voir{mq-deux-niveaux-etats, molecule-om-h2, mq-landau-zener, mq-technique-pauli}
+  \motscles{anticroisement, couplage, répulsion des niveaux, hybridation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-deux-niveaux-etats}{États de deux niveaux couplés}
+  \nature{formule}
+  \formule{\tan\theta=\frac{2\,W}{E_1-E_2}\qquad0<\theta<\pi}
+  \formule{\begin{aligned}\lvert +\rangle&=\cos\tfrac\theta2\,\lvert 1\rangle+\sin\tfrac\theta2\,\lvert 2\rangle\\\lvert -\rangle&=-\sin\tfrac\theta2\,\lvert 1\rangle+\cos\tfrac\theta2\,\lvert 2\rangle\end{aligned}}
+  \texte{Au croisement, $\theta=\frac\pi2$ : états moitié-moitié. Loin de lui, chaque état garde presque sa nature.}
+  \texte{Départ dans $\lvert 1\rangle$, qui n'est pas un état propre : le système fait des allers et retours.}
+  \formule{\Pro\bigl(\text{trouver}\ \lvert 2\rangle\bigr)=\frac{4\,W^2}{(E_1-E_2)^2+4\,W^2}\;\sin^2\left(\frac{E_+-E_-}{2\,\hbar}\,t\right)}
+  \avec{$W>0$. Couplage complexe : $W\to\abs W$ et $\lvert 2\rangle\to\e^{-\ii\arg W}\,\lvert 2\rangle$. $E_\pm$ : énergies de $\lvert \pm\rangle$.}
+  \voir{mq-deux-niveaux, mq-bloch, mq-rabi, mq-double-puits}
+  \motscles{angle de mélange, superposition, oscillation, couplage constant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-rabi}{Oscillations de Rabi}
+  \nature{formule}
+  \formule{\Pro(E=E_2)=\frac{\Omega^2}{\Omega^2+\delta^2}\,\sin^2\left(\frac{\sqrt{\Omega^2+\delta^2}}{2}\,t\right)}
+  \formule{\hbar\,\Omega=\abs{\langle 2\rvert \hat W\lvert 1\rangle}\qquad\delta=\omega-\omega_0}
+  \texte{\textbf{Impulsion $\pi$}, à la résonance, $\Omega t=\pi$ : tout passe en haut. \textbf{Impulsion $\frac\pi2$} : superposition moitié-moitié. Le maximum tombe à $\frac12$ pour $\delta=\pm\Omega$.}
+  \condition{niveau $1$ à $t=0$ ; perturbation $\hat W\cos\omega t$ ; $\Omega$ et $\abs\delta\ll\omega_0$ (onde tournante) ; durée courte devant la relaxation.}
+  \avec{$\omega_0=\frac{E_2-E_1}{\hbar}$. Dipôle $\vv d$ dans un champ $\vv{\mathcal E}_0\cos\omega t$ : $\hbar\Omega=\abs{\vv d_{21}\cdot\vv{\mathcal E}_0}$.}
+  \dessin{Physique/mq_rabi}
+  \voir{quantique-transitions, mq-regle-or, mq-ramsey, mq-deux-niveaux-etats}
+  \motscles{fréquence de Rabi, impulsion pi, résonance, onde tournante, inversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-larmor}{Spin dans un champ magnétique, précession de Larmor}
+  \nature{formule}
+  \formule{\hat H=-\gamma\,\vv B\cdot\hat{\vv S}\qquad\omega_L=\abs\gamma\,B}
+  \formule{\frac{\dd\langle\hat{\vv S}\rangle}{\dd t}=\gamma\,\langle\hat{\vv S}\rangle\wedge\vv B}
+  \texte{Le spin moyen tourne autour du champ sans changer d'inclinaison. Pour un spin $\frac12$, deux niveaux séparés de $\hbar\omega_L$.}
+  \avec{$\vv\mu=\gamma\,\vv S$ moment magnétique ; $\gamma=-g\frac{e}{2m_e}$ pour l'électron. Dessin : électron, sens direct autour de $\vv B$ ; un proton tourne dans l'autre sens.}
+  \dessin{Physique/mq_larmor}
+  \voir{quantique-spin, mq-resonance-magnetique, mq-zeeman}
+  \motscles{rapport gyromagnétique, moment magnétique, précession}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-resonance-magnetique}{Résonance magnétique}
+  \nature{formule}
+  \formule{h\,\nu=\hbar\,\abs\gamma\,B}
+  \colonnes{Particule}{$\frac{\abs\gamma}{2\pi}$}{Usage}
+  \ligne{Électron, $\gamma<0$}{}{28{,}02\ \mathrm{GHz\cdot T^{-1}}}{résonance paramagnétique}
+  \ligne{Proton, $\gamma>0$}{}{42{,}58\ \mathrm{MHz\cdot T^{-1}}}{RMN, IRM : $63{,}9$ MHz à $1{,}5$ T}
+  \texte{Un petit champ $\vv B_1$, perpendiculaire à $\vv B$ et qui tourne avec le spin, le fait basculer : oscillations de Rabi à $\Omega=\abs\gamma\,B_1$. Impulsion de $90^\circ$ : $\Omega t=\frac\pi2$, le spin tourne ensuite dans le plan et induit un signal dans une bobine.}
+  \avec{$\gamma$ rapport gyromagnétique ; $B$ champ constant, en teslas.}
+  \voir{mq-larmor, mq-rabi}
+  \motscles{RMN, IRM, impulsion, fréquence de Larmor, proton}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-double-puits}{Double puits, oscillation par effet tunnel}
+  \nature{formule}
+  \formule{E_1-E_0=2\,W\qquad\lvert g\rangle=\frac{\lvert \varphi_0\rangle+\lvert \varphi_1\rangle}{\sqrt2}}
+  \formule{T=\frac{h}{E_1-E_0}}
+  \texte{La barrière est franchie par effet tunnel : au lieu de deux niveaux égaux, un état pair, plus bas, et un état impair. Une particule placée d'un côté passe de l'autre au bout de $\frac T2$, puis revient.}
+  \avec{$\lvert g\rangle$ particule à gauche ou à droite, selon le signe choisi pour $\varphi_1$ ; $W$ couplage par effet tunnel, qui décroît exponentiellement avec la barrière.}
+  \dessin{Physique/mq_double_puits}
+  \voir{quantique-tunnel, mq-deux-niveaux, molecule-om-h2, mq-ammoniac}
+  \motscles{effet tunnel, pair, impair, dédoublement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-ammoniac}{Inversion de l'ammoniac}
+  \nature{formule}
+  \valeur{Écart des deux niveaux}{2\,W}{98{,}7}{\text{µ}eV}
+  \valeur{Fréquence}{\nu}{23{,}9}{GHz}
+  \valeur{Longueur d'onde}{\lambda}{1{,}26}{cm}
+  \valeur{Aller et retour}{T}{42}{ps}
+  \texte{L'atome d'azote traverse par effet tunnel le plan des trois hydrogènes. C'est la transition du premier maser (1954).}
+  \voir{mq-double-puits}
+  \motscles{maser, molécule, micro-ondes, effet tunnel, NH3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-ramsey}{Franges de Ramsey, horloge atomique}
+  \nature{formule}
+  \niveau{M}
+  \formule{\Pro(E=E_2)=\cos^2\left(\frac{\delta\,T}{2}\right)}
+  \texte{Deux impulsions $\frac\pi2$ séparées de $T$ : la première crée la superposition, la seconde lit la phase prise entre-temps. Franges de période $\frac1T$ en fréquence : attendre longtemps affine la mesure.}
+  \texte{Seconde du SI : $9\,192\,631\,770$ périodes de la transition hyperfine du césium 133. Atomes froids, $T=0{,}5$ s : frange de $1$ Hz de large.}
+  \condition{impulsions brèves, $\tau\ll T$ et $\abs\delta\,\tau\ll1$.}
+  \avec{$\delta=\omega-\omega_0$. Figure : $T=8\,\tau$, calcul complet ; franges resserrées, de période $\frac{1}{T+4\tau/\pi}$, car les impulsions durent.}
+  \dessin{Physique/mq_ramsey}
+  \voir{mq-rabi, mq-hyperfine, young-eclairement}
+  \motscles{césium, seconde, interféromètre atomique, fontaine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-landau-zener}{Traverser un anticroisement, Landau-Zener}
+  \nature{formule}
+  \niveau{M}
+  \formule{\Pro(\text{sauter})=\exp\left(-\frac{2\pi\,W^2}{\hbar\,\abs v}\right)}
+  \texte{On balaie l'écart $E_1-E_2=v\,t$. Lentement, $\hbar\abs v\ll W^2$ : le système suit son niveau (évolution adiabatique) et change de nature. Vite : il garde sa nature et saute sur l'autre niveau.}
+  \avec{$v$ vitesse de balayage de l'écart, en $\mathrm{J\cdot s^{-1}}$, constante ; $W$ couplage. Tirets : niveaux sans couplage.}
+  \dessin{Physique/mq_landau_zener}
+  \voir{mq-deux-niveaux}
+  \motscles{adiabatique, passage rapide, croisement évité, transfert de population}
+  \ajout
+\end{fiche}
+
+\Rubrique{Oscillateur harmonique}
+
+\begin{fiche}{mq-oscillateur-echelle}{Oscillateur par création et annihilation}
+  \nature{formule}
+  \colonnes{Relation}{Formule}{}
+  \ligne{Annihilation}{}{\hat a=\sqrt{\frac{m\,\omega}{2\,\hbar}}\left(\hat x+\frac{\ii\,\hat p}{m\,\omega}\right)}{}
+  \ligne{Position}{}{\hat x=\sqrt{\frac{\hbar}{2\,m\,\omega}}\left(\hat a+\hat a^{\text{†}}\right)}{}
+  \ligne{Impulsion}{}{\hat p=-\ii\,\sqrt{\frac{m\,\hbar\,\omega}{2}}\left(\hat a-\hat a^{\text{†}}\right)}{}
+  \ligne{Commutateur}{}{[\hat a,\hat a^{\text{†}}]=1}{}
+  \ligne{Nombre de quanta}{}{\hat N=\hat a^{\text{†}}\hat a}{}
+  \ligne{Hamiltonien}{}{\hat H=\hbar\omega\left(\hat N+\tfrac12\right)}{}
+  \ligne{Écart type dans $\lvert n\rangle$, position}{}{\Delta x=\sqrt{\frac{(2n+1)\,\hbar}{2\,m\,\omega}}}{}
+  \ligne{Écart type, impulsion}{}{\Delta p=\sqrt{\frac{(2n+1)\,m\,\hbar\,\omega}{2}}}{}
+  \texte{$\hat a^{\text{†}}$, création, ajoute un quantum $\hbar\omega$ ; $\hat a$ en retire un. Le même objet décrit un photon dans un mode, un phonon dans un cristal.}
+  \avec{$V=\frac12\,m\,\omega^2x^2$.}
+  \voir{quantique-oscillateur, mq-echelle-etats, mq-technique-x4}
+  \motscles{création, annihilation, quantum, opérateur nombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-echelle-etats}{Monter et descendre les niveaux de l'oscillateur}
+  \nature{formule}
+  \colonnes{Action}{Formule}{}
+  \ligne{Compter}{}{\hat N\,\lvert n\rangle=n\,\lvert n\rangle}{}
+  \ligne{Descendre}{}{\hat a\,\lvert n\rangle=\sqrt n\,\lvert n-1\rangle}{}
+  \ligne{Monter}{}{\hat a^{\text{†}}\,\lvert n\rangle=\sqrt{n+1}\,\lvert n+1\rangle}{}
+  \ligne{Depuis le fondamental}{}{\lvert n\rangle=\frac{(\hat a^{\text{†}})^n}{\sqrt{n!}}\,\lvert 0\rangle}{}
+  \texte{Tout en bas, $\hat a\,\lvert 0\rangle=0$ : l'échelle s'arrête.}
+  \avec{$n\in\N$. Dessin : les coefficients sont écrits sur les flèches.}
+  \dessin[.38\linewidth]{Physique/mq_echelle}
+  \voir{mq-oscillateur-echelle, hermite-fonctions, technique-element-matrice-hermite}
+  \motscles{échelle, nombre d'occupation, quanta, états nombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-coherent}{États cohérents}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Propriété}{Formule}{}
+  \ligne{Définition}{}{\hat a\,\lvert \alpha\rangle=\alpha\,\lvert \alpha\rangle\qquad\alpha\in\C}{}
+  \ligne{Sur les niveaux}{}{\lvert \alpha\rangle=\e^{-\abs\alpha^2/2}\sum_{n=0}^{+\infty}\frac{\alpha^n}{\sqrt{n!}}\,\lvert n\rangle}{}
+  \ligne{Nombre de quanta}{}{\Pro(N=n)=\e^{-\abs\alpha^2}\,\frac{\abs\alpha^{2n}}{n!}}{}
+  \ligne{Moyenne}{}{\E(N)=\abs\alpha^2}{}
+  \ligne{Recouvrement}{}{\abs{\ps{\beta}{\alpha}}^2=\e^{-\abs{\alpha-\beta}^2}}{}
+  \texte{La lumière d'un laser. Loi de Poisson, écart type $\Delta N=\abs\alpha$ : c'est le bruit de grenaille.}
+  \avec{$N$ nombre de quanta mesuré, variable aléatoire. Histogramme : $\abs\alpha^2=4$.}
+  \dessin[.40\linewidth]{Physique/mq_coherent_poisson}
+  \voir{mq-coherent-mouvement, mq-exponentielles, loi-discretes-moments, mq-lumiere-etats}
+  \motscles{Glauber, laser, Poisson, bruit de grenaille}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-coherent-mouvement}{Mouvement d'un état cohérent}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Évolution}{}{\alpha(t)=\alpha(0)\,\e^{-\ii\omega t}}{}
+  \ligne{Position moyenne}{}{\langle\hat x\rangle=\sqrt{\frac{2\,\hbar}{m\,\omega}}\;\operatorname{Re}\alpha(t)}{}
+  \ligne{Impulsion moyenne}{}{\langle\hat p\rangle=\sqrt{2\,m\,\hbar\,\omega}\;\operatorname{Im}\alpha(t)}{}
+  \ligne{Indétermination}{}{\Delta x\,\Delta p=\frac\hbar2}{}
+  \texte{L'état le plus proche d'un oscillateur classique : le fondamental, déplacé, qui va et vient sans se déformer. La moyenne suit exactement la loi de Newton.}
+  \avec{$T=\frac{2\pi}{\omega}$ période ; $\Delta x$ et $\Delta p$ gardent à tout instant leur valeur du fondamental.}
+  \dessin[.42\linewidth]{Physique/mq_coherent}
+  \voir{mq-coherent, mq-ehrenfest, hermite-faisceau-decale}
+  \motscles{limite classique, paquet d'ondes, va-et-vient, oscillateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-lumiere-etats}{États d'un mode de lumière}
+  \nature{formule}
+  \niveau{M}
+  \formule{\hat H=\hbar\omega\left(\hat a^{\text{†}}\hat a+\tfrac12\right)\qquad\mathcal E_{\text{vide}}=\sqrt{\frac{\hbar\,\omega}{2\,\varepsilon_0\,\mathcal V}}}
+  \formule{\begin{array}{l|c|c}\text{État}&\Pro(N=n)&\Delta N\\ \hline n_0\ \text{photons}&1\ \text{si}\ n=n_0,\ 0\ \text{sinon}&0\\[4pt] \text{Cohérent (laser)}&\e^{-\mu}\,\dfrac{\mu^n}{n!}&\sqrt\mu\\[8pt] \text{Thermique}&\dfrac{\mu^n}{(1+\mu)^{n+1}}&\sqrt{\mu\,(\mu+1)}\end{array}}
+  \texte{Bruit de grenaille : le rapport signal sur bruit $\frac{\E(N)}{\Delta N}=\sqrt\mu$ d'un laser croît comme la racine de la puissance.}
+  \avec{$N$ nombre de photons mesuré, variable aléatoire ; $\mu=\E(N)$ ; $\mathcal V$ volume du mode ; $\mathcal E_{\text{vide}}$ écart type du champ électrique dans le vide.}
+  \voir{mq-coherent, mq-comprime, rayonnement-planck, quantique-flux-photons}
+  \motscles{optique quantique, vide quantique, Fock, thermique, photons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-comprime}{États comprimés}
+  \nature{formule}
+  \niveau{M}
+  \formule{\Delta x=\e^{-r}\,\Delta x_{\text{vide}}\qquad\Delta p=\e^{r}\,\Delta p_{\text{vide}}}
+  \texte{Une quadrature sous le bruit du vide, l'autre au-dessus, produit $\Delta x\,\Delta p$ gardé. Compression de $10$ dB : variance divisée par $10$, $r=1{,}15$. Le vide comprimé améliore les détecteurs d'ondes gravitationnelles.}
+  \avec{$r$ paramètre de compression ; la direction comprimée se choisit. Dessin : plan des phases, rayon $\propto\sqrt N$, angle : la phase ; $\lvert n\rangle$ état à $n$ photons, de phase indéterminée.}
+  \dessin{Physique/mq_plan_phases}
+  \voir{mq-lumiere-etats, mq-heisenberg-general}
+  \motscles{squeezing, quadrature, bruit, décibel, plan des phases}
+  \ajout
+\end{fiche}
+
+\Rubrique{Moment cinétique et spin}
+
+\begin{fiche}{mq-moment-cinetique}{Moment cinétique, algèbre générale}
+  \nature{formule}
+  \colonnes{Relation}{Formule}{}
+  \ligne{Deux composantes}{}{[\hat J_x,\hat J_y]=\ii\hbar\,\hat J_z}{}
+  \ligne{Carré et composante}{}{[\hat J^2,\hat J_z]=0}{}
+  \ligne{Norme}{}{\hat J^2\,\lvert j,m\rangle=\hbar^2\,j\,(j+1)\,\lvert j,m\rangle}{}
+  \ligne{Projection}{}{\hat J_z\,\lvert j,m\rangle=\hbar\,m\,\lvert j,m\rangle}{}
+  \ligne{Valeurs de $j$}{}{0,\ \tfrac12,\ 1,\ \tfrac32,\ldots}{}
+  \ligne{Valeurs de $m$}{}{-j,\ -j+1,\ldots,\ j}{}
+  \texte{Première ligne : permuter $x$, $y$, $z$ en cercle ; ces trois commutateurs suffisent à trouver tout le reste. $2j+1$ états par valeur de $j$. Moment orbital : $j$ entier seulement ; spin : entier ou demi-entier.}
+  \avec{$\hat J^2=\hat J_x^2+\hat J_y^2+\hat J_z^2$.}
+  \voir{atome-moment-cinetique, mq-moment-echelle, mq-moment-orbital, mq-composition}
+  \motscles{commutateur, multiplet, projection, nombres quantiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-moment-echelle}{Monter et descendre d'un cran un moment cinétique}
+  \nature{formule}
+  \colonnes{Relation}{Formule}{}
+  \ligne{Définition}{}{\hat J_\pm=\hat J_x\pm\ii\,\hat J_y}{}
+  \ligne{Action}{}{\hat J_\pm\,\lvert j,m\rangle=\hbar\,\sqrt{j(j+1)-m(m\pm1)}\;\lvert j,m\pm1\rangle}{}
+  \ligne{Commutateur}{}{[\hat J_z,\hat J_\pm]=\pm\hbar\,\hat J_\pm}{}
+  \ligne{Selon $x$}{}{\hat J_x=\frac12\left(\hat J_++\hat J_-\right)}{}
+  \ligne{Selon $y$}{}{\hat J_y=\frac{1}{2\ii}\left(\hat J_+-\hat J_-\right)}{}
+  \ligne{Carré}{}{\hat J^2=\hat J_-\,\hat J_++\hat J_z^2+\hbar\,\hat J_z}{}
+  \texte{Aux deux bouts, la racine s'annule : $\hat J_+\,\lvert j,j\rangle=0$ et $\hat J_-\,\lvert j,-j\rangle=0$.}
+  \voir{mq-moment-cinetique, mq-spin-un, mq-clebsch}
+  \motscles{J+, J-, opérateurs d'échelle, monter, descendre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-moment-orbital}{Moment orbital en coordonnées sphériques}
+  \nature{formule}
+  \colonnes{Opérateur}{Expression}{}
+  \ligne{Lz}{\hat L_z}{-\ii\hbar\,\frac{\dpar}{\dpar\varphi}}{}
+  \ligne{L plus, L moins}{\hat L_\pm}{\hbar\,\e^{\pm\ii\varphi}\left(\pm\frac{\dpar}{\dpar\theta}+\ii\cotan\theta\,\frac{\dpar}{\dpar\varphi}\right)}{}
+  \ligne{L au carré}{\hat L^2}{-\hbar^2\left[\frac{1}{\sin\theta}\,\frac{\dpar}{\dpar\theta}\left(\sin\theta\,\frac{\dpar}{\dpar\theta}\right)+\frac{1}{\sin^2\theta}\,\frac{\dpar^2}{\dpar\varphi^2}\right]}{}
+  \ligne{Énergie cinétique}{\frac{\hat p^2}{2m}}{-\frac{\hbar^2}{2\,m}\,\frac1r\,\frac{\dpar^2}{\dpar r^2}\,r+\frac{\hat L^2}{2\,m\,r^2}}{}
+  \texte{Fonctions propres communes de $\hat L^2$ et $\hat L_z$ : les harmoniques sphériques $Y_\ell^m$. $\psi$ reprend sa valeur après un tour, $\e^{2\ii\pi m}=1$ : $m$ est entier.}
+  \avec{$\theta$ colatitude, $\varphi$ longitude ; $\frac1r\frac{\dpar^2}{\dpar r^2}r$ signifie $\frac1r\frac{\dpar^2(r\psi)}{\dpar r^2}$.}
+  \voir{harmoniques-spheriques, harmoniques-spheriques-regles, analyse-vectorielle-laplacien}
+  \motscles{Lz, L2, harmoniques sphériques, sphérique, laplacien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-spin-demi}{Spin 1/2 : opérateurs et états}
+  \nature{formule}
+  \formule{\hat{\vv S}=\frac\hbar2\,\vv\sigma\qquad\hat S^2=\frac34\,\hbar^2\,I_2}
+  \colonnes{Direction}{États propres, $+\frac\hbar2$ puis $-\frac\hbar2$}{}
+  \ligne{Selon $z$}{}{\lvert +\rangle=\begin{pmatrix}1\\0\end{pmatrix}\qquad\lvert -\rangle=\begin{pmatrix}0\\1\end{pmatrix}}{}
+  \ligne{Selon $x$}{}{\lvert \pm_x\rangle=\frac{1}{\sqrt2}\left(\lvert +\rangle\pm\lvert -\rangle\right)}{}
+  \ligne{Selon $y$}{}{\lvert \pm_y\rangle=\frac{1}{\sqrt2}\left(\lvert +\rangle\pm\ii\,\lvert -\rangle\right)}{}
+  \ligne{Selon $\vv n$, vers $+$}{}{\lvert +_n\rangle=\cos\tfrac\theta2\,\lvert +\rangle+\e^{\ii\varphi}\sin\tfrac\theta2\,\lvert -\rangle}{}
+  \ligne{Selon $\vv n$, vers $-$}{}{\lvert -_n\rangle=-\sin\tfrac\theta2\,\lvert +\rangle+\e^{\ii\varphi}\cos\tfrac\theta2\,\lvert -\rangle}{}
+  \ligne{Monter}{}{\hat S_+\lvert -\rangle=\hbar\,\lvert +\rangle}{}
+  \ligne{Descendre}{}{\hat S_-\lvert +\rangle=\hbar\,\lvert -\rangle}{}
+  \avec{$\theta$, $\varphi$ angles sphériques de $\vv n$ ; $\lvert +\rangle$ se note aussi $\lvert \uparrow\rangle$.}
+  \voir{mq-pauli, mq-bloch, quantique-spin, mq-spineur}
+  \motscles{up, down, Sx, Sy, Sz, états propres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-spineur}{Particule de spin 1/2 dans l'espace : spineur}
+  \nature{formule}
+  \formule{\lvert \psi\rangle\to\begin{pmatrix}\psi_+(\vv r)\\\psi_-(\vv r)\end{pmatrix}\qquad\int\left(\abs{\psi_+}^2+\abs{\psi_-}^2\right)\dd^3r=1}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Densité de présence}{}{\abs{\psi_+(\vv r)}^2+\abs{\psi_-(\vv r)}^2}{}
+  \ligne{Spin selon $z$}{}{\Pro\left(S_z=\pm\tfrac\hbar2\right)=\int\abs{\psi_\pm(\vv r)}^2\,\dd^3r}{}
+  \ligne{Hamiltonien de Pauli}{}{\hat H=\frac{(\hat{\vv p}+e\,\vv A)^2}{2\,m_e}-e\,U+\mu_{\mathrm B}\,\vv B\cdot\vv\sigma}{}
+  \texte{Deux fonctions d'onde au lieu d'une. Le spin et la position sont intriqués si $\psi_+$ et $\psi_-$ ne sont pas proportionnelles : c'est ce que fait l'appareil de Stern et Gerlach.}
+  \avec{$-e$ charge de l'électron, $g=2$ ; $U$ potentiel électrique, $\vv A$ potentiel vecteur, $\vv B=\rot\vv A$ ; $\mu_{\mathrm B}=\frac{e\hbar}{2m_e}$.}
+  \voir{mq-spin-demi, mq-larmor, mq-stern-gerlach}
+  \motscles{équation de Pauli, deux composantes, électron dans un champ}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-spin-un}{Moment cinétique 1 en matrices}
+  \nature{formule}
+  \formule{J_x=\frac{\hbar}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}\qquad J_y=\frac{\hbar}{\sqrt2}\begin{pmatrix}0&-\ii&0\\\ii&0&-\ii\\0&\ii&0\end{pmatrix}}
+  \formule{J_z=\hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}\qquad J_x^2+J_y^2+J_z^2=2\,\hbar^2\,I_3}
+  \avec{base $m=1$, $0$, $-1$. Pour un autre $j$ : remplir $J_+$ avec $\hbar\,\sqrt{j(j+1)-m(m+1)}$ juste au-dessus de la diagonale, $J_-$ sa transposée, puis $J_x$ et $J_y$.}
+  \voir{mq-moment-echelle, mq-moment-cinetique}
+  \motscles{spin 1, triplet, matrices, photon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-composition}{Composition de deux moments cinétiques}
+  \nature{formule}
+  \colonnes{Relation}{Formule}{}
+  \ligne{Total}{}{\hat{\vv J}=\hat{\vv J}_1+\hat{\vv J}_2}{}
+  \ligne{Valeurs de $J$}{}{\abs{j_1-j_2},\ \abs{j_1-j_2}+1,\ \ldots,\ j_1+j_2}{}
+  \ligne{Projection}{}{M=m_1+m_2}{}
+  \ligne{Compte des états}{}{\sum_{J=\abs{j_1-j_2}}^{j_1+j_2}(2J+1)=(2j_1+1)(2j_2+1)}{}
+  \ligne{Changement de base}{}{\lvert J,M\rangle=\sum_{m_1+m_2=M}\ps{j_1m_1j_2m_2}{JM}\;\lvert m_1,m_2\rangle}{}
+  \texte{Les nombres $\ps{j_1m_1j_2m_2}{JM}$ sont les coefficients de Clebsch-Gordan. $1$ et $\frac12$ : $J=\frac32$ (quatre états) et $J=\frac12$ (deux états), six en tout, comme les points du dessin.}
+  \avec{$j_1=1$, $j_2=\frac12$ sur le dessin ; sur chaque droite en tirets, $M$ est constant.}
+  \dessin[.40\linewidth]{Physique/mq_grille_moments}
+  \voir{mq-clebsch, mq-clebsch-un-demi, mq-technique-ls}
+  \motscles{addition, moment total, Clebsch-Gordan, règle du triangle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-clebsch}{Deux spins 1/2 : triplet et singulet}
+  \nature{formule}
+  \colonnes{$\lvert S,M\rangle$}{Dans la base $\lvert m_1,m_2\rangle$}{}
+  \ligne{Triplet, M = 1}{\lvert 1,1\rangle}{\lvert ++\rangle}{}
+  \ligne{Triplet, M = 0}{\lvert 1,0\rangle}{\tfrac{1}{\sqrt2}\left(\lvert +-\rangle+\lvert -+\rangle\right)}{}
+  \ligne{Triplet, M = -1}{\lvert 1,-1\rangle}{\lvert --\rangle}{}
+  \ligne{Singulet}{\lvert 0,0\rangle}{\tfrac{1}{\sqrt2}\left(\lvert +-\rangle-\lvert -+\rangle\right)}{}
+  \texte{\textbf{Triplet}, $S=1$ : symétrique dans l'échange. \textbf{Singulet}, $S=0$ : antisymétrique, le même dans toutes les directions.}
+  \formule{\hat{\vv S}_1\cdot\hat{\vv S}_2=\begin{cases}+\frac14\,\hbar^2&\text{triplet}\\-\frac34\,\hbar^2&\text{singulet}\end{cases}}
+  \avec{$\pm$ : $m=\pm\frac12$.}
+  \voir{mq-composition, mq-clebsch-un-demi, mq-echange, mq-bell-etats}
+  \motscles{singulet, triplet, Clebsch-Gordan, deux électrons, spin total}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-clebsch-un-demi}{Clebsch-Gordan pour 1 et 1/2}
+  \nature{formule}
+  \colonnes{$\lvert J,M\rangle$}{Dans la base $\lvert m_1,m_2\rangle$}{}
+  \ligne{J = 3/2, M = 3/2}{\lvert \tfrac32,\tfrac32\rangle}{\lvert 1,+\rangle}{}
+  \ligne{J = 3/2, M = 1/2}{\lvert \tfrac32,\tfrac12\rangle}{\sqrt{\tfrac13}\,\lvert 1,-\rangle+\sqrt{\tfrac23}\,\lvert 0,+\rangle}{}
+  \ligne{J = 3/2, M = -1/2}{\lvert \tfrac32,-\tfrac12\rangle}{\sqrt{\tfrac23}\,\lvert 0,-\rangle+\sqrt{\tfrac13}\,\lvert -1,+\rangle}{}
+  \ligne{J = 3/2, M = -3/2}{\lvert \tfrac32,-\tfrac32\rangle}{\lvert -1,-\rangle}{}
+  \ligne{J = 1/2, M = 1/2}{\lvert \tfrac12,\tfrac12\rangle}{\sqrt{\tfrac23}\,\lvert 1,-\rangle-\sqrt{\tfrac13}\,\lvert 0,+\rangle}{}
+  \ligne{J = 1/2, M = -1/2}{\lvert \tfrac12,-\tfrac12\rangle}{\sqrt{\tfrac13}\,\lvert 0,-\rangle-\sqrt{\tfrac23}\,\lvert -1,+\rangle}{}
+  \texte{Un électron $p$ et son spin, par exemple. Le carré d'un coefficient est la probabilité de trouver $(m_1,m_2)$ dans l'état $\lvert J,M\rangle$.}
+  \avec{$j_1=1$, $j_2=\frac12$ ; $\pm$ : $m_2=\pm\frac12$. Signes : convention de Condon et Shortley.}
+  \voir{mq-composition, mq-spin-orbite}
+  \motscles{coefficients, électron p, base couplée, moment total}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-rotateur}{Rotation d'une molécule diatomique}
+  \nature{formule}
+  \formule{E_J=B\,J\,(J+1)\qquad B=\frac{\hbar^2}{2\,I}\qquad I=\mu\,r_e^2}
+  \colonnes{Spectre}{Formule}{}
+  \ligne{Raie $J\to J+1$}{}{h\,\nu=2\,B\,(J+1)}{}
+  \ligne{Niveau le plus peuplé}{}{J_{\max}\simeq\sqrt{\frac{k_{\mathrm B}T}{2\,B}}-\frac12}{}
+  \texte{$2J+1$ états par niveau. Raies tous les $2B$, dans les micro-ondes ; monoxyde de carbone, $115{,}3$ GHz pour la première, qui cartographie les nuages interstellaires.}
+  \condition{molécule rigide et polaire.}
+  \avec{$J\in\N$ ; $\mu=\frac{m_1m_2}{m_1+m_2}$ masse réduite, $r_e$ longueur de la liaison.}
+  \dessin{Physique/mq_niveaux_rotation}
+  \voir{mq-rotation-vibration, mq-technique-liaison}
+  \motscles{rotateur rigide, micro-ondes, CO, constante de rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-rotation-vibration}{Spectre infrarouge d'une molécule, branches P et R}
+  \nature{formule}
+  \formule{E_{v,J}=\hbar\omega\left(v+\tfrac12\right)+B\,J\,(J+1)}
+  \colonnes{Transition, $v=0\to1$}{Énergie du photon absorbé}{}
+  \ligne{Branche R, $J\to J+1$}{}{\hbar\omega+2\,B\,(J+1)}{}
+  \ligne{Branche P, $J\to J-1$}{}{\hbar\omega-2\,B\,J\qquad(J\geq1)}{}
+  \texte{Raies séparées de $2B$, avec un trou de $4B$ au centre : $\Delta J=0$ est interdit. La hauteur des raies suit la population des niveaux de rotation.}
+  \condition{molécule rigide et polaire, vibration harmonique.}
+  \avec{$v$, $J\in\N$ ; $B$ constante de rotation. Figure : HCl à $300$ K, $\frac{B}{hc}=10{,}44\ \mathrm{cm^{-1}}$, modèle rigide.}
+  \dessin{Physique/mq_rotation_vibration}
+  \voir{mq-rotateur, quantique-oscillateur}
+  \motscles{infrarouge, HCl, vibration, bande, règle de sélection}
+  \ajout
+\end{fiche}
+
+\Rubrique{Atome}
+
+\begin{fiche}{mq-force-centrale}{Particule dans un potentiel central}
+  \nature{formule}
+  \formule{\psi(\vv r)=\frac{u(r)}{r}\,Y_\ell^m(\theta,\varphi)}
+  \formule{-\frac{\hbar^2}{2\,\mu}\,u''(r)+V_{\text{eff}}(r)\,u(r)=E\,u(r)}
+  \formule{V_{\text{eff}}(r)=V(r)+\frac{\hbar^2\,\ell\,(\ell+1)}{2\,\mu\,r^2}}
+  \texte{Trois dimensions ramenées à une. La barrière centrifuge écarte du centre les états $\ell\neq0$ : $\psi\propto r^\ell$ près de $0$. $2\ell+1$ états par niveau.}
+  \condition{$V$ ne dépend que de $r$ ; $u(0)=0$ et $\int_0^{+\infty}\abs{u(r)}^2\,\dd r=1$.}
+  \avec{$\mu$ masse réduite ; $\abs{u(r)}^2=p_R(r)$ densité de la distance au centre. Figure : hydrogène, $E_I=13{,}6$ eV.}
+  \dessin{Physique/mq_potentiel_effectif}
+  \voir{laguerre-hydrogene, harmoniques-spheriques, mq-moment-orbital}
+  \motscles{équation radiale, barrière centrifuge, potentiel effectif, deux corps}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-hydrogene}{Hydrogène : états et valeurs moyennes}
+  \nature{formule}
+  \formule{E_n=-\frac{Z^2\,E_I}{n^2}\qquad\psi_{n\ell m}=R_{n\ell}(r)\,Y_\ell^m(\theta,\varphi)}
+  \colonnes{Grandeur}{Valeur dans l'état $(n,\ell)$}{}
+  \ligne{Dégénérescence}{}{\sum_{\ell=0}^{n-1}(2\ell+1)=n^2,\quad2\,n^2\ \text{avec le spin}}{}
+  \ligne{Distance au carré}{}{\E(R^2)=\frac{n^2\,a_0^2}{2\,Z^2}\,\bigl[5n^2+1-3\,\ell(\ell+1)\bigr]}{}
+  \ligne{Inverse}{}{\E\left(\frac1R\right)=\frac{Z}{n^2\,a_0}}{}
+  \ligne{Inverse du carré}{}{\E\left(\frac{1}{R^2}\right)=\frac{Z^2}{n^3\left(\ell+\frac12\right)a_0^2}}{}
+  \ligne{Inverse du cube, $\ell\geq1$}{}{\E\left(\frac{1}{R^3}\right)=\frac{Z^3}{n^3\,\ell\left(\ell+\frac12\right)(\ell+1)\,a_0^3}}{}
+  \ligne{Densité au noyau, $\ell=0$}{}{\abs{\psi_{ns}(\vv 0)}^2=\frac{Z^3}{\pi\,n^3\,a_0^3}}{}
+  \texte{Le $\frac1R$ moyen donne l'énergie potentielle, le $\frac{1}{R^3}$ le couplage spin-orbite, la densité au noyau la structure hyperfine et le déplacement de Lamb.}
+  \avec{$R$ distance de l'électron au noyau, variable aléatoire ; $R_{n\ell}$ fonction radiale ; $E_I=13{,}6$ eV, $a_0=52{,}9$ pm.}
+  \voir{laguerre-hydrogene, atome-hydrogenoide, atome-orbitales, quantique-rydberg}
+  \motscles{hydrogénoïde, rayon moyen, dégénérescence, fonctions d'onde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-unites-atomiques}{Unités atomiques}
+  \nature{formule}
+  \colonnes{Grandeur}{Unité}{Valeur}
+  \ligne{Longueur}{}{a_0=\frac{4\pi\varepsilon_0\hbar^2}{m_e\,e^2}}{$52{,}9$ pm}
+  \ligne{Énergie, hartree}{}{E_h=2\,E_I=\frac{e^2}{4\pi\varepsilon_0\,a_0}}{$27{,}2$ eV}
+  \ligne{Durée}{}{\frac{\hbar}{E_h}}{$24{,}2$ as}
+  \ligne{Vitesse}{}{\alpha\,c}{$2{,}19\cdot10^{6}\ \mathrm{m\cdot s^{-1}}$}
+  \ligne{Champ électrique}{}{\frac{E_h}{e\,a_0}}{$5{,}14\cdot10^{11}\ \mathrm{V\cdot m^{-1}}$}
+  \ligne{Dipôle}{}{e\,a_0}{$8{,}48\cdot10^{-30}\ \mathrm{C\cdot m}$}
+  \texte{Dans ces unités, $\hbar=m_e=e=4\pi\varepsilon_0=1$ et l'hydrogène s'écrit $-\frac12\,\lap\psi-\frac1r\,\psi=E\,\psi$, avec $E_1=-\frac12$.}
+  \voir{quantique-bohr, constantes-atome}
+  \motscles{hartree, rydberg, rayon de Bohr, attoseconde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-termes}{Termes spectroscopiques, règles de sélection}
+  \nature{formule}
+  \formule{{}^{2S+1}L_J\qquad L=0,\,1,\,2,\,3\ \to\ S,\,P,\,D,\,F}
+  \colonnes{Nombre quantique}{Transition dipolaire électrique}{}
+  \ligne{Parité}{}{\text{change toujours}}{}
+  \ligne{Électron qui saute}{}{\Delta\ell=\pm1}{}
+  \ligne{Spin total}{}{\Delta S=0}{}
+  \ligne{Orbital total}{}{\Delta L=0,\,\pm1\quad(0\to0\ \text{interdit})}{}
+  \ligne{Moment total}{}{\Delta J=0,\,\pm1\quad(0\to0\ \text{interdit})}{}
+  \ligne{Projection}{}{\Delta M=0\ (\pi),\quad\pm1\ (\sigma^\pm)}{}
+  \texte{Fondamental, règles de Hund : $S$ puis $L$ les plus grands ; $J=\abs{L-S}$ si la sous-couche est moins qu'à demi pleine, $L+S$ sinon. Carbone ${}^3P_0$, oxygène ${}^3P_2$, sodium ${}^2S_{1/2}$.}
+  \condition{couplage $LS$, atomes légers. Lourds : $\Delta S\neq0$ apparaît, raie du mercure à $253{,}7$ nm.}
+  \voir{atome-hund, quantique-moment-cinetique, mq-spin-orbite}
+  \motscles{multiplicité, Russell-Saunders, raie permise, raie interdite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-spin-orbite}{Couplage spin-orbite}
+  \nature{formule}
+  \formule{\hat H_{SO}=\xi(r)\;\hat{\vv L}\cdot\hat{\vv S}\qquad\xi(r)=\frac{1}{2\,m_e^2\,c^2}\,\frac1r\,\frac{\dd V}{\dd r}}
+  \formule{\Delta E_{SO}=\frac{\xi_{n\ell}\,\hbar^2}{2}\,\bigl[j(j+1)-\ell(\ell+1)-\tfrac34\bigr]}
+  \formule{E_{j=\ell+1/2}-E_{j=\ell-1/2}=\xi_{n\ell}\,\hbar^2\left(\ell+\tfrac12\right)}
+  \texte{Vu de l'électron, le noyau tourne et crée un champ magnétique ; le facteur $2$ du dénominateur est la correction de Thomas. L'écart croît vite avec $Z$ : en $Z^4$ pour un hydrogénoïde.}
+  \texte{Sodium, niveau $3p$ : $2{,}13$ meV, soit $17{,}2\ \mathrm{cm^{-1}}$, d'où le doublet jaune.}
+  \condition{un électron, $\ell\geq1$ ; sans effet si $\ell=0$.}
+  \avec{$V$ énergie potentielle ; $\xi_{n\ell}$ moyenne de $\xi(r)$ dans l'état. Dessin : sodium, écart du doublet agrandi.}
+  \dessin{Physique/mq_doublet_sodium}
+  \voir{mq-technique-ls, mq-structure-fine, source-raies-usuelles}
+  \motscles{doublet du sodium, Thomas, Landé, L.S}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-structure-fine}{Structure fine de l'hydrogène}
+  \nature{formule}
+  \niveau{M}
+  \formule{E_{n,j}=E_n\left[1+\frac{(Z\alpha)^2}{n^2}\left(\frac{n}{j+\frac12}-\frac34\right)\right]}
+  \texte{Ne dépend que de $n$ et de $j$. Niveau $n=2$ : $10{,}97$ GHz ($45$ µeV) entre $j=\frac32$ et $j=\frac12$.}
+  \texte{\textbf{Déplacement de Lamb} : $2s_{1/2}$ est $1{,}06$ GHz au-dessus de $2p_{1/2}$, alors que l'équation de Dirac les donne égaux ; il est dû au champ du vide.}
+  \avec{$E_n=-\frac{Z^2E_I}{n^2}$, négatif ; $\alpha\simeq\frac{1}{137}$ ; premier ordre en $(Z\alpha)^2$. Dessin : écarts en GHz.}
+  \dessin{Physique/mq_structure_fine}
+  \voir{mq-structure-fine-termes, mq-spin-orbite, mq-hyperfine}
+  \motscles{Dirac, Lamb, constante de structure fine, relativiste}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-structure-fine-termes}{Les trois corrections de structure fine}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Terme}{Correction}{Agit sur}
+  \ligne{Relativité, $-\frac{\hat p^4}{8m_e^3c^2}$}{}{E_n\,\frac{(Z\alpha)^2}{n^2}\left(\frac{n}{\ell+\frac12}-\frac34\right)}{tous les états}
+  \ligne{Spin-orbite}{}{-E_n\,\frac{(Z\alpha)^2}{2\,n}\,\frac{j(j+1)-\ell(\ell+1)-\frac34}{\ell\left(\ell+\frac12\right)(\ell+1)}}{$\ell\geq1$}
+  \ligne{Darwin}{}{-E_n\,\frac{(Z\alpha)^2}{n}}{$\ell=0$}
+  \texte{Chaque terme dépend de $\ell$, leur somme non. Darwin : l'électron tremble sur la longueur $\frac{\hbar}{m_ec}$ et sent un potentiel moyen, ce qui ne compte qu'au noyau.}
+  \condition{hydrogénoïde, premier ordre en $(Z\alpha)^2$.}
+  \avec{$E_n=-\frac{Z^2E_I}{n^2}$, négatif : la relativité abaisse, Darwin relève.}
+  \voir{mq-structure-fine, mq-spin-orbite, mq-hydrogene}
+  \motscles{Darwin, relativité, perturbation, Zitterbewegung}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-hyperfine}{Structure hyperfine, raie à 21 cm}
+  \nature{formule}
+  \niveau{M}
+  \formule{\hat H_{hf}=\frac{A}{\hbar^2}\;\hat{\vv I}\cdot\hat{\vv J}\qquad F=\abs{I-J},\ldots,\,I+J}
+  \formule{E_F=\frac A2\,\bigl[F(F+1)-I(I+1)-J(J+1)\bigr]}
+  \formule{E_F-E_{F-1}=A\,F}
+  \formule{\begin{array}{l|c|c}\text{Fondamental}&F&\text{Fréquence}\\ \hline \text{Hydrogène}&1\to0&1420{,}4\ \mathrm{MHz}\\ \text{Rubidium 87}&2\to1&6{,}835\ \mathrm{GHz}\\ \text{Césium 133}&4\to3&9{,}193\ \mathrm{GHz}\end{array}}
+  \texte{Couplage du spin du noyau au reste de l'atome, environ $\frac{m_e}{m_p}$ fois la structure fine. Hydrogène : $21{,}1$ cm, la raie de la radioastronomie ; césium : la seconde.}
+  \avec{$\vv I$ spin du noyau, $\vv F=\vv I+\vv J$ ; $A$ en joules, positif ici. Dessin : hydrogène, spins de l'électron et du proton.}
+  \dessin{Physique/mq_hyperfin}
+  \voir{mq-composition, mq-ramsey}
+  \motscles{spin nucléaire, 1420 MHz, 21 centimètres, césium, rubidium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-zeeman}{Effet Zeeman, champ faible}
+  \nature{formule}
+  \formule{\Delta E=g_J\,m_J\,\mu_{\mathrm B}\,B}
+  \formule{g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2\,J(J+1)}}
+  \formule{\begin{array}{c|cccc}\text{Terme}&S=0&{}^2S_{1/2}&{}^2P_{1/2}&{}^2P_{3/2}\\ \hline g_J&1&2&\frac23&\frac43\end{array}}
+  \texte{$S=0$ : trois raies (Zeeman normal). Sinon, davantage (anomal) ; sodium, six raies pour $589{,}0$ nm et quatre pour $589{,}6$ nm.}
+  \condition{décalage petit devant la structure fine.}
+  \avec{$g_J$ facteur de Landé, avec $g_S=2$ ; $\mu_{\mathrm B}=5{,}79\cdot10^{-5}\ \mathrm{eV\cdot T^{-1}}$, $\frac{\mu_{\mathrm B}}{h}=14{,}0\ \mathrm{GHz\cdot T^{-1}}$. Dessin : bleu $\sigma^+$, magenta $\pi$, orange $\sigma^-$.}
+  \dessin{Physique/mq_zeeman}
+  \voir{mq-zeeman-polarisation, mq-paschen-back, mq-larmor, mq-termes}
+  \motscles{Landé, champ magnétique, sous-niveaux, anomal, sodium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-zeeman-polarisation}{Polarisation des raies Zeeman}
+  \nature{formule}
+  \formule{\begin{array}{c|c|c|c}\text{Raie}&\Delta m&\text{Vue de côté}&\text{Vue le long de }\vv B\\ \hline \pi&0&\text{rectiligne, }\parallel\vv B&\text{invisible}\\ \sigma^+&+1&\text{rectiligne, }\perp\vv B&\text{circulaire}\\ \sigma^-&-1&\text{rectiligne, }\perp\vv B&\text{circulaire, sens contraire}\end{array}}
+  \texte{Le photon emporte ou apporte la différence de moment cinétique : $+\hbar$, $0$ ou $-\hbar$ selon $\vv B$. Le champ de $\sigma^+$ tourne dans le sens direct autour de $\vv B$, que la lumière parte vers $\vv B$ ou à l'opposé.}
+  \texte{Choisir la polarisation, c'est choisir la transition : pompage optique, refroidissement d'atomes, mesure du champ des étoiles.}
+  \avec{$\Delta m=m_{\text{haut}}-m_{\text{bas}}$.}
+  \voir{mq-zeeman, mq-termes, mq-larmor}
+  \motscles{sigma, pi, circulaire, rectiligne, pompage optique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-paschen-back}{Effet Zeeman en champ fort, Paschen-Back}
+  \nature{formule}
+  \formule{\Delta E=(m_L+2\,m_S)\,\mu_{\mathrm B}\,B+\xi\,\hbar^2\,m_L\,m_S}
+  \texte{Le champ découple $\vv L$ et $\vv S$, qui tournent chacun autour de lui ; le spin-orbite n'est plus qu'une correction. On retrouve trois raies, comme sans spin.}
+  \condition{$\mu_{\mathrm B}B\gg\xi\hbar^2$.}
+  \avec{$\xi\hbar^2$ constante de spin-orbite ; $m_L$, $m_S$ projections. Figure : doublet ${}^2P$, du champ faible au champ fort ; une couleur par valeur de $m_J=m_L+m_S$, de $\frac32$ (bleu) à $-\frac32$ (vert).}
+  \dessin{Physique/mq_paschen_back}
+  \voir{mq-zeeman, mq-spin-orbite}
+  \motscles{découplage, champ intense, triplet normal, doublet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-stark}{Effet Stark}
+  \nature{formule}
+  \formule{\hat H'=e\,\mathcal E\,\hat z}
+  \colonnes{Cas}{Déplacement}{}
+  \ligne{Atome quelconque (quadratique)}{}{\Delta E=-\frac12\,\alpha_p\,\mathcal E^2}{}
+  \ligne{Hydrogène, $1s$}{}{\alpha_p=\frac92\,(4\pi\,\varepsilon_0\,a_0^3)=7{,}42\cdot10^{-41}\ \mathrm{C\cdot m^2\cdot V^{-1}}}{}
+  \ligne{Hydrogène, $n=2$ (linéaire)}{}{\Delta E=\pm3\,e\,a_0\,\mathcal E\ \text{et}\ 0\ \text{(deux fois)}}{}
+  \texte{Linéaire seulement si des états de parités contraires ont la même énergie : le champ les mélange et l'atome acquiert un dipôle, $3\,e\,a_0$. Sinon le dipôle est induit, $\alpha_p\,\mathcal E$.}
+  \texte{$\mathcal E=10^7\ \mathrm{V\cdot m^{-1}}$ : $\pm1{,}59$ meV pour $n=2$, $-0{,}023$ µeV pour $1s$.}
+  \condition{$n=2$ : décalage grand devant la structure fine, petit devant l'écart entre niveaux.}
+  \avec{$\mathcal E$ champ électrique selon $z$ ; $\alpha_p$ polarisabilité.}
+  \voir{mq-technique-stark, mq-perturbation}
+  \motscles{champ électrique, polarisabilité, dipôle induit, levée de dégénérescence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-emission-spontanee}{Durée de vie d'un niveau excité}
+  \nature{formule}
+  \niveau{M}
+  \formule{A_{21}=\frac1\tau=\frac{\omega^3\,\abs{\vv d_{12}}^2}{3\pi\,\varepsilon_0\,\hbar\,c^3}\qquad\vv d_{12}=-e\,\langle 1\rvert \hat{\vv r}\lvert 2\rangle}
+  \texte{Hydrogène, $2p\to1s$ : $A=6{,}27\cdot10^{8}\ \mathrm{s^{-1}}$, $\tau=1{,}60$ ns. $2s\to1s$ est interdite ($\Delta\ell=0$) : deux photons à la fois, $\tau=0{,}12$ s.}
+  \texte{En $\omega^3$ : longue vie dans les micro-ondes, courte dans l'ultraviolet. Plusieurs sorties : les $A$ s'ajoutent.}
+  \condition{transition dipolaire électrique permise, atome dans le vide.}
+  \avec{$\hbar\omega=E_2-E_1$ ; $\abs{\vv d_{12}}^2$ somme des carrés des modules des trois composantes ; $2p\to1s$ : $\abs{\vv d_{12}}=0{,}745\,e\,a_0$.}
+  \voir{laser-einstein, quantique-energie-temps, mq-regle-or, mq-hydrogene}
+  \motscles{coefficient d'Einstein, émission spontanée, largeur naturelle, dipôle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Particules identiques}
+
+\begin{fiche}{mq-identiques}{Bosons et fermions}
+  \nature{loi}
+  \formule{\begin{array}{l|c|c}&\text{Bosons}&\text{Fermions}\\ \hline \text{Spin}&\text{entier}&\text{demi-entier}\\ \text{Exemples}&\text{photon, }{}^4\mathrm{He}&\text{électron, proton, }{}^3\mathrm{He}\\ \text{Échange}&\psi(2,1)=\psi(1,2)&\psi(2,1)=-\psi(1,2)\\ \text{Même état}&\varphi_a(1)\,\varphi_a(2)&\text{impossible}\\ \text{Dans un état}&0,\,1,\,2,\ldots&0\ \text{ou}\ 1\end{array}}
+  \formule{\psi(1,2)=\frac{1}{\sqrt2}\left[\varphi_a(1)\,\varphi_b(2)\pm\varphi_b(1)\,\varphi_a(2)\right]}
+  \texte{Signe $+$ : bosons ; signe $-$ : fermions. Échanger les coordonnées \textbf{et} les spins. Deux électrons de spins parallèles : partie spatiale antisymétrique. Singulet : partie spatiale symétrique.}
+  \avec{$1$ et $2$ : position et spin de chaque particule ; $\varphi_a$, $\varphi_b$ orthonormées, $a\neq b$ dans la seconde formule.}
+  \voir{atome-pauli, mq-identiques-boite, mq-slater, mq-clebsch}
+  \motscles{symétrisation, antisymétrique, indiscernables, échange, Pauli}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-identiques-boite}{Deux particules identiques dans une boîte}
+  \nature{formule}
+  \formule{p_{X_1,X_2}(x_1,x_2)=\frac12\,\abs{\varphi_1(x_1)\,\varphi_2(x_2)\pm\varphi_2(x_1)\,\varphi_1(x_2)}^2}
+  \formule{\begin{array}{l|c|c|c}&\text{Bosons}&\text{Discernables}&\text{Fermions}\\ \hline \text{Signe}&+&\text{aucun}&-\\ d&0{,}20\,L&0{,}32\,L&0{,}41\,L\end{array}}
+  \texte{Sans aucune force entre elles, deux bosons se rapprochent et deux fermions de même spin s'évitent : la densité des fermions est nulle pour $x_1=x_2$.}
+  \avec{$d=\sqrt{\E\bigl((X_1-X_2)^2\bigr)}$ écart quadratique moyen ; une particule dans l'état $1$, l'autre dans l'état $2$, boîte de largeur $L$ ; discernables : densité $\abs{\varphi_1(x_1)\,\varphi_2(x_2)}^2$, dessinée ici sans savoir laquelle est laquelle. Dessin : blanc pour probable ; tirets, $x_1=x_2$.}
+  \dessin{Physique/mq_deux_particules}
+  \voir{mq-identiques, quantique-puits-infini, mq-echange}
+  \motscles{trou d'échange, groupement, corrélation, densité du couple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-slater}{Déterminant de Slater}
+  \nature{formule}
+  \formule{\psi(1,\ldots,N)=\frac{1}{\sqrt{N!}}\,\begin{vmatrix}\varphi_1(1)&\varphi_2(1)&\cdots&\varphi_N(1)\\\varphi_1(2)&\varphi_2(2)&\cdots&\varphi_N(2)\\\vdots&\vdots&&\vdots\\\varphi_1(N)&\varphi_2(N)&\cdots&\varphi_N(N)\end{vmatrix}}
+  \texte{Échanger deux particules échange deux lignes : le signe change. Deux fois le même état, deux colonnes égales : zéro, c'est le principe de Pauli.}
+  \texte{Bosons : même somme sur les permutations, sans les signes, et pour norme $\frac{1}{\sqrt{N!\,\prod_i n_i!}}$.}
+  \avec{$N$ fermions, états $\varphi_i$ orthonormés, spin compris ; $n_i$ nombre de bosons dans l'état $i$. Une seule configuration : point de départ de Hartree-Fock.}
+  \voir{mq-identiques, determinant-regles}
+  \motscles{antisymétrisation, Pauli, Hartree-Fock, permutation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-echange}{Énergie d'échange, hélium excité}
+  \nature{formule}
+  \niveau{M}
+  \formule{E=E_a+E_b+K\pm J\qquad\begin{cases}+&\text{singulet, }S=0\\-&\text{triplet, }S=1\end{cases}}
+  \formule{K=\iint\frac{e^2}{4\pi\varepsilon_0\,r_{12}}\,\abs{\varphi_a(\vv r_1)}^2\abs{\varphi_b(\vv r_2)}^2\,\dd V_1\,\dd V_2}
+  \formule{J=\iint\frac{e^2}{4\pi\varepsilon_0\,r_{12}}\,\varphi_a^*(\vv r_1)\,\varphi_b^*(\vv r_2)\,\varphi_b(\vv r_1)\,\varphi_a(\vv r_2)\,\dd V_1\,\dd V_2}
+  \texte{$J>0$ : le triplet est plus bas, car ses électrons s'évitent. C'est l'origine de la règle de Hund et du ferromagnétisme : une force électrique, pas magnétique.}
+  \texte{Hélium $1s2s$ : triplet à $19{,}82$ eV, singulet à $20{,}62$ eV du fondamental, $2J=0{,}80$ eV.}
+  \avec{$K$ répulsion directe, $J$ intégrale d'échange ; $r_{12}$ distance des électrons. Premier ordre de perturbation. Les chimistes échangent souvent les lettres $J$ et $K$.}
+  \voir{mq-clebsch, atome-hund, mq-perturbation}
+  \motscles{intégrale de Coulomb, orthohélium, parahélium, ferromagnétisme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-occupation}{Création et annihilation de particules}
+  \nature{formule}
+  \niveau{M}
+  \formule{\begin{array}{l|c|c}&\text{Bosons}&\text{Fermions}\\ \hline \text{Règle}&[\hat a_i,\hat a_j^{\text{†}}]=\delta_{ij}&\{\hat c_i,\hat c_j^{\text{†}}\}=\delta_{ij}\\[3pt] \text{Entre eux}&[\hat a_i,\hat a_j]=0&\{\hat c_i,\hat c_j\}=0\\[3pt] \text{Deux fois}&(\hat a_i^{\text{†}})^2\neq0&(\hat c_i^{\text{†}})^2=0\\[3pt] \text{Compter}&\hat N_i=\hat a_i^{\text{†}}\hat a_i&\hat N_i=\hat c_i^{\text{†}}\hat c_i\\[3pt] \text{Valeurs}&0,\,1,\,2,\ldots&0\ \text{ou}\ 1\end{array}}
+  \formule{\hat H=\sum_i\varepsilon_i\,\hat N_i}
+  \texte{L'état se décrit par le nombre de particules dans chaque état, $\lvert n_1,n_2,\ldots\rangle$ ; la symétrie est automatique. $(\hat c_i^{\text{†}})^2=0$ : c'est le principe de Pauli. Énergie écrite sans interaction.}
+  \avec{anticommutateur $\{\hat c,\hat d\}=\hat c\,\hat d+\hat d\,\hat c$ ; $i$, $j$ états à une particule, orthonormés, d'énergies $\varepsilon_i$ ; $\delta_{ij}=1$ si $i=j$, $0$ sinon.}
+  \voir{mq-oscillateur-echelle, mq-identiques}
+  \motscles{seconde quantification, espace de Fock, anticommutateur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Systèmes composés, intrication}
+
+\begin{fiche}{mq-tensoriel}{Produit tensoriel : états de deux systèmes}
+  \nature{formule}
+  \colonnes{Objet}{Règle}{}
+  \ligne{État produit}{}{\lvert a\rangle\otimes\lvert b\rangle=\lvert a\rangle\lvert b\rangle=\lvert ab\rangle}{}
+  \ligne{État quelconque}{}{\lvert \psi\rangle=\sum_{i,j}c_{ij}\,\lvert a_i\,b_j\rangle}{}
+  \ligne{Dimension}{}{\dim(\mathcal E_A\otimes\mathcal E_B)=\dim\mathcal E_A\times\dim\mathcal E_B}{}
+  \ligne{Produit scalaire}{}{\ps{a\,b}{a'b'}=\ps{a}{a'}\,\ps{b}{b'}}{}
+  \texte{Les dimensions se multiplient, elles ne s'ajoutent pas : $N$ spins $\frac12$, $2^N$ états.}
+  \texte{\textbf{Intriqué} : qui n'est pas un produit. Deux systèmes à deux niveaux : intriqué si et seulement si $c_{11}\,c_{22}\neq c_{12}\,c_{21}$.}
+  \avec{$(\lvert a_i\rangle)$ et $(\lvert b_j\rangle)$ bases orthonormées des deux systèmes.}
+  \dessin{Physique/mq_tensoriel}
+  \voir{mq-tensoriel-operateurs, mq-composition, mq-bell-etats}
+  \motscles{système composé, intriqué, qubits, dimension}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-tensoriel-operateurs}{Produit tensoriel : opérateurs et matrices}
+  \nature{formule}
+  \colonnes{Objet}{Règle}{}
+  \ligne{Action}{}{(\hat A\otimes\hat B)\,\lvert ab\rangle=(\hat A\lvert a\rangle)\otimes(\hat B\lvert b\rangle)}{}
+  \ligne{Composer}{}{(\hat A\otimes\hat B)(\hat C\otimes\hat D)=\hat A\hat C\otimes\hat B\hat D}{}
+  \ligne{Agir sur le premier seul}{}{\hat A\otimes\hat I}{}
+  \ligne{Trace}{}{\tr(\hat A\otimes\hat B)=\tr\hat A\;\tr\hat B}{}
+  \ligne{Énergie, sans couplage}{}{\hat H=\hat H_A\otimes\hat I+\hat I\otimes\hat H_B}{}
+  \ligne{Matrices, $A$ de taille $2$}{}{A\otimes B=\begin{pmatrix}a_{11}B&a_{12}B\\ a_{21}B&a_{22}B\end{pmatrix}}{}
+  \texte{Sans couplage, les énergies s'ajoutent et les états se multiplient. Deux opérateurs qui agissent chacun sur son système commutent toujours.}
+  \avec{base rangée dans l'ordre $\lvert a_1b_1\rangle$, $\lvert a_1b_2\rangle$, $\lvert a_2b_1\rangle$, $\lvert a_2b_2\rangle$.}
+  \voir{mq-tensoriel, mq-portes, mq-trace-partielle}
+  \motscles{Kronecker, hamiltonien total, système composé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-melange}{Opérateur densité}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{État pur}{}{\hat\rho=\lvert \psi\rangle\langle \psi\rvert}{}
+  \ligne{Mélange}{}{\hat\rho=\sum_{k}w_k\,\lvert \psi_k\rangle\langle \psi_k\rvert}{}
+  \ligne{Norme}{}{\tr\hat\rho=1}{}
+  \ligne{Moyenne}{}{\E(A)=\tr(\hat\rho\,\hat A)}{}
+  \ligne{Probabilité}{}{\Pro(A=a_n)=\tr(\hat\rho\,\hat P_n)}{}
+  \ligne{Évolution}{}{\ii\hbar\,\frac{\dd\hat\rho}{\dd t}=[\hat H,\hat\rho]}{}
+  \ligne{Pureté}{}{\tr(\hat\rho^2)=1\ \text{pur},\quad<1\ \text{mélange}}{}
+  \texte{Décrit un système dont on ne connait l'état qu'en probabilité, ou une partie d'un système plus grand. Hermitien, valeurs propres entre $0$ et $1$.}
+  \avec{$w_k\geq0$ part des systèmes préparés dans $\lvert \psi_k\rangle$, $\sum_kw_k=1$ ; $\hat P_n$ projecteur sur l'espace propre de $a_n$.}
+  \voir{mq-populations, mq-densite-equilibre, mq-trace-partielle}
+  \motscles{matrice densité, mélange statistique, état pur, Liouville-von Neumann}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-populations}{Populations et cohérences, décohérence}
+  \nature{formule}
+  \niveau{M}
+  \formule{\hat\rho=\begin{pmatrix}\rho_{11}&\rho_{12}\\\rho_{12}^*&\rho_{22}\end{pmatrix}=\frac12\left(I_2+\vv r\cdot\vv\sigma\right)\qquad\norme{\vv r}\leq1}
+  \colonnes{Terme}{Au contact du milieu}{}
+  \ligne{Population}{}{\rho_{11}(t)-\rho_{11}^{\text{éq}}\propto\e^{-t/T_1}}{}
+  \ligne{Cohérence}{}{\rho_{12}(t)=\rho_{12}(0)\,\e^{-\ii(E_1-E_2)t/\hbar}\,\e^{-t/T_2}}{}
+  \ligne{Toujours}{}{T_2\leq2\,T_1}{}
+  \texte{Diagonale : les \textbf{populations}. Hors diagonale : les \textbf{cohérences}, ce qui fait interférer. Un mélange moitié-moitié n'est pas une superposition : pas de cohérence, aucune direction privilégiée.}
+  \avec{$\vv r$ vecteur de Bloch : longueur $1$ pour un état pur, $0$ pour l'ignorance complète. Dessin : coupe de la boule de Bloch.}
+  \dessin{Physique/mq_melange}
+  \voir{mq-melange, mq-bloch, polarisation-degre}
+  \motscles{décohérence, relaxation, T1, T2, matrice densité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-densite-equilibre}{Équilibre thermique et entropie d'un état}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équilibre à $T$}{}{\hat\rho=\frac{1}{Z}\,\e^{-\hat H/k_{\mathrm B}T}}{}
+  \ligne{Fonction de partition}{}{Z=\tr\e^{-\hat H/k_{\mathrm B}T}=\sum_n\e^{-E_n/k_{\mathrm B}T}}{}
+  \ligne{Population d'un état}{}{\Pro(\text{état}\ n)=\frac1Z\,\e^{-E_n/k_{\mathrm B}T}}{}
+  \ligne{Entropie (von Neumann)}{}{S=-k_{\mathrm B}\,\tr(\hat\rho\ln\hat\rho)}{}
+  \texte{À l'équilibre, aucune cohérence entre niveaux d'énergies différentes. $S=0$ pour un état pur ; au plus $k_{\mathrm B}\ln d$, toutes les directions également probables. Une évolution sans contact avec l'extérieur ne change pas $S$.}
+  \avec{$E_n$ énergie de l'état propre $n$ ; $d$ dimension de l'espace des états.}
+  \voir{mq-melange, thermo-boltzmann}
+  \motscles{canonique, von Neumann, matrice densité, température}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-trace-partielle}{Trace partielle, décomposition de Schmidt}
+  \nature{formule}
+  \niveau{M}
+  \formule{\hat\rho_A=\tr_B\hat\rho=\sum_{j}\langle b_j\rvert \hat\rho\lvert b_j\rangle}
+  \formule{\lvert \psi\rangle=\sum_{k}\sqrt{\lambda_k}\;\lvert u_k\rangle\otimes\lvert v_k\rangle\qquad\lambda_k\geq0,\ \sum_k\lambda_k=1}
+  \texte{$\hat\rho_A$ donne tout ce qu'on peut mesurer sur $A$ seul. Un ensemble pur peut avoir des parties mélangées : c'est la signature de l'intrication. Singulet : $\hat\rho_A=\frac12\,I_2$, l'ignorance complète.}
+  \texte{Un seul $\lambda_k$ non nul : état produit. Entropie d'intrication : $-\sum_k\lambda_k\log_2\lambda_k$, $1$ bit au plus pour deux systèmes à deux niveaux.}
+  \avec{$(\lvert b_j\rangle)$ base de $B$ ; $\lvert u_k\rangle$ et $\lvert v_k\rangle$ vecteurs propres de $\hat\rho_A$ et $\hat\rho_B$, qui ont les mêmes valeurs propres $\lambda_k$ non nulles.}
+  \voir{mq-melange, mq-bell-etats}
+  \motscles{état réduit, entropie d'intrication, valeurs singulières, sous-système}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-bell-etats}{États de Bell, paires intriquées}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{État}{Expression}{}
+  \ligne{Phi plus}{\lvert \Phi^+\rangle}{\tfrac{1}{\sqrt2}\left(\lvert ++\rangle+\lvert --\rangle\right)}{}
+  \ligne{Phi moins}{\lvert \Phi^-\rangle}{\tfrac{1}{\sqrt2}\left(\lvert ++\rangle-\lvert --\rangle\right)}{}
+  \ligne{Psi plus}{\lvert \Psi^+\rangle}{\tfrac{1}{\sqrt2}\left(\lvert +-\rangle+\lvert -+\rangle\right)}{}
+  \ligne{Psi moins, singulet}{\lvert \Psi^-\rangle}{\tfrac{1}{\sqrt2}\left(\lvert +-\rangle-\lvert -+\rangle\right)}{}
+  \texte{Base orthonormée des états de deux systèmes à deux niveaux, intriqués au maximum. Agir sur un seul des deux suffit à passer de l'un à l'autre : $\sigma_z$ change $\Phi^+$ en $\Phi^-$, $\sigma_x$ change $\Phi^+$ en $\Psi^+$.}
+  \texte{Chaque particule, seule, est dans un mélange moitié-moitié : le tout est connu, les parties non.}
+  \voir{mq-clebsch, mq-bell-correlations, mq-trace-partielle, mq-portes}
+  \motscles{EPR, singulet, intrication maximale, téléportation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-bell-correlations}{Corrélations d'une paire intriquée}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Paire}{Corrélation}{}
+  \ligne{Spins, singulet}{}{\E(A\,B)=-\vv a\cdot\vv b=-\cos\theta}{}
+  \ligne{Photons, $\lvert \Phi^+\rangle$}{}{\E(A\,B)=\cos2(\alpha-\beta)}{}
+  \texte{Chaque résultat, seul, est un tirage à pile ou face ; ensemble, ils sont corrélés dans toutes les directions. Aucun message ne passe : la loi de $B$ ne dépend pas de ce qu'on mesure sur $A$.}
+  \avec{$A$, $B=\pm1$ résultats selon $\vv a$ et $\vv b$, à l'angle $\theta$ ; $\alpha$, $\beta$ angles des polariseurs. Graphe : $C(\theta)=\E(A\,B)$ ; tirets, modèle local où chaque paire porte un vecteur commun tiré au hasard.}
+  \dessin{Physique/mq_bell_correlation}
+  \voir{mq-bell-etats, mq-bell}
+  \motscles{EPR, singulet, paire de photons, polariseurs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-portes}{Portes quantiques usuelles}
+  \nature{formule}
+  \niveau{M}
+  \formule{\mathrm H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\qquad\mathrm S=\begin{pmatrix}1&0\\0&\ii\end{pmatrix}\qquad\mathrm T=\begin{pmatrix}1&0\\0&\e^{\ii\pi/4}\end{pmatrix}}
+  \formule{\mathrm X=\sigma_x\quad\mathrm Y=\sigma_y\quad\mathrm Z=\sigma_z\qquad\mathrm{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}}
+  \texte{Toute porte est unitaire, donc réversible. $\mathrm H$ crée la superposition ; $\mathrm{CNOT}$ inverse le second qubit si le premier vaut $1$. Fabriquer une paire de Bell :}
+  \formule{\mathrm{CNOT}\,(\mathrm H\otimes I_2)\,\lvert 00\rangle=\frac{\lvert 00\rangle+\lvert 11\rangle}{\sqrt2}}
+  \avec{base $\lvert 0\rangle=\lvert \uparrow\rangle$, $\lvert 1\rangle=\lvert \downarrow\rangle$ ; pour $\mathrm{CNOT}$ : $\lvert 00\rangle$, $\lvert 01\rangle$, $\lvert 10\rangle$, $\lvert 11\rangle$. Piège : en information quantique, $\lvert \pm\rangle$ désigne $\frac{1}{\sqrt2}(\lvert 0\rangle\pm\lvert 1\rangle)$. Sur la sphère de Bloch, une porte à un qubit est une rotation, à une phase globale près.}
+  \voir{mq-pauli, mq-bloch, mq-tensoriel}
+  \motscles{qubit, Hadamard, CNOT, circuit, information quantique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-bell}{Inégalité de Bell (CHSH)}
+  \nature{théorème}
+  \niveau{M}
+  \formule{S=\abs{\E(A\,B)+\E(A'B)+\E(A'B')-\E(A\,B')}}
+  \formule{S\leq2\ \text{(local)}\qquad S\leq2\sqrt2\simeq2{,}83\ \text{(quantique)}}
+  \texte{Si chaque particule portait ses réponses d'avance, sans influence à distance, $S$ ne dépasserait pas $2$. Avec des spins et les directions du dessin, le singulet donne $2\sqrt2$ ; avec des photons, angles deux fois plus petits. Mesures : $S=2{,}70$ (Aspect, 1982).}
+  \avec{$A$, $A'$ résultats $\pm1$ pour deux directions possibles d'un côté, $B$, $B'$ de l'autre ; chaque moyenne sur ses propres paires.}
+  \dessin{Physique/mq_chsh}
+  \voir{mq-bell-etats}
+  \motscles{variables cachées, Aspect, EPR, non-localité, Tsirelson}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-non-clonage}{Non-clonage}
+  \nature{théorème}
+  \niveau{M}
+  \texte{Aucune machine ne copie un état quantique inconnu : une évolution qui ferait $\lvert \psi\rangle\lvert 0\rangle\to\lvert \psi\rangle\lvert \psi\rangle$ pour deux états imposerait}
+  \formule{\ps{\varphi}{\psi}=\ps{\varphi}{\psi}^2}
+  \texte{donc deux états égaux ou orthogonaux. Conséquences : espionner une clé quantique laisse des erreurs ; une mesure unique ne révèle pas un état ; un amplificateur ajoute du bruit.}
+  \voir{mq-tensoriel}
+  \motscles{cryptographie quantique, BB84, copie, téléportation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Méthodes d'approximation}
+
+\begin{fiche}{mq-perturbation}{Perturbation indépendante du temps}
+  \nature{formule}
+  \formule{\hat H=\hat H_0+\hat V\qquad\hat H_0\,\lvert n\rangle=E_n^{(0)}\,\lvert n\rangle}
+  \colonnes{Ordre}{Correction}{}
+  \ligne{Énergie, premier ordre}{}{E_n^{(1)}=\langle n\rvert \hat V\lvert n\rangle}{}
+  \ligne{Énergie, second ordre}{}{E_n^{(2)}=\sum_{k\neq n}\frac{\abs{\langle k\rvert \hat V\lvert n\rangle}^2}{E_n^{(0)}-E_k^{(0)}}}{}
+  \ligne{État, premier ordre}{}{\lvert n^{(1)}\rangle=\sum_{k\neq n}\frac{\langle k\rvert \hat V\lvert n\rangle}{E_n^{(0)}-E_k^{(0)}}\,\lvert k\rangle}{}
+  \texte{Premier ordre : la moyenne de $\hat V$ dans l'état non perturbé. Second ordre : les niveaux se repoussent, le fondamental ne monte jamais.}
+  \condition{niveau non dégénéré ; $\abs{\langle k\rvert \hat V\lvert n\rangle}\ll\abs{E_n^{(0)}-E_k^{(0)}}$.}
+  \avec{$\lvert n\rangle$ états orthonormés de $\hat H_0$ ; $E_n=E_n^{(0)}+E_n^{(1)}+E_n^{(2)}+\cdots$}
+  \voir{mq-perturbation-degeneree, mq-technique-x4, mq-stark}
+  \motscles{premier ordre, second ordre, correction d'énergie, Rayleigh-Schrödinger}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-perturbation-temps}{Perturbation dépendant du temps}
+  \nature{formule}
+  \formule{\Pro_{i\to f}(t)=\frac{1}{\hbar^2}\,\abs{\int_0^t\langle f\rvert \hat V(t')\lvert i\rangle\,\e^{\ii\omega_{fi}t'}\,\dd t'}^2}
+  \colonnes{Perturbation}{Probabilité de transition}{}
+  \ligne{Constante, $\hat V$}{}{\frac{\abs{\langle f\rvert \hat V\lvert i\rangle}^2}{\hbar^2}\,\left[\frac{\sin(\omega_{fi}t/2)}{\omega_{fi}/2}\right]^2}{}
+  \ligne{$\hat W\cos\omega t$, vers la résonance}{}{\frac{\abs{\langle f\rvert \hat W\lvert i\rangle}^2}{4\,\hbar^2}\,\left[\frac{\sin\bigl((\omega-\omega_{fi})\,t/2\bigr)}{(\omega-\omega_{fi})/2}\right]^2}{}
+  \texte{Hauteur en $t^2$, largeur en $\frac{2\pi}{t}$, donc aire en $t$ : vers un ensemble serré de niveaux, c'est la règle d'or.}
+  \condition{$\Pro_{i\to f}\ll1$ ; sinon, entre deux niveaux, formule de Rabi.}
+  \avec{$\omega_{fi}=\frac{E_f-E_i}{\hbar}$ ; $\Pro_{i\to f}(t)$ probabilité de trouver $\lvert f\rangle$ à $t$, départ dans $\lvert i\rangle$. Figure : trois durées.}
+  \dessin{Physique/mq_perturbation_temps}
+  \voir{mq-rabi, mq-regle-or}
+  \motscles{transition, sinus cardinal, résonance, premier ordre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-regle-or}{Règle d'or de Fermi}
+  \nature{loi}
+  \formule{\Gamma=\frac{2\pi}{\hbar}\,\abs{\langle f\rvert \hat V\lvert i\rangle}^2\,\rho(E_f)\qquad E_f=E_i}
+  \formule{\Gamma=\frac{\pi}{2\,\hbar}\,\abs{\langle f\rvert \hat W\lvert i\rangle}^2\,\rho(E_f)\qquad E_f=E_i\pm\hbar\omega}
+  \texte{Seconde ligne : perturbation $\hat W\cos\omega t$ ; $+$ absorption, $-$ émission stimulée. Le niveau se vide, $N_i(t)=N_i(0)\,\e^{-\Gamma t}$ : durée de vie $\frac1\Gamma$, largeur $\hbar\Gamma$.}
+  \condition{continuum d'états finals, où $\rho$ varie peu sur $\frac ht$ et sur $\hbar\Gamma$.}
+  \avec{$\Gamma$ taux de transition, en $\mathrm{s^{-1}}$ ; $\rho(E)$ densité d'états, en $\mathrm{J^{-1}}$ : nombre d'états par unité d'énergie, et non une densité de probabilité.}
+  \dessin{Physique/mq_regle_or}
+  \voir{mq-perturbation-temps, mq-emission-spontanee}
+  \motscles{taux de transition, continuum, densité d'états, durée de vie, photoionisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-wkb}{Approximation WKB}
+  \nature{formule}
+  \niveau{M}
+  \formule{\varphi(x)\simeq\frac{C}{\sqrt{k(x)}}\,\cos\left(\int_{x_1}^{x}k(u)\,\dd u-\frac\pi4\right)}
+  \formule{k(x)=\frac{\sqrt{2\,m\,\bigl(E-V(x)\bigr)}}{\hbar}}
+  \texte{Grand là où la particule est lente : la densité moyenne est celle du mouvement classique.}
+  \condition{longueur d'onde qui varie peu sur elle-même, $\abs{\frac{\dd\lambda}{\dd x}}\ll2\pi$ : grands $n$, loin des points de rebroussement.}
+  \avec{$k(x)$ vecteur d'onde local, $\lambda=\frac{2\pi}{k}$ ; $x_1$ point de rebroussement de gauche, $V(x_1)=E$ ; $C$ constante. Figure : oscillateur, $n=12$, densités de la position.}
+  \dessin{Physique/mq_correspondance}
+  \voir{mq-wkb-niveaux, analytique-hamilton-jacobi, airy-fonctions}
+  \motscles{semi-classique, BKW, point de rebroussement, correspondance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-wkb-niveaux}{Niveaux et effet tunnel par WKB}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Puits}{Règle, $n=0$, $1$, $2$…}{}
+  \ligne{Deux bords doux}{}{\int_{x_1}^{x_2}k(x)\,\dd x=\left(n+\tfrac12\right)\pi}{}
+  \ligne{Un bord infini}{}{\int_{x_1}^{x_2}k(x)\,\dd x=\left(n+\tfrac34\right)\pi}{}
+  \ligne{Deux bords infinis}{}{\int_{x_1}^{x_2}k(x)\,\dd x=(n+1)\,\pi}{}
+  \texte{Exacte pour l'oscillateur (bords doux) et pour la boîte (bords infinis). Barrière, transmission :}
+  \formule{T\simeq\exp\left(-2\int_{x_1}^{x_2}\frac{\sqrt{2\,m\,\bigl(V(x)-E\bigr)}}{\hbar}\;\dd x\right)}
+  \condition{$V$ varie peu sur une longueur d'onde ; pour la barrière, $T\ll1$.}
+  \avec{$k(x)=\frac{\sqrt{2m(E-V(x))}}{\hbar}$ ; $x_1$, $x_2$ points où $V(x)=E$, ou le bord infini.}
+  \voir{mq-wkb, mq-technique-neutron, quantique-tunnel, mq-gamow}
+  \motscles{Bohr-Sommerfeld, quantification, semi-classique, transmission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-gamow}{Radioactivité alpha, facteur de Gamow}
+  \nature{formule}
+  \niveau{M}
+  \formule{T\simeq\e^{-G}}
+  \formule{G=\frac{2\,b}{\hbar}\sqrt{2\,\mu\,E}\left[\arccos\sqrt{\frac Rb}-\sqrt{\frac Rb\left(1-\frac Rb\right)}\right]}
+  \formule{b=\frac{2\,Z\,e^2}{4\pi\,\varepsilon_0\,E}\qquad T_{1/2}\simeq\frac{2\,R}{v}\,\e^{G}\,\ln2}
+  \texte{La particule frappe la barrière $\frac{v}{2R}$ fois par seconde et passe avec la probabilité $T$. Fusion : même barrière, franchie de l'extérieur.}
+  \avec{$Z$ charge du noyau fils ; $\mu$ masse réduite ; $R$ distance de contact ; $b$ point de sortie ; $E$ énergie et $v$ vitesse de la particule alpha.}
+  \dessin{Physique/mq_gamow}
+  \voir{mq-gamow-valeurs, mq-wkb-niveaux, noyau-types, noyau-decroissance}
+  \motscles{barrière de Coulomb, effet tunnel, fusion, transmission}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-gamow-valeurs}{Périodes des émetteurs alpha}
+  \nature{formule}
+  \niveau{M}
+  \formule{\begin{array}{l|c|c|c|c}\text{Noyau}&E\ \mathrm{(MeV)}&G&T_{1/2}\ \text{calculée}&\text{mesurée}\\ \hline {}^{238}\mathrm U&4{,}27&88&5\cdot10^{9}\ \text{ans}&4{,}5\cdot10^{9}\ \text{ans}\\ {}^{226}\mathrm{Ra}&4{,}87&73&1\cdot10^{3}\ \text{ans}&1{,}6\cdot10^{3}\ \text{ans}\\ {}^{212}\mathrm{Po}&8{,}95&32&0{,}06\ \text{µs}&0{,}30\ \text{µs}\end{array}}
+  \texte{L'énergie double, la période est divisée par $5\cdot10^{23}$ : tout est dans l'exponentielle.}
+  \texte{Ordre de grandeur seulement : $1\,\%$ de plus sur $R$ divise la période par $1{,}4$ à $1{,}5$.}
+  \avec{$R=1{,}2\,(A^{1/3}+4^{1/3})$ fm dans le calcul, $A$ du noyau fils ; $G$ facteur de Gamow.}
+  \voir{mq-gamow, noyau-decroissance}
+  \motscles{Geiger-Nuttall, uranium, radium, polonium, demi-vie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-diffusion}{Amplitude de diffusion, section efficace}
+  \nature{formule}
+  \niveau{M}
+  \formule{\psi\underset{r\to\infty}{\simeq}\e^{\ii kz}+f(\theta)\,\frac{\e^{\ii kr}}{r}}
+  \formule{\frac{\dd\sigma}{\dd\Omega}=\abs{f(\theta)}^2\qquad\sigma=2\pi\int_0^\pi\abs{f(\theta)}^2\,\sin\theta\,\dd\theta}
+  \texte{L'amplitude $f$, en mètres, porte la phase ; la section efficace est ce que compte un détecteur.}
+  \condition{potentiel central, qui décroît plus vite que $\frac1r$ ; collision élastique.}
+  \avec{$\vv q=\vv k\,'-\vv k$, $q=2k\sin\frac\theta2$ ; $\frac{\dd\sigma}{\dd\Omega}$ section efficace différentielle, en $\mathrm{m^2\cdot sr^{-1}}$ ; $\Omega$ angle solide.}
+  \dessin{Physique/mq_diffusion}
+  \voir{mq-born, mq-ondes-partielles, point-section-efficace}
+  \motscles{collision, onde sphérique, angle solide, transfert d'impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-born}{Collisions, approximation de Born}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Potentiel}{Amplitude de diffusion}{}
+  \ligne{Quelconque}{}{f=-\frac{m}{2\pi\hbar^2}\int V(\vv r)\,\e^{-\ii\,\vv q\cdot\vv r}\,\dd^3r}{}
+  \ligne{Central}{}{f=-\frac{2\,m}{\hbar^2\,q}\int_0^{+\infty}r\,V(r)\,\sin(qr)\,\dd r}{}
+  \ligne{Yukawa, $V=\frac{g}{r}\,\e^{-\kappa r}$}{}{f=-\frac{2\,m\,g}{\hbar^2\,(q^2+\kappa^2)}}{}
+  \texte{L'amplitude est la transformée de Fourier du potentiel : viser loin en $q$, c'est voir petit. Yukawa avec $\kappa\to0$ redonne la formule de Rutherford.}
+  \condition{potentiel faible, ou particule rapide.}
+  \avec{$\vv q=\vv k\,'-\vv k$, $q=2k\sin\frac\theta2$ ; $\frac{\dd\sigma}{\dd\Omega}=\abs f^2$ ; $m$ masse réduite.}
+  \voir{mq-diffusion, point-rutherford, cristal-bragg, mq-ondes-partielles}
+  \motscles{section efficace, transfert d'impulsion, facteur de forme, Yukawa}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-ondes-partielles}{Ondes partielles, déphasages}
+  \nature{formule}
+  \niveau{M}
+  \formule{f(\theta)=\frac1k\sum_{\ell=0}^{+\infty}(2\ell+1)\,\e^{\ii\delta_\ell}\,\sin\delta_\ell\;P_\ell(\cos\theta)}
+  \formule{\sigma=\frac{4\pi}{k^2}\sum_{\ell=0}^{+\infty}(2\ell+1)\,\sin^2\delta_\ell=\frac{4\pi}{k}\,\operatorname{Im}f(0)}
+  \texte{À basse énergie, seul $\ell=0$ compte : diffusion la même dans toutes les directions, $\sigma=4\pi a^2$. Sphère dure de rayon $R$ : $a=R$, quatre fois la section géométrique. Deux atomes identiques bosons : $8\pi a^2$.}
+  \condition{potentiel central, de portée finie $R$ ; seuls comptent les $\ell$ jusqu'à $kR$ environ.}
+  \avec{$\delta_\ell$ déphasage de l'onde $\ell$ ; $a=-\lim_{k\to0}\frac{\tan\delta_0}{k}$ longueur de diffusion ; dernière égalité : théorème optique.}
+  \voir{mq-diffusion, mq-born, bessel-spheriques, legendre-premiers}
+  \motscles{longueur de diffusion, théorème optique, onde s, atomes froids}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-helium}{Énergie du fondamental de l'hélium}
+  \nature{formule}
+  \formule{\langle\hat H\rangle=2\,E_I\left(Z^{*2}-2\,Z\,Z^*+\tfrac58\,Z^*\right)}
+  \formule{Z^*=Z-\tfrac{5}{16}=\tfrac{27}{16}\simeq1{,}69}
+  \texte{Deux électrons $1s$, de charge effective $Z^*$ réglée pour l'énergie la plus basse : chaque électron cache un tiers de charge à l'autre.}
+  \texte{$-77{,}5$ eV, pour $-79{,}0$ mesurés. Sans répulsion : $-108{,}8$. Premier ordre de perturbation, $Z^*=2$ : $-74{,}8$.}
+  \avec{$E_I=13{,}6$ eV, $Z=2$ ; noyau immobile. Vaut aussi pour les ions à deux électrons.}
+  \dessin{Physique/mq_helium}
+  \voir{mq-variation, atome-slater, mq-echange}
+  \motscles{écran, charge effective, deux électrons, répulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-variation}{Méthode variationnelle}
+  \nature{théorème}
+  \formule{E_0\leq\frac{\langle \psi\rvert \hat H\lvert \psi\rangle}{\ps{\psi}{\psi}}\qquad\text{pour tout}\ \lvert \psi\rangle}
+  \texte{Choisir une fonction d'essai à un ou deux paramètres, calculer l'énergie moyenne, la minimiser. Résultat toujours au-dessus du vrai ; une erreur de $10\,\%$ sur la fonction donne environ $1\,\%$ sur l'énergie.}
+  \texte{Combinaison de fonctions fixées, $\sum_jc_j\,\lvert j\rangle$ (Ritz) :}
+  \formule{\det\left(H_{ij}-E\,S_{ij}\right)=0}
+  \avec{$H_{ij}=\langle i\rvert \hat H\lvert j\rangle$, $S_{ij}=\ps{i}{j}$ ; la plus petite racine est au-dessus de $E_0$.}
+  \voir{mq-helium, mq-technique-variation, quantique-methode-minimum, molecule-om-h2}
+  \motscles{fonction d'essai, Ritz, borne supérieure, recouvrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-perturbation-degeneree}{Perturbation d'un niveau dégénéré}
+  \nature{méthode}
+  \texte{Écrire la matrice de $\hat V$ dans le sous-espace du niveau, la diagonaliser :}
+  \formule{\det\left(\langle i\rvert \hat V\lvert j\rangle-E^{(1)}\,\delta_{ij}\right)=0\qquad1\leq i,j\leq g}
+  \texte{Les $g$ valeurs propres sont les corrections d'énergie ; les vecteurs propres, les bons états de départ. Raccourci : choisir d'emblée une base où $\hat V$ est diagonal, celle d'une grandeur qui commute avec $\hat V$ ($\hat J^2$ pour le spin-orbite, $\hat L_z$ pour Zeeman).}
+  \voir{mq-technique-stark, mq-perturbation}
+  \motscles{levée de dégénérescence, matrice séculaire, sous-espace}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{mq-technique-decomposer}{Probabilités après un changement brusque}
+  \nature{méthode}
+  \texte{Le hamiltonien change d'un coup : la fonction d'onde n'a pas le temps de suivre. La décomposer sur les \textbf{nouveaux} états propres :}
+  \formule{\Pro(E=E'_n)=\abs{\ps{n'}{\psi}}^2=\abs{\int_{-\infty}^{+\infty}\varphi_n'^{\,*}(x)\,\psi(x)\,\dd x}^2}
+  \texte{L'énergie moyenne devient $\langle \psi\rvert \hat H'\lvert \psi\rangle$. Changement lent au contraire : la particule reste sur son niveau, qui se déforme (évolution adiabatique).}
+  \condition{changement bref devant $\frac{\hbar}{\Delta E}$, avec $\Delta E$ l'écart entre niveaux.}
+  \avec{$\hat H'$ nouveau hamiltonien, $\varphi'_n$ ses états propres, $E'_n$ ses niveaux.}
+  \voir{mq-technique-boite-doublee, mq-postulats, mq-landau-zener}
+  \motscles{approximation soudaine, développement, recouvrement, adiabatique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-boite-doublee}{Boîte qui double de largeur}
+  \nature{méthode}
+  \texte{Boîte de largeur $L$, particule au fondamental ; la paroi saute à $2L$.}
+  \formule{c_n=\int_0^{L}\sqrt{\frac1L}\,\sin\frac{n\pi x}{2L}\;\sqrt{\frac2L}\,\sin\frac{\pi x}{L}\,\dd x}
+  \formule{\Pro(E=E'_n)=c_n^2=\begin{cases}\dfrac12&n=2\\[6pt]\dfrac{32}{\pi^2\,(n^2-4)^2}&n\ \text{impair}\\[6pt]0&n\ \text{pair},\ n\neq2\end{cases}}
+  \texte{$36\,\%$, $50\,\%$, $13\,\%$ pour $n=1$, $2$, $3$. Contrôle : la somme vaut $1$ et l'énergie moyenne n'a pas changé.}
+  \avec{$E'_n=\frac{n^2h^2}{32\,m\,L^2}$ ; $E'_2$ est l'ancien $E_1$.}
+  \dessin{Physique/mq_boite_doublee}
+  \voir{mq-technique-decomposer, quantique-puits-infini}
+  \motscles{puits infini, élargissement, changement soudain, exercice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-pauli}{Diagonaliser une matrice $2\times2$ sans calcul}
+  \nature{méthode}
+  \texte{L'écrire $E_m\,I_2+\vv h\cdot\vv\sigma$ et lire le vecteur $\vv h$ : valeurs propres $E_m\pm\norme{\vv h}$, états propres le long de $\pm\vv h$ sur la sphère de Bloch.}
+  \formule{\begin{pmatrix}5&4\\4&-1\end{pmatrix}=2\,I_2+4\,\sigma_x+3\,\sigma_z\ \Rightarrow\ E=2\pm5}
+  \texte{$\vv h=(4,\,0,\,3)$ : $\tan\theta=\frac43$, $\varphi=0$. État du haut : $\cos\frac\theta2=\frac{2}{\sqrt5}$, $\sin\frac\theta2=\frac{1}{\sqrt5}$. Évolution : le vecteur de Bloch tourne autour de $\vv h$ à $\omega=\frac{2\norme{\vv h}}{\hbar}$.}
+  \voir{mq-pauli, mq-bloch, mq-deux-niveaux}
+  \motscles{valeurs propres, qubit, vecteur de Bloch, précession}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-x4}{Moyenne de $x^4$ par les opérateurs d'échelle}
+  \nature{méthode}
+  \texte{Développer $(\hat a+\hat a^{\text{†}})^4$ et ne garder que les termes qui ont autant de $\hat a$ que de $\hat a^{\text{†}}$ : les autres changent $n$, leur moyenne est nulle. Six termes :}
+  \formule{\langle n\rvert (\hat a+\hat a^{\text{†}})^4\lvert n\rangle=6n^2+6n+3}
+  \formule{\langle\hat x^4\rangle=\frac34\left(2n^2+2n+1\right)\left(\frac{\hbar}{m\,\omega}\right)^2}
+  \texte{De même, $\langle\hat x^2\rangle=\left(n+\frac12\right)\frac{\hbar}{m\omega}$ ; toute puissance impaire donne zéro. Perturbation $\hat V=\lambda\,\hbar\omega\left(\frac{m\omega}{\hbar}\right)^2\hat x^4$, fondamental :}
+  \formule{\frac{E_0}{\hbar\omega}=\frac12+\frac34\,\lambda-\frac{21}{8}\,\lambda^2+\cdots}
+  \texte{L'ordre suivant ne fait pas toujours mieux.}
+  \dessin{Physique/mq_anharmonique}
+  \voir{mq-oscillateur-echelle, mq-perturbation, technique-element-matrice-hermite}
+  \motscles{anharmonique, quartique, élément de matrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-ls}{Calculer $\vv L\cdot\vv S$ par les carrés}
+  \nature{méthode}
+  \texte{Élever $\vv J=\vv L+\vv S$ au carré, isoler le produit croisé :}
+  \formule{\hat{\vv L}\cdot\hat{\vv S}=\frac{\hat J^2-\hat L^2-\hat S^2}{2}\ \to\ \frac{\hbar^2}{2}\bigl[j(j+1)-\ell(\ell+1)-s(s+1)\bigr]}
+  \texte{Niveau $p$, $\ell=1$, $s=\frac12$ : $+\frac{\hbar^2}{2}$ pour $j=\frac32$ (quatre états), $-\hbar^2$ pour $j=\frac12$ (deux états). Contrôle : le barycentre ne bouge pas, $4\times\frac12-2\times1=0$.}
+  \texte{Marche pour tout couplage $\vv J_1\cdot\vv J_2$ : hyperfin, deux spins, facteur de Landé.}
+  \avec{$\ell=1$, $s=\frac12$ sur le dessin, longueurs $\sqrt{j(j+1)}$ à l'échelle.}
+  \dessin{Physique/mq_composition}
+  \voir{mq-composition, mq-spin-orbite, mq-hyperfine}
+  \motscles{spin-orbite, produit scalaire, barycentre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-parite}{Annuler une intégrale par symétrie}
+  \nature{méthode}
+  \texte{Si $V(-x)=V(x)$, chaque $\varphi_n$ est paire ou impaire. Compter les parités avant de calculer :}
+  \formule{\begin{array}{c|cc}\langle \varphi_a\rvert \cdot\lvert \varphi_b\rangle&\text{même parité}&\text{parités contraires}\\ \hline \hat x,\ \hat p,\ \text{dipôle}&0&\text{à calculer}\\ \hat x^2,\ \hat p^2,\ \hat H&\text{à calculer}&0\end{array}}
+  \texte{Conséquences : un atome isolé n'a pas de dipôle permanent ; une raie dipolaire change la parité ; un champ électrique n'agit qu'au second ordre sur un niveau non dégénéré.}
+  \texte{Même jeu autour de $z$ : $\hat z$ ne relie que des $m$ égaux, $\hat x\pm\ii\,\hat y$ ne relie que $m$ et $m\pm1$.}
+  \voir{mq-symetries, mq-termes, fonction-parite-periodicite}
+  \motscles{pair, impair, règle de sélection, dipôle, élément de matrice nul}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-stark}{Effet Stark du niveau $n=2$}
+  \nature{méthode}
+  \texte{Quatre états, même énergie : $2s$, $2p_0$, $2p_{\pm1}$. $\hat z$ garde $m$ et change la parité : il ne relie que $2s$ et $2p_0$. Reste une matrice $2\times2$ :}
+  \formule{e\,\mathcal E\begin{pmatrix}0&-3a_0\\-3a_0&0\end{pmatrix}\ \Rightarrow\ E^{(1)}=\pm3\,e\,a_0\,\mathcal E}
+  \texte{États propres $\frac{1}{\sqrt2}\left(\lvert 2s\rangle\mp\lvert 2p_0\rangle\right)$, de dipôle permanent. $2p_{\pm1}$ : pas de déplacement au premier ordre.}
+  \avec{$\langle 2s\rvert \hat z\lvert 2p_0\rangle=-3\,a_0$, fonctions radiales usuelles.}
+  \dessin{Physique/mq_stark}
+  \voir{mq-stark, mq-perturbation-degeneree, laguerre-hydrogene}
+  \motscles{niveau dégénéré, hydrogène, mélange de parités}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-variation}{Hydrogène avec une gaussienne}
+  \nature{méthode}
+  \texte{Fonction d'essai $\e^{-br^2}$, un paramètre. Énergie moyenne, puis minimum :}
+  \formule{\langle\hat H\rangle=\frac{3\,\hbar^2\,b}{2\,m_e}-\frac{e^2}{4\pi\,\varepsilon_0}\;2\,\sqrt{\frac{2\,b}{\pi}}}
+  \formule{b=\frac{8}{9\pi\,a_0^2}\ \Rightarrow\ \langle\hat H\rangle=-\frac{8}{3\pi}\,E_I=-11{,}5\ \mathrm{eV}}
+  \texte{$85\,\%$ de l'énergie exacte, $-13{,}6$ eV, avec une fonction qui n'a ni la pointe au noyau ni la bonne décroissance. Avec $\e^{-br}$, on tombe juste.}
+  \voir{mq-variation, integrale-gauss, quantique-orbitale-1s}
+  \motscles{fonction d'essai, minimiser, gaussienne, chimie quantique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-neutron}{Neutron qui rebondit, par WKB}
+  \nature{méthode}
+  \texte{Neutron posé sur un miroir, $V=mgz$ : un bord infini, un bord doux ; $n\geq1$.}
+  \formule{\int_0^{E/mg}\sqrt{2\,m\,(E-mgz)}\;\dd z=\left(n-\tfrac14\right)\pi\,\hbar}
+  \formule{E_n\simeq\left[\frac{9\,\pi^2}{8}\left(n-\tfrac14\right)^2m\,g^2\,\hbar^2\right]^{1/3}}
+  \texte{$E_1\simeq1{,}40$ peV, $E_2\simeq2{,}46$ peV ; exact (zéros de la fonction d'Airy) : $1{,}41$ et $2{,}46$. Hauteurs $\frac{E_n}{mg}$ : $14$ et $24$ µm, observées à Grenoble en 2002.}
+  \dessin{Physique/mq_neutron}
+  \voir{mq-wkb-niveaux, airy-fonctions}
+  \motscles{puits triangulaire, pesanteur, Airy, Bohr-Sommerfeld}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mq-technique-liaison}{Longueur d'une liaison par le spectre de rotation}
+  \nature{méthode}
+  \texte{L'écart entre raies vaut $2B$ : en tirer $I$, puis la distance.}
+  \formule{r_e=\sqrt{\frac{I}{\mu}}=\sqrt{\frac{\hbar^2}{2\,\mu\,B}}}
+  \texte{Monoxyde de carbone : raies tous les $115{,}3$ GHz, donc $\frac Bh=57{,}6$ GHz ; $\mu=1{,}138\cdot10^{-26}$ kg ; $r_e=113$ pm.}
+  \voir{mq-rotateur, mq-rotation-vibration}
+  \motscles{moment d'inertie, micro-ondes, CO, distance interatomique}
+  \ajout
+\end{fiche}

@@ -1,0 +1,257 @@
+\Formulaire{Chimie}{Structure de la matière}{Atomistique}
+
+\Rubrique{Nombres quantiques et énergies}
+
+\begin{fiche}{atome-nombres-quantiques}{Les quatre nombres quantiques}
+  \nature{formule}
+  \colonnes{Nombre}{Valeurs permises}{Ce qu'il fixe}
+  \ligne{Principal}{}{n=1,\,2,\,3,\ldots}{Couche ; énergie et taille de l'orbitale}
+  \ligne{Secondaire, ou azimutal}{}{0\leq\ell\leq n-1}{Sous-couche ; forme de l'orbitale, norme du moment cinétique}
+  \ligne{Magnétique}{}{-\ell\leq m_\ell\leq\ell}{Orientation : $2\ell+1$ orbitales par sous-couche}
+  \ligne{Magnétique de spin}{}{m_s=\pm\frac12}{Spin, noté $\uparrow$ ou $\downarrow$}
+  \texte{Une orbitale est un triplet $(n,\ell,m_\ell)$ ; un état d'électron, un quadruplet $(n,\ell,m_\ell,m_s)$.}
+  \voir{atome-couches, atome-pauli, quantique-spin}
+  \motscles{n, l, ml, ms, orbitale, spin, azimutal}
+\end{fiche}
+
+\begin{fiche}{atome-couches}{Couches et sous-couches}
+  \nature{formule}
+  \formule{\begin{array}{c|ccccccc} n & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline \text{Couche} & K & L & M & N & O & P & Q\\ 2n^2 & 2 & 8 & 18 & 32 & 50 & 72 & 98 \end{array}}
+  \formule{\begin{array}{c|cccc} \ell & 0 & 1 & 2 & 3\\ \hline \text{Sous-couche} & s & p & d & f\\ \text{Orbitales},\ 2\ell+1 & 1 & 3 & 5 & 7\\ \text{Électrons},\ 2(2\ell+1) & 2 & 6 & 10 & 14 \end{array}}
+  \formule{\sum_{\ell=0}^{n-1}2\,(2\ell+1)=2n^2}
+  \avec{$2n^2$ nombre maximal d'électrons de la couche $n$.}
+  \motscles{K L M N, s p d f, capacité d'une couche, nombre maximal d'électrons}
+\end{fiche}
+
+\begin{fiche}{atome-moment-cinetique}{Moment cinétique de l'électron}
+  \nature{formule}
+  \texte{Moment orbital $\vv{L}=\vv{OM}\wedge m\vv{v}$ :}
+  \formule{\norme{\vv{L}}=\sqrt{\ell(\ell+1)}\,\hbar\qquad L_z=m_\ell\,\hbar}
+  \texte{Spin, avec $s=\frac12$ :}
+  \formule{\norme{\vv{S}}=\frac{\sqrt3}{2}\,\hbar\qquad S_z=m_s\,\hbar}
+  \avec{$\hbar=\frac{h}{2\pi}=1{,}055\cdot10^{-34}\ \mathrm{J\cdot s}$. On a toujours $L_z<\norme{\vv{L}}$ si $\ell\neq0$ : $\vv{L}$ n'est jamais aligné sur l'axe.}
+  \dessin{Chimie/atome_moment_cinetique}
+  \voir{quantique-moment-cinetique}
+  \motscles{quantification, projection, Lz, Stern et Gerlach}
+\end{fiche}
+
+\begin{fiche}{atome-hydrogenoide}{Atome d'hydrogène et ions hydrogénoïdes}
+  \nature{formule}
+  \texte{Un seul électron en tout, noyau de charge $+Ze$ : $\mathrm{H}$, $\mathrm{He^+}$, $\mathrm{Li^{2+}}$, $\mathrm{Be^{3+}}$.}
+  \formule{E_n=-13{,}6\ \mathrm{eV}\times\frac{Z^2}{n^2}\qquad r_n=a_0\,\frac{n^2}{Z}}
+  \avec{$a_0=52{,}9$ pm rayon de Bohr ; $r_n$ rayon le plus probable de l'orbitale $\ell=n-1$. L'énergie ne dépend que de $n$ : les $n^2$ orbitales d'une couche sont dégénérées.}
+  \voir{quantique-bohr, quantique-rydberg}
+  \motscles{hydrogène, rayon de Bohr, niveaux d'énergie, 13,6 eV, dégénérescence}
+\end{fiche}
+
+\begin{fiche}{atome-slater}{Charge effective, règles de Slater}
+  \nature{formule}
+  \formule{E=-13{,}6\ \mathrm{eV}\times\left(\frac{Z^*}{n^*}\right)^2\qquad Z^*=Z-\sum_{j}\sigma_j}
+  \formule{\begin{array}{c|ccc} \text{Électron étudié} & \text{même groupe} & \text{couche } n-1 & \text{plus interne}\\ \hline 1s & 0{,}30 & - & -\\ ns,\ np & 0{,}35 & 0{,}85 & 1\\ nd,\ nf & 0{,}35 & 1 & 1 \end{array}}
+  \formule{\begin{array}{c|cccccc} n & 1 & 2 & 3 & 4 & 5 & 6\\ \hline n^* & 1 & 2 & 3 & 3{,}7 & 4{,}0 & 4{,}2 \end{array}}
+  \formule{\rho=a_0\,\frac{n^{*2}}{Z^*}}
+  \avec{$\sigma_j$ écran exercé par chacun des autres électrons ; groupes $(1s)$, $(2s2p)$, $(3s3p)$, $(3d)$, $(4s4p)$, $(4d)$, $(4f)$ ; un groupe écrit plus à droite n'écrante pas ; $\rho$ rayon de l'orbitale.}
+  \voir{atome-slater-exemple}
+  \motscles{écran, Slater, Z étoile, nombre quantique apparent, rayon atomique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-energies}{Ionisation, affinité, électronégativité}
+  \nature{formule}
+  \colonnes{Grandeur}{Définition}{Unité, remarque}
+  \ligne{Énergie de première ionisation}{}{E_i:\ \mathrm{A(g)}\to\mathrm{A^+(g)}+\e^-}{Toujours positive ; en eV ou $\mathrm{kJ\cdot mol^{-1}}$}
+  \ligne{Affinité électronique}{}{A_e:\ \mathrm{A^-(g)}\to\mathrm{A(g)}+\e^-}{Énergie rendue quand l'atome capte un électron}
+  \ligne{Électronégativité de Mulliken}{}{\chi_M=k\,\frac{E_i+A_e}{2}}{$k\approx0{,}317\ \mathrm{eV^{-1}}$}
+  \ligne{Électronégativité de Pauling}{}{\abs{\chi_A-\chi_B}=0{,}102\sqrt{D_{AB}-\frac{D_{AA}+D_{BB}}{2}}}{Énergies de liaison $D$ en $\mathrm{kJ\cdot mol^{-1}}$ ; $\chi(\mathrm{H})=2{,}20$}
+  \ligne{Électronégativité d'Allred et Rochow}{}{\chi_{AR}=3590\,\frac{Z^*}{r^2}+0{,}744}{$r$ rayon covalent, en pm}
+  \avec{$1\ \mathrm{eV}$ par atome $=96{,}5\ \mathrm{kJ\cdot mol^{-1}}$. L'électronégativité mesure la tendance d'un atome à attirer les électrons d'une liaison ; elle est sans dimension.}
+  \voir{atome-electronegativites, atome-evolution}
+  \motscles{potentiel d'ionisation, affinité, Pauling, Mulliken, Allred Rochow}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-electronegativites}{Électronégativités de Pauling}
+  \nature{formule}
+  \formule{\begin{array}{ccccccc} \mathrm{H} & & & & & &\\ 2{,}20 & & & & & &\\ \hline \mathrm{Li} & \mathrm{Be} & \mathrm{B} & \mathrm{C} & \mathrm{N} & \mathrm{O} & \mathrm{F}\\ 0{,}98 & 1{,}57 & 2{,}04 & 2{,}55 & 3{,}04 & 3{,}44 & 3{,}98\\ \hline \mathrm{Na} & \mathrm{Mg} & \mathrm{Al} & \mathrm{Si} & \mathrm{P} & \mathrm{S} & \mathrm{Cl}\\ 0{,}93 & 1{,}31 & 1{,}61 & 1{,}90 & 2{,}19 & 2{,}58 & 3{,}16\\ \hline \mathrm{K} & \mathrm{Ca} & \mathrm{Ga} & \mathrm{Ge} & \mathrm{As} & \mathrm{Se} & \mathrm{Br}\\ 0{,}82 & 1{,}00 & 1{,}81 & 2{,}01 & 2{,}18 & 2{,}55 & 2{,}96 \end{array}}
+  \texte{Écart supérieur à environ $1{,}7$ : liaison à caractère ionique marqué. Écart inférieur à $0{,}4$ : liaison presque apolaire.}
+  \motscles{échelle de Pauling, fluor, liaison polarisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-masse-molaire}{Noyau, isotopes, masse molaire}
+  \nature{formule}
+  \texte{Noyau ${}^{A}_{Z}\mathrm{X}$ : $Z$ protons, $N=A-Z$ neutrons. Isotopes : même $Z$, $N$ différents.}
+  \formule{M=\sum_i x_i\,M_i\qquad n=\frac{m}{M}=\frac{\mathcal{N}}{N_{\mathrm A}}}
+  \avec{$x_i$ abondance de l'isotope $i$ ; $M_i\approx A_i\ \mathrm{g\cdot mol^{-1}}$ ; $\mathcal{N}$ nombre d'atomes ; $N_{\mathrm A}=6{,}022\cdot10^{23}\ \mathrm{mol^{-1}}$.}
+  \texte{Chlore :}
+  \formule{0{,}758\times34{,}97+0{,}242\times36{,}97=35{,}45\ \mathrm{g\cdot mol^{-1}}}
+  \motscles{nombre de masse, numéro atomique, abondance, mole, Avogadro}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-degenerescence}{Énergie et nombre $\ell$}
+  \nature{propriété}
+  \texte{Un seul électron : l'énergie ne dépend que de $n$. Plusieurs électrons : à $n$ égal, elle augmente avec $\ell$, car un électron $s$ s'approche plus du noyau et subit moins d'écran.}
+  \formule{E_{3s}<E_{3p}<E_{3d}}
+  \texte{Sodium, électron externe : $-5{,}14$, $-3{,}04$, $-1{,}52$ eV. Hydrogène, $n=3$ : $-1{,}51$ eV. La raie jaune du sodium, $589$ nm, est la transition $3p\to3s$.}
+  \dessin{Chimie/atome_niveaux_sodium}
+  \voir{atome-hydrogenoide, atome-klechkowski, atome-slater}
+  \motscles{levée de dégénérescence, effet d'écran, pénétration, sodium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-ionisations-successives}{Ionisations successives}
+  \nature{propriété}
+  \texte{$E_{i,1}<E_{i,2}<\ldots$ : chaque électron quitte un ion plus chargé que le précédent. Un grand saut signale une couche entamée : son rang donne le nombre d'électrons de valence.}
+  \formule{E_{\text{atome}}=-\sum_{k=1}^{Z}E_{i,k}}
+  \texte{Sodium : $5{,}14$ eV, puis $47{,}3$ eV ; un électron de valence.}
+  \dessin{Chimie/atome_ionisations_sodium}
+  \voir{atome-energies, atome-valence}
+  \motscles{énergie d'ionisation, couche, sodium, électrons de valence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Configuration électronique}
+
+\begin{fiche}{atome-klechkowski}{Règle de Klechkowski}
+  \nature{loi}
+  \texte{Dans l'état fondamental d'un atome à plusieurs électrons, les sous-couches se remplissent par $n+\ell$ croissant ; à $n+\ell$ égal, par $n$ croissant.}
+  \formule{\begin{array}{c|c} n+\ell & \text{Ordre de remplissage}\\ \hline 1 & 1s\\ 2 & 2s\\ 3 & 2p,\ 3s\\ 4 & 3p,\ 4s\\ 5 & 3d,\ 4p,\ 5s\\ 6 & 4d,\ 5p,\ 6s\\ 7 & 4f,\ 5d,\ 6p,\ 7s\\ 8 & 5f,\ 6d,\ 7p \end{array}}
+  \dessin{Chimie/atome_klechkowski}
+  \voir{atome-exceptions, atome-configuration-ion}
+  \motscles{Madelung, remplissage, sous-couches, aufbau}
+\end{fiche}
+
+\begin{fiche}{atome-pauli}{Principe d'exclusion de Pauli}
+  \nature{loi}
+  \texte{Deux électrons d'un même atome n'ont jamais leurs quatre nombres quantiques égaux. Une orbitale contient donc au plus deux électrons, de spins opposés.}
+  \motscles{exclusion, électrons appariés, spin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-hund}{Règle de Hund}
+  \nature{loi}
+  \texte{Dans une sous-couche incomplète, les électrons occupent le plus grand nombre d'orbitales possible, avec des spins parallèles.}
+  \dessin{Chimie/atome_hund}
+  \motscles{cases quantiques, électrons célibataires, spins parallèles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-exceptions}{Exceptions à la règle de Klechkowski}
+  \nature{propriété}
+  \texte{Une sous-couche $d$ à demi pleine ou pleine est stabilisée : un électron $s$ y passe, deux pour le palladium.}
+  \colonnes{Élément}{Configuration réelle}{Attendue}
+  \ligne{Chrome, Z = 24}{}{\mathrm{[Ar]}\,3d^5\,4s^1}{$3d^4\,4s^2$}
+  \ligne{Cuivre, Z = 29}{}{\mathrm{[Ar]}\,3d^{10}\,4s^1}{$3d^9\,4s^2$}
+  \ligne{Molybdène, Z = 42}{}{\mathrm{[Kr]}\,4d^5\,5s^1}{$4d^4\,5s^2$}
+  \ligne{Palladium, Z = 46}{}{\mathrm{[Kr]}\,4d^{10}}{$4d^8\,5s^2$}
+  \ligne{Argent, Z = 47}{}{\mathrm{[Kr]}\,4d^{10}\,5s^1}{$4d^9\,5s^2$}
+  \ligne{Or, Z = 79}{}{\mathrm{[Xe]}\,4f^{14}\,5d^{10}\,6s^1}{$5d^9\,6s^2$}
+  \motscles{chrome, cuivre, argent, or, sous-couche demi-pleine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-valence}{Électrons de cœur, électrons de valence}
+  \nature{définition}
+  \texte{Valence : électrons de la couche $n$ la plus grande, et ceux d'une sous-couche $d$ ou $f$ incomplète. Cœur : tous les autres.}
+  \texte{$\mathrm{Fe}$ : $\mathrm{[Ar]}\,3d^6\,4s^2$, huit électrons de valence. $\mathrm{Br}$ : $\mathrm{[Ar]}\,3d^{10}\,4s^2\,4p^5$, sept.}
+  \motscles{couche externe, cœur, liaisons chimiques}
+  \ajout
+\end{fiche}
+
+\Rubrique{Magnétisme}
+
+\begin{fiche}{atome-paramagnetisme}{Moment magnétique de spin}
+  \nature{formule}
+  \formule{\mu=\sqrt{n_c\,(n_c+2)}\;\mu_{\mathrm B}}
+  \avec{$n_c$ nombre d'électrons célibataires ; $\mu_{\mathrm B}=\frac{e\hbar}{2m_e}=9{,}274\cdot10^{-24}\ \mathrm{A\cdot m^2}$ magnéton de Bohr. $n_c=0$ : diamagnétique ; $n_c\geq1$ : paramagnétique.}
+  \texte{$\mathrm{Fe^{3+}}$, $3d^5$ : $n_c=5$, $\mu=5{,}92\,\mu_{\mathrm B}$.}
+  \condition{moment orbital négligeable (ions $3d$).}
+  \dessin{Chimie/atome_magnetisme}
+  \motscles{paramagnétique, diamagnétique, magnéton de Bohr, électrons célibataires}
+  \ajout
+\end{fiche}
+
+\Rubrique{Classification périodique}
+
+\begin{fiche}{atome-rayons}{Rayons ioniques}
+  \nature{formule}
+  \formule{\begin{array}{cc|cc|cc} \text{Ion} & r\ (\mathrm{pm}) & \text{Ion} & r\ (\mathrm{pm}) & \text{Ion} & r\ (\mathrm{pm})\\ \hline \mathrm{Li^+} & 76 & \mathrm{Al^{3+}} & 54 & \mathrm{F^-} & 133\\ \mathrm{Na^+} & 102 & \mathrm{Ti^{4+}} & 61 & \mathrm{Cl^-} & 181\\ \mathrm{K^+} & 138 & \mathrm{Fe^{2+}} & 78 & \mathrm{Br^-} & 196\\ \mathrm{Cs^+} & 167 & \mathrm{Fe^{3+}} & 65 & \mathrm{I^-} & 220\\ \mathrm{Mg^{2+}} & 72 & \mathrm{Cu^{2+}} & 73 & \mathrm{O^{2-}} & 140\\ \mathrm{Ca^{2+}} & 100 & \mathrm{Zn^{2+}} & 74 & \mathrm{S^{2-}} & 184\\ \mathrm{Ba^{2+}} & 135 & \mathrm{Ag^+} & 115 & & \end{array}}
+  \avec{valeurs de Shannon, coordinence $6$ ; fer en haut spin. Le rayon augmente avec la coordinence. De $6$ à $8$ voisins : $+24$ \% pour $\mathrm{Mg^{2+}}$, $+16$ \% pour $\mathrm{Na^+}$, $+4$ \% pour $\mathrm{Cs^+}$.}
+  \dessin{Chimie/atome_rayons}
+  \voir{cristal-ioniques, atome-evolution}
+  \motscles{Shannon, cation, anion, taille des ions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{atome-tableau-periodique}{Tableau périodique}
+  \nature{propriété}
+  \texte{Ligne (période) : valeur de $n$ la plus grande. Colonne (groupe) : même configuration de valence, donc même chimie. Bloc : dernière sous-couche remplie selon Klechkowski.}
+  \texte{Trait magenta : métaux à gauche, non-métaux à droite ; $\mathrm{Si}$, $\mathrm{Ge}$, $\mathrm{As}$, $\mathrm{Sb}$, $\mathrm{Te}$, qui le bordent, sont intermédiaires.}
+  \dessin{Chimie/atome_tableau_periodique}
+  \motscles{Mendeleïev, classification, période, groupe, bloc, métaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-familles}{Familles et ions usuels}
+  \nature{propriété}
+  \colonnes{Famille}{Configuration de valence}{Ion usuel}
+  \ligne{Alcalins, groupe 1 : Li, Na, K}{}{ns^1}{$\mathrm{Na^+}$}
+  \ligne{Alcalino-terreux, groupe 2 : Mg, Ca}{}{ns^2}{$\mathrm{Ca^{2+}}$}
+  \ligne{Métaux de transition, groupes 3 à 12 : Ti, Fe}{}{(n-1)d^x\,ns^2}{Plusieurs : $\mathrm{Fe^{2+}}$, $\mathrm{Fe^{3+}}$}
+  \ligne{Chalcogènes, groupe 16 : O, S, Se}{}{ns^2\,np^4}{$\mathrm{O^{2-}}$}
+  \ligne{Halogènes, groupe 17 : F, Cl, Br, I}{}{ns^2\,np^5}{$\mathrm{Cl^-}$}
+  \ligne{Gaz nobles, groupe 18 : Ne, Ar, Kr}{}{ns^2\,np^6}{Aucun, couche complète}
+  \motscles{alcalins, halogènes, gaz rares, chalcogènes, ions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-evolution}{Évolution dans la classification}
+  \nature{propriété}
+  \texte{Vers la droite, $Z^*$ croît : rayon plus petit, énergie d'ionisation et électronégativité plus grandes.}
+  \texte{Vers le bas, $n$ croît : rayon plus grand, énergie d'ionisation et électronégativité plus petites.}
+  \texte{Ions : un cation est plus petit que son atome, un anion plus gros.}
+  \dessin{Chimie/atome_evolution}
+  \dessin{Chimie/atome_ionisation}
+  \voir{atome-slater, atome-energies}
+  \motscles{rayon atomique, tendance, période, énergie d'ionisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-orbitales}{Forme des orbitales}
+  \nature{propriété}
+  \texte{$\ell=0$ : sphère. $\ell=1$ : deux lobes de signes opposés, trois orientations. $\ell=2$ : cinq orbitales, à quatre lobes sauf $d_{z^2}$.}
+  \texte{Une orbitale $(n,\ell)$ a $n-1$ surfaces nodales : $\ell$ angulaires et $n-\ell-1$ sphériques.}
+  \dessin{Chimie/atome_orbitales}
+  \voir{quantique-orbitale-1s, quantique-fonction-onde}
+  \motscles{lobes, surface nodale, s p d, fonction d'onde}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{atome-configuration-methode}{Configuration à partir de $Z$}
+  \nature{méthode}
+  \texte{Partir du gaz noble qui précède, puis remplir dans l'ordre de Klechkowski ; écrire ensuite par $n$ croissant.}
+  \formule{\mathrm{As},\ Z=33\ :\quad \mathrm{[Ar]}\,4s^2\,3d^{10}\,4p^3=\mathrm{[Ar]}\,3d^{10}\,4s^2\,4p^3}
+  \texte{$n$ maximal : période 4. Bloc $p$, $p^3$ : colonne $12+3=15$. Trois électrons célibataires.}
+  \motscles{position dans le tableau, gaz noble, colonne, période}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-configuration-ion}{Configuration d'un cation de métal de transition}
+  \nature{méthode}
+  \texte{Les électrons partent d'abord de la sous-couche de $n$ le plus grand : $4s$ avant $3d$, bien que $4s$ se soit remplie la première.}
+  \formule{\mathrm{Fe}\,:\,\mathrm{[Ar]}\,3d^6\,4s^2\ \to\ \mathrm{Fe^{2+}}\,:\,\mathrm{[Ar]}\,3d^6\ \to\ \mathrm{Fe^{3+}}\,:\,\mathrm{[Ar]}\,3d^5}
+  \motscles{ion, fer, 4s avant 3d, ionisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{atome-slater-exemple}{Charge effective du sodium et du carbone}
+  \nature{méthode}
+  \texte{Compter les autres électrons par groupe, en partant de l'électron de valence.}
+  \formule{\mathrm{Na},\ 3s\ :\quad Z^*=11-(8\times0{,}85+2\times1)=2{,}20}
+  \formule{\mathrm{C},\ 2p\ :\quad Z^*=6-(3\times0{,}35+2\times0{,}85)=3{,}25}
+  \motscles{Slater, écran, exemple, sodium, carbone}
+  \ajout
+\end{fiche}

@@ -1,0 +1,76 @@
+% Le livre : couverture, page d'éditeur, sommaires, parties, index. Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% Couverture et serpentin : ceux de « Conduite agentique », du même auteur, même licence.
+% Lu après Settings/Fiches, par outils/compiler.py, qui donne \livreversion, \livredate, \livrefiches, \livreformules, \livredessins, \livrenotes.
+\usepackage{titletoc,multicol,fancyvrb}
+\newcommand{\livretitre}{Mordicus}\newcommand{\livreadresse}{https://github.com/luyi-louis/mordicus}\newcommand{\livredepotdessins}{https://github.com/luyi-louis/tikz-drawing-bank}
+\definecolor{anthracite}{HTML}{111214}\definecolor{clair}{HTML}{ECECEA}\definecolor{encre}{HTML}{16181D}\definecolor{encregris}{HTML}{6B6F78}
+\hypersetup{pdftitle={\livretitre}, pdfauthor={ℓouis}, bookmarksopen=false, bookmarksdepth=4}
+\newcommand{\serpentin}{\tikz{\draw[encre, decorate, decoration={snake, amplitude=1pt, segment length=7.5pt}] (0pt,12pt) arc (90:420:12pt);
+  \fill[encre, rotate around={150:(6pt,10.39pt)}] (6pt,10.39pt) ellipse (4pt and 2pt);}}
+\newcommand{\Couverture}{\thispagestyle{empty}\null\begin{tikzpicture}[remember picture, overlay]
+  \fill[anthracite] (current page.south west) rectangle (current page.north east);
+  \coordinate (titre) at ([xshift=5.6cm, yshift=8.4cm]current page.south west);
+  \draw[clair, line width=0.5pt] ([xshift=-0.85cm]titre |- current page.north) -- ([xshift=-0.85cm]titre);
+  \node[anchor=south west, inner sep=0, align=left, text=clair, font=\fontsize{58}{66}\selectfont] at (titre) {\livretitre};
+\end{tikzpicture}\clearpage
+\thispagestyle{empty}\null\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=center, inner sep=0, align=center, text width=11.4cm, text=encre, font=\footnotesize] at (current page.center) {\centering\setlength{\parskip}{1em}%
+    {\normalsize\emph{\livretitre}}\\Formulaire de mathématiques, de physique, de chimie\\et de sciences industrielles\par Version \livreversion\\\livredate\par © 2015-2026 $\ell$ouis\par Licence Apache 2.0\par
+    Ce livre, ses sources et ses dessins peuvent être utilisés, copiés, modifiés et redistribués, y compris dans un cadre commercial, à condition de joindre la licence, de garder les mentions d'origine et de signaler ses modifications. Ils sont fournis en l'état, sans garantie d'aucune sorte.\par
+    Le texte de la licence, seul à faire foi, est à la fin du livre\\et à l'adresse \url{http://www.apache.org/licenses/LICENSE-2.0}.\par
+    Existe aussi en application Android, gratuite et sans connexion :\\\url{\livreadresse}\par
+    Écrit avec l'aide d'une intelligence artificielle, Claude, d'Anthropic. Toutes les formules n'ont pas été vérifiées : voir l'avertissement, page suivante.};
+  \node[anchor=south, inner sep=0] at ([yshift=1.8cm]current page.south) {\serpentin};
+\end{tikzpicture}\clearpage}
+\newcommand{\BoutonSommaire}{\hyperlink{sommaire}{\begin{tikzpicture}[baseline=(s.base)]
+  \node[draw=ftitre, text=ftitre, line width=.5pt, rounded corners=1.5pt, inner xsep=5pt, inner ysep=2.6pt, font=\footnotesize] (s) {\hspace*{3.4mm}Sommaire};
+  \draw[ftitre, line width=.6pt] ([xshift=5pt, yshift=.7mm]s.west) -- ++(2.2mm,0) ([xshift=5pt]s.west) -- ++(2.2mm,0) ([xshift=5pt, yshift=-.7mm]s.west) -- ++(2.2mm,0);
+\end{tikzpicture}}}
+\fancyfoot[L]{\BoutonSommaire}
+\newcommand{\Tete}[2]{\fancyhead[L]{\small\color{fdiscret}#1}\fancyhead[R]{\small\bfseries\color{ftitre}#2}}
+\newcommand{\Page}[1]{\clearpage\Tete{\livretitre}{#1}\phantomsection\addcontentsline{toc}{part}{#1}{\LARGE\bfseries\color{ftitre}#1\par}\vspace{5mm}}
+\newcommand{\Point}[1]{\par\vspace{3.5mm}{\large\bfseries\color{ftitre}#1\par}\vspace{1.2mm}}
+\newcommand{\Prologue}{\begingroup\setlength{\parskip}{.55em}\Page{Avertissement}
+  \Point{Origine du contenu} Ce livre réunit \livrefiches{} fiches. \livrenotes{} sont issues des formulaires de classes préparatoires de l'auteur (2015-2017) et ont été réécrites. Les autres ont été rédigées à sa demande par une intelligence artificielle générative, Claude, d'Anthropic.
+  \Point{Limites de la vérification} Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'intelligence artificielle. L'auteur, dont le domaine est l'optique, n'en a relu qu'une partie. \textbf{Les formules n'ont pas toutes été vérifiées une à une, et des erreurs peuvent subsister.} Avant tout usage qui engage, comme un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.
+  \Point{Signaler une erreur} Les corrections et les suggestions sont bienvenues à l'adresse \url{\livreadresse}, rubrique «~Issues~». Le nom de la fiche et la nature de l'erreur suffisent.
+  \Point{Organisation} Le livre comprend quatre matières : mathématiques, physique, chimie et sciences industrielles. Dans chacune, les chapitres sont classés selon le niveau d'études auquel ils sont habituellement abordés pour la première fois. Lorsqu'une fiche relève d'un autre niveau que son chapitre, celui-ci est indiqué à côté de son nom. Un index alphabétique des fiches figure à la fin.
+  \par\vspace{1mm}{\small\begin{tabular}{@{}ll@{}} \textbf{L1} & licence 1, première année de classe préparatoire\\ \textbf{L2} & licence 2, deuxième année de classe préparatoire\\ \textbf{L3} & licence 3, première année d'école d'ingénieurs\\ \textbf{Master} & master et au-delà\end{tabular}}
+  \Point{Lecture d'une fiche} Chaque fiche énonce un résultat, ses conditions de validité, introduites par «~Si~», puis la signification des symboles et leurs unités, introduites par «~Où~». Dans une rubrique, les formules viennent en premier ; les autres fiches portent leur nature : {\small\bfseries\color{floi}Loi}, {\small\bfseries\color{ftheo}Théorème}, {\small\bfseries\color{fprop}Propriété}, {\small\bfseries\color{fdef}Définition} ou {\small\bfseries\color{fdiscret}Méthode}.
+  \Point{Dessins} Les \livredessins{} dessins sont écrits en \LaTeX{} avec TikZ, à raison d'un fichier par dessin. Leurs sources sont publiées sous licence Apache 2.0 et peuvent être reprises et modifiées. Elles sont réunies, avec d'autres dessins d'optique et d'électronique, dans une banque distincte : \url{\livredepotdessins}.
+  \Point{Application} Les mêmes fiches sont disponibles dans une application Android gratuite, présentée en \hyperlink{application}{annexe, page~\pageref{application}}.
+  \clearpage\endgroup}
+\newcommand{\Ecran}[2]{\begin{minipage}[t]{.31\linewidth}\centering{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.4pt}\fcolorbox{black!35}{white}{\includegraphics[width=\dimexpr\linewidth-1pt]{../docs/images/app/#1}}}\par\vspace{1.5mm}{\footnotesize\color{fdiscret}#2\par}\end{minipage}}
+\newcommand{\Ecrans}[3]{\par\vspace{3mm}\noindent#1\hfill#2\hfill#3\par\vspace{1mm}}
+\newcommand{\Application}{\begingroup\setlength{\parskip}{.55em}\Page{Annexe : l'application}\hypertarget{application}{}\label{application}%
+  Les fiches de ce livre sont également réunies dans une application Android gratuite, publiée sous la même licence. Elle fonctionne sans connexion, sans compte et sans publicité. Elle ne demande aucune permission et ne transmet aucune donnée.
+  \Point{Consulter} Les fiches sont classées par matière, par section et par chapitre, et peuvent être filtrées par niveau d'études. La recherche porte sur les noms, les mots-clés et les lignes des tableaux. Les dessins s'agrandissent en plein écran, et une fiche peut être conservée parmi les favoris.
+  \Ecrans{\Ecran{accueil}{Les matières et leurs sections}}{\Ecran{fiche}{Une fiche et son dessin}}{\Ecran{recherche}{La recherche}}
+  \clearpage
+  \Point{S'exercer} Un concours se compose en choisissant les chapitres, les niveaux d'études et la difficulté. Il s'agit de corriger ou de compléter une formule, de choisir une courbe ou un schéma, d'estimer un ordre de grandeur, de vérifier une homogénéité ou de trouver le mot juste. Un indice, toujours un dessin, peut être demandé ; la bonne réponse vaut alors un demi-point. Cette partie est un prototype : \livreexercices{} exercices, répartis en \livresectionsexercices{} chapitres. Le ton des commentaires est volontairement mordant.
+  \Ecrans{\Ecran{concours}{La composition d'un concours}}{\Ecran{question}{Une question et son indice}}{\Ecran{resultat}{Le résultat}}
+  \clearpage
+  \Point{Suivre ses progrès} Les réponses sont conservées sur le téléphone, et nulle part ailleurs. L'analyse présente les résultats par matière et par chapitre, et permet de reprendre les questions manquées. L'historique peut être effacé à tout moment.
+  \Ecrans{\Ecran{analyse}{L'analyse des résultats}}{\Ecran{erreurs}{Les questions manquées}}{\Ecran{sombre}{Le thème sombre}}
+  \Point{Installer} L'application est distribuée à l'adresse \url{\livreadresse}, rubrique «~Releases~», avec son code source. Android demande alors d'autoriser l'installation d'une application téléchargée hors de sa boutique. Une version de ce livre au format PDF est disponible au même endroit.
+  \clearpage\endgroup}
+% dessins déjà compilés par outils/compiler.py : \dessinfait{nom}{fichier}{page}
+\newcommand{\dessinfait}[3]{\expandafter\gdef\csname dessin@#1\endcsname{\includegraphics[page=#3]{#2}}}
+\RenewDocumentCommand{\MettreDessin}{mm}{{\centering\adjustbox{max width=#1}{\ifcsname dessin@#2\endcsname\csname dessin@#2\endcsname\else\input{Figures/#2}\fi}\par}\vspace{3pt}}
+% sommaires : matière, niveau, chapitre
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{part}[0pt]{\addvspace{3.2mm}\bfseries\color{ftitre}}{}{}{\hfill\contentspage}
+\titlecontents{section}[0pt]{\addvspace{1.6mm}\small\bfseries}{}{}{}
+\titlecontents{subsection}[10mm]{\small}{}{}{\titlerule*[2mm]{\textcolor{black!35}{.}}\contentspage}
+\makeatletter\newcommand{\Sommaire}{\clearpage\Tete{\livretitre}{Sommaire}\hypertarget{sommaire}{}{\LARGE\bfseries\color{ftitre}Sommaire\par}\vspace{2mm}\setcounter{tocdepth}{2}\begin{multicols}{2}\raggedcolumns\@starttoc{toc}\end{multicols}}\makeatother
+\newcommand{\livrematiere}{}\newcommand{\livreniveau}{}
+\newcommand{\Matiere}[1]{\clearpage\renewcommand{\livrematiere}{#1}\thispagestyle{empty}\phantomsection\addcontentsline{toc}{part}{#1}\startcontents[matiere]%
+  \null\vspace{.6cm}{\noindent\hspace*{2.2cm}\color{encre}\rule[-4mm]{.5pt}{3.8cm}\hspace{8mm}\fontsize{38}{44}\selectfont #1\par}\vspace{.8cm}
+  \noindent\hspace*{3.1cm}\begin{minipage}{11.6cm}\printcontents[matiere]{}{1}{\setcounter{tocdepth}{2}}\end{minipage}\clearpage}
+\newcommand{\Niveau}[2]{\renewcommand{\livreniveau}{#1}\clearpage\phantomsection\addcontentsline{toc}{section}{#1\enspace{\normalfont\color{fdiscret}#2}}}
+\RenewDocumentCommand{\Formulaire}{mmm}{\clearpage\Tete{#1, \livreniveau, #2}{#3}\phantomsection\addcontentsline{toc}{subsection}{#3}{\LARGE\bfseries\color{ftitre}#3\hfill\normalsize\color{fdiscret}\livreniveau\par}\vspace{2mm}}
+\NewCommandCopy{\RubriqueFeuille}{\Rubrique}\newcounter{livrerubrique}
+\RenewDocumentCommand{\Rubrique}{m}{\RubriqueFeuille{\stepcounter{livrerubrique}\texorpdfstring{}{}\pdfbookmark[3]{#1}{rubrique\thelivrerubrique}#1}}
+\newcommand{\entree}[2]{\par\noindent\hangindent=2.5mm\hyperlink{#1}{#2}\enspace\textcolor{fdiscret}{\pageref{f:#1}}}
+\newcommand{\Licence}{\Page{Licence Apache 2.0}\VerbatimInput[fontsize=\fontsize{6.6}{8}\selectfont]{../LICENSE}}

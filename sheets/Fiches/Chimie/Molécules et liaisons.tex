@@ -1,0 +1,251 @@
+\Formulaire{Chimie}{Structure de la matière}{Molécules et liaisons}
+
+\Rubrique{Géométrie et polarité}
+
+\begin{fiche}[large]{molecule-vsepr}{Géométrie VSEPR}
+  \nature{loi}
+  \texte{Les $m$ atomes liés $\mathrm{X}$ et les $p$ doublets non liants $\mathrm{E}$ de l'atome central $\mathrm{A}$ se repoussent et s'éloignent au plus. Le nom de la géométrie ne décrit que les atomes.}
+  \texte{Un doublet non liant repousse plus qu'une liaison : il referme les angles. Une liaison multiple compte pour une seule direction.}
+  \dessin{Chimie/molecule_vsepr}
+  \voir{molecule-vsepr-methode, molecule-angle-tetraedre}
+  \motscles{Gillespie, AXE, angle, tétraèdre, coudée, répulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-moment-dipolaire}{Moment dipolaire}
+  \nature{formule}
+  \formule{\norme{\vv{p}}=\delta\,e\,d\qquad \vv{p}=\sum_{\text{liaisons}}\vv{p_k}}
+  \formule{\text{caractère ionique}=\delta=\frac{p}{e\,d}}
+  \avec{$\vv{p}$ orienté de $\delta-$ vers $\delta+$ ; $d$ longueur de la liaison ; $1\ \mathrm{D}=3{,}336\cdot10^{-30}\ \mathrm{C\cdot m}$.}
+  \texte{$\mathrm{HCl}$ : $p=1{,}08$ D, $d=127$ pm, donc $\delta=0{,}18$.}
+  \dessin{Chimie/molecule_dipole}
+  \motscles{debye, polaire, apolaire, charge partielle, pourcentage ionique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-liaisons-valeurs}{Longueur et énergie des liaisons}
+  \nature{formule}
+  \formule{\begin{array}{c|cc} \text{Liaison} & d\ (\mathrm{pm}) & D\ (\mathrm{kJ\cdot mol^{-1}})\\ \hline \mathrm{H-H} & 74 & 436\\ \mathrm{C-H} & 109 & 413\\ \mathrm{N-H} & 101 & 391\\ \mathrm{O-H} & 96 & 463\\ \mathrm{C-C} & 154 & 348\\ \mathrm{C=C} & 134 & 612\\ \mathrm{C\equiv C} & 120 & 839\\ \mathrm{C-O} & 143 & 358\\ \mathrm{C=O} & 122 & 745\\ \mathrm{N\equiv N} & 110 & 945\\ \mathrm{O=O} & 121 & 498\\ \mathrm{H-Cl} & 127 & 431\\ \mathrm{Cl-Cl} & 199 & 243 \end{array}}
+  \texte{Valeurs moyennes, à quelques pour cent près d'une molécule à l'autre. Plus une liaison est multiple, plus elle est courte et forte. Écart notable : $\mathrm{C=O}$ vaut $799\ \mathrm{kJ\cdot mol^{-1}}$ dans $\mathrm{CO_2}$, valeur à prendre pour une combustion.}
+  \voir{thermochimie-energies-liaison}
+  \motscles{énergie de dissociation, longueur de liaison, double, triple}
+  \ajout
+\end{fiche}
+
+\Rubrique{Structure de Lewis}
+
+\begin{fiche}{molecule-lewis-compte}{Nombre de doublets, charge formelle}
+  \nature{formule}
+  \texte{Nombre total de doublets d'un édifice de charge $z$ (algébrique) :}
+  \formule{N_d=\frac12\left(\sum_i N_{v,i}-z\right)}
+  \texte{Charge formelle d'un atome ; leur somme vaut $z$ :}
+  \formule{q_f=N_v-(2\,n_{\text{doublets non liants}}+n_{\text{liaisons}})}
+  \avec{$N_v$ nombre d'électrons de valence de l'atome isolé.}
+  \dessin{Chimie/molecule_lewis}
+  \voir{molecule-lewis-methode, atome-valence}
+  \motscles{Lewis, doublet, charge formelle, électrons de valence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-octet}{Règles du duet et de l'octet}
+  \nature{loi}
+  \texte{Dans un édifice stable, $\mathrm{H}$ s'entoure de $2$ électrons, $\mathrm{C}$, $\mathrm{N}$, $\mathrm{O}$, $\mathrm{F}$ de $8$, jamais plus.}
+  \texte{Lacunes possibles : $\mathrm{BF_3}$, $\mathrm{AlCl_3}$ (6 électrons autour de $\mathrm{B}$, $\mathrm{Al}$). À partir de la troisième période, l'octet peut être dépassé : $\mathrm{PCl_5}$, $\mathrm{SF_6}$.}
+  \motscles{octet, duet, lacune électronique, hypervalence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{molecule-mesomerie}{Mésomérie}
+  \nature{définition}
+  \texte{Quand plusieurs schémas de Lewis ne diffèrent que par la place des électrons, la molécule réelle est leur moyenne pondérée : aucune forme n'existe seule. Poids fort : octets respectés, peu de charges, charge négative sur l'atome le plus électronégatif.}
+  \texte{Ion carbonate : trois formes équivalentes, donc trois liaisons égales, de longueur $128$ pm, entre $\mathrm{C-O}$ et $\mathrm{C=O}$, et une charge $-\frac23$ par oxygène.}
+  \dessin{Chimie/molecule_mesomerie}
+  \motscles{résonance, forme limite, délocalisation, carbonate}
+  \ajout
+\end{fiche}
+
+\Rubrique{Interactions entre molécules}
+
+\begin{fiche}{molecule-van-der-waals}{Forces de van der Waals}
+  \nature{formule}
+  \texte{Trois énergies attractives en $1/r^6$, moyennées sur les orientations :}
+  \colonnes{Interaction}{Énergie}{Entre}
+  \ligne{Keesom}{}{-\frac{2\,p_1^2\,p_2^2}{3\,(4\pi\varepsilon_0)^2\,k_{\mathrm B}T\,r^6}}{Deux dipôles permanents}
+  \ligne{Debye}{}{-\frac{p_1^2\,\alpha'_2+p_2^2\,\alpha'_1}{4\pi\varepsilon_0\,r^6}}{Un dipôle permanent et un dipôle induit}
+  \ligne{London}{}{-\frac32\,\frac{I_1I_2}{I_1+I_2}\,\frac{\alpha'_1\,\alpha'_2}{r^6}}{Deux dipôles instantanés ; existe toujours, domine le plus souvent}
+  \avec{$\alpha'=\frac{\alpha}{4\pi\varepsilon_0}$ volume de polarisabilité, en $\mathrm{m^3}$ ; $I$ énergie d'ionisation. Ordre de grandeur : $0{,}1$ à $10\ \mathrm{kJ\cdot mol^{-1}}$.}
+  \condition{$p_1p_2/(4\pi\varepsilon_0r^3)\ll k_{\mathrm B}T$ pour Keesom.}
+  \dessin[.85\linewidth]{Chimie/molecule_vdw}
+  \niveau{L2}
+  \motscles{Keesom, Debye, London, dispersion, polarisabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-lennard-jones}{Potentiel de Lennard-Jones}
+  \nature{formule}
+  \formule{E_p(r)=4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12}-\left(\frac{\sigma}{r}\right)^{6}\right]}
+  \formule{E_p(\sigma)=0\qquad r_0=2^{1/6}\,\sigma\qquad E_p(r_0)=-\varepsilon}
+  \avec{$\varepsilon$ profondeur du puits ; $\sigma$ distance de contact. Argon : $\sigma=340$ pm, $\varepsilon/k_{\mathrm B}=120$ K.}
+  \texte{Attraction en $1/r^6$ de van der Waals, répulsion des nuages électroniques à courte distance.}
+  \dessin{Chimie/molecule_lennard_jones}
+  \niveau{L2}
+  \motscles{puits de potentiel, attraction, répulsion, distance d'équilibre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-solvants}{Solvants}
+  \nature{formule}
+  \formule{\begin{array}{c|ccc} \text{Solvant} & \varepsilon_r & \mu\ (\mathrm{D}) & \text{Protique}\\ \hline \text{Eau} & 78 & 1{,}85 & \text{oui}\\ \text{Méthanol} & 33 & 1{,}70 & \text{oui}\\ \text{Éthanol} & 24 & 1{,}69 & \text{oui}\\ \text{DMSO} & 47 & 3{,}96 & \text{non}\\ \text{DMF} & 37 & 3{,}82 & \text{non}\\ \text{Acétone} & 21 & 2{,}88 & \text{non}\\ \text{Dichlorométhane} & 8{,}9 & 1{,}60 & \text{non}\\ \text{Éther éthylique} & 4{,}3 & 1{,}15 & \text{non}\\ \text{Toluène} & 2{,}4 & 0{,}36 & \text{non}\\ \text{Cyclohexane} & 2{,}0 & 0 & \text{non} \end{array}}
+  \texte{Polaire ($\mu\neq0$) : il solvate les ions. Dispersant ($\varepsilon_r\geq15$, environ) : il les sépare, leur attraction est divisée par $\varepsilon_r$. Protique : il donne des liaisons hydrogène.}
+  \texte{Un solide ionique ou polaire se dissout dans un solvant polaire, un solide apolaire dans un solvant apolaire.}
+  \avec{à $25\ ^\circ\mathrm{C}$ ; $\varepsilon_r$ permittivité relative.}
+  \dessin{Chimie/molecule_solvatation}
+  \voir{molecule-liaison-hydrogene, solution-partage}
+  \motscles{permittivité, protique, aprotique, solvatation, solubilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-liaison-hydrogene}{Liaison hydrogène}
+  \nature{propriété}
+  \texte{Un $\mathrm{H}$ porté par $\mathrm{F}$, $\mathrm{O}$ ou $\mathrm{N}$ s'aligne avec un doublet non liant d'un autre $\mathrm{F}$, $\mathrm{O}$ ou $\mathrm{N}$. Énergie : $10$ à $40\ \mathrm{kJ\cdot mol^{-1}}$.}
+  \texte{Conséquences : températures d'ébullition élevées de $\mathrm{H_2O}$, $\mathrm{HF}$, $\mathrm{NH_3}$ ; glace moins dense que l'eau ; miscibilité des alcools avec l'eau.}
+  \dessin{Chimie/molecule_liaison_hydrogene}
+  \dessin{Chimie/molecule_ebullition}
+  \motscles{pont hydrogène, eau, température d'ébullition, alcool}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-types-liaisons}{Ordres de grandeur des liaisons}
+  \nature{propriété}
+  \colonnes{Liaison}{Énergie, en $\mathrm{kJ\cdot mol^{-1}}$}{Origine}
+  \ligne{Covalente}{}{150\text{ à }1100}{Électrons partagés, dirigée}
+  \ligne{Ionique}{}{600\text{ à }4000}{Attraction entre ions ; énergie du réseau}
+  \ligne{Métallique}{}{100\text{ à }850}{Électrons délocalisés dans tout le métal}
+  \ligne{Hydrogène}{}{10\text{ à }40}{Dipôle et doublet non liant, dirigée}
+  \ligne{Van der Waals}{}{0{,}1\text{ à }10}{Dipôles permanents, induits, instantanés}
+  \avec{à comparer à $RT=2{,}5\ \mathrm{kJ\cdot mol^{-1}}$ à $298$ K.}
+  \motscles{covalente, ionique, métallique, énergie de liaison}
+  \ajout
+\end{fiche}
+
+\Rubrique{Orbitales moléculaires}
+
+\begin{fiche}{molecule-om-h2}{Deux orbitales identiques}
+  \nature{formule}
+  \formule{\psi_\pm=\frac{\psi_A\pm\psi_B}{\sqrt{2\,(1\pm S)}}\qquad E_\pm=\frac{\alpha\pm\beta}{1\pm S}}
+  \formule{i_l=\frac{n_l-n_{al}}{2}}
+  \avec{$\alpha=\langle\psi_A|H|\psi_A\rangle$, $\beta=\langle\psi_A|H|\psi_B\rangle<0$, $S=\langle\psi_A|\psi_B\rangle$ recouvrement ; $n_l$, $n_{al}$ électrons dans les orbitales liantes et antiliantes ; $i_l$ indice de liaison.}
+  \texte{L'antiliante est plus déstabilisée que la liante n'est stabilisée : $\mathrm{He_2}$ n'existe pas.}
+  \dessin{Chimie/molecule_om_h2}
+  \niveau{L2}
+  \motscles{LCAO, CLOA, liante, antiliante, indice de liaison, dihydrogène}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-om-heteronucleaire}{Deux orbitales d'énergies différentes}
+  \nature{formule}
+  \formule{E_\pm=\frac{\alpha_A+\alpha_B}{2}\mp\sqrt{\left(\frac{\alpha_A-\alpha_B}{2}\right)^2+\beta^2}}
+  \texte{$E_+$ liante, $E_-$ antiliante. La liante ressemble à l'orbitale la plus basse, celle de l'atome le plus électronégatif ; l'antiliante à l'autre.}
+  \condition{recouvrement négligé, $S=0$. L'interaction est forte si les énergies sont proches (écart inférieur à environ $12$ eV) et les symétries compatibles.}
+  \dessin{Chimie/molecule_om_hetero}
+  \niveau{L2}
+  \motscles{hétéronucléaire, HF, CO, interaction, polarisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-om-diatomiques}{Molécules diatomiques de la deuxième période}
+  \nature{formule}
+  \formule{\begin{array}{c|ccc} \text{Molécule} & i_l & d\ (\mathrm{pm}) & \text{Magnétisme}\\ \hline \mathrm{Li_2} & 1 & 267 & \text{dia}\\ \mathrm{B_2} & 1 & 159 & \text{para}\\ \mathrm{C_2} & 2 & 124 & \text{dia}\\ \mathrm{N_2} & 3 & 110 & \text{dia}\\ \mathrm{CO} & 3 & 113 & \text{dia}\\ \mathrm{NO} & 2{,}5 & 115 & \text{para}\\ \mathrm{O_2} & 2 & 121 & \text{para}\\ \mathrm{F_2} & 1 & 141 & \text{dia} \end{array}}
+  \texte{Jusqu'à $\mathrm{N_2}$, les orbitales $2s$ et $2p$ se mêlent : $\pi_{2p}$ passe sous $\sigma_{2p}$.}
+  \dessin{Chimie/molecule_om_diatomiques}
+  \niveau{L2}
+  \motscles{dioxygène, diazote, paramagnétisme, diagramme d'orbitales}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-huckel}{Méthode de Hückel}
+  \nature{formule}
+  \texte{$N$ orbitales $p$ parallèles, une par carbone. Chaîne ouverte, puis cycle :}
+  \formule{E_k=\alpha+2\beta\cos\frac{k\pi}{N+1}\qquad k=1,\ldots,N}
+  \formule{E_k=\alpha+2\beta\cos\frac{2k\pi}{N}\qquad k=0,\ldots,N-1}
+  \avec{$\alpha$, $\beta<0$ constants, recouvrement négligé, seuls les voisins interagissent. Éthène : $\alpha\pm\beta$ ; butadiène : $\alpha\pm1{,}618\,\beta$, $\alpha\pm0{,}618\,\beta$.}
+  \texte{Aromaticité : cycle plan à $4q+2$ électrons délocalisés ; benzène, $q=1$.}
+  \dessin{Chimie/molecule_huckel}
+  \niveau{L3}
+  \motscles{Hückel, aromatique, benzène, butadiène, électrons pi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-sigma-pi}{Recouvrements $\sigma$ et $\pi$}
+  \nature{définition}
+  \texte{$\sigma$ : recouvrement axial, symétrie autour de l'axe de la liaison. $\pi$ : recouvrement latéral, plan nodal qui contient l'axe ; plus faible, il empêche la rotation.}
+  \texte{Liaison simple : une $\sigma$ ; double : une $\sigma$ et une $\pi$ ; triple : une $\sigma$ et deux $\pi$.}
+  \dessin{Chimie/molecule_recouvrement}
+  \motscles{sigma, pi, liaison double, rotation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Hybridation}
+
+\begin{fiche}{molecule-hybridation}{Orbitales hybrides du carbone}
+  \nature{propriété}
+  \colonnes{Hybridation}{Directions}{Exemple}
+  \ligne{Digonale}{sp}{2\text{ à }180^\circ,\text{ reste 2 orbitales }p}{Éthyne $\mathrm{C_2H_2}$}
+  \ligne{Trigonale}{sp^2}{3\text{ à }120^\circ,\text{ reste 1 orbitale }p}{Éthène $\mathrm{C_2H_4}$}
+  \ligne{Tétragonale}{sp^3}{4\text{ à }109{,}5^\circ}{Méthane $\mathrm{CH_4}$}
+  \dessin[.65\linewidth]{Chimie/molecule_hybrides}
+  \motscles{sp3, sp2, sp, méthane, éthylène, acétylène}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{molecule-lewis-methode}{Écrire un schéma de Lewis}
+  \nature{méthode}
+  \texte{\textbf{1.} Compter les doublets $N_d$. \textbf{2.} Relier les atomes au moins électronégatif, au centre, sauf $\mathrm{H}$. \textbf{3.} Compléter les octets des atomes extérieurs. \textbf{4.} S'il manque des électrons au centre, y rabattre des doublets en liaisons multiples. \textbf{5.} Placer les charges formelles.}
+  \formule{\mathrm{CO_2}\ :\ N_d=\frac{4+2\times6}{2}=8=4\text{ liants}+4\text{ non liants}}
+  \formule{\mathrm{NO_3^-}\ :\ N_d=\frac{5+3\times6+1}{2}=12=4\text{ liants}+8\text{ non liants}}
+  \voir{molecule-lewis-compte}
+  \motscles{étapes, schéma de Lewis, nitrate, dioxyde de carbone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-vsepr-methode}{Trouver la géométrie d'une molécule}
+  \nature{méthode}
+  \texte{\textbf{1.} Schéma de Lewis. \textbf{2.} Compter $m$ voisins et $p$ doublets non liants de l'atome central. \textbf{3.} $m+p$ donne la figure : $2$ droite, $3$ triangle, $4$ tétraèdre, $5$ bipyramide, $6$ octaèdre. \textbf{4.} Effacer les doublets non liants ; à $m+p=5$, ils occupent d'abord le plan équatorial.}
+  \texte{$\mathrm{H_2O}$ : $m=2$, $p=2$, type $\mathrm{AX_2E_2}$, tétraèdre à deux sommets vides : molécule coudée, $104{,}5^\circ$ au lieu de $109{,}5^\circ$.}
+  \motscles{étapes, AXE, eau, coudée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-angle-tetraedre}{Angle du tétraèdre régulier}
+  \nature{méthode}
+  \texte{Quatre vecteurs unitaires de somme nulle, par symétrie ; multiplier la somme scalairement par l'un d'eux :}
+  \formule{\vv{u_1}\cdot\sum_{k=1}^{4}\vv{u_k}=1+3\cos\theta=0}
+  \formule{\theta=\arccos\left(-\frac13\right)=109{,}47^\circ}
+  \dessin{Chimie/molecule_tetraedre}
+  \motscles{109 degrés, méthane, produit scalaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-moment-exemple}{Moment dipolaire par somme vectorielle}
+  \nature{méthode}
+  \texte{\textbf{1.} Géométrie de la molécule. \textbf{2.} Un vecteur par liaison ou par substituant. \textbf{3.} Sommer. Eau, angle $104{,}5^\circ$ :}
+  \formule{p=2\,p_{\mathrm{OH}}\cos\frac{104{,}5^\circ}{2}\ \Rightarrow\ p_{\mathrm{OH}}=\frac{1{,}85}{2\times0{,}612}=1{,}51\ \mathrm{D}}
+  \texte{Dichlorobenzènes, $p_0=1{,}69$ D pour un seul chlore :}
+  \formule{\begin{array}{c|ccc} & \text{ortho, }60^\circ & \text{méta, }120^\circ & \text{para, }180^\circ\\ \hline p & p_0\sqrt3 & p_0 & 0\\ \text{Calculé (D)} & 2{,}93 & 1{,}69 & 0\\ \text{Mesuré (D)} & 2{,}50 & 1{,}72 & 0 \end{array}}
+  \voir{molecule-moment-dipolaire}
+  \motscles{eau, benzène, ortho, méta, para, debye}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{molecule-om-exemple}{Indice de liaison des ions de $\mathrm{O_2}$}
+  \nature{méthode}
+  \texte{Garder le diagramme de $\mathrm{O_2}$ ; ôter ou ajouter les électrons dans la dernière orbitale occupée, $\pi^*_{2p}$, antiliante. $n_c$ : électrons célibataires.}
+  \formule{\begin{array}{c|cccc} & \mathrm{O_2^+} & \mathrm{O_2} & \mathrm{O_2^-} & \mathrm{O_2^{2-}}\\ \hline \text{électrons }\pi^*_{2p} & 1 & 2 & 3 & 4\\ i_l & 2{,}5 & 2 & 1{,}5 & 1\\ n_c & 1 & 2 & 1 & 0\\ d\ (\mathrm{pm}) & 112 & 121 & 133 & 149 \end{array}}
+  \texte{Moins d'électrons antiliants : liaison plus courte et plus forte.}
+  \voir{molecule-om-diatomiques, molecule-om-h2}
+  \motscles{superoxyde, peroxyde, dioxygényle, paramagnétisme}
+  \niveau{L2}
+  \ajout
+\end{fiche}

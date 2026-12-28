@@ -1,0 +1,493 @@
+\Formulaire{Physique}{Optique}{Polarisation}
+
+\Rubrique{Vecteurs et matrices de Jones}
+
+\begin{fiche}{polarisation-vecteurs-de-jones}{Vecteurs de Jones}
+  \nature{formule}
+  \formule{\vv{J}=\frac{1}{\sqrt{E_{0x}^2+E_{0y}^2}}\begin{pmatrix}E_{0x}\\E_{0y}\,\e^{-\jj\varphi}\end{pmatrix}}
+  \colonnes{État}{Vecteur de Jones}{$\varphi$}
+  \ligne{Rectiligne selon x}{\text{Selon }x}{\begin{pmatrix}1\\0\end{pmatrix}}{}
+  \ligne{Rectiligne selon y}{\text{Selon }y}{\begin{pmatrix}0\\1\end{pmatrix}}{}
+  \ligne{Rectiligne à l'angle $\theta$}{\text{À l'angle }\theta}{\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix}}{$0$ ou $\pi$}
+  \ligne{Circulaire gauche}{}{\frac{1}{\sqrt2}\begin{pmatrix}1\\-\jj\end{pmatrix}}{$+\pi/2$}
+  \ligne{Circulaire droite}{}{\frac{1}{\sqrt2}\begin{pmatrix}1\\+\jj\end{pmatrix}}{$-\pi/2$}
+  \texte{Un facteur de phase commun ne change pas l'état.}
+  \condition{lumière totalement polarisée.}
+  \avec{convention $\e^{+\jj(\omega t-kz)}$ ; $\varphi$ retard de $E_y$ sur $E_x$ ; gauche : sens trigonométrique, vu par qui reçoit l'onde. Avec $\e^{-\jj\omega t}$, changer $\jj$ en $-\jj$.}
+  \voir{onde-em-polarisation, polarisation-matrices-de-jones}
+  \motscles{vecteur de Jones, circulaire gauche, circulaire droite, rectiligne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-matrices-de-jones}{Matrices de Jones}
+  \nature{formule}
+  \colonnes{Élément}{Matrice}{}
+  \ligne{Polariseur selon x}{\text{Polariseur selon }x}{\begin{pmatrix}1&0\\0&0\end{pmatrix}}{}
+  \ligne{Polariseur à l'angle $\theta$}{\text{Polariseur à }\theta}{\begin{pmatrix}\cos^2\theta&\sin\theta\cos\theta\\\sin\theta\cos\theta&\sin^2\theta\end{pmatrix}}{}
+  \ligne{Lame, axe rapide selon x}{\text{Lame, rapide }x}{\begin{pmatrix}1&0\\0&\e^{-\jj\Gamma}\end{pmatrix}}{}
+  \ligne{Quart d'onde, axe rapide selon x}{\frac{\lambda}{4}\text{, rapide }x}{\begin{pmatrix}1&0\\0&-\jj\end{pmatrix}}{}
+  \ligne{Demi-onde, axe rapide à l'angle $\theta$}{\frac{\lambda}{2}\text{, rapide à }\theta}{\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}}{}
+  \ligne{Rotateur d'angle $\alpha$}{\text{Rotateur de }\alpha}{\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}}{}
+  \texte{Éléments traversés dans l'ordre 1, 2, …, $N$ : le premier est à droite.}
+  \formule{\vv{J'}=M_N\cdots M_2\,M_1\,\vv{J}}
+  \avec{$\Gamma=\frac{2\pi}{\lambda_0}\,(n_l-n_r)\,e$ retard de l'axe lent sur l'axe rapide ; phase commune omise ; $\norme{\vv{J'}}^2$ fraction de l'éclairement transmise.}
+  \voir{polarisation-jones-tourne, onde-em-loi-de-malus}
+  \motscles{polariseur, lame quart d'onde, lame demi-onde, rotateur, calcul matriciel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-jones-tourne}{Élément tourné d'un angle $\theta$}
+  \nature{formule}
+  \formule{M(\theta)=R(\theta)\,M\,R(-\theta)\qquad R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}}
+  \texte{Lame de retard $\Gamma$, axe rapide à l'angle $\theta$ de $x$, à une phase commune près :}
+  \formule{\begin{pmatrix}\cos\frac\Gamma2+\jj\cos2\theta\,\sin\frac\Gamma2&\jj\sin2\theta\,\sin\frac\Gamma2\\\jj\sin2\theta\,\sin\frac\Gamma2&\cos\frac\Gamma2-\jj\cos2\theta\,\sin\frac\Gamma2\end{pmatrix}}
+  \avec{$M$ matrice écrite dans les axes propres de l'élément.}
+  \voir{polarisation-matrices-de-jones}
+  \motscles{matrice de rotation, changement de base, axes propres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-ellipse}{Ellipse de polarisation}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Orientation du grand axe}{}{\tan2\psi=\frac{2\,E_{0x}\,E_{0y}}{E_{0x}^2-E_{0y}^2}\,\cos\varphi}{}
+  \ligne{Ellipticité}{}{\sin2\chi=-\frac{2\,E_{0x}\,E_{0y}}{E_{0x}^2+E_{0y}^2}\,\sin\varphi}{}
+  \ligne{Demi-axes $a\geq b$}{}{a^2+b^2=E_{0x}^2+E_{0y}^2}{}
+  \ligne{Rapport des axes}{}{\frac{b}{a}=\abs{\tan\chi}}{}
+  \texte{$\chi=0$ : rectiligne. $\chi=+45^\circ$ : circulaire droite. $\chi=-45^\circ$ : circulaire gauche.}
+  \avec{$\varphi$ retard de $E_y$ sur $E_x$ ; $\psi$ angle du grand axe avec $x$, $-45^\circ\leq\chi\leq45^\circ$ ; $\cos2\psi$ a le signe de $E_{0x}-E_{0y}$.}
+  \dessin{Physique/polarisation_ellipse}
+  \voir{onde-em-polarisation, polarisation-poincare}
+  \motscles{ellipticité, orientation, grand axe, azimut}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-etats-orthogonaux}{États orthogonaux}
+  \nature{propriété}
+  \formule{J_x^*\,K_x+J_y^*\,K_y=0}
+  \texte{Un élément qui laisse passer l'un arrête l'autre. Deux états orthogonaux n'interfèrent pas, et forment une base : rectilignes croisées, circulaires droite et gauche.}
+  \texte{Une rectiligne à l'angle $\theta$ s'écrit sur les deux circulaires $\vv{D}$ et $\vv{G}$ :}
+  \formule{\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix}=\frac{1}{\sqrt2}\left(\e^{-\jj\theta}\,\vv{D}+\e^{+\jj\theta}\,\vv{G}\right)}
+  \avec{$\vv{J}$ et $\vv{K}$ vecteurs de Jones, $*$ conjugué ; $\vv{D}$, $\vv{G}$ droite et gauche.}
+  \voir{polarisation-rotation, interference-polarisations}
+  \motscles{base circulaire, polarisations croisées, produit scalaire hermitien}
+  \ajout
+\end{fiche}
+
+\Rubrique{Paramètres de Stokes, sphère de Poincaré}
+
+\begin{fiche}{polarisation-stokes}{Paramètres de Stokes}
+  \nature{formule}
+  \colonnes{Paramètre}{Onde polarisée}{Mesure}
+  \ligne{S0}{S_0}{E_{0x}^2+E_{0y}^2}{$\mathcal{E}_{0^\circ}+\mathcal{E}_{90^\circ}$}
+  \ligne{S1}{S_1}{E_{0x}^2-E_{0y}^2}{$\mathcal{E}_{0^\circ}-\mathcal{E}_{90^\circ}$}
+  \ligne{S2}{S_2}{2\,E_{0x}\,E_{0y}\,\cos\varphi}{$\mathcal{E}_{45^\circ}-\mathcal{E}_{-45^\circ}$}
+  \ligne{S3}{S_3}{-2\,E_{0x}\,E_{0y}\,\sin\varphi}{$\mathcal{E}_d-\mathcal{E}_g$}
+  \texte{Après un polariseur à l'angle $\theta$ :}
+  \formule{\mathcal{E}(\theta)=\frac12\left(S_0+S_1\cos2\theta+S_2\sin2\theta\right)}
+  \avec{$\mathcal{E}_\theta$ éclairement après un polariseur à l'angle $\theta$ ; $\mathcal{E}_d$, $\mathcal{E}_g$ parts circulaires droite et gauche. Onde partiellement polarisée : moyennes dans le temps. $S_3$ positif pour la droite ; certains auteurs prennent le signe contraire.}
+  \voir{polarisation-degre, technique-mesurer-stokes}
+  \motscles{S0 S1 S2 S3, vecteur de Stokes, polarimètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-stokes-usuels}{Vecteurs de Stokes usuels}
+  \nature{formule}
+  \colonnes{État}{$(S_0,\,S_1,\,S_2,\,S_3)/S_0$}{}
+  \ligne{Lumière naturelle}{}{(1,\,0,\,0,\,0)}{}
+  \ligne{Rectiligne à 0°}{\text{Rectiligne à }0^\circ}{(1,\,1,\,0,\,0)}{}
+  \ligne{Rectiligne à 90°}{\text{Rectiligne à }90^\circ}{(1,\,-1,\,0,\,0)}{}
+  \ligne{Rectiligne à 45° ou -45°}{\text{Rectiligne à }\pm45^\circ}{(1,\,0,\,\pm1,\,0)}{}
+  \ligne{Rectiligne à l'angle $\theta$}{\text{Rectiligne à }\theta}{(1,\,\cos2\theta,\,\sin2\theta,\,0)}{}
+  \ligne{Circulaire droite}{}{(1,\,0,\,0,\,1)}{}
+  \ligne{Circulaire gauche}{}{(1,\,0,\,0,\,-1)}{}
+  \texte{Faisceaux incohérents superposés : les vecteurs de Stokes s'ajoutent.}
+  \motscles{vecteur de Stokes, lumière naturelle, circulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-degre}{Degré de polarisation}
+  \nature{formule}
+  \formule{p=\frac{\sqrt{S_1^2+S_2^2+S_3^2}}{S_0}\qquad0\leq p\leq1}
+  \texte{$p=1$ : totalement polarisée. $p=0$ : naturelle. Mélange de naturelle et de rectiligne, avec un polariseur tournant :}
+  \formule{p=\frac{\mathcal{E}_{\max}-\mathcal{E}_{\min}}{\mathcal{E}_{\max}+\mathcal{E}_{\min}}}
+  \texte{Une circulaire donnerait $0$ par cette mesure : elle ne vaut que pour la part rectiligne.}
+  \avec{$p\,S_0$ éclairement de la part polarisée, $(1-p)\,S_0$ celui de la part naturelle.}
+  \voir{polarisation-stokes}
+  \motscles{partiellement polarisée, lumière naturelle, taux de polarisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-poincare}{Sphère de Poincaré}
+  \nature{formule}
+  \formule{\begin{pmatrix}S_1\\ S_2\\ S_3\end{pmatrix}=p\,S_0\begin{pmatrix}\cos2\chi\,\cos2\psi\\\cos2\chi\,\sin2\psi\\\sin2\chi\end{pmatrix}}
+  \texte{Équateur : rectilignes. Pôles : circulaires. Ailleurs : elliptiques. Deux états orthogonaux sont diamétralement opposés. Lumière partiellement polarisée : à l'intérieur ; naturelle : au centre.}
+  \avec{$\psi$ orientation de l'ellipse, $\chi$ ellipticité, $p$ degré de polarisation. Les angles sont doublés : tourner le plan de $90^\circ$ fait faire un demi-tour.}
+  \dessin{Physique/polarisation_poincare}
+  \voir{polarisation-ellipse, polarisation-poincare-trajets}
+  \motscles{sphère, équateur, pôles, représentation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-mueller}{Matrices de Mueller}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Élément}{Matrice}{}
+  \ligne{Polariseur selon x}{\text{Polariseur selon }x}{\frac12\begin{pmatrix}1&1&0&0\\1&1&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}}{}
+  \ligne{Lame, axe rapide selon x}{\text{Lame, rapide }x}{\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&\cos\Gamma&\sin\Gamma\\0&0&-\sin\Gamma&\cos\Gamma\end{pmatrix}}{}
+  \ligne{Rotateur d'angle $\alpha$, matrice R}{\mathcal{R}(\alpha)}{\begin{pmatrix}1&0&0&0\\0&\cos2\alpha&-\sin2\alpha&0\\0&\sin2\alpha&\cos2\alpha&0\\0&0&0&1\end{pmatrix}}{}
+  \ligne{Dépolariseur parfait}{}{\begin{pmatrix}1&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}}{}
+  \ligne{Élément tourné de $\theta$}{\text{Tourné de }\theta}{\mathcal{R}(\theta)\,\mathcal{M}\,\mathcal{R}(-\theta)}{}
+  \formule{S'=\mathcal{M}_N\cdots\mathcal{M}_2\,\mathcal{M}_1\,S}
+  \avec{$S$ colonne des quatre paramètres de Stokes, $\Gamma$ retard de l'axe lent. Jones ajoute des amplitudes ; Mueller des éclairements, donc aussi la lumière partiellement polarisée.}
+  \voir{polarisation-stokes, polarisation-matrices-de-jones}
+  \motscles{matrice 4x4, lumière partiellement polarisée, dépolariseur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-poincare-trajets}{Lames et rotateurs sur la sphère}
+  \nature{propriété}
+  \texte{Une \textbf{lame} de retard $\Gamma$ fait tourner la sphère d'un angle $\Gamma$ autour du diamètre de ses axes propres, dans le sens horaire vu du point de l'axe rapide, placé sur l'équateur à l'angle $2\theta$.}
+  \texte{Un \textbf{rotateur} d'angle $\alpha$ la fait tourner de $+2\alpha$ autour de l'axe des pôles.}
+  \texte{Un \textbf{polariseur} envoie tout état sur le point de son axe, avec la fraction transmise}
+  \formule{\frac{\mathcal{E}}{\mathcal{E}_0}=\cos^2\frac{\Omega}{2}}
+  \condition{lumière incidente totalement polarisée ; $\alpha>0$ dans le sens trigonométrique, face à la lumière.}
+  \avec{$\theta$ angle de l'axe rapide ; $\Omega$ angle, sur la sphère, entre l'état incident et celui du polariseur.}
+  \voir{polarisation-poincare}
+  \motscles{rotation, trajectoire, contrôleur de polarisation, fibre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Biréfringence}
+
+\begin{fiche}{birefringence-polariseurs-croises}{Lame entre deux polariseurs}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Polariseurs}{Éclairement transmis}{}
+  \ligne{Croisés}{}{\frac{\mathcal{E}}{\mathcal{E}_0}=\sin^2 2\alpha\ \sin^2\frac{\pi\,\delta}{\lambda_0}}{}
+  \ligne{Parallèles}{}{\frac{\mathcal{E}}{\mathcal{E}_0}=1-\sin^2 2\alpha\ \sin^2\frac{\pi\,\delta}{\lambda_0}}{}
+  \ligne{Quelconques}{}{\cos^2(\alpha-\beta)-\sin2\alpha\,\sin2\beta\,\sin^2\frac{\pi\,\delta}{\lambda_0}}{}
+  \texte{Lignes neutres parallèles au polariseur, $\alpha=0$ ou $90^\circ$ : extinction. À $45^\circ$ : contraste maximal. Les deux figures, croisés et parallèles, sont complémentaires.}
+  \avec{$\delta=(n_l-n_r)\,e$ ; $\alpha$, $\beta$ angles du polariseur et de l'analyseur avec l'axe rapide ; $\mathcal{E}_0$ éclairement après le polariseur.}
+  \dessin{Physique/birefringence_croises}
+  \voir{birefringence-montage, birefringence-cannelures, interference-teintes-de-newton}
+  \motscles{polariseurs croisés, lignes neutres, lame cristalline, extinction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-epaisseurs}{Épaisseur des lames}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Lame}{Épaisseur}{Quartz, 589 nm, $m=0$}
+  \ligne{Quart d'onde}{}{e=\left(m+\frac14\right)\frac{\lambda_0}{\abs{\Delta n}}}{$16\ \mu\mathrm m$}
+  \ligne{Demi-onde}{}{e=\left(m+\frac12\right)\frac{\lambda_0}{\abs{\Delta n}}}{$32\ \mu\mathrm m$}
+  \ligne{Onde}{}{e=\left(m+1\right)\frac{\lambda_0}{\abs{\Delta n}}}{$65\ \mu\mathrm m$}
+  \texte{Ordre zéro, $m=0$ : peu sensible à la longueur d'onde, à la température et à l'inclinaison. Lame épaisse d'ordre $m$ : ces écarts sont multipliés par $4m+1$ pour une quart d'onde.}
+  \avec{$\Delta n=n_e-n_o$, axe optique dans le plan de la lame ; $m\in\N$.}
+  \voir{onde-em-loi-de-malus, birefringence-valeurs}
+  \motscles{quart d'onde, demi-onde, ordre zéro, ordre multiple, quartz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-indice-extraordinaire}{Indice extraordinaire selon la direction}
+  \nature{formule}
+  \formule{\frac{1}{n(\theta)^2}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2}}
+  \texte{L'onde ordinaire voit $n_o$ dans toutes les directions. Le long de l'axe optique, $\theta=0$, les deux indices sont égaux : pas de biréfringence.}
+  \condition{milieu uniaxe.}
+  \avec{$\theta$ angle entre $\vv{k}$ et l'axe optique. Figure : écart des indices exagéré.}
+  \dessin{Physique/birefringence_indices}
+  \voir{birefringence-valeurs, birefringence-uniaxe}
+  \motscles{ellipsoïde des indices, axe optique, uniaxe, accord de phase}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-valeurs}{Biréfringence des cristaux usuels}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Cristal}{$n_o\qquad\quad n_e$}{$\Delta n=n_e-n_o$}
+  \ligne{Quartz}{}{1{,}5442\quad1{,}5533}{$+0{,}0091$}
+  \ligne{Fluorure de magnésium}{}{1{,}3777\quad1{,}3895}{$+0{,}0118$}
+  \ligne{Rutile}{}{2{,}613\ \ \quad2{,}909}{$+0{,}296$}
+  \ligne{Calcite, spath d'Islande}{\text{Calcite}}{1{,}658\ \ \quad1{,}486}{$-0{,}172$}
+  \ligne{Saphir}{}{1{,}7681\quad1{,}7600}{$-0{,}0081$}
+  \ligne{Niobate de lithium}{}{2{,}300\ \ \quad2{,}214}{$-0{,}086$}
+  \avec{à 589 nm, vers $20\,^\circ\mathrm C$. $\Delta n>0$ : uniaxe positif ; $\Delta n<0$ : négatif.}
+  \voir{birefringence-indice-extraordinaire, indice-valeurs}
+  \motscles{quartz, calcite, spath d'Islande, saphir, niobate de lithium, indices}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-double-refraction}{Double réfraction}
+  \nature{formule}
+  \formule{\tan\rho=\frac{n(\theta)^2}{2}\left(\frac{1}{n_e^2}-\frac{1}{n_o^2}\right)\sin2\theta}
+  \formule{\tan\rho_{\max}=\frac{\abs{n_o^2-n_e^2}}{2\,n_o\,n_e}\quad\text{pour}\quad\tan\theta=\frac{n_e}{n_o}}
+  \texte{Incidence normale : l'ordinaire traverse sans dévier, l'extraordinaire s'écarte de $\rho$ dans le cristal et ressort parallèle, décalé de $e\,\tan\rho$. Calcite : $\rho_{\max}=6{,}3^\circ$, soit $1{,}1\ \mathrm{mm}$ pour $e=1\ \mathrm{cm}$.}
+  \avec{$\theta$ angle entre $\vv{k}$ et l'axe optique, $\rho$ angle entre le rayon et $\vv{k}$. Points : $\vv{E}$ normal à la figure ; flèches : $\vv{E}$ dans la figure.}
+  \dessin{Physique/birefringence_calcite}
+  \voir{birefringence-uniaxe}
+  \motscles{rayon ordinaire, rayon extraordinaire, spath d'Islande, image double, walk-off}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-cannelures}{Cannelures d'une lame épaisse}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Polariseurs}{Longueurs d'onde éteintes}{}
+  \ligne{Croisés}{}{\lambda_m=\frac{\abs{\Delta n}\,e}{m}}{}
+  \ligne{Parallèles}{}{\lambda_m=\frac{\abs{\Delta n}\,e}{m+\frac12}}{}
+  \texte{Lumière blanche : $\abs{\Delta n}\,e$ de quelques micromètres donne un blanc d'ordre supérieur, au spectre cannelé.}
+  \condition{lignes neutres à $45^\circ$ des polariseurs.}
+  \avec{$m$ entier ; $\Delta n$ supposé indépendant de $\lambda_0$.}
+  \voir{michelson-spectre-cannele, technique-mesurer-birefringence}
+  \motscles{spectre cannelé, blanc d'ordre supérieur, lame de quartz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-teinte-sensible}{Teinte sensible}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\delta=565\ \mathrm{nm}}
+  \texte{Entre polariseurs croisés, une lame « pleine onde » éteint le jaune-vert et paraît pourpre. Un retard de quelques nanomètres en plus la fait virer au bleu, en moins au rouge : l'œil voit une biréfringence très faible.}
+  \dessin{Physique/birefringence_teinte_sensible}
+  \voir{interference-teintes-de-newton, birefringence-provoquee}
+  \motscles{pourpre, lame pleine onde, teinte de passage, microscope polarisant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-provoquee}{Biréfringence provoquée}
+  \nature{formule}
+  \colonnes{Effet}{Écart d'indice}{Ordre de grandeur}
+  \ligne{Photoélasticité, contrainte}{\text{Contrainte}}{\Delta n=C\,(\sigma_1-\sigma_2)}{verre : $C\approx3\cdot10^{-12}\ \mathrm{Pa^{-1}}$}
+  \ligne{Effet Kerr, champ électrique}{\text{Kerr}}{\Delta n=K\,\lambda_0\,E^2}{nitrobenzène : $K$ de quelques $10^{-12}\ \mathrm{m\cdot V^{-2}}$}
+  \ligne{Effet Pockels longitudinal, KDP}{\text{Pockels}}{\Delta n=n_o^3\,r_{63}\,E}{KDP : $r_{63}=10{,}5\ \mathrm{pm\cdot V^{-1}}$}
+  \texte{Demi-onde par effet Pockels : $V_\pi=\frac{\lambda_0}{2\,n_o^3\,r_{63}}\approx8{,}8\ \mathrm{kV}$ à 633 nm. Entre polariseurs croisés, la pièce contrainte montre ses franges ; la cellule devient un obturateur.}
+  \avec{$\sigma_1$, $\sigma_2$ contraintes principales, en Pa ; $E$ champ électrique, en $\mathrm{V\cdot m^{-1}}$ ; Pockels : champ et lumière selon l'axe optique, cristal sans centre de symétrie.}
+  \voir{birefringence-polariseurs-croises}
+  \motscles{photoélasticimétrie, effet Kerr, effet Pockels, électro-optique, contraintes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-lyot}{Filtre de Lyot}
+  \nature{formule}
+  \niveau{M}
+  \formule{T=\prod_{k=0}^{N-1}\cos^2\left(2^k\,\frac{\Gamma}{2}\right)=\left(\frac{\sin\left(2^N\,\Gamma/2\right)}{2^N\,\sin(\Gamma/2)}\right)^2}
+  \texte{$N$ lames d'épaisseurs $e$, $2e$, $4e$… entre polariseurs parallèles, lignes neutres à $45^\circ$ : la plus épaisse donne la finesse, la plus mince l'écart entre les bandes. Même loi qu'un réseau de $2^N$ traits.}
+  \avec{$\Gamma=\frac{2\pi}{\lambda_0}\,\abs{\Delta n}\,e$ pour la lame la plus mince ; polariseurs parfaits.}
+  \dessin{Physique/birefringence_lyot}
+  \voir{reseau-eclairement, birefringence-polariseurs-croises}
+  \motscles{filtre biréfringent, filtre interférentiel, accordable, soleil}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{birefringence-montage}{Montage de la lame entre polariseurs}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Le polariseur donne deux composantes de même phase, l'une sur chaque ligne neutre ; la lame retarde la lente ; l'analyseur les ramène sur une même direction, où elles interfèrent. Sans polariseur ou sans analyseur : aucune interférence visible.}
+  \dessin{Physique/polarisation_montage_lame}
+  \voir{birefringence-polariseurs-croises, interference-polarisations}
+  \motscles{analyseur, axe rapide, axe lent, interférences en lumière polarisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-effet-des-lames}{Effet des lames demi-onde et quart d'onde}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{\textbf{Demi-onde} : la rectiligne passe à la direction symétrique par rapport aux lignes neutres, elle tourne de $2\theta$ ; une circulaire change de sens.}
+  \texte{\textbf{Quart d'onde} : une rectiligne à l'angle $\theta$ de l'axe rapide devient une ellipse d'axes portés par les lignes neutres, de rapport $\abs{\tan\theta}$ ; un cercle si $\theta=45^\circ$. Inversement, elle rend rectiligne une circulaire ou une ellipse dont les axes sont sur ses lignes neutres.}
+  \avec{figure : entrée en tirets, sortie en trait plein, $\theta=33^\circ$.}
+  \dessin{Physique/polarisation_lames}
+  \voir{onde-em-loi-de-malus, technique-produire-circulaire}
+  \motscles{symétrie, rotation du plan, circulaire, lignes neutres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{birefringence-uniaxe}{Milieu uniaxe}
+  \nature{définition}
+  \texte{Milieu anisotrope à une direction privilégiée, l'\textbf{axe optique}. Dans une direction $\vv{k}$ donnée, seules deux polarisations rectilignes se propagent sans se déformer :}
+  \texte{l'\textbf{ordinaire}, perpendiculaire à l'axe optique et à $\vv{k}$, d'indice $n_o$ ; l'\textbf{extraordinaire}, dont $\vv{D}$ est dans le plan de l'axe optique et de $\vv{k}$, d'indice $n(\theta)$ entre $n_o$ et $n_e$.}
+  \texte{\textbf{Lignes neutres} d'une lame : ces deux directions, l'axe rapide étant celui du plus petit indice.}
+  \voir{birefringence-indice-extraordinaire}
+  \motscles{anisotrope, axe optique, ordinaire, extraordinaire, lignes neutres}
+  \ajout
+\end{fiche}
+
+\Rubrique{Polariseurs, réflexion et diffusion}
+
+\begin{fiche}{polarisation-diffusion}{Polarisation par diffusion}
+  \nature{formule}
+  \formule{p(\theta)=\frac{\sin^2\theta}{1+\cos^2\theta}}
+  \texte{Lumière naturelle diffusée par de petites particules : totalement polarisée à $90^\circ$, perpendiculairement au plan de diffusion. Ciel bleu : polarisation la plus forte à $90^\circ$ du Soleil, environ $75\,\%$, car la lumière est diffusée plusieurs fois.}
+  \condition{particules très petites devant $\lambda$ (Rayleigh), une seule diffusion.}
+  \avec{$\theta$ angle entre les directions incidente et diffusée.}
+  \dessin{Physique/polarisation_diffusion_schema}
+  \dessin{Physique/polarisation_diffusion}
+  \voir{onde-em-rayonnement-dipolaire, polarisation-degre}
+  \motscles{ciel bleu, Rayleigh, molécules, lumière diffusée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-pile-de-glaces}{Pile de lames à l'incidence de Brewster}
+  \nature{formule}
+  \formule{R_\perp=\left(\frac{n^2-1}{n^2+1}\right)^2}
+  \formule{ p=\frac{m\,R_\perp}{1+(m-1)\,R_\perp}}
+  \texte{Verre d'indice 1,5 : une face ne réfléchit que $15\,\%$ de la composante normale au plan d'incidence. La lumière réfléchie est polarisée mais faible ; la lumière transmise l'est en partie, $63\,\%$ après 10 lames.}
+  \condition{lames sans absorption, réflexions multiples ajoutées en éclairement.}
+  \avec{$R_\perp$ facteur de réflexion en énergie d'une face, $m$ nombre de lames, $p$ degré de polarisation de la lumière transmise.}
+  \voir{polarisation-brewster}
+  \motscles{pile de glaces, polariseur par transmission, réflexion vitreuse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-polariseurs-usuels}{Polariseurs usuels}
+  \nature{formule}
+  \colonnes{Polariseur}{Principe}{Taux d'extinction}
+  \ligne{Polaroïd}{}{\text{absorbe une direction}}{$10^2$ à $10^4$}
+  \ligne{Grille de fils}{}{\text{réfléchit }\vv{E}\text{ parallèle aux fils}}{$10^2$ à $10^4$}
+  \ligne{Cube séparateur}{}{\text{couches minces à l'incidence de Brewster}}{$10^3$}
+  \ligne{Glan-Taylor, Glan-Thompson, Nicol}{\text{Glan, Nicol}}{\text{réflexion totale d'une des deux ondes}}{$10^5$}
+  \ligne{Wollaston}{}{\text{sépare les deux ondes}}{$10^5$}
+  \avec{taux d'extinction : éclairement transmis polariseurs parallèles, divisé par celui transmis polariseurs croisés. Ordres de grandeur.}
+  \voir{polarisation-wollaston, technique-polariseurs}
+  \motscles{Polaroïd, dichroïsme, Glan, Nicol, cube séparateur, extinction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-wollaston}{Prisme de Wollaston}
+  \nature{formule}
+  \formule{\Delta\approx2\,\abs{n_o-n_e}\,\tan A}
+  \texte{Deux prismes aux axes optiques croisés : l'onde ordinaire dans l'un est extraordinaire dans l'autre. Deux faisceaux sortent, polarisés à angle droit. Calcite, $A=15^\circ$ : $\Delta=5{,}3^\circ$.}
+  \condition{incidence normale, petites déviations.}
+  \avec{$A$ angle des prismes, $\Delta$ angle entre les faisceaux émergents, en rad. Figure : $A=30^\circ$.}
+  \dessin{Physique/polarisation_wollaston}
+  \voir{birefringence-valeurs}
+  \motscles{séparateur de polarisation, prisme biréfringent, analyseur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-rhomboedre}{Rhomboèdre de Fresnel}
+  \nature{formule}
+  \formule{\tan\frac{\Delta\varphi}{2}=\frac{\cos i\,\sqrt{\sin^2 i-1/n^2}}{\sin^2 i}}
+  \texte{Une réflexion totale déphase l'une par rapport à l'autre les composantes parallèle et perpendiculaire au plan d'incidence. Verre $n=1{,}51$ : $45^\circ$ à $i=54{,}6^\circ$ ; deux réflexions font une lame quart d'onde presque indépendante de la longueur d'onde.}
+  \condition{réflexion totale verre-air, $\sin i>1/n$ ; rectiligne incidente à $45^\circ$ du plan d'incidence.}
+  \avec{$i$ angle d'incidence dans le verre, $\Delta\varphi$ déphasage entre les deux composantes pour une réflexion.}
+  \dessin{Physique/polarisation_rhomboedre}
+  \voir{refraction-angle-limite, birefringence-epaisseurs}
+  \motscles{réflexion totale, quart d'onde achromatique, parallélépipède de Fresnel}
+  \ajout
+\end{fiche}
+
+\Rubrique{Pouvoir rotatoire et effet Faraday}
+
+\begin{fiche}{polarisation-rotation}{Pouvoir rotatoire, interprétation de Fresnel}
+  \nature{formule}
+  \formule{\alpha=\frac{\pi\,e}{\lambda_0}\,(n_g-n_d)}
+  \texte{Une rectiligne est la somme d'une circulaire droite et d'une gauche, qui ne vont pas à la même vitesse : à la sortie, leur somme est rectiligne, tournée. Quartz taillé perpendiculairement à l'axe : $21{,}7^\circ$ par millimètre à 589 nm, soit $n_g-n_d=7{,}1\cdot10^{-5}$.}
+  \avec{$\alpha$ compté positif vers la droite, vu par qui reçoit la lumière (dextrogyre), en rad ; $n_d$, $n_g$ indices pour les circulaires droite et gauche.}
+  \dessin{Physique/polarisation_circulaires}
+  \voir{polarisation-biot, polarisation-etats-orthogonaux}
+  \motscles{activité optique, dextrogyre, lévogyre, biréfringence circulaire, quartz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-faraday}{Effet Faraday}
+  \nature{loi}
+  \formule{\beta=V\,B\,L}
+  \colonnes{Milieu}{Constante de Verdet}{Longueur d'onde}
+  \ligne{Eau}{}{V\approx3{,}8\ \mathrm{rad\cdot T^{-1}\cdot m^{-1}}}{589 nm}
+  \ligne{Grenat de terbium et de gallium (TGG)}{\text{TGG}}{V\approx-134\ \mathrm{rad\cdot T^{-1}\cdot m^{-1}}}{633 nm}
+  \ligne{Grenat de terbium et de gallium (TGG), infrarouge}{\text{TGG}}{V\approx-40\ \mathrm{rad\cdot T^{-1}\cdot m^{-1}}}{1064 nm}
+  \texte{Le sens de rotation est fixé par $\vv{B}$, non par le sens de la lumière : pour $V>0$, celui du courant qui crée $\vv{B}$. À 1064 nm, $45^\circ$ demandent 2 cm de TGG dans $1{,}0\ \mathrm T$.}
+  \avec{$\beta$ angle de rotation en rad, $B$ composante du champ magnétique le long du rayon, en T ; $L$ longueur traversée, en m.}
+  \voir{polarisation-isolateur, polarisation-aller-retour}
+  \motscles{rotation magnéto-optique, constante de Verdet, champ magnétique, TGG}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{polarisation-isolateur}{Isolateur optique}
+  \nature{propriété}
+  \texte{Polariseur, rotateur de Faraday de $45^\circ$, polariseur à $45^\circ$. À l'aller, tout passe. Au retour la rotation s'ajoute : la lumière arrive à $90^\circ$ du premier polariseur, qui l'arrête. Il protège un laser des réflexions.}
+  \avec{plans de polarisation dessinés dans un repère fixe, vus toujours du même côté.}
+  \dessin{Physique/polarisation_isolateur}
+  \voir{polarisation-faraday}
+  \motscles{diode optique, non réciproque, retour de lumière, laser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polarisation-aller-retour}{Aller-retour : rotation naturelle ou magnétique}
+  \nature{propriété}
+  \texte{\textbf{Pouvoir rotatoire naturel} (sucre, quartz) : le sens de rotation est lié au sens de la lumière ; après un aller-retour, la rotation s'annule.}
+  \texte{\textbf{Effet Faraday} : il est lié au champ magnétique ; après un aller-retour, la rotation double.}
+  \voir{polarisation-biot, polarisation-faraday}
+  \motscles{réciproque, non réciproque, miroir, activité optique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}[large]{technique-analyser-polarisation}{Analyser une lumière inconnue}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Un polariseur tournant ne distingue pas la circulaire de la naturelle, ni l'elliptique de la partiellement polarisée. Placer devant lui une lame quart d'onde : elle rend rectiligne ce qui était circulaire ou elliptique, et le polariseur trouve alors une extinction.}
+  \texte{Elliptique : orienter une ligne neutre de la lame sur la direction du maximum trouvé d'abord.}
+  \dessin{Physique/polarisation_analyse}
+  \voir{birefringence-effet-des-lames, onde-em-polarisation}
+  \motscles{reconnaître, naturelle, circulaire, elliptique, partiellement polarisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-produire-circulaire}{Obtenir une circulaire}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Polariseur, puis lame quart d'onde dont les lignes neutres sont à $45^\circ$ de sa direction :}
+  \formule{\begin{pmatrix}1&0\\0&-\jj\end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\\pm1\end{pmatrix}=\frac{1}{\sqrt2}\begin{pmatrix}1\\\mp\jj\end{pmatrix}}
+  \texte{Rectiligne à $+45^\circ$ de l'axe rapide : gauche. À $-45^\circ$ : droite. Contrôle : un second polariseur, tourné, ne change plus l'éclairement.}
+  \avec{axe rapide selon $x$.}
+  \voir{polarisation-matrices-de-jones, birefringence-effet-des-lames}
+  \motscles{quart d'onde à 45 degrés, polariseur circulaire, reflets}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-lignes-neutres}{Repérer les lignes neutres d'une lame}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Croiser polariseur et analyseur : extinction. Placer la lame entre les deux, la lumière revient. Tourner la lame jusqu'à retrouver l'extinction : ses lignes neutres sont celles des polariseurs.}
+  \formule{\sin^2 2\alpha=0\ \Leftrightarrow\ \alpha=0^\circ\ \text{ou}\ 90^\circ}
+  \texte{La tourner ensuite de $45^\circ$ donne l'éclairement le plus grand. Pour savoir laquelle est rapide, superposer une lame d'axes connus : axes rapides parallèles, les retards s'ajoutent.}
+  \voir{birefringence-polariseurs-croises}
+  \motscles{axe rapide, axe lent, extinction, lame étalon, compensateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-chaine-jones}{Suivre une polarisation à travers un montage}
+  \nature{méthode}
+  \texte{Prendre pour axes les lignes neutres de la lame, écrire l'entrée, multiplier de droite à gauche, finir par le carré de la norme. Lame de retard $\Gamma$ entre polariseurs croisés, à $45^\circ$ :}
+  \formule{\frac{1}{\sqrt2}\begin{pmatrix}1&-1\end{pmatrix}\begin{pmatrix}1&0\\0&\e^{-\jj\Gamma}\end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\frac{1-\e^{-\jj\Gamma}}{2}}
+  \formule{\frac{\mathcal{E}}{\mathcal{E}_0}=\abs{\frac{1-\e^{-\jj\Gamma}}{2}}^2=\sin^2\frac{\Gamma}{2}}
+  \texte{Projeter sur l'analyseur, c'est faire le produit scalaire avec son vecteur : plus court que sa matrice.}
+  \voir{polarisation-matrices-de-jones, birefringence-polariseurs-croises}
+  \motscles{calcul de Jones, produit de matrices, projection, éclairement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesurer-birefringence}{Mesurer $\Delta n$ par les cannelures}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Lame entre polariseurs croisés, à $45^\circ$, lumière blanche, spectroscope. Deux cannelures $\lambda_a>\lambda_b$ séparées de $q$ intervalles :}
+  \formule{\frac{\abs{\Delta n}\,e}{\lambda_b}-\frac{\abs{\Delta n}\,e}{\lambda_a}=q\ \Rightarrow\ \abs{\Delta n}\,e=\frac{q\,\lambda_a\,\lambda_b}{\lambda_a-\lambda_b}}
+  \texte{Exemple : cannelures à 700 et 500 nm, $q=4$ : $\abs{\Delta n}\,e=7{,}0\ \mu\mathrm m$, soit $e=0{,}77\ \mathrm{mm}$ de quartz.}
+  \voir{birefringence-cannelures, michelson-spectre-cannele}
+  \motscles{spectre cannelé, épaisseur, quartz, spectroscope}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesurer-stokes}{Mesurer les quatre paramètres de Stokes}
+  \nature{méthode}
+  \texte{Quatre éclairements suffisent : polariseur à $0^\circ$, à $90^\circ$, à $45^\circ$, puis polariseur à $45^\circ$ précédé d'une lame quart d'onde d'axe rapide à $0^\circ$, qui ne laisse passer que la circulaire droite.}
+  \texte{Somme et différence des deux premiers : $S_0$ et $S_1$. Puis :}
+  \formule{S_2=2\,\mathcal{E}_{45^\circ}-S_0}
+  \formule{S_3=2\,\mathcal{E}_{d}-S_0}
+  \texte{Contrôle : $S_1^2+S_2^2+S_3^2\leq S_0^2$.}
+  \voir{polarisation-stokes, polarisation-degre}
+  \motscles{polarimétrie, analyseur de polarisation, quatre mesures}
+  \ajout
+\end{fiche}

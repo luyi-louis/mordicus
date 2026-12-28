@@ -1,0 +1,454 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Suites et séries de fonctions}
+
+\Rubrique{Exemples et sommes à connaître}
+
+\begin{fiche}{fonctions-suite-exemples}{Suites qui convergent uniformément}
+  \nature{formule}
+  \colonnes{$f_n(x)$}{$\sup\abs{f_n-f}$}{Uniforme sur}
+  \ligne{Puissance, loin de 1}{x^n}{a^n}{Uniforme sur $[0\,;a]$, $a<1$}
+  \ligne{Puissance fois 1 moins x}{x^n\,(1-x)}{\frac{1}{n+1}\left(\frac{n}{n+1}\right)^{n}\underset{n\to+\infty}{\sim}\frac{1}{\e\,n}}{Uniforme sur $[0\,;1]$}
+  \ligne{Bosse qui s'écrase}{\frac{x}{1+nx^2}}{\frac{1}{2\sqrt n}\quad\text{en }x=\frac{1}{\sqrt n}}{Uniforme sur $\R$}
+  \ligne{Racine, vers la valeur absolue}{\sqrt{x^2+\tfrac{1}{n^2}}}{\frac1n}{Uniforme sur $\R$ ; $f(x)=\abs x$}
+  \ligne{Sinus de plus en plus rapide}{\frac{\sin nx}{n}}{\frac1n}{Uniforme sur $\R$ ; mais $f_n'$ n'a pas de limite}
+  \texte{$f$ est la limite simple, nulle si rien n'est dit.}
+  \voir{serie-fonctions-convergence-uniforme, fonctions-suite-exponentielle, fonctions-suite-non-uniforme}
+  \motscles{limite simple, borne supérieure, valeur absolue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-suite-exponentielle}{Suite $\left(1+\frac xn\right)^n$, vers l'exponentielle}
+  \nature{formule}
+  \formule{\left(1+\frac xn\right)^{n}\xrightarrow[n\to+\infty]{}\e^x}
+  \formule{\e^x-\left(1+\frac xn\right)^{n}\underset{n\to+\infty}{\sim}\frac{x^2\,\e^x}{2n}}
+  \condition{$x$ réel ou complexe, $x\neq0$ pour l'équivalent.}
+  \texte{Uniforme sur $[-a\,;a]$, avec $\sup\abs{f_n-f}\underset{n\to+\infty}{\sim}\frac{a^2\,\e^a}{2n}$ ; ni sur $\R$, ni sur $\R_-$. Pour $x$ réel et $n\geq-x$, la suite croît et reste sous $\e^x$ : de quoi dominer une intégrale.}
+  \dessin{Mathématiques/fonctions_suite_exponentielle}
+  \voir{suite-limites-usuelles, technique-fonctions-gamma, fonctions-suite-exemples}
+  \motscles{intérêts composés, Euler, limite de l'exponentielle, 1 plus x sur n puissance n}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-suite-non-uniforme}{Suites qui ne convergent pas uniformément}
+  \nature{formule}
+  \colonnes{$f_n(x)$}{$\sup\abs{f_n-f}$}{Limite simple}
+  \ligne{Puissance jusqu'à 1}{x^n}{1}{Tend vers $0$ en chaque point de $[0\,;1[$}
+  \ligne{Puissance multipliée par n}{n\,x^n\,(1-x)}{\left(\frac{n}{n+1}\right)^{n+1}\to\frac1\e}{Tend vers $0$ en chaque point de $[0\,;1]$}
+  \ligne{Bosse qui glisse vers zéro}{\frac{nx}{1+n^2x^2}}{\frac12\quad\text{en }x=\frac1n}{Tend vers $0$ en chaque point de $\R$}
+  \ligne{Bosse qui s'en va à l'infini}{\frac{1}{1+(x-n)^2}}{1\quad\text{en }x=n}{Tend vers $0$ en chaque point de $\R$}
+  \texte{Dessin : la troisième ligne. Uniforme sur $[a\,;+\infty[$, $a>0$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_bosse_glissante}
+  \voir{fonctions-refuter-uniforme, fonctions-suite-exemples}
+  \motscles{contre-exemple, bosse glissante, convergence simple, borne supérieure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-serie-exemples}{Séries qui convergent normalement}
+  \nature{formule}
+  \colonnes{$\sum u_n(x)$}{Converge pour}{Normale sur}
+  \ligne{Série géométrique}{\sum x^n}{\abs x<1}{Normale sur $[-a\,;a]$, $a<1$}
+  \ligne{Série en un sur n carré}{\sum\frac{x^n}{n^2}}{\abs x\leq1}{Normale sur $[-1\,;1]$}
+  \ligne{Série de Riemann, zêta}{\sum\frac{1}{n^x}}{x>1}{Normale sur $[a\,;+\infty[$, $a>1$}
+  \ligne{Série d'exponentielles}{\sum\e^{-nx}}{x>0}{Normale sur $[a\,;+\infty[$, $a>0$}
+  \ligne{Lorentziennes, sinus sur n carré}{\sum\frac{1}{n^2+x^2},\ \sum\frac{\sin nx}{n^2}}{x\in\R}{Normale sur $\R$}
+  \texte{Dessin : $\sum x^n$, sommes jusqu'au rang $N$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_geometrique}
+  \voir{serie-fonctions-convergence-normale, fonctions-serie-non-normale}
+  \motscles{domaine de convergence, convergence normale, série géométrique, zêta}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-serie-non-normale}{Séries qui ne convergent pas normalement}
+  \nature{formule}
+  \colonnes{$\sum u_n(x)$}{Converge pour}{Mais}
+  \ligne{Série du logarithme}{\sum\frac{x^n}{n}}{-1\leq x<1}{Uniforme sur $[-1\,;a]$, normale sur $[-a\,;a]$, $a<1$}
+  \ligne{Sinus sur n}{\sum\frac{\sin nx}{n}}{x\in\R}{Uniforme sur $[a\,;2\pi-a]$, $0<a<\pi$ ; jamais normale}
+  \ligne{Alternée}{\sum\frac{(-1)^n}{n+x}}{x>0}{Uniforme sur $]0\,;+\infty[$ ; jamais normale}
+  \ligne{Série de somme discontinue}{\sum x\,\e^{-nx}}{x\geq0}{Normale sur $[a\,;+\infty[$, $a>0$ ; pas uniforme près de $0$}
+  \texte{Dessin : la dernière ligne. La somme vaut $0$ en $0$, mais $\frac{x}{1-\e^{-x}}\to1$ : elle n'y est pas continue.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_somme_discontinue}
+  \voir{fonctions-uniforme-sans-normale, serie-fonctions-continuite}
+  \motscles{contre-exemple, somme discontinue, série alternée, convergence uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-sommes-trigonometriques}{Sommes de sinus et de cosinus}
+  \nature{formule}
+  \colonnes{Série}{Somme}{Valable pour}
+  \ligne{Sinus sur n}{\sum_{n=1}^{+\infty}\frac{\sin nx}{n}}{\frac{\pi-x}{2}}{$0<x<2\pi$}
+  \ligne{Cosinus sur n}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n}}{-\ln\left(2\sin\frac x2\right)}{$0<x<2\pi$}
+  \ligne{Cosinus sur n carré}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n^2}}{\frac{\pi^2}{6}-\frac{\pi x}{2}+\frac{x^2}{4}}{$0\leq x\leq2\pi$}
+  \ligne{Sinus sur n cube}{\sum_{n=1}^{+\infty}\frac{\sin nx}{n^3}}{\frac{\pi^2x}{6}-\frac{\pi x^2}{4}+\frac{x^3}{12}}{$0\leq x\leq2\pi$}
+  \texte{Période $2\pi$. Sommes en $\frac1n$ : tirées de $\ln(1-z)$, $z=\e^{\ii x}$ ; les autres, en intégrant.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_sommes_trigo}
+  \voir{fonctions-sommes-trigonometriques-suite, serie-fourier-signaux, technique-serie-passage-complexe}
+  \motscles{série trigonométrique, polynômes de Bernoulli, logarithme, Fourier, somme exacte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-sommes-trigonometriques-suite}{Sommes trigonométriques alternées, amorties}
+  \nature{formule}
+  \colonnes{Série}{Somme}{Valable pour}
+  \ligne{Sinus alternés}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\sin nx}{n}}{\frac x2}{$\abs x<\pi$}
+  \ligne{Cosinus alternés}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\cos nx}{n}}{\ln\left(2\cos\frac x2\right)}{$\abs x<\pi$}
+  \ligne{Cosinus amortis}{\sum_{n=1}^{+\infty}\frac{r^n\cos nx}{n}}{-\frac12\ln\left(1-2r\cos x+r^2\right)}{$0\leq r<1$}
+  \ligne{Cosinus sur n carré plus a carré}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n^2+a^2}}{\frac{\pi}{2a}\,\frac{\ch\left(a(\pi-x)\right)}{\sh(a\pi)}-\frac{1}{2a^2}}{$0\leq x\leq2\pi$, $a>0$}
+  \texte{Dessin : la troisième, lisse dès que $r<1$ ; $r=1$ redonne le logarithme, infini en $0$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_cosinus_amortis}
+  \voir{fonctions-sommes-trigonometriques, residus-sommes}
+  \motscles{série alternée, amortissement, noyau de Poisson, dent de scie, Fourier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-euler}{Développements d'Euler}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Fonction}{Développement}{}
+  \ligne{Cotangente}{\pi\cotan(\pi x)}{\frac1x+\sum_{n=1}^{+\infty}\frac{2x}{x^2-n^2}}{}
+  \ligne{Inverse du sinus}{\frac{\pi}{\sin(\pi x)}}{\frac1x+\sum_{n=1}^{+\infty}(-1)^n\,\frac{2x}{x^2-n^2}}{}
+  \ligne{Inverse du carré du sinus}{\frac{\pi^2}{\sin^2(\pi x)}}{\sum_{n=-\infty}^{+\infty}\frac{1}{(x-n)^2}}{}
+  \ligne{Tangente}{\pi\tan(\pi x)}{\sum_{n=0}^{+\infty}\frac{8x}{(2n+1)^2-4x^2}}{}
+  \ligne{Cotangente hyperbolique}{\pi\coth(\pi x)}{\frac1x+\sum_{n=1}^{+\infty}\frac{2x}{x^2+n^2}}{}
+  \condition{$x$ réel ou complexe, aucun dénominateur nul.}
+  \texte{Chaque terme ajouté crée les pôles $\pm n$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_cotangente}
+  \voir{residus-sommes, fonctions-produits-infinis}
+  \motscles{cotangente, éléments simples, pôles, Mittag-Leffler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-produits-infinis}{Produits infinis d'Euler et de Wallis}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Fonction}{Produit}{}
+  \ligne{Produit du sinus}{\sin(\pi x)}{\pi x\prod_{n=1}^{+\infty}\left(1-\frac{x^2}{n^2}\right)}{}
+  \ligne{Produit du cosinus}{\cos(\pi x)}{\prod_{n=0}^{+\infty}\left(1-\frac{4x^2}{(2n+1)^2}\right)}{}
+  \ligne{Produit du sinus hyperbolique}{\sh(\pi x)}{\pi x\prod_{n=1}^{+\infty}\left(1+\frac{x^2}{n^2}\right)}{}
+  \ligne{Produit de Wallis}{\frac\pi2}{\prod_{n=1}^{+\infty}\frac{4n^2}{4n^2-1}}{}
+  \condition{$x$ réel ou complexe.}
+  \texte{Un facteur par zéro de la fonction, comme pour un polynôme. Wallis : le premier, en $x=\frac12$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_produit_sinus}
+  \voir{fonctions-euler, fonctions-sommes-trigonometriques}
+  \motscles{Wallis, produit eulérien, factorisation du sinus, zéros}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-noyaux}{Noyaux de Dirichlet, de Fejér, de Poisson}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Noyau}{Expression}{Donne}
+  \ligne{Dirichlet}{D_N=\sum_{n=-N}^{N}\e^{\ii nx}}{\frac{\sin\left(\left(N+\frac12\right)x\right)}{\sin\frac x2}}{Donne la somme partielle $S_N$}
+  \ligne{Fejér}{K_N=\frac1N\sum_{k=0}^{N-1}D_k}{\frac1N\left(\frac{\sin\frac{Nx}{2}}{\sin\frac x2}\right)^{2}}{Donne la moyenne $\sigma_N$ de $S_0,\dots,S_{N-1}$}
+  \ligne{Poisson}{P_r=\sum_{n=-\infty}^{+\infty}r^{\abs n}\,\e^{\ii nx}}{\frac{1-r^2}{1-2r\cos x+r^2}}{Donne $\sum c_n\,r^{\abs n}\,\e^{\ii nx}$}
+  \texte{Tous de moyenne $1$. $K_N$ et $P_r$ sont positifs et se concentrent en $0$ ; $D_N$ change de signe.}
+  \condition{$0\leq r<1$, $N\geq1$.}
+  \voir{fonctions-noyaux-moyenne, reseau-eclairement}
+  \motscles{somme partielle, réseau, Fabry-Perot, somme géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-noyaux-moyenne}{Série de Fourier tronquée, une moyenne glissante}
+  \nature{formule}
+  \niveau{L3}
+  \formule{S_N(x)=\sum_{n=-N}^{N}c_n\,\e^{\ii nx}=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x-s)\,D_N(s)\,\dd s}
+  \texte{De même, $K_N$ donne les moyennes de Fejér, $P_r$ la série amortie $\sum c_n\,r^{\abs n}\,\e^{\ii nx}$. Ces deux noyaux sont positifs : la moyenne reste entre le minimum et le maximum de $f$. $D_N$ change de signe : $S_N$ peut en sortir, c'est le \textbf{phénomène de Gibbs}. Et}
+  \formule{\frac{1}{2\pi}\int_{-\pi}^{\pi}\abs{D_N(s)}\,\dd s\underset{N\to+\infty}{\sim}\frac{4}{\pi^2}\ln N}
+  \texte{n'est pas bornée : la série de Fourier d'une fonction seulement continue peut diverger en un point.}
+  \condition{$f$ de période $2\pi$, continue par morceaux.}
+  \dessin{Mathématiques/fonctions_noyaux}
+  \voir{fonctions-noyaux, fonctions-fejer, serie-fourier-gibbs}
+  \motscles{convolution, constante de Lebesgue, Gibbs, Dirichlet, Fejér, Poisson}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorèmes de convergence}
+
+\begin{fiche}{fonctions-suite-derivation}{Dériver une limite de fonctions}
+  \nature{théorème}
+  \formule{\left(\lim_{n\to+\infty}f_n\right)'=\lim_{n\to+\infty}f_n'}
+  \condition{$f_n$ de classe $\mathcal{C}^1$ sur l'intervalle $I$, $(f_n)$ converge simplement, $(f_n')$ converge uniformément sur tout segment de $I$.}
+  \texte{La limite est alors $\mathcal{C}^1$, et $(f_n)$ converge uniformément sur tout segment. Il suffit même que $f_n(x_0)$ converge en un seul point.}
+  \texte{L'hypothèse porte sur les \textbf{dérivées}. Sur le dessin, $f_n(x)=\sqrt{x^2+\frac{1}{n^2}}$ est de classe $\mathcal{C}^\infty$ et converge uniformément, vers $\abs x$, qui n'est pas dérivable en $0$.}
+  \dessin{Mathématiques/fonctions_racine_limite}
+  \voir{serie-fonctions-derivation, serie-fonctions-continuite}
+  \motscles{classe C1, limite des dérivées, valeur absolue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-uniforme-sans-normale}{Uniforme sans être normale}
+  \nature{théorème}
+  \texte{\textbf{Série alternée.} Si, pour chaque $x$, $(u_n(x))$ décroît vers $0$ :}
+  \formule{\sup_{I}\abs{R_n}\leq\sup_{I}u_{n+1}}
+  \texte{$\sum(-1)^n\,u_n$ converge uniformément dès que ce majorant tend vers $0$. \textbf{Règle d'Abel.} De même pour $\sum u_n\,v_n$, si les sommes partielles de $\sum v_n$ sont bornées :}
+  \formule{\abs{\sum_{k=0}^{n}v_k(x)}\leq M\implies\abs{R_n(x)}\leq2M\,u_{n+1}(x)}
+  \avec{$R_n$ reste de rang $n$ ; $M$ ne dépend ni de $n$ ni de $x$.}
+  \texte{Exemple : $\sum\frac{\sin nx}{n}$ sur $[a\,;2\pi-a]$, avec $M=\frac{1}{\sin(a/2)}$. Aucune convergence normale, pourtant.}
+  \voir{serie-alternees-critere, serie-regle-abel, serie-fonctions-liens}
+  \motscles{majorer le reste, Leibniz, Abel, Dirichlet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-dini}{Théorèmes de Dini}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Sur un \textbf{segment}, la convergence simple devient uniforme si $f_n$ et la limite $f$ sont continues, et si}
+  \texte{\textbf{1.} la suite est monotone : $f_n(x)\leq f_{n+1}(x)$ pour tous $n$ et $x$, ou l'inverse ;}
+  \texte{\textbf{2.} ou chaque fonction $f_n$ est croissante. Il est alors inutile de supposer les $f_n$ continues.}
+  \texte{Les hypothèses comptent toutes : $x^n$ décroît vers $0$ sur $[0\,;1[$, sans convergence uniforme, car l'intervalle est ouvert ; sur $[0\,;1]$, c'est la limite qui n'est plus continue.}
+  \texte{Le second donne la convergence uniforme des fonctions de répartition, si celle de la limite est continue.}
+  \motscles{convergence monotone, segment, fonctions croissantes, répartition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-cauchy-uniforme}{Critère de Cauchy uniforme}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{$(f_n)$ converge uniformément sur $I$ si et seulement si}
+  \formule{\forall\varepsilon>0,\ \exists N,\ \forall p,q\geq N,\quad\sup_{I}\abs{f_p-f_q}\leq\varepsilon}
+  \texte{La limite n'a pas à être connue. Autrement dit, les fonctions continues sur un segment forment un espace \textbf{complet} pour la norme $\sup\abs{f}$ ; il ne l'est pas pour les normes $\int\abs f$ et $\left(\int\abs{f}^2\right)^{1/2}$.}
+  \texte{C'est aussi pourquoi la convergence normale entraîne la convergence uniforme.}
+  \voir{suite-cauchy, fonctions-normes, suite-picard}
+  \motscles{complet, espace de Banach, suite de Cauchy, norme infinie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-fejer}{Théorème de Fejér}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Les moyennes des sommes partielles de Fourier convergent mieux que les sommes elles-mêmes :}
+  \formule{\sigma_N=\frac1N\sum_{k=0}^{N-1}S_k}
+  \formule{\sigma_N=\sum_{n=-N+1}^{N-1}\left(1-\frac{\abs n}{N}\right)c_n\,\e^{\ii nx}}
+  \texte{$f$ \textbf{continue} et périodique : $\sigma_N\to f$ uniformément. La série de Fourier, elle, peut diverger en certains points.}
+  \texte{Saut : $\sigma_N\to\frac{f(x^-)+f(x^+)}{2}$, et $\sigma_N$ reste entre le minimum et le maximum de $f$. Plus de phénomène de Gibbs, mais un front plus mou.}
+  \avec{$S_k=\sum_{n=-k}^{k}c_n\,\e^{\ii nx}$ ; $c_n$ coefficients de Fourier complexes de $f$, de période $2\pi$.}
+  \dessin{Mathématiques/fonctions_fejer}
+  \voir{fonctions-noyaux-moyenne, serie-fourier-dirichlet, serie-fourier-gibbs}
+  \motscles{moyenne de Cesàro, sommes de Fourier, Weierstrass trigonométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-stone-weierstrass}{Théorème de Stone-Weierstrass}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Sur un compact $K$, toute fonction réelle continue est limite uniforme de fonctions de $\mathcal{A}$, si $\mathcal{A}$ est un ensemble de fonctions continues}
+  \texte{\textbf{1.} stable par combinaison linéaire et par produit ;}
+  \texte{\textbf{2.} qui contient les constantes ;}
+  \texte{\textbf{3.} qui sépare les points : pour $x\neq y$, une fonction de $\mathcal{A}$ prend deux valeurs différentes.}
+  \texte{Fonctions complexes : ajouter \textbf{4.} stable par conjugaison. Sans elle, c'est faux : $\overline z$ n'est pas limite uniforme de polynômes en $z$ sur le cercle unité.}
+  \texte{Polynômes sur un segment, polynômes à plusieurs variables sur un compact, polynômes trigonométriques. Dessin : $\abs{2x-1}$ approchée par ses polynômes de Bernstein.}
+  \dessin{Mathématiques/fonctions_bernstein}
+  \voir{serie-fonctions-weierstrass}
+  \motscles{densité, approximation, polynômes trigonométriques, algèbre, Bernstein}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-ascoli}{Théorème d'Ascoli}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{D'une suite de fonctions continues sur un segment, on peut extraire une suite qui converge uniformément si elle est}
+  \texte{\textbf{1.} bornée : $\abs{f_n(x)}\leq M$ pour tous $n$ et $x$ ;}
+  \texte{\textbf{2.} \textbf{équicontinue} : le même $\eta$ sert à toutes les fonctions,}
+  \formule{\forall\varepsilon,\ \exists\eta,\ \forall n,\quad\abs{x-y}\leq\eta\implies\abs{f_n(x)-f_n(y)}\leq\varepsilon}
+  \texte{En pratique, il suffit de dérivées bornées par une même constante. Bornée ne suffit pas : $\sin(nx)$ n'a aucune suite extraite convergente sur $[0\,;2\pi]$.}
+  \voir{suite-bolzano-weierstrass, fonctions-cauchy-uniforme}
+  \motscles{équicontinuité, compacité, suite extraite, Arzelà}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-normes-liens}{Uniforme, quadratique, en moyenne}
+  \nature{propriété}
+  \formule{\norme{f}_1\leq\sqrt{b-a}\;\norme{f}_2\leq(b-a)\,\norme{f}_\infty}
+  \formule{\text{uniforme}\implies\text{quadratique}\implies\text{en moyenne}}
+  \condition{$f$ continue sur le segment $[a\,;b]$. Sur un intervalle non borné, plus aucune implication.}
+  \texte{Réciproques fausses. Triangle de base $\frac2n$ ; dessin, hauteur $1$ :}
+  \formule{\begin{array}{c|ccc}\norme{f_n}_\infty&\norme{f_n}_2&\norme{f_n}_1&\text{converge}\\ \hline n^\alpha&\sqrt{\frac23}\,n^{\alpha-\frac12}&n^{\alpha-1}&\\ 1&\to0&\to0&\text{non uniforme}\\ \sqrt n&\sqrt{\frac23}&\to0&\text{en moyenne}\\ n&\to+\infty&1&\text{simplement}\end{array}}
+  \dessin{Mathématiques/fonctions_triangles}
+  \voir{fonctions-normes, mesure-convergences, lebesgue-lp-inegalites}
+  \motscles{comparer les convergences, normes non équivalentes, triangle, L1, L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-weierstrass-monstre}{Continue partout, dérivable nulle part}
+  \nature{propriété}
+  \niveau{L3}
+  \formule{W(x)=\sum_{n=0}^{+\infty}a^n\cos(b^n\,\pi x)}
+  \condition{$0<a<1$ et $ab\geq1$.}
+  \texte{La convergence est normale, donc $W$ est continue ; elle n'a de dérivée en aucun point. En agrandir un morceau montre toujours autant de détails. Dimension fractale du graphe, $b$ entier : $2+\frac{\ln a}{\ln b}$ ; ici $a=\frac12$, $b=3$, dimension $1{,}37$.}
+  \texte{Une limite uniforme de fonctions dérivables n'est donc pas forcément dérivable.}
+  \dessin{Mathématiques/fonctions_weierstrass_monstre}
+  \voir{serie-fonctions-continuite, serie-fonctions-derivation}
+  \motscles{Weierstrass, fractale, non dérivable, contre-exemple, mouvement brownien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-normes}{Normes d'une fonction sur un segment}
+  \nature{définition}
+  \colonnes{Norme}{Expression}{Convergence}
+  \ligne{Norme infinie, de la convergence uniforme}{\norme{f}_\infty}{\sup_{x\in[a;b]}\abs{f(x)}}{Convergence uniforme}
+  \ligne{Norme quadratique}{\norme{f}_2}{\left(\int_a^b\abs{f(x)}^2\,\dd x\right)^{1/2}}{Convergence quadratique, en énergie}
+  \ligne{Norme de la moyenne}{\norme{f}_1}{\int_a^b\abs{f(x)}\,\dd x}{Convergence en moyenne}
+  \texte{$f_n\to f$ pour une norme si $\norme{f_n-f}\to0$. La convergence simple, elle, ne vient d'aucune norme.}
+  \condition{$f$ continue sur $[a\,;b]$.}
+  \voir{fonctions-normes-liens, lebesgue-lp, variables-normes}
+  \motscles{norme infinie, norme 1, norme 2, écart entre fonctions, énergie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Méthodes}
+
+\begin{fiche}{fonctions-interversions}{Quel théorème pour quel échange}
+  \nature{méthode}
+  \colonnes{But}{Échange}{À vérifier}
+  \ligne{Continuité}{}{\lim_{x\to a}\sum_{n}u_n(x)=\sum_{n}u_n(a)}{$u_n$ continues ; uniforme sur tout segment}
+  \ligne{Limite en une borne}{}{\lim_{x\to b}\sum_{n}u_n(x)=\sum_{n}\lim_{x\to b}u_n(x)}{Uniforme jusqu'à $b$}
+  \ligne{Dériver}{}{\left(\sum_{n}u_n\right)'=\sum_{n}u_n'}{$\sum u_n$ simple, $\sum u_n'$ uniforme sur tout segment}
+  \ligne{Intégrer sur un segment}{}{\int_a^b\sum_{n}u_n=\sum_{n}\int_a^b u_n}{Uniforme sur $[a\,;b]$}
+  \ligne{Intégrer sur un intervalle}{}{\int_I\sum_{n}u_n=\sum_{n}\int_I u_n}{$\sum\int_I\abs{u_n}$ converge, ou $u_n\geq0$ : égalité même infinie}
+  \ligne{Limite d'une intégrale}{}{\lim_{n}\int_I f_n=\int_I\lim_{n}f_n}{$\abs{f_n}\leq\varphi$, $\varphi$ intégrable}
+  \texte{Si $\sum\int_I\abs{u_n}$ diverge : dominer les sommes partielles, ou majorer $\int_I R_n$.}
+  \voir{serie-fonctions-derivation, serie-fonctions-convergence-dominee, lebesgue-monotone}
+  \motscles{interversion, échanger limite et somme, terme à terme, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-etudier-uniforme}{Étudier une convergence uniforme}
+  \nature{méthode}
+  \texte{\textbf{1.} $x$ fixé, $n\to+\infty$ : la limite simple $f$.}
+  \texte{\textbf{2.} $n$ fixé, étudier $x\mapsto\abs{f_n(x)-f(x)}$ : dérivée, tableau de variations, borne supérieure $M_n$.}
+  \texte{\textbf{3.} Uniforme si et seulement si $M_n\to0$. Sans tableau, un majorant de $M_n$ qui tend vers $0$ suffit.}
+  \texte{\textbf{4.} Sinon, recommencer sur un intervalle plus petit, loin du point où le maximum se réfugie.}
+  \texte{Exemple, $f_n(x)=x^n(1-x)$ sur $[0\,;1]$ : maximum en $\frac{n}{n+1}$, donc}
+  \formule{M_n=\frac{1}{n+1}\left(\frac{n}{n+1}\right)^{n}\leq\frac{1}{n+1}\to0}
+  \dessin{Mathématiques/fonctions_sup_ecart}
+  \voir{fonctions-suite-exemples, fonctions-refuter-uniforme}
+  \motscles{tableau de variations, borne supérieure, plan d'étude, maximum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-refuter-uniforme}{Prouver qu'une convergence n'est pas uniforme}
+  \nature{méthode}
+  \colonnes{Outil}{Il suffit que}{}
+  \ligne{Une suite de points}{}{f_n(x_n)-f(x_n)\ \text{ne tende pas vers }0}{}
+  \ligne{La continuité}{}{f_n\ \text{continues},\ f\ \text{discontinue}}{}
+  \ligne{Le terme général d'une série}{}{\sup_I\abs{u_n}\ \text{ne tende pas vers }0}{}
+  \ligne{Les intégrales, sur un segment}{}{\int_a^b f_n\ \text{ne tende pas vers}\int_a^b f}{}
+  \ligne{La limite au bord}{}{u_n(x)\underset{x\to a}{\longrightarrow}\ell_n,\quad\sum\ell_n\ \text{diverge}}{}
+  \ligne{Un paquet du reste}{}{\sum_{k=n+1}^{2n}u_k(x_n)\ \text{ne tende pas vers }0}{}
+  \texte{Exemple : $\sum\frac{x}{n^2+x^2}$ sur $\R_+$, avec $x_n=n$ : le paquet de $n+1$ à $2n$ dépasse $n\cdot\frac{n}{5n^2}=\frac15$.}
+  \voir{fonctions-etudier-uniforme, serie-fonctions-double-limite}
+  \motscles{contre-exemple, suite de points, limite discontinue, minorer le reste}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-etudier-somme}{Étudier une fonction définie par une série}
+  \nature{méthode}
+  \texte{\textbf{1. Domaine} : les $x$ où $\sum u_n(x)$ converge.}
+  \texte{\textbf{2. Continuité, dérivée} : convergence normale sur tout segment, pour $u_n$ puis pour $u_n'$.}
+  \texte{\textbf{3. Variations} : par la monotonie de chaque $u_n$, souvent sans dériver.}
+  \texte{\textbf{4. Limites} : double limite si la convergence est uniforme jusqu'au bord ; sinon, minorer par une somme partielle.}
+  \texte{\textbf{5. Équivalents} : encadrer par une intégrale quand $n\mapsto u_n(x)$ est monotone, ou trouver une relation entre $f(x)$ et $f(x+1)$.}
+  \texte{Exemple, $f(x)=\sum_{n=1}^{+\infty}\frac{1}{n^2+x^2}$ : paire, continue, décroissante sur $\R_+$, et}
+  \formule{f(x)\underset{x\to+\infty}{\sim}\int_0^{+\infty}\frac{\dd t}{t^2+x^2}=\frac{\pi}{2x}}
+  \dessin{Mathématiques/fonctions_somme_lorentziennes}
+  \voir{fonctions-interversions, integrale-comparaison-serie, technique-fonctions-theta}
+  \motscles{plan d'étude, domaine, somme d'une série de fonctions, comparaison série-intégrale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-fonctions-serie-geometrique}{Valeur de $\int_0^{+\infty}\frac{\sin t}{\e^t-1}\,\dd t$}
+  \nature{méthode}
+  \texte{Reconnaître une série géométrique, intégrer terme à terme, reconnaître la somme :}
+  \formule{\frac{1}{\e^t-1}=\sum_{n=1}^{+\infty}\e^{-nt}}
+  \formule{\int_0^{+\infty}\e^{-nt}\sin t\,\dd t=\frac{1}{n^2+1}}
+  \formule{\int_0^{+\infty}\frac{\sin t}{\e^t-1}\,\dd t=\sum_{n=1}^{+\infty}\frac{1}{n^2+1}=\frac{\pi\coth\pi-1}{2}\approx1{,}0767}
+  \texte{Justification : $\abs{\sin t}\leq t$, donc $\int_0^{+\infty}\abs{\e^{-nt}\sin t}\,\dd t\leq\frac{1}{n^2}$, terme d'une série convergente.}
+  \voir{serie-fonctions-integration-intervalle, fonctions-euler}
+  \motscles{intégration terme à terme, série géométrique, cotangente hyperbolique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fonctions-theta}{Équivalent de $\sum\e^{-n^2x}$ en $0$}
+  \nature{méthode}
+  \texte{$t\mapsto\e^{-t^2x}$ décroît : comparer à l'intégrale, puis poser $u=t\sqrt x$.}
+  \formule{\int_0^{+\infty}\e^{-t^2x}\,\dd t\leq\sum_{n=0}^{+\infty}\e^{-n^2x}\leq1+\int_0^{+\infty}\e^{-t^2x}\,\dd t}
+  \formule{\sum_{n=0}^{+\infty}\e^{-n^2x}\underset{x\to0^+}{\sim}\frac12\sqrt{\frac\pi x}}
+  \texte{Avec $q=\e^{-x}$ : $\sum q^{n^2}\underset{q\to1^-}{\sim}\frac12\sqrt{\frac{\pi}{1-q}}$. La formule de Poisson donne bien mieux :}
+  \formule{\sum_{n=-\infty}^{+\infty}\e^{-\pi n^2x}=\frac{1}{\sqrt x}\sum_{n=-\infty}^{+\infty}\e^{-\pi n^2/x}}
+  \texte{L'écart à $\frac12\sqrt{\frac\pi x}+\frac12$ vaut donc environ $\sqrt{\frac\pi x}\;\e^{-\pi^2/x}$ : invisible sur le dessin.}
+  \dessin{Mathématiques/fonctions_theta}
+  \voir{integrale-comparaison-serie, dirac-peigne}
+  \motscles{comparaison série-intégrale, fonction thêta, Jacobi, équivalent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fonctions-alternee}{Somme de $\frac{(-1)^n}{n+x}$}
+  \nature{méthode}
+  \texte{$f(x)=\sum_{n=0}^{+\infty}\frac{(-1)^n}{n+x}$, $x>0$. Décaler l'indice donne une relation, développer $\frac{1}{1+t}$ une intégrale :}
+  \formule{f(x)+f(x+1)=\frac1x}
+  \formule{f(x)=\int_0^1\frac{t^{x-1}}{1+t}\,\dd t}
+  \texte{$f$ décroît, donc $2f(x+1)\leq\frac1x\leq2f(x)$ : l'équivalent en $+\infty$.}
+  \formule{\begin{array}{c|cccc}x&\to0^+&\frac12&1&\to+\infty\\ \hline f(x)&\underset{x\to0^+}{\sim}\frac1x&\frac\pi2&\ln2&\underset{x\to+\infty}{\sim}\frac{1}{2x}\end{array}}
+  \texte{Dessin : $f$ est entre deux sommes partielles successives.}
+  \dessin{Mathématiques/fonctions_alternee}
+  \voir{serie-alternees-critere, fonctions-etudier-somme}
+  \motscles{équation fonctionnelle, série alternée, équivalent, ln 2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fonctions-gamma}{Limite de $\int_0^n\left(1-\frac tn\right)^nt^{x-1}\,\dd t$}
+  \nature{méthode}
+  \texte{La borne dépend de $n$ : prolonger la fonction par $0$ après $n$, puis appliquer la convergence dominée sur $\R_+$. Avec $\ln(1-u)\leq-u$ :}
+  \formule{0\leq\left(1-\frac tn\right)^{n}\leq\e^{-t}\qquad(0\leq t\leq n)}
+  \formule{\int_0^n\left(1-\frac tn\right)^{n}t^{x-1}\,\dd t\xrightarrow[n\to+\infty]{}\Gamma(x)}
+  \texte{$n$ intégrations par parties calculent le membre de gauche, d'où la formule de Gauss :}
+  \formule{\Gamma(x)=\lim_{n\to+\infty}\frac{n!\;n^x}{x\,(x+1)\cdots(x+n)}}
+  \condition{$x>0$.}
+  \dessin{Mathématiques/fonctions_exponentielle_limite}
+  \voir{serie-fonctions-convergence-dominee, integrale-gamma-valeurs}
+  \motscles{convergence dominée, borne variable, Euler, Gauss, prolonger par zéro}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fonctions-xn}{Équivalent de $\int_0^1x^nf(x)\,\dd x$}
+  \nature{méthode}
+  \texte{Seul le voisinage de $x=1$ compte. Poser $t=x^n$, qui fixe le domaine et chasse $n$ dans la fonction, puis dominer :}
+  \formule{n\int_0^1x^n\,f(x)\,\dd x=\int_0^1t^{1/n}\,f\left(t^{1/n}\right)\dd t\xrightarrow[n\to+\infty]{}f(1)}
+  \formule{\int_0^1x^n\,f(x)\,\dd x\underset{n\to+\infty}{\sim}\frac{f(1)}{n}}
+  \condition{$f$ continue sur $[0\,;1]$, donc bornée ; $f(1)\neq0$ pour l'équivalent.}
+  \texte{Si $f$ est de classe $\mathcal{C}^1$, l'intégration par parties donne le même résultat.}
+  \dessin{Mathématiques/fonctions_poids_xn}
+  \voir{serie-fonctions-convergence-dominee, technique-fonctions-laplace}
+  \motscles{changement de variable, concentration, convergence dominée, équivalent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fonctions-laplace}{Méthode de Laplace, et Stirling}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{$\e^{-n\varphi}$ ne compte que près du minimum de $\varphi$ ; y développer $\varphi$ :}
+  \formule{\int_a^b g(t)\,\e^{-n\varphi(t)}\,\dd t\underset{n\to+\infty}{\sim} g(t_0)\,\e^{-n\varphi(t_0)}\sqrt{\frac{2\pi}{n\,\varphi''(t_0)}}}
+  \condition{$t_0\in\left]a\,;b\right[$, $\varphi''(t_0)>0$, $g(t_0)\neq0$ ; $\varphi$ ne revient pas près de $\varphi(t_0)$ loin de $t_0$, même à l'infini ; intégrale absolument convergente pour un certain $n$.}
+  \texte{Minimum au bord $a$ : la moitié si $\varphi'(a)=0$ ; si $\varphi'(a)>0$,}
+  \formule{\int_a^b g(t)\,\e^{-n\varphi(t)}\,\dd t\underset{n\to+\infty}{\sim}\frac{g(a)\,\e^{-n\varphi(a)}}{n\,\varphi'(a)}}
+  \texte{Stirling : dans $n!=\int_0^{+\infty}x^n\,\e^{-x}\,\dd x$, poser $x=n(1+t)$, d'où $\varphi(t)=t-\ln(1+t)$, $t_0=0$, $\varphi''(0)=1$ :}
+  \formule{n!=n^{n+1}\,\e^{-n}\int_{-1}^{+\infty}\e^{-n\varphi(t)}\,\dd t\underset{n\to+\infty}{\sim}\sqrt{2\pi n}\left(\frac n\e\right)^{n}}
+  \dessin{Mathématiques/fonctions_laplace}
+  \voir{suite-stirling, holomorphe-col}
+  \motscles{gaussienne, minimum, asymptotique, factorielle, point col}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fonctions-dilogarithme}{Somme de $\frac{x^n}{n^2}$, le dilogarithme}
+  \nature{méthode}
+  \texte{Dériver ramène à $\ln(1-x)$ ; la primitive ne s'écrit pas avec les fonctions usuelles.}
+  \formule{\operatorname{Li}_2(x)=\sum_{n=1}^{+\infty}\frac{x^n}{n^2}=-\int_0^x\frac{\ln(1-t)}{t}\,\dd t\qquad(\abs x\leq1)}
+  \texte{Une relation se prouve en dérivant, puis en prenant une limite. Ici, la limite en $0$ :}
+  \formule{\operatorname{Li}_2(x)+\operatorname{Li}_2(1-x)=\frac{\pi^2}{6}-\ln x\,\ln(1-x)\qquad(0<x<1)}
+  \formule{\begin{array}{c|c}x&\operatorname{Li}_2(x)\\ \hline 1&\frac{\pi^2}{6}\\ -1&-\frac{\pi^2}{12}\\ \frac12&\frac{\pi^2}{12}-\frac{(\ln2)^2}{2}\end{array}}
+  \voir{technique-serie-deriver-integrer, serie-sommes}
+  \motscles{Li2, Euler, équation fonctionnelle, polylogarithme}
+  \ajout
+\end{fiche}

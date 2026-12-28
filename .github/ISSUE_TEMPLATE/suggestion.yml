@@ -1,0 +1,8 @@
+name: Proposer
+description: Une fiche manquante, un exercice, une idée
+title: "Proposition : "
+labels: [proposition]
+body:
+  - type: textarea
+    attributes: { label: Ta proposition }
+    validations: { required: true }

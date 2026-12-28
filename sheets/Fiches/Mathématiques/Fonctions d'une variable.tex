@@ -1,0 +1,1379 @@
+\Formulaire{Mathématiques}{Analyse}{Fonctions d'une variable}
+
+\Rubrique{Dérivées usuelles}
+
+\begin{fiche}{derivee-usuelles}{Dérivées usuelles}
+  \nature{formule}
+  \colonnes{Fonction}{Dérivée}{Dérivable sur}
+  \ligne{Puissance entière}{x^n}{n\,x^{n-1}}{$\R$, $n\in\N^*$}
+  \ligne{Inverse d'une puissance}{\frac{1}{x^n}}{-\frac{n}{x^{n+1}}}{$\R^*$, $n\in\N^*$}
+  \ligne{Racine carrée}{\sqrt{x}}{\frac{1}{2\sqrt{x}}}{$\left]0\,;+\infty\right[$}
+  \ligne{Puissance réelle}{x^\alpha}{\alpha\,x^{\alpha-1}}{$\left]0\,;+\infty\right[$, $\alpha\in\R$}
+  \ligne{Exponentielle}{\e^x}{\e^x}{$\R$}
+  \ligne{Exponentielle de base a}{a^x}{a^x\ln a}{$\R$, $a>0$}
+  \ligne{Logarithme népérien}{\ln\abs{x}}{\frac{1}{x}}{$\R^*$}
+  \ligne{Logarithme de base a}{\log_a\abs{x}}{\frac{1}{x\ln a}}{$\R^*$, $a>0$, $a\neq1$}
+  \ligne{Sinus}{\sin x}{\cos x}{$\R$}
+  \ligne{Cosinus}{\cos x}{-\sin x}{$\R$}
+  \ligne{Tangente}{\tan x}{1+\tan^2x=\frac{1}{\cos^2x}}{$x\neq\frac{\pi}{2}+k\,\pi$, $k\in\Z$}
+  \ligne{Cotangente}{\cotan x}{-1-\cotan^2x=-\frac{1}{\sin^2x}}{$x\neq k\,\pi$, $k\in\Z$}
+  \ligne{Arcsinus}{\arcsin x}{\frac{1}{\sqrt{1-x^2}}}{$\left]-1\,;1\right[$}
+  \ligne{Arccosinus}{\arccos x}{-\frac{1}{\sqrt{1-x^2}}}{$\left]-1\,;1\right[$}
+  \ligne{Arctangente}{\arctan x}{\frac{1}{1+x^2}}{$\R$}
+  \ligne{Sinus hyperbolique}{\sh x}{\ch x}{$\R$}
+  \ligne{Cosinus hyperbolique}{\ch x}{\sh x}{$\R$}
+  \ligne{Tangente hyperbolique}{\th x}{1-\th^2x=\frac{1}{\ch^2x}}{$\R$}
+  \ligne{Argument sinus hyperbolique}{\operatorname{argsh}x}{\frac{1}{\sqrt{x^2+1}}}{$\R$}
+  \ligne{Argument cosinus hyperbolique}{\operatorname{argch}x}{\frac{1}{\sqrt{x^2-1}}}{$\left]1\,;+\infty\right[$}
+  \ligne{Argument tangente hyperbolique}{\operatorname{argth}x}{\frac{1}{1-x^2}}{$\left]-1\,;1\right[$}
+  \avec{angles en radians.}
+  \motscles{tableau des dérivées, dérivée de ln, dérivée de tan, dérivée de arctan}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivee-composees-usuelles}{Dérivées de composées usuelles}
+  \nature{formule}
+  \colonnes{Fonction}{Dérivée}{Si}
+  \ligne{Puissance de u}{u^\alpha}{\alpha\,u'\,u^{\alpha-1}}{$u>0$ ; $u\neq0$ si $\alpha\in\Z$}
+  \ligne{Inverse de u}{\frac{1}{u}}{-\frac{u'}{u^2}}{$u\neq0$}
+  \ligne{Racine de u}{\sqrt{u}}{\frac{u'}{2\sqrt{u}}}{$u>0$}
+  \ligne{Exponentielle de u}{\e^u}{u'\,\e^u}{}
+  \ligne{Logarithme de u}{\ln\abs{u}}{\frac{u'}{u}}{$u\neq0$}
+  \ligne{Sinus de u}{\sin u}{u'\cos u}{}
+  \ligne{Cosinus de u}{\cos u}{-u'\sin u}{}
+  \ligne{Tangente de u}{\tan u}{\frac{u'}{\cos^2u}}{$\cos u\neq0$}
+  \ligne{Arcsinus de u}{\arcsin u}{\frac{u'}{\sqrt{1-u^2}}}{$\abs{u}<1$}
+  \ligne{Arctangente de u}{\arctan u}{\frac{u'}{1+u^2}}{}
+  \ligne{u puissance v}{u^v}{u^v\left(v'\ln u+v\,\frac{u'}{u}\right)}{$u>0$}
+  \ligne{Fonction affine à l'intérieur}{f(a\,x+b)}{a\,f'(a\,x+b)}{}
+  \avec{$u$, $v$, $f$ dérivables.}
+  \motscles{dérivée de ln u, dérivée de exp u, dérivée de racine de u}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivee-n-iemes-usuelles}{Dérivées $n$-ièmes usuelles}
+  \nature{formule}
+  \colonnes{Fonction}{Dérivée $n$-ième}{Si}
+  \ligne{Exponentielle}{\e^{a x}}{a^n\,\e^{a x}}{}
+  \ligne{Cosinus}{\cos(a\,x)}{a^n\cos\!\left(a\,x+n\,\frac{\pi}{2}\right)}{}
+  \ligne{Sinus}{\sin(a\,x)}{a^n\sin\!\left(a\,x+n\,\frac{\pi}{2}\right)}{}
+  \ligne{Puissance entière}{x^p}{\frac{p!}{(p-n)!}\,x^{p-n}}{$n\leq p$ ; nulle si $n>p$}
+  \ligne{Puissance réelle}{x^\alpha}{x^{\alpha-n}\,\prod_{k=0}^{n-1}(\alpha-k)}{$x>0$}
+  \ligne{Inverse}{\frac{1}{x-a}}{\frac{(-1)^n\,n!}{(x-a)^{n+1}}}{$x\neq a$}
+  \ligne{Logarithme}{\ln x}{\frac{(-1)^{n-1}\,(n-1)!}{x^n}}{$x>0$, $n\geq1$}
+  \avec{$n$, $p$ entiers naturels, $a$ et $\alpha$ réels.}
+  \motscles{dérivées successives, dérivée d'ordre n}
+  \ajout
+\end{fiche}
+
+\Rubrique{Règles de dérivation}
+
+\begin{fiche}{derivation-operations}{Somme, produit, quotient}
+  \nature{formule}
+  \colonnes{Fonction}{Dérivée}{Si}
+  \ligne{Combinaison linéaire}{\lambda\,f+\mu\,g}{\lambda\,f'+\mu\,g'}{$\lambda$, $\mu$ constants}
+  \ligne{Produit}{f\,g}{f'\,g+f\,g'}{}
+  \ligne{Quotient}{\frac{f}{g}}{\frac{f'\,g-f\,g'}{g^2}}{$g\neq0$}
+  \ligne{Produit de n fonctions}{\prod_{k=1}^{n}f_k}{\sum_{k=1}^{n}f_k'\,\prod_{i\neq k}f_i}{}
+  \avec{$f$, $g$, $f_k$ dérivables.}
+  \motscles{dérivée d'un produit, dérivée d'un quotient, linéarité}
+\end{fiche}
+
+\begin{fiche}{derivation-composee}{Dérivée d'une composée}
+  \nature{formule}
+  \formule{(g\circ f)'=f'\times(g'\circ f)\qquad\frac{\dd g}{\dd t}=\frac{\dd g}{\dd x}\,\frac{\dd x}{\dd t}}
+  \condition{$f$ dérivable sur $I$, $g$ dérivable sur un intervalle qui contient $f(I)$.}
+  \voir{derivee-composees-usuelles}
+  \motscles{dérivation en chaîne, fonction de fonction}
+\end{fiche}
+
+\begin{fiche}{derivation-reciproque}{Dérivée de la réciproque}
+  \nature{formule}
+  \formule{\left(f^{-1}\right)'(y_0)=\frac{1}{f'(x_0)}=\frac{1}{f'\bigl(f^{-1}(y_0)\bigr)}\qquad\frac{\dd x}{\dd y}=\frac{1}{\dd y/\dd x}}
+  \condition{$f$ continue et strictement monotone sur l'intervalle $I$, dérivable en $x_0$, $f'(x_0)\neq0$ ; $y_0=f(x_0)$.}
+  \texte{Si $f'(x_0)=0$, $f^{-1}$ n'est pas dérivable en $y_0$ : sa tangente y est verticale.}
+  \motscles{fonction réciproque, bijection}
+\end{fiche}
+
+\begin{fiche}{derivation-leibniz}{Formule de Leibniz}
+  \nature{formule}
+  \formule{(f\,g)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}\,f^{(k)}\,g^{(n-k)}}
+  \formule{(f\,g)''=f''\,g+2\,f'\,g'+f\,g''}
+  \condition{$f$ et $g$ $n$ fois dérivables sur $I$ ; si elles sont $\mathcal{C}^n$, $f\,g$ l'est aussi.}
+  \voir{denombrement-coefficient-binomial, derivation-polynome-exponentielle}
+  \motscles{dérivée n-ième d'un produit, binôme}
+\end{fiche}
+
+\begin{fiche}{derivation-logarithmique}{Dérivée logarithmique}
+  \nature{formule}
+  \formule{f=\prod_{k=1}^{n}u_k^{\,\alpha_k}\implies\frac{f'}{f}=\left(\ln\abs{f}\right)'=\sum_{k=1}^{n}\alpha_k\,\frac{u_k'}{u_k}}
+  \formule{f=\frac{u\,v^2}{\sqrt{w}}\implies\frac{f'}{f}=\frac{u'}{u}+2\,\frac{v'}{v}-\frac12\,\frac{w'}{w}}
+  \condition{$u_k$ dérivables, sans zéro, strictement positives si $\alpha_k$ n'est pas entier.}
+  \voir{variables-incertitude}
+  \motscles{produit de puissances, variation relative}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-parite}{Dérivée, parité et période}
+  \nature{propriété}
+  \texte{$f$ paire : $f'$ impaire. $f$ impaire : $f'$ paire. $f$ $T$-périodique : $f'$ $T$-périodique.}
+  \condition{$f$ dérivable.}
+  \motscles{fonction paire, fonction impaire, périodique}
+\end{fiche}
+
+\Rubrique{Limites et équivalents usuels}
+
+\begin{fiche}{limite-usuelles}{Limites usuelles}
+  \nature{formule}
+  \colonnes{Fonction}{Limite}{Quand}
+  \ligne{Sinus sur x}{\frac{\sin x}{x}}{1}{$x\to0$}
+  \ligne{Tangente sur x}{\frac{\tan x}{x}}{1}{$x\to0$}
+  \ligne{Un moins cosinus}{\frac{1-\cos x}{x^2}}{\frac12}{$x\to0$}
+  \ligne{Exponentielle moins un}{\frac{\e^x-1}{x}}{1}{$x\to0$}
+  \ligne{Logarithme de 1+x}{\frac{\ln(1+x)}{x}}{1}{$x\to0$}
+  \ligne{Puissance}{\frac{(1+x)^\alpha-1}{x}}{\alpha}{$x\to0$, $\alpha\in\R$}
+  \ligne{Un puissance infini}{\left(1+\frac{a}{x}\right)^{x}}{\e^{a}}{$x\to\pm\infty$, $a\in\R$}
+  \ligne{x puissance x}{x^x}{1}{$x\to0^+$}
+  \ligne{Racine x-ième de x}{x^{1/x}}{1}{$x\to+\infty$}
+  \ligne{Exponentielle}{\e^x}{0\ \text{ et }\ +\infty}{$x\to-\infty$ et $x\to+\infty$}
+  \ligne{Logarithme}{\ln x}{-\infty\ \text{ et }\ +\infty}{$x\to0^+$ et $x\to+\infty$}
+  \ligne{Arctangente}{\arctan x}{\pm\frac{\pi}{2}}{$x\to\pm\infty$}
+  \ligne{Tangente hyperbolique}{\th x}{\pm1}{$x\to\pm\infty$}
+  \avec{angles en radians.}
+  \motscles{sinus sur x, limite remarquable, forme 0/0}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-croissances-comparees}{Croissances comparées}
+  \nature{formule}
+  \colonnes{Fonction}{Limite}{Quand}
+  \ligne{Exponentielle et puissance}{\frac{\e^{\beta x}}{x^\alpha}}{+\infty}{$x\to+\infty$}
+  \ligne{Puissance et exponentielle décroissante}{x^\alpha\,\e^{-\beta x}}{0}{$x\to+\infty$}
+  \ligne{Logarithme et puissance}{\frac{(\ln x)^\beta}{x^\alpha}}{0}{$x\to+\infty$}
+  \ligne{Puissance et logarithme en zéro}{x^\alpha\,\abs{\ln x}^\beta}{0}{$x\to0^+$}
+  \ligne{Puissance et exponentielle en moins l'infini}{\abs{x}^\alpha\,\e^{\beta x}}{0}{$x\to-\infty$}
+  \condition{$\alpha>0$ et $\beta>0$.}
+  \texte{L'exponentielle l'emporte sur la puissance, la puissance sur le logarithme.}
+  \dessin{Mathématiques/croissances_comparees}
+  \motscles{exponentielle, logarithme, puissance, négligeable}
+\end{fiche}
+
+\begin{fiche}{comparaison-equivalents-usuels}{Équivalents usuels}
+  \nature{formule}
+  \colonnes{Fonction}{Équivalent}{Quand}
+  \ligne{Sinus}{\sin x}{x}{$x\to0$}
+  \ligne{Tangente}{\tan x}{x}{$x\to0$}
+  \ligne{Un moins cosinus}{1-\cos x}{\frac{x^2}{2}}{$x\to0$}
+  \ligne{Arcsinus}{\arcsin x}{x}{$x\to0$}
+  \ligne{Arctangente}{\arctan x}{x}{$x\to0$}
+  \ligne{Arccosinus}{\arccos x}{\sqrt{2\,(1-x)}}{$x\to1^-$}
+  \ligne{Exponentielle moins un}{\e^x-1}{x}{$x\to0$}
+  \ligne{Logarithme de 1+x}{\ln(1+x)}{x}{$x\to0$}
+  \ligne{Logarithme en 1}{\ln x}{x-1}{$x\to1$}
+  \ligne{Puissance}{(1+x)^\alpha-1}{\alpha\,x}{$x\to0$, $\alpha\neq0$}
+  \ligne{Sinus hyperbolique}{\sh x}{x}{$x\to0$}
+  \ligne{Tangente hyperbolique}{\th x}{x}{$x\to0$}
+  \ligne{Cosinus hyperbolique moins un}{\ch x-1}{\frac{x^2}{2}}{$x\to0$}
+  \ligne{Cosinus et sinus hyperboliques à l'infini}{\ch x,\ \sh x}{\frac{\e^x}{2}}{$x\to+\infty$}
+  \voir{dl-usuels, comparaison-pieges}
+  \motscles{sinus, exponentielle, logarithme, équivalents classiques}
+\end{fiche}
+
+\begin{fiche}{limite-fraction-rationnelle}{Polynômes et fractions rationnelles}
+  \nature{formule}
+  \formule{\frac{\displaystyle\sum_{k=0}^{p}a_k\,x^k}{\displaystyle\sum_{k=0}^{q}b_k\,x^k}\underset{x\to\pm\infty}{\sim}\frac{a_p}{b_q}\,x^{p-q}}
+  \condition{$a_p\neq0$ et $b_q\neq0$. Limite nulle si $p<q$, $a_p/b_q$ si $p=q$, infinie si $p>q$.}
+  \texte{En $0$, garder au contraire les termes de plus bas degré.}
+  \motscles{terme dominant, plus haut degré, limite à l'infini}
+  \ajout
+\end{fiche}
+
+\Rubrique{Approcher une fonction}
+
+\begin{fiche}{derivation-approximation}{Approximations par un petit accroissement}
+  \nature{formule}
+  \colonnes{Quantité}{Approximation}{Erreur, au plus}
+  \ligne{Approximation affine}{f(a+h)}{f(a)+h\,f'(a)}{$\frac{h^2}{2}\,\sup\abs{f''}$}
+  \ligne{Dérivée, différence avant}{f'(a)}{\frac{f(a+h)-f(a)}{h}}{$\frac{\abs{h}}{2}\,\sup\abs{f''}$}
+  \ligne{Dérivée, différence centrée}{f'(a)}{\frac{f(a+h)-f(a-h)}{2h}}{$\frac{h^2}{6}\,\sup\abs{f^{(3)}}$}
+  \ligne{Dérivée seconde}{f''(a)}{\frac{f(a+h)-2f(a)+f(a-h)}{h^2}}{$\frac{h^2}{12}\,\sup\abs{f^{(4)}}$}
+  \condition{les dérivées écrites existent et sont continues ; $\sup$ entre $a-\abs{h}$ et $a+\abs{h}$.}
+  \motscles{différences finies, linéarisation, calcul numérique, dérivée numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{taylor-reste-integral}{Taylor avec reste intégral}
+  \nature{théorème}
+  \formule{f(b)=\sum_{k=0}^{n-1}\frac{(b-a)^k}{k!}\,f^{(k)}(a)+\int_a^b\frac{(b-t)^{n-1}}{(n-1)!}\,f^{(n)}(t)\,\dd t}
+  \condition{$f$ de classe $\mathcal{C}^n$ sur l'intervalle $I$, $n\geq1$, $a$ et $b$ dans $I$.}
+  \texte{Égalité exacte, même loin de $a$ ; Taylor-Young ne renseigne que tout près de $a$.}
+  \voir{dl-taylor-young}
+  \motscles{formule de Taylor, reste intégral}
+\end{fiche}
+
+\begin{fiche}{taylor-lagrange}{Inégalité de Taylor-Lagrange}
+  \nature{théorème}
+  \formule{\abs{f(b)-\sum_{k=0}^{n-1}\frac{(b-a)^k}{k!}\,f^{(k)}(a)}\leq M\,\frac{\abs{b-a}^n}{n!}}
+  \avec{$M$ : maximum de $\abs{f^{(n)}}$ entre $a$ et $b$.}
+  \condition{$f$ de classe $\mathcal{C}^n$ sur l'intervalle $I$, $n\geq1$, $a$ et $b$ dans $I$.}
+  \motscles{majoration du reste, erreur, Taylor}
+\end{fiche}
+
+\begin{fiche}{taylor-lagrange-egalite}{Égalité de Taylor-Lagrange}
+  \nature{théorème}
+  \formule{\exists\,c\in\left]a\,;b\right[\quad f(b)=\sum_{k=0}^{n-1}\frac{(b-a)^k}{k!}\,f^{(k)}(a)+\frac{(b-a)^n}{n!}\,f^{(n)}(c)}
+  \condition{$f$ à valeurs réelles, $\mathcal{C}^{n-1}$ sur $[a\,;b]$, $n$ fois dérivable sur $\left]a\,;b\right[$. Pour $n=1$ : égalité des accroissements finis.}
+  \motscles{reste de Lagrange, formule de Taylor}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-developpement-limite}{Dériver un développement limité}
+  \nature{propriété}
+  \formule{f(x)=\sum_{k=0}^{n}c_k\,x^k+\ordre{x^n}\implies f'(x)=\sum_{k=1}^{n}k\,c_k\,x^{k-1}+\ordre{x^{n-1}}}
+  \condition{$f$ de classe $\mathcal{C}^n$ près de $0$, $n\geq1$ : $f'$ est alors de classe $\mathcal{C}^{n-1}$.}
+  \texte{Sans cette hypothèse, tout peut échouer : $x^3\sin(1/x^2)=\ordre{x^2}$, mais sa dérivée n'a pas de limite en $0$.}
+  \voir{dl-primitive}
+  \motscles{DL, dérivation terme à terme}
+\end{fiche}
+
+\Rubrique{Exponentielle, logarithme, puissances}
+
+\begin{fiche}{fonction-exponentielle}{Exponentielle, règles de calcul}
+  \nature{formule}
+  \formule{\e^{x+y}=\e^x\,\e^y\qquad\e^{-x}=\frac{1}{\e^x}\qquad\e^{x-y}=\frac{\e^x}{\e^y}\qquad(\e^x)^y=\e^{x y}}
+  \formule{\e^{\ln x}=x\quad(x>0)\qquad\ln(\e^x)=x\quad(x\in\R)\qquad\e\approx2{,}71828}
+  \motscles{exp, propriétés, produit d'exponentielles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-logarithme}{Logarithme népérien, règles de calcul}
+  \nature{formule}
+  \formule{\ln(a\,b)=\ln a+\ln b\qquad\ln\frac{a}{b}=\ln a-\ln b\qquad\ln\frac{1}{a}=-\ln a}
+  \formule{\ln(a^\alpha)=\alpha\ln a\qquad\ln\sqrt{a}=\frac12\ln a\qquad\ln\Bigl(\prod_{k=1}^{n}a_k\Bigr)=\sum_{k=1}^{n}\ln a_k}
+  \condition{$a$, $b$, $a_k$ strictement positifs, $\alpha$ réel. $\ln(a+b)$ ne se développe pas.}
+  \motscles{ln, propriétés, logarithme d'un produit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-puissance}{Puissances réelles, règles de calcul}
+  \nature{formule}
+  \formule{x^\alpha=\e^{\alpha\ln x}\qquad x^{1/n}=\sqrt[n]{x}\qquad x^{-\alpha}=\frac{1}{x^\alpha}}
+  \formule{x^\alpha\,x^\beta=x^{\alpha+\beta}\qquad\frac{x^\alpha}{x^\beta}=x^{\alpha-\beta}\qquad(x^\alpha)^\beta=x^{\alpha\beta}\qquad(x\,y)^\alpha=x^\alpha\,y^\alpha}
+  \condition{$x>0$, $y>0$ ; $\alpha$, $\beta$ réels ; $n$ entier, $n\geq1$.}
+  \motscles{exposant, racine n-ième, puissance négative}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-logarithme-base}{Logarithme décimal, changement de base, décibel}
+  \nature{formule}
+  \formule{\log_a x=\frac{\ln x}{\ln a}\qquad\log x=\log_{10}x=\frac{\ln x}{\ln10}\qquad\log(10^n)=n}
+  \formule{G_{\mathrm{dB}}=20\log\abs{\frac{s}{e}}\ \text{ (amplitudes)}\qquad G_{\mathrm{dB}}=10\log\frac{P_s}{P_e}\ \text{ (puissances)}}
+  \condition{$x>0$, $a>0$, $a\neq1$.}
+  \avec{$s$, $P_s$ sortie ; $e$, $P_e$ entrée. $\ln10\approx2{,}303$, $\log2\approx0{,}301$ : doubler une amplitude ajoute $6{,}02$ dB, doubler une puissance $3{,}01$ dB.}
+  \motscles{log, base 10, logarithme binaire, dB}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-puissance-variations}{Variations de $x^\alpha$}
+  \nature{propriété}
+  \texte{$\alpha>0$ : strictement croissante de $0$ à $+\infty$, prolongée en $0$ par $0$ ; dérivable en $0$ si et seulement si $\alpha\geq1$.}
+  \texte{$\alpha<0$ : strictement décroissante de $+\infty$ à $0$.}
+  \condition{$x>0$.}
+  \motscles{fonction puissance, croissance, prolongement en zéro}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-exponentielle-logarithme}{Exponentielle et logarithme}
+  \nature{définition}
+  \texte{$\exp$ est la seule fonction dérivable telle que}
+  \formule{\exp'=\exp\qquad\exp(0)=1}
+  \texte{Le logarithme népérien est sa réciproque, et la primitive de $1/x$ nulle en $1$ :}
+  \formule{y=\ln x\iff x=\e^y\qquad\ln x=\int_1^x\frac{\dd t}{t}}
+  \condition{$x>0$ pour $\ln x$.}
+  \dessin{Mathématiques/fonction_exponentielle_logarithme}
+  \motscles{fonction exp, fonction ln, équation y'=y}
+  \ajout
+\end{fiche}
+
+\Rubrique{Arccosinus, arcsinus, arctangente}
+
+\begin{fiche}{reciproque-relations}{Formules avec $\arccos$, $\arcsin$, $\arctan$}
+  \nature{formule}
+  \colonnes{Expression}{Vaut}{Pour}
+  \ligne{Cosinus de arccosinus}{\cos(\arccos x)}{x}{$x\in[-1\,;1]$}
+  \ligne{Arccosinus de cosinus}{\arccos(\cos x)}{x}{$x\in[0\,;\pi]$ seulement}
+  \ligne{Sinus de arcsinus}{\sin(\arcsin x)}{x}{$x\in[-1\,;1]$}
+  \ligne{Arcsinus de sinus}{\arcsin(\sin x)}{x}{$x\in\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ seulement}
+  \ligne{Tangente de arctangente}{\tan(\arctan x)}{x}{$x\in\R$}
+  \ligne{Arctangente de tangente}{\arctan(\tan x)}{x}{$x\in\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ seulement}
+  \ligne{Arccosinus de l'opposé}{\arccos(-x)}{\pi-\arccos x}{$x\in[-1\,;1]$}
+  \ligne{Arcsinus de l'opposé}{\arcsin(-x)}{-\arcsin x}{$x\in[-1\,;1]$}
+  \ligne{Arctangente de l'opposé}{\arctan(-x)}{-\arctan x}{$x\in\R$}
+  \ligne{Somme arccosinus et arcsinus}{\arccos x+\arcsin x}{\frac{\pi}{2}}{$x\in[-1\,;1]$}
+  \ligne{Arctangente de l'inverse}{\arctan x+\arctan\frac1x}{\frac{\pi}{2}\ \text{ si }x>0,\quad-\frac{\pi}{2}\ \text{ si }x<0}{$x\neq0$}
+  \ligne{Sinus de arccosinus}{\sin(\arccos x)}{\sqrt{1-x^2}}{$x\in[-1\,;1]$}
+  \ligne{Cosinus de arcsinus}{\cos(\arcsin x)}{\sqrt{1-x^2}}{$x\in[-1\,;1]$}
+  \ligne{Tangente de arcsinus}{\tan(\arcsin x)}{\frac{x}{\sqrt{1-x^2}}}{$x\in\left]-1\,;1\right[$}
+  \ligne{Tangente de arccosinus}{\tan(\arccos x)}{\frac{\sqrt{1-x^2}}{x}}{$x\in[-1\,;1]$, $x\neq0$}
+  \ligne{Cosinus de arctangente}{\cos(\arctan x)}{\frac{1}{\sqrt{1+x^2}}}{$x\in\R$}
+  \ligne{Sinus de arctangente}{\sin(\arctan x)}{\frac{x}{\sqrt{1+x^2}}}{$x\in\R$}
+  \voir{reciproque-hors-intervalle, derivee-usuelles}
+  \motscles{fonctions réciproques, simplification, cos de arctan, sin de arccos}
+\end{fiche}
+
+\begin{fiche}{reciproque-valeurs}{Valeurs remarquables}
+  \nature{formule}
+  \colonnes{$x$}{Angles}{}
+  \ligne{Zéro}{0}{\arcsin0=0\qquad\arccos0=\frac{\pi}{2}\qquad\arctan0=0}{}
+  \ligne{Un demi}{\frac12}{\arcsin\frac12=\frac{\pi}{6}\qquad\arccos\frac12=\frac{\pi}{3}}{}
+  \ligne{Racine de deux sur deux}{\frac{\sqrt2}{2}}{\arcsin\frac{\sqrt2}{2}=\frac{\pi}{4}\qquad\arccos\frac{\sqrt2}{2}=\frac{\pi}{4}}{}
+  \ligne{Racine de trois sur deux}{\frac{\sqrt3}{2}}{\arcsin\frac{\sqrt3}{2}=\frac{\pi}{3}\qquad\arccos\frac{\sqrt3}{2}=\frac{\pi}{6}}{}
+  \ligne{Un sur racine de trois}{\frac{1}{\sqrt3}}{\arctan\frac{1}{\sqrt3}=\frac{\pi}{6}}{}
+  \ligne{Un}{1}{\arcsin1=\frac{\pi}{2}\qquad\arccos1=0\qquad\arctan1=\frac{\pi}{4}}{}
+  \ligne{Racine de trois}{\sqrt3}{\arctan\sqrt3=\frac{\pi}{3}}{}
+  \motscles{angles usuels, arcsin un demi, arctan 1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reciproque-somme-arctangentes}{Somme de deux arctangentes}
+  \nature{formule}
+  \formule{\arctan a+\arctan b=\arctan\frac{a+b}{1-a\,b}+\begin{cases}0&\text{si }a\,b<1\\ \pi&\text{si }a\,b>1\text{ et }a>0\\-\pi&\text{si }a\,b>1\text{ et }a<0\end{cases}}
+  \texte{Si $a\,b=1$ : $\pi/2$ pour $a>0$, $-\pi/2$ pour $a<0$.}
+  \formule{\arctan\frac12+\arctan\frac13=\frac{\pi}{4}\qquad4\arctan\frac15-\arctan\frac{1}{239}=\frac{\pi}{4}}
+  \motscles{addition, arctan, formule de Machin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reciproque-argument-complexe}{Argument d'un complexe par l'arctangente}
+  \nature{formule}
+  \formule{\arg(x+\ii\,y)=\begin{cases}\arctan(y/x)&\text{si }x>0\\ \arctan(y/x)+\pi&\text{si }x<0,\ y\geq0\\ \arctan(y/x)-\pi&\text{si }x<0,\ y<0\\ \pi/2&\text{si }x=0,\ y>0\\-\pi/2&\text{si }x=0,\ y<0\end{cases}}
+  \formule{\arg(x+\ii\,y)=2\arctan\frac{y}{x+\sqrt{x^2+y^2}}\quad\text{sauf si }y=0\text{ et }x\leq0}
+  \avec{argument dans $\left]-\pi\,;\pi\right]$, en radians. La touche $\arctan(y/x)$ d'une calculatrice se trompe d'un demi-tour quand $x<0$ ; en programmation, $\text{atan2}(y,x)$.}
+  \motscles{phase, atan2, module et argument}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{reciproque-hors-intervalle}{Hors de l'intervalle principal}
+  \nature{formule}
+  \formule{\arcsin(\sin x)=\pi-x\ \text{ sur }\left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]\qquad\arccos(\cos x)=\begin{cases}\abs{x}&\text{sur }[-\pi\,;\pi]\\2\pi-x&\text{sur }[\pi\,;2\pi]\end{cases}}
+  \formule{\arctan(\tan x)=x-k\,\pi\ \text{ sur }\left]k\,\pi-\frac{\pi}{2}\,;k\,\pi+\frac{\pi}{2}\right[\quad(k\in\Z)}
+  \dessin{Mathématiques/fonction_repliement}
+  \motscles{arcsin de sin, arccos de cos, repliement, modulo}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reciproque-variations}{Ensembles, sens de variation}
+  \nature{propriété}
+  \colonnes{Fonction}{De, vers}{Variation}
+  \ligne{Arccosinus}{\arccos}{[-1\,;1]\to[0\,;\pi]}{strictement décroissante}
+  \ligne{Arcsinus}{\arcsin}{[-1\,;1]\to\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]}{strictement croissante, impaire}
+  \ligne{Arctangente}{\arctan}{\R\to\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[}{strictement croissante, impaire}
+  \texte{Les trois sont continues. $\arccos$ et $\arcsin$ ont des demi-tangentes verticales en $\pm1$ ; $\arctan$ a deux asymptotes horizontales.}
+  \motscles{ensemble de définition, ensemble d'arrivée, continuité}
+\end{fiche}
+
+\begin{fiche}{reciproque-arccosinus}{Arccosinus}
+  \nature{définition}
+  \texte{Réciproque du cosinus restreint à $[0\,;\pi]$ :}
+  \formule{y=\arccos x\iff\begin{cases}x=\cos y\\ y\in[0\,;\pi]\end{cases}}
+  \condition{$x\in[-1\,;1]$.}
+  \dessin{Mathématiques/fonction_arccosinus}
+  \motscles{arccos, cos moins un, cosinus réciproque}
+\end{fiche}
+
+\begin{fiche}{reciproque-arcsinus}{Arcsinus}
+  \nature{définition}
+  \texte{Réciproque du sinus restreint à $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ :}
+  \formule{y=\arcsin x\iff\begin{cases}x=\sin y\\ y\in\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]\end{cases}}
+  \condition{$x\in[-1\,;1]$.}
+  \dessin{Mathématiques/fonction_arcsinus}
+  \motscles{arcsin, sin moins un, sinus réciproque}
+\end{fiche}
+
+\begin{fiche}{reciproque-arctangente}{Arctangente}
+  \nature{définition}
+  \texte{Réciproque de la tangente restreinte à $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ :}
+  \formule{y=\arctan x\iff\begin{cases}x=\tan y\\ y\in\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[\end{cases}}
+  \condition{$x\in\R$.}
+  \dessin{Mathématiques/fonction_arctangente}
+  \motscles{arctan, tan moins un, tangente réciproque}
+\end{fiche}
+
+\Rubrique{Fonctions hyperboliques}
+
+\begin{fiche}{hyperbolique-identites}{Relations fondamentales}
+  \nature{formule}
+  \formule{\ch^2x-\sh^2x=1\qquad1-\th^2x=\frac{1}{\ch^2x}}
+  \formule{\ch x+\sh x=\e^x\qquad\ch x-\sh x=\e^{-x}\qquad(\ch x+\sh x)^n=\ch(n\,x)+\sh(n\,x)}
+  \motscles{ch carré moins sh carré, identités hyperboliques, Moivre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hyperbolique-addition}{Addition, duplication, linéarisation}
+  \nature{formule}
+  \colonnes{Expression}{Vaut}{}
+  \ligne{Cosinus hyperbolique d'une somme}{\ch(a+b)}{\ch a\,\ch b+\sh a\,\sh b}{}
+  \ligne{Sinus hyperbolique d'une somme}{\sh(a+b)}{\sh a\,\ch b+\ch a\,\sh b}{}
+  \ligne{Tangente hyperbolique d'une somme}{\th(a+b)}{\frac{\th a+\th b}{1+\th a\,\th b}}{}
+  \ligne{Cosinus hyperbolique du double}{\ch2x}{\ch^2x+\sh^2x=2\,\ch^2x-1=1+2\,\sh^2x}{}
+  \ligne{Sinus hyperbolique du double}{\sh2x}{2\,\sh x\,\ch x}{}
+  \ligne{Tangente hyperbolique du double}{\th2x}{\frac{2\,\th x}{1+\th^2x}}{}
+  \ligne{Carré du cosinus hyperbolique}{\ch^2x}{\frac{\ch2x+1}{2}}{}
+  \ligne{Carré du sinus hyperbolique}{\sh^2x}{\frac{\ch2x-1}{2}}{}
+  \ligne{Somme de cosinus hyperboliques}{\ch p+\ch q}{2\,\ch\frac{p+q}{2}\,\ch\frac{p-q}{2}}{}
+  \ligne{Différence de cosinus hyperboliques}{\ch p-\ch q}{2\,\sh\frac{p+q}{2}\,\sh\frac{p-q}{2}}{}
+  \ligne{Somme de sinus hyperboliques}{\sh p+\sh q}{2\,\sh\frac{p+q}{2}\,\ch\frac{p-q}{2}}{}
+  \motscles{ch de a plus b, sh de 2x, trigonométrie hyperbolique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hyperbolique-angle-moitie}{En fonction de $t=\th(x/2)$}
+  \nature{formule}
+  \formule{\ch x=\frac{1+t^2}{1-t^2}\qquad\sh x=\frac{2\,t}{1-t^2}\qquad\th x=\frac{2\,t}{1+t^2}\qquad\dd x=\frac{2\,\dd t}{1-t^2}}
+  \motscles{angle moitié, changement de variable, tangente hyperbolique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hyperbolique-lien-circulaire}{Lien avec les fonctions circulaires}
+  \nature{formule}
+  \formule{\cos(\ii\,x)=\ch x\qquad\sin(\ii\,x)=\ii\,\sh x\qquad\tan(\ii\,x)=\ii\,\th x}
+  \formule{\ch(\ii\,x)=\cos x\qquad\sh(\ii\,x)=\ii\,\sin x\qquad\th(\ii\,x)=\ii\,\tan x}
+  \voir{technique-circulaire-hyperbolique}
+  \motscles{complexe, cos de ix, sin de ix}
+\end{fiche}
+
+\begin{fiche}{hyperbolique-reciproques}{Réciproques : $\operatorname{argsh}$, $\operatorname{argch}$, $\operatorname{argth}$}
+  \nature{formule}
+  \colonnes{Fonction}{Expression}{Pour}
+  \ligne{Argument sinus hyperbolique}{\operatorname{argsh}x}{\ln\!\left(x+\sqrt{x^2+1}\right)}{$x\in\R$}
+  \ligne{Argument cosinus hyperbolique}{\operatorname{argch}x}{\ln\!\left(x+\sqrt{x^2-1}\right)}{$x\geq1$}
+  \ligne{Argument tangente hyperbolique}{\operatorname{argth}x}{\frac12\ln\frac{1+x}{1-x}}{$x\in\left]-1\,;1\right[$}
+  \avec{$\operatorname{argch}$ est la réciproque de $\ch$ sur $[0\,;+\infty[$. Pour $x>1$, l'équation $\ch y=x$ a deux solutions, $\pm\operatorname{argch}x$. En anglais : arsinh, arcosh, artanh.}
+  \dessin{Mathématiques/fonction_arguments_hyperboliques}
+  \voir{technique-argument-sinus-hyperbolique}
+  \motscles{argsh, argch, argth, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hyperbolique-variations}{Parité, sens de variation}
+  \nature{propriété}
+  \colonnes{Fonction}{De, vers}{Variation}
+  \ligne{Cosinus hyperbolique}{\ch}{\R\to[1\,;+\infty[}{paire, croissante sur $\R_+$, minimum $\ch0=1$}
+  \ligne{Sinus hyperbolique}{\sh}{\R\to\R}{impaire, strictement croissante}
+  \ligne{Tangente hyperbolique}{\th}{\R\to\left]-1\,;1\right[}{impaire, strictement croissante}
+  \texte{$y=x$ est tangente en $0$ à $\sh$ et à $\th$. En $+\infty$, $\ch x-\sh x=\e^{-x}\to0$.}
+  \motscles{fonction paire, fonction impaire, limites, tangente en zéro}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hyperbolique-cosinus-sinus}{Cosinus et sinus hyperboliques}
+  \nature{définition}
+  \formule{\ch x=\frac{\e^x+\e^{-x}}{2}\qquad\sh x=\frac{\e^x-\e^{-x}}{2}}
+  \texte{Parties paire et impaire de l'exponentielle. En anglais : $\cosh$, $\sinh$.}
+  \dessin{Mathématiques/fonction_ch_sh}
+  \motscles{ch, sh, chaînette}
+\end{fiche}
+
+\begin{fiche}{hyperbolique-tangente}{Tangente hyperbolique}
+  \nature{définition}
+  \formule{\th x=\frac{\sh x}{\ch x}=\frac{\e^{2x}-1}{\e^{2x}+1}}
+  \texte{Asymptotes $y=1$ en $+\infty$ et $y=-1$ en $-\infty$. En anglais : $\tanh$.}
+  \dessin{Mathématiques/fonction_th}
+  \motscles{th, saturation, sigmoïde}
+\end{fiche}
+
+\Rubrique{Étude de courbes}
+
+\begin{fiche}{courbe-tangente}{Équation de la tangente, de la normale}
+  \nature{formule}
+  \formule{\text{Tangente :}\quad y=f(x_0)+f'(x_0)\,(x-x_0)}
+  \formule{\text{Normale :}\quad y=f(x_0)-\frac{x-x_0}{f'(x_0)}\quad\text{si }f'(x_0)\neq0}
+  \condition{$f$ dérivable en $x_0$ ; repère orthonormé pour la normale.}
+  \avec{$f'(x_0)=\tan\theta$, $\theta$ angle de la tangente avec $(Ox)$ en repère orthonormé.}
+  \motscles{pente, coefficient directeur, perpendiculaire}
+\end{fiche}
+
+\begin{fiche}{courbe-transformations}{Déplacer, dilater une courbe}
+  \nature{formule}
+  \colonnes{Équation}{Effet sur la courbe $y=f(x)$}{}
+  \ligne{Translation verticale}{y=f(x)+b}{\text{translation verticale de }b}{}
+  \ligne{Translation horizontale, retard}{y=f(x-a)}{\text{translation horizontale de }a\text{, vers la droite si }a>0}{}
+  \ligne{Dilatation verticale}{y=k\,f(x)}{\text{dilatation verticale de facteur }k>0}{}
+  \ligne{Dilatation horizontale}{y=f(x/k)}{\text{dilatation horizontale de facteur }k>0}{}
+  \ligne{Symétrie, axe des abscisses}{y=-f(x)}{\text{symétrie par rapport à }(Ox)}{}
+  \ligne{Symétrie, axe des ordonnées}{y=f(-x)}{\text{symétrie par rapport à }(Oy)}{}
+  \ligne{Valeur absolue}{y=\abs{f(x)}}{\text{partie sous }(Ox)\text{ repliée au-dessus}}{}
+  \motscles{translation, changement d'échelle, retard, symétrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-symetries}{Axe et centre de symétrie}
+  \nature{formule}
+  \formule{\text{Axe }x=a\ :\quad f(a-h)=f(a+h)\qquad\qquad\text{Centre }(a\,;b)\ :\quad f(a-h)+f(a+h)=2\,b}
+  \condition{pour tout $h$ tel que $a+h$ soit dans l'ensemble de définition, symétrique par rapport à $a$.}
+  \motscles{symétrie, réduire l'intervalle d'étude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-jensen}{Inégalité de Jensen}
+  \nature{théorème}
+  \formule{f\Bigl(\sum_{k=1}^{n}t_k\,x_k\Bigr)\leq\sum_{k=1}^{n}t_k\,f(x_k)}
+  \condition{$f$ convexe sur $I$, $x_k\in I$, $t_k\geq0$ et $\sum_{k=1}^{n}t_k=1$. Concave : inégalité renversée.}
+  \motscles{convexité, moyenne pondérée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-convexite-derivee}{Convexité par la dérivée}
+  \nature{propriété}
+  \formule{f\text{ convexe}\iff f'\text{ croissante}\iff f''\geq0}
+  \formule{f\text{ concave}\iff f'\text{ décroissante}\iff f''\leq0}
+  \condition{sur un intervalle $I$, $f$ dérivable pour la première équivalence, deux fois dérivable pour la seconde.}
+  \motscles{dérivée seconde, concavité, signe de f seconde}
+\end{fiche}
+
+\begin{fiche}{courbe-convexite-tangentes}{Convexité et tangentes}
+  \nature{propriété}
+  \formule{f\text{ convexe}\implies\forall x,a\in I\quad f(x)\geq f(a)+f'(a)\,(x-a)}
+  \condition{$f$ dérivable sur $I$. La courbe est au-dessus de toutes ses tangentes ; en dessous si $f$ est concave.}
+  \motscles{position de la tangente, inégalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-nature-point-critique}{Nature d'un point critique}
+  \nature{propriété}
+  \colonnes{En $a$, où $f'(a)=0$}{Nature}{Remarque}
+  \ligne{Dérivée de plus à moins}{f'\ :\ +\ \text{puis}\ -}{\text{maximum local}}{}
+  \ligne{Dérivée de moins à plus}{f'\ :\ -\ \text{puis}\ +}{\text{minimum local}}{}
+  \ligne{Dérivée seconde négative}{f''(a)<0}{\text{maximum local}}{}
+  \ligne{Dérivée seconde positive}{f''(a)>0}{\text{minimum local}}{}
+  \ligne{Première dérivée non nulle, ordre pair}{f^{(p)}(a)\neq0,\ p\text{ pair}}{\text{minimum si }f^{(p)}(a)>0\text{, maximum sinon}}{les précédentes nulles}
+  \ligne{Première dérivée non nulle, ordre impair}{f^{(p)}(a)\neq0,\ p\text{ impair}}{\text{inflexion, tangente horizontale}}{les précédentes nulles}
+  \condition{$a$ intérieur à $I$.}
+  \motscles{condition suffisante, dérivée seconde, maximum, minimum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-inflexion-derivee}{Inflexion par la dérivée seconde}
+  \nature{propriété}
+  \texte{$f$ deux fois dérivable a une inflexion en $a$ si $f''$ s'annule en $a$ \textbf{en changeant de signe}.}
+  \texte{$f''(a)=0$ est nécessaire, mais ne suffit pas seul : $x^4$ en $0$.}
+  \motscles{changement de convexité, dérivée seconde nulle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-tangente-definition}{Tangente}
+  \nature{définition}
+  \texte{La tangente $\Delta$ en $M_0$ est la droite passant par $M_0$ dont la pente est la limite de celle des sécantes $(M_0M)$, quand $M$ tend vers $M_0$ sur la courbe :}
+  \formule{f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}}
+  \texte{Si cette limite est infinie, la tangente est verticale.}
+  \dessin{Mathématiques/fonction_tangente}
+  \voir{courbe-tangente}
+  \motscles{sécante, limite des cordes, pente}
+\end{fiche}
+
+\begin{fiche}{courbe-extremum}{Extremum local, extremum global}
+  \nature{définition}
+  \texte{$f$ a un maximum local en $a$ si $f(x)\leq f(a)$ pour tout $x$ de $I$ assez proche de $a$ :}
+  \formule{\begin{gathered}\exists\alpha>0\quad\forall x\in I\cap\left]a-\alpha\,;a+\alpha\right[\\ f(x)\leq f(a)\end{gathered}}
+  \texte{Minimum local : $f(x)\geq f(a)$. Global : l'inégalité vaut sur $I$ entier.}
+  \dessin{Mathématiques/fonction_extremums}
+  \motscles{maximum, minimum, optimum}
+\end{fiche}
+
+\begin{fiche}{courbe-convexite}{Fonction convexe, fonction concave}
+  \nature{définition}
+  \texte{\textbf{Convexe} : la courbe est sous ses cordes.}
+  \formule{f\bigl((1-t)\,a+t\,b\bigr)\leq(1-t)\,f(a)+t\,f(b)}
+  \texte{\textbf{Concave} : au-dessus, c'est-à-dire $-f$ convexe.}
+  \avec{$a$, $b$ quelconques dans l'intervalle $I$, $t\in[0\,;1]$.}
+  \dessin{Mathématiques/fonction_convexite}
+  \voir{courbe-convexite-derivee}
+  \motscles{convexité, concavité, corde}
+\end{fiche}
+
+\begin{fiche}{courbe-inflexion}{Point d'inflexion}
+  \nature{définition}
+  \texte{Point où la courbe change de convexité ; elle y traverse sa tangente.}
+  \dessin{Mathématiques/fonction_inflexion}
+  \voir{courbe-inflexion-derivee}
+  \motscles{convexe puis concave, traverser la tangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-asymptotes}{Asymptotes}
+  \nature{définition}
+  \texte{\textbf{Oblique}, ou horizontale si $a=0$ : la droite $y=a\,x+b$ telle que}
+  \formule{f(x)-(a\,x+b)\xrightarrow[x\to\pm\infty]{}0}
+  \texte{Le signe de cette différence donne la position : positif, la courbe est au-dessus.}
+  \texte{\textbf{Verticale} : la droite $x=x_0$ si $f(x)\to\pm\infty$ quand $x\to x_0$, au moins d'un côté.}
+  \dessin{Mathématiques/fonction_asymptotes}
+  \motscles{asymptote oblique, asymptote horizontale, asymptote verticale}
+\end{fiche}
+
+\begin{fiche}{courbe-branche-parabolique}{Branche parabolique}
+  \nature{définition}
+  \colonnes{Quand $x\to\pm\infty$}{Direction}{Exemples en $+\infty$}
+  \ligne{Direction des abscisses}{\frac{f(x)}{x}\to0}{(Ox)}{$\sqrt{x}$, $\ln x$}
+  \ligne{Direction des ordonnées}{\frac{f(x)}{x}\to\pm\infty}{(Oy)}{$x^2$, $\e^x$}
+  \ligne{Direction oblique}{\frac{f(x)}{x}\to a\neq0}{y=a\,x\quad\text{si de plus }f(x)-a\,x\to\pm\infty}{$x+\sqrt{x}$}
+  \condition{$\abs{f(x)}\to+\infty$.}
+  \dessin{Mathématiques/fonction_branches_infinies}
+  \motscles{direction parabolique, direction asymptotique, branche infinie}
+\end{fiche}
+
+\Rubrique{Vocabulaire, inégalités, partie entière}
+
+\begin{fiche}{fonction-inegalite-triangulaire}{Valeur absolue, inégalité triangulaire}
+  \nature{formule}
+  \formule{\abs{\abs{a}-\abs{b}}\leq\abs{a+b}\leq\abs{a}+\abs{b}\qquad\abs{\sum_{k=1}^{n}a_k}\leq\sum_{k=1}^{n}\abs{a_k}}
+  \formule{\abs{a-b}<c\iff-c<a-b<c\iff b-c<a<b+c}
+  \formule{\abs{a\,b}=\abs{a}\abs{b}\qquad\sqrt{a^2}=\abs{a}}
+  \formule{\max(a,b)=\frac{a+b+\abs{a-b}}{2}\qquad\min(a,b)=\frac{a+b-\abs{a-b}}{2}}
+  \condition{$a$, $b$, $c$, $a_k$ réels. La première ligne vaut aussi pour des complexes, avec le module.}
+  \motscles{valeur absolue, module, majoration, maximum de deux nombres}
+\end{fiche}
+
+\begin{fiche}{fonction-inegalites-usuelles}{Inégalités usuelles}
+  \nature{formule}
+  \colonnes{Fonction}{Encadrement}{Pour}
+  \ligne{Exponentielle}{\e^x}{\e^x\geq1+x}{$x\in\R$}
+  \ligne{Logarithme}{\ln x}{\ln x\leq x-1}{$x>0$}
+  \ligne{Logarithme de 1+x}{\ln(1+x)}{\frac{x}{1+x}\leq\ln(1+x)\leq x}{$x>-1$}
+  \ligne{Sinus}{\sin x}{\frac{2\,x}{\pi}\leq\sin x\leq x}{$0\leq x\leq\frac{\pi}{2}$}
+  \ligne{Valeur absolue du sinus}{\abs{\sin x}}{\abs{\sin x}\leq\abs{x}}{$x\in\R$}
+  \ligne{Cosinus}{\cos x}{1-\frac{x^2}{2}\leq\cos x\leq1}{$x\in\R$}
+  \ligne{Tangente}{\tan x}{\tan x\geq x}{$0\leq x<\frac{\pi}{2}$}
+  \ligne{Racine}{\sqrt{1+x}}{\sqrt{1+x}\leq1+\frac{x}{2}}{$x\geq-1$}
+  \ligne{Bernoulli}{(1+x)^n}{(1+x)^n\geq1+n\,x}{$x\geq-1$, $n\in\N$}
+  \ligne{Produit de deux réels}{a\,b}{a\,b\leq\frac{a^2+b^2}{2}}{$a$, $b$ réels}
+  \ligne{Moyennes géométrique et arithmétique}{\sqrt{a\,b}}{\sqrt{a\,b}\leq\frac{a+b}{2}}{$a$, $b\geq0$}
+  \voir{technique-prouver-inegalite}
+  \motscles{majoration, encadrement, Bernoulli, moyenne géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-partie-entiere-regles}{Partie entière, règles de calcul}
+  \nature{formule}
+  \formule{\lfloor x\rfloor\leq x<\lfloor x\rfloor+1\qquad x-1<\lfloor x\rfloor\leq x}
+  \formule{\lfloor x+n\rfloor=\lfloor x\rfloor+n\quad(n\in\Z)\qquad\lfloor-x\rfloor=-\lfloor x\rfloor-1\quad(x\notin\Z)}
+  \motscles{floor, arrondi, encadrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-partie-paire-impaire}{Parties paire et impaire}
+  \nature{formule}
+  \formule{f(x)=\underbrace{\frac{f(x)+f(-x)}{2}}_{\text{paire}}+\underbrace{\frac{f(x)-f(-x)}{2}}_{\text{impaire}}}
+  \condition{ensemble de définition symétrique par rapport à $0$. La décomposition est unique ; celle de $\e^x$ est $\ch x+\sh x$.}
+  \motscles{décomposition, fonction paire, fonction impaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-reciproque-composee}{Réciproque et composée}
+  \nature{formule}
+  \formule{y=f(x)\iff x=f^{-1}(y)\qquad f^{-1}\circ f=\id_E\qquad f\circ f^{-1}=\id_F}
+  \formule{(g\circ f)^{-1}=f^{-1}\circ g^{-1}}
+  \condition{$f:E\to F$ et $g:F\to G$ bijectives.}
+  \motscles{fonction réciproque, composition, identité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-composee-proprietes}{Ce que garde une composée}
+  \nature{propriété}
+  \texte{\textbf{Injections et surjections} : composer deux injections donne une injection, deux surjections une surjection. Si $g\circ f$ est injective, $f$ l'est ; si $g\circ f$ est surjective, $g$ l'est.}
+  \texte{\textbf{Variations} : si $f$ et $g$ sont monotones, $g\circ f$ est croissante quand elles varient dans le même sens, décroissante sinon.}
+  \texte{\textbf{Période} : si $f$ est $T$-périodique, $x\mapsto f(\omega\,x+\varphi)$ l'est de période $T/\abs{\omega}$, $\omega\neq0$.}
+  \motscles{composition, croissante, injective, surjective, période}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-ensembles-finis}{Entre ensembles finis de même taille}
+  \nature{propriété}
+  \formule{f\text{ injective}\iff f\text{ surjective}\iff f\text{ bijective}}
+  \condition{$E$ et $F$ finis, avec le même nombre d'éléments.}
+  \motscles{cardinal, bijection, dénombrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{fonction-injection-surjection-bijection}{Injection, surjection, bijection}
+  \nature{définition}
+  \texte{\textbf{Injective} : chaque élément de $F$ a au plus un antécédent.}
+  \formule{\forall x,x'\in E\qquad f(x)=f(x')\implies x=x'}
+  \texte{\textbf{Surjective} : chaque élément de $F$ a au moins un antécédent, c'est-à-dire $f(E)=F$.}
+  \formule{\forall y\in F\quad\exists\,x\in E\qquad y=f(x)}
+  \texte{\textbf{Bijective} : exactement un antécédent ; injective et surjective à la fois.}
+  \formule{\forall y\in F\quad\exists!\,x\in E\qquad y=f(x)}
+  \avec{$f:E\to F$, $E$ et $F$ ensembles quelconques.}
+  \dessin{Mathématiques/fonction_applications}
+  \motscles{application, antécédent, image, injective, surjective, bijective}
+\end{fiche}
+
+\begin{fiche}{fonction-parite-periodicite}{Fonction paire, impaire, périodique}
+  \nature{définition}
+  \colonnes{Nom}{Égalité, pour tout $x$}{Courbe}
+  \ligne{Paire}{\text{paire}}{f(-x)=f(x)}{symétrique par rapport à $(Oy)$}
+  \ligne{Impaire}{\text{impaire}}{f(-x)=-f(x)}{symétrique par rapport à $O$ ; $f(0)=0$ si $f$ y est définie}
+  \ligne{Périodique}{T\text{-périodique}}{f(x+T)=f(x)}{se répète tous les $T$}
+  \condition{ensemble de définition symétrique par rapport à $0$, ou stable par $x\mapsto x\pm T$.}
+  \motscles{parité, période, symétrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-monotonie}{Fonction croissante, décroissante}
+  \nature{définition}
+  \formule{\text{Croissante :}\quad x\leq y\implies f(x)\leq f(y)\qquad\text{Décroissante :}\quad x\leq y\implies f(x)\geq f(y)}
+  \texte{\textbf{Strictement} : avec $<$ et $>$ ; $f$ est alors injective. \textbf{Monotone} : l'un des deux sens sur tout l'intervalle.}
+  \avec{$x$, $y$ quelconques dans l'intervalle étudié.}
+  \voir{derivation-monotonie}
+  \motscles{monotone, sens de variation, strictement croissante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-bornee}{Fonction majorée, minorée, bornée}
+  \nature{définition}
+  \formule{f\text{ bornée sur }I\iff\exists M\geq0\quad\forall x\in I\quad\abs{f(x)}\leq M}
+  \texte{Majorée : $f(x)\leq M$ pour tout $x$. Minorée : $f(x)\geq m$ pour tout $x$. Bornée : les deux.}
+  \texte{$\sup_I f$ est la borne supérieure des valeurs ; c'est le maximum si elle est atteinte. $\arctan$ a pour borne supérieure $\pi/2$, jamais atteinte.}
+  \voir{suite-borne-superieure}
+  \motscles{majorant, minorant, supremum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonction-partie-entiere}{Partie entière}
+  \nature{définition}
+  \texte{$\lfloor x\rfloor$ est le plus grand entier inférieur ou égal à $x$ :}
+  \formule{\lfloor x\rfloor\in\Z\qquad\lfloor x\rfloor\leq x<\lfloor x\rfloor+1}
+  \texte{Attention aux négatifs : $\lfloor-1{,}5\rfloor=-2$.}
+  \dessin{Mathématiques/fonction_partie_entiere}
+  \motscles{entier, escalier, floor}
+  \ajout
+\end{fiche}
+
+\Rubrique{Limites}
+
+\begin{fiche}{limite-unicite}{Unicité de la limite}
+  \nature{théorème}
+  \formule{f(x)\xrightarrow[x\to a]{}\ell\ \text{ et }\ f(x)\xrightarrow[x\to a]{}\ell'\implies\ell=\ell'}
+  \texte{Vrai aussi pour des limites infinies ; c'est ce qui permet d'écrire $\lim_{x\to a}f(x)$.}
+  \motscles{limite unique, notation lim}
+\end{fiche}
+
+\begin{fiche}{limite-encadrement}{Théorème d'encadrement}
+  \nature{théorème}
+  \formule{\left.\begin{array}{l}f(x)\leq g(x)\leq h(x)\\ f(x)\to\ell\ \text{ et }\ h(x)\to\ell\end{array}\right\}\implies g(x)\to\ell}
+  \condition{inégalités vraies près du point étudié, $\ell$ fini.}
+  \texte{Forme courante : $\abs{g(x)-\ell}\leq h(x)$ et $h(x)\to0$.}
+  \dessin{Mathématiques/fonction_encadrement}
+  \motscles{gendarmes, sandwich, majoration}
+\end{fiche}
+
+\begin{fiche}{limite-comparaison}{Théorème de comparaison}
+  \nature{théorème}
+  \formule{f(x)\leq g(x)\ \text{ et }\ f(x)\to+\infty\implies g(x)\to+\infty}
+  \formule{f(x)\leq g(x)\ \text{ et }\ g(x)\to-\infty\implies f(x)\to-\infty}
+  \condition{inégalité vraie près du point étudié.}
+  \motscles{minoration, limite infinie}
+\end{fiche}
+
+\begin{fiche}{limite-monotone}{Théorème de la limite monotone}
+  \nature{théorème}
+  \texte{Une fonction monotone sur $\left]a\,;b\right[$ a une limite, finie ou infinie, en $a$ et en $b$. Pour $f$ croissante :}
+  \formule{\lim_{x\to b^-}f(x)=\begin{cases}\sup f&\text{si }f\text{ est majorée}\\+\infty&\text{sinon}\end{cases}\qquad\lim_{x\to a^+}f(x)=\begin{cases}\inf f&\text{si }f\text{ est minorée}\\-\infty&\text{sinon}\end{cases}}
+  \texte{En un point $c$ de $\left]a\,;b\right[$ : $\lim_{x\to c^-}f(x)\leq f(c)\leq\lim_{x\to c^+}f(x)$.}
+  \condition{$a$ et $b$ finis ou infinis.}
+  \motscles{croissante majorée, borne supérieure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-composee}{Limite d'une composée}
+  \nature{théorème}
+  \formule{u(x)\xrightarrow[x\to a]{}b\ \text{ et }\ g(y)\xrightarrow[y\to b]{}\ell\implies g(u(x))\xrightarrow[x\to a]{}\ell}
+  \avec{$a$, $b$, $\ell$ finis ou infinis ; $g$ définie sur les valeurs de $u$. Si $b$ est fini et $g$ définie en $b$, il faut $\ell=g(b)$.}
+  \texte{C'est le changement de variable $y=u(x)$.}
+  \motscles{composition, changement de variable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-par-les-suites}{Limite par les suites}
+  \nature{théorème}
+  \formule{f(x)\xrightarrow[x\to a]{}\ell\iff\Bigl(\forall(u_n)\in I^{\N}\quad u_n\to a\implies f(u_n)\to\ell\Bigr)}
+  \voir{technique-pas-de-limite, continuite-suites}
+  \motscles{caractérisation séquentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-hospital}{Règle de L'Hospital}
+  \nature{théorème}
+  \formule{\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}}
+  \condition{$f$ et $g$ dérivables près de $a$, sauf peut-être en $a$ ; toutes deux de limite $0$, ou $\abs{g}\to+\infty$ ; $g'$ ne s'annule pas près de $a$, sauf peut-être en $a$ ; la limite de droite existe, finie ou infinie.}
+  \texte{Si $f'/g'$ n'a pas de limite, on ne conclut rien : $\frac{x^2\sin(1/x)}{x}\to0$ en $0$.}
+  \motscles{L'Hôpital, forme 0/0, quotient des dérivées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-operations}{Opérations sur les limites}
+  \nature{propriété}
+  \formule{\begin{array}{cc|ccc}\lim f&\lim g&\lim(f+g)&\lim(f\,g)&\lim\frac{f}{g}\\ \hline
+    \ell&\ell'\neq0&\ell+\ell'&\ell\,\ell'&\frac{\ell}{\ell'}\\ \ell>0&0^+&\ell&0&+\infty\\ \ell>0&0^-&\ell&0&-\infty\\ \ell>0&+\infty&+\infty&+\infty&0\\ \ell<0&+\infty&+\infty&-\infty&0\\ 0&+\infty&+\infty&?&0\\
+    +\infty&\ell>0&+\infty&+\infty&+\infty\\ +\infty&+\infty&+\infty&+\infty&?\\ +\infty&-\infty&?&-\infty&?\\ 0&0&0&0&?\end{array}}
+  \texte{Un point d'interrogation est une forme indéterminée. Les autres cas s'en déduisent par la règle des signes. Même table pour deux suites.}
+  \texte{\textbf{Bornée fois limite nulle} : si $f$ est bornée et $g\to0$, alors $f\,g\to0$, même si $f$ n'a pas de limite.}
+  \motscles{somme, produit, quotient, tableau des limites, forme indéterminée, bornée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-inegalites}{Passer à la limite dans une inégalité}
+  \nature{propriété}
+  \formule{f(x)\leq g(x)\ \text{ près de }a\implies\lim_{x\to a}f(x)\leq\lim_{x\to a}g(x)}
+  \condition{les deux limites existent.}
+  \texte{Une inégalité stricte devient large : $1/x>0$ sur $\R_+^*$, mais sa limite en $+\infty$ est $0$.}
+  \motscles{inégalité stricte, inégalité large}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-gauche-droite}{Limites à gauche et à droite}
+  \nature{propriété}
+  \formule{\lim_{x\to a}f(x)=\ell\iff\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=\ell}
+  \condition{$f$ définie de part et d'autre de $a$, pas en $a$. Si elle l'est aussi en $a$, il faut en plus $f(a)=\ell$.}
+  \avec{$x\to a^-$ : $x$ tend vers $a$ avec $x<a$ ; $x\to a^+$ : avec $x>a$. En $0$, $1/x$ tend vers $-\infty$ à gauche, $+\infty$ à droite.}
+  \motscles{limite latérale, demi-voisinage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-proprietes-locales}{Ce que dit une limite près du point}
+  \nature{propriété}
+  \texte{Limite finie : $f$ est bornée près de $a$. Limite $\ell>0$, ou $+\infty$ : $f(x)>0$ près de $a$.}
+  \texte{$\lim_{a}f<\lim_{a}g$ : $f(x)<g(x)$ près de $a$.}
+  \motscles{signe au voisinage, bornée au voisinage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{limite-definition}{Limite finie, limite infinie}
+  \nature{définition}
+  \colonnes{Limite}{Définition}{}
+  \ligne{Limite finie en un point}{\lim_{x\to a}f(x)=\ell}{\forall\varepsilon>0\ \ \exists\alpha>0\ \ \forall x\in I\quad \abs{x-a}<\alpha\implies\abs{f(x)-\ell}<\varepsilon}{}
+  \ligne{Limite plus l'infini en un point}{\lim_{x\to a}f(x)=+\infty}{\forall A>0\ \ \exists\alpha>0\ \ \forall x\in I\quad \abs{x-a}<\alpha\implies f(x)>A}{}
+  \ligne{Limite moins l'infini en un point}{\lim_{x\to a}f(x)=-\infty}{\forall A>0\ \ \exists\alpha>0\ \ \forall x\in I\quad \abs{x-a}<\alpha\implies f(x)<-A}{}
+  \ligne{Limite finie à l'infini}{\lim_{x\to+\infty}f(x)=\ell}{\forall\varepsilon>0\ \ \exists B>0\ \ \forall x\in I\quad  x>B\implies\abs{f(x)-\ell}<\varepsilon}{}
+  \ligne{Limite infinie à l'infini}{\lim_{x\to+\infty}f(x)=+\infty}{\forall A>0\ \ \exists B>0\ \ \forall x\in I\quad  x>B\implies f(x)>A}{}
+  \ligne{Limite finie en moins l'infini}{\lim_{x\to-\infty}f(x)=\ell}{\forall\varepsilon>0\ \ \exists B>0\ \ \forall x\in I\quad  x<-B\implies\abs{f(x)-\ell}<\varepsilon}{}
+  \avec{$f$ définie sur l'intervalle $I$ ; $a$ point ou extrémité de $I$, ou $I$ non majoré, non minoré. On choisit d'abord $\varepsilon$ ou $A$ ; $\alpha$ ou $B$ en dépend.}
+  \dessin{Mathématiques/fonction_limite_epsilon}
+  \motscles{définition de la limite, epsilon, voisinage, limite à l'infini}
+\end{fiche}
+
+\begin{fiche}{limite-formes-indeterminees}{Formes indéterminées}
+  \nature{définition}
+  \texte{Cas où les limites de $f$ et de $g$ ne suffisent pas pour conclure :}
+  \formule{+\infty-\infty\qquad0\times\infty\qquad\frac{0}{0}\qquad\frac{\infty}{\infty}\qquad1^{\infty}\qquad0^{0}\qquad\infty^{0}}
+  \texte{$0^{+\infty}$ n'en est pas une (limite $0$), ni $\ell/0$ avec $\ell\neq0$.}
+  \voir{limite-croissances-comparees, dl-limite, technique-conjugue, technique-un-puissance-infini}
+  \motscles{indétermination, zéro sur zéro, infini moins infini}
+  \ajout
+\end{fiche}
+
+\Rubrique{Comparaison de fonctions}
+
+\begin{fiche}{comparaison-equivalent-petit-o}{Lien entre $\sim$ et $o$}
+  \nature{propriété}
+  \formule{f(x)\underset{x\to a}{\sim}g(x)\iff f(x)\underset{x\to a}{=}g(x)+\ordre{g(x)}}
+  \texte{L'équivalent le plus simple est donc le premier terme non nul du développement limité.}
+  \motscles{terme dominant, partie principale}
+\end{fiche}
+
+\begin{fiche}{comparaison-ce-que-garde}{Ce que garde un équivalent}
+  \nature{propriété}
+  \texte{Deux fonctions équivalentes en $a$ ont le même signe près de $a$, et la même limite si l'une en a une.}
+  \texte{Pour $\ell$ fini \textbf{non nul} : $f\underset{a}{\sim}\ell$ équivaut à $f\to\ell$.}
+  \motscles{signe, même limite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{comparaison-operations-equivalents}{Opérations permises sur les équivalents}
+  \nature{propriété}
+  \formule{f_1\,f_2\underset{a}{\sim} g_1\,g_2\qquad\frac{f_1}{f_2}\underset{a}{\sim}\frac{g_1}{g_2}\qquad\abs{f_1}\underset{a}{\sim}\abs{g_1}\qquad f_1^{\,\alpha}\underset{a}{\sim} g_1^{\,\alpha}}
+  \condition{$f_1\underset{a}{\sim} g_1$ et $f_2\underset{a}{\sim} g_2$ ; $\alpha$ constant ; quotients et puissances définis près du point.}
+  \texte{\textbf{Remplacer la variable} : si $f\underset{b}{\sim}g$ et si $u(x)\to b$ quand $x\to a$, alors $f(u(x))\underset{x\to a}{\sim}g(u(x))$.}
+  \texte{\textbf{Logarithme} : $\ln f\underset{a}{\sim}\ln g$ si $f\underset{a}{\sim} g$, $g>0$, et si $g$ a une limite dans $[0\,;+\infty]$ autre que $1$.}
+  \texte{\textbf{Exponentielle} : $\e^f\underset{a}{\sim}\e^g$ si et seulement si $f-g\to0$.}
+  \texte{\textbf{Somme} : si $f_1\underset{a}{\sim}\lambda\,h$ et $f_2\underset{a}{\sim}\mu\,h$ avec $\lambda+\mu\neq0$, alors $f_1+f_2\underset{a}{\sim}(\lambda+\mu)\,h$.}
+  \motscles{produit, quotient, puissance, composition à droite, logarithme}
+\end{fiche}
+
+\begin{fiche}{comparaison-pieges}{Pièges des équivalents}
+  \nature{propriété}
+  \texte{\textbf{On ne les ajoute pas} : $x+1\underset{x\to+\infty}{\sim} x$ et $-x\underset{x\to+\infty}{\sim}-x$, mais la somme vaut $1$, qui n'est pas équivalent à $0$.}
+  \texte{\textbf{On ne compose pas à gauche} : $x+1\underset{x\to+\infty}{\sim} x$, mais}
+  \formule{\frac{\e^{x+1}}{\e^x}=\e\neq1\quad\text{donc}\quad\e^{x+1}\underset{x\to+\infty}{\not\sim}\e^x}
+  \texte{\textbf{Jamais équivalent à $0$} : $f\underset{a}{\sim}0$ voudrait dire $f$ nulle tout près de $a$.}
+  \voir{technique-equivalent-somme}
+  \motscles{somme d'équivalents, erreur classique, exponentielle}
+\end{fiche}
+
+\begin{fiche}{comparaison-operations-petit-o}{Opérations sur les petits $o$}
+  \nature{propriété}
+  \formule{\ordre{g}+\ordre{g}=\ordre{g}\qquad\lambda\,\ordre{g}=\ordre{g}\qquad h\,\ordre{g}=\ordre{h\,g}\qquad\ordre{\ordre{g}}=\ordre{g}}
+  \texte{En $0$ : $x^m\,\ordre{x^n}=\ordre{x^{m+n}}$, et $\ordre{x^m}+\ordre{x^n}=\ordre{x^m}$ si $m\leq n$.}
+  \texte{$x^n=\ordre{x^m}$ en $0$ si $n>m$ ; en $+\infty$ si $n<m$.}
+  \avec{$\ordre{g}$ : une fonction négligeable devant $g$, pas toujours la même ; $\ordre{g}-\ordre{g}=\ordre{g}$, et non $0$.}
+  \motscles{somme, produit, calcul asymptotique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{comparaison-definition}{Équivalente, négligeable, dominée}
+  \nature{définition}
+  \colonnes{Notation en $a$}{Définition, près de $a$}{Avec le quotient}
+  \ligne{Équivalente}{f\underset{a}{\sim} g}{f(x)=g(x)\,\bigl(1+\varepsilon(x)\bigr),\quad\varepsilon(x)\xrightarrow[x\to a]{}0}{$f(x)/g(x)\to1$}
+  \ligne{Négligeable, petit o}{f\underset{a}{=}\ordre{g}}{f(x)=\varepsilon(x)\,g(x),\quad\varepsilon(x)\xrightarrow[x\to a]{}0}{$f(x)/g(x)\to0$}
+  \ligne{Dominée, grand O}{f\underset{a}{=}O\!\left(g\right)}{\abs{f(x)}\leq M\,\abs{g(x)},\quad M\text{ constant}}{$f(x)/g(x)$ bornée}
+  \condition{pour le quotient, $g$ ne s'annule pas près de $a$, sauf peut-être en $a$ ; $a$ fini ou infini.}
+  \avec{$\ordre{1}$ : fonction de limite nulle ; $O(1)$ : fonction bornée. En physique, $f\ll g$ se lit $f=\ordre{g}$.}
+  \motscles{petit o, grand O, Landau, négligeabilité, équivalent}
+\end{fiche}
+
+\Rubrique{Continuité}
+
+\begin{fiche}{continuite-valeurs-intermediaires}{Théorème des valeurs intermédiaires}
+  \nature{théorème}
+  \texte{Une fonction continue prend toutes les valeurs comprises entre deux de ses valeurs.}
+  \formule{\begin{gathered}\forall y_0\ \text{ entre }f(a)\text{ et }f(b)\\ \exists\,x_0\in[a\,;b]\qquad f(x_0)=y_0\end{gathered}}
+  \condition{$f$ continue sur $[a\,;b]$.}
+  \texte{Au moins une solution ; une seule si $f$ est strictement monotone.}
+  \dessin{Mathématiques/fonction_valeurs_intermediaires}
+  \motscles{TVI, existence d'une solution, équation}
+\end{fiche}
+
+\begin{fiche}{continuite-changement-de-signe}{Changement de signe}
+  \nature{théorème}
+  \formule{f(a)\,f(b)\leq0\implies\exists\,c\in[a\,;b]\quad f(c)=0}
+  \condition{$f$ continue sur $[a\,;b]$.}
+  \texte{Conséquence : une fonction continue qui ne s'annule pas sur un intervalle y garde un signe constant.}
+  \motscles{annulation, zéro, racine, signe constant}
+\end{fiche}
+
+\begin{fiche}{continuite-image-intervalle}{Image d'un intervalle}
+  \nature{théorème}
+  \texte{L'image d'un intervalle par une fonction continue est un intervalle, pas forcément du même type : $x^2$ envoie $\left]-1\,;1\right[$ sur $\left[0\,;1\right[$.}
+  \texte{Si $f$ est de plus strictement croissante :}
+  \formule{f\bigl([a\,;b]\bigr)=[f(a)\,;f(b)]\qquad f\bigl(\left]a\,;b\right[\bigr)=\Bigl]\lim_{a^+}f\,;\lim_{b^-}f\Bigr[}
+  \motscles{intervalle image, tableau de variations}
+\end{fiche}
+
+\begin{fiche}{continuite-segment}{Fonction continue sur un segment}
+  \nature{théorème}
+  \texte{Elle est bornée et atteint ses bornes : elle a un minimum $m$ et un maximum $M$.}
+  \formule{f\bigl([a\,;b]\bigr)=[m\,;M]}
+  \condition{$f$ continue sur l'intervalle fermé borné $[a\,;b]$. Faux sinon : $1/x$ sur $\left]0\,;1\right]$ n'est pas majorée.}
+  \motscles{bornes atteintes, théorème de Weierstrass, maximum, minimum}
+\end{fiche}
+
+\begin{fiche}{bijection-theoreme}{Théorème de la bijection}
+  \nature{théorème}
+  \texte{$f$ est une bijection de l'intervalle $I$ sur l'intervalle $J=f(I)$ ; sa réciproque $f^{-1}:J\to I$ est continue, strictement monotone, et varie dans le même sens que $f$.}
+  \condition{$f$ continue et strictement monotone sur l'intervalle $I$.}
+  \texte{Pour chaque $y\in J$, l'équation $f(x)=y$ a donc une solution et une seule dans $I$.}
+  \motscles{bijection, fonction réciproque, solution unique}
+\end{fiche}
+
+\begin{fiche}{continuite-heine}{Théorème de Heine}
+  \nature{théorème}
+  \texte{Une fonction continue sur un segment y est uniformément continue.}
+  \texte{Faux sur un intervalle quelconque : $x^2$ sur $\R$.}
+  \voir{continuite-uniforme}
+  \motscles{continuité uniforme, segment}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{continuite-operations}{Opérations sur les fonctions continues}
+  \nature{propriété}
+  \texte{\textbf{Somme, produit, valeur absolue} de fonctions continues sur $I$ : continus sur $I$. \textbf{Quotient} : là où le dénominateur n'est pas nul.}
+  \texte{\textbf{Composée} $g\circ f$ : continue sur $I$ si $f$ est continue sur $I$ et $g$ continue sur un intervalle qui contient $f(I)$.}
+  \texte{Polynômes, fractions rationnelles, racines, exponentielle, logarithme, fonctions circulaires, hyperboliques et leurs réciproques : continus là où ils sont définis.}
+  \motscles{somme, produit, quotient, composition, théorèmes généraux}
+\end{fiche}
+
+\begin{fiche}{continuite-gauche-droite}{Raccord en un point}
+  \nature{propriété}
+  \formule{f\text{ continue en }a\iff\lim_{x\to a^-}f(x)=f(a)=\lim_{x\to a^+}f(x)}
+  \condition{$a$ intérieur à $I$.}
+  \texte{La partie entière est continue à droite en chaque entier, pas à gauche.}
+  \motscles{continuité à gauche, continuité à droite, saut, discontinuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{continuite-suites}{Continuité et suites}
+  \nature{propriété}
+  \formule{u_n\to a\ \text{ et }\ f\text{ continue en }a\implies f(u_n)\to f(a)}
+  \texte{Sans continuité, c'est faux : $1-\frac1n\to1$, mais $\left\lfloor1-\frac1n\right\rfloor=0$, et $\lfloor1\rfloor=1$.}
+  \voir{limite-par-les-suites, suite-point-fixe}
+  \motscles{image d'une suite, suite récurrente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{bijection-graphe}{Graphe d'une réciproque}
+  \nature{propriété}
+  \texte{Les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite $y=x$.}
+  \formule{b=f(a)\iff a=f^{-1}(b)}
+  \texte{Une tangente horizontale de $f$ devient une tangente verticale de $f^{-1}$.}
+  \condition{repère orthonormé.}
+  \dessin{Mathématiques/fonction_reciproque_graphe}
+  \motscles{symétrie, première bissectrice}
+\end{fiche}
+
+\begin{fiche}{continuite-lipschitzienne-proprietes}{Lipschitzienne, donc continue}
+  \nature{propriété}
+  \texte{Une fonction $k$-lipschitzienne est uniformément continue ($\alpha=\varepsilon/k$ convient si $k>0$). La réciproque est fausse : $\sqrt{x}$ sur $[0\,;1]$.}
+  \texte{$f$ dérivable sur un intervalle est $k$-lipschitzienne si et seulement si $\abs{f'}\leq k$.}
+  \voir{suite-picard}
+  \motscles{contraction, dérivée bornée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{continuite-definition}{Continuité en un point}
+  \nature{définition}
+  \formule{f\text{ continue en }a\iff\lim_{x\to a}f(x)=f(a)}
+  \formule{\forall\varepsilon>0\quad\exists\alpha>0\quad\forall x\in I\quad\abs{x-a}<\alpha\implies\abs{f(x)-f(a)}<\varepsilon}
+  \condition{$f$ définie sur $I$, $a\in I$. Continue sur $I$ : continue en chaque point de $I$.}
+  \motscles{fonction continue, epsilon}
+\end{fiche}
+
+\begin{fiche}{continuite-prolongement}{Prolongement par continuité}
+  \nature{définition}
+  \formule{\tilde f(x)=\begin{cases}f(x)&\text{si }x\neq a\\ \lim_{t\to a}f(t)&\text{si }x=a\end{cases}}
+  \condition{$f$ continue sur $I\setminus\{a\}$, de limite \textbf{finie} en $a$. Alors $\tilde f$ est continue sur $I$ entier.}
+  \texte{En $0$, $\frac{\sin x}{x}$ se prolonge par $1$, $x\ln x$ par $0$ ; $\sin\frac1x$ ne se prolonge pas.}
+  \motscles{prolonger, limite finie, sinus cardinal}
+\end{fiche}
+
+\begin{fiche}{continuite-uniforme}{Continuité uniforme}
+  \nature{définition}
+  \formule{\forall\varepsilon>0\quad\exists\alpha>0\quad\forall x,y\in I\quad\abs{x-y}<\alpha\implies\abs{f(x)-f(y)}<\varepsilon}
+  \texte{Le même $\alpha$ sert partout sur $I$, alors qu'il dépend du point dans la continuité simple.}
+  \motscles{uniformément continue, module de continuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{continuite-lipschitzienne}{Fonction lipschitzienne, contractante}
+  \nature{définition}
+  \formule{\forall x,y\in I\qquad\abs{f(x)-f(y)}\leq k\,\abs{x-y}}
+  \texte{\textbf{Contractante} : lipschitzienne avec $k<1$.}
+  \motscles{Lipschitz, contraction, constante k}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dérivabilité}
+
+\begin{fiche}{derivation-point-critique}{Extremum et dérivée nulle}
+  \nature{théorème}
+  \formule{f\text{ a un extremum local en }a\implies f'(a)=0}
+  \condition{$a$ intérieur à l'intervalle $I$, $f$ dérivable en $a$.}
+  \texte{La condition ne suffit pas : $x^3$ en $0$. Au bord de $I$, elle tombe : $x$ sur $[0\,;1]$ est maximale en $1$, où $f'=1$.}
+  \voir{courbe-nature-point-critique}
+  \motscles{condition nécessaire, point critique, Fermat}
+\end{fiche}
+
+\begin{fiche}{derivation-rolle}{Théorème de Rolle}
+  \nature{théorème}
+  \formule{f(a)=f(b)\implies\exists\,c\in\left]a\,;b\right[\quad f'(c)=0}
+  \condition{$f$ continue sur $[a\,;b]$, dérivable sur $\left]a\,;b\right[$, à valeurs réelles, $a<b$.}
+  \texte{Conséquence : si $f$ s'annule en $n$ points d'un intervalle, $f'$ s'y annule au moins $n-1$ fois.}
+  \dessin{Mathématiques/fonction_rolle}
+  \motscles{tangente horizontale, zéros de la dérivée}
+\end{fiche}
+
+\begin{fiche}{derivation-accroissements-finis}{Égalité des accroissements finis}
+  \nature{théorème}
+  \formule{\exists\,c\in\left]a\,;b\right[\quad f(b)-f(a)=f'(c)\,(b-a)}
+  \condition{$f$ continue sur $[a\,;b]$, dérivable sur $\left]a\,;b\right[$, à valeurs réelles, $a<b$.}
+  \texte{En un point au moins, la tangente est parallèle à la corde.}
+  \texte{Faux pour une fonction à valeurs complexes : $t\mapsto\e^{\ii t}$ entre $0$ et $2\pi$.}
+  \dessin{Mathématiques/fonction_accroissements_finis}
+  \motscles{TAF, théorème des accroissements finis, corde}
+\end{fiche}
+
+\begin{fiche}{derivation-inegalite-accroissements-finis}{Inégalité des accroissements finis}
+  \nature{théorème}
+  \formule{\abs{f'}\leq M\ \text{ sur }I\implies\forall x,y\in I\quad\abs{f(x)-f(y)}\leq M\,\abs{x-y}}
+  \formule{m\leq f'\leq M\ \text{ sur }[a\,;b]\implies m\,(b-a)\leq f(b)-f(a)\leq M\,(b-a)}
+  \condition{$f$ dérivable sur l'intervalle $I$. Un tel $M$ existe toujours si $f$ est $\mathcal{C}^1$ sur un segment.}
+  \texte{La première reste vraie pour une fonction à valeurs complexes ou vectorielles.}
+  \motscles{IAF, majoration, lipschitzienne}
+\end{fiche}
+
+\begin{fiche}{derivation-limite-de-la-derivee}{Théorème de la limite de la dérivée}
+  \nature{théorème}
+  \formule{f'(x)\xrightarrow[x\to a]{}\ell\in\R\implies f\text{ dérivable en }a,\ f'(a)=\ell,\ f'\text{ continue en }a}
+  \condition{$f$ \textbf{continue sur $I$}, dérivable sur $I\setminus\{a\}$.}
+  \texte{Si $f'(x)\to\pm\infty$ : $f$ n'est pas dérivable en $a$, sa tangente est verticale.}
+  \texte{Si $f'$ n'a aucune limite en $a$ : on ne conclut pas, revenir au taux d'accroissement. $x^2\sin(1/x)$, prolongée par $0$, est dérivable en $0$.}
+  \motscles{prolongement de la dérivée, classe C1, raccord}
+\end{fiche}
+
+\begin{fiche}{derivation-monotonie}{Monotonie et signe de la dérivée}
+  \nature{théorème}
+  \formule{f'=0\iff f\text{ constante}\qquad f'\geq0\iff f\text{ croissante}\qquad f'\leq0\iff f\text{ décroissante}}
+  \texte{Strictement croissante si et seulement si $f'\geq0$ et $f'$ n'est nulle sur aucun intervalle non réduit à un point ; des zéros isolés ne gênent pas ($x^3$).}
+  \condition{$f$ dérivable sur un \textbf{intervalle} $I$. Sur $\R^*$, $1/x$ a une dérivée négative sans être décroissante : $f(-1)<f(1)$.}
+  \motscles{sens de variation, signe de f', tableau de variations, constante}
+\end{fiche}
+
+\begin{fiche}{derivation-continuite}{Dérivable, donc continue}
+  \nature{propriété}
+  \formule{f\text{ dérivable en }a\implies f\text{ continue en }a}
+  \texte{La réciproque est fausse : $\abs{x}$ et $\sqrt{x}$ sont continues en $0$ sans y être dérivables.}
+  \motscles{réciproque fausse, valeur absolue, racine}
+\end{fiche}
+
+\begin{fiche}{derivation-ordre-un}{Dérivable : développement d'ordre 1}
+  \nature{propriété}
+  \formule{f\text{ dérivable en }a\iff\exists\,p\in\R\quad f(a+h)=f(a)+p\,h+\ordre{h}\qquad\text{et alors }p=f'(a)}
+  \condition{$f$ définie en $a$. Pour les ordres suivants, l'équivalence tombe.}
+  \motscles{DL à l'ordre 1, approximation affine, différentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-classe-cn-proprietes}{Opérations sur les fonctions $\mathcal{C}^n$}
+  \nature{propriété}
+  \texte{Sommes, produits, quotients et composées de fonctions $\mathcal{C}^n$ sont $\mathcal{C}^n$ ; une réciproque aussi, si $n\geq1$ et si $f'$ ne s'annule pas.}
+  \texte{Dérivable n'entraîne pas $\mathcal{C}^1$ : la dérivée de $x^2\sin(1/x)$, prolongée par $0$, existe en $0$ mais n'y est pas continue.}
+  \motscles{régularité, stabilité, dérivable sans être C1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-nombre-derive}{Nombre dérivé, dérivabilité}
+  \nature{définition}
+  \formule{f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}}
+  \texte{$f$ est dérivable en $a$ si cette limite existe et est \textbf{finie}.}
+  \condition{$f$ définie sur l'intervalle $I$, $a\in I$.}
+  \motscles{taux d'accroissement, dérivée, fonction dérivable}
+\end{fiche}
+
+\begin{fiche}[large]{derivation-gauche-droite}{Dérivées à gauche et à droite}
+  \nature{définition}
+  \formule{f'_g(a)=\lim_{x\to a^-}\frac{f(x)-f(a)}{x-a}\qquad f'_d(a)=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}}
+  \texte{Finies et égales : $f$ est dérivable en $a$. Finies et différentes : point anguleux. Infinies : tangente verticale, avec rebroussement si leurs signes sont opposés.}
+  \condition{$a$ intérieur à $I$, $f$ continue en $a$.}
+  \dessin{Mathématiques/fonction_points_singuliers}
+  \motscles{demi-tangente, point anguleux, tangente verticale, rebroussement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-classe-cn}{Classe $\mathcal{C}^n$}
+  \nature{définition}
+  \texte{$f$ est de classe $\mathcal{C}^n$ sur $I$ si elle est $n$ fois dérivable et si $f^{(n)}$ est continue sur $I$.}
+  \texte{$\mathcal{C}^0$ : continue. $\mathcal{C}^\infty$ : dérivable autant de fois qu'on veut.}
+  \motscles{classe C1, régularité, dérivées successives}
+\end{fiche}
+
+\Rubrique{Techniques : limites et équivalents}
+
+\begin{fiche}{technique-conjugue}{Différence de racines, par la quantité conjuguée}
+  \nature{méthode}
+  \texte{Multiplier et diviser par la somme : les carrés font disparaître les racines.}
+  \formule{\sqrt{u}-\sqrt{v}=\frac{u-v}{\sqrt{u}+\sqrt{v}}}
+  \formule{\sqrt{x^2+x}-x=\frac{x}{\sqrt{x^2+x}+x}\xrightarrow[x\to+\infty]{}\frac12\qquad\sqrt{x+1}-\sqrt{x}\underset{x\to+\infty}{\sim}\frac{1}{2\sqrt{x}}}
+  \motscles{conjugué, infini moins infini, racine carrée, racine de n²+n moins n, suites}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-un-puissance-infini}{Forme $1^\infty$, par l'exponentielle}
+  \nature{méthode}
+  \texte{Écrire $u^v=\e^{v\ln u}$ et chercher la limite de l'exposant. Si $u\to1$, $\ln u\underset{u\to1}{\sim}u-1$.}
+  \formule{(\cos x)^{1/x^2}=\exp\left(\frac{\ln(\cos x)}{x^2}\right)\xrightarrow[x\to0]{}\e^{-1/2}\quad\text{car }\ln(\cos x)\underset{x\to0}{\sim}\cos x-1\underset{x\to0}{\sim}-\frac{x^2}{2}}
+  \motscles{u puissance v, passage au logarithme, cos puissance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-terme-dominant}{Mettre le terme dominant en facteur}
+  \nature{méthode}
+  \texte{Factoriser ce qui l'emporte, dans une somme comme dans un logarithme.}
+  \formule{\ln(1+\e^x)=x+\ln(1+\e^{-x})\quad\text{donc}\quad\frac{\ln(1+\e^x)}{x}\xrightarrow[x\to+\infty]{}1}
+  \formule{\frac{\e^x+x^3}{\e^x-\ln x}=\frac{1+x^3\,\e^{-x}}{1-\e^{-x}\ln x}\xrightarrow[x\to+\infty]{}1}
+  \motscles{factoriser, infini sur infini, croissances comparées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-taux-accroissement}{Reconnaître un taux d'accroissement}
+  \nature{méthode}
+  \texte{Une forme $0/0$ de dénominateur $x-a$ est souvent un nombre dérivé.}
+  \formule{\frac{f(x)-f(a)}{x-a}\xrightarrow[x\to a]{}f'(a)}
+  \formule{\frac{2\cos x-1}{x-\pi/3}\xrightarrow[x\to\pi/3]{}-2\sin\frac{\pi}{3}=-\sqrt3}
+  \motscles{nombre dérivé, zéro sur zéro}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-se-ramener-en-zero}{Se ramener en $0$}
+  \nature{méthode}
+  \texte{Poser $x=a+h$, ou $x=1/h$ à l'infini, pour utiliser les limites et équivalents en $0$.}
+  \formule{\frac{\ln x}{x^2-1}\underset{x=1+h}{=}\frac{\ln(1+h)}{h\,(2+h)}\xrightarrow[h\to0]{}\frac12}
+  \voir{dl-infini}
+  \motscles{changement de variable, limite en 1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-pas-de-limite}{Prouver qu'une limite n'existe pas}
+  \nature{méthode}
+  \texte{Trouver deux suites qui tendent vers $a$ et dont les images ont des limites différentes. Pour $\sin$ en $+\infty$ :}
+  \formule{u_n=n\,\pi\ :\ \sin u_n=0\qquad v_n=2n\,\pi+\frac{\pi}{2}\ :\ \sin v_n=1}
+  \texte{Pour $\sin\frac1x$ en $0$ : mêmes suites, inversées, $\frac1{u_n}$ et $\frac1{v_n}$, avec $n\geq1$.}
+  \voir{limite-par-les-suites}
+  \motscles{deux suites, sinus à l'infini, absence de limite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-equivalent-somme}{Équivalent d'une somme}
+  \nature{méthode}
+  \texte{Ne pas ajouter les équivalents : développer chaque terme avec des petits $o$, jusqu'au premier qui ne s'annule pas.}
+  \formule{\e^x-\cos x-x=\left(1+x+\frac{x^2}{2}\right)-\left(1-\frac{x^2}{2}\right)-x+\ordre{x^2}\underset{x\to0}{\sim}x^2}
+  \voir{comparaison-pieges, dl-usuels}
+  \motscles{différence, développement limité, partie principale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques : dériver}
+
+\begin{fiche}{technique-derivee-x-puissance-x}{Dérivée de $x^x$}
+  \nature{méthode}
+  \texte{La variable est dans la base et dans l'exposant : revenir à l'exponentielle.}
+  \formule{x^x=\e^{x\ln x}\qquad(x^x)'=(\ln x+1)\,x^x}
+  \texte{Minimum en $x=1/\e$.}
+  \condition{$x>0$.}
+  \motscles{x exposant x, exponentielle, minimum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-polynome-exponentielle}{Dérivée $n$-ième de $x^2\,\e^x$}
+  \nature{méthode}
+  \texte{Formule de Leibniz en dérivant le polynôme : la somme s'arrête à son degré.}
+  \formule{\left(x^2\,\e^x\right)^{(n)}=\sum_{k=0}^{2}\binom{n}{k}\,(x^2)^{(k)}\,\e^x=\bigl(x^2+2n\,x+n(n-1)\bigr)\,\e^x}
+  \motscles{Leibniz, polynôme fois exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-derivee-n-ieme-fraction}{Dérivée $n$-ième de $\frac{1}{x^2-1}$}
+  \nature{méthode}
+  \texte{Décomposer en éléments simples, puis dériver chaque $\frac{1}{x-a}$.}
+  \formule{\frac{1}{x^2-1}=\frac12\left(\frac{1}{x-1}-\frac{1}{x+1}\right)}
+  \formule{\left(\frac{1}{x^2-1}\right)^{(n)}=\frac{(-1)^n\,n!}{2}\left(\frac{1}{(x-1)^{n+1}}-\frac{1}{(x+1)^{n+1}}\right)}
+  \voir{derivee-n-iemes-usuelles}
+  \motscles{éléments simples, fraction rationnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-raccord-derivable}{Dérivabilité au point de raccord}
+  \nature{méthode}
+  \texte{Vérifier la continuité, dériver ailleurs, puis chercher la limite de $f'$. Si elle n'existe pas, revenir au taux d'accroissement.}
+  \formule{f(x)=x^2\ln x,\ f(0)=0\ :\quad f'(x)=2\,x\ln x+x\xrightarrow[x\to0^+]{}0\quad\text{donc }f\in\mathcal{C}^1([0\,;+\infty[)}
+  \voir{derivation-limite-de-la-derivee}
+  \motscles{fonction définie par morceaux, classe C1, prolongement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques : équations, inégalités, courbes}
+
+\begin{fiche}{technique-nombre-de-solutions}{Compter les solutions de $f(x)=0$}
+  \nature{méthode}
+  \texte{Dresser le tableau de variations, puis appliquer le théorème de la bijection sur chaque intervalle où $f$ est strictement monotone.}
+  \formule{f(x)=x^3-3x+1\qquad f(-1)=3>0\qquad f(1)=-1<0}
+  \texte{Limites $-\infty$ et $+\infty$, sens changé en $-1$ et en $1$ : exactement trois solutions réelles.}
+  \voir{bijection-theoreme}
+  \motscles{nombre de racines, TVI, tableau de variations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{continuite-dichotomie}{Résoudre $f(x)=0$ par dichotomie}
+  \nature{méthode}
+  \texte{Couper $[a\,;b]$ au milieu, garder la moitié aux bornes de laquelle $f$ change de signe, recommencer.}
+  \formule{\text{après }n\text{ coupes :}\quad\abs{c_n-\alpha}\leq\frac{b-a}{2^{n+1}}}
+  \condition{$f$ continue sur $[a\,;b]$ et $f(a)\,f(b)<0$.}
+  \avec{$\alpha$ un zéro de $f$, $c_n$ milieu de l'intervalle obtenu. Dix coupes gagnent trois décimales : $2^{10}\approx10^3$.}
+  \motscles{résolution numérique, bissection, encadrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{derivation-newton}{Résoudre $f(x)=0$ par la méthode de Newton}
+  \nature{méthode}
+  \texte{Remplacer la courbe par sa tangente, prendre l'abscisse où celle-ci coupe $(Ox)$, recommencer.}
+  \formule{x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}}
+  \formule{\abs{x_{n+1}-\alpha}\leq\frac{\sup\abs{f''}}{2\,\inf\abs{f'}}\,\abs{x_n-\alpha}^2}
+  \condition{$f$ de classe $\mathcal{C}^2$, $f(\alpha)=0$, $f'(\alpha)\neq0$, $x_0$ assez près de $\alpha$ ; bornes prises près de $\alpha$.}
+  \texte{Le nombre de décimales exactes double environ à chaque pas. Pour $\sqrt{a}$ (Héron) : $x_{n+1}=\frac12\left(x_n+\frac{a}{x_n}\right)$.}
+  \dessin{Mathématiques/fonction_newton}
+  \motscles{résolution numérique, convergence quadratique, Héron, racine carrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-simplifier-arctangente}{Simplifier une expression en $\arctan$ ou $\arcsin$}
+  \nature{méthode}
+  \texte{Dériver : si la dérivée est nulle, l'expression est constante \textbf{sur chaque intervalle} ; calculer une valeur dans chacun.}
+  \formule{\frac{\dd}{\dd x}\left(\arctan x+\arctan\frac1x\right)=\frac{1}{1+x^2}-\frac{1}{x^2}\,\frac{1}{1+1/x^2}=0}
+  \texte{Sur $\left]0\,;+\infty\right[$, la valeur en $1$ donne $\pi/2$ ; sur $\left]-\infty\,;0\right[$, celle en $-1$ donne $-\pi/2$.}
+  \voir{reciproque-relations}
+  \motscles{dérivée nulle, constante, arctan de l'inverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-argument-sinus-hyperbolique}{Résoudre $\sh y=x$}
+  \nature{méthode}
+  \texte{Poser $X=\e^y$ : l'équation devient du second degré, avec $X>0$.}
+  \formule{X-\frac{1}{X}=2\,x\iff X^2-2\,x\,X-1=0\qquad X=x+\sqrt{x^2+1}\qquad y=\ln\!\left(x+\sqrt{x^2+1}\right)}
+  \texte{Même méthode pour $\ch y=x$ et $\th y=x$.}
+  \motscles{argsh, second degré, exponentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-circulaire-hyperbolique}{Déduire une formule hyperbolique d'une formule circulaire}
+  \nature{méthode}
+  \texte{Remplacer $\cos$ par $\ch$ et $\sin$ par $\ii\,\sh$ : le signe change à chaque produit de deux sinus.}
+  \formule{\cos^2x+\sin^2x=1\quad\text{donne}\quad\ch^2x-\sh^2x=1}
+  \formule{\cos(a+b)=\cos a\cos b-\sin a\sin b\quad\text{donne}\quad\ch(a+b)=\ch a\,\ch b+\sh a\,\sh b}
+  \condition{la formule vaut pour tout angle et ne contient pas d'angle particulier comme $\pi$.}
+  \motscles{règle d'Osborn, trigonométrie hyperbolique, identités remarquables}
+\end{fiche}
+
+\begin{fiche}{technique-somme-cosinus-hyperboliques}{Somme $\sum\ch(k\,x)$}
+  \nature{méthode}
+  \texte{Écrire $\ch$ avec des exponentielles : deux sommes géométriques.}
+  \formule{\sum_{k=0}^{n}\ch(k\,x)=\frac12\sum_{k=0}^{n}\e^{k x}+\frac12\sum_{k=0}^{n}\e^{-k x}=\frac{\sh\frac{(n+1)\,x}{2}}{\sh\frac{x}{2}}\,\ch\frac{n\,x}{2}}
+  \condition{$x\neq0$ ; la somme vaut $n+1$ en $0$.}
+  \motscles{somme géométrique, exponentielle, ch de kx}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-prouver-inegalite}{Prouver une inégalité par l'étude de la différence}
+  \nature{méthode}
+  \texte{Étudier $g-f$ : une dérivée positive et une valeur nulle au départ suffisent.}
+  \formule{x-\frac{x^2}{2}\leq\ln(1+x)\leq x\quad(x\geq0)}
+  \formule{\frac{\dd}{\dd x}\left(\ln(1+x)-x+\frac{x^2}{2}\right)=\frac{x^2}{1+x}\geq0\qquad\frac{\dd}{\dd x}\bigl(x-\ln(1+x)\bigr)=\frac{x}{1+x}\geq0}
+  \texte{Autres voies : position par rapport à une tangente ou à une corde (convexité), accroissements finis.}
+  \voir{fonction-inegalites-usuelles, courbe-convexite-tangentes}
+  \motscles{étude de fonction, encadrement du logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-encadrer-difference}{Encadrer $\ln(x+1)-\ln x$ par les accroissements finis}
+  \nature{méthode}
+  \texte{La différence est $f'(c)$, et $c$ est encadré : encadrer $f'$.}
+  \formule{\frac{1}{x+1}\leq\ln(x+1)-\ln x\leq\frac{1}{x}\quad(x>0)}
+  \motscles{IAF, série harmonique, comparaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-branche-infinie}{Étudier une branche infinie}
+  \nature{méthode}
+  \texte{Quand $f(x)\to\pm\infty$ en $+\infty$ (même démarche en $-\infty$) :}
+  \texte{\textbf{1.} Chercher $a=\lim f(x)/x$. Nul ou infini : branche parabolique.}
+  \texte{\textbf{2.} Si $a$ est fini et non nul, chercher $b=\lim\,(f(x)-a\,x)$. Fini : asymptote $y=a\,x+b$. Infini : branche parabolique de direction $y=a\,x$.}
+  \texte{Plus court, le développement en $1/x$ donne $a$, $b$ et la position :}
+  \formule{\sqrt{x^2+x+1}=x+\frac12+\frac{3}{8\,x}+\ordre{\frac1x}\ :\quad\text{asymptote }y=x+\frac12,\ \text{courbe au-dessus}}
+  \voir{courbe-asymptotes, courbe-branche-parabolique, dl-infini}
+  \motscles{asymptote oblique, direction asymptotique, développement asymptotique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-plan-etude}{Plan d'étude d'une fonction}
+  \nature{méthode}
+  \texte{\textbf{1.} Ensemble de définition. \textbf{2.} Parité, période, symétries : réduire l'intervalle d'étude. \textbf{3.} Continuité, dérivabilité, signe de $f'$. \textbf{4.} Limites aux bornes, tableau de variations. \textbf{5.} Branches infinies. \textbf{6.} Extremums, inflexions, intersections avec les axes. \textbf{7.} Tracé : asymptotes et tangentes d'abord, courbe ensuite.}
+  \texte{Maximum sur un segment : comparer les valeurs aux points critiques, aux points non dérivables et aux deux bouts.}
+  \motscles{étude de fonction, tableau de variations, tracer une courbe}
+  \ajout
+\end{fiche}

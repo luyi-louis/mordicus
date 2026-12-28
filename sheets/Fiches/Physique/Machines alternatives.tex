@@ -1,0 +1,526 @@
+\Formulaire{Physique}{Conversion d'énergie}{Machines alternatives}
+
+\Rubrique{Champ tournant}
+
+\begin{fiche}[large]{champ-tournant-ferraris}{Champ tournant de Ferraris}
+  \nature{formule}
+  \texte{Trois bobines décalées de $\frac{2\pi}{3}$, trois courants déphasés de $\frac{2\pi}{3}$ : la somme des trois champs pulsants est un champ d'amplitude constante, qui tourne.}
+  \formule{B(\theta,t)=\sum_{k=0}^{2}B_m\cos\left(\omega t-\frac{2k\pi}{3}\right)\cos\left(p\theta-\frac{2k\pi}{3}\right)}
+  \formule{B(\theta,t)=\frac32\,B_m\cos(\omega t-p\,\theta)}
+  \texte{Avec $m\geq3$ phases, $\frac m2\,B_m$ ; avec deux phases en quadrature, $B_m$. Échanger deux fils d'alimentation inverse le sens de rotation.}
+  \condition{courants équilibrés ; répartition sinusoïdale du champ dans l'entrefer.}
+  \avec{$\theta$ position dans l'entrefer, angle mécanique ; $p$ paires de pôles ; $B_m$ amplitude du champ d'une seule bobine. En noir, la somme.}
+  \dessin{Physique/champ_tournant}
+  \voir{elec-triphase, champ-tournant-vitesse}
+  \motscles{Ferraris, triphasé, diphasé, stator, bobinage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{champ-tournant-vitesse}{Vitesse de synchronisme}
+  \nature{formule}
+  \formule{\Omega_s=\frac{\omega}{p}\qquad n_s=\frac{60\,f}{p}}
+  \colonnes{Pôles}{Vitesse à 50 Hz}{à 60 Hz}
+  \ligne{2 pôles, p = 1}{}{3000\ \mathrm{tr\cdot min^{-1}}}{$3600$}
+  \ligne{4 pôles, p = 2}{}{1500\ \mathrm{tr\cdot min^{-1}}}{$1800$}
+  \ligne{6 pôles, p = 3}{}{1000\ \mathrm{tr\cdot min^{-1}}}{$1200$}
+  \ligne{8 pôles, p = 4}{}{750\ \mathrm{tr\cdot min^{-1}}}{$900$}
+  \ligne{10 pôles, p = 5}{}{600\ \mathrm{tr\cdot min^{-1}}}{$720$}
+  \ligne{12 pôles, p = 6}{}{500\ \mathrm{tr\cdot min^{-1}}}{$600$}
+  \avec{$n_s$ en tours par minute, $f$ en Hz, $p$ nombre de paires de pôles.}
+  \texte{Turboalternateur : $p=1$ ou $2$. Alternateur lent d'une centrale hydraulique : $p$ de $10$ à $50$.}
+  \voir{champ-tournant-ferraris, asynchrone-glissement}
+  \motscles{synchronisme, paires de pôles, tours par minute, 1500 tr/min, 3000 tr/min}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{champ-tournant-leblanc}{Champ pulsant : théorème de Leblanc}
+  \nature{formule}
+  \texte{Une seule bobine en alternatif crée deux champs qui tournent en sens contraires, d'amplitude moitié :}
+  \formule{B_m\cos\omega t\,\cos p\theta=\frac{B_m}{2}\cos(\omega t-p\theta)+\frac{B_m}{2}\cos(\omega t+p\theta)}
+  \texte{D'où un moteur monophasé sans couple à l'arrêt, mais qui tourne une fois lancé, dans un sens ou dans l'autre.}
+  \dessin{Physique/champ_leblanc}
+  \voir{asynchrone-monophase, trigo-produit-en-somme}
+  \motscles{monophasé, champ pulsant, champ direct, champ inverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{champ-tournant-condition}{Couple entre deux champs, trois familles de machines}
+  \nature{loi}
+  \texte{Deux champs de même nombre de pôles, dans l'entrefer, exercent un couple qui tend à les aligner :}
+  \formule{C\propto B_s\,B_r\sin\alpha}
+  \texte{Sa moyenne n'est non nulle que si les deux champs tournent à la même vitesse, donc si $\alpha$ est constant :}
+  \formule{\omega_s=p\,\Omega+\omega_r}
+  \colonnes{Machine}{Pulsations}{Courant du rotor}
+  \ligne{À courant continu}{}{\omega_s=0,\quad\omega_r=-p\,\Omega}{alternatif, par le collecteur}
+  \ligne{Synchrone}{}{\omega_r=0,\quad\Omega=\frac{\omega_s}{p}}{continu, ou aimants}
+  \ligne{Asynchrone}{}{\omega_r=g\,\omega_s}{induit, à $g\,f$}
+  \avec{$\omega_s$, $\omega_r$ pulsations des courants du stator et du rotor, chacune dans son repère ; $\alpha$ angle électrique des deux champs.}
+  \voir{magnetostatique-dipole-actions, synchrone-couple, asynchrone-glissement}
+  \motscles{condition de synchronisme, couple moyen, alignement, classification}
+  \ajout
+\end{fiche}
+
+\Rubrique{Force et couple par l'énergie magnétique}
+
+\begin{fiche}{magnetique-coenergie}{Énergie et coénergie magnétiques}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Énergie}{}{W(\varphi)=\int_0^{\varphi}i(\varphi')\,\dd\varphi'}{}
+  \ligne{Coénergie}{}{W'(i)=\int_0^{i}\varphi(i')\,\dd i'}{}
+  \ligne{Somme}{}{W+W'=\varphi\,i}{}
+  \ligne{Milieu linéaire}{}{W=W'=\frac12\,L\,i^2=\frac{\varphi^2}{2\,L}}{}
+  \ligne{Densité d'énergie}{}{w=\int_0^{B}H(B')\,\dd B'}{}
+  \ligne{Densité de coénergie}{}{w'=\int_0^{H}B(H')\,\dd H'}{}
+  \texte{Seule $W$ est une énergie stockée. $W'$ n'est qu'un intermédiaire de calcul, commode parce que l'on connaît $i$ plutôt que $\varphi$. Fer saturé : $W'>W$.}
+  \condition{pas d'hystérésis ; pièces immobiles pendant l'intégration.}
+  \avec{$\varphi$ flux total à travers le bobinage, en Wb ; $W$, $W'$ en J.}
+  \dessin{Physique/magnetique_coenergie}
+  \voir{induction-energie-magnetique, magnetique-force}
+  \motscles{coénergie, saturation, flux total, conversion électromécanique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetique-force}{Force et couple par dérivation}
+  \nature{formule}
+  \colonnes{Cas}{Force ou couple}{}
+  \ligne{À flux constant}{}{F=-\left(\frac{\dpar W}{\dpar x}\right)_{\varphi}}{}
+  \ligne{À courant constant}{}{F=+\left(\frac{\dpar W'}{\dpar x}\right)_{i}}{}
+  \ligne{Linéaire, translation}{}{F=\frac12\,i^2\,\frac{\dd L}{\dd x}}{}
+  \ligne{Linéaire, rotation}{}{C=\frac12\,i^2\,\frac{\dd L}{\dd\theta}}{}
+  \ligne{Par la réluctance}{}{F=-\frac12\,\Phi^2\,\frac{\dd\mathcal R}{\dd x}}{}
+  \ligne{Deux bobines}{}{C=\frac12\,i_1^2\,\frac{\dd L_1}{\dd\theta}+\frac12\,i_2^2\,\frac{\dd L_2}{\dd\theta}+i_1\,i_2\,\frac{\dd M}{\dd\theta}}{}
+  \texte{La force pousse toujours vers l'inductance la plus grande, donc l'entrefer le plus petit, quel que soit le sens du courant.}
+  \texte{À courant constant, le générateur fournit $i\,\dd\varphi$ : la moitié devient travail, l'autre moitié augmente l'énergie stockée.}
+  \condition{pas d'hystérésis ; la phrase précédente, milieu linéaire.}
+  \avec{$F$ comptée vers les $x$ croissants ; $\Phi$ flux d'une spire, $\mathcal R$ réluctance.}
+  \voir{magnetique-coenergie, magnetostatique-circuit-magnetique, electrostatique-force-armatures}
+  \motscles{travaux virtuels, inductance variable, couple de réluctance, mutuelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{magnetique-electroaimant}{Électroaimant, contacteur}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ}{}{B=\frac{\mu_0\,N\,I}{2x+\ell/\mu_r}}{}
+  \ligne{Inductance}{}{L(x)=\frac{\mu_0\,N^2\,S}{2x+\ell/\mu_r}}{}
+  \ligne{Force sur la palette}{}{F=\frac{B^2\,S}{\mu_0}=\frac{\mu_0\,N^2\,S\,I^2}{(2x+\ell/\mu_r)^2}}{}
+  \texte{La force s'effondre quand la palette s'éloigne. D'où, dans un contacteur, un courant d'appel fort, puis un faible courant de maintien.}
+  \texte{En alternatif, $F\propto i^2$ s'annule deux fois par période : une bague de déphasage, spire de cuivre en court-circuit, supprime la vibration.}
+  \condition{fer non saturé, $B<1{,}5$ T ; deux entrefers $x$, de section $S$, sans fuites.}
+  \avec{$\ell$ longueur de fer, $N$ spires. Graphe : $N=1000$, $I=0{,}2$ A, $S=4\ \mathrm{cm^2}$, $\ell=20$ cm, $\mu_r=1000$ : $500$ N au contact, $1{,}1$ N à $2$ mm.}
+  \dessin{Physique/magnetique_electroaimant}
+  \dessin{Physique/magnetique_effort}
+  \voir{magnetostatique-circuit-magnetique, magnetique-force}
+  \motscles{relais, contacteur, palette, courant d'appel, bague de déphasage, force d'attraction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{magnetique-reluctance}{Couple de réluctance}
+  \nature{formule}
+  \texte{Rotor en fer nu, sans bobine ni aimant. L'inductance dépend de sa position :}
+  \formule{L(\theta)=L_0+L_1\cos2p\theta}
+  \formule{C=\frac12\,i^2\,\frac{\dd L}{\dd\theta}=-p\,L_1\,i^2\sin2p\theta}
+  \texte{Équilibre stable à l'alignement, $\theta=0$. Alimenter les phases l'une après l'autre entretient la rotation.}
+  \condition{milieu linéaire ; $i$ constant.}
+  \avec{$\theta$ écart mécanique à l'alignement ; $p$ paires de pôles. Graphe : $p=1$.}
+  \dessin{Physique/magnetique_reluctance}
+  \dessin{Physique/magnetique_reluctance_graphe}
+  \voir{magnetique-force, pas-a-pas-couple, synchrone-saillants}
+  \motscles{réluctance variable, saillance, rotor denté, moteur sans aimant}
+  \ajout
+\end{fiche}
+
+\Rubrique{Machine synchrone}
+
+\begin{fiche}{synchrone-fem}{F.é.m. d'un alternateur}
+  \nature{formule}
+  \formule{E=\frac{2\pi}{\sqrt2}\,k_b\,N_s\,f\,\Phi\approx4{,}44\,k_b\,N_s\,f\,\Phi}
+  \formule{f=p\,n}
+  \texte{$E$ est proportionnelle à $n$, et à $I_e$ tant que le fer n'est pas saturé.}
+  \texte{Souvent écrit $E=K\,N\,f\,\Phi$, avec $N=2N_s$ conducteurs et $K\approx2{,}0$ à $2{,}2$, coefficient de Kapp.}
+  \avec{$E$ valeur efficace par phase ; $N_s$ spires en série par phase ; $\Phi$ flux maximal d'un pôle ; $k_b\approx0{,}9$ à $1$ coefficient de bobinage ; $n$ en tours par seconde ; $I_e$ courant d'excitation.}
+  \voir{induction-spire-tournante, transfo-boucherot}
+  \motscles{Kapp, coefficient de bobinage, alternateur, fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-behn-eschenburg}{Modèle de Behn-Eschenburg}
+  \nature{loi}
+  \colonnes{Fonctionnement}{Loi des mailles, par phase}{}
+  \ligne{Alternateur}{}{\underline V=\underline E-(R+\jj X)\,\underline I}{}
+  \ligne{Moteur}{}{\underline V=\underline E+(R+\jj X)\,\underline I}{}
+  \ligne{Réactance synchrone}{}{X=L\,\omega}{}
+  \texte{$R\ll X$, souvent négligée. $E>V$ environ : machine surexcitée, elle fournit de la puissance réactive ; $E<V$ : sous-excitée, elle en absorbe.}
+  \condition{régime sinusoïdal équilibré, rotor à pôles lisses, pas de saturation.}
+  \avec{valeurs efficaces par phase ; $\underline I$ en convention générateur, puis récepteur. $\delta=(\underline V,\underline E)$ angle interne : positif en alternateur, négatif en moteur ; $\varphi$ avance de $\underline V$ sur $\underline I$. Diagrammes, machine surexcitée dans les deux cas : $V=230$ V, $X=5\ \Omega$, $I=20$ A, $\cos\varphi=0{,}8$, $R=0$ : $E=301$ V, $\abs\delta=15{,}4$°.}
+  \dessin{Physique/synchrone_schema}
+  \dessin{Physique/synchrone_fresnel}
+  \voir{elec-notation-complexe, synchrone-couple, synchrone-essais}
+  \motscles{réactance synchrone, diagramme de Fresnel, angle interne, surexcité, schéma équivalent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-couple}{Puissance et couple selon l'angle interne}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Puissance active}{}{P=\frac{3\,V\,E}{X}\sin\delta}{}
+  \ligne{Puissance réactive}{}{Q=\frac{3\,V\,(E\cos\delta-V)}{X}}{}
+  \ligne{Couple}{}{C=\frac{P}{\Omega_s}=\frac{3\,V\,E}{X\,\Omega_s}\sin\delta}{}
+  \ligne{Couple de décrochage}{}{C_{\max}=\frac{3\,V\,E}{X\,\Omega_s}}{}
+  \ligne{Oscillations autour de $\delta_0$}{}{\omega_0=\sqrt{\frac{p\,C_{\max}\cos\delta_0}{J}}}{}
+  \texte{La vitesse ne dépend pas de la charge : seul $\delta$ change. Au-delà de $90$°, la machine décroche. En pratique $\delta<30$° environ.}
+  \condition{$R$ négligée, pôles lisses, réseau de tension et de fréquence fixes.}
+  \avec{$P$, $Q$ fournies au réseau, alternateur ; $\delta<0$ en moteur. Figure : $V=230$ V, $E=301$ V, $X=5\ \Omega$, $1500$ tours par minute ; en tirets, partie instable.}
+  \dessin{Physique/synchrone_couple}
+  \voir{synchrone-behn-eschenburg, champ-tournant-condition}
+  \motscles{angle interne, décrochage, stabilité, couple synchronisant, puissance réactive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{synchrone-autopilotage}{Moteur synchrone autopiloté}
+  \nature{formule}
+  \texte{Un onduleur règle les courants d'après la position mesurée du rotor : la fréquence suit la vitesse, le décrochage est impossible.}
+  \formule{C=\frac{3\,E\,I\cos\psi}{\Omega}=3\,p\,\Phi_f\,I\cos\psi}
+  \texte{À $\psi=0$, couple maximal par ampère, et mêmes équations que la machine à courant continu :}
+  \formule{C=K\,I}
+  \formule{E=K'\,\Omega}
+  \texte{Aimants permanents : couple massique et rendement les plus élevés. Voiture électrique, robotique, machine-outil.}
+  \avec{$\psi$ angle de $\underline I$ et $\underline E$ ; $\Phi_f=\frac{E}{\omega}$ flux efficace des aimants dans une phase ; $K=3\,p\,\Phi_f$, $K'=p\,\Phi_f$. Figure : $C^*$ couple demandé, $U_0$ tension continue.}
+  \dessin{Physique/synchrone_autopilotage}
+  \voir{mcc-equations, synchrone-park, conv-mli}
+  \motscles{brushless, servomoteur, codeur, commande vectorielle, onduleur, voiture électrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-courbes-en-v}{Courbes en V, compensateur synchrone}
+  \nature{formule}
+  \niveau{L3}
+  \texte{À puissance donnée, le courant de ligne selon l'excitation passe par un minimum, où $\cos\varphi=1$ :}
+  \formule{I_{\min}=\frac{P}{3\,V}\quad\text{pour}\quad E=\sqrt{V^2+(X\,I_{\min})^2}}
+  \texte{À gauche la machine absorbe $Q$, à droite elle en fournit. À vide et surexcitée, c'est un condensateur réglable : le compensateur synchrone.}
+  \condition{$R$ négligée, réseau de tension $V$ fixe.}
+  \avec{Figure : $V=230$ V, $X=5\ \Omega$, $P=0$, $5{,}5$ et $11$ kW.}
+  \dessin{Physique/synchrone_courbes_v}
+  \voir{synchrone-couple, elec-relever-facteur-puissance}
+  \motscles{Mordey, excitation, facteur de puissance, compensation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-saillants}{Pôles saillants}
+  \nature{formule}
+  \niveau{L3}
+  \texte{L'entrefer varie le long du rotor : une réactance selon l'axe des pôles, une autre en travers (Blondel).}
+  \formule{P=\frac{3\,V\,E}{X_d}\sin\delta+\frac{3\,V^2}{2}\left(\frac{1}{X_q}-\frac{1}{X_d}\right)\sin2\delta}
+  \texte{Second terme : couple de réluctance, présent même sans excitation. Le maximum passe avant $90$°.}
+  \condition{$R$ négligée.}
+  \avec{$X_d>X_q$ pour un rotor bobiné ; aimants enterrés : $X_d<X_q$. Figure : $E=1{,}2\,V$, $X_q=0{,}6\,X_d$.}
+  \dessin{Physique/synchrone_saillants}
+  \voir{magnetique-reluctance, synchrone-couple}
+  \motscles{Blondel, réaction directe, réaction transverse, couple de réluctance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-park}{Équations dans le repère du rotor (Park)}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Équation}{}
+  \ligne{Axe d}{}{v_d=R\,i_d+L_d\,\frac{\dd i_d}{\dd t}-\omega\,L_q\,i_q}{}
+  \ligne{Axe q}{}{v_q=R\,i_q+L_q\,\frac{\dd i_q}{\dd t}+\omega\,(L_d\,i_d+\phi_f)}{}
+  \ligne{Couple}{}{C=\frac32\,p\,\big[\phi_f\,i_q+(L_d-L_q)\,i_d\,i_q\big]}{}
+  \ligne{Composante d}{}{i_d=\frac23\sum_{k=0}^{2}i_k\cos\left(p\theta-\frac{2k\pi}{3}\right)}{}
+  \ligne{Composante q}{}{i_q=-\frac23\sum_{k=0}^{2}i_k\sin\left(p\theta-\frac{2k\pi}{3}\right)}{}
+  \texte{Les courants sinusoïdaux deviennent des constantes : on les règle comme ceux d'une machine à courant continu. Pôles lisses : $i_d=0$. Au-delà de la vitesse nominale : $i_d<0$, défluxage.}
+  \condition{moteur, courants équilibrés ; transformation qui garde les amplitudes. Celle qui garde les puissances remplace $\frac23$ par $\sqrt{\frac23}$, $\phi_f$ par $\sqrt{\frac32}\,\phi_f$ et $\frac32\,p$ par $p$.}
+  \avec{$\omega=p\,\Omega$ ; $\phi_f$ amplitude du flux des aimants dans une phase ; $i_0,i_1,i_2$ courants des trois phases $a$, $b$, $c$.}
+  \dessin{Physique/synchrone_axes}
+  \voir{synchrone-autopilotage, synchrone-saillants}
+  \motscles{commande vectorielle, dq, Concordia, Clarke, défluxage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-sans-balais}{Moteur sans balais à courants en créneaux}
+  \nature{formule}
+  \texte{F.é.m. trapézoïdales, deux phases conduisent à la fois, commutées tous les $60$° électriques d'après trois sondes à effet Hall :}
+  \formule{C=\frac{e_a\,i_a+e_b\,i_b+e_c\,i_c}{\Omega}=\frac{2\,E_m\,I}{\Omega}}
+  \texte{Vu de l'entrée continue, c'est une machine à courant continu de f.é.m. $2E_m$ et de résistance $2R$ ; l'onduleur remplace le collecteur.}
+  \avec{$E_m$ palier de la f.é.m. d'une phase, $R$ sa résistance. En trait plein la f.é.m., en tirets le courant, rapportés à leur maximum.}
+  \dessin{Physique/synchrone_six_pas}
+  \voir{mcc-equations, synchrone-autopilotage, triphase-onduleur}
+  \motscles{BLDC, brushless, trapézoïdal, six pas, sondes de Hall, drone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{synchrone-constitution}{Constitution d'une machine synchrone}
+  \nature{définition}
+  \texte{\textbf{Stator}, l'induit : trois enroulements parcourus par les courants alternatifs. \textbf{Rotor}, l'inducteur : bobine en courant continu ou aimants. Le rotor tourne exactement à $\Omega_s=\frac\omega p$.}
+  \texte{Rotor lisse : grandes vitesses, turbine à vapeur. Pôles saillants : vitesses lentes, turbine hydraulique.}
+  \dessin{Physique/synchrone_constitution}
+  \voir{champ-tournant-vitesse, champ-tournant-ferraris}
+  \motscles{alternateur, roue polaire, induit, inducteur, turboalternateur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Machine asynchrone}
+
+\begin{fiche}{asynchrone-glissement}{Glissement}
+  \nature{formule}
+  \formule{g=\frac{\Omega_s-\Omega}{\Omega_s}=\frac{n_s-n}{n_s}}
+  \formule{\Omega=(1-g)\,\Omega_s}
+  \formule{f_r=g\,f}
+  \colonnes{Glissement}{Vitesse}{Fonctionnement}
+  \ligne{Plus grand que 1}{g>1}{\Omega<0}{frein, champ et rotor en sens contraires}
+  \ligne{Égal à 1}{g=1}{\Omega=0}{arrêt, démarrage}
+  \ligne{Entre 0 et 1}{0<g<1}{0<\Omega<\Omega_s}{moteur ; nominal $2$ à $6\ \%$}
+  \ligne{Nul}{g=0}{\Omega=\Omega_s}{synchronisme, couple nul}
+  \ligne{Négatif}{g<0}{\Omega>\Omega_s}{génératrice}
+  \texte{Exemple : $1440$ tours par minute à $50$ Hz : $n_s=1500$, quatre pôles, $g=4\ \%$, $f_r=2$ Hz.}
+  \avec{$\Omega_s$ vitesse du champ tournant, $f_r$ fréquence des courants du rotor.}
+  \voir{champ-tournant-vitesse, asynchrone-couple}
+  \motscles{hypersynchrone, vitesse de synchronisme, courants rotoriques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-schema}{Schéma équivalent}
+  \nature{formule}
+  \texte{Par phase, le rotor est vu du stator comme une résistance $\frac Rg$ : un transformateur dont le secondaire tourne.}
+  \formule{I'=\frac{V}{\sqrt{\left(\frac Rg\right)^2+X^2}}}
+  \texte{$\frac Rg=R+\frac{1-g}{g}\,R$ : la première part chauffe le rotor, la seconde est la puissance mécanique.}
+  \condition{résistance et fuites du stator négligées, ou comptées dans $X$.}
+  \avec{$V$ tension d'une phase ; $R$, $X$ résistance et réactance de fuite du rotor ramenées au stator ; $X_m$ réactance magnétisante ; $R_f$ résistance qui compte les pertes fer du stator.}
+  \dessin{Physique/asynchrone_schema}
+  \voir{transfo-schema, asynchrone-couple}
+  \motscles{réactance de fuite, magnétisante, rotor ramené au stator}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-puissances}{Bilan de puissances}
+  \nature{formule}
+  \colonnes{Puissance}{Expression}{}
+  \ligne{Absorbée}{}{P_a=\sqrt3\,U\,I\cos\varphi}{}
+  \ligne{Transmise au rotor}{}{P_{tr}=P_a-P_{js}-P_{fs}=C\,\Omega_s}{}
+  \ligne{Joule au rotor}{}{P_{jr}=g\,P_{tr}}{}
+  \ligne{Mécanique}{}{P_m=(1-g)\,P_{tr}=C\,\Omega}{}
+  \ligne{Utile}{}{P_u=P_m-P_{\text{méca}}=C_u\,\Omega}{}
+  \ligne{Borne du rendement}{}{\eta<1-g}{}
+  \texte{Joule au stator, $R_a$ mesurée entre deux bornes, quel que soit le couplage : $P_{js}=\frac32\,R_a\,I^2$.}
+  \avec{$C$ couple électromagnétique ; $U$ tension composée, $I$ courant de ligne ; $P_{fs}$ pertes fer du stator, celles du rotor étant négligées.}
+  \dessin{Physique/asynchrone_puissances}
+  \voir{elec-triphase, asynchrone-essais}
+  \motscles{puissance transmise, pertes Joule rotor, rendement, arbre des puissances}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-couple}{Couple selon la vitesse}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Couple}{}{C=\frac{3\,V^2}{\Omega_s}\,\frac{R/g}{(R/g)^2+X^2}}{$39\ \mathrm{N\cdot m}$ à $g=4\ \%$}
+  \ligne{Maximum}{}{C_{\max}=\frac{3\,V^2}{2\,\Omega_s\,X}}{$126\ \mathrm{N\cdot m}$}
+  \ligne{Atteint à}{}{g_m=\frac RX}{$0{,}25$ : $1125$ tours par minute}
+  \ligne{Forme de Kloss}{}{C=\frac{2\,C_{\max}}{\frac{g}{g_m}+\frac{g_m}{g}}}{}
+  \ligne{Faible glissement}{}{C\approx\frac{3\,V^2}{\Omega_s\,R}\,g}{droite}
+  \ligne{Au démarrage}{}{C_d=\frac{3\,V^2\,R}{\Omega_s\,(R^2+X^2)}}{$59\ \mathrm{N\cdot m}$}
+  \texte{Le couple varie comme $V^2$. $C_{\max}$ ne dépend pas de $R$. Partie utile : la pente raide entre $C_{\max}$ et le synchronisme.}
+  \avec{Exemple et figure : $V=230$ V, $50$ Hz, quatre pôles, $R=1\ \Omega$, $X=4\ \Omega$, environ $5{,}5$ kW.}
+  \dessin{Physique/asynchrone_couple}
+  \voir{asynchrone-schema, mcc-point-de-fonctionnement}
+  \motscles{Kloss, couple maximal, couple de démarrage, décrochage, caractéristique mécanique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-demarrage}{Démarrages}
+  \nature{formule}
+  \colonnes{Procédé}{Courant de ligne et couple}{Remarque}
+  \ligne{Direct}{}{I_d\approx5\ \text{à}\ 8\,I_n,\quad C_d\approx1{,}5\ \text{à}\ 2{,}5\,C_n}{petites puissances}
+  \ligne{Étoile, puis triangle}{}{\frac{I_Y}{I_\triangle}=\frac13,\quad\frac{C_Y}{C_\triangle}=\frac13}{moteur prévu en triangle sur le réseau}
+  \ligne{Tension réduite à $k\,V$}{}{I_d\to k\,I_d,\quad C_d\to k^2\,C_d}{gradateur ; charge légère}
+  \ligne{Résistances au rotor}{}{g_m\to\frac{R+R_h}{X},\quad C_{\max}\ \text{inchangé}}{rotor bobiné, à bagues}
+  \ligne{Onduleur, $V/f$ constant}{}{I\leq1{,}5\,I_n,\quad C\ \text{nominal dès l'arrêt}}{le plus courant}
+  \texte{$C_d$ est maximal quand $R+R_h=X$. Double cage ou encoches profondes : l'effet de peau augmente $R$ au démarrage, sans bague.}
+  \avec{$I_d$, $C_d$ en démarrage direct ; $R_h$ rhéostat, ramené au stator. Figures : moteur de la fiche du couple ; résistance du rotor $R$, $2R$, $4R$.}
+  \dessin{Physique/asynchrone_courant}
+  \dessin{Physique/asynchrone_resistance}
+  \voir{asynchrone-couple, asynchrone-couplage}
+  \motscles{étoile-triangle, rhéostat rotorique, démarreur progressif, courant de démarrage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-vitesse-variable}{Vitesse variable à V sur f constant}
+  \nature{formule}
+  \texte{Garder $\frac Vf$ constant garde le flux constant. La partie utile de la caractéristique se décale sans se déformer :}
+  \formule{C\approx\frac{3\,p^2}{R}\left(\frac V\omega\right)^2(\Omega_s-\Omega)}
+  \formule{C_{\max}=\frac{3\,p}{2\,\ell_f}\left(\frac V\omega\right)^2}
+  \texte{Au-dessus de $50$ Hz, $V$ ne peut plus monter : défluxage, $C_{\max}\propto\frac{1}{f^2}$. À très basse fréquence, relever $V$ pour compenser la résistance du stator.}
+  \condition{résistance du stator négligée ; première formule : faible glissement.}
+  \avec{$\ell_f=\frac{X}{\omega}$ inductance de fuite ramenée au stator, en H. Figure : en tireté fin, le couple nominal, $39\ \mathrm{N\cdot m}$.}
+  \dessin{Physique/asynchrone_v_sur_f}
+  \voir{asynchrone-couple, conv-mli, mcc-reglage-vitesse}
+  \motscles{variateur de fréquence, commande scalaire, flux constant, onduleur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-constitution}{Constitution et principe}
+  \nature{définition}
+  \texte{\textbf{Stator} : trois enroulements, champ tournant à $\Omega_s$. \textbf{Rotor} : cage de barres en court-circuit, ou bobinage relié à des bagues. Le champ qui défile devant les barres y induit des courants ; la force de Laplace entraîne le rotor à la poursuite du champ, sans jamais le rattraper.}
+  \texte{Robuste, sans balai, bon marché : la plupart des moteurs de l'industrie.}
+  \dessin{Physique/asynchrone_cage}
+  \voir{induction-lenz, induction-foucault, champ-tournant-ferraris}
+  \motscles{cage d'écureuil, moteur à induction, rotor bobiné, bagues, Lenz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-monophase}{Moteur monophasé}
+  \nature{propriété}
+  \texte{Un seul enroulement ne crée qu'un champ pulsant : pas de couple à l'arrêt. On ajoute un second enroulement, décalé de $90$°, dont le courant est avancé par un condensateur : presque un champ tournant.}
+  \texte{Condensateur de démarrage, coupé ensuite par un contact centrifuge, ou permanent. Inverser l'un des deux enroulements change le sens.}
+  \avec{$i_p$, $i_a$ courants des enroulements principal et auxiliaire.}
+  \dessin{Physique/asynchrone_monophase}
+  \voir{champ-tournant-leblanc}
+  \motscles{condensateur de démarrage, phase auxiliaire, électroménager}
+  \ajout
+\end{fiche}
+
+\Rubrique{Moteur pas à pas}
+
+\begin{fiche}{pas-a-pas-nombre}{Nombre de pas par tour}
+  \nature{formule}
+  \colonnes{Moteur}{Pas par tour}{Exemple}
+  \ligne{À aimant}{}{N=2\,m\,p}{$m=2$, $p=12$ : $48$ pas, $7{,}5$°}
+  \ligne{À réluctance variable}{}{N=m\,N_r}{$m=3$, $N_r=4$ : $12$ pas, $30$°}
+  \ligne{Hybride}{}{N=2\,m\,N_r}{$m=2$, $N_r=50$ : $200$ pas, $1{,}8$°}
+  \ligne{Angle d'un pas}{}{\alpha=\frac{360^\circ}{N}}{demi-pas : $\frac\alpha2$}
+  \ligne{Vitesse}{}{n=\frac{60\,f}{N}}{$1$ kHz, $200$ pas : $300$ tours par minute}
+  \condition{alimentation bipolaire, pas entiers.}
+  \avec{$m$ phases, $p$ paires de pôles du rotor, $N_r$ dents du rotor ; $f$ fréquence des impulsions, en Hz ; $n$ en tours par minute.}
+  \dessin{Physique/pas_a_pas_positions}
+  \voir{pas-a-pas-commandes}
+  \motscles{hybride, réluctance variable, 200 pas, 1,8 degré, imprimante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{pas-a-pas-couple}{Couple statique, erreur de position}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Couple, une phase alimentée}{}{C=-C_{\max}\sin(N_r\,\theta)}{}
+  \ligne{Écart sous la charge}{}{\theta_e=\frac{1}{N_r}\arcsin\frac{C_r}{C_{\max}}}{}
+  \ligne{Oscillation autour d'un pas}{}{\omega_0=\sqrt{\frac{N_r\,C_{\max}}{J}}}{}
+  \ligne{Deux phases alimentées}{}{C_{\max}\to\sqrt2\,C_{\max}}{}
+  \texte{L'écart ne s'ajoute pas d'un pas à l'autre : moins d'un pas, toujours. Au-delà de $C_{\max}$, des pas sont perdus et rien ne le signale. Éviter les cadences proches de $\frac{\omega_0}{2\pi}$, ou passer en micro-pas.}
+  \avec{$\theta$ écart à la position d'équilibre ; $N_r$ dents, ou paires de pôles, du rotor ; $C_{\max}$ couple de maintien. Figure : $C_r=\frac12\,C_{\max}$, soit un tiers de pas.}
+  \dessin{Physique/pas_a_pas_couple}
+  \voir{magnetique-reluctance}
+  \motscles{couple de maintien, perte de pas, résonance, précision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{pas-a-pas-commandes}{Commandes d'un moteur à deux phases}
+  \nature{formule}
+  \colonnes{Mode}{Suite des courants $(i_a,i_b)$}{Pas}
+  \ligne{Entier, une phase}{}{(1,0),\,(0,1),\,(-1,0),\,(0,-1)}{$\alpha$}
+  \ligne{Entier, deux phases}{}{(1,1),\,(-1,1),\,(-1,-1),\,(1,-1)}{$\alpha$, couple $\times\sqrt2$}
+  \ligne{Demi-pas}{}{(1,0),\,(1,1),\,(0,1),\,(-1,1),\ldots}{$\frac\alpha2$}
+  \ligne{Micro-pas}{}{\left(\cos\frac{k\pi}{2q},\ \sin\frac{k\pi}{2q}\right)}{$\frac\alpha q$, mouvement doux}
+  \texte{Parcourir la suite à l'envers inverse la rotation.}
+  \avec{courants rapportés à $I$, au numéro de pas $k$ ; $q$ micro-pas par pas, souvent $16$. Figure : trait plein, pas entier ; pointillé, micro-pas.}
+  \dessin{Physique/pas_a_pas_courants}
+  \voir{pas-a-pas-nombre}
+  \motscles{demi-pas, micro-pas, séquence, pilote}
+  \ajout
+\end{fiche}
+
+\Rubrique{Choisir, brancher, mesurer}
+
+\begin{fiche}{machine-electrique-choix}{Comparer les machines tournantes}
+  \nature{propriété}
+  \colonnes{Machine}{Vitesse}{Emploi, limite}
+  \ligne{À courant continu}{}{\Omega\approx\frac{U}{k\Phi}}{commande simple ; balais à remplacer}
+  \ligne{Synchrone à aimants}{}{\Omega=\frac\omega p}{meilleur rendement, compacte ; exige un onduleur, aimants chers}
+  \ligne{Synchrone bobinée}{}{\Omega=\frac\omega p}{alternateurs, réglage de $Q$}
+  \ligne{Asynchrone}{}{\Omega=(1-g)\,\frac\omega p}{robuste, se branche au réseau ; rotor qui chauffe}
+  \ligne{Pas à pas}{}{n=\frac{60\,f}{N}}{position sans capteur ; faible puissance, bruit}
+  \texte{Rendement nominal, ordre de grandeur : $75$ à $90\ \%$ autour de $1$ kW, $95\ \%$ à $100$ kW, plus de $98\ \%$ pour un grand alternateur.}
+  \voir{mcc-constitution, synchrone-constitution, asynchrone-constitution}
+  \motscles{comparaison, choix d'un moteur, avantages, inconvénients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{asynchrone-couplage}{Étoile ou triangle ?}
+  \nature{méthode}
+  \texte{La plaque donne deux tensions : la plus petite est celle que supporte un enroulement. Comparer à la tension composée $U$ du réseau.}
+  \formule{U=\text{petite tension}\Rightarrow\text{triangle}}
+  \formule{U=\text{grande tension}\Rightarrow\text{étoile}}
+  \texte{Réseau de $400$ V : plaque $230/400$ V, étoile ; plaque $400/690$ V, triangle, et démarrage étoile-triangle possible.}
+  \texte{Courants : étoile $J=I$ ; triangle $J=\frac{I}{\sqrt3}$. Pour les mêmes impédances et le même réseau, le triangle absorbe trois fois plus.}
+  \avec{$I$ courant de ligne, $J$ courant dans un enroulement.}
+  \dessin{Physique/asynchrone_bornes}
+  \voir{elec-triphase, elec-triangle-etoile, asynchrone-demarrage}
+  \motscles{plaque à bornes, barrettes, 230/400, couplage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-plaque}{Exploiter une plaque de moteur asynchrone}
+  \nature{méthode}
+  \texte{1. $n_s$ est la vitesse de synchronisme juste au-dessus de $n$ : elle donne $p$ et $g$. 2. Puissance utile et vitesse donnent le couple. 3. Puissance absorbée, puis rendement.}
+  \colonnes{Grandeur}{Expression}{Exemple}
+  \ligne{Glissement}{}{g=\frac{n_s-n}{n_s}}{$4\ \%$, $p=2$}
+  \ligne{Couple utile}{}{C_u=\frac{60\,P_u}{2\pi\,n}}{$36{,}5\ \mathrm{N\cdot m}$}
+  \ligne{Rendement}{}{\eta=\frac{P_u}{\sqrt3\,U\,I\cos\varphi}}{$87\ \%$, $P_a=6{,}33$ kW}
+  \texte{Exemple : $5{,}5$ kW, $400$ V, $11$ A, $\cos\varphi=0{,}83$, $1440$ tours par minute, $50$ Hz.}
+  \voir{asynchrone-glissement, asynchrone-puissances}
+  \motscles{plaque signalétique, exercice type, couple utile, nombre de pôles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{asynchrone-essais}{Essais d'une machine asynchrone}
+  \nature{méthode}
+  \texte{\textbf{À vide}, $g\approx0$ : la branche du rotor est ouverte. \textbf{Rotor bloqué}, $g=1$, sous tension réduite jusqu'à $I_n$ : la branche magnétisante est négligeable.}
+  \colonnes{Élément}{Expression}{Essai}
+  \ligne{Magnétisante}{}{X_m=\frac{3\,V^2}{Q_0}}{à vide}
+  \ligne{Pertes fer}{}{R_f=\frac{3\,V^2}{P_0-P_{js}-P_{\text{méca}}}}{à vide}
+  \ligne{Rotor}{}{R=\frac{P_{cc}}{3\,I_{cc}^2}}{rotor bloqué}
+  \ligne{Fuites}{}{X=\frac{Q_{cc}}{3\,I_{cc}^2}}{rotor bloqué}
+  \texte{Séparer les pertes à vide : tracer $P_0-P_{js}$ selon $V^2$ ; l'ordonnée à l'origine est la puissance des frottements.}
+  \avec{$V$, $I_{cc}$ par phase ; $P_0$, $Q_0$ et $P_{cc}$, $Q_{cc}$ puissances totales, active et réactive, des deux essais ; $R$ contient alors aussi la résistance du stator, à retrancher.}
+  \voir{asynchrone-schema, transfo-essais}
+  \motscles{essai à vide, rotor bloqué, identification, paramètres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-essais}{Mesurer la réactance synchrone}
+  \nature{méthode}
+  \texte{À la vitesse nominale : relever $E(I_e)$ à vide, puis $I_{cc}(I_e)$, stator en court-circuit. Au même $I_e$ :}
+  \formule{X=\sqrt{\left(\frac{E}{I_{cc}}\right)^2-R^2}\approx\frac{E}{I_{cc}}}
+  \texte{$X$ baisse quand le fer sature : dire à quel $I_e$ on l'a mesurée. Figure : $I_e=0{,}5$ A, partie droite, $\frac{101}{17}$, $X=6{,}0\ \Omega$ ; $I_e=1{,}5$ A, dans le coude, $\frac{242}{51}$, $X=4{,}7\ \Omega$.}
+  \avec{$E$ par phase, soit la tension mesurée entre deux bornes divisée par $\sqrt3$ si le stator est en étoile ; $R$ résistance d'une phase, mesurée en continu.}
+  \dessin{Physique/synchrone_essais}
+  \voir{synchrone-behn-eschenburg}
+  \motscles{essai à vide, court-circuit, caractéristique à vide, identification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-reseau}{Coupler un alternateur au réseau}
+  \nature{méthode}
+  \texte{Avant de fermer le disjoncteur, quatre égalités :}
+  \colonnes{À égaler}{Condition}{Réglage}
+  \ligne{Ordre des phases}{}{(a,b,c)\ \text{des deux côtés}}{câblage : croiser deux fils}
+  \ligne{Fréquence}{}{f=f_{\text{réseau}}}{vitesse de la turbine}
+  \ligne{Valeur efficace}{}{E=V}{excitation}
+  \ligne{Phase}{}{\delta=0}{instant de fermeture}
+  \texte{Contrôle : trois lampes entre les bornes homologues s'éteignent ensemble.}
+  \texte{Une fois couplé : le couple de la turbine règle $P$, l'excitation règle $Q$, la vitesse ne change plus.}
+  \voir{synchrone-couple, synchrone-courbes-en-v}
+  \motscles{synchronisation, synchronoscope, lampes, réseau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{synchrone-technique-fem}{Tension d'un alternateur en charge}
+  \nature{méthode}
+  \texte{Projeter $\underline E=\underline V+\jj X\,\underline I$ sur $\underline V$ et en quadrature :}
+  \formule{E=\sqrt{(V+X\,I\sin\varphi)^2+(X\,I\cos\varphi)^2}}
+  \formule{\tan\delta=\frac{X\,I\cos\varphi}{V+X\,I\sin\varphi}}
+  \texte{$V=230$ V, $X=5\ \Omega$, $I=20$ A, $\cos\varphi=0{,}8$ inductif : $E=\sqrt{290^2+80^2}=301$ V, $\delta=15{,}4$°, $P=11$ kW. Couper la charge sans toucher à l'excitation : la tension monte à $301$ V.}
+  \condition{$R$ négligée ; $\varphi>0$ sur charge inductive.}
+  \voir{synchrone-behn-eschenburg, synchrone-couple}
+  \motscles{exercice type, surtension, délestage, charge inductive}
+  \ajout
+\end{fiche}

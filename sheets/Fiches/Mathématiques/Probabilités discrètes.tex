@@ -1,0 +1,341 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Probabilités et ensembles}{Probabilités discrètes}
+
+\Rubrique{Calculer une probabilité}
+
+\begin{fiche}{probabilite-regles}{Règles de calcul}
+  \nature{formule}
+  \colonnes{Événement}{Probabilité}{Condition}
+  \ligne{Événement impossible}{\varnothing}{0}{}
+  \ligne{Événement certain}{\Omega}{1}{}
+  \ligne{Événement contraire}{\overline{A}}{1-\Pro(A)}{}
+  \ligne{Réunion de deux événements}{A\cup B}{\Pro(A)+\Pro(B)-\Pro(A\cap B)}{}
+  \ligne{Différence}{A\setminus B}{\Pro(A)-\Pro(A\cap B)}{$\Pro(A)-\Pro(B)$ si $B\subset A$}
+  \ligne{Intersection}{A\cap B}{\Pro(A)\,\Pro_A(B)=\Pro(B)\,\Pro_B(A)}{$\Pro(A)\,\Pro(B)$ si $A$ et $B$ sont indépendants}
+  \ligne{Croissance de la probabilité}{A\subset B}{\Pro(A)\leq\Pro(B)}{}
+  \ligne{Réunion d'événements incompatibles, sigma-additivité}{\bigcup_{n=0}^{+\infty}A_n}{\sum_{n=0}^{+\infty}\Pro(A_n)}{$A_n$ deux à deux incompatibles}
+  \ligne{Système complet fini}{(A_1,\dots,A_n)}{\sum_{k=1}^{n}\Pro(A_k)=1}{Système complet fini}
+  \ligne{Système complet dénombrable}{(A_n)_{n\in\N}}{\sum_{n=0}^{+\infty}\Pro(A_n)=1}{Système complet dénombrable : la série converge}
+  \voir{probabilite-crible, probabilite-conditionnelle, probabilite-systeme-complet}
+  \motscles{contraire, réunion, croissance, additivité, somme égale à 1}
+\end{fiche}
+
+\begin{fiche}{probabilite-equiprobabilite}{Équiprobabilité, probabilité uniforme}
+  \nature{formule}
+  \formule{\Pro(A)=\frac{\card(A)}{\card(\Omega)}=\frac{\text{cas favorables}}{\text{cas possibles}}}
+  \condition{$\Omega$ fini et toutes les issues également probables : $\Pro(\{\omega\})=\frac{1}{\card(\Omega)}$. C'est la seule probabilité qui donne la même valeur à chaque issue.}
+  \texte{Aucune probabilité uniforme n'existe sur $\N$ : la somme de termes tous égaux vaut $0$ ou $+\infty$, jamais $1$.}
+  \voir{denombrement-tirages}
+  \motscles{cas favorables sur cas possibles, Laplace, dé équilibré}
+\end{fiche}
+
+\begin{fiche}{probabilite-germe}{Probabilité définie par ses issues}
+  \nature{formule}
+  \formule{\Pro(A)=\sum_{\omega\in A}p_\omega}
+  \avec{$p_\omega=\Pro(\{\omega\})\geq0$, avec $\sum_{\omega\in\Omega}p_\omega=1$.}
+  \condition{$\Omega$ fini ou dénombrable, muni de la tribu $\mathcal{P}(\Omega)$.}
+  \texte{Se donner les $p_\omega$ suffit : toute famille positive de somme $1$ définit une probabilité et une seule.}
+  \motscles{germe de probabilité, distribution de probabilités, événements élémentaires}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{probabilite-crible}{Formule du crible, de Poincaré}
+  \nature{formule}
+  \formule{\Pro\left(\bigcup_{i=1}^{n}A_i\right)=\sum_{k=1}^{n}(-1)^{k-1}\sum_{1\leq i_1<\cdots<i_k\leq n}\Pro\left(A_{i_1}\cap\cdots\cap A_{i_k}\right)}
+  \formule{\begin{aligned}\Pro(A\cup B\cup C)={}&\Pro(A)+\Pro(B)+\Pro(C)-\Pro(A\cap B)-\Pro(B\cap C)\\&-\Pro(C\cap A)+\Pro(A\cap B\cap C)\end{aligned}}
+  \voir{denombrement-crible}
+  \motscles{inclusion-exclusion, Poincaré, réunion de trois événements}
+  \ajout
+\end{fiche}
+
+\Rubrique{Conditionner}
+
+\begin{fiche}[large]{probabilite-totales}{Formule des probabilités totales}
+  \nature{formule}
+  \formule{\Pro(B)=\sum_{n=0}^{+\infty}\Pro(B\cap A_n)=\sum_{n=0}^{+\infty}\Pro(A_n)\,\Pro_{A_n}(B)}
+  \condition{$(A_n)$ système complet d'événements, fini ou dénombrable. Un terme où $\Pro(A_n)=0$ compte pour $0$.}
+  \texte{Avec $A$ et son contraire :}
+  \formule{\Pro(B)=\Pro(A)\,\Pro_A(B)+\Pro(\overline{A})\,\Pro_{\overline{A}}(B)}
+  \texte{Sur l'arbre : multiplier le long d'un chemin, additionner les chemins qui mènent à $B$. Les branches issues d'un même point ont pour somme $1$.}
+  \dessin{Mathématiques/probabilite_totales}
+  \voir{probabilite-systeme-complet, probabilite-bayes}
+  \motscles{système complet, arbre pondéré, disjonction de cas}
+\end{fiche}
+
+\begin{fiche}{probabilite-bayes}{Formule de Bayes}
+  \nature{formule}
+  \formule{\Pro_B(A_k)=\frac{\Pro(A_k)\,\Pro_{A_k}(B)}{\sum\limits_{n=0}^{+\infty}\Pro(A_n)\,\Pro_{A_n}(B)}}
+  \formule{\Pro_B(A)=\frac{\Pro(A)\,\Pro_A(B)}{\Pro(B)}}
+  \condition{$(A_n)$ système complet d'événements de probabilités non nulles, $\Pro(B)\neq0$.}
+  \texte{Elle retourne le conditionnement : on connaît $\Pro_A(B)$, l'effet sachant la cause ; on obtient $\Pro_B(A)$, la cause sachant l'effet.}
+  \voir{technique-probabilite-test, probabilite-totales}
+  \motscles{probabilité des causes, inverser, a posteriori}
+\end{fiche}
+
+\begin{fiche}{probabilite-composees}{Formule des probabilités composées}
+  \nature{formule}
+  \formule{\Pro\left(\bigcap_{k=1}^{n}A_k\right)=\Pro(A_1)\prod_{k=2}^{n}\Pro_{A_1\cap\cdots\cap A_{k-1}}(A_k)}
+  \formule{\Pro(A\cap B\cap C)=\Pro(A)\,\Pro_A(B)\,\Pro_{A\cap B}(C)}
+  \condition{$n\geq2$, $\Pro(A_1\cap\cdots\cap A_{n-1})\neq0$.}
+  \texte{Pour des étapes successives : tirages sans remise, par exemple.}
+  \motscles{conditionnements successifs, intersection, tirages sans remise}
+\end{fiche}
+
+\begin{fiche}{probabilite-conditionnelle}{Probabilité conditionnelle}
+  \nature{définition}
+  \texte{Probabilité de $B$ sachant que $A$ est réalisé :}
+  \formule{\Pro_A(B)=\Pro(B\mid A)=\frac{\Pro(A\cap B)}{\Pro(A)}}
+  \condition{$\Pro(A)\neq0$.}
+  \dessin{Mathématiques/probabilite_conditionnelle}
+  \motscles{sachant, conditionnement}
+\end{fiche}
+
+\begin{fiche}{probabilite-independance}{Événements indépendants}
+  \nature{définition}
+  \formule{\Pro(A\cap B)=\Pro(A)\,\Pro(B)}
+  \texte{Si $\Pro(A)\neq0$, cela revient à $\Pro_A(B)=\Pro(B)$ : savoir $A$ n'apprend rien sur $B$.}
+  \motscles{indépendance, produit des probabilités}
+\end{fiche}
+
+\begin{fiche}{probabilite-independance-mutuelle}{Événements mutuellement indépendants}
+  \nature{définition}
+  \texte{Le produit vaut pour \textbf{toute} sous-famille, pas seulement pour la famille entière :}
+  \formule{\forall J\subset\intervalle{1}{n}\quad\Pro\left(\bigcap_{i\in J}A_i\right)=\prod_{i\in J}\Pro(A_i)}
+  \texte{Deux à deux indépendants ne suffit pas. Deux lancers d'une pièce équilibrée, \og pile au premier\fg{}, \og pile au second\fg{}, \og deux résultats égaux\fg{} : indépendants deux à deux, mais l'intersection a pour probabilité $\frac14$ et non $\frac18$.}
+  \motscles{indépendance mutuelle, deux à deux, famille d'événements}
+\end{fiche}
+
+\begin{fiche}{probabilite-conditionnelle-regles}{Calculer sachant $A$}
+  \nature{propriété}
+  \texte{$\Pro_A$ est elle-même une probabilité sur $\Omega$ : toutes les règles de calcul valent pour elle, à condition de garder le même $A$.}
+  \formule{\Pro_A(\overline{B})=1-\Pro_A(B)}
+  \formule{\Pro_A(B\cup C)=\Pro_A(B)+\Pro_A(C)-\Pro_A(B\cap C)}
+  \condition{$\Pro(A)\neq0$.}
+  \texte{Mais $\Pro_A(B)+\Pro_{\overline{A}}(B)$ n'a aucune raison de valoir $1$.}
+  \motscles{probabilité sachant A, contraire, conditionnement}
+\end{fiche}
+
+\begin{fiche}{probabilite-independance-incompatibilite}{Indépendants ou incompatibles}
+  \nature{propriété}
+  \texte{Ne pas confondre : deux événements incompatibles ($A\cap B=\varnothing$) de probabilités non nulles ne sont jamais indépendants, car $\Pro(A\cap B)=0\neq\Pro(A)\,\Pro(B)$.}
+  \motscles{confusion, disjoints, indépendance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{probabilite-independance-contraires}{Indépendance et contraires}
+  \nature{propriété}
+  \texte{Si $A$ et $B$ sont indépendants, $\overline{A}$ et $B$ le sont, $A$ et $\overline{B}$, $\overline{A}$ et $\overline{B}$ aussi. De même dans une famille mutuellement indépendante. D'où}
+  \formule{\Pro\left(\bigcup_{i=1}^{n}A_i\right)=1-\prod_{i=1}^{n}\left(1-\Pro(A_i)\right)}
+  \condition{$A_1,\dots,A_n$ mutuellement indépendants.}
+  \motscles{au moins un, complémentaire, coalitions}
+  \ajout
+\end{fiche}
+
+\Rubrique{Modèles classiques}
+
+\begin{fiche}{probabilite-modeles}{Expériences types}
+  \nature{formule}
+  \colonnes{Expérience}{Probabilité}{Paramètres}
+  \ligne{Exactement k succès sur n essais, schéma de Bernoulli}{\begin{aligned}&k\text{ succès}\\&\text{sur }n\end{aligned}}{\binom{n}{k}\,p^k\,q^{n-k}}{$n$ essais indépendants, succès $p$, $q=1-p$ ; tirage avec remise}
+  \ligne{Au moins un succès sur n essais}{\begin{aligned}&\text{Au moins}\\&\text{un succès}\end{aligned}}{1-q^n}{Atteint $\alpha$ dès que $n\geq\frac{\ln(1-\alpha)}{\ln q}$ ; $0<q<1$, $0<\alpha<1$}
+  \ligne{Premier succès au rang k}{\begin{aligned}&\text{Premier au}\\&\text{rang }k\end{aligned}}{q^{k-1}\,p}{$k\geq1$}
+  \ligne{r-ième succès au rang k}{\begin{aligned}&r\text{-ième au}\\&\text{rang }k\end{aligned}}{\binom{k-1}{r-1}\,p^r\,q^{k-r}}{$k\geq r\geq1$}
+  \ligne{Tirage sans remise dans une urne}{\begin{aligned}&\text{Urne, sans}\\&\text{remise}\end{aligned}}{\frac{\binom{M}{k}\,\binom{N-M}{n-k}}{\binom{N}{n}}}{$n$ tirées parmi $N$ dont $M$ gagnantes, $k$ gagnantes obtenues}
+  \ligne{Anniversaires communs}{\text{Anniversaires}}{1-\prod_{k=0}^{n-1}\left(1-\frac{k}{365}\right)}{Au moins deux le même jour, parmi $n$ : $0{,}507$ dès $n=23$}
+  \ligne{Aucun point fixe, facteur distrait}{\text{Aucun point fixe}}{\sum_{k=0}^{n}\frac{(-1)^k}{k!}\approx\frac1\e}{Permutation au hasard de $n$ objets}
+  \ligne{Un point fixe donné}{\begin{aligned}&\text{Place }i\\&\text{pour }i\end{aligned}}{\frac{(n-1)!}{n!}=\frac1n}{Permutation au hasard}
+  \dessin{Mathématiques/probabilite_anniversaires}
+  \voir{loi-discretes-usuelles, denombrement-nombres-classiques}
+  \motscles{Bernoulli, urne, paradoxe des anniversaires, pile ou face, premier succès}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-probabilite-contraire}{Probabilité d'\og au moins un\fg{}}
+  \nature{méthode}
+  \texte{Passer au contraire : \og aucun\fg{} se calcule par un produit.}
+  \texte{Pari du chevalier de Méré. Au moins un six en $4$ lancers d'un dé :}
+  \formule{1-\left(\frac56\right)^4\approx0{,}518}
+  \texte{Au moins un double six en $24$ lancers de deux dés :}
+  \formule{1-\left(\frac{35}{36}\right)^{24}\approx0{,}491}
+  \motscles{complémentaire, chevalier de Méré, dés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{technique-probabilite-test}{Fiabilité d'un test de dépistage}
+  \nature{méthode}
+  \texte{Bayes avec le système complet (malade, sain). Maladie touchant $1\,\%$ des gens ; test positif chez $99\,\%$ des malades et chez $5\,\%$ des sains.}
+  \formule{\Pro_{\text{positif}}(\text{malade})=\frac{0{,}01\cdot0{,}99}{0{,}01\cdot0{,}99+0{,}99\cdot0{,}05}=\frac16\approx0{,}17}
+  \texte{Raisonner sur $10\,000$ personnes évite de se tromper : la maladie est rare, la plupart des positifs sont sains.}
+  \dessin{Mathématiques/probabilite_test}
+  \voir{probabilite-bayes}
+  \motscles{Bayes, faux positif, sensibilité, spécificité, dépistage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-probabilite-deux-etats}{Chaîne à deux états}
+  \nature{méthode}
+  \texte{Probabilités totales entre deux étapes : $p_n$, probabilité d'être dans l'état $1$, suit une récurrence arithmético-géométrique. Chercher son point fixe.}
+  \formule{p_{n+1}=(1-a)\,p_n+b\,(1-p_n)}
+  \formule{p_n=\frac{b}{a+b}+\left(p_0-\frac{b}{a+b}\right)(1-a-b)^n\ \to\ \frac{b}{a+b}}
+  \condition{$a+b\neq0$, et $a+b\neq2$ pour la limite.}
+  \avec{$a$ probabilité de passer de $1$ à $2$, $b$ de $2$ à $1$.}
+  \dessin{Mathématiques/probabilite_deux_etats}
+  \voir{suite-usuelles}
+  \motscles{Markov, évolution, probabilité de transition, météo, suite récurrente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-probabilite-ruine}{Ruine du joueur}
+  \nature{méthode}
+  \texte{Conditionner par le premier coup : $u_a$, probabilité d'être ruiné en partant de $a$, suit une récurrence linéaire d'ordre deux, avec $u_0=1$ et $u_N=0$.}
+  \formule{u_a=p\,u_{a+1}+q\,u_{a-1}}
+  \formule{p\,r^2-r+q=0\ \Rightarrow\ r=1\ \text{ ou }\ r=\frac qp}
+  \formule{u_a=\begin{cases}\dfrac{(q/p)^a-(q/p)^N}{1-(q/p)^N}&\text{si }p\neq q\\[2ex]1-\dfrac aN&\text{si }p=q=\frac12\end{cases}}
+  \dessin{Mathématiques/probabilite_ruine}
+  \avec{$p$ probabilité de gagner $1$ à chaque coup, $q=1-p$ celle de perdre $1$, $0<p<1$ ; arrêt à $0$ ou à $N$. Dessin : $N=20$.}
+  \motscles{marche aléatoire, premier pas, récurrence d'ordre deux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-probabilite-presque-sur}{Montrer qu'un événement est presque sûr}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Encadrer le contraire par une suite d'événements qui décroît, puis passer à la limite. Ne jamais obtenir pile :}
+  \formule{\Pro\left(\bigcap_{n=1}^{+\infty}F_n\right)=\lim_{n\to+\infty}\Pro(F_1\cap\cdots\cap F_n)=\lim_{n\to+\infty}q^n=0}
+  \avec{$F_n$ : \og face au $n$-ième lancer\fg{}, lancers indépendants, $q<1$.}
+  \voir{probabilite-continuite-monotone}
+  \motscles{presque sûrement, infinité de lancers, limite monotone}
+  \ajout
+\end{fiche}
+
+\Rubrique{Limites et majorations}
+
+\begin{fiche}{probabilite-continuite-monotone}{Continuité croissante, continuité décroissante}
+  \nature{théorème}
+  \niveau{L2}
+  \colonnes{Suite}{Limite}{Condition}
+  \ligne{Croissante}{}{\Pro\left(\bigcup_{n=0}^{+\infty}A_n\right)=\lim_{n\to+\infty}\Pro(A_n)}{$A_n\subset A_{n+1}$}
+  \ligne{Décroissante}{}{\Pro\left(\bigcap_{n=0}^{+\infty}A_n\right)=\lim_{n\to+\infty}\Pro(A_n)}{$A_{n+1}\subset A_n$}
+  \ligne{Quelconque, réunion}{}{\Pro\left(\bigcup_{n=0}^{+\infty}A_n\right)=\lim_{n\to+\infty}\Pro\left(\bigcup_{k=0}^{n}A_k\right)}{}
+  \ligne{Quelconque, intersection}{}{\Pro\left(\bigcap_{n=0}^{+\infty}A_n\right)=\lim_{n\to+\infty}\Pro\left(\bigcap_{k=0}^{n}A_k\right)}{}
+  \dessin[6cm]{Mathématiques/probabilite_monotone}
+  \motscles{limite monotone, réunion croissante, intersection décroissante}
+\end{fiche}
+
+\begin{fiche}{probabilite-sous-additivite}{Sous-additivité, inégalité de Boole}
+  \nature{propriété}
+  \colonnes{Cas}{Inégalité}{}
+  \ligne{Réunion finie}{}{\Pro\left(\bigcup_{k=1}^{n}A_k\right)\leq\sum_{k=1}^{n}\Pro(A_k)}{}
+  \ligne{Réunion dénombrable}{}{\Pro\left(\bigcup_{n=0}^{+\infty}A_n\right)\leq\sum_{n=0}^{+\infty}\Pro(A_n)}{}
+  \ligne{Intersection, Bonferroni}{}{\Pro\left(\bigcap_{k=1}^{n}A_k\right)\geq1-\sum_{k=1}^{n}\left(1-\Pro(A_k)\right)}{}
+  \texte{Aucune hypothèse sur les $A_n$ ; la deuxième n'a d'intérêt que si la série converge.}
+  \texte{Conséquence : une réunion dénombrable d'événements négligeables est négligeable.}
+  \motscles{Boole, Bonferroni, majorer une réunion}
+\end{fiche}
+
+\begin{fiche}{probabilite-borel-cantelli}{Lemme de Borel-Cantelli}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{\sum\Pro(A_n)\text{ converge}\ \Rightarrow\ \Pro\left(\bigcap_{n=0}^{+\infty}\bigcup_{k=n}^{+\infty}A_k\right)=0}
+  \formule{\sum\Pro(A_n)\text{ diverge},\ A_n\text{ mutuellement indépendants}\ \Rightarrow\ \Pro\left(\bigcap_{n=0}^{+\infty}\bigcup_{k=n}^{+\infty}A_k\right)=1}
+  \texte{L'événement écrit est \og une infinité de $A_n$ se réalisent\fg{}.}
+  \motscles{limite supérieure, une infinité de fois, presque sûr}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{probabilite-evenements}{Le langage des événements}
+  \nature{définition}
+  \colonnes{Ensemble}{Événement}{Se dit}
+  \ligne{Issue, éventualité}{\omega\in A}{A\text{ est réalisé}}{L'issue $\omega$ réalise $A$}
+  \ligne{Événement élémentaire}{\{\omega\}}{\text{une seule issue}}{Événement élémentaire}
+  \ligne{Événement contraire}{\overline{A}}{\text{non }A}{Contraire de $A$}
+  \ligne{A ou B}{A\cup B}{A\text{ ou }B}{L'un au moins}
+  \ligne{A et B}{A\cap B}{A\text{ et }B}{Les deux}
+  \ligne{A implique B}{A\subset B}{A\text{ implique }B}{}
+  \ligne{Événements incompatibles}{A\cap B=\varnothing}{\text{jamais ensemble}}{$A$ et $B$ incompatibles}
+  \ligne{Réunion dénombrable, au moins un des événements}{\bigcup_{n\in\N}A_n}{\exists\,n\in\N,\ \omega\in A_n}{L'un au moins des $A_n$}
+  \ligne{Intersection dénombrable, tous les événements}{\bigcap_{n\in\N}A_n}{\forall n\in\N,\ \omega\in A_n}{Tous les $A_n$}
+  \ligne{Une infinité d'événements, limite supérieure}{\bigcap_{n\in\N}\bigcup_{k\geq n}A_k}{\forall n,\ \exists\,k\geq n,\ \omega\in A_k}{Une infinité de $A_n$}
+  \ligne{Tous à partir d'un certain rang, limite inférieure}{\bigcup_{n\in\N}\bigcap_{k\geq n}A_k}{\exists\,n,\ \forall k\geq n,\ \omega\in A_k}{Tous à partir d'un certain rang}
+  \voir{ensemble-regles, ensemble-operations}
+  \motscles{vocabulaire, incompatible, réunion, intersection, limite supérieure}
+\end{fiche}
+
+\begin{fiche}{probabilite-experience-aleatoire}{Expérience aléatoire, univers}
+  \nature{définition}
+  \texte{\textbf{Expérience aléatoire} : ses issues possibles sont connues d'avance, pas celle qui sortira.}
+  \texte{\textbf{Univers} $\Omega$ : l'ensemble de ces issues, notées $\omega$. Pour deux dés, $\Omega=\intervalle{1}{6}^2$, $36$ issues.}
+  \motscles{issue, résultat possible, éventualité, oméga}
+\end{fiche}
+
+\begin{fiche}{probabilite-tribu}{Tribu, espace probabilisable}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Une tribu $\mathcal{A}$ sur $\Omega$ rassemble les parties dont on saura calculer la probabilité : les événements.}
+  \formule{\begin{cases}\Omega\in\mathcal{A}\\ A\in\mathcal{A}\ \Rightarrow\ \overline{A}\in\mathcal{A}\\(A_n)\in\mathcal{A}^{\N}\ \Rightarrow\ \displaystyle\bigcup_{n=0}^{+\infty}A_n\in\mathcal{A}\end{cases}}
+  \texte{$(\Omega,\mathcal{A})$ est un espace probabilisable. Si $\Omega$ est fini ou dénombrable, on prend $\mathcal{A}=\mathcal{P}(\Omega)$.}
+  \motscles{sigma-algèbre, événement, espace mesurable}
+\end{fiche}
+
+\begin{fiche}{probabilite-tribu-stabilite}{Opérations permises dans une tribu}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Une tribu contient $\varnothing$, et reste stable par réunion finie, intersection finie ou dénombrable, et différence :}
+  \formule{\bigcap_{n=0}^{+\infty}A_n=\overline{\bigcup_{n=0}^{+\infty}\overline{A_n}}\in\mathcal{A}}
+  \formule{A\setminus B=A\cap\overline{B}\in\mathcal{A}}
+  \motscles{stabilité, sigma-algèbre, intersection dénombrable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{probabilite-definition}{Probabilité, espace probabilisé}
+  \nature{définition}
+  \texte{Application $\Pro:\mathcal{A}\to[0,1]$ telle que}
+  \formule{\Pro(\Omega)=1}
+  \formule{\Pro\left(\bigcup_{n=0}^{+\infty}A_n\right)=\sum_{n=0}^{+\infty}\Pro(A_n)}
+  \condition{$A_n$ deux à deux incompatibles, pour la seconde égalité ($\sigma$-additivité).}
+  \texte{Le triplet $(\Omega,\mathcal{A},\Pro)$ est un espace probabilisé.}
+  \motscles{axiomes, Kolmogorov, sigma-additivité, mesure}
+\end{fiche}
+
+\begin{fiche}{probabilite-systeme-complet}{Système complet d'événements}
+  \nature{définition}
+  \texte{Famille finie ou dénombrable d'événements dont un, et un seul, se réalise à chaque expérience :}
+  \formule{i\neq j\Rightarrow A_i\cap A_j=\varnothing}
+  \formule{\bigcup_{i\in I}A_i=\Omega}
+  \texte{Les plus utiles : $(A,\overline{A})$, et $(X=x)_{x\in X(\Omega)}$ pour une variable discrète $X$. Il suffit souvent d'un système quasi complet, de réunion presque sûre.}
+  \voir{ensemble-partition, probabilite-totales}
+  \motscles{partition de l'univers, disjonction de cas, incompatibles}
+\end{fiche}
+
+\begin{fiche}{probabilite-negligeable}{Événement négligeable, presque sûr}
+  \nature{définition}
+  \niveau{L2}
+  \texte{\textbf{Négligeable}, ou quasi impossible : $\Pro(A)=0$. \textbf{Presque sûr}, ou quasi certain : $\Pro(A)=1$.}
+  \texte{Négligeable ne veut pas dire impossible : n'obtenir que des faces dans une infinité de lancers a une probabilité nulle, sans être exclu.}
+  \motscles{quasi impossible, quasi certain, presque sûrement}
+\end{fiche}
+
+\begin{fiche}{ensemble-denombrable}{Ensemble dénombrable}
+  \nature{définition}
+  \niveau{L2}
+  \texte{En bijection avec $\N$ : ses éléments se numérotent. \textbf{Au plus dénombrable} : fini ou dénombrable.}
+  \texte{Dénombrables : $\N$, $\Z$, $\N^2$, $\mathbb{Q}$. Non dénombrables : $\R$, tout intervalle $[a,b]$ avec $a<b$, $\mathcal{P}(\N)$, l'ensemble des suites de $0$ et de $1$.}
+  \voir{denombrement-ensemble-fini, ensemble-denombrable-operations}
+  \motscles{infini dénombrable, numéroter, diagonale de Cantor}
+\end{fiche}
+
+\begin{fiche}{ensemble-denombrable-operations}{Opérations sur les ensembles dénombrables}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{$E$ et $F$ dénombrables : $E\times F$ l'est aussi ; de même tout produit fini.}
+  \texte{Une réunion dénombrable d'ensembles au plus dénombrables est au plus dénombrable. Toute partie d'un ensemble dénombrable est au plus dénombrable.}
+  \texte{Numérotation de $\N^2$ par diagonales :}
+  \formule{(i,j)\mapsto\frac{(i+j)(i+j+1)}{2}+j}
+  \dessin{Mathématiques/ensemble_cantor}
+  \motscles{produit cartésien dénombrable, Cantor, réunion dénombrable}
+\end{fiche}

@@ -1,0 +1,510 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Optique géométrique}{Optique géométrique}{L1, L2}{Longueurs algébriques, axe orienté dans le sens de la lumière. Lentilles, miroirs, dioptres : conditions de Gauss.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{refraction-snell-descartes}{1}{erreur}
+  \enonce{Réfraction du milieu 1 vers le milieu 2. $i_1$ et $i_2$ sont comptés depuis la normale.}
+  \juste{n_1\sin i_1=n_2\sin i_2}
+  \faux{n_2\sin i_1=n_1\sin i_2}{Le rayon s'écarterait de la normale en entrant dans le milieu de plus grand indice.}
+  \faux{n_1\cos i_1=n_2\cos i_2}{Le cosinus irait avec des angles comptés depuis la surface. En incidence normale, $i_1=i_2=0$ donnerait $n_1=n_2$.}
+  \faux{n_1\tan i_1=n_2\tan i_2}{Vrai aux petits angles seulement.}
+  \indice{Physique/optique_refraction}
+\end{exercice}
+\begin{exercice}{refraction-angle-limite}{1}{erreur}
+  \enonce{Angle limite de réflexion totale, avec $n_1>n_2$.}
+  \juste{i_{\lim}=\arcsin\left(\frac{n_2}{n_1}\right)}
+  \faux{i_{\lim}=\arcsin\left(\frac{n_1}{n_2}\right)}{Le rapport dépasse 1 : son arcsinus n'existe pas.}
+  \faux{i_{\lim}=\arctan\left(\frac{n_2}{n_1}\right)}{C'est l'angle de Brewster.}
+  \faux{i_{\lim}=\arccos\left(\frac{n_2}{n_1}\right)}{À la limite, $i_2=90^\circ$ donc $n_1\sin i_{\lim}=n_2$ : un sinus. L'arccosinus donne l'angle avec la surface.}
+  \indice{Physique/optique_reflexion_totale}
+\end{exercice}
+\begin{exercice}{lentille-conjugaison}{1}{erreur}
+  \enonce{Lentille mince dans l'air, origine au centre $O$.}
+  \juste{\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=\frac{1}{f'}}
+  \faux{\frac{1}{\overline{OA'}}+\frac{1}{\overline{OA}}=\frac{1}{f'}}{Le signe $+$ est celui du miroir sphérique, ou de distances non algébriques.}
+  \faux{\frac{1}{\overline{OA}}-\frac{1}{\overline{OA'}}=\frac{1}{f'}}{Objet à l'infini : cela donnerait $\overline{OA'}=-f'$, le foyer objet.}
+  \faux{\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=f'}{L'inverse d'une longueur n'est pas une longueur.}
+  \indice{Physique/optique_lentille_grandissement}
+\end{exercice}
+\begin{exercice}{lentille-grandissement}{1}{erreur}
+  \enonce{Grandissement transversal d'une lentille mince.}
+  \juste{\gamma=\frac{\overline{OA'}}{\overline{OA}}}
+  \faux{\gamma=-\frac{\overline{OA'}}{\overline{OA}}}{Le signe $-$ est celui du miroir sphérique, avec l'origine au sommet.}
+  \faux{\gamma=\frac{\overline{OA}}{\overline{OA'}}}{C'est l'inverse : image sur objet.}
+  \faux{\gamma=\frac{\overline{F'A'}}{f'}}{Il manque un signe $-$ : $\gamma=-\frac{\overline{F'A'}}{f'}$.}
+  \indice{Physique/optique_lentille_grandissement}
+\end{exercice}
+\begin{exercice}{dioptre-plan}{1}{erreur}
+  \enonce{Dioptre plan, lumière du milieu 1 vers le milieu 2. $H$ est le projeté de $A$ sur la surface.}
+  \juste{\frac{\overline{HA'}}{n_2}=\frac{\overline{HA}}{n_1}}
+  \faux{\frac{\overline{HA'}}{n_1}=\frac{\overline{HA}}{n_2}}{De l'eau vers l'air, l'objet paraîtrait plus profond ; il paraît plus proche.}
+  \faux{\overline{HA'}+\overline{HA}=0}{C'est le miroir plan.}
+  \faux{\overline{HA'}=\overline{HA}}{Vrai seulement si $n_1=n_2$ : plus de dioptre.}
+  \indice{Physique/optique_dioptre_plan}
+\end{exercice}
+\begin{exercice}{instrument-loupe}{1}{erreur}
+  \enonce{Grossissement d'une loupe, image à l'infini. $d_m=25\ \mathrm{cm}$.}
+  \juste{G=\frac{d_m}{f'}}
+  \faux{G=\frac{f'}{d_m}}{Une focale courte grossit davantage, pas l'inverse.}
+  \faux{G=d_m\,f'}{Une surface : $G$ est sans dimension.}
+  \faux{G=\frac{1}{f'}}{C'est la puissance de la loupe, en dioptries.}
+  \indice{Physique/optique_loupe}
+\end{exercice}
+\begin{exercice}{association-lentilles-accolees}{1}{erreur}
+  \enonce{Deux lentilles minces accolées, de vergences $V_1$ et $V_2$.}
+  \juste{V=V_1+V_2}
+  \faux{V=\frac{V_1\,V_2}{V_1+V_2}}{C'est la règle des focales : $f'=\frac{f_1'\,f_2'}{f_1'+f_2'}$.}
+  \faux{V=\frac{V_1+V_2}{2}}{Les vergences s'ajoutent, elles ne se moyennent pas.}
+  \faux{V=V_1-V_2}{Le signe est déjà dans $V_2$, négative pour une lentille divergente.}
+  \indice{ind_accolees}
+\end{exercice}
+\begin{exercice}{lentille-vergence}{1}{trou}
+  \enonce{Vergence d'une lentille mince dans l'air, de focale image $f'$.}
+  \formule{V=\trou}
+  \juste{\frac{1}{f'}}
+  \faux{f'}{La vergence est en dioptries, l'inverse du mètre.}
+  \faux{-\frac{1}{f'}}{$V$ est positive pour une lentille convergente, comme $f'$.}
+  \faux{\frac{2}{f'}}{Le facteur 2 vient avec le rayon d'un miroir, $\frac{2}{\overline{SC}}$.}
+  \indice{ind_focale}
+\end{exercice}
+\begin{exercice}{miroir-spherique}{1}{trou}
+  \enonce{Miroir sphérique de sommet $S$ et de centre $C$.}
+  \formule{\frac{1}{\overline{SA'}}+\frac{1}{\overline{SA}}=\trou}
+  \juste{\frac{2}{\overline{SC}}}
+  \faux{\frac{1}{\overline{SC}}}{Le foyer est au milieu de $[SC]$ : $\frac{1}{f'}=\frac{2}{\overline{SC}}$.}
+  \faux{-\frac{2}{\overline{SC}}}{Un objet placé en $C$ a son image en $C$ : la somme vaut $+\frac{2}{\overline{SC}}$.}
+  \faux{\frac{\overline{SC}}{2}}{C'est la focale $f'$, une longueur ; il faut son inverse.}
+  \indice{Physique/optique_miroir_concave}
+\end{exercice}
+\begin{exercice}{instrument-lunette}{1}{trou}
+  \enonce{Grossissement d'une lunette astronomique réglée à l'infini. Objectif $f_1'$, oculaire $f_2'$, positives.}
+  \formule{G=\trou}
+  \juste{-\frac{f_1'}{f_2'}}
+  \faux{\frac{f_1'}{f_2'}}{L'image est renversée : $G<0$.}
+  \faux{-\frac{f_2'}{f_1'}}{C'est le grandissement $\gamma$, inverse du grossissement.}
+  \faux{f_1'+f_2'}{C'est la distance entre les deux lentilles.}
+  \indice{Physique/optique_lunette}
+\end{exercice}
+\begin{exercice}{prisme-formules}{1}{trou}
+  \enonce{Prisme d'angle au sommet $A$. $r$ et $r'$ sont les angles dans le verre, $i_1$ et $i_2$ dans l'air.}
+  \formule{A=\trou}
+  \juste{r+r'}
+  \faux{r-r'}{Les angles s'ajoutent : au minimum de déviation, $r=r'$ donnerait $A=0$.}
+  \faux{i_1+i_2}{C'est $A+D$, la déviation comprise.}
+  \faux{r\,r'}{Un produit d'angles n'est pas un angle ; c'est une somme dans un triangle.}
+  \indice{Physique/optique_prisme}
+\end{exercice}
+\begin{exercice}{instrument-loupe}{1}{ordre}
+  \enonce{Focale d'une loupe marquée $\times5$.}
+  \juste{5\ \mathrm{cm}}
+  \faux{5\ \mathrm{mm}}{Ce serait un grossissement de 50, un oculaire de microscope très fort.}
+  \faux{50\ \mathrm{cm}}{Ce serait un grossissement de 0,5.}
+  \faux{5\ \mathrm{m}}{Ce serait un grossissement de 0,05, presque une vitre.}
+  \memo{$f'=\frac{d_m}{G}=\frac{25\ \mathrm{cm}}{5}=5\ \mathrm{cm}$.}
+  \indice{Physique/optique_loupe}
+\end{exercice}
+\begin{exercice}{refraction-angle-limite}{1}{ordre}
+  \enonce{Angle limite de réflexion totale, d'un verre d'indice 1,5 vers l'air.}
+  \juste{42^\circ}
+  \faux{49^\circ}{C'est l'eau vers l'air, $n=1{,}33$.}
+  \faux{24^\circ}{C'est le diamant vers l'air, $n=2{,}42$ : d'où ses reflets.}
+  \faux{79^\circ}{C'est l'eau vers la glace, deux indices voisins.}
+  \memo{$\arcsin\frac{1}{1{,}5}=41{,}8^\circ$.}
+  \indice{Physique/optique_reflexion_totale}
+\end{exercice}
+\begin{exercice}{indice-et-longueur-onde}{1}{ordre}
+  \enonce{Vitesse de la lumière dans un verre d'indice 1,5.}
+  \juste{2\cdot10^{8}\ \mathrm{m\cdot s^{-1}}}
+  \faux{2\cdot10^{7}\ \mathrm{m\cdot s^{-1}}}{Ce serait un indice de 15.}
+  \faux{3\cdot10^{8}\ \mathrm{m\cdot s^{-1}}}{C'est la vitesse dans le vide.}
+  \faux{4{,}5\cdot10^{8}\ \mathrm{m\cdot s^{-1}}}{C'est $n\,c$ : plus vite que dans le vide.}
+  \memo{$v_\varphi=\frac cn=\frac{3{,}0\cdot10^8}{1{,}5}=2{,}0\cdot10^8\ \mathrm{m\cdot s^{-1}}$.}
+\end{exercice}
+\begin{exercice}{instrument-oeil}{1}{ordre}
+  \enonce{Focale de l'œil au repos, ramenée dans l'air.}
+  \juste{17\ \mathrm{mm}}
+  \faux{1{,}7\ \mathrm{mm}}{Plus court que le diamètre de la pupille.}
+  \faux{25\ \mathrm{cm}}{C'est la distance minimale de vision distincte.}
+  \faux{1{,}7\ \mathrm{m}}{L'image se formerait loin derrière la tête.}
+  \memo{Environ 17 mm, soit une soixantaine de dioptries.}
+\end{exercice}
+\begin{exercice}{lentille-conjugaison}{1}{homogene}
+  \enonce{$\overline{OA}$, $\overline{OA'}$ et $f'$ sont des longueurs.}
+  \juste{\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=\frac{1}{f'}}
+  \faux{\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=f'}{Des inverses de longueurs à gauche, une longueur à droite.}
+  \faux{\overline{OA'}-\overline{OA}=\frac{1}{f'}}{Une longueur à gauche, l'inverse d'une longueur à droite.}
+  \faux{\frac{1}{\overline{OA'}}-\overline{OA}=\frac{1}{f'}}{On ne soustrait pas une longueur à l'inverse d'une longueur.}
+\end{exercice}
+\begin{exercice}{lentille-newton}{1}{homogene}
+  \enonce{$\overline{FA}$, $\overline{F'A'}$ et $f'$ sont des longueurs.}
+  \juste{\overline{FA}\cdot\overline{F'A'}=-f'^2}
+  \faux{\overline{FA}\cdot\overline{F'A'}=-f'}{Une surface à gauche, une longueur à droite.}
+  \faux{\overline{FA}+\overline{F'A'}=-f'^2}{Une longueur à gauche, une surface à droite.}
+  \faux{\frac{\overline{FA}}{\overline{F'A'}}=-f'^2}{Un nombre à gauche, une surface à droite.}
+\end{exercice}
+
+% ---------- niveau 2 : cas moins courants, valeurs à connaître
+\begin{exercice}{lentille-newton}{2}{erreur}
+  \enonce{Lentille mince dans l'air, origines aux foyers.}
+  \juste{\overline{FA}\cdot\overline{F'A'}=-f'^2}
+  \faux{\overline{FA}\cdot\overline{F'A'}=f'^2}{Le signe $+$ est celui du miroir sphérique, dont les deux foyers sont confondus.}
+  \faux{\overline{OA}\cdot\overline{OA'}=-f'^2}{Les origines sont les foyers, pas le centre optique.}
+  \faux{\frac{\overline{FA}}{\overline{F'A'}}=-f'^2}{C'est un produit : le quotient est sans dimension.}
+  \faux[2]{\overline{OA}\cdot\overline{OA'}=f'^2}{Les origines sont les foyers, et le signe est $-$.}
+  \indice{ind_newton}
+\end{exercice}
+\begin{exercice}{lentille-rayons-de-courbure}{2}{erreur}
+  \enonce{Lentille mince d'indice $n$ dans l'air. $R_1=\overline{S_1C_1}$ et $R_2=\overline{S_2C_2}$.}
+  \juste{\frac{1}{f'}=(n-1)\left(\frac{1}{R_1}-\frac{1}{R_2}\right)}
+  \faux{\frac{1}{f'}=(n-1)\left(\frac{1}{R_1}+\frac{1}{R_2}\right)}{Avec des rayons algébriques, une biconvexe symétrique ($R_2=-R_1$) aurait une vergence nulle.}
+  \faux{\frac{1}{f'}=(n+1)\left(\frac{1}{R_1}-\frac{1}{R_2}\right)}{Pour $n=1$, plus de lentille : la vergence doit s'annuler.}
+  \faux{\frac{1}{f'}=n\left(\frac{1}{R_1}-\frac{1}{R_2}\right)}{Pour $n=1$, la vergence doit s'annuler : le facteur est $n-1$.}
+  \faux[2]{\frac{1}{f'}=n\left(\frac{1}{R_1}+\frac{1}{R_2}\right)}{Le facteur est $n-1$, et les courbures se soustraient.}
+  \indice{ind_courbures}
+\end{exercice}
+\begin{exercice}{fibre-ouverture-numerique}{2}{erreur}
+  \enonce{Fibre à saut d'indice, cœur $n_1$, gaine $n_2$.}
+  \juste{\mathrm{ON}=\sqrt{n_1^2-n_2^2}}
+  \faux{\mathrm{ON}=\sqrt{n_1^2+n_2^2}}{Pour $n_1=n_2$, plus de guidage : l'ouverture doit s'annuler.}
+  \faux{\mathrm{ON}=n_1-n_2}{C'est la différence des carrés, sous la racine.}
+  \faux{\mathrm{ON}=\sqrt{n_2^2-n_1^2}}{Le cœur a le plus grand indice : la racine n'existerait pas.}
+  \faux[2]{\mathrm{ON}=n_1^2+n_2^2}{La racine manque, et les carrés se soustraient.}
+  \indice{Physique/optique_fibre}
+\end{exercice}
+\begin{exercice}{prisme-deviation-minimale}{2}{erreur}
+  \enonce{Prisme d'angle $A$ dans l'air, au minimum de déviation $D_m$.}
+  \juste{n=\frac{\sin\left(\frac{A+D_m}{2}\right)}{\sin\left(\frac{A}{2}\right)}}
+  \faux{n=\frac{\sin\left(\frac{A}{2}\right)}{\sin\left(\frac{A+D_m}{2}\right)}}{Ce rapport est plus petit que 1.}
+  \faux{n=\frac{\sin\left(A+D_m\right)}{\sin\left(A\right)}}{Le trajet est symétrique : chaque angle est la moitié, $i_1=\frac{A+D_m}{2}$ et $r=\frac A2$.}
+  \faux{n=\frac{\sin\left(\frac{A-D_m}{2}\right)}{\sin\left(\frac{A}{2}\right)}}{$D=i_1+i_2-A$ donne $i_1=\frac{A+D_m}{2}$. Ici $n$ serait plus petit que 1.}
+  \faux[2]{n=\frac{\sin\left(\frac{A}{2}\right)}{\sin\left(\frac{A-D_m}{2}\right)}}{Rapport inversé, et $D_m$ s'ajoute à $A$.}
+  \indice{ind_prisme_minimum}
+\end{exercice}
+\begin{exercice}{association-gullstrand}{2}{erreur}
+  \enonce{Deux lentilles minces dans l'air, séparées de $e$.}
+  \juste{V=V_1+V_2-e\,V_1\,V_2}
+  \faux{V=V_1+V_2+e\,V_1\,V_2}{Pour $e=f_1'+f_2'$ le système est afocal : $V$ doit s'annuler.}
+  \faux{V=V_1+V_2-\frac{V_1\,V_2}{e}}{Pour $e\to0$, on doit retrouver $V_1+V_2$.}
+  \faux{V=V_1-V_2-e\,V_1\,V_2}{Pour $e=0$, les vergences s'ajoutent.}
+  \faux[2]{V=V_1-V_2+e\,V_1\,V_2}{Pour $e=0$ les vergences s'ajoutent, et le terme en $e$ se soustrait.}
+  \indice{ind_deux_lentilles}
+\end{exercice}
+\begin{exercice}{instrument-microscope}{2}{erreur}
+  \enonce{Microscope, image à l'infini. $\Delta$ intervalle optique, objectif $f_1'$, oculaire $f_2'$, $d_m=25\ \mathrm{cm}$.}
+  \juste{\abs{G}=\frac{\Delta}{f_1'}\cdot\frac{d_m}{f_2'}}
+  \faux{\abs{G}=\frac{f_1'}{\Delta}\cdot\frac{d_m}{f_2'}}{Le grandissement de l'objectif est $\frac{\Delta}{f_1'}$ : une focale courte grandit plus.}
+  \faux{\abs{G}=\frac{\Delta}{f_1'}\cdot\frac{f_2'}{d_m}}{L'oculaire est une loupe : $G_{\mathrm{oc}}=\frac{d_m}{f_2'}$.}
+  \faux{\abs{G}=\frac{\Delta}{f_1'}+\frac{d_m}{f_2'}}{Objectif et oculaire se suivent : leurs effets se multiplient.}
+  \faux[2]{\abs{G}=\frac{f_1'}{\Delta}\cdot\frac{f_2'}{d_m}}{Les deux rapports sont inversés.}
+  \indice{Physique/optique_microscope}
+\end{exercice}
+\begin{exercice}{focometrie-bessel}{2}{trou}
+  \enonce{Méthode de Bessel. $D$ sépare l'objet de l'écran, $d$ les deux positions de la lentille.}
+  \formule{f'=\trou}
+  \juste{\frac{D^2-d^2}{4D}}
+  \faux{\frac{D^2+d^2}{4D}}{$d^2=D^2-4f'D$ : on soustrait. Ici $f'$ dépasserait $\frac D4$.}
+  \faux{\frac{D^2-d^2}{2D}}{Pour $d=0$, on doit retrouver $f'=\frac D4$.}
+  \faux{\frac{D^2-d^2}{4}}{Une surface : il manque la division par $D$.}
+  \indice{Physique/optique_bessel}
+\end{exercice}
+\begin{exercice}{lentille-distance-minimale}{2}{trou}
+  \enonce{Plus petite distance entre un objet réel et l'écran où une lentille convergente forme son image.}
+  \formule{D_{\min}=\trou}
+  \juste{4f'}
+  \faux{2f'}{C'est la distance entre l'objet et la lentille à la limite, pas entre l'objet et l'écran.}
+  \faux{f'}{Il faut déjà plus que $f'$ de chaque côté de la lentille.}
+  \faux{\frac{f'}{4}}{$f'=\frac D4$ à la limite, donc $D=4f'$.}
+  \indice{ind_distance_minimale}
+\end{exercice}
+\begin{exercice}{prisme-petit-angle}{2}{trou}
+  \enonce{Prisme de petit angle $A$ et d'indice $n$ dans l'air, faible incidence.}
+  \formule{D\approx\trou}
+  \juste{(n-1)\,A}
+  \faux{n\,A}{C'est $i_1+i_2$. La déviation retire $A$ ; pour $n=1$, elle est nulle.}
+  \faux{(n+1)\,A}{Pour $n=1$, plus de prisme : la déviation doit s'annuler.}
+  \faux{\frac{A}{n}}{Pour $n=1$, plus de prisme : la déviation doit s'annuler.}
+  \indice{ind_prisme_petit}
+\end{exercice}
+\begin{exercice}{instrument-oeil}{2}{ordre}
+  \enonce{Pouvoir séparateur de l'œil.}
+  \juste{3\cdot10^{-4}\ \mathrm{rad}}
+  \faux{9\cdot10^{-3}\ \mathrm{rad}}{C'est le diamètre apparent de la Lune, un demi-degré.}
+  \faux{3\cdot10^{-6}\ \mathrm{rad}}{C'est un télescope de 20 cm dans le visible.}
+  \faux{3\cdot10^{-2}\ \mathrm{rad}}{Deux degrés, la largeur du pouce à bout de bras.}
+  \memo{Une minute d'arc : 1 mm vu à 3 m.}
+\end{exercice}
+\begin{exercice}{instrument-objectif-photo}{2}{ordre}
+  \enonce{Hyperfocale d'un objectif de 50 mm fermé à $N=8$, flou accepté de $30\ \mu\mathrm{m}$.}
+  \juste{10\ \mathrm{m}}
+  \faux{1\ \mathrm{m}}{Il faudrait une focale de 16 mm environ.}
+  \faux{100\ \mathrm{m}}{Il faudrait une focale de 155 mm environ.}
+  \faux{40\ \mathrm{cm}}{C'est $N\,f'$, qui n'a pas de sens ici.}
+  \memo{$H=\frac{f'^2}{N\,c}=\frac{(0{,}050)^2}{8\times30\cdot10^{-6}}=10{,}4\ \mathrm{m}$.}
+\end{exercice}
+\begin{exercice}{fibre-dispersion-intermodale}{2}{ordre}
+  \enonce{Étalement d'une impulsion après 1 km de fibre à saut d'indice, $n_1=1{,}450$ et $n_2=1{,}445$.}
+  \juste{17\ \mathrm{ns}}
+  \faux{17\ \mathrm{ps}}{C'est l'étalement après 1 m.}
+  \faux{4{,}8\ \mu\mathrm{s}}{C'est la durée du trajet, $\frac{n_1\,L}{c}$.}
+  \faux{1{,}7\ \mu\mathrm{s}}{C'est l'étalement après 100 km.}
+  \memo{$\Delta t=\frac{n_1\,L}{c}\left(\frac{n_1}{n_2}-1\right)=4{,}83\ \mu\mathrm{s}\times3{,}46\cdot10^{-3}=17\ \mathrm{ns}$.}
+  \indice{ind_fibre_trajets}
+\end{exercice}
+\begin{exercice}{association-gullstrand}{2}{homogene}
+  \enonce{$V$, $V_1$ et $V_2$ sont en dioptries, $e$ en mètres.}
+  \juste{V=V_1+V_2-e\,V_1\,V_2}
+  \faux{V=V_1+V_2-V_1\,V_2}{$V_1\,V_2$ est en $\mathrm{m^{-2}}$ : il manque une longueur.}
+  \faux{V=V_1+V_2-\frac{V_1\,V_2}{e}}{Le dernier terme est en $\mathrm{m^{-3}}$.}
+  \faux{V=V_1+V_2-e}{On ne soustrait pas une longueur à une vergence.}
+  \faux[2]{V=V_1\,V_2-e\,(V_1+V_2)}{Le premier terme est en $\mathrm{m^{-2}}$, le second est un nombre.}
+\end{exercice}
+\begin{exercice}{indice-cauchy}{2}{homogene}
+  \enonce{Loi de Cauchy. $n$ et $A$ sont des nombres, $B$ est en $\mu\mathrm{m}^2$, $\lambda_0$ en $\mu\mathrm{m}$.}
+  \juste{n=A+\frac{B}{\lambda_0^2}}
+  \faux{n=A+\frac{B}{\lambda_0}}{Le second terme est une longueur.}
+  \faux{n=A+B\,\lambda_0^2}{Le second terme est en $\mu\mathrm{m}^4$.}
+  \faux{n=\frac{A+B}{\lambda_0^2}}{On n'ajoute pas un nombre et une surface.}
+  \faux[2]{n=\frac{A}{\lambda_0^2}+B}{Le premier terme est en $\mu\mathrm{m}^{-2}$, le second en $\mu\mathrm{m}^2$.}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus
+\begin{exercice}{conjugaison-tableau}{3}{erreur}
+  \enonce{Dioptre sphérique de sommet $S$ et de centre $C$, lumière du milieu 1 vers le milieu 2.}
+  \juste{\frac{n_2}{\overline{SA'}}-\frac{n_1}{\overline{SA}}=\frac{n_2-n_1}{\overline{SC}}}
+  \faux{\frac{n_1}{\overline{SA'}}-\frac{n_2}{\overline{SA}}=\frac{n_2-n_1}{\overline{SC}}}{L'image est dans le milieu 2, l'objet dans le milieu 1.}
+  \faux{\frac{n_2}{\overline{SA'}}-\frac{n_1}{\overline{SA}}=\frac{n_1-n_2}{\overline{SC}}}{Un objet en $C$ a son image en $C$ : le second membre est $\frac{n_2-n_1}{\overline{SC}}$.}
+  \faux{\frac{n_2}{\overline{SA'}}+\frac{n_1}{\overline{SA}}=\frac{n_2-n_1}{\overline{SC}}}{Un objet en $C$ a son image en $C$ : il faut le signe $-$.}
+  \faux[2]{\frac{n_2}{\overline{SA'}}+\frac{n_1}{\overline{SA}}=\frac{n_1-n_2}{\overline{SC}}}{Les deux signes sont faux ; l'objet en $C$ le montre.}
+  \indice{ind_dioptre_spherique}
+\end{exercice}
+\begin{exercice}{association-achromat}{3}{erreur}
+  \enonce{Doublet accolé de verres de constringences $\nu_1$ et $\nu_2$, corrigé pour les raies F et C.}
+  \juste{\frac{V_1}{\nu_1}+\frac{V_2}{\nu_2}=0}
+  \faux{V_1\,\nu_1+V_2\,\nu_2=0}{La variation de vergence d'une lentille est $\frac{V}{\nu}$ : on divise.}
+  \faux{\frac{V_1}{\nu_1}-\frac{V_2}{\nu_2}=0}{Les variations s'ajoutent ; elles se compensent si $V_1$ et $V_2$ sont de signes contraires.}
+  \faux{V_1+V_2=0}{Le doublet n'aurait plus de vergence.}
+  \faux[2]{V_1\,\nu_1-V_2\,\nu_2=0}{On divise par la constringence, et les variations s'ajoutent.}
+  \indice{ind_achromat}
+\end{exercice}
+\begin{exercice}{association-lagrange-helmholtz}{3}{erreur}
+  \enonce{Plans conjugués, milieux d'indices $n$ et $n'$. $\alpha$ et $\alpha'$ sont les inclinaisons d'un rayon passant par $A$, puis $A'$.}
+  \juste{n\,\overline{AB}\,\alpha=n'\,\overline{A'B'}\,\alpha'}
+  \faux{n'\,\overline{AB}\,\alpha=n\,\overline{A'B'}\,\alpha'}{Chaque indice va avec son milieu.}
+  \faux{\frac{n\,\overline{AB}}{\alpha}=\frac{n'\,\overline{A'B'}}{\alpha'}}{Une image plus petite reçoit un faisceau plus ouvert : c'est un produit.}
+  \faux{\overline{AB}\,\alpha=\overline{A'B'}\,\alpha'}{Vrai seulement si $n=n'$.}
+  \faux[2]{\frac{n'\,\overline{AB}}{\alpha}=\frac{n\,\overline{A'B'}}{\alpha'}}{Indices échangés, et quotient au lieu du produit.}
+  \indice{ind_lagrange}
+\end{exercice}
+\begin{exercice}{matrice-transfert}{3}{erreur}
+  \enonce{Système dans l'air, de matrice $\begin{pmatrix}A&B\\C&D\end{pmatrix}$ agissant sur $(y,\theta)$, avec $C\neq0$.}
+  \juste{f'=-\frac{1}{C}}
+  \faux{f'=\frac{1}{C}}{Lentille mince : $C=-\frac{1}{f'}$.}
+  \faux{f'=-C}{$C$ est une vergence, en $\mathrm{m^{-1}}$ : il faut son inverse.}
+  \faux{f'=-\frac{1}{B}}{$B$ est une longueur, nulle entre plans conjugués.}
+  \faux[2]{f'=C}{Le signe et l'inverse manquent.}
+  \indice{ind_matrice_systeme}
+\end{exercice}
+\begin{exercice}{refraction-milieu-stratifie}{3}{erreur}
+  \enonce{Rayon dans un milieu d'indice variable. $\vv u$ tangent au rayon, $s$ abscisse curviligne.}
+  \juste{\frac{\dd}{\dd s}\left(n\,\vv{u}\right)=\grad n}
+  \faux{\frac{\dd}{\dd s}\left(n\,\vv{u}\right)=-\grad n}{Le rayon se courbe vers les indices croissants.}
+  \faux{\frac{\dd\vv{u}}{\dd s}=\grad n}{En milieu stratifié, c'est $\sin i$ qui se conserverait, au lieu de $n\sin i$.}
+  \faux{\frac{\dd}{\dd s}\left(\frac{\vv{u}}{n}\right)=\grad n}{Milieu stratifié : c'est $n\sin i$ qui se conserve, pas $\frac{\sin i}{n}$.}
+  \faux[2]{\frac{\dd\vv{u}}{\dd s}=-\grad n}{C'est $n\,\vv u$ qui est dérivé, et le rayon va vers les indices croissants.}
+  \indice{Physique/optique_milieu_stratifie}
+\end{exercice}
+\begin{exercice}{refraction-lame-parallele}{3}{erreur}
+  \enonce{Lame d'épaisseur $e$ dans l'air. $i$ incidence, $r$ angle dans la lame, $d$ décalage du rayon émergent.}
+  \juste{d=\frac{e\,\sin(i-r)}{\cos r}}
+  \faux{d=\frac{e\,\sin(i+r)}{\cos r}}{Pour un indice égal à 1, $i=r$ : le décalage doit s'annuler.}
+  \faux{d=e\,\sin(i-r)\,\cos r}{Le trajet dans la lame est $\frac{e}{\cos r}$, plus long que $e$.}
+  \faux{d=\frac{e\,\sin(i-r)}{\cos i}}{Le trajet se fait dans la lame, avec l'angle $r$.}
+  \faux[2]{d=e\,\sin(i+r)\,\cos r}{Le trajet vaut $\frac{e}{\cos r}$, et le décalage s'annule pour $i=r$.}
+  \indice{Physique/optique_lame_parallele}
+\end{exercice}
+\begin{exercice}{conjugaison-tableau}{3}{trou}
+  \enonce{Grandissement transversal d'un dioptre sphérique, lumière du milieu 1 vers le milieu 2.}
+  \formule{\gamma=\trou}
+  \juste{\frac{n_1\,\overline{SA'}}{n_2\,\overline{SA}}}
+  \faux{\frac{n_2\,\overline{SA'}}{n_1\,\overline{SA}}}{Rayon passant par $S$ : $n_1\,i_1=n_2\,i_2$ donne $\frac{n_1}{n_2}$.}
+  \faux{\frac{\overline{SA'}}{\overline{SA}}}{C'est la lentille mince ; vrai ici si $n_1=n_2$.}
+  \faux{-\frac{\overline{SA'}}{\overline{SA}}}{C'est le miroir sphérique, avec $n_2=-n_1$.}
+  \indice{ind_dioptre_spherique}
+\end{exercice}
+\begin{exercice}{matrice-transfert}{3}{trou}
+  \enonce{Matrice d'une lentille mince dans l'air, agissant sur $(y,\theta)$.}
+  \formule{M=\begin{pmatrix}1&0\\\trou&1\end{pmatrix}}
+  \juste{-\frac{1}{f'}}
+  \faux{\frac{1}{f'}}{Une lentille convergente rabat vers l'axe un rayon haut : $\theta$ diminue.}
+  \faux{-f'}{Multiplié par la hauteur $y$, il faut un angle : c'est l'inverse d'une longueur.}
+  \faux{\frac{2}{f'}}{Pour un miroir de rayon $R$, le terme est $\frac 2R$ ; ici, $-\frac{1}{f'}$.}
+  \indice{ind_matrice_lentille}
+\end{exercice}
+\begin{exercice}{prisme-emergence}{3}{trou}
+  \enonce{Plus grand angle au sommet qui laisse un rayon ressortir par la seconde face d'un prisme d'indice $n$, dans l'air.}
+  \formule{A_{\max}=\trou}
+  \juste{2\,\arcsin\left(\frac{1}{n}\right)}
+  \faux{\arcsin\left(\frac{1}{n}\right)}{$r$ et $r'$ peuvent chacun atteindre l'angle limite : deux fois plus.}
+  \faux{2\,\arccos\left(\frac{1}{n}\right)}{L'angle limite est un arcsinus.}
+  \faux{2\,\arcsin(n)}{$n>1$ : cet arcsinus n'existe pas.}
+  \indice{ind_prisme_emergence}
+\end{exercice}
+\begin{exercice}{lentille-aberration-chromatique}{3}{ordre}
+  \enonce{Écart entre les foyers rouge et bleu (raies C et F) d'une lentille de $f'=100\ \mathrm{mm}$ en N-BK7, $\nu=64$.}
+  \juste{1{,}6\ \mathrm{mm}}
+  \faux{16\ \mu\mathrm{m}}{Il faudrait $\nu=6\,400$ ; aucun verre n'en approche.}
+  \faux{16\ \mathrm{mm}}{Il faudrait $\nu=6$ ; aucun verre n'en approche.}
+  \faux{64\ \mathrm{mm}}{Le nombre 64 est la constringence, sans dimension.}
+  \memo{$\frac{f'}{\nu}=\frac{100}{64}=1{,}6\ \mathrm{mm}$.}
+  \indice{ind_aberration_chromatique}
+\end{exercice}
+\begin{exercice}{prisme-dispersion}{3}{ordre}
+  \enonce{Pouvoir de résolution $\frac{\lambda_0}{\Delta\lambda}$ d'un prisme de base 3 cm, éclairé en entier, avec $\abs{\frac{\dd n}{\dd\lambda_0}}=0{,}1\ \mu\mathrm{m}^{-1}$.}
+  \juste{3\cdot10^{3}}
+  \faux{3\cdot10^{1}}{Il séparerait à peine le jaune de l'orange.}
+  \faux{3\cdot10^{5}}{C'est l'ordre d'un grand réseau.}
+  \faux{3\cdot10^{7}}{C'est l'ordre d'une cavité de Fabry-Perot.}
+  \memo{$b\,\abs{\frac{\dd n}{\dd\lambda_0}}=3\cdot10^{4}\ \mu\mathrm{m}\times0{,}1\ \mu\mathrm{m}^{-1}=3\cdot10^{3}$. Le doublet du sodium demande $10^3$.}
+\end{exercice}
+\begin{exercice}{matrice-transfert}{3}{homogene}
+  \enonce{Matrice de propagation sur la distance $L$, agissant sur $(y,\theta)$ : $y$ longueur, $\theta$ angle.}
+  \juste{M=\begin{pmatrix}1&L\\0&1\end{pmatrix}}
+  \faux{M=\begin{pmatrix}1&\frac{1}{L}\\0&1\end{pmatrix}}{$\frac{\theta}{L}$ n'est pas une longueur.}
+  \faux{M=\begin{pmatrix}1&0\\{L}&1\end{pmatrix}}{$L\,y$ est une surface, pas un angle.}
+  \faux[2]{M=\begin{pmatrix}L&1\\0&1\end{pmatrix}}{$L\,y$ est une surface, et $\theta$ seul n'est pas une longueur.}
+  \faux[2]{M=\begin{pmatrix}1&\frac{1}{L}\\{L}&1\end{pmatrix}}{$\frac{\theta}{L}$ n'est pas une longueur, $L\,y$ n'est pas un angle.}
+\end{exercice}
+\begin{exercice}{refraction-milieu-stratifie}{3}{homogene}
+  \enonce{$\vv u$ est un vecteur unitaire, $n$ un nombre qui dépend du point, $s$ une longueur.}
+  \juste{\frac{\dd}{\dd s}\left(n\,\vv{u}\right)=\grad n}
+  \faux{\frac{\dd}{\dd s}\left(n\,\vv{u}\right)=n}{Un vecteur à gauche, un nombre à droite.}
+  \faux{\frac{\dd}{\dd s}\left(n\,\vv{u}\right)=\frac{\dd n}{\dd s}}{Un vecteur à gauche, un scalaire à droite.}
+  \faux{n\,\vv{u}=\grad n}{Un vecteur sans dimension à gauche, en $\mathrm{m^{-1}}$ à droite.}
+  \faux[2]{n\,\vv{u}=\frac{\dd n}{\dd s}}{Un vecteur d'un côté et un scalaire de l'autre ; un nombre d'un côté et des $\mathrm{m^{-1}}$ de l'autre.}
+\end{exercice}
+
+% ----- Tracés à choisir ou à juger -----
+\begin{exercice}{refraction-snell-descartes}{1}{dessin}
+  \enonce{Passage de l'air, $n_1=1$, au verre, $n_2=1{,}5$. Le rayon réfléchi n'est pas tracé.}
+  \juste{opt_entre_rapproche}
+  \faux{opt_entre_ecarte}{Il s'écarte de la normale : ce serait du verre vers l'air.}
+  \faux{opt_entre_droit}{Non dévié : il faudrait $n_1=n_2$, ou une incidence normale.}
+  \faux{opt_entre_meme_cote}{Le rayon réfracté passe toujours de l'autre côté de la normale.}
+\end{exercice}
+\begin{exercice}{refraction-snell-descartes}{1}{dessin}
+  \enonce{Passage du verre, $n_1=1{,}5$, à l'air, $n_2=1$, sous $30^\circ$. On ne trace que le rayon le plus intense.}
+  \juste{opt_sort_ecarte}
+  \faux{opt_sort_rapproche}{Il se rapproche de la normale : ce serait de l'air vers le verre.}
+  \faux{opt_sort_droit}{Non dévié : il faudrait $n_1=n_2$, ou une incidence normale.}
+  \faux{opt_sort_totale}{La réflexion n'est totale qu'au-delà de l'angle limite, $42^\circ$.}
+\end{exercice}
+\begin{exercice}{refraction-angle-limite}{1}{dessin}
+  \enonce{Du verre, $n_1=1{,}5$, vers l'air, $n_2=1$, sous $60^\circ$.}
+  \juste{opt_limite_reflechi}
+  \faux{opt_limite_rasant}{Rasant : seulement à l'angle limite, $42^\circ$.}
+  \faux{opt_limite_ecarte}{Il faudrait $\sin i_2=1{,}3$ : impossible.}
+  \faux{opt_limite_rapproche}{Il se rapproche de la normale : ce serait de l'air vers le verre.}
+\end{exercice}
+\begin{exercice}{lentille-construction}{1}{dessin}
+  \enonce{Lentille convergente, rayon parallèle à l'axe.}
+  \juste{opt_parallele_foyer}
+  \faux{opt_parallele_droit}{Seul un rayon qui passe par $O$ n'est pas dévié.}
+  \faux{opt_parallele_diverge}{Il s'écarte de l'axe : c'est une lentille divergente.}
+  \faux{opt_parallele_double}{Il ne coupe l'axe que bien après le foyer image, à $2f'$.}
+\end{exercice}
+\begin{exercice}{lentille-construction}{1}{dessin}
+  \enonce{Lentille convergente, rayon qui passe par le foyer objet.}
+  \juste{opt_par_f_parallele}
+  \faux{opt_par_f_droit}{Seul un rayon qui passe par $O$ n'est pas dévié.}
+  \faux{opt_par_f_foyer}{C'est le rayon arrivé parallèle à l'axe qui passe par $F'$.}
+  \faux{opt_par_f_diverge}{Il s'écarte de l'axe : c'est une lentille divergente.}
+\end{exercice}
+\begin{exercice}{lentille-construction}{1}{dessin}
+  \enonce{Lentille divergente, rayon parallèle à l'axe.}
+  \juste{opt_divergente_foyer}
+  \faux{opt_divergente_converge}{Il se rapproche de l'axe : c'est une lentille convergente.}
+  \faux{opt_divergente_droit}{Seul un rayon qui passe par $O$ n'est pas dévié.}
+  \faux{opt_divergente_double}{Il semble venir d'un point plus loin que $F'$.}
+\end{exercice}
+\begin{exercice}{lentille-rayon-quelconque}{2}{dessin}
+  \enonce{Lentille convergente, rayon quelconque. En tirets : la parallèle à ce rayon passant par $O$, et le plan focal image.}
+  \juste{opt_quelconque_bon}
+  \faux{opt_quelconque_foyer}{Seul un rayon parallèle à l'axe passe par $F'$.}
+  \faux{opt_quelconque_droit}{Seul un rayon qui passe par $O$ n'est pas dévié.}
+  \faux{opt_quelconque_oppose}{Il s'écarte de l'axe : c'est une lentille divergente.}
+  \memo{Des rayons parallèles entre eux se croisent dans le plan focal image, au foyer secondaire.}
+\end{exercice}
+\begin{exercice}{lentille-positions}{2}{dessin}
+  \enonce{Lentille convergente, objet en bleu entre $F$ et $O$. L'image est en orange, en tirets si elle est virtuelle.}
+  \juste{opt_loupe_bon}
+  \faux{opt_loupe_reelle}{Un objet placé entre $F$ et $O$ n'a pas d'image réelle.}
+  \faux{opt_loupe_petite}{Plus petite que l'objet : c'est une lentille divergente.}
+  \faux{opt_loupe_renversee}{L'image virtuelle d'un objet réel est droite.}
+  \memo{C'est la loupe.}
+\end{exercice}
+\begin{exercice}{lentille-positions}{1}{dessin}
+  \enonce{Lentille convergente, objet en bleu à la distance $2f'$. L'image est en orange.}
+  \juste{opt_deux_f_bon}
+  \faux{opt_deux_f_droite}{L'image réelle d'un objet réel est renversée.}
+  \faux{opt_deux_f_grande}{À égale distance de la lentille, objet et image ont la même taille.}
+  \faux{opt_deux_f_foyer}{L'image n'est au foyer que si l'objet est à l'infini.}
+\end{exercice}
+\begin{exercice}{miroir-spherique}{1}{dessin}
+  \enonce{Miroir sphérique concave, rayon parallèle à l'axe.}
+  \juste{opt_miroir_foyer}
+  \faux{opt_miroir_centre}{Le foyer est au milieu de $[CS]$.}
+  \faux{opt_miroir_retour}{Seul un rayon qui passe par $C$ revient sur lui-même.}
+  \faux{opt_miroir_diverge}{Il s'écarte de l'axe : c'est un miroir convexe.}
+\end{exercice}
+\begin{exercice}{prisme-formules}{1}{dessin}
+  \enonce{Prisme de verre dans l'air, loin de la réflexion totale.}
+  \juste{opt_prisme_base}
+  \faux{opt_prisme_sommet}{Vers le sommet : il faudrait un prisme d'air dans du verre.}
+  \faux{opt_prisme_droit}{Le rayon change deux fois de milieu : il est dévié deux fois.}
+  \faux{opt_prisme_parallele}{Il ressort parallèle à lui-même : c'est une lame à faces parallèles.}
+\end{exercice}
+\begin{exercice}{prisme-dispersion}{1}{dessin}
+  \enonce{Lumière blanche à travers un prisme de verre dans l'air.}
+  \juste{opt_spectre_bon}
+  \faux{opt_spectre_inverse}{L'indice est plus grand pour le bleu : c'est lui le plus dévié.}
+  \faux{opt_spectre_ensemble}{L'indice dépend de la longueur d'onde : les couleurs se séparent.}
+  \faux{opt_spectre_sommet}{Un prisme de verre dans l'air dévie vers sa base.}
+\end{exercice}
+
+% ----- Le mot juste -----
+\begin{exercice}{refraction-snell-descartes}{1}{mot}
+  \enonce{Un rayon qui change de direction en passant dans un autre milieu transparent est}
+  \juste{réfracté}
+  \faux{réfléchi}{Réfléchi : il reste dans le même milieu.}
+  \faux{diffracté}{Diffracté : étalé par un obstacle ou une ouverture.}
+  \faux{diffusé}{Diffusé : renvoyé dans toutes les directions.}
+\end{exercice}
+\begin{exercice}{optique-objet-image}{1}{mot}
+  \enonce{Une image que l'on peut recueillir sur un écran est}
+  \juste{réelle}
+  \faux{virtuelle}{Virtuelle : on la voit à travers l'instrument, l'écran ne reçoit rien.}
+  \faux{droite}{Droite : dans le même sens que l'objet.}
+  \faux{à l'infini}{L'écran serait bien loin.}
+\end{exercice}
+\begin{exercice}{lentille-grandissement}{1}{mot}
+  \enonce{Le rapport de la taille de l'image à celle de l'objet est le}
+  \juste{grandissement}
+  \faux{grossissement}{Grossissement : rapport de deux angles, avec et sans l'instrument.}
+  \faux{pouvoir séparateur}{C'est le plus petit écart que l'on distingue.}
+  \faux{tirage}{C'est la distance de l'objectif au capteur.}
+\end{exercice}
+\begin{exercice}{optique-stigmatisme}{2}{mot}
+  \enonce{Un système qui donne d'un point une image ponctuelle est}
+  \juste{stigmatique}
+  \faux{aplanétique}{Aplanétique : la propriété se conserve pour les points voisins, dans un plan perpendiculaire à l'axe.}
+  \faux{achromatique}{Achromatique : la même image pour deux couleurs.}
+  \faux{afocal}{Afocal : ses foyers sont à l'infini.}
+\end{exercice}
+\begin{exercice}{association-doublet-afocal}{2}{mot}
+  \enonce{Un système qui transforme un faisceau parallèle en un autre faisceau parallèle est}
+  \juste{afocal}
+  \faux{convergent}{Il ferait converger le faisceau en un point.}
+  \faux{achromatique}{Achromatique : la même image pour deux couleurs.}
+  \faux{aplanétique}{Aplanétique : l'image d'un point reste un point pour les points voisins, dans un plan perpendiculaire à l'axe.}
+\end{exercice}

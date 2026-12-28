@@ -1,0 +1,451 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Relativité}{Relativité générale}
+
+\Rubrique{Métrique et courbure}
+
+\begin{fiche}{relativite-generale-metrique}{Métrique}
+  \nature{formule}
+  \formule{\dd s^2=\sum_{\mu,\nu=0}^{3}g_{\mu\nu}(x)\,\dd x^\mu\,\dd x^\nu}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Temps propre d'une horloge}{}{\dd\tau=\frac{\dd s}{c}}{}
+  \ligne{Horloge fixe}{}{\dd\tau=\sqrt{g_{00}}\;\dd t}{}
+  \ligne{Lumière}{}{\dd s^2=0}{}
+  \ligne{Distance à $t$ fixé}{}{\dd\ell^2=-\dd s^2}{}
+  \ligne{Inverse}{}{\sum_{\lambda}g^{\mu\lambda}\,g_{\lambda\nu}=\delta^\mu_\nu}{}
+  \ligne{Volume d'espace-temps}{}{\sqrt{\abs{\det g}}\;\dd^4x}{}
+  \texte{Dix fonctions $g_{\mu\nu}=g_{\nu\mu}$ : ce sont elles, le champ de gravitation. Les coordonnées ne sont que des étiquettes ; seules les longueurs et les durées tirées de $\dd s$ se mesurent.}
+  \avec{signes $(+,-,-,-)$, $x^0=c\,t$ ; la distance suppose $g_{0i}=0$, comme dans toutes les métriques de la fiche suivante.}
+  \voir{relativite-intervalle, relativite-generale-metriques-usuelles, relativite-generale-conventions}
+  \motscles{tenseur métrique, ds2, élément de longueur, espace-temps courbe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-metriques-usuelles}{Métriques usuelles}
+  \nature{formule}
+  \colonnes{Espace-temps}{$\dd s^2$}{}
+  \ligne{Plat, cartésiennes}{}{c^2\dd t^2-\dd x^2-\dd y^2-\dd z^2}{}
+  \ligne{Plat, sphériques}{}{c^2\dd t^2-\dd r^2-r^2\left(\dd\theta^2+\sin^2\theta\,\dd\varphi^2\right)}{}
+  \ligne{Champ faible}{}{\left(1+\frac{2\Phi}{c^2}\right)c^2\dd t^2-\left(1-\frac{2\Phi}{c^2}\right)\left(\dd x^2+\dd y^2+\dd z^2\right)}{}
+  \ligne{Fusée accélérée (Rindler)}{}{\left(1+\frac{g\,x}{c^2}\right)^2c^2\dd t^2-\dd x^2-\dd y^2-\dd z^2}{}
+  \ligne{Astre sphérique (Schwarzschild)}{}{\left(1-\frac{r_s}{r}\right)c^2\dd t^2-\frac{\dd r^2}{1-\frac{r_s}r}-r^2\left(\dd\theta^2+\sin^2\theta\,\dd\varphi^2\right)}{}
+  \ligne{Univers en expansion}{}{c^2\dd t^2-a(t)^2\left[\frac{\dd r^2}{1-k\,r^2}+r^2\left(\dd\theta^2+\sin^2\theta\,\dd\varphi^2\right)\right]}{}
+  \ligne{Onde gravitationnelle selon $z$}{}{c^2\dd t^2-\dd z^2-(1+h_+)\,\dd x^2-(1-h_+)\,\dd y^2-2\,h_\times\,\dd x\,\dd y}{}
+  \avec{$\Phi$ potentiel de Newton, $-\frac{GM}{r}$, nul à l'infini, $\abs\Phi\ll c^2$ ; $r_s=\frac{2GM}{c^2}$ ; $k$ courbure de l'espace, en $\mathrm{m^{-2}}$ ; $h\ll1$ fonctions de $t-\frac zc$ ; $\varphi$ longitude.}
+  \voir{relativite-generale-schwarzschild, relativite-generale-friedmann, relativite-generale-ondes}
+  \motscles{Minkowski, Schwarzschild, FLRW, Rindler, champ faible, isotrope}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-equivalence}{Principe d'équivalence}
+  \nature{loi}
+  \formule{m_{\text{inerte}}=m_{\text{grave}}\ \Rightarrow\ \vv a=\vv g\ \text{ pour tous les corps}}
+  \texte{Aucune expérience locale ne distingue une cabine posée sur un astre d'une cabine poussée à $a=g$ dans le vide. En chute libre, on se croit loin de tout : la relativité restreinte y est vraie, tant qu'on ne sent pas les marées.}
+  \texte{D'où, sans autre calcul : la lumière tombe, et une horloge basse retarde.}
+  \avec{égalité vérifiée à $10^{-15}$ près entre le titane et le platine (satellite MICROSCOPE, 2022).}
+  \dessin{Physique/relat_g_ascenseur}
+  \voir{relativite-generale-decalage, relativite-generale-maree}
+  \motscles{ascenseur d'Einstein, masse inerte, masse grave, chute libre, Eötvös}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-geodesiques}{Équation des géodésiques}
+  \nature{loi}
+  \formule{\frac{\dd^2x^\mu}{\dd\tau^2}+\sum_{\alpha,\beta}\Gamma^\mu_{\alpha\beta}\,\frac{\dd x^\alpha}{\dd\tau}\,\frac{\dd x^\beta}{\dd\tau}=0}
+  \texte{En chute libre, un corps suit la ligne la plus droite possible : entre deux événements proches, celle qui rend son temps propre maximal. Il n'y a plus de force de gravitation. Lumière : même équation, $\dd s=0$, avec un paramètre qui n'est pas $\tau$.}
+  \texte{Si $g_{\mu\nu}$ ne dépend pas de $x^\alpha$, alors $\sum_\nu g_{\alpha\nu}\,\frac{\dd x^\nu}{\dd\tau}$ est constant : énergie pour $t$, moment cinétique pour $\varphi$.}
+  \texte{Champ faible, corps lent : $\Gamma^i_{00}=\frac{1}{c^2}\frac{\dpar\Phi}{\dpar x^i}$, donc $\vv a=-\grad\Phi$, Newton.}
+  \texte{Dessin : deux géodésiques d'une sphère, parallèles au départ, se croisent au pôle $N$ ; de $A$ à $B$, le grand cercle est plus court que le parallèle tireté.}
+  \dessin{Physique/relat_g_geodesiques}
+  \voir{relativite-generale-christoffel, relativite-generale-technique-lagrangien}
+  \motscles{chute libre, ligne droite, grand cercle, mouvement libre, plus court chemin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-christoffel}{Symboles de Christoffel, dérivée covariante}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Christoffel}{}{\Gamma^\lambda_{\mu\nu}=\frac12\sum_\sigma g^{\lambda\sigma}\left(\dpar_\mu g_{\sigma\nu}+\dpar_\nu g_{\sigma\mu}-\dpar_\sigma g_{\mu\nu}\right)}{}
+  \ligne{Symétrie}{}{\Gamma^\lambda_{\mu\nu}=\Gamma^\lambda_{\nu\mu}}{}
+  \ligne{Dérivée, indice en haut}{}{\nabla_\mu A^\nu=\dpar_\mu A^\nu+\sum_\lambda\Gamma^\nu_{\mu\lambda}\,A^\lambda}{}
+  \ligne{Dérivée, indice en bas}{}{\nabla_\mu A_\nu=\dpar_\mu A_\nu-\sum_\lambda\Gamma^\lambda_{\mu\nu}\,A_\lambda}{}
+  \ligne{Métrique}{}{\nabla_\lambda\,g_{\mu\nu}=0}{}
+  \ligne{Divergence}{}{\sum_\mu\nabla_\mu A^\mu=\frac{1}{\sqrt{\abs g}}\sum_\mu\dpar_\mu\left(\sqrt{\abs g}\,A^\mu\right)}{}
+  \texte{Passer du plat au courbe : remplacer $\eta_{\mu\nu}$ par $g_{\mu\nu}$ et $\dpar_\mu$ par $\nabla_\mu$. Les $\Gamma$ ne forment pas un tenseur : ils s'annulent en un point dans un repère en chute libre.}
+  \avec{$\dpar_\mu=\frac{\dpar}{\dpar x^\mu}$, $\abs g=\abs{\det g}$. Coordonnées polaires du plan : $\Gamma^r_{\theta\theta}=-r$, $\Gamma^\theta_{r\theta}=\frac1r$, les autres nuls.}
+  \voir{relativite-generale-geodesiques, relativite-generale-courbure}
+  \motscles{connexion, dérivée covariante, coordonnées curvilignes, transport parallèle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{relativite-generale-courbure}{Courbure}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Triangle sur une surface (Gauss)}{}{\alpha+\beta+\gamma=\pi+\iint_{\text{triangle}}K\,\dd S}{}
+  \ligne{Sphère de rayon $R$}{}{K=\frac{1}{R^2}}{}
+  \ligne{Espace-temps, Riemann}{}{\begin{aligned}R^\rho{}_{\sigma\mu\nu}&=\dpar_\mu\Gamma^\rho_{\nu\sigma}-\dpar_\nu\Gamma^\rho_{\mu\sigma}\\&\quad+\sum_\lambda\left(\Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}-\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}\right)\end{aligned}}{}
+  \ligne{Ricci}{}{R_{\mu\nu}=\sum_\rho R^\rho{}_{\mu\rho\nu}}{}
+  \ligne{Courbure scalaire}{}{R=\sum_{\mu,\nu}g^{\mu\nu}R_{\mu\nu}}{}
+  \texte{La courbure se mesure de l'intérieur, sans sortir de la surface. L'espace-temps est plat si et seulement si $R^\rho{}_{\sigma\mu\nu}=0$ partout. En quatre dimensions, Riemann a vingt composantes indépendantes, Ricci dix.}
+  \avec{$K$ courbure de Gauss, côtés du triangle : des géodésiques. Le signe de Riemann et l'ordre de ses indices changent d'un livre à l'autre. Dessin : triangle tracé sur un morceau de sphère, sur un plan, sur une selle ; dessous, la somme de ses angles.}
+  \dessin{Physique/relat_g_courbure}
+  \voir{relativite-generale-christoffel, relativite-generale-maree, relativite-generale-einstein}
+  \motscles{Riemann, Ricci, courbure de Gauss, courbure scalaire, somme des angles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-maree}{Déviation des géodésiques, marées}
+  \nature{formule}
+  \colonnes{Cas}{Équation}{}
+  \ligne{Général}{}{\frac{\mathrm D^2\xi^\mu}{\dd\tau^2}=\sum_{\nu,\rho,\sigma}R^\mu{}_{\nu\rho\sigma}\,U^\nu\,U^\rho\,\xi^\sigma}{}
+  \ligne{Près d'un astre, écart radial}{}{\ddot\xi_\parallel=+\frac{2\,G\,M}{r^3}\,\xi_\parallel}{}
+  \ligne{Près d'un astre, en travers}{}{\ddot\xi_\perp=-\frac{G\,M}{r^3}\,\xi_\perp}{}
+  \texte{La courbure se voit à deux corps en chute libre, voisins, qui s'écartent ou se rapprochent : c'est la marée, que nulle chute libre n'efface. Dans le vide, le volume de la boule se conserve d'abord : $2-1-1=0$, c'est $R_{\mu\nu}=0$.}
+  \avec{$\xi$ écart entre deux géodésiques, $U^\mu$ quadrivitesse, $\frac{\mathrm D}{\dd\tau}$ dérivée covariante le long de la trajectoire ; deux dernières lignes : champ faible.}
+  \dessin{Physique/relat_g_maree}
+  \voir{point-marees, relativite-generale-courbure}
+  \motscles{Jacobi, force de marée, étirement, spaghettification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-einstein}{Équation d'Einstein}
+  \nature{loi}
+  \formule{R_{\mu\nu}-\frac12\,R\,g_{\mu\nu}-\Lambda\,g_{\mu\nu}=\frac{8\pi\,G}{c^4}\,T_{\mu\nu}}
+  \texte{À gauche la courbure, à droite la matière et l'énergie. Dix équations, non linéaires : la gravitation se crée elle-même.}
+  \colonnes{Cas}{Ce qui reste}{}
+  \ligne{Vide, $\Lambda$ négligée}{}{R_{\mu\nu}=0}{}
+  \ligne{Conservation, imposée}{}{\sum_\mu\nabla_\mu T^{\mu\nu}=0}{}
+  \ligne{Champ faible, matière lente}{}{\lap\Phi=4\pi\,G\,\rho}{}
+  \texte{$\frac{8\pi G}{c^4}=2{,}08\cdot10^{-43}\ \mathrm{N^{-1}}$ : l'espace-temps est très raide.}
+  \avec{$\Lambda\simeq1{,}1\cdot10^{-52}\ \mathrm{m^{-2}}$ constante cosmologique, sans effet dans le système solaire ; $T_{\mu\nu}$ en $\mathrm{J\cdot m^{-3}}$. Signes $(+,-,-,-)$ ; avec $(-,+,+,+)$, on écrit $+\Lambda\,g_{\mu\nu}$.}
+  \voir{relativite-generale-matiere, relativite-generale-courbure, relativite-generale-conventions}
+  \motscles{équation du champ, tenseur d'Einstein, constante cosmologique, Hilbert, Poisson}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-matiere}{Tenseur énergie-impulsion}
+  \nature{formule}
+  \formule{T^{\mu\nu}=\left(\rho+\frac{P}{c^2}\right)U^\mu U^\nu-P\,g^{\mu\nu}}
+  \colonnes{Contenu}{Pression}{Exemple}
+  \ligne{Poussière}{}{P=0}{matière lente, étoiles d'une galaxie}
+  \ligne{Rayonnement}{}{P=\frac{\rho\,c^2}{3}}{lumière, matière ultra-relativiste}
+  \ligne{Vide}{}{P=-\rho\,c^2=-\frac{\Lambda\,c^4}{8\pi\,G}}{énergie sombre ; $T^{\mu\nu}=\rho\,c^2\,g^{\mu\nu}$}
+  \texte{Fluide au repos : $T^{00}=\rho\,c^2$ densité d'énergie, $T^{0i}$ flux d'énergie sur $c$, $T^{ij}$ pressions et contraintes. La pression aussi pèse : la source de l'attraction est $\rho+\frac{3P}{c^2}$, négative pour le vide.}
+  \condition{fluide parfait : ni viscosité, ni conduction.}
+  \avec{$\rho\,c^2$ densité d'énergie dans le référentiel du fluide, $U^\mu$ sa quadrivitesse. Signes $(+,-,-,-)$ ; avec l'autre signature, $+P\,g^{\mu\nu}$.}
+  \voir{relativite-energie-impulsion-champ, relativite-generale-friedmann}
+  \motscles{fluide parfait, équation d'état, énergie sombre, poussière, pression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{relativite-generale-compacite}{Faut-il la relativité générale ?}
+  \nature{formule}
+  \formule{\frac{r_s}{R}=\frac{2\,G\,M}{R\,c^2}=\frac{v_{\text{lib}}^2}{c^2}}
+  \texte{Le rapport fixe la taille de tous les effets : décalage des fréquences $\frac{r_s}{2R}$, déviation de la lumière $\frac{2\,r_s}{R}$ rad. Newton suffit tant que l'expérience ne voit pas un écart relatif de cet ordre ; une horloge atomique, elle, le voit dès la Terre.}
+  \avec{$R$ rayon de l'astre, $v_{\text{lib}}$ vitesse de libération de Newton. Naine blanche : une masse solaire, $5800$ km ; étoile à neutrons : $1{,}4$ masse solaire, $12$ km.}
+  \dessin{Physique/relat_g_compacite}
+  \voir{point-orbite-circulaire, relativite-generale-schwarzschild}
+  \motscles{compacité, champ fort, étoile à neutrons, naine blanche, ordre de grandeur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Autour d'un astre sphérique}
+
+\begin{fiche}{relativite-generale-schwarzschild}{Métrique de Schwarzschild}
+  \nature{formule}
+  \formule{\dd s^2=\left(1-\frac{r_s}{r}\right)c^2\,\dd t^2-\frac{\dd r^2}{1-\dfrac{r_s}{r}}-r^2\,\dd\Omega^2}
+  \formule{r_s=\frac{2\,G\,M}{c^2}}
+  \colonnes{Astre}{$r_s$}{}
+  \ligne{Terre}{}{8{,}87\ \mathrm{mm}}{}
+  \ligne{Soleil}{}{2{,}95\ \mathrm{km}}{}
+  \ligne{Sagittarius A*, $4{,}3\cdot10^6$ Soleils}{}{1{,}27\cdot10^7\ \mathrm{km}=0{,}085\ \mathrm{UA}}{}
+  \ligne{M87*, $6{,}5\cdot10^9$ Soleils}{}{1{,}9\cdot10^{10}\ \mathrm{km}=128\ \mathrm{UA}}{}
+  \texte{La seule solution sphérique dans le vide, même si l'astre pulse (Birkhoff). $r$ est défini par l'aire $4\pi r^2$ d'une sphère ; la distance radiale est plus longue, $\frac{\dd r}{\sqrt{1-r_s/r}}$ : d'où l'entonnoir.}
+  \condition{hors de l'astre, sans rotation ni charge, $\Lambda$ négligée.}
+  \avec{$\dd\Omega^2=\dd\theta^2+\sin^2\theta\,\dd\varphi^2$ ; $t$ temps d'une horloge fixe très lointaine.}
+  \dessin{Physique/relat_g_flamm}
+  \voir{relativite-generale-orbites, relativite-generale-trou-noir}
+  \motscles{rayon de Schwarzschild, Flamm, champ statique, Birkhoff, Sgr A*}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-orbites}{Potentiel effectif autour d'une masse}
+  \nature{formule}
+  \formule{\frac12\left(\frac{\dd r}{\dd\tau}\right)^2+V_{\text{eff}}(r)=\text{cte}}
+  \formule{\frac{V_{\text{eff}}}{c^2}=\frac12\left(-\frac{r_s}{r}+\frac{\ell^2\,r_s^2}{r^2}-\frac{\ell^2\,r_s^3}{r^3}\right)}
+  \texte{Le dernier terme, en $\frac{1}{r^3}$, est le seul ajout à Newton : il fait tourner les ellipses, et l'emporte près du centre, où plus rien n'empêche la chute.}
+  \condition{corps d'épreuve de masse $m$, astre sphérique sans rotation.}
+  \avec{$\ell=\frac{L}{m\,c\,r_s}$, $L$ moment cinétique. Dessin : point noir, dernier cercle stable ; Newton est tracé pour $\ell=2{,}19$.}
+  \dessin{Physique/relat_g_potentiel}
+  \voir{point-energie-effective, relativite-generale-cercles, relativite-generale-perihelie}
+  \motscles{potentiel effectif, moment cinétique, barrière centrifuge, chute}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-cercles}{Orbites circulaires, dernier cercle stable}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur}{}
+  \ligne{Vitesse angulaire}{}{\frac{\dd\varphi}{\dd t}=\sqrt{\frac{G\,M}{r^3}}}{}
+  \ligne{Horloge sur ce cercle}{}{\frac{\dd\tau}{\dd t}=\sqrt{1-\frac{3\,r_s}{2\,r}}}{}
+  \ligne{Dernier cercle stable}{}{r=3\,r_s\quad(\ell=\sqrt3)}{}
+  \ligne{Énergie libérée jusque-là}{}{1-\sqrt{\frac89}=5{,}7\,\%\ \text{de}\ m\,c^2}{}
+  \ligne{Cercle de lumière, instable}{}{r=\frac32\,r_s}{}
+  \ligne{Lumière capturée}{}{b<\frac{3\sqrt3}{2}\,r_s=2{,}6\,r_s}{}
+  \texte{L'ombre de M87*, diamètre $3\sqrt3\,r_s$, soit $40\ \mu$as, a été vue en 2019.}
+  \condition{astre sphérique, sans rotation, plus petit que le cercle.}
+  \avec{$b$ paramètre d'impact ; $\ell=\frac{L}{m\,c\,r_s}$. Dessin, à l'échelle : en orange, les rayons avalés.}
+  \dessin{Physique/relat_g_cercles}
+  \voir{relativite-generale-orbites, relativite-generale-trou-noir, point-orbite-circulaire}
+  \motscles{ISCO, sphère de photons, disque d'accrétion, ombre d'un trou noir}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-trou-noir}{Trou noir}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Une masse solaire}
+  \ligne{Horizon, sans rotation}{}{r_s=\frac{2\,G\,M}{c^2}}{$2{,}95$ km}
+  \ligne{Vitesse de chute libre}{}{v=c\,\sqrt{\frac{r_s}{r}}}{$c$ à l'horizon}
+  \ligne{De l'horizon au centre}{}{\Delta\tau=\frac{2\,r_s}{3\,c}}{$6{,}6\ \mu$s}
+  \ligne{Horizon, en rotation (Kerr)}{}{r_+=\frac{r_s}{2}+\sqrt{\frac{r_s^2}{4}-a^2}}{$a=\frac{J}{M\,c}\leq\frac{r_s}{2}$}
+  \texte{Rien, sur place, ne signale l'horizon au voyageur, mais il ne peut plus ressortir ; vu de loin, il ralentit, rougit et s'éteint sans jamais y entrer. La vraie singularité est en $r=0$. Masse, charge et rotation décrivent tout.}
+  \condition{lignes 2 et 3 : chute radiale depuis le repos à l'infini ; $v$ mesurée par des observateurs fixes, donc hors de l'horizon.}
+  \avec{$J$ moment cinétique, $a$ en mètres. Dessin : $c\,\tilde t=c\,t+r_s\ln\abs{\frac{r}{r_s}-1}$.}
+  \dessin{Physique/relat_g_cones}
+  \voir{relativite-generale-schwarzschild, relativite-generale-hawking, relativite-causalite}
+  \motscles{horizon des événements, singularité, Kerr, Eddington-Finkelstein}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-hawking}{Rayonnement de Hawking, entropie d'un trou noir}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Une masse solaire}
+  \ligne{Température}{}{T=\frac{\hbar\,c^3}{8\pi\,G\,M\,k_{\mathrm B}}}{$6\cdot10^{-8}$ K}
+  \ligne{Durée d'évaporation}{}{\frac{5120\,\pi\,G^2M^3}{\hbar\,c^4}}{$2\cdot10^{67}$ ans}
+  \ligne{Entropie}{}{S=\frac{k_{\mathrm B}\,c^3\,\mathcal A}{4\,G\,\hbar}}{$10^{77}\,k_{\mathrm B}$}
+  \texte{Plus il est petit, plus il est chaud. Une masse solaire est plus froide que le fond diffus ($2{,}73$ K) : elle absorbe plus qu'elle ne rayonne. Théorie, jamais observée.}
+  \condition{sans rotation ni charge ; durée : corps noir, photons seuls, rien n'y tombe.}
+  \avec{$\mathcal A=4\pi\,r_s^2$ aire de l'horizon.}
+  \voir{relativite-generale-trou-noir}
+  \motscles{Bekenstein, évaporation, température, thermodynamique des trous noirs}
+  \ajout
+\end{fiche}
+
+\Rubrique{Effets mesurés}
+
+\begin{fiche}{relativite-generale-decalage}{Décalage gravitationnel}
+  \nature{formule}
+  \colonnes{Cas}{Expression}{Ordre de grandeur}
+  \ligne{Deux points fixes}{}{\frac{\nu_B}{\nu_A}=\sqrt{\frac{g_{00}(A)}{g_{00}(B)}}}{}
+  \ligne{Champ faible}{}{\frac{\Delta\nu}{\nu}=-\frac{\Phi_B-\Phi_A}{c^2}}{}
+  \ligne{Montée de $h$}{}{\frac{\Delta\nu}{\nu}=-\frac{g\,h}{c^2}}{$1{,}1\cdot10^{-16}$ par mètre}
+  \ligne{De la surface à l'infini}{}{1+z=\frac{1}{\sqrt{1-r_s/R}}}{Soleil : $z=2{,}1\cdot10^{-6}$}
+  \texte{La lumière qui monte rougit : $\nu_B<\nu_A$. Même fait, lu autrement : l'horloge du bas bat plus lentement. Pound et Rebka (1960) l'ont mesuré sur $22{,}5$ m, $2{,}5\cdot10^{-15}$ ; les horloges optiques le voient sur un millimètre (2022).}
+  \avec{émission en $A$, réception en $B$ ; $\Phi$ potentiel de Newton.}
+  \dessin{Physique/relat_g_tour}
+  \voir{relativite-doppler, relativite-generale-gps}
+  \motscles{redshift gravitationnel, effet Einstein, Pound-Rebka, horloge, altitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-gps}{Correction du GPS}
+  \nature{formule}
+  \formule{\frac{\Delta\tau}{\tau}=\frac{G\,M}{c^2}\left(\frac1{R_T}-\frac1r\right)-\frac{v^2}{2\,c^2}}
+  \colonnes{Effet, par jour}{GPS, $r=26\,560$ km}{Station spatiale}
+  \ligne{Altitude}{}{+45{,}7\ \mu\mathrm s}{$+3{,}7\ \mu$s}
+  \ligne{Vitesse}{}{-7{,}2\ \mu\mathrm s}{$-28{,}2\ \mu$s}
+  \ligne{Total}{}{+38{,}5\ \mu\mathrm s}{$-24{,}5\ \mu$s}
+  \texte{Sans correction, chaque distance mesurée dériverait de $c\,\Delta\tau=11{,}5$ km par jour. Les horloges sont donc réglées trop lentes au sol, à $10{,}229\,999\,995\,43$ MHz au lieu de $10{,}23$. L'effet s'annule pour $r=\frac32R_T$, à $3200$ km d'altitude.}
+  \condition{orbite circulaire, $v^2=\frac{GM}{r}$ ; rotation de la Terre négligée ($0{,}1\ \mu$s par jour).}
+  \avec{$\Delta\tau$ avance de l'horloge en orbite sur celle du sol ; $R_T$ rayon de la Terre, $r$ rayon de l'orbite.}
+  \dessin{Physique/relat_g_gps}
+  \voir{point-satellites, relativite-generale-decalage, relativite-generale-technique-horloges}
+  \motscles{satellite, navigation, horloge atomique, dérive, Galileo}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-deviation}{Déviation de la lumière}
+  \nature{formule}
+  \formule{\alpha=\frac{4\,G\,M}{c^2\,b}=\frac{2\,r_s}{b}}
+  \texte{Le double du calcul de Newton : la moitié vient de $g_{00}$, l'autre de la courbure de l'espace. Rasant le Soleil : $1{,}75''$ (Eddington, éclipse de 1919) ; vérifié à $10^{-4}$ près avec des quasars.}
+  \texte{La lumière prend aussi du retard (Shapiro) ; sur un aller-retour radar :}
+  \formule{\Delta t\simeq\frac{4\,G\,M}{c^3}\,\ln\frac{4\,r_1\,r_2}{b^2}}
+  \texte{Vers Mars derrière le Soleil : $0{,}25$ ms.}
+  \condition{$b\gg r_s$.}
+  \avec{$b$ distance de l'astre au rayon non dévié ; $r_1$, $r_2$ distances de l'astre aux deux bouts.}
+  \dessin{Physique/relat_g_deviation}
+  \voir{relativite-generale-lentille, relativite-generale-tests}
+  \motscles{éclipse, Eddington, Shapiro, retard, rayon lumineux courbé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{relativite-generale-lentille}{Lentille gravitationnelle}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Angle d'Einstein}{}{\theta_E=\sqrt{\frac{4\,G\,M}{c^2}\,\frac{D_{LS}}{D_L\,D_S}}}{}
+  \ligne{Équation de la lentille}{}{\beta=\theta-\frac{\theta_E^2}{\theta}}{}
+  \ligne{Deux images}{}{\theta_\pm=\frac{\beta\pm\sqrt{\beta^2+4\,\theta_E^2}}{2}}{}
+  \ligne{Gain total d'éclairement}{}{A=\frac{u^2+2}{u\,\sqrt{u^2+4}}}{}
+  \texte{Source alignée : un anneau de rayon $\theta_E$. Sinon une image de chaque côté, l'une dehors, l'autre dedans. La luminance ne change pas : c'est la surface des images qui fait le gain, $1{,}34$ pour $u=1$.}
+  \condition{masse ponctuelle, petits angles.}
+  \avec{$\beta$ direction vraie de la source, $\theta$ celle d'une image, $u=\frac{\beta}{\theta_E}$ ; $D_L$, $D_S$, $D_{LS}$ : distances de l'observateur à la lentille, à la source, de l'une à l'autre. Une étoile de la Galaxie : $1$ mas ; une galaxie de $10^{12}$ Soleils : $2''$. Dessin du bas : source ronde de rayon $0{,}28\,\theta_E$ ; en orange, la lentille, le cercle d'Einstein et la vraie place de la source.}
+  \dessin{Physique/relat_g_lentille}
+  \dessin{Physique/relat_g_anneau_einstein}
+  \voir{relativite-generale-deviation}
+  \motscles{anneau d'Einstein, mirage gravitationnel, microlentille, arc, matière noire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-perihelie}{Avance du périhélie}
+  \nature{formule}
+  \formule{\Delta\varphi=\frac{6\pi\,G\,M}{a\,(1-e^2)\,c^2}=\frac{3\pi\,r_s}{a\,(1-e^2)}\ \text{ par tour}}
+  \colonnes{Astre}{Avance}{}
+  \ligne{Mercure}{}{43{,}0''\ \text{par siècle}}{}
+  \ligne{Vénus}{}{8{,}6''\ \text{par siècle}}{}
+  \ligne{Terre}{}{3{,}8''\ \text{par siècle}}{}
+  \ligne{Pulsar binaire de Hulse et Taylor}{}{4{,}2^\circ\ \text{par an}}{}
+  \texte{L'orbite n'est plus une ellipse fermée. Pour Mercure, s'ajoute aux $532''$ dus aux autres planètes.}
+  \condition{$a\,(1-e^2)\gg r_s$.}
+  \avec{$a$ demi-grand axe, $e$ excentricité, $M$ masse totale. Dessin : orbite calculée pour $a\,(1-e^2)=32\,r_s$, soit $18^\circ$ par tour.}
+  \dessin{Physique/relat_g_perihelie}
+  \voir{point-precession, relativite-generale-orbites}
+  \motscles{Mercure, précession, rosace, pulsar binaire, Le Verrier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-tests}{Tests de la relativité générale}
+  \nature{formule}
+  \colonnes{Effet, expérience}{Prévu}{Mesuré}
+  \ligne{Équivalence, MICROSCOPE 2022}{}{\frac{\Delta a}{a}=0}{$(-1{,}5\pm2{,}7)\cdot10^{-15}$}
+  \ligne{Mercure}{}{42{,}98''\ \text{par siècle}}{accord à $10^{-3}$ près environ}
+  \ligne{Déviation, radio}{}{1{,}75''}{accord à $10^{-4}$ près}
+  \ligne{Retard de Shapiro, Cassini 2003}{}{\gamma_{\text{PPN}}=1}{$1+(2{,}1\pm2{,}3)\cdot10^{-5}$}
+  \ligne{Gyroscope, Gravity Probe B}{}{6606\ \mathrm{mas/an}}{$6602\pm18$}
+  \ligne{Entraînement par la rotation}{}{39{,}2\ \mathrm{mas/an}}{$37{,}2\pm7{,}2$}
+  \ligne{Pulsar binaire B1913+16, perte d'énergie}{}{\dot P=-2{,}40\cdot10^{-12}}{rapport $0{,}998\pm0{,}002$}
+  \ligne{Vitesse des ondes, GW170817}{}{c}{à moins de $10^{-14}$ près}
+  \avec{$\gamma_{\text{PPN}}$ : part de la courbure de l'espace, $0$ chez Newton ; mas : millième de seconde d'arc ; $\dot P$ dérivée de la période de l'orbite. Incertitudes à un écart type.}
+  \voir{relativite-generale-perihelie, relativite-generale-deviation, relativite-generale-binaire}
+  \motscles{vérification, Cassini, Lense-Thirring, Gravity Probe B, PPN, pulsar}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ondes gravitationnelles}
+
+\begin{fiche}[large]{relativite-generale-ondes}{Onde gravitationnelle}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Métrique}{}{g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}{}
+  \ligne{Propagation, dans le vide}{}{\square\,h_{\mu\nu}=0}{}
+  \ligne{Allongement}{}{\frac{\Delta L}{L}=\frac h2}{}
+  \ligne{Onde reçue d'une source}{}{h\simeq\frac{2\,G}{c^4\,D}\,\ddot Q}{}
+  \ligne{Puissance rayonnée}{}{\mathcal P=\frac{G}{5\,c^5}\,\sum_{i,j}\left\langle\left(\frac{\dd^3Q_{ij}}{\dd t^3}\right)^2\right\rangle}{}
+  \texte{Onde transverse, qui va à $c$. Deux polarisations, $+$ et $\times$, à $45^\circ$ l'une de l'autre : elle étire une direction et serre l'autre, puis l'inverse. Il faut un quadripôle variable : une étoile qui pulse en restant sphérique ne rayonne pas.}
+  \condition{$h\ll1$, dans le vide, jauge bien choisie ; source lente, vue de loin.}
+  \avec{$L$ distance entre deux masses libres, alignées sur une direction d'étirement ; $D$ distance de la source ; $Q_{ij}=\int\rho\left(x_ix_j-\frac{r^2}{3}\delta_{ij}\right)\dd V$. $h=10^{-21}$ sur les $4$ km de LIGO : les deux bras diffèrent de $4\cdot10^{-18}$ m, deux millièmes d'un proton. Dessin : l'onde vient vers le lecteur.}
+  \dessin{Physique/relat_g_ondes}
+  \voir{relativite-generale-binaire, michelson-chariotage}
+  \motscles{LIGO, Virgo, polarisation, quadripôle, interféromètre, déformation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-binaire}{Deux astres qui se rapprochent en spirale}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Masse de spirale (chirp)}{}{\mathcal M=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}}{}
+  \ligne{Fréquence de l'onde}{}{f=2\,f_{\text{orb}}=\frac1\pi\sqrt{\frac{G\,(m_1+m_2)}{a^3}}}{}
+  \ligne{Montée de la fréquence}{}{\dot f=\frac{96}{5}\,\pi^{8/3}\left(\frac{G\,\mathcal M}{c^3}\right)^{5/3}f^{11/3}}{}
+  \ligne{Amplitude, vue de face}{}{h=\frac4D\left(\frac{G\,\mathcal M}{c^2}\right)^{5/3}\left(\frac{\pi\,f}{c}\right)^{2/3}}{}
+  \ligne{Puissance rayonnée}{}{\mathcal P=\frac{32}{5}\,\frac{G^4}{c^5}\,\frac{(m_1m_2)^2(m_1+m_2)}{a^5}}{}
+  \ligne{Temps avant fusion}{}{\frac{5}{256}\,\frac{c^5\,a^4}{G^3\,m_1m_2\,(m_1+m_2)}}{}
+  \texte{$f$ et $\dot f$ donnent $\mathcal M$, puis $h$ donne la distance. GW150914 : $36$ et $29$ Soleils à $410$ Mpc, $3$ Soleils rayonnés en ondes en $0{,}2$ s. La Terre et le Soleil : $200$ W seulement.}
+  \condition{orbite circulaire, $a\gg r_s$ ; premier ordre, faux près de la fusion.}
+  \avec{$a$ distance des deux astres, $D$ distance de la source ; sources lointaines : masses multipliées par $1+z$. Dessin : GW150914, ces formules, vu de face.}
+  \dessin{Physique/relat_g_chirp}
+  \voir{relativite-generale-ondes, point-deux-corps}
+  \motscles{GW150914, coalescence, trous noirs binaires, chirp, fusion, pulsar binaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Univers en expansion}
+
+\begin{fiche}{relativite-generale-friedmann}{Équations de Friedmann}
+  \nature{loi}
+  \formule{H^2=\left(\frac{\dot a}{a}\right)^2=\frac{8\pi\,G}{3}\,\rho-\frac{k\,c^2}{a^2}+\frac{\Lambda\,c^2}{3}}
+  \formule{\frac{\ddot a}{a}=-\frac{4\pi\,G}{3}\left(\rho+\frac{3P}{c^2}\right)+\frac{\Lambda\,c^2}{3}}
+  \colonnes{Contenu}{$\rho$}{$a(t)$, seul et sans courbure}
+  \ligne{Matière}{}{\propto a^{-3}}{$t^{2/3}$, âge $\frac{2}{3\,H_0}$}
+  \ligne{Rayonnement}{}{\propto a^{-4}}{$t^{1/2}$, âge $\frac{1}{2\,H_0}$}
+  \ligne{Constante cosmologique}{}{\text{cte}}{$\e^{H\,t}$}
+  \texte{La matière freine, $\Lambda$ accélère. Avec $30\,\%$ de matière et $70\,\%$ de $\Lambda$ : $13{,}5$ milliards d'années, accélération depuis $z=0{,}67$.}
+  \condition{Univers homogène et isotrope.}
+  \avec{$a(t)$ facteur d'échelle ; $k$ courbure de l'espace quand $a=1$ ; $\rho$ sans la part de $\Lambda$. Dessin : $H_0=70\ \mathrm{km\cdot s^{-1}\cdot Mpc^{-1}}$ ; $\Omega$, part de la densité critique.}
+  \dessin{Physique/relat_g_friedmann}
+  \voir{relativite-generale-expansion, relativite-generale-matiere}
+  \motscles{cosmologie, Big Bang, facteur d'échelle, énergie sombre, FLRW, Lemaître}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-expansion}{Expansion : décalage, loi de Hubble}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Valeur, $H_0=70\ \mathrm{km\cdot s^{-1}\cdot Mpc^{-1}}$}
+  \ligne{Décalage cosmologique}{}{1+z=\frac{\lambda_{\text{reçue}}}{\lambda_{\text{émise}}}=\frac{a_0}{a_{\text{émission}}}}{fond diffus : $z=1090$}
+  \ligne{Loi de Hubble-Lemaître}{}{c\,z\simeq v=H_0\,d}{$z\ll1$}
+  \ligne{Temps de Hubble}{}{\frac{1}{H_0}}{$14{,}0$ milliards d'années}
+  \ligne{Densité critique}{}{\rho_c=\frac{3\,H_0^2}{8\pi\,G}}{$9{,}2\cdot10^{-27}\ \mathrm{kg\cdot m^{-3}}$}
+  \ligne{Densités réduites}{}{\Omega_m+\Omega_\Lambda+\Omega_k=1}{$0{,}3$ ; $0{,}7$ ; $0$ environ}
+  \ligne{Température du rayonnement}{}{T=T_0\,(1+z)}{$T_0=2{,}73$ K}
+  \texte{$\rho_c$ : cinq à six protons par mètre cube. Le décalage n'est pas un effet Doppler ordinaire : c'est l'espace qui s'étire pendant le trajet. Les atomes, les planètes, les galaxies ne s'étirent pas.}
+  \avec{$a_0$ valeur actuelle de $a$ ; $d$ distance ; $\Omega_k=-\frac{k\,c^2}{a_0^2H_0^2}$. Les mesures de $H_0$ vont de $67$ à $73$.}
+  \voir{relativite-doppler, constantes-astronomie}
+  \motscles{redshift, constante de Hubble, densité critique, fond diffus cosmologique, galaxies}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{relativite-generale-technique-lagrangien}{Géodésiques par le lagrangien}
+  \nature{méthode}
+  \texte{Plus court que calculer les $\Gamma$. 1. Lire la métrique, poser}
+  \formule{\mathcal L=\sum_{\mu,\nu}g_{\mu\nu}\,\dot x^\mu\,\dot x^\nu\qquad\dot x=\frac{\dd x}{\dd\tau}}
+  \texte{2. Une équation d'Euler-Lagrange par coordonnée ; coordonnée absente de $\mathcal L$ : une constante.}
+  \formule{\frac{\dd}{\dd\tau}\frac{\dpar\mathcal L}{\dpar\dot x^\mu}=\frac{\dpar\mathcal L}{\dpar x^\mu}}
+  \texte{3. Ajouter $\mathcal L=c^2$ (masse) ou $0$ (lumière). 4. Les $\Gamma$ se lisent dans $\ddot x^\mu+\Gamma^\mu_{\alpha\beta}\dot x^\alpha\dot x^\beta=0$, un terme croisé comptant deux fois.}
+  \texte{Schwarzschild, plan $\theta=\frac\pi2$ :}
+  \formule{\begin{cases}\left(1-\frac{r_s}{r}\right)\dot t=\varepsilon\\ r^2\,\dot\varphi=\frac Lm\end{cases}}
+  \formule{\dot r^2=c^2\varepsilon^2-\left(1-\frac{r_s}{r}\right)\left(c^2+\frac{L^2}{m^2r^2}\right)}
+  \avec{$\varepsilon$ énergie sur $m\,c^2$, $L$ moment cinétique.}
+  \voir{relativite-generale-geodesiques, relativite-generale-orbites}
+  \motscles{Euler-Lagrange, coordonnée cyclique, constante du mouvement, Christoffel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relativite-generale-technique-horloges}{Comparer deux horloges}
+  \nature{méthode}
+  \texte{1. Écrire $\dd\tau$ pour chacune, en champ faible :}
+  \formule{\dd\tau=\sqrt{1+\frac{2\Phi}{c^2}-\frac{v^2}{c^2}}\;\dd t\simeq\left(1+\frac{\Phi}{c^2}-\frac{v^2}{2\,c^2}\right)\dd t}
+  \texte{2. Faire le rapport : $t$ disparaît. 3. Remplacer : au sol $\Phi=-\frac{GM}{R_T}$, en orbite $\Phi=-\frac{GM}{r}$ et $v^2=\frac{GM}{r}$.}
+  \formule{\frac{\tau_{\text{orbite}}}{\tau_{\text{sol}}}-1=\frac{G\,M}{c^2}\left(\frac{1}{R_T}-\frac{3}{2\,r}\right)}
+  \texte{En haut, on vieillit plus vite ; vite, on vieillit moins. À altitude fixe $h$ : avance de $\frac{g\,h}{c^2}$, soit $9{,}4$ ns par jour et par $1000$ m.}
+  \avec{$v$ vitesse dans le référentiel géocentrique, où $t$ est défini.}
+  \voir{relativite-generale-gps, relativite-temps-propre}
+  \motscles{temps propre, dérive, altitude, vitesse, champ faible}
+  \ajout
+\end{fiche}
+
+\Rubrique{Conventions}
+
+\begin{fiche}{relativite-generale-conventions}{Passer d'une convention de signe à l'autre}
+  \nature{définition}
+  \colonnes{Grandeur}{Ici, $(+,-,-,-)$}{Ailleurs, $(-,+,+,+)$}
+  \ligne{Intervalle}{}{\dd s^2=c^2\dd\tau^2}{$\dd s^2=-c^2\dd\tau^2$}
+  \ligne{Masse}{}{P^\mu P_\mu=m^2c^2}{$P^\mu P_\mu=-m^2c^2$}
+  \ligne{D'alembertien $\dpar_\mu\dpar^\mu$}{}{\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}-\lap}{$\lap-\frac{1}{c^2}\frac{\dpar^2}{\dpar t^2}$}
+  \ligne{Fluide parfait}{}{\left(\rho+\frac{P}{c^2}\right)U^\mu U^\nu-P\,g^{\mu\nu}}{$+P\,g^{\mu\nu}$}
+  \ligne{Équation d'Einstein}{}{G_{\mu\nu}-\Lambda\,g_{\mu\nu}=\frac{8\pi G}{c^4}\,T_{\mu\nu}}{$G_{\mu\nu}+\Lambda\,g_{\mu\nu}$}
+  \texte{Ne changent pas : $\Gamma^\lambda_{\mu\nu}$, $R^\rho{}_{\sigma\mu\nu}$, $R_{\mu\nu}$, $G_{\mu\nu}$. Change de signe : la courbure scalaire $R$. Regarder la signature avant de recopier une formule d'un livre.}
+  \texte{Indices grecs de $0$ à $3$, latins de $1$ à $3$ ; un indice répété en haut et en bas se somme, signe $\sum$ souvent omis.}
+  \avec{$G_{\mu\nu}=R_{\mu\nu}-\frac12R\,g_{\mu\nu}$ tenseur d'Einstein. Même définition de Riemann dans les deux colonnes.}
+  \voir{relativite-quadri-produit, relativite-generale-einstein}
+  \motscles{signature, métrique, sommation d'Einstein, notation, Landau, Misner}
+  \ajout
+\end{fiche}

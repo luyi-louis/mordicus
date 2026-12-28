@@ -1,0 +1,153 @@
+\Formulaire{Mathématiques}{Analyse}{Développements limités}
+
+\Rubrique{Développements usuels en $0$}
+
+\begin{fiche}{dl-usuels}{Développements limités usuels}
+  \nature{formule}
+  \colonnes{Fonction}{Forme générale, puis premiers termes}{}
+  \ligne{Exponentielle}{\e^x}{\sum_{k=0}^{n}\frac{x^k}{k!}+\ordre{x^n}\qquad 1+x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}+\ordre{x^4}}{}
+  \ligne{Cosinus}{\cos x}{\sum_{k=0}^{n}(-1)^k\,\frac{x^{2k}}{(2k)!}+\ordre{x^{2n+1}}\qquad 1-\frac{x^2}{2}+\frac{x^4}{24}-\frac{x^6}{720}+\ordre{x^7}}{}
+  \ligne{Sinus}{\sin x}{\sum_{k=0}^{n}(-1)^k\,\frac{x^{2k+1}}{(2k+1)!}+\ordre{x^{2n+2}}\qquad x-\frac{x^3}{6}+\frac{x^5}{120}-\frac{x^7}{5040}+\ordre{x^8}}{}
+  \ligne{Cosinus hyperbolique}{\ch x}{\sum_{k=0}^{n}\frac{x^{2k}}{(2k)!}+\ordre{x^{2n+1}}\qquad 1+\frac{x^2}{2}+\frac{x^4}{24}+\frac{x^6}{720}+\ordre{x^7}}{}
+  \ligne{Sinus hyperbolique}{\sh x}{\sum_{k=0}^{n}\frac{x^{2k+1}}{(2k+1)!}+\ordre{x^{2n+2}}\qquad x+\frac{x^3}{6}+\frac{x^5}{120}+\frac{x^7}{5040}+\ordre{x^8}}{}
+  \ligne{Puissance réelle}{(1+x)^a}{\sum_{k=0}^{n}\binom{a}{k}\,x^k+\ordre{x^n}\qquad 1+a\,x+\frac{a(a-1)}{2}\,x^2+\ordre{x^2}}{}
+  \ligne{Inverse, série géométrique}{\frac{1}{1-x}}{\sum_{k=0}^{n}x^k+\ordre{x^n}\qquad 1+x+x^2+x^3+\ordre{x^3}}{}
+  \ligne{Inverse, série géométrique alternée}{\frac{1}{1+x}}{\sum_{k=0}^{n}(-1)^k\,x^k+\ordre{x^n}\qquad 1-x+x^2-x^3+\ordre{x^3}}{}
+  \ligne{Inverse du carré}{\frac{1}{(1-x)^2}}{\sum_{k=0}^{n}(k+1)\,x^k+\ordre{x^n}\qquad 1+2x+3x^2+4x^3+\ordre{x^3}}{}
+  \ligne{Racine carrée}{\sqrt{1+x}}{\sum_{k=0}^{n}\frac{(-1)^{k-1}}{2k-1}\,\frac{(2k)!}{4^k\,(k!)^2}\,x^k+\ordre{x^n}\qquad 1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}+\ordre{x^3}}{}
+  \ligne{Inverse de la racine carrée}{\frac{1}{\sqrt{1+x}}}{\sum_{k=0}^{n}(-1)^k\,\frac{(2k)!}{4^k\,(k!)^2}\,x^k+\ordre{x^n}\qquad 1-\frac{x}{2}+\frac{3\,x^2}{8}-\frac{5\,x^3}{16}+\ordre{x^3}}{}
+  \ligne{Inverse de la racine carrée, signe moins}{\frac{1}{\sqrt{1-x}}}{\sum_{k=0}^{n}\frac{(2k)!}{4^k\,(k!)^2}\,x^k+\ordre{x^n}\qquad 1+\frac{x}{2}+\frac{3\,x^2}{8}+\frac{5\,x^3}{16}+\ordre{x^3}}{}
+  \ligne{Logarithme}{\ln(1+x)}{\sum_{k=1}^{n}(-1)^{k-1}\,\frac{x^k}{k}+\ordre{x^n}\qquad x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\ordre{x^4}}{}
+  \ligne{Logarithme, signe moins}{\ln(1-x)}{-\sum_{k=1}^{n}\frac{x^k}{k}+\ordre{x^n}\qquad -x-\frac{x^2}{2}-\frac{x^3}{3}-\frac{x^4}{4}+\ordre{x^4}}{}
+  \ligne{Tangente}{\tan x}{\sum_{k=1}^{n}(-1)^{k-1}\,\frac{4^k\,(4^k-1)\,B_{2k}}{(2k)!}\,x^{2k-1}+\ordre{x^{2n}}\qquad x+\frac{x^3}{3}+\frac{2\,x^5}{15}+\frac{17\,x^7}{315}+\ordre{x^8}}{}
+  \ligne{Tangente hyperbolique}{\th x}{\sum_{k=1}^{n}\frac{4^k\,(4^k-1)\,B_{2k}}{(2k)!}\,x^{2k-1}+\ordre{x^{2n}}\qquad x-\frac{x^3}{3}+\frac{2\,x^5}{15}-\frac{17\,x^7}{315}+\ordre{x^8}}{}
+  \ligne{Arctangente}{\arctan x}{\sum_{k=0}^{n}(-1)^k\,\frac{x^{2k+1}}{2k+1}+\ordre{x^{2n+2}}\qquad x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\ordre{x^8}}{}
+  \ligne{Arcsinus}{\arcsin x}{\sum_{k=0}^{n}\frac{(2k)!}{4^k\,(k!)^2}\,\frac{x^{2k+1}}{2k+1}+\ordre{x^{2n+2}}\qquad x+\frac{x^3}{6}+\frac{3\,x^5}{40}+\frac{5\,x^7}{112}+\ordre{x^8}}{}
+  \ligne{Arccosinus}{\arccos x}{\frac{\pi}{2}-\sum_{k=0}^{n}\frac{(2k)!}{4^k\,(k!)^2}\,\frac{x^{2k+1}}{2k+1}+\ordre{x^{2n+2}}\qquad \frac{\pi}{2}-x-\frac{x^3}{6}-\frac{3\,x^5}{40}+\ordre{x^6}}{}
+  \ligne{Argument sinus hyperbolique}{\operatorname{argsh}x}{\sum_{k=0}^{n}(-1)^k\,\frac{(2k)!}{4^k\,(k!)^2}\,\frac{x^{2k+1}}{2k+1}+\ordre{x^{2n+2}}\qquad x-\frac{x^3}{6}+\frac{3\,x^5}{40}-\frac{5\,x^7}{112}+\ordre{x^8}}{}
+  \ligne{Argument tangente hyperbolique}{\operatorname{argth}x}{\sum_{k=0}^{n}\frac{x^{2k+1}}{2k+1}+\ordre{x^{2n+2}}\qquad x+\frac{x^3}{3}+\frac{x^5}{5}+\frac{x^7}{7}+\ordre{x^8}}{}
+  \avec{$B_{2k}$ nombres de Bernoulli : $B_2=\frac16$, $B_4=-\frac1{30}$, $B_6=\frac1{42}$, $B_8=-\frac1{30}$.}
+  \voir{denombrement-coefficient-binomial, dl-inverse-cosinus, dl-par-la-derivee}
+  \motscles{DL, développements usuels, premiers termes, petits x, tableau, puissance, exposant}
+\end{fiche}
+
+\Rubrique{Théorème et propriétés}
+
+\begin{fiche}{dl-taylor-young}{Formule de Taylor-Young}
+  \nature{théorème}
+  \formule{f(a+h)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}\,h^k+\ordre{h^n}}
+  \condition{$f$ de classe $\mathcal{C}^n$ au voisinage de $a$.}
+  \motscles{Taylor, Young, dérivées successives}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-unicite}{Unicité}
+  \nature{propriété}
+  \texte{Une fonction a au plus un développement limité d'ordre $n$ en $a$.}
+  \motscles{identification des coefficients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-parite}{Parité}
+  \nature{propriété}
+  \texte{En $0$, une fonction paire n'a que des puissances paires, une fonction impaire que des puissances impaires.}
+  \motscles{fonction paire, fonction impaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-operations}{Somme et produit}
+  \nature{propriété}
+  \texte{Au même ordre $n$ : additionner ou multiplier les polynômes, et ne garder que les puissances jusqu'à $n$.}
+  \motscles{opérations, addition, multiplication, troncature}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-primitive}{Primitive et dérivée}
+  \nature{propriété}
+  \formule{f(x)=\sum_{k=0}^{n}c_k\,x^k+\ordre{x^n}\ \Rightarrow\ F(x)=F(0)+\sum_{k=0}^{n}c_k\,\frac{x^{k+1}}{k+1}+\ordre{x^{n+1}}}
+  \condition{$f$ continue au voisinage de $0$ et $F'=f$.}
+  \texte{L'inverse est faux en général : dériver terme à terme demande que $f'$ ait elle-même un développement.}
+  \motscles{intégration terme à terme, dérivation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{dl-inverse-cosinus}{Développement de $1/\cos x$}
+  \nature{méthode}
+  \texte{Le dénominateur vaut $1$ en $0$ : l'écrire $1-u$ avec $u\to0$, puis développer $1/(1-u)$.}
+  \formule{\frac{1}{\cos x}=\frac{1}{1-u}=1+u+u^2+\ordre{u^2}\qquad u=1-\cos x=\frac{x^2}{2}-\frac{x^4}{24}+\ordre{x^5}}
+  \formule{\frac{1}{\cos x}=1+\frac{x^2}{2}+\frac{5\,x^4}{24}+\ordre{x^5}}
+  \motscles{sécante, inverse du cosinus, quotient}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-tangente-derivee}{Développement de $\tan x$ par $1+\tan^2x$}
+  \nature{méthode}
+  \texte{$\tan'=1+\tan^2$ et $\tan$ est impaire : poser $\tan x=x+a\,x^3+b\,x^5+\ordre{x^6}$, dériver, identifier.}
+  \formule{1+3a\,x^2+5b\,x^4=1+x^2+2a\,x^4+\ordre{x^5}}
+  \formule{a=\frac13\qquad b=\frac{2a}{5}=\frac{2}{15}}
+  \motscles{équation différentielle, identification, coefficients inconnus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-par-la-derivee}{Développement par la dérivée}
+  \nature{méthode}
+  \texte{Si la dérivée est plus simple, la développer puis intégrer terme à terme : $\ln(1+x)$, $\arctan$, $\arcsin$, $\operatorname{argsh}$.}
+  \formule{\arctan'x=\frac{1}{1+x^2}=1-x^2+x^4+\ordre{x^5}\ \Rightarrow\ \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}+\ordre{x^6}}
+  \motscles{intégrer, arctangente, arcsinus, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-sortir-constante}{Sortir la constante}
+  \nature{méthode}
+  \texte{Un développement usuel demande une variable qui tend vers $0$ : mettre d'abord en facteur ce qui n'y tend pas.}
+  \formule{\sqrt{4+x}=2\sqrt{1+\frac{x}{4}}=2+\frac{x}{4}-\frac{x^2}{64}+\ordre{x^2}}
+  \formule{\e^{\cos x}=\e\cdot\e^{\cos x-1}=\e\left(1-\frac{x^2}{2}+\frac{x^4}{6}\right)+\ordre{x^5}}
+  \motscles{factoriser, exponentielle de cosinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-limite}{Lever une forme indéterminée}
+  \nature{méthode}
+  \texte{Développer numérateur et dénominateur jusqu'au premier terme qui ne s'annule pas.}
+  \formule{\frac{\sin x-x}{x^3}=-\frac16+\ordre{1}\qquad \left(1+\frac{1}{n}\right)^{n}=\exp\left(n\ln\left(1+\frac1n\right)\right)\to\e}
+  \motscles{limite, zéro sur zéro, équivalent}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définition et méthodes}
+
+\begin{fiche}{dl-definition}{Développement limité d'ordre $n$}
+  \nature{définition}
+  \texte{Polynôme de degré au plus $n$ qui approche $f$ près de $a$, avec un reste négligeable devant $h^n$.}
+  \formule{f(a+h)=\sum_{k=0}^{n}c_k\,h^k+\ordre{h^n}}
+  \motscles{DL, reste, partie régulière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-composee-quotient}{Composée et quotient}
+  \nature{méthode}
+  \texte{\textbf{Composée} $g(u(x))$ avec $u(x)\to0$ : remplacer dans le développement de $g$ en $0$, puis tronquer.}
+  \texte{\textbf{Quotient} : factoriser le terme dominant du dénominateur, puis utiliser $1/(1+u)$.}
+  \motscles{composition, division, substitution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-usages}{Tangente, position, extremum}
+  \nature{méthode}
+  \formule{f(a+h)=c_0+c_1\,h+c_p\,h^p+\ordre{h^p}}
+  \condition{$p\geq2$ et $c_p\neq0$.}
+  \texte{Tangente en $a$ : $y=c_0+c_1\,(x-a)$. Position : signe de $c_p\,h^p$, premier terme non nul après elle.}
+  \texte{$p$ pair : la courbe reste d'un côté ; si de plus $c_1=0$, extremum local (minimum si $c_p>0$). $p$ impair : elle traverse sa tangente, point d'inflexion.}
+  \motscles{tangente, inflexion, extremum, position}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dl-infini}{Ailleurs qu'en $0$}
+  \nature{méthode}
+  \texte{En $a$ : poser $x=a+h$, $h\to0$. À l'infini : poser $u=1/x$, $u\to0$.}
+  \texte{Si $f(x)=\alpha\,x+\beta+\frac{\gamma}{x}+\ordre{\frac1x}$ en $+\infty$, la droite $y=\alpha\,x+\beta$ est asymptote ; si $\gamma\neq0$, son signe donne la position.}
+  \motscles{asymptote, développement asymptotique, changement de variable}
+  \ajout
+\end{fiche}

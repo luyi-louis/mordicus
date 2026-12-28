@@ -1,0 +1,825 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Probabilités et ensembles}{Variables aléatoires}
+
+\Rubrique{Lois discrètes usuelles}
+
+\begin{fiche}{loi-discretes-usuelles}{Lois discrètes}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Loi}{$\Pro(X=k)$}{Valeurs de $k$, modèle}
+  \ligne{Loi certaine, variable constante}{\text{Certaine}}{\Pro(X=c)=1}{Variable constante}
+  \ligne{Loi uniforme}{\begin{aligned}&\text{Uniforme}\\&\mathcal{U}(\intervalle{a}{b})\end{aligned}}{\frac{1}{b-a+1}}{$k\in\intervalle{a}{b}$ ; $\frac1n$ sur $\intervalle{1}{n}$. Dé équilibré}
+  \ligne{Loi de Bernoulli}{\begin{aligned}&\text{Bernoulli}\\&\mathcal{B}(p)\end{aligned}}{\begin{cases}p&\text{si }k=1\\ q=1-p&\text{si }k=0\end{cases}}{$k\in\{0,1\}$. Succès ou échec}
+  \ligne{Loi binomiale}{\begin{aligned}&\text{Binomiale}\\&\mathcal{B}(n,p)\end{aligned}}{\binom{n}{k}\,p^k\,q^{n-k}}{$k\in\intervalle{0}{n}$. Nombre de succès en $n$ essais indépendants, tirages avec remise}
+  \ligne{Loi hypergéométrique}{\begin{aligned}&\text{Hypergéométrique}\\&\mathcal{H}(N,n,p)\end{aligned}}{\frac{\binom{Np}{k}\,\binom{Nq}{n-k}}{\binom{N}{n}}}{$k\geq\max(0,n-Nq)$ et $k\leq\min(n,Np)$. Gagnantes en $n$ tirages sans remise, $Np$ gagnantes sur $N$}
+  \ligne{Loi géométrique}{\begin{aligned}&\text{Géométrique}\\&\mathcal{G}(p)\end{aligned}}{q^{k-1}\,p}{$k\in\N^*$. Rang du premier succès}
+  \ligne{Loi de Pascal, binomiale négative}{\begin{aligned}&\text{Pascal}\\&\mathcal{P}(r,p)\end{aligned}}{\binom{k-1}{r-1}\,p^r\,q^{k-r}}{$k\geq r$. Rang du $r$-ième succès}
+  \ligne{Loi de Poisson}{\begin{aligned}&\text{Poisson}\\&\mathcal{P}(\lambda)\end{aligned}}{\e^{-\lambda}\,\frac{\lambda^k}{k!}}{$k\in\N$. Événements rares : appels, photons, désintégrations}
+  \texte{$X\hookrightarrow\mathcal{B}(n,p)$ se lit \og$X$ suit la loi binomiale de paramètres $n$ et $p$\fg{}. $\mathcal{B}(p)=\mathcal{B}(1,p)$. $\mathcal{P}$ désigne la loi de Pascal avec deux paramètres, de Poisson avec un seul. Certains auteurs comptent les échecs avant le premier succès : leur loi géométrique est celle de $X-1$.}
+  \avec{$n\in\N^*$, $p\in\,]0,1[$, $q=1-p$, $\lambda>0$, $r\in\N^*$, $a\leq b$ entiers.}
+  \dessin{Mathématiques/loi_discretes}
+  \voir{loi-discretes-moments, denombrement-coefficient-binomial, probabilite-modeles}
+  \motscles{binomiale, Poisson, géométrique, Bernoulli, uniforme, hypergéométrique}
+\end{fiche}
+
+\begin{fiche}{loi-discretes-moments}{Espérance et variance des lois discrètes}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Loi}{Espérance $\E(X)$}{Variance $\Var(X)$}
+  \ligne{Loi certaine}{\text{Certaine}}{c}{$0$}
+  \ligne{Loi uniforme de 1 à n}{\begin{aligned}&\text{Uniforme}\\&\mathcal{U}(\intervalle{1}{n})\end{aligned}}{\frac{n+1}{2}}{$\dfrac{n^2-1}{12}$}
+  \ligne{Loi uniforme de a à b}{\begin{aligned}&\text{Uniforme}\\&\mathcal{U}(\intervalle{a}{b})\end{aligned}}{\frac{a+b}{2}}{$\dfrac{(b-a)(b-a+2)}{12}$}
+  \ligne{Loi de Bernoulli}{\begin{aligned}&\text{Bernoulli}\\&\mathcal{B}(p)\end{aligned}}{p}{$pq$}
+  \ligne{Loi binomiale}{\begin{aligned}&\text{Binomiale}\\&\mathcal{B}(n,p)\end{aligned}}{np}{$npq$}
+  \ligne{Loi hypergéométrique}{\begin{aligned}&\text{Hypergéométrique}\\&\mathcal{H}(N,n,p)\end{aligned}}{np}{$npq\,\dfrac{N-n}{N-1}$}
+  \ligne{Loi géométrique}{\begin{aligned}&\text{Géométrique}\\&\mathcal{G}(p)\end{aligned}}{\frac1p}{$\dfrac{q}{p^2}$}
+  \ligne{Loi de Pascal}{\begin{aligned}&\text{Pascal}\\&\mathcal{P}(r,p)\end{aligned}}{\frac rp}{$\dfrac{rq}{p^2}$}
+  \ligne{Loi de Poisson}{\begin{aligned}&\text{Poisson}\\&\mathcal{P}(\lambda)\end{aligned}}{\lambda}{$\lambda$}
+  \voir{loi-discretes-usuelles, generatrice-lois-usuelles}
+  \motscles{moyenne, écart type, tableau des lois}
+\end{fiche}
+
+\begin{fiche}{loi-stabilite}{Somme, minimum de variables indépendantes}
+  \nature{formule}
+  \colonnes{Lois}{Résultat}{Condition}
+  \ligne{Somme de Bernoulli}{\mathcal{B}(p),\ n\text{ fois}}{\sum_{i=1}^{n}X_i\hookrightarrow\mathcal{B}(n,p)}{Même $p$}
+  \ligne{Somme de binomiales}{\mathcal{B}(m,p),\ \mathcal{B}(n,p)}{X+Y\hookrightarrow\mathcal{B}(m+n,p)}{Même $p$}
+  \ligne{Somme de lois de Poisson}{\mathcal{P}(\lambda),\ \mathcal{P}(\mu)}{X+Y\hookrightarrow\mathcal{P}(\lambda+\mu)}{}
+  \ligne{Somme de géométriques}{\mathcal{G}(p),\ r\text{ fois}}{\sum_{i=1}^{r}X_i\hookrightarrow\mathcal{P}(r,p)}{Loi de Pascal}
+  \ligne{Minimum de deux géométriques}{\mathcal{G}(p_1),\ \mathcal{G}(p_2)}{\min(X,Y)\hookrightarrow\mathcal{G}(1-q_1q_2)}{$q_i=1-p_i$}
+  \ligne{Somme de normales}{\mathcal{N}(\mu_i,\sigma_i^2)}{\sum_{i=1}^{n}X_i\hookrightarrow\mathcal{N}\left(\sum_{i=1}^{n}\mu_i,\ \sum_{i=1}^{n}\sigma_i^2\right)}{Les variances s'ajoutent, pas les écarts types}
+  \ligne{Somme d'exponentielles}{\mathcal{E}(\lambda),\ n\text{ fois}}{\sum_{i=1}^{n}X_i\hookrightarrow\Gamma(n,\lambda)}{Même $\lambda$}
+  \ligne{Minimum d'exponentielles}{\mathcal{E}(\lambda_i)}{\min(X_1,\dots,X_n)\hookrightarrow\mathcal{E}\left(\sum_{i=1}^{n}\lambda_i\right)}{}
+  \ligne{Somme de carrés de normales}{\mathcal{N}(0,1),\ n\text{ fois}}{\sum_{i=1}^{n}X_i^2\hookrightarrow\chi^2(n)}{}
+  \texte{Partout, variables indépendantes. Se montre par la fonction génératrice, la convolution ou la fonction de répartition.}
+  \voir{loi-somme, generatrice-formules, loi-densite-usuelles}
+  \motscles{stabilité, additivité, somme de Poisson, somme de binomiales, min}
+  \ajout
+\end{fiche}
+
+\Rubrique{Espérance et variance}
+
+\begin{fiche}{variable-discrete-ou-densite}{Discrète ou à densité : les mêmes formules}
+  \nature{formule}
+  \texte{La somme devient une intégrale, et $\Pro(X=x)$ devient $p_X(x)\,\dd x$.}
+  \colonnes{Quantité}{Variable discrète}{Variable à densité}
+  \ligne{Total}{}{\sum_{x\in X(\Omega)}\Pro(X=x)=1}{$\displaystyle\int_{X(\Omega)}p_X(x)\,\dd x=1$}
+  \ligne{Probabilité d'une partie $A$}{}{\Pro(X\in A)=\sum_{x\in A\cap X(\Omega)}\Pro(X=x)}{$\displaystyle\int_{A\cap X(\Omega)}p_X(x)\,\dd x$}
+  \ligne{Espérance}{}{\E(X)=\sum_{x\in X(\Omega)}x\,\Pro(X=x)}{$\displaystyle\int_{X(\Omega)}x\,p_X(x)\,\dd x$}
+  \ligne{Transfert}{}{\E\big(g(X)\big)=\sum_{x\in X(\Omega)}g(x)\,\Pro(X=x)}{$\displaystyle\int_{X(\Omega)}g(x)\,p_X(x)\,\dd x$}
+  \ligne{Variance}{}{\Var(X)=\sum_{x\in X(\Omega)}\big(x-\E(X)\big)^2\,\Pro(X=x)}{$\displaystyle\int_{X(\Omega)}\big(x-\E(X)\big)^2\,p_X(x)\,\dd x$}
+  \ligne{Loi marginale de $X$}{}{\Pro(X=x)=\sum_{y\in Y(\Omega)}\Pro\big((X=x)\cap(Y=y)\big)}{$p_X(x)=\displaystyle\int_{Y(\Omega)}p_{X,Y}(x,y)\,\dd y$}
+  \ligne{Indépendance}{}{\Pro\big((X=x)\cap(Y=y)\big)=\Pro(X=x)\,\Pro(Y=y)}{$p_{X,Y}(x,y)=p_X(x)\,p_Y(y)$}
+  \ligne{Loi conditionnelle}{}{\Pro_{(Y=y)}(X=x)=\frac{\Pro\big((X=x)\cap(Y=y)\big)}{\Pro(Y=y)}}{$p_{X\mid Y=y}(x)=\dfrac{p_{X,Y}(x,y)}{p_Y(y)}$}
+  \condition{convergence absolue pour l'espérance, le transfert et la variance ; $\Pro(Y=y)\neq0$, ou $p_Y(y)\neq0$, pour conditionner.}
+  \avec{$p_X$ densité de $X$, nulle hors de $X(\Omega)$ ; $p_{X,Y}$ densité du couple.}
+  \voir{esperance-definition, variance-definition, loi-marginale, variable-independance, loi-conditionnelle, densite-formules}
+  \motscles{somme et intégrale, densité de probabilité, densité conjointe, densité conditionnelle, continue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{esperance-calcul}{Autres façons de calculer une espérance}
+  \nature{formule}
+  \colonnes{Cas}{Espérance}{Condition}
+  \ligne{Variable à valeurs entières, somme des queues}{X\in\N}{\E(X)=\sum_{n=1}^{+\infty}\Pro(X\geq n)=\sum_{n=0}^{+\infty}\Pro(X>n)}{Somme finie ou non}
+  \ligne{Par la fonction génératrice}{X\in\N}{\E(X)=G_X'(1)}{$G_X$ dérivable en $1$}
+  \ligne{Variable positive, intégrale des queues}{X\geq0}{\E(X)=\int_0^{+\infty}\Pro(X>x)\,\dd x}{}
+  \ligne{Indicatrice d'un événement}{\mathbf{1}_A}{\E(\mathbf{1}_A)=\Pro(A)}{}
+  \ligne{Espérance totale}{\text{Par cas}}{\E(X)=\sum_{n}\Pro(A_n)\,\E_{A_n}(X)}{$(A_n)$ système complet, $\Pro(A_n)\neq0$ ; $\E_{A_n}$ : espérance pour $\Pro_{A_n}$}
+  \voir{variable-discrete-ou-densite, esperance-transfert}
+  \motscles{moyenne, valeur moyenne, transfert, espérance totale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variance-koenig-huygens}{Formule de Koenig-Huygens}
+  \nature{formule}
+  \niveau{L1}
+  \formule{\Var(X)=\E(X^2)-\E(X)^2}
+  \formule{\Var(X)=\E\big(X(X-1)\big)+\E(X)-\E(X)^2}
+  \condition{$X$ admet un moment d'ordre $2$.}
+  \texte{La seconde forme évite de longs calculs avec les factorielles. Autour d'un point $a$ quelconque :}
+  \formule{\E\left((X-a)^2\right)=\Var(X)+\left(\E(X)-a\right)^2}
+  \texte{Le carré moyen de l'écart est donc minimal pour $a=\E(X)$.}
+  \voir{covariance-regles, technique-variable-factorielle}
+  \motscles{calcul de la variance, König, moment d'ordre 2}
+\end{fiche}
+
+\begin{fiche}{esperance-variance-regles}{Règles de calcul}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Variable}{Espérance ou variance}{Condition}
+  \ligne{Espérance d'une combinaison linéaire}{\lambda X+\mu Y}{\E(\lambda X+\mu Y)=\lambda\,\E(X)+\mu\,\E(Y)}{Même sans indépendance}
+  \ligne{Espérance d'un produit}{XY}{\E(XY)=\E(X)\,\E(Y)}{$X$ et $Y$ indépendantes}
+  \ligne{Variance d'une fonction affine}{\lambda X+\mu}{\Var(\lambda X+\mu)=\lambda^2\,\Var(X)}{$\sigma_{\lambda X+\mu}=\abs{\lambda}\,\sigma_X$}
+  \ligne{Variance d'une somme ou d'une différence}{X\pm Y}{\Var(X\pm Y)=\Var(X)+\Var(Y)\pm2\cov(X,Y)}{}
+  \ligne{Variance d'une somme ou différence de variables indépendantes}{X\pm Y}{\Var(X\pm Y)=\Var(X)+\Var(Y)}{$X$ et $Y$ indépendantes}
+  \ligne{Variance d'une somme de n variables}{\sum_{i=1}^{n}X_i}{\sum_{i=1}^{n}\Var(X_i)+2\sum_{1\leq i<j\leq n}\cov(X_i,X_j)}{Doubles produits nuls si indépendantes deux à deux}
+  \ligne{Moyenne de n variables}{\overline{X}_n=\frac1n\sum_{i=1}^{n}X_i}{\E(\overline{X}_n)=m}{Même espérance $m$}
+  \ligne{Écart type d'une moyenne de n variables}{\overline{X}_n}{\sigma_{\overline{X}_n}=\frac{\sigma}{\sqrt n}}{Indépendantes, même écart type $\sigma$}
+  \voir{covariance-regles, esperance-proprietes}
+  \motscles{linéarité, variance d'une somme, moyenne empirique, racine de n}
+\end{fiche}
+
+\Rubrique{Couples, covariance, corrélation}
+
+\begin{fiche}{loi-marginale}{Lois marginales}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Loi de $X$ seule, loi de $Y$ seule, tirées de la loi du couple : sommer une ligne, sommer une colonne.}
+  \formule{\Pro(X=x_i)=\sum_{j\in J}\Pro\big((X=x_i)\cap(Y=y_j)\big)}
+  \formule{\Pro(Y=y_j)=\sum_{i\in I}\Pro\big((X=x_i)\cap(Y=y_j)\big)}
+  \texte{L'inverse est impossible : deux marges ne donnent pas le couple, sauf indépendance.}
+  \dessin{Mathématiques/loi_conjointe}
+  \voir{loi-conjointe, variable-independance}
+  \motscles{marge, tableau à double entrée, loi du couple}
+\end{fiche}
+
+\begin{fiche}{loi-somme}{Loi d'une somme}
+  \nature{formule}
+  \formule{\Pro(X+Y=n)=\sum_{k=0}^{n}\Pro(X=k)\,\Pro(Y=n-k)}
+  \condition{$X$ et $Y$ indépendantes, à valeurs dans $\N$. Sinon, garder $\Pro\big((X=k)\cap(Y=n-k)\big)$.}
+  \texte{À densité, produit de convolution :}
+  \formule{p_{X+Y}(z)=\int_{-\infty}^{+\infty}p_X(x)\,p_Y(z-x)\,\dd x}
+  \texte{Deux dés : $\Pro(S=n)=\frac{6-\abs{n-7}}{36}$ pour $2\leq n\leq12$.}
+  \dessin{Mathématiques/loi_deux_des}
+  \voir{loi-stabilite, generatrice-formules}
+  \motscles{convolution, somme de deux dés, produit de convolution}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{covariance-regles}{Covariance : calcul et règles}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Règle}{Formule}{Condition}
+  \ligne{Koenig-Huygens pour la covariance}{\text{Koenig-Huygens}}{\cov(X,Y)=\E(XY)-\E(X)\,\E(Y)}{}
+  \ligne{Covariance et variance}{\text{Variance}}{\cov(X,X)=\Var(X)}{}
+  \ligne{Symétrie}{\text{Symétrie}}{\cov(X,Y)=\cov(Y,X)}{}
+  \ligne{Bilinéarité}{\text{Bilinéarité}}{\cov(aX+bY,Z)=a\cov(X,Z)+b\cov(Y,Z)}{}
+  \ligne{Changement affine}{\text{Affine}}{\cov(aX+b,cY+d)=ac\cov(X,Y)}{Les constantes ne comptent pas}
+  \ligne{Polarisation}{\text{Polarisation}}{\cov(X,Y)=\frac14\left(\Var(X+Y)-\Var(X-Y)\right)}{}
+  \ligne{Variables indépendantes}{\text{Indépendance}}{\cov(X,Y)=0}{Réciproque fausse}
+  \ligne{Inégalité de Cauchy-Schwarz}{\text{Cauchy-Schwarz}}{\abs{\cov(X,Y)}\leq\sigma_X\,\sigma_Y}{}
+  \texte{$X$, $Y$, $Z$ admettent un moment d'ordre $2$ ; $a,b,c,d\in\R$.}
+  \voir{covariance-definition, variance-koenig-huygens, covariance-independance}
+  \motscles{Huygens, bilinéaire, symétrique, König}
+\end{fiche}
+
+\begin{fiche}{covariance-correlation}{Coefficient de corrélation linéaire}
+  \nature{formule}
+  \formule{\rho(X,Y)=\frac{\cov(X,Y)}{\sigma_X\,\sigma_Y}}
+  \formule{-1\leq\rho(X,Y)\leq1}
+  \texte{Inchangé par un changement d'unité ou d'origine, si $ac>0$ :}
+  \formule{\rho(aX+b,cY+d)=\rho(X,Y)}
+  \condition{Moments d'ordre $2$, écarts types non nuls.}
+  \voir{correlation-interpretation, covariance-regression}
+  \motscles{rho, non corrélées, dépendance linéaire, R carré}
+\end{fiche}
+
+\begin{fiche}{covariance-regression}{Droite de régression}
+  \nature{formule}
+  \texte{Meilleure approximation affine de $Y$ par $aX+b$, au sens des moindres carrés :}
+  \colonnes{Quantité}{Avec les lois}{Avec $n$ mesures $(x_i,y_i)$}
+  \ligne{Pente}{}{a=\frac{\cov(X,Y)}{\Var(X)}}{$a=\dfrac{\sum_{i=1}^{n}(x_i-\overline{x})(y_i-\overline{y})}{\sum_{i=1}^{n}(x_i-\overline{x})^2}$}
+  \ligne{Ordonnée à l'origine}{}{b=\E(Y)-a\,\E(X)}{$b=\overline{y}-a\,\overline{x}$}
+  \ligne{Écart quadratique restant}{}{\min_{a,b}\E\left((Y-aX-b)^2\right)=\Var(Y)\,\left(1-\rho^2\right)}{$\rho$ coefficient de corrélation}
+  \texte{Elle passe par le point moyen $(\overline{x},\overline{y})$.}
+  \condition{$\Var(X)\neq0$ ; les $x_i$ ne sont pas tous égaux.}
+  \dessin[6cm]{Mathématiques/regression_lineaire}
+  \voir{systeme-moindres-carres}
+  \motscles{moindres carrés, ajustement affine, point moyen, régression linéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{covariance-matrice}{Matrice de covariance}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\Sigma_{i,j}=\cov(X_i,X_j)}
+  \formule{\Var\left(\sum_{i=1}^{n}a_i\,X_i\right)=\sum_{i=1}^{n}\sum_{j=1}^{n}a_i\,a_j\,\Sigma_{i,j}={}^t\!A\,\Sigma\,A}
+  \texte{$\Sigma$ est symétrique, de valeurs propres positives ou nulles ; sa diagonale porte les variances.}
+  \avec{$A$ colonne des $a_i$.}
+  \motscles{vecteur aléatoire, variance d'une combinaison linéaire, propagation des incertitudes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-conjointe}{Couple, loi conjointe}
+  \nature{définition}
+  \niveau{L1}
+  \texte{$X$ et $Y$ discrètes sur le même univers : $(X,Y)$ est un couple de variables, à valeurs dans $\R^2$. Sa loi, dite conjointe :}
+  \formule{(x,y)\mapsto\Pro\big((X=x)\cap(Y=y)\big)}
+  \formule{\sum_{x\in X(\Omega)}\ \sum_{y\in Y(\Omega)}\Pro\big((X=x)\cap(Y=y)\big)=1}
+  \condition{$(x,y)\in X(\Omega)\times Y(\Omega)$.}
+  \texte{S'écrit aussi $\Pro(X=x,\,Y=y)$.}
+  \motscles{couple de variables, loi du couple, tableau à double entrée}
+\end{fiche}
+
+\begin{fiche}{loi-conditionnelle}{Loi conditionnelle}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Loi de $X$ sachant $(Y=y)$ :}
+  \formule{x\mapsto\Pro_{(Y=y)}(X=x)=\frac{\Pro\big((X=x)\cap(Y=y)\big)}{\Pro(Y=y)}}
+  \condition{$\Pro(Y=y)\neq0$. De même pour $Y$ sachant $(X=x)$, en échangeant les rôles.}
+  \texte{Dans le tableau du couple : une colonne, divisée par son total.}
+  \voir{probabilite-conditionnelle, loi-marginale}
+  \motscles{sachant, conditionnement, espérance conditionnelle}
+\end{fiche}
+
+\begin{fiche}{variable-independance}{Variables indépendantes}
+  \nature{définition}
+  \niveau{L1}
+  \formule{\forall(x,y)\in X(\Omega)\times Y(\Omega)\quad\Pro\big((X=x)\cap(Y=y)\big)=\Pro(X=x)\,\Pro(Y=y)}
+  \texte{Dans le tableau du couple : lignes proportionnelles.}
+  \texte{$X_1,\dots,X_n$ mutuellement indépendantes : le produit des $n$ probabilités, pour tous $x_1,\dots,x_n$. Ici cette seule égalité suffit : sommer sur une valeur fait disparaître une variable.}
+  \voir{probabilite-independance, probabilite-independance-mutuelle}
+  \motscles{indépendance, mutuellement indépendantes, iid}
+\end{fiche}
+
+\begin{fiche}{covariance-definition}{Covariance}
+  \nature{définition}
+  \niveau{L1}
+  \formule{\cov(X,Y)=\E\big((X-\E(X))\,(Y-\E(Y))\big)}
+  \condition{$X$ et $Y$ admettent un moment d'ordre $2$ ; l'espérance existe alors.}
+  \texte{Positive si $X$ et $Y$ varient plutôt dans le même sens, négative sinon. Nulle : variables \emph{non corrélées}.}
+  \motscles{variation conjointe, non corrélées, moment croisé}
+\end{fiche}
+
+\begin{fiche}{variable-independance-fonctions}{Fonctions de variables indépendantes}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Si $X$ et $Y$ sont indépendantes, $f(X)$ et $g(Y)$ le sont, pour toutes fonctions $f:X(\Omega)\to\R$ et $g:Y(\Omega)\to\R$. De même}
+  \formule{\Pro\big((X\in A)\cap(Y\in B)\big)=\Pro(X\in A)\,\Pro(Y\in B)}
+  \avec{$A,B\subset\R$.}
+  \texte{Coalitions : si $X_1,\dots,X_n$ sont mutuellement indépendantes, une fonction des $p$ premières et une fonction des autres sont indépendantes.}
+  \motscles{indépendance de f(X), lemme des coalitions}
+\end{fiche}
+
+\begin{fiche}[large]{correlation-interpretation}{Lire un coefficient de corrélation}
+  \nature{propriété}
+  \formule{\abs{\rho(X,Y)}=1\iff Y=aX+b\text{ presque sûrement, avec }a\neq0}
+  \texte{$a$ est alors du signe de $\rho$. $\rho=0$ : aucun lien \emph{linéaire}, mais un autre lien reste possible (à droite). Corrélation n'est pas cause.}
+  \dessin{Mathématiques/correlation_nuages}
+  \voir{covariance-correlation, covariance-independance}
+  \motscles{nuage de points, dépendance linéaire, corrélation et causalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{covariance-independance}{Non corrélées ne veut pas dire indépendantes}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{X,Y\text{ indépendantes}\ \Rightarrow\ \cov(X,Y)=0}
+  \texte{La réciproque est fausse : $X$ uniforme sur $\{-1,0,1\}$ et $Y=X^2$ donnent $\cov(X,Y)=\E(X^3)-\E(X)\,\E(X^2)=0$, mais $Y$ se déduit de $X$.}
+  \motscles{contre-exemple, covariance nulle, réciproque fausse}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fonction génératrice, fonction caractéristique}
+
+\begin{fiche}{generatrice-formules}{Fonction génératrice : calculs}
+  \nature{formule}
+  \colonnes{Ce qu'on cherche}{Formule}{Condition}
+  \ligne{Définition de la série génératrice}{G_X(t)}{\E(t^X)=\sum_{n=0}^{+\infty}\Pro(X=n)\,t^n}{$X\in\N$, $\abs{t}\leq1$ au moins ; $G_X(1)=1$}
+  \ligne{Loi de X}{\Pro(X=n)}{\frac{G_X^{(n)}(0)}{n!}}{}
+  \ligne{Espérance}{\E(X)}{G_X'(1)}{$G_X$ dérivable en $1$}
+  \ligne{Variance}{\Var(X)}{G_X''(1)+G_X'(1)-G_X'(1)^2}{$G_X$ deux fois dérivable en $1$}
+  \ligne{Moment factoriel}{\E\Bigl(\prod_{j=0}^{k-1}(X-j)\Bigr)}{G_X^{(k)}(1)}{espérance de $X(X-1)\cdots(X-k+1)$}
+  \ligne{Somme de variables indépendantes}{G_{X+Y}(t)}{G_X(t)\,G_Y(t)}{$X$ et $Y$ indépendantes}
+  \ligne{Somme de n variables de même loi}{G_{X_1+\cdots+X_n}(t)}{G_X(t)^n}{Indépendantes, même loi}
+  \ligne{Changement affine}{G_{aX+b}(t)}{t^b\,G_X(t^a)}{$a,b\in\N$}
+  \ligne{Somme aléatoire}{S=\sum_{i=1}^{N}X_i}{G_S(t)=G_N\left(G_X(t)\right)}{$N$ et les $X_i$ indépendantes, à valeurs dans $\N$ ; $X_i$ de même loi que $X$}
+  \ligne{Espérance d'une somme aléatoire, Wald}{\E(S)}{\E(N)\,\E(X)}{Mêmes hypothèses, espérances finies}
+  \ligne{Variance d'une somme aléatoire}{\Var(S)}{\E(N)\,\Var(X)+\Var(N)\,\E(X)^2}{Mêmes hypothèses, moments d'ordre $2$}
+  \voir{loi-discretes-moments, generatrice-proprietes, serie-entiere-derivation}
+  \motscles{série génératrice, somme aléatoire, Wald, moments factoriels}
+\end{fiche}
+
+\begin{fiche}{generatrice-lois-usuelles}{Fonctions génératrices des lois usuelles}
+  \nature{formule}
+  \colonnes{Loi}{$G_X(t)$}{Domaine}
+  \ligne{Loi certaine}{\text{Certaine}}{t^c}{$c\in\N$}
+  \ligne{Loi uniforme de 1 à n}{\begin{aligned}&\text{Uniforme}\\&\mathcal{U}(\intervalle{1}{n})\end{aligned}}{\frac{t-t^{n+1}}{n\,(1-t)}}{$t\neq1$}
+  \ligne{Loi de Bernoulli}{\begin{aligned}&\text{Bernoulli}\\&\mathcal{B}(p)\end{aligned}}{q+pt}{$t\in\R$}
+  \ligne{Loi binomiale}{\begin{aligned}&\text{Binomiale}\\&\mathcal{B}(n,p)\end{aligned}}{(q+pt)^n}{$t\in\R$}
+  \ligne{Loi géométrique}{\begin{aligned}&\text{Géométrique}\\&\mathcal{G}(p)\end{aligned}}{\frac{pt}{1-qt}}{$\abs{t}<\frac1q$}
+  \ligne{Loi de Pascal}{\begin{aligned}&\text{Pascal}\\&\mathcal{P}(r,p)\end{aligned}}{\left(\frac{pt}{1-qt}\right)^{\!r}}{$\abs{t}<\frac1q$}
+  \ligne{Loi de Poisson}{\begin{aligned}&\text{Poisson}\\&\mathcal{P}(\lambda)\end{aligned}}{\e^{\lambda(t-1)}}{$t\in\R$}
+  \avec{$q=1-p$.}
+  \voir{loi-discretes-moments, generatrice-formules}
+  \motscles{série génératrice, tableau des lois}
+\end{fiche}
+
+\begin{fiche}{caracteristique-formules}{Fonction caractéristique}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Variable}{$\varphi_X(t)=\E(\e^{\ii tX})$}{Condition}
+  \ligne{Variable à densité}{\text{À densité}}{\int_{-\infty}^{+\infty}\e^{\ii tx}\,p_X(x)\,\dd x}{Transformée de Fourier de $p_X$, au signe près}
+  \ligne{Variable entière}{X\in\N}{G_X(\e^{\ii t})}{}
+  \ligne{Loi normale}{\mathcal{N}(\mu,\sigma^2)}{\e^{\ii\mu t-\sigma^2t^2/2}}{}
+  \ligne{Loi de Poisson}{\mathcal{P}(\lambda)}{\exp\left(\lambda\,(\e^{\ii t}-1)\right)}{}
+  \ligne{Loi exponentielle}{\mathcal{E}(\lambda)}{\frac{\lambda}{\lambda-\ii t}}{}
+  \ligne{Loi uniforme sur un intervalle}{\mathcal{U}([-a,a])}{\frac{\sin(at)}{at}}{$1$ en $t=0$}
+  \ligne{Changement affine}{aX+b}{\e^{\ii bt}\,\varphi_X(at)}{}
+  \ligne{Somme de variables indépendantes}{X+Y}{\varphi_X(t)\,\varphi_Y(t)}{Indépendantes}
+  \ligne{Moments}{\E(X^k)}{(-\ii)^k\,\varphi_X^{(k)}(0)}{Moment d'ordre $k$ fini}
+  \texte{Existe toujours, pour tout $t\in\R$, et caractérise la loi.}
+  \motscles{Fourier, phi, moments, Lévy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{generatrice-proprietes}{Propriétés de la fonction génératrice}
+  \nature{propriété}
+  \texte{Rayon de convergence au moins $1$ ; convergence normale, donc $G_X$ continue, sur $[-1,1]$.}
+  \texte{$G_X$ détermine la loi : même fonction génératrice, même loi.}
+  \texte{$X$ a une espérance finie si et seulement si $G_X$ est dérivable en $1$, un moment d'ordre $2$ si et seulement si elle l'est deux fois.}
+  \motscles{rayon de convergence, caractérise la loi, dérivable en 1}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fonction de répartition}
+
+\begin{fiche}{repartition-formules}{Calculer avec $F_X(x)=\Pro(X\leq x)$}
+  \nature{formule}
+  \colonnes{Probabilité}{Formule}{Condition}
+  \ligne{Probabilité de dépasser}{\Pro(X>x)}{1-F_X(x)}{}
+  \ligne{Probabilité d'un intervalle}{\Pro(a<X\leq b)}{F_X(b)-F_X(a)}{$a\leq b$}
+  \ligne{Probabilité d'un point, saut}{\Pro(X=x)}{F_X(x)-\lim_{t\to x^-}F_X(t)}{Hauteur du saut en $x$}
+  \ligne{Loi d'une variable discrète}{\Pro(X=x_n)}{F_X(x_n)-F_X(x_{n-1})}{Valeurs rangées, $x_0<x_1<\cdots$}
+  \ligne{Première valeur}{\Pro(X=x_0)}{F_X(x_0)}{$x_0$ plus petite valeur}
+  \ligne{Variable à densité}{\Pro(X\leq x)}{\int_{-\infty}^{x}p_X(t)\,\dd t}{$p_X=F_X'$ là où $p_X$ est continue}
+  \ligne{Maximum de n variables indépendantes}{\Pro(\max X_i\leq x)}{\prod_{i=1}^{n}F_{X_i}(x)}{$X_1,\dots,X_n$ indépendantes ; $F_X(x)^n$ si même loi}
+  \ligne{Minimum de n variables indépendantes}{\Pro(\min X_i\leq x)}{1-\prod_{i=1}^{n}\left(1-F_{X_i}(x)\right)}{Indépendantes}
+  \dessin{Mathématiques/repartition_escalier}
+  \voir{repartition-definition, technique-variable-maximum}
+  \motscles{fonction de répartition et loi, saut, maximum, minimum}
+\end{fiche}
+
+\begin{fiche}{repartition-proprietes}{Propriétés de la fonction de répartition}
+  \nature{propriété}
+  \formule{x\leq y\ \Rightarrow\ F_X(x)\leq F_X(y)}
+  \formule{\lim_{x\to-\infty}F_X(x)=0}
+  \formule{\lim_{x\to+\infty}F_X(x)=1}
+  \texte{Continue à droite en tout point, et continue en $x$ si et seulement si $\Pro(X=x)=0$. Variable discrète : en escalier, elle monte de $\Pro(X=x_n)$ en $x_n$. Variable à densité : continue. Elle détermine la loi de $X$.}
+  \motscles{croissante, limites, continue à droite, càdlàg}
+\end{fiche}
+
+\begin{fiche}{repartition-definition}{Fonction de répartition}
+  \nature{définition}
+  \formule{F_X:\R\to[0,1],\quad x\mapsto\Pro(X\leq x)}
+  \texte{Définie sur tout $\R$, même pour une variable à valeurs entières. Certains auteurs prennent $\Pro(X<x)$.}
+  \motscles{cumul, probabilité cumulée, escalier}
+\end{fiche}
+
+\Rubrique{Variables à densité}
+
+\begin{fiche}{loi-densite-usuelles}{Lois à densité}
+  \nature{formule}
+  \colonnes{Loi}{Densité $p_X(x)$}{$\E(X)$ ; $\Var(X)$}
+  \ligne{Loi uniforme sur un intervalle}{\begin{aligned}&\text{Uniforme}\\&\mathcal{U}([a,b])\end{aligned}}{\frac{1}{b-a}\quad(a\leq x\leq b)}{$\dfrac{a+b}{2}$ ; $\dfrac{(b-a)^2}{12}$}
+  \ligne{Loi exponentielle}{\begin{aligned}&\text{Exponentielle}\\&\mathcal{E}(\lambda)\end{aligned}}{\lambda\,\e^{-\lambda x}\quad(x\geq0)}{$\dfrac1\lambda$ ; $\dfrac{1}{\lambda^2}$}
+  \ligne{Loi normale, gaussienne}{\begin{aligned}&\text{Normale}\\&\mathcal{N}(\mu,\sigma^2)\end{aligned}}{\frac{1}{\sigma\sqrt{2\pi}}\,\e^{-\frac{(x-\mu)^2}{2\sigma^2}}}{$\mu$ ; $\sigma^2$}
+  \ligne{Loi gamma, loi d'Erlang}{\begin{aligned}&\text{Gamma}\\&\Gamma(\alpha,\lambda)\end{aligned}}{\frac{\lambda^\alpha}{\Gamma(\alpha)}\,x^{\alpha-1}\,\e^{-\lambda x}\quad(x>0)}{$\dfrac\alpha\lambda$ ; $\dfrac{\alpha}{\lambda^2}$}
+  \ligne{Loi du khi-deux}{\begin{aligned}&\text{Khi-deux}\\&\chi^2(n)\end{aligned}}{\frac{x^{n/2-1}\,\e^{-x/2}}{2^{n/2}\,\Gamma(n/2)}\quad(x>0)}{$n$ ; $2n$}
+  \ligne{Loi de Student}{\begin{aligned}&\text{Student}\\&\mathcal{T}(n)\end{aligned}}{\frac{\Gamma\left(\frac{n+1}{2}\right)}{\sqrt{n\pi}\,\Gamma\left(\frac n2\right)}\left(1+\frac{x^2}{n}\right)^{-\frac{n+1}{2}}}{$0$ si $n>1$ ; $\dfrac{n}{n-2}$ si $n>2$}
+  \ligne{Loi de Cauchy, lorentzienne}{\begin{aligned}&\text{Cauchy}\\&\mathcal{C}(x_0,a)\end{aligned}}{\frac{1}{\pi}\,\frac{a}{(x-x_0)^2+a^2}}{Ni l'une ni l'autre ; médiane $x_0$, mi-hauteur en $x_0\pm a$}
+  \ligne{Loi de Rayleigh}{\begin{aligned}&\text{Rayleigh}\\&\mathcal{R}(\sigma)\end{aligned}}{\frac{x}{\sigma^2}\,\e^{-\frac{x^2}{2\sigma^2}}\quad(x\geq0)}{$\sigma\sqrt{\dfrac\pi2}$ ; $\dfrac{4-\pi}{2}\,\sigma^2$}
+  \ligne{Loi de Laplace, double exponentielle}{\text{Laplace}}{\frac\lambda2\,\e^{-\lambda\abs{x}}}{$0$ ; $\dfrac{2}{\lambda^2}$}
+  \ligne{Loi bêta}{\begin{aligned}&\text{Bêta}\\&\text{B}(\alpha,\beta)\end{aligned}}{\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\,\Gamma(\beta)}\,x^{\alpha-1}(1-x)^{\beta-1}\quad(0<x<1)}{$\dfrac{\alpha}{\alpha+\beta}$ ; $\dfrac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$}
+  \ligne{Loi log-normale}{\text{Log-normale}}{\frac{1}{x\,\sigma\sqrt{2\pi}}\,\e^{-\frac{(\ln x-\mu)^2}{2\sigma^2}}\quad(x>0)}{$\e^{\mu+\sigma^2/2}$ ; $\left(\e^{\sigma^2}-1\right)\e^{2\mu+\sigma^2}$. $\ln X\hookrightarrow\mathcal{N}(\mu,\sigma^2)$}
+  \texte{Densité nulle en dehors du domaine écrit.}
+  \avec{$a<b$ ; $\lambda,\sigma,\alpha,\beta>0$, et $a>0$ pour Cauchy ; $n\in\N^*$ degrés de liberté. $\lambda$ s'exprime dans l'inverse de l'unité de $X$.}
+  \dessin{Mathématiques/loi_densites}
+  \voir{integrale-gauss, integrale-gamma, loi-normale-probabilites}
+  \motscles{densité de probabilité, gaussienne, exponentielle, khi-deux, Student, lorentzienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-normale-probabilites}{Loi normale : probabilités et quantiles}
+  \nature{formule}
+  \colonnes{Intervalle}{$\Pro\left(\abs{X-\mu}\leq k\,\sigma\right)$}{En dehors}
+  \ligne{Un sigma}{\mu\pm\sigma}{0{,}6827}{$0{,}3173$, une fois sur $3$}
+  \ligne{90 pour cent}{\mu\pm1{,}645\,\sigma}{0{,}9000}{$0{,}1000$}
+  \ligne{95 pour cent}{\mu\pm1{,}960\,\sigma}{0{,}9500}{$0{,}0500$}
+  \ligne{Deux sigma}{\mu\pm2\,\sigma}{0{,}9545}{$0{,}0455$, une fois sur $22$}
+  \ligne{99 pour cent}{\mu\pm2{,}576\,\sigma}{0{,}9900}{$0{,}0100$}
+  \ligne{Trois sigma}{\mu\pm3\,\sigma}{0{,}9973}{$0{,}0027$, une fois sur $370$}
+  \ligne{Cinq sigma}{\mu\pm5\,\sigma}{1-5{,}73\cdot10^{-7}}{$5{,}73\cdot10^{-7}$}
+  \texte{Largeur à mi-hauteur : $2\sqrt{2\ln2}\,\sigma\approx2{,}355\,\sigma$.}
+  \dessin{Mathématiques/loi_normale}
+  \voir{loi-normale-calculs, estimation-intervalle}
+  \motscles{68-95-99, trois sigma, quantile, largeur à mi-hauteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-normale-calculs}{Loi normale : calculs avec $\Phi$}
+  \nature{formule}
+  \texte{Centrer et réduire : si $X\hookrightarrow\mathcal{N}(\mu,\sigma^2)$, $\frac{X-\mu}{\sigma}\hookrightarrow\mathcal{N}(0,1)$, de fonction de répartition $\Phi$.}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Fonction $\Phi$}{}{\Phi(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{x}\e^{-t^2/2}\,\dd t}{}
+  \ligne{Avec la fonction d'erreur}{}{\Phi(x)=\frac12\left(1+\operatorname{erf}\frac{x}{\sqrt2}\right)}{}
+  \ligne{Symétrie}{}{\Phi(-x)=1-\Phi(x)}{}
+  \ligne{Intervalle}{}{\Pro(a\leq X\leq b)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)}{}
+  \ligne{Intervalle centré}{}{\Pro\left(\abs{X-\mu}\leq k\,\sigma\right)=2\,\Phi(k)-1}{}
+  \ligne{Moments centrés pairs}{}{\E\left((X-\mu)^{2k}\right)=\frac{(2k)!}{2^k\,k!}\,\sigma^{2k}}{}
+  \texte{Moments centrés pairs : $\sigma^2$, $3\,\sigma^4$, $15\,\sigma^6$… Impairs : nuls.}
+  \avec{$\sigma>0$ écart type, dans l'unité de $X$.}
+  \voir{integrale-fonction-erreur, variable-centree-reduite}
+  \motscles{table de la loi normale, Phi, centrer réduire, moments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{densite-formules}{Calculer avec une densité}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Condition}
+  \ligne{Conditions sur une densité}{p_X}{\int_{-\infty}^{+\infty}p_X(x)\,\dd x=1}{$p_X\geq0$, continue par morceaux}
+  \ligne{Probabilité d'un intervalle}{\Pro(a\leq X\leq b)}{\int_a^bp_X(x)\,\dd x}{Bornes comprises ou non, c'est pareil}
+  \ligne{Probabilité d'un point}{\Pro(X=x)}{0}{}
+  \ligne{Densité depuis la fonction de répartition}{p_X(x)}{F_X'(x)}{Là où $p_X$ est continue}
+  \ligne{Densité d'une fonction affine}{p_{aX+b}(y)}{\frac{1}{\abs{a}}\,p_X\left(\frac{y-b}{a}\right)}{$a\neq0$}
+  \ligne{Densité d'une fonction de X, changement de variable}{p_{g(X)}(y)}{p_X\left(g^{-1}(y)\right)\,\abs{(g^{-1})'(y)}}{$g$ bijective, $\mathcal{C}^1$, $g'\neq0$}
+  \ligne{Médiane}{\text{Médiane }m}{F_X(m)=\frac12}{Exponentielle : $\frac{\ln2}{\lambda}$, la demi-vie}
+  \voir{variable-discrete-ou-densite, loi-somme, technique-variable-carre}
+  \motscles{densité de probabilité, changement de variable, médiane, demi-vie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-exponentielle-sans-memoire}{Loi exponentielle, sans mémoire}
+  \nature{propriété}
+  \formule{\Pro(X>x)=\e^{-\lambda x}}
+  \formule{\Pro_{(X>s)}(X>s+t)=\Pro(X>t)}
+  \condition{$s,t,x\geq0$.}
+  \texte{C'est la seule loi à densité sur $\R_+$ qui soit sans mémoire : durée de vie d'un noyau, attente d'un appel. $\lceil X\rceil$ suit la loi géométrique de paramètre $1-\e^{-\lambda}$.}
+  \dessin{Mathématiques/loi_sans_memoire}
+  \voir{loi-geometrique-sans-memoire}
+  \motscles{durée de vie, désintégration, absence de vieillissement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Inégalités, limites, estimation}
+
+\begin{fiche}{inegalites-probabilites}{Inégalités usuelles}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Nom}{Inégalité}{Condition}
+  \ligne{Inégalité de Markov}{\text{Markov}}{\Pro(X\geq a)\leq\frac{\E(X)}{a}}{$X\geq0$, $a>0$}
+  \ligne{Inégalité de Bienaymé-Tchebychev}{\begin{aligned}&\text{Bienaymé-}\\&\text{Tchebychev}\end{aligned}}{\Pro\left(\abs{X-\E(X)}\geq\varepsilon\right)\leq\frac{\Var(X)}{\varepsilon^2}}{Moment d'ordre $2$, $\varepsilon>0$}
+  \ligne{Bienaymé-Tchebychev pour une moyenne}{\text{Moyenne}}{\Pro\left(\abs{\overline{X}_n-m}\geq\varepsilon\right)\leq\frac{\sigma^2}{n\,\varepsilon^2}}{$X_i$ indépendantes, de même loi, d'espérance $m$, d'écart type $\sigma$}
+  \ligne{Inégalité de Hoeffding, fréquence}{\text{Hoeffding}}{\Pro\left(\abs{\overline{X}_n-p}\geq\varepsilon\right)\leq2\,\e^{-2n\varepsilon^2}}{$X_i\hookrightarrow\mathcal{B}(p)$ indépendantes ; bien plus fine}
+  \ligne{Inégalité de Cantelli, d'un seul côté}{\text{Cantelli}}{\Pro\left(X-\E(X)\geq\varepsilon\right)\leq\frac{\Var(X)}{\Var(X)+\varepsilon^2}}{$\varepsilon>0$}
+  \ligne{Inégalité de Cauchy-Schwarz}{\text{Cauchy-Schwarz}}{\E(XY)^2\leq\E(X^2)\,\E(Y^2)}{Moments d'ordre $2$}
+  \ligne{Inégalité de Jensen}{\text{Jensen}}{\varphi\left(\E(X)\right)\leq\E\left(\varphi(X)\right)}{$\varphi$ convexe}
+  \voir{loi-grands-nombres, technique-variable-sondage}
+  \motscles{Markov, Bienaymé, Tchebychev, Jensen, Hoeffding, majorer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{loi-approximations}{Approcher une loi par une autre}
+  \nature{formule}
+  \colonnes{Loi}{Approchée par}{En pratique}
+  \ligne{Hypergéométrique par binomiale}{\mathcal{H}(N,n,p)}{\mathcal{B}(n,p)}{$n\leq\frac{N}{10}$ : la remise ne compte plus}
+  \ligne{Binomiale par Poisson}{\mathcal{B}(n,p)}{\mathcal{P}(np)}{$n\geq30$, $p\leq0{,}1$, $np\leq15$}
+  \ligne{Binomiale par normale, Moivre-Laplace}{\mathcal{B}(n,p)}{\mathcal{N}(np,npq)}{$n\geq30$, $np\geq5$, $nq\geq5$}
+  \ligne{Poisson par normale}{\mathcal{P}(\lambda)}{\mathcal{N}(\lambda,\lambda)}{$\lambda\geq20$}
+  \texte{Vers une loi à densité, corriger la continuité : l'entier $k$ occupe $\left[k-\frac12,k+\frac12\right]$.}
+  \formule{\Pro(a\leq X\leq b)\approx\Phi\left(\frac{b+\frac12-\mu}{\sigma}\right)-\Phi\left(\frac{a-\frac12-\mu}{\sigma}\right)}
+  \texte{Ces seuils sont des usages, différents d'un livre à l'autre.}
+  \dessin{Mathématiques/loi_approximation}
+  \voir{loi-evenements-rares, theoreme-central-limite}
+  \motscles{approximation, correction de continuité, Moivre-Laplace, événements rares}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{estimation-intervalle}{Estimer une moyenne, une proportion}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Condition}
+  \ligne{Moyenne empirique}{\text{Moyenne}}{\overline{x}_n=\frac1n\sum_{i=1}^{n}x_i}{$n$ mesures indépendantes}
+  \ligne{Écart type estimé, expérimental}{\text{Écart type}}{s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\overline{x}_n)^2}}{$n\geq2$ ; $n-1$ : la moyenne est elle-même estimée}
+  \ligne{Incertitude-type sur la moyenne}{\text{Sur la moyenne}}{u(\overline{x}_n)=\frac{s}{\sqrt n}}{Incertitude-type, évaluation de type A}
+  \ligne{Intervalle de confiance d'une moyenne}{\text{Intervalle à }95\,\%}{\overline{x}_n\pm t\,\frac{s}{\sqrt n}}{$t=2{,}78$ ; $2{,}26$ ; $2{,}05$ pour $n=5$ ; $10$ ; $30$ (Student) ; $1{,}96$ au-delà}
+  \ligne{Intervalle de confiance d'une proportion, sondage}{\text{Proportion à }95\,\%}{\widehat{p}\pm1{,}96\,\sqrt{\frac{\widehat{p}\,(1-\widehat{p})}{n}}}{$n\widehat{p}$ et $n(1-\widehat{p})$ au moins $5$ ; au plus large, $\pm\frac{1}{\sqrt n}$}
+  \texte{Pourquoi $n-1$ : l'estimateur $S_n^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\overline{X}_n)^2$, dont $s^2$ est la valeur obtenue, est sans biais, $\E(S_n^2)=\sigma^2$. Diviser par $n$ donnerait $\frac{n-1}{n}\,\sigma^2$.}
+  \voir{theoreme-central-limite, technique-variable-sondage}
+  \motscles{intervalle de confiance, écart type expérimental, Student, incertitude de type A, sondage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-grands-nombres}{Loi des grands nombres}
+  \nature{théorème}
+  \texte{La moyenne de $n$ observations tend vers l'espérance. Loi faible :}
+  \formule{\forall\varepsilon>0\quad\Pro\left(\abs{\frac1n\sum_{k=1}^{n}X_k-m}\geq\varepsilon\right)\underset{n\to+\infty}{\longrightarrow}0}
+  \condition{$X_k$ indépendantes, de même loi, d'espérance $m$. Loi forte : la moyenne tend vers $m$ presque sûrement.}
+  \texte{L'écart décroît comme $\frac{1}{\sqrt n}$ : cent fois plus d'essais pour un chiffre de plus.}
+  \dessin{Mathématiques/loi_grands_nombres}
+  \voir{inegalites-probabilites}
+  \motscles{fréquence, moyenne, convergence en probabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{theoreme-central-limite}{Théorème central limite}
+  \nature{théorème}
+  \formule{\frac{\displaystyle\sum_{k=1}^{n}X_k-n\,m}{\sigma\sqrt n}\ \xrightarrow{\ \text{loi}\ }\ \mathcal{N}(0,1)}
+  \formule{\Pro\left(a\leq\frac{\overline{X}_n-m}{\sigma/\sqrt n}\leq b\right)\underset{n\to+\infty}{\longrightarrow}\frac{1}{\sqrt{2\pi}}\int_a^b\e^{-t^2/2}\,\dd t}
+  \condition{$X_k$ indépendantes, de même loi, d'espérance $m$ et d'écart type $\sigma\neq0$ fini.}
+  \texte{Quelle que soit la loi de départ : d'où les erreurs de mesure gaussiennes. Ci-contre, somme de $n$ dés.}
+  \dessin{Mathématiques/central_limite}
+  \voir{loi-approximations, estimation-intervalle}
+  \motscles{TCL, théorème limite central, convergence en loi, gaussienne, somme de dés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-evenements-rares}{Loi des événements rares}
+  \nature{théorème}
+  \formule{n\,p_n\to\lambda\ \Rightarrow\ \binom{n}{k}\,p_n^{\,k}\,(1-p_n)^{n-k}\underset{n\to+\infty}{\longrightarrow}\e^{-\lambda}\,\frac{\lambda^k}{k!}}
+  \texte{Erreur totale, si $\lambda=np$ :}
+  \formule{\sum_{k=0}^{+\infty}\abs{\Pro\left(\mathcal{B}(n,p)=k\right)-\e^{-\lambda}\,\frac{\lambda^k}{k!}}\leq2\,n\,p^2}
+  \motscles{limite de Poisson, binomiale vers Poisson, Le Cam}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variable-convergences}{Modes de convergence}
+  \nature{définition}
+  \niveau{L3}
+  \texte{\textbf{Presque sûre} : $\Pro(X_n\to X)=1$. \textbf{En probabilité} : $\Pro(\abs{X_n-X}\geq\varepsilon)\to0$ pour tout $\varepsilon>0$. \textbf{En moyenne quadratique} : $\E\left((X_n-X)^2\right)\to0$.}
+  \texte{\textbf{En loi} : $F_{X_n}(x)\to F_X(x)$ en tout $x$ où $F_X$ est continue ; pour des variables entières, $\Pro(X_n=k)\to\Pro(X=k)$ pour tout $k$.}
+  \motscles{convergence en loi, en probabilité, presque sûre, L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variable-convergences-liens}{Liens entre les modes de convergence}
+  \nature{propriété}
+  \niveau{L3}
+  \formule{\text{presque sûre}\ \Rightarrow\ \text{en probabilité}\ \Rightarrow\ \text{en loi}}
+  \formule{\text{en moyenne quadratique}\ \Rightarrow\ \text{en probabilité}}
+  \texte{Aucune réciproque en général. Vers une constante, en loi équivaut à en probabilité.}
+  \motscles{implications, convergence en loi, en probabilité, presque sûre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-variable-indicatrices}{Espérance par les indicatrices}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Écrire un nombre d'éléments comme une somme d'indicatrices, puis utiliser la linéarité : inutile de connaître la loi, ni l'indépendance.}
+  \texte{Points fixes d'une permutation au hasard de $\intervalle{1}{n}$, $X_i=\mathbf{1}_{(i\text{ fixe})}$ :}
+  \formule{X=\sum_{i=1}^{n}X_i}
+  \formule{\E(X)=\sum_{i=1}^{n}\Pro(X_i=1)=n\cdot\frac1n=1}
+  \texte{La variance demande les covariances : $\Var(X)=1$ aussi, dès que $n\geq2$.}
+  \voir{ensemble-indicatrice}
+  \motscles{linéarité, points fixes, nombre moyen}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-binomiale}{Espérance et variance de la loi binomiale}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Somme de $n$ variables de Bernoulli indépendantes : espérances et variances s'ajoutent.}
+  \formule{\E(X)=\sum_{i=1}^{n}\E(X_i)=np}
+  \formule{\Var(X)=\sum_{i=1}^{n}\Var(X_i)=npq}
+  \texte{Par le calcul, sortir $n$ avec la formule du capitaine :}
+  \formule{\sum_{k=1}^{n}k\,\binom{n}{k}\,p^k\,q^{n-k}=np\sum_{k=1}^{n}\binom{n-1}{k-1}\,p^{k-1}\,q^{n-k}=np\,(p+q)^{n-1}=np}
+  \voir{denombrement-binomial-regles}
+  \motscles{np, npq, somme de Bernoulli, formule du capitaine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-factorielle}{Variance de la loi de Poisson}
+  \nature{méthode}
+  \texte{Calculer $\E\big(X(X-1)\big)$, qui simplifie la factorielle, plutôt que $\E(X^2)$.}
+  \formule{\E\big(X(X-1)\big)=\sum_{k=2}^{+\infty}k(k-1)\,\e^{-\lambda}\,\frac{\lambda^k}{k!}=\lambda^2\,\e^{-\lambda}\sum_{k=2}^{+\infty}\frac{\lambda^{k-2}}{(k-2)!}=\lambda^2}
+  \formule{\Var(X)=\lambda^2+\lambda-\lambda^2=\lambda}
+  \voir{variance-koenig-huygens}
+  \motscles{moment factoriel, simplifier la factorielle, Poisson}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-geometrique}{Espérance et variance de la loi géométrique}
+  \nature{méthode}
+  \texte{Dériver une fois, puis deux, la série géométrique $\sum q^n=\frac{1}{1-q}$.}
+  \formule{\E(X)=p\sum_{n=1}^{+\infty}n\,q^{n-1}=\frac{p}{(1-q)^2}=\frac1p}
+  \formule{\E\big(X(X-1)\big)=pq\sum_{n=2}^{+\infty}n(n-1)\,q^{n-2}=\frac{2pq}{(1-q)^3}=\frac{2q}{p^2}\ \Rightarrow\ \Var(X)=\frac{q}{p^2}}
+  \voir{serie-sommes}
+  \motscles{série géométrique dérivée, temps d'attente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-inverse}{Calculer $\E\left(\frac{1}{X+1}\right)$}
+  \nature{méthode}
+  \texte{Transfert, puis absorber $\frac{1}{k+1}$ dans la factorielle ou le coefficient binomial.}
+  \formule{X\hookrightarrow\mathcal{P}(\lambda)\ :\quad\sum_{k=0}^{+\infty}\frac{1}{k+1}\,\e^{-\lambda}\,\frac{\lambda^k}{k!}=\frac{1-\e^{-\lambda}}{\lambda}}
+  \formule{X\hookrightarrow\mathcal{B}(n,p)\ :\quad\sum_{k=0}^{n}\frac{1}{k+1}\,\binom{n}{k}\,p^k\,q^{n-k}=\frac{1-q^{n+1}}{(n+1)\,p}}
+  \texte{Attention : $\E\left(\frac1X\right)\neq\frac{1}{\E(X)}$ en général.}
+  \motscles{transfert, un sur X plus un, décaler l'indice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-maximum}{Loi d'un maximum, d'un minimum}
+  \nature{méthode}
+  \texte{Passer par la fonction de répartition : le maximum est inférieur à $x$ si toutes le sont ; le minimum dépasse $x$ si toutes le dépassent.}
+  \formule{\Pro(\max X_i\leq x)=\prod_{i=1}^{n}\Pro(X_i\leq x)}
+  \formule{\Pro(\min X_i>x)=\prod_{i=1}^{n}\Pro(X_i>x)}
+  \texte{$n$ variables uniformes sur $[0,1]$, $M=\max X_i$ : $F_M(x)=x^n$ et $p_M(x)=n\,x^{n-1}$ pour $0\leq x\leq1$. D'où $\E(M)=\frac{n}{n+1}$ ; pour le minimum, $\frac{1}{n+1}$. Dessin : $n=5$.}
+  \texte{Variables discrètes, le plus grand de deux dés :}
+  \formule{\Pro(M=k)=\left(\frac k6\right)^2-\left(\frac{k-1}{6}\right)^2=\frac{2k-1}{36}}
+  \condition{variables indépendantes.}
+  \dessin{Mathématiques/loi_maximum}
+  \voir{repartition-formules}
+  \motscles{max, min, statistiques d'ordre, composants en série}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-amincissement}{Tri au hasard d'une loi de Poisson}
+  \nature{méthode}
+  \texte{$N\hookrightarrow\mathcal{P}(\lambda)$ clients, chacun achète avec la probabilité $p$ ; $X$ acheteurs. Sachant $(N=n)$, $X$ suit $\mathcal{B}(n,p)$ : probabilités totales.}
+  \formule{\Pro(X=k)=\sum_{n=k}^{+\infty}\e^{-\lambda}\,\frac{\lambda^n}{n!}\,\binom{n}{k}\,p^k\,q^{n-k}=\e^{-\lambda p}\,\frac{(\lambda p)^k}{k!}}
+  \texte{$X\hookrightarrow\mathcal{P}(\lambda p)$, $N-X\hookrightarrow\mathcal{P}(\lambda q)$, et les deux sont indépendantes. Ainsi des photons derrière une lame ou un détecteur de rendement $p$.}
+  \voir{probabilite-totales}
+  \motscles{conditionner, œufs éclos, rendement d'un détecteur, bruit de grenaille}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-collectionneur}{Collectionneur de vignettes}
+  \nature{méthode}
+  \texte{Découper l'attente : avec $k-1$ vignettes déjà obtenues sur $n$, la $k$-ième nouvelle demande un temps géométrique de paramètre $\frac{n-k+1}{n}$. Additionner les espérances.}
+  \formule{\E(T)=\sum_{k=1}^{n}\frac{n}{n-k+1}=n\sum_{k=1}^{n}\frac1k\underset{n\to+\infty}{\sim} n\ln n}
+  \texte{Voir les six faces d'un dé : $14{,}7$ lancers en moyenne.}
+  \voir{serie-equivalents-sommes}
+  \motscles{temps d'attente, série harmonique, coupons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-carre}{Loi de $X^2$}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Le carré n'est pas bijectif sur $\R$ : passer par la fonction de répartition, puis dériver. Pour $y>0$ :}
+  \formule{\Pro(X^2\leq y)=F_X(\sqrt y)-F_X(-\sqrt y)\ \Rightarrow\ p_{X^2}(y)=\frac{p_X(\sqrt y)+p_X(-\sqrt y)}{2\sqrt y}}
+  \formule{X\hookrightarrow\mathcal{N}(0,1)\ :\quad p_{X^2}(y)=\frac{\e^{-y/2}}{\sqrt{2\pi y}},\quad\text{la loi }\chi^2(1)}
+  \condition{$X$ à densité.}
+  \motscles{fonction d'une variable aléatoire, changement de variable, khi-deux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-simulation}{Simuler une loi}
+  \nature{méthode}
+  \texte{Inverser la fonction de répartition : si $U$ est uniforme sur $]0,1[$ et $F_X$ bijective de l'intervalle $X(\Omega)$ sur $]0,1[$, $F_X^{-1}(U)$ a la loi de $X$.}
+  \texte{Loi exponentielle, loi géométrique ($q=1-p$) :}
+  \formule{-\frac{\ln(1-U)}{\lambda}\hookrightarrow\mathcal{E}(\lambda)}
+  \formule{\left\lfloor\frac{\ln(1-U)}{\ln q}\right\rfloor+1\hookrightarrow\mathcal{G}(p)}
+  \texte{Loi normale (Box-Muller), avec $U$ et $V$ indépendantes, uniformes sur $]0,1[$ :}
+  \formule{\sqrt{-2\ln U}\,\cos(2\pi V)\hookrightarrow\mathcal{N}(0,1)}
+  \motscles{méthode d'inversion, Monte-Carlo, Box-Muller, nombre au hasard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-sondage}{Taille d'un échantillon}
+  \nature{méthode}
+  \texte{Estimer une proportion à $\varepsilon$ près, avec un risque $\alpha$ au plus. $p$ est inconnu : majorer $pq$ par $\frac14$.}
+  \texte{Par Tchebychev, puis par le théorème central limite avec $\alpha=0{,}05$ :}
+  \formule{n\geq\frac{1}{4\,\alpha\,\varepsilon^2}}
+  \formule{n\geq\left(\frac{1{,}96}{2\,\varepsilon}\right)^2}
+  \texte{Pour $\varepsilon=0{,}03$ et $\alpha=0{,}05$ : $5\,556$ personnes par Tchebychev, $1\,068$ par la loi normale.}
+  \voir{inegalites-probabilites, estimation-intervalle}
+  \motscles{sondage, marge d'erreur, risque, Bienaymé-Tchebychev}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-variable-normale}{Binomiale approchée par une loi normale}
+  \nature{méthode}
+  \texte{Centrer, réduire, corriger la continuité. $100$ lancers d'une pièce équilibrée : $\mu=50$, $\sigma=\sqrt{100\cdot\frac14}=5$.}
+  \formule{\Pro(45\leq X\leq55)\approx\Phi\left(\frac{55{,}5-50}{5}\right)-\Phi\left(\frac{44{,}5-50}{5}\right)=2\,\Phi(1{,}1)-1\approx0{,}7287}
+  \texte{Valeur exacte : $0{,}7287$. Sans la correction de continuité : $0{,}6827$.}
+  \voir{loi-approximations, loi-normale-calculs}
+  \motscles{centrer réduire, correction de continuité, pile ou face}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorèmes et propriétés}
+
+\begin{fiche}{esperance-transfert}{Théorème de transfert}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{La loi de $X$ suffit pour calculer $\E(f(X))$, sans chercher celle de $f(X)$.}
+  \formule{\E(f(X))=\sum_{n=0}^{+\infty}f(x_n)\,\Pro(X=x_n)}
+  \condition{$X(\Omega)=\{x_n\mid n\in\N\}$ et la série converge \emph{absolument}, ce qui équivaut à $f(X)$ d'espérance finie. Toujours vrai si $X(\Omega)$ est fini.}
+  \voir{esperance-calcul}
+  \motscles{formule de transfert, espérance d'une fonction}
+\end{fiche}
+
+\begin{fiche}{esperance-proprietes}{Linéarité, positivité, croissance de l'espérance}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\begin{cases}\E(\lambda X+\mu Y)=\lambda\,\E(X)+\mu\,\E(Y)\\ X\geq0\ \Rightarrow\ \E(X)\geq0\\ X\leq Y\ \Rightarrow\ \E(X)\leq\E(Y)\end{cases}}
+  \condition{$X$ et $Y$ d'espérance finie, $\lambda,\mu\in\R$. La linéarité ne demande pas l'indépendance.}
+  \texte{De plus, $\abs{\E(X)}\leq\E(\abs{X})$. Si $X\geq0$ et $\E(X)=0$, alors $X=0$ presque sûrement. Si $\abs{X}\leq Y$ et $Y$ est d'espérance finie, $X$ aussi.}
+  \motscles{linéaire, croissante, domination, inégalité triangulaire}
+\end{fiche}
+
+\begin{fiche}{variance-positivite}{Signe de la variance}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\Var(X)\geq0}
+  \formule{\E(X)^2\leq\E(X^2)}
+  \texte{$\Var(X)=0$ si et seulement si $X$ est presque sûrement constante. Une variance négative signale une faute de calcul.}
+  \motscles{variance nulle, constante presque sûre, contrôle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{variable-moments-existence}{Existence des moments}
+  \nature{propriété}
+  \texte{Si $X$ a un moment d'ordre $p$, elle a tous ceux d'ordre inférieur, car $\abs{x}^k\leq1+\abs{x}^p$ pour $k\leq p$. Si $X$ et $Y$ ont un moment d'ordre $2$, $XY$ est d'espérance finie, car $\abs{xy}\leq\frac{x^2+y^2}{2}$.}
+  \texte{Une variable bornée a tous ses moments.}
+  \motscles{moment d'ordre 2, espérance finie, domination}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{loi-geometrique-sans-memoire}{Loi géométrique, sans mémoire}
+  \nature{théorème}
+  \formule{X\hookrightarrow\mathcal{G}(p)\iff\forall(k,n)\in\N^2\quad\Pro_{(X>n)}(X>n+k)=\Pro(X>k)}
+  \condition{$X(\Omega)=\N^*$ ; $p=\Pro(X=1)$.}
+  \texte{Avoir déjà attendu $n$ essais ne change rien à l'attente restante. Car, avec $q=1-p$ :}
+  \formule{\Pro(X>n)=q^n}
+  \voir{loi-exponentielle-sans-memoire}
+  \motscles{absence de mémoire, caractérisation, temps d'attente}
+\end{fiche}
+
+\begin{fiche}{variable-image-reciproque}{Événement $(X\in A)$}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Pour une variable discrète $X$ et toute partie $A$ de $\R$, $(X\in A)$ est un événement :}
+  \formule{(X\in A)=X^{-1}(A)=\{\omega\in\Omega\mid X(\omega)\in A\}}
+  \texte{Ainsi $(X\leq a)$, $(X>a)$, $(X\in\{1,3,5\})$. Les $(X=x)$, pour $x\in X(\Omega)$, forment un système complet d'événements.}
+  \motscles{image réciproque, X moins un de A, notation}
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{variable-aleatoire}{Variable aléatoire discrète}
+  \nature{définition}
+  \niveau{L1}
+  \texte{$X$, majuscule, est la variable : une fonction $X:\Omega\to\R$ qui associe un nombre à chaque issue. $x$, minuscule, est une réalisation : la valeur obtenue, $x=X(\omega)$. Ses valeurs forment un ensemble $X(\Omega)$ fini ou dénombrable, et}
+  \formule{\forall x\in X(\Omega)\quad(X=x)=X^{-1}(\{x\})\in\mathcal{A}}
+  \voir{probabilite-tribu, probabilite-systeme-complet}
+  \motscles{VAR, variable discrète, univers image}
+\end{fiche}
+
+\begin{fiche}{variable-loi}{Loi d'une variable aléatoire}
+  \nature{définition}
+  \niveau{L1}
+  \texte{La mesure qui donne la probabilité de chaque partie :}
+  \formule{\Pro_X(A)=\Pro(X\in A)}
+  \texte{Variable discrète : la liste des valeurs $x\in X(\Omega)$ et de leurs probabilités $\Pro(X=x)$, de somme $1$, suffit. Variable à densité : la densité $p_X$ suffit.}
+  \texte{Deux variables différentes peuvent avoir la même loi : le résultat d'un dé, et sept moins ce résultat.}
+  \avec{$A\subset\R$, intervalle ou réunion dénombrable d'intervalles par exemple.}
+  \voir{variable-discrete-ou-densite}
+  \motscles{loi de probabilité, distribution, même loi, mesure image}
+\end{fiche}
+
+\begin{fiche}{variable-densite}{Variable à densité}
+  \nature{définition}
+  \texte{Il existe une fonction $p_X\geq0$, la densité de $X$, continue par morceaux, d'intégrale $1$, telle que}
+  \formule{\forall x\in\R\quad\Pro(X\leq x)=\int_{-\infty}^{x}p_X(t)\,\dd t}
+  \texte{Une densité n'est pas une probabilité : $\Pro(X=x)=0$ en tout point, et c'est $p_X(x)\,\dd x$ qui est la probabilité de tomber entre $x$ et $x+\dd x$. $p_X$ peut dépasser $1$ ; son unité est l'inverse de celle de $X$.}
+  \voir{densite-formules}
+  \motscles{variable continue, densité de probabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{esperance-definition}{Espérance}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Moyenne des valeurs, chacune pesée par sa probabilité.}
+  \formule{\E(X)=\sum_{n=0}^{+\infty}x_n\,\Pro(X=x_n)}
+  \condition{$X(\Omega)=\{x_n\mid n\in\N\}$ et convergence absolue ; $X$ est alors dite d'espérance finie. Toujours si $X(\Omega)$ est fini.}
+  \texte{La convergence absolue rend la somme indépendante de l'ordre des valeurs.}
+  \dessin{Mathématiques/esperance_ecart_type}
+  \voir{esperance-calcul}
+  \motscles{moyenne, espérance mathématique, espérance finie, centrée}
+\end{fiche}
+
+\begin{fiche}{variance-definition}{Variance, écart type}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Carré moyen de l'écart à l'espérance ; l'écart type est dans l'unité de $X$.}
+  \formule{\Var(X)=\E\left((X-\E(X))^2\right)=\sum_{x\in X(\Omega)}(x-\E(X))^2\,\Pro(X=x)}
+  \formule{\sigma_X=\sqrt{\Var(X)}}
+  \condition{$X$ admet un moment d'ordre $2$.}
+  \voir{variance-koenig-huygens}
+  \motscles{dispersion, sigma, écart quadratique moyen}
+\end{fiche}
+
+\begin{fiche}{variable-moment}{Moment d'ordre $p$}
+  \nature{définition}
+  \formule{m_p=\E(X^p)}
+  \formule{\mu_p=\E\left((X-\E(X))^p\right)}
+  \condition{$p\in\N^*$, $X^p$ d'espérance finie.}
+  \texte{$m_1$ est l'espérance, $\mu_2$ la variance. Asymétrie : $\frac{\mu_3}{\sigma^3}$. Aplatissement : $\frac{\mu_4}{\sigma^4}$, qui vaut $3$ pour une loi normale.}
+  \motscles{moment centré, asymétrie, skewness, kurtosis}
+\end{fiche}
+
+\begin{fiche}{variable-centree-reduite}{Variable centrée réduite}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Centrée : d'espérance nulle. Réduite : d'écart type $1$. À toute variable d'écart type non nul on associe}
+  \formule{X^*=\frac{X-\E(X)}{\sigma_X}}
+  \texte{Alors $\E(X^*)=0$ et $\Var(X^*)=1$.}
+  \motscles{centrer, réduire, normaliser, z}
+  \ajout
+\end{fiche}

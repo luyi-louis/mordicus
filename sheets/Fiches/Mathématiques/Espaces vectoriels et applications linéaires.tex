@@ -1,0 +1,934 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Espaces vectoriels et applications linéaires}
+
+\Rubrique{Dimensions et rangs}
+
+\begin{fiche}{dimension-usuelles}{Dimensions à connaître}
+  \nature{formule}
+  \colonnes{Espace}{Dimension}{Précision}
+  \ligne{Uplets}{\K^n}{n}{}
+  \ligne{Polynômes de degré au plus n}{\K_n[X]}{n+1}{}
+  \ligne{Matrices}{\mathcal{M}_{n,p}(\K)}{n\,p}{$n^2$ pour les matrices carrées}
+  \ligne{Matrices symétriques}{\mathcal{S}_n(\K)}{\frac{n\,(n+1)}{2}}{symétriques, ou triangulaires supérieures}
+  \ligne{Matrices antisymétriques}{\mathcal{A}_n(\K)}{\frac{n\,(n-1)}{2}}{antisymétriques}
+  \ligne{Matrices diagonales}{\text{diagonales}}{n}{d'ordre $n$}
+  \ligne{Matrices de trace nulle}{\tr M=0}{n^2-1}{noyau d'une forme linéaire}
+  \ligne{Produit d'espaces}{E\times F}{\dim E+\dim F}{}
+  \ligne{Applications linéaires}{\mathcal{L}(E,F)}{\dim E\times\dim F}{}
+  \ligne{Dual, formes linéaires}{E^*=\mathcal{L}(E,\K)}{\dim E}{}
+  \ligne{Nombres complexes}{\C}{2\ \text{sur}\ \R,\quad 1\ \text{sur}\ \C}{}
+  \ligne{Système linéaire homogène}{M\,X=0}{p-\rg M}{$p$ inconnues}
+  \ligne{Équation différentielle linéaire homogène du premier ordre}{y'+a\,y=0}{1}{$a$ continue sur l'intervalle}
+  \ligne{Équation différentielle linéaire homogène du second ordre}{y''+a\,y'+b\,y=0}{2}{$a$ et $b$ continues}
+  \ligne{Suites récurrentes linéaires d'ordre 2}{u_{k+2}=a\,u_{k+1}+b\,u_k}{2}{$a$ et $b$ constantes}
+  \ligne{Espaces de dimension infinie}{\K[X],\ \K^{\N},\ \mathcal{C}^k(I)}{\text{infinie}}{$I$ intervalle non réduit à un point}
+  \condition{$E$ et $F$ de dimension finie.}
+  \motscles{dim, polynômes, matrices symétriques, trace nulle, L(E;F), solutions, tableau}
+\end{fiche}
+
+\begin{fiche}{dimension-relations}{Dimensions d'une somme et d'une intersection}
+  \nature{formule}
+  \colonnes{Cas}{Relation}{}
+  \ligne{Formule de Grassmann}{}{\dim(F+G)=\dim F+\dim G-\dim(F\cap G)}{}
+  \ligne{Somme directe}{}{\dim\bigoplus_{i=1}^{p}F_i=\sum_{i=1}^{p}\dim F_i}{}
+  \ligne{Supplémentaires}{}{E=F\oplus G\implies\dim G=\dim E-\dim F}{}
+  \condition{sous-espaces de dimension finie.}
+  \texte{Ci-dessous, deux plans distincts de $\R^3$ : $3=2+2-1$, ils se coupent selon une droite.}
+  \dessin[6cm]{Mathématiques/lineaire_grassmann}
+  \motscles{Grassmann, quatre dimensions, intersection de plans}
+\end{fiche}
+
+\begin{fiche}{rang-relations}{Relations entre rangs}
+  \nature{formule}
+  \colonnes{Rang de}{Relation}{Précision}
+  \ligne{Famille de vecteurs}{\text{famille}}{\rg(u_1,\dots,u_p)=\dim\Vect(u_1,\dots,u_p)\leq\min(p,\,\dim E)}{}
+  \ligne{Application linéaire}{f}{\rg f=\rg\bigl(f(e_1),\dots,f(e_p)\bigr)\leq\min(\dim E,\,\dim F)}{$(e_1,\dots,e_p)$ base de $E$}
+  \ligne{Matrice}{M}{\rg M=\rg f\leq\min(n,\,p)}{$M=\Mat(f)$, $n$ lignes et $p$ colonnes, dans des bases quelconques}
+  \ligne{Transposée}{{}^{t}\!M}{\rg({}^{t}\!M)=\rg M}{lignes ou colonnes}
+  \ligne{Composée, produit}{g\circ f}{\rg f+\rg g-\dim F\leq\rg(g\circ f)\leq\min(\rg f,\,\rg g)}{$f:E\to F$, $g:F\to G$ ; à gauche, inégalité de Sylvester}
+  \ligne{Isomorphisme à gauche}{h\circ f}{\rg(h\circ f)=\rg f}{$h$ bijective}
+  \ligne{Isomorphisme à droite}{f\circ h}{\rg(f\circ h)=\rg f}{$h$ bijective}
+  \ligne{Somme}{f+g}{\rg(f+g)\leq\rg f+\rg g}{}
+  \ligne{Formes linéaires, intersection de noyaux}{(\varphi_1,\dots,\varphi_p)}{\dim\bigcap_{i=1}^{p}\Ker\varphi_i=\dim E-\rg(\varphi_1,\dots,\varphi_p)}{formes linéaires sur $E$}
+  \texte{Les mêmes règles valent pour les matrices : $\rg(AB)$ avec $\rg A$ et $\rg B$, $\rg(A+B)$ ; multiplier par une matrice inversible ne change pas le rang.}
+  \condition{espaces de dimension finie.}
+  \voir{theoreme-du-rang, matrice-rang}
+  \motscles{rg, rang d'une composée, rang d'un produit, Sylvester, inégalités, tableau}
+\end{fiche}
+
+\Rubrique{Matrices et changement de base}
+
+\begin{fiche}{changement-de-base}{Changement de base}
+  \nature{formule}
+  \colonnes{Objet}{Relation}{Précision}
+  \ligne{Vecteur, vers la nouvelle base}{x}{X'=P^{-1}\,X}{}
+  \ligne{Vecteur, vers l'ancienne base}{x}{X=P\,X'}{$P$ donne les \textbf{anciennes} coordonnées à partir des nouvelles}
+  \ligne{Endomorphisme}{f:E\to E}{M'=P^{-1}\,M\,P}{même base au départ et à l'arrivée ; $M=P\,M'\,P^{-1}$}
+  \ligne{Application linéaire}{f:E\to F}{M'=Q^{-1}\,M\,P}{$Q$ passage dans $F$}
+  \ligne{Forme linéaire}{\varphi:E\to\K}{L'=L\,P}{$L$ matrice ligne}
+  \ligne{Forme quadratique ou bilinéaire}{{}^{t}\!X\,S\,X}{S'={}^{t}\!P\,S\,P}{pas $P^{-1}$, sauf si $P$ est orthogonale}
+  \ligne{Matrice de passage inverse}{P_{\mathcal{B}'\to\mathcal{B}}}{P_{\mathcal{B}'\to\mathcal{B}}=\left(P_{\mathcal{B}\to\mathcal{B}'}\right)^{-1}}{}
+  \ligne{Enchaîner deux changements de base}{P_{\mathcal{B}\to\mathcal{B}''}}{P_{\mathcal{B}\to\mathcal{B}''}=P_{\mathcal{B}\to\mathcal{B}'}\,P_{\mathcal{B}'\to\mathcal{B}''}}{}
+  \avec{$P=P_{\mathcal{B}\to\mathcal{B}'}$, dont les colonnes sont les nouveaux vecteurs écrits dans l'ancienne base ; $Q=P_{\mathcal{C}\to\mathcal{C}'}$ ; sans prime : anciennes bases $\mathcal{B}$ de $E$ et $\mathcal{C}$ de $F$.}
+  \dessin{Mathématiques/lineaire_changement_base}
+  \voir{matrice-de-passage, matrice-puissance-changement-de-base}
+  \motscles{formule de passage, matrice de passage, P-1MP, coordonnées, tableau}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-image-vecteur}{Image d'un vecteur par la matrice}
+  \nature{formule}
+  \formule{y=f(x)\iff Y=M\,X}
+  \formule{y_i=\sum_{j=1}^{p}m_{ij}\,x_j}
+  \avec{$X$ et $Y$ colonnes des coordonnées de $x$ et de $y$ ; $M=\Mat_{\mathcal{B},\mathcal{C}}(f)$, à $n=\dim F$ lignes et $p=\dim E$ colonnes.}
+  \motscles{produit matrice colonne, coordonnées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{application-lineaire-matrice-operations}{Matrices des opérations}
+  \nature{formule}
+  \colonnes{Application}{Matrice}{Précision}
+  \ligne{Combinaison linéaire}{\lambda\,f+g}{\Mat(\lambda\,f+g)=\lambda\,\Mat(f)+\Mat(g)}{mêmes bases}
+  \ligne{Composée}{g\circ f}{\Mat_{\mathcal{B},\mathcal{D}}(g\circ f)=\Mat_{\mathcal{C},\mathcal{D}}(g)\times\Mat_{\mathcal{B},\mathcal{C}}(f)}{même ordre que la composée}
+  \ligne{Réciproque}{f^{-1}}{\Mat_{\mathcal{C},\mathcal{B}}(f^{-1})=\bigl(\Mat_{\mathcal{B},\mathcal{C}}(f)\bigr)^{-1}}{$f$ bijective si et seulement si sa matrice est inversible}
+  \ligne{Puissance}{f^k}{\Mat_{\mathcal{B}}(f^k)=\bigl(\Mat_{\mathcal{B}}(f)\bigr)^k}{$f$ endomorphisme}
+  \ligne{Identité, une seule base}{\id_E}{\Mat_{\mathcal{B}}(\id_E)=I_n}{une seule base}
+  \ligne{Identité, deux bases}{\id_E}{\Mat_{\mathcal{B}',\mathcal{B}}(\id_E)=P_{\mathcal{B}\to\mathcal{B}'}}{matrice de passage}
+  \avec{$\mathcal{B}$, $\mathcal{C}$, $\mathcal{D}$ bases de $E$, $F$, $G$ ; $f:E\to F$ et $g:F\to G$ pour la composée.}
+  \motscles{matrice d'une composée, produit, inverse, somme, tableau}
+\end{fiche}
+
+\begin{fiche}{endomorphisme-determinant-trace}{Déterminant et trace d'un endomorphisme}
+  \nature{formule}
+  \colonnes{Endomorphisme}{Déterminant}{Trace}
+  \ligne{Par la matrice}{f}{\det f=\det M}{$\tr f=\sum_{i=1}^{n}m_{ii}$}
+  \ligne{Produit par un scalaire}{\lambda\,f}{\det(\lambda\,f)=\lambda^n\det f}{$\tr(\lambda\,f)=\lambda\,\tr f$}
+  \ligne{Somme}{f+g}{\text{pas de règle}}{$\tr(f+g)=\tr f+\tr g$}
+  \ligne{Composée}{f\circ g}{\det(f\circ g)=\det f\,\det g}{$\tr(f\circ g)=\tr(g\circ f)$, en général $\neq\tr f\,\tr g$}
+  \ligne{Réciproque}{f^{-1}}{\det(f^{-1})=\frac{1}{\det f}}{pas de règle}
+  \texte{Les mêmes dans toutes les bases. $f$ est bijective si et seulement si $\det f\neq0$.}
+  \avec{$n=\dim E$ ; $M=\Mat_{\mathcal{B}}(f)$.}
+  \voir{matrice-trace, determinant-regles, determinant-par-blocs, reduction-trace-determinant}
+  \motscles{trace d'une composée, invariant, Tr(AB), tableau}
+\end{fiche}
+
+\Rubrique{Projecteurs, symétries, décompositions}
+
+\begin{fiche}[large]{projecteur-symetrie-formules}{Projecteurs, symétries, affinités}
+  \nature{formule}
+  \texte{$E=F\oplus G$ et $x=x_1+x_2$, avec $x_1\in F$ et $x_2\in G$ ; $p$ projecteur sur $F$, $q$ projecteur sur $G$. Matrices dans une base adaptée :}
+  \formule{\begin{array}{l|cccc}&\text{Image de }x&\text{Matrice}&\text{Trace}&\text{Déterminant}\\ \hline
+    \vphantom{\Bigg|}\text{Projecteur }p&x_1&\left(\begin{array}{c|c}I_r&0\\ \hline 0&0\end{array}\right)&r&0\\[10pt]
+    \text{Projecteur }q=\id_E-p&x_2&\left(\begin{array}{c|c}0&0\\ \hline 0&I_{n-r}\end{array}\right)&n-r&0\\[10pt]
+    \text{Symétrie }s=2\,p-\id_E&x_1-x_2&\left(\begin{array}{c|c}I_r&0\\ \hline 0&-I_{n-r}\end{array}\right)&2\,r-n&(-1)^{n-r}\\[10pt]
+    \text{Affinité }p+\lambda\,q&x_1+\lambda\,x_2&\left(\begin{array}{c|c}I_r&0\\ \hline 0&\lambda\,I_{n-r}\end{array}\right)&r+\lambda\,(n-r)&\lambda^{n-r}\\[10pt]
+    \text{Homothétie }\lambda\,\id_E&\lambda\,x&\lambda\,I_n&n\,\lambda&\lambda^n\end{array}}
+  \texte{Trace d'un projecteur = son rang. $p\circ q=q\circ p=0$.}
+  \avec{$n=\dim E$, $r=\dim F$, $0<r<n$ ; $F$ d'abord dans la base adaptée.}
+  \voir{projecteur, symetrie-vectorielle, projecteur-caracterisation}
+  \motscles{projection, symétrie, homothétie, base adaptée, trace égale au rang, tableau}
+\end{fiche}
+
+\begin{fiche}{projecteur-hyperplan}{Projection et symétrie, cas d'un hyperplan}
+  \nature{formule}
+  \texte{Par rapport à $H=\Ker\varphi$, parallèlement à la droite $\Vect(u)$, $u\notin H$ :}
+  \formule{p(x)=x-\frac{\varphi(x)}{\varphi(u)}\,u}
+  \formule{s(x)=x-2\,\frac{\varphi(x)}{\varphi(u)}\,u}
+  \texte{Dans $\R^3$, plan $a\,x+b\,y+c\,z=0$ : $\varphi(x,y,z)=a\,x+b\,y+c\,z$ ; projection orthogonale avec $u=(a,b,c)$. Sur la droite $\Vect(u)$, parallèlement à $H$ : $x-p(x)$.}
+  \motscles{projection sur un plan, plan et droite, matrice d'une projection}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{base-decompositions}{Coordonnées dans les bases usuelles}
+  \nature{formule}
+  \colonnes{Base}{Décomposition}{Précision}
+  \ligne{Base canonique de K^n}{(e_1,\dots,e_n)}{(x_1,\dots,x_n)=\sum_{i=1}^{n}x_i\,e_i}{$e_i$ : un $1$ en position $i$, des $0$ ailleurs}
+  \ligne{Base canonique des polynômes}{(1,X,\dots,X^n)}{P=\sum_{k=0}^{n}a_k\,X^k}{$P\in\K_n[X]$}
+  \ligne{Polynômes, formule de Taylor}{\bigl((X-a)^k\bigr)_{0\leq k\leq n}}{P=\sum_{k=0}^{n}\frac{P^{(k)}(a)}{k!}\,(X-a)^k}{Taylor, $a\in\K$}
+  \ligne{Interpolation, base de Lagrange}{(L_0,\dots,L_n)}{P=\sum_{i=0}^{n}P(a_i)\,L_i}{$a_0,\dots,a_n$ tous différents}
+  \ligne{Polynômes de Lagrange}{L_i}{\prod_{\substack{j=0\\ j\neq i}}^{n}\frac{X-a_j}{a_i-a_j}}{$L_i(a_i)=1$, $L_i(a_j)=0$}
+  \ligne{Matrices élémentaires}{(E_{ij})}{M=\sum_{i=1}^{n}\sum_{j=1}^{p}m_{ij}\,E_{ij}}{$E_{ij}$ : un $1$ ligne $i$, colonne $j$}
+  \ligne{Base duale, formes coordonnées}{(e_1^*,\dots,e_n^*)}{\varphi=\sum_{i=1}^{n}\varphi(e_i)\,e_i^*}{$e_i^*(e_i)=1$, $e_i^*(e_j)=0$}
+  \ligne{Vecteur par la base duale}{x\in E}{x=\sum_{i=1}^{n}e_i^*(x)\,e_i}{$e_i^*(x)$ : coordonnée $i$ de $x$}
+  \motscles{base canonique, Taylor, Lagrange, interpolation, dual, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{projecteurs-associes}{Projecteurs d'une somme directe}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Règle}{Formule}{}
+  \ligne{Décomposer un vecteur}{}{x=\sum_{i=1}^{n}p_i(x)}{}
+  \ligne{Décomposer l'identité}{}{\sum_{i=1}^{n}p_i=\id_E}{}
+  \ligne{Même indice}{}{p_i\circ p_i=p_i}{}
+  \ligne{Indices différents}{}{p_i\circ p_j=0\quad(i\neq j)}{}
+  \avec{$E=\bigoplus_{k=1}^{n}E_k$ ; $p_i$ projection sur $E_i$ parallèlement à $\bigoplus_{k\neq i}E_k$.}
+  \motscles{famille de projecteurs, décomposition de l'identité}
+\end{fiche}
+
+\Rubrique{Produit scalaire, projection orthogonale}
+
+\begin{fiche}{produit-scalaire-formules}{Produit scalaire et norme}
+  \nature{formule}
+  \colonnes{Nom}{Relation}{Condition}
+  \ligne{Norme}{}{\norme{x}=\sqrt{\ps{x}{x}}}{}
+  \ligne{Carré d'une somme}{}{\norme{x\pm y}^2=\norme{x}^2+\norme{y}^2\pm2\ps{x}{y}}{}
+  \ligne{Somme de $p$ vecteurs}{}{\norme{\sum_{i=1}^{p}x_i}^2=\sum_{i=1}^{p}\norme{x_i}^2+2\sum_{1\leq i<j\leq p}\ps{x_i}{x_j}}{}
+  \ligne{Polarisation}{}{\ps{x}{y}=\frac14\left(\norme{x+y}^2-\norme{x-y}^2\right)}{}
+  \ligne{Parallélogramme}{}{\norme{x+y}^2+\norme{x-y}^2=2\norme{x}^2+2\norme{y}^2}{}
+  \ligne{Pythagore}{}{\norme{\sum_{i=1}^{p}x_i}^2=\sum_{i=1}^{p}\norme{x_i}^2}{$x_i$ deux à deux orthogonaux}
+  \ligne{Cauchy-Schwarz}{}{\abs{\ps{x}{y}}\leq\norme{x}\,\norme{y}}{égalité si et seulement si $x$ et $y$ sont liés}
+  \ligne{Inégalité triangulaire}{}{\bigl\lvert\norme{x}-\norme{y}\bigr\rvert\leq\norme{x+y}\leq\norme{x}+\norme{y}}{à droite, égalité si et seulement si l'un est multiple positif ou nul de l'autre}
+  \ligne{Angle}{}{\cos\theta=\frac{\ps{x}{y}}{\norme{x}\,\norme{y}}}{$x,y\neq0_E$, $\theta\in[0\,;\pi]$}
+  \avec{$E$ espace vectoriel réel, de dimension finie ou non ; vrai donc pour les vecteurs du plan et de l'espace.}
+  \voir{produit-scalaire-definition, integrale-cauchy-schwarz, espace-produit-scalaire}
+  \motscles{espace euclidien, préhilbertien, identités, norme associée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{base-orthonormee-formules}{Calculer dans une base orthonormée}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Coordonnées}{}{x=\sum_{i=1}^{n}\ps{e_i}{x}\,e_i}{}
+  \ligne{Produit scalaire}{}{\ps{x}{y}=\sum_{i=1}^{n}x_i\,y_i={}^{t}\!X\,Y}{}
+  \ligne{Norme}{}{\norme{x}^2=\sum_{i=1}^{n}x_i^2}{}
+  \ligne{Matrice de $f$}{}{m_{ij}=\ps{e_i}{f(e_j)}}{}
+  \avec{$(e_1,\dots,e_n)$ base orthonormée de $E$ ; $x_i=\ps{e_i}{x}$. D'une base orthonormée à une autre, la matrice de passage est orthogonale : $P^{-1}={}^{t}\!P$.}
+  \voir{matrice-orthogonale, base-orthonormee}
+  \motscles{composantes, espace euclidien, matrice dans une base orthonormée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{projection-orthogonale}{Projection orthogonale}
+  \nature{formule}
+  \colonnes{Sur}{Projeté de $x$, distance}{Précision}
+  \ligne{Projection sur F, base orthonormée}{F}{p(x)=\sum_{i=1}^{r}\ps{e_i}{x}\,e_i}{$(e_1,\dots,e_r)$ base orthonormée de $F$}
+  \ligne{Projection sur F, base orthogonale}{F}{p(x)=\sum_{i=1}^{r}\frac{\ps{u_i}{x}}{\norme{u_i}^2}\,u_i}{$(u_1,\dots,u_r)$ base orthogonale de $F$}
+  \ligne{Projection sur un hyperplan}{H=\Vect(n)^{\perp}}{p(x)=x-\frac{\ps{n}{x}}{\norme{n}^2}\,n}{$n$ normal à $H$}
+  \ligne{Distance à un sous-espace}{F}{d(x,F)=\min_{y\in F}\norme{x-y}=\norme{x-p(x)}}{atteinte en $p(x)$ seulement}
+  \ligne{Carré de la distance}{F}{d(x,F)^2=\norme{x}^2-\norme{p(x)}^2}{Pythagore}
+  \ligne{Distance à un hyperplan}{H=\Vect(n)^{\perp}}{d(x,H)=\frac{\abs{\ps{n}{x}}}{\norme{n}}}{}
+  \ligne{Matrice de la projection dans R^n}{F\subset\R^n}{\Mat(p)=A\,\bigl({}^{t}\!A\,A\bigr)^{-1}\,{}^{t}\!A}{colonnes de $A$ : une base de $F$}
+  \texte{$p(x)$ est le seul vecteur de $F$ tel que $x-p(x)$ soit orthogonal à $F$. Symétrie orthogonale : $s(x)=2\,p(x)-x$.}
+  \condition{$F$ de dimension finie $r$.}
+  \dessin[6cm]{Mathématiques/lineaire_projection_orthogonale}
+  \voir{projecteur, systeme-moindres-carres, espace-distance-point-plan}
+  \motscles{projeté orthogonal, meilleure approximation, plus courte distance, moindres carrés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orthogonal-sous-espace}{Orthogonal d'un sous-espace}
+  \nature{propriété}
+  \texte{$F^{\perp}$ : les vecteurs orthogonaux à tous ceux de $F$. C'est un sous-espace vectoriel.}
+  \colonnes{Relation}{Égalité}{Condition}
+  \ligne{Supplémentaire}{}{E=F\oplus F^{\perp}}{$F$ de dimension finie}
+  \ligne{Dimensions}{}{\dim F+\dim F^{\perp}=\dim E}{$E$ de dimension finie}
+  \ligne{Deux fois}{}{\bigl(F^{\perp}\bigr)^{\perp}=F}{$F$ de dimension finie}
+  \ligne{Somme}{}{(F+G)^{\perp}=F^{\perp}\cap G^{\perp}}{}
+  \ligne{Équations}{}{F=\Vect(u_1,\dots,u_p)\implies F^{\perp}:\ \ps{u_i}{x}=0,\ i\in\intervalle{1}{p}}{}
+  \motscles{supplémentaire orthogonal, perp, vecteur normal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{famille-orthogonale}{Famille orthogonale}
+  \nature{propriété}
+  \texte{Des vecteurs non nuls, orthogonaux deux à deux, forment une famille libre. S'il y en a $n=\dim E$, c'est une base.}
+  \texte{Tout espace euclidien a une base orthonormée, et toute famille orthonormée se complète en une telle base.}
+  \voir{gram-schmidt}
+  \motscles{libre, orthogonaux deux à deux, base orthonormée incomplète}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{produit-scalaire-definition}{Produit scalaire}
+  \nature{définition}
+  \texte{Forme $(x,y)\mapsto\ps{x}{y}$ de $E\times E$ dans $\R$, linéaire en chaque variable, symétrique, et telle que $\ps{x}{x}>0$ pour tout $x\neq0_E$. Usuels :}
+  \colonnes{Espace}{Produit scalaire}{Condition}
+  \ligne{Produit scalaire usuel de R^n}{\R^n}{\ps{x}{y}=\sum_{i=1}^{n}x_i\,y_i}{}
+  \ligne{Produit scalaire de matrices}{\mathcal{M}_{n,p}(\R)}{\ps{A}{B}=\tr\bigl({}^{t}\!A\,B\bigr)=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{ij}\,b_{ij}}{}
+  \ligne{Produit scalaire de fonctions}{\mathcal{C}^0([a,b],\R)}{\ps{f}{g}=\int_a^bf(t)\,g(t)\,\dd t}{$a<b$}
+  \ligne{Produit scalaire à poids}{\R[X]}{\ps{P}{Q}=\int_IP(t)\,Q(t)\,w(t)\,\dd t}{$w>0$ continue sur l'intervalle $I$, $\int_I\abs{t}^kw(t)\,\dd t$ finies}
+  \texte{$E$ est alors un espace préhilbertien réel, euclidien s'il est de dimension finie. $x$ et $y$ orthogonaux : $\ps{x}{y}=0$.}
+  \motscles{bilinéaire, symétrique, définie positive, euclidien, orthogonaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{base-orthonormee}{Famille orthonormée, base orthonormée}
+  \nature{définition}
+  \texte{Vecteurs unitaires, orthogonaux deux à deux :}
+  \formule{\ps{e_i}{e_j}=\delta_{ij}=\begin{cases}1&\text{si }i=j\\0&\text{sinon}\end{cases}}
+  \texte{Orthogonale : seulement $\ps{e_i}{e_j}=0$ pour $i\neq j$.}
+  \motscles{orthonormale, unitaire, Kronecker, bon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gram-schmidt}{Orthonormaliser une base : Gram-Schmidt}
+  \nature{méthode}
+  \texte{À chaque vecteur, retirer sa projection sur les précédents, puis diviser par la norme :}
+  \formule{v_k=u_k-\sum_{i=1}^{k-1}\frac{\ps{v_i}{u_k}}{\norme{v_i}^2}\,v_i}
+  \formule{e_k=\frac{v_k}{\norme{v_k}}}
+  \texte{À chaque étape, $\Vect(e_1,\dots,e_k)=\Vect(u_1,\dots,u_k)$. Dans $\R^3$ :}
+  \formule{\begin{array}{c|c|c}u_1=(1,1,0)&u_2=(1,0,1)&u_3=(0,1,1)\\ \hline \vphantom{\Bigg|}v_1=(1,1,0)&v_2=\left(\dfrac12,-\dfrac12,1\right)&v_3=\left(-\dfrac23,\dfrac23,\dfrac23\right)\end{array}}
+  \condition{$(u_1,\dots,u_p)$ libre.}
+  \dessin[12.5cm]{Mathématiques/lineaire_gram_schmidt}
+  \voir{projection-orthogonale}
+  \motscles{orthonormalisation, base orthonormée, factorisation QR, orthogonaliser}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-distance-sous-espace}{Minimiser une intégrale par une projection}
+  \nature{méthode}
+  \texte{Y lire le carré d'une distance : ici de $t^2$ au sous-espace des $a\,t+b$, avec $\ps{f}{g}=\int_0^1f(t)\,g(t)\,\dd t$. Écrire que $t^2-a\,t-b$ est orthogonal à $1$ et à $t$.}
+  \formule{\begin{cases}\int_0^1(t^2-a\,t-b)\,\dd t=0\\[3pt] \int_0^1(t^2-a\,t-b)\,t\,\dd t=0\end{cases}\iff\ a=1,\ b=-\frac16}
+  \formule{\min_{a,b}\int_0^1(t^2-a\,t-b)^2\,\dd t=\frac{1}{180}}
+  \voir{projection-orthogonale}
+  \motscles{borne inférieure, moindres carrés, meilleure approximation, distance}
+  \ajout
+\end{fiche}
+
+\Rubrique{Familles, bases, dimension}
+
+\begin{fiche}{base-extraite}{Théorème de la base extraite}
+  \nature{théorème}
+  \texte{De toute famille génératrice finie de $E$, on peut extraire une base : on retire un à un les vecteurs qui dépendent des autres.}
+  \motscles{extraire une base, famille génératrice}
+\end{fiche}
+
+\begin{fiche}{base-incomplete}{Théorème de la base incomplète}
+  \nature{théorème}
+  \texte{Toute famille libre se complète en une base, avec des vecteurs pris, si on veut, dans une famille génératrice donnée : la base canonique par exemple.}
+  \condition{$E$ de dimension finie.}
+  \motscles{compléter en une base, famille libre}
+\end{fiche}
+
+\begin{fiche}{dimension-theoreme}{Toutes les bases ont la même taille}
+  \nature{théorème}
+  \texte{Dans un espace de dimension finie, toutes les bases ont le même nombre de vecteurs.}
+  \motscles{théorème de la dimension, cardinal d'une base}
+\end{fiche}
+
+\begin{fiche}{dimension-cardinal-familles}{Taille des familles}
+  \nature{propriété}
+  \colonnes{Famille de $p$ vecteurs}{Conséquence}{}
+  \ligne{Libre}{}{p\leq n}{}
+  \ligne{Génératrice}{}{p\geq n}{}
+  \ligne{De taille $n$}{}{\text{libre}\iff\text{génératrice}\iff\text{base}}{}
+  \texte{Avec exactement $n$ vecteurs, une seule des deux propriétés suffit donc.}
+  \avec{$n=\dim E$ finie.}
+  \motscles{cardinal, nombre de vecteurs, montrer une base}
+\end{fiche}
+
+\begin{fiche}{rang-famille-proprietes}{Rang et nature d'une famille}
+  \nature{propriété}
+  \colonnes{Famille}{Critère}{}
+  \ligne{Libre}{}{\rg(u_1,\dots,u_p)=p}{}
+  \ligne{Génératrice}{}{\rg(u_1,\dots,u_p)=n}{}
+  \ligne{Par la matrice}{}{\rg(u_1,\dots,u_p)=\rg\bigl(\Mat_{\mathcal{B}}(u_1,\dots,u_p)\bigr)}{}
+  \avec{$n=\dim E$ ; la matrice a pour colonnes les coordonnées des $u_j$ dans une base $\mathcal{B}$ quelconque.}
+  \motscles{matrice d'une famille, pivot, libre, génératrice}
+\end{fiche}
+
+\begin{fiche}{base-determinant}{Reconnaître une base par le déterminant}
+  \nature{propriété}
+  \formule{(u_1,\dots,u_n)\ \text{base de}\ E\iff \det M\neq0\iff M\ \text{inversible}}
+  \avec{$n=\dim E$ ; $M$ matrice carrée des coordonnées des $u_j$, en colonnes, dans une base quelconque de $E$.}
+  \motscles{déterminant, inversibilité, matrice d'une famille}
+\end{fiche}
+
+\begin{fiche}{famille-decomposition}{Existence et unicité de la décomposition}
+  \nature{propriété}
+  \colonnes{Famille}{Décomposition $x=\sum_{i=1}^{p}\lambda_i\,u_i$}{}
+  \ligne{Famille génératrice}{\text{génératrice}}{\forall x\in E\quad \text{au moins une}}{}
+  \ligne{Famille libre}{\text{libre}}{\forall x\in\Vect(u_1,\dots,u_p)\quad \text{une et une seule}}{}
+  \ligne{Base}{\text{base}}{\forall x\in E\quad \text{une et une seule}}{}
+  \texte{Avec une famille libre, on peut donc identifier les coefficients de deux combinaisons égales.}
+  \motscles{caractérisation, unicité, identification}
+\end{fiche}
+
+\begin{fiche}{famille-liee-caracterisation}{Reconnaître une famille liée}
+  \nature{propriété}
+  \texte{Pour $p\geq2$ : l'un au moins des vecteurs est combinaison linéaire des autres, pas forcément chacun d'eux.}
+  \texte{Cas immédiats : le vecteur nul en fait partie ; deux vecteurs sont colinéaires ; il y a plus de $\dim E$ vecteurs.}
+  \motscles{linéairement dépendants, colinéaires, vecteur nul}
+\end{fiche}
+
+\begin{fiche}{famille-libre-regles}{Ajouter, retirer un vecteur}
+  \nature{propriété}
+  \texte{Un vecteur seul est libre si et seulement s'il n'est pas nul ; deux vecteurs, s'ils ne sont pas colinéaires.}
+  \texte{Une partie d'une famille libre est libre. Ajouter des vecteurs à une famille liée la laisse liée, à une famille génératrice la laisse génératrice.}
+  \formule{(u_1,\dots,u_p,u)\ \text{libre}\iff u\notin\Vect(u_1,\dots,u_p)}
+  \condition{$(u_1,\dots,u_p)$ libre, pour la dernière règle.}
+  \motscles{sous-famille, sur-famille, famille à un vecteur, famille à deux vecteurs}
+\end{fiche}
+
+\begin{fiche}{famille-libre-exemples}{Familles libres usuelles}
+  \nature{propriété}
+  \texte{-- Polynômes non nuls de degrés tous différents.}
+  \texte{-- Fonctions $x\mapsto\e^{a_i\,x}$, avec des $a_i$ tous différents.}
+  \texte{-- Vecteurs non nuls deux à deux orthogonaux, dans un espace muni d'un produit scalaire.}
+  \texte{-- Vecteurs propres associés à des valeurs propres toutes différentes.}
+  \texte{-- Colonnes non nulles d'une matrice échelonnée en colonnes.}
+  \motscles{degrés échelonnés, exponentielles, orthogonaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sous-espace-engendre-operations}{Opérations qui ne changent pas Vect}
+  \nature{propriété}
+  \texte{$\Vect(u_1,\dots,u_p)$ reste le même quand on :}
+  \texte{-- change l'ordre des vecteurs ;}
+  \texte{-- multiplie l'un d'eux par un scalaire non nul ;}
+  \texte{-- ajoute à l'un une combinaison linéaire des autres ;}
+  \texte{-- ajoute à la famille, ou en retire, un vecteur combinaison linéaire des autres.}
+  \texte{C'est ce qui justifie le pivot de Gauss sur les colonnes.}
+  \motscles{opérations élémentaires, permutation, pivot, simplifier une famille}
+\end{fiche}
+
+\begin{fiche}{combinaison-lineaire}{Famille et combinaison linéaire}
+  \nature{définition}
+  \texte{Une famille de $p$ vecteurs de $E$ est un $p$-uplet $(u_1,\dots,u_p)\in E^p$ : l'ordre compte, les répétitions sont permises.}
+  \formule{u=\sum_{i=1}^{p}\lambda_i\,u_i=\lambda_1\,u_1+\cdots+\lambda_p\,u_p}
+  \avec{$\lambda_1,\dots,\lambda_p\in\K$ coefficients de la combinaison.}
+  \motscles{famille de vecteurs, coefficients, uplet}
+\end{fiche}
+
+\begin{fiche}{famille-generatrice}{Famille génératrice}
+  \nature{définition}
+  \texte{Tout vecteur de $E$ est combinaison linéaire des $u_i$.}
+  \formule{E=\Vect(u_1,\dots,u_p)}
+  \formule{\forall x\in E\quad \exists(\lambda_1,\dots,\lambda_p)\in\K^p\quad x=\sum_{i=1}^{p}\lambda_i\,u_i}
+  \motscles{engendre, existence de la décomposition}
+\end{fiche}
+
+\begin{fiche}{famille-libre}{Famille libre, famille liée}
+  \nature{définition}
+  \texte{\textbf{Libre}, ou vecteurs linéairement indépendants : seule la combinaison à coefficients tous nuls donne $0_E$.}
+  \formule{\sum_{i=1}^{p}\lambda_i\,u_i=0_E\implies \lambda_1=\cdots=\lambda_p=0}
+  \texte{\textbf{Liée} : non libre. Il existe $\lambda_1,\dots,\lambda_p$ non tous nuls avec $\sum_{i=1}^{p}\lambda_i\,u_i=0_E$.}
+  \texte{Trois vecteurs : liés s'ils sont dans un même plan, libres sinon.}
+  \dessin{Mathématiques/lineaire_libre_liee}
+  \motscles{linéairement indépendants, linéairement dépendants, relation de liaison, coplanaires}
+\end{fiche}
+
+\begin{fiche}{base-coordonnees}{Base et coordonnées}
+  \nature{définition}
+  \texte{Une base est une famille à la fois libre et génératrice. Les coordonnées de $x$ sont les coefficients de sa décomposition :}
+  \formule{x=\sum_{i=1}^{n}x_i\,e_i}
+  \formule{X=\Mat_{\mathcal{B}}(x)=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}}
+  \avec{$\mathcal{B}=(e_1,\dots,e_n)$ base de $E$ ; $x_i$ coordonnées de $x$ dans $\mathcal{B}$.}
+  \motscles{libre et génératrice, composantes, matrice colonne}
+\end{fiche}
+
+\begin{fiche}{dimension-definition}{Dimension}
+  \nature{définition}
+  \texte{$E$ est de dimension finie s'il a une famille génératrice finie. Sa dimension est le nombre de vecteurs d'une base quelconque.}
+  \formule{\dim E=\card\mathcal{B}}
+  \texte{Dimension $0$ : $\{0_E\}$. Dimension $1$ : droite vectorielle. Dimension $2$ : plan vectoriel.}
+  \voir{dimension-theoreme}
+  \motscles{dim, dimension finie, droite, plan}
+\end{fiche}
+
+\begin{fiche}{rang-famille}{Rang d'une famille}
+  \nature{définition}
+  \texte{Dimension de l'espace qu'elle engendre.}
+  \formule{\rg(u_1,\dots,u_p)=\dim\Vect(u_1,\dots,u_p)}
+  \voir{rang-relations}
+  \motscles{rg, rang d'une famille de vecteurs}
+\end{fiche}
+
+\Rubrique{Espaces, sous-espaces, sommes}
+
+\begin{fiche}{sous-espace-caracterisation}{Reconnaître un sous-espace vectoriel}
+  \nature{propriété}
+  \formule{F\ \text{sous-espace de}\ E\iff\begin{cases}F\subset E\ \text{et}\ 0_E\in F\\ \forall x,y\in F\quad \forall\lambda\in\K\quad \lambda\,x+y\in F\end{cases}}
+  \texte{Encore plus court : écrire $F$ comme un $\Vect$, un noyau, une image ou une intersection de sous-espaces.}
+  \motscles{sev, caractérisation, stable par combinaison linéaire, montrer que}
+\end{fiche}
+
+\begin{fiche}{sous-espace-intersection}{Intersection et réunion}
+  \nature{propriété}
+  \texte{Une intersection de sous-espaces, même en nombre infini, est un sous-espace vectoriel.}
+  \texte{La réunion $F\cup G$ n'en est un que si $F\subset G$ ou $G\subset F$ ; le plus petit sous-espace qui la contient est $F+G$.}
+  \motscles{intersection, union, sous-espaces}
+\end{fiche}
+
+\begin{fiche}{dimension-sous-espace}{Dimension d'un sous-espace}
+  \nature{propriété}
+  \formule{F\subset E\implies \dim F\leq\dim E}
+  \formule{F\subset G\ \text{ et }\ \dim F=\dim G\implies F=G}
+  \condition{$E$ de dimension finie ; $F$ et $G$ sous-espaces de $E$.}
+  \motscles{inclusion, égalité de sous-espaces, montrer F = G}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{somme-directe-caracterisation}{Reconnaître une somme directe}
+  \nature{propriété}
+  \texte{Il suffit que le vecteur nul n'ait qu'une décomposition :}
+  \formule{\sum_{i=1}^{p}x_i=0_E\ \text{ avec } x_i\in F_i\implies x_1=\cdots=x_p=0_E}
+  \texte{\textbf{Deux} sous-espaces : $F\cap G=\{0_E\}$.}
+  \texte{\textbf{Trois ou plus} : des intersections nulles deux à deux ne suffisent pas, comme trois droites d'un plan ; il faut}
+  \formule{\forall i\in\intervalle{2}{p}\quad F_i\cap\sum_{k=1}^{i-1}F_k=\{0_E\}}
+  \texte{En dimension finie : la somme est directe si et seulement si}
+  \formule{\dim\sum_{i=1}^{p}F_i=\sum_{i=1}^{p}\dim F_i}
+  \motscles{caractérisation, intersection nulle, unicité}
+\end{fiche}
+
+\begin{fiche}{sous-espaces-supplementaires-dimension-finie}{Supplémentaires en dimension finie}
+  \nature{propriété}
+  \texte{Tout sous-espace $F$ a au moins un supplémentaire ; il en a une infinité si $F\neq\{0_E\}$ et $F\neq E$, tous de même dimension.}
+  \texte{$E=F\oplus G$ dès que deux de ces trois conditions sont vraies :}
+  \colonnes{Condition}{Égalité}{}
+  \ligne{Intersection nulle}{}{F\cap G=\{0_E\}}{}
+  \ligne{Somme totale}{}{F+G=E}{}
+  \ligne{Dimensions}{}{\dim F+\dim G=\dim E}{}
+  \condition{$E$ de dimension finie.}
+  \motscles{existence d'un supplémentaire, dimension, critère}
+\end{fiche}
+
+\begin{fiche}{base-adaptee-propriete}{Recoller des bases}
+  \nature{propriété}
+  \texte{Si $E=F\oplus G$, une base de $F$ suivie d'une base de $G$ est une base de $E$. De même pour $E=F_1\oplus\cdots\oplus F_r$.}
+  \texte{Réciproquement, couper une base de $E$ en paquets donne des sous-espaces dont la somme directe est $E$.}
+  \condition{$E$ de dimension finie.}
+  \motscles{juxtaposition, somme directe, réunion de bases}
+\end{fiche}
+
+\begin{fiche}{hyperplan-caracterisation}{Reconnaître un hyperplan}
+  \nature{propriété}
+  \texte{$H$ est un hyperplan si et seulement si c'est le noyau d'une forme linéaire $\varphi$ non nulle ; elle est définie à un facteur non nul près.}
+  \formule{H=\Ker\varphi}
+  \texte{En dimension finie $n$ : si et seulement si $\dim H=n-1$. Son équation dans une base :}
+  \formule{\sum_{i=1}^{n}a_i\,x_i=0}
+  \avec{$\varphi\in\mathcal{L}(E,\K)$ ; $a_i=\varphi(e_i)$, non tous nuls ; $x_i$ coordonnées de $x$.}
+  \motscles{noyau d'une forme linéaire, équation cartésienne, dimension n-1}
+\end{fiche}
+
+\begin{fiche}{hyperplans-intersection}{Intersection d'hyperplans}
+  \nature{propriété}
+  \texte{L'intersection de $p$ hyperplans est de dimension au moins $n-p$, et exactement $n-p$ si et seulement si leurs formes linéaires sont indépendantes.}
+  \texte{Réciproquement, tout sous-espace de dimension $n-p$ est l'intersection de $p$ hyperplans : $p$ équations indépendantes le décrivent.}
+  \condition{$\dim E=n$ ; $1\leq p\leq n$.}
+  \voir{rang-relations}
+  \motscles{système d'équations, équations cartésiennes, nombre d'équations}
+\end{fiche}
+
+\begin{fiche}{espace-vectoriel-calcul}{Produit nul, opposé}
+  \nature{propriété}
+  \formule{\lambda\,x=0_E\iff \lambda=0\ \text{ ou }\ x=0_E}
+  \formule{(-1)\,x=-x}
+  \motscles{règles de calcul, simplifier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{espace-vectoriel-definition}{Espace vectoriel}
+  \nature{définition}
+  \texte{Ensemble $E$ où l'on additionne les éléments et où on les multiplie par un scalaire, sans sortir de $E$, avec les règles :}
+  \colonnes{Règle}{Égalité}{}
+  \ligne{Commutativité}{}{x+y=y+x}{}
+  \ligne{Associativité}{}{(x+y)+z=x+(y+z)}{}
+  \ligne{Vecteur nul}{}{x+0_E=x}{}
+  \ligne{Opposé}{}{x+(-x)=0_E}{}
+  \ligne{Scalaire sur une somme}{}{\lambda\,(x+y)=\lambda\,x+\lambda\,y}{}
+  \ligne{Somme de scalaires}{}{(\lambda+\mu)\,x=\lambda\,x+\mu\,x}{}
+  \ligne{Produit de scalaires}{}{\lambda\,(\mu\,x)=(\lambda\,\mu)\,x}{}
+  \ligne{Unité}{}{1\,x=x}{}
+  \avec{$x,y,z$ vecteurs de $E$ ; $\lambda,\mu$ scalaires de $\K$, avec $\K=\R$ ou $\C$ ; $0_E$ vecteur nul ; $-x$ opposé de $x$.}
+  \motscles{axiomes, loi interne, loi externe, distributivité, scalaire}
+\end{fiche}
+
+\begin{fiche}{sous-espace-vectoriel}{Sous-espace vectoriel}
+  \nature{définition}
+  \texte{Partie $F$ de $E$ non vide, stable par somme et par produit par un scalaire :}
+  \formule{\forall x,y\in F\quad x+y\in F}
+  \formule{\forall x\in F\quad \forall\lambda\in\K\quad \lambda\,x\in F}
+  \texte{$\{0_E\}$ et $E$ en sont toujours.}
+  \motscles{sev, partie stable}
+\end{fiche}
+
+\begin{fiche}{sous-espace-engendre}{Sous-espace engendré}
+  \nature{définition}
+  \texte{Toutes les combinaisons linéaires des $u_i$, soit le plus petit sous-espace qui les contient.}
+  \formule{\Vect(u_1,\dots,u_p)=\left\{\sum_{i=1}^{p}\lambda_i\,u_i\ \middle|\ \lambda_1,\dots,\lambda_p\in\K\right\}}
+  \texte{$\Vect(0_E)=\{0_E\}$. Droite vectorielle : $\Vect(u)$ avec $u\neq0_E$. Plan vectoriel : $\Vect(u,v)$ avec $u$ et $v$ non colinéaires.}
+  \dessin{Mathématiques/lineaire_droite_plan}
+  \motscles{Vect, droite vectorielle, plan vectoriel, vecteur directeur}
+\end{fiche}
+
+\begin{fiche}{somme-sous-espaces}{Somme, somme directe}
+  \nature{définition}
+  \formule{\sum_{i=1}^{p}F_i=F_1+\cdots+F_p=\left\{\sum_{i=1}^{p}x_i\ \middle|\ x_1\in F_1,\dots,x_p\in F_p\right\}}
+  \texte{La somme est \textbf{directe} si la décomposition $x=x_1+\cdots+x_p$, avec $x_i\in F_i$, est unique pour chaque $x$ de la somme. On écrit alors}
+  \formule{\bigoplus_{i=1}^{p}F_i=F_1\oplus\cdots\oplus F_p}
+  \motscles{somme de sous-espaces, unicité de la décomposition, plus dans un rond}
+\end{fiche}
+
+\begin{fiche}{sous-espaces-supplementaires}{Sous-espaces supplémentaires}
+  \nature{définition}
+  \texte{$E=F\oplus G$ : tout vecteur se partage d'une seule façon entre $F$ et $G$.}
+  \formule{E=F+G\ \text{ et }\ F\cap G=\{0_E\}}
+  \formule{\forall x\in E\quad \exists!\,(x_1,x_2)\in F\times G\quad x=x_1+x_2}
+  \texte{À ne pas confondre avec le complémentaire, qui n'est pas un sous-espace.}
+  \dessin{Mathématiques/lineaire_supplementaires}
+  \motscles{somme directe, décomposition, complémentaire}
+\end{fiche}
+
+\begin{fiche}{base-adaptee}{Base adaptée}
+  \nature{définition}
+  \texte{Base de $E$ formée d'une base de $F$ suivie d'une base de $G$, quand $E=F\oplus G$ :}
+  \formule{(\underbrace{e_1,\dots,e_p}_{\text{base de }F},\underbrace{e_{p+1},\dots,e_n}_{\text{base de }G})}
+  \motscles{adaptée à une somme directe, recoller}
+\end{fiche}
+
+\begin{fiche}{hyperplan}{Hyperplan}
+  \nature{définition}
+  \texte{Sous-espace $H$ qui a une droite pour supplémentaire :}
+  \formule{E=H\oplus\Vect(u)}
+  \texte{Tout vecteur $u\notin H$ convient. Une droite de $\R^2$, un plan de $\R^3$, passant par l'origine.}
+  \motscles{supplémentaire d'une droite, plan, droite}
+\end{fiche}
+
+\begin{fiche}{espace-vectoriel-exemples}{Ce qui est un espace vectoriel, ce qui n'en est pas}
+  \nature{méthode}
+  \texte{\textbf{Oui} : $\K^n$, $\K_n[X]$, $\K[X]$, $\mathcal{M}_{n,p}(\K)$, suites, fonctions d'un intervalle dans $\K$, fonctions continues, solutions d'une équation linéaire \textbf{homogène}.}
+  \texte{\textbf{Non} : solutions d'une équation avec second membre non nul, polynômes de degré exactement $n\geq1$, matrices inversibles. Le plus rapide : le vecteur nul n'y est pas.}
+  \motscles{exemples, polynômes, matrices, suites, fonctions, référence}
+  \ajout
+\end{fiche}
+
+\Rubrique{Applications linéaires}
+
+\begin{fiche}{theoreme-du-rang}{Théorème du rang}
+  \nature{théorème}
+  \formule{\dim E=\dim\Ker f+\underbrace{\dim\Img f}_{\rg f}}
+  \condition{$E$ de dimension finie ; $F$ quelconque.}
+  \texte{De plus, $f$ est une bijection de tout supplémentaire de $\Ker f$ sur $\Img f$.}
+  \motscles{formule du rang, noyau, image, dimension}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-bijective-dimension-finie}{Injective, surjective, bijective}
+  \nature{théorème}
+  \formule{f\ \text{injective}\iff f\ \text{surjective}\iff f\ \text{bijective}}
+  \condition{$f$ endomorphisme de $E$ de dimension finie ; plus généralement $\dim E=\dim F$ finie.}
+  \texte{Alors $f\circ g=\id_E$ suffit pour avoir $g=f^{-1}$, si $f$ et $g$ sont des endomorphismes de $E$.}
+  \texte{Faux en dimension infinie : la dérivation de $\K[X]$ est surjective, pas injective.}
+  \motscles{endomorphisme, équivalence, inverse à droite}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-base}{Fixée par l'image d'une base}
+  \nature{théorème}
+  \texte{Quels que soient les vecteurs $v_1,\dots,v_p$ de $F$, il existe une application linéaire et une seule avec $f(e_j)=v_j$ pour tout $j$ :}
+  \formule{f\left(\sum_{j=1}^{p}x_j\,e_j\right)=\sum_{j=1}^{p}x_j\,v_j}
+  \texte{Deux applications linéaires égales sur une base sont donc égales partout.}
+  \avec{$(e_1,\dots,e_p)$ base de $E$.}
+  \motscles{image d'une base, unicité, égalité de deux applications}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{application-lineaire-injective}{Injectivité}
+  \nature{propriété}
+  \formule{f\ \text{injective}\iff \Ker f=\{0_E\}}
+  \texte{Elle transforme alors toute famille libre en famille libre.}
+  \motscles{noyau nul, injection, famille libre}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-surjective}{Surjectivité}
+  \nature{propriété}
+  \formule{f\ \text{surjective}\iff \Img f=F\iff \rg f=\dim F}
+  \condition{$F$ de dimension finie, pour la dernière équivalence.}
+  \texte{Elle transforme alors toute famille génératrice de $E$ en famille génératrice de $F$.}
+  \motscles{image, surjection, rang}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-isomorphisme}{Isomorphisme et bases}
+  \nature{propriété}
+  \texte{$f$ est un isomorphisme si et seulement si elle transforme une base de $E$ en une base de $F$ ; elle le fait alors pour toute base.}
+  \texte{Sa réciproque est linéaire, et $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.}
+  \texte{En dimension finie, $E$ et $F$ sont isomorphes si et seulement si $\dim E=\dim F$ ; tout espace de dimension $n$ est isomorphe à $\K^n$.}
+  \motscles{image d'une base, réciproque, isomorphes, bijection}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-image-generatrice}{Image et famille génératrice}
+  \nature{propriété}
+  \formule{E=\Vect(e_1,\dots,e_p)\implies\Img f=\Vect\bigl(f(e_1),\dots,f(e_p)\bigr)}
+  \texte{L'image est donc engendrée par les colonnes de la matrice de $f$.}
+  \motscles{image d'une base, colonnes de la matrice, trouver l'image}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-composition}{Noyau et image d'une composée}
+  \nature{propriété}
+  \colonnes{Objet}{Relation}{}
+  \ligne{Noyau}{}{\Ker f\subset\Ker(g\circ f)}{}
+  \ligne{Image}{}{\Img(g\circ f)\subset\Img g}{}
+  \ligne{Composée nulle}{}{g\circ f=0\iff \Img f\subset\Ker g}{}
+  \voir{matrice-binome-de-newton}
+  \motscles{composée nulle, inclusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equation-lineaire}{Solutions d'une équation linéaire}
+  \nature{propriété}
+  \texte{$f(x)=b$ n'a aucune solution si $b\notin\Img f$ ; sinon, une solution particulière plus le noyau.}
+  \formule{f(x)=b\iff x=x_0+h\quad\text{avec}\quad h\in\Ker f}
+  \avec{$x_0$ une solution : $f(x_0)=b$.}
+  \texte{Même structure pour un système linéaire, une équation différentielle linéaire, une récurrence linéaire.}
+  \dessin{Mathématiques/lineaire_equation_lineaire}
+  \voir{systeme-structure-des-solutions}
+  \motscles{solution particulière, équation homogène, second membre, superposition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{noyaux-iteres}{Noyau et image d'un endomorphisme}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Leurs dimensions s'ajoutent à $\dim E$, mais ils ne sont pas toujours supplémentaires. En dimension finie :}
+  \formule{E=\Ker f\oplus\Img f\iff\Ker f\cap\Img f=\{0_E\}\iff\Ker f^2=\Ker f}
+  \texte{En général, une suite croît, l'autre décroît :}
+  \formule{\{0_E\}\subset\Ker f\subset\Ker f^2\subset\cdots}
+  \formule{E\supset\Img f\supset\Img f^2\supset\cdots}
+  \texte{Elles deviennent constantes au même rang $r\leq\dim E$, et $E=\Ker f^r\oplus\Img f^r$.}
+  \motscles{noyaux itérés, suite des noyaux, supplémentaires, Fitting}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{application-lineaire-definition}{Application linéaire}
+  \nature{définition}
+  \formule{\forall x,y\in E\quad \forall\lambda\in\K\quad f(\lambda\,x+y)=\lambda\,f(x)+f(y)}
+  \texte{On a alors $f(0_E)=0_F$ et}
+  \formule{f\left(\sum_{i=1}^{p}\lambda_i\,x_i\right)=\sum_{i=1}^{p}\lambda_i\,f(x_i)}
+  \texte{Exemples : dérivation, intégrale sur $[a,b]$, trace, transposition, $X\mapsto M\,X$.}
+  \avec{$E$ et $F$ espaces vectoriels sur le même $\K$ ; $\mathcal{L}(E,F)$ ensemble de ces applications, lui-même espace vectoriel.}
+  \motscles{linéarité, morphisme, L(E;F)}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-morphismes}{Endomorphisme, isomorphisme, automorphisme}
+  \nature{définition}
+  \texte{\textbf{Endomorphisme} : linéaire de $E$ dans $E$. Ensemble $\mathcal{L}(E)$.}
+  \texte{\textbf{Isomorphisme} : linéaire et bijectif.}
+  \texte{\textbf{Automorphisme} : endomorphisme bijectif. Ensemble $\mathrm{GL}(E)$.}
+  \texte{\textbf{Forme linéaire} : linéaire de $E$ dans $\K$. Ensemble $E^*$, dual de $E$.}
+  \motscles{groupe linéaire, forme linéaire, bijectif, vocabulaire}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-noyau}{Noyau}
+  \nature{définition}
+  \texte{Vecteurs de $E$ envoyés sur le vecteur nul ; sous-espace vectoriel de l'espace de \textbf{départ}.}
+  \formule{\Ker f=\{x\in E\mid f(x)=0_F\}=f^{-1}(\{0_F\})}
+  \formule{x\in\Ker f\iff f(x)=0_F}
+  \dessin{Mathématiques/lineaire_noyau_image}
+  \motscles{Ker, espace de départ, antécédents de zéro}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-image}{Image}
+  \nature{définition}
+  \texte{Toutes les valeurs prises ; sous-espace vectoriel de l'espace d'\textbf{arrivée}.}
+  \formule{\Img f=f(E)=\{f(x)\mid x\in E\}}
+  \formule{y\in\Img f\iff \exists x\in E\quad y=f(x)}
+  \motscles{Im, espace d'arrivée, valeurs prises}
+\end{fiche}
+
+\begin{fiche}{application-lineaire-rang}{Rang d'une application linéaire}
+  \nature{définition}
+  \texte{Dimension de son image, finie dès que $E$ ou $F$ est de dimension finie.}
+  \formule{\rg f=\dim\Img f}
+  \voir{rang-relations, theoreme-du-rang}
+  \motscles{rg, dimension de l'image}
+\end{fiche}
+
+\Rubrique{Matrices, stabilité}
+
+\begin{fiche}{matrices-equivalentes-theoreme}{Matrices de même rang}
+  \nature{théorème}
+  \texte{Deux matrices de même taille sont équivalentes, $M'=Q^{-1}\,M\,P$, si et seulement si elles ont même rang. Toute matrice de rang $r$ est équivalente à}
+  \formule{J_r=\left(\begin{array}{c|c}I_r&0\\ \hline 0&0\end{array}\right)}
+  \motscles{équivalentes, forme réduite, pivot de Gauss}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrices-semblables-invariants}{Ce que partagent deux matrices semblables}
+  \nature{propriété}
+  \texte{Même rang, même déterminant, même trace, même polynôme caractéristique, donc mêmes valeurs propres.}
+  \texte{La réciproque est fausse : $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ et $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont tout cela en commun sans être semblables.}
+  \motscles{invariants, similitude, contre-exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sous-espace-stable-exemples}{Sous-espaces toujours stables}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{$\{0_E\}$, $E$, $\Ker f$ et $\Img f$ sont stables par $f$.}
+  \texte{Si $f\circ g=g\circ f$, alors $\Ker g$ et $\Img g$ sont stables par $f$.}
+  \texte{Il suffit de vérifier $f(x)\in F$ sur une famille génératrice de $F$.}
+  \motscles{stabilité, endomorphismes qui commutent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{endomorphisme-induit-matrice}{Sous-espace stable et matrice par blocs}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Si $F$ est stable par $f$, dans une base de $F$ complétée en une base de $E$ :}
+  \formule{\Mat(f)=\left(\begin{array}{c|c}\Mat(f_F)&B\\ \hline 0&C\end{array}\right)}
+  \texte{Si $E=F\oplus G$ avec $F$ et $G$ stables, dans une base adaptée :}
+  \formule{\Mat(f)=\left(\begin{array}{c|c}\Mat(f_F)&0\\ \hline 0&\Mat(f_G)\end{array}\right)}
+  \avec{$f_F$ et $f_G$ endomorphismes induits ; $\Mat(f_F)$ carrée de taille $\dim F$ ; $B$ et $C$ quelconques.}
+  \voir{endomorphisme-determinant-trace}
+  \motscles{triangulaire par blocs, diagonale par blocs, base adaptée, morphisme induit}
+\end{fiche}
+
+\begin{fiche}{projecteur-caracterisation}{Reconnaître un projecteur, une symétrie}
+  \nature{propriété}
+  \colonnes{Pour $p$, $s$ linéaires}{Projecteur}{Symétrie}
+  \ligne{Se reconnaît à}{}{p\circ p=p}{$s\circ s=\id_E$}
+  \ligne{Vecteurs inchangés}{}{\Img p=\Ker(p-\id_E)}{$\Ker(s-\id_E)$}
+  \ligne{Parallèlement à}{}{\Ker p}{$\Ker(s+\id_E)$}
+  \ligne{Décomposition}{}{E=\Img p\oplus\Ker p}{$E=\Ker(s-\id_E)\oplus\Ker(s+\id_E)$}
+  \ligne{Inverse}{}{\text{aucun, sauf }p=\id_E}{$s^{-1}=s$}
+  \voir{projecteur-symetrie-formules}
+  \motscles{p rond p, s rond s, idempotent, involution, caractérisation}
+\end{fiche}
+
+\begin{fiche}{homothetie-commutant}{Ce qui commute avec tout}
+  \nature{propriété}
+  \texte{Un endomorphisme de $E$ commute avec tous les autres si et seulement si c'est une homothétie. De même, seules les matrices $\lambda\,I_n$ commutent avec toutes les matrices carrées de taille $n$.}
+  \motscles{homothétie, centre, matrice scalaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{application-lineaire-matrice}{Matrice d'une application linéaire}
+  \nature{définition}
+  \texte{Colonne $j$ : les coordonnées de $f(e_j)$ dans la base d'arrivée.}
+  \formule{f(e_j)=\sum_{i=1}^{n}m_{ij}\,c_i\qquad \begin{array}{c|cccc}&f(e_1)&f(e_2)&\cdots&f(e_p)\\ \hline c_1&m_{11}&m_{12}&\cdots&m_{1p}\\ c_2&m_{21}&m_{22}&\cdots&m_{2p}\\ \vdots&\vdots&\vdots&&\vdots\\ c_n&m_{n1}&m_{n2}&\cdots&m_{np}\end{array}}
+  \formule{M=\Mat_{\mathcal{B},\mathcal{C}}(f)=(m_{ij})\in\mathcal{M}_{n,p}(\K)}
+  \avec{$\mathcal{B}=(e_1,\dots,e_p)$ base de $E$ ; $\mathcal{C}=(c_1,\dots,c_n)$ base de $F$. Endomorphisme : une seule base, $\Mat_{\mathcal{B}}(f)$.}
+  \motscles{matrice représentative, colonnes, base d'arrivée}
+\end{fiche}
+
+\begin{fiche}{matrice-de-passage}{Matrice de passage}
+  \nature{définition}
+  \texte{Colonne $k$ : le nouveau vecteur $e'_k$ écrit dans l'ancienne base.}
+  \formule{e'_k=\sum_{j=1}^{n}a_{jk}\,e_j}
+  \formule{\begin{array}{c|cccc}&e'_1&e'_2&\cdots&e'_n\\ \hline e_1&a_{11}&a_{12}&\cdots&a_{1n}\\ e_2&a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&\vdots&&\vdots\\ e_n&a_{n1}&a_{n2}&\cdots&a_{nn}\end{array}}
+  \formule{P_{\mathcal{B}\to\mathcal{B}'}=(a_{jk})}
+  \avec{$\mathcal{B}=(e_1,\dots,e_n)$ ancienne base ; $\mathcal{B}'=(e'_1,\dots,e'_n)$ nouvelle base. Dessin : $e'_1=2\,e_1+e_2$, $e'_2=-e_1+e_2$, donc $P=\begin{pmatrix}2&-1\\1&1\end{pmatrix}$ ; $X=\begin{pmatrix}3\\3\end{pmatrix}$, $X'=\begin{pmatrix}2\\1\end{pmatrix}$.}
+  \dessin{Mathématiques/lineaire_deux_bases}
+  \voir{changement-de-base}
+  \motscles{ancienne base, nouvelle base, colonnes, coordonnées}
+\end{fiche}
+
+\begin{fiche}{matrices-semblables}{Matrices semblables}
+  \nature{définition}
+  \texte{$M$ et $M'$ représentent le même endomorphisme dans deux bases : il existe $P$ inversible telle que}
+  \formule{M'=P^{-1}\,M\,P}
+  \motscles{similitude, même endomorphisme}
+\end{fiche}
+
+\begin{fiche}{sous-espace-stable}{Sous-espace stable, endomorphisme induit}
+  \nature{définition}
+  \niveau{L2}
+  \texte{$F$ est stable par $f\in\mathcal{L}(E)$ si}
+  \formule{f(F)\subset F\qquad\text{soit}\qquad \forall x\in F\quad f(x)\in F}
+  \texte{L'endomorphisme induit est alors $f$ vu de $F$ dans $F$ : $f_F:F\to F$, $x\mapsto f(x)$.}
+  \motscles{stabilité, restriction, morphisme induit}
+\end{fiche}
+
+\begin{fiche}{projecteur}{Projecteur}
+  \nature{définition}
+  \texte{Projection sur $F$ parallèlement à $G$, avec $E=F\oplus G$ :}
+  \formule{x=x_1+x_2\implies p(x)=x_1}
+  \texte{$F$ est l'image de $p$, $G$ son noyau.}
+  \avec{$x_1\in F$, $x_2\in G$.}
+  \dessin{Mathématiques/lineaire_projecteur}
+  \voir{projecteur-symetrie-formules}
+  \motscles{projection, parallèlement à, projecteur associé}
+\end{fiche}
+
+\begin{fiche}{symetrie-vectorielle}{Symétrie}
+  \nature{définition}
+  \texte{Symétrie par rapport à $F$ parallèlement à $G$, avec $E=F\oplus G$ :}
+  \formule{x=x_1+x_2\implies s(x)=x_1-x_2}
+  \texte{$F$ : les vecteurs inchangés, $s(x)=x$. $G$ : les vecteurs retournés, $s(x)=-x$.}
+  \avec{$x_1\in F$, $x_2\in G$.}
+  \dessin{Mathématiques/lineaire_symetrie}
+  \voir{projecteur-symetrie-formules}
+  \motscles{invariants, parallèlement à}
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{technique-base-par-equations}{Base d'un sous-espace donné par des équations}
+  \nature{méthode}
+  \texte{Résoudre les équations, garder les inconnues libres comme paramètres, mettre chaque paramètre en facteur.}
+  \formule{x+y+z=0\iff(x,y,z)=y\,(-1,1,0)+z\,(-1,0,1)}
+  \formule{F=\Vect\bigl((-1,1,0),(-1,0,1)\bigr)\qquad \dim F=2}
+  \motscles{paramétrer, équation cartésienne, système homogène, trouver une base}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-equations-par-generateurs}{Équations d'un sous-espace engendré}
+  \nature{méthode}
+  \texte{Écrire que $(u_1,\dots,u_p,x)$ a le même rang que $(u_1,\dots,u_p)$ : par le pivot, les lignes sans pivot à gauche donnent les équations. Dans $\R^3$, avec deux vecteurs, un déterminant suffit.}
+  \formule{\Vect\bigl((1,1,0),(0,1,1)\bigr)\ :\quad \begin{vmatrix}1&0&x\\1&1&y\\0&1&z\end{vmatrix}=x-y+z=0}
+  \motscles{équation cartésienne, plan, pivot, déterminant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-famille-libre-fonctions}{Montrer que des fonctions sont libres}
+  \nature{méthode}
+  \texte{Écrire la combinaison nulle, puis choisir des valeurs de $x$ ; sinon, dériver, ou diviser par le terme dominant et passer à la limite.}
+  \formule{\forall x\in\R\quad a\sin x+b\cos x+c=0}
+  \formule{x=0:\ b+c=0\qquad x=\pi:\ -b+c=0\qquad x=\frac{\pi}{2}:\ a+c=0}
+  \texte{Donc $a=b=c=0$ : la famille $(\sin,\cos,1)$ est libre.}
+  \motscles{évaluer, indépendance linéaire, combinaison nulle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-noyau-image}{Noyau et image à partir de la matrice}
+  \nature{méthode}
+  \texte{Chercher les relations entre colonnes : chacune donne un vecteur du noyau. Le théorème du rang dit quand s'arrêter ; les colonnes indépendantes donnent l'image.}
+  \formule{M=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}\qquad C_1-2\,C_2+C_3=0}
+  \formule{\Ker M=\Vect\begin{pmatrix}1\\-2\\1\end{pmatrix}\qquad \Img M=\Vect\left(\begin{pmatrix}1\\4\\7\end{pmatrix},\begin{pmatrix}2\\5\\8\end{pmatrix}\right)}
+  \motscles{relation entre colonnes, trouver le noyau, trouver l'image}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-analyse-synthese}{Supplémentaires par analyse et synthèse}
+  \nature{méthode}
+  \texte{\textbf{Analyse} : supposer $x=x_1+x_2$, appliquer l'opération qui distingue $F$ de $G$, en tirer $x_1$ et $x_2$. \textbf{Synthèse} : vérifier qu'ils conviennent. Fonctions paires et impaires, en changeant $x$ en $-x$ :}
+  \formule{f(x)=\underbrace{\frac{f(x)+f(-x)}{2}}_{\text{paire}}+\underbrace{\frac{f(x)-f(-x)}{2}}_{\text{impaire}}\qquad \e^x=\ch x+\sh x}
+  \voir{matrice-partie-symetrique}
+  \motscles{somme directe, paire et impaire, décomposer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-matrice-endomorphisme-polynomes}{Matrice d'un endomorphisme de polynômes}
+  \nature{méthode}
+  \texte{Calculer l'image de $1$, $X$, $X^2$… et la ranger en colonnes. Exemple, $f(P)=(X+1)\,P'$ sur $\R_2[X]$ :}
+  \formule{f(1)=0\qquad f(X)=1+X\qquad f(X^2)=2X+2X^2}
+  \formule{\Mat(f)=\begin{pmatrix}0&1&0\\0&1&2\\0&0&2\end{pmatrix}}
+  \motscles{base canonique, polynômes, image de la base}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-identifier-projecteur}{Identifier un projecteur donné par sa matrice}
+  \nature{méthode}
+  \texte{Vérifier $M^2=M$, puis lire l'image dans les colonnes et résoudre $M\,X=0$ pour la direction. La trace donne le rang.}
+  \formule{M=\frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\qquad M^2=M\qquad \tr M=1}
+  \texte{Projection sur $\Vect(1,1,1)$, parallèlement au plan $x+y+z=0$.}
+  \motscles{matrice de projection, éléments caractéristiques, direction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-carre-nul}{Rang d'un endomorphisme de carré nul}
+  \nature{méthode}
+  \texte{Traduire $f\circ f=0$ en inclusion, puis passer aux dimensions par le théorème du rang.}
+  \formule{f\circ f=0\implies\Img f\subset\Ker f\implies\rg f\leq n-\rg f\implies\rg f\leq\frac{n}{2}}
+  \avec{$n=\dim E$ finie.}
+  \motscles{f rond f nul, inclusion, inégalité de rang}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-interpolation}{Polynôme passant par des points donnés}
+  \nature{méthode}
+  \texte{Existence et unicité sans calcul : $\K_n[X]\to\K^{n+1}$, $P\mapsto\bigl(P(a_0),\dots,P(a_n)\bigr)$ est linéaire et injective (un polynôme de degré au plus $n$ avec $n+1$ racines est nul), entre espaces de même dimension : elle est bijective.}
+  \formule{P(0)=1,\ P(1)=0,\ P(2)=3\ :\quad P=1\cdot\frac{(X-1)(X-2)}{2}+3\cdot\frac{X(X-1)}{2}=2X^2-3X+1}
+  \voir{base-decompositions}
+  \motscles{interpolation, Lagrange, isomorphisme, même dimension}
+  \ajout
+\end{fiche}

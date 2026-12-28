@@ -1,0 +1,478 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Équations différentielles}{Équations différentielles}{L1, L2}{}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{equadiff-usuelles}{1}{erreur}
+  \enonce{Solutions de $y'+a\,y=0$, avec $a$ et $\lambda$ constantes, $a\neq0$.}
+  \juste{y(t)=\lambda\,\e^{-at}}
+  \faux{y(t)=\lambda\,\e^{at}}{En dérivant, $y'=a\,y$ : c'est la solution de $y'-a\,y=0$.}
+  \faux{y(t)=\lambda+\e^{-at}}{La constante multiplie l'exponentielle. Ici, $y'+a\,y=a\,\lambda$, qui n'est pas nul en général.}
+  \faux{y(t)=\lambda\,\e^{-t/a}}{En dérivant, $y'=-\frac ya$ : c'est la solution de $a\,y'+y=0$.}
+  \indice{eqd_libre1_decroit}
+\end{exercice}
+\begin{exercice}{equadiff-usuelles}{1}{erreur}
+  \enonce{Solutions de $y''+\omega^2\,y=0$, avec $\omega>0$.}
+  \juste{y(t)=\lambda_1\cos(\omega t)+\lambda_2\sin(\omega t)}
+  \faux{y(t)=\lambda_1\,\e^{\omega t}+\lambda_2\,\e^{-\omega t}}{Ce sont les solutions de $y''-\omega^2\,y=0$. Le signe décide : oscillation ou exponentielles.}
+  \faux{y(t)=\lambda_1\cos(\omega^2t)+\lambda_2\sin(\omega^2t)}{Deux dérivées sortent $\omega^2$ : l'argument est $\omega t$, sans carré.}
+  \faux{y(t)=\lambda_1\,\lambda_2\cos(\omega t)\sin(\omega t)}{Une somme, pas un produit. Le produit oscille à $2\omega$ et n'a en fait qu'une seule constante.}
+  \indice{eqd_libre2_cos}
+\end{exercice}
+\begin{exercice}{equadiff-ordre-2-homogene}{1}{erreur}
+  \enonce{Équation caractéristique de $a\,y''+b\,y'+c\,y=0$, coefficients constants, $a\neq0$.}
+  \juste{a\,r^2+b\,r+c=0}
+  \faux{a\,r^2-b\,r+c=0}{Remplacer $y$ par $\e^{rt}$ : $b\,y'$ donne $+b\,r$.}
+  \faux{c\,r^2+b\,r+a=0}{$a$ et $c$ sont échangés : $a$ multiplie $y''$, donc $r^2$.}
+  \faux{r^2+b\,r+c=0}{Le coefficient $a$ de $y''$ a disparu.}
+\end{exercice}
+\begin{exercice}{equadiff-usuelles}{1}{erreur}
+  \enonce{Solutions de $a\,y''+b\,y'+c\,y=0$ quand $\Delta=0$, racine double $r$.}
+  \juste{y(t)=(\lambda_1+\lambda_2\,t)\,\e^{rt}}
+  \faux{y(t)=(\lambda_1+\lambda_2)\,\e^{rt}}{$\lambda_1+\lambda_2$ ne fait qu'une constante. Il en faut deux : le facteur $t$ manque.}
+  \faux{y(t)=\lambda_1\,\e^{rt}+\lambda_2\,\e^{-rt}}{$r$ est la seule racine : la seconde solution est $t\,\e^{rt}$, pas $\e^{-rt}$.}
+  \faux{y(t)=\lambda_1\cos(rt)+\lambda_2\sin(rt)}{Cosinus et sinus viennent de racines complexes, $\Delta<0$.}
+\end{exercice}
+\begin{exercice}{equadiff-premier-ordre-constant}{1}{erreur}
+  \enonce{Solution de $\tau\,y'+y=y_\infty$ avec $y(0)=y_0$ et $\tau>0$.}
+  \juste{y(t)=y_\infty+(y_0-y_\infty)\,\e^{-t/\tau}}
+  \faux{y(t)=y_0+(y_\infty-y_0)\,\e^{-t/\tau}}{À $t=0$, elle vaut $y_\infty$ : départ et arrivée sont échangés.}
+  \faux{y(t)=y_\infty+y_0\,\e^{-t/\tau}}{À $t=0$, elle vaut $y_\infty+y_0$ au lieu de $y_0$.}
+  \faux{y(t)=y_\infty+(y_0-y_\infty)\,\e^{t/\tau}}{Elle s'éloigne de $y_\infty$ au lieu d'y tendre.}
+  \faux{y(t)=y_\infty+(y_0-y_\infty)\,\e^{-\tau t}}{$\tau$ est une durée : l'exposant, sans dimension, est $-t/\tau$.}
+  \indice{eqd_charge_bonne}
+\end{exercice}
+\begin{exercice}{equadiff-usuelles}{1}{trou}
+  \enonce{Solutions de $y''-k^2\,y=0$, avec $k>0$.}
+  \formule{y(t)=\lambda_1\,\e^{kt}+\lambda_2\,\trou}
+  \juste{\e^{-kt}}
+  \faux{\e^{kt}}{Deux fois la même solution : il n'en reste qu'une, et il en faut deux.}
+  \faux{\e^{-k^2t}}{Les racines de $r^2-k^2=0$ sont $\pm k$, pas $\pm k^2$.}
+  \faux{t\,\e^{kt}}{Le facteur $t$ vient d'une racine double ; ici les racines sont distinctes.}
+  \indice{eqd_hyper_ch}
+\end{exercice}
+\begin{exercice}{equadiff-premier-ordre-constant}{1}{trou}
+  \enonce{$\tau\,y'+y=y_\infty$, partant de $y(0)=0$. Où en est-on à $t=\tau$ ?}
+  \formule{y(\tau)\approx\trou\;y_\infty}
+  \juste{0{,}63}
+  \faux{0{,}50}{La moitié est atteinte plus tôt, à $t=\tau\ln2\approx0{,}69\,\tau$.}
+  \faux{0{,}37}{$\e^{-1}\approx0{,}37$ : c'est ce qui reste à parcourir.}
+  \faux{0{,}95}{C'est la valeur à $t=3\,\tau$.}
+  \indice{eqd_charge_bonne}
+\end{exercice}
+\begin{exercice}{equadiff-usuelles}{1}{trou}
+  \enonce{Solutions de $y'+f(t)\,y=0$, où $F$ est une primitive de $f$.}
+  \formule{y(t)=\lambda\,\trou}
+  \juste{\e^{-F(t)}}
+  \faux{\e^{F(t)}}{En dérivant, $y'=f\,y$ : le signe est faux.}
+  \faux{\e^{-f(t)}}{L'exposant est une primitive de $f$, pas $f$ : dériver $-F$ redonne $-f$.}
+  \faux{\e^{-t\,f(t)}}{Vrai seulement si $f$ est constante.}
+\end{exercice}
+\begin{exercice}{equadiff-ordre-2-homogene}{1}{trou}
+  \enonce{Discriminant de $a\,r^2+b\,r+c=0$.}
+  \formule{\Delta=b^2-\trou}
+  \juste{4\,a\,c}
+  \faux{a\,c}{C'est le discriminant réduit, avec $b=2\,b'$ : $\Delta'=b'^2-a\,c$.}
+  \faux{2\,a\,c}{Les racines seraient fausses : essayer $r^2-3r+2$, de racines $1$ et $2$, où $\Delta=1$.}
+  \faux{4\,a\,b}{$c$ n'apparaîtrait nulle part, alors que les racines en dépendent.}
+\end{exercice}
+\begin{exercice}{equadiff-structure}{1}{trou}
+  \enonce{Solutions de $a\,y''+b\,y'+c\,y=0$, avec $a\neq0$ : elles forment un espace vectoriel.}
+  \formule{\text{dimension}=\trou}
+  \juste{2}
+  \faux{1}{C'est le cas à l'ordre $1$ : une droite vectorielle.}
+  \faux{3}{Trois coefficients, mais deux constantes seulement, fixées par $y(t_0)$ et $y'(t_0)$.}
+  \faux{\infty}{Il y a une infinité de solutions, toutes combinaisons de deux d'entre elles.}
+\end{exercice}
+\begin{exercice}{equadiff-premier-ordre-constant}{1}{homogene}
+  \enonce{$t$ et $\tau$ sont des durées, $y$ et $y_\infty$ des longueurs.}
+  \juste{\tau\,y'+y=y_\infty}
+  \faux{y'+\tau\,y=y_\infty}{$y'$ est une longueur par durée, $\tau\,y$ une longueur fois une durée.}
+  \faux{\tau\,y'+y=\frac{y_\infty}{\tau}}{À gauche une longueur, à droite une longueur par durée.}
+  \faux{y'+y=y_\infty}{$y'$, longueur par durée, ne s'ajoute pas à $y$, longueur : il manque $\tau$.}
+\end{exercice}
+\begin{exercice}{equadiff-oscillateur}{1}{homogene}
+  \enonce{$t$ est une durée, $\omega_0$ l'inverse d'une durée.}
+  \juste{y''+\omega_0^2\,y=0}
+  \faux{y''+\omega_0\,y=0}{$y''$ porte deux fois l'inverse d'une durée, $\omega_0\,y$ une seule : il faut $\omega_0^2$.}
+  \faux{y''+\omega_0^2\,y'=0}{Trois inverses de durée à droite du signe plus, deux à gauche.}
+  \faux{y'+\omega_0^2\,y=0}{$y'$ porte un inverse de durée, $\omega_0^2\,y$ en porte deux.}
+\end{exercice}
+\begin{exercice}{equadiff-usuelles}{1}{homogene}
+  \enonce{Solution de $y'+a\,y=b$. $t$ est une durée, $y$ et $\lambda$ des longueurs, $a$ l'inverse d'une durée, $b$ une longueur par durée.}
+  \juste{y(t)=\lambda\,\e^{-at}+\frac ba}
+  \faux{y(t)=\lambda\,\e^{-a}+\frac ba}{L'exposant doit être sans dimension : $a\,t$, pas $a$ seul.}
+  \faux{y(t)=\lambda\,\e^{-at}+b}{$b$ est une longueur par durée : elle ne s'ajoute pas à une longueur.}
+  \faux{y(t)=\lambda\,\e^{-at}+a\,b}{$a\,b$ est une longueur divisée par le carré d'une durée. Il faut diviser par $a$.}
+\end{exercice}
+\begin{exercice}{equadiff-oscillateur}{1}{homogene}
+  \enonce{Oscillateur. $y_0$ est la longueur au départ, $v_0$ la vitesse au départ, $\omega_0$ l'inverse d'une durée.}
+  \juste{y(t)=y_0\cos(\omega_0t)+\frac{v_0}{\omega_0}\sin(\omega_0t)}
+  \faux{y(t)=y_0\cos(\omega_0t)+v_0\sin(\omega_0t)}{Une longueur plus une vitesse : il faut diviser $v_0$ par $\omega_0$.}
+  \faux{y(t)=y_0\cos(\omega_0t)+\omega_0\,v_0\sin(\omega_0t)}{$\omega_0\,v_0$ est une accélération, pas une longueur.}
+  \faux{y(t)=y_0\cos(t)+\frac{v_0}{\omega_0}\sin(\omega_0t)}{Le cosinus d'une durée n'a pas de sens : l'argument est $\omega_0t$.}
+\end{exercice}
+
+% ---------- niveau 2 : approfondir, zéro, une ou deux erreurs
+\begin{exercice}{equadiff-ordre-1-variation-constante}{2}{erreur}
+  \enonce{Solution de $y'+f(t)\,y=g(t)$ avec $y(t_0)=y_0$. $F$ est la primitive de $f$ nulle en $t_0$.}
+  \juste{y(t)=\e^{-F(t)}\left(y_0+\int_{t_0}^{t}g(s)\,\e^{F(s)}\,\dd s\right)}
+  \faux{y(t)=\e^{-F(t)}\left(y_0+\int_{t_0}^{t}g(s)\,\e^{-F(s)}\,\dd s\right)}{Sous l'intégrale, l'exponentielle est l'inverse de celle de devant : $\e^{F(s)}$.}
+  \faux{y(t)=y_0+\e^{-F(t)}\int_{t_0}^{t}g(s)\,\e^{F(s)}\,\dd s}{$y_0$ doit être dans la parenthèse : avec $g=0$, on trouverait une constante.}
+  \faux{y(t)=\e^{F(t)}\left(y_0+\int_{t_0}^{t}g(s)\,\e^{F(s)}\,\dd s\right)}{Devant, c'est $\e^{-F(t)}$ : avec $g=0$, on doit retrouver $y_0\,\e^{-F(t)}$.}
+  \faux[2]{y(t)=\e^{F(t)}\left(y_0+\int_{t_0}^{t}g(s)\,\e^{-F(s)}\,\dd s\right)}{Les deux signes sont inversés : c'est la solution de $y'-f\,y=g$.}
+\end{exercice}
+\begin{exercice}{equadiff-regimes}{2}{erreur}
+  \enonce{Régime pseudo-périodique de $y''+2\,\xi\,\omega_0\,y'+\omega_0^2\,y=0$, avec $0<\xi<1$.}
+  \juste{\begin{aligned}y&=\e^{-\xi\omega_0t}\,\big(A\cos(\omega t)+B\sin(\omega t)\big)\\ \omega&=\omega_0\sqrt{1-\xi^2}\end{aligned}}
+  \faux{\begin{aligned}y&=\e^{-\xi\omega_0t}\,\big(A\cos(\omega t)+B\sin(\omega t)\big)\\ \omega&=\omega_0\sqrt{1+\xi^2}\end{aligned}}{L'amortissement ralentit l'oscillation : $\omega<\omega_0$, donc $1-\xi^2$.}
+  \faux{\begin{aligned}y&=\e^{\xi\omega_0t}\,\big(A\cos(\omega t)+B\sin(\omega t)\big)\\ \omega&=\omega_0\sqrt{1-\xi^2}\end{aligned}}{L'amplitude doit décroître : l'exposant est négatif.}
+  \faux{\begin{aligned}y&=\e^{-\xi\omega_0t}\,\big(A\cos(\omega t)+B\sin(\omega t)\big)\\ \omega&=\omega_0\,(1-\xi^2)\end{aligned}}{La racine carrée manque : $\omega$ vient de $\sqrt{-\Delta}$.}
+  \faux[2]{\begin{aligned}y&=\e^{\xi\omega_0t}\,\big(A\cos(\omega t)+B\sin(\omega t)\big)\\ \omega&=\omega_0\sqrt{1+\xi^2}\end{aligned}}{L'amplitude doit décroître, et la pulsation doit être plus petite que $\omega_0$.}
+  \indice{eqd_libre2_amorti}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-exponentielle}{2}{erreur}
+  \enonce{Solution de $X'=A\,X+B(t)$ avec $X(t_0)=X_0$, $A$ constante.}
+  \juste{X(t)=\e^{(t-t_0)A}\,X_0+\int_{t_0}^{t}\e^{(t-s)A}\,B(s)\,\dd s}
+  \faux{X(t)=\e^{tA}\,X_0+\int_{t_0}^{t}\e^{(t-s)A}\,B(s)\,\dd s}{À $t=t_0$, elle vaut $\e^{t_0A}\,X_0$ au lieu de $X_0$.}
+  \faux{X(t)=\e^{(t-t_0)A}\,X_0+\int_{t_0}^{t}\e^{(s-t)A}\,B(s)\,\dd s}{Ce qui arrive à l'instant $s$ évolue ensuite pendant $t-s$, pas $s-t$.}
+  \faux{X(t)=\e^{(t-t_0)A}\,X_0+\int_{t_0}^{t}\e^{sA}\,B(s)\,\dd s}{L'exponentielle doit dépendre de la durée écoulée depuis $s$ : $\e^{(t-s)A}$.}
+  \faux[2]{X(t)=\e^{tA}\,X_0+\int_{t_0}^{t}\e^{(s-t)A}\,B(s)\,\dd s}{Deux durées fausses : $t-t_0$ devant $X_0$, et $t-s$ sous l'intégrale.}
+\end{exercice}
+\begin{exercice}{equadiff-laplace-regles}{2}{erreur}
+  \enonce{Transformée de Laplace de $f''$, où $F$ est celle de $f$.}
+  \juste{\mathcal{L}[f''](p)=p^2\,F(p)-p\,f(0^+)-f'(0^+)}
+  \faux{\mathcal{L}[f''](p)=p^2\,F(p)-f(0^+)-p\,f'(0^+)}{Les valeurs initiales sont échangées : $f(0^+)$ garde le facteur $p$.}
+  \faux{\mathcal{L}[f''](p)=p\,F(p)-p\,f(0^+)-f'(0^+)}{Deux dérivées, donc $p^2$ devant $F(p)$.}
+  \faux{\mathcal{L}[f''](p)=p^2\,F(p)-p\,f(0^+)+f'(0^+)}{Les valeurs initiales se retranchent toutes les deux.}
+  \faux[2]{\mathcal{L}[f''](p)=p^2\,F(p)+p\,f(0^+)+f'(0^+)}{Les deux signes sont faux : les valeurs initiales se retranchent.}
+\end{exercice}
+\begin{exercice}{equadiff-wronskien}{2}{erreur}
+  \enonce{Wronskien de deux solutions de $a(t)\,y''+b(t)\,y'+c(t)\,y=0$, où $a$ ne s'annule pas.}
+  \juste{W(t)=W(t_0)\,\exp\left(-\int_{t_0}^{t}\frac{b(s)}{a(s)}\,\dd s\right)}
+  \faux{W(t)=W(t_0)\,\exp\left(\int_{t_0}^{t}\frac{b(s)}{a(s)}\,\dd s\right)}{$W'=-\frac ba\,W$ : le signe moins manque.}
+  \faux{W(t)=W(t_0)\,\exp\left(-\int_{t_0}^{t}\frac{c(s)}{a(s)}\,\dd s\right)}{C'est le coefficient de $y'$ qui compte, $b$, pas celui de $y$.}
+  \faux{W(t)=W(t_0)-\int_{t_0}^{t}\frac{b(s)}{a(s)}\,\dd s}{L'équation $W'=-\frac ba\,W$ donne une exponentielle.}
+  \faux[2]{W(t)=W(t_0)\,\exp\left(\int_{t_0}^{t}\frac{c(s)}{a(s)}\,\dd s\right)}{Signe faux, et $c$ au lieu de $b$ : $W'=-\frac ba\,W$.}
+\end{exercice}
+\begin{exercice}{equadiff-euler}{2}{erreur}
+  \enonce{On cherche $y=t^r$ solution de $a\,t^2\,y''+b\,t\,y'+c\,y=0$, pour $t>0$.}
+  \juste{a\,r(r-1)+b\,r+c=0}
+  \faux{a\,r^2+b\,r+c=0}{C'est l'équation des coefficients constants. Ici, dériver $t^r$ deux fois donne $r(r-1)\,t^{r-2}$.}
+  \faux{a\,r(r+1)+b\,r+c=0}{Dériver baisse l'exposant : $r$, puis $r-1$.}
+  \faux{a\,r(r-1)+b+c=0}{$t\,y'=r\,t^r$ : le facteur $r$ manque devant $b$.}
+  \faux[2]{a\,r(r+1)+b+c=0}{Il faut $r-1$, pas $r+1$, et $b\,r$, pas $b$.}
+\end{exercice}
+\begin{exercice}{equadiff-second-membre}{2}{trou}
+  \enonce{Solution particulière à la résonance : $y''+\omega_0^2\,y=\cos(\omega_0t)$, avec $\omega_0>0$.}
+  \formule{y_p(t)=\frac{\trou}{2\,\omega_0}\,\sin(\omega_0t)}
+  \juste{t}
+  \faux{1}{Sans facteur $t$, c'est une solution de l'équation homogène : elle donne $0$, pas $\cos(\omega_0t)$.}
+  \faux{t^2}{Le facteur $t^2$ vient d'une racine double ; ici, $\ii\,\omega_0$ est racine simple.}
+  \faux{\e^t}{Le second membre n'est pas amorti ni amplifié : l'amplitude croît comme $t$.}
+  \indice{eqd_resonance_lineaire}
+\end{exercice}
+\begin{exercice}{equadiff-changements-usuels}{2}{trou}
+  \enonce{Équation de Bernoulli, $y'+a\,y=b\,y^\alpha$, avec $y>0$, $\alpha\neq0$ et $\alpha\neq1$. On pose $z$ pour obtenir $z'+(1-\alpha)\,a\,z=(1-\alpha)\,b$.}
+  \formule{z=\trou}
+  \juste{y^{1-\alpha}}
+  \faux{y^{\alpha-1}}{Diviser l'équation par $y^\alpha$ : $a\,y$ devient $a\,y^{1-\alpha}$. L'exposant est $1-\alpha$.}
+  \faux{y^\alpha}{Diviser par $y^\alpha$ donne $y'\,y^{-\alpha}$, dérivée de $\frac{y^{1-\alpha}}{1-\alpha}$.}
+  \faux{\frac1y}{Vrai seulement pour $\alpha=2$.}
+\end{exercice}
+\begin{exercice}{equadiff-laplace-table}{2}{trou}
+  \enonce{Transformée de Laplace, $n$ entier naturel.}
+  \formule{\mathcal{L}\big[t^n\,\e^{-at}\big](p)=\frac{n!}{(p+a)^{\trou}}}
+  \juste{n+1}
+  \faux{n}{Essayer $n=0$ : on trouverait $1$, la transformée d'une impulsion.}
+  \faux{n-1}{Essayer $n=0$ : $\e^{-at}$ a pour transformée $\frac{1}{p+a}$, pas $p+a$.}
+  \faux{2\,n}{Essayer $n=0$ : il faut $\frac{1}{p+a}$.}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-exponentielle}{2}{trou}
+  \enonce{$A$ est une matrice de taille $2$ à valeur propre double $\lambda$.}
+  \formule{\e^{tA}=\e^{\lambda t}\,\big(I_2+\trou\big)}
+  \juste{t\,(A-\lambda I_2)}
+  \faux{t\,(A-\lambda)}{Un nombre ne se retranche pas d'une matrice : écrire $\lambda I_2$.}
+  \faux{t\,A}{$\lambda$ est déjà compté dans $\e^{\lambda t}$ : il faut le retirer de $A$.}
+  \faux{A-\lambda I_2}{Le facteur $t$ manque : à $t=0$, on doit trouver $I_2$.}
+\end{exercice}
+\begin{exercice}{equadiff-laplace-regles}{2}{trou}
+  \enonce{Transformée d'un signal retardé de $\tau\geq0$ ; $u$ est l'échelon unité.}
+  \formule{\mathcal{L}\big[f(t-\tau)\,u(t-\tau)\big](p)=\trou\,F(p)}
+  \juste{\e^{-\tau p}}
+  \faux{\e^{\tau p}}{Ce serait une avance.}
+  \faux{\e^{-p/\tau}}{$p$ est l'inverse d'une durée : l'exposant sans dimension est $\tau\,p$.}
+  \faux{\e^{-\tau t}}{La transformée ne dépend plus de $t$.}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-exponentielle}{2}{homogene}
+  \enonce{$A$ est une matrice carrée de taille $n\geq2$, $t$ un nombre réel.}
+  \juste{\e^{tA}=I_n+t\,A+\frac{t^2}{2}\,A^2+\cdots}
+  \faux{\e^{tA}=1+t\,A+\frac{t^2}{2}\,A^2+\cdots}{$1$ est un nombre, $t\,A$ une matrice : écrire $I_n$.}
+  \faux{\e^{tA}=I_n+t+\frac{t^2}{2}\,A^2+\cdots}{$t$ est un nombre : c'est $t\,A$ qui s'ajoute à $I_n$.}
+  \faux{\e^{tA}=I_n+t\,A+\frac{t^2}{2}\,(\det A)^2+\cdots}{Un déterminant est un nombre : c'est $A^2$ qui s'ajoute.}
+  \faux[2]{\e^{tA}=1+t\,\tr A+\frac{t^2}{2}\,A^2+\cdots}{$1$ et $\tr A$ sont des nombres, $A^2$ une matrice.}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-diagonalisable}{2}{homogene}
+  \enonce{$A$ est une matrice carrée de taille $n\geq2$, $V$ une colonne non nulle, $\lambda$ un nombre. Vecteur propre :}
+  \juste{(A-\lambda I_n)\,V=0}
+  \faux{(A-\lambda)\,V=0}{Un nombre ne se retranche pas d'une matrice : écrire $\lambda I_n$.}
+  \faux{A\,V-\lambda I_n=0}{$A\,V$ est une colonne, $\lambda I_n$ une matrice carrée.}
+  \faux{V\,(A-\lambda I_n)=0}{$V$ a $n$ lignes et une colonne : le produit $V\,A$ n'existe pas. La colonne se place à droite.}
+  \faux[2]{V\,(A-\lambda)=0}{Nombre retranché d'une matrice, et colonne placée à gauche.}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-trigonalisable}{2}{homogene}
+  \enonce{$X'=A\,X+B$, de taille $n\geq2$ ; $X$ et $B$ sont des colonnes, $P$ une matrice inversible constante, $X=P\,Y$.}
+  \juste{Y'=P^{-1}A\,P\,Y+P^{-1}B}
+  \faux{Y'=P^{-1}A\,P\,Y+B\,P^{-1}}{$B$ est une colonne : le produit $B\,P^{-1}$ n'existe pas.}
+  \faux{Y'=P^{-1}A\,P+P^{-1}B}{Une matrice carrée plus une colonne : il manque $Y$.}
+  \faux{Y'=Y\,P^{-1}A\,P+P^{-1}B}{$Y$ est une colonne : elle se place à droite de la matrice.}
+  \faux[2]{Y'=Y\,P^{-1}A\,P+B\,P^{-1}}{$Y$ et $B$ sont des colonnes : elles se placent à droite des matrices.}
+\end{exercice}
+\begin{exercice}{equadiff-stabilite}{2}{homogene}
+  \enonce{$A$ est une matrice de taille $2$, $\lambda$ une de ses valeurs propres.}
+  \juste{\lambda^2-(\tr A)\,\lambda+\det A=0}
+  \faux{\lambda^2-A\,\lambda+\det A=0}{$\lambda^2$ est un nombre, $A\,\lambda$ une matrice : c'est la trace qui convient.}
+  \faux{\lambda^2-(\tr A)\,\lambda+A=0}{Deux nombres et une matrice : c'est le déterminant qui convient.}
+  \faux{A^2-(\tr A)\,A+\det A=0}{Avec des matrices partout, le dernier terme est $(\det A)\,I_2$ : c'est le théorème de Cayley-Hamilton.}
+\end{exercice}
+
+% ---------- niveau 3 : pointu, zéro, une ou deux erreurs
+\begin{exercice}{equadiff-logistique}{3}{erreur}
+  \enonce{Équation logistique, $y'=r\,y\left(1-\frac yK\right)$, avec $r>0$, $K>0$, $y(0)=y_0>0$ et $y_0\neq K$.}
+  \juste{y(t)=\frac{K}{1+\left(\frac{K}{y_0}-1\right)\e^{-rt}}}
+  \faux{y(t)=\frac{K}{1+\left(\frac{y_0}{K}-1\right)\e^{-rt}}}{À $t=0$, elle vaut $\frac{K^2}{y_0}$ : le rapport est inversé.}
+  \faux{y(t)=\frac{K}{1+\left(\frac{K}{y_0}-1\right)\e^{rt}}}{Elle ne tend pas vers $K$ : l'exposant est négatif.}
+  \faux{y(t)=\frac{y_0}{1+\left(\frac{K}{y_0}-1\right)\e^{-rt}}}{Elle tend vers $y_0$ au lieu de $K$.}
+  \faux[2]{y(t)=\frac{K}{1+\left(\frac{y_0}{K}-1\right)\e^{rt}}}{Rapport inversé, faux à $t=0$, et exposant de mauvais signe.}
+  \indice{eqd_logistique_bonne}
+\end{exercice}
+\begin{exercice}{equadiff-ordre-2-variation-constantes}{3}{erreur}
+  \enonce{Variation des constantes pour $a\,y''+b\,y'+c\,y=d$, avec $y_p=\lambda_1\,y_1+\lambda_2\,y_2$ et $W=y_1\,y_2'-y_1'\,y_2$.}
+  \juste{\lambda_1'=-\frac{d\,y_2}{a\,W}\qquad\lambda_2'=\frac{d\,y_1}{a\,W}}
+  \faux{\lambda_1'=\frac{d\,y_2}{a\,W}\qquad\lambda_2'=\frac{d\,y_1}{a\,W}}{Première condition, $\lambda_1'\,y_1+\lambda_2'\,y_2=0$ : les signes sont opposés.}
+  \faux{\lambda_1'=-\frac{d\,y_1}{a\,W}\qquad\lambda_2'=\frac{d\,y_1}{a\,W}}{$\lambda_1'$ contient $y_2$ : sans lui, $\lambda_1'\,y_1+\lambda_2'\,y_2$ n'est pas nul.}
+  \faux[2]{\lambda_1'=\frac{d\,y_2}{a\,W}\qquad\lambda_2'=-\frac{d\,y_1}{a\,W}}{Les deux signes sont inversés : on obtient $-y_p$.}
+  \faux[2]{\lambda_1'=-\frac{d\,y_1}{a\,W}\qquad\lambda_2'=\frac{d\,y_2}{a\,W}}{$y_1$ et $y_2$ sont échangés dans les deux.}
+\end{exercice}
+\begin{exercice}{equadiff-euler-schema}{3}{erreur}
+  \enonce{Méthode de Runge-Kutta d'ordre $4$, pentes $p_1$ au début, $p_2$ et $p_3$ au milieu, $p_4$ à la fin.}
+  \juste{y_{k+1}=y_k+\frac h6\,(p_1+2\,p_2+2\,p_3+p_4)}
+  \faux{y_{k+1}=y_k+\frac h6\,(p_1+p_2+p_3+p_4)}{Quatre pentes divisées par six : une pente constante serait mal intégrée.}
+  \faux{y_{k+1}=y_k+\frac h4\,(p_1+2\,p_2+2\,p_3+p_4)}{Les poids font six : diviser par six.}
+  \faux{y_{k+1}=y_k+\frac h6\,(2\,p_1+p_2+p_3+2\,p_4)}{Ce sont les pentes du milieu qui comptent double.}
+  \faux[2]{y_{k+1}=y_k+\frac h4\,(2\,p_1+p_2+p_3+2\,p_4)}{Poids doubles mal placés, et division par quatre au lieu de six.}
+\end{exercice}
+\begin{exercice}{equadiff-serie-entiere}{3}{erreur}
+  \enonce{Dérivée seconde de $y=\sum_{n=0}^{+\infty}c_n\,t^n$.}
+  \juste{y''=\sum_{n=0}^{+\infty}(n+2)(n+1)\,c_{n+2}\,t^n}
+  \faux{y''=\sum_{n=0}^{+\infty}(n+2)(n+1)\,c_n\,t^n}{Le terme en $t^n$ vient de $c_{n+2}\,t^{n+2}$ : l'indice monte de deux.}
+  \faux{y''=\sum_{n=0}^{+\infty}(n+1)\,n\,c_{n+1}\,t^n}{C'est $t\,y''$.}
+  \faux{y''=\sum_{n=0}^{+\infty}n(n-1)\,c_n\,t^n}{C'est $t^2\,y''$.}
+\end{exercice}
+\begin{exercice}{equadiff-changement-variable}{3}{erreur}
+  \enonce{Changement de variable $u=\varphi(t)$, $y(t)=z(u)$.}
+  \juste{\frac{\dd^2y}{\dd t^2}=\varphi'(t)^2\,\frac{\dd^2z}{\dd u^2}+\varphi''(t)\,\frac{\dd z}{\dd u}}
+  \faux{\frac{\dd^2y}{\dd t^2}=\varphi'(t)^2\,\frac{\dd^2z}{\dd u^2}}{Il manque la dérivée de $\varphi'$, facteur de $\frac{\dd z}{\dd u}$. Vrai seulement si $\varphi$ est affine.}
+  \faux{\frac{\dd^2y}{\dd t^2}=\varphi'(t)\,\frac{\dd^2z}{\dd u^2}+\varphi''(t)\,\frac{\dd z}{\dd u}}{$\varphi'$ sort une fois à chaque dérivée : il est au carré.}
+  \faux{\frac{\dd^2y}{\dd t^2}=\varphi''(t)\,\frac{\dd^2z}{\dd u^2}+\varphi'(t)^2\,\frac{\dd z}{\dd u}}{Les deux facteurs sont échangés.}
+  \faux[2]{\frac{\dd^2y}{\dd t^2}=\varphi'(t)\,\frac{\dd^2z}{\dd u^2}+\varphi'(t)\,\frac{\dd z}{\dd u}}{Il faut $\varphi'$ au carré dans le premier terme, et $\varphi''$ dans le second.}
+\end{exercice}
+\begin{exercice}{equadiff-stabilite}{3}{trou}
+  \enonce{Système plan $X'=A\,X$, $A$ réelle, avec $\det A>0$ et $\tr A<0$. Condition pour une spirale qui se referme sur l'équilibre :}
+  \formule{(\tr A)^2\ \trou\ 4\det A}
+  \juste{<}
+  \faux{>}{Valeurs propres réelles distinctes : c'est un nœud, sans rotation.}
+  \faux{=}{Valeur propre double : nœud dégénéré, sans rotation.}
+  \faux{\geq}{L'égalité donne une valeur propre double réelle : un nœud. Pour tourner, il faut des valeurs propres non réelles.}
+  \indice{eqd_phase_foyer}
+\end{exercice}
+\begin{exercice}{equadiff-seconde-solution}{3}{trou}
+  \enonce{$y_1$ est solution de $a\,y''+b\,y'+c\,y=0$ et ne s'annule pas ; $B$ est une primitive de $\frac ba$. Seconde solution :}
+  \formule{y_2(t)=y_1(t)\int\frac{\e^{-B(t)}}{\trou}\,\dd t}
+  \juste{y_1(t)^2}
+  \faux{y_1(t)}{$\left(\frac{y_2}{y_1}\right)'=\frac{W}{y_1^2}$ : le carré manque.}
+  \faux{y_1'(t)}{$\left(\frac{y_2}{y_1}\right)'=\frac{W}{y_1^2}$ : c'est $y_1$ qui divise, au carré.}
+  \faux{y_2(t)^2}{$y_2$ est l'inconnue. $\left(\frac{y_2}{y_1}\right)'=\frac{W}{y_1^2}$ : c'est $y_1$ qui divise.}
+\end{exercice}
+\begin{exercice}{equadiff-changements-usuels}{3}{trou}
+  \enonce{Équation de Riccati, $y'=a\,y^2+b\,y+c$, dont $y_1$ est une solution connue. On pose $y=y_1+\frac1z$.}
+  \formule{z'+\trou\,z=-a}
+  \juste{(2\,a\,y_1+b)}
+  \faux{(a\,y_1+b)}{Le carré $\left(y_1+\frac1z\right)^2$ donne le double produit $\frac{2\,y_1}{z}$.}
+  \faux{(2\,a\,y_1-b)}{$b\,y$ apporte $\frac bz$, qui s'ajoute à $\frac{2\,a\,y_1}{z}$.}
+  \faux{(2\,a\,y_1+c)}{$c$ disparaît : $y_1$ vérifie déjà l'équation.}
+\end{exercice}
+\begin{exercice}{equadiff-cauchy-lipschitz}{3}{trou}
+  \enonce{$y'=y^2$ avec $y(0)=y_0>0$. La solution explose en temps fini :}
+  \formule{y(t)=\frac{y_0}{1-y_0\,t}\qquad t<\trou}
+  \juste{\frac{1}{y_0}}
+  \faux{y_0}{Le dénominateur s'annule quand $y_0\,t=1$.}
+  \faux{+\infty}{Une équation non linéaire peut exploser : ici, le dénominateur s'annule.}
+  \faux{\frac{1}{y_0^2}}{Le dénominateur s'annule quand $y_0\,t=1$, sans carré.}
+\end{exercice}
+\begin{exercice}{equadiff-stabilite-lineaire}{3}{homogene}
+  \enonce{$X'=F(X)$ de taille $n\geq2$, près d'un équilibre $X^*$. $X$ est une colonne, $J_F$ la matrice jacobienne.}
+  \juste{X'\approx J_F(X^*)\,(X-X^*)}
+  \faux{X'\approx(X-X^*)\,J_F(X^*)}{Une colonne à gauche d'une matrice carrée : le produit n'existe pas.}
+  \faux{X'\approx J_F(X^*)+(X-X^*)}{Une matrice carrée plus une colonne.}
+  \faux{X'\approx\det J_F(X^*)+(X-X^*)}{Un nombre plus une colonne.}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-exponentielle}{3}{homogene}
+  \enonce{$A$ est de taille $2$, de valeurs propres $\alpha\pm\ii\beta$, $\beta\neq0$. $t$ est une durée ; $A$, $\alpha$ et $\beta$ sont des inverses de durée.}
+  \juste{\e^{tA}=\e^{\alpha t}\left(\cos(\beta t)\,I_2+\frac{\sin(\beta t)}{\beta}\,(A-\alpha I_2)\right)}
+  \faux{\e^{tA}=\e^{\alpha t}\left(\cos(\beta t)+\frac{\sin(\beta t)}{\beta}\,(A-\alpha I_2)\right)}{Un cosinus est un nombre : il lui faut $I_2$ pour s'ajouter à une matrice.}
+  \faux{\e^{tA}=\e^{\alpha t}\left(\cos(\beta t)\,I_2+\frac{\sin(\beta t)}{\beta}\,(A-\alpha)\right)}{Un nombre ne se retranche pas d'une matrice : écrire $\alpha I_2$.}
+  \faux{\e^{tA}=\e^{\alpha t}\,\big(\cos(\beta t)\,I_2+\sin(\beta t)\,(A-\alpha I_2)\big)}{$A$ est l'inverse d'une durée, $I_2$ est sans dimension : il faut diviser par $\beta$.}
+  \faux[2]{\e^{tA}=\e^{\alpha t}\left(\cos(\beta t)+\frac{\sin(\beta t)}{\beta}\,(A-\alpha)\right)}{Deux nombres mêlés à des matrices : $I_2$ manque aux deux endroits.}
+\end{exercice}
+\begin{exercice}{equadiff-systeme-exponentielle}{3}{homogene}
+  \enonce{$A$ est de taille $2$, de valeurs propres distinctes $\lambda$ et $\mu$. $t$ est une durée ; $A$, $\lambda$ et $\mu$ sont des inverses de durée.}
+  \juste{\e^{tA}=\frac{\e^{\lambda t}\,(A-\mu I_2)-\e^{\mu t}\,(A-\lambda I_2)}{\lambda-\mu}}
+  \faux{\e^{tA}=\e^{\lambda t}\,(A-\mu I_2)-\e^{\mu t}\,(A-\lambda I_2)}{À droite, l'inverse d'une durée ; à gauche, rien : il faut diviser par $\lambda-\mu$.}
+  \faux{\e^{tA}=\frac{\e^{\lambda t}\,(A-\mu I_2)-\e^{\mu t}\,(A-\lambda)}{\lambda-\mu}}{Un nombre ne se retranche pas d'une matrice : écrire $\lambda I_2$.}
+  \faux{\e^{tA}=\frac{\e^{\lambda}\,(A-\mu I_2)-\e^{\mu}\,(A-\lambda I_2)}{\lambda-\mu}}{L'exposant doit être sans dimension : $\lambda t$, pas $\lambda$.}
+  \faux[2]{\e^{tA}=\frac{\e^{\lambda t}\,(A-\mu)-\e^{\mu t}\,(A-\lambda)}{\lambda-\mu}}{$I_2$ manque aux deux endroits.}
+\end{exercice}
+
+% ----- Courbes à choisir ou à juger -----
+\begin{exercice}{equadiff-premier-ordre-constant}{1}{dessin}
+  \enonce{Solution de $\tau\,y'+y=0$, avec $y(0)=y_0$ et $\tau>0$.}
+  \juste{eqd_libre1_decroit}
+  \faux{eqd_libre1_croit}{C'est $\tau\,y'-y=0$ : un signe a sauté.}
+  \faux{eqd_libre1_droite}{C'est la tangente à l'origine. La solution s'en écarte et n'atteint jamais zéro.}
+  \faux{eqd_libre1_palier}{Une limite non nulle demande un second membre constant.}
+  \memo{$y=y_0\,\e^{-t/\tau}$ : $37\ \%$ à $t=\tau$, $5\ \%$ à $3\tau$.}
+\end{exercice}
+\begin{exercice}{equadiff-premier-ordre-constant}{1}{dessin}
+  \enonce{Solution de $\tau\,y'+y=y_\infty$, avec $y(0)=0$ et $\tau>0$.}
+  \juste{eqd_charge_bonne}
+  \faux{eqd_charge_horizontale}{Tangente horizontale au départ : signe du second ordre. Ici $y'(0)=y_\infty/\tau$.}
+  \faux{eqd_charge_droite}{C'est la tangente à l'origine. À $t=\tau$, la solution n'est qu'à $63\ \%$.}
+  \faux{eqd_charge_depasse}{Un premier ordre à second membre constant ne dépasse jamais sa limite.}
+\end{exercice}
+\begin{exercice}{equadiff-premier-ordre-constant}{2}{dessin}
+  \enonce{Solution de $\tau\,y'+y=y_\infty$, avec $y(0)=0$. Attention à l'axe des temps.}
+  \juste{eqd_charge_bonne}
+  \faux{eqd_charge_lente}{Les $63\ \%$ sont atteints à $3\tau$, pas à $\tau$.}
+  \faux{eqd_charge_rapide}{Les $63\ \%$ sont atteints à $\tau/3$, pas à $\tau$.}
+  \faux{eqd_charge_moitie}{Elle vaut $50\ \%$ à $t=\tau$. La moitié est atteinte plus tôt, à $\tau\ln2$.}
+  \memo{$63\ \%$ à $\tau$, $95\ \%$ à $3\tau$, $99\ \%$ à $5\tau$.}
+\end{exercice}
+\begin{exercice}{equadiff-oscillateur}{1}{dessin}
+  \enonce{Solution de $y''+\omega_0^2\,y=0$, avec $y(0)=y_0$ et $y'(0)=0$.}
+  \juste{eqd_libre2_cos}
+  \faux{eqd_libre2_sin}{Elle part de zéro, et avec une vitesse.}
+  \faux{eqd_libre2_amorti}{L'amplitude ne diminue que s'il y a un terme en $y'$.}
+  \faux{eqd_libre2_exp}{Une exponentielle réelle est solution de $y''-k^2y=0$.}
+\end{exercice}
+\begin{exercice}{equadiff-oscillateur}{1}{dessin}
+  \enonce{Solution de $y''+\omega_0^2\,y=0$, avec $y(0)=0$ et $y'(0)=v_0>0$.}
+  \juste{eqd_lance_sin}
+  \faux{eqd_lance_cos}{Elle ne part pas de zéro, et sa vitesse initiale est nulle.}
+  \faux{eqd_lance_moins}{Elle part vers le bas : $y'(0)<0$.}
+  \faux{eqd_lance_amorti}{L'amplitude ne diminue que s'il y a un terme en $y'$.}
+\end{exercice}
+\begin{exercice}{equadiff-regimes}{1}{dessin}
+  \enonce{Solution de $y''+2\alpha\,y'+\omega_0^2\,y=0$, avec $0<\alpha<\omega_0$, $y(0)=y_0$ et $y'(0)=0$.}
+  \juste{eqd_libre2_amorti}
+  \faux{eqd_libre2_cos}{C'est $\alpha=0$ : rien n'amortit.}
+  \faux{eqd_libre2_croissant}{C'est $\alpha<0$ : l'énergie augmente à chaque période.}
+  \faux{eqd_libre2_critique}{C'est $\alpha=\omega_0$ : plus aucune oscillation.}
+\end{exercice}
+\begin{exercice}{equadiff-regimes}{2}{dessin}
+  \enonce{Solution de $y''+2\alpha\,y'+\omega_0^2\,y=0$, avec $\alpha=1{,}2\,\omega_0$, $y(0)=y_0$ et $y'(0)=0$.}
+  \juste{eqd_regime_aperiodique}
+  \faux{eqd_regime_exp}{Elle part avec une vitesse. Ici $y'(0)=0$ : la tangente au départ est horizontale.}
+  \faux{eqd_regime_pseudo}{C'est $\alpha<\omega_0$ : régime pseudo-périodique.}
+  \faux{eqd_regime_cos}{C'est $\alpha=0$ : rien n'amortit.}
+\end{exercice}
+\begin{exercice}{equadiff-regimes}{2}{dessin}
+  \enonce{Oscillations libres, sans vitesse au départ, de facteur de qualité $Q=5$.}
+  \juste{eqd_qualite_q5}
+  \faux{eqd_qualite_q1}{$Q=1$ : tout est fini après une période.}
+  \faux{eqd_qualite_q30}{$Q=30$ : l'amplitude ne perd que $10\ \%$ par période.}
+  \faux{eqd_qualite_infini}{Rien n'amortit : $Q$ serait infini.}
+  \memo{On compte environ $Q$ oscillations : après $Q$ périodes, l'amplitude est divisée par $\e^{\pi}\approx23$.}
+\end{exercice}
+\begin{exercice}{equadiff-ordre-2-homogene}{2}{dessin}
+  \enonce{Solution de $y''-k^2\,y=0$, avec $y(0)=y_0$ et $y'(0)=0$.}
+  \juste{eqd_hyper_ch}
+  \faux{eqd_hyper_cos}{C'est $y''+k^2y=0$.}
+  \faux{eqd_hyper_exp}{Elle part avec une pente : $y'(0)=k\,y_0$.}
+  \faux{eqd_hyper_decroit}{Elle part avec une pente : $y'(0)=-k\,y_0$.}
+  \memo{$y=y_0\,\ch(kx)$.}
+\end{exercice}
+\begin{exercice}{equadiff-second-membre}{2}{dessin}
+  \enonce{Solution de $y''+\omega_0^2\,y=A\cos(\omega_0t)$, avec $y(0)=0$ et $y'(0)=0$.}
+  \juste{eqd_resonance_lineaire}
+  \faux{eqd_resonance_constante}{Une sinusoïde de pulsation $\omega_0$ annule le premier membre : elle ne donne pas $A\cos(\omega_0t)$.}
+  \faux{eqd_resonance_exponentielle}{L'excitation ajoute la même amplitude à chaque période : elle croît comme $t$, pas comme une exponentielle.}
+  \faux{eqd_resonance_amortie}{Elle part avec une grande vitesse, et rien n'amortit ici.}
+  \memo{Résonance sans amortissement : $y=\dfrac{A\,t}{2\omega_0}\sin(\omega_0t)$.}
+\end{exercice}
+\begin{exercice}{equadiff-second-membre}{3}{dessin}
+  \enonce{Solution de $y''+\omega_0^2\,y=A\cos(\omega t)$, avec $\omega=\frac56\,\omega_0$, $y(0)=0$ et $y'(0)=0$.}
+  \juste{eqd_battement_battements}
+  \faux{eqd_battement_lineaire}{C'est la résonance exacte, $\omega=\omega_0$.}
+  \faux{eqd_battement_constante}{Au repos au départ, la réponse libre s'ajoute à la réponse forcée : deux fréquences, donc des battements.}
+  \faux{eqd_battement_amortie}{Rien n'amortit ici.}
+  \memo{$y=\dfrac{2A}{\omega_0^2-\omega^2}\sin\dfrac{(\omega_0-\omega)t}2\,\sin\dfrac{(\omega_0+\omega)t}2$.}
+\end{exercice}
+\begin{exercice}{equadiff-logistique}{2}{dessin}
+  \enonce{Solution de $y'=r\,y\left(1-\dfrac yK\right)$, avec $y(0)=\dfrac K{10}$ et $r>0$.}
+  \juste{eqd_logistique_bonne}
+  \faux{eqd_logistique_concave}{Il manque le point d'inflexion, en $y=K/2$.}
+  \faux{eqd_logistique_exp}{Ce n'est que le début, tant que $y\ll K$.}
+  \faux{eqd_logistique_depasse}{$y=K$ est une solution : aucune autre ne peut la traverser.}
+\end{exercice}
+\begin{exercice}{equadiff-logistique}{3}{dessin}
+  \enonce{Solution de $y'=r\,y\left(1-\dfrac yK\right)$, avec $y(0)=\dfrac{3K}2$ et $r>0$.}
+  \juste{eqd_surpeuple_bonne}
+  \faux{eqd_surpeuple_zero}{L'équilibre stable est $K$, pas zéro.}
+  \faux{eqd_surpeuple_monte}{Pour $y>K$, $y'<0$ : elle descend.}
+  \faux{eqd_surpeuple_traverse}{$y=K$ est une solution : aucune autre ne peut la traverser.}
+\end{exercice}
+\begin{exercice}{equadiff-stabilite}{3}{dessin}
+  \enonce{Trajectoires de $X'=A\,X$ dans le plan. Valeurs propres de $A$ : $-a\pm\ii\,b$, avec $a>0$ et $b>0$.}
+  \juste{eqd_phase_foyer}
+  \faux{eqd_phase_instable}{Les trajectoires s'éloignent : partie réelle positive.}
+  \faux{eqd_phase_centre}{Courbes fermées : valeurs propres imaginaires pures.}
+  \faux{eqd_phase_col}{Un col : valeurs propres réelles, de signes contraires.}
+\end{exercice}
+\begin{exercice}{equadiff-stabilite}{3}{dessin}
+  \enonce{Trajectoires de $X'=A\,X$ dans le plan. Valeurs propres de $A$ : réelles, de signes contraires.}
+  \juste{eqd_phase_col}
+  \faux{eqd_phase_foyer}{Une spirale : valeurs propres complexes, de partie réelle négative.}
+  \faux{eqd_phase_instable}{Une spirale : valeurs propres complexes, de partie réelle positive.}
+  \faux{eqd_phase_centre}{Courbes fermées : valeurs propres imaginaires pures.}
+\end{exercice}
+
+% ----- Le mot juste -----
+\begin{exercice}{equadiff-structure}{1}{mot}
+  \enonce{Une équation linéaire sans second membre est dite}
+  \juste{homogène}
+  \faux{autonome}{Autonome : la variable $t$ n'apparaît pas explicitement.}
+  \faux{à variables séparables}{Séparable : $y'=f(t)\,g(y)$.}
+  \faux{à coefficients constants}{Les coefficients peuvent dépendre de $t$ : cela ne dit rien du second membre.}
+\end{exercice}
+\begin{exercice}{equadiff-structure}{1}{mot}
+  \enonce{La solution générale d'une équation linéaire est la somme de la solution générale de l'équation homogène et}
+  \juste{d'une solution particulière}
+  \faux{de la solution particulière}{« La » : il y en a une infinité, n'importe laquelle convient.}
+  \faux{du second membre}{Le second membre n'est pas une solution, sauf hasard.}
+  \faux{des conditions initiales}{Elles fixent les constantes, à la fin.}
+\end{exercice}
+\begin{exercice}{equadiff-regimes}{2}{mot}
+  \enonce{Pour $y''+2\alpha\,y'+\omega_0^2\,y=0$ avec $\alpha=\omega_0$, le régime est}
+  \juste{critique}
+  \faux{apériodique}{Le mot est réservé à $\alpha>\omega_0$.}
+  \faux{pseudo-périodique}{C'est $\alpha<\omega_0$.}
+  \faux{permanent}{Un régime libre amorti s'éteint : il est transitoire.}
+\end{exercice}
+\begin{exercice}{equadiff-integrale-premiere}{2}{mot}
+  \enonce{L'équation $y''=f(y)$, où $t$ n'apparaît pas explicitement, est dite}
+  \juste{autonome}
+  \faux{homogène}{Homogène : linéaire et sans second membre.}
+  \faux{linéaire}{Seulement si $f$ est affine.}
+  \faux{stationnaire}{C'est une solution qui est stationnaire, quand elle ne dépend pas de $t$.}
+\end{exercice}

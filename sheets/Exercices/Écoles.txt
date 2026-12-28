@@ -1,0 +1,27 @@
+# Concours du mode apprentissage : une ligne par résultat, la première qui convient l'emporte.
+#
+#   règle | école | phrase (facultative)
+#
+# Règle : une note sur 20 (« 0 », « 18 à 19 »), « fort en <section> », « faible en <section> », séparées par des virgules.
+# Fort : au moins 4 bonnes réponses sur 5 dans la section. Faible : 2 sur 5 au plus.
+# Plusieurs écoles séparées par « / » : tirage au sort.
+# Une section qui n'existe pas encore dans Exercices/ rend sa ligne muette, sans erreur.
+
+0        | Journaliste | Dessinez le vecteur nul. Le zéro, c'est la note. La flèche, c'est la porte.
+20       | Normale Sup / Polytechnique | Rien à corriger.
+18 à 19  | Centrale / Mines / Ponts | Une étourderie, on n'en parlera pas.
+
+fort en Optique géométrique, faible en Statique des fluides      | SupOptique     | La lumière, oui. La plomberie, non.
+fort en Statique des fluides, faible en Optique géométrique      | Supaéro        | Ça vole, mais tous feux éteints.
+fort en Cristallographie, faible en Équations différentielles    | Chimie ParisTech | Tout est bien rangé, tant que rien ne bouge.
+fort en Équations différentielles, faible en Cristallographie    | Ensimag        | Tout converge, sauf les atomes.
+
+fort en Optique géométrique, fort en Équations différentielles   | Télécom Paris / ENSSAT | La fibre, et ses modes propres.
+fort en Optique géométrique, fort en Cristallographie            | ESPCI          | Des cristaux et de la lumière.
+fort en Statique des fluides, fort en Équations différentielles  | ENSTA          | À flot, et même stable.
+fort en Statique des fluides, fort en Cristallographie           | Mines Nancy    | De la roche, et ce qui coule dessus.
+
+14 à 17  | INSA / ENSEEIHT / Arts et Métiers | Solide partout.
+10 à 13  | Liste complémentaire | Il suffit que douze personnes se désistent.
+5 à 9    | Cinq demis | Rendez-vous en septembre.
+1 à 4    | Rattrapages | L'encre, au moins, était de qualité.

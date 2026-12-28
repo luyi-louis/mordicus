@@ -1,0 +1,273 @@
+\Formulaire{Chimie}{Solutions et cinétique}{Cinétique chimique}
+
+\Rubrique{Vitesse et ordre}
+
+\begin{fiche}{cinetique-vitesse}{Vitesse de réaction}
+  \nature{formule}
+  \texte{Réaction $0=\sum_i\nu_i\,\mathrm{A}_i$, volume constant :}
+  \formule{v=\frac1V\,\frac{\dd\xi}{\dd t}=\frac{1}{\nu_i}\,\frac{\dd[\mathrm{A}_i]}{\dd t}}
+  \texte{Loi de vitesse, si la réaction admet un ordre :}
+  \formule{v=k\prod_j[\mathrm{A}_j]^{m_j}\qquad m=\sum_j m_j}
+  \avec{$\nu_i<0$ pour un réactif ; $v$ en $\mathrm{mol\cdot L^{-1}\cdot s^{-1}}$ ; $m_j$ ordres partiels, mesurés ; $m$ ordre global ; $k$ constante de vitesse, en $\mathrm{(mol\cdot L^{-1})^{1-m}\cdot s^{-1}}$.}
+  \texte{Piège : l'ordre n'est pas le nombre stœchiométrique, sauf pour un acte élémentaire (loi de van 't Hoff).}
+  \voir{cinetique-ordres, cinetique-acte-elementaire}
+  \motscles{vitesse volumique, avancement, ordre partiel, ordre global, constante de vitesse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-ordres}{Lois d'ordre 0, 1, 2 et $m$}
+  \nature{formule}
+  \texte{$\mathrm{A}\to$ produits, $v=-\frac{\dd[\mathrm{A}]}{\dd t}=k\,[\mathrm{A}]^m$. Forme générale, $m\neq1$ :}
+  \formule{\frac{1}{[\mathrm{A}]^{m-1}}-\frac{1}{[\mathrm{A}]_0^{m-1}}=(m-1)\,k\,t\qquad t_{1/2}=\frac{2^{m-1}-1}{(m-1)\,k\,[\mathrm{A}]_0^{m-1}}}
+  \colonnes{Ordre}{Concentration}{Demi-réaction, unité de $k$}
+  \ligne{Ordre 0}{0}{[\mathrm{A}]=[\mathrm{A}]_0-k\,t}{$t_{1/2}=\dfrac{[\mathrm{A}]_0}{2k}$ ; $\mathrm{mol\cdot L^{-1}\cdot s^{-1}}$}
+  \ligne{Ordre 1}{1}{[\mathrm{A}]=[\mathrm{A}]_0\,\e^{-kt}}{$t_{1/2}=\dfrac{\ln2}{k}$ ; $\mathrm{s^{-1}}$}
+  \ligne{Ordre 2}{2}{\frac{1}{[\mathrm{A}]}=\frac{1}{[\mathrm{A}]_0}+k\,t}{$t_{1/2}=\dfrac{1}{k\,[\mathrm{A}]_0}$ ; $\mathrm{L\cdot mol^{-1}\cdot s^{-1}}$}
+  \avec{pour $a\,\mathrm{A}\to$ produits avec $v=k\,[\mathrm{A}]^m$, remplacer $k$ par $a\,k$. Droites à tracer : $[\mathrm{A}]$, $\ln[\mathrm{A}]$, $\frac{1}{[\mathrm{A}]}$ en fonction de $t$.}
+  \dessin[.45\linewidth]{Chimie/cinetique_ordres}
+  \voir{cinetique-methodes, noyau-decroissance}
+  \motscles{temps de demi-réaction, ordre 0, ordre 1, ordre 2, loi intégrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-deux-reactifs}{Ordre 1 par rapport à deux réactifs}
+  \nature{formule}
+  \texte{$\mathrm{A+B\to}$ produits, $v=k\,[\mathrm{A}]\,[\mathrm{B}]$, concentrations initiales $a\neq b$ :}
+  \formule{\frac{1}{b-a}\,\ln\frac{a\,(b-x)}{b\,(a-x)}=k\,t}
+  \texte{Mélange stœchiométrique, $a=b$ : ordre 2. Grand excès de $\mathrm{B}$ : ordre 1 apparent, $k_{\mathrm{app}}=k\,b$.}
+  \avec{$x$ avancement volumique : $[\mathrm{A}]=a-x$, $[\mathrm{B}]=b-x$.}
+  \motscles{dégénérescence de l'ordre, pseudo-ordre, excès}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-autocatalyse}{Autocatalyse}
+  \nature{formule}
+  \texte{$\mathrm{A+B\to2B}$ : le produit accélère sa propre formation. $v=k\,[\mathrm A]\,[\mathrm B]$, concentrations initiales $a_0$ et $b_0\neq0$ :}
+  \formule{[\mathrm B]=\frac{b_0\,(a_0+b_0)}{b_0+a_0\,\e^{-(a_0+b_0)\,k\,t}}\qquad[\mathrm A]=a_0+b_0-[\mathrm B]}
+  \formule{v\text{ maximale si }[\mathrm A]=[\mathrm B]\,,\quad t_m=\frac{\ln(a_0/b_0)}{(a_0+b_0)\,k}}
+  \condition{$a_0>b_0$ pour $t_m$ ; sinon la vitesse est maximale au départ.}
+  \texte{Courbe en S : départ lent, accélération, épuisement de $\mathrm{A}$. Exemple : permanganate et acide oxalique, catalysés par $\mathrm{Mn^{2+}}$.}
+  \dessin{Chimie/cinetique_autocatalyse}
+  \voir{equadiff-logistique}
+  \motscles{logistique, induction, permanganate, sigmoïde}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\Rubrique{Température et énergie}
+
+\begin{fiche}{cinetique-arrhenius}{Loi d'Arrhenius}
+  \nature{loi}
+  \formule{k=\mathcal{A}\,\e^{-\frac{E_a}{RT}}\qquad\frac{\dd\ln k}{\dd T}=\frac{E_a}{RT^2}}
+  \formule{\ln\frac{k(T_2)}{k(T_1)}=\frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)}
+  \avec{$E_a$ énergie d'activation, en $\mathrm{J\cdot mol^{-1}}$ ; $\mathcal{A}$ facteur de fréquence, dans l'unité de $k$ ; $R=8{,}314\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$.}
+  \texte{De $25$ à $35\ ^\circ\mathrm{C}$, la vitesse double si $E_a=53\ \mathrm{kJ\cdot mol^{-1}}$.}
+  \dessin{Chimie/cinetique_arrhenius}
+  \motscles{énergie d'activation, facteur préexponentiel, température}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-eyring}{Relation d'Eyring}
+  \nature{formule}
+  \formule{k=\frac{k_{\mathrm B}T}{h}\,(c^\circ)^{1-m}\,\e^{\frac{\Delta^{\neq}S^\circ}{R}}\,\e^{-\frac{\Delta^{\neq}H^\circ}{RT}}}
+  \avec{$\Delta^{\neq}H^\circ$, $\Delta^{\neq}S^\circ$ enthalpie et entropie d'activation ; $m$ molécularité ; $\frac{k_{\mathrm B}T}{h}=6{,}2\cdot10^{12}\ \mathrm{s^{-1}}$ à $298$ K. En solution : $E_a=\Delta^{\neq}H^\circ+RT$.}
+  \niveau{L3}
+  \motscles{complexe activé, état de transition, entropie d'activation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-collisions}{Théorie des collisions}
+  \nature{formule}
+  \texte{Acte bimoléculaire entre deux gaz $\mathrm{A}$ et $\mathrm{B}$ :}
+  \formule{k=N_{\mathrm A}\,p\,\sigma\,\sqrt{\frac{8\,k_{\mathrm B}T}{\pi\,\mu}}\;\e^{-\frac{E_0}{RT}}}
+  \avec{$\sigma=\pi(r_A+r_B)^2$ section efficace ; $\mu$ masse réduite ; $p\leq1$ facteur stérique ; $E_0$ énergie seuil ; $k$ en $\mathrm{m^3\cdot mol^{-1}\cdot s^{-1}}$. Figure : $p_{E_c}$, densité de l'énergie cinétique $E_c$.}
+  \dessin{Chimie/cinetique_collisions}
+  \niveau{L3}
+  \motscles{choc, section efficace, facteur stérique, bimoléculaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-catalyse}{Profil énergétique et catalyse}
+  \nature{propriété}
+  \texte{Un catalyseur ouvre un autre chemin, d'énergie d'activation plus basse. Il est régénéré, accélère les deux sens et ne change ni $\Delta_{\mathrm r}H$, ni $K^\circ$, ni l'état d'équilibre.}
+  \texte{Homogène : dans la même phase. Hétérogène : à la surface d'un solide. Enzymatique : par une protéine.}
+  \texte{État de transition : maximum, non isolable. Intermédiaire : minimum, de courte durée de vie.}
+  \dessin{Chimie/cinetique_profil}
+  \motscles{catalyseur, état de transition, intermédiaire réactionnel, énergie d'activation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Mécanismes}
+
+\begin{fiche}{cinetique-acte-elementaire}{Loi de van 't Hoff, acte élémentaire}
+  \nature{loi}
+  \formule{\alpha\,\mathrm{A}+\beta\,\mathrm{B}\to\ldots\qquad v=k\,[\mathrm{A}]^{\alpha}\,[\mathrm{B}]^{\beta}}
+  \condition{acte élémentaire seulement, c'est-à-dire un choc ou une rupture ; molécularité $\alpha+\beta\leq3$.}
+  \motscles{molécularité, étape élémentaire, choc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-aeqs}{Approximation des états quasi stationnaires}
+  \nature{loi}
+  \texte{Un intermédiaire $\mathrm{B}$ très réactif, qui disparaît sitôt formé, garde une concentration faible et presque constante :}
+  \formule{\frac{\dd[\mathrm{B}]}{\dd t}\approx0\ \Rightarrow\ \sum v_{\text{formation}}=\sum v_{\text{disparition}}}
+  \texte{$\mathrm{A}\to\mathrm{B}\to\mathrm{C}$ :}
+  \formule{[\mathrm{B}]\approx\frac{k_1}{k_2}\,[\mathrm{A}]\qquad v\approx k_1\,[\mathrm{A}]}
+  \condition{$k_2\gg k_1$, après une durée de quelques $\frac{1}{k_2}$.}
+  \dessin{Chimie/cinetique_aeqs}
+  \voir{cinetique-mecanisme-methode}
+  \motscles{AEQS, Bodenstein, intermédiaire réactionnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-successives}{Réactions successives}
+  \nature{formule}
+  \texte{$\mathrm{A}\to\mathrm{B}$, $k_1$, puis $\mathrm{B}\to\mathrm{C}$, $k_2$, d'ordre 1, avec $k_1\neq k_2$ :}
+  \formule{[\mathrm{A}]=[\mathrm{A}]_0\,\e^{-k_1t}}
+  \formule{[\mathrm{B}]=[\mathrm{A}]_0\,\frac{k_1}{k_2-k_1}\left(\e^{-k_1t}-\e^{-k_2t}\right)}
+  \formule{t_m=\frac{\ln(k_2/k_1)}{k_2-k_1}\qquad\frac{[\mathrm{B}]_m}{[\mathrm{A}]_0}=\left(\frac{k_1}{k_2}\right)^{\frac{k_2}{k_2-k_1}}}
+  \avec{$[\mathrm{C}]=[\mathrm{A}]_0-[\mathrm{A}]-[\mathrm{B}]$ ; $t_m$ instant du maximum de $\mathrm{B}$.}
+  \dessin{Chimie/cinetique_successives}
+  \motscles{réactions consécutives, intermédiaire, maximum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-opposees}{Réactions opposées et équilibre}
+  \nature{formule}
+  \texte{$\mathrm{A}\rightleftharpoons\mathrm{B}$, d'ordre 1 dans les deux sens, $k_1$ et $k_{-1}$ :}
+  \formule{[\mathrm{A}]-[\mathrm{A}]_{\mathrm{eq}}=\left([\mathrm{A}]_0-[\mathrm{A}]_{\mathrm{eq}}\right)\e^{-(k_1+k_{-1})\,t}}
+  \formule{K^\circ=\frac{[\mathrm{B}]_{\mathrm{eq}}}{[\mathrm{A}]_{\mathrm{eq}}}=\frac{k_1}{k_{-1}}\qquad E_{a,1}-E_{a,-1}=\Delta_{\mathrm r}H^\circ}
+  \texte{L'équilibre est atteint quand les deux vitesses sont égales, pas nulles.}
+  \dessin{Chimie/cinetique_opposees}
+  \motscles{réaction renversable, relaxation, équilibre dynamique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-paralleles}{Réactions concurrentes}
+  \nature{formule}
+  \texte{$\mathrm{A}\to\mathrm{B}$, $k_1$, et $\mathrm{A}\to\mathrm{C}$, $k_2$, de même ordre :}
+  \formule{\frac{[\mathrm{B}]}{[\mathrm{C}]}=\frac{k_1}{k_2}\qquad[\mathrm{A}]=[\mathrm{A}]_0\,\e^{-(k_1+k_2)\,t}\text{ à l'ordre 1}}
+  \texte{Contrôle cinétique : durée courte, température basse, le produit formé le plus vite l'emporte. Contrôle thermodynamique : durée longue, réactions renversables, le produit le plus stable.}
+  \condition{pas de $\mathrm{B}$ ni de $\mathrm{C}$ au départ.}
+  \dessin{Chimie/cinetique_controle}
+  \motscles{réactions parallèles, jumelles, sélectivité, contrôle cinétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-michaelis}{Cinétique de Michaelis-Menten}
+  \nature{formule}
+  \texte{$\mathrm{E+S}\rightleftharpoons\mathrm{ES}\to\mathrm{E+P}$, constantes $k_1$, $k_{-1}$, $k_2$ :}
+  \formule{v_0=\frac{v_{\max}\,[\mathrm{S}]}{K_M+[\mathrm{S}]}\qquad K_M=\frac{k_{-1}+k_2}{k_1}}
+  \formule{v_{\max}=k_2\,[\mathrm{E}]_0\qquad\frac{1}{v_0}=\frac{1}{v_{\max}}+\frac{K_M}{v_{\max}}\,\frac{1}{[\mathrm{S}]}}
+  \avec{$K_M$ concentration en substrat pour laquelle $v_0=\frac{v_{\max}}{2}$ ; la seconde forme est la droite de Lineweaver et Burk.}
+  \condition{AEQS sur $\mathrm{ES}$, $[\mathrm{S}]\gg[\mathrm{E}]_0$, début de réaction.}
+  \dessin{Chimie/cinetique_michaelis}
+  \niveau{L2}
+  \motscles{enzyme, substrat, saturation, Lineweaver-Burk}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-langmuir}{Isotherme de Langmuir, catalyse hétérogène}
+  \nature{formule}
+  \texte{Une molécule par site, sites équivalents, sans interaction ; $\theta$ fraction de sites occupés :}
+  \formule{\theta=\frac{K\,P/P^\circ}{1+K\,P/P^\circ}\qquad v=k\,\theta}
+  \texte{Deux gaz en concurrence, réaction entre voisins adsorbés (Langmuir-Hinshelwood) :}
+  \formule{\theta_i=\frac{K_i\,P_i/P^\circ}{1+\sum_jK_j\,P_j/P^\circ}\qquad v=k\,\theta_A\,\theta_B}
+  \avec{$K$ constante d'adsorption ; $v$ par unité de surface. Basse pression : ordre $1$ ; surface saturée : ordre $0$. Un gaz trop adsorbé empoisonne le catalyseur.}
+  \dessin{Chimie/cinetique_langmuir}
+  \voir{cinetique-catalyse, cinetique-michaelis, stat-technique-langmuir}
+  \motscles{adsorption, surface, saturation, Hinshelwood, poison}
+  \niveau{L3}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-etape-limitante}{Étape cinétiquement déterminante}
+  \nature{propriété}
+  \texte{Si une étape d'une suite est bien plus lente que les suivantes, elle fixe la vitesse de l'ensemble. Une étape rapide et renversable placée avant elle est supposée à l'équilibre.}
+  \dessin{Chimie/cinetique_etapes}
+  \motscles{étape lente, pré-équilibre, étape limitante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-chaine}{Mécanisme en chaîne}
+  \nature{définition}
+  \texte{Initiation : création des centres actifs (radicaux). Propagation : maillon qui se répète, les centres actifs y sont régénérés ; sa somme donne le bilan. Rupture : les centres actifs disparaissent.}
+  \texte{Par stades, au contraire : aucun maillon, chaque intermédiaire n'est formé qu'une fois par bilan.}
+  \texte{Longueur de chaîne : vitesse de propagation sur vitesse d'initiation.}
+  \dessin{Chimie/cinetique_chaine}
+  \motscles{radical, initiation, propagation, rupture, maillon}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réacteurs}
+
+\begin{fiche}[large]{cinetique-reacteurs}{Durée ou temps de passage}
+  \nature{formule}
+  \texte{Conversion $X=1-\frac{c}{c_0}$, réacteur isotherme, débit volumique $Q$ constant, volume $V$ :}
+  \formule{\begin{array}{c|cc} \text{Réacteur} & \text{Bilan} & \text{Ordre 1}\\[2pt] \hline \\[-8pt] \text{Fermé} & t=c_0\displaystyle\int_0^X\dfrac{\dd X'}{v(X')} & X=1-\e^{-kt}\\[16pt] \text{Continu parfaitement agité} & \tau=\dfrac{V}{Q}=\dfrac{c_0\,X}{v(X)} & X=\dfrac{k\tau}{1+k\tau}\\[16pt] \text{Continu, écoulement piston} & \tau=\dfrac{V}{Q}=c_0\displaystyle\int_0^X\dfrac{\dd X'}{v(X')} & X=1-\e^{-k\tau} \end{array}}
+  \texte{Ordre positif : à conversion égale, le piston demande moins de volume que le réacteur agité. $X=0{,}9$ à l'ordre 1 : $k\tau=2{,}3$ contre $9$.}
+  \dessin{Chimie/cinetique_reacteurs}
+  \niveau{L2}
+  \motscles{RCPA, réacteur piston, temps de passage, taux de conversion}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{cinetique-methodes}{Trouver un ordre}
+  \nature{méthode}
+  \texte{\textbf{Intégrale} : supposer l'ordre, tracer $[\mathrm{A}]$, $\ln[\mathrm{A}]$ ou $\frac1{[\mathrm{A}]}$ en fonction de $t$, garder celle qui est droite.}
+  \texte{\textbf{Différentielle} : tracer $\ln v=\ln k+m\ln[\mathrm{A}]$, de pente $m$.}
+  \texte{\textbf{Demi-réaction} : $t_{1/2}$ proportionnel à $[\mathrm{A}]_0$, indépendant, ou inversement proportionnel : ordre 0, 1 ou 2.}
+  \texte{\textbf{Dégénérescence} : tous les réactifs sauf un en grand excès, pour isoler son ordre partiel.}
+  \texte{\textbf{Vitesses initiales} : comparer deux expériences qui ne diffèrent que par une concentration.}
+  \formule{m_A=\frac{\ln(v_0'/v_0)}{\ln([\mathrm{A}]_0'/[\mathrm{A}]_0)}}
+  \motscles{méthode intégrale, méthode différentielle, vitesse initiale, régression}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-suivi}{Suivre une réaction par une grandeur physique}
+  \nature{méthode}
+  \texte{Grandeur $Y$ affine en concentration (absorbance, conductivité, pression, pouvoir rotatoire), réaction totale, $\mathrm{A}$ limitant :}
+  \formule{\frac{[\mathrm{A}]}{[\mathrm{A}]_0}=\frac{Y_\infty-Y}{Y_\infty-Y_0}}
+  \texte{Ordre 1 : $\ln\abs{Y_\infty-Y}$ est une droite de pente $-k$, sans connaître $[\mathrm{A}]_0$.}
+  \motscles{absorbance, conductimétrie, pression, suivi cinétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-mecanisme-methode}{Loi de vitesse d'un mécanisme}
+  \nature{méthode}
+  \texte{\textbf{1.} Écrire $v$ sur l'étape qui forme le produit. \textbf{2.} AEQS sur chaque intermédiaire. \textbf{3.} Les éliminer. Exemple, $\mathrm{2N_2O_5\to4NO_2+O_2}$ :}
+  \formule{\mathrm{N_2O_5}\rightleftharpoons\mathrm{NO_2+NO_3}\quad(k_1,\,k_{-1})}
+  \formule{\mathrm{NO_2+NO_3}\to\mathrm{NO+O_2+NO_2}\quad(k_2)}
+  \formule{\mathrm{NO+NO_3}\to\mathrm{2NO_2}\quad(k_3)}
+  \texte{AEQS sur $\mathrm{NO}$, puis sur $\mathrm{NO_3}$ :}
+  \formule{v=\frac{\dd[\mathrm{O_2}]}{\dd t}=\frac{k_1\,k_2}{k_{-1}+2k_2}\,[\mathrm{N_2O_5}]}
+  \motscles{mécanisme réactionnel, AEQS, exemple, ordre 1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-lindemann}{Mécanisme de Lindemann}
+  \nature{méthode}
+  \texte{Une réaction $\mathrm{A}\to\mathrm{P}$ d'un seul gaz demande un choc pour activer $\mathrm{A}$ : $\mathrm{A+M}\rightleftharpoons\mathrm{A^*+M}$, constantes $k_1$, $k_{-1}$, puis $\mathrm{A^*\to P}$, $k_2$. AEQS sur $\mathrm{A^*}$ :}
+  \formule{v=\frac{k_1\,k_2\,[\mathrm A]\,[\mathrm M]}{k_{-1}\,[\mathrm M]+k_2}}
+  \texte{Haute pression : ordre $1$, $v=\frac{k_1k_2}{k_{-1}}[\mathrm A]$. Basse pression : ordre $2$, $v=k_1[\mathrm A][\mathrm M]$, l'activation limite.}
+  \avec{$\mathrm M$ partenaire de choc quelconque, $\mathrm{A}$ compris.}
+  \voir{cinetique-aeqs}
+  \motscles{unimoléculaire, activation, choc, pression}
+  \niveau{L2}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cinetique-hbr}{Synthèse de $\mathrm{HBr}$, réaction en chaîne}
+  \nature{méthode}
+  \formule{\begin{array}{rll} \mathrm{Br_2}\to\mathrm{2Br^\bullet} & k_1 & \text{initiation}\\ \mathrm{Br^\bullet+H_2}\to\mathrm{HBr+H^\bullet} & k_2 & \text{propagation}\\ \mathrm{H^\bullet+Br_2}\to\mathrm{HBr+Br^\bullet} & k_3 & \text{propagation}\\ \mathrm{H^\bullet+HBr}\to\mathrm{H_2+Br^\bullet} & k_4 & \text{inhibition}\\ \mathrm{2Br^\bullet}\to\mathrm{Br_2} & k_5 & \text{rupture} \end{array}}
+  \texte{\textbf{1.} Somme des AEQS : initiation et rupture se compensent, d'où $[\mathrm{Br^\bullet}]=\sqrt{\frac{k_1}{k_5}[\mathrm{Br_2}]}$. \textbf{2.} AEQS sur $\mathrm{H^\bullet}$. \textbf{3.} Reporter :}
+  \formule{\frac{\dd[\mathrm{HBr}]}{\dd t}=\frac{2k_2\sqrt{\frac{k_1}{k_5}}\,[\mathrm{H_2}]\,[\mathrm{Br_2}]^{1/2}}{1+\frac{k_4\,[\mathrm{HBr}]}{k_3\,[\mathrm{Br_2}]}}}
+  \texte{Pas d'ordre global, sauf au début, quand $[\mathrm{HBr}]\approx0$ : $\frac32$.}
+  \voir{cinetique-chaine, cinetique-aeqs}
+  \motscles{Bodenstein, radical, ordre courant, dibrome, dihydrogène}
+  \niveau{L2}
+  \ajout
+\end{fiche}

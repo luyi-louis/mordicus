@@ -1,0 +1,15 @@
+name: Signaler une erreur
+description: Une formule, une unité, une condition ou un dessin faux
+title: "Erreur : "
+labels: [erreur]
+body:
+  - type: input
+    attributes: { label: Fiche ou exercice, description: "Son nom, et son chapitre si tu l'as", placeholder: "Dipôle électrostatique, Électromagnétisme" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Ce qui est écrit }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Ce qui devrait l'être, description: "Si tu le sais" }
+  - type: textarea
+    attributes: { label: Pourquoi, description: "Livre et page, démonstration courte, cas limite, unité" }

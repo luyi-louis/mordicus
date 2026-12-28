@@ -1,0 +1,1307 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Géométrie}{Courbes et surfaces}
+
+\Rubrique{Longueur et abscisse curviligne}
+
+\begin{fiche}[large]{arc-element-longueur}{Élément d'arc et longueur}
+  \nature{formule}
+  \formule{L=\int_{t_1}^{t_2}\norme{\vv{M'}(t)}\,\dd t=\int\dd s}
+  \colonnes{Coordonnées}{Carré de l'élément d'arc}{Courbe plane}
+  \ligne{Cartésiennes}{}{\dd s^2=\dd x^2+\dd y^2+\dd z^2}{$\dd z=0$}
+  \ligne{Cylindriques}{}{\dd s^2=\dd r^2+r^2\,\dd\theta^2+\dd z^2}{$\dd z=0$ : polaires}
+  \ligne{Sphériques}{}{\dd s^2=\dd r^2+r^2\,\dd\theta^2+r^2\sin^2\theta\,\dd\varphi^2}{$\theta=\frac{\pi}{2}$ : polaires}
+  \avec{$\vv{M'}=\frac{\dd\vv{OM}}{\dd t}$ ; en sphériques, $\theta$ angle avec $(Oz)$, $\varphi$ autour de $(Oz)$ ; $L$ en m.}
+  \dessin{Mathématiques/courbe_elements_longueur}
+  \voir{integrale-longueur-arc, espace-coordonnees-cylindriques, espace-coordonnees-spheriques}
+  \motscles{longueur d'une courbe, ds, élément de longueur, métrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arc-abscisse-curviligne}{Abscisse curviligne}
+  \nature{définition}
+  \texte{Longueur du chemin depuis $M_0=M(t_0)$, comptée négativement avant $M_0$ :}
+  \formule{s(t)=\int_{t_0}^{t}\norme{\vv{M'}(u)}\,\dd u}
+  \formule{\frac{\dd s}{\dd t}=\norme{\vv{M'}(t)}=v(t)}
+  \avec{$v$ vitesse de parcours : si $t$ est un temps, $s$ est la distance parcourue.}
+  \dessin{Mathématiques/courbe_abscisse}
+  \motscles{longueur, distance parcourue, origine, sens de parcours}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arc-parametrage-normal}{Paramétrage normal, changement de paramètre}
+  \nature{propriété}
+  \texte{\textbf{Normal} : parcours à vitesse $1$. L'abscisse curviligne en est un :}
+  \formule{\norme{\frac{\dd\vv{OM}}{\dd s}}=1}
+  \texte{De $t$ à $s$, toute dérivée se divise par la vitesse :}
+  \formule{\frac{\dd}{\dd s}=\frac1v\,\frac{\dd}{\dd t}}
+  \texte{\textbf{Changer de paramètre}, $t=\varphi(u)$ : même courbe, même longueur, même courbure, même torsion. Si $\varphi'<0$, le sens s'inverse. Dans l'espace, $\vv T$ et $\vv B$ changent de signe, pas $\vv N$ ; dans le plan, $\vv N$ étant à $+\frac{\pi}{2}$ de $\vv T$, la courbure algébrique $\gamma$ en change aussi.}
+  \condition{courbe régulière, $v\neq0$ ; $\varphi$ aussi dérivable que la courbe, $\varphi'$ jamais nulle.}
+  \dessin{Mathématiques/courbe_parametrages}
+  \motscles{vitesse unité, reparamétrage, difféomorphisme, orientation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbes de l'espace : trièdre, courbure, torsion}
+
+\begin{fiche}{gauche-courbure-torsion}{Trièdre, courbure, torsion}
+  \nature{formule}
+  \colonnes{Quantité}{Paramètre $t$ quelconque}{}
+  \ligne{Tangente}{}{\vv T=\frac{\vv{M'}}{\norme{\vv{M'}}}}{}
+  \ligne{Binormale}{}{\vv B=\frac{\vv{M'}\wedge\vv{M''}}{\norme{\vv{M'}\wedge\vv{M''}}}}{}
+  \ligne{Normale principale}{}{\vv N=\vv B\wedge\vv T}{}
+  \ligne{Courbure}{}{\kappa=\frac1R=\frac{\norme{\vv{M'}\wedge\vv{M''}}}{\norme{\vv{M'}}^3}}{}
+  \ligne{Torsion}{}{\tau=\frac{\det(\vv{M'},\vv{M''},\vv{M'''})}{\norme{\vv{M'}\wedge\vv{M''}}^2}}{}
+  \condition{repère orthonormé direct ; point birégulier, $\vv{M'}\wedge\vv{M''}\neq\vv0$ ; classe $\mathcal{C}^3$ pour $\tau$.}
+  \avec{$\kappa\geq0$ et $\tau$ en $\mathrm{m^{-1}}$, $R$ rayon de courbure en m. Courbe plane : $\kappa=\abs\gamma$.}
+  \dessin{Mathématiques/gauche_triedre}
+  \voir{plan-courbure, point-frenet, espace-produit-mixte}
+  \motscles{Frenet, courbe gauche, binormale, normale principale, rayon de courbure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-frenet-serret}{Formules de Frenet-Serret}
+  \nature{formule}
+  \formule{\frac{\dd}{\dd s}\begin{pmatrix}\vv T\\ \vv N\\ \vv B\end{pmatrix}=\begin{pmatrix}0&\kappa&0\\-\kappa&0&\tau\\0&-\tau&0\end{pmatrix}\begin{pmatrix}\vv T\\ \vv N\\ \vv B\end{pmatrix}}
+  \texte{Le trièdre tourne autour du vecteur de Darboux $\vv\Omega$ ; pour $\vv X=\vv T$, $\vv N$ ou $\vv B$ :}
+  \formule{\frac{\dd\vv X}{\dd s}=\vv\Omega\wedge\vv X}
+  \formule{\vv\Omega=\tau\,\vv T+\kappa\,\vv B}
+  \texte{Avec un autre paramètre : multiplier par $v=\frac{\dd s}{\dd t}$.}
+  \avec{$\kappa$ courbure, $\tau$ torsion, $s$ abscisse curviligne. Courbe plane : $\tau=0$, $\vv B$ constant.}
+  \dessin{Mathématiques/gauche_darboux}
+  \voir{plan-courbure, gauche-sens-courbure-torsion}
+  \motscles{Frenet, Serret, trièdre mobile, Darboux, matrice antisymétrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-plans}{Plans osculateur, normal, rectifiant}
+  \nature{formule}
+  \colonnes{Plan en $M$}{Équation, point courant $P$}{Contient}
+  \ligne{Osculateur}{}{\det(\vv{MP},\vv{M'},\vv{M''})=0}{$\vv T$ et $\vv N$}
+  \ligne{Normal}{}{\ps{\vv{MP}}{\vv{M'}}=0}{$\vv N$ et $\vv B$}
+  \ligne{Rectifiant}{}{\ps{\vv{MP}}{\vv N}=0}{$\vv T$ et $\vv B$}
+  \texte{Le plan osculateur est celui qui serre la courbe au plus près ; il contient le cercle osculateur, de centre $M+R\,\vv N$.}
+  \condition{point birégulier.}
+  \dessin{Mathématiques/gauche_plans}
+  \voir{espace-plan, cercle-osculateur}
+  \motscles{plan osculateur, plan normal, plan rectifiant, trièdre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gauche-forme-locale}{Forme de la courbe près d'un point}
+  \nature{formule}
+  \texte{Coordonnées de $\vv{M(0)M(s)}$ dans $(\vv T,\vv N,\vv B)$ pris en $s=0$ :}
+  \formule{\begin{aligned}x&=s-\frac{\kappa^2}{6}\,s^3+\ordre{s^3}\\ y&=\frac{\kappa}{2}\,s^2+\frac{\kappa'}{6}\,s^3+\ordre{s^3}\\ z&=\frac{\kappa\,\tau}{6}\,s^3+\ordre{s^3}\end{aligned}}
+  \avec{$\kappa$, $\tau$, $\kappa'=\frac{\dd\kappa}{\dd s}$ prises en $s=0$. Si $\kappa\,\tau\neq0$, la courbe traverse son plan osculateur.}
+  \dessin[12cm]{Mathématiques/gauche_projections}
+  \motscles{développement limité, projection, plan osculateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-sens-courbure-torsion}{Ce que mesurent courbure et torsion}
+  \nature{définition}
+  \texte{\textbf{Courbure} : rotation de la tangente par mètre parcouru.}
+  \formule{\kappa=\norme{\frac{\dd\vv T}{\dd s}}}
+  \texte{\textbf{Torsion} : rotation du plan osculateur autour de la tangente, par mètre parcouru.}
+  \formule{\frac{\dd\vv B}{\dd s}=-\tau\,\vv N}
+  \texte{\textbf{Signe} : ici, $\tau>0$ pour une hélice à droite, celle d'un tire-bouchon. Des livres écrivent $\frac{\dd\vv B}{\dd s}=+\tau\,\vv N$ : leur torsion est l'opposée.}
+  \dessin{Mathématiques/gauche_torsion_signe}
+  \voir{gauche-frenet-serret}
+  \motscles{convention de signe, hélice à droite, hélice à gauche, radian par mètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gauche-reconnaitre}{Reconnaître une courbe à sa courbure et à sa torsion}
+  \nature{propriété}
+  \colonnes{Condition, en tout point}{Équivaut à}{Précision}
+  \ligne{$\kappa=0$}{\kappa=0}{\text{droite}}{}
+  \ligne{$\tau=0$}{\tau=0}{\text{courbe plane}}{$\kappa\neq0$}
+  \ligne{$\kappa$ constante, $\tau=0$}{\kappa\text{ constante},\ \tau=0}{\text{arc de cercle}}{rayon $1/\kappa$}
+  \ligne{$\kappa$ et $\tau$ constantes}{\kappa,\ \tau\text{ constantes}}{\text{hélice circulaire}}{$\kappa\,\tau\neq0$}
+  \ligne{$\tau/\kappa$ constant}{\tau/\kappa\text{ constant}}{\text{hélice, pente constante}}{théorème de Lancret, $\kappa\neq0$}
+  \texte{Courbe tracée sur une sphère de rayon $R$ :}
+  \formule{\frac{1}{\kappa^2}+\left(\frac{\kappa'}{\kappa^2\,\tau}\right)^2=R^2}
+  \avec{$\kappa'=\frac{\dd\kappa}{\dd s}$, $\tau\neq0$ ; la réciproque demande $\kappa'\neq0$, une hélice circulaire n'est pas sur une sphère. Hélice : la tangente fait un angle constant $\beta$ avec une direction fixe, $\frac{\tau}{\kappa}=\cotan\beta$ au signe près.}
+  \dessin[12cm]{Mathématiques/gauche_reconnaitre}
+  \motscles{courbe plane, torsion nulle, hélice, Lancret, courbe sphérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-theoreme-fondamental}{Théorème fondamental des courbes}
+  \nature{théorème}
+  \texte{Deux fonctions $\kappa(s)>0$ et $\tau(s)$ étant données, une courbe de l'espace les a pour courbure et pour torsion. Elle est unique à un déplacement près : translation et rotation.}
+  \texte{Un miroir garde $\kappa$ et change $\tau$ en $-\tau$. Dans le plan, la courbure algébrique $\gamma(s)$ suffit.}
+  \condition{$\kappa$ de classe $\mathcal{C}^1$, $\tau$ continue, sur un intervalle.}
+  \dessin{Mathématiques/gauche_deplacement}
+  \voir{courbure-donnee}
+  \motscles{existence, unicité, déplacement, équations intrinsèques}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbes paramétrées, polaires, implicites}
+
+\begin{fiche}{parametree-tangente}{Tangente, normale, concavité}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Pente}{}{\frac{\dd y}{\dd x}=\frac{y'}{x'}}{}
+  \ligne{Dérivée seconde}{}{\frac{\dd^2y}{\dd x^2}=\frac{x'\,y''-y'\,x''}{x'^3}}{}
+  \ligne{Tangente}{}{(X-x)\,y'-(Y-y)\,x'=0}{}
+  \ligne{Normale}{}{(X-x)\,x'+(Y-y)\,y'=0}{}
+  \texte{Tangente horizontale : $y'=0$, $x'\neq0$. Verticale : $x'=0$, $y'\neq0$.}
+  \avec{$x$, $y$ et leurs dérivées en $t$ ; $(X\,;Y)$ point courant.}
+  \condition{point régulier ; $x'\neq0$ pour les deux premières.}
+  \dessin{Mathématiques/courbe_tangente_parametree}
+  \voir{courbe-tangente, plan-courbure}
+  \motscles{courbe paramétrée, vecteur vitesse, pente, normale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polaire-tangente}{Tangente à une courbe polaire}
+  \nature{formule}
+  \formule{\frac{\dd\vv{OM}}{\dd\theta}=\rho'\,\vv u+\rho\,\vv v}
+  \formule{\tan V=\frac{\rho}{\rho'}}
+  \texte{La tangente fait l'angle $\theta+V$ avec $(Ox)$. Si $\rho'=0$, elle est perpendiculaire à $(OM)$.}
+  \texte{\textbf{Au pôle}, $\rho(\theta_0)=0$ : la tangente est la droite $\theta=\theta_0$.}
+  \texte{\textbf{Inflexion} : là où $\rho^2+2\,\rho'^2-\rho\,\rho''$ s'annule en changeant de signe.}
+  \avec{$V$ angle de $\vv u$ vers $\vv T$ ; $\rho'=\frac{\dd\rho}{\dd\theta}$.}
+  \dessin{Mathématiques/polaire_tangente}
+  \voir{plan-repere-polaire, plan-courbure}
+  \motscles{coordonnées polaires, angle V, pôle, inflexion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{implicite-tangente}{Courbe d'équation $f(x,y)=0$}
+  \nature{formule}
+  \colonnes{Quantité au point $(x\,;y)$}{Formule}{}
+  \ligne{Tangente}{}{(X-x)\,\frac{\dpar f}{\dpar x}+(Y-y)\,\frac{\dpar f}{\dpar y}=0}{}
+  \ligne{Pente}{}{\frac{\dd y}{\dd x}=-\frac{\dpar f/\dpar x}{\dpar f/\dpar y}}{}
+  \ligne{Courbure}{}{\kappa=\frac{\abs{f_{xx}\,f_y^2-2\,f_{xy}\,f_x\,f_y+f_{yy}\,f_x^2}}{\bigl(f_x^2+f_y^2\bigr)^{3/2}}}{}
+  \texte{La normale est dirigée par $\grad f$. \textbf{Point singulier} : $\grad f=\vv0$. Hessienne $H_f$ : $\det H_f<0$, nœud ; $\det H_f>0$, point isolé ; $\det H_f=0$, souvent un rebroussement, pas toujours. Pentes $m$ des tangentes :}
+  \formule{f_{xx}+2\,m\,f_{xy}+m^2\,f_{yy}=0}
+  \avec{$f_x=\frac{\dpar f}{\dpar x}$, $f_{xy}=\frac{\dpar^2f}{\dpar x\dpar y}$… ; $f$ de classe $\mathcal{C}^2$.}
+  \dessin{Mathématiques/courbe_implicite}
+  \voir{variables-gradient, variables-fonctions-implicites, variables-hessienne}
+  \motscles{courbe implicite, ligne de niveau, point singulier, point double, nœud}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{parametree-branches-infinies}{Branches infinies d'une courbe paramétrée}
+  \nature{propriété}
+  \colonnes{Quand $t\to t_0$}{Courbe}{Position}
+  \ligne{$x\to\pm\infty$, $y\to b$}{x\to\pm\infty,\ y\to b}{\text{asymptote }y=b}{signe de $y-b$}
+  \ligne{$x\to a$, $y\to\pm\infty$}{x\to a,\ y\to\pm\infty}{\text{asymptote }x=a}{signe de $x-a$}
+  \ligne{$y/x\to m$, $y-mx\to p$}{\begin{array}{l}y/x\to m\\ y-m\,x\to p\end{array}}{\text{asymptote }y=m\,x+p}{signe de $y-m\,x-p$}
+  \ligne{$y/x\to m$, $y-mx\to\infty$}{\begin{array}{l}y/x\to m\\ y-m\,x\to\pm\infty\end{array}}{\text{branche parabolique }y=m\,x}{}
+  \ligne{$y/x\to0$}{y/x\to0}{\text{branche parabolique }(Ox)}{}
+  \ligne{$y/x\to\infty$}{y/x\to\pm\infty}{\text{branche parabolique }(Oy)}{}
+  \avec{lignes 3 à 6 : $x$ et $y$ tendent tous deux vers l'infini ; $m\neq0$ ligne 4 ; $t_0$ fini ou infini.}
+  \dessin[8.5cm]{Mathématiques/courbe_branches_types}
+  \voir{courbe-asymptotes, courbe-branche-parabolique, parametree-technique-branches}
+  \motscles{asymptote, branche parabolique, direction asymptotique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polaire-branches-infinies}{Branches infinies d'une courbe polaire}
+  \nature{propriété}
+  \texte{\textbf{Si $\rho\to\pm\infty$ quand $\theta\to\theta_0$}, tourner les axes de $\theta_0$ et suivre l'ordonnée :}
+  \formule{Y=\rho\,\sin(\theta-\theta_0)}
+  \texte{$Y\to\ell$ : asymptote $Y=\ell$. $Y\to\pm\infty$ : branche parabolique de direction $\theta_0$.}
+  \texte{\textbf{Si $\theta\to\pm\infty$} : spirale. $\rho\to0$, le pôle est point asymptote ; $\rho\to a$, le cercle de rayon $\abs a$ est asymptote.}
+  \texte{Dessin : strophoïde, $\theta_0=\frac{\pi}{2}$.}
+  \formule{\rho=a\,\frac{\cos2\theta}{\cos\theta}\ :\ Y\to a,\ \text{ droite }x=-a}
+  \dessin{Mathématiques/polaire_strophoide}
+  \voir{galerie-spirales, galerie-cubiques}
+  \motscles{asymptote, spirale, point asymptote, cercle asymptote, strophoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{parametree-nature-point}{Nature d'un point d'une courbe paramétrée}
+  \nature{propriété}
+  \texte{$p$ : rang de la première dérivée non nulle, qui dirige la tangente. $q>p$ : rang de la première dérivée non colinéaire à $\vv{M^{(p)}}$. Seules leurs parités comptent.}
+  \colonnes{Point}{Parité de $p$ et $q$}{La courbe}
+  \ligne{Ordinaire}{}{p\text{ impair},\ q\text{ pair}}{ne traverse pas sa tangente}
+  \ligne{Inflexion}{}{p\text{ impair},\ q\text{ impair}}{traverse sa tangente}
+  \ligne{Rebroussement de première espèce}{}{p\text{ pair},\ q\text{ impair}}{revient, de l'autre côté}
+  \ligne{Rebroussement de seconde espèce}{}{p\text{ pair},\ q\text{ pair}}{revient, du même côté}
+  \condition{fonctions assez dérivables ; $q$ existe.}
+  \dessin{Mathématiques/courbe_points_stationnaires}
+  \voir{parametree-technique-nature}
+  \motscles{point stationnaire, inflexion, rebroussement, bec, première espèce, seconde espèce}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{parametree-symetries}{Réduire l'intervalle d'étude, paramétrique}
+  \nature{propriété}
+  \colonnes{Relation}{Compléter par}{Étudier}
+  \ligne{$M(t+T)=M(t)$}{M(t+T)=M(t)}{\text{rien : courbe fermée}}{une période}
+  \ligne{$x$ paire, $y$ impaire}{x\text{ paire},\ y\text{ impaire}}{\text{symétrie }(Ox)}{$t\geq0$}
+  \ligne{$x$ impaire, $y$ paire}{x\text{ impaire},\ y\text{ paire}}{\text{symétrie }(Oy)}{$t\geq0$}
+  \ligne{$x$ et $y$ impaires}{x\text{ et }y\text{ impaires}}{\text{symétrie de centre }O}{$t\geq0$}
+  \ligne{$x$ et $y$ paires}{x\text{ et }y\text{ paires}}{\text{rien : même arc}}{$t\geq0$}
+  \ligne{$x(-t)=y(t)$}{x(-t)=y(t)}{\text{symétrie }y=x}{$t\geq0$}
+  \texte{Mêmes règles avec $\frac T2-t$, $t+\frac T2$ ou $\frac1t$ au lieu de $-t$.}
+  \texte{Dessin : $x=\sin2t$, $y=\sin3t$. L'arc magenta, $0\leq t\leq\frac{\pi}{2}$, suffit : $t\mapsto-t$ donne le centre $O$, $t\mapsto\pi-t$ l'axe $(Oy)$.}
+  \dessin{Mathématiques/courbe_symetries}
+  \voir{courbe-symetries, courbe-transformations}
+  \motscles{période, parité, symétrie, intervalle d'étude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polaire-symetries}{Réduire l'intervalle d'étude, polaire}
+  \nature{propriété}
+  \colonnes{Relation}{Compléter par}{}
+  \ligne{$\rho(-\theta)=\rho(\theta)$}{\rho(-\theta)=\rho(\theta)}{\text{symétrie }(Ox)}{}
+  \ligne{$\rho(\pi-\theta)=\rho(\theta)$}{\rho(\pi-\theta)=\rho(\theta)}{\text{symétrie }(Oy)}{}
+  \ligne{$\rho(-\theta)=-\rho(\theta)$}{\rho(-\theta)=-\rho(\theta)}{\text{symétrie }(Oy)}{}
+  \ligne{$\rho(\theta+\pi)=\rho(\theta)$}{\rho(\theta+\pi)=\rho(\theta)}{\text{symétrie de centre }O}{}
+  \ligne{$\rho(\theta+\pi)=-\rho(\theta)$}{\rho(\theta+\pi)=-\rho(\theta)}{\text{rien : même arc}}{}
+  \ligne{$\rho(\pi/2-\theta)=\rho(\theta)$}{\rho\left(\frac{\pi}{2}-\theta\right)=\rho(\theta)}{\text{symétrie }y=x}{}
+  \ligne{$\rho(\theta+T)=\rho(\theta)$}{\rho(\theta+T)=\rho(\theta)}{\text{rotations d'angle }T}{}
+  \dessin{Mathématiques/polaire_symetries}
+  \voir{plan-repere-polaire-proprietes, galerie-rosaces}
+  \motscles{courbe polaire, symétrie, période, rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{parametree-points}{Points réguliers, stationnaires, biréguliers, doubles}
+  \nature{définition}
+  \colonnes{Point $M(t)$}{Condition}{}
+  \ligne{Régulier}{}{\vv{M'}(t)\neq\vv0}{}
+  \ligne{Stationnaire}{}{\vv{M'}(t)=\vv0}{}
+  \ligne{Birégulier}{}{\vv{M'}(t)\wedge\vv{M''}(t)\neq\vv0}{}
+  \ligne{Double}{}{M(t)=M(u),\ t\neq u}{}
+  \texte{En un point régulier, $\vv{M'}$ dirige la tangente. En polaires, un point autre que le pôle est toujours régulier.}
+  \dessin[12cm]{Mathématiques/courbe_points_types}
+  \voir{parametree-nature-point, parametree-technique-point-double}
+  \motscles{point singulier, vecteur vitesse nul, point multiple, courbe régulière}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbes planes : courbure, développée, enveloppe}
+
+\begin{fiche}{courbure-centre}{Centre de courbure}
+  \nature{formule}
+  \formule{C=M+\frac1\gamma\,\vv N}
+  \formule{\begin{aligned}x_C&=x-\frac{y'\,(x'^2+y'^2)}{x'\,y''-y'\,x''}\\ y_C&=y+\frac{x'\,(x'^2+y'^2)}{x'\,y''-y'\,x''}\end{aligned}}
+  \texte{Courbe $y=f(x)$ : $x'=1$, $x''=0$, $y'=f'(x)$, $y''=f''(x)$.}
+  \avec{$\gamma$ courbure algébrique, $\vv N$ à $+\frac{\pi}{2}$ de $\vv T$ ; $C$ est toujours du côté creux.}
+  \condition{point régulier, $\gamma\neq0$.}
+  \dessin{Mathématiques/courbe_centre_courbure}
+  \voir{plan-courbure}
+  \motscles{rayon de courbure, normale, cercle osculateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbure-coniques}{Rayon de courbure des coniques}
+  \nature{formule}
+  \colonnes{Conique}{Rayon de courbure $R$}{Aux sommets}
+  \ligne{Ellipse}{\begin{array}{l}\text{Ellipse}\\ x=a\cos t\\ y=b\sin t\end{array}}{\frac{(a^2\sin^2t+b^2\cos^2t)^{3/2}}{a\,b}}{$\frac{b^2}{a}$ et $\frac{a^2}{b}$}
+  \ligne{Hyperbole}{\begin{array}{l}\text{Hyperbole}\\ x=a\ch t\\ y=b\sh t\end{array}}{\frac{(a^2\sh^2t+b^2\ch^2t)^{3/2}}{a\,b}}{$\frac{b^2}{a}$}
+  \ligne{Parabole}{\begin{array}{l}\text{Parabole}\\ y^2=2\,p\,x\end{array}}{p\left(1+\frac{2x}{p}\right)^{3/2}}{$p$}
+  \texte{Règle commune, $N$ longueur de la normale entre la courbe et l'axe focal, $p$ paramètre de la conique :}
+  \formule{R=\frac{N^3}{p^2}}
+  \avec{ellipse et hyperbole : $p=\frac{b^2}{a}$.}
+  \dessin{Mathématiques/courbe_coniques_courbure}
+  \voir{plan-ellipse, plan-hyperbole, plan-parabole}
+  \motscles{ellipse, parabole, hyperbole, sommet, cercle osculateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{courbure-donnee}{Courbe donnée par sa courbure}
+  \nature{formule}
+  \texte{Intégrer deux fois : l'angle de la tangente, puis la position.}
+  \formule{\varphi(s)=\varphi_0+\int_0^s\gamma(u)\,\dd u}
+  \formule{\begin{aligned}x(s)&=x_0+\int_0^s\cos\varphi(u)\,\dd u\\ y(s)&=y_0+\int_0^s\sin\varphi(u)\,\dd u\end{aligned}}
+  \avec{$\varphi$ angle de $\vv T$ avec $(Ox)$, $\gamma=\frac{\dd\varphi}{\dd s}$ ; $\varphi_0$, $x_0$, $y_0$ ne font que déplacer la courbe.}
+  \dessin{Mathématiques/courbe_par_sa_courbure}
+  \voir{gauche-theoreme-fondamental, galerie-clothoide}
+  \motscles{équation intrinsèque, angle de la tangente, virage, clothoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-developpee}{Développée}
+  \nature{formule}
+  \texte{Lieu des centres de courbure ; aussi l'enveloppe des normales.}
+  \formule{C(s)=M(s)+R\,\vv N}
+  \formule{\frac{\dd\vv{OC}}{\dd s}=\frac{\dd R}{\dd s}\,\vv N}
+  \texte{L'arc de développée entre $C_1$ et $C_2$ a pour longueur $\abs{R_2-R_1}$, tant que $R$ varie de façon monotone. Point de rebroussement là où $R$ est extrême : les sommets.}
+  \colonnes{Courbe}{Développée}{}
+  \ligne{Ellipse}{\text{Ellipse}}{\begin{aligned}X&=\tfrac{a^2-b^2}{a}\cos^3t\\ Y&=-\tfrac{a^2-b^2}{b}\sin^3t\end{aligned}}{}
+  \ligne{Hyperbole}{\text{Hyperbole}}{\begin{aligned}X&=\tfrac{a^2+b^2}{a}\ch^3t\\ Y&=-\tfrac{a^2+b^2}{b}\sh^3t\end{aligned}}{}
+  \ligne{Parabole}{\text{Parabole }y^2=2\,p\,x}{27\,p\,Y^2=8\,(X-p)^3}{}
+  \avec{$R=\frac1\gamma$ algébrique, $\vv N$ à $+\frac{\pi}{2}$ de $\vv T$.}
+  \dessin{Mathématiques/courbe_developpee}
+  \voir{courbure-centre, courbure-coniques, optique-caustique}
+  \motscles{centres de courbure, enveloppe des normales, caustique, rebroussement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-developpante}{Développante}
+  \nature{formule}
+  \texte{Trajectoire du bout d'un fil tendu qu'on déroule de la courbe :}
+  \formule{P(s)=M(s)+(s_0-s)\,\vv T(s)}
+  \texte{La développée de la développante est la courbe de départ. Changer $s_0$, la longueur du fil, donne des développantes parallèles.}
+  \texte{\textbf{Cercle}, profil des dents d'engrenage :}
+  \formule{\begin{aligned}x&=R\,(\cos t+t\sin t)\\ y&=R\,(\sin t-t\cos t)\end{aligned}}
+  \formule{L=\frac{R\,t^2}{2}}
+  \avec{$L$ longueur depuis $t=0$ ; rayon de courbure en $t$ : $R\,t$, la longueur du fil déroulé.}
+  \dessin{Mathématiques/courbe_developpante}
+  \voir{courbe-developpee}
+  \motscles{fil tendu, engrenage, développante de cercle, dérouler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-enveloppe}{Enveloppe d'une famille de courbes}
+  \nature{formule}
+  \texte{Courbe tangente à toutes les courbes $f(x,y,t)=0$. Résoudre en $(x\,;y)$ :}
+  \formule{\begin{cases}f(x,y,t)=0\\[1mm] \dfrac{\dpar f}{\dpar t}(x,y,t)=0\end{cases}}
+  \texte{\textbf{Droites} : système linéaire, une solution par valeur de $t$.}
+  \formule{\begin{cases}a(t)\,x+b(t)\,y=c(t)\\ a'(t)\,x+b'(t)\,y=c'(t)\end{cases}}
+  \texte{Dessin, tableau de fils :}
+  \formule{\frac xt+\frac{y}{1-t}=1\ \to\ \begin{cases}x=t^2\\ y=(1-t)^2\end{cases}}
+  \condition{droites : $a\,b'-a'\,b\neq0$. Le système donne aussi les points singuliers des courbes : vérifier.}
+  \dessin{Mathématiques/courbe_enveloppe}
+  \voir{courbe-developpee, optique-caustique, point-tir}
+  \motscles{famille de droites, point de contact, caustique, parabole de sûreté}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-parallele}{Courbes parallèles}
+  \nature{formule}
+  \niveau{L3}
+  \texte{À distance constante $d$, portée sur la normale : $P=M+d\,\vv N$.}
+  \colonnes{Grandeur}{Formule}{Quand}
+  \ligne{Courbure}{}{\gamma_P=\frac{\gamma}{\abs{1-d\,\gamma}}}{$d\,\gamma\neq1$}
+  \ligne{Élément d'arc}{}{\dd s_P=\abs{1-d\,\gamma}\,\dd s}{}
+  \ligne{Périmètre (Steiner)}{}{L_d=L+2\pi d}{autour d'un convexe, dehors}
+  \ligne{Aire (Steiner)}{}{\mathcal{A}_d=\mathcal{A}+L\,d+\pi d^2}{autour d'un convexe, dehors}
+  \texte{Du côté creux, dès que $d$ dépasse le plus petit rayon de courbure, des rebroussements naissent. Même développée pour toutes.}
+  \avec{$d$ algébrique, compté le long de $\vv N$ ; Steiner : $d>0$ vers l'extérieur, $L$ périmètre, $\mathcal{A}$ aire du convexe.}
+  \dessin{Mathématiques/courbe_parallele}
+  \voir{courbe-developpee}
+  \motscles{courbe offset, front d'onde, usinage, Steiner}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{courbure-totale}{Courbure totale d'une courbe fermée}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{La tangente revient à sa direction de départ après $n$ tours ; $n=\pm1$ si la courbe ne se recoupe pas (Hopf).}
+  \formule{\oint\gamma\,\dd s=2\pi\,n}
+  \texte{Dans l'espace : au moins un tour (Fenchel), plus de deux si la courbe est nouée (Fáry-Milnor).}
+  \formule{\oint\kappa\,\dd s\geq2\pi}
+  \condition{courbe fermée régulière de classe $\mathcal{C}^2$ ; seconde relation, égalité si et seulement si elle est plane et convexe.}
+  \dessin{Mathématiques/courbe_totale}
+  \motscles{nombre de tours, indice de rotation, Fenchel, nœud}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-isoperimetrique}{Inégalité isopérimétrique}
+  \nature{théorème}
+  \texte{À périmètre donné, le cercle enferme la plus grande aire :}
+  \formule{4\pi\,\mathcal{A}\leq L^2}
+  \texte{Dans l'espace, à surface donnée, la sphère enferme le plus grand volume :}
+  \formule{36\pi\,V^2\leq S^3}
+  \condition{courbe fermée sans point double ; égalité pour le cercle, ou la sphère, seulement.}
+  \avec{$L$ périmètre, $\mathcal{A}$ aire enfermée, $S$ aire, $V$ volume.}
+  \dessin{Mathématiques/courbe_isoperimetrie}
+  \voir{plan-aires-usuelles}
+  \motscles{périmètre, aire maximale, cercle, problème de Didon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{cercle-osculateur}{Cercle osculateur}
+  \nature{définition}
+  \texte{Cercle qui épouse le mieux la courbe en $M$ : centre $C$, le centre de courbure, rayon $R=\frac{1}{\abs\gamma}$. Limite du cercle passant par trois points voisins de $M$.}
+  \texte{L'écart entre la courbe et le cercle est d'ordre $3$ ; entre la courbe et sa tangente, d'ordre $2$ :}
+  \formule{y=\frac{x^2}{2\,R}+\ordre{x^2}}
+  \texte{La courbe traverse son cercle osculateur, sauf en général aux sommets, où $R$ est extrême.}
+  \avec{$x$ le long de $\vv T$, $y$ vers $C$, à partir de $M$.}
+  \dessin{Mathématiques/courbe_cercle_osculateur}
+  \voir{courbure-centre, plan-courbure}
+  \motscles{courbure, contact, sommet, flèche}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbes planes célèbres}
+
+\begin{fiche}{galerie-cycloide}{Cycloïde}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équations}{}{\begin{aligned}x&=R\,(t-\sin t)\\ y&=R\,(1-\cos t)\end{aligned}}{}
+  \ligne{Arc depuis $t=0$}{}{s=4\,R\left(1-\cos\frac t2\right)}{}
+  \ligne{Rayon de courbure}{}{4\,R\,\abs{\sin\frac t2}=2\,MI}{}
+  \texte{La normale en $M$ passe par $I$, point de contact du cercle, milieu de $[MC]$. La développée est une cycloïde égale, décalée de $\pi R$ et de $-2R$.}
+  \avec{$R$ rayon du cercle qui roule, $t$ angle dont il a tourné, $0\leq t\leq2\pi$ ; $C$ centre de courbure.}
+  \dessin{Mathématiques/galerie_cycloide}
+  \voir{plan-courbes-usuelles, analytique-technique-brachistochrone}
+  \motscles{roue, cercle qui roule, arche, brachistochrone, tautochrone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{galerie-epicycloides}{Épicycloïdes et hypocycloïdes}
+  \nature{formule}
+  \texte{Un cercle de rayon $r$ roule dehors ou dedans un cercle fixe de rayon $k\,r$ : $k$ points de rebroussement.}
+  \colonnes{Grandeur}{Épicycloïde, dehors}{Hypocycloïde, dedans}
+  \ligne{$x$}{}{r\,\bigl((k+1)\cos t-\cos(k+1)t\bigr)}{$r\,\bigl((k-1)\cos t+\cos(k-1)t\bigr)$}
+  \ligne{$y$}{}{r\,\bigl((k+1)\sin t-\sin(k+1)t\bigr)}{$r\,\bigl((k-1)\sin t-\sin(k-1)t\bigr)$}
+  \ligne{Longueur}{}{8\,(k+1)\,r}{$8\,(k-1)\,r$}
+  \ligne{Aire}{}{(k+1)(k+2)\,\pi r^2}{$(k-1)(k-2)\,\pi r^2$}
+  \ligne{Rayon de courbure}{}{\frac{4(k+1)\,r}{k+2}\,\abs{\sin\frac{k\,t}{2}}}{$\dfrac{4(k-1)\,r}{k-2}\,\abs{\sin\dfrac{k\,t}{2}}$}
+  \avec{$k$ entier, $k\geq3$ pour l'hypocycloïde ; $k=2$ dedans : un segment, le diamètre.}
+  \dessin{Mathématiques/galerie_epicycloides}
+  \voir{galerie-cycloide, galerie-astroide, galerie-cardioide}
+  \motscles{néphroïde, deltoïde, astroïde, cardioïde, engrenage, cercle qui roule}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{galerie-astroide}{Astroïde}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équations}{}{x=a\cos^3t,\quad y=a\sin^3t}{}
+  \ligne{Sans paramètre}{}{\abs{x}^{2/3}+\abs{y}^{2/3}=a^{2/3}}{}
+  \ligne{Arc, $0\leq t\leq\frac{\pi}{2}$}{}{s=\frac{3a}{2}\,\sin^2t}{}
+  \ligne{Rayon de courbure}{}{3\,a\,\abs{\sin t\cos t}}{}
+  \texte{Les axes coupent sur la tangente un segment de longueur constante $a$. La développée est une astroïde deux fois plus grande, tournée de $45^\circ$.}
+  \avec{$a>0$, distance du centre aux pointes ; $t$ n'est pas l'angle polaire.}
+  \dessin{Mathématiques/galerie_astroide}
+  \voir{plan-courbes-usuelles, courbe-technique-echelle}
+  \motscles{hypocycloïde, échelle qui glisse, quatre rebroussements}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{galerie-cardioide}{Cardioïde et limaçons de Pascal}
+  \nature{formule}
+  \colonnes{Grandeur}{Cardioïde $\rho=a\,(1+\cos\theta)$}{}
+  \ligne{Arc depuis $\theta=0$}{}{s=4\,a\sin\frac{\theta}{2}}{}
+  \ligne{Angle $V$}{}{V=\frac{\pi}{2}+\frac{\theta}{2}}{}
+  \ligne{Rayon de courbure}{}{\frac{4a}{3}\,\abs{\cos\frac{\theta}{2}}}{}
+  \texte{La développée est une cardioïde trois fois plus petite, retournée. Toute corde par le pôle a la longueur $2a$.}
+  \texte{\textbf{Limaçon} $\rho=a+b\cos\theta$ : boucle intérieure si $b>a$, cardioïde si $b=a$, creux si $\frac a2<b<a$, convexe si $b\leq\frac a2$.}
+  \avec{$a>0$, $b>0$ ; arc et angle $V$ pour $0\leq\theta<\pi$.}
+  \dessin{Mathématiques/galerie_cardioide}
+  \voir{plan-courbes-usuelles, polaire-tangente}
+  \motscles{limaçon, courbe polaire, caustique, boucle intérieure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{galerie-lemniscate}{Lemniscate de Bernoulli, ovales de Cassini}
+  \nature{formule}
+  \texte{Points dont le produit des distances aux foyers $F(c\,;0)$ et $F'(-c\,;0)$ est constant :}
+  \formule{MF\cdot MF'=b^2}
+  \texte{\textbf{Lemniscate} : $b=c$, courbe en huit.}
+  \colonnes{Grandeur}{Formule, $a=c\sqrt2$}{}
+  \ligne{Polaire}{}{\rho^2=a^2\cos2\theta}{}
+  \ligne{Cartésienne}{}{(x^2+y^2)^2=a^2\,(x^2-y^2)}{}
+  \ligne{Rayon de courbure}{}{R=\frac{a^2}{3\,\rho}}{}
+  \ligne{Longueur}{}{L=\frac{\Gamma\left(\frac14\right)^2}{\sqrt{2\pi}}\,a\approx5{,}244\,a}{}
+  \texte{$b<c$ : deux ovales ; $b>c$ : une seule courbe, convexe si $b\geq a$.}
+  \dessin{Mathématiques/galerie_lemniscate}
+  \voir{plan-courbes-usuelles}
+  \motscles{Cassini, foyers, courbe en huit, infini}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{galerie-spirales}{Spirales}
+  \nature{formule}
+  \colonnes{Spirale}{Courbure $\gamma$}{Trait propre}
+  \ligne{Archimède, $\rho=a\,\theta$}{\begin{array}{l}\text{Archimède}\\ \rho=a\,\theta\end{array}}{\frac{2+\theta^2}{a\,(1+\theta^2)^{3/2}}}{spires espacées de $2\pi a$}
+  \ligne{Logarithmique, $\rho=a\,\e^{m\theta}$}{\begin{array}{l}\text{Logarithmique}\\ \rho=a\,\e^{m\theta}\end{array}}{\frac{1}{\rho\,\sqrt{1+m^2}}}{angle constant, $\tan V=\frac1m$}
+  \ligne{Hyperbolique, $\rho=a/\theta$}{\begin{array}{l}\text{Hyperbolique}\\ \rho=\frac{a}{\theta}\end{array}}{\frac{\theta^4}{a\,(1+\theta^2)^{3/2}}}{asymptote $y=a$}
+  \ligne{Fermat, $\rho=a\sqrt\theta$}{\begin{array}{l}\text{Fermat}\\ \rho=a\,\sqrt\theta\end{array}}{\frac{2\sqrt\theta\,(3+4\,\theta^2)}{a\,(1+4\,\theta^2)^{3/2}}}{aires égales entre deux spires}
+  \texte{Arc de la spirale d'Archimède depuis $\theta=0$ :}
+  \formule{s=\frac a2\Bigl(\theta\,\sqrt{1+\theta^2}+\ln\bigl(\theta+\sqrt{1+\theta^2}\bigr)\Bigr)}
+  \texte{La développée d'une spirale logarithmique est la même spirale, tournée ; un agrandissement aussi.}
+  \avec{$a>0$, $\theta>0$ ; $\theta$ réel quelconque pour la logarithmique, $m\neq0$.}
+  \dessin{Mathématiques/galerie_spirales}
+  \voir{plan-courbes-usuelles, polaire-branches-infinies}
+  \motscles{Archimède, Fermat, spirale logarithmique, vinyle, coquillage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{galerie-chainette}{Chaînette}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équation}{}{y=a\ch\frac xa}{}
+  \ligne{Arc depuis le bas}{}{s=a\sh\frac xa}{}
+  \ligne{Relation}{}{y^2=a^2+s^2}{}
+  \ligne{Rayon de courbure}{}{R=\frac{y^2}{a}}{}
+  \ligne{Équation intrinsèque}{}{R=a+\frac{s^2}{a}}{}
+  \texte{Forme d'un fil pesant qui pend. Elle engendre la caténoïde. Près du bas, parabole de paramètre $a$ (tireté).}
+  \avec{$a>0$ : hauteur et rayon de courbure au point le plus bas.}
+  \dessin{Mathématiques/galerie_chainette}
+  \voir{plan-courbes-usuelles, rdm-cable, galerie-tractrice, surfaces-minimales}
+  \motscles{fil pesant, câble, cosinus hyperbolique, caténoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{galerie-tractrice}{Tractrice}
+  \nature{formule}
+  \texte{Trajectoire d'un objet tiré par une corde de longueur $a$, dont l'autre bout avance sur $(Ox)$.}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équations}{}{x=a\,(t-\th t),\quad y=\frac{a}{\ch t}}{}
+  \ligne{Arc depuis $t=0$}{}{s=a\ln\frac ay=a\ln\ch t}{}
+  \ligne{Rayon de courbure}{}{R=a\,\abs{\sh t}}{}
+  \texte{La tangente entre $M$ et l'axe mesure $a$. La développée est la chaînette $y=a\ch\frac xa$ ; en tournant autour de $(Ox)$, elle donne la pseudosphère.}
+  \avec{$a>0$ ; départ en $(0\,;a)$ pour $t=0$, corde tirée vers $x>0$ quand $t>0$.}
+  \dessin{Mathématiques/galerie_tractrice}
+  \voir{galerie-chainette, surface-courbure-constante}
+  \motscles{courbe du chien, remorque, pseudosphère, asymptote}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{galerie-clothoide}{Clothoïde, spirale de Cornu}
+  \nature{formule}
+  \texte{Courbure proportionnelle au chemin parcouru : volant tourné à vitesse constante.}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Courbure}{}{R\,s=A^2}{}
+  \ligne{Angle de la tangente}{}{\varphi=\frac{s^2}{2\,A^2}}{}
+  \ligne{Abscisse}{}{x=\int_0^s\cos\frac{u^2}{2\,A^2}\,\dd u}{}
+  \ligne{Ordonnée}{}{y=\int_0^s\sin\frac{u^2}{2\,A^2}\,\dd u}{}
+  \ligne{Centre de l'enroulement, $s\to+\infty$}{}{x=y=\frac{A\,\sqrt\pi}{2}}{}
+  \avec{$A$ paramètre, en m ; $R$ rayon de courbure ; $s$ longueur depuis l'origine ; $\varphi$ angle de la tangente. Départ en ligne droite : raccord d'une droite à un virage.}
+  \dessin{Mathématiques/galerie_clothoide}
+  \voir{courbure-donnee, diffraction-bord-ecran}
+  \motscles{spirale d'Euler, Fresnel, raccordement, route, voie ferrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{galerie-cubiques}{Cubiques classiques}
+  \nature{formule}
+  \colonnes{Courbe}{Équation}{Asymptote et aire}
+  \ligne{Folium de Descartes}{\begin{array}{l}\text{Folium de}\\ \text{Descartes}\end{array}}{x^3+y^3=3\,a\,x\,y}{$x+y+a=0$ ; boucle $\frac32\,a^2$}
+  \ligne{Strophoïde droite}{\begin{array}{l}\text{Strophoïde}\\ \rho=a\,\frac{\cos2\theta}{\cos\theta}\end{array}}{y^2=x^2\,\frac{a-x}{a+x}}{$x=-a$ ; boucle $\left(2-\frac{\pi}{2}\right)a^2$}
+  \ligne{Cissoïde de Dioclès}{\begin{array}{l}\text{Cissoïde de}\\ \text{Dioclès}\end{array}}{y^2=\frac{x^3}{2a-x}}{$x=2a$ ; aire jusqu'à elle $3\pi a^2$}
+  \ligne{Courbe d'Agnesi}{\begin{array}{l}\text{Courbe}\\ \text{d'Agnesi}\end{array}}{y=\frac{8\,a^3}{x^2+4\,a^2}}{$y=0$ ; aire dessous $4\pi a^2$}
+  \texte{Paramétrer par la pente $t=\frac yx$ : l'origine est un point double, une seule autre intersection.}
+  \formule{x^3+y^3=3\,a\,x\,y\ \to\ x=\frac{3\,a\,t}{1+t^3},\quad y=\frac{3\,a\,t^2}{1+t^3}}
+  \avec{$a>0$ ; pente : folium, strophoïde, cissoïde. Agnesi, à un facteur près : densité de Cauchy, profil lorentzien.}
+  \dessin{Mathématiques/galerie_cubiques}
+  \voir{implicite-tangente, polaire-branches-infinies}
+  \motscles{folium, strophoïde, cissoïde, Agnesi, lorentzienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{galerie-rosaces}{Rosaces}
+  \nature{formule}
+  \formule{\rho=a\cos(n\,\theta)}
+  \colonnes{$n$}{Pétales}{Aire totale des pétales}
+  \ligne{$n$ entier impair}{n\text{ impair}}{n\text{ pétales}}{$\frac{\pi a^2}{4}$, tracée deux fois en $2\pi$}
+  \ligne{$n$ entier pair}{n\text{ pair}}{2\,n\text{ pétales}}{$\frac{\pi a^2}{2}$}
+  \ligne{$n=p/q$ irréductible}{n=\frac pq}{\text{courbe fermée}}{les pétales se recouvrent}
+  \ligne{$n$ irrationnel}{n\text{ irrationnel}}{\text{jamais fermée}}{dense dans le disque}
+  \avec{$a>0$ ; $n=1$ : cercle de diamètre $a$. $\sin(n\,\theta)$ : même rosace, tournée de $\frac{\pi}{2n}$.}
+  \dessin{Mathématiques/galerie_rosaces}
+  \voir{polaire-symetries, integrale-aire-polaire}
+  \motscles{pétales, trèfle, courbe polaire, rhodonée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{galerie-lissajous}{Courbes de Lissajous}
+  \nature{formule}
+  \formule{x=a\sin(p\,t),\quad y=b\sin(q\,t+\varphi)}
+  \texte{Fermée si et seulement si $p/q$ est rationnel. $p$ et $q$ entiers premiers entre eux : $q$ contacts avec chaque côté horizontal, $p$ avec chaque côté vertical, sauf si la courbe se replie sur elle-même.}
+  \texte{\textbf{Même fréquence}, $p=q$ : une ellipse.}
+  \formule{\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{2\,x\,y}{a\,b}\cos\varphi=\sin^2\varphi}
+  \avec{$\varphi=0$ ou $\pi$ : segment ; $\varphi=\pm\frac{\pi}{2}$ et $a=b$ : cercle.}
+  \dessin{Mathématiques/galerie_lissajous}
+  \voir{elec-technique-dephasage, parametree-symetries}
+  \motscles{oscilloscope, mode XY, déphasage, rapport de fréquences}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbes de l'espace célèbres}
+
+\begin{fiche}[large]{gauche-helice}{Hélice circulaire}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équations}{}{x=a\cos t,\quad y=a\sin t,\quad z=b\,t}{}
+  \ligne{Longueur de $n$ tours}{}{L=2\pi n\,\sqrt{a^2+b^2}}{}
+  \ligne{Courbure}{}{\kappa=\frac{a}{a^2+b^2}}{}
+  \ligne{Torsion}{}{\tau=\frac{b}{a^2+b^2}}{}
+  \ligne{Pente}{}{\tan\alpha=\frac ba=\frac{\tau}{\kappa}}{}
+  \texte{$\vv N$ pointe vers l'axe et reste horizontale. Les centres de courbure forment une hélice de même pas, de rayon $\frac{b^2}{a}$.}
+  \avec{$a>0$ rayon, $h=2\pi b$ pas, $\alpha$ angle avec le plan $(xOy)$ ; $b>0$ : hélice à droite.}
+  \dessin{Mathématiques/gauche_helice}
+  \voir{gauche-technique-helice, particule-chargee-cyclotron}
+  \motscles{pas, ressort, vis, solénoïde, cylindre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-helice-conique}{Hélice conique}
+  \nature{formule}
+  \texte{Sur un cône, spirale logarithmique vue du dessus :}
+  \formule{\rho=a\,\e^{m\theta},\quad z=c\,\rho}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Arc depuis le sommet}{}{s=\frac{\sqrt{q}}{\abs m}\,\rho}{}
+  \ligne{Courbure}{}{\kappa=\frac{\sqrt{1+m^2}}{q\,\rho}}{}
+  \ligne{Torsion}{}{\tau=\frac{c\,m}{q\,\rho}}{}
+  \texte{$\frac{\tau}{\kappa}$ constant : pente constante, angle constant avec les génératrices.}
+  \avec{$q=1+m^2\,(1+c^2)$, $a>0$, $m\neq0$ ; $\rho$, $\theta$, $z$ cylindriques.}
+  \dessin[3cm]{Mathématiques/gauche_helice_conique}
+  \voir{galerie-spirales, gauche-reconnaitre}
+  \motscles{cône, spirale logarithmique, pente constante, antenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-cubique}{Cubique gauche}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équations}{}{x=t,\quad y=t^2,\quad z=t^3}{}
+  \ligne{Courbure}{}{\kappa=\frac{2\,\sqrt{9t^4+9t^2+1}}{(9t^4+4t^2+1)^{3/2}}}{}
+  \ligne{Torsion}{}{\tau=\frac{3}{9t^4+9t^2+1}}{}
+  \ligne{Plan osculateur en $t$}{}{3\,t^2\,x-3\,t\,y+z=t^3}{}
+  \texte{Un plan la coupe en trois points au plus : elle n'est contenue dans aucun plan.}
+  \dessin{Mathématiques/gauche_cubique}
+  \voir{gauche-forme-locale}
+  \motscles{intersection de deux cylindres, projections, courbe de Bézier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-viviani}{Fenêtre de Viviani}
+  \nature{formule}
+  \texte{Sphère de rayon $R$, percée par un cylindre de diamètre $R$ passant par le centre :}
+  \formule{x^2+y^2+z^2=R^2,\quad x^2+y^2=R\,x}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Équations}{}{\begin{aligned}x&=R\cos^2t\\ y&=R\cos t\sin t\\ z&=R\sin t\end{aligned}}{}
+  \ligne{Courbure}{}{\kappa=\frac{\sqrt{5+3\cos^2t}}{R\,(1+\cos^2t)^{3/2}}}{}
+  \ligne{Torsion}{}{\tau=\frac{6\cos t}{R\,(5+3\cos^2t)}}{}
+  \ligne{Longueur}{}{L\approx7{,}640\,R}{}
+  \texte{Aire des deux fenêtres découpées dans la sphère : $2\,(\pi-2)\,R^2$.}
+  \dessin{Mathématiques/gauche_viviani}
+  \voir{gauche-technique-intersection}
+  \motscles{sphère, cylindre, intersection, courbe en huit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-intersection}{Tangente à l'intersection de deux surfaces}
+  \nature{formule}
+  \texte{Courbe $F(x,y,z)=0$ et $G(x,y,z)=0$. Tangente en $M$ dirigée par :}
+  \formule{\grad F(M)\wedge\grad G(M)}
+  \texte{Plan normal en $M$ : il contient les deux gradients.}
+  \condition{$\grad F(M)$ et $\grad G(M)$ non colinéaires. Colinéaires, les surfaces sont tangentes : point double, comme sur la fenêtre de Viviani en $(R\,;0\,;0)$.}
+  \dessin{Mathématiques/gauche_intersection}
+  \voir{variables-plan-tangent, espace-produit-vectoriel}
+  \motscles{gradient, produit vectoriel, courbe intersection, tangente}
+  \ajout
+\end{fiche}
+
+\Rubrique{Surfaces}
+
+\begin{fiche}{nappe-plan-tangent}{Nappe paramétrée : plan tangent et normale}
+  \nature{formule}
+  \texte{Point $M(u,v)$ d'une surface à deux paramètres.}
+  \colonnes{Grandeur en $M$}{Formule}{}
+  \ligne{Vecteurs tangents}{}{\begin{aligned}\vv{M_u}&=\frac{\dpar\vv{OM}}{\dpar u}\\ \vv{M_v}&=\frac{\dpar\vv{OM}}{\dpar v}\end{aligned}}{}
+  \ligne{Normale unitaire}{}{\vv n=\frac{\vv{M_u}\wedge\vv{M_v}}{\norme{\vv{M_u}\wedge\vv{M_v}}}}{}
+  \ligne{Plan tangent}{}{\det(\vv{MP},\vv{M_u},\vv{M_v})=0}{}
+  \avec{$P$ point courant du plan.}
+  \condition{point régulier : $\vv{M_u}\wedge\vv{M_v}\neq\vv0$. Échanger $u$ et $v$ retourne $\vv n$.}
+  \dessin{Mathématiques/surface_nappe}
+  \voir{variables-plan-tangent, espace-plan}
+  \motscles{surface paramétrée, vecteur normal, orientation, lignes de coordonnées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nappe-aire}{Élément d'aire}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Élément d'aire}{}{\dd S=\norme{\vv{M_u}\wedge\vv{M_v}}\,\dd u\,\dd v=\sqrt{E\,G-F^2}\,\dd u\,\dd v}{}
+  \ligne{Aire}{}{\mathcal{A}=\iint_D\norme{\vv{M_u}\wedge\vv{M_v}}\,\dd u\,\dd v}{}
+  \ligne{Flux d'un champ $\vv A$}{}{\iint_S\vv A\cdot\dd\vv S=\iint_D\det(\vv A,\vv{M_u},\vv{M_v})\,\dd u\,\dd v}{}
+  \avec{$E=\norme{\vv{M_u}}^2$, $F=\ps{\vv{M_u}}{\vv{M_v}}$, $G=\norme{\vv{M_v}}^2$ ; $\dd\vv S=\vv n\,\dd S$ ; $D$ domaine de $(u\,;v)$, parcouru une seule fois.}
+  \dessin{Mathématiques/surface_element_aire}
+  \voir{variables-aire-volume, variables-elements-volume, premiere-forme}
+  \motscles{aire d'une surface, flux, jacobien, produit vectoriel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{surface-revolution}{Surface de révolution}
+  \nature{formule}
+  \texte{Méridien $r=r(u)$, $z=z(u)$, tourné autour de $(Oz)$ :}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Nappe}{}{\begin{aligned}x&=r(u)\cos v\\ y&=r(u)\sin v\\ z&=z(u)\end{aligned}}{}
+  \ligne{Élément d'aire}{}{\dd S=r\,\sqrt{r'^2+z'^2}\,\dd u\,\dd v}{}
+  \ligne{Aire}{}{\mathcal{A}=2\pi\int r\,\sqrt{r'^2+z'^2}\,\dd u}{}
+  \texte{\textbf{Équation} : remplacer $x$ par $\sqrt{x^2+y^2}$ dans celle du méridien. La normale rencontre l'axe.}
+  \avec{$r\geq0$ distance à l'axe, $0\leq v\leq2\pi$.}
+  \dessin{Mathématiques/surface_revolution}
+  \voir{integrale-revolution, integrale-guldin, courbures-usuelles}
+  \motscles{méridien, parallèle, axe, rotation, aire latérale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{surface-tore}{Tore}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Nappe}{}{\begin{aligned}x&=(R+r\cos u)\cos v\\ y&=(R+r\cos u)\sin v\\ z&=r\sin u\end{aligned}}{}
+  \ligne{Équation}{}{(x^2+y^2+z^2+R^2-r^2)^2=4\,R^2\,(x^2+y^2)}{}
+  \ligne{Élément d'aire}{}{\dd S=r\,(R+r\cos u)\,\dd u\,\dd v}{}
+  \ligne{Courbure de Gauss}{}{K=\frac{\cos u}{r\,(R+r\cos u)}}{}
+  \avec{$R$ du centre du tore à celui du tube, $r<R$ rayon du tube ; $u$ autour du tube, $v$ autour de l'axe.}
+  \dessin{Mathématiques/surface_tore}
+  \voir{espace-volumes, courbure-gauss-moyenne, integrale-guldin}
+  \motscles{anneau, bouée, tokamak, chambre à air}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{surface-cylindre-cone}{Cylindres et cônes quelconques}
+  \nature{formule}
+  \texte{Courbe directrice $\Gamma$, point courant $P(t)$ ; génératrices parallèles, ou passant par un sommet.}
+  \colonnes{Surface}{Nappe}{Reconnaître l'équation}
+  \ligne{Cylindre}{\begin{array}{l}\text{Cylindre}\\ \text{de direction }\vv u\end{array}}{\vv{OM}=\vv{OP}(t)+\lambda\,\vv u}{$f(x,y)=0$, sans $z$ : direction $(Oz)$}
+  \ligne{Cône}{\begin{array}{l}\text{Cône}\\ \text{de sommet }S\end{array}}{\vv{OM}=\vv{OS}+\lambda\,\vv{SP}(t)}{homogène en $x$, $y$, $z$ : sommet $O$}
+  \texte{Le plan tangent est le même le long d'une génératrice. Équation : éliminer $t$ et $\lambda$. Avec $\Gamma$ le cercle $x^2+y^2=1$, $z=0$ :}
+  \colonnes{Donnée}{Équation}{}
+  \ligne{Cylindre, $\vv u=(1\,;0\,;1)$}{\text{cylindre, }\vv u=(1\,;0\,;1)}{(x-z)^2+y^2=1}{}
+  \ligne{Cône, $S(0\,;0\,;1)$}{\text{cône, }S(0\,;0\,;1)}{x^2+y^2=(1-z)^2}{}
+  \dessin[8cm]{Mathématiques/surface_cylindre_cone}
+  \voir{surface-reglee, espace-quadriques}
+  \motscles{directrice, génératrice, sommet, équation homogène, ombre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{surface-reglee}{Surfaces réglées}
+  \nature{formule}
+  \texte{Engendrée par une droite qui se déplace :}
+  \formule{\vv{OM}(t,\lambda)=\vv{OA}(t)+\lambda\,\vv D(t)}
+  \texte{\textbf{Développable}, applicable sur un plan sans étirer, si le plan tangent est le même le long de chaque droite :}
+  \formule{\det(\vv{A'},\vv D,\vv{D'})=0}
+  \colonnes{Surface}{Droites}{Développable}
+  \ligne{Hyperboloïde à une nappe}{}{\begin{cases}\frac xa-\frac zc=\lambda\left(1-\frac yb\right)\\ \lambda\left(\frac xa+\frac zc\right)=1+\frac yb\end{cases}}{non, deux familles}
+  \ligne{Selle $z=\frac{x^2}{a^2}-\frac{y^2}{b^2}$}{}{\begin{cases}\frac xa-\frac yb=\lambda\\ z=\lambda\left(\frac xa+\frac yb\right)\end{cases}}{non, deux familles}
+  \ligne{Hélicoïde droit}{}{\begin{cases}x=\lambda\cos t,\ y=\lambda\sin t\\ z=b\,t\end{cases}}{non}
+  \ligne{Cylindre}{}{\vv D\text{ fixe}}{oui}
+  \ligne{Cône}{}{A\text{ fixe}}{oui}
+  \ligne{Tangentes à une courbe}{}{\vv D=\vv{A'}}{oui}
+  \avec{$A(t)$ point de la droite, $\vv D(t)$ sa direction, dérivées en $t$. Seconde famille : changer $b$ en $-b$.}
+  \dessin{Mathématiques/surface_reglees}
+  \voir{surface-cylindre-cone, theorema-egregium}
+  \motscles{génératrice, développable, hélicoïde, ruban de Möbius, tour de refroidissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{quadriques-nappes}{Quadriques : formes et nappes paramétrées}
+  \nature{formule}
+  \colonnes{Quadrique}{Nappe $(x\,;y\,;z)$}{Domaine}
+  \ligne{Ellipsoïde}{}{(a\sin u\cos v,\ b\sin u\sin v,\ c\cos u)}{$0\leq u\leq\pi$}
+  \ligne{Hyperboloïde à une nappe}{}{(a\ch u\cos v,\ b\ch u\sin v,\ c\sh u)}{$u\in\R$}
+  \ligne{Hyperboloïde à deux nappes}{}{(a\sh u\cos v,\ b\sh u\sin v,\ \pm c\ch u)}{$u\geq0$}
+  \ligne{Cône}{}{(a\,u\cos v,\ b\,u\sin v,\ c\,u)}{$u\in\R$}
+  \ligne{Paraboloïde elliptique}{}{(a\,u\cos v,\ b\,u\sin v,\ u^2)}{$u\geq0$}
+  \ligne{Paraboloïde hyperbolique}{}{(a\,(u+v),\ b\,(u-v),\ 4\,u\,v)}{$u$, $v\in\R$}
+  \ligne{Cylindre elliptique}{}{(a\cos v,\ b\sin v,\ u)}{$u\in\R$}
+  \ligne{Cylindre hyperbolique}{}{(\pm a\ch v,\ b\sh v,\ u)}{$u$, $v\in\R$}
+  \ligne{Cylindre parabolique}{}{\left(v,\ u,\ \tfrac{v^2}{2p}\right)}{$u$, $v\in\R$}
+  \avec{$v$ d'amplitude $2\pi$ quand il est l'angle d'un cosinus et d'un sinus ; axes de la quadrique pris pour repère.}
+  \dessin{Mathématiques/surface_quadriques}
+  \voir{espace-quadriques, quadrique-nature}
+  \motscles{ellipsoïde, hyperboloïde, paraboloïde, selle, cylindre, surface paramétrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadrique-nature}{Nature d'une quadrique par les valeurs propres}
+  \nature{propriété}
+  \texte{Réduire la matrice symétrique $A$ des termes du second degré, puis placer l'origine au centre :}
+  \formule{\lambda_1\,X^2+\lambda_2\,Y^2+\lambda_3\,Z^2=k}
+  \colonnes{Signes des $\lambda_i$}{Surface, $k>0$}{Si $k=0$}
+  \ligne{$+\ +\ +$}{+\ +\ +}{\text{ellipsoïde}}{un point}
+  \ligne{$+\ +\ -$}{+\ +\ -}{\text{hyperboloïde à une nappe}}{cône}
+  \ligne{$+\ -\ -$}{+\ -\ -}{\text{hyperboloïde à deux nappes}}{cône}
+  \ligne{$+\ +\ 0$}{+\ +\ 0}{\text{cylindre elliptique}}{une droite}
+  \ligne{$+\ -\ 0$}{+\ -\ 0}{\text{cylindre hyperbolique}}{deux plans}
+  \ligne{$+\ 0\ 0$}{+\ 0\ 0}{\text{deux plans parallèles}}{un plan}
+  \texte{\textbf{Pas de centre} : un terme du premier degré reste sur un axe où $\lambda=0$. Deux $\lambda\neq0$ : paraboloïde, elliptique s'ils sont de même signe, sinon hyperbolique ; un seul : cylindre parabolique.}
+  \texte{$k<0$ : changer tous les signes ; aucun $+$ alors : vide. Deux valeurs propres non nulles égales : surface de révolution.}
+  \texte{Exemple : $x\,y+y\,z+z\,x=1$ a pour valeurs propres $1$, $-\frac12$, $-\frac12$, hyperboloïde à deux nappes, de révolution autour de $(1\,;1\,;1)$.}
+  \dessin[4.2cm]{Mathématiques/surface_quadrique_axes}
+  \voir{reduction-symetrique-reelle, espace-quadriques, plan-conique-reduction}
+  \motscles{forme quadratique, signature, réduction, axes principaux}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbures d'une surface}
+
+\begin{fiche}[large]{premiere-forme}{Première forme fondamentale}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\dd s^2=E\,\dd u^2+2\,F\,\dd u\,\dd v+G\,\dd v^2}
+  \formule{\begin{aligned}E&=\norme{\vv{M_u}}^2\\ F&=\ps{\vv{M_u}}{\vv{M_v}}\\ G&=\norme{\vv{M_v}}^2\end{aligned}}
+  \colonnes{Mesure sur la surface}{Formule}{}
+  \ligne{Longueur d'une courbe}{}{L=\int\sqrt{E\,u'^2+2\,F\,u'\,v'+G\,v'^2}\,\dd t}{}
+  \ligne{Angle des lignes de coordonnées}{}{\cos\omega=\frac{F}{\sqrt{E\,G}}}{}
+  \ligne{Aire}{}{\mathcal{A}=\iint_D\sqrt{E\,G-F^2}\,\dd u\,\dd v}{}
+  \avec{$\vv{M_u}$, $\vv{M_v}$ dérivées partielles de $\vv{OM}$ ; courbe $u(t)$, $v(t)$. $F=0$ : lignes orthogonales.}
+  \dessin{Mathématiques/surface_premiere_forme}
+  \voir{nappe-aire, arc-element-longueur}
+  \motscles{métrique, longueur sur une surface, angle, aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{seconde-forme}{Seconde forme fondamentale, courbure normale}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Courbure de la section de la surface par le plan de $\vv n$ et de la direction $(\dd u\,;\dd v)$ :}
+  \formule{\kappa_n=\frac{e\,\dd u^2+2\,f\,\dd u\,\dd v+g\,\dd v^2}{E\,\dd u^2+2\,F\,\dd u\,\dd v+G\,\dd v^2}}
+  \formule{\begin{aligned}e&=\ps{\vv n}{\vv{M_{uu}}}\\ f&=\ps{\vv n}{\vv{M_{uv}}}\\ g&=\ps{\vv n}{\vv{M_{vv}}}\end{aligned}}
+  \avec{$\vv n$ normale unitaire, $E$, $F$, $G$ première forme ; $e$, $f$, $g$ notés aussi $L$, $M$, $N$. $\kappa_n>0$ : la courbe tourne vers $\vv n$ ; retourner $\vv n$ change son signe. Dessin : cercle osculateur en tireté.}
+  \dessin[3.6cm]{Mathématiques/surface_section_normale}
+  \voir{premiere-forme, euler-courbure}
+  \motscles{section normale, courbure normale, dérivées secondes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbure-gauss-moyenne}{Courbures principales, de Gauss, moyenne}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Courbure}{Formule}{}
+  \ligne{De Gauss}{}{K=\kappa_1\,\kappa_2=\frac{e\,g-f^2}{E\,G-F^2}}{}
+  \ligne{Moyenne}{}{H=\frac{\kappa_1+\kappa_2}{2}=\frac{E\,g-2\,F\,f+G\,e}{2\,(E\,G-F^2)}}{}
+  \ligne{Principales}{}{\kappa_{1,2}=H\pm\sqrt{H^2-K}}{}
+  \ligne{De Gauss, graphe $z(x,y)$}{}{K=\frac{r\,t-s^2}{(1+p^2+q^2)^2}}{}
+  \ligne{Moyenne, graphe}{}{H=\frac{(1+q^2)\,r-2\,p\,q\,s+(1+p^2)\,t}{2\,(1+p^2+q^2)^{3/2}}}{}
+  \avec{$\kappa_1$, $\kappa_2$ extrêmes de $\kappa_n$ ; $e$, $f$, $g$ seconde forme ; $p=\frac{\dpar z}{\dpar x}$, $q=\frac{\dpar z}{\dpar y}$, $r=\frac{\dpar^2z}{\dpar x^2}$, $s=\frac{\dpar^2z}{\dpar x\dpar y}$, $t=\frac{\dpar^2z}{\dpar y^2}$. Retourner $\vv n$ change le signe de $H$, pas celui de $K$. Dessin : selle, $\kappa_1>0>\kappa_2$, cercles osculateurs des deux sections principales. $K$ en $\mathrm{m^{-2}}$, $H$ en $\mathrm{m^{-1}}$.}
+  \dessin[3.6cm]{Mathématiques/surface_courbures_principales}
+  \voir{premiere-forme, seconde-forme, fluides-tension-superficielle}
+  \motscles{courbure totale, notations de Monge, valeurs propres, opérateur de forme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{courbures-usuelles}{Courbures des surfaces usuelles}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Surface}{Courbure de Gauss $K$}{Courbure moyenne $\abs H$}
+  \ligne{Sphère de rayon $R$}{\text{sphère, rayon }R}{\frac{1}{R^2}}{$\frac1R$}
+  \ligne{Cylindre de rayon $R$}{\text{cylindre, rayon }R}{0}{$\frac{1}{2R}$}
+  \ligne{Cône de demi-angle $\alpha$}{\text{cône, demi-angle }\alpha}{0}{$\frac{1}{2\,\ell\tan\alpha}$}
+  \ligne{Tore}{\text{tore}}{\frac{\cos u}{r\,(R+r\cos u)}}{$\frac{\abs{R+2\,r\cos u}}{2\,r\,(R+r\cos u)}$}
+  \ligne{Paraboloïde $z=\rho^2/2p$}{\text{paraboloïde }z=\frac{\rho^2}{2p}}{\frac{p^2}{(p^2+\rho^2)^2}}{$\frac1p$ au sommet}
+  \ligne{Selle $z=xy/a$}{\text{selle }z=\frac{x\,y}{a}}{-\frac{a^2}{(a^2+x^2+y^2)^2}}{$0$ au centre}
+  \ligne{Hélicoïde droit}{\text{hélicoïde droit}}{-\frac{b^2}{(b^2+\lambda^2)^2}}{$0$}
+  \ligne{Caténoïde $r=a\ch(z/a)$}{\text{caténoïde }r=a\ch\frac za}{-\frac{a^2}{r^4}}{$0$}
+  \texte{Révolution, méridien $r(u)$, $z(u)$, au signe de $\vv n$ près :}
+  \formule{\begin{aligned}\kappa_1&=\frac{r'\,z''-z'\,r''}{(r'^2+z'^2)^{3/2}}\\ \kappa_2&=\frac{z'}{r\,\sqrt{r'^2+z'^2}}\end{aligned}}
+  \texte{$\frac{1}{\abs{\kappa_2}}$ se lit sur le dessin : longueur de la normale entre la surface et l'axe.}
+  \avec{$\ell$ distance au sommet du cône ; $\rho$ et $\lambda$ distances à l'axe ; hélicoïde de pas $2\pi b$ ; $\kappa_1$ le long du méridien, $\kappa_2$ perpendiculairement.}
+  \dessin[4.6cm]{Mathématiques/surface_revolution_rayons}
+  \voir{courbure-gauss-moyenne, surface-tore, surface-revolution}
+  \motscles{sphère, cylindre, cône, tore, caténoïde, hélicoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{euler-courbure}{Théorèmes d'Euler et de Meusnier}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{\textbf{Euler} : les directions de courbure maximale et minimale, $\vv{e_1}$ et $\vv{e_2}$, sont orthogonales. À l'angle $\theta$ de $\vv{e_1}$ :}
+  \formule{\kappa_n=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta}
+  \texte{\textbf{Meusnier} : une courbe de la surface dont la normale $\vv N$ fait l'angle $\psi$ avec $\vv n$ a pour courbure}
+  \formule{\kappa=\frac{\kappa_n}{\cos\psi}}
+  \texte{Plus le plan de coupe est penché, plus la section est courbée. Parallèle de latitude $\lambda$ d'une sphère : $\kappa=\frac{1}{R\cos\lambda}$.}
+  \condition{$\cos\psi\neq0$ ; si $\kappa_1=\kappa_2$, point ombilic, toutes les directions conviennent.}
+  \dessin[10cm]{Mathématiques/surface_euler}
+  \voir{seconde-forme, geodesique-courbure}
+  \motscles{directions principales, section normale, ombilic, section oblique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{surface-nature-point}{Point elliptique, parabolique, hyperbolique}
+  \nature{propriété}
+  \niveau{L3}
+  \colonnes{Point}{Condition}{Surface et plan tangent}
+  \ligne{Elliptique}{}{K>0}{d'un seul côté, près du point}
+  \ligne{Hyperbolique}{}{K<0}{coupé selon deux courbes, la surface traverse}
+  \ligne{Parabolique}{}{K=0,\ H\neq0}{une seule direction plate ; pas de règle générale}
+  \ligne{Planaire}{}{K=0,\ H=0}{pas de règle ; toutes les directions sont plates}
+  \texte{Sur un graphe, $K$ a le signe de $r\,t-s^2$, le déterminant de la hessienne : même règle que pour un extremum, un col.}
+  \texte{Point hyperbolique : deux directions asymptotiques, où $\kappa_n=0$, à $\pm\theta_0$ de $\vv{e_1}$, $\tan^2\theta_0=-\frac{\kappa_1}{\kappa_2}$.}
+  \dessin{Mathématiques/surface_nature_points}
+  \voir{courbure-gauss-moyenne, variables-hessienne}
+  \motscles{point elliptique, point hyperbolique, col, selle, plan tangent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{surfaces-minimales}{Surfaces minimales}
+  \nature{propriété}
+  \niveau{L3}
+  \texte{Aire minimale pour un petit déplacement, à bord fixé : film de savon sans différence de pression.}
+  \formule{H=0\iff\kappa_1=-\kappa_2}
+  \texte{Donc $K\leq0$ partout. Équation d'un graphe $z(x,y)$ :}
+  \formule{(1+q^2)\,r-2\,p\,q\,s+(1+p^2)\,t=0}
+  \texte{Deux anneaux égaux, de rayon $R$, distants de $h$ : la caténoïde n'existe que si $h\leq1{,}325\,R$.}
+  \avec{$p$, $q$, $r$, $s$, $t$ dérivées partielles de $z$. $H=0$ rend l'aire stationnaire, pas toujours minimale.}
+  \dessin{Mathématiques/surface_minimales}
+  \voir{courbure-gauss-moyenne, analytique-euler-lagrange, fluides-tension-superficielle}
+  \motscles{film de savon, caténoïde, hélicoïde, Plateau, Laplace}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{theorema-egregium}{Theorema egregium}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{La courbure de Gauss ne dépend que des longueurs mesurées sur la surface : plier sans étirer garde $K$. Si $F=0$ :}
+  \formule{K=-\frac{1}{2\,\sqrt{E\,G}}\left[\frac{\dpar}{\dpar u}\left(\frac{1}{\sqrt{E\,G}}\,\frac{\dpar G}{\dpar u}\right)+\frac{\dpar}{\dpar v}\left(\frac{1}{\sqrt{E\,G}}\,\frac{\dpar E}{\dpar v}\right)\right]}
+  \texte{Conséquence : aucune carte plane d'un morceau de sphère ne garde toutes les longueurs. Un cylindre, un cône se mettent à plat : $K=0$.}
+  \avec{$E$, $F$, $G$ première forme fondamentale, de classe $\mathcal{C}^2$.}
+  \dessin[8cm]{Mathématiques/surface_fuseaux}
+  \voir{premiere-forme, surface-reglee, relativite-generale-courbure}
+  \motscles{Gauss, isométrie, carte, projection, plier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{surface-courbure-constante}{Surfaces à courbure de Gauss constante}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Deux surfaces de même courbure de Gauss constante ont localement la même géométrie : un petit morceau de l'une s'applique sur l'autre sans étirer (Minding).}
+  \colonnes{Courbure}{Modèle}{Triangle, somme des angles}
+  \ligne{$K>0$}{K>0}{\text{sphère de rayon }1/\sqrt K}{plus de $\pi$}
+  \ligne{$K=0$}{K=0}{\text{plan}}{$\pi$}
+  \ligne{$K<0$}{K<0}{\text{pseudosphère}}{moins de $\pi$}
+  \texte{\textbf{Pseudosphère} : tractrice tournant autour de son asymptote ; $K=-\frac{1}{a^2}$, aire $4\pi a^2$, celle d'une sphère de rayon $a$.}
+  \avec{$a$ longueur du segment de tangente de la tractrice ; aire des deux moitiés réunies.}
+  \dessin[11cm]{Mathématiques/surface_courbure_constante}
+  \voir{galerie-tractrice, gauss-bonnet, theorema-egregium}
+  \motscles{pseudosphère, géométrie hyperbolique, géométrie sphérique, Minding}
+  \ajout
+\end{fiche}
+
+\Rubrique{Géodésiques}
+
+\begin{fiche}[large]{geodesiques-equations}{Équations des géodésiques}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Courbes les plus droites de la surface, parcourues à vitesse constante ; localement, les plus courtes.}
+  \formule{\frac{\dd}{\dd s}(E\,u'+F\,v')=\frac12\bigl(E_u\,u'^2+2\,F_u\,u'\,v'+G_u\,v'^2\bigr)}
+  \formule{\frac{\dd}{\dd s}(F\,u'+G\,v')=\frac12\bigl(E_v\,u'^2+2\,F_v\,u'\,v'+G_v\,v'^2\bigr)}
+  \texte{\textbf{Test} : l'accélération $\frac{\dd^2\vv{OM}}{\dd s^2}$ est portée par la normale $\vv n$ à la surface, partout.}
+  \avec{$E$, $F$, $G$ première forme, $E_u=\frac{\dpar E}{\dpar u}$ ; $u'=\frac{\dd u}{\dd s}$, $s$ abscisse curviligne. Dessin : flèches de couleur, l'accélération.}
+  \dessin[4cm]{Mathématiques/surface_geodesique_acceleration}
+  \voir{geodesiques-usuelles, analytique-euler-lagrange, relativite-generale-geodesiques}
+  \motscles{plus court chemin, Euler-Lagrange, élastique tendu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{geodesiques-usuelles}{Géodésiques usuelles}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Surface}{Distance de $A$ à $B$}{Géodésiques}
+  \ligne{Plan}{\text{plan}}{\sqrt{\Delta x^2+\Delta y^2}}{droites}
+  \ligne{Cylindre}{\text{cylindre, rayon }R}{\sqrt{R^2\,\Delta\theta^2+\Delta z^2}}{hélices, cercles, génératrices}
+  \ligne{Cône}{\text{cône, demi-angle }\alpha}{\sqrt{\ell_1^2+\ell_2^2-2\,\ell_1\,\ell_2\cos(\Delta\theta\,\sin\alpha)}}{droites une fois déroulées}
+  \ligne{Sphère}{\text{sphère, rayon }R}{R\,\sigma}{grands cercles}
+  \avec{$\Delta\theta\leq\pi$ angle autour de l'axe ; $\ell_1$, $\ell_2$ distances au sommet ; $\sigma$ angle au centre de $A$ et $B$.}
+  \condition{cône : $\Delta\theta\,\sin\alpha<\pi$, vrai pour le plus court côté.}
+  \dessin{Mathématiques/surface_geodesiques}
+  \voir{orthodromie-loxodromie, surface-technique-chemin}
+  \motscles{plus court chemin, grand cercle, hélice, dérouler, patron}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orthodromie-loxodromie}{Orthodromie et loxodromie}
+  \nature{formule}
+  \niveau{L3}
+  \texte{\textbf{Orthodromie} : le plus court chemin, arc de grand cercle. \textbf{Loxodromie} : cap constant $\beta$, compté depuis le nord.}
+  \colonnes{Grandeur}{Formule}{}
+  \ligne{Orthodromie, distance}{}{D=R\,\sigma}{}
+  \ligne{Angle au centre}{}{\cos\sigma=\sin\lambda_1\sin\lambda_2+\cos\lambda_1\cos\lambda_2\cos\Delta\varphi}{}
+  \ligne{Loxodromie, distance}{}{D=\frac{R\,\abs{\Delta\lambda}}{\abs{\cos\beta}}}{}
+  \ligne{Loxodromie, longitude}{}{\Delta\varphi=\tan\beta\ \Delta\left[\ln\tan\left(\frac{\pi}{4}+\frac{\lambda}{2}\right)\right]}{}
+  \texte{Paris à New York : $5\,837$ km par la première, $6\,079$ km par la seconde.}
+  \avec{$\lambda$ latitude, $\varphi$ longitude, en radians ; $R$ rayon, $6\,371$ km pour la Terre ; la loxodromie est une droite sur une carte de Mercator.}
+  \condition{$\cos\beta\neq0$ ; cap plein est ou ouest : $D=R\cos\lambda\,\abs{\Delta\varphi}$.}
+  \dessin[4.4cm]{Mathématiques/surface_loxodromie}
+  \voir{geodesiques-usuelles, espace-coordonnees-spheriques}
+  \motscles{grand cercle, cap, navigation, Mercator, distance sur la Terre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{geodesique-courbure}{Courbure géodésique}
+  \nature{formule}
+  \niveau{L3}
+  \texte{La courbure d'une courbe tracée sur une surface a deux parts : celle qu'impose la surface, $\kappa_n$, et celle de la courbe dans la surface, $\kappa_g$.}
+  \colonnes{Relation}{Formule}{}
+  \ligne{Décomposition}{}{\frac{\dd\vv T}{\dd s}=\kappa_n\,\vv n+\kappa_g\,(\vv n\wedge\vv T)}{}
+  \ligne{Courbure de la courbe}{}{\kappa^2=\kappa_n^2+\kappa_g^2}{}
+  \ligne{Géodésique}{}{\kappa_g=0\ \text{partout}}{}
+  \ligne{Parallèle de latitude $\lambda$, sphère}{}{\begin{aligned}\kappa_n&=\frac1R\\ \kappa_g&=\frac{\tan\lambda}{R}\\ \kappa&=\frac{1}{R\cos\lambda}\end{aligned}}{}
+  \avec{$\vv n$ normale unitaire à la surface, $\vv T$ tangente à la courbe ; signes de $\kappa_n$ et $\kappa_g$ : selon les sens de $\vv n$ et $\vv T$. Dessin : le parallèle, vu dans le plan méridien, $\vv T$ vers le lecteur.}
+  \dessin[4.6cm]{Mathématiques/surface_courbure_geodesique}
+  \voir{euler-courbure, geodesiques-equations}
+  \motscles{courbure normale, Darboux, parallèle, repère de Darboux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{geodesiques-clairaut}{Relation de Clairaut}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Le long d'une géodésique d'une surface de révolution :}
+  \formule{r\,\sin\alpha=C}
+  \texte{Elle ne va jamais là où $r<\abs C$. Elle touche le parallèle $r=\abs C$, puis repart ; ou s'en approche sans l'atteindre, si ce parallèle est lui-même une géodésique.}
+  \texte{Tout méridien est une géodésique, $C=0$. Un parallèle n'en est une que si $r$ y est stationnaire : équateur, col.}
+  \avec{$r$ distance à l'axe, $\alpha$ angle entre la courbe et le méridien. Même origine que la conservation du moment cinétique autour de l'axe.}
+  \dessin[4.2cm]{Mathématiques/surface_clairaut}
+  \voir{surface-revolution, geodesiques-equations}
+  \motscles{surface de révolution, méridien, parallèle, moment cinétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauss-bonnet}{Formule de Gauss-Bonnet}
+  \nature{théorème}
+  \niveau{L3}
+  \colonnes{Surface}{Formule}{}
+  \ligne{Triangle, côtés géodésiques}{}{\widehat A+\widehat B+\widehat C=\pi+\iint_{ABC}K\,\dd S}{}
+  \ligne{Triangle sur une sphère (Girard)}{}{\widehat A+\widehat B+\widehat C-\pi=\frac{\mathcal{A}}{R^2}}{}
+  \ligne{Surface fermée à $g$ trous, orientable}{}{\iint_SK\,\dd S=4\pi\,(1-g)}{}
+  \texte{Sphère : $4\pi$ ; tore : $0$. Un huitième de sphère a trois angles droits.}
+  \avec{$K$ courbure de Gauss, $\mathcal{A}$ aire du triangle, $R$ rayon de la sphère ; triangle sans trou.}
+  \dessin[4.4cm]{Mathématiques/surface_triangle_spherique}
+  \voir{relativite-generale-courbure, espace-angle-solide}
+  \motscles{excès sphérique, somme des angles, caractéristique d'Euler, topologie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{gauche-technique-helice}{Calculer trièdre, courbure, torsion}
+  \nature{méthode}
+  \texte{Dériver trois fois, puis un produit vectoriel, un déterminant : jamais besoin de $s$. Hélice $(a\cos t\,;a\sin t\,;b\,t)$, $a>0$, $v=\sqrt{a^2+b^2}$ :}
+  \colonnes{Étape}{Calcul}{}
+  \ligne{Dérivées}{}{\begin{aligned}\vv{M'}&=(-a\sin t\,;a\cos t\,;b)\\ \vv{M''}&=(-a\cos t\,;-a\sin t\,;0)\\ \vv{M'''}&=(a\sin t\,;-a\cos t\,;0)\end{aligned}}{}
+  \ligne{Produit vectoriel}{}{\vv{M'}\wedge\vv{M''}=(a\,b\sin t\,;-a\,b\cos t\,;a^2)}{}
+  \ligne{Courbure}{}{\kappa=\frac{a\,v}{v^3}=\frac{a}{a^2+b^2}}{}
+  \ligne{Torsion}{}{\tau=\frac{a^2\,b}{a^2\,v^2}=\frac{b}{a^2+b^2}}{}
+  \ligne{Trièdre}{}{\begin{aligned}\vv T&=\tfrac1v\,(-a\sin t\,;a\cos t\,;b)\\ \vv B&=\tfrac1v\,(b\sin t\,;-b\cos t\,;a)\\ \vv N&=\vv B\wedge\vv T=(-\cos t\,;-\sin t\,;0)\end{aligned}}{}
+  \dessin[3.6cm]{Mathématiques/gauche_helice_derivees}
+  \voir{gauche-courbure-torsion, gauche-helice}
+  \motscles{Frenet, produit vectoriel, déterminant, pas à pas}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-technique-carre-parfait}{Trièdre quand la vitesse est un carré parfait}
+  \nature{méthode}
+  \texte{Chercher un carré sous la racine : tout devient rationnel. Courbe $\left(t\,;t^2\,;\frac23\,t^3\right)$ :}
+  \colonnes{Étape}{Résultat}{}
+  \ligne{Vitesse}{}{v=\sqrt{1+4t^2+4t^4}=1+2\,t^2}{}
+  \ligne{Trièdre}{}{\begin{aligned}\vv T&=\tfrac1v\,(1\,;2t\,;2t^2)\\ \vv N&=\tfrac1v\,(-2t\,;1-2t^2\,;2t)\\ \vv B&=\tfrac1v\,(2t^2\,;-2t\,;1)\end{aligned}}{}
+  \ligne{Courbure et torsion}{}{\kappa=\tau=\frac{2}{(1+2\,t^2)^2}}{}
+  \ligne{Longueur, $0\leq t\leq1$}{}{L=\int_0^1(1+2\,t^2)\,\dd t=\frac53}{}
+  \texte{$\frac{\tau}{\kappa}=1$, constant : hélice, inclinée à $45^\circ$ sur la direction $(1\,;0\,;1)$.}
+  \dessin[4.6cm]{Mathématiques/gauche_carre_parfait}
+  \voir{gauche-courbure-torsion, gauche-reconnaitre}
+  \motscles{longueur, racine, hélice générale, Lancret}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{parametree-technique-etude}{Plan d'étude d'une courbe paramétrée}
+  \nature{méthode}
+  \texte{Dans l'ordre : domaine et périodes ; symétries ; dérivées et tableau de variations de $x$ et $y$ ; tangentes aux points remarquables ; points stationnaires ; branches infinies ; points doubles ; tracé.}
+  \formule{x=3\,t^2,\quad y=3\,t-t^3}
+  \colonnes{Étape}{Calcul}{Résultat}
+  \ligne{Symétrie}{}{x\text{ paire},\ y\text{ impaire}}{$t\geq0$, puis symétrie $(Ox)$}
+  \ligne{Dérivées}{}{x'=6\,t,\quad y'=3\,(1-t^2)}{jamais nulles ensemble : régulière}
+  \ligne{Tangente verticale}{}{x'=0\iff t=0}{en $(0\,;0)$}
+  \ligne{Tangentes horizontales}{}{y'=0\iff t=\pm1}{en $(3\,;\pm2)$}
+  \ligne{Branche infinie}{}{\frac yx=\frac1t-\frac t3\to-\infty}{branche parabolique $(Oy)$}
+  \ligne{Point double}{}{y=0\iff t=0\text{ ou }t=\pm\sqrt3}{$(9\,;0)$, pentes $\mp\frac{1}{\sqrt3}$}
+  \ligne{Longueur de la boucle}{}{\int_{-\sqrt3}^{\sqrt3}3\,(1+t^2)\,\dd t}{$12\sqrt3$}
+  \dessin[7cm]{Mathématiques/courbe_etude}
+  \voir{parametree-symetries, parametree-branches-infinies, parametree-tangente}
+  \motscles{étude de courbe, tableau de variations, tracé, plan}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{polaire-technique-etude}{Plan d'étude d'une courbe polaire}
+  \nature{méthode}
+  \texte{Dans l'ordre : période et symétries ; signe et zéros de $\rho$ ; variations ; tangentes au pôle ; angle $V$ aux points remarquables ; branches infinies ; tracé en tournant.}
+  \formule{\rho=a\,\frac{\cos2\theta}{\cos\theta}}
+  \colonnes{Étape}{Calcul}{Résultat}
+  \ligne{Période}{}{\rho(\theta+\pi)=-\rho(\theta)}{même arc : longueur $\pi$ suffit}
+  \ligne{Symétrie}{}{\rho(-\theta)=\rho(\theta)}{$0\leq\theta<\frac{\pi}{2}$, puis symétrie $(Ox)$}
+  \ligne{Pôle}{}{\rho=0\iff\theta=\frac{\pi}{4}}{tangente : droite $\theta=\frac{\pi}{4}$}
+  \ligne{Signe}{}{\rho<0\text{ si }\theta>\frac{\pi}{4}}{point de l'autre côté du pôle}
+  \ligne{Départ}{}{\rho(0)=a,\quad\rho'(0)=0}{tangente verticale en $(a\,;0)$}
+  \ligne{Branche infinie}{}{x=\rho\cos\theta=a\cos2\theta\to-a}{asymptote $x=-a$}
+  \ligne{Aire de la boucle}{}{2\int_0^{\pi/4}\frac{\rho^2}{2}\,\dd\theta}{$\left(2-\frac{\pi}{2}\right)a^2$}
+  \dessin[6cm]{Mathématiques/polaire_strophoide}
+  \voir{polaire-symetries, polaire-tangente, polaire-branches-infinies, integrale-aire-polaire}
+  \motscles{strophoïde, étude de courbe, tracé, pôle, coordonnées polaires}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{parametree-technique-branches}{Trouver les asymptotes}
+  \nature{méthode}
+  \texte{Une branche par valeur de $t$ où $x$ ou $y$ explose. Si les deux explosent : $\frac yx$, puis $y-m\,x$.}
+  \formule{x=\frac{t}{t^2-1},\quad y=\frac{t^2}{t-1}}
+  \texte{$t\to\pm\infty$ : $x\to0$, $y\to\pm\infty$, asymptote $x=0$.}
+  \texte{$t\to-1$ : $x\to\pm\infty$, $y\to-\frac12$, asymptote $y=-\frac12$.}
+  \texte{$t\to1$ : les deux explosent.}
+  \formule{\frac yx=t\,(t+1)\to2}
+  \formule{y-2\,x=\frac{t\,(t+2)}{t+1}\to\frac32}
+  \texte{Asymptote $y=2\,x+\frac32$.}
+  \dessin{Mathématiques/courbe_branches}
+  \voir{parametree-branches-infinies}
+  \motscles{asymptote oblique, asymptote verticale, limite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{parametree-technique-point-double}{Trouver un point double}
+  \nature{méthode}
+  \texte{Écrire $x(t)=x(u)$ et $y(t)=y(u)$, simplifier par $t-u$, puis poser $S=t+u$ et $P=t\,u$ : $t$ et $u$ sont les racines de $X^2-S\,X+P=0$.}
+  \formule{x=\frac{t}{t^2-1},\quad y=\frac{t^2}{t-1}}
+  \texte{$x$ donne $P=-1$, $y$ donne $P=S$.}
+  \formule{X^2+X-1=0,\quad t,u=\frac{-1\pm\sqrt5}{2}}
+  \texte{Point double $(-1\,;-1)$. Garder les solutions réelles et distinctes ; $t=u$ : point stationnaire.}
+  \dessin{Mathématiques/courbe_point_double}
+  \voir{parametree-points, parametree-technique-branches}
+  \motscles{somme et produit, racines, symétrie, intersection}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{parametree-technique-nature}{Nature d'un point stationnaire par un développement}
+  \nature{méthode}
+  \texte{Développer $x$ et $y$ au même point, ranger par vecteurs : le premier exposant est $p$, le premier vecteur non colinéaire donne $q$.}
+  \formule{x=t^2,\quad y=t^4+t^5}
+  \formule{\vv{OM}=t^2\begin{pmatrix}1\\ 0\end{pmatrix}+t^4\begin{pmatrix}0\\ 1\end{pmatrix}+t^5\begin{pmatrix}0\\ 1\end{pmatrix}}
+  \texte{$p=2$, $q=4$, tous deux pairs : rebroussement de seconde espèce, tangente $(Ox)$. Les branches s'écartent de la parabole $y=x^2$ de $t^5$, d'un côté puis de l'autre.}
+  \dessin{Mathématiques/courbe_rebroussement_deux}
+  \voir{parametree-nature-point}
+  \motscles{développement limité, rebroussement, seconde espèce, tangente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbure-technique-angle}{Courbure par l'angle de la tangente}
+  \nature{méthode}
+  \texte{Si $\vv{M'}$ s'écrit $v\,(\cos\varphi\,;\sin\varphi)$, dériver l'angle, sans produit ni dérivée seconde :}
+  \formule{\gamma=\frac{\dd\varphi}{\dd s}=\frac{\varphi'}{v}}
+  \texte{Cycloïde, $0<t<2\pi$ : factoriser par l'angle moitié.}
+  \formule{\vv{M'}=2\,R\sin\frac t2\begin{pmatrix}\sin\frac t2\\[1mm] \cos\frac t2\end{pmatrix}}
+  \formule{\varphi=\frac{\pi}{2}-\frac t2}
+  \formule{\gamma=\frac{-\frac12}{2\,R\sin\frac t2}=-\frac{1}{4\,R\sin\frac t2}}
+  \dessin{Mathématiques/courbe_angle_cycloide}
+  \voir{plan-courbure, galerie-cycloide}
+  \motscles{angle moitié, factorisation, cycloïde, rayon de courbure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-technique-developpee}{Développée d'une parabole}
+  \nature{méthode}
+  \texte{Écrire $C$ en fonction du paramètre, puis l'éliminer. $x^2=2\,p\,y$, paramètre $x$ : $y'=\frac xp$, $y''=\frac1p$.}
+  \formule{X=x-\frac{y'\,(1+y'^2)}{y''}=-\frac{x^3}{p^2}}
+  \formule{Y=y+\frac{1+y'^2}{y''}=p+\frac{3\,x^2}{2\,p}}
+  \formule{27\,p\,X^2=8\,(Y-p)^3}
+  \texte{Autre voie : enveloppe des normales. Par un point au-dessus de la développée passent trois normales, au-dessous une seule.}
+  \dessin{Mathématiques/courbe_developpee_parabole}
+  \voir{courbure-centre, courbe-developpee}
+  \motscles{centre de courbure, normales, éliminer le paramètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbe-technique-echelle}{Enveloppe d'une échelle qui glisse}
+  \nature{méthode}
+  \texte{Une équation de la droite, sa dérivée en $t$, un système de deux équations. Échelle de longueur $a$, angle $t$ avec le sol :}
+  \formule{x\sin t+y\cos t=a\sin t\cos t}
+  \formule{x\cos t-y\sin t=a\cos2t}
+  \texte{Première ligne par $\sin t$, seconde par $\cos t$, ajouter ; de même pour $y$ :}
+  \formule{x=a\cos^3t,\quad y=a\sin^3t}
+  \texte{Astroïde. Plus long objet droit qui passe l'angle de deux couloirs de largeurs $\ell_1$ et $\ell_2$ :}
+  \formule{a=\bigl(\ell_1^{2/3}+\ell_2^{2/3}\bigr)^{3/2}}
+  \dessin{Mathématiques/courbe_echelle}
+  \voir{courbe-enveloppe, galerie-astroide}
+  \motscles{famille de droites, astroïde, couloir, dériver en t}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nappe-technique-aire}{Calculer l'aire d'une surface}
+  \nature{méthode}
+  \texte{Paramétrer, dériver, prendre la norme du produit vectoriel, intégrer. Rampe en hélicoïde, un tour, $0\leq u\leq R$ :}
+  \formule{\vv{OM}=\begin{pmatrix}u\cos v\\ u\sin v\\ b\,v\end{pmatrix},\quad \vv{M_u}\wedge\vv{M_v}=\begin{pmatrix}b\sin v\\ -b\cos v\\ u\end{pmatrix}}
+  \formule{\dd S=\sqrt{u^2+b^2}\,\dd u\,\dd v}
+  \formule{\mathcal{A}=\pi\left(R\,\sqrt{R^2+b^2}+b^2\ln\frac{R+\sqrt{R^2+b^2}}{b}\right)}
+  \texte{Contrôle : $b\to0$ redonne le disque, $\pi R^2$. Pour $R=3$ m et $b=0{,}5$ m : $30{,}62\ \mathrm{m^2}$ au lieu de $28{,}27\ \mathrm{m^2}$.}
+  \avec{$b>0$, pas de la rampe $2\pi b$.}
+  \dessin[3.8cm]{Mathématiques/surface_helicoide}
+  \voir{nappe-aire, surface-reglee}
+  \motscles{hélicoïde, rampe, escalier, produit vectoriel, élément d'aire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{courbures-technique}{Calculer les courbures d'une surface}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Dérivées premières, normale, dérivées secondes ; puis $E$, $F$, $G$, $e$, $f$, $g$. Hélicoïde $(u\cos v\,;u\sin v\,;b\,v)$, avec $w=\sqrt{u^2+b^2}$ :}
+  \colonnes{Étape}{Résultat}{}
+  \ligne{Première forme}{}{E=1,\ F=0,\ G=w^2}{}
+  \ligne{Normale}{}{\vv n=\tfrac1w\,(b\sin v\,;-b\cos v\,;u)}{}
+  \ligne{Dérivées secondes}{}{\begin{aligned}\vv{M_{uu}}&=\vv0\\ \vv{M_{uv}}&=(-\sin v\,;\cos v\,;0)\\ \vv{M_{vv}}&=(-u\cos v\,;-u\sin v\,;0)\end{aligned}}{}
+  \ligne{Seconde forme}{}{e=0,\ f=-\frac bw,\ g=0}{}
+  \ligne{Courbure de Gauss}{}{K=\frac{e\,g-f^2}{E\,G-F^2}=-\frac{b^2}{(u^2+b^2)^2}}{}
+  \ligne{Courbure moyenne}{}{H=\frac{E\,g-2\,F\,f+G\,e}{2\,(E\,G-F^2)}=0}{}
+  \texte{$H=0$ : surface minimale. $K<0$ : tous les points sont hyperboliques.}
+  \dessin[4.4cm]{Mathématiques/surface_helicoide_normale}
+  \voir{courbure-gauss-moyenne, seconde-forme, surfaces-minimales}
+  \motscles{hélicoïde, courbure de Gauss, courbure moyenne, pas à pas}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadrique-technique-dedoublement}{Plan tangent à une quadrique}
+  \nature{méthode}
+  \texte{Dédoubler l'équation au point $M_0$ de la surface :}
+  \colonnes{Terme}{Devient}{}
+  \ligne{$x^2$}{x^2}{x_0\,x}{}
+  \ligne{$2xy$}{2\,x\,y}{x_0\,y+y_0\,x}{}
+  \ligne{$2x$}{2\,x}{x_0+x}{}
+  \texte{Ellipsoïde, puis paraboloïde $z=x^2+y^2$ en $(1\,;1\,;2)$ :}
+  \formule{\frac{x_0\,x}{a^2}+\frac{y_0\,y}{b^2}+\frac{z_0\,z}{c^2}=1}
+  \formule{\frac{2+z}{2}=x+y\iff z=2\,x+2\,y-2}
+  \dessin[4cm]{Mathématiques/surface_plan_tangent_paraboloide}
+  \voir{variables-plan-tangent, espace-quadriques}
+  \motscles{dédoublement, règle, tangente à une conique, ellipsoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{surface-technique-droites}{Trouver les droites tracées sur une surface}
+  \nature{méthode}
+  \texte{Mettre l'équation sous la forme \og produit = produit \fg{} : chaque partage donne deux plans, donc une droite.}
+  \formule{x^2+y^2-z^2=1\iff(x-z)(x+z)=(1-y)(1+y)}
+  \formule{\begin{cases}x-z=\lambda\,(1-y)\\ \lambda\,(x+z)=1+y\end{cases}\quad\text{ou}\quad\begin{cases}x-z=\lambda\,(1+y)\\ \lambda\,(x+z)=1-y\end{cases}}
+  \texte{Deux familles : par chaque point passe une droite de chacune. Droites oubliées, $\lambda$ infini : $1-y=0$ et $x+z=0$, puis $1+y=0$ et $x+z=0$.}
+  \dessin[3.4cm]{Mathématiques/surface_deux_droites}
+  \voir{surface-reglee}
+  \motscles{factoriser, génératrices, hyperboloïde, surface réglée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{surface-technique-rotation}{Surface engendrée par une courbe qui tourne}
+  \nature{méthode}
+  \texte{Autour de $(Oz)$, un point garde $z$ et sa distance à l'axe : écrire $x^2+y^2$ et $z$ en fonction du paramètre, puis l'éliminer. Droite $(1\,;t\,;t)$ :}
+  \formule{x^2+y^2=1+t^2,\quad z=t}
+  \formule{x^2+y^2-z^2=1}
+  \texte{Hyperboloïde à une nappe, réglé ; cercle de gorge de rayon $1$, en tireté.}
+  \dessin[3.6cm]{Mathématiques/surface_droite_tournante}
+  \voir{surface-revolution, surface-reglee}
+  \motscles{révolution, éliminer le paramètre, droite tournante, hyperboloïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gauche-technique-intersection}{Paramétrer l'intersection de deux surfaces}
+  \nature{méthode}
+  \texte{Éliminer une coordonnée donne la projection, une courbe plane qu'on paramètre ; la coordonnée éliminée suit. Paraboloïde $z=x^2+y^2$ et plan $z=2\,x$ :}
+  \formule{x^2+y^2=2\,x\iff(x-1)^2+y^2=1}
+  \formule{x=1+\cos t,\quad y=\sin t,\quad z=2+2\cos t}
+  \texte{Projection : un cercle. Courbe : une ellipse, intersection d'un cylindre et d'un plan.}
+  \dessin{Mathématiques/gauche_intersection_paraboloide}
+  \voir{gauche-intersection, gauche-viviani}
+  \motscles{projection, élimination, cylindre, ellipse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{surface-technique-chemin}{Plus court chemin sur un cylindre ou une boîte}
+  \nature{méthode}
+  \texte{Dérouler, tracer la droite, lire l'hypoténuse. Points opposés sur un cylindre de rayon $R=3$, décalés de $h=4$ :}
+  \formule{D=\sqrt{(\pi R)^2+h^2}=\sqrt{9\pi^2+16}\approx10{,}24}
+  \texte{Par le cercle puis la génératrice (tireté) : $3\pi+4\approx13{,}42$. Plusieurs patrons possibles : comparer. Boîte : essayer chaque face voisine.}
+  \avec{longueurs dans la même unité.}
+  \dessin{Mathématiques/surface_chemin_cylindre}
+  \voir{geodesiques-usuelles}
+  \motscles{patron, dérouler, géodésique, Pythagore}
+  \ajout
+\end{fiche}

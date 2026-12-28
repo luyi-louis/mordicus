@@ -1,0 +1,337 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Électromagnétisme}{Électrostatique}
+
+\Rubrique{Champs et potentiels usuels}
+
+\begin{fiche}{electrostatique-champs-usuels}{Champ créé par les distributions usuelles}
+  \nature{formule}
+  \colonnes{Distribution}{Champ $\vv E$}{Où}
+  \ligne{Charge ponctuelle}{}{\frac{q}{4\pi\varepsilon_0\,r^2}\,\vv{u_r}}{}
+  \ligne{Sphère chargée en surface}{}{\frac{Q}{4\pi\varepsilon_0\,r^2}\,\vv{u_r}}{$r>R$ ; $\vv 0$ si $r<R$}
+  \ligne{Boule chargée en volume, dehors}{}{\frac{Q}{4\pi\varepsilon_0\,r^2}\,\vv{u_r}}{$r\geq R$}
+  \ligne{Boule chargée en volume, dedans}{}{\frac{\rho\,r}{3\,\varepsilon_0}\,\vv{u_r}=\frac{Q\,r}{4\pi\varepsilon_0\,R^3}\,\vv{u_r}}{$r\leq R$, $\rho$ uniforme}
+  \ligne{Fil infini, cylindre dehors}{}{\frac{\lambda}{2\pi\varepsilon_0\,r}\,\vv{u_r}}{$r$ : distance à l'axe}
+  \ligne{Cylindre chargé en volume, dedans}{}{\frac{\rho\,r}{2\,\varepsilon_0}\,\vv{u_r}}{$r\leq R$, $\rho$ uniforme}
+  \ligne{Plan infini}{}{\pm\frac{\sigma}{2\,\varepsilon_0}\,\vv{u_z}}{signe de $z$ ; ne dépend pas de $\abs z$}
+  \ligne{Entre deux plans opposés}{}{\frac{\sigma}{\varepsilon_0}\,\vv n}{$\vv n$ du plan $+\sigma$ vers $-\sigma$ ; $\vv 0$ dehors}
+  \ligne{Segment, dans son plan médiateur}{}{\frac{\lambda\,L}{4\pi\varepsilon_0\,r\,\sqrt{r^2+L^2/4}}\,\vv{u_r}}{longueur $L$}
+  \ligne{Anneau, sur son axe}{}{\frac{Q\,z}{4\pi\varepsilon_0\,(z^2+R^2)^{3/2}}\,\vv{u_z}}{}
+  \ligne{Disque, sur son axe}{}{\frac{\sigma}{2\,\varepsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)\vv{u_z}}{$z>0$}
+  \avec{$Q$, $q$ en C ; $\lambda$ en $\mathrm{C\cdot m^{-1}}$ ; $\sigma$ en $\mathrm{C\cdot m^{-2}}$ ; $\rho$ en $\mathrm{C\cdot m^{-3}}$ ; $R$ rayon ; $E$ en $\mathrm{V\cdot m^{-1}}$ ; $\varepsilon_0\simeq8{,}854\cdot10^{-12}\ \mathrm{F\cdot m^{-1}}$.}
+  \dessin{Physique/electrostatique_boule_graphe}
+  \voir{electrostatique-choix-surface-gauss, electrostatique-anneaux}
+  \motscles{fil, plan, boule, sphère, disque, anneau, cylindre, champ usuel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-potentiels-usuels}{Potentiel créé par les distributions usuelles}
+  \nature{formule}
+  \colonnes{Distribution}{Potentiel $V$}{Référence}
+  \ligne{Charge ponctuelle}{}{\frac{q}{4\pi\varepsilon_0\,r}}{$V(\infty)=0$}
+  \ligne{Sphère chargée en surface}{}{\frac{Q}{4\pi\varepsilon_0\,r}}{$r\geq R$ ; dedans, $\frac{Q}{4\pi\varepsilon_0R}$ partout}
+  \ligne{Boule chargée en volume, dedans}{}{\frac{Q}{8\pi\varepsilon_0\,R}\left(3-\frac{r^2}{R^2}\right)}{$r\leq R$, $V(\infty)=0$}
+  \ligne{Fil infini}{}{-\frac{\lambda}{2\pi\varepsilon_0}\,\ln\frac{r}{r_0}}{$V(r_0)=0$ : jamais nul à l'infini}
+  \ligne{Plan infini}{}{-\frac{\sigma\,\abs z}{2\,\varepsilon_0}}{$V(z=0)=0$}
+  \ligne{Anneau, sur son axe}{}{\frac{Q}{4\pi\varepsilon_0\,\sqrt{z^2+R^2}}}{$V(\infty)=0$}
+  \ligne{Disque, sur son axe}{}{\frac{\sigma}{2\,\varepsilon_0}\left(\sqrt{z^2+R^2}-\abs z\right)}{$V(\infty)=0$}
+  \avec{$V$ en volts, V. $\frac{1}{4\pi\varepsilon_0}\simeq8{,}988\cdot10^{9}\ \mathrm{N\cdot m^2\cdot C^{-2}}$.}
+  \motscles{potentiel, coulombien, logarithme, référence des potentiels}
+  \ajout
+\end{fiche}
+
+\Rubrique{Force, champ, potentiel}
+
+\begin{fiche}{electrostatique-coulomb}{Loi de Coulomb}
+  \nature{loi}
+  \formule{\vv F_{1\to2}=\frac{q_1\,q_2}{4\pi\varepsilon_0\,r^2}\,\vv{u}_{1\to2}=q_2\,\vv E_1}
+  \texte{Deux charges immobiles dans le vide : répulsion si elles sont de même signe, attraction sinon.}
+  \avec{$r$ distance, en m ; $\vv u_{1\to2}$ unitaire de $1$ vers $2$ ; $F$ en N.}
+  \dessin{Physique/electrostatique_coulomb}
+  \motscles{force électrique, interaction, attraction, répulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-distributions}{Champ et potentiel d'une distribution de charges}
+  \nature{formule}
+  \colonnes{Distribution}{Champ $\vv E(M)$}{Potentiel $V(M)$}
+  \ligne{Discrète}{}{\frac{1}{4\pi\varepsilon_0}\sum_{i=1}^{n}q_i\,\frac{\vv{P_iM}}{P_iM^3}}{$\dfrac{1}{4\pi\varepsilon_0}\sum_{i=1}^{n}\dfrac{q_i}{P_iM}$}
+  \ligne{Linéique}{}{\frac{1}{4\pi\varepsilon_0}\int_{P\in\mathcal C}\lambda\,\dd\ell\,\frac{\vv{PM}}{PM^3}}{$\dfrac{1}{4\pi\varepsilon_0}\int\dfrac{\lambda\,\dd\ell}{PM}$}
+  \ligne{Surfacique}{}{\frac{1}{4\pi\varepsilon_0}\iint_{P\in S}\sigma\,\dd S\,\frac{\vv{PM}}{PM^3}}{$\dfrac{1}{4\pi\varepsilon_0}\iint\dfrac{\sigma\,\dd S}{PM}$}
+  \ligne{Volumique}{}{\frac{1}{4\pi\varepsilon_0}\iiint_{P\in\mathcal V}\rho\,\dd\tau\,\frac{\vv{PM}}{PM^3}}{$\dfrac{1}{4\pi\varepsilon_0}\iiint\dfrac{\rho\,\dd\tau}{PM}$}
+  \condition{charges immobiles ; pour $V$, distribution d'extension finie et $V(\infty)=0$.}
+  \avec{$P$ (ou $P_i$) point de la source, $M$ point où l'on calcule.}
+  \motscles{superposition, linéique, surfacique, volumique, somme}
+\end{fiche}
+
+\begin{fiche}{electrostatique-champ-potentiel}{Lien entre champ et potentiel}
+  \nature{formule}
+  \colonnes{Sens}{Relation}{}
+  \ligne{Champ depuis le potentiel}{}{\vv E=-\grad V}{}
+  \ligne{Différence de potentiel}{}{V_A-V_B=\int_A^B\vv E\cdot\vv{\dd\ell}}{}
+  \ligne{Circulation fermée}{}{\oint_\Gamma\vv E\cdot\vv{\dd\ell}=0\iff\rot\vv E=\vv 0}{}
+  \ligne{Champ uniforme}{}{E=\frac{\abs{U}}{d}}{}
+  \texte{$\vv E$ est perpendiculaire aux équipotentielles, vers les potentiels décroissants.}
+  \condition{régime stationnaire ; $U$ tension entre deux équipotentielles planes distantes de $d$.}
+  \dessin{Physique/electrostatique_deux_charges}
+  \voir{maxwell-potentiels, analyse-vectorielle-sens-gradient}
+  \motscles{gradient, circulation, tension, équipotentielle, ligne de champ}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-poisson}{Équations de Poisson et de Laplace}
+  \nature{formule}
+  \formule{\lap V+\frac{\rho}{\varepsilon_0}=0}
+  \formule{\lap V=0\quad\text{là où}\ \rho=0\ \text{(Laplace)}}
+  \texte{Régime quelconque : $\lap V+\frac{\dpar}{\dpar t}(\dive\vv A)=-\frac{\rho}{\varepsilon_0}$. Le terme en $\vv A$ est nul en statique, ou en jauge de Coulomb.}
+  \avec{$\rho$ densité volumique de charges, en $\mathrm{C\cdot m^{-3}}$.}
+  \voir{maxwell-potentiels, analyse-vectorielle-laplacien}
+  \motscles{Poisson, Laplace, laplacien, potentiel}
+\end{fiche}
+
+\Rubrique{Condensateurs}
+
+\begin{fiche}{electrostatique-capacite}{Capacité d'un condensateur}
+  \nature{formule}
+  \formule{C=\frac{Q_1}{V_1-V_2}=\frac{Q_1}{\int_1^2\vv E\cdot\vv{\dd\ell}}}
+  \texte{Deux conducteurs en influence totale : charges opposées $Q_1=-Q_2$. $C>0$, fixée par la géométrie et l'isolant.}
+  \avec{$C$ en farads, F ; $Q_1$ charge de l'armature $1$ ; intégrale de l'armature $1$ à l'armature $2$.}
+  \dessin{Physique/electrostatique_condensateur_plan}
+  \motscles{condensateur, farad, armatures, influence totale}
+\end{fiche}
+
+\begin{fiche}{electrostatique-capacites-usuelles}{Capacités usuelles}
+  \nature{formule}
+  \colonnes{Géométrie}{Capacité}{}
+  \ligne{Plan}{}{C=\frac{\varepsilon_0\,S}{e}}{}
+  \ligne{Cylindrique, longueur h}{}{C=\frac{2\pi\varepsilon_0\,h}{\ln(R_2/R_1)}}{}
+  \ligne{Sphérique}{}{C=4\pi\varepsilon_0\,\frac{R_1\,R_2}{R_2-R_1}}{}
+  \ligne{Sphère seule}{}{C=4\pi\varepsilon_0\,R}{}
+  \ligne{Isolant de permittivité relative}{}{C=\varepsilon_r\,C_{\text{vide}}}{}
+  \condition{effets de bord négligés : $e\ll\sqrt S$, $h\gg R_2$.}
+  \avec{$e$ écart des armatures ; $R_1<R_2$ rayons en regard. La Terre, sphère seule : $C\simeq0{,}71\ \mathrm{mF}$.}
+  \voir{electrostatique-technique-capacite}
+  \motscles{condensateur plan, coaxial, sphérique, diélectrique}
+\end{fiche}
+
+\begin{fiche}{electrostatique-energie}{Énergie électrostatique}
+  \nature{formule}
+  \colonnes{Système}{Énergie}{}
+  \ligne{Charge dans un potentiel}{}{E_p=q\,V}{}
+  \ligne{Deux charges}{}{E_p=\frac{q_1\,q_2}{4\pi\varepsilon_0\,r_{12}}}{}
+  \ligne{Charges ponctuelles}{}{E_p=\frac{1}{4\pi\varepsilon_0}\sum_{i<j}\frac{q_i\,q_j}{r_{ij}}=\frac12\sum_{i=1}^{n}q_i\,V_i}{}
+  \ligne{Distribution volumique}{}{E_e=\frac12\iiint\rho\,V\,\dd\tau}{}
+  \ligne{Condensateur}{}{E_e=\frac12\,C\,U^2=\frac{Q^2}{2\,C}=\frac12\,Q\,U}{}
+  \ligne{Densité dans le vide}{}{u_e=\frac{\varepsilon_0\,E^2}{2}}{}
+  \ligne{Boule uniforme}{}{E_e=\frac{3\,Q^2}{20\pi\varepsilon_0\,R}}{}
+  \ligne{Sphère chargée en surface}{}{E_e=\frac{Q^2}{8\pi\varepsilon_0\,R}}{}
+  \avec{$V_i$ potentiel créé au point $i$ par les autres charges ; $E$ en J, $u_e$ en $\mathrm{J\cdot m^{-3}}$.}
+  \voir{particule-chargee-energie-potentielle, maxwell-densite-energie}
+  \motscles{énergie de constitution, énergie potentielle, condensateur, joule}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-force-armatures}{Force entre les armatures d'un condensateur plan}
+  \nature{formule}
+  \formule{F=\frac{Q^2}{2\,\varepsilon_0\,S}=\frac{\sigma^2\,S}{2\,\varepsilon_0}=\frac{\varepsilon_0\,S\,U^2}{2\,e^2}}
+  \texte{Toujours attractive. Chaque armature ne subit que le champ de l'autre, $\frac{\sigma}{2\varepsilon_0}$.}
+  \avec{$e$ écart, $S$ surface en regard.}
+  \motscles{attraction, électromètre, pression électrostatique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dipôle électrostatique}
+
+\begin{fiche}{electrostatique-dipole}{Potentiel et champ d'un dipôle}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Moment dipolaire}{}{\vv p=q\,\vv{NP}\qquad p=q\,a}{}
+  \ligne{Potentiel}{}{V=\frac{p\cos\theta}{4\pi\varepsilon_0\,r^2}=\frac{\vv p\cdot\vv r}{4\pi\varepsilon_0\,r^3}}{}
+  \ligne{Champ radial}{}{E_r=\frac{2\,p\cos\theta}{4\pi\varepsilon_0\,r^3}}{}
+  \ligne{Champ orthoradial}{}{E_\theta=\frac{p\sin\theta}{4\pi\varepsilon_0\,r^3}}{}
+  \ligne{Champ, sans coordonnées}{}{\vv E=\frac{3(\vv p\cdot\vv{u_r})\,\vv{u_r}-\vv p}{4\pi\varepsilon_0\,r^3}}{}
+  \ligne{Lignes de champ}{}{r=r_0\,\sin^2\theta}{}
+  \ligne{Équipotentielles}{}{r=r_1\,\sqrt{\abs{\cos\theta}}}{}
+  \condition{$r\gg a$, approximation dipolaire.}
+  \avec{$N$ porte $-q$, $P$ porte $+q$, $NP=a$ ; $\theta$ angle de $\vv p$ avec $\vv{OM}$ ; $p$ en $\mathrm{C\cdot m}$, ou en debyes, $1\ \mathrm D\simeq3{,}336\cdot10^{-30}\ \mathrm{C\cdot m}$ ($1{,}85\ \mathrm D$ pour l'eau).}
+  \dessin{Physique/electrostatique_dipole_geometrie}
+  \dessin{Physique/electrostatique_dipole}
+  \voir{electrostatique-technique-dipole}
+  \motscles{dipôle, moment dipolaire, debye, molécule polaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-dipole-actions}{Dipôle dans un champ extérieur}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Couple}{}{\vv\Gamma=\vv p\wedge\vv{E}}{}
+  \ligne{Énergie potentielle, dipôle rigide}{}{E_p=-\vv p\cdot\vv{E}}{}
+  \ligne{Force, champ non uniforme}{}{\vv F=\grad(\vv p\cdot\vv E)=(\vv p\cdot\grad)\vv E}{}
+  \ligne{Dipôle induit}{}{\vv p=\varepsilon_0\,\alpha\,\vv E}{}
+  \ligne{Énergie potentielle, dipôle induit}{}{E_p=-\frac12\,\varepsilon_0\,\alpha\,E^2}{}
+  \texte{Le couple aligne $\vv p$ sur $\vv E$ ; aligné, le dipôle est attiré vers les champs forts. En champ uniforme, la force est nulle.}
+  \condition{champ extérieur statique ; pour la force, $\vv p$ constant pendant la dérivation.}
+  \avec{$\alpha$ polarisabilité, en $\mathrm{m^3}$.}
+  \dessin{Physique/electrostatique_dipole_couple}
+  \motscles{couple, orientation, polarisabilité, alignement}
+  \ajout
+\end{fiche}
+
+\Rubrique{Isolants polarisés}
+
+\begin{fiche}{electrostatique-dielectriques}{Milieu diélectrique}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Polarisation}{}{\vv P=\frac{\dd\vv p}{\dd\tau}}{}
+  \ligne{Charges de polarisation, volume}{}{\rho_p=-\dive\vv P}{}
+  \ligne{Charges de polarisation, surface}{}{\sigma_p=\vv P\cdot\vv n}{}
+  \ligne{Induction électrique}{}{\vv D=\varepsilon_0\,\vv E+\vv P}{}
+  \ligne{Gauss dans l'isolant}{}{\dive\vv D=\rho_{\text{libre}}\qquad\oint_\Sigma\vv D\cdot\vv{\dd S}=Q_{\text{libre, int}}}{}
+  \ligne{Milieu linéaire et isotrope}{}{\vv P=\varepsilon_0\,\chi_e\,\vv E\qquad\vv D=\varepsilon_0\,\varepsilon_r\,\vv E}{}
+  \ligne{Permittivité relative}{}{\varepsilon_r=1+\chi_e}{}
+  \avec{$\vv n$ sortant de l'isolant ; $P$ et $D$ en $\mathrm{C\cdot m^{-2}}$. $\varepsilon_r$ : air $1{,}0006$ ; verre $4$ à $10$ ; eau $80$ (statique, $20\ {}^\circ\mathrm C$).}
+  \motscles{polarisation, permittivité relative, isolant, susceptibilité, induction électrique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Analogie avec la gravitation}
+
+\begin{fiche}{electrostatique-gravitation}{Électrostatique et gravitation}
+  \nature{formule}
+  \colonnes{Grandeur}{Électrostatique}{Gravitation}
+  \ligne{Source}{}{q,\ \rho}{$m$, $\rho_m$}
+  \ligne{Constante}{}{\frac{1}{4\pi\varepsilon_0}}{$-\mathcal G$}
+  \ligne{Champ d'une source ponctuelle}{}{\vv E=\frac{q}{4\pi\varepsilon_0\,r^2}\,\vv{u_r}}{$\vv g=-\dfrac{\mathcal G\,m}{r^2}\,\vv{u_r}$}
+  \ligne{Théorème de Gauss}{}{\oint_\Sigma\vv E\cdot\vv{\dd S}=\frac{Q_{\text{int}}}{\varepsilon_0}}{$\oint_\Sigma\vv g\cdot\vv{\dd S}=-4\pi\mathcal G\,M_{\text{int}}$}
+  \ligne{Forme locale}{}{\dive\vv E=\frac{\rho}{\varepsilon_0}}{$\dive\vv g=-4\pi\mathcal G\,\rho_m$}
+  \ligne{Énergie de deux sources}{}{\frac{q_1\,q_2}{4\pi\varepsilon_0\,r}}{$-\dfrac{\mathcal G\,m_1\,m_2}{r}$}
+  \avec{$\mathcal G\simeq6{,}674\cdot10^{-11}\ \mathrm{m^3\cdot kg^{-1}\cdot s^{-2}}$. Proton et électron : la force électrique vaut $2\cdot10^{39}$ fois l'autre.}
+  \motscles{analogie, champ de pesanteur, Gauss gravitationnel, masse}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorème de Gauss, symétries, conducteurs}
+
+\begin{fiche}{electrostatique-gauss}{Théorème de Gauss}
+  \nature{théorème}
+  \formule{\oint_{\Sigma}\vv E\cdot\vv{\dd S}=\frac{Q_{\text{int}}}{\varepsilon_0}\iff\dive\vv E=\frac{\rho}{\varepsilon_0}}
+  \texte{Le flux sortant d'une surface fermée ne dépend que des charges qu'elle enferme. Vrai aussi en régime variable.}
+  \avec{$\Sigma$ surface de Gauss, fermée, orientée vers l'extérieur ; $Q_{\text{int}}$ charge à l'intérieur, en C.}
+  \dessin{Physique/electrostatique_gauss}
+  \voir{electrostatique-choix-surface-gauss, maxwell-forme-locale}
+  \motscles{flux, surface fermée, Maxwell-Gauss, charge intérieure}
+\end{fiche}
+
+\begin{fiche}{electrostatique-symetries}{Symétries et invariances du champ électrique}
+  \nature{propriété}
+  \texte{\textbf{Plan de symétrie} $\Pi$ des charges, $S_\Pi$ symétrie par rapport à lui :}
+  \formule{\vv E\left(S_\Pi(M)\right)=S_\Pi\left(\vv E(M)\right)}
+  \texte{\textbf{Plan d'antisymétrie} $\Pi^*$, où les charges changent de signe :}
+  \formule{\vv E\left(S_{\Pi^*}(M)\right)=-S_{\Pi^*}\left(\vv E(M)\right)}
+  \texte{D'où : en un point de $\Pi$, $\vv E$ est dans $\Pi$ ; en un point de $\Pi^*$, $\vv E$ lui est perpendiculaire. Une translation ou une rotation qui laisse les charges inchangées fait disparaître la coordonnée correspondante.}
+  \dessin{Physique/electrostatique_symetries}
+  \voir{magnetostatique-symetries}
+  \motscles{plan de symétrie, antisymétrie, invariance, Curie, vecteur polaire}
+\end{fiche}
+
+\begin{fiche}{electrostatique-topographie}{Lignes de champ et équipotentielles}
+  \nature{propriété}
+  \formule{\vv{\dd\ell}\wedge\vv E=\vv 0\qquad\frac{\dd x}{E_x}=\frac{\dd y}{E_y}=\frac{\dd z}{E_z}\qquad\frac{\dd r}{E_r}=\frac{r\,\dd\theta}{E_\theta}}
+  \texte{Une ligne de champ part des charges positives, arrive aux négatives, ne se ferme jamais, ne coupe une autre qu'en un point où $\vv E=\vv 0$. Elle coupe les équipotentielles à angle droit. Sans charge, le potentiel n'a pas d'extremum.}
+  \condition{régime stationnaire.}
+  \motscles{carte de champ, tube de champ, topographie, extremum du potentiel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-conducteur}{Conducteur en équilibre}
+  \nature{propriété}
+  \colonnes{Où}{Relation}{}
+  \ligne{Champ dedans}{}{\vv E_{\text{int}}=\vv 0}{}
+  \ligne{Potentiel dedans et en surface}{}{V=\text{cte}}{}
+  \ligne{Charge en volume}{}{\rho=0}{}
+  \ligne{Champ en surface, théorème de Coulomb}{}{\vv E_{\text{surface}}=\frac{\sigma}{\varepsilon_0}\,\vv n}{}
+  \ligne{Pression électrostatique, vers l'extérieur}{}{p=\frac{\sigma^2}{2\,\varepsilon_0}}{}
+  \texte{La charge est toute en surface, la surface est une équipotentielle, le champ y est normal. Cavité vide : champ nul dedans, quel que soit l'extérieur (cage de Faraday). Pointe : $\sigma$ et $E$ y sont grands.}
+  \avec{$\vv n$ normale sortante du conducteur.}
+  \dessin{Physique/electrostatique_conducteur}
+  \voir{maxwell-passage}
+  \motscles{théorème de Coulomb, cage de Faraday, pouvoir des pointes, équipotentielle}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{electrostatique-anneaux}{Champ d'un disque, somme d'anneaux}
+  \nature{méthode}
+  \texte{Sur l'axe, seule la composante selon $\vv{u_z}$ reste. Un anneau de rayon $r$ et de largeur $\dd r$ porte $\sigma\,2\pi r\,\dd r$.}
+  \formule{E_z=\int_0^R\frac{\sigma\,2\pi r\,\dd r}{4\pi\varepsilon_0}\,\frac{z}{(r^2+z^2)^{3/2}}}
+  \formule{E_z=\frac{\sigma}{2\varepsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)}
+  \texte{Contrôle : $R\to\infty$ redonne le plan, $\frac{\sigma}{2\varepsilon_0}$ ; $z\gg R$ redonne la charge ponctuelle $\sigma\pi R^2$.}
+  \condition{$z>0$.}
+  \dessin{Physique/electrostatique_disque}
+  \motscles{intégration directe, disque chargé, axe, cas limites}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{electrostatique-choix-surface-gauss}{Choisir la surface de Gauss}
+  \nature{méthode}
+  \texte{Symétries, puis invariances, puis une surface passant par $M$ sur laquelle $\vv E$ est soit normal et constant, soit tangent.}
+  \formule{\text{Boule : }\ 4\pi r^2\,E(r)=\frac{Q_{\text{int}}(r)}{\varepsilon_0}\qquad\text{Fil : }\ 2\pi r\,h\,E(r)=\frac{\lambda\,h}{\varepsilon_0}}
+  \formule{\text{Plan : }\ 2\,S\,E(z)=\frac{\sigma\,S}{\varepsilon_0}}
+  \texte{Plan : $\vv E$ est impair en $z$, le cylindre est donc symétrique de part et d'autre.}
+  \dessin{Physique/electrostatique_surfaces_gauss}
+  \motscles{sphère, cylindre, boîte, symétrie, flux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-cavite}{Champ dans une cavité par superposition}
+  \nature{méthode}
+  \texte{Boule de densité $\rho$, percée d'une cavité sphérique : ajouter la boule pleine et une boule de densité $-\rho$ à la place du trou.}
+  \formule{\vv E=\frac{\rho}{3\,\varepsilon_0}\,\vv{O_1M}-\frac{\rho}{3\,\varepsilon_0}\,\vv{O_2M}=\frac{\rho}{3\,\varepsilon_0}\,\vv{O_1O_2}}
+  \texte{Le champ est uniforme dans la cavité. Même astuce en gravitation, et pour un cylindre avec $\frac{\rho}{2\varepsilon_0}$.}
+  \avec{$O_1$ centre de la boule, $O_2$ centre de la cavité.}
+  \dessin{Physique/electrostatique_cavite}
+  \motscles{superposition, trou, charge négative fictive, champ uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-technique-capacite}{Capacité d'un condensateur cylindrique}
+  \nature{méthode}
+  \texte{Toujours les trois mêmes pas : charge $Q$ posée, champ par Gauss, tension par la circulation.}
+  \formule{E=\frac{Q}{2\pi\varepsilon_0\,r\,h}\ \Rightarrow\ U=\int_{R_1}^{R_2}E\,\dd r=\frac{Q}{2\pi\varepsilon_0\,h}\,\ln\frac{R_2}{R_1}}
+  \formule{C=\frac QU=\frac{2\pi\varepsilon_0\,h}{\ln(R_2/R_1)}}
+  \texte{Contrôle : $R_2=R_1+e$, $e\ll R_1$ redonne le plan, $\frac{\varepsilon_0\,2\pi R_1h}{e}$.}
+  \motscles{câble coaxial, Gauss, circulation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-technique-laplace}{Potentiel entre deux armatures sans passer par les charges}
+  \nature{méthode}
+  \texte{Résoudre $\lap V=0$ avec les potentiels des bords ; une seule variable, deux constantes.}
+  \formule{\text{Plan : }\ V=V_1+(V_2-V_1)\,\frac xe\qquad\text{Sphères : }\ V=\frac ar+b}
+  \formule{\text{Cylindres : }\ V=V_1+(V_2-V_1)\,\frac{\ln(r/R_1)}{\ln(R_2/R_1)}}
+  \texte{La solution d'un problème de Laplace à bords fixés est unique : une fonction qui convient est la bonne.}
+  \motscles{Laplace, conditions aux limites, unicité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-technique-dipole}{Potentiel d'un dipôle}
+  \nature{méthode}
+  \texte{Développer $\frac1{PM}-\frac1{NM}$ au premier ordre en $\frac ar$.}
+  \formule{PM\simeq r-\frac a2\cos\theta\qquad NM\simeq r+\frac a2\cos\theta}
+  \formule{V=\frac{q}{4\pi\varepsilon_0}\left(\frac{1}{PM}-\frac{1}{NM}\right)\simeq\frac{q\,a\cos\theta}{4\pi\varepsilon_0\,r^2}}
+  \texte{Puis $\vv E=-\grad V$ en sphériques : $E_r=-\frac{\dpar V}{\dpar r}$, $E_\theta=-\frac1r\frac{\dpar V}{\dpar\theta}$.}
+  \condition{$a\ll r$.}
+  \motscles{approximation dipolaire, développement limité, gradient}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{electrostatique-technique-energie-boule}{Énergie d'une boule uniforme}
+  \nature{méthode}
+  \texte{Amener la charge couche par couche, sur la boule de rayon $r$ déjà formée.}
+  \formule{\dd E_e=\frac{q(r)}{4\pi\varepsilon_0\,r}\,\dd q\qquad q(r)=Q\,\frac{r^3}{R^3}}
+  \formule{E_e=\int_0^R\frac{3\,Q^2\,r^4}{4\pi\varepsilon_0\,R^6}\,\dd r=\frac{3\,Q^2}{20\pi\varepsilon_0\,R}}
+  \texte{Autre voie, même résultat : intégrer $\frac{\varepsilon_0E^2}{2}$ dedans ($\frac16$ du total) et dehors ($\frac56$).}
+  \motscles{énergie de constitution, noyau, goutte, Weizsäcker}
+  \ajout
+\end{fiche}

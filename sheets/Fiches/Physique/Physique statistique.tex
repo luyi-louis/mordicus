@@ -1,0 +1,619 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Quantique et atomes}{Physique statistique}
+
+\Rubrique{Ensembles statistiques}
+
+\begin{fiche}[large]{stat-ensembles}{Les trois ensembles}
+  \nature{formule}
+  \formule{\begin{array}{l|ccc}&\text{microcanonique}&\text{canonique}&\text{grand canonique}\\ \hline \text{système}&\text{isolé}&\text{échange de l'énergie}&\text{échange énergie et particules}\\ \text{imposés}&E,\ V,\ N&T,\ V,\ N&T,\ V,\ \mu\\ \text{somme}&\displaystyle\Omega=\sum_{i\,:\,E_i=E}1&\displaystyle Z=\sum_i\e^{-\beta E_i}&\displaystyle\Xi=\sum_i\e^{-\beta(E_i-\mu N_i)}\\[3mm] \Pro(\text{état }i)&\displaystyle\frac1\Omega&\displaystyle\frac{\e^{-\beta E_i}}{Z}&\displaystyle\frac{\e^{-\beta(E_i-\mu N_i)}}{\Xi}\\[3mm] \text{potentiel}&S=k_{\mathrm B}\ln\Omega&F=-k_{\mathrm B}T\,\ln Z&J=-k_{\mathrm B}T\,\ln\Xi\end{array}}
+  \texte{Dernière ligne, à l'équilibre : $S$ est maximale, $F$ minimale, $J$ minimale. Pour un grand système, les trois ensembles donnent les mêmes moyennes : prendre le plus commode.}
+  \condition{réservoirs bien plus grands que le système, couplage faible.}
+  \avec{$\beta=\frac{1}{k_{\mathrm B}T}$ ; $i$ : un état du système \textbf{entier}, d'énergie $E_i$, à $N_i$ particules ; $\mu$ potentiel chimique, en joules par particule ; $J=-PV$.}
+  \dessin{Physique/stat_ensembles}
+  \voir{thermo-entropie-boltzmann, thermo-boltzmann, thermo-euler-gibbs-duhem}
+  \motscles{microcanonique, canonique, grand canonique, fonction de partition, potentiel thermodynamique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-postulat}{Postulat fondamental}
+  \nature{loi}
+  \formule{\Pro(\text{état }i)=\frac{1}{\Omega}}
+  \texte{Système isolé à l'équilibre : tous les états permis sont également probables. Toute la physique statistique en découle.}
+  \texte{Hypothèse ergodique : la moyenne d'une grandeur dans le temps, sur un seul système, vaut sa moyenne sur tous les états permis.}
+  \condition{système isolé, à l'équilibre. L'hypothèse ergodique est fausse pour un verre, bloqué près de son état de départ.}
+  \avec{$\Omega$ nombre d'états d'énergie $E$, à la précision $\delta E$ près.}
+  \voir{stat-microetat, thermo-entropie-boltzmann}
+  \motscles{équiprobabilité, ergodique, système isolé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-microcanonique}{Température, pression, potentiel chimique tirés de $S$}
+  \nature{formule}
+  \colonnes{Grandeur}{Dérivée de $S(E,V,N)$}{Égale si l'on échange}
+  \ligne{Température}{}{\frac1T=\left(\frac{\dpar S}{\dpar E}\right)_{V,N}}{l'énergie}
+  \ligne{Pression}{}{\frac PT=\left(\frac{\dpar S}{\dpar V}\right)_{E,N}}{le volume}
+  \ligne{Potentiel chimique}{}{\frac\mu T=-\left(\frac{\dpar S}{\dpar N}\right)_{E,V}}{les particules}
+  \texte{Deux corps en contact : l'énergie va vers celui qui y gagne le plus d'entropie, le plus froid. Équilibre quand les pentes sont égales, au sommet de $S_1+S_2$. Figure : $300$ et $200$ oscillateurs se partagent $100$ quanta ; le partage le plus probable est $60$ et $40$.}
+  \condition{système isolé.}
+  \dessin[.42\linewidth]{Physique/stat_contact}
+  \voir{thermo-entropie-boltzmann, thermo-identites}
+  \motscles{équilibre thermique, contact, entropie maximale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-canonique}{Tout tirer de la fonction de partition}
+  \nature{formule}
+  \colonnes{Grandeur}{À partir de $Z(T,V,N)$}{}
+  \ligne{Énergie moyenne}{}{U=\E(E)=-\frac{\dpar\ln Z}{\dpar\beta}=k_{\mathrm B}T^2\,\frac{\dpar\ln Z}{\dpar T}}{}
+  \ligne{Énergie libre}{}{F=-k_{\mathrm B}T\,\ln Z}{}
+  \ligne{Entropie}{}{S=-\frac{\dpar F}{\dpar T}=k_{\mathrm B}\ln Z+\frac UT}{}
+  \ligne{Capacité thermique}{}{C_V=\frac{\dpar U}{\dpar T}=\frac{\Var(E)}{k_{\mathrm B}T^2}}{}
+  \ligne{Pression}{}{P=k_{\mathrm B}T\,\frac{\dpar\ln Z}{\dpar V}}{}
+  \ligne{Potentiel chimique}{}{\mu=-k_{\mathrm B}T\,\frac{\dpar\ln Z}{\dpar N}}{}
+  \ligne{Moment magnétique}{}{M=k_{\mathrm B}T\,\frac{\dpar\ln Z}{\dpar B}}{}
+  \texte{Méthode : énergies $E_i$, puis $Z$, puis $\ln Z$, puis une dérivée.}
+  \condition{équilibre avec un thermostat à $T$ ; chaque dérivée à autres variables fixées.}
+  \avec{$\beta=\frac{1}{k_{\mathrm B}T}$. Changer l'origine des énergies de $E_0$ multiplie $Z$ par $\e^{-\beta E_0}$ : $U$ et $F$ se décalent de $E_0$, $S$ et $C_V$ ne changent pas.}
+  \voir{thermo-boltzmann, thermo-deux-niveaux, stat-factorisation}
+  \motscles{énergie libre, énergie moyenne, canonique, thermostat, aimantation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-grand-canonique}{Tout tirer de la grande fonction de partition}
+  \nature{formule}
+  \colonnes{Grandeur}{À partir de $\Xi(T,V,\mu)$}{}
+  \ligne{Nombre moyen}{}{\E(N)=k_{\mathrm B}T\,\frac{\dpar\ln\Xi}{\dpar\mu}}{}
+  \ligne{Énergie moyenne}{}{U=\mu\,\E(N)-\frac{\dpar\ln\Xi}{\dpar\beta}}{}
+  \ligne{Pression}{}{P\,V=k_{\mathrm B}T\,\ln\Xi}{}
+  \ligne{Entropie}{}{S=\frac{\dpar\left(k_{\mathrm B}T\,\ln\Xi\right)}{\dpar T}}{}
+  \ligne{Fluctuations}{}{\Var(N)=k_{\mathrm B}T\,\frac{\dpar\,\E(N)}{\dpar\mu}}{}
+  \texte{États à une particule indépendants : $\Xi$ est un produit, un facteur par état.}
+  \formule{\Xi=\prod_i\left(1\pm\e^{-\beta(E_i-\mu)}\right)^{\pm1}\qquad\begin{cases}+&\text{fermions}\\-&\text{bosons}\end{cases}}
+  \condition{équilibre avec un réservoir de chaleur et de particules ; dérivée par rapport à $\beta$ à $\mu$ et $V$ fixés.}
+  \avec{dernière formule : $E_i$ énergie de l'état $i$ d'\textbf{une} particule.}
+  \voir{stat-occupation, stat-technique-langmuir}
+  \motscles{réservoir de particules, grand potentiel, fugacité, potentiel chimique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-fluctuations}{Fluctuations autour de la moyenne}
+  \nature{formule}
+  \colonnes{Grandeur}{Variance}{Exemple}
+  \ligne{Énergie, $T$ imposée}{}{\Var(E)=k_{\mathrm B}T^2\,C_V}{gaz monoatomique : $\dfrac{\sigma_E}{\E(E)}=\sqrt{\dfrac{2}{3N}}$}
+  \ligne{Nombre, volume ouvert}{}{\frac{\Var(N)}{\E(N)}=n\,k_{\mathrm B}T\,\chi_T}{gaz parfait : $\Var(N)=\E(N)$}
+  \ligne{Volume, $P$ imposée}{}{\Var(V)=k_{\mathrm B}T\,V\,\chi_T}{gaz parfait : $\dfrac{\sigma_V}{V}=\dfrac{1}{\sqrt N}$}
+  \texte{Écart relatif en $\frac{1}{\sqrt N}$ : pour $10^{22}$ atomes, $8\cdot10^{-12}$. Une réponse ($C_V$, $\chi_T$) mesure une fluctuation. Au point critique, $\chi_T$ diverge : la lumière est diffusée, le fluide devient laiteux. Eau à $20\ ^\circ\mathrm{C}$ : $\Var(N)=0{,}06\,\E(N)$.}
+  \avec{$n=\frac NV$ densité de particules ; $\chi_T$ compressibilité isotherme, en $\mathrm{Pa^{-1}}$. Figure : $p_X$, densité de $X=\frac{E}{\E(E)}$, pour $N$ atomes au contact d'un thermostat.}
+  \dessin[.42\linewidth]{Physique/stat_fluctuations}
+  \voir{thermo-coefficients, stat-canonique}
+  \motscles{variance, limite thermodynamique, opalescence critique, écart type relatif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-factorisation}{Factoriser une fonction de partition}
+  \nature{formule}
+  \colonnes{Système}{Fonction de partition}{Exemple}
+  \ligne{$N$ sites discernables}{}{Z=z^N}{spins d'un cristal}
+  \ligne{$N$ particules indiscernables}{}{Z=\frac{z^N}{N!}}{gaz peu dense}
+  \ligne{Énergies qui s'ajoutent}{}{z=z_{\mathrm{tr}}\,z_{\mathrm{rot}}\,z_{\mathrm{vib}}\,z_{\text{él}}}{molécule}
+  \texte{Une somme d'énergies indépendantes donne un produit de $z$, donc une somme de $F$, de $U$, de $S$ et de $C_V$.}
+  \texte{Sans le $N!$, mélanger deux moitiés du même gaz créerait de l'entropie : c'est le paradoxe de Gibbs.}
+  \condition{particules sans interaction ; le $N!$ suppose bien plus d'états accessibles que de particules, $n\,\lambda^3\ll1$.}
+  \avec{$z$ fonction de partition d'\textbf{une} particule ; $\lambda$ longueur d'onde thermique.}
+  \voir{stat-gaz-parfait, stat-occupation, thermo-melange-gaz}
+  \motscles{indiscernables, Gibbs, N!, molécule, produit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-temperature-negative}{Température négative}
+  \nature{formule}
+  \formule{\frac1T=\frac{k_{\mathrm B}}{\Delta E}\,\ln\frac{N-N_1}{N_1}}
+  \formule{S=k_{\mathrm B}\,\ln\binom{N}{N_1}\qquad E=N_1\,\Delta E}
+  \texte{Plus de la moitié en haut ($N_1>\frac N2$) : ajouter de l'énergie \textbf{diminue} l'entropie, donc $T<0$. Ce corps est plus chaud que tout corps à $T>0$ : il lui cède de l'énergie.}
+  \condition{énergie bornée vers le haut (spins, milieu à gain d'un laser), isolée du réseau. Jamais pour un gaz.}
+  \avec{$N$ systèmes à deux niveaux écartés de $\Delta E$, dont $N_1$ dans le niveau haut.}
+  \dessin{Physique/stat_temperature_negative}
+  \voir{thermo-deux-niveaux, laser-gain}
+  \motscles{inversion de population, spins, deux niveaux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-microetat}{Microétat, macroétat}
+  \nature{définition}
+  \texte{\textbf{Microétat} : la description complète, l'état de chaque particule. \textbf{Macroétat} : ce que l'on mesure, $E$, $V$, $N$… Beaucoup de microétats donnent le même macroétat.}
+  \formule{\Pro(k\text{ particules à gauche})=\frac{1}{2^N}\binom Nk}
+  \texte{Quatre particules : les voir toutes à gauche, $1$ chance sur $16$. Cent particules : $8\cdot10^{-31}$. L'irréversibilité n'est que cela.}
+  \avec{$N$ particules sans interaction, deux moitiés égales.}
+  \dessin{Physique/stat_microetats}
+  \voir{stat-postulat, thermo-entropie-boltzmann}
+  \motscles{configuration, irréversibilité, combinatoire, détente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-entropie-maximale}{Entropie maximale sous contrainte}
+  \nature{propriété}
+  \niveau{M}
+  \texte{De toutes les répartitions compatibles avec ce que l'on sait, l'équilibre est celle qui rend maximale $S=-k_{\mathrm B}\sum_i p_i\ln p_i$.}
+  \colonnes{Ce que l'on sait}{Répartition obtenue}{Ensemble}
+  \ligne{$\sum_i p_i=1$ seulement}{}{p_i=\frac1\Omega}{microcanonique}
+  \ligne{et la moyenne de $E$}{}{p_i=\frac{\e^{-\beta E_i}}{Z}}{canonique}
+  \ligne{et la moyenne de $N$}{}{p_i=\frac{\e^{-\beta(E_i-\mu N_i)}}{\Xi}}{grand canonique}
+  \texte{$\beta$ et $-\beta\mu$ sont les multiplicateurs de Lagrange des contraintes d'énergie et de nombre.}
+  \avec{$p_i=\Pro(\text{état }i)$.}
+  \voir{variables-extremum-lie, thermo-entropie-boltzmann, stat-ensembles}
+  \motscles{Lagrange, Jaynes, information, Gibbs, Shannon}
+  \ajout
+\end{fiche}
+
+\Rubrique{Gaz et molécules}
+
+\begin{fiche}{stat-gaz-parfait}{Gaz parfait monoatomique}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Un atome}{}{z=\frac{V}{\lambda^3}\qquad\lambda=\frac{h}{\sqrt{2\pi\,m\,k_{\mathrm B}T}}}{}
+  \ligne{Énergie libre}{}{F=-N\,k_{\mathrm B}T\left[\ln\frac{1}{n\,\lambda^3}+1\right]}{}
+  \ligne{Entropie (Sackur-Tetrode)}{}{S=N\,k_{\mathrm B}\left[\ln\frac{1}{n\,\lambda^3}+\frac52\right]}{}
+  \ligne{Potentiel chimique}{}{\mu=k_{\mathrm B}T\,\ln\left(n\,\lambda^3\right)}{}
+  \ligne{Pression, énergie}{}{P\,V=N\,k_{\mathrm B}T\qquad U=\frac32\,N\,k_{\mathrm B}T}{}
+  \texte{L'entropie est absolue, sans constante à ajuster. Argon à $25\ ^\circ\mathrm{C}$ sous $1$ bar : $154{,}8\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$ calculé et mesuré ; $\lambda=16$ pm, $n\,\lambda^3=10^{-7}$, $\mu=-0{,}41$ eV.}
+  \condition{$n\,\lambda^3\ll1$. Spin $s$ : remplacer $\frac{1}{n\lambda^3}$ par $\frac{2s+1}{n\lambda^3}$.}
+  \avec{$n=\frac NV$ densité ; $\lambda$ longueur d'onde thermique.}
+  \voir{quantique-de-broglie, thermo-vitesses-maxwell, stat-technique-choix}
+  \motscles{Sackur-Tetrode, entropie absolue, longueur d'onde thermique, translation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-molecules}{Rotation et vibration d'une molécule}
+  \nature{formule}
+  \colonnes{Mouvement}{Fonction de partition}{Limite classique}
+  \ligne{Rotation}{}{z_{\mathrm{rot}}=\sum_{J=0}^{\infty}(2J+1)\,\e^{-J(J+1)\,\Theta_r/T}}{à chaud : $\dfrac{T}{\sigma\,\Theta_r}$, $C=N\,k_{\mathrm B}$}
+  \ligne{Vibration}{}{z_{\mathrm{vib}}=\frac{\e^{-\Theta_v/2T}}{1-\e^{-\Theta_v/T}}}{à chaud : $\dfrac{T}{\Theta_v}$, $C=N\,k_{\mathrm B}$}
+  \formule{C_{\mathrm{vib}}=N\,k_{\mathrm B}\left(\frac{\Theta_v}{T}\right)^2\frac{\e^{\Theta_v/T}}{\left(\e^{\Theta_v/T}-1\right)^2}}
+  \formule{\begin{array}{l|ccccccc}&\mathrm{H_2}&\mathrm{HCl}&\mathrm{N_2}&\mathrm{CO}&\mathrm{O_2}&\mathrm{Cl_2}&\mathrm{I_2}\\ \hline \Theta_r\ [\mathrm K]&88&15{,}2&2{,}9&2{,}8&2{,}1&0{,}35&0{,}054\\ \Theta_v\ [\mathrm K]&6330&4300&3390&3120&2270&805&309\end{array}}
+  \texte{À $300$ K, la rotation est classique, la vibration gelée : $C_V=\frac52R$ par mole. Le diiode vibre déjà ($0{,}92\,R$).}
+  \condition{molécule rigide, vibration harmonique. Noyaux identiques : la somme ne garde que les $J$ pairs ou que les $J$ impairs, selon le spin total des noyaux (para, ortho) ; à chaud, c'est le facteur $\sigma$.}
+  \avec{$\Theta_r=\frac{\hbar^2}{2\,I\,k_{\mathrm B}}$, $\Theta_v=\frac{\hbar\omega}{k_{\mathrm B}}$ ; $\sigma=2$ si les deux noyaux sont identiques, sinon $1$. Figure : monoxyde de carbone.}
+  \dessin[.42\linewidth]{Physique/stat_rotation}
+  \voir{mq-rotateur, thermo-equipartition, stat-technique-oscillateur}
+  \motscles{rotateur, vibration gelée, température caractéristique, diatomique, nombre de symétrie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-densite-etats}{Densité d'états}
+  \nature{formule}
+  \formule{\dd N_{\text{états}}=g_s\,\frac{\dd^3r\,\dd^3p}{h^3}=g(E)\,\dd E}
+  \colonnes{Milieu}{$g(E)$}{Relation $E(k)$}
+  \ligne{Volume $V$}{}{\frac{g_s\,V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt E}{$E=\frac{\hbar^2k^2}{2m}$}
+  \ligne{Surface $A$}{}{\frac{g_s\,A\,m}{2\pi\,\hbar^2}}{idem ; ne dépend pas de $E$}
+  \ligne{Fil, longueur $L$}{}{\frac{g_s\,L}{2\pi\,\hbar}\,\sqrt{\frac{2m}{E}}}{idem}
+  \ligne{Photons, volume $V$}{}{\frac{V\,E^2}{\pi^2\,(\hbar c)^3}}{$E=\hbar c\,k$, $2$ polarisations}
+  \ligne{Phonons, volume $V$}{}{\frac{3\,V\,E^2}{2\pi^2\,(\hbar c_s)^3}}{$E=\hbar c_s\,k$, $3$ polarisations}
+  \texte{Une somme sur les états devient une intégrale : $\sum_i\varphi(E_i)\to\int g(E)\,\varphi(E)\,\dd E$.}
+  \condition{boîte grande devant la longueur d'onde.}
+  \avec{$g_s=2s+1$ états de spin, $2$ pour un électron ; $c_s$ vitesse du son.}
+  \dessin[.42\linewidth]{Physique/stat_densites}
+  \voir{stat-technique-compter-etats, guide-cavite-modes, rayonnement-photons}
+  \motscles{espace des phases, états quantiques, dimension, nombre de modes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-saha}{Équation de Saha}
+  \nature{formule}
+  \formule{\frac{n_e\,n_+}{n_0}=\frac{2\,g_+}{g_0}\left(\frac{2\pi\,m_e\,k_{\mathrm B}T}{h^2}\right)^{3/2}\e^{-E_{\mathrm{ion}}/k_{\mathrm B}T}}
+  \texte{L'hydrogène s'ionise bien avant que $k_{\mathrm B}T$ n'atteigne $13{,}6$ eV : les états libres sont bien plus nombreux que l'état lié. À moitié ionisé pour $14\,000$ K à $10^{23}\ \mathrm{m^{-3}}$ (étoile), $3\,600$ K à $10^8\ \mathrm{m^{-3}}$ (Univers jeune).}
+  \condition{gaz peu dense, à l'équilibre thermique ; atome dans son état fondamental.}
+  \avec{$n_e$, $n_+$, $n_0$ densités d'électrons, d'ions, d'atomes ; $g_+$, $g_0$ dégénérescences, $\frac{2g_+}{g_0}=1$ pour l'hydrogène ; $E_{\mathrm{ion}}$ énergie d'ionisation.}
+  \dessin{Physique/stat_saha}
+  \voir{thermo-boltzmann, stat-gaz-parfait}
+  \motscles{ionisation, plasma, étoile, recombinaison cosmologique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-viriel}{Second coefficient du viriel}
+  \nature{formule}
+  \niveau{M}
+  \formule{B_2(T)=2\pi\,\mathcal N_A\int_0^{+\infty}\left(1-\e^{-V(r)/k_{\mathrm B}T}\right)r^2\,\dd r}
+  \colonnes{Interaction}{$B_2$}{}
+  \ligne{Sphères dures, diamètre $d$}{}{b=\frac{2\pi}{3}\,\mathcal N_A\,d^3}{}
+  \ligne{Avec une faible attraction}{}{b-\frac{a}{R\,T}\qquad a=-2\pi\,\mathcal N_A^2\int_d^{+\infty}V(r)\,r^2\,\dd r}{}
+  \texte{C'est van der Waals : $b$ vaut quatre fois le volume propre des molécules. Mesurer $B_2(T)$ renseigne sur la force entre deux molécules.}
+  \condition{énergie d'interaction par paires $V(r)$, qui décroît plus vite que $\frac{1}{r^3}$.}
+  \avec{$B_2$ en $\mathrm{m^3\cdot mol^{-1}}$. Figure : argon, potentiel de Lennard-Jones ; $B_2=0$ à $410$ K.}
+  \dessin[.42\linewidth]{Physique/stat_viriel}
+  \voir{thermo-viriel, molecule-lennard-jones}
+  \motscles{gaz réel, van der Waals, interaction, Mayer, sphères dures}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-transport}{Équation de Boltzmann, temps de relaxation}
+  \nature{formule}
+  \niveau{M}
+  \formule{\frac{\dpar\mathcal N}{\dpar t}+\vv v\cdot\vv\nabla_{\vv r}\,\mathcal N+\vv F\cdot\vv\nabla_{\vv p}\,\mathcal N=-\frac{\mathcal N-\mathcal N_0}{\tau}}
+  \colonnes{Coefficient de transport}{Expression}{Milieu}
+  \ligne{Conductivité électrique}{}{\gamma=\frac{e^2\,v_F^2\,\tau}{3}\,\frac{g(E_F)}{V}=\frac{n\,e^2\,\tau}{m}}{métal}
+  \ligne{Viscosité}{}{\eta=n\,k_{\mathrm B}T\,\tau}{gaz classique}
+  \ligne{Conductivité thermique}{}{\lambda=\frac52\,\frac{n\,k_{\mathrm B}^2\,T\,\tau}{m}}{gaz monoatomique}
+  \ligne{Diffusion}{}{D=\frac{k_{\mathrm B}T\,\tau}{m}}{gaz classique}
+  \texte{À gauche, les particules suivent leur trajectoire ; à droite, les chocs les ramènent à l'équilibre local $\mathcal N_0$ en un temps $\tau$. L'entropie ne peut que croître (théorème $H$).}
+  \condition{gaz peu dense, chocs brefs ; un seul $\tau$, petite perturbation : ordre de grandeur juste, facteurs approchés.}
+  \avec{$\mathcal N(\vv r,\vv p,t)$ nombre moyen de particules par état, autour de $\vv r$ et $\vv p$ ; $n$ densité. Dessin : états occupés d'un métal dans un champ $\vv{\mathcal E}$ ; tirets, sans champ ; décalage très exagéré.}
+  \dessin[.36\linewidth]{Physique/stat_transport}
+  \voir{thermo-transport-gaz, maxwell-ohm-local, solide-transport-metal}
+  \motscles{théorie cinétique, transport, viscosité, théorème H, collisions}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fermions et bosons}
+
+\begin{fiche}{stat-occupation}{Nombre moyen de particules dans un état}
+  \nature{loi}
+  \colonnes{Statistique}{Nombre moyen dans l'état $i$}{Particules}
+  \ligne{Fermi-Dirac}{}{\E(N_i)=\frac{1}{\e^{\beta(E_i-\mu)}+1}}{fermions ; de $0$ à $1$}
+  \ligne{Bose-Einstein}{}{\E(N_i)=\frac{1}{\e^{\beta(E_i-\mu)}-1}}{bosons ; $\mu<E_0$}
+  \ligne{Photons, phonons}{}{\E(N_i)=\frac{1}{\e^{\beta\hbar\omega}-1}}{nombre libre : $\mu=0$}
+  \ligne{Maxwell-Boltzmann}{}{\E(N_i)\simeq\e^{-\beta(E_i-\mu)}}{toutes, si $\E(N_i)\ll1$}
+  \formule{N=\sum_i\E(N_i)\qquad U=\sum_i E_i\,\E(N_i)\qquad\Var(N_i)=\E(N_i)\left[1\mp\E(N_i)\right]}
+  \texte{La première somme fixe $\mu$. Les bosons se regroupent, les fermions s'excluent.}
+  \condition{particules sans interaction, à l'équilibre.}
+  \avec{$N_i$ nombre de particules dans l'état $i$, variable aléatoire ; $E_0$ énergie la plus basse ; variance : $-$ pour les fermions, $+$ pour les bosons.}
+  \dessin[.42\linewidth]{Physique/stat_occupation}
+  \voir{mq-identiques, rayonnement-planck, stat-grand-canonique}
+  \motscles{Fermi-Dirac, Bose-Einstein, facteur d'occupation, statistiques quantiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-fermi-dirac}{Forme de l'occupation de Fermi}
+  \nature{formule}
+  \formule{n_F(E)=\frac{1}{\exp\left(\frac{E-\mu}{k_{\mathrm B}T}\right)+1}}
+  \colonnes{Repère}{Valeur}{}
+  \ligne{En $E=\mu$}{}{n_F=\frac12}{}
+  \ligne{Pente en $E=\mu$}{}{-\frac{1}{4\,k_{\mathrm B}T}}{}
+  \ligne{De $90$ à $10\,\%$}{}{4{,}4\,k_{\mathrm B}T=0{,}11\ \mathrm{eV}\quad(300\ \mathrm K)}{}
+  \ligne{Symétrie}{}{n_F(\mu+\varepsilon)=1-n_F(\mu-\varepsilon)}{}
+  \texte{À $0$ K, une marche : tout est plein sous $E_F$, vide au-dessus. $T$ n'adoucit que les bords : seuls les électrons à quelques $k_{\mathrm B}T$ de $E_F$ peuvent être excités.}
+  \avec{$n_F(E)$ nombre moyen de fermions dans \textbf{un} état d'énergie $E$, spin compris ; $\mu=E_F$ à $0$ K. Figure : gaz à trois dimensions ; $T_F=\frac{E_F}{k_{\mathrm B}}$.}
+  \dessin[.42\linewidth]{Physique/stat_fermi_dirac}
+  \voir{stat-occupation, stat-gaz-fermi}
+  \motscles{niveau de Fermi, marche, facteur de Fermi, élargissement thermique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-gaz-fermi}{Gaz de Fermi à zéro kelvin}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Cuivre}
+  \ligne{Vecteur d'onde de Fermi}{}{k_F=\left(3\pi^2\,n\right)^{1/3}}{$1{,}36\cdot10^{10}\ \mathrm{m^{-1}}$}
+  \ligne{Énergie de Fermi}{}{E_F=\frac{\hbar^2}{2m}\left(3\pi^2\,n\right)^{2/3}}{$7{,}0$ eV}
+  \ligne{Température de Fermi}{}{T_F=\frac{E_F}{k_{\mathrm B}}}{$82\,000$ K}
+  \ligne{Densité d'états en $E_F$}{}{g(E_F)=\frac{3\,N}{2\,E_F}}{$0{,}21$ par eV et par atome}
+  \ligne{Énergie totale}{}{U=\frac35\,N\,E_F}{$4{,}2$ eV par électron}
+  \ligne{Pression}{}{P=\frac23\,\frac UV=\frac25\,n\,E_F}{$38$ GPa}
+  \texte{Même à $0$ K, les électrons bougent et poussent : deux au plus par onde, de spins opposés, il faut donc remplir de plus en plus haut.}
+  \condition{spin $\frac12$, sans interaction ; $T\ll T_F$, toujours vrai pour un métal.}
+  \avec{$n=\frac NV$ densité, $m$ masse d'une particule.}
+  \dessin[.33\linewidth]{Physique/stat_fermi_sphere}
+  \voir{atome-pauli, stat-metaux, stat-fermi-remplissage}
+  \motscles{sphère de Fermi, énergie de Fermi, électrons libres, Sommerfeld, pression de dégénérescence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-fermi-remplissage}{Gaz de Fermi : remplir les états}
+  \nature{formule}
+  \formule{N=\int_0^{+\infty}g(E)\,n_F(E)\,\dd E\qquad U=\int_0^{+\infty}E\,g(E)\,n_F(E)\,\dd E}
+  \texte{$N$ est donné : la première intégrale fixe $\mu$, la seconde donne alors l'énergie. Chauffer fait passer des électrons d'un peu sous $E_F$ à un peu au-dessus ; l'aire sous la courbe ne change pas.}
+  \colonnes{Température}{Potentiel chimique}{}
+  \ligne{$T=0$}{}{\mu=E_F}{}
+  \ligne{$T=0{,}99\,T_F$}{}{\mu=0}{}
+  \ligne{$T\gg T_F$}{}{\mu\simeq k_{\mathrm B}T\,\ln\frac{n\,\lambda^3}{2}}{gaz classique}
+  \condition{spin $\frac12$, sans interaction, trois dimensions.}
+  \avec{$g$ densité d'états, $n_F$ occupation de Fermi, $\lambda$ longueur d'onde thermique. Figure : aire, à $0$ K ; tirets, $T=0{,}06\,T_F$.}
+  \dessin[.42\linewidth]{Physique/stat_fermi_remplissage}
+  \voir{stat-densite-etats, stat-fermi-dirac, stat-sommerfeld}
+  \motscles{niveau de Fermi, potentiel chimique, densité d'états, intégrale de Fermi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-gaz-fermi-dimensions}{Gaz de Fermi selon la dimension}
+  \nature{formule}
+  \formule{\begin{array}{l|ccc}&\text{volume}&\text{surface}&\text{fil}\\ \hline k_F&(3\pi^2n)^{1/3}&(2\pi\,n)^{1/2}&\tfrac12\,\pi\,n\\[2mm] g(E_F)&\frac{3N}{2E_F}&\frac{N}{E_F}&\frac{N}{2E_F}\\[2mm] \text{énergie moyenne}&\frac35E_F&\frac12E_F&\frac13E_F\end{array}}
+  \texte{Partout $E_F=\frac{\hbar^2k_F^2}{2m}$. Surface : $E_F=\frac{\pi\hbar^2n}{m}$, simplement proportionnelle à $n$. Électrons entre deux semi-conducteurs, $n=3\cdot10^{15}\ \mathrm{m^{-2}}$, $m^*=0{,}067\,m_e$ : $E_F=10{,}7$ meV, soit $124$ K.}
+  \condition{spin $\frac12$, $T\ll T_F$.}
+  \avec{$n$ particules par $\mathrm{m^3}$, $\mathrm{m^2}$ ou $\mathrm m$.}
+  \voir{stat-gaz-fermi, stat-densite-etats, stat-technique-energie-moyenne-fermi}
+  \motscles{gaz bidimensionnel, puits quantique, fil quantique, graphène}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-metaux}{Électrons libres de quelques métaux}
+  \nature{formule}
+  \formule{\begin{array}{l|ccccc}&z&n\ [10^{28}\,\mathrm{m^{-3}}]&E_F\ [\mathrm{eV}]&v_F\ [10^6\,\mathrm{m\cdot s^{-1}}]&T_F\ [10^4\,\mathrm K]\\ \hline \text{potassium}&1&1{,}33&2{,}04&0{,}85&2{,}4\\ \text{sodium}&1&2{,}54&3{,}15&1{,}05&3{,}7\\ \text{lithium}&1&4{,}63&4{,}70&1{,}29&5{,}5\\ \text{argent}&1&5{,}86&5{,}50&1{,}39&6{,}4\\ \text{or}&1&5{,}90&5{,}53&1{,}39&6{,}4\\ \text{cuivre}&1&8{,}49&7{,}04&1{,}57&8{,}2\\ \text{magnésium}&2&8{,}61&7{,}11&1{,}58&8{,}3\\ \text{zinc}&2&13{,}2&9{,}43&1{,}82&10{,}9\\ \text{aluminium}&3&18{,}1&11{,}7&2{,}03&13{,}5\end{array}}
+  \formule{n=\frac{z\,\rho\,\mathcal N_A}{M}\qquad v_F=\frac{\hbar\,k_F}{m_e}}
+  \texte{$v_F$ : dix fois plus que la vitesse d'agitation d'électrons classiques à $300$ K ($0{,}12\cdot10^6\ \mathrm{m\cdot s^{-1}}$).}
+  \avec{$z$ électrons libres par atome, $\rho$ masse volumique, $M$ masse molaire. Modèle des électrons libres.}
+  \voir{stat-gaz-fermi, maxwell-ohm-local}
+  \motscles{densité d'électrons, vitesse de Fermi, cuivre, aluminium, sodium}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-sommerfeld}{Gaz de Fermi à basse température}
+  \nature{formule}
+  \colonnes{Grandeur}{Développement, $T\ll T_F$}{}
+  \ligne{Général (Sommerfeld)}{}{\int_0^{+\infty}\!\!H(E)\,n_F(E)\,\dd E\simeq\int_0^{\mu}\!H(E)\,\dd E+\frac{\pi^2}{6}(k_{\mathrm B}T)^2\,H'(\mu)}{}
+  \ligne{Potentiel chimique}{}{\mu\simeq E_F\left[1-\frac{\pi^2}{12}\left(\frac{T}{T_F}\right)^2\right]}{}
+  \ligne{Énergie}{}{U\simeq\frac35\,N\,E_F\left[1+\frac{5\pi^2}{12}\left(\frac{T}{T_F}\right)^2\right]}{}
+  \ligne{Capacité thermique}{}{C_V\simeq\frac{\pi^2}{3}\,k_{\mathrm B}^2T\,g(E_F)=\frac{\pi^2}{2}\,N\,k_{\mathrm B}\,\frac{T}{T_F}}{}
+  \ligne{Métal, avec le réseau}{}{C=\gamma\,T+A\,T^3}{}
+  \texte{Seule une part $\frac{T}{T_F}$ des électrons participe : cuivre à $300$ K, $1{,}2\,\%$ de la valeur classique $\frac32\,N\,k_{\mathrm B}$. Ils ne l'emportent sur le réseau que sous quelques kelvins ($3{,}8$ K pour le cuivre).}
+  \avec{cuivre : $\gamma=0{,}69$ mesuré, $0{,}50\ \mathrm{mJ\cdot K^{-2}\cdot mol^{-1}}$ calculé ; $A=0{,}048\ \mathrm{mJ\cdot K^{-4}\cdot mol^{-1}}$. Figure : $\frac CT$ selon $T^2$ est une droite.}
+  \dessin[.42\linewidth]{Physique/stat_cuivre_froid}
+  \voir{stat-debye, transfert-wiedemann-franz}
+  \motscles{développement de Sommerfeld, capacité électronique, métal, basse température}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stat-fermi-relativiste}{Gaz de Fermi relativiste, naine blanche}
+  \nature{formule}
+  \niveau{M}
+  \formule{\begin{array}{l|cc}\text{électrons, }T=0&\text{classiques, }p_F\ll m_ec&\text{très relativistes}\\ \hline\vphantom{\displaystyle\int^1}\text{énergie de Fermi}&\displaystyle\frac{\hbar^2}{2m_e}(3\pi^2n)^{2/3}&\hbar c\,(3\pi^2n)^{1/3}\\[3mm]\text{énergie moyenne}&\frac35\,E_F&\frac34\,E_F\\[1.5mm]\text{pression}&\frac25\,n\,E_F\ \propto\ n^{5/3}&\frac14\,n\,E_F\ \propto\ n^{4/3}\\[1.5mm]\text{rayon de l'étoile}&R\propto M^{-1/3}&\text{aucun équilibre}\end{array}}
+  \formule{\frac{M_{\mathrm{Ch}}}{M_S}=\frac{5{,}83}{\mu_e^{\,2}}=1{,}46}
+  \texte{Plus une naine blanche est lourde, plus elle est petite. Au-delà de $M_{\mathrm{Ch}}$, la pression des électrons ne suffit plus : effondrement, ou explosion en supernova. Passage au régime relativiste vers $n=6\cdot10^{35}\ \mathrm{m^{-3}}$, $2$ tonnes par $\mathrm{cm^3}$.}
+  \avec{$n$ densité d'électrons ; $\mu_e=2$ nucléons par électron (carbone, oxygène) ; $M_S$ masse du Soleil. Figure : étoile froide, sans rotation.}
+  \dessin[.42\linewidth]{Physique/stat_naine}
+  \voir{relativite-generale-compacite, stat-gaz-fermi}
+  \motscles{Chandrasekhar, naine blanche, dégénérescence, ultrarelativiste, supernova}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-condensation}{Condensation de Bose-Einstein}
+  \nature{formule}
+  \formule{T_c=\frac{2\pi\,\hbar^2}{m\,k_{\mathrm B}}\left(\frac{n}{2{,}612}\right)^{2/3}\qquad n\,\lambda^3=2{,}612}
+  \formule{\frac{N_0}{N}=1-\left(\frac{T}{T_c}\right)^{3/2}\qquad T<T_c}
+  \texte{Les états excités saturent ; les particules de trop tombent toutes dans le même état, le plus bas.}
+  \condition{bosons sans interaction et sans spin, boîte à trois dimensions. À une ou deux dimensions : pas de condensation dans une boîte.}
+  \avec{$N_0$ particules dans l'état fondamental, sur $N$ ; $\lambda$ longueur d'onde thermique ; $2{,}612=\zeta\!\left(\frac32\right)$. Hélium 4 liquide : $3{,}1$ K calculé, superfluide sous $2{,}17$ K. Rubidium, $10^{20}\ \mathrm{m^{-3}}$ : $0{,}4\ \mu\mathrm K$.}
+  \dessin{Physique/stat_condensation}
+  \voir{mq-identiques, stat-gaz-bose-grandeurs, serie-fonctions-zeta}
+  \motscles{condensat, superfluide, hélium, température critique, bosons}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-gaz-bose-grandeurs}{Gaz de Bose sous la température critique}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression, $T<T_c$}{}
+  \ligne{Énergie}{}{U=0{,}770\,N\,k_{\mathrm B}T\left(\frac{T}{T_c}\right)^{3/2}}{}
+  \ligne{Capacité thermique}{}{C_V=1{,}93\,N\,k_{\mathrm B}\left(\frac{T}{T_c}\right)^{3/2}}{}
+  \ligne{Entropie}{}{S=1{,}28\,N\,k_{\mathrm B}\left(\frac{T}{T_c}\right)^{3/2}}{}
+  \ligne{Pression}{}{P=1{,}341\,\frac{k_{\mathrm B}T}{\lambda^3}}{}
+  \texte{Les particules condensées ne portent ni énergie, ni entropie, ni pression : comprimer le gaz en condense davantage, et $P$ ne dépend plus de $n$. $C_V$ monte en pointe à $T_c$, puis redescend vers $\frac32\,N\,k_{\mathrm B}$.}
+  \condition{bosons sans interaction et sans spin, boîte à trois dimensions.}
+  \avec{$\lambda$ longueur d'onde thermique ; $1{,}341=\zeta\!\left(\frac52\right)$.}
+  \dessin[.42\linewidth]{Physique/stat_condensation_capacite}
+  \voir{stat-condensation, stat-occupation}
+  \motscles{condensat, capacité thermique, pression, entropie, superfluide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-condensat-piege}{Condensat dans un piège}
+  \nature{formule}
+  \niveau{M}
+  \formule{k_{\mathrm B}T_c=0{,}94\,\hbar\bar\omega\,N^{1/3}\qquad\frac{N_0}{N}=1-\left(\frac{T}{T_c}\right)^3}
+  \formule{a_{\mathrm{ho}}=\sqrt{\frac{\hbar}{m\,\bar\omega}}}
+  \texte{$10^5$ atomes de rubidium 87, $\frac{\bar\omega}{2\pi}=100$ Hz : $T_c=0{,}21\ \mu\mathrm K$, $a_{\mathrm{ho}}=1{,}1\ \mu\mathrm m$. On coupe le piège, le nuage s'étale, on photographie son ombre : le pic central est le condensat.}
+  \condition{piège harmonique, bosons sans interaction, $N\gg1$.}
+  \avec{$\bar\omega=(\omega_x\,\omega_y\,\omega_z)^{1/3}$ ; $0{,}94=\zeta(3)^{-1/3}$ ; $a_{\mathrm{ho}}$ largeur de l'état fondamental. Images calculées, blanc : dense.}
+  \dessin{Physique/stat_nuages}
+  \voir{stat-condensation, quantique-oscillateur}
+  \motscles{atomes froids, rubidium, temps de vol, piège magnétique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Capacité thermique des solides}
+
+\begin{fiche}{stat-einstein}{Modèle d'Einstein}
+  \nature{formule}
+  \formule{C_V=3\,N\,k_{\mathrm B}\left(\frac{\theta_E}{T}\right)^2\frac{\e^{\theta_E/T}}{\left(\e^{\theta_E/T}-1\right)^2}}
+  \colonnes{Limite}{$C_V$}{}
+  \ligne{$T\gg\theta_E$ (Dulong et Petit)}{}{3\,N\,k_{\mathrm B}=24{,}9\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}}{}
+  \ligne{$T\ll\theta_E$}{}{3\,N\,k_{\mathrm B}\left(\frac{\theta_E}{T}\right)^2\e^{-\theta_E/T}}{}
+  \texte{Chaque atome vibre seul, à une fréquence unique. Bon pour les modes optiques ; à froid, la chute exponentielle est trop rapide : les sons graves manquent.}
+  \avec{$\theta_E=\frac{\hbar\omega_E}{k_{\mathrm B}}$ ; $N$ atomes, trois oscillateurs par atome. Pour approcher Debye : $\theta_E\simeq0{,}81\,\theta_D$.}
+  \voir{stat-debye, stat-technique-oscillateur, quantique-oscillateur}
+  \motscles{Dulong et Petit, oscillateurs, chaleur spécifique, solide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-debye}{Modèle de Debye}
+  \nature{formule}
+  \formule{C_V=9\,N\,k_{\mathrm B}\left(\frac{T}{\theta_D}\right)^3\int_0^{\theta_D/T}\frac{x^4\,\e^x}{(\e^x-1)^2}\,\dd x}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{$T\ll\theta_D$}{}{C_V\simeq\frac{12\pi^4}{5}\,N\,k_{\mathrm B}\left(\frac{T}{\theta_D}\right)^3}{}
+  \ligne{$T\gg\theta_D$}{}{C_V\simeq3\,N\,k_{\mathrm B}\left[1-\frac{1}{20}\left(\frac{\theta_D}{T}\right)^2\right]}{}
+  \ligne{Pulsation de coupure}{}{\omega_D=c_s\left(6\pi^2\,n\right)^{1/3}\qquad\theta_D=\frac{\hbar\,\omega_D}{k_{\mathrm B}}}{}
+  \ligne{Vitesse du son moyenne}{}{\frac{3}{c_s^{\,3}}=\frac{1}{c_L^{\,3}}+\frac{2}{c_T^{\,3}}}{}
+  \texte{Le solide vibre comme un gaz de sons, coupé pour garder $3N$ modes. Par mole : $1944\left(\frac{T}{\theta_D}\right)^3\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$ à froid. À $T=\theta_D$, déjà $95\,\%$ de $3Nk_{\mathrm B}$.}
+  \condition{une seule vitesse du son, sans dispersion. Loi en $T^3$ : $T<\frac{\theta_D}{50}$.}
+  \avec{$n$ atomes par $\mathrm{m^3}$ ; $c_L$, $c_T$ vitesses des ondes longitudinale et transverses.}
+  \dessin[.42\linewidth]{Physique/stat_debye}
+  \voir{stat-einstein, stat-temperatures-debye, solide-phonon}
+  \motscles{phonons, loi en T cube, capacité thermique, vitesse du son}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-temperatures-debye}{Températures de Debye}
+  \nature{formule}
+  \formule{\begin{array}{l|cc}&\theta_D\ [\mathrm K]&C\text{ à }300\ \mathrm K\ [\mathrm{J\cdot K^{-1}\cdot mol^{-1}}]\\ \hline\text{plomb}&105&24{,}8\\ \text{or}&165&24{,}6\\ \text{argent}&225&24{,}3\\ \text{cuivre}&343&23{,}4\\ \text{aluminium}&428&22{,}6\\ \text{fer}&470&22{,}1\\ \text{silicium}&645&20{,}0\\ \text{diamant}&2230&4{,}1\end{array}}
+  \texte{Atomes légers, liaisons raides : $\theta_D$ élevée. Le diamant n'est pas classique à température ambiante. Mesuré, à pression constante : $6{,}1$ pour le diamant, $24{,}4$ pour le cuivre.}
+  \avec{$C$ calculée par le modèle de Debye, par mole d'atomes ; $\theta_D$ tirée de la loi en $T^3$ à basse température.}
+  \voir{stat-debye, constantes-thermiques}
+  \motscles{Dulong et Petit, diamant, cuivre, valeurs, solides}
+  \ajout
+\end{fiche}
+
+\Rubrique{Magnétisme et transitions de phase}
+
+\begin{fiche}{stat-paramagnetisme}{Paramagnétisme, loi de Curie}
+  \nature{loi}
+  \colonnes{Moments}{Aimantation}{Limite}
+  \ligne{Spin $\frac12$}{}{M=n\,\mu\,\th\frac{\mu B}{k_{\mathrm B}T}}{champ faible : $n\,\mu\,\dfrac{\mu B}{k_{\mathrm B}T}$}
+  \ligne{Moment $J$ (Brillouin)}{}{M=n\,\mu\,B_J\!\left(\frac{\mu B}{k_{\mathrm B}T}\right)}{champ faible : $n\,\mu\,\dfrac{J+1}{3J}\,\dfrac{\mu B}{k_{\mathrm B}T}$}
+  \ligne{Classique (Langevin)}{}{M=n\,\mu\left[\frac{1}{\th x}-\frac1x\right]}{champ faible : $n\,\mu\,\dfrac x3$, $x=\dfrac{\mu B}{k_{\mathrm B}T}$}
+  \formule{B_J(x)=\frac{2J+1}{2J}\,\frac{1}{\th\frac{(2J+1)\,x}{2J}}-\frac{1}{2J}\,\frac{1}{\th\frac{x}{2J}}}
+  \formule{\chi_m=\frac{\mu_0\,M}{B}=\frac CT}
+  \texte{L'ordre du champ contre le désordre de l'agitation. À $1$ T, $\frac{\mu_{\mathrm B}B}{k_{\mathrm B}}=0{,}67$ K : aimantation de $0{,}2\,\%$ à $300$ K, de $59\,\%$ à $1$ K.}
+  \condition{moments sans interaction. Curie : $\mu B\ll k_{\mathrm B}T$.}
+  \avec{$\mu=g_J\,J\,\mu_{\mathrm B}$ moment maximal d'un atome, $n$ atomes par $\mathrm{m^3}$, $M$ en $\mathrm{A\cdot m^{-1}}$ ; $C$ constante de Curie, en kelvins. Figure : $M_s=n\,\mu$.}
+  \dessin[.42\linewidth]{Physique/stat_paramagnetisme}
+  \voir{atome-paramagnetisme, thermo-deux-niveaux, mq-zeeman}
+  \motscles{Curie, Brillouin, Langevin, susceptibilité, aimantation, tanh}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-susceptibilites}{Susceptibilités magnétiques}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Origine}{$\chi_m$}{Ordre de grandeur}
+  \ligne{Atomes à moment (Curie)}{}{\frac{\mu_0\,n\,g_J^2\,J(J+1)\,\mu_{\mathrm B}^2}{3\,k_{\mathrm B}T}}{$10^{-3}$ à $300$ K, en $\frac1T$}
+  \ligne{Électrons d'un métal (Pauli)}{}{\mu_0\,\mu_{\mathrm B}^2\,\frac{g(E_F)}{V}=\frac{3\,\mu_0\,n\,\mu_{\mathrm B}^2}{2\,E_F}}{$10^{-5}$, fixe}
+  \ligne{Orbites du métal (Landau)}{}{-\frac13\,\chi_{\text{Pauli}}}{électrons libres}
+  \ligne{Couches pleines (Langevin)}{}{-\frac{\mu_0\,n\,Z\,e^2}{6\,m_e}\,\langle r^2\rangle}{$-10^{-5}$, fixe}
+  \ligne{Supraconducteur}{}{-1}{champ expulsé}
+  \texte{Positif : attiré par un aimant (paramagnétique). Négatif : repoussé (diamagnétique). Cuivre : Pauli donne $+1{,}2\cdot10^{-5}$, les couches pleines l'emportent, $\chi_m=-1{,}0\cdot10^{-5}$ mesuré.}
+  \avec{$\chi_m$ sans dimension ; $n$ atomes ou électrons libres par $\mathrm{m^3}$ ; $\langle r^2\rangle$ rayon carré moyen des $Z$ électrons de l'atome.}
+  \voir{stat-paramagnetisme, stat-gaz-fermi, solide-supraconducteur}
+  \motscles{diamagnétisme, paramagnétisme de Pauli, Landau, Curie, métal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-ising}{Modèle d'Ising}
+  \nature{formule}
+  \niveau{M}
+  \formule{E=-J\sum_{\langle i,j\rangle}s_i\,s_j-\mu B\sum_{i=1}^{N}s_i\qquad s_i=\pm1}
+  \colonnes{Cas}{Résultat}{Température critique}
+  \ligne{Champ moyen, $q$ voisins}{}{m=\th\frac{q\,J\,m+\mu B}{k_{\mathrm B}T}}{$k_{\mathrm B}T_c=q\,J$}
+  \ligne{Chaîne, $B=0$}{}{Z=\left(2\,\ch\beta J\right)^N}{aucune : $T_c=0$}
+  \ligne{Réseau carré, $B=0$}{}{\abs m=\left[1-\frac{1}{\sh^4(2\beta J)}\right]^{1/8}}{$k_{\mathrm B}T_c=2{,}269\,J$}
+  \texte{Deux voisins alignés ont $2J$ de moins que deux voisins opposés. Le champ moyen oublie les fluctuations : il surestime $T_c$, et annonce un ordre à une dimension, où il n'y en a pas. Au-dessus de $T_c$ : $\chi_m=\frac{C}{T-T_c}$ (Curie-Weiss).}
+  \condition{$J>0$ (ferromagnétique) ; chaîne de $N\gg1$ spins.}
+  \avec{$\langle i,j\rangle$ : paires de voisins ; $m=\E(s_i)$ aimantation réduite.}
+  \dessin[.42\linewidth]{Physique/stat_ising}
+  \voir{magnetostatique-hysteresis, stat-landau, etat-transitions-ordre}
+  \motscles{ferromagnétisme, champ moyen, Onsager, Curie-Weiss, température critique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stat-landau}{Théorie de Landau}
+  \nature{formule}
+  \niveau{M}
+  \formule{g(m)=g_0+\frac{a\,(T-T_c)}{2}\,m^2+\frac b4\,m^4-h\,m}
+  \formule{\begin{array}{l|cc}&T<T_c&T>T_c\\ \hline\vphantom{\displaystyle\int^1}\text{paramètre d'ordre, }h=0&\displaystyle m=\pm\sqrt{\frac{a\,(T_c-T)}{b}}&m=0\\[4mm]\text{susceptibilité }\frac{\dpar m}{\dpar h}&\displaystyle\frac{1}{2\,a\,(T_c-T)}&\displaystyle\frac{1}{a\,(T-T_c)}\end{array}}
+  \formule{m(T_c)=\left(\frac hb\right)^{1/3}\qquad\Delta C(T_c)=\frac{a^2\,T_c}{2\,b}}
+  \texte{La symétrie $m\to-m$ interdit les termes impairs quand $h=0$. Sous $T_c$, le minimum central devient un sommet : le système choisit un des deux creux, la symétrie est brisée.}
+  \condition{$b>0$, près de $T_c$, fluctuations négligées.}
+  \avec{$m$ paramètre d'ordre : aimantation, écart de densité… ; $h$ champ qui lui est conjugué ; $\Delta C$ saut de capacité thermique, $h=0$.}
+  \dessin[.42\linewidth]{Physique/stat_landau}
+  \voir{etat-transitions-ordre, stat-exposants, stat-ising}
+  \motscles{transition du second ordre, paramètre d'ordre, brisure de symétrie, énergie libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-exposants}{Exposants critiques}
+  \nature{formule}
+  \niveau{M}
+  \formule{\begin{array}{l|cccc}\text{près de }T_c,\ t=\frac{T-T_c}{T_c}&&\text{champ moyen}&\text{Ising 2D}&\text{Ising 3D}\\ \hline\vphantom{\bigg(}C\propto\abs t^{-\alpha}&\alpha&0\ \text{(saut)}&0\ (\ln)&0{,}110\\ m\propto(-t)^{\beta}&\beta&1/2&1/8&0{,}326\\ \chi\propto\abs t^{-\gamma}&\gamma&1&7/4&1{,}237\\ m\propto h^{1/\delta}&\delta&3&15&4{,}79\\ \xi\propto\abs t^{-\nu}&\nu&1/2&1&0{,}630\end{array}}
+  \formule{\alpha+2\beta+\gamma=2\qquad\gamma=\beta\,(\delta-1)\qquad 2-\alpha=d\,\nu}
+  \texte{Universalité : les exposants ne dépendent que de la dimension $d$ et de la symétrie. Le point critique d'un fluide et un aimant à un axe ont ceux d'Ising 3D.}
+  \condition{dernière relation : $d\leq4$.}
+  \avec{$m$ paramètre d'ordre, $\chi$ susceptibilité, $h$ champ, $\xi$ longueur de corrélation.}
+  \voir{stat-ising, stat-landau}
+  \motscles{universalité, loi d'échelle, longueur de corrélation, point critique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{stat-technique-choix}{Classique ou quantique ?}
+  \nature{méthode}
+  \texte{Comparer $\lambda$, la taille de l'onde d'une particule, à $d=n^{-1/3}$, la distance entre deux particules.}
+  \formule{n\,\lambda^3\ll1:\ \text{Boltzmann}\qquad n\,\lambda^3\geq1:\ \text{Fermi ou Bose}}
+  \colonnes{Système}{$n\,\lambda^3$}{Statistique}
+  \ligne{Air, $300$ K}{}{10^{-7}}{Boltzmann}
+  \ligne{Électrons du silicium dopé, $10^{16}\ \mathrm{cm^{-3}}$}{}{10^{-3}}{Boltzmann}
+  \ligne{Hélium gazeux, $4{,}2$ K}{}{0{,}2}{à la limite}
+  \ligne{Électrons au centre du Soleil}{}{0{,}4}{à la limite}
+  \ligne{Hélium liquide, $2{,}2$ K}{}{4{,}5}{Bose}
+  \ligne{Rubidium piégé, $0{,}1\ \mu\mathrm K$}{}{20}{Bose}
+  \ligne{Électrons du cuivre, $300$ K}{}{7000}{Fermi}
+  \avec{$\lambda=\frac{h}{\sqrt{2\pi\,m\,k_{\mathrm B}T}}$ ; $n$ densité.}
+  \dessin[.6\linewidth]{Physique/stat_ondes_thermiques}
+  \voir{quantique-de-broglie, stat-occupation, stat-gaz-parfait}
+  \motscles{dégénérescence quantique, longueur d'onde thermique, critère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-technique-oscillateur}{Oscillateur : de $Z$ à $C_V$}
+  \nature{méthode}
+  \texte{1. Les énergies : $E_n=\hbar\omega\left(n+\frac12\right)$. 2. $Z$ est une série géométrique de raison $\e^{-\beta\hbar\omega}$. 3. On dérive.}
+  \formule{Z=\sum_{n=0}^{\infty}\e^{-\beta\hbar\omega\left(n+\frac12\right)}=\frac{\e^{-\beta\hbar\omega/2}}{1-\e^{-\beta\hbar\omega}}=\frac{1}{2\,\sh\frac{\beta\hbar\omega}{2}}}
+  \formule{U=-\frac{\dpar\ln Z}{\dpar\beta}=\hbar\omega\left(\frac12+\frac{1}{\e^{\beta\hbar\omega}-1}\right)}
+  \texte{Contrôles : $U\to\frac{\hbar\omega}{2}$ à froid, $U\to k_{\mathrm B}T$ à chaud. Au premier ordre, $U-k_{\mathrm B}T\to0$ : le point zéro compense l'écart de Planck.}
+  \avec{$\beta=\frac{1}{k_{\mathrm B}T}$. Figure : trait plein, $U$ ; tirets, $k_{\mathrm B}T$.}
+  \dessin{Physique/stat_oscillateur}
+  \voir{quantique-oscillateur, stat-einstein, rayonnement-planck-formes}
+  \motscles{série géométrique, énergie de point zéro, fonction de partition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-technique-compter-etats}{Compter les états dans l'espace des $k$}
+  \nature{méthode}
+  \texte{1. Conditions périodiques sur $L$ : un état tous les $\frac{2\pi}{L}$ dans chaque direction. 2. Nombre d'états dans la boule de rayon $k$. 3. Remplacer $k$ par $E$, dériver.}
+  \colonnes{Dimension}{États de norme inférieure à $k$}{}
+  \ligne{$3$}{}{g_s\,\frac{V}{(2\pi)^3}\,\frac43\pi\,k^3}{}
+  \ligne{$2$}{}{g_s\,\frac{A}{(2\pi)^2}\,\pi\,k^2}{}
+  \ligne{$1$}{}{g_s\,\frac{L}{2\pi}\,2\,k}{}
+  \texte{Si $E\propto k^s$ en dimension $d$, alors $g(E)\propto E^{d/s-1}$. Ondes stationnaires : pas $\frac\pi L$, un seul huitième de boule ; même résultat.}
+  \avec{$g_s$ : spin ou polarisations.}
+  \dessin{Physique/stat_compter}
+  \voir{stat-densite-etats, guide-cavite-modes}
+  \motscles{Born et von Karman, conditions périodiques, sphère, nombre d'états}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-technique-energie-moyenne-fermi}{Énergie moyenne sans intégrale difficile}
+  \nature{méthode}
+  \texte{À $0$ K, $n_F$ vaut $1$ jusqu'à $E_F$ : il ne reste qu'une puissance à intégrer.}
+  \formule{g(E)\propto E^{a}\ \Rightarrow\ \frac UN=\frac{\int_0^{E_F}E^{a+1}\,\dd E}{\int_0^{E_F}E^{a}\,\dd E}=\frac{a+1}{a+2}\,E_F}
+  \formule{g(E_F)=(a+1)\,\frac{N}{E_F}}
+  \texte{Volume, $a=\frac12$ : $\frac35$. Surface, $a=0$ : $\frac12$. Fil, $a=-\frac12$ : $\frac13$. Électrons très relativistes, $a=2$ : $\frac34$.}
+  \condition{$T\ll T_F$, $a>-1$.}
+  \voir{stat-gaz-fermi-dimensions, stat-fermi-relativiste}
+  \motscles{densité d'états, puissance, énergie de Fermi, moyenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-technique-caoutchouc}{Force d'origine entropique : le caoutchouc}
+  \nature{méthode}
+  \texte{1. Compter les configurations d'une chaîne de $N$ maillons de longueur $a$, dont les bouts sont écartés de $\ell$. 2. $S=k_{\mathrm B}\ln\Omega$. 3. $F=-T\,\frac{\dpar S}{\dpar\ell}$, puisque l'énergie ne change pas.}
+  \colonnes{Chaîne}{Force}{}
+  \ligne{À une dimension}{}{F=\frac{k_{\mathrm B}T}{a}\,\operatorname{argth}\frac{\ell}{N\,a}}{}
+  \ligne{À trois dimensions}{}{F\simeq\frac{3\,k_{\mathrm B}T}{N\,a^2}\,\ell\qquad(\ell\ll N\,a)}{}
+  \texte{La raideur croît avec $T$ : un élastique tendu se raccourcit quand on le chauffe. $1000$ maillons de $0{,}5$ nm à $300$ K : $5\cdot10^{-5}\ \mathrm{N\cdot m^{-1}}$.}
+  \condition{maillons orientés au hasard, sans interaction.}
+  \avec{$F$ force à exercer pour tenir les bouts écartés de $\ell$ ; la chaîne tire dans l'autre sens.}
+  \dessin[.55\linewidth]{Physique/stat_polymere}
+  \voir{diffusion-marche-au-hasard, thermo-autres-travaux}
+  \motscles{polymère, élasticité, marche au hasard, entropie, ADN}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stat-technique-langmuir}{Adsorption : isotherme de Langmuir}
+  \nature{méthode}
+  \texte{1. Un site : vide (énergie $0$) ou occupé ($-\varepsilon$). 2. $\xi=1+\e^{\beta(\varepsilon+\mu)}$. 3. $\mu$ est celui du gaz, $k_{\mathrm B}T\ln(n\,\lambda^3)$, avec $n=\frac{P}{k_{\mathrm B}T}$.}
+  \formule{\theta=\frac{P}{P+P_0(T)}\qquad P_0=\frac{k_{\mathrm B}T}{\lambda^3}\,\e^{-\varepsilon/k_{\mathrm B}T}}
+  \texte{$P_0$ : pression qui remplit la moitié des sites. Diazote, $\varepsilon=0{,}4$ eV : $1{,}1$ bar à $300$ K, $33$ mbar à $250$ K. Refroidir piège le gaz, chauffer le relâche.}
+  \condition{une seule couche, sites identiques et indépendants, gaz parfait ; rotation et vibration de la molécule laissées de côté.}
+  \avec{$\theta$ part des sites occupés ; $\varepsilon$ énergie de liaison ; $\lambda$ longueur d'onde thermique.}
+  \dessin{Physique/stat_langmuir}
+  \voir{stat-grand-canonique, stat-gaz-parfait}
+  \motscles{adsorption, surface, taux d'occupation, catalyse, vide}
+  \ajout
+\end{fiche}

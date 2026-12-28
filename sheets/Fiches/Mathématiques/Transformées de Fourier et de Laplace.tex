@@ -1,0 +1,1070 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Transformées de Fourier et de Laplace}
+
+\Rubrique{Fourier : transformées usuelles}
+
+\begin{fiche}{fourier-definition}{Transformée de Fourier et son inverse}
+  \nature{formule}
+  \colonnes{Variable}{Expression}{}
+  \ligne{Pulsation, transformée}{}{\hat f(\omega)=\int_{-\infty}^{+\infty}f(t)\,\e^{-\ii\omega t}\,\dd t}{}
+  \ligne{Pulsation, inverse}{}{f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat f(\omega)\,\e^{+\ii\omega t}\,\dd\omega}{}
+  \ligne{Fréquence, transformée}{}{\tilde f(\nu)=\int_{-\infty}^{+\infty}f(t)\,\e^{-2\ii\pi\nu t}\,\dd t}{}
+  \ligne{Fréquence, inverse}{}{f(t)=\int_{-\infty}^{+\infty}\tilde f(\nu)\,\e^{+2\ii\pi\nu t}\,\dd\nu}{}
+  \ligne{Passage de l'une à l'autre}{}{\tilde f(\nu)=\hat f(2\pi\nu)}{}
+  \texte{Un signal est une somme de sinusoïdes : $\abs{\hat f}$ donne leurs amplitudes, $\arg\hat f$ leurs phases à l'origine.}
+  \condition{$f$ intégrable sur $\R$ ; sinon, au sens de l'énergie ou des distributions.}
+  \avec{$\omega=2\pi\nu$ ; $t$ en s, $\nu$ en Hz, $\omega$ en $\mathrm{rad\cdot s^{-1}}$ ; $\hat f$ a l'unité de $f$ multipliée par des secondes.}
+  \voir{fourier-conventions, fourier-existence, serie-fourier-complexe}
+  \motscles{TF, spectre, inversion, pulsation, fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-table-bornes}{Transformées de la porte, du triangle, du sinus cardinal}
+  \nature{formule}
+  \colonnes{$f(t)$}{$\hat f(\omega)$}{En fréquence $\nu$}
+  \ligne{Porte, rectangle}{\Pi_T(t)}{T\,\operatorname{sinc}\frac{\omega T}{2}}{En $\nu$ : $T\,\operatorname{sinc}(\pi\nu T)$}
+  \ligne{Triangle}{\Lambda_T(t)}{T\,\operatorname{sinc}^2\frac{\omega T}{2}}{En $\nu$ : $T\,\operatorname{sinc}^2(\pi\nu T)$}
+  \ligne{Arche de cosinus}{\cos\left(\frac{\pi t}{T}\right)\Pi_T(t)}{\frac{2\pi T\,\cos(\omega T/2)}{\pi^2-\omega^2T^2}}{En $\nu$ : $\dfrac{2T}{\pi}\,\dfrac{\cos(\pi\nu T)}{1-4\,\nu^2T^2}$}
+  \ligne{Cosinus carré, fenêtre de Hann}{\cos^2\left(\frac{\pi t}{T}\right)\Pi_T(t)}{\frac T2\,\frac{\operatorname{sinc}(\omega T/2)}{1-\left(\frac{\omega T}{2\pi}\right)^2}}{En $\nu$ : $\dfrac T2\,\dfrac{\operatorname{sinc}(\pi\nu T)}{1-\nu^2T^2}$}
+  \ligne{Sinus cardinal}{\operatorname{sinc}(at)}{\frac\pi a\,\Pi_{2a}(\omega)}{En $\nu$ : $\dfrac\pi a\,\Pi_{a/\pi}(\nu)$}
+  \ligne{Sinus cardinal au carré}{\operatorname{sinc}^2(at)}{\frac\pi a\,\Lambda_{2a}(\omega)}{En $\nu$ : $\dfrac\pi a\,\Lambda_{a/\pi}(\nu)$}
+  \avec{$\operatorname{sinc}x=\frac{\sin x}{x}$, et $1$ en $0$ ; MATLAB et NumPy notent ainsi $\frac{\sin\pi x}{\pi x}$. Porte de largeur $T$ : $\Pi_T(t)=1$ si $\abs{t}<\frac T2$, $0$ ailleurs. Triangle de base $2T$ : $\Lambda_T(t)=1-\frac{\abs{t}}{T}$ si $\abs{t}<T$, $0$ ailleurs. $T,a>0$.}
+  \texte{Premier zéro de la transformée de la porte : $\nu=\frac1T$. Une porte courte a un spectre large.}
+  \dessin[.62\linewidth]{Mathématiques/transformee_bornes}
+  \voir{fourier-regles, fourier-fenetres, diffraction-fente}
+  \motscles{porte, rectangle, fenêtre, sinc, triangle, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-table-decroissantes}{Transformées de la gaussienne, des exponentielles, de la lorentzienne}
+  \nature{formule}
+  \colonnes{$f(t)$}{$\hat f(\omega)$}{En fréquence $\nu$}
+  \ligne{Gaussienne}{\e^{-at^2}}{\sqrt{\frac\pi a}\;\e^{-\frac{\omega^2}{4a}}}{En $\nu$ : $\sqrt{\dfrac\pi a}\;\e^{-\frac{\pi^2\nu^2}{a}}$}
+  \ligne{Gaussienne d'écart type sigma}{\e^{-\frac{t^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}\;\e^{-\frac{\sigma^2\omega^2}{2}}}{En $\nu$ : $\sigma\sqrt{2\pi}\;\e^{-2\pi^2\sigma^2\nu^2}$}
+  \ligne{Exponentielle bilatérale}{\e^{-a\abs{t}}}{\frac{2a}{a^2+\omega^2}}{En $\nu$ : $\dfrac{2a}{a^2+4\pi^2\nu^2}$}
+  \ligne{Lorentzienne}{\frac{1}{t^2+a^2}}{\frac\pi a\;\e^{-a\abs{\omega}}}{En $\nu$ : $\dfrac\pi a\;\e^{-2\pi a\abs{\nu}}$}
+  \ligne{Exponentielle causale}{\e^{-at}\,u(t)}{\frac{1}{a+\ii\omega}}{En $\nu$ : $\dfrac{1}{a+2\ii\pi\nu}$}
+  \ligne{Puissance et exponentielle causale}{t^n\,\e^{-at}\,u(t)}{\frac{n!}{(a+\ii\omega)^{n+1}}}{$n\in\N$}
+  \ligne{Cosinus amorti causal}{\e^{-at}\cos(\omega_0t)\,u(t)}{\frac{a+\ii\omega}{(a+\ii\omega)^2+\omega_0^2}}{Deux raies en $\pm\omega_0$, de largeur $2a$ à mi-hauteur de $\abs{\hat f}^2$, si $a\ll\omega_0$}
+  \ligne{Sécante hyperbolique}{\frac{1}{\ch(at)}}{\frac{\pi}{a\,\ch\frac{\pi\omega}{2a}}}{En $\nu$ : $\dfrac{\pi}{a\,\ch\frac{\pi^2\nu}{a}}$}
+  \ligne{Sécante hyperbolique au carré}{\frac{1}{\ch^2(at)}}{\frac{\pi\,\omega}{a^2\,\sh\frac{\pi\omega}{2a}}}{En $\nu$ : $\dfrac{2\pi^2\nu}{a^2\,\sh\frac{\pi^2\nu}{a}}$}
+  \condition{$a>0$, $\sigma>0$. La première ligne vaut encore pour $a$ complexe, $\operatorname{Re}a>0$ (impulsion à dérive de fréquence), avec la racine de partie réelle positive.}
+  \avec{$u$ échelon unité : $u(t)=1$ si $t>0$, $0$ si $t<0$.}
+  \texte{La gaussienne est sa propre transformée, à l'échelle près : écart type $\sigma$ en temps, $\frac1\sigma$ en pulsation. À droite sur le dessin, $\abs{\hat f}$ rapporté à son maximum.}
+  \dessin[.62\linewidth]{Mathématiques/transformee_decroissantes}
+  \voir{fourier-duree-largeur, technique-fourier-gaussienne, source-largeur-de-raie}
+  \motscles{gaussienne, exponentielle, lorentzienne, sécante hyperbolique, table}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-table-distributions}{Transformées du Dirac, des sinusoïdes, de l'échelon, du peigne}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{$f(t)$}{$\hat f(\omega)$}{En fréquence $\nu$}
+  \ligne{Impulsion de Dirac}{\delta(t)}{1}{En $\nu$ : $1$}
+  \ligne{Dirac retardé}{\delta(t-\tau)}{\e^{-\ii\omega\tau}}{En $\nu$ : $\e^{-2\ii\pi\nu\tau}$}
+  \ligne{Constante}{1}{2\pi\,\delta(\omega)}{En $\nu$ : $\delta(\nu)$}
+  \ligne{Exponentielle complexe}{\e^{\ii\omega_0t}}{2\pi\,\delta(\omega-\omega_0)}{En $\nu$ : $\delta(\nu-\nu_0)$}
+  \ligne{Cosinus}{\cos(\omega_0t)}{\pi\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right]}{En $\nu$ : $\frac12\left[\delta(\nu-\nu_0)+\delta(\nu+\nu_0)\right]$}
+  \ligne{Sinus}{\sin(\omega_0t)}{\frac{\pi}{\ii}\left[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)\right]}{En $\nu$ : $\frac{1}{2\ii}\left[\delta(\nu-\nu_0)-\delta(\nu+\nu_0)\right]$}
+  \ligne{Échelon unité, Heaviside}{u(t)}{\pi\,\delta(\omega)+\operatorname{vp}\frac{1}{\ii\omega}}{En $\nu$ : $\frac12\,\delta(\nu)+\operatorname{vp}\frac{1}{2\ii\pi\nu}$}
+  \ligne{Signe}{\operatorname{sgn}(t)}{\operatorname{vp}\frac{2}{\ii\omega}}{En $\nu$ : $\operatorname{vp}\frac{1}{\ii\pi\nu}$}
+  \ligne{Inverse, valeur principale}{\operatorname{vp}\frac1t}{-\ii\pi\,\operatorname{sgn}(\omega)}{En $\nu$ : $-\ii\pi\,\operatorname{sgn}(\nu)$}
+  \ligne{Peigne de Dirac}{\sum_{n=-\infty}^{+\infty}\delta(t-nT)}{\frac{2\pi}{T}\sum_{n=-\infty}^{+\infty}\delta\left(\omega-\frac{2\pi n}{T}\right)}{En $\nu$ : $\dfrac1T\displaystyle\sum_{n=-\infty}^{+\infty}\delta\left(\nu-\frac nT\right)$}
+  \avec{$\operatorname{vp}$ valeur principale ; $\nu_0=\frac{\omega_0}{2\pi}$ ; $\delta(\omega)=\frac{1}{2\pi}\,\delta(\nu)$, d'où les $2\pi$.}
+  \texte{Le peigne de période $T$ devient un peigne de période $\frac1T$ en fréquence. Sur le dessin : partie réelle en bleu, imaginaire en tirets orange ; une flèche est un Dirac, sa hauteur en est l'aire dans la variable réduite de l'axe.}
+  \dessin[.62\linewidth]{Mathématiques/transformee_distributions}
+  \voir{dirac-definition, dirac-peigne, integrale-valeur-principale}
+  \motscles{Dirac, Heaviside, signe, sinusoïde, raie, table}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fourier : règles de calcul}
+
+\begin{fiche}{fourier-regles}{Propriétés de la transformée de Fourier}
+  \nature{formule}
+  \colonnes{Fonction}{Transformée, en pulsation}{En fréquence $\nu$}
+  \ligne{Linéarité}{\alpha\,f(t)+\beta\,g(t)}{\alpha\,\hat f(\omega)+\beta\,\hat g(\omega)}{De même}
+  \ligne{Retard}{f(t-\tau)}{\e^{-\ii\omega\tau}\,\hat f(\omega)}{En $\nu$ : $\e^{-2\ii\pi\nu\tau}\,\tilde f(\nu)$}
+  \ligne{Modulation, décalage en fréquence}{\e^{\ii\omega_0t}\,f(t)}{\hat f(\omega-\omega_0)}{En $\nu$ : $\tilde f(\nu-\nu_0)$}
+  \ligne{Produit par un cosinus}{\cos(\omega_0t)\,f(t)}{\frac12\left[\hat f(\omega-\omega_0)+\hat f(\omega+\omega_0)\right]}{En $\nu$ : $\frac12\left[\tilde f(\nu-\nu_0)+\tilde f(\nu+\nu_0)\right]$}
+  \ligne{Changement d'échelle, dilatation}{f(at)}{\frac{1}{\abs{a}}\,\hat f\left(\frac\omega a\right)}{En $\nu$ : $\dfrac{1}{\abs{a}}\,\tilde f\left(\dfrac\nu a\right)$}
+  \ligne{Renversement du temps}{f(-t)}{\hat f(-\omega)}{En $\nu$ : $\tilde f(-\nu)$}
+  \ligne{Conjugué}{\overline{f(t)}}{\overline{\hat f(-\omega)}}{En $\nu$ : $\overline{\tilde f(-\nu)}$}
+  \ligne{Dérivée}{f'(t)}{\ii\omega\,\hat f(\omega)}{En $\nu$ : $2\ii\pi\nu\,\tilde f(\nu)$}
+  \ligne{Dérivée n-ième}{f^{(n)}(t)}{(\ii\omega)^n\,\hat f(\omega)}{En $\nu$ : $(2\ii\pi\nu)^n\,\tilde f(\nu)$}
+  \ligne{Multiplication par une puissance de t}{t^n\,f(t)}{\ii^n\,\hat f^{(n)}(\omega)}{En $\nu$ : $\left(\dfrac{\ii}{2\pi}\right)^{n}\tilde f^{(n)}(\nu)$}
+  \ligne{Primitive}{\int_{-\infty}^{t}f(s)\,\dd s}{\operatorname{vp}\frac{\hat f(\omega)}{\ii\omega}+\pi\,\hat f(0)\,\delta(\omega)}{En $\nu$ : $\operatorname{vp}\dfrac{\tilde f(\nu)}{2\ii\pi\nu}+\dfrac{\tilde f(0)}{2}\,\delta(\nu)$}
+  \ligne{Convolution}{(f*g)(t)}{\hat f(\omega)\;\hat g(\omega)}{En $\nu$ : $\tilde f(\nu)\;\tilde g(\nu)$}
+  \ligne{Produit}{f(t)\,g(t)}{\frac{1}{2\pi}\,(\hat f*\hat g)(\omega)}{En $\nu$ : $(\tilde f*\tilde g)(\nu)$}
+  \ligne{Double transformée, dualité}{\hat f(t)}{2\pi\,f(-\omega)}{En $\nu$ : $\tilde f(t)$ donne $f(-\nu)$}
+  \condition{$a\in\R^*$, $\tau$ et $\omega_0=2\pi\nu_0$ réels ; $f$ et sa dérivée intégrables pour la dérivée. $\operatorname{vp}$ : valeur principale, inutile si $\hat f(0)=0$.}
+  \voir{fourier-convolution, serie-fourier-operations, elec-modulation}
+  \motscles{retard, dérivée, échelle, modulation, dualité, formulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-conventions}{La place du $2\pi$, d'une convention à l'autre}
+  \nature{formule}
+  \formule{\begin{array}{c|c|c|c}
+    &\text{pulsation }\omega&\text{fréquence }\nu&\text{symétrique, }\omega\\ \hline
+    \vphantom{\Big|}\text{Transformée}&\int f(t)\,\e^{-\ii\omega t}\,\dd t&\int f(t)\,\e^{-2\ii\pi\nu t}\,\dd t&\tfrac{1}{\sqrt{2\pi}}\int f(t)\,\e^{-\ii\omega t}\,\dd t\\[5pt]
+    \text{Inverse}&\tfrac{1}{2\pi}\int F\,\e^{\ii\omega t}\,\dd\omega&\int F\,\e^{2\ii\pi\nu t}\,\dd\nu&\tfrac{1}{\sqrt{2\pi}}\int F\,\e^{\ii\omega t}\,\dd\omega\\[5pt]
+    \delta(t)&1&1&\tfrac{1}{\sqrt{2\pi}}\\[5pt]
+    1&2\pi\,\delta(\omega)&\delta(\nu)&\sqrt{2\pi}\,\delta(\omega)\\[5pt]
+    f'&\ii\omega\,F&2\ii\pi\nu\,F&\ii\omega\,F\\[5pt]
+    f*g&F\,G&F\,G&\sqrt{2\pi}\,F\,G\\[5pt]
+    f\,g&\tfrac{1}{2\pi}\,F*G&F*G&\tfrac{1}{\sqrt{2\pi}}\,F*G\\[5pt]
+    \int\abs{f}^2\,\dd t&\tfrac{1}{2\pi}\int\abs{F}^2\,\dd\omega&\int\abs{F}^2\,\dd\nu&\int\abs{F}^2\,\dd\omega\\[5pt]
+    \e^{-t^2/2}&\sqrt{2\pi}\,\e^{-\omega^2/2}&\sqrt{2\pi}\,\e^{-2\pi^2\nu^2}&\e^{-\omega^2/2}
+  \end{array}}
+  \avec{$F$, $G$ transformées de $f$, $g$ dans la convention de la colonne ; intégrales sur $\R$. Ici : la première.}
+  \texte{Pour passer d'un livre à l'autre : regarder la transformée de $1$ et l'exposant, tout le reste suit.}
+  \voir{fourier-definition, fourier-signe}
+  \motscles{convention, normalisation, unitaire, facteur 2 pi, fréquence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-signe}{Signe de l'exposant, en temps et en espace}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Domaine}{Transformée}{Inverse}
+  \ligne{Temps}{\e^{+\ii\omega t}}{\hat f(\omega)=\int f(t)\,\e^{-\ii\omega t}\,\dd t}{Inverse : $\frac{1}{2\pi}\int\hat f(\omega)\,\e^{+\ii\omega t}\,\dd\omega$}
+  \ligne{Espace, optique, une dimension}{\e^{-\ii kx}}{\hat f(k)=\int f(x)\,\e^{+\ii kx}\,\dd x}{Inverse : $\frac{1}{2\pi}\int\hat f(k)\,\e^{-\ii kx}\,\dd k$}
+  \ligne{Espace, optique, d dimensions}{\e^{-\ii\vv k\cdot\vv r}}{\hat f(\vv k)=\int f(\vv r)\,\e^{+\ii\vv k\cdot\vv r}\,\dd^dr}{Inverse : $\frac{1}{(2\pi)^d}\int\hat f(\vv k)\,\e^{-\ii\vv k\cdot\vv r}\,\dd^dk$}
+  \ligne{Mécanique quantique}{\e^{+\ii px/\hbar}}{\hat\psi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int\psi(x)\,\e^{-\ii px/\hbar}\,\dd x}{Inverse : $\frac{1}{\sqrt{2\pi\hbar}}\int\hat\psi(p)\,\e^{+\ii px/\hbar}\,\dd p$}
+  \texte{À gauche, l'onde élémentaire sur laquelle on décompose. L'onde $\e^{\ii(\omega t-\vv k\cdot\vv r)}$ impose les deux signes contraires en temps et en espace. Avec cette convention, dériver par rapport à $x$ multiplie par $-\ii k$.}
+  \texte{Changer le signe revient à remplacer $\omega$ par $-\omega$ : la transformée d'une fonction paire ne change pas.}
+  \voir{fourier-2d-table, diffraction-fraunhofer, caracteristique-formules}
+  \motscles{convention de signe, onde plane, nombre d'onde, impulsion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-parite}{Symétries et transformée de Fourier}
+  \nature{formule}
+  \colonnes{$f$}{$\hat f$}{Conséquence}
+  \ligne{Fonction réelle}{\text{Réelle}}{\hat f(-\omega)=\overline{\hat f(\omega)}}{Module pair, phase impaire}
+  \ligne{Fonction réelle et paire}{\text{Réelle, paire}}{\hat f(\omega)=2\int_0^{+\infty}f(t)\cos(\omega t)\,\dd t}{Réelle et paire}
+  \ligne{Fonction réelle et impaire}{\text{Réelle, impaire}}{\hat f(\omega)=-2\,\ii\int_0^{+\infty}f(t)\sin(\omega t)\,\dd t}{Imaginaire pure, impaire}
+  \ligne{Fonction imaginaire pure}{\text{Imaginaire pure}}{\hat f(-\omega)=-\overline{\hat f(\omega)}}{Module pair}
+  \texte{Un signal réel est donc décrit par ses seules fréquences positives. Les deux intégrales sont les transformées en cosinus et en sinus.}
+  \voir{serie-fourier-symetries}
+  \motscles{hermitienne, parité, spectre bilatéral, transformée en cosinus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-aires}{Aire, valeur à l'origine, moments}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Aire de f}{}{\int_{-\infty}^{+\infty}f(t)\,\dd t=\hat f(0)}{}
+  \ligne{Aire de la transformée}{}{\int_{-\infty}^{+\infty}\hat f(\omega)\,\dd\omega=2\pi\,f(0)}{}
+  \ligne{Moment d'ordre n}{}{\int_{-\infty}^{+\infty}t^n\,f(t)\,\dd t=\ii^n\,\hat f^{(n)}(0)}{}
+  \texte{Contrôle rapide d'un calcul : $\hat f(0)$ est l'aire de $f$. Porte de largeur $T$ : $T$.}
+  \condition{deuxième ligne, $f$ continue en $0$ et $\hat f$ intégrable, sinon limite de $\int_{-A}^{A}$ ; troisième, $t^nf$ intégrable.}
+  \motscles{intégrale, vérification, valeur en zéro, moments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-convolution}{Produit de convolution}
+  \nature{formule}
+  \colonnes{Propriété}{Expression}{Condition}
+  \ligne{Définition}{}{(f*g)(t)=\int_{-\infty}^{+\infty}f(s)\,g(t-s)\,\dd s}{}
+  \ligne{Fonctions causales}{}{(f*g)(t)=\int_0^tf(s)\,g(t-s)\,\dd s}{$f$, $g$ nulles pour $t<0$}
+  \ligne{Commutativité}{}{f*g=g*f}{}
+  \ligne{Associativité}{}{(f*g)*h=f*(g*h)}{}
+  \ligne{Élément neutre}{}{f*\delta=f}{$\delta$ impulsion de Dirac}
+  \ligne{Retard}{}{f(t)*\delta(t-\tau)=f(t-\tau)}{}
+  \ligne{Dérivée}{}{(f*g)'=f'*g=f*g'}{}
+  \ligne{Aire}{}{\int_{-\infty}^{+\infty}(f*g)=\left(\int_{-\infty}^{+\infty}f\right)\left(\int_{-\infty}^{+\infty}g\right)}{}
+  \ligne{Deux portes identiques}{}{\Pi_T*\Pi_T=T\,\Lambda_T}{Triangle}
+  \ligne{Deux gaussiennes}{}{\sigma^2=\sigma_1^2+\sigma_2^2}{Écarts types}
+  \ligne{Deux lorentziennes}{}{a=a_1+a_2}{Demi-largeurs}
+  \texte{Retourner $g$, la faire glisser de $t$, mesurer l'aire du produit. La durée du résultat est la somme des durées.}
+  \dessin[.62\linewidth]{Mathématiques/convolution_portes}
+  \voir{fourier-regles, laplace-reponses, integrale-parametre}
+  \motscles{convoluer, réponse impulsionnelle, glissement, étalement, lissage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-autocorrelation}{Autocorrélation et densité spectrale}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Transformée, condition}
+  \ligne{Corrélation}{}{C_{fg}(\tau)=\int_{-\infty}^{+\infty}\overline{f(t)}\,g(t+\tau)\,\dd t}{Transformée : $\overline{\hat f(\omega)}\;\hat g(\omega)$}
+  \ligne{Autocorrélation, énergie finie}{}{C_f(\tau)=\int_{-\infty}^{+\infty}\overline{f(t)}\,f(t+\tau)\,\dd t}{Transformée : $\abs{\hat f(\omega)}^2$}
+  \ligne{Autocorrélation, signal aléatoire}{}{C(\tau)=\E\left(\overline{X(t)}\,X(t+\tau)\right)}{$X$ stationnaire : $C$ ne dépend pas de $t$}
+  \ligne{Wiener-Khintchine}{}{S(\omega)=\int_{-\infty}^{+\infty}C(\tau)\,\e^{-\ii\omega\tau}\,\dd\tau}{$C$ intégrable}
+  \ligne{Puissance moyenne}{}{C(0)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}S(\omega)\,\dd\omega}{}
+  \ligne{Filtrage d'un bruit}{}{S_s(\omega)=\abs{H(\ii\omega)}^2\,S_e(\omega)}{}
+  \avec{$S$ densité spectrale de puissance, en unité de $X^2$ par Hz ; $S_e$ à l'entrée, $S_s$ à la sortie d'un filtre de fonction de transfert $H$. Bruit blanc : $S$ constante, $C$ proportionnelle à $\delta$.}
+  \texte{$\abs{C(\tau)}\leq C(0)$. La phase du spectre est perdue. L'interférogramme d'une source est une autocorrélation.}
+  \voir{fourier-parseval, michelson-spectroscopie-fourier}
+  \motscles{Wiener-Khintchine, densité spectrale, bruit blanc, corrélation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-signal-analytique}{Signal analytique, transformée de Hilbert}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Transformée de Hilbert}{}{\mathcal{H}f(t)=\frac1\pi\,\operatorname{vp}\!\int_{-\infty}^{+\infty}\frac{f(s)}{t-s}\,\dd s}{}
+  \ligne{Spectre de la transformée de Hilbert}{}{\widehat{\mathcal{H}f}(\omega)=-\ii\,\operatorname{sgn}(\omega)\,\hat f(\omega)}{}
+  \ligne{Signal analytique}{}{f_a=f+\ii\,\mathcal{H}f}{}
+  \ligne{Spectre du signal analytique}{}{\hat f_a(\omega)=2\,u(\omega)\,\hat f(\omega)}{}
+  \ligne{Enveloppe $A$ et phase $\varphi$}{}{f_a(t)=A(t)\,\e^{\ii\varphi(t)}}{}
+  \ligne{Signal}{}{f(t)=A(t)\cos\varphi(t)}{}
+  \ligne{Pulsation instantanée}{}{\omega(t)=\varphi'(t)}{}
+  \texte{La transformée de Hilbert retarde chaque sinusoïde d'un quart de période : $\cos$ donne $\sin$, $\sin$ donne $-\cos$. Le signal analytique généralise la notation complexe $\e^{\ii\omega t}$ : aucune fréquence négative.}
+  \condition{$f$ réelle ; l'enveloppe n'a de sens physique que pour un signal à bande étroite.}
+  \avec{$\operatorname{vp}$ valeur principale ; $u$ échelon unité.}
+  \dessin[.5\linewidth]{Mathématiques/signal_analytique}
+  \voir{elec-notation-complexe, elec-modulation}
+  \motscles{Hilbert, enveloppe, fréquence instantanée, amplitude complexe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-parseval}{Égalité de Parseval-Plancherel}
+  \nature{théorème}
+  \formule{\int_{-\infty}^{+\infty}\abs{f(t)}^2\,\dd t=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\abs{\hat f(\omega)}^2\,\dd\omega=\int_{-\infty}^{+\infty}\abs{\tilde f(\nu)}^2\,\dd\nu}
+  \formule{\int_{-\infty}^{+\infty}\overline{f(t)}\,g(t)\,\dd t=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\overline{\hat f(\omega)}\,\hat g(\omega)\,\dd\omega}
+  \condition{$f$ et $g$ de carré intégrable.}
+  \texte{L'énergie se lit en temps ou en fréquence : $\abs{\tilde f(\nu)}^2\,\dd\nu$ est l'énergie entre $\nu$ et $\nu+\dd\nu$.}
+  \voir{serie-fourier-parseval, technique-fourier-parseval}
+  \motscles{énergie, Plancherel, produit scalaire, densité spectrale d'énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-existence}{Existence et inversion de la transformée}
+  \nature{théorème}
+  \niveau{L3}
+  \colonnes{Fonction}{Transformée}{Précision}
+  \ligne{Intégrable}{\int_{-\infty}^{+\infty}\abs{f}<+\infty}{\abs{\hat f(\omega)}\leq\int_{-\infty}^{+\infty}\abs{f(t)}\,\dd t}{$\hat f$ continue, tend vers $0$ à l'infini}
+  \ligne{Intégrable, de transformée intégrable}{f\text{ et }\hat f\text{ intégrables}}{f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat f(\omega)\,\e^{\ii\omega t}\,\dd\omega}{Pour presque tout $t$ ; partout si $f$ est continue}
+  \ligne{Intégrable et de classe C1 par morceaux}{\mathcal{C}^1\text{ par morceaux}}{\lim_{A\to+\infty}\frac{1}{2\pi}\int_{-A}^{A}\hat f(\omega)\,\e^{\ii\omega t}\,\dd\omega=\frac{f(t^-)+f(t^+)}{2}}{$f$ intégrable aussi}
+  \ligne{De carré intégrable}{\int_{-\infty}^{+\infty}\abs{f}^2<+\infty}{\hat f(\omega)=\lim_{A\to+\infty}\int_{-A}^{A}f(t)\,\e^{-\ii\omega t}\,\dd t}{Limite en énergie ; $\hat f$ de carré intégrable}
+  \ligne{Distribution tempérée}{\delta,\ 1,\ \e^{\ii\omega_0t},\ u}{\int\hat f\,\varphi=\int f\,\hat\varphi\quad\text{pour toute }\varphi}{$\hat f$ est une distribution}
+  \avec{$\varphi$ fonction test : indéfiniment dérivable, à décroissance rapide ainsi que ses dérivées.}
+  \texte{$\e^{t}$ n'a pas de transformée de Fourier. $\e^{t}\,u(t)$ a une transformée de Laplace.}
+  \voir{fourier-definition, serie-fourier-dirichlet}
+  \motscles{Riemann-Lebesgue, intégrable, Plancherel, distribution, demi-somme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-decroissance}{Régularité du signal, décroissance du spectre}
+  \nature{propriété}
+  \niveau{L3}
+  \colonnes{Signal}{Spectre, pour $\abs{\omega}\to+\infty$}{Exemple}
+  \ligne{Impulsion de Dirac}{\text{Dirac}}{\abs{\hat f}\text{ ne décroît pas}}{$\delta$}
+  \ligne{Saut}{\text{Saut}}{\hat f=O\left(\frac1\omega\right)}{Porte}
+  \ligne{Pente discontinue}{\text{Pente rompue}}{\hat f=O\left(\frac{1}{\omega^2}\right)}{Triangle}
+  \ligne{Dérivées intégrables jusqu'à l'ordre k}{f,\dots,f^{(k)}\text{ intégrables}}{\hat f=\ordre{\frac{1}{\omega^k}}}{}
+  \ligne{Très régulière}{\text{Gaussienne}}{\text{plus vite que toute puissance}}{}
+  \texte{Et l'inverse : plus le signal décroît vite, plus son spectre est lisse.}
+  \texte{Un signal non nul ne peut avoir à la fois une durée finie et une bande de fréquences finie.}
+  \voir{serie-fourier-decroissance, fourier-incertitude}
+  \motscles{régularité, discontinuité, haute fréquence, support borné}
+  \ajout
+\end{fiche}
+
+\Rubrique{Signaux périodiques et impulsions}
+
+\begin{fiche}{fourier-spectres-periodiques}{Spectres des signaux périodiques usuels}
+  \nature{formule}
+  \colonnes{Signal}{$c_n$, pour $n\neq0$}{$c_0$ et harmoniques présentes}
+  \ligne{Créneau}{\text{Créneau}}{\frac{E}{\ii\pi n}\left(1-(-1)^n\right)}{$c_0=0$ ; impaires}
+  \ligne{Triangle}{\text{Triangle}}{\frac{2E}{\pi^2n^2}\left(1-(-1)^n\right)}{$c_0=0$ ; impaires}
+  \ligne{Dent de scie}{\text{Dent de scie}}{\frac{\ii\,E}{\pi n}\,(-1)^n}{$c_0=0$ ; toutes}
+  \ligne{Impulsions, rapport cyclique}{\text{Impulsions}}{\alpha E\,\operatorname{sinc}(n\pi\alpha)}{$c_0=\alpha E$ ; nulles si $n\alpha\in\Z$}
+  \ligne{Redressement double alternance}{E\,\abs{\sin\omega t}}{\frac{E}{\pi}\,\frac{1+(-1)^n}{1-n^2}}{$c_0=\frac{2E}{\pi}$, $c_{\pm1}=0$ ; paires}
+  \ligne{Redressement simple alternance}{E\max(\sin\omega t,0)}{\frac{E}{2\pi}\,\frac{1+(-1)^n}{1-n^2}}{$c_0=\frac E\pi$, $c_{\pm1}=\pm\frac{E}{4\ii}$ ; $\pm1$ et paires}
+  \ligne{Peigne de Dirac}{\sum_{k=-\infty}^{+\infty}\delta(t-kT)}{\frac1T}{$c_0=\frac1T$ ; toutes, égales}
+  \avec{$\omega=\frac{2\pi}{T}$. Signaux et origines des temps : ceux de la fiche des séries ; un retard $\tau$ multiplie $c_n$ par $\e^{-\ii n\omega\tau}$, sans changer $\abs{c_n}$. L'amplitude de l'harmonique $n$ vaut $2\abs{c_n}$.}
+  \dessin[.68\linewidth]{Mathématiques/spectres_periodiques}
+  \voir{serie-fourier-signaux, serie-fourier-complexe, serie-fourier-operations}
+  \motscles{spectre de raies, harmoniques, créneau, triangle, dent de scie, peigne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-serie-transformee}{De la série à la transformée de Fourier}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Un motif $f_0$ répété à la période $T$ :}
+  \formule{f(t)=\sum_{k=-\infty}^{+\infty}f_0(t-kT)\implies c_n=\frac1T\,\hat f_0\left(\frac{2\pi n}{T}\right)}
+  \texte{Les raies échantillonnent la transformée du motif, tous les $\frac1T$. Quand $T$ grandit, elles se resserrent : la série devient intégrale.}
+  \formule{\hat f(\omega)=2\pi\sum_{n=-\infty}^{+\infty}c_n\,\delta\left(\omega-\frac{2\pi n}{T}\right)}
+  \avec{ci-contre, motif : porte de largeur $\tau$ ; tirets : $\operatorname{sinc}(\pi\nu\tau)$.}
+  \dessin{Mathématiques/serie_vers_transformee}
+  \voir{serie-fourier-complexe, dirac-peigne}
+  \motscles{spectre de raies, enveloppe, périodiser, spectre continu}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-duree-largeur}{Durée et largeur spectrale des impulsions}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Amplitude $f(t)$}{$\Delta t\cdot\Delta\nu$, à mi-hauteur en intensité}{Écarts types}
+  \ligne{Gaussienne}{\e^{-at^2}}{\frac{2\ln2}{\pi}\approx0{,}441}{$\sigma_t\,\sigma_\omega=\frac12$, le minimum}
+  \ligne{Sécante hyperbolique}{\frac{1}{\ch(at)}}{\left(\frac{2\ln(1+\sqrt2)}{\pi}\right)^2\approx0{,}315}{$\sigma_t\,\sigma_\omega=\frac\pi6\approx0{,}524$}
+  \ligne{Exponentielle bilatérale}{\e^{-a\abs{t}}}{\frac{\ln2}{\pi}\sqrt{\sqrt2-1}\approx0{,}142}{$\sigma_t\,\sigma_\omega=\frac{1}{\sqrt2}\approx0{,}707$}
+  \ligne{Exponentielle causale}{\e^{-at}\,u(t)}{\frac{\ln2}{2\pi}\approx0{,}110}{$\sigma_\omega$ infini}
+  \ligne{Porte}{\Pi_T(t)}{0{,}886}{$\sigma_\omega$ infini}
+  \avec{$\Delta t$, $\Delta\nu$ largeurs à mi-hauteur de $\abs{f(t)}^2$ et de $\abs{\tilde f(\nu)}^2$ ; $\sigma_t$, $\sigma_\omega$ leurs écarts types.}
+  \texte{Valeurs les plus petites possibles pour chaque forme : une dérive de fréquence les augmente. Impulsion gaussienne de $100\ \mathrm{fs}$ : au moins $4{,}4\ \mathrm{THz}$, soit $35\ \mathrm{nm}$ à $1550\ \mathrm{nm}$.}
+  \voir{fourier-incertitude, coherence-longueur, source-largeur-de-raie}
+  \motscles{limite de Fourier, impulsion brève, TBP, mi-hauteur, sech}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-incertitude}{Inégalité d'incertitude temps-fréquence}
+  \nature{théorème}
+  \niveau{L3}
+  \formule{\sigma_t\,\sigma_\omega\geq\frac12\qquad\sigma_t\,\sigma_\nu\geq\frac{1}{4\pi}}
+  \texte{Égalité pour les gaussiennes sans dérive de fréquence, et elles seules. Un signal court a un spectre large.}
+  \avec{$\sigma_t$ écart type de $t$ pondéré par $\abs{f(t)}^2$ :}
+  \formule{\sigma_t^2=\frac{\int(t-t_0)^2\,\abs{f(t)}^2\,\dd t}{\int\abs{f(t)}^2\,\dd t}\qquad t_0=\frac{\int t\,\abs{f(t)}^2\,\dd t}{\int\abs{f(t)}^2\,\dd t}}
+  \texte{De même $\sigma_\omega$ avec $\abs{\hat f(\omega)}^2$. Avec $p=\hbar k$, c'est l'inégalité de Heisenberg $\sigma_x\,\sigma_p\geq\frac\hbar2$.}
+  \condition{$f$ de carré intégrable.}
+  \dessin{Mathématiques/incertitude_fourier}
+  \voir{fourier-duree-largeur}
+  \motscles{Heisenberg, Gabor, durée, largeur de bande, gaussienne}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dirac, échantillonnage, transformée discrète}
+
+\begin{fiche}{dirac-regles}{Calculer avec l'impulsion de Dirac}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Règle}{Expression}{Condition}
+  \ligne{Prélever une valeur}{}{\int_{-\infty}^{+\infty}f(t)\,\delta(t-a)\,\dd t=f(a)}{$f$ continue en $a$}
+  \ligne{Aire}{}{\int_{-\infty}^{+\infty}\delta(t)\,\dd t=1}{}
+  \ligne{Produit par une fonction}{}{f(t)\,\delta(t-a)=f(a)\,\delta(t-a)}{$f$ continue en $a$ ; ainsi $t\,\delta(t)=0$}
+  \ligne{Changement d'échelle, parité}{}{\delta(at)=\frac{1}{\abs{a}}\,\delta(t)}{$a\neq0$ ; ainsi $\delta(-t)=\delta(t)$}
+  \ligne{Dirac d'une fonction}{}{\delta\big(g(t)\big)=\sum_{i}\frac{\delta(t-t_i)}{\abs{g'(t_i)}}}{$t_i$ zéros de $g$, tous simples}
+  \ligne{Dérivée de l'échelon}{}{u'(t)=\delta(t)}{}
+  \ligne{Primitive du Dirac}{}{\int_{-\infty}^{t}\delta(s)\,\dd s=u(t)}{$t\neq0$}
+  \ligne{Dérivées du Dirac}{}{\int_{-\infty}^{+\infty}f(t)\,\delta^{(n)}(t-a)\,\dd t=(-1)^n\,f^{(n)}(a)}{$f$ de classe $\mathcal{C}^n$}
+  \ligne{Représentation intégrale}{}{\delta(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\e^{\ii\omega t}\,\dd\omega}{}
+  \ligne{Trois dimensions}{}{\delta(\vv r)=\delta(x)\,\delta(y)\,\delta(z)}{}
+  \ligne{Laplacien de un sur r}{}{\lap\left(\frac1r\right)=-4\pi\,\delta(\vv r)}{Charge ponctuelle}
+  \avec{$\delta(t)$ a l'unité inverse de celle de $t$ : un choc de quantité de mouvement $p_0$ est une force $p_0\,\delta(t)$.}
+  \voir{dirac-definition, fourier-convolution}
+  \motscles{delta, impulsion, distribution, Heaviside, charge ponctuelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dirac-saut}{Dérivée d'une fonction à sauts}
+  \nature{formule}
+  \niveau{L3}
+  \formule{f'=\{f'\}+\sum_{i}\left[f(t_i^+)-f(t_i^-)\right]\delta(t-t_i)}
+  \avec{$\{f'\}$ dérivée ordinaire, là où elle existe ; $t_i$ points de saut.}
+  \texte{Chaque saut donne un Dirac de même hauteur. Exemple, la porte :}
+  \formule{\Pi_T'(t)=\delta\left(t+\tfrac T2\right)-\delta\left(t-\tfrac T2\right)}
+  \condition{$f$ de classe $\mathcal{C}^1$ par morceaux.}
+  \dessin{Mathématiques/dirac_saut}
+  \voir{technique-fourier-deriver}
+  \motscles{discontinuité, distributions, formule des sauts, dériver une porte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dirac-peigne}{Peigne de Dirac, formule de Poisson}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Série de Fourier du peigne :}
+  \formule{\sum_{n=-\infty}^{+\infty}\delta(t-nT)=\frac1T\sum_{n=-\infty}^{+\infty}\e^{2\ii\pi nt/T}}
+  \texte{Formule sommatoire de Poisson :}
+  \formule{\sum_{n=-\infty}^{+\infty}f(nT)=\frac1T\sum_{n=-\infty}^{+\infty}\hat f\left(\frac{2\pi n}{T}\right)}
+  \texte{Convoluer par le peigne périodise ; multiplier par le peigne échantillonne. L'un en temps est l'autre en fréquence.}
+  \condition{$f$ continue ; $f$ et $\hat f$ à décroissance assez rapide, en $O(\abs{x}^{-1-\varepsilon})$.}
+  \voir{fourier-table-distributions, echantillonnage-spectre, fourier-serie-transformee}
+  \motscles{Poisson, périodiser, train d'impulsions, réseau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{echantillonnage-spectre}{Spectre d'un signal échantillonné}
+  \nature{formule}
+  \niveau{L3}
+  \formule{f_{\text{éch}}(t)=\sum_{n=-\infty}^{+\infty}f(nT_e)\,\delta(t-nT_e)}
+  \formule{\hat f_{\text{éch}}(\omega)=\sum_{n=-\infty}^{+\infty}f(nT_e)\,\e^{-\ii n\omega T_e}}
+  \formule{\hat f_{\text{éch}}(\omega)=\frac{1}{T_e}\sum_{n=-\infty}^{+\infty}\hat f(\omega-n\,\omega_e)}
+  \texte{Le spectre se répète tous les $\omega_e$. Copies disjointes si $\omega_e>2\,\omega_{\max}$ : un passe-bas rend le signal. Sinon elles se recouvrent, leur somme (en magenta) n'a plus la bonne forme, et l'erreur est définitive.}
+  \avec{$T_e$ période d'échantillonnage, $\omega_e=\frac{2\pi}{T_e}$ ; $\omega_{\max}$ plus haute pulsation de $f$.}
+  \dessin{Mathématiques/echantillonnage_spectre}
+  \voir{elec-shannon, echantillonnage-interpolation, dirac-peigne}
+  \motscles{échantillonner, repliement, périodisation du spectre, Nyquist}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{echantillonnage-interpolation}{Reconstruire un signal échantillonné}
+  \nature{formule}
+  \niveau{L3}
+  \formule{f(t)=\sum_{n=-\infty}^{+\infty}f(nT_e)\,\operatorname{sinc}\left(\frac{\pi\,(t-nT_e)}{T_e}\right)}
+  \condition{$\hat f$ nulle hors de $\left]-\frac{\omega_e}{2}\,;\frac{\omega_e}{2}\right[$, $f$ d'énergie finie.}
+  \texte{Chaque sinus cardinal vaut $1$ à son instant et $0$ à tous les autres. En pratique, on bloque chaque valeur pendant $T_e$ :}
+  \formule{H_{\text{bloqueur}}(\ii\omega)=T_e\,\operatorname{sinc}\left(\frac{\omega T_e}{2}\right)\e^{-\ii\omega T_e/2}}
+  \avec{$\operatorname{sinc}x=\frac{\sin x}{x}$ ; $f_e=\frac{1}{T_e}$. À $f_e/2$, le bloqueur a déjà perdu $3{,}9\ \mathrm{dB}$ et retardé de $T_e/2$.}
+  \dessin{Mathématiques/echantillonnage_interpolation}
+  \voir{elec-shannon, echantillonnage-spectre}
+  \motscles{Whittaker, Shannon, interpolation, bloqueur d'ordre zéro, CNA}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-discrete}{Transformée de Fourier discrète}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{Condition}
+  \ligne{Transformée}{}{X_k=\sum_{n=0}^{N-1}x_n\,\e^{-2\ii\pi kn/N}}{$0\leq k\leq N-1$}
+  \ligne{Inverse}{}{x_n=\frac1N\sum_{k=0}^{N-1}X_k\,\e^{+2\ii\pi kn/N}}{}
+  \ligne{Fréquence, première moitié}{}{\nu_k=\frac{k}{N}\,f_e}{$k<\frac N2$}
+  \ligne{Fréquence, seconde moitié}{}{\nu_k=\frac{k-N}{N}\,f_e}{$k\geq\frac N2$ : fréquences négatives}
+  \ligne{Lien avec la transformée}{}{\tilde f(\nu_k)\approx T_e\,X_k}{Signal nul hors de la durée $N\,T_e$}
+  \ligne{Lien avec la série de Fourier}{}{c_k\approx\frac{X_k}{N}}{$N\,T_e$ égal à la période, $\abs{k}<\frac N2$}
+  \ligne{Périodicité}{}{X_{k+N}=X_k}{}
+  \ligne{Signal réel}{}{X_{N-k}=\overline{X_k}}{$x_n$ réels}
+  \ligne{Parseval}{}{\sum_{n=0}^{N-1}\abs{x_n}^2=\frac1N\sum_{k=0}^{N-1}\abs{X_k}^2}{}
+  \ligne{Retard circulaire}{}{x_{n-m}\ \text{ donne }\ \e^{-2\ii\pi km/N}\,X_k}{Indices modulo $N$}
+  \ligne{Convolution circulaire}{}{\sum_{m=0}^{N-1}x_m\,y_{n-m}\ \text{ donne }\ X_k\,Y_k}{Indices modulo $N$}
+  \texte{La FFT est un algorithme, pas une autre transformée : $N\log_2N$ opérations au lieu de $N^2$. Pour $N=2^{20}$, cinquante mille fois moins.}
+  \avec{$x_n=f(nT_e)$, $f_e=\frac{1}{T_e}$. Normalisation de NumPy et MATLAB.}
+  \dessin[.6\linewidth]{Mathématiques/fourier_discrete_fuite}
+  \voir{elec-numerisation, technique-fourier-lire-fft, fourier-fenetres}
+  \motscles{TFD, DFT, FFT, fftshift, raie, fuite spectrale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-fenetres}{Fenêtres d'observation}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Fenêtre}{$w(t)$, pour $\abs{t}<\frac T2$}{Lobe principal, plus haut lobe secondaire}
+  \ligne{Rectangulaire}{\text{Rectangle}}{1}{Lobe de $2/T$, pieds à $-13\ \mathrm{dB}$}
+  \ligne{Triangulaire, Bartlett}{\text{Triangle}}{1-\frac{2\,\abs{t}}{T}}{Lobe de $4/T$, pieds à $-27\ \mathrm{dB}$}
+  \ligne{Hann}{\text{Hann}}{\cos^2\left(\frac{\pi t}{T}\right)}{Lobe de $4/T$, pieds à $-31\ \mathrm{dB}$}
+  \ligne{Hamming}{\text{Hamming}}{0{,}54+0{,}46\cos\left(\frac{2\pi t}{T}\right)}{Lobe de $4/T$, pieds à $-43\ \mathrm{dB}$}
+  \ligne{Blackman}{\text{Blackman}}{0{,}42+0{,}5\cos\left(\frac{2\pi t}{T}\right)+0{,}08\cos\left(\frac{4\pi t}{T}\right)}{Lobe de $6/T$, pieds à $-58\ \mathrm{dB}$}
+  \texte{Observer pendant $T$ multiplie le signal par $w$ : chaque raie prend la forme de $\tilde w$. Fenêtre douce : raies plus larges, pieds plus bas. Rectangle pour séparer deux raies voisines de même force, Hann ou Blackman pour voir une raie faible près d'une forte.}
+  \avec{lobe principal : largeur en fréquence entre ses deux premiers zéros ; $T$ durée d'observation.}
+  \dessin[.55\linewidth]{Mathématiques/fourier_fenetres}
+  \voir{fourier-table-bornes, fourier-discrete}
+  \motscles{apodisation, fuite spectrale, résolution, lobes secondaires, Hanning}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dirac-definition}{Impulsion de Dirac}
+  \nature{définition}
+  \niveau{L3}
+  \texte{Limite d'une impulsion d'aire $1$ dont la durée tend vers $0$. Ce n'est pas une fonction mais une distribution : elle ne se définit que par son action sur une fonction continue.}
+  \formule{\int_{-\infty}^{+\infty}f(t)\,\delta(t)\,\dd t=f(0)}
+  \texte{Familles qui y tendent quand $\varepsilon\to0^+$ :}
+  \formule{\frac1\varepsilon\,\Pi_\varepsilon(t)\qquad\frac{\e^{-t^2/(2\varepsilon^2)}}{\varepsilon\sqrt{2\pi}}}
+  \formule{\frac1\pi\,\frac{\varepsilon}{t^2+\varepsilon^2}\qquad\frac{\sin(t/\varepsilon)}{\pi t}}
+  \dessin{Mathématiques/dirac_limite}
+  \voir{dirac-regles}
+  \motscles{delta, impulsion unité, distribution, suite régularisante}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fourier en deux et trois dimensions}
+
+\begin{fiche}{fourier-2d-table}{Transformées en deux dimensions}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\hat f(k_x,k_y)=\iint f(x,y)\,\e^{+\ii(k_xx+k_yy)}\,\dd x\,\dd y}
+  \formule{f(x,y)=\frac{1}{4\pi^2}\iint\hat f(k_x,k_y)\,\e^{-\ii(k_xx+k_yy)}\,\dd k_x\,\dd k_y}
+  \colonnes{Ouverture}{$\hat f(k_x,k_y)$}{Figure}
+  \ligne{Rectangle a par b}{\Pi_a(x)\,\Pi_b(y)}{a\,b\,\operatorname{sinc}\frac{k_xa}{2}\,\operatorname{sinc}\frac{k_yb}{2}}{Croix de taches}
+  \ligne{Fente longue}{\Pi_a(x)}{2\pi\,a\,\operatorname{sinc}\frac{k_xa}{2}\;\delta(k_y)}{Trait normal à la fente}
+  \ligne{Disque de rayon R}{r<R}{\pi R^2\;\frac{2\,J_1(kR)}{kR}}{Tache d'Airy}
+  \ligne{Couronne mince de rayon R}{\delta(r-R)}{2\pi R\,J_0(kR)}{Anneaux}
+  \ligne{Gaussienne}{\e^{-\frac{r^2}{2\sigma^2}}}{2\pi\sigma^2\,\e^{-\frac{\sigma^2k^2}{2}}}{Tache sans anneau}
+  \ligne{Point en r zéro}{\delta(\vv r-\vv{r_0})}{\e^{+\ii\vv k\cdot\vv{r_0}}}{Éclairement uniforme}
+  \ligne{Deux points distants de d}{\sum_{\pm}\delta\left(x\pm\tfrac d2\right)\delta(y)}{2\cos\frac{k_xd}{2}}{Franges d'Young}
+  \ligne{Réseau de points}{\sum_{m,n}\delta(x-ma)\,\delta(y-nb)}{\frac{4\pi^2}{ab}\sum_{m,n}\delta\left(k_x-\frac{2\pi m}{a}\right)\delta\left(k_y-\frac{2\pi n}{b}\right)}{Réseau réciproque}
+  \ligne{Inverse de la distance}{\frac1r}{\frac{2\pi}{k}}{}
+  \avec{$r=\sqrt{x^2+y^2}$, $k=\sqrt{k_x^2+k_y^2}$ ; $J_0$, $J_1$ fonctions de Bessel ; signe $+$ : ondes en $\e^{\ii(\omega t-\vv k\cdot\vv r)}$. Diffraction à l'infini : $k_x=\frac{2\pi}{\lambda}\sin\theta_x$. Images : du noir au blanc, $\sqrt{\abs{\hat f}}$, pour montrer les taches faibles.}
+  \dessin[.62\linewidth]{Mathématiques/fourier_deux_dimensions}
+  \voir{fourier-signe, diffraction-fraunhofer, diffraction-lentille-fourier, fourier-airy}
+  \motscles{ouverture, diffraction, rectangle, disque, fréquence spatiale, 2D}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-2d-regles}{Règles en deux dimensions}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Fonction}{Transformée}{}
+  \ligne{Variables séparées}{f(x)\,g(y)}{\hat f(k_x)\;\hat g(k_y)}{}
+  \ligne{Translation}{f(\vv r-\vv{r_0})}{\e^{+\ii\vv k\cdot\vv{r_0}}\,\hat f(\vv k)}{}
+  \ligne{Dilatation}{f(ax,by)}{\frac{1}{\abs{ab}}\,\hat f\left(\frac{k_x}{a},\frac{k_y}{b}\right)}{}
+  \ligne{Rotation d'angle alpha}{f\text{ tournée de }\alpha}{\hat f\text{ tournée de }\alpha}{}
+  \ligne{Gradient}{\grad f}{-\ii\,\vv k\,\hat f(\vv k)}{}
+  \ligne{Laplacien}{\lap f}{-k^2\,\hat f(\vv k)}{}
+  \ligne{Parseval}{\iint\abs{f}^2\,\dd x\,\dd y}{\frac{1}{4\pi^2}\iint\abs{\hat f}^2\,\dd k_x\,\dd k_y}{}
+  \texte{Translater une ouverture ne change que la phase, donc pas l'éclairement. L'allonger selon $x$ resserre la figure selon $x$.}
+  \condition{convention d'espace, exposant $+\ii\vv k\cdot\vv r$ ; avec l'exposant $-$, changer $\ii$ en $-\ii$.}
+  \voir{fourier-regles, fourier-2d-table}
+  \motscles{fréquences spatiales, séparable, rotation, laplacien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-hankel}{Transformée de Hankel}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Transformée de Hankel d'ordre $n$, et son inverse, de même forme :}
+  \formule{F_n(k)=\int_0^{+\infty}f(r)\,J_n(kr)\,r\,\dd r}
+  \formule{f(r)=\int_0^{+\infty}F_n(k)\,J_n(kr)\,k\,\dd k}
+  \texte{En deux dimensions, une fonction de $r$ seul a une transformée de Fourier qui ne dépend que de $k$ :}
+  \formule{\hat f(k)=2\pi\,F_0(k)=2\pi\int_0^{+\infty}f(r)\,J_0(kr)\,r\,\dd r}
+  \texte{Avec une dépendance angulaire, $f(r)\,\e^{\ii n\theta}$ donne, en exposant $+\ii\vv k\cdot\vv r$ :}
+  \formule{2\pi\,\ii^n\,\e^{\ii n\varphi}\,F_n(k)}
+  \condition{$\sqrt r\,f$ intégrable sur $]0\,;+\infty[$.}
+  \avec{$J_n$ fonction de Bessel, $n\in\N$ ; $\varphi$ angle polaire de $\vv k$.}
+  \voir{fourier-2d-table, fourier-airy, fourier-signe}
+  \motscles{Bessel, symétrie de révolution, radiale, J0}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-airy}{Disque et fonction d'Airy}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\frac{\mathcal{E}}{\mathcal{E}_0}=\left(\frac{2\,J_1(x)}{x}\right)^2}
+  \formule{x=kR=\frac{\pi\,d\,\sin\theta}{\lambda}}
+  \formule{\begin{array}{c|ccc}
+    \text{anneau sombre}&1&2&3\\ \hline
+    x&3{,}832&7{,}016&10{,}173\\
+    d\sin\theta/\lambda&1{,}220&2{,}233&3{,}238\\
+    \text{énergie dedans}&83{,}8\,\%&91{,}0\,\%&93{,}8\,\%
+  \end{array}}
+  \texte{Image : du noir au blanc, racine de $\abs{\hat f}$. Anneaux brillants : $1{,}75\,\%$ puis $0{,}42\,\%$ du centre. Largeur à mi-hauteur : $1{,}03\,\lambda/d$.}
+  \texte{Énergie dans le cercle $x$ :}
+  \formule{1-J_0^2(x)-J_1^2(x)}
+  \avec{$d=2R$ diamètre de l'ouverture, $\theta$ angle avec l'axe, $k=\frac{2\pi}{\lambda}\sin\theta$ composante transverse du vecteur d'onde ; $\mathcal{E}_0$ au centre.}
+  \dessin{Mathématiques/fourier_airy}
+  \voir{diffraction-airy, fourier-hankel, diffraction-rayleigh}
+  \motscles{Bessel, J1, pupille, tache d'Airy, énergie encerclée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-3d}{Fonctions radiales en trois dimensions}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\hat f(k)=\frac{4\pi}{k}\int_0^{+\infty}f(r)\,r\,\sin(kr)\,\dd r}
+  \formule{f(r)=\frac{1}{2\pi^2r}\int_0^{+\infty}\hat f(k)\,k\,\sin(kr)\,\dd k}
+  \colonnes{$f(r)$}{$\hat f(k)$}{Où}
+  \ligne{Potentiel de Coulomb}{\frac1r}{\frac{4\pi}{k^2}}{Équation de Poisson}
+  \ligne{Potentiel de Yukawa, écranté}{\frac{\e^{-\kappa r}}{r}}{\frac{4\pi}{k^2+\kappa^2}}{Debye, Yukawa}
+  \ligne{Exponentielle}{\e^{-r/a}}{\frac{8\pi\,a^3}{(1+k^2a^2)^2}}{Atome d'hydrogène}
+  \ligne{Boule de rayon R}{r<R}{\frac{4\pi R^3}{3}\cdot\frac{3\left(\sin x-x\cos x\right)}{x^3}}{$x=kR$ ; facteur de forme}
+  \ligne{Gaussienne}{\e^{-\frac{r^2}{2\sigma^2}}}{(2\pi\sigma^2)^{3/2}\,\e^{-\frac{\sigma^2k^2}{2}}}{}
+  \condition{$\kappa,a,R,\sigma>0$ ; $\frac1r$ est la limite $\kappa\to0$.}
+  \texte{Boule diffusante : intensité en $\hat f^2$. Premier zéro à $kR=4{,}49$ : le rayon se lit sur la figure.}
+  \dessin[.55\linewidth]{Mathématiques/fourier_boule}
+  \voir{fourier-hankel, electrostatique-poisson}
+  \motscles{Coulomb, Yukawa, facteur de forme, diffusion, 3D}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fourier-coupe-projection}{Théorème de la coupe centrale}
+  \nature{théorème}
+  \niveau{L3}
+  \formule{P(x)=\int_{-\infty}^{+\infty}f(x,y)\,\dd y\implies\hat P(k_x)=\hat f(k_x,0)}
+  \texte{La transformée d'une projection est une coupe de la transformée, par l'origine et sous le même angle. En tournant autour de l'objet, on relève tout le plan $(k_x,k_y)$, puis on inverse : c'est la tomographie.}
+  \dessin{Mathématiques/fourier_coupe_projection}
+  \voir{fourier-2d-regles}
+  \motscles{tomographie, scanner, Radon, projection}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transformée de Laplace}
+
+\begin{fiche}{laplace-table-fractions}{Laplace : fractions rationnelles}
+  \nature{formule}
+  \colonnes{$f(t)$, pour $t>0$}{$F(p)$}{Condition}
+  \ligne{Deux exponentielles}{\frac{\e^{-at}-\e^{-bt}}{b-a}}{\frac{1}{(p+a)(p+b)}}{$a\neq b$}
+  \ligne{Premier ordre et rampe, traînage}{t-\tau\left(1-\e^{-t/\tau}\right)}{\frac{1}{p^2\,(1+\tau p)}}{$\tau>0$}
+  \ligne{Échelon, deux constantes de temps}{1-g(t)}{\frac{1}{p\,(1+\tau_1p)(1+\tau_2p)}}{$\tau_1\neq\tau_2$}
+  \ligne{Échelon, second ordre critique}{1-\left(1+\frac t\tau\right)\e^{-t/\tau}}{\frac{1}{p\,(1+\tau p)^2}}{$\tau>0$}
+  \ligne{Échelon, second ordre pseudo-périodique}{1-\e^{-\xi\omega_0t}\,c(t)}{\frac{\omega_0^2}{p\left(p^2+2\,\xi\,\omega_0\,p+\omega_0^2\right)}}{$0<\xi<1$}
+  \ligne{Échelon, oscillateur sans perte}{1-\cos(\omega t)}{\frac{\omega^2}{p\left(p^2+\omega^2\right)}}{}
+  \ligne{Cosinus qui croît}{t\cos(\omega t)}{\frac{p^2-\omega^2}{\left(p^2+\omega^2\right)^2}}{}
+  \ligne{Sinus qui croît, résonance}{t\sin(\omega t)}{\frac{2\,\omega\,p}{\left(p^2+\omega^2\right)^2}}{}
+  \ligne{Double paire de pôles}{\sin(\omega t)-\omega t\cos(\omega t)}{\frac{2\,\omega^3}{\left(p^2+\omega^2\right)^2}}{}
+  \avec{$g(t)=\dfrac{\tau_1\,\e^{-t/\tau_1}-\tau_2\,\e^{-t/\tau_2}}{\tau_1-\tau_2}$ ; $c(t)=\cos(\omega t)+\frac{\xi}{\sqrt{1-\xi^2}}\sin(\omega t)$, $\omega=\omega_0\sqrt{1-\xi^2}$. Puissances, exponentielles, sinus et cosinus, amortis ou non : table des usuelles. Dessin : $b=3a$, $\tau_2=0{,}4\,\tau_1$ ; en tirets, asymptote ou enveloppe.}
+  \dessin[.7\linewidth]{Mathématiques/laplace_fractions}
+  \voir{equadiff-laplace-table, laplace-elements-simples}
+  \motscles{table, second ordre, réponse indicielle, résonance, original}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-table-retards}{Laplace : signaux retardés et périodiques}
+  \nature{formule}
+  \colonnes{Signal}{$F(p)$}{Description}
+  \ligne{Dirac retardé}{\delta(t-\tau)}{\e^{-\tau p}}{}
+  \ligne{Dérivées du Dirac}{\delta^{(n)}(t)}{p^n}{$n\in\N$}
+  \ligne{Échelon retardé}{u(t-\tau)}{\frac{\e^{-\tau p}}{p}}{}
+  \ligne{Porte, de zéro à tau}{u(t)-u(t-\tau)}{\frac{1-\e^{-\tau p}}{p}}{}
+  \ligne{Rampe retardée}{(t-\tau)\,u(t-\tau)}{\frac{\e^{-\tau p}}{p^2}}{}
+  \ligne{Peigne causal}{\sum_{n=0}^{+\infty}\delta(t-nT)}{\frac{1}{1-\e^{-Tp}}}{}
+  \ligne{Signal périodique quelconque}{f(t+T)=f(t)}{\frac{1}{1-\e^{-Tp}}\int_0^Tf(t)\,\e^{-pt}\,\dd t}{Une période suffit}
+  \ligne{Créneau entre zéro et E}{\text{Créneau }0,\ E}{\frac{E}{p\left(1+\e^{-Tp/2}\right)}}{$E$ sur $]0\,;\frac T2[$}
+  \ligne{Créneau symétrique}{\text{Créneau }\pm E}{\frac Ep\,\th\frac{Tp}{4}}{$E$, puis $-E$}
+  \ligne{Dent de scie}{\text{Dent de scie}}{\frac{E}{T\,p^2}-\frac{E\,\e^{-Tp}}{p\left(1-\e^{-Tp}\right)}}{$\frac{E\,t}{T}$ sur $]0\,;T[$}
+  \ligne{Redressement double alternance}{E\,\abs{\sin\omega t}}{\frac{E\,\omega}{p^2+\omega^2}\,\coth\frac{\pi p}{2\,\omega}}{}
+  \ligne{Redressement simple alternance}{E\,\max(\sin\omega t,0)}{\frac{E\,\omega}{\left(p^2+\omega^2\right)\left(1-\e^{-\pi p/\omega}\right)}}{}
+  \condition{signaux nuls pour $t<0$ ; $\tau\geq0$, $T>0$, $\omega>0$.}
+  \avec{sur le dessin, $\tau=T$ et $\omega=\frac{2\pi}{T}$ ; une flèche est un Dirac.}
+  \dessin[.7\linewidth]{Mathématiques/laplace_signaux}
+  \voir{equadiff-laplace-regles, technique-laplace-porte}
+  \motscles{retard, créneau, porte, périodique, redressement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-table-speciales}{Laplace : puissances réelles, diffusion, fonctions spéciales}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{$f(t)$, pour $t>0$}{$F(p)$}{Condition}
+  \ligne{Puissance réelle}{t^\alpha}{\frac{\Gamma(\alpha+1)}{p^{\alpha+1}}}{$\alpha>-1$}
+  \ligne{Inverse de la racine carrée}{\frac{1}{\sqrt t}}{\sqrt{\frac\pi p}}{}
+  \ligne{Racine carrée}{\sqrt t}{\frac{\sqrt\pi}{2\,p^{3/2}}}{}
+  \ligne{Diffusion, échelon à la paroi}{\operatorname{erfc}\frac{a}{2\sqrt t}}{\frac{\e^{-a\sqrt p}}{p}}{$a\geq0$}
+  \ligne{Diffusion, impulsion à la paroi}{\frac{a}{2\sqrt{\pi t^3}}\,\e^{-\frac{a^2}{4t}}}{\e^{-a\sqrt p}}{$a>0$}
+  \ligne{Diffusion, flux}{\frac{1}{\sqrt{\pi t}}\,\e^{-\frac{a^2}{4t}}}{\frac{\e^{-a\sqrt p}}{\sqrt p}}{$a\geq0$}
+  \ligne{Bessel J0}{J_0(at)}{\frac{1}{\sqrt{p^2+a^2}}}{}
+  \ligne{Logarithme}{\ln t}{-\frac{\ln p+\gamma}{p}}{$\gamma\approx0{,}577$, Euler}
+  \ligne{Sinus sur t}{\frac{\sin(\omega t)}{t}}{\arctan\frac\omega p}{}
+  \ligne{Différence d'exponentielles sur t}{\frac{\e^{-at}-\e^{-bt}}{t}}{\ln\frac{p+b}{p+a}}{$p>-a$ et $p>-b$}
+  \condition{$p>0$ réel, puis prolongement à $\operatorname{Re}p>0$ avec la racine de partie réelle positive.}
+  \avec{$\operatorname{erfc}$ fonction d'erreur complémentaire, $J_0$ fonction de Bessel. Sur le dessin, les trois lignes de diffusion : à la paroi l'échelon ou l'impulsion, plus loin un signal retardé et étalé.}
+  \dessin[.7\linewidth]{Mathématiques/laplace_diffusion}
+  \voir{equadiff-laplace-table, integrale-gamma-valeurs, integrale-fonction-erreur}
+  \motscles{racine de p, erfc, diffusion, gamma, Bessel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-regles-suite}{Laplace : autres règles de calcul}
+  \nature{formule}
+  \colonnes{Fonction}{Transformée}{Condition}
+  \ligne{Linéarité}{\alpha\,f(t)+\beta\,g(t)}{\alpha\,F(p)+\beta\,G(p)}{}
+  \ligne{Avance}{f(t+\tau)}{\e^{\tau p}\left(F(p)-\int_0^{\tau}f(t)\,\e^{-pt}\,\dd t\right)}{$\tau\geq0$}
+  \ligne{Division par t}{\frac{f(t)}{t}}{\int_p^{+\infty}F(q)\,\dd q}{$\frac{f(t)}{t}$ intégrable en $0$}
+  \ligne{Produit par un cosinus}{f(t)\cos(\omega_0t)}{\frac12\left[F(p-\ii\omega_0)+F(p+\ii\omega_0)\right]}{}
+  \ligne{Aire totale}{\int_0^{+\infty}f(t)\,\dd t}{F(0)}{$f$ intégrable}
+  \ligne{Dérivée, saut en zéro compris}{(f\,u)'}{p\,F(p)}{$(f\,u)'=f'\,u+f(0^+)\,\delta$}
+  \texte{Dérivée, primitive, retard, amortissement, convolution : table des règles. Attention, la transformée d'un produit n'est pas le produit des transformées.}
+  \voir{equadiff-laplace-regles, dirac-saut}
+  \motscles{avance, division par t, linéarité, saut initial}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-elements-simples}{Retour à l'original par éléments simples}
+  \nature{formule}
+  \colonnes{Pôle}{Terme de $F(p)$ et original}{Coefficient}
+  \ligne{Pôle simple}{\text{Simple, }a}{\frac{A}{p-a}\ \longrightarrow\ A\,\e^{at}}{$A=\dfrac{N(a)}{D'(a)}$}
+  \ligne{Pôle multiple}{\text{D'ordre }m}{\frac{A_k}{(p-a)^k}\ \longrightarrow\ A_k\,\frac{t^{k-1}}{(k-1)!}\,\e^{at}}{$1\leq k\leq m$, voir dessous}
+  \ligne{Deux pôles conjugués, forme réelle}{-a\pm\ii\omega}{\frac{B\,p+C}{(p+a)^2+\omega^2}\ \longrightarrow\ \e^{-at}\left(B\cos\omega t+\frac{C-aB}{\omega}\sin\omega t\right)}{Par identification}
+  \ligne{Deux pôles conjugués, forme complexe}{-a\pm\ii\omega}{\frac{A}{p+a-\ii\omega}+\frac{\overline A}{p+a+\ii\omega}\ \longrightarrow\ 2\,\abs{A}\,\e^{-at}\cos(\omega t+\arg A)}{$A$ comme un pôle simple}
+  \texte{Pôle d'ordre $m$ :}
+  \formule{A_k=\frac{1}{(m-k)!}\left[\frac{\dd^{\,m-k}}{\dd p^{\,m-k}}\left((p-a)^mF(p)\right)\right]_{p=a}}
+  \texte{Tous les pôles simples (formule de Heaviside) :}
+  \formule{f(t)=\sum_{k}\frac{N(p_k)}{D'(p_k)}\,\e^{p_kt}}
+  \condition{$F=\frac ND$ irréductible, degré de $N$ strictement inférieur à celui de $D$ ; sinon diviser d'abord, le quotient donne des $\delta^{(n)}$.}
+  \voir{equadiff-laplace-table, integrale-fraction-rationnelle, technique-laplace-pole-double}
+  \motscles{décomposition, pôle, résidu, Heaviside, transformée inverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-reponses}{Fonction de transfert et réponses}
+  \nature{formule}
+  \formule{\sum_{k=0}^{n}a_k\,s^{(k)}=\sum_{k=0}^{m}b_k\,e^{(k)}\implies H(p)=\frac{S(p)}{E(p)}=\frac{\displaystyle\sum_{k=0}^{m}b_k\,p^k}{\displaystyle\sum_{k=0}^{n}a_k\,p^k}}
+  \colonnes{Entrée $e(t)$}{Sortie $s(t)$, pour $t>0$}{Dans le domaine de Laplace}
+  \ligne{Entrée quelconque}{e(t)\,u(t)}{s(t)=\int_0^th(t-t')\,e(t')\,\dd t'}{$S(p)=H(p)\,E(p)$}
+  \ligne{Impulsion}{\delta(t)}{s(t)=h(t)}{$S(p)=H(p)$ ; réponse impulsionnelle}
+  \ligne{Échelon}{u(t)}{s(t)=\int_0^th(t')\,\dd t'}{$S(p)=\frac{H(p)}{p}$ ; réponse indicielle, tend vers $H(0)$}
+  \ligne{Rampe}{t\,u(t)}{s(t)=\int_0^t(t-t')\,h(t')\,\dd t'}{$S(p)=\frac{H(p)}{p^2}$}
+  \ligne{Sinusoïde, régime établi}{\cos(\omega t)}{s(t)=\abs{H(\ii\omega)}\,\cos\big(\omega t+\arg H(\ii\omega)\big)}{Réponse en fréquence}
+  \condition{système linéaire invariant, au repos avant $t=0$ : conditions initiales nulles. Stable, pour la limite et le régime établi.}
+  \voir{fourier-convolution, elec-ordre-filtre, laplace-poles, laplace-circuits}
+  \motscles{transmittance, réponse impulsionnelle, réponse indicielle, système linéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-circuits}{Circuits en Laplace, conditions initiales comprises}
+  \nature{formule}
+  \colonnes{Dipôle}{Tension $U(p)$, convention récepteur}{Équivalent}
+  \ligne{Résistance}{R}{U=R\,I}{}
+  \ligne{Condensateur}{C}{U=\frac{I}{C\,p}+\frac{u(0)}{p}}{Échelon de tension $u(0)$ en série}
+  \ligne{Bobine}{L}{U=L\,p\,I-L\,i(0)}{Impulsion de tension d'aire $-L\,i(0)$ en série}
+  \ligne{Bobines couplées}{L_1,\ M}{U_1=L_1\,p\,I_1+M\,p\,I_2-L_1\,i_1(0)-M\,i_2(0)}{}
+  \texte{Avec des conditions initiales nulles, les lois du régime sinusoïdal s'écrivent telles quelles, $\ii\omega$ remplacé par $p$ : associations, ponts diviseurs, Thévenin, Millman.}
+  \avec{$u(0)$ et $i(0)$ valeurs à $t=0$, continues pour le condensateur et la bobine.}
+  \voir{elec-impedances, elec-continuite, laplace-reponses}
+  \motscles{impédance opérationnelle, transitoire, RLC, condition initiale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-fourier}{De Laplace à Fourier}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Cas}{Relation}{Condition}
+  \ligne{Signal causal qui s'éteint}{}{\hat f(\omega)=F(\ii\omega)}{Abscisse de convergence $<0$}
+  \ligne{Signal causal quelconque}{}{F(a+\ii\omega)=\int_{-\infty}^{+\infty}f(t)\,\e^{-at}\,\e^{-\ii\omega t}\,\dd t}{$a$ plus grand que l'abscisse : Fourier de $f(t)\,\e^{-at}$}
+  \ligne{Pôles simples sur l'axe imaginaire}{}{\hat f(\omega)=\operatorname{vp}F(\ii\omega)+\pi\sum_{k}A_k\,\delta(\omega-\omega_k)}{$F$ de résidu $A_k$ en $\ii\omega_k$, autres pôles à gauche}
+  \texte{Exemple, l'échelon : $F(p)=\frac1p$ et $\hat u(\omega)=\pi\,\delta(\omega)+\operatorname{vp}\frac{1}{\ii\omega}$. Remplacer $p$ par $\ii\omega$ sans regarder les pôles perd le Dirac.}
+  \texte{Un pôle à droite : pas de transformée de Fourier.}
+  \voir{fourier-table-distributions, laplace-abscisse}
+  \motscles{p égale i oméga, axe imaginaire, réponse en fréquence, régime sinusoïdal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-inverse}{Transformée de Laplace inverse}
+  \nature{formule}
+  \niveau{L3}
+  \formule{f(t)=\frac{1}{2\ii\pi}\int_{c-\ii\infty}^{c+\ii\infty}F(p)\,\e^{pt}\,\dd p}
+  \texte{Pour $t>0$, fermer le chemin à gauche ; reste la somme des résidus :}
+  \formule{f(t)=\sum_{k}\operatorname{Res}\left(F(p)\,\e^{pt},\,p_k\right)}
+  \condition{$c$ à droite de tous les pôles $p_k$ ; $F(p)\to0$ quand $\abs{p}\to+\infty$.}
+  \texte{Pour $t<0$, fermer à droite : aucun pôle, $f=0$. En pratique, la table et les éléments simples suffisent presque toujours.}
+  \dessin{Mathématiques/laplace_bromwich}
+  \voir{laplace-elements-simples}
+  \motscles{Bromwich, Mellin, résidus, intégrale complexe, original}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-valeur-finale}{Valeur finale, et sa condition}
+  \nature{théorème}
+  \formule{\lim_{t\to+\infty}f(t)=\lim_{p\to0}p\,F(p)}
+  \condition{tous les pôles de $p\,F(p)$ ont une partie réelle strictement négative. À vérifier d'abord : le calcul donne sinon un résultat faux.}
+  \colonnes{$F(p)$}{$\lim_{p\to0}p\,F(p)$}{Ce que fait $f$}
+  \ligne{Premier ordre}{\frac{1}{p\,(1+\tau p)}}{1}{Juste : $1-\e^{-t/\tau}\to1$}
+  \ligne{Sinus}{\frac{\omega}{p^2+\omega^2}}{0}{Faux : $\sin(\omega t)$ n'a pas de limite}
+  \ligne{Exponentielle croissante}{\frac{1}{p-1}}{0}{Faux : $\e^{t}\to+\infty$}
+  \texte{Valeur initiale : $f(0^+)=\lim_{p\to+\infty}p\,F(p)$, sans condition de stabilité, si le degré du numérateur est strictement inférieur à celui du dénominateur.}
+  \voir{equadiff-laplace-regles, laplace-stabilite}
+  \motscles{régime permanent, limite, erreur statique, valeur initiale, piège}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-stabilite}{Stabilité et pôles}
+  \nature{théorème}
+  \formule{\text{stable}\iff\int_0^{+\infty}\abs{h(t)}\,\dd t<+\infty\iff\operatorname{Re}(p_k)<0\ \text{ pour tout pôle }p_k}
+  \texte{Stable : toute entrée bornée donne une sortie bornée. Un seul pôle à droite, ou sur l'axe imaginaire, suffit à perdre la stabilité.}
+  \texte{Exemple : l'intégrateur $\frac1p$ transforme l'échelon, borné, en rampe.}
+  \condition{$H$ fraction rationnelle irréductible, degré du numérateur au plus égal à celui du dénominateur ; un Dirac dans $h$ compte pour son aire.}
+  \texte{Ne jamais simplifier un pôle instable par un zéro : le mode reste dans le système.}
+  \voir{laplace-poles, elec-stabilite}
+  \motscles{EBSB, entrée bornée sortie bornée, demi-plan gauche, divergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-poles}{Place des pôles et allure de la réponse}
+  \nature{propriété}
+  \colonnes{Pôle}{Terme de la réponse}{Allure}
+  \ligne{Réel négatif}{-\frac1\tau}{\e^{-t/\tau}}{S'éteint en $3\,\tau$, à $5\,\%$}
+  \ligne{Deux conjugués à gauche}{-a\pm\ii\omega}{\e^{-at}\cos(\omega t+\varphi)}{Oscille et s'éteint}
+  \ligne{Deux imaginaires conjugués}{\pm\ii\omega}{\cos(\omega t+\varphi)}{Oscille sans fin}
+  \ligne{Zéro}{0}{1}{Constante}
+  \ligne{Réel positif}{a>0}{\e^{at}}{Diverge}
+  \ligne{Pôle double}{\text{Double}}{(A+B\,t)\,\e^{p_1t}}{Diverge si $\operatorname{Re}p_1\geq0$}
+  \texte{Le dessin montre le demi-plan supérieur ; chaque pôle complexe a son conjugué au-dessous. Distance à l'axe vertical : rapidité. Distance à l'axe horizontal : pulsation. Les pôles les plus proches de l'axe imaginaire, dits dominants, fixent la durée du transitoire. Les zéros de $H$ changent les coefficients, pas les exponentielles.}
+  \avec{second ordre : $p=-\xi\omega_0\pm\ii\,\omega_0\sqrt{1-\xi^2}$, à la distance $\omega_0$ de l'origine, $\cos\psi=\xi$ avec $\psi$ l'angle depuis l'axe réel négatif.}
+  \dessin[.6\linewidth]{Mathématiques/laplace_poles}
+  \voir{equadiff-regimes, laplace-stabilite}
+  \motscles{plan complexe, pôle dominant, mode, amortissement, transitoire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{laplace-abscisse}{Abscisse de convergence}
+  \nature{définition}
+  \texte{Plus petit réel $\sigma_0$ tel que l'intégrale converge absolument pour $\operatorname{Re}(p)>\sigma_0$. Domaine : un demi-plan. $F$ y est dérivable à tout ordre.}
+  \formule{\int_0^{+\infty}\abs{f(t)}\,\e^{-\sigma t}\,\dd t\ \begin{cases}\text{converge}&\sigma>\sigma_0\\\text{diverge}&\sigma<\sigma_0\end{cases}}
+  \formule{\begin{array}{c|ccccc}
+    f&\e^{at}&t^n&\cos\omega t&\Pi&\e^{t^2}\\ \hline
+    \sigma_0&a&0&0&-\infty&+\infty
+  \end{array}}
+  \texte{Fraction rationnelle : $\sigma_0$ est la partie réelle du pôle le plus à droite. $\Pi$ : signal de durée finie. $\e^{t^2}$ n'a pas de transformée.}
+  \dessin{Mathématiques/laplace_abscisse}
+  \voir{equadiff-laplace, laplace-fourier}
+  \motscles{domaine de convergence, demi-plan, ordre exponentiel}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transformée en z}
+
+\begin{fiche}{z-table}{Transformées en z usuelles}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{$x_n$, pour $n\geq0$}{$X(z)$}{Converge si}
+  \ligne{Impulsion}{1,\,0,\,0,\dots}{1}{Partout}
+  \ligne{Impulsion retardée de k}{1\text{ en }n=k}{z^{-k}}{$z\neq0$}
+  \ligne{Échelon}{1}{\frac{z}{z-1}}{$\abs{z}>1$}
+  \ligne{Rampe}{n}{\frac{z}{(z-1)^2}}{$\abs{z}>1$}
+  \ligne{Parabole}{n^2}{\frac{z\,(z+1)}{(z-1)^3}}{$\abs{z}>1$}
+  \ligne{Suite géométrique}{a^n}{\frac{z}{z-a}}{$\abs{z}>\abs{a}$}
+  \ligne{Exponentielle échantillonnée}{\e^{-n\,T_e/\tau}}{\frac{z}{z-\e^{-T_e/\tau}}}{$\abs{z}>\e^{-T_e/\tau}$}
+  \ligne{Rampe et suite géométrique}{n\,a^n}{\frac{a\,z}{(z-a)^2}}{$\abs{z}>\abs{a}$}
+  \ligne{Cosinus amorti}{a^n\cos(n\theta)}{\frac{z\,(z-a\cos\theta)}{z^2-2\,a\,z\cos\theta+a^2}}{$\abs{z}>\abs{a}$}
+  \ligne{Sinus amorti}{a^n\sin(n\theta)}{\frac{a\,z\sin\theta}{z^2-2\,a\,z\cos\theta+a^2}}{$\abs{z}>\abs{a}$}
+  \ligne{Exponentielle}{\frac{a^n}{n!}}{\e^{a/z}}{$z\neq0$}
+  \avec{cosinus et sinus purs : $a=1$, $\theta=\omega T_e$.}
+  \voir{z-definition, dse-usuels}
+  \motscles{table, suite, échantillonné, numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{z-regles}{Règles de la transformée en z}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Suite}{Transformée}{Condition}
+  \ligne{Linéarité}{\alpha\,x_n+\beta\,y_n}{\alpha\,X(z)+\beta\,Y(z)}{}
+  \ligne{Retard}{x_{n-k}}{z^{-k}\,X(z)}{$x_n=0$ pour $n<0$}
+  \ligne{Avance d'un pas}{x_{n+1}}{z\,X(z)-z\,x_0}{}
+  \ligne{Avance de k pas}{x_{n+k}}{z^k\,X(z)-\sum_{i=0}^{k-1}z^{k-i}\,x_i}{$k\geq1$}
+  \ligne{Multiplication par une suite géométrique}{a^n\,x_n}{X\left(\frac za\right)}{$a\neq0$}
+  \ligne{Multiplication par n}{n\,x_n}{-z\,X'(z)}{}
+  \ligne{Convolution}{\sum_{k=0}^{n}x_k\,y_{n-k}}{X(z)\,Y(z)}{}
+  \ligne{Somme partielle}{\sum_{k=0}^{n}x_k}{\frac{z}{z-1}\,X(z)}{}
+  \ligne{Valeur initiale}{x_0}{\lim_{\abs{z}\to+\infty}X(z)}{}
+  \ligne{Valeur finale}{\lim_{n\to+\infty}x_n}{\lim_{z\to1}(z-1)\,X(z)}{Pôles de $(z-1)X$ de module $<1$}
+  \voir{serie-produit-cauchy, equadiff-laplace-regles}
+  \motscles{retard, équation aux différences, valeur finale, filtre numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{z-laplace}{De $p$ à $z$}
+  \nature{formule}
+  \niveau{L3}
+  \formule{z=\e^{p\,T_e}}
+  \formule{X(\e^{p\,T_e})=\sum_{n=0}^{+\infty}f(nT_e)\,\e^{-n\,p\,T_e}}
+  \texte{Demi-plan gauche : disque unité. Axe imaginaire : cercle unité, parcouru une fois par bande de largeur $\omega_e$. Approcher $p$ dans un filtre analogique :}
+  \formule{p\approx\frac{z-1}{T_e}\quad\text{Euler, en avant}}
+  \formule{p\approx\frac{z-1}{T_e\,z}\quad\text{Euler, en arrière}}
+  \formule{p\approx\frac{2}{T_e}\,\frac{z-1}{z+1}\quad\text{Tustin, trapèzes}}
+  \texte{Un filtre stable le reste avec les deux dernières, pas toujours avec la première. Tustin déforme les fréquences : $\omega_a=\frac{2}{T_e}\tan\frac{\omega T_e}{2}$.}
+  \avec{$T_e$ période d'échantillonnage, $\omega_e=\frac{2\pi}{T_e}$ ; le filtre numérique fait à $\omega$ ce que l'analogique fait à $\omega_a$.}
+  \dessin{Mathématiques/z_plan}
+  \voir{echantillonnage-spectre, laplace-poles}
+  \motscles{Tustin, bilinéaire, Euler, discrétisation, cercle unité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{z-stabilite}{Stabilité d'un filtre numérique}
+  \nature{théorème}
+  \niveau{L3}
+  \formule{\text{stable}\iff\abs{z_k}<1\ \text{ pour tout pôle }z_k\text{ de }H(z)}
+  \texte{De l'équation de récurrence à la fonction de transfert, conditions initiales nulles :}
+  \formule{\sum_{k=0}^{N}a_k\,s_{n-k}=\sum_{k=0}^{M}b_k\,e_{n-k}\implies H(z)=\frac{\displaystyle\sum_{k=0}^{M}b_k\,z^{-k}}{\displaystyle\sum_{k=0}^{N}a_k\,z^{-k}}}
+  \texte{Réponse en fréquence : $H(\e^{\ii\omega T_e})$, de période $\omega_e$. Sans rebouclage ($a_k=0$ pour $k\geq1$), le filtre est toujours stable.}
+  \condition{$H$ irréductible, système causal.}
+  \avec{sur le dessin, la suite $\operatorname{Re}(z_k^n)$ que donne chaque pôle $z_k$ ; demi-plan supérieur seul, chaque pôle complexe a son conjugué au-dessous.}
+  \dessin{Mathématiques/z_poles}
+  \voir{z-laplace, laplace-stabilite, technique-z-filtre}
+  \motscles{cercle unité, RIF, RII, récurrence, pôle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{z-definition}{Transformée en z}
+  \nature{définition}
+  \niveau{L3}
+  \formule{X(z)=\sum_{n=0}^{+\infty}x_n\,z^{-n}}
+  \condition{$\abs{z}>\rho$, où $\frac1\rho$ est le rayon de convergence de $\sum x_n\,w^n$ ($w=\frac1z$).}
+  \texte{C'est, pour une suite, ce que Laplace est pour une fonction. Retour : éléments simples de $\frac{X(z)}{z}$ et table, division suivant les puissances de $z^{-1}$, ou}
+  \formule{x_n=\frac{1}{2\ii\pi}\oint X(z)\,z^{n-1}\,\dd z}
+  \avec{cercle parcouru une fois dans le sens direct, de rayon plus grand que $\rho$. Les mathématiciens écrivent plutôt $\sum x_n\,z^n$, la série génératrice.}
+  \voir{z-table, serie-entiere-disque}
+  \motscles{suite causale, série génératrice, signal numérique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-fourier-deriver}{Transformée d'un signal en morceaux de droites}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Dériver jusqu'à ne plus avoir que des Dirac, transformer, puis diviser par $(\ii\omega)^n$. Aucune intégrale. Le triangle $\Lambda_T$ :}
+  \formule{\Lambda_T''(t)=\frac1T\left[\delta(t+T)-2\,\delta(t)+\delta(t-T)\right]}
+  \formule{(\ii\omega)^2\,\hat\Lambda_T=\frac1T\left(\e^{\ii\omega T}-2+\e^{-\ii\omega T}\right)=-\frac4T\sin^2\frac{\omega T}{2}}
+  \formule{\hat\Lambda_T(\omega)=\frac{4}{\omega^2T}\sin^2\frac{\omega T}{2}=T\operatorname{sinc}^2\frac{\omega T}{2}}
+  \texte{Même méthode pour les $c_n$ d'un signal périodique, avec $\ii n\omega$, $n\neq0$.}
+  \condition{signal de durée finie ; sinon un $\delta(\omega)$ peut manquer.}
+  \dessin{Mathématiques/fourier_deriver_triangle}
+  \voir{dirac-saut, fourier-regles}
+  \motscles{triangle, trapèze, dériver deux fois, astuce}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fourier-gaussienne}{Transformée d'une gaussienne}
+  \nature{méthode}
+  \texte{Trouver l'équation différentielle de $\hat f$. Avec $f(t)=\e^{-at^2}$, on a $f'=-2a\,t\,f$ ; transformer les deux membres :}
+  \formule{\ii\omega\,\hat f=-2a\,\ii\,\hat f'\implies\hat f'=-\frac{\omega}{2a}\,\hat f}
+  \formule{\hat f(\omega)=\hat f(0)\,\e^{-\frac{\omega^2}{4a}}=\sqrt{\frac\pi a}\;\e^{-\frac{\omega^2}{4a}}}
+  \texte{La constante est l'aire de $f$, l'intégrale de Gauss.}
+  \voir{integrale-gauss, fourier-table-decroissantes}
+  \motscles{équation différentielle, dériver sous l'intégrale, intégrale de Gauss}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fourier-motif}{Motif répété : forme et structure}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Écrire l'objet comme un motif convolué par des Dirac : la transformée est un produit. $N$ motifs au pas $a$, centrés :}
+  \formule{f(x)=\sum_{m=0}^{N-1}f_0(x-x_m)}
+  \formule{x_m=\left(m-\tfrac{N-1}{2}\right)a}
+  \formule{\hat f(k)=\underbrace{\hat f_0(k)}_{\text{forme}}\;\underbrace{\frac{\sin(N\,ka/2)}{\sin(ka/2)}}_{\text{structure}}}
+  \texte{$N=2$ : $2\cos\frac{ka}{2}$, les franges d'Young. La structure fixe la place des pics, la forme leur hauteur. Un pic manque quand la forme s'annule : largeur $b$ et pas $a=4b$, l'ordre $4$ a disparu.}
+  \avec{ci-contre : $N=6$, fentes de largeur $b=a/4$.}
+  \dessin{Mathématiques/fourier_motif}
+  \voir{reseau-eclairement, young-eclairement, fourier-convolution}
+  \motscles{réseau, facteur de forme, facteur de structure, ordre manquant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fourier-train-onde}{Spectre d'un train d'onde}
+  \nature{méthode}
+  \texte{Reconnaître le produit d'une enveloppe et d'une porteuse : le spectre de l'enveloppe se recopie autour de $\pm\omega_0$.}
+  \formule{f(t)=\Pi_T(t)\cos(\omega_0t)}
+  \formule{\hat f(\omega)=\frac T2\left[\operatorname{sinc}\frac{(\omega-\omega_0)\,T}{2}+\operatorname{sinc}\frac{(\omega+\omega_0)\,T}{2}\right]}
+  \texte{Largeur entre les zéros qui encadrent $\nu_0$ : $\frac2T$ ; à mi-hauteur en intensité : $\frac{0{,}89}{T}$. Une vibration de durée finie n'est jamais monochromatique.}
+  \avec{ci-contre : dix périodes, $\nu_0T=10$.}
+  \dessin{Mathématiques/fourier_train_onde}
+  \voir{fourier-regles, coherence-longueur}
+  \motscles{sinusoïde tronquée, porteuse, enveloppe, largeur de raie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fourier-parseval}{Calculer une intégrale par Parseval}
+  \nature{méthode}
+  \texte{Lire l'intégrande comme le carré d'une transformée connue, puis intégrer de l'autre côté. Avec la porte $\Pi_2$, de transformée $2\operatorname{sinc}\omega$ :}
+  \formule{\int_{-\infty}^{+\infty}4\operatorname{sinc}^2\omega\,\dd\omega=2\pi\int_{-1}^{1}\dd t=4\pi\implies\int_{-\infty}^{+\infty}\frac{\sin^2x}{x^2}\,\dd x=\pi}
+  \texte{Avec $\e^{-a\abs{t}}$, de transformée $\frac{2a}{a^2+\omega^2}$ :}
+  \formule{\int_{-\infty}^{+\infty}\frac{\dd x}{(x^2+a^2)^2}=\frac{2\pi}{4a^2}\int_{-\infty}^{+\infty}\e^{-2a\abs{t}}\,\dd t=\frac{\pi}{2\,a^3}}
+  \texte{Un produit de deux transformées différentes se traite de même, avec la seconde égalité.}
+  \voir{fourier-parseval, integrale-valeurs}
+  \motscles{Plancherel, sinus cardinal au carré, lorentzienne au carré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fourier-diffusion}{Résoudre une équation aux dérivées partielles par Fourier}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Transformer en $x$ : dériver devient multiplier, il reste une équation en $t$ pour chaque $k$. La diffusion, $T(x,0)=T_0(x)$ :}
+  \formule{\frac{\dpar T}{\dpar t}=D\,\frac{\dpar^2T}{\dpar x^2}\implies\frac{\dpar\hat T}{\dpar t}=-D\,k^2\,\hat T\implies\hat T(k,t)=\hat T_0(k)\,\e^{-Dk^2t}}
+  \texte{Revenir : le produit devient une convolution par une gaussienne.}
+  \formule{T(x,t)=\int_{-\infty}^{+\infty}T_0(s)\;\frac{\e^{-\frac{(x-s)^2}{4Dt}}}{\sqrt{4\pi Dt}}\,\dd s}
+  \texte{Les petits détails, $k$ grand, s'effacent les premiers. Même démarche : onde libre en mécanique quantique, faisceau dans l'approximation paraxiale.}
+  \condition{milieu infini, sans bord.}
+  \voir{transfert-gaussienne, technique-laplace-diffusion}
+  \motscles{équation de la chaleur, diffusion, noyau gaussien, propagateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-fourier-lire-fft}{Lire le résultat d'une FFT}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{\textbf{1.} Axe : pas $\delta\nu=\frac{f_e}{N}$, l'inverse de la durée. \textbf{2.} La seconde moitié du tableau contient les fréquences négatives : la remettre devant (fftshift), ou l'ignorer si le signal est réel. \textbf{3.} Amplitudes :}
+  \formule{\text{moyenne}=\frac{X_0}{N\,G}}
+  \formule{\text{amplitude d'une raie}=\frac{2\,\abs{X_k}}{N\,G}\qquad0<k<\tfrac N2}
+  \texte{\textbf{4.} Raie étalée : la durée n'est pas un multiple de la période. Allonger, ou fenêtrer. \textbf{5.} Raie qui se déplace quand $f_e$ change : repliement.}
+  \avec{$G$ moyenne de la fenêtre : $1$ rectangle, $0{,}5$ Hann, $0{,}54$ Hamming, $0{,}42$ Blackman.}
+  \texte{Compléter par des zéros affine le tracé, pas la résolution : elle reste l'inverse de la durée. Exemple : $f_e=10\ \mathrm{kHz}$ et $N=1000$ donnent $0{,}1\ \mathrm s$ de signal, un point tous les $10\ \mathrm{Hz}$, jusqu'à $5\ \mathrm{kHz}$.}
+  \voir{fourier-discrete, elec-numerisation, elec-shannon}
+  \motscles{fft, fftshift, amplitude, zero padding, NumPy, MATLAB}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laplace-pole-double}{Décomposer avec un pôle double}
+  \nature{méthode}
+  \texte{Masquer chaque facteur pour les coefficients dominants, puis une valeur de $p$ ou la limite de $p\,F(p)$ pour le dernier.}
+  \formule{F(p)=\frac{p+3}{(p+1)(p+2)^2}=\frac{A}{p+1}+\frac{B}{p+2}+\frac{C}{(p+2)^2}}
+  \formule{A=\frac{-1+3}{(-1+2)^2}=2}
+  \formule{C=\frac{-2+3}{-2+1}=-1}
+  \texte{$p\,F(p)\to0$ à l'infini : $A+B=0$, donc $B=-2$. Original :}
+  \formule{f(t)=2\,\e^{-t}-2\,\e^{-2t}-t\,\e^{-2t}}
+  \texte{Contrôle : $f(0^+)=0$, comme $\lim p\,F(p)$.}
+  \voir{laplace-elements-simples}
+  \motscles{éléments simples, cacher le facteur, pôle multiple, identification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laplace-conditions-initiales}{Équation du second ordre et conditions initiales}
+  \nature{méthode}
+  \texte{Les conditions initiales entrent dès la transformation : ni solution particulière, ni constantes à la fin. $y''+4y'+3y=3$, $y(0)=2$, $y'(0)=0$ :}
+  \formule{(p^2+4p+3)\,Y=\frac3p+2p+8}
+  \formule{Y=\frac{2p^2+8p+3}{p\,(p+1)(p+3)}=\frac1p+\frac{3/2}{p+1}-\frac{1/2}{p+3}}
+  \formule{y(t)=1+\frac32\,\e^{-t}-\frac12\,\e^{-3t}}
+  \texte{Contrôle : $y(0)=2$, $y'(0)=0$, limite $1$. Système d'équations : transformer chacune, puis résoudre un système linéaire en $X(p)$, $Y(p)$.}
+  \voir{equadiff-laplace-exemple, equadiff-laplace-regles}
+  \motscles{problème de Cauchy, calcul opérationnel, régime libre, régime forcé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laplace-porte}{Réponse à une impulsion rectangulaire}
+  \nature{méthode}
+  \texte{Une porte est la différence de deux échelons décalés : la sortie est la différence de deux réponses décalées. Circuit RC, porte de hauteur $E$ et de durée $t_0$ :}
+  \formule{S(p)=\frac{1}{1+\tau p}\cdot E\,\frac{1-\e^{-t_0p}}{p}}
+  \formule{s(t)=E\left[g(t)-g(t-t_0)\right]}
+  \formule{g(t)=\left(1-\e^{-t/\tau}\right)u(t)}
+  \texte{Pour $t>t_0$ :}
+  \formule{s(t)=E\left(\e^{t_0/\tau}-1\right)\e^{-t/\tau}}
+  \texte{Même découpage pour toute entrée en escalier ou en rampes. Si $t_0\ll\tau$, seule compte l'aire $E\,t_0$ : la réponse est $\frac{E\,t_0}{\tau}\,\e^{-t/\tau}$.}
+  \avec{$\tau=RC$ ; ci-contre $t_0=2\,\tau$.}
+  \dessin{Mathématiques/laplace_porte}
+  \voir{laplace-table-retards, elec-premier-ordre}
+  \motscles{superposition, échelons décalés, RC, impulsion, retard}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laplace-resonance}{Oscillateur excité à sa pulsation propre}
+  \nature{méthode}
+  \texte{Un pôle double sur l'axe imaginaire donne une amplitude qui croît comme $t$. Au repos à $t=0$ :}
+  \formule{y''+\omega_0^2\,y=\cos(\omega_0t)\implies Y=\frac{p}{\left(p^2+\omega_0^2\right)^2}}
+  \formule{y(t)=\frac{t}{2\,\omega_0}\,\sin(\omega_0t)}
+  \texte{En cherchant une solution particulière $A\cos\omega_0t+B\sin\omega_0t$, on n'aurait rien trouvé. Avec un peu d'amortissement, l'amplitude se limite à $\frac{Q}{\omega_0^2}$.}
+  \dessin{Mathématiques/laplace_resonance}
+  \voir{laplace-table-fractions, laplace-poles}
+  \motscles{résonance, pôle double, croissance linéaire, battement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laplace-integrale}{Calculer une intégrale par Laplace}
+  \nature{méthode}
+  \texte{Diviser par $t$, c'est intégrer $F$ ; prendre $p=0$ :}
+  \formule{\int_0^{+\infty}\frac{f(t)}{t}\,\dd t=\int_0^{+\infty}F(p)\,\dd p}
+  \formule{\int_0^{+\infty}\frac{\sin t}{t}\,\dd t=\int_0^{+\infty}\frac{\dd p}{1+p^2}=\frac\pi2}
+  \formule{\int_0^{+\infty}\frac{\e^{-at}-\e^{-bt}}{t}\,\dd t=\int_0^{+\infty}\left(\frac{1}{p+a}-\frac{1}{p+b}\right)\dd p=\ln\frac ba}
+  \texte{Sans diviser, une intégrale contre une exponentielle se lit dans la table :}
+  \formule{\int_0^{+\infty}t\,\e^{-2t}\sin t\,\dd t=\left[\frac{2p}{(p^2+1)^2}\right]_{p=2}=\frac{4}{25}}
+  \condition{$a,b>0$ ; première intégrale convergente.}
+  \voir{laplace-regles-suite, integrale-valeurs}
+  \motscles{Dirichlet, Frullani, sinus cardinal, intégrale impropre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-laplace-diffusion}{Diffusion dans un milieu semi-infini par Laplace}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Transformer en $t$ quand le milieu a un bord et part du repos. Paroi portée de $T_0$ à $T_1$ à $t=0$, écart $\theta=T-T_0$ :}
+  \formule{D\,\frac{\dpar^2\theta}{\dpar x^2}=\frac{\dpar\theta}{\dpar t}\implies D\,\frac{\dd^2\Theta}{\dd x^2}=p\,\Theta}
+  \texte{Garder la solution qui s'éteint loin de la paroi, avec $\Theta(0,p)=\frac{T_1-T_0}{p}$ :}
+  \formule{\Theta(x,p)=\frac{T_1-T_0}{p}\,\e^{-x\sqrt{p/D}}\implies\theta(x,t)=(T_1-T_0)\,\operatorname{erfc}\frac{x}{2\sqrt{Dt}}}
+  \texte{Milieu sans bord : Fourier en $x$. Bord et durée : Laplace en $t$.}
+  \voir{laplace-table-speciales, transfert-face-imposee, technique-fourier-diffusion}
+  \motscles{erfc, mur semi-infini, choc thermique, racine de p}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-z-filtre}{Numériser un filtre du premier ordre}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Reprendre la solution exacte entre deux échantillons, l'entrée étant bloquée :}
+  \formule{s_n=a\,s_{n-1}+(1-a)\,e_{n-1}}
+  \formule{a=\e^{-T_e/\tau}}
+  \formule{H(z)=\frac{(1-a)\,z^{-1}}{1-a\,z^{-1}}=\frac{1-a}{z-a}}
+  \texte{Échelon d'entrée, $E(z)=\frac{z}{z-1}$ :}
+  \formule{S(z)=\frac{(1-a)\,z}{(z-1)(z-a)}=\frac{z}{z-1}-\frac{z}{z-a}}
+  \formule{s_n=1-a^n}
+  \texte{Ce sont exactement les valeurs de $1-\e^{-t/\tau}$ aux instants $nT_e$. Pôle $a$ entre $0$ et $1$ : toujours stable.}
+  \avec{ci-contre : $T_e=\tau/2$.}
+  \dessin{Mathématiques/z_filtre}
+  \voir{z-table, z-regles, elec-filtres-ordre-1}
+  \motscles{filtre numérique, moyenne glissante exponentielle, récurrence, RC}
+  \ajout
+\end{fiche}

@@ -1,0 +1,26 @@
+# built, or kept on the author's computer
+private/
+sandbox/
+AGENTS.md
+CLAUDE.md
+.claude/
+docs/checklist/
+src/content/
+sheets/aux/
+sheets/pdf/
+sheets/donnees/
+sheets/docs/*
+!sheets/docs/sections.json
+!sheets/docs/niveaux.json
+build/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pyc
+__pycache__/

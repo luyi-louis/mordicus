@@ -1,0 +1,335 @@
+\Formulaire{Physique}{Optique}{Interférences}
+
+\Rubrique{Cohérence et contraste}
+
+\begin{fiche}{coherence-degre-complexe}{Degré de cohérence}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Degré de cohérence}{}{\underline{\gamma}(\tau)=\frac{\left\langle\underline{s}(t+\tau)\,\underline{s}^*(t)\right\rangle}{\left\langle\abs{\underline{s}(t)}^2\right\rangle}}{$0\leq\abs{\underline{\gamma}}\leq1$}
+  \ligne{Éclairement}{}{\mathcal{E}=\mathcal{E}_1+\mathcal{E}_2+2\sqrt{\mathcal{E}_1\,\mathcal{E}_2}\ \operatorname{Re}\left[\underline{\gamma}(\tau)\right]}{}
+  \ligne{Contraste}{}{\Gamma=\frac{2\sqrt{\mathcal{E}_1\,\mathcal{E}_2}}{\mathcal{E}_1+\mathcal{E}_2}\,\abs{\underline{\gamma}(\tau)}}{}
+  \texte{$\abs{\underline{\gamma}}=1$ : ondes cohérentes. $\abs{\underline{\gamma}}=0$ : incohérentes, les éclairements s'ajoutent. Entre les deux : partiellement cohérentes.}
+  \avec{$\tau=\delta/c$ retard d'une onde sur l'autre, $\Gamma$ contraste ; moyennes sur le temps de réponse du détecteur.}
+  \voir{interference-fresnel, interference-contraste, coherence-longueur}
+  \motscles{autocorrélation, cohérence partielle, visibilité, gamma}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{coherence-profils-de-raie}{Contraste selon le profil de la raie}
+  \nature{formule}
+  \colonnes{Profil}{Contraste $\Gamma(\tau)$}{Durée $\tau_c$}
+  \ligne{Rectangle}{\text{Rectangle}}{\abs{\frac{\sin(\pi\,\Delta\nu\,\tau)}{\pi\,\Delta\nu\,\tau}}}{$1/\Delta\nu$}
+  \ligne{Gaussienne, effet Doppler}{\text{Gaussienne}}{\exp\left(-\frac{(\pi\,\Delta\nu\,\tau)^2}{4\ln2}\right)}{$0{,}66/\Delta\nu$}
+  \ligne{Lorentzienne, durée de vie ou chocs}{\text{Lorentzienne}}{\exp\left(-\pi\,\Delta\nu\,\abs{\tau}\right)}{$0{,}32/\Delta\nu$}
+  \texte{Raie élargie par l'effet Doppler : gaussienne. Par la durée de vie ou les chocs : lorentzienne. Le relevé du contraste distingue les deux.}
+  \condition{ondes de même éclairement.}
+  \avec{$\Delta\nu$ largeur de la raie à mi-hauteur, $\tau=\delta/c$ ; $\tau_c$ au sens de Wiener-Khintchine.}
+  \dessin{Physique/interference_profils_raie}
+  \voir{coherence-longueur, source-largeur-de-raie}
+  \motscles{sinus cardinal, gaussienne, lorentzienne, Doppler, contraste}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-polarisations}{Contraste et polarisation}
+  \nature{loi}
+  \niveau{L2}
+  \texte{Deux rectilignes dont les plans font l'angle $\beta$ :}
+  \formule{\mathcal{E}=\mathcal{E}_1+\mathcal{E}_2+2\sqrt{\mathcal{E}_1\,\mathcal{E}_2}\,\cos\beta\,\cos\varphi_{2/1}}
+  \texte{Lois de Fresnel et Arago : parallèles, elles interfèrent comme des ondes scalaires ; croisées, l'éclairement est uniforme. Croisées puis ramenées sur une même direction par un analyseur, elles interfèrent si elles viennent d'une même onde polarisée ; si elles viennent d'une lumière naturelle, non.}
+  \avec{$\varphi_{2/1}$ déphasage entre les deux ondes.}
+  \voir{interference-conditions, birefringence-montage}
+  \motscles{Fresnel-Arago, polarisations croisées, contraste nul}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{coherence-wiener-khintchine}{Théorème de Wiener-Khintchine}
+  \nature{théorème}
+  \niveau{M}
+  \texte{Le degré de cohérence est la transformée de Fourier du spectre normé.}
+  \formule{\underline{\gamma}(\tau)=\frac{\int_0^{+\infty}B(\nu)\,\e^{+\jj\,2\pi\nu\tau}\,\dd\nu}{\int_0^{+\infty}B(\nu)\,\dd\nu}}
+  \formule{\tau_c=\int_{-\infty}^{+\infty}\abs{\underline{\gamma}(\tau)}^2\,\dd\tau}
+  \texte{Spectre large, cohérence brève. Mesurer $\underline{\gamma}$ au Michelson donne le spectre.}
+  \avec{$B(\nu)$ densité spectrale de puissance, $\tau_c$ durée de cohérence. Convention $\e^{+\jj\omega t}$.}
+  \voir{coherence-profils-de-raie, michelson-spectroscopie-fourier}
+  \motscles{cohérence temporelle, transformée de Fourier, densité spectrale, durée de cohérence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{coherence-van-cittert-zernike}{Théorème de Van Cittert-Zernike}
+  \nature{théorème}
+  \niveau{M}
+  \texte{Loin d'une source incohérente, le contraste entre deux points distants de $a$ est le module de la transformée de Fourier de la brillance de la source.}
+  \formule{\Gamma=\frac{\abs{\iint B(\alpha,\beta)\,\e^{\,\jj\frac{2\pi}{\lambda_0}\,a\,\alpha}\,\dd\alpha\,\dd\beta}}{\iint B(\alpha,\beta)\,\dd\alpha\,\dd\beta}}
+  \colonnes{Source}{Contraste}{Premier zéro}
+  \ligne{Fente de largeur angulaire $\theta_s$}{\text{Fente}}{\abs{\frac{\sin u}{u}}}{$a=\dfrac{\lambda_0}{\theta_s}$}
+  \ligne{Disque de diamètre angulaire $\theta_s$}{\text{Disque}}{\abs{\frac{2\,J_1(u)}{u}}}{$a=1{,}22\,\dfrac{\lambda_0}{\theta_s}$}
+  \ligne{Deux points distants de $\theta_s$}{\text{Deux points}}{\abs{\cos u}}{$a=\dfrac{\lambda_0}{2\,\theta_s}$}
+  \condition{source plane monochromatique, petits angles.}
+  \avec{$u=\frac{\pi\,a\,\theta_s}{\lambda_0}$ ; $\alpha$, $\beta$ directions vues depuis les trous, $\alpha$ selon $a$ ; $B$ brillance ; $\theta_s$ diamètre angulaire de la source, ou écart des deux points.}
+  \dessin{Physique/interference_van_cittert}
+  \voir{interference-source-etendue, technique-diametre-etoile}
+  \motscles{cohérence spatiale, source étendue, aire de cohérence, étoile double}
+  \ajout
+\end{fiche}
+
+\Rubrique{Franges et teintes}
+
+\begin{fiche}{interference-teintes-de-newton}{Teintes de Newton}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{$\delta$}{Frange centrale noire}{Frange centrale blanche}
+  \ligne{Différence de marche 0 nm}{0}{\text{noir}}{blanc}
+  \ligne{Différence de marche 160 nm}{160\ \mathrm{nm}}{\text{gris bleu}}{blanc brunâtre}
+  \ligne{Différence de marche 260 nm}{260\ \mathrm{nm}}{\text{blanc}}{rouge vif}
+  \ligne{Différence de marche 330 nm}{330\ \mathrm{nm}}{\text{jaune}}{bleu}
+  \ligne{Différence de marche 430 nm}{430\ \mathrm{nm}}{\text{jaune brun}}{gris bleu}
+  \ligne{Différence de marche 505 nm}{505\ \mathrm{nm}}{\text{rouge orangé}}{vert bleuté}
+  \ligne{Différence de marche 565 nm}{565\ \mathrm{nm}}{\text{pourpre, teinte sensible}}{vert clair}
+  \ligne{Différence de marche 665 nm}{665\ \mathrm{nm}}{\text{bleu de ciel}}{orangé}
+  \ligne{Différence de marche 750 nm}{750\ \mathrm{nm}}{\text{vert}}{rouge carmin}
+  \ligne{Différence de marche 910 nm}{910\ \mathrm{nm}}{\text{jaune}}{indigo}
+  \ligne{Différence de marche 1100 nm}{1100\ \mathrm{nm}}{\text{violet foncé}}{vert}
+  \texte{Frange centrale \textbf{noire} : lame entre polariseurs croisés, lame mince par réflexion. \textbf{Blanche} : polariseurs parallèles, trous d'Young, lame mince par transmission. Les deux teintes d'une ligne sont complémentaires.}
+  \avec{$\delta$ sans compter la demi-longueur d'onde d'une réflexion ; éclairement en $\sin^2\frac{\pi\delta}{\lambda_0}$, ou en $\cos^2\frac{\pi\delta}{\lambda_0}$.}
+  \voir{birefringence-teinte-sensible, interference-lame-mince, michelson-coin-lumiere-blanche}
+  \motscles{échelle de Newton, couleurs interférentielles, lumière blanche, Michel-Lévy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-deux-sources}{Champ de deux sources ponctuelles}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Surfaces d'égale différence de marche $S_2M-S_1M$ : hyperboloïdes de foyers $S_1$ et $S_2$. Écran parallèle à $S_1S_2$ : franges presque droites. Écran perpendiculaire à $S_1S_2$ : anneaux, de rayons}
+  \formule{r_k\approx D\sqrt{\frac{2\,k\,\lambda_0}{a}}}
+  \condition{pour $r_k$ : centre brillant, $r_k\ll D$ et $a\ll D$.}
+  \avec{$a=S_1S_2$, $D$ distance à l'écran, $k$ rang de l'anneau brillant. Figure : $a=4\,\lambda$, décroissance en $1/r$ omise.}
+  \dessin{Physique/interference_deux_sources}
+  \voir{young-difference-de-marche, technique-depliage-michelson}
+  \motscles{hyperboloïdes, franges non localisées, anneaux, sources synchrones}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-bifente}{Franges d'une bifente}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\frac{\mathcal{E}}{\mathcal{E}_{\max}}=\left(\frac{\sin(\pi\,w\,u)}{\pi\,w\,u}\right)^2\cos^2(\pi\,a\,u)\qquad u=\frac{\sin\theta}{\lambda_0}}
+  \texte{Franges brillantes dans la tache centrale de diffraction :}
+  \formule{N=2\left\lceil\frac{a}{w}\right\rceil-1}
+  \texte{Si $\frac aw$ est entier, les ordres multiples de $\frac aw$ manquent : la frange tombe sur un zéro de la diffraction.}
+  \avec{$a$ distance des centres des fentes, $w$ leur largeur ; $\lceil x\rceil$ entier juste au-dessus de $x$, ou $x$ s'il est entier. Figure : $a=4\,w$, sept franges.}
+  \dessin{Physique/interference_bifente}
+  \voir{young-eclairement, diffraction-fente}
+  \motscles{fentes d'Young, ordres manquants, enveloppe, diffraction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-fizeau}{Coin d'air et contrôle de surface}
+  \nature{formule}
+  \niveau{L2}
+  \formule{i=\frac{\lambda_0}{2\,n\,\alpha}}
+  \formule{ h=\frac{d}{i}\,\frac{\lambda_0}{2\,n}}
+  \texte{Interféromètre de Fizeau : la surface à contrôler fait un petit angle avec un plan de référence. Chaque frange est une ligne d'égale épaisseur, comme une courbe de niveau ; un défaut de hauteur $h$ la décale de $d$. Un dixième de frange : $30\ \mathrm{nm}$ dans le visible.}
+  \condition{incidence normale, $\alpha$ petit.}
+  \avec{$\alpha$ angle du coin, en rad, $n$ indice du milieu entre les surfaces, $i$ interfrange. Figure : bosse de $\lambda_0/4$, $d=i/2$.}
+  \dessin{Physique/interference_fizeau}
+  \voir{michelson-coin-air, interference-anneaux-de-newton}
+  \motscles{égale épaisseur, planéité, défaut de surface, polissage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Interféromètres à deux ondes}
+
+\begin{fiche}{interferometre-mach-zehnder}{Interféromètre de Mach-Zehnder}
+  \nature{formule}
+  \formule{\mathcal{E}_A=\mathcal{E}_0\,\cos^2\frac{\varphi}{2}}
+  \formule{\mathcal{E}_B=\mathcal{E}_0\,\sin^2\frac{\varphi}{2}}
+  \texte{L'objet n'est traversé qu'une fois : $\delta=(n-1)\,L$. Les deux sorties sont complémentaires, leur somme est constante.}
+  \condition{séparatrices à moitié réfléchissantes, sans pertes ; bras égaux sans l'objet.}
+  \avec{$\varphi=\frac{2\pi}{\lambda_0}\,\delta$ ; $A$ sortie brillante quand les bras sont égaux ; $L$ longueur de l'objet, $n$ son indice.}
+  \dessin{Physique/interference_mach_zehnder}
+  \voir{michelson-lame-de-verre}
+  \motscles{deux sorties, modulateur, mesure d'indice, écoulement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interferometre-sagnac}{Interféromètre de Sagnac}
+  \nature{formule}
+  \formule{\delta=\frac{4\,N\,\mathcal{A}\,\Omega}{c}}
+  \formule{\varphi=\frac{8\pi\,N\,\mathcal{A}\,\Omega}{\lambda_0\,c}}
+  \texte{Deux ondes parcourent la même boucle en sens contraires. Si la boucle tourne, l'une rattrape la sortie, l'autre va à sa rencontre. L'écart ne dépend ni de la forme de la boucle, ni de l'indice du milieu. Rotation de la Terre, $1\ \mathrm{m^2}$ : $\delta=10^{-12}\ \mathrm m$, d'où les gyroscopes à longue fibre enroulée.}
+  \avec{$\mathcal{A}$ aire de la boucle projetée sur le plan normal à la rotation, $\Omega$ vitesse de rotation en $\mathrm{rad\cdot s^{-1}}$, $N$ nombre de tours.}
+  \dessin{Physique/interference_sagnac}
+  \motscles{gyroscope, fibre, gyromètre laser, rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-battement}{Battement de deux fréquences}
+  \nature{formule}
+  \formule{\mathcal{E}(t)=\mathcal{E}_1+\mathcal{E}_2+2\sqrt{\mathcal{E}_1\,\mathcal{E}_2}\,\cos\left(2\pi\,(\nu_2-\nu_1)\,t+\varphi_0\right)}
+  \texte{Le détecteur suit la différence des fréquences, jamais les fréquences optiques. Miroir qui avance à la vitesse $v$, par effet Doppler :}
+  \formule{\abs{\nu_2-\nu_1}=\frac{2\,v}{\lambda_0}}
+  \texte{$1\ \mathrm{mm\cdot s^{-1}}$ à 633 nm : $3{,}2\ \mathrm{kHz}$.}
+  \condition{$\abs{\nu_2-\nu_1}$ inférieur à la bande passante du détecteur.}
+  \avec{$\varphi_0$ déphasage à $t=0$.}
+  \voir{michelson-chariotage, interference-velocimetrie}
+  \motscles{hétérodyne, Doppler, lidar, détecteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-velocimetrie}{Vélocimétrie laser}
+  \nature{formule}
+  \formule{i=\frac{\lambda}{2\,\sin(\theta/2)}}
+  \formule{ f=\frac{v}{i}=\frac{2\,v\,\sin(\theta/2)}{\lambda}}
+  \texte{Deux faisceaux laser croisés dessinent des franges dans un fluide. Une particule qui les traverse diffuse une lumière modulée à la fréquence $f$. À 633 nm, $\theta=10^\circ$ : $275\ \mathrm{kHz}$ pour $1\ \mathrm{m\cdot s^{-1}}$.}
+  \avec{$\theta$ angle entre les faisceaux, $\lambda$ longueur d'onde dans le fluide, $v$ composante de la vitesse perpendiculaire aux franges.}
+  \dessin{Physique/interference_velocimetrie}
+  \voir{interference-ondes-planes, interference-battement}
+  \motscles{Doppler, LDV, vitesse d'un fluide, particules}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{interference-oct}{Tomographie par cohérence optique}
+  \nature{formule}
+  \niveau{M}
+  \formule{\Delta z=\frac{2\ln2}{\pi}\,\frac{\lambda_0^2}{n\,\Delta\lambda}}
+  \texte{Michelson éclairé par une source large, un tissu dans un bras : des franges n'apparaissent que pour la profondeur à égale distance du miroir de référence. Le déplacer balaye la profondeur. $\lambda_0=850\ \mathrm{nm}$, $\Delta\lambda=50\ \mathrm{nm}$ : $6{,}4\ \mu\mathrm m$ dans l'air.}
+  \condition{spectre gaussien.}
+  \avec{$\Delta z$ largeur à mi-hauteur de l'enveloppe des franges, en profondeur ; $\Delta\lambda$ largeur du spectre à mi-hauteur ; $n$ indice du tissu. Figure : deux interfaces, à 9 et $22\ \mu\mathrm m$, dans l'air.}
+  \dessin{Physique/interference_oct}
+  \voir{coherence-longueur, coherence-profils-de-raie}
+  \motscles{OCT, résolution axiale, source large, imagerie, rétine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{interference-holographie}{Holographie}
+  \nature{formule}
+  \niveau{M}
+  \texte{La plaque enregistre les franges entre l'onde $\underline{O}$ de l'objet et une onde de référence $\underline{R}$. Développée, elle a une transmittance proportionnelle à l'éclairement reçu ; éclairée par $\underline{R}$ seule, elle rend :}
+  \formule{\underline{R}\,\abs{\underline{R}+\underline{O}}^2=\underline{R}\left(\abs{\underline{R}}^2+\abs{\underline{O}}^2\right)+\abs{\underline{R}}^2\,\underline{O}+\underline{R}^2\,\underline{O}^*}
+  \texte{Le deuxième terme est l'onde de l'objet, avec sa phase : image virtuelle, en relief. Le troisième est une image réelle, dans une autre direction.}
+  \avec{amplitudes complexes sur la plaque ; $\underline{R}$ onde plane, $\abs{\underline{R}}$ uniforme.}
+  \dessin{Physique/interference_holographie}
+  \voir{interference-ondes-planes}
+  \motscles{hologramme, onde de référence, relief, restitution}
+  \ajout
+\end{fiche}
+
+\Rubrique{Fabry-Perot}
+
+\begin{fiche}{fabry-perot-miroirs-reels}{Fabry-Perot à miroirs réels}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Miroirs différents}{}{T=\frac{T_1\,T_2}{\left(1-\sqrt{R_1R_2}\right)^2+4\sqrt{R_1R_2}\,\sin^2(\varphi/2)}}{}
+  \ligne{Finesse}{}{\mathcal{F}=\frac{\pi\,(R_1R_2)^{1/4}}{1-\sqrt{R_1R_2}}}{}
+  \ligne{Pertes, miroirs identiques}{}{T_{\max}=\left(1-\frac{A}{1-R}\right)^2}{}
+  \ligne{Réflexion sans pertes}{}{R_{\mathrm{FP}}=1-T}{}
+  \ligne{Contraste}{}{\Gamma=\frac{2\,R}{1+R^2}}{}
+  \texte{Une faible absorption suffit à éteindre un bon Fabry-Perot : $R=95\,\%$, $A=1\,\%$ donnent $T_{\max}=64\,\%$.}
+  \condition{pour $\mathcal{F}$ : $R_1$ et $R_2$ proches de 1.}
+  \avec{$\varphi=\frac{2\pi}{\lambda_0}\,2\,n\,e\,\cos r$ ; $R$, $T$, $A$ facteurs de réflexion, de transmission et d'absorption d'un miroir, $R+T+A=1$.}
+  \voir{fabry-perot, fabry-perot-finesse}
+  \motscles{absorption, transmission maximale, miroirs différents, réflexion, contraste}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fabry-perot-rayons}{Faisceaux transmis par un Fabry-Perot}
+  \nature{formule}
+  \texte{Chaque aller-retour multiplie l'amplitude transmise par $R$ et la retarde de $\varphi$. Après $k$ allers-retours :}
+  \formule{\underline{t}_k=(1-R)\,R^k\,\e^{-\jj k\varphi}}
+  \texte{Nombre de faisceaux qui comptent : de l'ordre de la finesse.}
+  \condition{miroirs identiques, sans absorption.}
+  \avec{$\varphi=\frac{2\pi}{\lambda_0}\,2\,n\,e\,\cos r$, $r$ angle dans la cavité. Figure : amplitudes rapportées au premier faisceau transmis. La somme des $\underline{t}_k$ est à la fiche des ondes en progression géométrique.}
+  \dessin{Physique/interference_fabry_perot_rayons}
+  \voir{technique-ondes-geometriques, fabry-perot}
+  \motscles{ondes multiples, réflexions multiples, aller-retour, cavité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fabry-perot-anneaux}{Anneaux du Fabry-Perot}
+  \nature{formule}
+  \formule{r_k=f'\sqrt{\frac{n\,(k-1+\varepsilon)\,\lambda_0}{e}}}
+  \texte{Mêmes rayons que les anneaux du Michelson en lame d'air, mais bien plus fins : deux raies voisines donnent deux systèmes d'anneaux qu'on sépare à l'œil.}
+  \condition{$r_k\ll f'$, observation dans le plan focal d'une lentille.}
+  \avec{$\varepsilon$ partie fractionnaire de l'ordre au centre, $p_0=2\,n\,e/\lambda_0$ ($\varepsilon=1$ si le centre est brillant et n'est pas compté) ; $n$ indice, $e$ épaisseur de la cavité. Figure : $R=0{,}8$.}
+  \dessin{Physique/interference_fabry_perot_anneaux}
+  \voir{michelson-anneaux, technique-excedent-fractionnaire}
+  \motscles{égale inclinaison, anneaux de Haidinger, anneaux fins, spectroscopie, structure fine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{filtre-interferentiel}{Filtre interférentiel}
+  \nature{formule}
+  \formule{\lambda_p=\frac{2\,n\,e}{p}}
+  \formule{\lambda(i)=\lambda_p\sqrt{1-\frac{\sin^2 i}{n^2}}}
+  \texte{Fabry-Perot très mince, d'ordre faible : une seule bande passe dans le visible. L'incliner déplace la bande vers le bleu ; à 633 nm, $n=2$ et $10^\circ$ : $-2{,}4\ \mathrm{nm}$.}
+  \avec{$n$ indice de la couche entre les miroirs, $e$ son épaisseur, $p$ ordre, $i$ angle d'incidence dans l'air.}
+  \voir{fabry-perot}
+  \motscles{bande passante, filtre, inclinaison, couches minces}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{technique-source-incoherente}{Additionner les franges d'une source large}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Points de la source, ou longueurs d'onde, incohérents entre eux : écrire l'éclairement d'un élément, puis intégrer. Jamais les amplitudes. Source fente de largeur $b$, à la distance $\ell$ des trous :}
+  \formule{\mathcal{E}=\frac{\mathcal{E}_0}{b}\int_{-b/2}^{b/2}\left[1+\cos\left(\frac{2\pi a}{\lambda_0}\left(\frac{x}{D}+\frac{X}{\ell}\right)\right)\right]\dd X}
+  \formule{\mathcal{E}=\mathcal{E}_0\left[1+\frac{\sin u}{u}\,\cos\left(\frac{2\pi\,a\,x}{\lambda_0\,D}\right)\right]\qquad u=\frac{\pi\,a\,b}{\lambda_0\,\ell}}
+  \texte{Le facteur devant le cosinus est le contraste, au signe près. Négatif : franges brillantes et sombres échangées.}
+  \avec{$\mathcal{E}_0$ éclairement moyen, $X$ position sur la source.}
+  \voir{interference-source-etendue, coherence-van-cittert-zernike}
+  \motscles{source étendue, intégrale, incohérent, sinus cardinal, inversion du contraste}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-diametre-etoile}{Mesurer le diamètre d'une étoile}
+  \nature{méthode}
+  \texte{Interféromètre stellaire de Michelson : deux miroirs distants de $a$ envoient la lumière de l'étoile dans un télescope, on y voit des franges. Écarter les miroirs jusqu'à la première disparition des franges :}
+  \formule{\theta_s=1{,}22\,\frac{\lambda_0}{a}}
+  \texte{Bételgeuse, 1920 : $a=3{,}1\ \mathrm m$ à 575 nm, d'où $\theta_s=0{,}047''$. Étoile double serrée : $\theta_s=\frac{\lambda_0}{2\,a}$.}
+  \condition{disque uniforme ; étoile double de deux composantes de même éclat, alignées sur $a$.}
+  \dessin{Physique/interference_etoile}
+  \voir{coherence-van-cittert-zernike}
+  \motscles{interféromètre stellaire, Bételgeuse, diamètre angulaire, étoile double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-excedent-fractionnaire}{Mesurer l'excédent fractionnaire}
+  \nature{méthode}
+  \texte{Au centre des anneaux, l'ordre $p_0$ n'est pas entier. Mesurer les rayons, porter $r_k^2$ selon $k$ : les points sont alignés.}
+  \formule{r_k^2=\frac{\lambda_0\,f'^2}{e}\,(k-1+\varepsilon)}
+  \texte{La pente donne $e$ si $\lambda_0$ est connue ; la droite coupe l'axe en $k=1-\varepsilon$, sans connaître ni $e$ ni $f'$.}
+  \avec{lame d'air d'épaisseur $e$ ; $\varepsilon=p_0-\lfloor p_0\rfloor$. Figure : $589{,}3\ \mathrm{nm}$, $e=1\ \mathrm{mm}$, $f'=1\ \mathrm m$, $\varepsilon=0{,}35$.}
+  \dessin{Physique/interference_regression_anneaux}
+  \voir{michelson-anneaux, fabry-perot-anneaux}
+  \motscles{ordre au centre, régression linéaire, anneaux, épaisseur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-cuve-a-gaz}{Mesurer l'indice d'un gaz}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Cuve de longueur $L$ dans un bras du Michelson, vidée puis remplie lentement : compter les franges qui défilent.}
+  \formule{N=\frac{2\,(n-1)\,L}{\lambda_0}\ \Rightarrow\ n-1=\frac{N\,\lambda_0}{2\,L}}
+  \texte{Air à $20\,^\circ\mathrm C$ et $1\ \mathrm{atm}$, $L=10\ \mathrm{cm}$, 633 nm : $N\approx86$, $n-1=2{,}7\cdot10^{-4}$. À température constante, $n-1$ est proportionnel à la pression.}
+  \avec{Mach-Zehnder : un seul passage, sans le facteur 2.}
+  \dessin{Physique/interference_cuve}
+  \voir{michelson-chariotage, michelson-lame-de-verre}
+  \motscles{réfractométrie, indice de l'air, défilement, Gladstone}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-contact-optique}{Trouver le contact optique au Michelson}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Lampe spectrale, lame d'air, écran dans le plan focal d'une lentille.}
+  \texte{1. Déplacer le miroir dans le sens où les anneaux rentrent au centre et grossissent : $e$ diminue.}
+  \texte{2. Quand un ou deux anneaux couvrent tout le champ, incliner un peu un miroir et projeter les miroirs sur l'écran : franges du coin d'air.}
+  \texte{3. Passer en lumière blanche et avancer très lentement jusqu'aux franges irisées, de part et d'autre de $\delta=0$ ; elles ne sont visibles que si}
+  \formule{\abs{\delta}=2\,\abs{e}\leq1\ \mu\mathrm m}
+  \texte{Réduire enfin l'angle : la teinte devient uniforme.}
+  \voir{michelson-contact-optique, michelson-coin-lumiere-blanche, michelson-localisation}
+  \motscles{réglage, teinte plate, lumière blanche, anneaux qui rentrent}
+  \ajout
+\end{fiche}

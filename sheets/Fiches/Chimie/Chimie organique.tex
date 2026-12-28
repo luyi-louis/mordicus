@@ -1,0 +1,869 @@
+\Formulaire{Chimie}{Chimie organique et spectroscopies}{Chimie organique}
+
+\Rubrique{Formule et nomenclature}
+
+\begin{fiche}{orga-insaturations}{Nombre d'insaturations}
+  \nature{formule}
+  \formule{N_i=1+\frac12\sum_k n_k\,(v_k-2)}
+  \formule{N_i=\frac{2\,n_{\mathrm C}+2+n_{\mathrm N}-n_{\mathrm H}-n_{\mathrm X}}{2}}
+  \texte{Une double liaison ou un cycle : $1$. Une triple liaison : $2$. Un cycle benzénique : $4$. $\mathrm{C_8H_9NO_2}$ (paracétamol) : $5$.}
+  \avec{$n_k$ nombre d'atomes de valence $v_k$ ; $\mathrm{X}$ halogène. $\mathrm{O}$ et $\mathrm{S}$ divalents ne comptent pas.}
+  \condition{molécule neutre, sans charge séparée : le groupe $\mathrm{NO_2}$ compte pour $1$.}
+  \voir{spectro-technique-identifier}
+  \motscles{degré d'insaturation, cycle, double liaison, formule brute, DBE}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-analyse-elementaire}{Analyse élémentaire}
+  \nature{formule}
+  \formule{n_k=\frac{w_k\,M}{M_k}}
+  \formule{w_{\mathrm C}=\frac{M_{\mathrm C}}{M_{\mathrm{CO_2}}}\,\frac{m_{\mathrm{CO_2}}}{m}\qquad w_{\mathrm H}=\frac{2\,M_{\mathrm H}}{M_{\mathrm{H_2O}}}\,\frac{m_{\mathrm{H_2O}}}{m}}
+  \avec{$n_k$ nombre d'atomes $k$ dans la formule, $w_k$ fraction massique, $M_k$ masse molaire atomique, $M$ masse molaire ; combustion d'une masse $m$.}
+  \texte{L'oxygène s'obtient par différence.}
+  \voir{orga-technique-formule-brute}
+  \motscles{combustion, fraction massique, formule brute, pourcentage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-groupes}{Groupes caractéristiques}
+  \nature{formule}
+  \texte{Du plus prioritaire au moins prioritaire. Le premier présent donne la terminaison, les autres un préfixe.}
+  \formule{\begin{array}{l|c|l|l}\text{Famille}&\text{Groupe}&\text{Terminaison}&\text{Préfixe}\\ \hline \text{acide}&\mathrm{COOH}&\text{acide …oïque}&\text{carboxy}\\ \text{anhydride}&\mathrm{CO{-}O{-}CO}&\text{anhydride …oïque}&\\ \text{ester}&\mathrm{COO{-}R'}&\text{…oate de R$'$}&\\ \text{chlorure d'acyle}&\mathrm{COCl}&\text{chlorure de …oyle}&\\ \text{amide}&\mathrm{CO{-}NH_2}&\text{…amide}&\\ \text{nitrile}&\mathrm{C{\equiv}N}&\text{…nitrile}&\text{cyano}\\ \text{aldéhyde}&\mathrm{CHO}&\text{…al}&\text{oxo, formyl}\\ \text{cétone}&\mathrm{CO}&\text{…one}&\text{oxo}\\ \text{alcool}&\mathrm{OH}&\text{…ol}&\text{hydroxy}\\ \text{amine}&\mathrm{NH_2}&\text{…amine}&\text{amino}\\ \text{alcène, alcyne}&\mathrm{C{=}C},\ \mathrm{C{\equiv}C}&\text{…ène, …yne}&\\ \text{halogénure}&\mathrm{X}&&\text{halogéno}\\ \text{éther-oxyde}&\mathrm{OR'}&&\text{alkoxy}\\ \text{nitro}&\mathrm{NO_2}&&\text{nitro}\end{array}}
+  \dessin{Chimie/orga_groupes}
+  \voir{orga-nommer}
+  \motscles{fonction, suffixe, priorité, nomenclature, acide, ester, amide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-chaines}{Noms des chaînes et des groupes}
+  \nature{formule}
+  \formule{\begin{array}{c|c||c|c||c|c} n_{\mathrm C}&&n_{\mathrm C}&&n_{\mathrm C}&\\ \hline 1&\text{méth}&5&\text{pent}&9&\text{non}\\ 2&\text{éth}&6&\text{hex}&10&\text{déc}\\ 3&\text{prop}&7&\text{hept}&11&\text{undéc}\\ 4&\text{but}&8&\text{oct}&12&\text{dodéc} \end{array}}
+  \colonnes{Groupe}{Formule}{}
+  \ligne{Isopropyle}{}{\mathrm{{{-}}CH(CH_3)_2}}{}
+  \ligne{tert-Butyle}{}{\mathrm{{{-}}C(CH_3)_3}}{}
+  \ligne{Vinyle, allyle}{}{\mathrm{{{-}}CH{=}CH_2},\ \mathrm{{{-}}CH_2{-}CH{=}CH_2}}{}
+  \ligne{Phényle (Ph), benzyle (Bn)}{}{\mathrm{{{-}}C_6H_5},\ \mathrm{{{-}}CH_2{-}C_6H_5}}{}
+  \ligne{Acétyle (Ac), tosyle (Ts)}{}{\mathrm{{{-}}CO{-}CH_3},\ \mathrm{{{-}}SO_2{-}C_6H_4{-}CH_3}}{}
+  \motscles{alcane, alkyle, préfixe, vinyle, allyle, benzyle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-nommer}{Nommer une molécule}
+  \nature{méthode}
+  \texte{1. Groupe prioritaire : il donne la terminaison.}
+  \texte{2. Chaîne principale : la plus longue parmi celles qui le portent.}
+  \texte{3. Numéroter pour lui donner le plus petit indice, puis aux doubles et triples liaisons, puis aux ramifications.}
+  \texte{4. Substituants en préfixes, par ordre alphabétique, sans compter di, tri, tétra. Stéréochimie en tête.}
+  \texte{$\mathrm{CH_3{-}CH(OH){-}CH_2{-}CHO}$ : 3-hydroxybutanal.}
+  \voir{orga-groupes, stereo-cip}
+  \motscles{nomenclature, UICPA, chaîne principale, substituant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-representations}{Représentations d'une molécule}
+  \nature{définition}
+  \texte{Topologique : un sommet vaut un carbone, ses $\mathrm{H}$ sont sous-entendus ; les $\mathrm{H}$ portés par un autre atome s'écrivent.}
+  \dessin{Chimie/orga_representations}
+  \voir{stereo-projections}
+  \motscles{formule topologique, semi-développée, brute, butan-2-ol}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-classes}{Primaire, secondaire, tertiaire}
+  \nature{définition}
+  \texte{Carbone, alcool, halogénure : nombre de carbones liés au carbone qui porte le groupe.}
+  \texte{Amine, amide : nombre de carbones liés à l'azote.}
+  \texte{$\mathrm{(CH_3)_3C{-}OH}$ est un alcool tertiaire, $\mathrm{(CH_3)_3C{-}NH_2}$ une amine primaire.}
+  \motscles{classe, alcool primaire, amine secondaire, carbone quaternaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Stéréochimie}
+
+\begin{fiche}{stereo-nombre}{Nombre de stéréoisomères}
+  \nature{formule}
+  \formule{N\leq2^{\,n}}
+  \texte{Molécule qui se lit pareil dans les deux sens, à $n$ centres :}
+  \formule{N=\begin{cases}2^{\,n-1}+2^{\frac n2-1}&n\ \text{pair}\\ 2^{\,n-1}&n\ \text{impair}\end{cases}}
+  \texte{Acide tartrique, $n=2$ : $3$, dont un méso.}
+  \condition{pour $n$ impair, pas de double liaison stéréogène au milieu : l'hex-3-ène-2,5-diol, $n=3$, en a $6$.}
+  \avec{$n$ nombre de centres stéréogènes (carbones asymétriques et doubles liaisons $Z$, $E$).}
+  \voir{stereo-chiralite}
+  \motscles{carbone asymétrique, 2 puissance n, méso, stéréocentre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stereo-exces}{Excès énantiomérique}
+  \nature{formule}
+  \formule{ee=\frac{\abs{n_R-n_S}}{n_R+n_S}=\frac{\left[\alpha\right]_{\text{mélange}}}{\left[\alpha\right]_{\text{pur}}}}
+  \texte{$90:10$ donne $ee=80\,\%$. Mélange racémique : $ee=0$, aucune rotation.}
+  \condition{pour le pouvoir rotatoire : même solvant, même température, même longueur d'onde.}
+  \voir{polarisation-biot}
+  \motscles{ee, racémique, énantiomère, pouvoir rotatoire, synthèse asymétrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stereo-ethane}{Rotation autour de C–C : l'éthane}
+  \nature{formule}
+  \formule{E_p(\theta)=\frac{V_3}{2}\,\left(1+\cos3\theta\right)}
+  \texte{$V_3=12\ \mathrm{kJ\cdot mol^{-1}}$ : trois éclipses $\mathrm{H/H}$ à $4\ \mathrm{kJ\cdot mol^{-1}}$. À $25\,^\circ\mathrm C$, $RT=2{,}5\ \mathrm{kJ\cdot mol^{-1}}$ : rotation libre.}
+  \avec{$\theta$ angle entre un $\mathrm{C{-}H}$ de l'avant et un de l'arrière.}
+  \dessin{Chimie/orga_ethane}
+  \voir{stereo-butane}
+  \motscles{conformation, éclipsée, décalée, Newman, barrière de rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stereo-butane}{Conformations du butane}
+  \nature{formule}
+  \formule{\begin{array}{l|cccc}&\text{anti}&\text{gauche}&\text{éclipsée }\mathrm{CH_3/H}&\text{syn }\mathrm{CH_3/CH_3}\\ \hline \theta&180^\circ&\pm60^\circ&\pm120^\circ&0^\circ\\ E_p\ [\mathrm{kJ\cdot mol^{-1}}]&0&3{,}8&16&19\end{array}}
+  \avec{$\theta$ angle entre les deux $\mathrm{CH_3}$, notés M sur le dessin.}
+  \dessin{Chimie/orga_butane}
+  \voir{orga-technique-conformeres, spectro-rmn-karplus}
+  \motscles{anti, gauche, syn, éclipsée, Newman, conformère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stereo-cyclohexane-population}{Substituant axial ou équatorial}
+  \nature{formule}
+  \formule{K=\frac{[\text{équatorial}]}{[\text{axial}]}=\e^{A/RT}}
+  \formule{\begin{array}{l|cccccccc}&\mathrm{F}&\mathrm{Cl}&\mathrm{OH}&\mathrm{CO_2H}&\mathrm{CH_3}&\mathrm{C_2H_5}&\mathrm{C_6H_5}&\mathrm{C(CH_3)_3}\\ \hline A\ [\mathrm{kJ\cdot mol^{-1}}]&0{,}6&1{,}8&3{,}6&5{,}6&7{,}1&7{,}3&12&>17\\ \text{équatorial à }25\,^\circ\mathrm C&56\,\%&67\,\%&81\,\%&91\,\%&95\,\%&95\,\%&99\,\%&>99{,}9\,\%\end{array}}
+  \texte{L'axial se heurte aux deux $\mathrm{H}$ axiaux du même côté : interactions 1,3-diaxiales. Le tertiobutyle bloque le cycle.}
+  \avec{$A>0$, enthalpie libre axial moins équatorial. $K$ dépend un peu du solvant pour les groupes polaires.}
+  \dessin{Chimie/orga_methylcyclohexane}
+  \voir{stereo-cyclohexane}
+  \motscles{valeur A, 1-3-diaxiale, équatorial, axial, chaise, tertiobutyle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stereo-cyclohexane}{Cyclohexane : chaise et bateau}
+  \nature{propriété}
+  \texte{Chaise : douze $\mathrm{C{-}H}$, six axiales, six équatoriales. L'inversion échange les deux.}
+  \texte{Au-dessus de la chaise : bateau croisé T $21$, bateau B $25$, demi-chaise D $43\ \mathrm{kJ\cdot mol^{-1}}$. Inversion : environ $10^5$ par seconde à $25\,^\circ\mathrm C$.}
+  \dessin{Chimie/orga_cyclohexane_energie}
+  \dessin{Chimie/orga_chaise}
+  \voir{stereo-cyclohexane-population}
+  \motscles{chaise, bateau, axiale, équatoriale, inversion de cycle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stereo-cip}{Règles de Cahn, Ingold et Prelog}
+  \nature{méthode}
+  \texte{1. Sur l'atome lié : numéro atomique le plus grand d'abord, $\mathrm{I}>$ $\mathrm{Br}>$ $\mathrm{Cl}>$ $\mathrm{O}>$ $\mathrm{N}>$ $\mathrm{C}>$ $\mathrm{H}$, doublet en dernier. Isotopes : le plus lourd.}
+  \texte{2. Égalité : comparer les trois voisins suivants, pris du plus grand au plus petit ; s'arrêter à la première différence.}
+  \texte{3. Une liaison double ou triple compte l'atome deux ou trois fois : $\mathrm{CHO}$ vaut $(\mathrm{O,O,H})$.}
+  \texte{$\mathrm{COOH}>$ $\mathrm{CHO}>$ $\mathrm{CH_2OH}>$ $\mathrm{C_6H_5}>$ $\mathrm{C(CH_3)_3}>$ $\mathrm{CH{=}CH_2}>$ $\mathrm{CH(CH_3)_2}>$ $\mathrm{C_2H_5}>$ $\mathrm{CH_3}$.}
+  \voir{stereo-rs, stereo-ze}
+  \motscles{CIP, priorité, configuration absolue, numéro atomique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stereo-rs}{Configuration R ou S}
+  \nature{méthode}
+  \texte{1. Classer les quatre substituants $a>b>c>d$.}
+  \texte{2. Regarder $d$ à l'opposé de l'œil.}
+  \texte{3. $a\to b\to c$ dans le sens horaire : $R$ ; antihoraire : $S$.}
+  \texte{Si $d$ vient vers l'œil : lire, puis inverser. En Fischer, $d$ sur l'horizontale : inverser aussi. Échanger deux substituants change $R$ en $S$.}
+  \dessin{Chimie/orga_rs}
+  \voir{stereo-cip, stereo-projections}
+  \motscles{rectus, sinister, carbone asymétrique, configuration absolue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{stereo-ze}{Double liaison Z ou E}
+  \nature{définition}
+  \texte{Sur chaque carbone, repérer le substituant prioritaire. Même côté : $Z$ ; côtés opposés : $E$.}
+  \condition{chaque carbone de la double liaison porte deux substituants différents.}
+  \dessin{Chimie/orga_ze}
+  \voir{stereo-cip, spectro-rmn-couplages}
+  \motscles{zusammen, entgegen, cis, trans, alcène}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stereo-isomerie}{Isoméries}
+  \nature{définition}
+  \dessin{Chimie/orga_isomerie}
+  \voir{stereo-chiralite, orga-technique-conformeres}
+  \motscles{isomère, énantiomère, diastéréoisomère, conformation, configuration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stereo-projections}{Cram, Fischer, Newman}
+  \nature{définition}
+  \texte{Cram : trait plein dans le plan, coin noir vers l'avant, hachures vers l'arrière.}
+  \texte{Fischer : horizontales vers l'avant, verticales vers l'arrière, carbone le plus oxydé en haut. Newman : on regarde dans l'axe d'une liaison.}
+  \texte{Piège : une projection de Fischer se tourne de $180^\circ$ dans le plan, jamais de $90^\circ$.}
+  \dessin{Chimie/orga_projections}
+  \voir{stereo-rs, vivant-oses}
+  \motscles{perspective, coin, hachures, projection, acide lactique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{stereo-chiralite}{Chiralité, énantiomères, méso}
+  \nature{propriété}
+  \texte{Chiral : non superposable à son image dans un miroir. Il suffit d'un plan ou d'un centre de symétrie pour ne pas l'être.}
+  \texte{Un seul centre stéréogène : toujours chiral. Plusieurs : pas forcément, le composé méso ne l'est pas. Aucun : chiral quand même parfois (allène, biaryle, hélice).}
+  \texte{Énantiomères : mêmes propriétés physiques, sauf envers la lumière polarisée ou un autre objet chiral. Diastéréoisomères : propriétés différentes, donc séparables.}
+  \dessin{Chimie/orga_tartrique}
+  \voir{stereo-nombre, stereo-exces, polarisation-biot}
+  \motscles{chiral, achiral, miroir, dédoublement, acide tartrique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Acidité et effets électroniques}
+
+\begin{fiche}{orga-effets}{Effets inductif et mésomère}
+  \nature{formule}
+  \colonnes{Effet}{Groupes}{}
+  \ligne{Inductif attracteur, $-I$}{}{\mathrm{F},\ \mathrm{Cl},\ \mathrm{OR},\ \mathrm{NR_2},\ \mathrm{C{=}O},\ \mathrm{CN},\ \mathrm{NO_2}}{}
+  \ligne{Inductif donneur, $+I$}{}{\text{alkyles},\ \mathrm{SiR_3},\ \mathrm{Li},\ \mathrm{MgX}}{}
+  \ligne{Mésomère donneur, $+M$}{}{\mathrm{NR_2}>\,\mathrm{OR}>\,\mathrm{X}}{}
+  \ligne{Mésomère attracteur, $-M$}{}{\mathrm{NO_2},\ \mathrm{CN},\ \mathrm{C{=}O},\ \mathrm{SO_2R}}{}
+  \texte{L'inductif passe par les liaisons $\sigma$ et s'éteint en trois ou quatre liaisons ; le mésomère passe par les liaisons $\pi$, sans s'éteindre. En désaccord, le mésomère l'emporte, sauf pour les halogènes.}
+  \dessin[.42\linewidth]{Chimie/orga_mesomeres}
+  \voir{molecule-mesomerie, orga-arene-orientation}
+  \motscles{attracteur, donneur, électronégativité, conjugaison, polarisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-pka}{Acidité des composés organiques}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{array}{l|c||l|c}\text{Acide}&\mathrm pK_a&\text{Acide}&\mathrm pK_a\\ \hline \mathrm{R{-}OH_2^+}&-2&\mathrm{CH_2(CO_2R)_2}&13\\ \mathrm{CCl_3CO_2H}&0{,}7&\mathrm{H_2O}&14\\ \mathrm{CH_3CO_2H}&4{,}8&\mathrm{ROH}&15{,}5\text{ à }17\\ \mathrm{C_6H_5NH_3^+}&4{,}6&\mathrm{R{-}CO{-}CH_3}&19\text{ à }20\\ \mathrm{C_5H_5NH^+}&5{,}2&\mathrm{CH_3CO_2R}&25\\ \mathrm{CH_3CO{-}CH_2{-}COCH_3}&9&\mathrm{HC{\equiv}CH}&24\text{ à }25\\ \mathrm{C_6H_5OH}&10&\mathrm{NH_3}&38\\ \mathrm{RNH_3^+}&10{,}6&\mathrm{C_6H_6}&43\\ \mathrm{RSH}&10\text{ à }11&\mathrm{CH_4}&48\end{array}}
+  \texte{Une base déprotone tout acide de $\mathrm pK_a$ plus petit que celui de son acide conjugué ; quantitatif à partir de $4$ unités d'écart.}
+  \avec{valeurs dans l'eau, extrapolées au-delà de $16$.}
+  \dessin[.36\linewidth]{Chimie/orga_pka}
+  \voir{solution-pka-valeurs, orga-aldol}
+  \motscles{alcool, phénol, alcyne, énolate, butyllithium, base forte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-hammett}{Relation de Hammett}
+  \nature{loi}
+  \niveau{L3}
+  \formule{\log\frac{K_{\mathrm X}}{K_{\mathrm H}}=\rho\,\sigma_{\mathrm X}\qquad\log\frac{k_{\mathrm X}}{k_{\mathrm H}}=\rho\,\sigma_{\mathrm X}}
+  \formule{\begin{array}{l|ccccccccc}\mathrm X&\mathrm{NH_2}&\mathrm{OCH_3}&\mathrm{CH_3}&\mathrm H&\mathrm F&\mathrm{Cl}&\mathrm{COCH_3}&\mathrm{CN}&\mathrm{NO_2}\\ \hline \sigma_p&-0{,}66&-0{,}27&-0{,}17&0&0{,}06&0{,}23&0{,}50&0{,}66&0{,}78\\ \sigma_m&-0{,}16&0{,}12&-0{,}07&0&0{,}34&0{,}37&0{,}38&0{,}56&0{,}71\end{array}}
+  \texte{$\rho=1$ par définition pour l'acidité des acides benzoïques dans l'eau à $25\,^\circ\mathrm C$ : $\mathrm pK_a=4{,}20-\sigma$. $\rho>0$ : une charge négative apparaît ; $\rho<0$ : une charge positive.}
+  \condition{substituants en méta ou en para d'un cycle aromatique ; l'ortho gêne.}
+  \dessin[.42\linewidth]{Chimie/orga_hammett}
+  \voir{orga-effets, orga-pka}
+  \motscles{constante de substituant, sigma, rho, acide benzoïque, linéaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réactivité}
+
+\begin{fiche}[large]{orga-nucleophiles}{Nucléophiles et groupes partants}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Vitesses relatives de $\mathrm S_{\mathrm N}2$. Nucléophile, sur $\mathrm{CH_3Br}$ :}
+  \formule{\begin{array}{ccccccccc}\mathrm{H_2O}&\mathrm{CH_3CO_2^-}&\mathrm{NH_3}&\mathrm{Cl^-}&\mathrm{HO^-}&\mathrm{CH_3O^-}&\mathrm{I^-}&\mathrm{CN^-}&\mathrm{HS^-}\\ \hline 1&500&700&10^3&10^4&2{,}5\cdot10^4&10^5&1{,}25\cdot10^5&1{,}25\cdot10^5\end{array}}
+  \texte{Groupe partant : meilleur si c'est une base faible.}
+  \formule{\begin{array}{cccccc}\mathrm{HO^-,\ RO^-,\ H_2N^-}&\mathrm{F^-}&\mathrm{Cl^-}&\mathrm{Br^-}&\mathrm{I^-}&\mathrm{TsO^-}\\ \hline \approx0&1&200&10^4&3\cdot10^4&6\cdot10^4\end{array}}
+  \texte{Solvant, ion azoture sur le 1-bromobutane : méthanol $1$, eau $7$, DMSO $1300$, DMF $2800$, acétonitrile $5000$. Polaire et aprotique : l'anion, peu solvaté, attaque mieux.}
+  \avec{nucléophilie : cinétique, sur un carbone ; basicité : thermodynamique, sur $\mathrm{H^+}$.}
+  \voir{orga-sn2, molecule-solvants}
+  \motscles{nucléofuge, iodure, tosylate, solvant aprotique, DMSO}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-frontieres}{Orbitales frontières}
+  \nature{loi}
+  \niveau{L3}
+  \formule{\Delta E\approx-\frac{2\,\beta^2}{E_{\mathrm{BV}}-E_{\mathrm{HO}}}}
+  \texte{La réaction est guidée par la haute occupée (HO) du nucléophile et la basse vacante (BV) de l'électrophile : plus elles sont proches en énergie et se recouvrent, plus elle est rapide. Les plus gros coefficients se lient.}
+  \avec{$\beta$ intégrale de résonance entre les deux orbitales ; $\Delta E$ stabilisation apportée par les deux électrons.}
+  \condition{$\abs{\beta}\ll E_{\mathrm{BV}}-E_{\mathrm{HO}}$. Entre ions durs, l'attraction des charges l'emporte.}
+  \dessin{Chimie/orga_frontieres}
+  \voir{molecule-huckel, orga-diels-alder}
+  \motscles{Fukui, HOMO, LUMO, recouvrement, contrôle orbitalaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-hammond}{Postulat de Hammond}
+  \nature{loi}
+  \niveau{L2}
+  \texte{Deux états successifs d'énergies voisines ont des structures voisines.}
+  \texte{Étape endothermique : l'état de transition ressemble au produit, ici l'intermédiaire. Exothermique : au réactif.}
+  \texte{Donc l'intermédiaire le plus stable se forme en général le plus vite.}
+  \voir{cinetique-acte-elementaire, cinetique-paralleles}
+  \motscles{état de transition, tardif, précoce, intermédiaire réactionnel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-intermediaires}{Stabilité des intermédiaires}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Carbocation, plan, $sp^2$ : tertiaire $>$ secondaire $>$ primaire $>$ méthyle ; allyle et benzyle, conjugués, très stables. Il se réarrange si un $\mathrm{H}$ ou un $\mathrm{CH_3}$ voisin en donne un meilleur.}
+  \texte{Radical : même ordre, écarts plus faibles.}
+  \texte{Carbanion : ordre inverse ; stabilisé par $\mathrm{C{=}O}$, $\mathrm{CN}$, $\mathrm{NO_2}$.}
+  \dessin{Chimie/orga_intermediaires}
+  \voir{orga-hammond, orga-effets}
+  \motscles{carbocation, carbanion, radical, hyperconjugaison, réarrangement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-fleches}{Écrire un mécanisme}
+  \nature{méthode}
+  \texte{1. Repérer le nucléophile (doublet, liaison $\pi$, charge $-$) et l'électrophile (lacune, $\delta+$, charge $+$).}
+  \texte{2. La flèche courbe part du doublet, arrive où il se place : sur un atome ou entre deux atomes.}
+  \texte{3. L'octet interdit cinq liaisons à $\mathrm{C}$, $\mathrm{N}$, $\mathrm{O}$ : si une liaison se forme, une autre se rompt.}
+  \texte{4. Vérifier la charge totale à chaque étape. Flèche à une demi-pointe : un seul électron, radicaux.}
+  \voir{molecule-lewis-compte, molecule-mesomerie}
+  \motscles{flèche courbe, nucléophile, électrophile, étape élémentaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Substitution et élimination}
+
+\begin{fiche}[large]{orga-sn2}{Substitution nucléophile bimoléculaire}
+  \nature{loi}
+  \niveau{L2}
+  \formule{v=k\,[\mathrm{RX}]\,[\mathrm{Nu^-}]}
+  \texte{Une étape. Attaque à l'opposé du groupe partant : inversion de Walden.}
+  \texte{Vitesses relatives des $\mathrm{R{-}Br}$ : $\mathrm{CH_3}$ $2\cdot10^6$, primaire $4\cdot10^4$, secondaire $500$, néopentyle $1$, tertiaire $<1$.}
+  \dessin{Chimie/orga_sn2}
+  \voir{orga-sn-comparaison, orga-nucleophiles}
+  \motscles{SN2, Walden, inversion, encombrement, halogénoalcane}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-sn1}{Substitution nucléophile unimoléculaire}
+  \nature{loi}
+  \niveau{L2}
+  \formule{v=k\,[\mathrm{RX}]}
+  \texte{Deux étapes. La première, lente, donne un carbocation plan, attaqué des deux côtés : racémisation, souvent incomplète.}
+  \dessin{Chimie/orga_sn1}
+  \voir{orga-sn-comparaison, orga-intermediaires}
+  \motscles{SN1, carbocation, racémisation, solvolyse, tertiaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-sn-comparaison}{$\mathrm S_{\mathrm N}1$ ou $\mathrm S_{\mathrm N}2$}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{array}{l|c|c}&\mathrm{S_N2}&\mathrm{S_N1}\\ \hline \text{substrat}&\mathrm{CH_3}>\text{prim.}>\text{sec.}&\text{tertiaire, allyle, benzyle}\\ \text{vitesse}&k\,[\mathrm{RX}]\,[\mathrm{Nu^-}]&k\,[\mathrm{RX}]\\ \text{stéréochimie}&\text{inversion}&\text{racémisation}\\ \text{nucléophile}&\text{fort}&\text{sans effet sur la vitesse}\\ \text{solvant}&\text{polaire aprotique}&\text{polaire protique}\\ \text{groupe partant}&\text{bon}&\text{très bon}\end{array}}
+  \dessin[.42\linewidth]{Chimie/orga_profils_sn}
+  \voir{orga-sn1, orga-sn2, orga-sn-ou-e}
+  \motscles{mécanisme limite, profil énergétique, stéréosélectivité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-elimination}{Élimination et règle de Zaïtsev}
+  \nature{loi}
+  \niveau{L2}
+  \formule{v_{\mathrm E2}=k\,[\mathrm{RX}]\,[\mathrm B]\qquad v_{\mathrm E1}=k\,[\mathrm{RX}]}
+  \texte{L'alcène le plus substitué, donc le plus stable, domine. $E$ plutôt que $Z$.}
+  \texte{$\mathrm E2$ : $\mathrm{H}$ et $\mathrm{X}$ antipériplanaires, la configuration de l'alcène en découle. Sur un cyclohexane, tous deux axiaux.}
+  \condition{base peu encombrée. Avec $\mathrm{(CH_3)_3CO^-}$ ou un groupe partant $\mathrm{NR_3^+}$, l'alcène le moins substitué domine (Hofmann).}
+  \dessin{Chimie/orga_e2}
+  \voir{orga-sn-ou-e}
+  \motscles{E1, E2, Zaïtsev, Hofmann, antipériplanaire, alcène}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-sn-ou-e}{Substitution ou élimination}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\begin{array}{l|cccc}\text{Réactif}&\mathrm{CH_3}&\text{I}&\text{II}&\text{III}\\ \hline \text{nucléophile}&\mathrm{S_N2}&\mathrm{S_N2}&\mathrm{S_N2}&\mathrm{S_N1}\\ \text{base forte}&\mathrm{S_N2}&\mathrm{S_N2}&\mathrm{E2}&\mathrm{E2}\\ \text{base encombrée}&\mathrm{S_N2}&\mathrm{E2}&\mathrm{E2}&\mathrm{E2}\\ \text{ni l'un ni l'autre}&\text{rien}&\text{rien}&\mathrm{S_N1},\ \mathrm{E1}&\mathrm{S_N1},\ \mathrm{E1}\end{array}}
+  \texte{Voie dominante, selon que le carbone attaqué est un méthyle, primaire (I), secondaire (II) ou tertiaire (III). Secondaire sans nucléophile ni base : $\mathrm{S_N1}$ et $\mathrm{E1}$ sont lents. Chauffer favorise l'élimination, qui crée du désordre.}
+  \avec{nucléophile : bon nucléophile, base faible, $\mathrm{I^-}$, $\mathrm{CN^-}$, $\mathrm{RS^-}$ ; base forte : $\mathrm{HO^-}$, $\mathrm{RO^-}$ ; base encombrée : forte, $\mathrm{(CH_3)_3CO^-}$ ; ni l'un ni l'autre : $\mathrm{H_2O}$, $\mathrm{ROH}$.}
+  \voir{orga-sn-comparaison, orga-elimination}
+  \motscles{compétition, température, base, nucléophile}
+  \ajout
+\end{fiche}
+
+\Rubrique{Alcènes, alcanes, arènes}
+
+\begin{fiche}[large]{orga-additions}{Additions sur les alcènes}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Réactif}{Produit}{Sélectivité}
+  \ligne{HX}{\mathrm{HX}}{\text{halogénoalcane}}{Markovnikov}
+  \ligne{Eau, milieu acide}{\mathrm{H_2O},\ \mathrm{H^+}}{\text{alcool}}{Markovnikov}
+  \ligne{Hydroboration}{\mathrm{BH_3}}{\text{alcool, après }\mathrm{H_2O_2},\ \mathrm{HO^-}}{contraire, syn}
+  \ligne{HBr, peroxydes}{\mathrm{HBr},\ \mathrm{ROOR}}{\text{bromoalcane, par des radicaux}}{contraire}
+  \ligne{Dibrome}{\mathrm{Br_2}}{\text{dibromoalcane}}{anti}
+  \ligne{Dihydrogène}{\mathrm{H_2},\ \mathrm{Pd/C}}{\text{alcane}}{syn}
+  \ligne{Peracide}{\mathrm{RCO_3H}}{\text{époxyde}}{syn}
+  \ligne{Tétraoxyde d'osmium}{\mathrm{OsO_4}}{\text{diol-1,2}}{syn}
+  \ligne{Ozonolyse}{\mathrm{O_3}}{\text{coupure en deux }\mathrm{C{=}O}\text{, après }\mathrm{Zn}\text{ ou }\mathrm{(CH_3)_2S}}{}
+  \voir{orga-markovnikov, orga-bromation, orga-alcynes}
+  \motscles{hydratation, hydrogénation, époxydation, hydroboration, ozonolyse, dihydroxylation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-alcynes}{Réactions des alcynes}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Réactif}{Produit}{Sélectivité}
+  \ligne{Lindlar, palladium empoisonné}{\mathrm{H_2},\ \mathrm{Pd}}{\text{alcène }Z}{syn}
+  \ligne{Sodium, ammoniac}{\mathrm{Na},\ \mathrm{NH_3}}{\text{alcène }E}{anti}
+  \ligne{Eau, sel de mercure}{\mathrm{H_2O},\ \mathrm{Hg^{2+}}}{\text{cétone, par l'énol}}{Markovnikov ; l'éthyne donne l'éthanal}
+  \ligne{Base forte}{\mathrm{NaNH_2}}{\mathrm{R{-}C{\equiv}C^-}}{alcyne vrai, $\mathrm pK_a\approx25$}
+  \ligne{Alcynure et halogénure}{\mathrm{R'{-}X}}{\mathrm{R{-}C{\equiv}C{-}R'}}{$\mathrm{R'}$ primaire}
+  \voir{orga-additions, orga-pka}
+  \motscles{Lindlar, hydrogénation partielle, alcynure, hydratation, triple liaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-radicalaire}{Halogénation radicalaire}
+  \nature{formule}
+  \niveau{L2}
+  \formule{x_i=\frac{n_i\,r_i}{\sum_j n_j\,r_j}}
+  \formule{\begin{array}{l|ccc}r&\text{primaire}&\text{secondaire}&\text{tertiaire}\\ \hline \mathrm{Cl_2},\ 25\,^\circ\mathrm C&1&3{,}8&5\\ \mathrm{Br_2},\ 125\,^\circ\mathrm C&1&80&1600\end{array}}
+  \texte{Le brome, peu réactif, est sélectif ; le chlore, non.}
+  \avec{$x_i$ proportion du produit $i$, $n_i$ nombre de $\mathrm{H}$ équivalents qui y mènent, $r_i$ réactivité par $\mathrm{H}$.}
+  \condition{lumière ou peroxyde pour amorcer ; une seule substitution.}
+  \voir{cinetique-chaine, orga-technique-chloration}
+  \motscles{chloration, bromation, alcane, sélectivité, radical}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-arene}{Substitution électrophile aromatique}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Réaction}{Réactifs, électrophile}{Groupe fixé}
+  \ligne{Nitration}{}{\mathrm{HNO_3},\ \mathrm{H_2SO_4}\ :\ \mathrm{NO_2^+}}{$\mathrm{{{-}}NO_2}$}
+  \ligne{Bromation}{}{\mathrm{Br_2},\ \mathrm{FeBr_3}\ :\ \mathrm{Br_2{-}FeBr_3}}{$\mathrm{{{-}}Br}$}
+  \ligne{Sulfonation}{}{\mathrm{SO_3},\ \mathrm{H_2SO_4}\ :\ \mathrm{SO_3}}{$\mathrm{{{-}}SO_3H}$, réversible}
+  \ligne{Alkylation, Friedel et Crafts}{}{\mathrm{RCl},\ \mathrm{AlCl_3}\ :\ \mathrm{R^+}}{$\mathrm{{{-}}R}$, réarrangé parfois, plusieurs fois}
+  \ligne{Acylation, Friedel et Crafts}{}{\mathrm{RCOCl},\ \mathrm{AlCl_3}\ :\ \mathrm{RCO^+}}{$\mathrm{{{-}}COR}$, une seule fois}
+  \texte{Addition, lente, puis départ de $\mathrm{H^+}$ : l'aromaticité est rendue. Friedel et Crafts échoue sur un cycle appauvri par $\mathrm{NO_2}$ ou $\mathrm{CO}$.}
+  \voir{orga-arene-orientation, molecule-huckel}
+  \motscles{SEAr, benzène, Wheland, Friedel-Crafts, nitration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-markovnikov}{Règle de Markovnikov}
+  \nature{loi}
+  \niveau{L2}
+  \texte{$\mathrm{HX}$ sur un alcène : $\mathrm{H^+}$ se fixe d'abord, là où il donne le carbocation le plus stable ; $\mathrm{X^-}$ ensuite.}
+  \texte{D'où $\mathrm{X}$ sur le carbone le plus substitué.}
+  \condition{mécanisme ionique. Avec $\mathrm{HBr}$ et des peroxydes, orientation contraire.}
+  \dessin{Chimie/orga_markovnikov}
+  \voir{orga-intermediaires, orga-additions}
+  \motscles{addition électrophile, régiosélectivité, HBr, carbocation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-arene-orientation}{Orientation sur un cycle aromatique}
+  \nature{loi}
+  \niveau{L2}
+  \texte{Le groupe déjà présent décide de la position et de la vitesse.}
+  \colonnes{Position}{Groupe présent}{Vitesse}
+  \ligne{Ortho, para}{}{\mathrm{NH_2},\ \mathrm{OH},\ \mathrm{OR},\ \mathrm{NHCOR},\ \mathrm{R},\ \mathrm{C_6H_5}}{activé}
+  \ligne{Ortho, para}{}{\mathrm{F},\ \mathrm{Cl},\ \mathrm{Br},\ \mathrm{I}}{désactivé}
+  \ligne{Méta}{}{\mathrm{NO_2},\ \mathrm{CN},\ \mathrm{CHO},\ \mathrm{COR},\ \mathrm{CO_2R},\ \mathrm{SO_3H},\ \mathrm{CF_3}}{désactivé}
+  \texte{Deux groupes en désaccord : le plus activant décide.}
+  \dessin[.42\linewidth]{Chimie/orga_arene}
+  \voir{orga-effets, orga-arene}
+  \motscles{Holleman, ortho, méta, para, activant, désactivant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-bromation}{Addition anti du dibrome}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{L'ion bromonium ponté force $\mathrm{Br^-}$ à attaquer par l'autre face : les deux $\mathrm{Br}$ sont anti.}
+  \texte{Alcène $Z$ symétrique : couple racémique ; alcène $E$ symétrique : composé méso.}
+  \dessin{Chimie/orga_bromation}
+  \voir{stereo-chiralite, orga-additions}
+  \motscles{bromonium, addition anti, stéréospécifique, dibrome}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-diels-alder}{Réaction de Diels et Alder}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Diène ($4$ électrons $\pi$) + diénophile ($2$) : un cyclohexène, deux liaisons $\sigma$ formées en une étape.}
+  \texte{Diène en $s$-cis, riche en électrons ; diénophile appauvri ($\mathrm{C{=}O}$, $\mathrm{CN}$). La configuration de chacun est gardée ; composé endo favorisé par la cinétique.}
+  \texte{Substituants : « ortho » et « para » plutôt que « méta ».}
+  \dessin{Chimie/orga_diels_alder}
+  \voir{orga-frontieres, cinetique-paralleles}
+  \motscles{cycloaddition, diène, diénophile, endo, concertée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Groupe carbonyle et dérivés d'acides}
+
+\begin{fiche}{orga-carbonyle}{Additions sur les aldéhydes et les cétones}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Nucléophile}{Produit}{}
+  \ligne{Hydrure, $\mathrm{NaBH_4}$}{}{\text{alcool }\mathrm{CH{-}OH}}{}
+  \ligne{Magnésien, $\mathrm{RMgX}$}{}{\text{alcool }\mathrm{R{-}C{-}OH}}{}
+  \ligne{Cyanure}{}{\text{cyanhydrine }\mathrm{NC{-}C{-}OH}}{}
+  \ligne{Alcool, 2 fois, acide}{}{\text{acétal }\mathrm{C(OR)_2}+\mathrm{H_2O},\ \text{réversible}}{}
+  \ligne{Amine primaire}{}{\text{imine }\mathrm{C{=}N{-}R}+\mathrm{H_2O}}{}
+  \ligne{Amine secondaire}{}{\text{énamine }\mathrm{C{=}C{-}NR_2}+\mathrm{H_2O}}{}
+  \ligne{Ylure de phosphore}{}{\text{alcène }\mathrm{C{=}CHR}+\mathrm{Ph_3PO}}{}
+  \texte{Aldéhyde plus réactif que cétone. Un acétal se défait en milieu acide aqueux, tient en milieu basique.}
+  \dessin[.42\linewidth]{Chimie/orga_carbonyle}
+  \voir{orga-magnesiens, orga-wittig, orga-protection}
+  \motscles{addition nucléophile, acétal, imine, cyanhydrine, énamine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-magnesiens}{Organomagnésiens}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\mathrm{R{-}X}+\mathrm{Mg}\xrightarrow{\text{éther anhydre}}\mathrm{R{-}MgX}}
+  \colonnes{$\mathrm{RMgX}$ sur}{Produit, après hydrolyse acide}{}
+  \ligne{Méthanal}{}{\mathrm{RCH_2OH},\ \text{alcool primaire}}{}
+  \ligne{Aldéhyde}{}{\mathrm{R{-}CH(OH){-}R'},\ \text{secondaire}}{}
+  \ligne{Cétone}{}{\mathrm{R{-}C(OH)R'R''},\ \text{tertiaire}}{}
+  \ligne{Ester, 2 fois}{}{\mathrm{R_2C(OH){-}R'},\ \text{tertiaire}}{}
+  \ligne{Oxirane}{}{\mathrm{R{-}CH_2{-}CH_2OH}}{}
+  \ligne{Dioxyde de carbone}{}{\mathrm{R{-}CO_2H}}{}
+  \ligne{Nitrile}{}{\mathrm{R{-}CO{-}R'}}{}
+  \texte{Base très forte : $\mathrm{H_2O}$, $\mathrm{ROH}$, $\mathrm{RCO_2H}$, $\mathrm{NH}$ et alcynes vrais le détruisent en $\mathrm{RH}$. D'où l'éther sec et le montage à l'abri de l'eau.}
+  \dessin[.42\linewidth]{Chimie/orga_magnesien}
+  \voir{orga-technique-retrosynthese, orga-pka}
+  \motscles{Grignard, éther, alcool tertiaire, carbonatation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-acyle}{Dérivés d'acides carboxyliques}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\text{chlorure d'acyle}>\text{anhydride}>\text{ester}\approx\text{acide}>\text{amide}>\text{carboxylate}}
+  \colonnes{Départ}{Réactif et produit}{Caractère}
+  \ligne{Acide}{}{+\ \mathrm{SOCl_2}\to\mathrm{RCOCl}+\mathrm{SO_2}+\mathrm{HCl}}{totale}
+  \ligne{Chlorure}{}{+\ \mathrm{R'OH}\to\mathrm{RCO_2R'}+\mathrm{HCl}}{totale, base pour $\mathrm{HCl}$}
+  \ligne{Chlorure}{}{+\ 2\,\mathrm{R'NH_2}\to\mathrm{RCONHR'}+\mathrm{R'NH_3^+}+\mathrm{Cl^-}}{totale}
+  \ligne{Acide}{}{+\ \mathrm{R'OH}\rightleftharpoons\mathrm{RCO_2R'}+\mathrm{H_2O}}{équilibrée, acide, lente}
+  \ligne{Ester}{}{+\ \mathrm{HO^-}\to\mathrm{RCO_2^-}+\mathrm{R'OH}}{saponification, totale}
+  \ligne{Amide}{}{+\ \mathrm{H_2O}\to\mathrm{RCO_2H}+\mathrm{NH_3}}{difficile : acide ou base, à chaud}
+  \texte{Descendre l'ordre est facile, le remonter demande $\mathrm{SOCl_2}$. Addition puis élimination, par un intermédiaire tétraédrique.}
+  \dessin{Chimie/orga_acyle}
+  \voir{orga-esterification, orga-carbonyle}
+  \motscles{addition-élimination, saponification, amide, chlorure de thionyle, hydrolyse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-esterification}{Estérification de Fischer}
+  \nature{formule}
+  \formule{K=\frac{x^2}{(1-x)(q-x)}\approx4}
+  \formule{x=\frac{\sqrt K}{1+\sqrt K}\approx\frac23\quad\text{si }q=1}
+  \formule{\begin{array}{c|cccc}q&1&2&5&10\\ \hline x&67\,\%&85\,\%&94{,}5\,\%&97\,\%\end{array}}
+  \texte{Pour aller plus loin : alcool en excès, ou eau retirée (Dean et Stark). L'acide accélère, sans déplacer l'équilibre.}
+  \avec{une mole d'acide, $q$ moles d'alcool, $x$ mole d'ester. Alcool primaire : $K\approx4$ ; secondaire : environ $2$.}
+  \voir{orga-acyle, cinetique-catalyse}
+  \motscles{ester, équilibre, rendement, Dean-Stark, hydrolyse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-protection}{Groupes protecteurs}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Fonction}{Protégée en}{Retour}
+  \ligne{Alcool}{}{\text{éther silylé }\mathrm{R{-}O{-}SiR'_3}}{ion fluorure}
+  \ligne{Alcool}{}{\text{éther benzylique }\mathrm{R{-}O{-}CH_2Ph}}{$\mathrm{H_2}$, $\mathrm{Pd/C}$}
+  \ligne{Aldéhyde, cétone}{}{\text{acétal cyclique, éthane-1,2-diol}}{acide, eau}
+  \ligne{Amine}{}{\text{Boc, }\mathrm{R{-}NH{-}CO_2C(CH_3)_3}}{acide fort}
+  \ligne{Amine}{}{\text{Fmoc}}{base, pipéridine}
+  \texte{Bon groupe : posé et ôté avec un rendement élevé, inerte entre les deux. Deux étapes de plus, à compter.}
+  \voir{orga-carbonyle, labo-rendement}
+  \motscles{protection, déprotection, acétal, silyle, Boc}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orga-aldol}{Énolate, aldolisation, crotonisation}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Le $\mathrm{H}$ porté par le carbone voisin d'un $\mathrm{C{=}O}$ est acide, $\mathrm pK_a\approx20$ : la base donne l'énolate, nucléophile par le carbone.}
+  \texte{Sur un second carbonyle : $\beta$-hydroxycarbonylé (aldol). À chaud, départ d'eau : composé $\alpha,\beta$-insaturé, conjugué. Sur $\mathrm{R{-}X}$ : alkylation. Sur un ester : condensation de Claisen.}
+  \texte{Deux carbonyles énolisables mêlés : quatre produits. Remède : l'un sans $\mathrm{H}$ en $\alpha$, ou énolate formé d'avance à froid (LDA).}
+  \dessin{Chimie/orga_aldol}
+  \voir{orga-pka, orga-michael}
+  \motscles{énolate, énol, LDA, Claisen, énone, cétol}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-michael}{Additions sur une énone}
+  \nature{propriété}
+  \niveau{L3}
+  \texte{$\mathrm{C{=}C{-}C{=}O}$ a deux sites électrophiles.}
+  \texte{Addition $1{,}2$, sur le carbonyle : organolithiens, hydrures avec $\mathrm{CeCl_3}$, souvent magnésiens.}
+  \texte{Addition $1{,}4$ (Michael), sur le carbone $\beta$ : cuprates $\mathrm{R_2CuLi}$, énolates stabilisés, thiols, amines, cyanure.}
+  \voir{orga-aldol, orga-frontieres}
+  \motscles{addition conjuguée, 1-4, cuprate, énone, alpha-bêta insaturé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-wittig}{Réaction de Wittig}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Un carbonyle et un ylure de phosphore donnent un alcène, placé sans ambiguïté.}
+  \texte{Ylure : $\mathrm{Ph_3P}$ sur $\mathrm{R'CH_2X}$, puis base forte. Ylure simple : alcène $Z$ surtout ; stabilisé par un $\mathrm{CO_2R}$ : $E$.}
+  \dessin{Chimie/orga_wittig}
+  \voir{orga-carbonyle, labo-economie-atomes}
+  \motscles{ylure, phosphore, alcène, oléfination}
+  \ajout
+\end{fiche}
+
+\Rubrique{Alcools, oxydation et réduction}
+
+\begin{fiche}{orga-oxydation}{Oxydation des alcools}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Transformation}{Réactif}{Remarque}
+  \ligne{Alcool primaire en aldéhyde}{}{\text{PCC, Swern, Dess-Martin}}{sans eau}
+  \ligne{Alcool primaire en acide}{}{\mathrm{CrO_3}\text{ ou }\mathrm{MnO_4^-},\ \mathrm{H^+}}{passe par l'aldéhyde}
+  \ligne{Alcool secondaire en cétone}{}{\text{tous les précédents, }\mathrm{ClO^-}}{alcool tertiaire : rien}
+  \dessin{Chimie/orga_oxydation}
+  \avec{au-dessus, nombre d'oxydation du carbone porteur.}
+  \voir{redox-nombre-oxydation, orga-reduction}
+  \motscles{permanganate, chrome, Jones, PCC, Swern, aldéhyde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-reduction}{Réductions}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Transformation}{Réactif}{Remarque}
+  \ligne{Aldéhyde, cétone en alcool}{}{\mathrm{NaBH_4}\text{ ou }\mathrm{LiAlH_4}}{$\mathrm{NaBH_4}$ laisse l'ester}
+  \ligne{Ester, acide en alcool}{}{\mathrm{LiAlH_4}}{éther sec}
+  \ligne{Ester en aldéhyde}{}{\text{DIBAL, }{-}78\,^\circ\mathrm C}{un équivalent}
+  \ligne{Amide, nitrile en amine}{}{\mathrm{LiAlH_4}}{}
+  \ligne{Nitro aromatique en amine}{}{\mathrm{Fe}\text{ ou }\mathrm{Sn},\ \mathrm{HCl}\ ;\ \mathrm{H_2},\ \mathrm{Pd/C}}{}
+  \ligne{Cétone en $\mathrm{CH_2}$}{}{\mathrm{Zn(Hg)},\ \mathrm{HCl}\ ;\ \mathrm{N_2H_4},\ \mathrm{HO^-}}{Clemmensen ; Wolff et Kishner}
+  \voir{orga-oxydation, orga-carbonyle}
+  \motscles{hydrure, borohydrure, LiAlH4, NaBH4, DIBAL, Clemmensen, Wolff, amine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-alcools}{Activer un alcool}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Réactif}{Produit}{Stéréochimie}
+  \ligne{Tosylation}{\mathrm{TsCl}}{\mathrm{ROTs}}{gardée : $\mathrm{C{-}O}$ intacte}
+  \ligne{Chloration}{\mathrm{SOCl_2}}{\mathrm{RCl}+\mathrm{SO_2}+\mathrm{HCl}}{inversion avec la pyridine}
+  \ligne{Bromation}{\mathrm{PBr_3}}{\mathrm{RBr}}{inversion}
+  \ligne{Acide halogéné}{\mathrm{HX}}{\mathrm{RX}+\mathrm{H_2O}}{tertiaire : $\mathrm S_{\mathrm N}1$, rapide}
+  \ligne{Déshydratation}{\mathrm{H_2SO_4}}{\text{alcène, à chaud}}{Zaïtsev}
+  \ligne{Williamson}{\mathrm{Na},\ \mathrm{NaH}}{\mathrm{RO^-}+\mathrm{R'X}\to\mathrm{ROR'}+\mathrm{X^-}}{$\mathrm S_{\mathrm N}2$, $\mathrm{R'X}$ primaire}
+  \texte{$\mathrm{HO^-}$ part mal : le changer d'abord en $\mathrm{H_2O}$, $\mathrm{TsO^-}$ ou $\mathrm{Cl^-}$.}
+  \voir{orga-nucleophiles, orga-elimination}
+  \motscles{tosylate, éther, Williamson, déshydratation, groupe partant}
+  \ajout
+\end{fiche}
+
+\Rubrique{Polymères}
+
+\begin{fiche}{polymere-masses}{Masses molaires moyennes}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Moyenne}{Formule}{Mesurée par}
+  \ligne{En nombre}{}{\overline M_n=\frac{\sum_i N_i\,M_i}{\sum_i N_i}}{osmométrie, extrémités}
+  \ligne{En masse}{}{\overline M_w=\frac{\sum_i N_i\,M_i^2}{\sum_i N_i\,M_i}}{diffusion de la lumière}
+  \ligne{Dispersité}{}{D=\frac{\overline M_w}{\overline M_n}\geq1}{chromatographie d'exclusion}
+  \ligne{Degré de polymérisation}{}{\overline X_n=\frac{\overline M_n}{M_0}}{}
+  \avec{$N_i$ chaînes de masse molaire $M_i$ ; $M_0$ masse molaire d'une unité, soit la moitié du motif pour deux monomères alternés.}
+  \voir{polymere-flory}
+  \motscles{indice de polydispersité, Mn, Mw, degré de polymérisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polymere-carothers}{Équation de Carothers}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\overline X_n=\frac{1+r}{1+r-2\,r\,p}\qquad r=1:\ \overline X_n=\frac{1}{1-p}}
+  \formule{\begin{array}{c|ccccc}p&0{,}5&0{,}9&0{,}98&0{,}99&0{,}995\\ \hline \overline X_n\ (r=1)&2&10&50&100&200\end{array}}
+  \texte{De longues chaînes exigent à la fois $p\to1$ et des proportions exactes. $r=0{,}99$ limite $\overline X_n$ à $199$.}
+  \avec{$p$ avancement de la réaction des fonctions en défaut, $r\leq1$ rapport des nombres de fonctions.}
+  \condition{polymérisation par étapes de deux monomères à deux fonctions, sans cycle.}
+  \dessin{Chimie/orga_carothers}
+  \motscles{polycondensation, stœchiométrie, polyester, polyamide}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polymere-flory}{Distribution de Flory}
+  \nature{formule}
+  \niveau{L3}
+  \formule{w_x=x\,p^{\,x-1}\,(1-p)^2\qquad n_x=p^{\,x-1}\,(1-p)}
+  \formule{\overline X_n=\frac{1}{1-p}\qquad\overline X_w=\frac{1+p}{1-p}\qquad D=1+p}
+  \texte{Vers $p=1$, $D\to2$. Polymérisation vivante : $D\approx1$.}
+  \avec{$n_x$, $w_x$ fractions en nombre et en masse des chaînes de $x$ motifs. Courbe : $p=0{,}98$.}
+  \condition{polymérisation par étapes, réactivité égale de toutes les fonctions.}
+  \dessin{Chimie/orga_flory}
+  \voir{polymere-carothers}
+  \motscles{Schulz-Flory, distribution, dispersité, loi géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polymere-radicalaire}{Polymérisation radicalaire}
+  \nature{formule}
+  \niveau{L3}
+  \formule{v_p=k_p\,[\mathrm M]\,\sqrt{\frac{f\,k_d\,[\mathrm A]}{k_t}}}
+  \formule{\nu=\frac{v_p}{v_a}=\frac{k_p\,[\mathrm M]}{2\,\sqrt{f\,k_d\,k_t\,[\mathrm A]}}}
+  \texte{Plus d'amorceur : plus vite, mais des chaînes plus courtes. $\overline X_n=2\nu$ si deux chaînes se soudent, $\nu$ si elles se terminent par dismutation.}
+  \avec{$\mathrm M$ monomère, $\mathrm A$ amorceur, $f$ efficacité, $k_d$ décomposition, $k_p$ propagation, $k_t$ terminaison avec $v_t=2\,k_t\,[\mathrm M^\bullet]^2$ ; $\nu$ longueur cinétique.}
+  \condition{état quasi stationnaire des radicaux.}
+  \voir{cinetique-aeqs, cinetique-chaine}
+  \motscles{amorçage, propagation, terminaison, amorceur, chaîne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{polymere-usuels}{Polymères usuels}
+  \nature{formule}
+  \colonnes{Polymère}{Motif}{$M$ du motif [$\mathrm{g\cdot mol^{-1}}$]}
+  \ligne{Polyéthylène, PE}{}{\mathrm{{{-}}CH_2{-}CH_2{{-}}}}{$M=28$}
+  \ligne{Polypropylène, PP}{}{\mathrm{{{-}}CH_2{-}CH(CH_3){{-}}}}{$M=42$}
+  \ligne{PVC}{}{\mathrm{{{-}}CH_2{-}CHCl{{-}}}}{$M=62{,}5$}
+  \ligne{Polystyrène, PS}{}{\mathrm{{{-}}CH_2{-}CH(C_6H_5){{-}}}}{$M=104$}
+  \ligne{PMMA}{}{\mathrm{{{-}}CH_2{-}C(CH_3)(CO_2CH_3){{-}}}}{$M=100$}
+  \ligne{PTFE}{}{\mathrm{{{-}}CF_2{-}CF_2{{-}}}}{$M=100$}
+  \ligne{PET, polyester}{}{\mathrm{{{-}}O{-}CH_2{-}CH_2{-}O{-}CO{-}C_6H_4{-}CO{{-}}}}{$M=192$}
+  \ligne{Polyamide 6,6}{}{\mathrm{{{-}}NH{-}(CH_2)_6{-}NH{-}CO{-}(CH_2)_4{-}CO{{-}}}}{$M=226$}
+  \avec{$M$ masse molaire du motif, en $\mathrm{g\cdot mol^{-1}}$.}
+  \motscles{plastique, polyéthylène, nylon, plexiglas, téflon, polyester}
+  \ajout
+\end{fiche}
+
+\Rubrique{Molécules du vivant}
+
+\begin{fiche}{vivant-acide-amine}{Point isoélectrique d'un acide aminé}
+  \nature{formule}
+  \niveau{L2}
+  \formule{\mathrm{pH}_i=\frac{\mathrm pK_{a1}+\mathrm pK_{a2}}{2}}
+  \texte{Glycine : $2{,}34$ et $9{,}60$, donc $\mathrm{pH}_i=5{,}97$. À ce pH, zwitterion $\mathrm{^+H_3N{-}CHR{-}CO_2^-}$, immobile en électrophorèse.}
+  \avec{$\mathrm pK_a$ des deux couples de part et d'autre de la forme neutre ; avec une chaîne latérale acide, les deux plus petits ; basique, les deux plus grands.}
+  \dessin{Chimie/orga_glycine}
+  \voir{solution-pka-valeurs}
+  \motscles{zwitterion, amphotère, électrophorèse, glycine, pHi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{vivant-oses}{Glucose : anomères et mutarotation}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{Aldohexose, $\mathrm{C_6H_{12}O_6}$, série $\mathrm D$ : en Fischer, le dernier $\mathrm{OH}$ asymétrique est à droite. L'hémiacétal se ferme en cycle à six, chaise ${}^4C_1$ ; $\mathrm{OH}$ du carbone 1 axial : $\alpha$, équatorial : $\beta$.}
+  \texte{Dans l'eau, $\left[\alpha\right]_{\mathrm D}$ dérive de $+112$ ou de $+18{,}7$ vers $+52{,}7\ ^\circ\cdot\mathrm{mL\cdot g^{-1}\cdot dm^{-1}}$.}
+  \texte{Liaison osidique : amidon en $\alpha$, cellulose en $\beta$.}
+  \dessin{Chimie/orga_glucose}
+  \voir{orga-technique-mutarotation, polarisation-biot, stereo-cyclohexane}
+  \motscles{sucre, anomère, pyranose, hémiacétal, ose}
+  \ajout
+\end{fiche}
+
+\Rubrique{Au laboratoire}
+
+\begin{fiche}{labo-rendement}{Rendement d'une synthèse}
+  \nature{formule}
+  \formule{\eta=\frac{n_{\text{obtenu}}}{n_{\max}}\qquad n_{\max}=\nu_{\mathrm P}\,\min_i\left(\frac{n_i}{\nu_i}\right)}
+  \formule{\eta_{\text{total}}=\prod_k\eta_k}
+  \texte{Cinq étapes à $80\,\%$ : $33\,\%$ en tout. Une synthèse convergente, à branches parallèles, perd moins qu'une linéaire.}
+  \avec{$\nu_{\mathrm P}$, $\nu_i$ nombres stœchiométriques du produit et des réactifs, pris positifs ; le minimum est atteint par le réactif limitant.}
+  \voir{labo-economie-atomes}
+  \motscles{réactif limitant, synthèse linéaire, convergente, avancement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{labo-economie-atomes}{Économie d'atomes, facteur E}
+  \nature{formule}
+  \formule{\text{économie d'atomes}=\frac{\nu_{\mathrm P}\,M_{\mathrm P}}{\sum_{\text{réactifs}}\nu_i\,M_i}}
+  \formule{E=\frac{m_{\text{déchets}}}{m_{\text{produit}}}}
+  \texte{Addition, Diels et Alder : $100\,\%$. Wittig avec $\mathrm{Ph_3P{=}CH_2}$ sur la cyclohexanone : $26\,\%$, l'oxyde $\mathrm{Ph_3PO}$ emporte le reste.}
+  \avec{$E\approx0{,}1$ au raffinage, $25$ à $100$ en pharmacie.}
+  \voir{labo-rendement}
+  \motscles{chimie verte, déchets, atomes utilisés, Trost, Sheldon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{labo-ccm}{Chromatographie sur couche mince}
+  \nature{formule}
+  \formule{R_f=\frac hH}
+  \texte{Sur silice, polaire : le composé le plus polaire monte le moins. Éluant plus polaire : tout monte. Viser $R_f\approx0{,}3$ avant une colonne.}
+  \texte{Même $R_f$ : même composé peut-être ; $R_f$ différents : composés différents, à coup sûr.}
+  \avec{$h$ hauteur de la tache, $H$ hauteur du front, depuis la ligne de dépôt.}
+  \condition{même plaque, même éluant.}
+  \dessin{Chimie/orga_ccm}
+  \voir{solution-partage}
+  \motscles{CCM, rapport frontal, éluant, silice, révélation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{labo-tests}{Tests des groupes caractéristiques}
+  \nature{formule}
+  \colonnes{Test}{Groupe révélé}{Signe}
+  \ligne{2,4-DNPH}{}{\text{aldéhyde, cétone}}{précipité jaune orangé}
+  \ligne{Fehling, à chaud}{}{\text{aldéhyde, sauf aromatique}}{précipité rouge brique, $\mathrm{Cu_2O}$}
+  \ligne{Tollens}{}{\text{aldéhyde}}{miroir d'argent}
+  \ligne{Eau de brome}{}{\text{alcène, alcyne}}{décoloration}
+  \ligne{Iodoforme}{}{\mathrm{CH_3{-}CO{{-}}},\ \mathrm{CH_3{-}CH(OH){{-}}}}{précipité jaune, $\mathrm{CHI_3}$}
+  \ligne{Chlorure de fer(III)}{}{\text{phénol}}{violet}
+  \ligne{Ninhydrine}{}{\text{acide aminé}}{bleu violacé}
+  \voir{orga-oxydation, orga-carbonyle}
+  \motscles{caractérisation, liqueur de Fehling, réactif de Tollens, DNPH}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{labo-reflux}{Montage à reflux}
+  \nature{méthode}
+  \texte{Chauffer à l'ébullition du solvant sans rien perdre : température constante, vapeurs recondensées.}
+  \texte{Eau froide entrant par le bas, haut du réfrigérant ouvert à l'air, agitation ou pierre ponce, ballon au plus aux deux tiers.}
+  \dessin{Chimie/orga_reflux}
+  \voir{cinetique-arrhenius, melange-distillation}
+  \motscles{réfrigérant, ballon, ébullition, solvant, chauffage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{orga-technique-formule-brute}{Formule brute à partir des pourcentages}
+  \nature{méthode}
+  \texte{Diviser chaque pourcentage par la masse molaire de l'atome, puis par le plus petit résultat. $\mathrm{C}$ $40{,}0\,\%$, $\mathrm{H}$ $6{,}7\,\%$, $\mathrm{O}$ $53{,}3\,\%$ :}
+  \formule{\frac{40{,}0}{12{,}0}:\frac{6{,}7}{1{,}008}:\frac{53{,}3}{16{,}0}=3{,}33:6{,}65:3{,}33=1:2:1}
+  \texte{Formule $(\mathrm{CH_2O})_n$ ; $M=60\ \mathrm{g\cdot mol^{-1}}$ donne $n=2$ : $\mathrm{C_2H_4O_2}$, une insaturation.}
+  \voir{orga-analyse-elementaire, orga-insaturations}
+  \motscles{formule empirique, pourcentage massique, masse molaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-technique-conformeres}{Proportion des conformères}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Boltzmann, sans oublier le nombre de conformères équivalents. Butane à $25\,^\circ\mathrm C$, deux gauches pour un anti :}
+  \formule{x_{\text{gauche}}=\frac{2\,\e^{-3{,}8/2{,}48}}{1+2\,\e^{-3{,}8/2{,}48}}=30\,\%}
+  \texte{Retenir $5{,}7\ \mathrm{kJ\cdot mol^{-1}}$ par facteur $10$ à $25\,^\circ\mathrm C$.}
+  \avec{$RT=2{,}48\ \mathrm{kJ\cdot mol^{-1}}$ ; valeur du gaz.}
+  \voir{thermo-boltzmann, stereo-butane}
+  \motscles{Boltzmann, population, butane, dégénérescence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-technique-chloration}{Proportions d'une halogénation}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Compter les $\mathrm{H}$ de chaque sorte, multiplier par leur réactivité, normer. Propane, $6$ primaires et $2$ secondaires :}
+  \formule{\mathrm{Cl_2}:\ \frac{2\times3{,}8}{6\times1+2\times3{,}8}=56\,\%\ \text{de 2-chloropropane}}
+  \formule{\mathrm{Br_2}:\ \frac{2\times80}{6\times1+2\times80}=96\,\%\ \text{de 2-bromopropane}}
+  \voir{orga-radicalaire}
+  \motscles{propane, sélectivité, statistique, monochloration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-technique-mutarotation}{Composition d'un mélange par polarimétrie}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Les rotations s'ajoutent : une équation du premier degré. Glucose dans l'eau, $x$ fraction d'anomère $\alpha$ :}
+  \formule{112{,}2\,x+18{,}7\,(1-x)=52{,}7}
+  \formule{x=\frac{52{,}7-18{,}7}{112{,}2-18{,}7}=0{,}36\qquad K=\frac{[\beta]}{[\alpha]}=1{,}75}
+  \voir{vivant-oses, stereo-exces, polarisation-biot}
+  \motscles{glucose, anomère, pouvoir rotatoire, équilibre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{orga-technique-retrosynthese}{Alcool par un magnésien : la coupure}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Couper une liaison entre le carbone qui porte $\mathrm{OH}$ et un de ses voisins : le carbone de l'alcool devient $\mathrm{C{=}O}$, l'autre morceau $\mathrm{R{-}MgX}$.}
+  \texte{2-phénylbutan-2-ol, trois coupures possibles :}
+  \formule{\begin{array}{l|l}\text{Magnésien}&\text{Cétone}\\ \hline \mathrm{C_6H_5MgBr}&\text{butanone}\\ \mathrm{C_2H_5MgBr}&\text{acétophénone}\\ \mathrm{CH_3MgI}&\text{propiophénone}\end{array}}
+  \texte{Choisir celle qui part de produits simples et sans $\mathrm{H}$ acide.}
+  \voir{orga-magnesiens}
+  \motscles{rétrosynthèse, synthon, disconnexion, Grignard, alcool tertiaire}
+  \ajout
+\end{fiche}

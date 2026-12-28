@@ -1,0 +1,761 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Arithmétique}{Arithmétique}
+
+\Rubrique{Diviseurs, pgcd, ppcm}
+
+\begin{fiche}{arithmetique-criteres-divisibilite}{Critères de divisibilité}
+  \nature{formule}
+  \niveau{L1}
+  \texte{$n=\sum_ka_k\,10^k=10\,m+a_0$, chiffres $a_k$ ; $n$ a le même reste que :}
+  \colonnes{Diviseur}{Même reste, ou même divisibilité}{Exemple}
+  \ligne{Par 2, 5, 10}{2,\ 5,\ 10}{a_0}{dernier chiffre}
+  \ligne{Par 4, 25, 100}{4,\ 25,\ 100}{10\,a_1+a_0}{$1732$ : $32$, multiple de $4$}
+  \ligne{Par 8, 125}{8,\ 125}{100\,a_2+10\,a_1+a_0}{$5128$ : $128=8\cdot16$}
+  \ligne{Par 3 et par 9}{3,\ 9}{\sum_{k}a_k}{$738$ : $7+3+8=18$}
+  \ligne{Par 11}{11}{\sum_{k}(-1)^k\,a_k}{$2728$ : $8-2+7-2=11$}
+  \ligne{Par 7}{7}{7\mid n\iff7\mid m-2\,a_0}{$343$ : $34-6=28$}
+  \ligne{Par 13}{13}{13\mid n\iff13\mid m+4\,a_0}{$299$ : $29+36=65$}
+  \ligne{Par 7, 11 et 13 ensemble, tranches de trois chiffres}{7,\ 11,\ 13}{\sum_{k}(-1)^k\,t_k}{$t_k$ tranches de trois chiffres, car $1001=7\cdot11\cdot13$}
+  \texte{Par $6$ : par $2$ et par $3$. Plus largement, par $ab$ si $a\wedge b=1$ : par $a$ et par $b$.}
+  \voir{arithmetique-congruences-regles, technique-arithmetique-preuve-par-neuf}
+  \motscles{divisible par 3, par 9, par 11, par 7, somme des chiffres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-pgcd-regles}{Pgcd et ppcm, règles de calcul}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Règle}{Formule}{Condition}
+  \ligne{Un pas d'Euclide}{}{a\wedge b=b\wedge r}{$a=bq+r$}
+  \ligne{Diviser par le pgcd}{}{\frac{a}{a\wedge b}\wedge\frac{b}{a\wedge b}=1}{}
+  \ligne{Facteur commun}{}{(ca)\wedge(cb)=\abs c\,(a\wedge b)}{$c\neq0$ ; de même pour le ppcm}
+  \ligne{Pgcd et ppcm}{}{(a\wedge b)(a\vee b)=\abs{a\,b}}{}
+  \ligne{Puissances}{}{a^n\wedge b^n=(a\wedge b)^n}{$n\in\N^*$}
+  \ligne{Pgcd, facteurs premiers}{}{a\wedge b=\prod_{p}p^{\min(v_p(a),v_p(b))}}{plus petits exposants}
+  \ligne{Ppcm, facteurs premiers}{}{a\vee b=\prod_{p}p^{\max(v_p(a),v_p(b))}}{plus grands exposants}
+  \ligne{$c^m-1$ et $c^n-1$}{}{(c^m-1)\wedge(c^n-1)=c^{m\wedge n}-1}{$c\geq2$, $m,n\in\N^*$}
+  \ligne{Fibonacci}{}{F_m\wedge F_n=F_{m\wedge n}}{$F_1=F_2=1$, $m,n\in\N^*$}
+  \avec{$a\wedge b$ pgcd, $a\vee b$ ppcm ; $a,b$ non nuls ; $v_p$ exposant de $p$ premier.}
+  \dessin[6cm]{Mathématiques/arithmetique_pgcd_ppcm}
+  \voir{arithmetique-pgcd, arithmetique-valuation, technique-arithmetique-euclide, technique-arithmetique-pgcd-donne}
+  \motscles{plus grand commun diviseur, plus petit commun multiple, min, max}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-diviseurs}{Nombre et somme des diviseurs}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Quantité}{Pour $n=\prod_{i=1}^{r}p_i^{\alpha_i}$}{Pour $72=2^3\cdot3^2$}
+  \ligne{Nombre de diviseurs}{d(n)}{\prod_{i=1}^{r}(\alpha_i+1)}{$4\cdot3=12$}
+  \ligne{Somme des diviseurs}{\sigma(n)}{\prod_{i=1}^{r}\frac{p_i^{\alpha_i+1}-1}{p_i-1}}{$15\cdot13=195$}
+  \ligne{Produit des diviseurs}{\prod_{d\mid n}d}{n^{d(n)/2}}{$72^6$}
+  \ligne{Indicatrice d'Euler}{\varphi(n)}{n\prod_{i=1}^{r}\left(1-\frac{1}{p_i}\right)}{$72\cdot\frac12\cdot\frac23=24$}
+  \avec{$p_i$ premiers distincts, $\alpha_i\geq1$ ; diviseurs positifs.}
+  \texte{$d(n)$ est impair si et seulement si $n$ est un carré.}
+  \dessin[6.2cm]{Mathématiques/arithmetique_diviseurs}
+  \voir{arithmetique-decomposition, arithmetique-indicatrice}
+  \motscles{combien de diviseurs, sigma, treillis des diviseurs}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-division-euclidienne}{Division euclidienne}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Un seul couple d'entiers $(q,r)$ vérifie}
+  \formule{a=b\,q+r\qquad0\leq r<\abs b}
+  \condition{$a\in\Z$, $b\in\Z^*$.}
+  \texte{Si $b>0$ : $q=\left\lfloor\frac ab\right\rfloor$. Le reste n'est jamais négatif : $-17=5\cdot(-4)+3$, et non $5\cdot(-3)-2$. Attention, certains langages (C, Java) rendent $-2$.}
+  \dessin{Mathématiques/arithmetique_division}
+  \voir{fonction-partie-entiere, polynome-division-euclidienne}
+  \motscles{quotient, reste, modulo, partie entière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-bezout}{Identité et théorème de Bézout}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{\exists\,u,v\in\Z\quad a\,u+b\,v=a\wedge b}
+  \formule{a\wedge b=1\iff\exists\,u,v\in\Z\quad a\,u+b\,v=1}
+  \condition{$a,b$ entiers non tous deux nuls.}
+  \texte{Les entiers $a\,u+b\,v$ sont exactement les multiples de $a\wedge b$. Le couple $(u,v)$ n'est pas unique.}
+  \texte{Réciproque seulement pour $1$ : $a\,u+b\,v=d$ dit que $a\wedge b$ divise $d$, sans plus.}
+  \voir{technique-arithmetique-euclide-etendu, polynome-bezout-gauss}
+  \motscles{Bachet, combinaison linéaire, premiers entre eux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-gauss}{Lemme de Gauss et conséquences}
+  \nature{théorème}
+  \niveau{L1}
+  \colonnes{Nom}{Énoncé}{}
+  \ligne{Lemme de Gauss}{}{a\mid bc\ \text{ et }\ a\wedge b=1\implies a\mid c}{}
+  \ligne{Deux diviseurs}{}{a\mid n,\ b\mid n\ \text{ et }\ a\wedge b=1\implies ab\mid n}{}
+  \ligne{Lemme d'Euclide, $p$ premier}{}{p\mid ab\implies p\mid a\ \text{ ou }\ p\mid b}{}
+  \ligne{$p$ premier, $a$ entier}{}{p\mid a\ \text{ ou }\ p\wedge a=1}{}
+  \ligne{Premier avec un produit}{}{a\wedge b=1\ \text{ et }\ a\wedge c=1\iff a\wedge(bc)=1}{}
+  \ligne{Premier avec une puissance}{}{a\wedge b=1\implies a^m\wedge b^n=1}{}
+  \texte{Sans $a\wedge b=1$, tout tombe : $6\mid4\cdot3$, mais $6$ ne divise ni $4$ ni $3$.}
+  \voir{arithmetique-bezout, technique-arithmetique-diophantienne}
+  \motscles{théorème de Gauss, lemme d'Euclide, premiers entre eux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-sous-groupes}{Sous-groupes de $\Z$}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Les sous-groupes de $(\Z,+)$ sont les $n\Z=\{n\,k,\ k\in\Z\}$, $n\in\N$, et eux seuls.}
+  \colonnes{Opération}{Résultat}{}
+  \ligne{Somme}{}{a\Z+b\Z=(a\wedge b)\,\Z}{}
+  \ligne{Intersection}{}{a\Z\cap b\Z=(a\vee b)\,\Z}{}
+  \ligne{Inclusion}{}{a\Z\subset b\Z\iff b\mid a}{}
+  \condition{$a,b\in\Z^*$.}
+  \dessin[6.4cm]{Mathématiques/arithmetique_sous_groupes}
+  \motscles{multiples, idéal, groupe additif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-divisibilite-regles}{Règles de divisibilité}
+  \nature{propriété}
+  \niveau{L1}
+  \colonnes{Règle}{Énoncé}{}
+  \ligne{Combinaison}{}{d\mid a\ \text{ et }\ d\mid b\implies d\mid a\,u+b\,v}{}
+  \ligne{Diviseurs communs}{}{d\mid a\ \text{ et }\ d\mid b\iff d\mid a\wedge b}{}
+  \ligne{Multiples communs}{}{a\mid m\ \text{ et }\ b\mid m\iff a\vee b\mid m}{}
+  \ligne{Transitivité}{}{a\mid b\ \text{ et }\ b\mid c\implies a\mid c}{}
+  \ligne{Dans les deux sens}{}{a\mid b\ \text{ et }\ b\mid a\iff\abs a=\abs b}{}
+  \ligne{Produits}{}{a\mid b\ \text{ et }\ c\mid d\implies ac\mid bd}{}
+  \ligne{Taille}{}{a\mid b\ \text{ et }\ b\neq0\implies\abs a\leq\abs b}{}
+  \avec{$u,v$ entiers quelconques ; $a,b$ non nuls quand $a\wedge b$ ou $a\vee b$ paraît.}
+  \texte{La combinaison sert le plus : $d\mid n$ et $d\mid n+1$ donnent $d\mid1$.}
+  \voir{arithmetique-divisibilite, arithmetique-pgcd}
+  \motscles{combinaison linéaire, transitivité, divise la somme, diviseur commun}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-divisibilite}{Divisibilité}
+  \nature{définition}
+  \niveau{L1}
+  \formule{a\mid b\iff\exists\,k\in\Z\quad b=k\,a}
+  \texte{$a$ est un diviseur de $b$, $b$ un multiple de $a$. Tout entier divise $0$ ; $0$ ne divise que $0$ ; $1$ divise tout.}
+  \voir{arithmetique-divisibilite-regles}
+  \motscles{diviseur, multiple, divise}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-pgcd}{Pgcd, ppcm, premiers entre eux}
+  \nature{définition}
+  \niveau{L1}
+  \texte{\textbf{Pgcd} $a\wedge b$ : le plus grand diviseur commun.}
+  \texte{\textbf{Ppcm} $a\vee b$ : le plus petit multiple commun strictement positif.}
+  \texte{\textbf{Premiers entre eux} : $a\wedge b=1$.}
+  \texte{Plusieurs nombres : $a\wedge b\wedge c=(a\wedge b)\wedge c$. Ils peuvent être premiers entre eux dans leur ensemble sans l'être deux à deux : $6$, $10$, $15$.}
+  \condition{$a,b$ non tous deux nuls ; non nuls pour le ppcm.}
+  \voir{arithmetique-pgcd-regles, arithmetique-divisibilite-regles}
+  \motscles{plus grand commun diviseur, plus petit commun multiple, dans leur ensemble}
+  \ajout
+\end{fiche}
+
+\Rubrique{Nombres premiers}
+
+\begin{fiche}{arithmetique-premiers-liste}{Les 25 nombres premiers jusqu'à $100$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Tranche}{Nombres premiers}{Combien}
+  \ligne{De 1 à 25}{1\text{ à }25}{2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23}{$9$}
+  \ligne{De 26 à 50}{26\text{ à }50}{29,\ 31,\ 37,\ 41,\ 43,\ 47}{$6$}
+  \ligne{De 51 à 75}{51\text{ à }75}{53,\ 59,\ 61,\ 67,\ 71,\ 73}{$6$}
+  \ligne{De 76 à 100}{76\text{ à }100}{79,\ 83,\ 89,\ 97}{$4$}
+  \texte{\textbf{Crible d'Ératosthène} : barrer les multiples de $2$ sauf $2$, puis du premier nombre non barré, et ainsi de suite jusqu'à $\sqrt N$ : ici $2$, $3$, $5$ et $7$ suffisent.}
+  \texte{Pièges : $1$ n'est pas premier ; $51=3\cdot17$, $57=3\cdot19$, $87=3\cdot29$, $91=7\cdot13$.}
+  \dessin[6.4cm]{Mathématiques/arithmetique_crible}
+  \voir{arithmetique-premier-test}
+  \motscles{table, crible, Ératosthène, inférieurs à 100}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-legendre}{Exposant de $p$ dans $n!$, formule de Legendre}
+  \nature{formule}
+  \niveau{L1}
+  \formule{v_p(n!)=\sum_{k\geq1}\left\lfloor\frac{n}{p^k}\right\rfloor=\frac{n-s_p(n)}{p-1}}
+  \avec{$p$ premier ; $s_p(n)$ somme des chiffres de $n$ écrit en base $p$ ; somme finie, nulle dès que $p^k>n$.}
+  \texte{Zéros à la fin de $100!$ : autant que de facteurs $5$, soit $20+4=24$.}
+  \texte{Dessin, $27!$ et $p=3$ :}
+  \formule{9+3+1=13}
+  \dessin{Mathématiques/arithmetique_legendre}
+  \voir{arithmetique-valuation, suite-stirling}
+  \motscles{factorielle, zéros de 100!, valuation, partie entière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-theoreme-nombres-premiers}{Combien de nombres premiers jusqu'à $x$}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\pi(x)\underset{x\to+\infty}{\sim}\frac{x}{\ln x}\underset{x\to+\infty}{\sim}\int_2^x\frac{\dd t}{\ln t}}
+  \colonnes{Borne}{$\pi(x)$}{$x/\ln x$, arrondi}
+  \ligne{Jusqu'à cent}{x=10^2}{25}{$22$}
+  \ligne{Jusqu'à mille}{x=10^3}{168}{$145$}
+  \ligne{Jusqu'à dix mille}{x=10^4}{1\,229}{$1\,086$}
+  \ligne{Jusqu'à un million}{x=10^6}{78\,498}{$72\,382$}
+  \ligne{Jusqu'à un milliard}{x=10^9}{50\,847\,534}{$48\,254\,942$}
+  \avec{$\pi(x)$ nombre de nombres premiers $\leq x$. Le $n$-ième nombre premier est équivalent à $n\ln n$.}
+  \texte{Près de $x$, un entier sur $\ln x$ environ est premier : un sur $14$ vers un million.}
+  \dessin[6cm]{Mathématiques/arithmetique_premiers}
+  \motscles{théorème des nombres premiers, répartition, densité, logarithme intégral}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-valuation-regles}{Calculer avec $v_p$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Opération}{Formule}{Condition}
+  \ligne{Produit}{}{v_p(a\,b)=v_p(a)+v_p(b)}{}
+  \ligne{Quotient}{}{v_p\left(\frac ab\right)=v_p(a)-v_p(b)}{}
+  \ligne{Puissance}{}{v_p(a^n)=n\,v_p(a)}{$n\in\N$}
+  \ligne{Somme}{}{v_p(a+b)\geq\min\bigl(v_p(a),v_p(b)\bigr)}{$a+b\neq0$ ; égalité si $v_p(a)\neq v_p(b)$}
+  \ligne{Divisibilité}{}{a\mid b\iff\forall p,\ v_p(a)\leq v_p(b)}{}
+  \avec{$p$ premier ; $a,b$ entiers non nuls.}
+  \voir{arithmetique-valuation, arithmetique-legendre, arithmetique-pgcd-regles}
+  \motscles{valuation, exposant d'un produit, exposant d'une somme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-decomposition}{Décomposition en facteurs premiers}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Tout entier $n\geq1$ s'écrit d'une seule façon, à l'ordre près :}
+  \formule{n=\prod_{i=1}^{r}p_i^{\alpha_i}=\prod_{p\ \text{premier}}p^{v_p(n)}}
+  \condition{$p_i$ premiers distincts, $\alpha_i\geq1$ ; produit vide pour $n=1$.}
+  \texte{$n$ est un carré si et seulement si tous ses exposants sont pairs.}
+  \formule{360=2^3\cdot3^2\cdot5}
+  \voir{arithmetique-valuation, polynome-irreductibles}
+  \motscles{théorème fondamental de l'arithmétique, facteurs premiers, unicité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-infinite-premiers}{Il y a une infinité de nombres premiers}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Aucune liste finie ne les contient tous : un diviseur premier de $1+\prod_{i=1}^{r}p_i$ n'est aucun des $p_i$ (Euclide).}
+  \texte{\textbf{Bertrand} : pour $n\geq1$, au moins un nombre premier $p$ avec $n<p\leq2n$.}
+  \texte{\textbf{Dirichlet} (L3) : si $a\wedge b=1$, $b\geq1$, une infinité de nombres premiers de la forme $a+k\,b$.}
+  \texte{Les écarts ne sont pas bornés : de $n!+2$ à $n!+n$, aucun nombre premier.}
+  \voir{arithmetique-theoreme-nombres-premiers}
+  \motscles{Euclide, Bertrand, Dirichlet, progression arithmétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-premier-test}{Reconnaître un nombre premier}
+  \nature{propriété}
+  \niveau{L1}
+  \texte{Un entier $n\geq2$ qui n'est pas premier a un diviseur premier $p\leq\sqrt n$. Il suffit donc d'essayer les nombres premiers jusqu'à $\sqrt n$.}
+  \texte{$97$ : ni $2$, ni $3$, ni $5$, ni $7$ ; $11^2>97$ : premier.}
+  \texte{$a^{n-1}\not\equiv1\ [n]$ avec $a\wedge n=1$ prouve que $n$ n'est pas premier. La réciproque est fausse : $561=3\cdot11\cdot17$ passe le test pour tous ces $a$ (nombre de Carmichael).}
+  \voir{arithmetique-premiers-liste, arithmetique-fermat}
+  \motscles{test de primalité, racine carrée, Carmichael}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-mersenne-fermat}{Nombres de Mersenne, de Fermat}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{\textbf{Mersenne} : $2^n-1$ premier impose $n$ premier. Réciproque fausse : $2^{11}-1=2047=23\cdot89$.}
+  \texte{\textbf{Fermat} : $2^n+1$ premier, $n\geq1$, impose que $n$ soit une puissance de $2$. $F_k=2^{2^k}+1$ vaut $3$, $5$, $17$, $257$, $65537$, premiers ; $F_5=641\cdot6700417$.}
+  \texte{\textbf{Nombres parfaits} pairs, égaux à la somme de leurs diviseurs stricts : les $2^{p-1}(2^p-1)$ avec $2^p-1$ premier, donc $6$, $28$, $496$, $8128$…}
+  \voir{polynome-identites-remarquables}
+  \motscles{2 puissance n moins 1, nombres parfaits, Euclide-Euler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-premier}{Nombre premier}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Un entier $p\geq2$ est \textbf{premier} si ses seuls diviseurs positifs sont $1$ et $p$. Un entier $n\geq2$ non premier est \textbf{composé} : $n=a\,b$ avec $1<a\leq b<n$.}
+  \voir{arithmetique-premier-test, arithmetique-gauss}
+  \motscles{composé, diviseur, premier avec}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-valuation}{Valuation $p$-adique}
+  \nature{définition}
+  \niveau{L1}
+  \texte{$v_p(n)$ : exposant de $p$ premier dans la décomposition de $n\neq0$. C'est le plus grand $k$ tel que $p^k\mid n$.}
+  \formule{v_2(360)=3\quad v_3(360)=2\quad v_7(360)=0}
+  \voir{arithmetique-valuation-regles, arithmetique-legendre, arithmetique-decomposition}
+  \motscles{exposant, puissance de p, vp}
+  \ajout
+\end{fiche}
+
+\Rubrique{Congruences}
+
+\begin{fiche}{arithmetique-congruences-regles}{Calculer modulo $n$}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Avec $a\equiv a'\ [n]$ et $b\equiv b'\ [n]$ :}
+  \colonnes{Opération}{Règle}{Condition}
+  \ligne{Somme}{}{a+b\equiv a'+b'\ [n]}{}
+  \ligne{Produit}{}{a\,b\equiv a'\,b'\ [n]}{}
+  \ligne{Puissance}{}{a^k\equiv a'^{\,k}\ [n]}{$k\in\N$ ; jamais réduire $k$ modulo $n$}
+  \ligne{Multiplier, module compris}{}{a\equiv b\ [n]\iff c\,a\equiv c\,b\ [c\,n]}{$c\in\N^*$}
+  \ligne{Simplifier}{}{c\,a\equiv c\,b\ [n]\iff a\equiv b\ \left[\frac{n}{n\wedge c}\right]}{$c\neq0$}
+  \ligne{Simplifier, $c$ premier avec $n$}{}{c\,a\equiv c\,b\ [n]\iff a\equiv b\ [n]}{$c\wedge n=1$}
+  \ligne{Deux modules}{}{a\equiv b\ [m]\ \text{et}\ [n]\iff a\equiv b\ [m\vee n]}{$[m\,n]$ si $m\wedge n=1$}
+  \ligne{Puissance $p$-ième}{}{(a+b)^p\equiv a^p+b^p\ [p]}{$p$ premier}
+  \voir{arithmetique-congruence, arithmetique-inverse}
+  \motscles{modulo, simplifier une congruence, réduire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-carres-modulo}{Carrés, cubes modulo $n$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Module}{Restes possibles de $x^2$}{$x$ impair}
+  \ligne{Carrés modulo 3}{3}{0,\ 1}{}
+  \ligne{Carrés modulo 4}{4}{0,\ 1}{$1$}
+  \ligne{Carrés modulo 5}{5}{0,\ 1,\ 4}{}
+  \ligne{Carrés modulo 7}{7}{0,\ 1,\ 2,\ 4}{}
+  \ligne{Carrés modulo 8}{8}{0,\ 1,\ 4}{$1$}
+  \ligne{Carrés modulo 9}{9}{0,\ 1,\ 4,\ 7}{}
+  \ligne{Carrés modulo 11}{11}{0,\ 1,\ 3,\ 4,\ 5,\ 9}{}
+  \ligne{Carrés modulo 16}{16}{0,\ 1,\ 4,\ 9}{$1$, $9$}
+  \texte{Cubes : $0$, $1$, $-1$ modulo $7$ et modulo $9$. Puissances quatrièmes : $0$, $1$ modulo $5$ et modulo $16$.}
+  \voir{technique-arithmetique-impossible, arithmetique-residus-quadratiques}
+  \motscles{résidus, carré parfait, dernier chiffre d'un carré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-indicatrice}{Indicatrice d'Euler $\varphi(n)$}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$\varphi(n)$ : nombre d'entiers $k\in\intervalle{1}{n}$ premiers avec $n$.}
+  \colonnes{Cas}{Formule}{}
+  \ligne{Forme générale}{}{\varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right)}{}
+  \ligne{$p$ premier}{}{\varphi(p)=p-1}{}
+  \ligne{Puissance de $p$}{}{\varphi(p^k)=p^k-p^{k-1}}{}
+  \ligne{$m\wedge n=1$}{}{\varphi(m\,n)=\varphi(m)\,\varphi(n)}{}
+  \ligne{Somme sur les diviseurs}{}{\sum_{d\mid n}\varphi(d)=n}{}
+  \avec{Produit sur les $p$ premiers qui divisent $n$ ; $k\geq1$.}
+  \texte{C'est aussi le nombre de classes inversibles modulo $n$, et de racines $n$-ièmes primitives de l'unité.}
+  \dessin[4.6cm]{Mathématiques/arithmetique_indicatrice}
+  \voir{arithmetique-euler, arithmetique-diviseurs, arithmetique-moebius}
+  \motscles{phi, totient, premiers avec n, inversibles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-fermat}{Petit théorème de Fermat}
+  \nature{théorème}
+  \niveau{L1}
+  \formule{a^p\equiv a\ [p]}
+  \formule{a^{p-1}\equiv1\ [p]\quad\text{si}\ p\nmid a}
+  \condition{$p$ premier, $a\in\Z$.}
+  \texte{Un exposant se réduit donc modulo $p-1$, pas modulo $p$. Inverse de $a$ : $a^{p-2}$.}
+  \voir{arithmetique-euler, technique-arithmetique-grande-puissance}
+  \motscles{puissance modulo p, exposant, a puissance p moins 1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-euler}{Théorème d'Euler}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{a^{\varphi(n)}\equiv1\ [n]}
+  \condition{$a\wedge n=1$, $n\in\N^*$. Pour $n$ premier, c'est Fermat.}
+  \texte{Exemple : $\varphi(10)=4$, donc $a^4$ finit par $1$ si $a$ est premier avec $10$.}
+  \voir{arithmetique-indicatrice, arithmetique-ordre}
+  \motscles{indicatrice, puissance modulo n, Fermat généralisé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-ordre}{Ordre d'un entier modulo $n$}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{L'ordre $h$ de $a$ est le plus petit $k\geq1$ tel que $a^k\equiv1\ [n]$. Alors}
+  \formule{a^k\equiv1\ [n]\iff h\mid k}
+  \formule{h\mid\varphi(n)}
+  \condition{$a\wedge n=1$.}
+  \texte{$n$ premier : il existe des $a$ d'ordre $n-1$, dits racines primitives ; leurs puissances donnent tous les restes non nuls. Modulo $7$ : $3$ et $5$.}
+  \dessin{Mathématiques/arithmetique_ordre}
+  \voir{arithmetique-euler, arithmetique-periode-decimale}
+  \motscles{racine primitive, cycle, période, groupe cyclique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-wilson}{Théorème de Wilson}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{p\ \text{premier}\iff(p-1)!\equiv-1\ [p]}
+  \condition{$p\geq2$ entier.}
+  \texte{Chaque reste se simplifie avec son inverse ; seuls $1$ et $p-1$ sont leur propre inverse. Exact, mais trop long pour tester de grands nombres.}
+  \dessin{Mathématiques/arithmetique_wilson}
+  \voir{arithmetique-inverse}
+  \motscles{factorielle, inverse modulo p, primalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-restes-chinois}{Théorème des restes chinois}
+  \nature{théorème}
+  \niveau{L1}
+  \texte{Le système $x\equiv a_i\ [n_i]$, $1\leq i\leq r$, a une seule solution modulo $n=\prod_{i=1}^{r}n_i$ :}
+  \formule{x\equiv\sum_{i=1}^{r}a_i\,N_i\,M_i\ [n]}
+  \formule{N_i=\frac{n}{n_i}\qquad N_i\,M_i\equiv1\ [n_i]}
+  \condition{$n_i$ premiers entre eux deux à deux.}
+  \texte{Modules quelconques, deux équations : solution si et seulement si $a_1\equiv a_2\ [n_1\wedge n_2]$, unique modulo $n_1\vee n_2$.}
+  \dessin{Mathématiques/arithmetique_restes_chinois}
+  \voir{technique-arithmetique-systeme-chinois}
+  \motscles{système de congruences, Sun Zi, modules premiers entre eux}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-inverse}{Inverse modulo $n$}
+  \nature{propriété}
+  \niveau{L1}
+  \formule{\exists\,b\quad a\,b\equiv1\ [n]\iff a\wedge n=1}
+  \texte{$b$, unique modulo $n$, est le $u$ de Bézout : $a\,u+n\,v=1$. Il n'y a pas de division modulo $n$, seulement cet inverse.}
+  \texte{$n$ premier : tout $a\not\equiv0$ est inversible, et $a\,b\equiv0$ impose $a\equiv0$ ou $b\equiv0$. $n$ composé : c'est faux.}
+  \voir{technique-arithmetique-inverse, arithmetique-zn-corps}
+  \motscles{inversible, diviser modulo n, Bézout}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-zn-corps}{$\Z/n\Z$ : inversibles, corps}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{$\overline a$ est inversible si et seulement si $a\wedge n=1$ : il y a $\varphi(n)$ inversibles.}
+  \texte{$\Z/n\Z$ est un corps si et seulement si $n$ est premier. Sinon il a des diviseurs de zéro : $\overline2\cdot\overline3=\overline0$ modulo $6$.}
+  \condition{$n\geq2$.}
+  \texte{Dessin : produits égaux à $1$ en bleu, à $0$ sans facteur nul en magenta.}
+  \dessin{Mathématiques/arithmetique_tables}
+  \voir{arithmetique-anneau-zn, arithmetique-inverse, arithmetique-indicatrice}
+  \motscles{corps, diviseur de zéro, table de multiplication, groupe des inversibles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-residus-quadratiques}{Être un carré modulo $p$}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Symbole de Legendre : $\left(\frac ap\right)=0$ si $p\mid a$ ; sinon $1$ si $a$ est un carré modulo $p$, $-1$ s'il ne l'est pas.}
+  \colonnes{Nom}{Énoncé}{Donc}
+  \ligne{Critère d'Euler}{}{\left(\frac ap\right)\equiv a^{(p-1)/2}\ [p]}{}
+  \ligne{Produit}{}{\left(\frac{ab}{p}\right)=\left(\frac ap\right)\left(\frac bp\right)}{}
+  \ligne{Cas de $-1$}{}{\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}}{carré si $p\equiv1\ [4]$, sinon non}
+  \ligne{Cas de $2$}{}{\left(\frac2p\right)=(-1)^{(p^2-1)/8}}{carré si $p\equiv\pm1\ [8]$, sinon non}
+  \ligne{Réciprocité (Gauss)}{}{\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}{2}\,\frac{q-1}{2}}}{symboles opposés si $p\equiv q\equiv3\ [4]$, sinon égaux}
+  \condition{$p$ et $q$ premiers impairs distincts. Carrés non nuls modulo $p$ : $\frac{p-1}{2}$.}
+  \voir{arithmetique-carres-modulo}
+  \motscles{résidu quadratique, Legendre, réciprocité quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-congruence}{Congruence modulo $n$}
+  \nature{définition}
+  \niveau{L1}
+  \formule{a\equiv b\ [n]\iff n\mid a-b}
+  \texte{Autrement dit, $a$ et $b$ ont le même reste dans la division par $n$ : au même endroit sur une horloge à $n$ positions. C'est une relation d'équivalence.}
+  \condition{$n\in\N^*$, $a,b\in\Z$. On écrit aussi $a\equiv b$ mod $n$.}
+  \dessin{Mathématiques/arithmetique_horloge}
+  \voir{arithmetique-congruences-regles}
+  \motscles{modulo, même reste, horloge, classe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-anneau-zn}{Anneau $\Z/n\Z$}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Classe de $a$ : $\overline a=\{a+k\,n,\ k\in\Z\}$. $\Z/n\Z=\{\overline0,\dots,\overline{n-1}\}$ a $n$ éléments, avec}
+  \formule{\overline a+\overline b=\overline{a+b}}
+  \formule{\overline a\cdot\overline b=\overline{a\,b}}
+  \condition{$n\in\N^*$ ; le résultat ne dépend pas des représentants choisis.}
+  \voir{arithmetique-congruence, arithmetique-zn-corps}
+  \motscles{classe, entiers modulo n, quotient}
+  \ajout
+\end{fiche}
+
+\Rubrique{Numération}
+
+\begin{fiche}{arithmetique-numeration}{Écrire un entier en base $b$}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Écriture}{}{n=\overline{a_{m}\cdots a_1a_0}^{\,b}=\sum_{k=0}^{m}a_k\,b^k,\quad0\leq a_k<b}{}
+  \ligne{Chiffre de rang $k$}{}{a_k=\left\lfloor\frac{n}{b^k}\right\rfloor-b\left\lfloor\frac{n}{b^{k+1}}\right\rfloor}{}
+  \ligne{Nombre de chiffres}{}{m+1=\left\lfloor\frac{\ln n}{\ln b}\right\rfloor+1}{}
+  \ligne{Plus grand entier de $N$ chiffres}{}{b^N-1}{}
+  \ligne{Exemple}{}{45=\overline{101101}^{\,2}=\overline{55}^{\,8}=\overline{2\mathrm D}^{\,16}}{}
+  \condition{$b\geq2$, $n\geq1$, $a_m\neq0$ : écriture unique.}
+  \texte{De $n$ à ses chiffres : diviser par $b$ sans arrêt, lire les restes à l'envers. Binaire vers hexadécimal : par paquets de $4$ chiffres, depuis la droite.}
+  \dessin[6.6cm]{Mathématiques/arithmetique_numeration}
+  \voir{fonction-logarithme-base}
+  \motscles{binaire, hexadécimal, base 2, base 16, conversion, chiffres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-entiers-machine}{Entiers sur $N$ bits}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Codage}{Valeurs}{}
+  \ligne{Sans signe}{}{0\leq n\leq2^N-1}{}
+  \ligne{Avec signe}{}{-2^{N-1}\leq n\leq2^{N-1}-1}{}
+  \ligne{Code d'un négatif}{}{n<0\ \longmapsto\ n+2^N}{}
+  \ligne{$8$ bits}{}{2^8=256}{}
+  \ligne{$16$ bits}{}{2^{16}=65\,536}{}
+  \ligne{$32$ bits}{}{2^{32}=4\,294\,967\,296\approx4{,}29\cdot10^9}{}
+  \ligne{$64$ bits}{}{2^{64}\approx1{,}84\cdot10^{19}}{}
+  \texte{Complément à deux : la machine calcule modulo $2^N$. Opposé : inverser tous les bits, ajouter $1$. Ordre de grandeur : $2^{10}=1024\approx10^3$.}
+  \texte{Dessin, $N=3$ : après $3$ vient $-4$, le dépassement.}
+  \dessin[5.6cm]{Mathématiques/arithmetique_complement_a_deux}
+  \voir{arithmetique-numeration, elec-numerisation}
+  \motscles{complément à deux, dépassement, puissances de 2, octet, binaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-periode-decimale}{Longueur de la période de $\frac ab$}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{$\frac ab$ irréductible, $b=2^i\,5^j\,b'$ avec $b'\wedge10=1$. Après la virgule, $\max(i,j)$ chiffres, puis une période dont la longueur est l'ordre de $10$ modulo $b'$ : elle divise $\varphi(b')$. $b'=1$ : nombre décimal.}
+  \colonnes{Fraction}{Développement}{Période}
+  \ligne{Un tiers}{\frac13}{0{,}333\ldots}{$1$}
+  \ligne{Un sixième}{\frac16}{0{,}1666\ldots}{$1$, après un chiffre}
+  \ligne{Un septième}{\frac17}{0{,}142857\,142857\ldots}{$6$}
+  \ligne{Un onzième}{\frac{1}{11}}{0{,}0909\ldots}{$2$}
+  \ligne{Un treizième}{\frac{1}{13}}{0{,}076923\,076923\ldots}{$6$}
+  \texte{Dans la division de $1$ par $7$, les restes tournent en rond, les décimales aussi :}
+  \dessin[4.6cm]{Mathématiques/arithmetique_periode}
+  \voir{serie-decimal-rationnel, arithmetique-ordre}
+  \motscles{développement décimal, périodique, 1/7, 142857}
+  \ajout
+\end{fiche}
+
+\Rubrique{Équations et fonctions arithmétiques}
+
+\begin{fiche}{arithmetique-triplets-pythagoriciens}{Triplets pythagoriciens}
+  \nature{formule}
+  \niveau{L2}
+  \texte{Solutions entières strictement positives de $x^2+y^2=z^2$, à l'échange de $x$ et $y$ près :}
+  \formule{x=d\,(u^2-v^2)\quad y=2d\,uv\quad z=d\,(u^2+v^2)}
+  \condition{$u>v\geq1$, $u\wedge v=1$, l'un pair et l'autre impair ; $d\in\N^*$.}
+  \formule{(3,4,5),\ (5,12,13),\ (15,8,17),\ (7,24,25)}
+  \texte{Dessin : la droite de pente $t=\frac vu$ issue de $(-1\,;0)$ recoupe le cercle unité au point de coordonnées rationnelles}
+  \formule{\left(\frac{1-t^2}{1+t^2}\,;\ \frac{2t}{1+t^2}\right)}
+  \texte{Pour $n\geq3$, $x^n+y^n=z^n$ n'a pas de solution en entiers strictement positifs (Fermat, Wiles 1994).}
+  \dessin{Mathématiques/arithmetique_pythagore}
+  \voir{integrale-tangente-moitie}
+  \motscles{Pythagore, triangle rectangle entier, point rationnel, 3 4 5, Fermat}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-moebius}{Fonction de Möbius, fonction $\zeta$}
+  \nature{formule}
+  \niveau{L3}
+  \texte{$\mu(1)=1$ ; $\mu(n)=(-1)^r$ si $n$ est produit de $r$ nombres premiers distincts ; $\mu(n)=0$ si un carré $>1$ divise $n$.}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Somme sur les diviseurs}{}{\sum_{d\mid n}\mu(d)=0\quad(n\geq2)}{}
+  \ligne{Inversion}{}{f(n)=\sum_{d\mid n}g(d)\iff g(n)=\sum_{d\mid n}\mu(d)\,f\left(\frac nd\right)}{}
+  \ligne{Indicatrice d'Euler}{}{\varphi(n)=\sum_{d\mid n}\mu(d)\,\frac nd}{}
+  \ligne{Produit eulérien}{}{\zeta(s)=\sum_{n=1}^{+\infty}\frac{1}{n^s}=\prod_{p\ \text{premier}}\frac{1}{1-p^{-s}}}{}
+  \ligne{Inverse de $\zeta$}{}{\frac{1}{\zeta(s)}=\sum_{n=1}^{+\infty}\frac{\mu(n)}{n^s}}{}
+  \condition{$n\in\N^*$ ; $s>1$ réel, ou $\operatorname{Re}s>1$.}
+  \texte{Proportion des couples d'entiers premiers entre eux : $\frac{1}{\zeta(2)}=\frac{6}{\pi^2}\approx0{,}61$.}
+  \voir{arithmetique-indicatrice, serie-fonctions-zeta}
+  \motscles{mu, inversion de Möbius, zêta, Riemann, Euler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arithmetique-deux-carres}{Sommes de deux carrés}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{$n\geq1$ s'écrit $x^2+y^2$, $x$ et $y$ entiers, si et seulement si $v_p(n)$ est pair pour tout nombre premier $p\equiv3\ [4]$.}
+  \texte{En particulier, tout nombre premier $p\equiv1\ [4]$ : $5=1+4$, $13=4+9$, $17=1+16$, $29=4+25$.}
+  \formule{(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2}
+  \texte{Tout entier naturel est somme de quatre carrés (Lagrange). Dessin : $65=1+64=16+49$.}
+  \dessin{Mathématiques/arithmetique_deux_carres}
+  \voir{arithmetique-residus-quadratiques, arithmetique-carres-modulo}
+  \motscles{Fermat, entiers de Gauss, Lagrange, quatre carrés, Brahmagupta}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}[large]{technique-arithmetique-euclide}{Pgcd par l'algorithme d'Euclide}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Diviser $a$ par $b$, puis $b$ par le reste, jusqu'au reste nul : le dernier reste non nul est le pgcd.}
+  \formule{\begin{aligned}126&=3\cdot35+21\\35&=1\cdot21+14\\21&=1\cdot14+7\\14&=2\cdot7+0\end{aligned}}
+  \formule{126\wedge35=7}
+  \texte{En image : remplir le rectangle avec les plus grands carrés possibles ; le côté du dernier carré est le pgcd. Les quotients donnent la fraction continue :}
+  \dessin[11cm]{Mathématiques/arithmetique_euclide}
+  \formule{\frac{126}{35}=3+\dfrac{1}{1+\dfrac{1}{1+\dfrac12}}}
+  \voir{arithmetique-pgcd-regles, technique-arithmetique-euclide-etendu}
+  \motscles{plus grand commun diviseur, divisions successives, fraction continue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-euclide-etendu}{Trouver $u$ et $v$ de Bézout}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Garder à chaque ligne $r=126\,u+35\,v$. Une nouvelle ligne : l'avant-dernière, moins $q$ fois la dernière, pour $r$, $u$ et $v$ à la fois.}
+  \formule{\begin{array}{c|c|cc}r&q&u&v\\ \hline126&&1&0\\35&3&0&1\\21&1&1&-3\\14&1&-1&4\\7&2&2&-7\end{array}}
+  \formule{2\cdot126-7\cdot35=252-245=7}
+  \texte{Tous les couples : $u=2+5k$, $v=-7-18k$, $k\in\Z$.}
+  \voir{arithmetique-bezout, technique-arithmetique-inverse}
+  \motscles{Euclide étendu, relation de Bézout, coefficients}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-diophantienne}{Résoudre $a\,x+b\,y=c$ en entiers}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{\textbf{1.} $d=a\wedge b$ doit diviser $c$, sinon aucune solution. \textbf{2.} Une solution $(x_0,y_0)$ : à vue, ou Bézout multiplié par $\frac cd$. \textbf{3.} Soustraire, puis Gauss :}
+  \formule{\begin{cases}x=x_0+\dfrac bd\,k\\[2mm]y=y_0-\dfrac ad\,k\end{cases}\quad k\in\Z}
+  \texte{Exemple : $2x+3y=7$, solution à vue $(2\,;1)$ :}
+  \formule{\begin{cases}x=2+3k\\ y=1-2k\end{cases}}
+  \condition{$a,b\in\Z^*$. Solutions positives : encadrer $k$ ; ici $k=0$ seulement.}
+  \dessin{Mathématiques/arithmetique_bezout}
+  \voir{arithmetique-gauss, technique-arithmetique-euclide-etendu}
+  \motscles{équation diophantienne, solutions entières, points entiers d'une droite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-pgcd-donne}{Deux entiers de pgcd connu}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Poser $a=d\,a'$ et $b=d\,b'$ avec $d=a\wedge b$ : alors $a'\wedge b'=1$, et il reste une équation sur $a'$ et $b'$.}
+  \formule{a\wedge b=6\ \text{ et }\ a+b=60\iff\begin{cases}a'+b'=10\\ a'\wedge b'=1\end{cases}}
+  \texte{Avec $a\leq b$ : $(a',b')=(1,9)$ ou $(3,7)$.}
+  \formule{(a,b)=(6,54)\ \text{ ou }\ (18,42)}
+  \texte{Ppcm donné : $a\vee b=d\,a'\,b'$.}
+  \condition{$a,b\in\N^*$.}
+  \voir{arithmetique-pgcd-regles}
+  \motscles{système avec pgcd, pgcd et somme, pgcd et ppcm donnés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-factoriser}{Équation en entiers : factoriser}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Écrire un produit égal à un entier non nul, puis passer en revue ses diviseurs. Exemple, $x,y\in\N^*$ :}
+  \formule{\frac1x+\frac1y=\frac13\iff xy-3x-3y=0}
+  \formule{xy-3x-3y=0\iff(x-3)(y-3)=9}
+  \texte{$x-3$ divise $9$ et dépasse $-3$ : il vaut $-1$, $1$, $3$ ou $9$ ; $-1$ donnerait $y=-6$.}
+  \formule{(x,y)=(4,12),\ (6,6)\ \text{ou}\ (12,4)}
+  \texte{De même, $x^2-y^2=n$ : $(x-y)(x+y)=n$, deux facteurs de même parité.}
+  \dessin{Mathématiques/arithmetique_hyperbole}
+  \voir{arithmetique-divisibilite-regles, technique-arithmetique-impossible}
+  \motscles{équation diophantienne, diviseurs, inverses, différence de deux carrés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-inverse}{Inverse de $7$ modulo $26$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Euclide sur $26$ et $7$, puis remonter jusqu'à $1$ ; le coefficient de $7$ est l'inverse.}
+  \formule{\begin{aligned}26&=3\cdot7+5\\7&=1\cdot5+2\\5&=2\cdot2+1\end{aligned}}
+  \formule{1=3\cdot26-11\cdot7\ \Longrightarrow\ 7^{-1}\equiv-11\equiv15\ [26]}
+  \texte{Contrôle : $7\cdot15=105=4\cdot26+1$. Petit module : essayer les multiples suffit.}
+  \voir{arithmetique-inverse}
+  \motscles{inverse modulaire, chiffrement affine, Bézout}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-congruence-lineaire}{Résoudre $a\,x\equiv b\ [n]$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{$d=a\wedge n$ doit diviser $b$. Diviser tout par $d$, module compris, puis multiplier par l'inverse de $\frac ad$.}
+  \formule{6x\equiv4\ [10]\iff3x\equiv2\ [5]\iff x\equiv2\cdot2\equiv4\ [5]}
+  \texte{Car $3\cdot2\equiv1\ [5]$. Modulo $10$ : $d=2$ solutions, $4$ et $9$.}
+  \voir{arithmetique-congruences-regles, technique-arithmetique-inverse}
+  \motscles{équation modulaire, congruence du premier degré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-systeme-chinois}{Résoudre un système de congruences}
+  \nature{méthode}
+  \niveau{L1}
+  \formule{\begin{cases}x\equiv2\ [3]\\ x\equiv3\ [5]\\ x\equiv2\ [7]\end{cases}}
+  \texte{$n=105$. Pour chaque module, le produit des autres et son inverse : $35\cdot2\equiv1\ [3]$ ; $21\cdot1\equiv1\ [5]$ ; $15\cdot1\equiv1\ [7]$.}
+  \formule{x\equiv2\cdot35\cdot2+3\cdot21\cdot1+2\cdot15\cdot1=233\equiv23\ [105]}
+  \texte{Ou de proche en proche : $x=2+3k$ dans la deuxième équation, $k\equiv2\ [5]$, d'où $x\equiv8\ [15]$ ; puis la troisième.}
+  \voir{arithmetique-restes-chinois}
+  \motscles{restes chinois, Sun Zi, modules}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-grande-puissance}{Reste d'une grande puissance}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Chercher une puissance qui vaut $1$ ou $-1$, puis diviser l'exposant.}
+  \formule{2^3\equiv1\ [7]\ \Longrightarrow\ 2^{100}=(2^3)^{33}\cdot2\equiv2\ [7]}
+  \formule{7^2\equiv-1\ [10]\ \Longrightarrow\ 7^{2026}=(7^2)^{1013}\equiv-1\equiv9\ [10]}
+  \texte{Sinon, \textbf{exponentiation rapide} : écrire l'exposant en base $2$, élever au carré à la suite. $13=8+4+1$, modulo $23$ :}
+  \formule{5^2\equiv2\qquad5^4\equiv4\qquad5^8\equiv16}
+  \formule{5^{13}\equiv16\cdot4\cdot5=320\equiv21\ [23]}
+  \voir{arithmetique-fermat, arithmetique-ordre}
+  \motscles{dernier chiffre, exponentiation rapide, cycle des puissances}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-divisible-toujours}{Montrer que $n^5-n$ est multiple de $30$}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Découper le diviseur en facteurs premiers entre eux, traiter chacun par la factorisation ou par les restes.}
+  \formule{n^5-n=(n-1)\,n\,(n+1)\,(n^2+1)}
+  \texte{Trois entiers consécutifs : un multiple de $2$, un multiple de $3$, donc de $6$. Fermat : $n^5\equiv n\ [5]$. Et $6\wedge5=1$ : multiple de $30$.}
+  \texte{Plus largement, un produit de $k$ entiers consécutifs est multiple de $k!$.}
+  \voir{arithmetique-gauss, arithmetique-fermat}
+  \motscles{divisibilité, entiers consécutifs, disjonction de cas}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-impossible}{Équation sans solution entière}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Réduire modulo un petit nombre, où les carrés ont peu de restes : $4$ ou $8$ pour des carrés, $7$ ou $9$ pour des cubes.}
+  \formule{x^2+y^2=4k+3}
+  \texte{Modulo $4$, un carré vaut $0$ ou $1$ : la somme vaut $0$, $1$ ou $2$, jamais $3$. Aucune solution.}
+  \formule{x^2-5y^2=2}
+  \texte{Modulo $5$, un carré vaut $0$, $1$ ou $4$, jamais $2$. Aucune solution.}
+  \texte{Une solution modulo $n$ ne prouve rien : le raisonnement ne sert que pour l'impossibilité.}
+  \voir{arithmetique-carres-modulo}
+  \motscles{modulo 4, impossibilité, équation diophantienne, carrés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-irrationnel}{$\sqrt n$ est entier ou irrationnel}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Supposer $\sqrt2=\frac pq$ irréductible, puis compter les facteurs $2$ :}
+  \formule{p^2=2\,q^2\ \Longrightarrow\ 2\,v_2(p)=1+2\,v_2(q)}
+  \texte{Un pair égal à un impair : impossible. De même, $\sqrt[k]n$ est irrationnel dès que $n\geq2$ n'est pas la puissance $k$-ième d'un entier.}
+  \formule{\frac{\ln2}{\ln3}=\frac pq\ \Longrightarrow\ 2^q=3^p}
+  \texte{Impossible aussi : $\frac{\ln2}{\ln3}$ est irrationnel.}
+  \voir{arithmetique-valuation, polynome-racines-rationnelles}
+  \motscles{racine de 2, irrationalité, par l'absurde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-arithmetique-preuve-par-neuf}{Preuve par neuf}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{Un nombre et la somme de ses chiffres ont le même reste modulo $9$ : contrôler un produit de tête.}
+  \formule{47\times38=1786}
+  \formule{47\times38\equiv2\times2=4\ [9]}
+  \formule{1786\equiv1+7+8+6=22\equiv4\ [9]}
+  \texte{Un désaccord prouve l'erreur ; un accord ne prouve pas le résultat : deux chiffres échangés passent inaperçus. Refaire modulo $11$ les attrape s'ils sont voisins.}
+  \voir{arithmetique-criteres-divisibilite}
+  \motscles{vérifier une multiplication, somme des chiffres, modulo 9}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{technique-arithmetique-rsa}{Chiffrer et déchiffrer : RSA}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{\textbf{Clés} : $p$ et $q$ premiers distincts, $n=p\,q$, $\varphi(n)=(p-1)(q-1)$ ; $e$ premier avec $\varphi(n)$ ; $d$ inverse de $e$ modulo $\varphi(n)$. $(n,e)$ est public, $d$ secret.}
+  \formule{c\equiv m^{\,e}\ [n]}
+  \formule{c^{\,d}\equiv m^{\,ed}\equiv m\ [n]}
+  \dessin[12cm]{Mathématiques/arithmetique_rsa}
+  \texte{Exemple : $p=3$, $q=11$, $n=33$, $\varphi(n)=20$, $e=3$, $d=7$. Message $m=4$ :}
+  \formule{4^3=64\equiv31\ [33]}
+  \formule{31^7\equiv(-2)^7=-128\equiv4\ [33]}
+  \texte{Trouver $d$ demande $\varphi(n)$, donc les facteurs de $n$ : hors de portée quand $n$ a plus de $2000$ bits.}
+  \voir{arithmetique-euler, technique-arithmetique-inverse, technique-arithmetique-grande-puissance}
+  \motscles{cryptographie, clé publique, chiffrement, Euler}
+  \ajout
+\end{fiche}

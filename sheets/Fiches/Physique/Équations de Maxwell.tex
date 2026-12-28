@@ -1,0 +1,371 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Électromagnétisme}{Équations de Maxwell}
+
+\Rubrique{Équations du champ}
+
+\begin{fiche}{maxwell-forme-locale}{Équations de Maxwell, forme locale}
+  \nature{loi}
+  \colonnes{Équation}{Forme locale}{Ce qu'elle dit}
+  \ligne{Maxwell-Gauss}{}{\dive\vv E=\frac{\rho}{\varepsilon_0}}{les charges sont les sources de $\vv E$}
+  \ligne{Maxwell-Thomson, ou flux}{}{\dive\vv B=0}{pas de charge magnétique}
+  \ligne{Maxwell-Faraday}{}{\rot\vv E=-\frac{\dpar\vv B}{\dpar t}}{$\vv B$ variable crée $\vv E$ : induction}
+  \ligne{Maxwell-Ampère}{}{\rot\vv B=\mu_0\left(\vv j+\varepsilon_0\,\frac{\dpar\vv E}{\dpar t}\right)}{courants et $\vv E$ variable créent $\vv B$}
+  \texte{Loin de toute charge et de tout courant : $\dive\vv E=0$ et $\rot\vv B=\frac{1}{c^2}\,\frac{\dpar\vv E}{\dpar t}$, les deux autres ne changent pas.}
+  \avec{$\rho$ en $\mathrm{C\cdot m^{-3}}$, $\vv j$ en $\mathrm{A\cdot m^{-2}}$ ; $\varepsilon_0\,\mu_0\,c^2=1$. Dans la matière, $\rho$ et $\vv j$ comptent tout, charges et courants liés compris.}
+  \voir{maxwell-milieu, electrostatique-gauss, magnetostatique-flux-conservatif, induction-faraday, magnetostatique-ampere}
+  \motscles{Maxwell, Gauss, Faraday, Ampère, Thomson, champ électromagnétique}
+\end{fiche}
+
+\begin{fiche}{maxwell-forme-integrale}{Équations de Maxwell, forme intégrale}
+  \nature{loi}
+  \colonnes{Équation}{Forme intégrale}{}
+  \ligne{Gauss}{}{\oint_\Sigma\vv E\cdot\vv{\dd S}=\frac{Q_{\text{int}}}{\varepsilon_0}}{}
+  \ligne{Thomson, ou flux}{}{\oint_\Sigma\vv B\cdot\vv{\dd S}=0}{}
+  \ligne{Faraday}{}{\oint_\Gamma\vv E\cdot\vv{\dd\ell}=-\iint_S\frac{\dpar\vv B}{\dpar t}\cdot\vv{\dd S}}{}
+  \ligne{Ampère généralisé}{}{\oint_\Gamma\vv B\cdot\vv{\dd\ell}=\mu_0\iint_S\left(\vv j+\varepsilon_0\,\frac{\dpar\vv E}{\dpar t}\right)\cdot\vv{\dd S}}{}
+  \avec{$\Sigma$ surface fermée, normale sortante ; $\Gamma$ contour fermé et \emph{fixe}, bord de $S$, main droite. Pour $S$ fixe, le flux de $\frac{\dpar\vv B}{\dpar t}$ est $\frac{\dd\phi}{\dd t}$.}
+  \voir{analyse-vectorielle-ostrogradski, analyse-vectorielle-stokes}
+  \motscles{théorème de Faraday, flux, circulation, Stokes, Ostrogradski}
+\end{fiche}
+
+\begin{fiche}{maxwell-milieu}{Équations de Maxwell dans un milieu}
+  \nature{loi}
+  \niveau{L3}
+  \colonnes{Équation}{Forme locale}{Forme intégrale}
+  \ligne{Gauss}{}{\dive\vv D=\rho_{\text{libre}}}{$\displaystyle \oint_\Sigma\vv D\cdot\vv{\dd S}=Q_{\text{libre, int}}$}
+  \ligne{Thomson, ou flux}{}{\dive\vv B=0}{$\displaystyle \oint_\Sigma\vv B\cdot\vv{\dd S}=0$}
+  \ligne{Faraday}{}{\rot\vv E=-\frac{\dpar\vv B}{\dpar t}}{$\displaystyle \oint_\Gamma\vv E\cdot\vv{\dd\ell}=-\frac{\dd\phi_B}{\dd t}$}
+  \ligne{Ampère}{}{\rot\vv H=\vv{j}_{\text{libre}}+\frac{\dpar\vv D}{\dpar t}}{$\displaystyle \oint_\Gamma\vv H\cdot\vv{\dd\ell}=I_{\text{libre}}+\frac{\dd\phi_D}{\dd t}$}
+  \ligne{Induction électrique}{}{\vv D=\varepsilon_0\,\vv E+\vv P}{}
+  \ligne{Excitation magnétique}{}{\vv H=\frac{\vv B}{\mu_0}-\vv M}{}
+  \ligne{Charges, toutes}{}{\rho=\rho_{\text{libre}}-\dive\vv P}{}
+  \ligne{Courants, tous}{}{\vv j=\vv{j}_{\text{libre}}+\frac{\dpar\vv P}{\dpar t}+\rot\vv M}{}
+  \texte{Milieu linéaire et isotrope : $\vv D=\varepsilon_0\,\varepsilon_r\,\vv E$ et $\vv B=\mu_0\,\mu_r\,\vv H$.}
+  \texte{Les deux équations sans source gardent la forme du vide. Avec $\rho$ et $\vv j$ complets, les équations du vide restent vraies : c'est la même physique, écrite autrement.}
+  \condition{$\Sigma$ et $\Gamma$ fixes. $\varepsilon_r$, $\mu_r$ constants : milieu sans dispersion ; sinon, ils dépendent de $\omega$, en notation complexe.}
+  \avec{libre : apporté de l'extérieur, ou de conduction ; $\phi_B$, $\phi_D$ flux de $\vv B$ et de $\vv D$ à travers une surface bordée par $\Gamma$ ; $D$ et $P$ en $\mathrm{C\cdot m^{-2}}$, $H$ et $M$ en $\mathrm{A\cdot m^{-1}}$.}
+  \voir{electrostatique-dielectriques, magnetostatique-milieux, maxwell-forme-locale}
+  \motscles{milieu matériel, D, H, polarisation, aimantation, charges liées, courant de polarisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-passage}{Relations de passage}
+  \nature{formule}
+  \colonnes{Composante}{Relation, du côté 1 au côté 2}{}
+  \ligne{E normale}{}{\vv{E_{N2}}-\vv{E_{N1}}=\frac{\sigma}{\varepsilon_0}\,\vv{n}_{1\to2}}{}
+  \ligne{E tangentielle}{}{\vv{E_{T2}}-\vv{E_{T1}}=\vv 0}{}
+  \ligne{B normale}{}{\vv{B_{N2}}-\vv{B_{N1}}=\vv 0}{}
+  \ligne{B tangentielle}{}{\vv{B_{T2}}-\vv{B_{T1}}=\mu_0\,\vv{j_s}\wedge\vv{n}_{1\to2}}{}
+  \avec{$\sigma$ et $\vv{j_s}$ densités surfaciques de charge ($\mathrm{C\cdot m^{-2}}$) et de courant ($\mathrm{A\cdot m^{-1}}$) sur la surface ; $1$ intérieur, $2$ extérieur. Vraies aussi en régime variable.}
+  \dessin{Physique/maxwell_passage}
+  \voir{electrostatique-conducteur, maxwell-passage-milieux}
+  \motscles{discontinuité, continuité, interface, conditions aux limites, surface chargée}
+\end{fiche}
+
+\begin{fiche}{maxwell-passage-milieux}{Passage d'un milieu à un autre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Composante}{Relation, du milieu 1 au milieu 2}{}
+  \ligne{D normale}{}{\left(\vv{D_2}-\vv{D_1}\right)\cdot\vv n=\sigma_{\text{libre}}}{}
+  \ligne{E tangentielle}{}{\vv n\wedge\left(\vv{E_2}-\vv{E_1}\right)=\vv 0}{}
+  \ligne{B normale}{}{\left(\vv{B_2}-\vv{B_1}\right)\cdot\vv n=0}{}
+  \ligne{H tangentielle}{}{\vv n\wedge\left(\vv{H_2}-\vv{H_1}\right)=\vv{j}_{s,\text{libre}}}{}
+  \ligne{Lignes de E, sans charge libre}{}{\frac{\tan\theta_2}{\tan\theta_1}=\frac{\varepsilon_{r2}}{\varepsilon_{r1}}}{}
+  \ligne{Lignes de B, sans courant libre}{}{\frac{\tan\theta_2}{\tan\theta_1}=\frac{\mu_{r2}}{\mu_{r1}}}{}
+  \texte{Entre deux isolants, $\sigma_{\text{libre}}=0$ et $\vv{j_s}=\vv 0$ : $D_N$, $E_T$, $B_N$ et $H_T$ sont continus ; c'est de là que viennent les coefficients de Fresnel. À la sortie du fer, $\mu_{r1}\gg1$ : $\vv B$ quitte la surface presque perpendiculairement.}
+  \avec{$\vv n$ normale de $1$ vers $2$ ; $\theta$ angle du champ avec la normale. Dessin : $\varepsilon_{r2}=2{,}5\,\varepsilon_{r1}$.}
+  \dessin{Physique/maxwell_passage_milieux}
+  \voir{maxwell-passage, maxwell-milieu, onde-em-dioptre}
+  \motscles{interface, conditions aux limites, réfraction des lignes de champ, isolant, fer}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-potentiels}{Potentiels scalaire et vecteur}
+  \nature{formule}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Champ électrique}{}{\vv E=-\grad V-\frac{\dpar\vv A}{\dpar t}}{}
+  \ligne{Champ magnétique}{}{\vv B=\rot\vv A}{}
+  \ligne{Changement de jauge}{}{\vv A\to\vv A+\grad f\qquad V\to V-\frac{\dpar f}{\dpar t}}{}
+  \ligne{Jauge de Coulomb}{}{\dive\vv A=0}{}
+  \ligne{Jauge de Lorenz}{}{\dive\vv A+\frac{1}{c^2}\,\frac{\dpar V}{\dpar t}=0}{}
+  \ligne{Potentiel scalaire, jauge de Lorenz}{}{\lap V-\frac{1}{c^2}\,\frac{\dpar^2V}{\dpar t^2}=-\frac{\rho}{\varepsilon_0}}{}
+  \ligne{Potentiel vecteur, jauge de Lorenz}{}{\lap\vv A-\frac{1}{c^2}\,\frac{\dpar^2\vv A}{\dpar t^2}=-\mu_0\,\vv j}{}
+  \texte{Régime stationnaire : $\vv E=-\grad V$, et les deux dernières lignes redonnent Poisson.}
+  \avec{$f(M,t)$ quelconque : $\vv E$ et $\vv B$ n'en dépendent pas.}
+  \voir{maxwell-jauges, maxwell-potentiels-retardes, electrostatique-poisson, magnetostatique-potentiel-vecteur}
+  \motscles{jauge, Lorenz, Coulomb, potentiels retardés, d'Alembert}
+\end{fiche}
+
+\begin{fiche}{maxwell-jauges}{Changer de jauge, jauge de Coulomb}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Équation}{}
+  \ligne{Fonction f qui mène à Coulomb}{}{\lap f=-\dive\vv A}{}
+  \ligne{Fonction f qui mène à Lorenz}{}{\lap f-\frac{1}{c^2}\,\frac{\dpar^2f}{\dpar t^2}=-\left(\dive\vv A+\frac{1}{c^2}\,\frac{\dpar V}{\dpar t}\right)}{}
+  \ligne{Potentiel scalaire, jauge de Coulomb}{}{\lap V=-\frac{\rho}{\varepsilon_0}}{}
+  \ligne{Potentiel vecteur, jauge de Coulomb}{}{\lap\vv A-\frac{1}{c^2}\,\frac{\dpar^2\vv A}{\dpar t^2}=-\mu_0\,\vv j+\frac{1}{c^2}\,\grad\frac{\dpar V}{\dpar t}}{}
+  \texte{Coulomb : $V$ suit les charges sans retard, comme en statique ; le retard est tout entier dans $\vv A$, et $\vv E$ ne va pas plus vite que $c$. Commode en quantique et loin des sources, où l'on prend $V=0$. Lorenz : $V$ et $\vv A$ ont la même équation, d'où les potentiels retardés ; elle garde sa forme quand on change de référentiel.}
+  \avec{$\vv A$ et $V$ : potentiels de départ, remplacés par $\vv A+\grad f$ et $V-\frac{\dpar f}{\dpar t}$.}
+  \voir{maxwell-potentiels, maxwell-potentiels-retardes}
+  \motscles{invariance de jauge, jauge de Lorenz, jauge de rayonnement, transformation de jauge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-potentiels-retardes}{Potentiels retardés}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Potentiel scalaire}{}{V(M,t)=\frac{1}{4\pi\varepsilon_0}\iiint\frac{\rho(P,t_r)}{PM}\,\dd\tau}{}
+  \ligne{Potentiel vecteur}{}{\vv A(M,t)=\frac{\mu_0}{4\pi}\iiint\frac{\vv j(P,t_r)}{PM}\,\dd\tau}{}
+  \ligne{Instant d'émission}{}{t_r=t-\frac{PM}{c}}{}
+  \ligne{Charge ponctuelle mobile, V}{}{V(M,t)=\frac{1}{4\pi\varepsilon_0}\,\frac{q}{PM-\frac1c\,\vv v\cdot\vv{PM}}}{}
+  \ligne{Charge ponctuelle mobile, A}{}{\vv A(M,t)=\frac{\vv v}{c^2}\,V(M,t)}{}
+  \texte{Les formules de la statique, avec les sources telles qu'elles étaient quand le signal est parti : $1\ \mathrm{ns}$ de retard pour $30\ \mathrm{cm}$. Le retard ne s'écrit que sur les potentiels ; mis dans Coulomb ou dans Biot et Savart, il donne un champ faux.}
+  \condition{jauge de Lorenz ; charge mobile (Liénard et Wiechert) : $P$ et $\vv v$ pris à l'instant $t_r$.}
+  \avec{$P$ point de la source, autour duquel est $\dd\tau$ ; $M$ point où l'on calcule. Retard négligeable si $PM\ll cT$ : c'est l'ARQS.}
+  \dessin{Physique/maxwell_potentiels_retardes}
+  \voir{maxwell-potentiels, maxwell-arqs, onde-em-rayonnement-dipolaire}
+  \motscles{retard, propagation, Liénard-Wiechert, rayonnement, causalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-courant-de-deplacement}{Courant de déplacement}
+  \nature{formule}
+  \formule{\vv{j_D}=\varepsilon_0\,\frac{\dpar\vv E}{\dpar t}}
+  \formule{I_D=\iint_S\vv{j_D}\cdot\vv{\dd S}}
+  \texte{Condensateur qui se charge : aucun courant ne traverse l'isolant, mais $I_D=\varepsilon_0S\,\frac{\dd E}{\dd t}=\frac{\dd Q}{\dd t}=i$. Le théorème d'Ampère donne le même $\vv B$ avec $S_1$ et avec $S_2$. Sans ce terme, $\dive(\rot\vv B)=0$ contredirait la conservation de la charge.}
+  \dessin{Physique/maxwell_courant_de_deplacement}
+  \voir{magnetostatique-conservation-charge, maxwell-technique-conservation-charge}
+  \motscles{Maxwell, condensateur, Ampère généralisé, conservation de la charge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-arqs}{Régimes quasi stationnaires, ARQS}
+  \nature{formule}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Critère, sur la taille}{}{L\ll\lambda=\frac cf}{}
+  \ligne{Critère, sur la fréquence}{}{f\ll\frac cL}{}
+  \ligne{Ampère, dans un conducteur}{}{\rot\vv B=\mu_0\,\vv j}{}
+  \ligne{Loi des nœuds}{}{\dive\vv j=0}{}
+  \ligne{Faraday, inchangée}{}{\rot\vv E=-\frac{\dpar\vv B}{\dpar t}}{}
+  \texte{La propagation est négligée : l'intensité est la même tout le long d'un fil. Dans un conducteur, le courant de déplacement disparaît.}
+  \texte{Circuit de $L=10\ \mathrm{cm}$ : $f\ll3\ \mathrm{GHz}$, en pratique $f<10^8\ \mathrm{Hz}$ environ. Réseau à $50\ \mathrm{Hz}$ : $\lambda=6000\ \mathrm{km}$.}
+  \avec{$L$ taille du circuit, en m ; $f$ fréquence, en Hz.}
+  \voir{maxwell-arqs-deux, elec-arqs}
+  \motscles{approximation des régimes quasi stationnaires, quasi permanent, propagation négligée}
+\end{fiche}
+
+\begin{fiche}{maxwell-arqs-deux}{ARQS magnétique, ARQS électrique}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Relation}{Magnétique : bobines, conducteurs}{Électrique : condensateurs}
+  \ligne{Champ dominant}{}{cB\gg E}{$\displaystyle E\gg cB$}
+  \ligne{Faraday}{}{\rot\vv E=-\frac{\dpar\vv B}{\dpar t}}{$\displaystyle \rot\vv E\simeq\vv 0$}
+  \ligne{Ampère}{}{\rot\vv B\simeq\mu_0\,\vv j}{$\displaystyle \rot\vv B=\mu_0\left(\vv j+\varepsilon_0\,\frac{\dpar\vv E}{\dpar t}\right)$}
+  \ligne{Charge}{}{\dive\vv j\simeq0}{$\displaystyle \dive\vv j=-\frac{\dpar\rho}{\dpar t}$}
+  \ligne{L'autre champ}{}{\frac{E}{cB}\sim\frac{\omega\,L}{c}}{$\displaystyle \frac{cB}{E}\sim\frac{\omega\,L}{c}$}
+  \texte{Les deux demandent $\omega L\ll c$. On dit ARQS tout court pour la magnétique ; la charge des condensateurs relève de l'électrique. Dans un métal, le courant de déplacement ne compte jamais en électronique : $\frac{\varepsilon_0\,\omega}{\gamma}\simeq10^{-9}$ pour le cuivre à $1\ \mathrm{GHz}$.}
+  \avec{$L$ taille du montage ; $\gamma$ conductivité. Dessin : champ dominant croissant, l'autre tourne autour.}
+  \dessin{Physique/maxwell_arqs_deux}
+  \voir{maxwell-arqs, maxwell-technique-condensateur, maxwell-technique-champ-induit}
+  \motscles{régime quasi stationnaire, quasi-statique, courant de déplacement négligé, condensateur, bobine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-unites}{Unités des grandeurs électromagnétiques}
+  \nature{formule}
+  \colonnes{Grandeur}{Unité}{En unités de base}
+  \ligne{Champ électrique E}{}{\mathrm{V\cdot m^{-1}}=\mathrm{N\cdot C^{-1}}}{$\mathrm{kg\cdot m\cdot s^{-3}\cdot A^{-1}}$}
+  \ligne{Champ magnétique B}{}{\mathrm T=\mathrm{Wb\cdot m^{-2}}}{$\mathrm{kg\cdot s^{-2}\cdot A^{-1}}$}
+  \ligne{Flux magnétique}{}{\mathrm{Wb}=\mathrm{V\cdot s}}{$\mathrm{kg\cdot m^2\cdot s^{-2}\cdot A^{-1}}$}
+  \ligne{Inductance L, M}{}{\mathrm H=\mathrm{Wb\cdot A^{-1}}}{$\mathrm{kg\cdot m^2\cdot s^{-2}\cdot A^{-2}}$}
+  \ligne{Capacité C}{}{\mathrm F=\mathrm{C\cdot V^{-1}}}{$\mathrm{kg^{-1}\cdot m^{-2}\cdot s^4\cdot A^2}$}
+  \ligne{Conductivité}{}{\mathrm{S\cdot m^{-1}}=\mathrm{\Omega^{-1}\cdot m^{-1}}}{$\mathrm{kg^{-1}\cdot m^{-3}\cdot s^3\cdot A^2}$}
+  \ligne{Vecteur de Poynting}{}{\mathrm{W\cdot m^{-2}}}{$\mathrm{kg\cdot s^{-3}}$}
+  \texte{Contrôles rapides : $E$ et $vB$ ont la même unité, $\varepsilon_0E^2$ et $\frac{B^2}{\mu_0}$ aussi ; $\frac LR$, $RC$ et $\frac{\varepsilon_0}{\gamma}$ sont des durées.}
+  \voir{unites-derivees, maxwell-technique-homogeneite}
+  \motscles{dimension, homogénéité, tesla, weber, henry, farad, siemens}
+  \ajout
+\end{fiche}
+
+\Rubrique{Conduction}
+
+\begin{fiche}{maxwell-ohm-local}{Loi d'Ohm locale}
+  \nature{loi}
+  \colonnes{Grandeur}{Relation}{}
+  \ligne{Conducteur immobile}{}{\vv j=\gamma\,\vv E}{}
+  \ligne{Conducteur mobile}{}{\vv j=\gamma\left(\vv E+\vv v\wedge\vv B\right)}{}
+  \ligne{Résistance d'un fil}{}{R=\frac{\ell}{\gamma\,S}}{}
+  \ligne{Vitesse des porteurs}{}{\vv{v_p}=\pm\mu\,\vv E}{}
+  \ligne{Conductivité et mobilité}{}{\gamma=n\,\abs q\,\mu}{}
+  \ligne{Modèle de Drude}{}{\gamma=\frac{n\,q^2\,\tau}{m}}{}
+  \ligne{Drude, régime sinusoïdal}{}{\underline\gamma=\frac{\gamma}{1+\jj\,\omega\,\tau}}{}
+  \ligne{Relaxation de la charge}{}{\rho(t)=\rho_0\,\e^{-\gamma t/\varepsilon_0}}{}
+  \texte{$\gamma\to+\infty$ : conducteur parfait, $\vv E=\vv 0$ dedans. Dans un conducteur ohmique, $\rho=0$ après quelques $\frac{\varepsilon_0}{\gamma}$.}
+  \avec{$\gamma$ conductivité, en $\mathrm{S\cdot m^{-1}}$ (cuivre : $6\cdot10^7$), aussi notée $\sigma$ ; $\tau$ temps entre deux chocs, environ $10^{-14}\ \mathrm s$ dans un métal ; $\mu$ mobilité, en $\mathrm{m^2\cdot V^{-1}\cdot s^{-1}}$ ; signe de $q$ pour $\vv{v_p}$.}
+  \condition{Relaxation : loi d'Ohm supposée instantanée ; valable si $\frac{\varepsilon_0}{\gamma}\gg\tau$ ; dans un métal, c'est l'inverse, et la charge disparaît en un temps de l'ordre de $\tau$.}
+  \motscles{conductivité, Drude, mobilité, conducteur parfait, résistance}
+\end{fiche}
+
+\begin{fiche}{maxwell-joule}{Puissance cédée par le champ, effet Joule}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Puissance cédée, tout milieu}{}{\mathcal P_J=\iiint_{\mathcal V}\vv j\cdot\vv E\;\dd\tau}{}
+  \ligne{Puissance volumique, conducteur ohmique}{}{p_J=\gamma\,E^2=\frac{j^2}{\gamma}}{}
+  \ligne{Fil de résistance R}{}{\mathcal P_J=R\,I^2}{}
+  \avec{$p_J$ en $\mathrm{W\cdot m^{-3}}$, $\mathcal P_J$ en W. Le champ $\vv B$ ne fournit pas de puissance.}
+  \motscles{puissance Joule, dissipation, chaleur, résistance}
+\end{fiche}
+
+\Rubrique{Énergie}
+
+\begin{fiche}{maxwell-densite-energie}{Densité volumique d'énergie}
+  \nature{formule}
+  \formule{u_{em}=u_e+u_m=\frac{\varepsilon_0\,E^2}{2}+\frac{B^2}{2\,\mu_0}}
+  \formule{E_{em}=\iiint_{\mathcal V}u_{em}\,\dd\tau}
+  \texte{Un champ de $1\ \mathrm T$ stocke $4\cdot10^5\ \mathrm{J\cdot m^{-3}}$ ; un champ de $3\ \mathrm{MV\cdot m^{-1}}$, limite dans l'air, seulement $40\ \mathrm{J\cdot m^{-3}}$.}
+  \avec{$u_{em}$, aussi notée $w_{em}$, en $\mathrm{J\cdot m^{-3}}$.}
+  \voir{electrostatique-energie, induction-inductance-propre, maxwell-energie-milieux}
+  \motscles{énergie électromagnétique, énergie électrique, énergie magnétique}
+\end{fiche}
+
+\begin{fiche}{maxwell-poynting}{Vecteur de Poynting}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vecteur de Poynting}{}{\vv\Pi=\frac{\vv E\wedge\vv B}{\mu_0}}{}
+  \ligne{Puissance rayonnée à travers S}{}{\mathcal P=\iint_S\vv\Pi\cdot\vv{\dd S}}{}
+  \ligne{Intensité, ou éclairement}{}{I=\left\langle\Pi\right\rangle=\frac{\left\langle\mathcal P\right\rangle}{S}}{}
+  \ligne{Notation complexe}{}{\left\langle\vv\Pi\right\rangle=\frac{1}{2\mu_0}\operatorname{Re}\left(\underline{\vv E}\wedge\underline{\vv B}^*\right)}{}
+  \avec{$\Pi$ et $I$ en $\mathrm{W\cdot m^{-2}}$ ; $S$ perpendiculaire à $\vv\Pi$ pour l'intensité. Le produit de deux grandeurs complexes ne donne que la moyenne.}
+  \condition{Notation complexe : régime sinusoïdal, amplitudes (et non valeurs efficaces).}
+  \voir{onde-em-energie}
+  \motscles{puissance rayonnée, flux d'énergie, intensité lumineuse, éclairement}
+\end{fiche}
+
+\begin{fiche}{maxwell-energie-milieux}{Énergie électromagnétique dans un milieu}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vecteur de Poynting}{}{\vv\Pi=\vv E\wedge\vv H}{}
+  \ligne{Bilan, tout milieu}{}{\dive\vv\Pi+\vv E\cdot\frac{\dpar\vv D}{\dpar t}+\vv H\cdot\frac{\dpar\vv B}{\dpar t}=-\,\vv{j}_{\text{libre}}\cdot\vv E}{}
+  \ligne{Densité, milieu linéaire sans dispersion}{}{u=\frac12\left(\vv E\cdot\vv D+\vv B\cdot\vv H\right)=\frac{\varepsilon_0\varepsilon_r\,E^2}{2}+\frac{B^2}{2\,\mu_0\mu_r}}{}
+  \ligne{Densité moyenne, milieu dispersif}{}{\left\langle u\right\rangle=\frac{\varepsilon_0}{4}\,\frac{\dd(\omega\,\varepsilon_r)}{\dd\omega}\,\abs{\underline{\vv E}}^2+\frac{\mu_0}{4}\,\frac{\dd(\omega\,\mu_r)}{\dd\omega}\,\abs{\underline{\vv H}}^2}{}
+  \texte{Milieu avec hystérésis : $\oint\vv H\cdot\dd\vv B$ sur un cycle est perdu en chaleur.}
+  \condition{milieu dispersif (Brillouin) : onde presque monochromatique, absorption négligeable.}
+  \avec{$u$ en $\mathrm{J\cdot m^{-3}}$ ; $\underline{\vv E}$, $\underline{\vv H}$ amplitudes complexes.}
+  \voir{maxwell-densite-energie, maxwell-identite-poynting, magnetostatique-hysteresis}
+  \motscles{diélectrique, Brillouin, milieu dispersif, milieu linéaire, Poynting}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-tenseur}{Impulsion du champ, tenseur de Maxwell}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Densité d'impulsion}{}{\vv g=\varepsilon_0\,\vv E\wedge\vv B=\frac{\vv\Pi}{c^2}}{}
+  \ligne{Tenseur des contraintes}{}{T_{ij}=\varepsilon_0\left(E_iE_j-\frac{E^2}{2}\,\delta_{ij}\right)+\frac{1}{\mu_0}\left(B_iB_j-\frac{B^2}{2}\,\delta_{ij}\right)}{}
+  \ligne{Bilan local}{}{\frac{\dpar g_i}{\dpar t}+\left(\rho\,\vv E+\vv j\wedge\vv B\right)_i=\sum_{j}\frac{\dpar T_{ij}}{\dpar x_j}}{}
+  \ligne{Force sur un corps, régime permanent}{}{F_i=\oint_\Sigma\sum_{j}T_{ij}\,n_j\,\dd S}{}
+  \ligne{Pression magnétique}{}{p_m=\frac{B^2}{2\,\mu_0}}{}
+  \texte{Une seule image : les lignes de champ sont tendues comme des élastiques et se repoussent entre elles, avec la même valeur, la densité d'énergie $u$. D'où la force d'un électroaimant, $\frac{B^2S}{2\mu_0}$, et celle des armatures d'un condensateur, $\frac{\varepsilon_0E^2S}{2}$.}
+  \texte{$1\ \mathrm T$ : $4\ \mathrm{bar}$ ; $10\ \mathrm T$ : $400\ \mathrm{bar}$, ce qui limite les bobines à fort champ.}
+  \condition{dans le vide autour du corps ; $\Sigma$ fermée, normale $\vv n$ sortante.}
+  \avec{$g$ en $\mathrm{kg\cdot m^{-2}\cdot s^{-1}}$, $T_{ij}$ en Pa ; $\delta_{ij}=1$ si $i=j$, $0$ sinon.}
+  \dessin{Physique/maxwell_tenseur}
+  \voir{magnetostatique-circuit-magnetique, electrostatique-force-armatures, maxwell-identite-poynting}
+  \motscles{pression magnétique, tension des lignes de champ, quantité de mouvement, contraintes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-identite-poynting}{Bilan d'énergie électromagnétique}
+  \nature{théorème}
+  \formule{\frac{\dpar u_{em}}{\dpar t}+\dive\vv\Pi=-\,\vv j\cdot\vv E}
+  \texte{Énergie perdue par un volume : ce qui sort par sa surface, plus ce que le champ cède aux charges.}
+  \formule{-\frac{\dd E_{em}}{\dd t}=\oint_\Sigma\vv\Pi\cdot\vv{\dd S}+\iiint_{\mathcal V}\vv j\cdot\vv E\;\dd\tau}
+  \avec{$\Sigma$ bord du volume fixe $\mathcal V$, normale sortante.}
+  \dessin{Physique/maxwell_bilan_energie}
+  \motscles{identité de Poynting, équation locale, conservation de l'énergie}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{maxwell-technique-poynting-resistance}{Bilan de Poynting d'un fil résistif}
+  \nature{méthode}
+  \texte{Fil de rayon $a$, longueur $\ell$, parcouru par $I$ : $\vv E$ axial et $\vv B$ orthoradial, donc $\vv\Pi$ entre par le côté.}
+  \formule{E=\frac{R\,I}{\ell}\qquad B(a)=\frac{\mu_0\,I}{2\pi a}\ \Rightarrow\ \vv\Pi(a)=-\frac{R\,I^2}{2\pi a\,\ell}\,\vv{u_r}}
+  \formule{\text{Puissance entrante : }\ \Pi\cdot2\pi a\ell=R\,I^2}
+  \texte{L'énergie arrive par le champ autour du fil, pas par les électrons.}
+  \dessin{Physique/maxwell_poynting_fil}
+  \motscles{effet Joule, conducteur, flux d'énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-technique-equation-de-propagation}{Équation de propagation dans le vide}
+  \nature{méthode}
+  \texte{Prendre le rotationnel de Maxwell-Faraday, puis injecter Maxwell-Ampère et Maxwell-Gauss.}
+  \formule{\rot(\rot\vv E)=-\frac{\dpar}{\dpar t}\rot\vv B=-\varepsilon_0\mu_0\,\frac{\dpar^2\vv E}{\dpar t^2}}
+  \formule{\rot(\rot\vv E)=\grad(\dive\vv E)-\lap\vv E=-\lap\vv E\ \Rightarrow\ \lap\vv E=\frac{1}{c^2}\,\frac{\dpar^2\vv E}{\dpar t^2}}
+  \texte{Dans un conducteur, garder $\mu_0\gamma\vv E$ à la place du courant de déplacement : on obtient la diffusion, $\lap\vv E=\mu_0\gamma\,\frac{\dpar\vv E}{\dpar t}$.}
+  \voir{onde-em-equation, onde-em-effet-de-peau}
+  \motscles{d'Alembert, rot rot, découplage, propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-technique-champ-induit}{Champ électrique induit dans un solénoïde}
+  \nature{méthode}
+  \texte{Mêmes symétries que $\vv A$ : $\vv E=E(r,t)\,\vv{u_\theta}$. Maxwell-Faraday sur un cercle, avec $B=\mu_0nI(t)$ dedans.}
+  \formule{r\leq R\ :\ 2\pi r\,E=-\pi r^2\,\frac{\dd B}{\dd t}\ \Rightarrow\ E=-\frac r2\,\frac{\dd B}{\dd t}}
+  \formule{r\geq R\ :\ E=-\frac{R^2}{2\,r}\,\frac{\dd B}{\dd t}}
+  \texte{Le champ $\vv E$ existe aussi dehors, là où $\vv B$ est nul : c'est lui qui fait la f.é.m. du secondaire.}
+  \condition{ARQS, solénoïde long.}
+  \dessin{Physique/maxwell_champ_induit}
+  \motscles{Faraday, bêtatron, champ électromoteur, solénoïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-technique-condensateur}{Champ magnétique et énergie d'un condensateur en charge}
+  \nature{méthode}
+  \texte{Armatures circulaires de rayon $a$, écart $h$. \textbf{1.} $\vv E$ uniforme. \textbf{2.} Maxwell-Ampère sur un cercle entre les armatures, où $\vv j=\vv 0$. \textbf{3.} Poynting sur le bord.}
+  \formule{2\pi r\,B=\mu_0\varepsilon_0\,\pi r^2\,\frac{\dd E}{\dd t}\ \Rightarrow\ B=\frac{r}{2c^2}\,\frac{\dd E}{\dd t}}
+  \formule{\Pi(a)\cdot2\pi a\,h=\frac{E\,B(a)}{\mu_0}\,2\pi a\,h=\frac{\dd}{\dd t}\left(\frac{\varepsilon_0E^2}{2}\,\pi a^2h\right)}
+  \texte{Toute l'énergie entre par le bord, aucune par les fils. En $r=a$, $B=\frac{\mu_0i}{2\pi a}$ : la même valeur qu'autour du fil. Pour $a=5\ \mathrm{cm}$ à $1\ \mathrm{MHz}$, $\frac{cB}{E}\simeq5\cdot10^{-4}$ : ARQS électrique.}
+  \condition{$h\ll a$, effets de bord négligés ; $\frac{\omega a}{c}\ll1$.}
+  \dessin{Physique/maxwell_condensateur_poynting}
+  \voir{maxwell-courant-de-deplacement, maxwell-arqs-deux, maxwell-poynting}
+  \motscles{courant de déplacement, flux d'énergie, armatures circulaires, champ induit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-technique-courant-radial}{Courant radial : un courant sans champ magnétique}
+  \nature{méthode}
+  \texte{Boule qui perd sa charge également dans toutes les directions (source radioactive, milieu conducteur). \textbf{1.} Tout plan contenant $OM$ est de symétrie : $\vv B$ serait perpendiculaire à tous, donc $\vv B=\vv 0$. \textbf{2.} Gauss donne $\vv E$, le bilan de charge donne $\vv j$. \textbf{3.} Vérifier Maxwell-Ampère.}
+  \formule{E=\frac{Q(t)}{4\pi\varepsilon_0\,r^2}\qquad j=-\frac{1}{4\pi r^2}\,\frac{\dd Q}{\dd t}}
+  \formule{j+\varepsilon_0\,\frac{\dpar E}{\dpar t}=0\ \Rightarrow\ \rot\vv B=\vv 0}
+  \texte{Le courant de déplacement compense exactement le courant réel. Une boule qui vibre radialement ne rayonne donc pas.}
+  \avec{$Q(t)$ charge contenue dans la sphère de rayon $r$.}
+  \dessin{Physique/maxwell_courant_radial}
+  \voir{maxwell-courant-de-deplacement, magnetostatique-symetries, magnetostatique-conservation-charge}
+  \motscles{symétrie sphérique, source radioactive, champ magnétique nul, décharge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-technique-conservation-charge}{Retrouver la conservation de la charge}
+  \nature{méthode}
+  \texte{Prendre la divergence de Maxwell-Ampère, puis remplacer $\dive\vv E$ par Maxwell-Gauss.}
+  \formule{0=\dive(\rot\vv B)=\mu_0\left(\dive\vv j+\varepsilon_0\,\frac{\dpar}{\dpar t}\dive\vv E\right)}
+  \formule{\dive\vv j+\frac{\dpar\rho}{\dpar t}=0}
+  \texte{Même démarche avec Maxwell-Faraday : $\frac{\dpar}{\dpar t}\dive\vv B=0$ ; si $\dive\vv B$ est nulle un jour, elle le reste.}
+  \voir{magnetostatique-conservation-charge, maxwell-courant-de-deplacement}
+  \motscles{équation de continuité, divergence du rotationnel, bilan local}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{maxwell-technique-homogeneite}{Contrôler un résultat sans refaire le calcul}
+  \nature{méthode}
+  \texte{\textbf{Unités} : $\varepsilon_0E\sim\sigma$, $\frac{B}{\mu_0}\sim j_s\sim nI$, $E\sim cB$, $V\sim Er$, $A\sim Br$.}
+  \texte{\textbf{Puissances de} $r$ loin de la source : charge $\frac1{r^2}$, fil $\frac1r$, plan constant, dipôle $\frac1{r^3}$, onde rayonnée $\frac1r$.}
+  \texte{\textbf{Cas limites} : $z\to\infty$ redonne une charge ponctuelle ou un dipôle ; sur une surface, le saut du champ redonne $\frac{\sigma}{\varepsilon_0}$ ou $\mu_0j_s$ ; signe par Lenz.}
+  \motscles{homogénéité, vérification, cas limite, dimension}
+  \ajout
+\end{fiche}

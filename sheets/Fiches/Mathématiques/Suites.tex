@@ -1,0 +1,535 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Suites}
+
+\Rubrique{Suites et sommes usuelles}
+
+\begin{fiche}{suite-usuelles}{Suites usuelles}
+  \nature{formule}
+  \colonnes{Récurrence}{Terme général}{Nom, condition}
+  \ligne{Suite arithmétique}{u_{n+1}=u_n+r}{u_n=u_0+n\,r=u_p+(n-p)\,r}{Arithmétique, raison $r$}
+  \ligne{Suite géométrique}{u_{n+1}=q\,u_n}{u_n=u_0\,q^n=u_p\,q^{n-p}}{Géométrique, raison $q$ ; $n\geq p$ si $q=0$}
+  \ligne{Suite arithmético-géométrique}{u_{n+1}=a\,u_n+b}{u_n=\ell+a^n\,(u_0-\ell)\quad\text{avec }\ell=\frac{b}{1-a}}{Arithmético-géométrique, $a\neq1$ ; si $a=1$, arithmétique de raison $b$}
+  \texte{Raisons et termes réels ou complexes. Pour la troisième, $\ell$ est le point fixe, $\ell=a\,\ell+b$, et $(u_n-\ell)$ est géométrique de raison $a$.}
+  \motscles{arithmétique, géométrique, raison, récurrence affine}
+\end{fiche}
+
+\begin{fiche}{suite-recurrence-lineaire-ordre-2}{Récurrence linéaire d'ordre 2}
+  \nature{formule}
+  \formule{u_{n+2}=a\,u_{n+1}+b\,u_n\qquad X^2-a\,X-b=0\qquad \Delta=a^2+4\,b}
+  \colonnes{Discriminant}{Terme général}{Racines}
+  \ligne{Récurrence linéaire d'ordre 2, deux racines réelles}{\Delta>0}{u_n=\lambda\,r_1^n+\mu\,r_2^n}{$r_{1,2}=\frac{a\pm\sqrt{\Delta}}{2}$}
+  \ligne{Récurrence linéaire d'ordre 2, racine double}{\Delta=0}{u_n=(\lambda+\mu\,n)\,r^n}{$r=\frac{a}{2}$}
+  \ligne{Récurrence linéaire d'ordre 2, racines complexes}{\Delta<0}{u_n=\rho^n\left(\lambda\cos n\theta+\mu\sin n\theta\right)}{$\rho\,\e^{\pm\ii\theta}$, avec $\rho=\sqrt{-b}$ et $\cos\theta=\frac{a}{2\rho}$}
+  \condition{$a$, $b$ réels, $b\neq0$, suite réelle. Dans $\C$, la première ligne vaut dès que $\Delta\neq0$.}
+  \texte{$\lambda$ et $\mu$ se tirent de $u_0$ et $u_1$.}
+  \motscles{équation caractéristique, discriminant, suite récurrente double}
+\end{fiche}
+
+\begin{fiche}{suite-sommes}{Sommes finies usuelles}
+  \nature{formule}
+  \colonnes{Somme}{Valeur}{Cas}
+  \ligne{Somme des termes d'une suite arithmétique}{\sum_{k=p}^{n}u_k}{(n-p+1)\,\frac{u_p+u_n}{2}}{Suite arithmétique}
+  \ligne{Somme des termes d'une suite géométrique}{\sum_{k=p}^{n}u_k}{u_p\,\frac{1-q^{n-p+1}}{1-q}}{Suite géométrique, $q\neq1$ ; $(n-p+1)\,u_p$ si $q=1$}
+  \ligne{Somme des puissances d'un nombre}{\sum_{k=0}^{n}q^k}{\frac{1-q^{n+1}}{1-q}}{$q\neq1$ ; $n+1$ si $q=1$}
+  \ligne{Somme géométrique dérivée}{\sum_{k=1}^{n}k\,q^{k-1}}{\frac{1-(n+1)\,q^n+n\,q^{n+1}}{(1-q)^2}}{$q\neq1$}
+  \ligne{Somme télescopique}{\sum_{k=p}^{n}(a_{k+1}-a_k)}{a_{n+1}-a_p}{Télescopage}
+  \ligne{Somme des entiers}{\sum_{k=1}^{n}k}{\frac{n(n+1)}{2}}{}
+  \ligne{Somme des impairs}{\sum_{k=1}^{n}(2k-1)}{n^2}{}
+  \ligne{Somme des carrés}{\sum_{k=1}^{n}k^2}{\frac{n(n+1)(2n+1)}{6}}{}
+  \ligne{Somme des cubes}{\sum_{k=1}^{n}k^3}{\left(\frac{n(n+1)}{2}\right)^{\!2}}{}
+  \ligne{Somme des puissances p-ièmes, formule de Faulhaber}{\sum_{k=1}^{n}k^p}{\frac{1}{p+1}\sum_{j=0}^{p}\binom{p+1}{j}\,B_j\,n^{p+1-j}}{$p\in\N$ ; ici $B_1=+\frac12$. Équivalent : $\frac{n^{p+1}}{p+1}$}
+  \texte{Suite arithmétique : nombre de termes, fois la moyenne du premier et du dernier. Suite géométrique : premier terme, fois un moins la raison puissance le nombre de termes, sur un moins la raison.}
+  \avec{$B_j$ nombres de Bernoulli : $B_0=1$, $B_1=\frac12$, $B_2=\frac16$, $B_4=-\frac1{30}$, et $B_j=0$ pour $j$ impair, $j\geq3$.}
+  \voir{denombrement-coefficient-binomial}
+  \motscles{somme arithmétique, somme géométrique, somme des entiers, télescopage}
+\end{fiche}
+
+\begin{fiche}{suite-homographique}{Suite homographique}
+  \nature{formule}
+  \formule{u_{n+1}=\frac{a\,u_n+b}{c\,u_n+d}\qquad(c\neq0,\ ad-bc\neq0)}
+  \texte{Points fixes : racines de $c\,x^2+(d-a)\,x-b=0$. S'il y en a deux, $\alpha\neq\beta$, puis s'il n'y en a qu'un, $\alpha$ :}
+  \formule{\frac{u_n-\alpha}{u_n-\beta}=\left(\frac{a-\alpha\,c}{a-\beta\,c}\right)^{\!n}\frac{u_0-\alpha}{u_0-\beta}\qquad\qquad \frac{1}{u_n-\alpha}=\frac{1}{u_0-\alpha}+\frac{2\,c}{a+d}\,n}
+  \condition{aucun terme n'annule le dénominateur ; $u_0$ n'est pas un point fixe.}
+  \motscles{récurrence, quotient, points fixes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{suite-fibonacci}{Suite de Fibonacci, nombre d'or}
+  \nature{formule}
+  \colonnes{Nom}{Suite $F_n$}{}
+  \ligne{Récurrence}{}{F_{n+2}=F_{n+1}+F_n}{}
+  \ligne{Premiers termes}{}{0,\ 1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21}{}
+  \ligne{Terme général (Binet)}{}{F_n=\frac{\varphi^n-\psi^n}{\sqrt5}}{}
+  \ligne{Nombre d'or}{}{\varphi=\frac{1+\sqrt5}{2}\approx1{,}618}{}
+  \ligne{Conjugué}{}{\psi=\frac{1-\sqrt5}{2}=-\frac1\varphi}{}
+  \ligne{Quotients}{}{\frac{F_{n+1}}{F_n}\longrightarrow\varphi}{}
+  \ligne{Somme}{}{\sum_{k=0}^{n}F_k=F_{n+2}-1}{}
+  \ligne{Identité de Cassini}{}{F_{n+1}\,F_{n-1}-F_n^2=(-1)^n\qquad(n\geq1)}{}
+  \dessin{Mathématiques/fibonacci_spirale}
+  \motscles{Binet, nombre d'or, Cassini}
+  \ajout
+\end{fiche}
+
+\Rubrique{Limites à connaître}
+
+\begin{fiche}{suite-limites-usuelles}{Limites usuelles}
+  \nature{formule}
+  \colonnes{Suite}{Limite}{Condition}
+  \ligne{Puissances, raison supérieure à 1}{q^n}{+\infty}{$q>1$}
+  \ligne{Puissances, raison de module inférieur à 1}{q^n}{0}{$\abs{q}<1$, $q$ réel ou complexe}
+  \ligne{Puissances, raison négative}{q^n}{\text{pas de limite}}{$q\leq-1$ ; $q$ complexe non réel, $\abs{q}\geq1$}
+  \ligne{Exponentielle, intérêts composés}{\left(1+\frac{x}{n}\right)^{\!n}}{\e^x}{$x\in\C$}
+  \ligne{Racine n-ième d'un réel}{\sqrt[n]{a}}{1}{$a>0$}
+  \ligne{Racine n-ième de n}{\sqrt[n]{n}}{1}{}
+  \ligne{Logarithme par une racine n-ième}{n\left(\sqrt[n]{a}-1\right)}{\ln a}{$a>0$}
+  \ligne{Logarithme et puissance}{\frac{(\ln n)^\beta}{n^\alpha}}{0}{$\alpha>0$, $\beta\in\R$}
+  \ligne{Puissance et exponentielle}{\frac{n^\alpha}{a^n}}{0}{$a>1$, $\alpha\in\R$}
+  \ligne{Exponentielle et factorielle}{\frac{a^n}{n!}}{0}{$a\in\C$}
+  \ligne{Factorielle et n puissance n}{\frac{n!}{n^n}}{0}{}
+  \ligne{Racine n-ième de la factorielle}{\frac{\sqrt[n]{n!}}{n}}{\frac1\e}{}
+  \ligne{Sinus}{n\,\sin\frac{x}{n}}{x}{$x\in\R$}
+  \ligne{Série harmonique et constante d'Euler}{\sum_{k=1}^{n}\frac1k-\ln n}{\gamma\approx0{,}5772}{}
+  \motscles{limite de q puissance n, nombre e, racine n-ième, croissances comparées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-croissances-comparees}{Croissances comparées}
+  \nature{formule}
+  \texte{En notant $u_n\ll v_n$ pour $u_n=\ordre{v_n}$ :}
+  \formule{(\ln n)^\beta\ll n^\alpha\ll a^n\ll n!\ll n^n}
+  \formule{\frac{1}{n^n}\ll\frac{1}{n!}\ll\frac{1}{a^n}\ll\frac{1}{n^\alpha}\ll\frac{1}{(\ln n)^\beta}}
+  \condition{$\alpha>0$, $\beta>0$, $a>1$.}
+  \dessin{Mathématiques/croissances_comparees_suites}
+  \motscles{échelle de comparaison, factorielle, exponentielle, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-stirling}{Formule de Stirling}
+  \nature{formule}
+  \formule{n!\underset{n\to+\infty}{\sim}\sqrt{2\pi n}\left(\frac{n}{\e}\right)^{\!n}\qquad n!=\sqrt{2\pi n}\left(\frac{n}{\e}\right)^{\!n}\left(1+\frac{1}{12\,n}+\ordre{\frac1n}\right)}
+  \formule{\ln(n!)=n\ln n-n+\frac12\ln(2\pi n)+\ordre{1}\qquad \binom{2n}{n}\underset{n\to+\infty}{\sim}\frac{4^n}{\sqrt{\pi n}}}
+  \texte{Pour $n=10$, l'équivalent est déjà juste à moins de $1\,\%$ près.}
+  \motscles{factorielle, équivalent de n!, coefficient binomial central}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-formes-indeterminees}{Lever une forme indéterminée}
+  \nature{méthode}
+  \texte{\textbf{Somme} : terme dominant en facteur, ou quantité conjuguée s'il y a des racines. \textbf{Produit, quotient} : équivalents, croissances comparées. \textbf{Puissance} qui dépend de $n$ : passer à l'exponentielle.}
+  \formule{u_n^{\,v_n}=\e^{v_n\ln u_n}\qquad \sqrt a-\sqrt b=\frac{a-b}{\sqrt a+\sqrt b}}
+  \voir{limite-operations, limite-formes-indeterminees, technique-conjugue, suite-croissances-comparees, suite-operations-equivalents}
+  \motscles{quantité conjuguée, terme dominant, 1 puissance infini}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorèmes de convergence}
+
+\begin{fiche}{suite-encadrement}{Théorème d'encadrement}
+  \nature{théorème}
+  \formule{\left.\begin{array}{l}u_n\leq v_n\leq w_n\\ u_n\to\ell,\quad w_n\to\ell\end{array}\right\}\implies v_n\to\ell}
+  \condition{inégalités vraies à partir d'un certain rang, $\ell$ réel.}
+  \texte{Forme la plus utile, valable dans $\C$ : si $\abs{v_n-\ell}\leq\varepsilon_n$ et $\varepsilon_n\to0$, alors $v_n\to\ell$.}
+  \motscles{gendarmes, sandwich, théorème de comparaison}
+\end{fiche}
+
+\begin{fiche}{suite-comparaison-infini}{Comparaison, limite infinie}
+  \nature{théorème}
+  \formule{u_n\leq v_n\implies \begin{cases}\text{si }u_n\to+\infty,&v_n\to+\infty\\ \text{si }v_n\to-\infty,&u_n\to-\infty\end{cases}}
+  \condition{inégalité vraie à partir d'un certain rang.}
+  \motscles{minoration, majoration, divergence vers l'infini}
+\end{fiche}
+
+\begin{fiche}{suite-limite-monotone}{Théorème de la limite monotone}
+  \nature{théorème}
+  \texte{Une suite réelle croissante a toujours une limite :}
+  \formule{\lim_{n\to+\infty}u_n=\begin{cases}\sup\limits_{n\in\N}u_n&\text{si elle est majorée}\\ +\infty&\text{sinon}\end{cases}}
+  \texte{De même, une suite décroissante converge vers $\inf u_n$ si elle est minorée, et tend vers $-\infty$ sinon.}
+  \texte{Un majorant $M$ donne $\ell\leq M$, pas $\ell=M$.}
+  \motscles{croissante majorée, décroissante minorée, convergence monotone}
+\end{fiche}
+
+\begin{fiche}{suite-adjacentes}{Suites adjacentes}
+  \nature{théorème}
+  \texte{Deux suites adjacentes convergent vers la même limite $\ell$, et}
+  \formule{\forall n\in\N,\quad u_n\leq\ell\leq v_n}
+  \formule{0\leq\ell-u_n\leq v_n-u_n}
+  \condition{$(u_n)$ croissante, $(v_n)$ décroissante et $v_n-u_n\to0$ : c'est ce que veut dire \og adjacentes \fg{}.}
+  \texte{L'écart $v_n-u_n$ donne la précision sur $\ell$.}
+  \texte{Sur le dessin : $u_n=\sum_{k=1}^{n}\frac{1}{k^2}$, $v_n=u_n+\frac1n$, $\ell=\frac{\pi^2}{6}$.}
+  \dessin{Mathématiques/suites_adjacentes}
+  \motscles{encadrement de la limite, limite commune}
+\end{fiche}
+
+\begin{fiche}{suite-segments-emboites}{Segments emboîtés}
+  \nature{théorème}
+  \formule{[a_{n+1}\,;b_{n+1}]\subset[a_n\,;b_n],\quad b_n-a_n\to0\implies \bigcap_{n\in\N}[a_n\,;b_n]=\{\ell\}}
+  \texte{$(a_n)$ et $(b_n)$ sont adjacentes, de limite $\ell$. C'est le principe de la dichotomie.}
+  \motscles{intersection de segments, dichotomie}
+  \voir{suite-adjacentes, continuite-dichotomie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-bolzano-weierstrass}{Théorème de Bolzano-Weierstrass}
+  \nature{théorème}
+  \texte{De toute suite bornée, réelle ou complexe, on peut extraire une suite convergente. Vrai aussi dans tout espace vectoriel normé de dimension finie.}
+  \texte{Une suite bornée converge si et seulement si elle n'a qu'une valeur d'adhérence.}
+  \motscles{compacité, suite bornée, sous-suite convergente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-cauchy}{Critère de Cauchy}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{Une suite réelle ou complexe converge si et seulement si elle est de Cauchy :}
+  \formule{\forall\varepsilon>0,\ \exists N\in\N,\ \forall p,q\geq N,\quad \abs{u_p-u_q}\leq\varepsilon}
+  \texte{Utile quand la limite n'est pas connue. Le critère est faux dans $\mathbb{Q}$. Il ne suffit pas que $u_{n+1}-u_n\to0$ : prendre $u_n=\sqrt n$.}
+  \motscles{suite de Cauchy, espace complet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-cesaro}{Théorème de Cesàro}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{u_n\to\ell\implies \frac1n\sum_{k=1}^{n}u_k\to\ell}
+  \texte{Vrai aussi pour $\ell=\pm\infty$. Réciproque fausse : $u_n=(-1)^n$, de moyenne nulle. Conséquences :}
+  \formule{u_{n+1}-u_n\to\ell\implies \frac{u_n}{n}\to\ell\qquad \frac{u_{n+1}}{u_n}\to\ell\implies \sqrt[n]{u_n}\to\ell\quad(u_n>0)}
+  \motscles{moyenne, lemme de l'escalier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-critere-quotient}{Quotient de termes successifs}
+  \nature{propriété}
+  \formule{\abs{\frac{u_{n+1}}{u_n}}\to\ell\implies \begin{cases}u_n\to0&\text{si }\ell<1\\ \abs{u_n}\to+\infty&\text{si }\ell>1\end{cases}}
+  \texte{Si $\ell=1$, on ne peut pas conclure : $n$, $\frac1n$ et $1+\frac1n$ ont des limites différentes.}
+  \condition{$u_n\neq0$ à partir d'un certain rang.}
+  \motscles{d'Alembert, convergence vers zéro}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-extraite-limite}{Limite des suites extraites}
+  \nature{propriété}
+  \formule{u_n\to\ell\implies u_{\varphi(n)}\to\ell\qquad\qquad u_n\to\ell\iff u_{2n}\to\ell\ \text{ et }\ u_{2n+1}\to\ell}
+  \condition{$\varphi:\N\to\N$ strictement croissante ; $\ell$ finie ou infinie.}
+  \texte{Pour montrer qu'une suite diverge : une suite extraite qui diverge suffit, ou deux qui ont des limites différentes. Exemple : $(-1)^n$, termes pairs et impairs.}
+  \motscles{sous-suite, termes pairs et impairs, divergence}
+\end{fiche}
+
+\begin{fiche}{suite-passage-limite}{Passage à la limite dans une inégalité}
+  \nature{propriété}
+  \formule{u_n<v_n,\quad u_n\to\ell,\quad v_n\to\ell'\implies \ell\leq\ell'}
+  \texte{Une inégalité stricte devient large : $0<\frac1n$, mais la limite est $0$. Il faut savoir d'abord que les deux limites existent.}
+  \texte{Dans l'autre sens : si $\ell<\ell'$, alors $u_n<v_n$ à partir d'un certain rang.}
+  \motscles{inégalité large, inégalité stricte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-limite-proprietes}{Limite unique, suite bornée}
+  \nature{propriété}
+  \texte{La limite d'une suite est unique, et elle ne dépend pas des premiers termes.}
+  \texte{Toute suite convergente est bornée. La réciproque est fausse : $(-1)^n$.}
+  \texte{Le produit d'une suite bornée et d'une suite de limite nulle tend vers $0$.}
+  \motscles{unicité de la limite, bornée, convergente}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-limite}{Limite d'une suite}
+  \nature{définition}
+  \texte{$u_n\to\ell$ : tout intervalle ouvert autour de $\ell$ contient tous les termes à partir d'un certain rang.}
+  \formule{\begin{gathered}\forall\varepsilon>0,\ \exists N\in\N,\ \forall n\geq N,\\ \abs{u_n-\ell}\leq\varepsilon\end{gathered}}
+  \texte{$u_n\to+\infty$ : les termes finissent par dépasser tout réel.}
+  \formule{\forall A\in\R,\ \exists N\in\N,\ \forall n\geq N,\quad u_n\geq A}
+  \texte{La suite \textbf{converge} si elle a une limite finie. Sinon elle \textbf{diverge}, avec une limite infinie ou sans limite.}
+  \dessin{Mathématiques/suite_limite}
+  \motscles{convergente, divergente, epsilon}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-extraite}{Suite extraite}
+  \nature{définition}
+  \texte{Suite $(u_{\varphi(n)})_{n\in\N}$, avec $\varphi:\N\to\N$ strictement croissante : on garde une infinité de termes, dans le même ordre. On a toujours $\varphi(n)\geq n$.}
+  \texte{\textbf{Valeur d'adhérence} de $(u_n)$ : limite d'une suite extraite.}
+  \motscles{sous-suite, valeur d'adhérence, extraction}
+\end{fiche}
+
+\Rubrique{Comparer deux suites}
+
+\begin{fiche}{suite-equivalent-petit-o}{Lien entre $\sim$ et $o$}
+  \nature{propriété}
+  \formule{u_n\underset{n\to+\infty}{\sim} v_n\iff u_n\underset{n\to+\infty}{=}v_n+\ordre{v_n}}
+  \texte{Chaque fois qu'un équivalent gêne, dans une somme par exemple, revenir à cette écriture.}
+  \motscles{équivalent, petit o}
+\end{fiche}
+
+\begin{fiche}{suite-equivalentes-proprietes}{Limite et signe de deux suites équivalentes}
+  \nature{propriété}
+  \texte{Si $u_n\underset{n\to+\infty}{\sim} v_n$ et $v_n\to\ell$, finie ou infinie, alors $u_n\to\ell$. Réelles, deux suites équivalentes ont le même signe à partir d'un certain rang.}
+  \texte{Si $u_n\to\ell$ avec $\ell\neq0$ et $\ell$ finie, alors $u_n\underset{n\to+\infty}{\sim}\ell$. Ne jamais écrire $u_n\underset{n\to+\infty}{\sim}0$.}
+  \motscles{même limite, même signe}
+\end{fiche}
+
+\begin{fiche}{suite-operations-equivalents}{Opérations sur les équivalents}
+  \nature{propriété}
+  \texte{\textbf{Permis}, si $u_n\underset{n\to+\infty}{\sim} u'_n$ et $v_n\underset{n\to+\infty}{\sim} v'_n$ :}
+  \formule{u_n\,v_n\underset{n\to+\infty}{\sim} u'_n\,v'_n\qquad \frac{u_n}{v_n}\underset{n\to+\infty}{\sim}\frac{u'_n}{v'_n}\qquad \abs{u_n}^\alpha\underset{n\to+\infty}{\sim}\abs{u'_n}^\alpha\quad(\alpha\text{ fixe})}
+  \texte{\textbf{Interdit} : ajouter des équivalents, prendre l'exponentielle ou une puissance qui dépend de $n$.}
+  \formule{\e^{u_n}\underset{n\to+\infty}{\sim}\e^{v_n}\iff u_n-v_n\to0}
+  \texte{\textbf{Logarithme} : si $u_n\underset{n\to+\infty}{\sim} v_n>0$ et si $v_n$ a une limite, finie ou $+\infty$, autre que $1$, alors $\ln u_n\underset{n\to+\infty}{\sim}\ln v_n$.}
+  \motscles{somme d'équivalents, exponentielle, logarithme, produit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-operations-petit-o}{Opérations sur les petits $o$}
+  \nature{propriété}
+  \colonnes{Expression}{Résultat}{}
+  \ligne{Somme de petits o}{\ordre{v_n}+\ordre{v_n}}{\ordre{v_n}\qquad\text{et }\ordre{v_n}-\ordre{v_n}=\ordre{v_n},\text{ pas }0}{}
+  \ligne{Constante fois un petit o}{\ordre{\lambda\,v_n}}{\ordre{v_n}\qquad(\lambda\neq0)}{}
+  \ligne{Produit par une suite}{u_n\,\ordre{v_n}}{\ordre{u_n\,v_n}}{}
+  \ligne{Produit de petits o}{\ordre{u_n}\,\ordre{v_n}}{\ordre{u_n\,v_n}}{}
+  \ligne{Transitivité}{u_n=\ordre{v_n},\ v_n=\ordre{w_n}}{u_n=\ordre{w_n}}{}
+  \ligne{Petit o et équivalent}{u_n=\ordre{v_n},\ v_n\underset{n\to+\infty}{\sim} w_n}{u_n=\ordre{w_n}}{}
+  \motscles{règles de calcul, Landau, négligeable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-equivalentes}{Suites équivalentes, négligeables, dominées}
+  \nature{définition}
+  \colonnes{Notation}{Définition}{Se dit}
+  \ligne{Suites équivalentes}{u_n\underset{n\to+\infty}{\sim} v_n}{\frac{u_n}{v_n}\to1}{$u_n$ équivalent à $v_n$}
+  \ligne{Suite négligeable, petit o}{u_n\underset{n\to+\infty}{=}\ordre{v_n}}{\frac{u_n}{v_n}\to0}{$u_n$ négligeable devant $v_n$}
+  \ligne{Suite dominée, grand O}{u_n\underset{n\to+\infty}{=}O\!\left(v_n\right)}{\frac{u_n}{v_n}\ \text{bornée}}{$u_n$ dominée par $v_n$}
+  \condition{$v_n\neq0$ à partir d'un certain rang.}
+  \texte{$\ordre{1}$ : suite de limite nulle. $O(1)$ : suite bornée.}
+  \motscles{équivalent, négligeabilité, domination, petit o, grand O, Landau}
+\end{fiche}
+
+\Rubrique{Suites récurrentes}
+
+\begin{fiche}{suite-point-fixe}{Point fixe, seule limite possible}
+  \nature{théorème}
+  \formule{u_{n+1}=f(u_n),\quad u_n\to\ell,\quad f\text{ continue en }\ell\implies f(\ell)=\ell}
+  \texte{Donc, si $I$ est un intervalle fermé, stable, et si $f$ y est continue sans point fixe, la suite diverge. L'existence d'un point fixe, elle, ne prouve pas la convergence.}
+  \voir{continuite-suites, limite-par-les-suites}
+  \motscles{limite éventuelle, continuité, seule limite}
+\end{fiche}
+
+\begin{fiche}{suite-recurrente-accroissements-finis}{Convergence par les accroissements finis}
+  \nature{théorème}
+  \formule{\forall(x,y)\in I^2,\quad \abs{f(x)-f(y)}\leq k\,\abs{x-y}}
+  \formule{\abs{u_{n+1}-\ell}\leq k\,\abs{u_n-\ell}\qquad \abs{u_n-\ell}\leq k^n\,\abs{u_0-\ell}\longrightarrow0}
+  \condition{$f$ dérivable sur $I$ stable, $\abs{f'}\leq k$ sur $I$ avec $0\leq k<1$, $u_0\in I$, et $\ell\in I$ point fixe.}
+  \texte{La suite converge vers $\ell$. Si $k>0$ et $u_0\neq\ell$, l'erreur est au plus $\varepsilon$ dès que $n\geq\frac{\ln(\abs{u_0-\ell}/\varepsilon)}{\ln(1/k)}$.}
+  \motscles{vitesse de convergence, majoration de l'erreur, IAF}
+\end{fiche}
+
+\begin{fiche}{suite-picard}{Théorème du point fixe de Picard}
+  \nature{théorème}
+  \texte{$f$ a un seul point fixe $\ell$ dans $I$, et $u_n\to\ell$ pour tout $u_0\in I$. De plus}
+  \formule{\abs{u_n-\ell}\leq\frac{k^n}{1-k}\,\abs{u_1-u_0}\qquad \abs{u_n-\ell}\leq\frac{k}{1-k}\,\abs{u_n-u_{n-1}}}
+  \condition{$I$ intervalle fermé, stable par $f$, et $f$ contractante : $\abs{f(x)-f(y)}\leq k\,\abs{x-y}$ sur $I$, avec $0\leq k<1$.}
+  \texte{La seconde majoration sert de test d'arrêt : elle n'utilise que des termes calculés.}
+  \motscles{contraction, fonction contractante, Banach, test d'arrêt}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-recurrente-croissante}{Récurrence par une fonction croissante}
+  \nature{propriété}
+  \texte{$(u_n)$ est monotone, et ses deux premiers termes donnent son sens.}
+  \formule{\begin{cases}u_1\geq u_0&\Rightarrow(u_n)\text{ croissante}\\ u_1\leq u_0&\Rightarrow(u_n)\text{ décroissante}\end{cases}}
+  \condition{$f$ croissante sur $I$ stable, $u_0\in I$.}
+  \texte{Si $\ell$ est un point fixe et $u_0\leq\ell$, alors $u_n\leq\ell$ pour tout $n$ : on conclut par la limite monotone.}
+  \texte{Sur le dessin : $f(x)=\sqrt{3x}$, $u_0=0{,}3$, point fixe $\ell=3$, un escalier.}
+  \dessin{Mathématiques/suite_recurrente_escalier}
+  \motscles{escalier, monotone, représentation graphique}
+\end{fiche}
+
+\begin{fiche}{suite-recurrente-decroissante}{Récurrence par une fonction décroissante}
+  \nature{propriété}
+  \texte{Étudier un terme sur deux, avec $f\circ f$, qui est croissante :}
+  \formule{v_n=u_{2n},\quad v_{n+1}=(f\circ f)(v_n)}
+  \formule{w_n=u_{2n+1},\quad w_{n+1}=(f\circ f)(w_n)}
+  \condition{$f$ décroissante sur $I$ stable, $u_0\in I$.}
+  \texte{$(v_n)$ et $(w_n)$ sont monotones, de sens contraires. $(u_n)$ converge si et seulement si elles ont la même limite, finie.}
+  \texte{Attention : un point fixe de $f\circ f$ n'en est pas toujours un de $f$.}
+  \texte{Sur le dessin : $f(x)=\frac{4-x}{4+x}$, $u_0=3$, point fixe $\ell=\frac{\sqrt{41}-5}{2}\approx0{,}70$, une spirale.}
+  \dessin{Mathématiques/suite_recurrente_spirale}
+  \motscles{toile d'araignée, spirale, termes pairs et impairs}
+\end{fiche}
+
+\begin{fiche}{suite-recurrente-signe}{Récurrence, signe de $f(x)-x$}
+  \nature{propriété}
+  \formule{u_{n+1}-u_n=f(u_n)-u_n\qquad \begin{cases}\forall x\in I,\ f(x)\geq x&\Rightarrow(u_n)\text{ croissante}\\ \forall x\in I,\ f(x)\leq x&\Rightarrow(u_n)\text{ décroissante}\end{cases}}
+  \condition{$I$ stable par $f$, $u_0\in I$. Rien sur les variations de $f$.}
+  \texte{Si le signe change, se placer entre deux points fixes voisins, à condition que cet intervalle soit stable.}
+  \motscles{monotonie, position par rapport à la première bissectrice}
+\end{fiche}
+
+\begin{fiche}{suite-point-fixe-attractif}{Point fixe attractif, répulsif}
+  \nature{propriété}
+  \formule{\begin{cases}\abs{f'(\ell)}<1&\text{attractif : }u_n\to\ell\text{ si }u_0\text{ est assez proche}\\ \abs{f'(\ell)}>1&\text{répulsif : la suite s'écarte de }\ell\text{, sauf si elle l'atteint}\\ \abs{f'(\ell)}=1&\text{on ne peut pas conclure}\end{cases}}
+  \texte{L'erreur est à peu près multipliée par $f'(\ell)$ à chaque pas : approche d'un seul côté si $f'(\ell)>0$, de part et d'autre si $f'(\ell)<0$.}
+  \texte{Si $f'(\ell)=0$ et $f$ de classe $\mathcal{C}^2$, la convergence est au moins quadratique :}
+  \formule{\abs{u_{n+1}-\ell}\leq\frac{M}{2}\,\abs{u_n-\ell}^2}
+  \condition{$f$ de classe $\mathcal{C}^1$ près de $\ell$ ; $M$ majorant de $\abs{f''}$ près de $\ell$.}
+  \voir{derivation-newton}
+  \motscles{stabilité, superattractif, convergence quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-recurrente-intervalle-stable}{Intervalle stable}
+  \nature{définition}
+  \texte{$I$ est stable par $f$ si $f(I)\subset I$. Alors la suite est bien définie et reste dans $I$ :}
+  \formule{u_0\in I,\quad u_{n+1}=f(u_n)\implies \forall n\in\N,\quad u_n\in I}
+  \motscles{existence de la suite, récurrence}
+\end{fiche}
+
+\begin{fiche}{suite-recurrente}{Étudier $u_{n+1}=f(u_n)$}
+  \nature{méthode}
+  \texte{1. Tracer $f$ et la droite $y=x$. 2. Trouver un intervalle stable qui contient $u_0$ : la suite est définie. 3. Chercher les points fixes. 4. Variations de $f$ et signe de $f(x)-x$ : monotonie. 5. Conclure par la limite monotone, ou par l'inégalité des accroissements finis.}
+  \voir{suite-recurrente-intervalle-stable, suite-point-fixe, suite-recurrente-croissante, suite-recurrente-decroissante, suite-recurrente-signe, suite-recurrente-accroissements-finis}
+  \motscles{plan d'étude, démarche, récurrence}
+\end{fiche}
+
+\begin{fiche}{suite-implicite}{Suite définie par une équation}
+  \nature{méthode}
+  \texte{$x_n$ est la solution dans $I$ de $f_n(x)=0$. \textbf{Existence, unicité} : $f_n$ continue, strictement monotone sur $I$, et qui change de signe.}
+  \texte{\textbf{Monotonie} : signe de $f_{n+1}(x_n)$. Si $f_{n+1}$ est strictement croissante :}
+  \formule{x_{n+1}\geq x_n\iff f_{n+1}(x_n)\leq0}
+  \texte{\textbf{Limite} : passer à la limite dans $f_n(x_n)=0$. \textbf{Équivalent} : poser $x_n=\ell+\varepsilon_n$ et reporter dans l'équation.}
+  \motscles{implicite, théorème de la bijection, développement asymptotique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Décrire une suite}
+
+\begin{fiche}{suite-definition}{Suite numérique}
+  \nature{définition}
+  \texte{Fonction de $\N$ dans $\K=\R$ ou $\C$, notée $(u_n)_{n\in\N}$. Trois façons de la donner :}
+  \texte{\textbf{explicite}, $u_n=f(n)$ ; \textbf{par récurrence}, $u_0$ donné et $u_{n+1}=f(u_n)$ ; \textbf{implicite}, $u_n$ solution d'une équation qui dépend de $n$.}
+  \texte{\og À partir d'un certain rang \fg{} : il existe $N$ tel que ce soit vrai pour tout $n\geq N$.}
+  \motscles{terme général, récurrence, rang}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-monotone-bornee}{Suite monotone, suite bornée}
+  \nature{définition}
+  \colonnes{Suite}{Pour tout $n\in\N$}{}
+  \ligne{Suite croissante}{\text{croissante}}{u_n\leq u_{n+1}}{}
+  \ligne{Suite décroissante}{\text{décroissante}}{u_n\geq u_{n+1}}{}
+  \ligne{Suite majorée}{\text{majorée}}{u_n\leq M,\quad M\text{ indépendant de }n}{}
+  \ligne{Suite minorée}{\text{minorée}}{u_n\geq m,\quad m\text{ indépendant de }n}{}
+  \ligne{Suite bornée}{\text{bornée}}{\abs{u_n}\leq K,\quad K\text{ indépendant de }n}{}
+  \ligne{Suite périodique}{\text{périodique}}{u_{n+p}=u_n,\quad p\in\N^*\text{ fixe}}{}
+  \texte{Monotone : croissante ou décroissante. Stationnaire : constante à partir d'un certain rang.}
+  \motscles{croissante, décroissante, majorée, minorée, stationnaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-monotonie}{Étudier la monotonie}
+  \nature{méthode}
+  \texte{Trois voies, la première toujours possible :}
+  \texte{signe de $u_{n+1}-u_n$, surtout si $u_n=\sum_{k=0}^{n}a_k$, car alors $u_{n+1}-u_n=a_{n+1}$ ;}
+  \texte{$\frac{u_{n+1}}{u_n}$ comparé à $1$, si les termes sont strictement positifs ;}
+  \texte{variations de $f$ sur $[0\,;+\infty[$, si $u_n=f(n)$.}
+  \motscles{variations, sens de variation, signe}
+  \ajout
+\end{fiche}
+
+\Rubrique{Majorants et borne supérieure}
+
+\begin{fiche}{suite-theoreme-borne-superieure}{Théorème de la borne supérieure}
+  \nature{théorème}
+  \texte{Toute partie de $\R$ non vide et majorée a une borne supérieure. De même, toute partie non vide et minorée a une borne inférieure.}
+  \texte{C'est faux dans $\mathbb{Q}$ : $\{x\in\mathbb{Q},\ x^2<2\}$ n'y a pas de borne supérieure.}
+  \motscles{axiome de la borne supérieure, sup, partie majorée}
+\end{fiche}
+
+\begin{fiche}{suite-caracterisation-borne-superieure}{Reconnaître une borne supérieure}
+  \nature{propriété}
+  \formule{s=\sup A\iff\begin{cases}\forall x\in A,\quad x\leq s\\ \forall\varepsilon>0,\ \exists x\in A,\quad x>s-\varepsilon\end{cases}}
+  \texte{Avec les suites : $s$ est un majorant de $A$ et la limite d'une suite d'éléments de $A$.}
+  \texte{Si $A$ a un maximum, c'est $\sup A$. Sinon, $\sup A\notin A$ : $\sup{}[0\,;1[{}=1$.}
+  \motscles{caractérisation, epsilon, sup}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{suite-majorant-minorant}{Majorant, minorant, partie bornée}
+  \nature{définition}
+  \texte{$M$ est un majorant de $A\subset\R$, et $m$ un minorant, si}
+  \formule{\forall x\in A,\quad m\leq x\leq M}
+  \texte{$A$ est bornée si elle a les deux : il existe $K$ tel que $\abs{x}\leq K$ pour tout $x\in A$.}
+  \motscles{majorée, minorée, bornée}
+\end{fiche}
+
+\begin{fiche}{suite-borne-superieure}{Borne supérieure, maximum}
+  \nature{définition}
+  \texte{$\sup A$ : le plus petit des majorants de $A$. $\inf A$ : le plus grand des minorants.}
+  \texte{$\max A$ : majorant de $A$ qui appartient à $A$. $\min A$ : minorant de $A$ qui appartient à $A$.}
+  \motscles{sup, inf, plus petit majorant, borne inférieure, minimum}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-suite-un-puissance-infini}{Limite de $\left(\frac{n+1}{n-1}\right)^n$}
+  \nature{méthode}
+  \texte{Forme $1^\infty$ : écrire l'exponentielle du logarithme, puis $\ln(1+u)\underset{u\to0}{\sim} u$.}
+  \formule{\left(\frac{n+1}{n-1}\right)^{\!n}=\exp\left(n\ln\left(1+\frac{2}{n-1}\right)\right)\longrightarrow\e^2}
+  \formule{u_n\to0,\quad u_n\,v_n\to\ell\implies (1+u_n)^{v_n}\to\e^\ell}
+  \motscles{1 puissance infini, exponentielle, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-suite-telescopage}{Sommes de $\frac{1}{k(k+1)}$ et de $k\,k!$}
+  \nature{méthode}
+  \texte{Écrire le terme général $a_{k+1}-a_k$ : tout se simplifie, sauf les deux bouts.}
+  \formule{\sum_{k=1}^{n}\frac{1}{k(k+1)}=\sum_{k=1}^{n}\left(\frac1k-\frac1{k+1}\right)=1-\frac{1}{n+1}}
+  \formule{\sum_{k=1}^{n}k\;k!=\sum_{k=1}^{n}\left((k+1)!-k!\right)=(n+1)!-1\qquad\sum_{k=1}^{n}\ln\left(1+\frac1k\right)=\ln(n+1)}
+  \motscles{télescopage, somme télescopique, éléments simples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-suite-somme-derivee}{Somme de $k\,q^{k-1}$}
+  \nature{méthode}
+  \texte{Dériver par rapport à $q$ une somme connue ; ici, la somme géométrique.}
+  \formule{\sum_{k=1}^{n}k\,q^{k-1}=\frac{\dd}{\dd q}\left(\frac{1-q^{n+1}}{1-q}\right)=\frac{1-(n+1)\,q^n+n\,q^{n+1}}{(1-q)^2}}
+  \condition{$q\neq1$.}
+  \voir{suite-sommes}
+  \motscles{dériver une somme, somme géométrique dérivée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-suite-encadrer-somme}{Limite de $\sum_{k=1}^{n}\frac{n}{n^2+k}$}
+  \nature{méthode}
+  \texte{$n$ termes tous voisins : encadrer chacun par le plus petit et le plus grand, puis multiplier par $n$.}
+  \formule{\frac{n^2}{n^2+n}\leq\sum_{k=1}^{n}\frac{n}{n^2+k}\leq\frac{n^2}{n^2+1}\implies \sum_{k=1}^{n}\frac{n}{n^2+k}\longrightarrow1}
+  \motscles{encadrement, gendarmes, plus grand terme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-suite-equivalent-recurrence}{Équivalent de $u_{n+1}=\sin u_n$}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{$u_n\to0$, trop lentement pour une suite géométrique. Chercher $\alpha$ tel que $u_{n+1}^\alpha-u_n^\alpha$ ait une limite non nulle, puis Cesàro.}
+  \formule{\frac{1}{u_{n+1}^2}-\frac{1}{u_n^2}\longrightarrow\frac13\implies \frac{1}{u_n^2}\underset{n\to+\infty}{\sim}\frac n3\implies u_n\underset{n\to+\infty}{\sim}\sqrt{\frac3n}}
+  \condition{$0<u_0<\pi$.}
+  \voir{suite-cesaro}
+  \motscles{Cesàro, vitesse de convergence, sinus itéré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-suite-radicaux}{Radicaux emboîtés}
+  \nature{méthode}
+  \texte{Reconnaître une formule de trigonométrie : $2+2\cos2\theta=4\cos^2\theta$.}
+  \formule{u_0=0,\quad u_{n+1}=\sqrt{2+u_n}\implies u_n=2\cos\frac{\pi}{2^{n+1}}\longrightarrow2}
+  \motscles{racines emboîtées, changement de variable trigonométrique, Viète}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-suite-solution-tangente}{Développement de la solution de $\tan x=x$}
+  \nature{méthode}
+  \texte{$x_n$ : solution dans $]n\pi-\frac\pi2\,;n\pi+\frac\pi2[$. D'abord $x_n\underset{n\to+\infty}{\sim} n\pi$ ; puis $x_n=n\pi+\arctan x_n$ ; enfin $\arctan x=\frac\pi2-\arctan\frac1x$, et recommencer avec ce qu'on vient de trouver.}
+  \formule{x_n=n\pi+\frac\pi2-\frac{1}{n\pi}+\frac{1}{2\pi\,n^2}+\ordre{\frac{1}{n^2}}}
+  \voir{suite-implicite}
+  \motscles{développement asymptotique, suite implicite, équation}
+  \ajout
+\end{fiche}

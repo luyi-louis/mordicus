@@ -1,0 +1,73 @@
+# Le mot du colleur, après une réponse. Une ligne par réplique :
+#
+#   cas | réplique
+#
+# Cas : erreur (formule mal corrigée), trou (mal complétée), homogène, ordre (ordre de grandeur), dessin (courbe, schéma, cristal), mot (vocabulaire, écriture), indice (faute après avoir demandé l'indice), série (trois fautes de suite), juste (une bonne réponse sur quatre).
+# Tirage au sort, sans répétition tant qu'il en reste. Vouvoiement de rigueur, bienveillance interdite.
+
+erreur   | Cette formule n'a qu'un défaut : elle est fausse.
+erreur   | Je ne note pas la créativité.
+erreur   | Au tableau, on écrit avec une craie, pas avec de l'espoir.
+erreur   | C'est faux, mais dit avec un tel aplomb. Songez à la politique.
+erreur   | Le cours, c'est le gros cahier. Celui qui est encore neuf.
+erreur   | Ne jetez pas ce brouillon. Encadrez-le, à titre préventif.
+erreur   | J'effacerais bien, mais il faudrait commencer par l'en-tête.
+erreur   | Vous avez dû la savoir un jour. Elle ne se souvient pas de vous non plus.
+erreur   | Reculez d'un pas. Encore un. Voilà, vous êtes dans le couloir.
+erreur   | Il y a deux erreurs : celle-ci et votre inscription.
+erreur   | Même le tableau a rougi. Et il est vert.
+erreur   | Votre voisin aussi s'est trompé, mais lui a l'excuse d'avoir copié sur vous.
+
+trou     | Il y avait un trou. Vous avez creusé.
+trou     | Au hasard, vous aviez une chance sur quatre. Le hasard fait mieux que vous.
+trou     | Laisser vide était une option. C'était même votre meilleure.
+trou     | Le trou n'est plus dans la formule. Il est dans le cours.
+trou     | Quatre propositions, une seule bonne. Je ne peux pas vous en enlever davantage.
+trou     | On vous demandait un terme. Vous venez d'y mettre un terme.
+
+homogène | Des mètres plus des secondes. Et avec ceci ?
+homogène | Homogène comme une vinaigrette.
+homogène | Vous additionnez des pommes et des newtons. Il y a un précédent, mais il était anglais.
+homogène | Les unités sont gratuites. Servez-vous.
+homogène | Une longueur égale à une masse. Prévenez votre tailleur.
+homogène | Des carottes à gauche, des navets à droite : c'est un potage, pas une égalité.
+
+ordre    | Si un jour vous concevez un pont, mettez votre nom sur une plaque, à l'entrée. Je serai galant avec ma femme.
+ordre    | Avec ce chiffre, la Lune est dans le jardin.
+ordre    | Un zéro de trop, un zéro de moins : je garde celui-là pour la copie.
+ordre    | L'ordre de grandeur, c'est presque ça. Il manque l'ordre. Et la grandeur.
+ordre    | Construisez, construisez. Je préviens les pompiers.
+ordre    | À ce facteur près, je suis champion olympique.
+ordre    | Prenez une bonne assurance. Pas pour vous, pour les autres.
+
+dessin   | Vous l'avez choisie parce qu'elle était jolie ?
+dessin   | Quatre dessins. Même au doigt mouillé, il fallait le faire.
+dessin   | Changez de lunettes. Ou de section.
+dessin   | Il y a une belle carrière dans l'art abstrait.
+dessin   | Pourtant, c'était un exercice pour ceux qui ne savent pas lire.
+
+mot      | Les mots ont un sens. Celui-ci en avait un autre.
+mot      | En français, peut-être. En sciences, non.
+mot      | Vous parlez couramment l'à-peu-près.
+mot      | Écrivez comme cela à votre banquier, et dites-moi ce qu'il en pense.
+mot      | Ce n'est pas du vocabulaire, c'est une rumeur.
+mot      | On vous a compris. C'est bien le problème.
+
+indice   | Avec le dessin. Je précise, pour le procès-verbal.
+indice   | On vous a fait un dessin. Au sens propre.
+indice   | L'indice coûtait un demi-point. Le voilà mal placé.
+indice   | J'hésite à vous le refaire en pâte à modeler.
+indice   | Même aidé. Surtout aidé.
+
+série    | Trois de suite. À ce stade, c'est une méthode.
+série    | Le hasard est passé avant vous. Il a eu huit.
+série    | Donnez-moi un nombre entre zéro et vingt. Non, plus petit.
+série    | Respirez. Moi, j'ai cessé d'espérer.
+série    | Continuez, la colle suivante m'écoute et prend confiance.
+
+juste    | Juste. Qui vous a soufflé ?
+juste    | Même une horloge arrêtée a raison deux fois par jour.
+juste    | Bien. Asseyez-vous avant que ça se gâte.
+juste    | Ne vous retournez pas, personne n'applaudit.
+juste    | C'est juste. Je note la date.
+juste    | Enfin.

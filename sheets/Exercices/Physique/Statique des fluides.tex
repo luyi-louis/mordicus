@@ -1,0 +1,445 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Statique des fluides}{Mécanique des fluides}{L1, L2}{Pesanteur : $g=9{,}8\ \mathrm{m\cdot s^{-2}}$.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{fluides-statique}{1}{erreur}
+  \enonce{Fluide au repos dans la pesanteur, $z$ vers le haut.}
+  \juste{\frac{\dd p}{\dd z}=-\rho\,g}
+  \faux{\frac{\dd p}{\dd z}=\rho\,g}{La pression baisse quand on monte.}
+  \faux{\frac{\dd p}{\dd z}=-\frac{\rho}{g}}{Une pression divisée par une hauteur, c'est $\rho\,g$ : un poids par unité de volume.}
+  \faux{\frac{\dd p}{\dd z}=-\rho\,g\,z}{$\rho\,g\,z$ est une pression, pas une pression par mètre.}
+  \indice{ind_profondeur}
+\end{exercice}
+\begin{exercice}{fluides-statique}{1}{erreur}
+  \enonce{Pression à la profondeur $h$ d'un liquide, surface libre à la pression $p_0$.}
+  \juste{p=p_0+\rho\,g\,h}
+  \faux{p=p_0-\rho\,g\,h}{La pression augmente avec la profondeur.}
+  \faux{p=\rho\,g\,h}{La pression $p_0$ de la surface se transmet : il faut l'ajouter.}
+  \faux{p=p_0+\frac{\rho\,g}{h}}{La pression augmente avec $h$, en proportion.}
+  \indice{ind_profondeur}
+\end{exercice}
+\begin{exercice}{fluides-archimede}{1}{erreur}
+  \enonce{Poussée d'Archimède. $\rho_f$ est la masse volumique du fluide, $\rho_s$ celle du solide, $V$ le volume immergé.}
+  \juste{\vv\Pi=-\rho_f\,V\,\vv g}
+  \faux{\vv\Pi=\rho_f\,V\,\vv g}{La poussée est vers le haut, à l'opposé de $\vv g$.}
+  \faux{\vv\Pi=-\rho_s\,V\,\vv g}{C'est le poids du fluide déplacé qui compte, donc $\rho_f$.}
+  \faux{\vv\Pi=-\rho_f\,\frac{\vv g}{V}}{Une masse volumique multipliée par un volume donne la masse de fluide déplacée.}
+  \indice{Physique/fluides_archimede}
+\end{exercice}
+\begin{exercice}{fluides-forces}{1}{erreur}
+  \enonce{Presse hydraulique, deux pistons à la même hauteur.}
+  \juste{\frac{F_2}{F_1}=\frac{S_2}{S_1}}
+  \faux{\frac{F_2}{F_1}=\frac{S_1}{S_2}}{Même pression partout : la plus grande force est sur le plus grand piston.}
+  \faux{\frac{F_2}{F_1}=\left(\frac{S_2}{S_1}\right)^2}{La force est proportionnelle à la surface. Le carré apparaît avec les diamètres.}
+  \faux{F_2-F_1=S_2-S_1}{Des forces ne s'égalent pas à des surfaces : c'est $\frac FS$ qui est le même.}
+  \indice{Physique/fluides_presse}
+\end{exercice}
+\begin{exercice}{fluides-archimede}{1}{erreur}
+  \enonce{Solide homogène qui flotte : part de son volume sous la surface.}
+  \juste{\frac{V_{imm}}{V_{tot}}=\frac{\rho_s}{\rho_f}}
+  \faux{\frac{V_{imm}}{V_{tot}}=\frac{\rho_f}{\rho_s}}{Un corps qui flotte a $\rho_s<\rho_f$ : ce rapport dépasserait $1$.}
+  \faux{\frac{V_{imm}}{V_{tot}}=1-\frac{\rho_s}{\rho_f}}{C'est la part qui dépasse.}
+  \faux{\frac{V_{imm}}{V_{tot}}=\sqrt{\frac{\rho_s}{\rho_f}}}{Poids égal à la poussée : $\rho_s\,V_{tot}=\rho_f\,V_{imm}$, sans racine.}
+  \indice{Physique/fluides_archimede}
+\end{exercice}
+\begin{exercice}{fluides-manometre}{1}{trou}
+  \enonce{Tube en U ouvert des deux côtés, deux liquides non miscibles, hauteurs comptées depuis leur surface de séparation.}
+  \formule{\rho_1\,h_1=\trou}
+  \juste{\rho_2\,h_2}
+  \faux{\rho_2\,h_2^2}{Les deux colonnes ajoutent la même pression, $\rho\,g\,h$ : pas de carré.}
+  \faux{\frac{\rho_2}{h_2}}{Un liquide plus léger monte plus haut : c'est le produit $\rho\,h$ qui est le même.}
+  \faux{\rho_2\,(h_1+h_2)}{Chaque colonne a sa propre hauteur au-dessus de la séparation.}
+  \indice{ind_tube_en_u}
+\end{exercice}
+\begin{exercice}{fluides-paroi}{1}{trou}
+  \enonce{Force de l'eau sur un barrage vertical de largeur $L$, eau sur la hauteur $h$, air de l'autre côté.}
+  \formule{F=\trou\ \rho\,g\,L\,h^2}
+  \juste{\frac12}
+  \faux{1}{La pression va de $0$ à $\rho\,g\,h$ : c'est sa moyenne qui compte.}
+  \faux{\frac13}{$\frac h3$ est la hauteur du centre de poussée au-dessus du fond.}
+  \faux{2}{La force dépasserait celle d'une pression maximale partout.}
+  \indice{fl_barrage_bon}
+\end{exercice}
+\begin{exercice}{fluides-forces}{1}{trou}
+  \enonce{Forces de pression sur un petit volume $\dd^3\tau$ de fluide.}
+  \formule{\dd^3\vv{F_p}=\trou\;\dd^3\tau}
+  \juste{-\grad p}
+  \faux{\grad p}{La force pousse vers les basses pressions : signe moins.}
+  \faux{\rho\,\vv g}{C'est le poids, pas la pression.}
+  \faux{-p}{Une pression uniforme pousse autant de tous les côtés : seule sa variation compte.}
+  \indice{ind_volume}
+\end{exercice}
+\begin{exercice}{fluides-pascal}{1}{trou}
+  \enonce{Presse hydraulique sans frottement, déplacements $d_1$ et $d_2$ des pistons.}
+  \formule{F_1\,d_1=\trou}
+  \juste{F_2\,d_2}
+  \faux{\frac{F_2}{d_2}}{C'est le travail qui se conserve : force fois déplacement.}
+  \faux{F_2\,S_2}{Une force fois une surface n'est pas un travail.}
+  \faux{F_2\,d_1}{Le grand piston se déplace moins : la force est multipliée, pas le travail.}
+  \indice{Physique/fluides_presse}
+\end{exercice}
+\begin{exercice}{fluides-forces}{1}{ordre}
+  \enonce{Pression atmosphérique au niveau de la mer.}
+  \juste{10^5\ \mathrm{Pa}}
+  \faux{10^3\ \mathrm{Pa}}{C'est la pression sous dix centimètres d'eau.}
+  \faux{10^7\ \mathrm{Pa}}{C'est la pression à un kilomètre de fond.}
+  \faux{10^2\ \mathrm{Pa}}{C'est un hectopascal ; l'atmosphère en fait $1\,013$.}
+  \memo{$1\ \mathrm{atm}=101\,325\ \mathrm{Pa}$, soit $1{,}013\ \mathrm{bar}$.}
+\end{exercice}
+\begin{exercice}{fluides-statique}{1}{ordre}
+  \enonce{Profondeur d'eau qui ajoute $1$ bar.}
+  \juste{10\ \mathrm m}
+  \faux{1\ \mathrm m}{Un mètre d'eau : $0{,}1$ bar.}
+  \faux{100\ \mathrm m}{Cent mètres d'eau : $10$ bar.}
+  \faux{1\ \mathrm{km}}{Un kilomètre d'eau : $100$ bar.}
+  \memo{$\frac{10^5}{1\,000\times9{,}8}=10{,}2\ \mathrm m$.}
+  \indice{fl_profondeur_bonne}
+\end{exercice}
+\begin{exercice}{fluides-valeurs}{1}{ordre}
+  \enonce{Masse volumique de l'air ambiant.}
+  \juste{1\ \mathrm{kg\cdot m^{-3}}}
+  \faux{10^{-3}\ \mathrm{kg\cdot m^{-3}}}{C'est la valeur en $\mathrm{g\cdot cm^{-3}}$.}
+  \faux{10^3\ \mathrm{kg\cdot m^{-3}}}{C'est l'eau.}
+  \faux{30\ \mathrm{kg\cdot m^{-3}}}{$29$ est la masse molaire de l'air, en $\mathrm{g\cdot mol^{-1}}$.}
+  \memo{$1{,}20\ \mathrm{kg\cdot m^{-3}}$ à $20\ ^\circ\mathrm C$ sous $1\ \mathrm{atm}$, environ $800$ fois moins que l'eau.}
+\end{exercice}
+\begin{exercice}{fluides-manometre}{1}{ordre}
+  \enonce{Hauteur de mercure d'un baromètre sous $1\ \mathrm{atm}$.}
+  \juste{76\ \mathrm{cm}}
+  \faux{7{,}6\ \mathrm{cm}}{Dix fois trop peu : ce serait un dixième d'atmosphère.}
+  \faux{7{,}6\ \mathrm m}{Dix fois trop.}
+  \faux{10\ \mathrm m}{C'est la hauteur d'eau. Le mercure est $13{,}6$ fois plus dense.}
+  \memo{$760\ \mathrm{mm}$ de mercure.}
+  \indice{Physique/fluides_barometre}
+\end{exercice}
+\begin{exercice}{fluides-archimede}{1}{ordre}
+  \enonce{Part d'un iceberg sous l'eau.}
+  \juste{90\ \%}
+  \faux{10\ \%}{C'est la part qui dépasse.}
+  \faux{50\ \%}{La glace serait deux fois moins dense que l'eau de mer.}
+  \faux{99\ \%}{La glace serait presque aussi dense que l'eau de mer.}
+  \memo{$\frac{\rho_s}{\rho_f}=\frac{917}{1\,025}=0{,}89$.}
+  \indice{fl_glace_bon}
+\end{exercice}
+
+% ---------- niveau 2 : approfondir, zéro, une ou deux erreurs
+\begin{exercice}{fluides-statique}{2}{erreur}
+  \enonce{Atmosphère isotherme, gaz parfait de masse molaire $M$, $z$ vers le haut.}
+  \juste{p=p_0\,\e^{-z/H}\qquad H=\frac{R\,T}{M\,g}}
+  \faux{p=p_0\,\e^{-z/H}\qquad H=\frac{M\,g}{R\,T}}{$\frac{M\,g}{R\,T}$ est l'inverse d'une longueur.}
+  \faux{p=p_0\,\e^{z/H}\qquad H=\frac{R\,T}{M\,g}}{La pression baisse quand on monte.}
+  \faux{p=p_0\,\e^{-z/H}\qquad H=\frac{R}{M\,g\,T}}{Plus chaude, l'atmosphère est plus étendue : $T$ est au numérateur.}
+  \faux[2]{p=p_0\,\e^{z/H}\qquad H=\frac{M\,g}{R\,T}}{La pression baisse quand on monte, et $H$ est inversée.}
+  \indice{fl_altitude_bonne}
+\end{exercice}
+\begin{exercice}{fluides-tension-superficielle}{2}{erreur}
+  \enonce{Goutte de liquide de rayon $R$, tension superficielle $\gamma$.}
+  \juste{p_{int}-p_{ext}=\frac{2\,\gamma}{R}}
+  \faux{p_{int}-p_{ext}=\frac{4\,\gamma}{R}}{C'est la bulle de savon, qui a deux faces.}
+  \faux{p_{int}-p_{ext}=\frac{\gamma}{R}}{C'est un cylindre de liquide, courbé dans une seule direction.}
+  \faux{p_{int}-p_{ext}=2\,\gamma\,R}{Plus la goutte est petite, plus la surpression est forte : $R$ au dénominateur.}
+  \faux[2]{p_{ext}-p_{int}=\frac{4\,\gamma}{R}}{La pression est plus forte dedans, et une goutte n'a qu'une face.}
+  \indice{ind_goutte}
+\end{exercice}
+\begin{exercice}{fluides-jurin}{2}{erreur}
+  \enonce{Montée d'un liquide dans un tube fin de rayon $r$, angle de contact $\theta$.}
+  \juste{h=\frac{2\,\gamma\cos\theta}{\rho\,g\,r}}
+  \faux{h=\frac{2\,\gamma\sin\theta}{\rho\,g\,r}}{Liquide mouillant parfaitement, $\theta=0$ : la montée est la plus grande, pas nulle.}
+  \faux{h=\frac{\gamma\cos\theta}{\rho\,g\,r}}{Le ménisque est une calotte de sphère, de rayon $R$ : saut de pression $\frac{2\gamma}{R}$, donc un facteur $2$.}
+  \faux{h=\frac{2\,\gamma\cos\theta}{\rho\,g\,r^2}}{La dimension n'est plus une longueur : un seul $r$ au dénominateur.}
+  \faux[2]{h=\frac{\gamma\sin\theta}{\rho\,g\,r}}{Il faut un facteur $2$, et le cosinus.}
+  \indice{Physique/fluides_jurin}
+\end{exercice}
+\begin{exercice}{fluides-paroi}{2}{erreur}
+  \enonce{Force sur une paroi plane immergée, d'aire $S$, dont le centre d'inertie est à la profondeur $h_G$. Air de l'autre côté.}
+  \juste{F=\rho\,g\,h_G\,S}
+  \faux{F=\frac12\,\rho\,g\,h_G\,S}{La moyenne est déjà faite : $\rho\,g\,h_G$ est la pression moyenne.}
+  \faux{F=\rho\,g\,h_G^2\,S}{Une pression fois une surface : un seul $h_G$.}
+  \faux{F=\rho\,h_G\,S}{$\rho\,h_G\,S$ est une masse : il manque $g$.}
+  \faux[2]{F=\frac12\,\rho\,h_G\,S}{Il manque $g$, et le facteur $\frac12$ est de trop.}
+  \indice{ind_paroi}
+\end{exercice}
+\begin{exercice}{fluides-surface-rotation}{2}{erreur}
+  \enonce{Surface libre d'un liquide qui tourne en bloc à la vitesse angulaire $\omega$ autour d'un axe vertical.}
+  \juste{z(r)=z_0+\frac{\omega^2\,r^2}{2\,g}}
+  \faux{z(r)=z_0-\frac{\omega^2\,r^2}{2\,g}}{Le liquide est poussé vers le bord : la surface s'y élève.}
+  \faux{z(r)=z_0+\frac{\omega^2\,r^2}{g}}{La pente vaut $\frac{\omega^2r}{g}$ ; en intégrant $r$, il vient $\frac{r^2}{2}$.}
+  \faux{z(r)=z_0+\frac{\omega\,r^2}{2\,g}}{L'accélération centrifuge est $\omega^2r$ : il manque un carré.}
+  \faux[2]{z(r)=z_0-\frac{\omega^2\,r^2}{g}}{La surface s'élève au bord, et l'intégration donne un facteur $\frac12$.}
+  \indice{ind_rotation}
+\end{exercice}
+\begin{exercice}{fluides-paroi}{2}{trou}
+  \enonce{Barrage vertical, eau sur la hauteur $h$. Hauteur du centre de poussée au-dessus du fond :}
+  \formule{z_C=\trou}
+  \juste{\frac h3}
+  \faux{\frac h2}{La pression est plus forte en bas : le point d'application descend.}
+  \faux{\frac{2\,h}{3}}{C'est sa profondeur, comptée depuis la surface.}
+  \faux{\frac h4}{Pression en triangle : centre d'un triangle, au tiers de la hauteur.}
+  \indice{fl_barrage_bon}
+\end{exercice}
+\begin{exercice}{fluides-statique}{2}{trou}
+  \enonce{Atmosphère, gaz parfait de masse molaire $M$, dont la température baisse régulièrement : $T=T_0-a\,z$.}
+  \formule{p=p_0\left(1-\frac{a\,z}{T_0}\right)^{\trou}}
+  \juste{\frac{M\,g}{R\,a}}
+  \faux{\frac{R\,a}{M\,g}}{Rapport inversé : pour l'air, il faut environ $5{,}3$, pas $0{,}19$.}
+  \faux{\frac{M\,g}{R\,T_0}}{C'est l'inverse d'une longueur ; un exposant est sans dimension.}
+  \faux{\frac{M\,g\,z}{R\,T_0}}{L'exposant ne dépend pas de $z$. Cette quantité est, au signe près, l'exposant du cas isotherme.}
+\end{exercice}
+\begin{exercice}{fluides-tension-superficielle}{2}{trou}
+  \enonce{Longueur capillaire, au-delà de laquelle la pesanteur l'emporte sur la tension superficielle.}
+  \formule{\ell_c=\sqrt{\trou}}
+  \juste{\frac{\gamma}{\rho\,g}}
+  \faux{\frac{\rho\,g}{\gamma}}{C'est l'inverse du carré d'une longueur.}
+  \faux{\frac{\gamma\,g}{\rho}}{Plus la pesanteur est forte, plus $\ell_c$ est petite : $g$ au dénominateur.}
+  \faux{\frac{\gamma}{\rho}}{Ce n'est pas le carré d'une longueur : il manque $g$.}
+\end{exercice}
+\begin{exercice}{fluides-tension-superficielle}{2}{trou}
+  \enonce{Bulle de savon de rayon $R$, dans l'air.}
+  \formule{p_{int}-p_{ext}=\frac{\trou\;\gamma}{R}}
+  \juste{4}
+  \faux{2}{C'est une goutte, qui n'a qu'une face. Le film de savon en a deux.}
+  \faux{1}{C'est un cylindre de liquide.}
+  \faux{8}{Deux faces, $\frac{2\gamma}{R}$ chacune.}
+  \indice{ind_bulle}
+\end{exercice}
+\begin{exercice}{fluides-surface-rotation}{2}{trou}
+  \enonce{Récipient accéléré horizontalement, accélération $a$. Angle $\alpha$ de la surface libre avec l'horizontale :}
+  \formule{\tan\alpha=\trou}
+  \juste{\frac ag}
+  \faux{\frac ga}{Sans accélération, la surface est horizontale : $\alpha=0$ si $a=0$.}
+  \faux{\frac{a}{2\,g}}{La surface est perpendiculaire à $\vv g-\vv a$ : aucun facteur $\frac12$.}
+  \faux{\frac{a^2}{g^2}}{Rapport des deux côtés d'un triangle rectangle : pas de carré.}
+  \indice{ind_camion}
+\end{exercice}
+\begin{exercice}{fluides-statique}{2}{ordre}
+  \enonce{Hauteur $H$ sur laquelle la pression de l'atmosphère est divisée par $\e$.}
+  \juste{8\ \mathrm{km}}
+  \faux{800\ \mathrm m}{À $2\,000\ \mathrm m$, dans une station de ski, il ne resterait que $8\ \%$ de la pression.}
+  \faux{80\ \mathrm{km}}{Le sommet de l'Everest aurait presque la pression du sol.}
+  \faux{800\ \mathrm{km}}{C'est l'altitude de satellites d'observation.}
+  \memo{$H=\frac{R\,T}{M\,g}=8{,}4\ \mathrm{km}$ pour l'air à $15\ ^\circ\mathrm C$.}
+  \indice{fl_altitude_bonne}
+\end{exercice}
+\begin{exercice}{fluides-tension-superficielle}{2}{ordre}
+  \enonce{Tension superficielle de l'eau, à température ambiante.}
+  \juste{0{,}07\ \mathrm{N\cdot m^{-1}}}
+  \faux{7\cdot10^{-4}\ \mathrm{N\cdot m^{-1}}}{Un compte-gouttes donnerait des gouttes cent fois plus légères.}
+  \faux{7\ \mathrm{N\cdot m^{-1}}}{Même les métaux fondus restent sous $3\ \mathrm{N\cdot m^{-1}}$, environ.}
+  \faux{700\ \mathrm{N\cdot m^{-1}}}{Un film d'eau large d'un décimètre porterait $14$ kilogrammes.}
+  \memo{$73\ \mathrm{mN\cdot m^{-1}}$ ; mercure, $0{,}49\ \mathrm{N\cdot m^{-1}}$.}
+\end{exercice}
+\begin{exercice}{fluides-tension-superficielle}{2}{ordre}
+  \enonce{Longueur capillaire de l'eau.}
+  \juste{3\ \mathrm{mm}}
+  \faux{30\ \mathrm{\mu m}}{Une goutte d'un millimètre serait déjà aplatie.}
+  \faux{3\ \mathrm{cm}}{Une goutte grosse comme une cerise resterait ronde sur une table.}
+  \faux{30\ \mathrm{cm}}{Dans un verre, la surface de l'eau serait toute courbe.}
+  \memo{$\sqrt{\frac{0{,}073}{998\times9{,}8}}=2{,}7\ \mathrm{mm}$.}
+\end{exercice}
+\begin{exercice}{fluides-jurin}{2}{ordre}
+  \enonce{Montée de l'eau dans un tube de verre propre de rayon $0{,}5\ \mathrm{mm}$.}
+  \juste{3\ \mathrm{cm}}
+  \faux{3\ \mathrm{mm}}{Dix fois trop peu : ce serait un tube de rayon $5\ \mathrm{mm}$, trop large pour la formule.}
+  \faux{30\ \mathrm{cm}}{Il faudrait un rayon de $50\ \mathrm{\mu m}$.}
+  \faux{3\ \mathrm m}{Il faudrait un rayon de $5\ \mathrm{\mu m}$.}
+  \memo{$h=\frac{2\times0{,}073}{998\times9{,}8\times5\cdot10^{-4}}=3{,}0\ \mathrm{cm}$.}
+  \indice{Physique/fluides_jurin}
+\end{exercice}
+\begin{exercice}{fluides-paroi}{2}{ordre}
+  \enonce{Force de l'eau sur un barrage vertical haut de $100\ \mathrm m$ et large de $100\ \mathrm m$, plein à ras bord.}
+  \juste{5\cdot10^9\ \mathrm N}
+  \faux{5\cdot10^7\ \mathrm N}{Cent fois trop peu : c'est un barrage dix fois moins haut.}
+  \faux{5\cdot10^5\ \mathrm N}{C'est le poids d'un gros camion chargé.}
+  \faux{5\cdot10^{11}\ \mathrm N}{Cent fois trop : c'est un barrage dix fois plus haut.}
+  \memo{$\frac12\,\rho\,g\,L\,h^2=4{,}9\cdot10^9\ \mathrm N$, le poids de cinq cent mille tonnes.}
+  \indice{fl_barrage_bon}
+\end{exercice}
+
+% ---------- niveau 3 : pointu, zéro, une ou deux erreurs
+\begin{exercice}{fluides-metacentre}{3}{erreur}
+  \enonce{Flotteur stable. $I$ est le moment quadratique de la surface de flottaison, $V$ le volume immergé, $CG$ est positif si $G$ est au-dessus du centre de carène $C$.}
+  \juste{GM=\frac IV-CG>0}
+  \faux{GM=\frac VI-CG>0}{$\frac VI$ est l'inverse d'une longueur : le rapport est inversé.}
+  \faux{GM=\frac IV+CG>0}{Monter le centre de gravité rend moins stable : $CG$ se retranche.}
+  \faux{GM=\frac IV-CG<0}{Le métacentre doit être au-dessus du centre de gravité.}
+  \faux[2]{GM=\frac VI+CG>0}{Rapport inversé, et $CG$ doit se retrancher.}
+  \indice{Physique/fluides_metacentre}
+\end{exercice}
+\begin{exercice}{fluides-angle-de-contact}{3}{erreur}
+  \enonce{Équilibre de la ligne triple sur un solide, relation de Young.}
+  \juste{\gamma_{SG}=\gamma_{SL}+\gamma\cos\theta}
+  \faux{\gamma_{SG}=\gamma_{SL}-\gamma\cos\theta}{Un solide bien mouillé a $\gamma_{SG}>\gamma_{SL}$ et $\theta<90^\circ$ : signe plus.}
+  \faux{\gamma_{SG}=\gamma_{SL}+\gamma\sin\theta}{On projette le long du solide : cosinus.}
+  \faux{\gamma_{SG}+\gamma_{SL}=\gamma\cos\theta}{$\gamma_{SG}$ et $\gamma_{SL}$ tirent la ligne en sens opposés.}
+  \faux[2]{\gamma_{SG}=\gamma_{SL}-\gamma\sin\theta}{Signe plus, et cosinus : on projette le long du solide.}
+  \indice{ind_contact}
+\end{exercice}
+\begin{exercice}{fluides-tension-superficielle}{3}{erreur}
+  \enonce{Saut de pression à travers une surface de rayons de courbure principaux $R_1$ et $R_2$.}
+  \juste{\Delta p=\gamma\left(\frac{1}{R_1}+\frac{1}{R_2}\right)}
+  \faux{\Delta p=\frac{\gamma}{R_1+R_2}}{Ce sont les courbures qui s'ajoutent, pas les rayons.}
+  \faux{\Delta p=2\,\gamma\left(\frac{1}{R_1}+\frac{1}{R_2}\right)}{Pour une goutte, $R_1=R_2=R$ : on trouverait $\frac{4\gamma}{R}$ au lieu de $\frac{2\gamma}{R}$.}
+  \faux{\Delta p=\gamma\,(R_1+R_2)}{Plus la surface est courbée, plus le saut est grand : inverses des rayons.}
+  \faux[2]{\Delta p=\frac{2\,\gamma}{R_1+R_2}}{Ce sont les courbures qui s'ajoutent, sans facteur $2$.}
+\end{exercice}
+\begin{exercice}{fluides-menisque}{3}{erreur}
+  \enonce{Montée d'un liquide contre une paroi verticale, angle de contact $\theta<90^\circ$.}
+  \juste{h=\sqrt2\;\ell_c\,\sqrt{1-\sin\theta}}
+  \faux{h=\sqrt2\;\ell_c\,\sqrt{1+\sin\theta}}{À $\theta=90^\circ$, la surface reste plate : $h$ doit s'annuler.}
+  \faux{h=\sqrt2\;\ell_c\,(1-\sin\theta)}{Le bilan donne $h^2=2\,\ell_c^2\,(1-\sin\theta)$ : garder la racine.}
+  \faux{h=2\,\ell_c\,\sqrt{1-\sin\theta}}{Pour $\theta=0$, $h=\sqrt2\,\ell_c$ : $3{,}9\ \mathrm{mm}$ avec l'eau.}
+  \faux[2]{h=2\,\ell_c\,\sqrt{1+\sin\theta}}{Facteur $\sqrt2$, et signe moins : $h$ s'annule à $90^\circ$.}
+  \indice{ind_menisque}
+\end{exercice}
+\begin{exercice}{fluides-menisque}{3}{trou}
+  \enonce{Épaisseur d'une grande flaque posée, angle de contact $\theta$.}
+  \formule{e=\trou\;\sin\frac\theta2}
+  \juste{2\,\ell_c}
+  \faux{\ell_c}{Le bilan donne $\frac12\,\rho\,g\,e^2=\gamma\,(1-\cos\theta)$, soit $e=2\,\ell_c\sin\frac\theta2$.}
+  \faux{\sqrt2\;\ell_c}{$1-\cos\theta=2\sin^2\frac\theta2$ : un second facteur $\sqrt2$ sort de la racine.}
+  \faux{4\,\ell_c}{L'épaisseur ne dépasse jamais $2\,\ell_c$, atteint pour $\theta=180^\circ$.}
+  \indice{ind_flaque}
+\end{exercice}
+\begin{exercice}{fluides-tate}{3}{trou}
+  \enonce{Compte-gouttes, bord de rayon $r$. La goutte tombe quand, au facteur de correction près :}
+  \formule{m\,g\simeq\trou\;\gamma}
+  \juste{2\pi\,r}
+  \faux{\pi\,r^2}{La tension superficielle tire sur une ligne : c'est un périmètre qui compte.}
+  \faux{4\pi\,r}{Une seule ligne de contact, de longueur $2\pi r$.}
+  \faux{\pi\,r}{Le périmètre d'un cercle est $2\pi r$.}
+  \indice{ind_compte_gouttes}
+\end{exercice}
+\begin{exercice}{fluides-metacentre}{3}{trou}
+  \enonce{Barge en parallélépipède, largeur $b$, enfoncée de $e$, inclinée autour de sa longueur.}
+  \formule{CM=\frac{b^2}{\trou\;e}}
+  \juste{12}
+  \faux{3}{$\frac{b^3}{3}$ est le moment quadratique autour d'un bord ; ici, autour du milieu.}
+  \faux{6}{$\int_{-b/2}^{b/2}x^2\,\dd x=\frac{b^3}{12}$.}
+  \faux{24}{$\int_{-b/2}^{b/2}x^2\,\dd x=\frac{b^3}{12}$ : intégrer sur toute la largeur, pas sur la moitié.}
+\end{exercice}
+\begin{exercice}{fluides-surface-rotation}{3}{trou}
+  \enonce{Cylindre de rayon $R$ en rotation, sans débordement ni fond découvert. Montée au bord, par rapport au niveau au repos :}
+  \formule{\Delta z=\frac{\omega^2\,R^2}{\trou\;g}}
+  \juste{4}
+  \faux{2}{C'est l'écart entre le bord et le centre ; le centre descend de la moitié.}
+  \faux{1}{Même l'écart entre le bord et le centre est deux fois plus petit.}
+  \faux{8}{Le volume est conservé : le bord monte autant que le centre descend.}
+  \indice{ind_rotation}
+\end{exercice}
+\begin{exercice}{fluides-technique-laplace}{2}{ordre}
+  \enonce{Surpression dans une goutte d'eau de rayon $1\ \mathrm{\mu m}$.}
+  \juste{1{,}5\ \mathrm{bar}}
+  \faux{1{,}5\ \mathrm{mbar}}{C'est une goutte de rayon $1\ \mathrm{mm}$.}
+  \faux{0{,}015\ \mathrm{mbar}}{C'est une goutte de rayon $10\ \mathrm{cm}$.}
+  \faux{150\ \mathrm{bar}}{C'est une goutte de rayon $10\ \mathrm{nm}$.}
+  \memo{$\frac{2\times0{,}073}{10^{-6}}=1{,}5\cdot10^5\ \mathrm{Pa}$.}
+  \indice{ind_goutte}
+\end{exercice}
+\begin{exercice}{fluides-tate}{3}{ordre}
+  \enonce{Nombre de gouttes d'eau par millilitre, compte-gouttes ordinaire.}
+  \juste{20}
+  \faux{2}{Une goutte ferait un centimètre de diamètre.}
+  \faux{200}{Une goutte ferait $2\ \mathrm{mm}$ de diamètre : trop légère pour se détacher d'un compte-gouttes ordinaire.}
+  \faux{2\,000}{Une goutte ferait $1\ \mathrm{mm}$ de diamètre : c'est une petite goutte de pluie.}
+  \memo{Goutte de $50\ \mathrm{mg}$, environ, soit $4{,}6\ \mathrm{mm}$ de diamètre.}
+  \indice{ind_compte_gouttes}
+\end{exercice}
+\begin{exercice}{fluides-particule-de-fluide}{3}{ordre}
+  \enonce{Libre parcours moyen d'une molécule dans l'air ambiant.}
+  \juste{0{,}07\ \mathrm{\mu m}}
+  \faux{0{,}07\ \mathrm{nm}}{C'est plus petit qu'une molécule.}
+  \faux{70\ \mathrm{\mu m}}{C'est l'épaisseur d'un cheveu ; il faut un vide d'environ un millibar.}
+  \faux{7\ \mathrm{cm}}{Il faut un vide d'environ un microbar.}
+  \memo{Vingt fois la distance entre molécules voisines, qui est de $3{,}4\ \mathrm{nm}$.}
+\end{exercice}
+\begin{exercice}{fluides-statique}{2}{ordre}
+  \enonce{Baisse de pression du sol au sommet de la tour Eiffel.}
+  \juste{40\ \mathrm{hPa}}
+  \faux{0{,}4\ \mathrm{hPa}}{C'est la baisse sur trois mètres : un étage.}
+  \faux{400\ \mathrm{hPa}}{C'est la baisse à $4\,000\ \mathrm m$ d'altitude, environ.}
+  \faux{4\ \mathrm{Pa}}{C'est la baisse sur trente centimètres.}
+  \memo{$330\ \mathrm m$ : $\rho\,g\,h=1{,}2\times9{,}8\times330=3{,}9\cdot10^3\ \mathrm{Pa}$.}
+\end{exercice}
+
+% ----- Schémas et courbes à choisir ou à juger -----
+\begin{exercice}{fluides-statique}{1}{dessin}
+  \enonce{Pression dans l'eau d'un lac, au niveau de la mer.}
+  \juste{fl_profondeur_bonne}
+  \faux{fl_profondeur_relative}{Elle part de zéro : l'atmosphère a été oubliée.}
+  \faux{fl_profondeur_double}{C'est $1$ bar tous les cinq mètres. Dans l'eau, il en faut dix.}
+  \faux{fl_profondeur_constante}{La pression augmente avec la profondeur.}
+\end{exercice}
+\begin{exercice}{fluides-statique}{1}{dessin}
+  \enonce{Pression dans une atmosphère isotherme.}
+  \juste{fl_altitude_bonne}
+  \faux{fl_altitude_droite}{C'est un air de masse volumique constante : l'atmosphère s'arrêterait à $8\ \mathrm{km}$.}
+  \faux{fl_altitude_lente}{À l'altitude de l'Everest, il reste un tiers de la pression, pas neuf dixièmes.}
+  \faux{fl_altitude_bosse}{La pression baisse dès les premiers mètres.}
+  \memo{$p=p_0\,\e^{-z/H}$, avec $H\approx8\ \mathrm{km}$.}
+\end{exercice}
+\begin{exercice}{fluides-manometre}{1}{dessin}
+  \enonce{Tube en U ouvert à l'air, au repos : huile de densité $0{,}85$ et eau.}
+  \juste{fl_tube_bon}
+  \faux{fl_tube_egal}{Au même niveau, il faudrait la même masse volumique.}
+  \faux{fl_tube_inverse}{Le liquide le plus léger monte le plus haut.}
+  \faux{fl_tube_moitie}{Un tel écart demanderait une densité de $0{,}4$.}
+\end{exercice}
+\begin{exercice}{fluides-pascal}{1}{dessin}
+  \enonce{Vases communicants ouverts à l'air, au repos. Un seul liquide, capillarité négligée.}
+  \juste{fl_vases_bon}
+  \faux{fl_vases_large}{La forme du vase ne compte pas : la pression ne dépend que de la hauteur.}
+  \faux{fl_vases_fin}{La section ne compte pas : la pression ne dépend que de la hauteur.}
+  \faux{fl_vases_pente}{Le liquide coulerait vers le niveau le plus bas : il n'est pas au repos.}
+\end{exercice}
+\begin{exercice}{fluides-archimede}{1}{dessin}
+  \enonce{Bloc de glace, de densité $0{,}92$, dans l'eau.}
+  \juste{fl_glace_bon}
+  \faux{fl_glace_moitie}{Ce serait une densité de $0{,}5$ : du bois.}
+  \faux{fl_glace_dixieme}{Ce serait une densité de $0{,}1$ : du polystyrène un peu lourd.}
+  \faux{fl_glace_coule}{La glace est moins dense que l'eau : elle flotte.}
+\end{exercice}
+\begin{exercice}{fluides-paroi}{1}{dessin}
+  \enonce{Forces pressantes de l'eau sur un barrage.}
+  \juste{fl_barrage_bon}
+  \faux{fl_barrage_uniforme}{La pression augmente avec la profondeur.}
+  \faux{fl_barrage_inverse}{La pression augmente avec la profondeur, elle ne diminue pas.}
+  \faux{fl_barrage_vertical}{Une force pressante est perpendiculaire à la paroi.}
+\end{exercice}
+\begin{exercice}{fluides-surface-rotation}{2}{dessin}
+  \enonce{Citerne en accélération constante vers la droite, une fois l'eau stabilisée.}
+  \juste{fl_camion_arriere}
+  \faux{fl_camion_avant}{C'est un freinage.}
+  \faux{fl_camion_plate}{C'est une vitesse constante.}
+  \faux{fl_camion_creux}{C'est une rotation autour de l'axe vertical.}
+\end{exercice}
+\begin{exercice}{fluides-surface-rotation}{2}{dessin}
+  \enonce{Récipient en rotation uniforme autour de son axe, l'eau tournant avec lui.}
+  \juste{fl_tourne_parabole}
+  \faux{fl_tourne_cone}{La pente de la surface est $\omega^2r/g$ : elle croît avec $r$, elle n'est pas constante.}
+  \faux{fl_tourne_bosse}{L'eau s'accumule au bord, pas au centre.}
+  \faux{fl_tourne_plate}{C'est un récipient immobile.}
+\end{exercice}
+
+% ----- Le mot juste -----
+\begin{exercice}{fluides-forces}{1}{mot}
+  \enonce{Un liquide au repos exerce sur une paroi}
+  \juste{une force pressante perpendiculaire à la paroi}
+  \faux{une pression perpendiculaire à la paroi}{La pression est un nombre : elle n'a pas de direction.}
+  \faux{une force tangente à la paroi}{Au repos, un fluide ne cisaille pas.}
+  \faux{une force verticale, son poids}{Sur une paroi verticale, la force est horizontale.}
+\end{exercice}
+\begin{exercice}{fluides-valeurs}{1}{mot}
+  \enonce{Le rapport, sans unité, de la masse volumique d'un liquide à celle de l'eau est sa}
+  \juste{densité}
+  \faux{masse volumique}{Elle s'exprime en $\mathrm{kg\cdot m^{-3}}$.}
+  \faux{concentration}{C'est une quantité de soluté par litre.}
+  \faux{viscosité}{Elle mesure le frottement interne.}
+\end{exercice}
+\begin{exercice}{fluides-archimede}{1}{mot}
+  \enonce{La poussée d'Archimède est opposée au poids}
+  \juste{du fluide déplacé}
+  \faux{du corps immergé}{Seulement si le corps flotte, à l'équilibre.}
+  \faux{du fluide restant}{Une piscine pousserait plus fort qu'un seau.}
+  \faux{de la partie émergée}{Elle ne déplace pas de liquide.}
+\end{exercice}

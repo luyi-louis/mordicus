@@ -1,0 +1,317 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Outils et constantes}{Analyse vectorielle}
+
+\Rubrique{Opérateurs en coordonnées}
+
+\begin{fiche}{analyse-vectorielle-gradient}{Gradient}
+  \nature{formule}
+  \colonnes{Coordonnées}{$\grad f$}{}
+  \ligne{Cartésiennes}{}{\frac{\dpar f}{\dpar x}\,\vv{u_x}+\frac{\dpar f}{\dpar y}\,\vv{u_y}+\frac{\dpar f}{\dpar z}\,\vv{u_z}}{}
+  \ligne{Cylindriques}{}{\frac{\dpar f}{\dpar r}\,\vv{u_r}+\frac1r\,\frac{\dpar f}{\dpar\theta}\,\vv{u_\theta}+\frac{\dpar f}{\dpar z}\,\vv{u_z}}{}
+  \ligne{Sphériques}{}{\frac{\dpar f}{\dpar r}\,\vv{u_r}+\frac1r\,\frac{\dpar f}{\dpar\theta}\,\vv{u_\theta}+\frac{1}{r\sin\theta}\,\frac{\dpar f}{\dpar\varphi}\,\vv{u_\varphi}}{}
+  \avec{Cylindriques $(r,\theta,z)$, $r$ distance à l'axe $(Oz)$ ; sphériques $(r,\theta,\varphi)$, $r$ distance à $O$, $\theta$ colatitude, $\varphi$ longitude. $\grad f$ : unité de $f$ par mètre.}
+  \voir{analyse-vectorielle-cylindriques, analyse-vectorielle-spheriques, analyse-vectorielle-sens-gradient}
+  \motscles{nabla, grad, dérivées partielles, cylindrique, sphérique}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-divergence}{Divergence}
+  \nature{formule}
+  \colonnes{Coordonnées}{$\dive\vv{A}$}{}
+  \ligne{Cartésiennes}{}{\frac{\dpar A_x}{\dpar x}+\frac{\dpar A_y}{\dpar y}+\frac{\dpar A_z}{\dpar z}}{}
+  \ligne{Cylindriques}{}{\frac1r\,\frac{\dpar(r\,A_r)}{\dpar r}+\frac1r\,\frac{\dpar A_\theta}{\dpar\theta}+\frac{\dpar A_z}{\dpar z}}{}
+  \ligne{Sphériques}{}{\frac{1}{r^2}\,\frac{\dpar(r^2A_r)}{\dpar r}+\frac{1}{r\sin\theta}\,\frac{\dpar(\sin\theta\,A_\theta)}{\dpar\theta}+\frac{1}{r\sin\theta}\,\frac{\dpar A_\varphi}{\dpar\varphi}}{}
+  \avec{$\dive\vv A$ : scalaire, unité de $A$ par mètre.}
+  \voir{analyse-vectorielle-sens-divergence, analyse-vectorielle-divergence-par-le-flux}
+  \motscles{div, flux sortant, cylindrique, sphérique}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-rotationnel}{Rotationnel}
+  \nature{formule}
+  \colonnes{Coordonnées}{$\rot\vv{A}$, composantes dans la base locale}{}
+  \ligne{Cartésiennes}{}{\begin{pmatrix}\dfrac{\dpar A_z}{\dpar y}-\dfrac{\dpar A_y}{\dpar z}\\[8pt] \dfrac{\dpar A_x}{\dpar z}-\dfrac{\dpar A_z}{\dpar x}\\[8pt] \dfrac{\dpar A_y}{\dpar x}-\dfrac{\dpar A_x}{\dpar y}\end{pmatrix}}{}
+  \ligne{Cylindriques}{}{\begin{pmatrix}\dfrac1r\,\dfrac{\dpar A_z}{\dpar\theta}-\dfrac{\dpar A_\theta}{\dpar z}\\[8pt] \dfrac{\dpar A_r}{\dpar z}-\dfrac{\dpar A_z}{\dpar r}\\[8pt] \dfrac1r\left(\dfrac{\dpar(r\,A_\theta)}{\dpar r}-\dfrac{\dpar A_r}{\dpar\theta}\right)\end{pmatrix}}{}
+  \ligne{Sphériques}{}{\begin{pmatrix}\dfrac{1}{r\sin\theta}\left(\dfrac{\dpar(\sin\theta\,A_\varphi)}{\dpar\theta}-\dfrac{\dpar A_\theta}{\dpar\varphi}\right)\\[8pt] \dfrac{1}{r\sin\theta}\,\dfrac{\dpar A_r}{\dpar\varphi}-\dfrac1r\,\dfrac{\dpar(r\,A_\varphi)}{\dpar r}\\[8pt] \dfrac1r\left(\dfrac{\dpar(r\,A_\theta)}{\dpar r}-\dfrac{\dpar A_r}{\dpar\theta}\right)\end{pmatrix}}{}
+  \avec{$\rot\vv A$ : vecteur, unité de $A$ par mètre. Bases $(\vv{u_x},\vv{u_y},\vv{u_z})$, $(\vv{u_r},\vv{u_\theta},\vv{u_z})$, $(\vv{u_r},\vv{u_\theta},\vv{u_\varphi})$, toutes directes.}
+  \voir{analyse-vectorielle-sens-rotationnel}
+  \motscles{rot, curl, tourbillon, nabla vectoriel}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-laplacien}{Laplacien d'une fonction}
+  \nature{formule}
+  \colonnes{Coordonnées}{$\lap f=\dive(\grad f)$}{}
+  \ligne{Cartésiennes}{}{\frac{\dpar^2f}{\dpar x^2}+\frac{\dpar^2f}{\dpar y^2}+\frac{\dpar^2f}{\dpar z^2}}{}
+  \ligne{Cylindriques}{}{\frac1r\,\frac{\dpar}{\dpar r}\left(r\,\frac{\dpar f}{\dpar r}\right)+\frac{1}{r^2}\,\frac{\dpar^2f}{\dpar\theta^2}+\frac{\dpar^2f}{\dpar z^2}}{}
+  \ligne{Sphériques}{}{\frac{1}{r^2}\,\frac{\dpar}{\dpar r}\left(r^2\,\frac{\dpar f}{\dpar r}\right)+\frac{1}{r^2\sin\theta}\,\frac{\dpar}{\dpar\theta}\left(\sin\theta\,\frac{\dpar f}{\dpar\theta}\right)+\frac{1}{r^2\sin^2\theta}\,\frac{\dpar^2f}{\dpar\varphi^2}}{}
+  \texte{En sphériques, le premier terme s'écrit aussi $\frac1r\,\frac{\dpar^2(r f)}{\dpar r^2}$.}
+  \motscles{delta, laplacien scalaire, nabla carré, Laplace}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-laplacien-vectoriel}{Laplacien d'un champ de vecteurs}
+  \nature{formule}
+  \colonnes{Écriture}{$\lap\vv{A}$}{}
+  \ligne{Sans coordonnées}{}{\grad(\dive\vv{A})-\rot(\rot\vv{A})}{}
+  \ligne{Cartésiennes}{}{\begin{pmatrix}\lap A_x\\ \lap A_y\\ \lap A_z\end{pmatrix}}{}
+  \ligne{Cylindriques}{}{\begin{pmatrix}\lap A_r-\dfrac{A_r}{r^2}-\dfrac{2}{r^2}\,\dfrac{\dpar A_\theta}{\dpar\theta}\\[8pt] \lap A_\theta-\dfrac{A_\theta}{r^2}+\dfrac{2}{r^2}\,\dfrac{\dpar A_r}{\dpar\theta}\\[8pt] \lap A_z\end{pmatrix}}{}
+  \ligne{Sphériques, composante radiale}{}{\lap A_r-\frac{2A_r}{r^2}-\frac{2}{r^2\sin\theta}\left(\frac{\dpar(\sin\theta\,A_\theta)}{\dpar\theta}+\frac{\dpar A_\varphi}{\dpar\varphi}\right)}{}
+  \ligne{Sphériques, selon la colatitude}{}{\lap A_\theta+\frac{2}{r^2}\,\frac{\dpar A_r}{\dpar\theta}-\frac{A_\theta}{r^2\sin^2\theta}-\frac{2\cos\theta}{r^2\sin^2\theta}\,\frac{\dpar A_\varphi}{\dpar\varphi}}{}
+  \ligne{Sphériques, selon la longitude}{}{\lap A_\varphi+\frac{2}{r^2\sin\theta}\,\frac{\dpar A_r}{\dpar\varphi}+\frac{2\cos\theta}{r^2\sin^2\theta}\,\frac{\dpar A_\theta}{\dpar\varphi}-\frac{A_\varphi}{r^2\sin^2\theta}}{}
+  \texte{Composante par composante en cartésiennes seulement : ailleurs, les vecteurs de base varient d'un point à l'autre.}
+  \motscles{laplacien vectoriel, rot rot, propagation}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-derivee-convective}{Dérivée d'un champ le long d'un autre, $(\vv{A}\cdot\grad)\vv{B}$}
+  \nature{formule}
+  \colonnes{Écriture}{$(\vv{A}\cdot\grad)\vv{B}$}{}
+  \ligne{Cartésiennes}{}{\begin{pmatrix}A_x\,\dfrac{\dpar B_x}{\dpar x}+A_y\,\dfrac{\dpar B_x}{\dpar y}+A_z\,\dfrac{\dpar B_x}{\dpar z}\\[8pt] A_x\,\dfrac{\dpar B_y}{\dpar x}+A_y\,\dfrac{\dpar B_y}{\dpar y}+A_z\,\dfrac{\dpar B_y}{\dpar z}\\[8pt] A_x\,\dfrac{\dpar B_z}{\dpar x}+A_y\,\dfrac{\dpar B_z}{\dpar y}+A_z\,\dfrac{\dpar B_z}{\dpar z}\end{pmatrix}}{}
+  \ligne{Cylindriques}{}{\begin{pmatrix}(\vv A\cdot\grad)B_r-\dfrac{A_\theta\,B_\theta}{r}\\[8pt] (\vv A\cdot\grad)B_\theta+\dfrac{A_\theta\,B_r}{r}\\[8pt] (\vv A\cdot\grad)B_z\end{pmatrix}}{}
+  \ligne{Sphériques}{}{\begin{pmatrix}(\vv A\cdot\grad)B_r-\dfrac{A_\theta\,B_\theta+A_\varphi\,B_\varphi}{r}\\[8pt] (\vv A\cdot\grad)B_\theta+\dfrac{A_\theta\,B_r}{r}-\dfrac{A_\varphi\,B_\varphi}{r\tan\theta}\\[8pt] (\vv A\cdot\grad)B_\varphi+\dfrac{A_\varphi\,B_r}{r}+\dfrac{A_\varphi\,B_\theta}{r\tan\theta}\end{pmatrix}}{}
+  \ligne{Accélération convective}{}{(\vv v\cdot\grad)\vv v=\grad\frac{v^2}{2}+(\rot\vv v)\wedge\vv v}{}
+  \motscles{dérivée convective, dérivée particulaire, accélération d'un fluide}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-symetrie}{Champs qui ne dépendent que de $r$}
+  \nature{formule}
+  \colonnes{Opérateur}{Cylindriques}{Sphériques}
+  \ligne{Gradient d'une fonction de r}{}{\frac{\dd f}{\dd r}\,\vv{u_r}}{$\dfrac{\dd f}{\dd r}\,\vv{u_r}$}
+  \ligne{Divergence d'un champ radial}{}{\frac1r\,\frac{\dd(r\,A_r)}{\dd r}}{$\dfrac{1}{r^2}\,\dfrac{\dd(r^2A_r)}{\dd r}$}
+  \ligne{Rotationnel d'un champ radial}{}{\vv 0}{$\vv 0$}
+  \ligne{Rotationnel d'un champ orthoradial}{}{\frac1r\,\frac{\dd(r\,A_\theta)}{\dd r}\,\vv{u_z}}{$\dfrac1r\,\dfrac{\dd(r\,A_\theta)}{\dd r}\,\vv{u_\varphi}$}
+  \ligne{Laplacien}{}{\frac1r\,\frac{\dd}{\dd r}\left(r\,\frac{\dd f}{\dd r}\right)}{$\dfrac1r\,\dfrac{\dd^2(r f)}{\dd r^2}$}
+  \ligne{Fonctions de laplacien nul}{}{a\,\ln r+b}{$\dfrac ar+b$}
+  \ligne{Champs radiaux de divergence nulle}{}{\frac kr\,\vv{u_r}}{$\dfrac{k}{r^2}\,\vv{u_r}$}
+  \avec{$a$, $b$, $k$ constantes ; lignes de laplacien nul et de divergence nulle : hors de l'axe ou du centre.}
+  \motscles{symétrie sphérique, symétrie cylindrique, champ central, fil, boule}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-champs-usuels}{Dérivées usuelles du vecteur position}
+  \nature{formule}
+  \colonnes{Expression}{Valeur}{}
+  \ligne{Gradient de la distance}{\grad r}{\vv{u_r}=\frac{\vv r}{r}}{}
+  \ligne{Gradient d'une puissance}{\grad r^n}{n\,r^{n-1}\,\vv{u_r}}{}
+  \ligne{Gradient de l'inverse}{\grad\frac1r}{-\frac{\vv{u_r}}{r^2}=-\frac{\vv r}{r^3}}{}
+  \ligne{Gradient d'un produit scalaire}{\grad(\vv a\cdot\vv r)}{\vv a}{}
+  \ligne{Divergence de la position}{\dive\vv r}{3}{}
+  \ligne{Rotationnel de la position}{\rot\vv r}{\vv0}{}
+  \ligne{Rotationnel d'une rotation}{\rot(\vv\Omega\wedge\vv r)}{2\,\vv\Omega}{}
+  \ligne{Divergence du champ en inverse du carré}{\dive\frac{\vv{u_r}}{r^2}}{0\quad(r\neq0)}{}
+  \ligne{Laplacien de l'inverse}{\lap\frac1r}{0\quad(r\neq0)}{}
+  \avec{$\vv r=\vv{OM}$, $r=OM$ ; $\vv a$ et $\vv\Omega$ constants ; $n\in\Z$.}
+  \texte{Point source $P$ et point de calcul $M$ : $\vv{\operatorname{grad}}_P\frac{1}{PM}=-\,\vv{\operatorname{grad}}_M\frac{1}{PM}=\frac{\vv{PM}}{PM^3}$.}
+  \motscles{vecteur position, 1/r, champ newtonien, rotation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Longueur, surface, volume élémentaires}
+
+\begin{fiche}{analyse-vectorielle-cartesiennes}{Coordonnées cartésiennes $(x,y,z)$}
+  \nature{formule}
+  \colonnes{Élément}{Expression}{}
+  \ligne{Position}{}{\vv{OM}=x\,\vv{u_x}+y\,\vv{u_y}+z\,\vv{u_z}}{}
+  \ligne{Longueur}{}{\dd\vv{OM}=\dd x\,\vv{u_x}+\dd y\,\vv{u_y}+\dd z\,\vv{u_z}}{}
+  \ligne{Surface, plan de cote z}{}{\vv{\dd S}=\dd x\,\dd y\,\vv{u_z}}{}
+  \ligne{Volume}{}{\dd\tau=\dd x\,\dd y\,\dd z}{}
+  \dessin{Physique/analyse_volume_cartesien}
+  \motscles{déplacement élémentaire, dOM, dS, dV, dtau}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-cylindriques}{Coordonnées cylindriques $(r,\theta,z)$}
+  \nature{formule}
+  \colonnes{Élément}{Expression}{}
+  \ligne{Position}{}{\vv{OM}=r\,\vv{u_r}+z\,\vv{u_z}}{}
+  \ligne{Longueur}{}{\dd\vv{OM}=\dd r\,\vv{u_r}+r\,\dd\theta\,\vv{u_\theta}+\dd z\,\vv{u_z}}{}
+  \ligne{Surface, cylindre de rayon r}{}{\vv{\dd S}=r\,\dd\theta\,\dd z\,\vv{u_r}}{}
+  \ligne{Surface, disque de cote z}{}{\vv{\dd S}=r\,\dd r\,\dd\theta\,\vv{u_z}}{}
+  \ligne{Volume}{}{\dd\tau=r\,\dd r\,\dd\theta\,\dd z}{}
+  \ligne{Couche cylindrique, hauteur h}{}{\dd\tau=2\pi r\,h\,\dd r}{}
+  \dessin{Physique/analyse_volume_cylindrique}
+  \voir{espace-coordonnees-cylindriques}
+  \motscles{déplacement élémentaire, dOM, dS, dtau, cylindre, polaires}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-spheriques}{Coordonnées sphériques $(r,\theta,\varphi)$}
+  \nature{formule}
+  \colonnes{Élément}{Expression}{}
+  \ligne{Position}{}{\vv{OM}=r\,\vv{u_r}}{}
+  \ligne{Longueur}{}{\dd\vv{OM}=\dd r\,\vv{u_r}+r\,\dd\theta\,\vv{u_\theta}+r\sin\theta\,\dd\varphi\,\vv{u_\varphi}}{}
+  \ligne{Surface, sphère de rayon r}{}{\vv{\dd S}=r^2\sin\theta\,\dd\theta\,\dd\varphi\,\vv{u_r}}{}
+  \ligne{Volume}{}{\dd\tau=r^2\sin\theta\,\dd r\,\dd\theta\,\dd\varphi}{}
+  \ligne{Couche sphérique}{}{\dd\tau=4\pi r^2\,\dd r}{}
+  \dessin{Physique/analyse_volume_spherique}
+  \voir{espace-coordonnees-spheriques, espace-angle-solide}
+  \motscles{déplacement élémentaire, dOM, dS, dtau, sphère, colatitude}
+\end{fiche}
+
+\Rubrique{Identités}
+
+\begin{fiche}{analyse-vectorielle-nabla}{Opérateur nabla}
+  \nature{formule}
+  \colonnes{Notation}{Opérateur}{}
+  \ligne{Nabla, cartésiennes}{\vv\nabla}{\vv{u_x}\,\frac{\dpar}{\dpar x}+\vv{u_y}\,\frac{\dpar}{\dpar y}+\vv{u_z}\,\frac{\dpar}{\dpar z}}{}
+  \ligne{Gradient}{\vv\nabla f}{\grad f}{}
+  \ligne{Divergence}{\vv\nabla\cdot\vv A}{\dive\vv A}{}
+  \ligne{Rotationnel}{\vv\nabla\wedge\vv A}{\rot\vv A}{}
+  \ligne{Laplacien}{\nabla^2f}{\lap f}{}
+  \texte{En cylindriques et en sphériques, ne pas multiplier les composantes de $\vv\nabla$ par celles de $\vv A$ : les vecteurs de base se dérivent aussi. Prendre les tableaux.}
+  \voir{analyse-vectorielle-gradient, analyse-vectorielle-divergence, analyse-vectorielle-rotationnel}
+  \motscles{del, notation, produit scalaire, produit vectoriel}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-compositions}{Opérateurs composés}
+  \nature{formule}
+  \colonnes{Composition}{Résultat}{}
+  \ligne{Rotationnel d'un gradient}{\rot(\grad f)}{\vv 0}{}
+  \ligne{Divergence d'un rotationnel}{\dive(\rot\vv A)}{0}{}
+  \ligne{Divergence d'un gradient}{\dive(\grad f)}{\lap f}{}
+  \ligne{Rotationnel d'un rotationnel}{\rot(\rot\vv A)}{\grad(\dive\vv A)-\lap\vv A}{}
+  \condition{$f$ et $\vv A$ de classe $\mathcal{C}^2$ : les dérivées croisées sont égales.}
+  \motscles{rot grad, div rot, rot rot, div grad}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-produits}{Opérateurs d'un produit}
+  \nature{formule}
+  \colonnes{Produit}{Développement}{}
+  \ligne{Gradient d'un produit}{\grad(f g)}{f\,\grad g+g\,\grad f}{}
+  \ligne{Gradient d'un produit scalaire}{\grad(\vv A\cdot\vv B)}{\begin{gathered}(\vv A\cdot\grad)\vv B+(\vv B\cdot\grad)\vv A\\ +\vv A\wedge\rot\vv B+\vv B\wedge\rot\vv A\end{gathered}}{}
+  \ligne{Divergence, fonction et champ}{\dive(f\vv A)}{f\,\dive\vv A+\vv A\cdot\grad f}{}
+  \ligne{Divergence d'un produit vectoriel}{\dive(\vv A\wedge\vv B)}{\vv B\cdot\rot\vv A-\vv A\cdot\rot\vv B}{}
+  \ligne{Divergence antisymétrique, Green}{\dive(f\,\grad g-g\,\grad f)}{f\,\lap g-g\,\lap f}{}
+  \ligne{Rotationnel, fonction et champ}{\rot(f\vv A)}{f\,\rot\vv A+(\grad f)\wedge\vv A}{}
+  \ligne{Rotationnel d'un produit vectoriel}{\rot(\vv A\wedge\vv B)}{\begin{gathered}\vv A\,\dive\vv B-\vv B\,\dive\vv A\\ +(\vv B\cdot\grad)\vv A-(\vv A\cdot\grad)\vv B\end{gathered}}{}
+  \ligne{Laplacien d'un produit}{\lap(f g)}{f\,\lap g+g\,\lap f+2\,\grad f\cdot\grad g}{}
+  \motscles{Leibniz, formules de produit, identités vectorielles}
+\end{fiche}
+
+\Rubrique{Théorèmes intégraux}
+
+\begin{fiche}{analyse-vectorielle-autres-integrales}{Formules du gradient, de Kelvin, du rotationnel, de Green}
+  \nature{formule}
+  \colonnes{Nom}{Formule}{}
+  \ligne{Gradient}{}{\iiint_{\mathcal V}\grad f\,\dd\tau=\oint_{\Sigma}f\,\vv{\dd S}}{}
+  \ligne{Rotationnel}{}{\iiint_{\mathcal V}\rot\vv A\,\dd\tau=-\oint_{\Sigma}\vv A\wedge\vv{\dd S}}{}
+  \ligne{Kelvin}{}{\oint_{\Gamma}f\,\vv{\dd\ell}=-\iint_{S}\grad f\wedge\vv{\dd S}}{}
+  \ligne{Première identité de Green}{}{\iiint_{\mathcal V}\left(f\,\lap g+\grad f\cdot\grad g\right)\dd\tau=\oint_{\Sigma}f\,\grad g\cdot\vv{\dd S}}{}
+  \ligne{Seconde identité de Green}{}{\iiint_{\mathcal V}\left(f\,\lap g-g\,\lap f\right)\dd\tau=\oint_{\Sigma}\left(f\,\grad g-g\,\grad f\right)\cdot\vv{\dd S}}{}
+  \texte{Avec $f=1$ dans la première : le vecteur surface total d'une surface fermée est nul, $\oint_{\Sigma}\vv{\dd S}=\vv 0$.}
+  \avec{$\Sigma$ surface fermée, bord du volume $\mathcal V$, $\vv{\dd S}$ sortant ; $\Gamma$ contour fermé, bord de $S$, orienté par la main droite.}
+  \motscles{théorème du gradient, poussée d'Archimède, Green, Kelvin}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-ostrogradski}{Théorème de Green-Ostrogradski}
+  \nature{théorème}
+  \formule{\oint_{\Sigma}\vv A\cdot\vv{\dd S}=\iiint_{\mathcal V}\dive\vv A\;\dd\tau}
+  \texte{Flux sortant d'une surface fermée : somme des divergences à l'intérieur.}
+  \condition{$\vv A$ de classe $\mathcal{C}^1$ dans $\mathcal V$ et sur son bord $\Sigma$, orienté vers l'extérieur.}
+  \dessin{Physique/analyse_ostrogradski}
+  \motscles{flux, divergence, théorème de la divergence, Gauss}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-stokes}{Théorème de Stokes}
+  \nature{théorème}
+  \formule{\oint_{\Gamma}\vv A\cdot\vv{\dd\ell}=\iint_{S}\rot\vv A\cdot\vv{\dd S}}
+  \texte{Circulation sur un contour fermé : flux du rotationnel à travers n'importe quelle surface qui s'appuie dessus.}
+  \condition{$\vv A$ de classe $\mathcal{C}^1$ sur $S$ ; sens de $\Gamma$ et de $\vv{\dd S}$ liés par la main droite.}
+  \dessin{Physique/analyse_stokes}
+  \voir{variables-green-riemann}
+  \motscles{circulation, Stokes-Ampère, contour fermé, main droite}
+\end{fiche}
+
+\Rubrique{Sens des opérateurs et potentiels}
+
+\begin{fiche}{analyse-vectorielle-sens-gradient}{Sens du gradient}
+  \nature{propriété}
+  \formule{\dd f=\grad f\cdot\dd\vv{OM}}
+  \formule{f(B)-f(A)=\int_A^B\grad f\cdot\dd\vv{OM}}
+  \texte{Perpendiculaire aux surfaces où $f$ est constante, vers les $f$ croissants ; d'autant plus grand que ces surfaces sont serrées.}
+  \dessin{Physique/analyse_gradient}
+  \motscles{surfaces de niveau, équipotentielles, plus grande pente, circulation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-sens-divergence}{Sens de la divergence}
+  \nature{propriété}
+  \formule{\dive\vv A=\lim_{\tau\to0}\frac1\tau\oint_{\Sigma}\vv A\cdot\vv{\dd S}}
+  \texte{Flux sortant par unité de volume : positive là où le champ jaillit (source), négative là où il s'engouffre (puits).}
+  \avec{$\tau$ volume du petit domaine de bord $\Sigma$ autour du point.}
+  \dessin{Physique/analyse_divergence}
+  \motscles{source, puits, flux local}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-sens-rotationnel}{Sens du rotationnel}
+  \nature{propriété}
+  \formule{(\rot\vv A)\cdot\vv n=\lim_{S\to0}\frac1S\oint_{\Gamma}\vv A\cdot\vv{\dd\ell}}
+  \texte{Circulation par unité de surface : le champ tourne autour du point. Solide en rotation $\vv\Omega$ : $\rot\vv v=2\,\vv\Omega$.}
+  \avec{$S$ aire du petit contour $\Gamma$ de normale $\vv n$ ; $\Omega$ en $\mathrm{rad\cdot s^{-1}}$.}
+  \dessin{Physique/analyse_rotationnel}
+  \motscles{tourbillon, circulation, vorticité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-irrotationnel}{Champ irrotationnel, à circulation conservative}
+  \nature{propriété}
+  \formule{\rot\vv A=\vv 0\iff\vv A=\grad f\iff\oint_{\Gamma}\vv A\cdot\vv{\dd\ell}=0\ \ \text{pour tout contour}}
+  \texte{$f$ : potentiel scalaire, défini à une constante près. En électrostatique, par convention, $\vv E=-\grad V$.}
+  \condition{domaine sans trou (simplement connexe). Contre-exemple : $\frac1r\,\vv{u_\theta}$ autour d'un axe, rotationnel nul hors de l'axe, circulation $2\pi$.}
+  \motscles{champ de gradient, potentiel scalaire, circulation nulle}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-solenoidal}{Champ solénoïdal, à flux conservatif}
+  \nature{propriété}
+  \formule{\dive\vv A=0\iff\vv A=\rot\vv B}
+  \formule{\dive\vv A=0\iff\oint_{\Sigma}\vv A\cdot\vv{\dd S}=0\ \ \text{(toute }\Sigma\text{ fermée)}}
+  \texte{$\vv B$ : potentiel vecteur, défini à un gradient près. Le flux est le même dans toutes les sections d'un tube de champ : $A_1S_1=A_2S_2$, champ fort où les lignes se resserrent.}
+  \condition{domaine sans cavité. Contre-exemple : $\frac{1}{r^2}\vv{u_r}$, divergence nulle hors de $O$, flux $4\pi$ autour de $O$. Égalité $A_1S_1=A_2S_2$ : champ uniforme et normal sur chaque section.}
+  \dessin{Physique/analyse_tube_de_champ}
+  \motscles{tube de champ, potentiel vecteur, flux conservatif, incompressible}
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-helmholtz}{Décomposition de Helmholtz}
+  \nature{théorème}
+  \formule{\vv A=-\grad f+\rot\vv B}
+  \texte{Partie irrotationnelle, qui porte toute la divergence, et partie solénoïdale, qui porte tout le rotationnel :}
+  \formule{\lap f=-\dive\vv A\qquad\rot(\rot\vv B)=\rot\vv A}
+  \condition{$\vv A$ de classe $\mathcal{C}^1$ dans tout l'espace, décroissant assez vite à l'infini ; la décomposition est alors unique.}
+  \texte{Un champ nul à l'infini est donc fixé par sa divergence et son rotationnel : c'est ce que donnent les équations de Maxwell.}
+  \motscles{potentiel scalaire, potentiel vecteur, Hodge}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{analyse-vectorielle-retrouver-gradient}{Retrouver le gradient en cylindriques ou en sphériques}
+  \nature{méthode}
+  \texte{Écrire $\dd f$ de deux façons et identifier : par les dérivées partielles, puis par $\grad f\cdot\dd\vv{OM}$.}
+  \formule{\dd f=\frac{\dpar f}{\dpar r}\,\dd r+\frac{\dpar f}{\dpar\theta}\,\dd\theta+\frac{\dpar f}{\dpar\varphi}\,\dd\varphi=G_r\,\dd r+G_\theta\;r\,\dd\theta+G_\varphi\;r\sin\theta\,\dd\varphi}
+  \formule{G_r=\frac{\dpar f}{\dpar r}\qquad G_\theta=\frac1r\,\frac{\dpar f}{\dpar\theta}\qquad G_\varphi=\frac{1}{r\sin\theta}\,\frac{\dpar f}{\dpar\varphi}}
+  \motscles{différentielle, identification, déplacement élémentaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-divergence-par-le-flux}{Retrouver $\dive(A(r)\,\vv{u_r})$ par un bilan de flux}
+  \nature{méthode}
+  \texte{Flux sortant d'une couche mince entre $r$ et $r+\dd r$, divisé par son volume.}
+  \formule{\text{Sphère : }\ \frac{4\pi(r+\dd r)^2A(r+\dd r)-4\pi r^2A(r)}{4\pi r^2\,\dd r}=\frac{1}{r^2}\,\frac{\dd(r^2A)}{\dd r}}
+  \formule{\text{Cylindre : }\ \frac{2\pi(r+\dd r)h\,A(r+\dd r)-2\pi r h\,A(r)}{2\pi r h\,\dd r}=\frac1r\,\frac{\dd(r A)}{\dd r}}
+  \motscles{bilan, couche mince, conservation, diffusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-remonter-au-potentiel}{Remonter d'un champ à son potentiel}
+  \nature{méthode}
+  \texte{Vérifier $\rot\vv A=\vv 0$, intégrer une composante, puis fixer la fonction restante avec les suivantes.}
+  \formule{\vv A=2xy\,\vv{u_x}+(x^2+z)\,\vv{u_y}+y\,\vv{u_z}}
+  \formule{\frac{\dpar f}{\dpar x}=2xy\ \Rightarrow\ f=x^2y+g(y,z)\qquad\frac{\dpar g}{\dpar y}=z\ \Rightarrow\ g=yz+h(z)\qquad h'(z)=0}
+  \formule{\vv A=\grad(x^2y+yz)}
+  \motscles{intégrer un gradient, champ conservatif, constante d'intégration}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{analyse-vectorielle-flux-par-la-divergence}{Flux compliqué, divergence simple}
+  \nature{méthode}
+  \texte{Fermer la surface avec un disque, appliquer Green-Ostrogradski, retrancher le flux du disque.}
+  \formule{\vv A=z\,\vv{u_z}\ :\ \oint_{\text{demi-boule}}\vv A\cdot\vv{\dd S}=\iiint\dive\vv A\,\dd\tau=\frac23\pi R^3}
+  \texte{Sur le disque $z=0$, $\vv A=\vv 0$ : le flux à travers la demi-sphère seule vaut donc $\frac23\pi R^3$.}
+  \motscles{demi-sphère, surface ouverte, fermer la surface}
+  \ajout
+\end{fiche}

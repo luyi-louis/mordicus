@@ -1,0 +1,642 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Réduction}
+
+\Rubrique{Valeurs propres}
+
+\begin{fiche}{reduction-polynomes-caracteristiques-usuels}{Polynômes caractéristiques}
+  \nature{formule}
+  \colonnes{Matrice}{$\chi_M(X)=\det(X\,I_n-M)$}{Précision}
+  \ligne{Taille quelconque}{\text{taille }n}{X^n-\tr(M)\,X^{n-1}+\cdots+(-1)^n\det M}{unitaire, de degré $n$}
+  \ligne{Taille 2}{\text{taille }2}{X^2-\tr(M)\,X+\det M}{}
+  \ligne{Taille 3}{\text{taille }3}{X^3-\tr(M)\,X^2+\frac{(\tr M)^2-\tr(M^2)}{2}\,X-\det M}{}
+  \ligne{Triangulaire ou diagonale}{\text{triangulaire}}{\prod_{i=1}^{n}(X-m_{ii})}{valeurs propres sur la diagonale}
+  \ligne{Triangulaire par blocs}{\left(\begin{array}{c|c}A&B\\ \hline 0&C\end{array}\right)}{\chi_A(X)\,\chi_C(X)}{$A$ et $C$ carrées}
+  \ligne{Rang 1}{\rg M=1}{X^{n-1}\,(X-\tr M)}{diagonalisable si et seulement si $\tr M\neq0$, pour $n\geq2$}
+  \ligne{Rotation du plan}{\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}}{X^2-2\cos\theta\,X+1}{valeurs propres $\e^{\pm\ii\theta}$}
+  \ligne{Matrice compagnon}{\begin{pmatrix}0&1&&0\\ \vdots&&\ddots&\\ 0&0&\cdots&1\\ a_0&a_1&\cdots&a_{n-1}\end{pmatrix}}{X^n-\sum_{k=0}^{n-1}a_k\,X^k}{récurrences et équations différentielles d'ordre $n$}
+  \ligne{Produit dans les deux ordres}{BA}{\chi_{AB}(X)}{$A$ et $B$ carrées de même taille}
+  \ligne{Transposée}{{}^{t}\!M}{\chi_M(X)}{}
+  \ligne{Matrice semblable}{P^{-1}MP}{\chi_M(X)}{}
+  \voir{reduction-polynome-caracteristique}
+  \motscles{chi, compagnon, triangulaire, rang un, rotation, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-trace-determinant}{Trace, déterminant et valeurs propres}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Trace}{}{\tr f=\sum_{\lambda\in\Sp f}m(\lambda)\,\lambda}{}
+  \ligne{Déterminant}{}{\det f=\prod_{\lambda\in\Sp f}\lambda^{m(\lambda)}}{}
+  \ligne{Trace d'une puissance}{}{\tr(f^k)=\sum_{\lambda\in\Sp f}m(\lambda)\,\lambda^k}{}
+  \condition{$\chi_f$ scindé sur $\K$, toujours vrai sur $\C$ ; $k\geq1$.}
+  \avec{$m(\lambda)$ multiplicité de $\lambda$.}
+  \voir{endomorphisme-determinant-trace}
+  \motscles{somme des valeurs propres, produit des valeurs propres, vérifier}
+\end{fiche}
+
+\begin{fiche}{reduction-dimension-sous-espace-propre}{Dimension d'un sous-espace propre}
+  \nature{formule}
+  \formule{\dim E_\lambda=n-\rg(f-\lambda\,\id_E)}
+  \formule{1\leq\dim E_\lambda\leq m(\lambda)}
+  \texte{Valeur propre simple : $\dim E_\lambda=1$, d'office.}
+  \condition{$\lambda\in\Sp f$ ; $n=\dim E$ finie.}
+  \motscles{sep, multiplicité algébrique, multiplicité géométrique, rang}
+\end{fiche}
+
+\begin{fiche}{reduction-valeurs-propres-deduites}{Valeurs propres déduites}
+  \nature{formule}
+  \colonnes{Matrice}{Si $M\,X=\lambda\,X$, alors}{Précision}
+  \ligne{Puissance}{M^k}{M^k\,X=\lambda^k\,X}{}
+  \ligne{Inverse}{M^{-1}}{M^{-1}\,X=\frac{1}{\lambda}\,X}{$M$ inversible}
+  \ligne{Translatée}{M+a\,I_n}{(M+a\,I_n)\,X=(\lambda+a)\,X}{}
+  \ligne{Polynôme de matrice}{P(M)}{P(M)\,X=P(\lambda)\,X}{$P$ polynôme}
+  \ligne{Exponentielle}{\e^{tM}}{\e^{tM}\,X=\e^{\lambda t}\,X}{}
+  \ligne{Conjuguée}{M\ \text{réelle}}{M\,\overline{X}=\overline{\lambda}\,\overline{X}}{les valeurs propres non réelles vont par paires}
+  \ligne{Changement de base}{P^{-1}MP}{(P^{-1}MP)\,(P^{-1}X)=\lambda\,P^{-1}X}{}
+  \ligne{Transposée}{{}^{t}\!M}{\Sp({}^{t}\!M)=\Sp M}{pas les mêmes vecteurs propres}
+  \motscles{inverse, puissance, transposée, conjuguées, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-spectres-usuels}{Spectres à connaître}
+  \nature{formule}
+  \colonnes{Endomorphisme ou matrice}{Valeurs propres}{Diagonalisable ?}
+  \ligne{Projecteur}{p\circ p=p}{\Sp p\subset\{0,1\}}{oui}
+  \ligne{Symétrie}{s\circ s=\id_E}{\Sp s\subset\{-1,1\}}{oui}
+  \ligne{Homothétie}{\lambda\,\id_E}{\{\lambda\}}{oui}
+  \ligne{Nilpotent}{u^p=0}{\{0\}}{seulement si $u=0$}
+  \ligne{Coefficients a+b sur la diagonale, b ailleurs}{\begin{pmatrix}a+b&&b\\ &\ddots&\\ b&&a+b\end{pmatrix}}{\{a\,;\;a+n\,b\}}{oui ; $a$ d'ordre $n-1$, $a+n\,b$ simple ; $b\neq0$, $n\geq2$}
+  \ligne{Symétrique réelle}{{}^{t}\!S=S}{\text{réelles}}{oui, en base orthonormée}
+  \ligne{Antisymétrique réelle}{{}^{t}\!A=-A}{\text{imaginaires pures ou nulles}}{sur $\C$}
+  \ligne{Orthogonale réelle}{{}^{t}\!O\,O=I_n}{\text{de module }1}{sur $\C$}
+  \ligne{Stochastique}{\sum_{j=1}^{n}m_{ij}=1}{1\in\Sp M,\ \text{ et }\ \abs{\lambda}\leq1}{pas toujours ; coefficients positifs ou nuls}
+  \motscles{projecteur, symétrie, nilpotent, antisymétrique, orthogonale, stochastique, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-matrice-2x2}{Matrice réelle de taille $2$}
+  \nature{formule}
+  \formule{M=\begin{pmatrix}a&b\\ c&d\end{pmatrix}}
+  \colonnes{Quantité}{Formule}{Cas}
+  \ligne{Discriminant}{}{\Delta=(\tr M)^2-4\det M=(a-d)^2+4\,b\,c}{}
+  \ligne{Valeurs propres}{}{\lambda_{1,2}=\frac{\tr M\pm\sqrt{\Delta}}{2}}{racine complexe si $\Delta<0$}
+  \ligne{Vecteur propre, $b\neq0$}{}{X_\lambda=\begin{pmatrix}b\\ \lambda-a\end{pmatrix}}{$b\neq0$}
+  \ligne{Vecteur propre, $c\neq0$}{}{X_\lambda=\begin{pmatrix}\lambda-d\\ c\end{pmatrix}}{$c\neq0$}
+  \ligne{Module, valeurs propres $\rho\,\e^{\pm\ii\theta}$}{}{\rho=\sqrt{\det M}}{$\Delta<0$}
+  \ligne{Argument}{}{\cos\theta=\frac{\tr M}{2\,\rho}}{$\Delta<0$}
+  \texte{$\Delta>0$ : diagonalisable sur $\R$. $\Delta=0$ : seulement si $M=\lambda\,I_2$. $\Delta<0$ : diagonalisable sur $\C$, pas sur $\R$ ; $M$ est semblable sur $\R$ à $\rho$ fois la rotation d'angle $\theta$.}
+  \dessin[6cm]{Mathématiques/reduction_trace_determinant}
+  \motscles{deux deux, discriminant, valeurs propres complexes, vecteur propre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Formes réduites}
+
+\begin{fiche}{reduction-formes-reduites}{Formes réduites, tailles $2$ et $3$}
+  \nature{formule}
+  \colonnes{Valeurs propres}{$\Mat(f)$ dans une base bien choisie}{Cas}
+  \ligne{Taille 2, valeurs propres distinctes}{\lambda_1\neq\lambda_2}{\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}}{diagonalisable}
+  \ligne{Taille 2, valeur propre double, diagonalisable}{\lambda\ \text{double}}{\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}}{$\dim E_\lambda=2$ ; $f=\lambda\,\id_E$}
+  \ligne{Taille 2, valeur propre double, non diagonalisable}{\lambda\ \text{double}}{\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}}{$\dim E_\lambda=1$}
+  \ligne{Taille 3, valeurs propres distinctes}{\lambda_1,\lambda_2,\lambda_3}{\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{pmatrix}}{toutes différentes ; diagonalisable}
+  \ligne{Taille 3, une double, diagonalisable}{\lambda_1,\ \lambda_2\ \text{double}}{\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_2\end{pmatrix}}{$\dim E_{\lambda_2}=2$ ; diagonalisable}
+  \ligne{Taille 3, une double, non diagonalisable}{\lambda_1,\ \lambda_2\ \text{double}}{\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{pmatrix}}{$\dim E_{\lambda_2}=1$}
+  \ligne{Taille 3, triple, diagonalisable}{\lambda\ \text{triple}}{\begin{pmatrix}\lambda&0&0\\0&\lambda&0\\0&0&\lambda\end{pmatrix}}{$\dim E_\lambda=3$ ; $f=\lambda\,\id_E$}
+  \ligne{Taille 3, triple, deux vecteurs propres indépendants}{\lambda\ \text{triple}}{\begin{pmatrix}\lambda&0&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}}{$\dim E_\lambda=2$}
+  \ligne{Taille 3, triple, un seul vecteur propre}{\lambda\ \text{triple}}{\begin{pmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}}{$\dim E_\lambda=1$}
+  \condition{$\chi_f$ scindé sur $\K$.}
+  \voir{reduction-trigonalisation-2, reduction-trigonalisation-3, reduction-trigonalisation-3-triple, reduction-jordan}
+  \motscles{trigonalisation, matrice triangulaire, valeur propre double, racine triple, Jordan, tableau}
+\end{fiche}
+
+\begin{fiche}{reduction-projecteurs-spectraux}{Projecteurs spectraux}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Endomorphisme}{}{f=\sum_{\lambda\in\Sp f}\lambda\,p_\lambda}{}
+  \ligne{Identité}{}{\id_E=\sum_{\lambda\in\Sp f}p_\lambda}{}
+  \ligne{Polynôme de $f$, puissances}{}{P(f)=\sum_{\lambda\in\Sp f}P(\lambda)\,p_\lambda}{}
+  \ligne{Projecteur}{}{p_\lambda=\prod_{\substack{\mu\in\Sp f\\ \mu\neq\lambda}}\frac{f-\mu\,\id_E}{\lambda-\mu}}{}
+  \condition{$f$ diagonalisable ; $P$ polynôme.}
+  \avec{$p_\lambda$ projecteur sur $E_\lambda$ parallèlement à la somme des autres sous-espaces propres.}
+  \motscles{décomposition spectrale, puissances sans matrice de passage, Lagrange}
+  \ajout
+\end{fiche}
+
+\Rubrique{Puissances, exponentielle, suites, systèmes}
+
+\begin{fiche}{reduction-puissances}{Puissances d'une matrice}
+  \nature{formule}
+  \colonnes{Matrice}{$M^k$}{Précision}
+  \ligne{Diagonalisable}{M=P\,D\,P^{-1}}{P\begin{pmatrix}\lambda_1^k&&0\\ &\ddots&\\ 0&&\lambda_n^k\end{pmatrix}P^{-1}}{$D$ diagonale}
+  \ligne{Taille 2, valeurs propres distinctes}{\begin{gathered}\text{taille }2\\ \lambda_1\neq\lambda_2\end{gathered}}{\frac{\lambda_1^k-\lambda_2^k}{\lambda_1-\lambda_2}\,M-\lambda_1\lambda_2\,\frac{\lambda_1^{k-1}-\lambda_2^{k-1}}{\lambda_1-\lambda_2}\,I_2}{$k\geq1$}
+  \ligne{Taille 2, valeur propre double}{\begin{gathered}\text{taille }2\\ \lambda\ \text{double}\end{gathered}}{\lambda^k\,I_2+k\,\lambda^{k-1}\,(M-\lambda\,I_2)}{$k\geq1$}
+  \ligne{Une seule valeur propre}{M=\lambda\,I_n+N}{\sum_{j=0}^{\min(k,\,n-1)}\binom{k}{j}\,\lambda^{k-j}\,N^j}{$N$ nilpotente, $N^n=0$}
+  \ligne{Bloc de Jordan de taille 2}{\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}}{\begin{pmatrix}\lambda^k&k\,\lambda^{k-1}\\0&\lambda^k\end{pmatrix}}{$k\geq1$}
+  \ligne{Bloc de Jordan de taille 3}{\begin{pmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}}{\begin{pmatrix}\lambda^k&k\,\lambda^{k-1}&\tfrac12\,k(k-1)\,\lambda^{k-2}\\0&\lambda^k&k\,\lambda^{k-1}\\0&0&\lambda^k\end{pmatrix}}{$k\geq2$}
+  \ligne{Rang 1}{\rg M=1}{(\tr M)^{k-1}\,M}{$k\geq1$}
+  \voir{denombrement-coefficient-binomial, matrice-binome-de-newton, reduction-projecteurs-spectraux}
+  \motscles{puissance de matrice, M puissance n, binôme, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-exponentielle}{Exponentielle de matrice}
+  \nature{formule}
+  \colonnes{Matrice}{Exponentielle}{Précision}
+  \ligne{Cas général}{M}{\e^M=\sum_{k=0}^{+\infty}\frac{M^k}{k!}}{converge toujours}
+  \ligne{Diagonalisable}{P\,D\,P^{-1}}{P\begin{pmatrix}\e^{\lambda_1}&&0\\ &\ddots&\\ 0&&\e^{\lambda_n}\end{pmatrix}P^{-1}}{$D$ diagonale}
+  \ligne{Une seule valeur propre}{t\,(\lambda\,I_n+N)}{\e^{\lambda t}\sum_{j=0}^{n-1}\frac{t^j}{j!}\,N^j}{$N$ nilpotente, $N^n=0$}
+  \ligne{Rotation}{\begin{pmatrix}0&-\theta\\ \theta&0\end{pmatrix}}{\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}}{}
+  \ligne{Somme}{A+B}{\e^{A+B}=\e^A\,\e^B}{si $AB=BA$ ; faux en général}
+  \ligne{Inverse}{-M}{\e^{-M}=\left(\e^M\right)^{-1}}{}
+  \ligne{Déterminant}{\det}{\det(\e^M)=\e^{\tr M}}{}
+  \ligne{Dérivée}{\frac{\dd}{\dd t}}{\frac{\dd}{\dd t}\,\e^{tM}=M\,\e^{tM}=\e^{tM}\,M}{}
+  \motscles{série, exponentielle, nilpotente, commutent, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-suites}{Suites de vecteurs $X_{k+1}=M\,X_k$}
+  \nature{formule}
+  \formule{X_k=M^k\,X_0=\sum_{i=1}^{n}c_i\,\lambda_i^k\,V_i}
+  \avec{$(V_1,\dots,V_n)$ base de vecteurs propres, $M\,V_i=\lambda_i\,V_i$ ; $c_i$ coordonnées de $X_0$ : $X_0=\sum_{i=1}^{n}c_i\,V_i$.}
+  \condition{$M$ diagonalisable, pour la somme.}
+  \motscles{suites couplées, système de suites, matrice de transition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-suites-ordre-p}{Récurrence linéaire d'ordre $p$}
+  \nature{formule}
+  \colonnes{Étape}{Formule}{}
+  \ligne{Récurrence}{}{u_{k+p}=\sum_{j=0}^{p-1}a_j\,u_{k+j}}{}
+  \ligne{Équation caractéristique}{}{r^p=\sum_{j=0}^{p-1}a_j\,r^j}{}
+  \ligne{Solutions}{}{u_k=\sum_{i=1}^{q}Q_i(k)\,r_i^k}{}
+  \condition{$a_0\neq0$.}
+  \avec{$r_1,\dots,r_q$ racines dans $\C$, de multiplicité $m(r_i)$ ; $Q_i$ polynôme de degré $<m(r_i)$, constant si $r_i$ est simple, fixé par $u_0,\dots,u_{p-1}$.}
+  \voir{suite-recurrence-lineaire-ordre-2}
+  \motscles{équation caractéristique, matrice compagnon, racine multiple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-systeme-differentiel}{Système différentiel $X'=M\,X+B$}
+  \nature{formule}
+  \colonnes{Cas}{Solution}{Précision}
+  \ligne{Sans second membre}{}{X(t)=\e^{tM}\,X(0)}{}
+  \ligne{$M$ diagonalisable}{}{X(t)=\sum_{i=1}^{n}c_i\,\e^{\lambda_i t}\,V_i}{$X(0)=\sum_{i=1}^{n}c_i\,V_i$}
+  \ligne{Avec second membre}{}{X(t)=\e^{tM}\,X(0)+\int_0^t\e^{(t-s)M}\,B(s)\,\dd s}{$B$ continue}
+  \ligne{Première solution réelle}{}{\e^{\alpha t}\,\bigl(\cos(\omega t)\,U-\sin(\omega t)\,W\bigr)}{$\lambda=\alpha+\ii\omega$, $\omega\neq0$}
+  \ligne{Seconde solution réelle}{}{\e^{\alpha t}\,\bigl(\sin(\omega t)\,U+\cos(\omega t)\,W\bigr)}{$\lambda=\alpha+\ii\omega$, $\omega\neq0$}
+  \avec{$(V_1,\dots,V_n)$ base de vecteurs propres, $M\,V_i=\lambda_i\,V_i$ ; $U+\ii W$ vecteur propre pour $\lambda$ non réelle, $M$ réelle : deux solutions indépendantes.}
+  \condition{$M$ constante.}
+  \motscles{équation différentielle, exponentielle de matrice, solutions réelles, équations couplées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-equation-differentielle-ordre-p}{Équation différentielle linéaire d'ordre $p$}
+  \nature{formule}
+  \colonnes{Étape}{Formule}{}
+  \ligne{Équation}{}{y^{(p)}=\sum_{j=0}^{p-1}a_j\,y^{(j)}}{}
+  \ligne{Équation caractéristique}{}{r^p=\sum_{j=0}^{p-1}a_j\,r^j}{}
+  \ligne{Solutions}{}{y(t)=\sum_{i=1}^{q}Q_i(t)\,\e^{r_i t}}{}
+  \texte{Système du premier ordre équivalent : $X=(y,y',\dots,y^{(p-1)})$, de matrice compagnon.}
+  \condition{$a_j$ constantes.}
+  \avec{$r_1,\dots,r_q$ racines dans $\C$, de multiplicité $m(r_i)$ ; $Q_i$ polynôme de degré $<m(r_i)$, constant si $r_i$ est simple.}
+  \motscles{équation caractéristique, coefficients constants, racine multiple}
+  \ajout
+\end{fiche}
+
+\Rubrique{Diagonalisation}
+
+\begin{fiche}{reduction-diagonalisable-critere}{Diagonalisable, condition nécessaire et suffisante}
+  \nature{théorème}
+  \formule{\begin{aligned}f\ \text{diagonalisable}&\iff E=\bigoplus_{\lambda\in\Sp f}E_\lambda\\ &\iff \sum_{\lambda\in\Sp f}\dim E_\lambda=\dim E\\ &\iff \chi_f\ \text{scindé et}\ \forall\lambda\in\Sp f\quad \dim E_\lambda=m(\lambda)\end{aligned}}
+  \condition{$E$ de dimension finie.}
+  \motscles{CNS, somme directe des sous-espaces propres, scindé, dimension}
+\end{fiche}
+
+\begin{fiche}{reduction-racines-simples}{Diagonalisable si racines simples}
+  \nature{théorème}
+  \texte{Si $\chi_f$ est scindé à racines simples, soit $n$ valeurs propres différentes en dimension $n$, $f$ est diagonalisable et chaque sous-espace propre est une droite.}
+  \texte{Condition non nécessaire : $\id_E$ est diagonalisable avec une seule valeur propre.}
+  \motscles{racines simples, valeurs propres distinctes, scindé}
+\end{fiche}
+
+\begin{fiche}{reduction-symetrique-reelle}{Théorème spectral}
+  \nature{théorème}
+  \texte{Toute matrice symétrique \textbf{réelle} est diagonalisable dans une base orthonormée : valeurs propres réelles, sous-espaces propres deux à deux orthogonaux.}
+  \formule{S=P\,D\,{}^{t}\!P}
+  \formule{{}^{t}\!X\,S\,X=\sum_{i=1}^{n}\lambda_i\,x_i'^{\,2}}
+  \texte{Faux pour une matrice symétrique complexe : $\begin{pmatrix}1&\ii\\ \ii&-1\end{pmatrix}$ n'est pas diagonalisable.}
+  \avec{$P$ orthogonale, ${}^{t}\!P\,P=I_n$ ; $x_i'$ coordonnées de $X$ dans la base propre orthonormée. Dessin, taille $2$ avec $\lambda_1,\lambda_2>0$ : ellipse ${}^{t}\!X\,S\,X=1$, axes propres, demi-axes $1/\sqrt{\lambda_i}$.}
+  \dessin{Mathématiques/reduction_ellipse}
+  \voir{matrice-symetrique, matrice-orthogonale}
+  \motscles{matrice symétrique réelle, orthogonale, base orthonormée, forme quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-polynome-annulateur-critere}{Diagonalisable par un polynôme annulateur}
+  \nature{théorème}
+  \formule{\begin{aligned}f\ \text{diagonalisable}&\iff f\ \text{annulé par un}\ P\ \text{scindé à racines simples}\\ &\iff \pi_f=\prod_{\lambda\in\Sp f}(X-\lambda)\end{aligned}}
+  \condition{$E$ de dimension finie non nulle.}
+  \avec{$\pi_f$ polynôme minimal de $f$.}
+  \motscles{annulateur, critère de diagonalisabilité, polynôme minimal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-simultanee}{Diagonalisation simultanée}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Deux endomorphismes diagonalisables ont une base commune de vecteurs propres si et seulement s'ils commutent.}
+  \formule{f\circ g=g\circ f\iff\exists P\quad M=P\,D\,P^{-1}\ \text{ et }\ N=P\,D'\,P^{-1}}
+  \avec{$M$ et $N$ matrices de $f$ et $g$, diagonalisables ; $D$ et $D'$ diagonales.}
+  \motscles{codiagonalisation, commutent, base commune}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-gerschgorin}{Disques de Gerschgorin}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Toute valeur propre est dans l'un au moins des disques centrés sur les coefficients diagonaux.}
+  \formule{\Sp M\subset\bigcup_{i=1}^{n}\left\{z\in\C\ \middle|\ \abs{z-m_{ii}}\leq R_i\right\}}
+  \formule{R_i=\sum_{\substack{j=1\\ j\neq i}}^{n}\abs{m_{ij}}}
+  \texte{Si $\abs{m_{ii}}>R_i$ pour tout $i$, $M$ est donc inversible.}
+  \avec{dessin : $M=\begin{pmatrix}0&-2&0\\1&1&1\\1&0&5\end{pmatrix}$, disque $i$ pour la ligne $i$, valeurs propres $4{,}91$ et $0{,}55\pm1{,}15\,\ii$ en magenta.}
+  \dessin{Mathématiques/reduction_gerschgorin}
+  \motscles{localisation, situer sans calcul, diagonale dominante}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-rayleigh}{Encadrer ${}^{t}\!X\,S\,X$, signe d'une matrice symétrique}
+  \nature{propriété}
+  \formule{\lambda_{\min}\,\norme{X}^2\leq{}^{t}\!X\,S\,X\leq\lambda_{\max}\,\norme{X}^2}
+  \texte{$S$ positive (${}^{t}\!X\,S\,X\geq0$ pour tout $X$) : toutes les valeurs propres sont $\geq0$. Définie positive ($>0$ pour tout $X\neq0$) : toutes $>0$.}
+  \avec{$S$ symétrique réelle ; $\lambda_{\min}$ et $\lambda_{\max}$ ses valeurs propres extrêmes ; norme euclidienne.}
+  \motscles{quotient de Rayleigh, définie positive, forme quadratique, minimum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-diagonalisable}{Endomorphisme diagonalisable}
+  \nature{définition}
+  \texte{Il existe une base où la matrice de $f$ est diagonale, c'est-à-dire une base de $E$ formée de vecteurs propres.}
+  \formule{M=P\,D\,P^{-1}}
+  \formule{D=\begin{pmatrix}\lambda_1&&0\\ &\ddots&\\ 0&&\lambda_n\end{pmatrix}}
+  \avec{colonne $j$ de $P$ : vecteur propre associé à $\lambda_j$, dans le même ordre que $D$.}
+  \motscles{base de vecteurs propres, matrice diagonale, PDP-1}
+\end{fiche}
+
+\Rubrique{Trigonalisation}
+
+\begin{fiche}{reduction-trigonalisable-critere}{Trigonalisable, condition nécessaire et suffisante}
+  \nature{théorème}
+  \formule{f\ \text{trigonalisable sur}\ \K\iff \chi_f\ \text{scindé sur}\ \K}
+  \texte{Sur $\C$, tout endomorphisme en dimension finie est donc trigonalisable.}
+  \motscles{scindé, CNS, corps des complexes}
+\end{fiche}
+
+\begin{fiche}{reduction-jordan}{Forme de Jordan}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Si $\chi_f$ est scindé, il existe une base où $\Mat(f)$ est diagonale par blocs, chaque bloc étant de la forme}
+  \formule{J_k(\lambda)=\begin{pmatrix}\lambda&1&&0\\ &\lambda&\ddots&\\ &&\ddots&1\\ 0&&&\lambda\end{pmatrix}\in\mathcal{M}_k(\K)}
+  \texte{Les blocs sont uniques à l'ordre près. Pour une valeur propre $\lambda$ : la somme des tailles vaut $m(\lambda)$, le nombre de blocs vaut $\dim E_\lambda$, et le nombre de blocs de taille au moins $k$ vaut}
+  \formule{\rg(f-\lambda\,\id_E)^{k-1}-\rg(f-\lambda\,\id_E)^k}
+  \motscles{réduite de Jordan, blocs, similitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-dunford}{Décomposition de Dunford}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Si $\chi_f$ est scindé, $f$ s'écrit d'une seule façon}
+  \formule{f=d+u}
+  \avec{$d$ diagonalisable, $u$ nilpotent, et $d\circ u=u\circ d$.}
+  \texte{Attention, ce n'est pas toujours \og diagonale plus reste\fg{} d'une matrice triangulaire : $\begin{pmatrix}1&1\\0&2\end{pmatrix}$ est diagonalisable, donc $u=0$.}
+  \motscles{Dunford, Jordan-Chevalley, nilpotent}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-sous-espaces-caracteristiques}{Sous-espaces caractéristiques}
+  \nature{propriété}
+  \formule{E=\bigoplus_{\lambda\in\Sp f}\Ker(f-\lambda\,\id_E)^{m(\lambda)}}
+  \formule{\dim\Ker(f-\lambda\,\id_E)^{m(\lambda)}=m(\lambda)}
+  \condition{$\chi_f$ scindé.}
+  \motscles{noyaux itérés, multiplicité, somme directe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-nilpotent}{Reconnaître un nilpotent}
+  \nature{propriété}
+  \formule{u\ \text{nilpotent}\iff \chi_u=X^n\iff u^n=0}
+  \texte{Si $u^p=0$, alors $\id_E-u$ est inversible :}
+  \formule{(\id_E-u)^{-1}=\sum_{k=0}^{p-1}u^k}
+  \avec{$n=\dim E\geq1$.}
+  \voir{reduction-nilpotent-definition}
+  \motscles{indice de nilpotence, triangulaire stricte, série géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-trigonalisable}{Endomorphisme trigonalisable}
+  \nature{définition}
+  \texte{Il existe une base de $E$ où la matrice de $f$ est triangulaire supérieure ; ses valeurs propres sont alors sur la diagonale.}
+  \formule{M=P\,T\,P^{-1}}
+  \formule{T=\begin{pmatrix}\lambda_1&\cdots&\times\\ &\ddots&\vdots\\ 0&&\lambda_n\end{pmatrix}}
+  \motscles{triangulaire supérieure, PTP-1}
+\end{fiche}
+
+\begin{fiche}{reduction-nilpotent-definition}{Endomorphisme nilpotent}
+  \nature{définition}
+  \texte{$u$ est nilpotent si l'une de ses puissances est nulle. Son indice est l'entier $p\geq1$ tel que}
+  \formule{u^p=0\qquad\text{et}\qquad u^{p-1}\neq0}
+  \texte{De même pour une matrice carrée ; exemple, toute matrice triangulaire à diagonale nulle.}
+  \condition{$E\neq\{0_E\}$.}
+  \motscles{nilpotente, indice de nilpotence, puissance nulle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-trigonalisation-2}{Trigonaliser, taille $2$}
+  \nature{méthode}
+  \texte{Seul cas utile : $\lambda$ double et $\dim E_\lambda=1$. Compléter $e_1\in E_\lambda$ non nul en une base $(e_1,e_2)$ :}
+  \formule{\Mat(f)=\begin{pmatrix}\lambda&a\\0&\lambda\end{pmatrix}\ \text{ avec }\ a\neq0}
+  \texte{Pour avoir $1$ à la place de $a$ : garder $e_2$ et prendre $e_1=(f-\lambda\,\id_E)(e_2)$, ou garder $e_1$ et diviser $e_2$ par $a$.}
+  \voir{reduction-formes-reduites}
+  \motscles{valeur propre double, compléter la base, non diagonalisable}
+\end{fiche}
+
+\begin{fiche}{reduction-trigonalisation-3}{Trigonaliser, taille $3$, une valeur propre double}
+  \nature{méthode}
+  \texte{$\lambda_1$ simple, $\lambda_2$ double, $\dim E_{\lambda_2}=1$. Prendre $e_1\in E_{\lambda_1}$ et $e_2\in E_{\lambda_2}$ non nuls, compléter par n'importe quel $e_3$ :}
+  \formule{\Mat(f)=\begin{pmatrix}\lambda_1&0&a\\0&\lambda_2&b\\0&0&\lambda_2\end{pmatrix}\ \text{ avec }\ b\neq0}
+  \texte{Pour avoir $a=0$ et $b=1$, toujours possible : prendre pour $e_3$ une solution de}
+  \formule{(f-\lambda_2\,\id_E)(e_3)=e_2}
+  \voir{reduction-formes-reduites}
+  \motscles{racine double, compléter la base, matrice 3x3}
+\end{fiche}
+
+\begin{fiche}{reduction-trigonalisation-3-triple}{Trigonaliser, taille $3$, une valeur propre triple}
+  \nature{méthode}
+  \texte{Poser $u=f-\lambda\,\id_E$, qui vérifie $u^3=0$.}
+  \texte{Si $\dim E_\lambda=2$ : choisir $e_3\notin E_\lambda$, poser $e_2=u(e_3)$, qui est dans $E_\lambda$, et compléter $e_2$ par $e_1$ en une base de $E_\lambda$.}
+  \texte{Si $\dim E_\lambda=1$ : choisir $e_3$ avec $u^2(e_3)\neq0_E$, poser $e_2=u(e_3)$ et $e_1=u(e_2)$.}
+  \dessin{Mathématiques/reduction_chaines}
+  \voir{reduction-formes-reduites}
+  \motscles{racine triple, chaîne de vecteurs, bloc de Jordan}
+\end{fiche}
+
+\Rubrique{Polynômes d'endomorphisme}
+
+\begin{fiche}{reduction-cayley-hamilton}{Théorème de Cayley-Hamilton}
+  \nature{théorème}
+  \texte{Le polynôme caractéristique annule l'endomorphisme.}
+  \formule{\chi_f(f)=0}
+  \formule{\sum_{k=0}^{n}c_k\,M^k=0}
+  \texte{Taille $2$ :}
+  \formule{M^2-\tr(M)\,M+\det(M)\,I_2=0}
+  \avec{$\chi_M(X)=\sum_{k=0}^{n}c_k\,X^k$, avec $c_n=1$ et $c_0=(-1)^n\det M$.}
+  \voir{matrice-inverse-polynome-annulateur}
+  \motscles{polynôme caractéristique, annulateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-lemme-noyaux}{Lemme des noyaux}
+  \nature{théorème}
+  \formule{\Ker\left(\prod_{i=1}^{r}P_i\right)(f)=\bigoplus_{i=1}^{r}\Ker P_i(f)}
+  \condition{$P_1,\dots,P_r$ premiers entre eux deux à deux, soit sans racine complexe commune.}
+  \texte{Si le produit des $P_i$ annule $f$, la somme directe est $E$ entier.}
+  \motscles{décomposition des noyaux, premiers entre eux, somme directe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-annulateur-racines}{Annulateur et valeurs propres}
+  \nature{propriété}
+  \formule{P(f)=0\implies \Sp f\subset\{\text{racines de }P\}}
+  \texte{Une racine de $P$ n'est pas toujours valeur propre : $X(X-1)$ annule $\id_E$. Les racines du polynôme minimal, elles, sont exactement les valeurs propres.}
+  \motscles{racines, spectre, polynôme annulateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-polynome-endomorphisme-calcul}{Calculer avec des polynômes d'endomorphisme}
+  \nature{propriété}
+  \formule{(P\,Q)(f)=P(f)\circ Q(f)=Q(f)\circ P(f)}
+  \formule{P(R\,D\,R^{-1})=R\,P(D)\,R^{-1}}
+  \texte{$\Ker P(f)$ et $\Img P(f)$ sont stables par $f$.}
+  \avec{$R$ matrice inversible.}
+  \motscles{commutent, factoriser, stabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-polynome-endomorphisme}{Polynôme d'un endomorphisme}
+  \nature{définition}
+  \formule{P(f)=\sum_{k=0}^{d}a_k\,f^k=a_0\,\id_E+a_1\,f+\cdots+a_d\,f^d}
+  \avec{$P=\sum_{k=0}^{d}a_k\,X^k$ ; $f^0=\id_E$, et $M^0=I_n$ pour une matrice : le terme constant porte l'identité.}
+  \motscles{polynôme de matrice, puissances}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-polynome-minimal}{Polynôme annulateur, polynôme minimal}
+  \nature{définition}
+  \texte{$P$ annule $f$ si $P(f)=0$. Le polynôme minimal $\pi_f$ est l'annulateur unitaire de plus petit degré ; il divise tous les autres, dont $\chi_f$.}
+  \condition{$E$ de dimension finie non nulle.}
+  \motscles{annulateur, minimal, divise}
+  \ajout
+\end{fiche}
+
+\Rubrique{Éléments propres}
+
+\begin{fiche}{reduction-somme-directe}{Valeurs propres distinctes}
+  \nature{propriété}
+  \texte{Des sous-espaces propres associés à des valeurs propres toutes différentes sont en somme directe ; des vecteurs propres associés à des valeurs propres toutes différentes forment une famille libre.}
+  \formule{E_{\lambda_1}+\cdots+E_{\lambda_p}=\bigoplus_{i=1}^{p}E_{\lambda_i}}
+  \texte{En dimension $n$, il y a donc au plus $n$ valeurs propres.}
+  \motscles{famille libre de vecteurs propres, nombre de valeurs propres, somme directe}
+\end{fiche}
+
+\begin{fiche}{reduction-valeur-propre-caracterisation}{Reconnaître une valeur propre}
+  \nature{propriété}
+  \formule{\begin{aligned}\lambda\in\Sp f&\iff \Ker(f-\lambda\,\id_E)\neq\{0_E\}\\ &\iff f-\lambda\,\id_E\ \text{non injective}\end{aligned}}
+  \texte{En dimension finie, on peut continuer :}
+  \formule{\begin{aligned}\lambda\in\Sp f&\iff f-\lambda\,\id_E\ \text{non bijective}\\ &\iff \rg(f-\lambda\,\id_E)<\dim E\\ &\iff \det(\lambda\,\id_E-f)=0\iff\chi_f(\lambda)=0\end{aligned}}
+  \motscles{caractérisation, équivalences, racine du polynôme caractéristique}
+\end{fiche}
+
+\begin{fiche}{reduction-valeur-propre-nulle}{Valeur propre nulle}
+  \nature{propriété}
+  \formule{0\in\Sp f\iff f\ \text{non injective}}
+  \texte{En dimension finie, pour toute matrice $M$ de $f$ :}
+  \formule{0\in\Sp f\iff \det M=0\iff M\ \text{non inversible}}
+  \motscles{inversibilité, noyau, zéro}
+\end{fiche}
+
+\begin{fiche}{reduction-racines-polynome}{Combien de valeurs propres}
+  \nature{propriété}
+  \texte{\textbf{Sur $\C$} : $\chi_f$ a exactement $n$ racines, comptées avec leur multiplicité ; il y a au moins une valeur propre.}
+  \texte{\textbf{Sur $\R$} : il peut n'y en avoir aucune (rotation du plan) ; il y en a au moins une si $n$ est impair.}
+  \condition{$n=\dim E\geq1$ finie.}
+  \motscles{scindé, existence, réelles ou complexes}
+\end{fiche}
+
+\begin{fiche}{reduction-droite-stable}{Vecteur propre et droite stable}
+  \nature{propriété}
+  \texte{$x\neq0_E$ est propre si et seulement si la droite $\Vect(x)$ est stable par $f$. Si $f\circ g=g\circ f$, chaque sous-espace propre de $f$ est stable par $g$.}
+  \motscles{stabilité, droite, commutent}
+\end{fiche}
+
+\begin{fiche}{reduction-valeur-propre}{Valeur propre, vecteur propre, spectre}
+  \nature{définition}
+  \texte{$\lambda\in\K$ est valeur propre de $f$ s'il existe un vecteur \textbf{non nul} $x$, dit propre, avec}
+  \formule{f(x)=\lambda\,x}
+  \texte{Pour une matrice : $M\,X=\lambda\,X$, $X\neq0$. Le spectre, $\Sp f$, est l'ensemble des valeurs propres.}
+  \avec{$f\in\mathcal{L}(E)$, $E$ espace vectoriel sur $\K$. Dessin : $M=\frac12\begin{pmatrix}3&1\\1&3\end{pmatrix}$, valeurs propres $2$ et $1$, cercle unité et son image.}
+  \dessin{Mathématiques/reduction_vecteur_propre}
+  \motscles{vp, spectre, éléments propres}
+\end{fiche}
+
+\begin{fiche}{reduction-sous-espace-propre}{Sous-espace propre}
+  \nature{définition}
+  \texte{Vecteurs propres associés à $\lambda$, plus le vecteur nul.}
+  \formule{E_\lambda(f)=\Ker(f-\lambda\,\id_E)}
+  \texte{Calcul : résoudre $(M-\lambda\,I_n)\,X=0$.}
+  \condition{$\lambda\in\Sp f$.}
+  \motscles{sep, noyau, système homogène}
+\end{fiche}
+
+\begin{fiche}{reduction-polynome-caracteristique}{Polynôme caractéristique}
+  \nature{définition}
+  \formule{\chi_f(X)=\det(X\,\id_E-f)=\det(X\,I_n-M)}
+  \texte{Le même pour toutes les matrices $M$ de $f$. Certains cours prennent $\det(f-X\,\id_E)=(-1)^n\,\chi_f(X)$ : mêmes racines.}
+  \voir{reduction-polynomes-caracteristiques-usuels}
+  \motscles{chi, déterminant, convention de signe}
+\end{fiche}
+
+\begin{fiche}{reduction-multiplicite}{Ordre de multiplicité}
+  \nature{définition}
+  \texte{La multiplicité $m(\lambda)$ d'une valeur propre est son ordre comme racine de $\chi_f$ : l'exposant de $(X-\lambda)$ une fois $\chi_f$ factorisé.}
+  \texte{$a$ est racine de $P$ d'ordre exactement $p\geq1$ si et seulement si}
+  \formule{P(a)=P'(a)=\cdots=P^{(p-1)}(a)=0\quad\text{et}\quad P^{(p)}(a)\neq0}
+  \voir{reduction-dimension-sous-espace-propre}
+  \motscles{racine double, dérivées, multiplicité algébrique}
+\end{fiche}
+
+\Rubrique{Stabilité}
+
+\begin{fiche}[large]{reduction-stabilite}{Stabilité d'un système linéaire}
+  \nature{propriété}
+  \texte{\textbf{Temps continu}, $X'=M\,X$ : $X(t)\to0$ quand $t\to+\infty$ pour tout $X(0)$ si et seulement si toutes les valeurs propres dans $\C$ ont une partie réelle $<0$. Taille $2$ réelle : $\tr M<0$ et $\det M>0$.}
+  \texte{\textbf{Temps discret}, $X_{k+1}=M\,X_k$ : $X_k\to0$ pour tout $X_0$ si et seulement si toutes les valeurs propres dans $\C$ sont de module $<1$. Taille $2$ réelle : $\abs{\tr M}<1+\det M$ et $\det M<1$.}
+  \avec{dessin, taille $2$ : trajectoires de $X'=M\,X$, flèches dans le sens du temps ; droites propres en orange.}
+  \dessin{Mathématiques/reduction_portraits_phase}
+  \motscles{comportement à l'infini, portrait de phase, nœud, col, foyer, centre}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{reduction-diagonaliser-methode}{Diagonaliser, la démarche}
+  \nature{méthode}
+  \texte{1. Factoriser $\chi_M$ ; s'il n'est pas scindé, $M$ n'est pas diagonalisable sur $\K$.}
+  \texte{2. Pour chaque $\lambda$, trouver une base de $\Ker(M-\lambda\,I_n)$.}
+  \texte{3. Comparer $\dim E_\lambda$ à $m(\lambda)$, pour les racines multiples seulement.}
+  \texte{4. Ranger les vecteurs propres en colonnes dans $P$, les valeurs propres dans $D$, dans le même ordre.}
+  \texte{5. Vérifier sans inverser $P$ :}
+  \formule{M\,P=P\,D}
+  \texte{puis $\tr M=\tr D$ et $\det M=\det D$.}
+  \motscles{étapes, vérification, recette}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-sans-calcul}{Valeurs propres sans polynôme caractéristique}
+  \nature{méthode}
+  \texte{Somme constante $s$ sur chaque ligne : $s$ est propre, avec $X=(1,\dots,1)$. Rang de $M-\lambda\,I_n$ faible : $\lambda$ est propre, de sous-espace propre de dimension $n-\rg$. La trace donne la dernière.}
+  \formule{M=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}}
+  \formule{\rg(M-I_3)=1\implies\dim E_1=2}
+  \formule{\tr M=6=1+1+\lambda\implies\lambda=4}
+  \motscles{lire les valeurs propres, somme des lignes, rang, trace}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-factoriser}{Factoriser $\chi_M$ sans développer}
+  \nature{méthode}
+  \texte{Ajouter toutes les colonnes à la première, ou combiner deux lignes, pour mettre un facteur $(X-\lambda)$ en évidence avant de développer.}
+  \formule{\begin{vmatrix}X&-1&-1\\-1&X&-1\\-1&-1&X\end{vmatrix}=(X-2)\begin{vmatrix}1&-1&-1\\1&X&-1\\1&-1&X\end{vmatrix}=(X-2)\,(X+1)^2}
+  \motscles{opérations sur les colonnes, facteur commun, déterminant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-puissances-reste}{$M^k$ par division euclidienne}
+  \nature{méthode}
+  \texte{Diviser $X^k$ par un polynôme qui annule $M$ : $M^k$ est le reste calculé en $M$. Le reste se trouve en remplaçant $X$ par chaque valeur propre ; racine double : dériver aussi.}
+  \formule{M=\begin{pmatrix}0&1\\-2&3\end{pmatrix}}
+  \formule{\chi_M=(X-1)(X-2)}
+  \formule{X^k=\chi_M\,Q+a\,X+b\implies\begin{cases}a+b=1&(X=1)\\2\,a+b=2^k&(X=2)\end{cases}}
+  \formule{M^k=(2^k-1)\,M+(2-2^k)\,I_2}
+  \motscles{reste, polynôme annulateur, puissance de matrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-annulateur}{Exploiter une relation $M^2=M+2\,I_n$}
+  \nature{méthode}
+  \texte{La lire comme un polynôme annulateur : ses racines sont les seules valeurs propres possibles ; racines simples, donc $M$ diagonalisable ; terme constant non nul, donc $M$ inversible.}
+  \formule{M^2-M-2\,I_n=(M-2\,I_n)(M+I_n)=0\implies\Sp M\subset\{-1,2\}}
+  \formule{M^{-1}=\frac{1}{2}\,(M-I_n)}
+  \texte{De même, la transposition des matrices carrées vérifie $s\circ s=\id$ : valeurs propres $1$ (symétriques) et $-1$ (antisymétriques) pour $n\geq2$.}
+  \motscles{annulateur, inverse, transposition}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-non-diagonalisable}{Montrer que $M$ n'est pas diagonalisable}
+  \nature{méthode}
+  \texte{Une seule valeur propre $\lambda$ : si $M$ était diagonalisable, on aurait $M=P\,(\lambda\,I_n)\,P^{-1}=\lambda\,I_n$. Il suffit donc de voir que $M\neq\lambda\,I_n$.}
+  \formule{\begin{pmatrix}1&5&2\\0&1&7\\0&0&1\end{pmatrix}\neq I_3\quad\text{: non diagonalisable}}
+  \motscles{absurde, une seule valeur propre, triangulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-racine-carree}{Racine carrée d'une matrice}
+  \nature{méthode}
+  \texte{Diagonaliser, prendre la racine de chaque valeur propre, revenir : $R=P\,\sqrt{D}\,P^{-1}$ vérifie $R^2=M$.}
+  \formule{M=\begin{pmatrix}5&4\\4&5\end{pmatrix}}
+  \formule{\Sp M=\{1,9\}}
+  \formule{R=\begin{pmatrix}2&1\\1&2\end{pmatrix}}
+  \texte{Pour $M$ symétrique réelle positive, $R$ est la seule racine symétrique positive.}
+  \motscles{équation matricielle, R au carré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-commutant}{Matrices qui commutent avec $M$}
+  \nature{méthode}
+  \texte{Si $M=P\,D\,P^{-1}$ a $n$ valeurs propres différentes, écrire $N=P\,\Delta\,P^{-1}$ : $\Delta$ commute avec $D$, donc est diagonale.}
+  \formule{(\lambda_i-\lambda_j)\,\Delta_{ij}=0\implies\Delta_{ij}=0\ \text{ si } i\neq j}
+  \texte{Ces matrices sont les polynômes en $M$ ; elles forment un espace de dimension $n$.}
+  \motscles{commutant, MN = NM, équation matricielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-suites-couplees}{Suites couplées}
+  \nature{méthode}
+  \texte{Écrire $X_{k+1}=M\,X_k$, puis chercher les combinaisons qui se séparent : ici somme et différence.}
+  \formule{\begin{cases}a_{k+1}=\tfrac13\,(2\,a_k+b_k)\\ b_{k+1}=\tfrac13\,(a_k+2\,b_k)\end{cases}}
+  \formule{\begin{aligned}a_k+b_k&=a_0+b_0\\ a_k-b_k&=\frac{a_0-b_0}{3^k}\end{aligned}}
+  \formule{a_k=\frac{a_0+b_0}{2}+\frac{a_0-b_0}{2\cdot3^k}}
+  \formule{b_k=\frac{a_0+b_0}{2}-\frac{a_0-b_0}{2\cdot3^k}}
+  \motscles{système de suites, somme et différence, découpler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-systeme-differentiel}{Équations différentielles couplées}
+  \nature{méthode}
+  \texte{Trouver les éléments propres de $M$, écrire la solution comme somme d'exponentielles portées par les vecteurs propres, fixer les constantes avec $X(0)$.}
+  \formule{\begin{cases}x'=x+2\,y\\ y'=2\,x+y\end{cases}}
+  \texte{$\lambda=3$ : $\begin{pmatrix}1\\1\end{pmatrix}$ ; $\lambda=-1$ : $\begin{pmatrix}1\\-1\end{pmatrix}$.}
+  \formule{x(t)=c_1\,\e^{3t}+c_2\,\e^{-t}}
+  \formule{y(t)=c_1\,\e^{3t}-c_2\,\e^{-t}}
+  \voir{reduction-systeme-differentiel}
+  \motscles{système différentiel, découpler, modes propres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-technique-base-nilpotent}{Base construite avec les images successives}
+  \nature{méthode}
+  \texte{Si $u^n=0$ et $u^{n-1}\neq0$ en dimension $n$, prendre $x$ avec $u^{n-1}(x)\neq0_E$ : la famille est une base. Liberté : appliquer $u^{n-1}$, puis $u^{n-2}$… à la combinaison nulle.}
+  \formule{\bigl(u^{n-1}(x),\dots,u(x),x\bigr)}
+  \formule{\Mat(u)=\begin{pmatrix}0&1&&0\\ &0&\ddots&\\ &&\ddots&1\\ 0&&&0\end{pmatrix}}
+  \motscles{nilpotent, indice maximal, bloc de Jordan, famille libre}
+  \ajout
+\end{fiche}

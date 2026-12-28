@@ -1,0 +1,143 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Électromagnétisme}{Particules chargées}
+
+\Rubrique{Force et énergie}
+
+\begin{fiche}{particule-chargee-lorentz}{Force de Lorentz}
+  \nature{loi}
+  \formule{\vv{F_L}=q\left(\vv E+\vv v\wedge\vv B\right)}
+  \texte{Partie électrique $q\vv E$ : accélère. Partie magnétique $q\vv v\wedge\vv B$ : perpendiculaire à $\vv v$, dévie sans changer la vitesse.}
+  \avec{$q$ algébrique, en C ; $\vv v$ dans le référentiel d'étude, en $\mathrm{m\cdot s^{-1}}$ ; $E$ en $\mathrm{V\cdot m^{-1}}$, $B$ en T. Pour l'électron, $q=-e$. Le poids est négligeable.}
+  \dessin{Physique/particule_force}
+  \motscles{force électrique, force magnétique, charge, main droite}
+\end{fiche}
+
+\begin{fiche}{particule-chargee-puissance}{Puissance de la force de Lorentz}
+  \nature{formule}
+  \formule{\mathcal P_L=\vv{F_L}\cdot\vv v=q\,\vv E\cdot\vv v}
+  \texte{La force magnétique ne travaille jamais : $(\vv v\wedge\vv B)\cdot\vv v=0$. Dans un champ $\vv B$ seul, $\norme{\vv v}$ et l'énergie cinétique sont constantes.}
+  \motscles{travail, énergie cinétique constante, champ magnétique}
+\end{fiche}
+
+\begin{fiche}{particule-chargee-energie-potentielle}{Énergie d'une charge dans un potentiel}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Énergie potentielle}{}{E_p=q\,V}{}
+  \ligne{Conservation}{}{\frac12\,m\,v^2+q\,V=\text{cte}}{}
+  \ligne{Accélération sous une tension}{}{\frac12\,m\,v^2=\abs{q\,U}}{}
+  \ligne{Vitesse atteinte}{}{v=\sqrt{\frac{2\,\abs{q\,U}}{m}}}{}
+  \ligne{Électronvolt}{}{1\ \mathrm{eV}=1{,}602\cdot10^{-19}\ \mathrm J}{}
+  \condition{champ électrique permanent ; départ sans vitesse ; $v\ll c$, soit $\abs{qU}\ll mc^2$ ($511\ \mathrm{keV}$ pour l'électron).}
+  \avec{$V$ potentiel au point où est la charge, $U$ différence de potentiel, en V. Électron sous $100\ \mathrm V$ : $5{,}9\cdot10^6\ \mathrm{m\cdot s^{-1}}$.}
+  \voir{electrostatique-champ-potentiel}
+  \motscles{électronvolt, canon à électrons, tension accélératrice, potentiel}
+\end{fiche}
+
+\Rubrique{Trajectoires}
+
+\begin{fiche}{particule-chargee-champ-electrique}{Déviation par un champ électrique uniforme}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Accélération}{}{\vv a=\frac{q\,\vv E}{m}}{}
+  \ligne{Trajectoire}{}{y=\frac{q\,E}{2\,m\,v_0^2}\,x^2}{}
+  \ligne{Déviation en sortie}{}{\tan\alpha=\frac{q\,E\,L}{m\,v_0^2}}{}
+  \ligne{Position sur un écran}{}{Y=\frac{q\,E\,L\,D}{m\,v_0^2}}{}
+  \condition{$\vv{v_0}$ selon $\vv{u_x}$, $\vv E$ selon $\vv{u_y}$, entre $x=0$ et $x=L$ ; $v\ll c$.}
+  \avec{$L$ longueur des plaques ; $D$ distance de l'écran au \emph{milieu} des plaques : en sortie, tout se passe comme si la particule venait de là.}
+  \dessin{Physique/particule_deviation}
+  \motscles{parabole, oscilloscope, condensateur, tube cathodique, chute libre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{particule-chargee-cyclotron}{Mouvement dans un champ magnétique uniforme}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Pulsation cyclotron}{}{\omega_c=\frac{\abs q\,B}{m}}{}
+  \ligne{Période}{}{T_c=\frac{2\pi\,m}{\abs q\,B}}{}
+  \ligne{Rayon du cercle}{}{R=\frac{m\,v_\perp}{\abs q\,B}}{}
+  \ligne{Pas de l'hélice}{}{h=\frac{2\pi\,m\,v_\parallel}{\abs q\,B}}{}
+  \ligne{Rayon, relativiste}{}{R=\frac{p_\perp}{\abs q\,B}}{}
+  \ligne{Pulsation, relativiste}{}{\omega_c=\frac{\abs q\,B}{\Gamma\,m}}{}
+  \texte{$\omega_c$ ne dépend pas de la vitesse. Sens de rotation : une charge positive tourne dans le sens horaire quand $\vv B$ vient vers l'observateur ; l'électron, dans l'autre.}
+  \avec{$v_\perp$, $v_\parallel$ : vitesse perpendiculaire et parallèle à $\vv B$ ; $p=\Gamma mv$, $\Gamma=\frac{1}{\sqrt{1-v^2/c^2}}$. Électron dans $1\ \mathrm T$ : $f_c=28\ \mathrm{GHz}$.}
+  \dessin{Physique/particule_cercle}
+  \dessin{Physique/particule_helice}
+  \voir{particule-chargee-technique-cercle}
+  \motscles{cercle, hélice, rayon de courbure, pulsation cyclotron, aurore}
+\end{fiche}
+
+\begin{fiche}{particule-chargee-champs-croises}{Champs électrique et magnétique croisés}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Vitesse non déviée}{}{v=\frac EB}{}
+  \ligne{Vitesse de dérive}{}{\vv{v_d}=\frac{\vv E\wedge\vv B}{B^2}}{}
+  \ligne{Cycloïde, départ arrêté}{}{\begin{cases}x=\dfrac{E}{B\,\omega_c}\left(\omega_ct-\sin\omega_ct\right)\\[8pt] y=\dfrac{E}{B\,\omega_c}\left(1-\cos\omega_ct\right)\end{cases}}{}
+  \texte{La dérive ne dépend ni de la charge ni de la masse.}
+  \condition{$\vv E\perp\vv B$, uniformes, $E<cB$. Cycloïde : $q>0$, $\vv E$ selon $\vv{u_y}$, $\vv{u_x}$ selon $\vv E\wedge\vv B$.}
+  \dessin{Physique/particule_cycloide}
+  \motscles{sélecteur de vitesse, filtre de Wien, dérive, cycloïde, plasma}
+  \ajout
+\end{fiche}
+
+\Rubrique{Applications}
+
+\begin{fiche}{particule-chargee-spectrometre}{Spectromètre de masse, cyclotron}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Rayon après une tension U}{}{R=\frac1B\,\sqrt{\frac{2\,m\,\abs U}{\abs q}}}{}
+  \ligne{Rapport mesuré}{}{\frac{m}{\abs q}=\frac{B^2R^2}{2\,\abs U}}{}
+  \ligne{Écart entre deux isotopes}{}{d=2\,(R_2-R_1)}{}
+  \ligne{Cyclotron, énergie de sortie}{}{E_c=\frac{q^2\,B^2\,R_{\max}^2}{2\,m}}{}
+  \ligne{Cyclotron, fréquence de la tension}{}{f=\frac{\abs q\,B}{2\pi\,m}}{}
+  \condition{$v\ll c$ ; ions partis sans vitesse, demi-tour dans $\vv B$ pour l'écart.}
+  \avec{$R_{\max}$ rayon des dés. L'énergie du cyclotron ne dépend pas de la tension, qui fixe seulement le nombre de tours.}
+  \dessin{Physique/particule_cyclotron}
+  \motscles{isotopes, accélérateur, dés, spectrométrie, synchrotron}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{particule-chargee-hall}{Effet Hall}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ de Hall}{}{\vv{E_H}=-\,\vv v\wedge\vv B=R_H\,\vv B\wedge\vv j}{}
+  \ligne{Tension de Hall}{}{\abs{U_H}=\frac{I\,B}{n\,\abs q\,b}}{}
+  \ligne{Constante de Hall}{}{R_H=\frac{1}{n\,q}}{}
+  \texte{Le signe de $U_H$ donne celui des porteurs : électrons ou trous. Tension faible dans un métal, forte dans un semi-conducteur, où $n$ est petit.}
+  \avec{$b$ épaisseur du ruban \emph{selon} $\vv B$, $n$ porteurs par $\mathrm{m^3}$ ; $R_H$ en $\mathrm{m^3\cdot C^{-1}}$. Cuivre, $1\ \mathrm A$, $1\ \mathrm T$, $b=0{,}1\ \mathrm{mm}$ : $0{,}7\ \mu\mathrm{V}$.}
+  \condition{une seule sorte de porteurs, régime permanent.}
+  \dessin{Physique/particule_hall}
+  \voir{magnetostatique-densite-de-courant}
+  \motscles{sonde à effet Hall, teslamètre, semi-conducteur, trous, ruban}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{particule-chargee-technique-cercle}{Rayon du cercle sans résoudre d'équation}
+  \nature{méthode}
+  \texte{La vitesse est constante, l'accélération normale : base de Frenet, en valeur absolue.}
+  \formule{m\,\frac{v^2}{R}=\abs q\,v\,B\ \Rightarrow\ R=\frac{mv}{\abs q\,B}}
+  \texte{$B$ et $v$ constants, donc $R$ constant : un arc plan de courbure constante est un cercle.}
+  \motscles{Frenet, accélération normale, mouvement circulaire uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{particule-chargee-technique-complexe}{Découpler par la vitesse complexe}
+  \nature{méthode}
+  \texte{$\vv B=B\,\vv{u_z}$, $\omega=\frac{qB}m$ : poser $\underline v=v_x+\jj\,v_y$.}
+  \formule{\begin{cases}\dot v_x=\omega\,v_y\\ \dot v_y=-\omega\,v_x\end{cases}\ \Rightarrow\ \dot{\underline v}=-\jj\,\omega\,\underline v\ \Rightarrow\ \underline v=\underline{v_0}\,\e^{-\jj\omega t}}
+  \texte{Avec un champ $\vv E$ en plus : ajouter $\frac{q}{m}(E_x+\jj E_y)$, la solution particulière constante est la dérive.}
+  \motscles{système couplé, équation différentielle, nombre complexe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{particule-chargee-technique-referentiel}{Supprimer le champ électrique en changeant de référentiel}
+  \nature{méthode}
+  \texte{Dans le référentiel qui avance à $\vv{v_d}=\frac{\vv E\wedge\vv B}{B^2}$, le champ électrique est nul : il ne reste qu'un cercle.}
+  \formule{\vv{E'}=\vv E+\vv{v_d}\wedge\vv B=\vv 0\qquad\vv{B'}\simeq\vv B}
+  \texte{La trajectoire est ce cercle, parcouru à $\omega_c$, plus la translation à $\vv{v_d}$ : une cycloïde.}
+  \condition{$\vv E\perp\vv B$ et $v_d\ll c$.}
+  \motscles{transformation des champs, dérive, relativité galiléenne}
+  \ajout
+\end{fiche}

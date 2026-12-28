@@ -1,0 +1,955 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Espaces euclidiens}
+
+\Rubrique{Adjoint et endomorphismes symétriques}
+
+\begin{fiche}{euclidien-dictionnaire}{Endomorphisme, matrice, valeurs propres}
+  \nature{formule}
+  \colonnes{Endomorphisme}{Définition, et matrice en base orthonormée}{Valeurs propres}
+  \ligne{Symétrique, ou autoadjoint}{}{f^{*}=f\iff{}^{t}\!M=M}{réelles ; diagonalisable en base orthonormée}
+  \ligne{Symétrique positif}{}{\text{et de plus}\ \ps{x}{f(x)}\geq0\iff{}^{t}\!X\,M\,X\geq0}{positives ou nulles}
+  \ligne{Symétrique défini positif}{}{\text{et de plus}\ \ps{x}{f(x)}>0\ \text{si }x\neq0_E}{strictement positives}
+  \ligne{Isométrie}{}{f^{*}=f^{-1}\iff{}^{t}\!M\,M=I_n}{de module $1$ ; réelles : $1$ ou $-1$}
+  \ligne{Rotation}{}{{}^{t}\!M\,M=I_n\ \text{ et }\ \det M=1}{de module $1$ ; $1$ en est une si $n$ est impair}
+  \ligne{Projection orthogonale}{}{f\circ f=f=f^{*}\iff M^2=M={}^{t}\!M}{parmi $0$ et $1$}
+  \ligne{Symétrie orthogonale}{}{f\circ f=\id_E\ \text{ et }\ f^{*}=f\iff M^2=I_n,\ {}^{t}\!M=M}{parmi $-1$ et $1$}
+  \ligne{Antisymétrique}{}{f^{*}=-f\iff{}^{t}\!M=-M}{nulles ou imaginaires pures}
+  \texte{La lecture sur la transposée est fausse dans une base qui n'est pas orthonormée.}
+  \avec{$E$ euclidien de dimension $n$, $M$ matrice de $f$ dans une base orthonormée, $X$ colonne des coordonnées de $x$ dans cette base.}
+  \voir{adjoint-definition, base-orthonormee-formules, reduction-spectres-usuels, matrice-orthogonale}
+  \motscles{autoadjoint, isométrie, projecteur orthogonal, spectre, dictionnaire, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{adjoint-formules}{Règles de l'adjoint}
+  \nature{formule}
+  \colonnes{Règle}{Formule}{}
+  \ligne{Définition}{}{\ps{f(x)}{y}=\ps{x}{f^{*}(y)}}{}
+  \ligne{Matrice, base orthonormée}{}{\Mat(f^{*})={}^{t}\Mat(f)}{}
+  \ligne{Matrice, base quelconque}{}{\Mat(f^{*})=G^{-1}\;{}^{t}\Mat(f)\;G\qquad g_{ij}=\ps{e_i}{e_j}}{}
+  \ligne{Combinaison linéaire}{}{(\lambda\,f+g)^{*}=\lambda\,f^{*}+g^{*}}{}
+  \ligne{Composée}{}{(f\circ g)^{*}=g^{*}\circ f^{*}}{}
+  \ligne{Deux fois}{}{(f^{*})^{*}=f}{}
+  \ligne{Réciproque, $f$ bijective}{}{(f^{-1})^{*}=(f^{*})^{-1}}{}
+  \ligne{Noyau}{}{\Ker f^{*}=(\Img f)^{\perp}}{}
+  \ligne{Image}{}{\Img f^{*}=(\Ker f)^{\perp}}{}
+  \ligne{Rang}{}{\rg f^{*}=\rg f=\rg(f^{*}\circ f)}{}
+  \ligne{Sous-espace stable}{}{f(F)\subset F\implies f^{*}(F^{\perp})\subset F^{\perp}}{}
+  \texte{$f$ et $f^{*}$ ont même trace, même déterminant, mêmes valeurs propres.}
+  \texte{Dessin, rang $2$ en dimension $3$ : $f$ efface $x_0$, envoie le plan $\Img f^{*}$ sur le plan $\Img f$, et $f(x)=f(x_1)$.}
+  \condition{$E$ euclidien.}
+  \dessin[12.5cm]{Mathématiques/euclidien_quatre_sous_espaces}
+  \voir{adjoint-definition, orthogonal-sous-espace, systeme-moindres-carres, technique-calculer-adjoint}
+  \motscles{transposée, noyau de la transposée, quatre sous-espaces, stable, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{symetrique-decomposition-spectrale}{Décomposition spectrale}
+  \nature{formule}
+  \texte{$S$ symétrique réelle, de vecteurs propres orthonormés $U_1,\dots,U_n$ :}
+  \colonnes{Matrice}{Formule}{Condition}
+  \ligne{Matrice $S$}{}{S=\sum_{i=1}^{n}\lambda_i\;U_i\;{}^{t}U_i}{}
+  \ligne{Identité}{}{I_n=\sum_{i=1}^{n}U_i\;{}^{t}U_i}{}
+  \ligne{Puissances}{}{S^k=\sum_{i=1}^{n}\lambda_i^k\;U_i\;{}^{t}U_i}{$k\in\N$ ; $k\in\Z$ si $\lambda_i\neq0$}
+  \ligne{Exponentielle}{}{\e^{S}=\sum_{i=1}^{n}\e^{\lambda_i}\;U_i\;{}^{t}U_i}{}
+  \ligne{Racine carrée}{}{\sqrt S=\sum_{i=1}^{n}\sqrt{\lambda_i}\;U_i\;{}^{t}U_i}{$\lambda_i\geq0$}
+  \texte{$U_i\,{}^{t}U_i$ est la projection orthogonale sur la droite $\Vect(U_i)$ : l'endomorphisme $f$ de matrice $S$ étire chaque composante à part. Dessin : $\lambda_1=2$, $\lambda_2=\frac12$.}
+  \dessin[6cm]{Mathématiques/euclidien_symetrique_etirement}
+  \voir{reduction-symetrique-reelle, reduction-projecteurs-spectraux, technique-base-orthonormee-propre}
+  \motscles{théorème spectral, projecteurs orthogonaux, fonction d'une matrice, racine carrée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-ata}{Matrice ${}^{t}\!A\,A$}
+  \nature{propriété}
+  \texte{Pour toute matrice réelle $A$ à $n$ lignes et $p$ colonnes :}
+  \colonnes{Quantité}{Propriété}{}
+  \ligne{Signe}{}{{}^{t}\!X\;{}^{t}\!A\,A\,X=\norme{AX}^2\geq0}{}
+  \ligne{Noyau}{}{\Ker({}^{t}\!A\,A)=\Ker A}{}
+  \ligne{Image}{}{\Img({}^{t}\!A\,A)=\Img({}^{t}\!A)}{}
+  \ligne{Rang}{}{\rg({}^{t}\!A\,A)=\rg(A\,{}^{t}\!A)=\rg A}{}
+  \ligne{Définie positive}{}{\iff\text{colonnes de }A\text{ libres}}{}
+  \ligne{Trace}{}{\tr({}^{t}\!A\,A)=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{ij}^2}{}
+  \texte{${}^{t}\!A\,A$ et $A\,{}^{t}\!A$ ont les mêmes valeurs propres non nulles.}
+  \texte{Dans $\C$, prendre ${}^{t}\overline A\,A$ : avec $A=\begin{pmatrix}1\\ \ii\end{pmatrix}$, ${}^{t}\!A\,A=0$.}
+  \voir{gram-formules, factorisation-valeurs-singulieres, systeme-moindres-carres}
+  \motscles{tAA, symétrique positive, équations normales, noyau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{adjoint-definition}{Adjoint, endomorphisme symétrique}
+  \nature{définition}
+  \texte{\textbf{Adjoint} de $f$ : le seul endomorphisme $f^{*}$ tel que}
+  \formule{\forall(x,y)\in E^2\quad\ps{f(x)}{y}=\ps{x}{f^{*}(y)}}
+  \texte{\textbf{Symétrique}, ou autoadjoint : $f^{*}=f$. \textbf{Antisymétrique} : $f^{*}=-f$, ou encore $\ps{x}{f(x)}=0$ pour tout $x$.}
+  \texte{Symétrique \textbf{positif} : $\ps{x}{f(x)}\geq0$ ; \textbf{défini positif} : $>0$ pour $x\neq0_E$.}
+  \condition{$E$ euclidien ; l'existence n'est plus assurée en dimension infinie.}
+  \voir{adjoint-formules, euclidien-dictionnaire, prehilbertien-dimension-infinie}
+  \motscles{autoadjoint, transposée, antisymétrique, positif}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rotations de l'espace}
+
+\begin{fiche}{rotation-matrice-axe}{Matrice d'une rotation d'axe quelconque}
+  \nature{formule}
+  \texte{Angle $\theta$ autour de $\vv n=(n_1,n_2,n_3)$ unitaire, sens direct ; $c=\cos\theta$, $s=\sin\theta$ :}
+  \colonnes{Écriture}{Matrice}{}
+  \ligne{Développée}{}{\begin{pmatrix}c+(1-c)\,n_1^2&(1-c)\,n_1n_2-s\,n_3&(1-c)\,n_1n_3+s\,n_2\\(1-c)\,n_1n_2+s\,n_3&c+(1-c)\,n_2^2&(1-c)\,n_2n_3-s\,n_1\\(1-c)\,n_1n_3-s\,n_2&(1-c)\,n_2n_3+s\,n_1&c+(1-c)\,n_3^2\end{pmatrix}}{}
+  \ligne{Par la projection}{}{c\,I_3+(1-c)\,N\,{}^{t}\!N+s\,[\vv n]_\times}{}
+  \ligne{Par le produit vectoriel}{}{I_3+s\,[\vv n]_\times+(1-c)\,[\vv n]_\times^2=\e^{\theta\,[\vv n]_\times}}{}
+  \texte{Réciproque : ${}^{t}\!M$, angle $-\theta$. Même matrice pour $(\vv n,\theta)$ et $(-\vv n,-\theta)$.}
+  \texte{Piège : ici le vecteur tourne et le repère reste. Coordonnées d'un vecteur fixe dans un repère qui tourne : ${}^{t}\!M$.}
+  \avec{$N$ colonne de $\vv n$ ; $[\vv n]_\times$ matrice de $\vv u\mapsto\vv n\wedge\vv u$ ; repère orthonormé direct.}
+  \dessin[6.2cm]{Mathématiques/euclidien_rodrigues}
+  \voir{espace-rotations, matrice-produit-vectoriel, rotation-lire-axe-angle}
+  \motscles{Rodrigues, axe et angle, matrice de rotation, exponentielle, active et passive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rotation-lire-axe-angle}{Axe d'une rotation sans résoudre $M\,X=X$}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{Cas}
+  \ligne{Angle}{}{\cos\theta=\frac{\tr M-1}{2}}{$\theta\in[0\,;\pi]$}
+  \ligne{Axe}{}{2\sin\theta\;\vv n=\begin{pmatrix}m_{32}-m_{23}\\ m_{13}-m_{31}\\ m_{21}-m_{12}\end{pmatrix}}{$0<\theta<\pi$}
+  \ligne{Axe d'un demi-tour}{}{N\,{}^{t}\!N=\frac{M+I_3}{2}}{$\theta=\pi$ ; toute colonne non nulle dirige l'axe}
+  \texte{L'orientation de l'axe et le signe de l'angle viennent ensemble, sans calcul de plus. Exemple :}
+  \formule{M=\frac13\begin{pmatrix}2&2&-1\\-1&2&2\\2&-1&2\end{pmatrix}\ :\quad\cos\theta=\frac12,\quad 2\sin\theta\;\vv n=\begin{pmatrix}-1\\-1\\-1\end{pmatrix}}
+  \texte{Rotation d'angle $\frac\pi3$ autour de $\vv n=-\frac{1}{\sqrt3}(1\,;1\,;1)$.}
+  \condition{${}^{t}\!M\,M=I_3$ et $\det M=1$, repère orthonormé direct.}
+  \voir{espace-rotation-angle-axe, technique-isometrie-espace, rotation-matrice-axe}
+  \motscles{axe et angle, trace, partie antisymétrique, demi-tour, identifier une rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-produit-vectoriel}{Matrice du produit vectoriel}
+  \nature{formule}
+  \texte{En dimension $3$, antisymétrique et produit vectoriel par un vecteur fixe, c'est la même chose :}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Matrice de $\vv u\mapsto\vv\omega\wedge\vv u$}{}{\Omega=[\vv\omega]_\times=\begin{pmatrix}0&-\omega_3&\omega_2\\\omega_3&0&-\omega_1\\-\omega_2&\omega_1&0\end{pmatrix}}{}
+  \ligne{Noyau}{}{\Ker\Omega=\Vect(\vv\omega)}{}
+  \ligne{Valeurs propres dans $\C$}{}{0,\ \ii\norme{\vv\omega},\ -\ii\norme{\vv\omega}}{}
+  \ligne{Carré}{}{\Omega^2=W\,{}^{t}W-\norme{\vv\omega}^2\,I_3}{}
+  \ligne{Cube}{}{\Omega^3=-\norme{\vv\omega}^2\,\Omega}{}
+  \ligne{Exponentielle}{}{\e^{t\,\Omega}=\text{rotation d'angle }\norme{\vv\omega}\,t\text{ autour de }\vv\omega}{}
+  \ligne{Commutateur}{}{[\vv u]_\times[\vv v]_\times-[\vv v]_\times[\vv u]_\times=[\vv u\wedge\vv v]_\times=V\,{}^{t}U-U\,{}^{t}V}{}
+  \ligne{Après une rotation $R$}{}{[R\,\vv u]_\times=R\;[\vv u]_\times\;{}^{t}\!R}{}
+  \texte{Dessin : projeter sur le plan orthogonal à $\vv\omega$, tourner de $\frac\pi2$, multiplier par $\norme{\vv\omega}$. Solution de $\frac{\dd\vv u}{\dd t}=\vv\omega\wedge\vv u$ : $\vv u(t)=\e^{t\,\Omega}\,\vv u(0)$.}
+  \avec{$W$, $U$, $V$ colonnes de $\vv\omega\neq\vv0$, $\vv u$, $\vv v$ ; repère orthonormé direct.}
+  \dessin[5.6cm]{Mathématiques/euclidien_produit_vectoriel}
+  \voir{espace-produit-vectoriel, espace-double-produit-vectoriel, matrice-antisymetrique, reduction-exponentielle}
+  \motscles{antisymétrique, vecteur rotation, vitesse angulaire, précession, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rotation-angles-euler}{Matrice des angles d'Euler}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Précession $\psi$ autour de $z$, nutation $\theta$ autour de $x$ tourné, la ligne des nœuds $\vv u$, puis rotation propre $\varphi$ autour de $z$ tourné :}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Produit}{}{M=R_z(\psi)\,R_x(\theta)\,R_z(\varphi)}{}
+  \ligne{Développée}{}{\begin{pmatrix}\cos\psi\cos\varphi-\sin\psi\cos\theta\sin\varphi&-\cos\psi\sin\varphi-\sin\psi\cos\theta\cos\varphi&\sin\psi\sin\theta\\\sin\psi\cos\varphi+\cos\psi\cos\theta\sin\varphi&-\sin\psi\sin\varphi+\cos\psi\cos\theta\cos\varphi&-\cos\psi\sin\theta\\\sin\theta\sin\varphi&\sin\theta\cos\varphi&\cos\theta\end{pmatrix}}{}
+  \ligne{Retrouver $\theta$}{}{\cos\theta=m_{33}}{}
+  \ligne{Retrouver $\psi$}{}{\tan\psi=-\frac{m_{13}}{m_{23}}}{}
+  \ligne{Retrouver $\varphi$}{}{\tan\varphi=\frac{m_{31}}{m_{32}}}{}
+  \texte{Lu de gauche à droite, le produit tourne autour des axes du mobile ; de droite à gauche, autour des axes fixes.}
+  \texte{Si $\sin\theta=0$, seule la somme $\psi+\varphi$, ou la différence si $\theta=\pi$, est déterminée.}
+  \condition{$\theta\in[0\,;\pi]$ ; quadrants de $\psi$ et $\varphi$ par les signes de $m_{13}$, $m_{23}$, $m_{31}$, $m_{32}$.}
+  \avec{la colonne $j$ de $M$ est le vecteur $j$ du repère mobile, écrit dans le repère fixe. D'autres ordres d'axes existent : lire la convention du livre.}
+  \dessin[5.4cm]{Physique/solide_euler}
+  \voir{solide-euler, rotation-lacet-tangage-roulis, espace-rotations}
+  \motscles{précession, nutation, rotation propre, zxz, matrice de passage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rotation-lacet-tangage-roulis}{Lacet, tangage, roulis}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Produit}{}{M=R_z(\psi)\,R_y(\theta)\,R_x(\varphi)}{}
+  \ligne{Développée}{}{\begin{pmatrix}\cos\psi\cos\theta&\cos\psi\sin\theta\sin\varphi-\sin\psi\cos\varphi&\cos\psi\sin\theta\cos\varphi+\sin\psi\sin\varphi\\\sin\psi\cos\theta&\sin\psi\sin\theta\sin\varphi+\cos\psi\cos\varphi&\sin\psi\sin\theta\cos\varphi-\cos\psi\sin\varphi\\-\sin\theta&\cos\theta\sin\varphi&\cos\theta\cos\varphi\end{pmatrix}}{}
+  \ligne{Retrouver $\theta$}{}{\sin\theta=-m_{31}}{}
+  \ligne{Retrouver $\psi$}{}{\tan\psi=\frac{m_{21}}{m_{11}}}{}
+  \ligne{Retrouver $\varphi$}{}{\tan\varphi=\frac{m_{32}}{m_{33}}}{}
+  \texte{\textbf{Blocage de cardan} : à $\theta=\frac\pi2$, seule la différence $\psi-\varphi$ compte ; un degré de liberté est perdu. Les quaternions n'ont pas ce défaut.}
+  \condition{$\theta\in\left[-\frac\pi2\,;\frac\pi2\right]$ ; quadrants de $\psi$ et $\varphi$ par les signes de $m_{21}$, $m_{11}$, $m_{32}$, $m_{33}$.}
+  \avec{avion : $x$ vers l'avant, $y$ à droite, $z$ vers le bas ; $\theta>0$, le nez monte.}
+  \dessin[4.6cm]{Mathématiques/euclidien_lacet_tangage_roulis}
+  \voir{rotation-angles-euler, rotation-quaternion}
+  \motscles{avion, navire, drone, orientation, cardan, zyx, gimbal lock}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rotation-composition}{Composer deux rotations}
+  \nature{formule}
+  \niveau{L3}
+  \texte{D'abord $(\vv n,\alpha)$, puis $(\vv m,\beta)$ : c'est la rotation $(\vv p,\gamma)$ avec}
+  \formule{\cos\frac\gamma2=\cos\frac\alpha2\,\cos\frac\beta2-\sin\frac\alpha2\,\sin\frac\beta2\;(\vv n\cdot\vv m)}
+  \formule{\sin\frac\gamma2\;\vv p=\sin\frac\alpha2\,\cos\frac\beta2\;\vv n+\cos\frac\alpha2\,\sin\frac\beta2\;\vv m+\sin\frac\alpha2\,\sin\frac\beta2\;\vv m\wedge\vv n}
+  \texte{Exemple, deux quarts de tour, autour de $(Ox)$ puis de $(Oy)$ : $\gamma=\frac{2\pi}{3}$ autour de $\frac{1}{\sqrt3}(1\,;1\,;-1)$. Dans l'autre ordre : même angle, autour de $\frac{1}{\sqrt3}(1\,;1\,;1)$.}
+  \texte{Dessin : sur la sphère unité, le triangle d'angles $\frac\alpha2$ en $\vv n$ et $\frac\beta2$ en $\vv m$ a $\vv p$ pour troisième sommet.}
+  \avec{$\vv n$, $\vv m$, $\vv p$ unitaires. Par les matrices : $2\cos\gamma=\tr(M_2M_1)-1$.}
+  \dessin[4.4cm]{Mathématiques/euclidien_composition}
+  \voir{rotation-quaternion, rotation-non-commutent, isometrie-deux-reflexions}
+  \motscles{composée, produit de rotations, demi-angles, triangle sphérique, Rodrigues}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rotation-quaternion}{Rotation par un quaternion}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Unités}{}{\mathbf i^2=\mathbf j^2=\mathbf k^2=\mathbf i\,\mathbf j\,\mathbf k=-1}{}
+  \ligne{Ordre des facteurs}{}{\mathbf i\,\mathbf j=\mathbf k=-\mathbf j\,\mathbf i}{}
+  \ligne{Produit}{}{(a,\vv u)\,(b,\vv v)=(a\,b-\vv u\cdot\vv v,\ a\,\vv v+b\,\vv u+\vv u\wedge\vv v)}{}
+  \ligne{Rotation $(\vv n,\theta)$}{}{q=\left(\cos\frac\theta2,\ \sin\frac\theta2\;\vv n\right)=(q_0,\ q_1,\ q_2,\ q_3)}{}
+  \ligne{Conjugué}{}{\overline q=(q_0,\,-q_1,\,-q_2,\,-q_3)}{}
+  \ligne{Image d'un vecteur}{}{(0,\vv u')=q\;(0,\vv u)\;\overline q}{}
+  \ligne{Composée, $q_a$ puis $q_b$}{}{q=q_b\,q_a}{}
+  \ligne{Rotation réciproque}{}{q^{-1}=\overline q}{}
+  \ligne{Matrice}{}{\begin{pmatrix}1-2(q_2^2+q_3^2)&2(q_1q_2-q_0q_3)&2(q_1q_3+q_0q_2)\\2(q_1q_2+q_0q_3)&1-2(q_1^2+q_3^2)&2(q_2q_3-q_0q_1)\\2(q_1q_3-q_0q_2)&2(q_2q_3+q_0q_1)&1-2(q_1^2+q_2^2)\end{pmatrix}}{}
+  \texte{$q$ et $-q$ donnent la même rotation. Quatre nombres au lieu de neuf, aucun blocage ; après beaucoup de produits, diviser $q$ par sa norme.}
+  \condition{$q_0^2+q_1^2+q_2^2+q_3^2=1$.}
+  \avec{$(a,\vv u)$ désigne $a+u_1\,\mathbf i+u_2\,\mathbf j+u_3\,\mathbf k$.}
+  \voir{rotation-composition, rotation-matrice-axe, rotation-lacet-tangage-roulis}
+  \motscles{Hamilton, orientation, animation, robotique, demi-angle, spin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{rotation-polyedres}{Rotations qui laissent un polyèdre en place}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Solide}{Axes : nombre et ordre}{Rotations}
+  \ligne{Pyramide régulière à $n$ côtés}{}{1\text{ axe d'ordre }n}{$n$ (tétraèdre à part)}
+  \ligne{Prisme régulier à $n$ côtés}{}{1\text{ d'ordre }n,\quad n\text{ d'ordre }2}{$2\,n$ (cube à part)}
+  \ligne{Tétraèdre}{}{4\text{ d'ordre }3,\quad3\text{ d'ordre }2}{$12$}
+  \ligne{Cube, octaèdre}{}{3\text{ d'ordre }4,\quad4\text{ d'ordre }3,\quad6\text{ d'ordre }2}{$24$}
+  \ligne{Dodécaèdre, icosaèdre}{}{6\text{ d'ordre }5,\quad10\text{ d'ordre }3,\quad15\text{ d'ordre }2}{$60$}
+  \texte{Compter les rotations, l'identité comprise :}
+  \formule{1+\sum_{\text{axes}}(\text{ordre}-1)}
+  \texte{Avec les isométries indirectes, il y en a deux fois plus.}
+  \texte{\textbf{Dans un cristal}, ordres $2$, $3$, $4$, $6$ seulement : dans une base du réseau, $\tr M=1+2\cos\theta$ est entier.}
+  \avec{axe d'ordre $k$ : rotations de $\frac{2\pi}{k}$ et ses multiples.}
+  \dessin[11.5cm]{Mathématiques/euclidien_axes_cube}
+  \voir{isometrie-groupe, isometrie-espace-classification}
+  \motscles{groupe de symétrie, solides de Platon, cristallographie, axe d'ordre n, molécule}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{rotation-non-commutent}{L'ordre des rotations compte}
+  \nature{propriété}
+  \texte{Dans l'espace, $r\circ r'\neq r'\circ r$ en général. Deux rotations autres que l'identité commutent dans deux cas seulement : même axe, ou deux demi-tours d'axes perpendiculaires.}
+  \formule{R_x\left(\tfrac\pi2\right)R_y\left(\tfrac\pi2\right)-R_y\left(\tfrac\pi2\right)R_x\left(\tfrac\pi2\right)=\begin{pmatrix}0&-1&1\\1&0&1\\1&1&0\end{pmatrix}}
+  \texte{Petits angles : l'écart est du second ordre, $\alpha\,\beta\;[\vv n\wedge\vv m]_\times$ pour $R_{\vv n}(\alpha)$ et $R_{\vv m}(\beta)$. Les vitesses de rotation, elles, s'ajoutent comme des vecteurs.}
+  \texte{Dessin : faces opposées de la même couleur.}
+  \dessin[13cm]{Mathématiques/euclidien_rotations_non_commutent}
+  \voir{rotation-composition, matrice-produit-vectoriel, plan-composition-transformations}
+  \motscles{commuter, ordre, quart de tour, axes différents, groupe non commutatif}
+  \ajout
+\end{fiche}
+
+\Rubrique{Isométries}
+
+\begin{fiche}[large]{isometrie-espace-classification}{Isométries vectorielles de l'espace}
+  \nature{formule}
+  \formule{\begin{array}{c|c|c|l|c}\dim\Ker(f-\id_E)&\det M&\tr M&\text{Nature}&\text{Réflexions}\\ \hline
+    3&1&3&\text{identité}&0\\
+    2&-1&1&\text{réflexion par un plan}&1\\
+    1&1&1+2\cos\theta&\text{rotation d'angle }\theta&2\\
+    0&-1&-1+2\cos\theta&\text{antirotation d'angle }\theta&3\end{array}}
+  \texte{Dernière colonne : nombre minimal de réflexions à composer. Dans une base orthonormée dont le premier vecteur est sur l'axe :}
+  \formule{M=\begin{pmatrix}\det M&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}}
+  \texte{\textbf{Antirotation} : rotation, puis réflexion par le plan orthogonal à l'axe. Avec $\theta=\pi$, c'est $-\id_E$.}
+  \texte{$M$ symétrique : $f$ est une symétrie orthogonale, et la trace suffit. $3$ : identité ; $1$ : réflexion ; $-1$ : demi-tour ; $-3$ : $-\id_E$.}
+  \condition{${}^{t}\!M\,M=I_3$ ; $\theta\neq0$ modulo $2\pi$ dans les deux dernières lignes.}
+  \dessin[12.8cm]{Mathématiques/euclidien_isometries_espace}
+  \voir{espace-rotations, espace-projections-et-symetries, plan-transformations, technique-isometrie-espace}
+  \motscles{rotation, réflexion, antirotation, symétrie centrale, roto-réflexion, points fixes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-affine-espace}{Déplacements et antidéplacements de l'espace}
+  \nature{formule}
+  \texte{$X'=M\,X+B$, avec $M$ orthogonale et $\vv b$ vecteur de translation, de colonne $B$. $\det M=1$ : déplacement ; $-1$ : antidéplacement.}
+  \colonnes{Isométrie}{Partie linéaire et translation}{Points fixes}
+  \ligne{Translation}{}{M=I_3,\quad\vv b\neq\vv0}{aucun}
+  \ligne{Rotation autour d'un axe}{}{\text{rotation d'axe }\vv n,\quad\vv b\cdot\vv n=0}{une droite}
+  \ligne{Vissage}{}{\text{rotation d'axe }\vv n,\quad\vv b\cdot\vv n\neq0}{aucun}
+  \ligne{Réflexion}{}{\text{réflexion de normale }\vv n,\quad\vv b\wedge\vv n=\vv0}{un plan}
+  \ligne{Réflexion glissée}{}{\text{réflexion de normale }\vv n,\quad\vv b\wedge\vv n\neq\vv0}{aucun}
+  \ligne{Antirotation}{}{\text{antirotation},\quad\vv b\text{ quelconque}}{un point}
+  \avec{$\vv n$ unitaire ; angles de rotation différents de $0$ modulo $2\pi$.}
+  \voir{isometrie-espace-classification, isometrie-vissage, plan-composition-transformations}
+  \motscles{antidéplacement, réflexion glissée, isométrie affine, points fixes, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-vissage}{Vissage : avance, axe, pas}
+  \nature{formule}
+  \texte{\textbf{Théorème de Chasles} : tout déplacement de l'espace, $X'=M\,X+B$ avec $\det M=1$, est un vissage, translations et rotations comprises.}
+  \colonnes{Quantité}{Formule}{Précision}
+  \ligne{Avance}{}{h=\vv b\cdot\vv n}{nulle : simple rotation}
+  \ligne{Reste de la translation}{}{\vv{b_\perp}=\vv b-h\,\vv n}{orthogonal à l'axe}
+  \ligne{Un point $A$ de l'axe}{}{\vv{OA}=\frac12\left(\vv{b_\perp}+\frac{\vv n\wedge\vv{b_\perp}}{\tan(\theta/2)}\right)}{l'axe est dirigé par $\vv n$}
+  \ligne{Pas de vis}{}{\frac{2\pi\,h}{\theta}}{avance par tour}
+  \avec{$\vv b$ de colonne $B$ ; $\vv n$ unitaire et $\theta$, axe et angle de la rotation $M$, $\theta\neq0$ modulo $2\pi$.}
+  \dessin[4.8cm]{Mathématiques/euclidien_vissage}
+  \voir{isometrie-affine-espace, rotation-lire-axe-angle, torseur-axe-central}
+  \motscles{Chasles, hélicoïdal, déplacement, mouvement de vis, axe instantané}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-vecteur-sur-vecteur}{Envoyer un vecteur sur un autre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Isométrie}{Matrice}{Condition}
+  \ligne{Réflexion de Householder}{}{H=I_n-\frac{2\;W\,{}^{t}W}{{}^{t}W\,W}\qquad W=U-V}{$\norme U=\norme V$, $U\neq V$}
+  \ligne{Rotation de l'espace}{}{R=I_3+\Omega+\frac{\Omega^2}{1+\vv u\cdot\vv v}\qquad\Omega=[\vv u\wedge\vv v]_\times}{$\vv u$, $\vv v$ unitaires, $\vv v\neq-\vv u$}
+  \texte{$H\,U=V$ et $R\,\vv u=\vv v$. La rotation est celle d'angle le plus petit.}
+  \texte{Householder sert à faire apparaître des zéros sous un coefficient, colonne après colonne : c'est ainsi que l'ordinateur factorise $A=Q\,R$.}
+  \formule{U=\begin{pmatrix}3\\4\end{pmatrix},\ V=\begin{pmatrix}5\\0\end{pmatrix}\ :\quad H=\frac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}}
+  \avec{$W\,{}^{t}W$ est une matrice $n\times n$, ${}^{t}W\,W=\norme W^2$ un nombre.}
+  \dessin[4cm]{Mathématiques/euclidien_householder}
+  \voir{projection-orthogonale, matrice-produit-vectoriel, factorisation-qr}
+  \motscles{Householder, aligner deux vecteurs, réflexion, zéros, QR}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{matrice-orthogonale-usuelles}{Fabriquer une matrice orthogonale}
+  \nature{formule}
+  \colonnes{Origine}{Matrice}{Déterminant}
+  \ligne{Changement de base}{}{P_{\mathcal B\to\mathcal B'},\ \text{ deux bases orthonormées}}{$1$ si même orientation, sinon $-1$}
+  \ligne{Réflexion}{}{I_n-2\,N\,{}^{t}\!N}{$-1$ ; $N$ colonne unitaire}
+  \ligne{Permutation}{}{m_{ij}=\delta_{i,\sigma(j)}}{signature de $\sigma$}
+  \ligne{Exponentielle}{}{\e^{A}}{$1$ ; $A$ antisymétrique}
+  \ligne{Cayley}{}{(I_n-A)(I_n+A)^{-1}}{$1$ ; $A$ antisymétrique}
+  \ligne{Produit}{}{O\,O'}{$\det O\times\det O'$}
+  \ligne{Transposée}{}{{}^{t}O}{$\det O$}
+  \texte{Toute rotation est l'exponentielle d'une antisymétrique ; Cayley les donne toutes, sauf celles qui ont $-1$ pour valeur propre.}
+  \voir{matrice-orthogonale, matrice-orthogonale-proprietes, plan-transformations, rotation-matrice-axe}
+  \motscles{Cayley, permutation, antisymétrique, exponentielle, Householder}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-caracterisations}{Reconnaître une isométrie}
+  \nature{théorème}
+  \texte{Pour un endomorphisme $f$ de $E$ euclidien, une seule de ces conditions suffit, elle entraîne les autres :}
+  \colonnes{Conserve}{Condition}{}
+  \ligne{Les longueurs}{}{\forall x\quad\norme{f(x)}=\norme x}{}
+  \ligne{Le produit scalaire}{}{\forall x,y\quad\ps{f(x)}{f(y)}=\ps xy}{}
+  \ligne{Une base orthonormée}{}{\bigl(f(e_1),\dots,f(e_n)\bigr)\ \text{orthonormée}}{}
+  \ligne{Par l'adjoint}{}{f^{*}\circ f=\id_E}{}
+  \ligne{Par la matrice}{}{{}^{t}\!M\,M=I_n\ \text{ en base orthonormée}}{}
+  \texte{Une application de $E$ dans $E$ qui conserve les distances et laisse $0_E$ fixe est toujours linéaire : c'est une isométrie.}
+  \texte{Piège : conserver l'orthogonalité ne suffit pas ; $f$ est alors une isométrie multipliée par un nombre.}
+  \voir{matrice-orthogonale-proprietes, base-orthonormee}
+  \motscles{automorphisme orthogonal, conserve la norme, conserve les angles, critère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-reduction}{Réduction d'une isométrie}
+  \nature{théorème}
+  \texte{Il existe une base orthonormée où la matrice de $f$ est}
+  \formule{\begin{pmatrix}I_p&&&&0\\&-I_q&&&\\&&R_{\theta_1}&&\\&&&\ddots&\\0&&&&R_{\theta_r}\end{pmatrix}\qquad R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}}
+  \texte{$p+q+2\,r=n$, $\det f=(-1)^q$, valeurs propres $1$, $-1$, $\e^{\pm\ii\theta_k}$.}
+  \texte{En dimension \textbf{impaire}, une rotation laisse donc fixe au moins une droite. $f$ est le produit de $n-p$ réflexions, pas moins.}
+  \condition{$f$ isométrie de $E$ euclidien ; $\theta_k\neq0$ modulo $\pi$.}
+  \voir{isometrie-espace-classification, reduction-spectres-usuels}
+  \motscles{forme réduite, blocs de rotation, produit de réflexions, Cartan-Dieudonné, axe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-deux-reflexions}{Composer des réflexions}
+  \nature{propriété}
+  \texte{Réflexion par $P$, puis par $P'$ :}
+  \colonnes{Plans}{Composée $s_{P'}\circ s_P$}{}
+  \ligne{Sécants, angle $\alpha$ de $P$ vers $P'$}{}{\text{rotation d'angle }2\alpha\text{ autour de }P\cap P'}{}
+  \ligne{Perpendiculaires}{}{\text{demi-tour ; l'ordre ne compte pas}}{}
+  \ligne{Parallèles, à la distance $d$}{}{\text{translation de }2d\text{, de }P\text{ vers }P'}{}
+  \ligne{Trois plans perpendiculaires}{}{-\id_E}{}
+  \texte{Un rayon qui touche les trois miroirs d'un coin de cube repart donc parallèle à lui-même, en sens inverse : c'est le catadioptre.}
+  \texte{Dessin : $M_1$ image de $M$ par $P$, $M_2$ image de $M_1$ par $P'$ ; angle de $M$ à $M_2$ : $2\alpha$.}
+  \dessin[5cm]{Mathématiques/euclidien_deux_reflexions}
+  \voir{plan-composition-transformations, miroir-rotation, isometrie-espace-classification}
+  \motscles{deux miroirs, double réflexion, coin de cube, catadioptre, rotation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{isometrie-orientation}{Isométrie, produit vectoriel et produit mixte}
+  \nature{propriété}
+  \formule{f(\vv u)\wedge f(\vv v)=(\det f)\;f(\vv u\wedge\vv v)}
+  \formule{\bigl[f(\vv u),f(\vv v),f(\vv w)\bigr]=(\det f)\;[\vv u,\vv v,\vv w]}
+  \texte{Une rotation respecte le produit vectoriel. Une réflexion en change le signe : l'image d'une base directe est indirecte.}
+  \texte{D'où deux sortes de vecteurs en physique. \textbf{Polaires} : vitesse, force, champ électrique, qui suivent le miroir. \textbf{Axiaux} : moment, vecteur rotation, champ magnétique, qui prennent un signe de plus.}
+  \condition{$f$ isométrie de l'espace, $\det f=\pm1$.}
+  \dessin[7.6cm]{Mathématiques/euclidien_miroir}
+  \voir{espace-produit-vectoriel, espace-produit-mixte, orientation-base-directe}
+  \motscles{pseudo-vecteur, vecteur axial, vecteur polaire, miroir, main droite, chiralité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-groupe}{Groupe orthogonal}
+  \nature{propriété}
+  \colonnes{Groupe}{Contenu}{Remarque}
+  \ligne{Groupe orthogonal}{\mathrm{O}_n(\R)}{{}^{t}\!M\,M=I_n}{$\det M=\pm1$}
+  \ligne{Groupe spécial orthogonal}{\mathrm{SO}_n(\R)}{{}^{t}\!M\,M=I_n,\ \det M=1}{les rotations}
+  \texte{Produits et inverses de matrices orthogonales le sont encore. Directe par directe, indirecte par indirecte : directe ; sinon indirecte.}
+  \texte{Paramètres libres : $\frac{n\,(n-1)}{2}$, soit $1$ dans le plan, $3$ dans l'espace, $6$ en dimension $4$.}
+  \texte{Les rotations du plan commutent ; à partir de la dimension $3$, non. $\mathrm{O}_n(\R)$ est une partie fermée et bornée de $\mathcal{M}_n(\R)$.}
+  \voir{rotation-non-commutent, matrice-orthogonale}
+  \motscles{SO(3), O(n), groupe des rotations, degrés de liberté, compact}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{isometrie-definition}{Isométrie, rotation, réflexion}
+  \nature{définition}
+  \texte{\textbf{Isométrie vectorielle}, ou automorphisme orthogonal : endomorphisme qui conserve la norme.}
+  \texte{\textbf{Rotation} : isométrie directe, de déterminant $1$.}
+  \texte{\textbf{Symétrie orthogonale} par rapport à $F$ : $f(x)=x$ sur $F$, $f(x)=-x$ sur $F^{\perp}$.}
+  \texte{\textbf{Réflexion} : symétrie orthogonale par rapport à un hyperplan ; un plan dans l'espace, une droite dans le plan. Déterminant $-1$.}
+  \texte{\textbf{Demi-tour}, ou retournement : symétrie orthogonale par rapport à une droite de l'espace. C'est la rotation d'angle $\pi$, de déterminant $1$.}
+  \texte{Piège : une projection orthogonale n'est pas une isométrie, elle raccourcit.}
+  \voir{projection-orthogonale, espace-projections-et-symetries, symetrie-vectorielle}
+  \motscles{automorphisme orthogonal, directe, indirecte, retournement, hyperplan}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{orientation-base-directe}{Orientation, base directe}
+  \nature{définition}
+  \texte{Orienter $E$, c'est choisir une base de référence $\mathcal B_0$. Une base $\mathcal B$ est \textbf{directe} si $\det P_{\mathcal B_0\to\mathcal B}>0$, \textbf{indirecte} sinon.}
+  \texte{\textbf{Produit mixte} : le déterminant pris dans une base orthonormée directe ; c'est le même dans toutes.}
+  \formule{[u_1,\dots,u_n]=\det_{\mathcal B}(u_1,\dots,u_n)}
+  \texte{Volume bâti sur les $u_i$ : sa valeur absolue. Échanger deux vecteurs, ou changer le signe d'un seul, renverse l'orientation.}
+  \texte{L'angle d'une rotation n'a de signe qu'une fois l'axe orienté.}
+  \condition{$E$ euclidien de dimension $n$.}
+  \dessin[7.4cm]{Mathématiques/euclidien_orientation}
+  \voir{espace-produit-mixte, espace-repere-orthonorme-direct, determinant-volume}
+  \motscles{directe, indirecte, main droite, déterminant, volume algébrique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Formes quadratiques}
+
+\begin{fiche}{quadratique-matrice}{Forme quadratique et matrice}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Forme quadratique}{}{q(x)={}^{t}\!X\,S\,X=\sum_{i=1}^{n}s_{ii}\,x_i^2+2\sum_{1\leq i<j\leq n}s_{ij}\,x_i\,x_j}{}
+  \ligne{Diagonale de $S$}{}{s_{ii}=\text{coefficient de }x_i^2}{}
+  \ligne{Hors diagonale}{}{s_{ij}=\frac12\,\text{coefficient de }x_i\,x_j}{}
+  \ligne{Forme polaire}{}{\varphi(x,y)={}^{t}\!X\,S\,Y=\frac{q(x+y)-q(x)-q(y)}{2}}{}
+  \ligne{Par la différence}{}{\varphi(x,y)=\frac{q(x+y)-q(x-y)}{4}}{}
+  \ligne{Homogénéité}{}{q(\lambda\,x)=\lambda^2\,q(x)}{}
+  \ligne{Gradient}{}{\grad q=2\,S\,X}{}
+  \ligne{Changement de base}{}{S'={}^{t}\!P\,S\,P}{}
+  \texte{Exemple :}
+  \formule{x^2+4\,x\,y-6\,y\,z+5\,z^2\quad\longrightarrow\quad S=\begin{pmatrix}1&2&0\\2&0&-3\\0&-3&5\end{pmatrix}}
+  \avec{$S$ symétrique réelle, $X$ et $Y$ colonnes des coordonnées de $x$ et $y$ ; gradient en base orthonormée.}
+  \voir{quadratique-definition, changement-de-base, reduction-symetrique-reelle}
+  \motscles{matrice d'une forme quadratique, polarisation, termes croisés, forme bilinéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadratique-definie-positive}{Montrer qu'une matrice est définie positive}
+  \nature{théorème}
+  \texte{$S$ symétrique réelle, d'ordre $n$. Chaque critère suffit :}
+  \colonnes{Critère}{$S$ définie positive si et seulement si}{Remarque}
+  \ligne{Valeurs propres}{}{\lambda_i>0\ \text{ pour tout }i}{positive : $\lambda_i\geq0$}
+  \ligne{Mineurs, Sylvester}{}{\Delta_k=\det(s_{ij})_{1\leq i,j\leq k}>0\ \text{ pour }k=1,\dots,n}{coins en haut à gauche}
+  \ligne{Ordre $2$}{}{a>0\ \text{ et }\ a\,c-b^2>0}{$S=\begin{pmatrix}a&b\\ b&c\end{pmatrix}$}
+  \ligne{Réduction de Gauss}{}{n\ \text{carrés, tous affectés du signe }+}{$n$ formes indépendantes}
+  \ligne{Cholesky}{}{S=L\,{}^{t}\!L,\quad\ell_{ii}>0}{le plus rapide au calcul}
+  \ligne{Produit}{}{S={}^{t}\!A\,A,\quad A\ \text{inversible}}{}
+  \texte{Nécessaire, pas suffisant : $s_{ii}>0$ et $s_{ij}^2<s_{ii}\,s_{jj}$ pour $i\neq j$. Utile pour dire non d'un coup d'œil.}
+  \texte{Piège : $\Delta_k\geq0$ ne prouve pas que $S$ est positive. $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ a $\Delta_1=\Delta_2=0$ ; il faut alors tous les mineurs principaux, ou les valeurs propres.}
+  \texte{Dessin : lignes $q=\text{constante}$ dans le plan ; bleu, $q>0$ ; orange, $q<0$ ; magenta, $q=0$.}
+  \dessin[11.5cm]{Mathématiques/euclidien_lignes_de_niveau}
+  \voir{reduction-rayleigh, technique-reduction-gauss, factorisation-cholesky, variables-extremum-hessienne}
+  \motscles{critère de Sylvester, mineurs principaux, positive, semi-définie, hessienne, stabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadratique-signature}{Loi d'inertie de Sylvester, signature}
+  \nature{théorème}
+  \texte{Toute forme quadratique réelle s'écrit, dans une base bien choisie,}
+  \formule{q(x)=\sum_{i=1}^{r}x_i^2-\sum_{i=r+1}^{r+s}x_i^2}
+  \texte{La \textbf{signature} $(r,s)$ ne dépend pas de la base ; le rang est $r+s$. On la lit au choix :}
+  \texte{sur les signes des valeurs propres de $S$ ; sur les carrés d'une réduction de Gauss ; sur la suite $1,\Delta_1,\dots,\Delta_n$ des mineurs, tous non nuls : $s$ est le nombre de changements de signe.}
+  \texte{Définie positive : $(n,0)$. Espace-temps, $c^2t^2-x^2-y^2-z^2$ : $(1,3)$.}
+  \texte{Dessin : $q=x^2+y^2-z^2$, signature $(2,1)$, et son cône isotrope $q=0$.}
+  \dessin{Mathématiques/euclidien_cone_isotrope}
+  \voir{technique-reduction-gauss, quadrique-nature, quadratique-definition}
+  \motscles{inertie, nombre de carrés, rang, cône de lumière, Minkowski, Jacobi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadratique-simultanee}{Réduire deux formes quadratiques à la fois}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{$A$ et $B$ symétriques réelles, $A$ \textbf{définie positive} : il existe $P$ inversible avec}
+  \formule{{}^{t}\!P\,A\,P=I_n}
+  \formule{{}^{t}\!P\,B\,P=\begin{pmatrix}\lambda_1&&0\\&\ddots&\\0&&\lambda_n\end{pmatrix}}
+  \texte{Les $\lambda_i$ sont les racines de $\det(B-\lambda\,A)=0$ ; les colonnes de $P$, les solutions de $B\,X=\lambda\,A\,X$, normées par ${}^{t}\!X\,A\,X=1$.}
+  \texte{$P$ n'est pas orthogonale en général. Exemple, celui du dessin :}
+  \formule{A=\begin{pmatrix}2&0\\0&1\end{pmatrix},\ B=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}:\ \lambda=2,\ \tfrac12}
+  \formule{P_1=\frac{1}{\sqrt3}\begin{pmatrix}1\\-1\end{pmatrix}\qquad P_2=\frac{1}{\sqrt6}\begin{pmatrix}1\\2\end{pmatrix}}
+  \texte{En mécanique : $A$ masses, $B$ raideurs, $\lambda=\omega^2$, colonnes de $P$ : modes propres.}
+  \dessin{Mathématiques/euclidien_reduction_simultanee}
+  \voir{reduction-symetrique-reelle, reduction-simultanee, quadratique-produit-scalaire}
+  \motscles{valeurs propres généralisées, modes propres, pulsations propres, matrice de masse, raideur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadratique-courant-fischer}{Valeurs propres par minimum et maximum}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{$S$ symétrique réelle, $\lambda_1\leq\dots\leq\lambda_n$ :}
+  \colonnes{Quantité}{Formule}{Précision}
+  \ligne{Quotient de Rayleigh}{}{\mathcal R(X)=\frac{{}^{t}\!X\,S\,X}{{}^{t}\!X\,X}}{$X\neq0$}
+  \ligne{La plus petite}{}{\lambda_1=\min_{X\neq0}\mathcal R(X)}{}
+  \ligne{La plus grande}{}{\lambda_n=\max_{X\neq0}\mathcal R(X)}{}
+  \ligne{Courant-Fischer}{}{\lambda_k=\min_{\dim F=k}\ \max_{\substack{X\in F\\ X\neq0}}\mathcal R(X)}{$F$ sous-espace de $\R^n$}
+  \ligne{Entrelacement}{}{\lambda_k\leq\mu_k\leq\lambda_{k+1}}{$\mu_k$ valeurs propres de $S$ privée de sa dernière ligne et de sa dernière colonne}
+  \texte{$\mathcal R$ est stationnaire sur les vecteurs propres, et là seulement : une erreur $\varepsilon$ sur $X$ ne donne qu'une erreur en $\varepsilon^2$ sur $\lambda$.}
+  \texte{Dessin : $S=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ et $X=\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix}$.}
+  \dessin[6cm]{Mathématiques/euclidien_rayleigh}
+  \voir{reduction-rayleigh, mq-variation}
+  \motscles{Courant-Fischer, Rayleigh, minimax, entrelacement, méthode variationnelle, puissance itérée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadratique-produit-scalaire}{Tous les produits scalaires de $\R^n$}
+  \nature{propriété}
+  \texte{Un produit scalaire sur $\R^n$, c'est une matrice symétrique définie positive $S$ :}
+  \formule{\ps xy_S={}^{t}\!X\,S\,Y}
+  \texte{$s_{ij}=\ps{e_i}{e_j}_S$ : $S$ est la matrice de Gram de la base canonique. Le cercle unité devient une ellipse, et l'angle droit change :}
+  \formule{x\perp_Sy\iff{}^{t}\!X\,S\,Y=0}
+  \texte{Sur l'ellipse $q=1$, la tangente en $x$ est parallèle aux vecteurs orthogonaux à $x$ pour ce produit : directions \textbf{conjuguées}.}
+  \texte{Dessin : $s_{11}=s_{22}=1$, $s_{12}=\frac12$ ; en tireté, le cercle usuel.}
+  \dessin{Mathématiques/euclidien_cercle_unite}
+  \voir{produit-scalaire-definition, quadratique-definie-positive, gram-formules}
+  \motscles{matrice de Gram, produit scalaire à poids, diamètres conjugués, métrique, gradient conjugué}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{quadratique-definition}{Forme quadratique, forme bilinéaire symétrique}
+  \nature{définition}
+  \texte{\textbf{Forme bilinéaire symétrique} : $\varphi:E\times E\to\R$, linéaire en chaque variable, avec $\varphi(x,y)=\varphi(y,x)$. \textbf{Forme quadratique} associée : $q(x)=\varphi(x,x)$.}
+  \colonnes{Mot}{Sens}{}
+  \ligne{Positive}{}{q(x)\geq0\ \text{ pour tout }x}{}
+  \ligne{Définie positive}{}{q(x)>0\ \text{ pour tout }x\neq0_E}{}
+  \ligne{Noyau}{}{\{x\in E\mid\forall y\in E,\ \varphi(x,y)=0\}=\Ker S}{}
+  \ligne{Rang}{}{\rg q=\rg S}{}
+  \ligne{Cône isotrope}{}{\{x\in E\mid q(x)=0\}}{}
+  \texte{Le noyau est dans le cône isotrope, sans lui être égal : pour $x^2-y^2$, noyau nul, cône formé de deux droites. Ils sont égaux si $q$ est positive.}
+  \texte{Produit scalaire : forme bilinéaire symétrique définie positive.}
+  \avec{$S$ matrice de $q$ dans une base quelconque.}
+  \voir{quadratique-matrice, produit-scalaire-definition, quadratique-signature}
+  \motscles{bilinéaire, forme polaire, isotrope, dégénérée, noyau}
+  \ajout
+\end{fiche}
+
+\Rubrique{Factoriser une matrice réelle}
+
+\begin{fiche}{factorisation-tableau}{Quelle factorisation choisir}
+  \nature{formule}
+  \colonnes{Nom}{Forme}{Quand, et unicité}
+  \ligne{Spectrale}{}{S=P\,D\,{}^{t}\!P}{$S$ symétrique ; $P$ orthogonale, $D$ diagonale}
+  \ligne{Cholesky}{}{S=L\,{}^{t}\!L}{$S$ symétrique définie positive ; $L$ triangulaire inférieure, unique si $\ell_{ii}>0$}
+  \ligne{Racine carrée}{}{S=R^2}{$S$ symétrique positive ; $R$ symétrique positive, unique}
+  \ligne{QR}{}{A=Q\,R}{colonnes de $A$ libres ; ${}^{t}Q\,Q=I_p$, $R$ triangulaire supérieure, unique si $r_{jj}>0$}
+  \ligne{Polaire}{}{A=O\,S}{$A$ carrée ; $O$ orthogonale, $S=\sqrt{{}^{t}\!A\,A}$ ; $O$ unique si $A$ est inversible}
+  \ligne{Valeurs singulières}{}{A=U\,\Sigma\,{}^{t}V}{toujours ; $U$, $V$ orthogonales}
+  \texte{Système $S\,X=B$ : Cholesky. Moindres carrés : QR. Rang, bruit, compression : valeurs singulières.}
+  \voir{reduction-symetrique-reelle, factorisation-cholesky, factorisation-qr, factorisation-valeurs-singulieres, factorisation-polaire}
+  \motscles{décomposition, SVD, QR, Cholesky, calcul numérique, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{factorisation-qr}{Factorisation QR}
+  \nature{formule}
+  \texte{C'est Gram-Schmidt sur les colonnes $u_1,\dots,u_p$ de $A$, écrit en matrices :}
+  \formule{A=Q\,R\qquad r_{ij}=\begin{cases}\ps{e_i}{u_j}&\text{si }i\leq j\\0&\text{sinon}\end{cases}}
+  \texte{Colonnes de $Q$ : les $e_i$ orthonormés. Exemple de la fiche de Gram-Schmidt :}
+  \formule{\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}=\begin{pmatrix}\frac{1}{\sqrt2}&\frac{1}{\sqrt6}&-\frac{1}{\sqrt3}\\[5pt]\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}&\frac{1}{\sqrt3}\\[5pt]0&\frac{2}{\sqrt6}&\frac{1}{\sqrt3}\end{pmatrix}\begin{pmatrix}\sqrt2&\frac{1}{\sqrt2}&\frac{1}{\sqrt2}\\[5pt]0&\sqrt{\frac32}&\frac{1}{\sqrt6}\\[5pt]0&0&\frac{2}{\sqrt3}\end{pmatrix}}
+  \texte{Moindres carrés, sans former ${}^{t}\!A\,A$ :}
+  \formule{R\,X={}^{t}Q\,B}
+  \texte{$A$ carrée : $\abs{\det A}=\prod_{j=1}^{n}r_{jj}$, ici $2$.}
+  \condition{colonnes de $A$ libres ; $r_{jj}>0$.}
+  \voir{gram-schmidt, systeme-moindres-carres, moindres-carres-ponderes, isometrie-vecteur-sur-vecteur}
+  \motscles{orthonormalisation, triangulaire supérieure, moindres carrés, algorithme QR}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{factorisation-cholesky}{Factorisation de Cholesky}
+  \nature{formule}
+  \texte{$S=L\,{}^{t}\!L$, colonne après colonne :}
+  \formule{\ell_{jj}=\sqrt{s_{jj}-\sum_{k=1}^{j-1}\ell_{jk}^2}}
+  \formule{\ell_{ij}=\frac{1}{\ell_{jj}}\left(s_{ij}-\sum_{k=1}^{j-1}\ell_{ik}\,\ell_{jk}\right)\qquad i>j}
+  \formule{\begin{pmatrix}4&2&-2\\2&5&3\\-2&3&6\end{pmatrix}=\begin{pmatrix}2&0&0\\1&2&0\\-1&2&1\end{pmatrix}\begin{pmatrix}2&1&-1\\0&2&2\\0&0&1\end{pmatrix}}
+  \texte{Si une racine porte sur un nombre négatif ou nul, $S$ n'est pas définie positive : c'est le test le plus rapide.}
+  \texte{$S\,X=B$ : résoudre $L\,Y=B$ en descendant, puis ${}^{t}\!L\,X=Y$ en remontant. Environ $\frac{n^3}{3}$ opérations, moitié moins que le pivot. $\det S=\prod_{j=1}^{n}\ell_{jj}^2$.}
+  \condition{$S$ symétrique réelle définie positive.}
+  \voir{quadratique-definie-positive, factorisation-tableau, systeme-pivot-de-gauss}
+  \motscles{triangulaire inférieure, système linéaire, racine, covariance, simulation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{factorisation-valeurs-singulieres}{Valeurs singulières}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Vrai pour toute matrice réelle $A$, carrée ou non :}
+  \colonnes{Quantité}{Formule}{Remarque}
+  \ligne{Factorisation}{}{A=U\,\Sigma\,{}^{t}V=\sum_{i=1}^{r}\sigma_i\,U_i\,{}^{t}V_i}{$r=\rg A$, $\sigma_1\geq\dots\geq\sigma_r>0$ ; $U$, $V$ orthogonales}
+  \ligne{Valeurs singulières}{}{\sigma_i=\sqrt{\lambda_i({}^{t}\!A\,A)}}{$V_i$ vecteurs propres de ${}^{t}\!A\,A$}
+  \ligne{Vecteurs à droite}{}{A\,V_i=\sigma_i\,U_i}{}
+  \ligne{Vecteurs à gauche}{}{{}^{t}\!A\,U_i=\sigma_i\,V_i}{}
+  \texte{Dessin, $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ : une rotation, un étirement selon les axes, une rotation. $\sigma_1=\frac{\sqrt5+1}{2}$, $\sigma_2=\frac{\sqrt5-1}{2}$, alors que la seule valeur propre est $1$.}
+  \avec{${}^{t}\!V$ d'abord, $U$ en dernier ; $U$ ou $V$ peut aussi renverser l'orientation.}
+  \dessin[13cm]{Mathématiques/euclidien_valeurs_singulieres}
+  \voir{valeurs-singulieres-usages, matrice-ata, factorisation-polaire}
+  \motscles{SVD, vecteurs singuliers, étirement, ellipse, rang}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{valeurs-singulieres-usages}{Norme, conditionnement, pseudo-inverse}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Ce que donnent les valeurs singulières $\sigma_1\geq\dots\geq\sigma_r>0$ de $A$ :}
+  \colonnes{Quantité}{Formule}{Remarque}
+  \ligne{Norme d'opérateur}{}{\max_{X\neq0}\frac{\norme{A\,X}}{\norme X}=\sigma_1}{étirement le plus fort}
+  \ligne{Norme de Frobenius}{}{\sqrt{\sum_{i,j}a_{ij}^2}=\sqrt{\sum_{i=1}^{r}\sigma_i^2}}{}
+  \ligne{Déterminant}{}{\abs{\det A}=\prod_{i=1}^{n}\sigma_i}{$A$ carrée inversible}
+  \ligne{Conditionnement}{}{\kappa=\frac{\sigma_1}{\sigma_n}}{$A$ carrée inversible, $A\,X=B$ : l'erreur relative sur $X$ vaut au plus $\kappa$ fois celle sur $B$}
+  \ligne{Pseudo-inverse}{}{A^{+}=\sum_{i=1}^{r}\frac{1}{\sigma_i}\,V_i\,{}^{t}U_i}{$A^{+}B$ : moindres carrés, solution de norme minimale}
+  \ligne{Meilleure approximation de rang $k$}{}{A_k=\sum_{i=1}^{k}\sigma_i\,U_i\,{}^{t}V_i}{$k<r$ ; écart $\sigma_{k+1}$ en norme d'opérateur, Eckart-Young}
+  \texte{Ordre de grandeur : $\kappa=10^6$ fait perdre environ six chiffres sur les seize du calcul ordinaire. Former ${}^{t}\!A\,A$ élève $\kappa$ au carré.}
+  \voir{factorisation-valeurs-singulieres, moindres-carres-ponderes, systeme-moindres-carres}
+  \motscles{SVD, conditionnement, Moore-Penrose, erreur relative, analyse en composantes principales, compression, norme matricielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{factorisation-polaire}{Décomposition polaire}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Toute matrice carrée réelle est un étirement selon des axes orthogonaux, suivi d'une isométrie, comme $z=\e^{\ii\theta}\,\abs z$ pour un nombre complexe :}
+  \colonnes{Quantité}{Formule}{Précision}
+  \ligne{Décomposition}{}{A=O\,S}{$O$ orthogonale, $S$ symétrique positive}
+  \ligne{Étirement}{}{S=\sqrt{{}^{t}\!A\,A}=V\,\Sigma\,{}^{t}V}{unique}
+  \ligne{Isométrie}{}{O=A\,S^{-1}=U\,{}^{t}V}{$A$ inversible, $O$ est alors unique}
+  \texte{$O$ est la matrice orthogonale la plus proche de $A$. En mécanique des milieux continus, $S$ est la déformation, $O$ la rotation. Exemple et dessin, le cisaillement, où $O$ tourne de $-26{,}6^{\circ}$ :}
+  \formule{\begin{pmatrix}1&1\\0&1\end{pmatrix}=\frac{1}{\sqrt5}\begin{pmatrix}2&1\\-1&2\end{pmatrix}\times\frac{1}{\sqrt5}\begin{pmatrix}2&1\\1&3\end{pmatrix}}
+  \avec{$A=U\,\Sigma\,{}^{t}V$ factorisation en valeurs singulières.}
+  \dessin[11cm]{Mathématiques/euclidien_polaire}
+  \voir{factorisation-valeurs-singulieres, reduction-technique-racine-carree, milieux-grandes-deformations}
+  \motscles{étirement, rotation, cisaillement, déformation, orthogonale la plus proche, Procuste}
+  \ajout
+\end{fiche}
+
+\Rubrique{Matrice de Gram, volumes}
+
+\begin{fiche}{gram-formules}{Matrice de Gram, volumes et distances}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{Condition}
+  \ligne{Matrice de Gram}{}{G=\bigl(\ps{u_i}{u_j}\bigr)_{1\leq i,j\leq p}={}^{t}\!A\,A}{$A$ : colonnes des $u_j$ en base orthonormée}
+  \ligne{Produit scalaire, base quelconque}{}{\ps xy={}^{t}\!X\,G\,Y}{$(u_1,\dots,u_n)$ base, $X$ et $Y$ coordonnées dans cette base}
+  \ligne{Signe}{}{\det G\geq0}{nul si et seulement si la famille est liée}
+  \ligne{Volume de dimension $p$}{}{\sqrt{\det G}}{parallélépipède bâti sur $u_1,\dots,u_p$}
+  \ligne{Aire d'un parallélogramme}{}{\sqrt{\norme{u_1}^2\,\norme{u_2}^2-\ps{u_1}{u_2}^2}}{en toute dimension}
+  \ligne{Autant de vecteurs que la dimension}{}{\sqrt{\det G}=\abs{\det A}}{$p=n$}
+  \ligne{Distance à un sous-espace}{}{d(x,F)^2=\frac{\det G(u_1,\dots,u_p,x)}{\det G(u_1,\dots,u_p)}}{$(u_1,\dots,u_p)$ base de $F$}
+  \texte{La distance sans chercher le projeté. Exemple, $t^2$ et les $a\,t+b$ sur $[0\,;1]$ :}
+  \formule{d^2=\frac{\begin{vmatrix}1&\frac12&\frac13\\[3pt]\frac12&\frac13&\frac14\\[3pt]\frac13&\frac14&\frac15\end{vmatrix}}{\begin{vmatrix}1&\frac12\\[3pt]\frac12&\frac13\end{vmatrix}}=\frac{1/2160}{1/12}=\frac{1}{180}}
+  \dessin[4.4cm]{Mathématiques/euclidien_gram}
+  \voir{projection-orthogonale, technique-distance-sous-espace, matrice-ata, determinant-volume}
+  \motscles{déterminant de Gram, parallélépipède, base fois hauteur, matrice de Hilbert, base oblique, tenseur métrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gram-hadamard}{Inégalité de Hadamard}
+  \nature{théorème}
+  \texte{À longueurs données, le volume est le plus grand quand les vecteurs sont orthogonaux.}
+  \colonnes{Donnée}{Majoration}{Égalité}
+  \ligne{Vecteurs $u_1,\dots,u_n$}{}{\abs{\det(u_1,\dots,u_n)}\leq\prod_{i=1}^{n}\norme{u_i}}{vecteurs orthogonaux, ou l'un est nul}
+  \ligne{Coefficients bornés, $\abs{m_{ij}}\leq1$}{}{\abs{\det M}\leq n^{n/2}}{coefficients $\pm1$ et colonnes orthogonales}
+  \ligne{$S$ symétrique positive}{}{\det S\leq\prod_{i=1}^{n}s_{ii}}{$S$ diagonale, ou un $s_{ii}$ nul}
+  \avec{déterminant dans une base orthonormée. Dessin : mêmes longueurs, volumes $1{,}89$ et $1{,}25$.}
+  \dessin[8cm]{Mathématiques/euclidien_hadamard}
+  \voir{gram-formules, determinant-volume}
+  \motscles{majorer un déterminant, volume maximal, parallélépipède}
+  \ajout
+\end{fiche}
+
+\Rubrique{Espaces hermitiens}
+
+\begin{fiche}{hermitien-formules}{Produit scalaire complexe}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Quantité}{Formule}{Condition}
+  \ligne{Dans $\C^n$}{}{\ps xy=\sum_{i=1}^{n}\overline{x_i}\,y_i={}^{t}\overline X\,Y}{}
+  \ligne{Fonctions}{}{\ps fg=\int_a^b\overline{f(t)}\,g(t)\,\dd t}{continues, $a<b$}
+  \ligne{Symétrie hermitienne}{}{\ps yx=\overline{\ps xy}}{}
+  \ligne{Facteurs}{}{\ps{\lambda\,x}{\mu\,y}=\overline\lambda\,\mu\,\ps xy}{$\lambda$, $\mu\in\C$}
+  \ligne{Coordonnées}{}{x=\sum_{i=1}^{n}\ps{e_i}x\,e_i}{base orthonormée}
+  \ligne{Carré d'une somme}{}{\norme{x+y}^2=\norme x^2+\norme y^2+2\operatorname{Re}\ps xy}{}
+  \ligne{Polarisation}{}{\ps xy=\frac14\sum_{k=0}^{3}\ii^{-k}\,\norme{x+\ii^k\,y}^2}{}
+  \ligne{Cauchy-Schwarz}{}{\abs{\ps xy}\leq\norme x\,\norme y}{égalité si et seulement si $x$ et $y$ sont liés}
+  \texte{Piège : $\norme{x+y}^2=\norme x^2+\norme y^2$ ne prouve plus l'orthogonalité, seulement que $\ps xy$ est imaginaire pur.}
+  \texte{Piège : linéaire à droite ici, comme en physique ; certains livres prennent la gauche, tout est alors conjugué.}
+  \voir{hermitien-dictionnaire, produit-scalaire-formules, mq-dirac}
+  \motscles{hermitien, sesquilinéaire, conjugué, Pythagore complexe, bra-ket, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-dictionnaire}{Du réel au complexe}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{l|l}\text{Réel, espace euclidien}&\text{Complexe, espace hermitien}\\ \hline
+    \text{transposée }{}^{t}\!A&\text{adjointe }A^{*}={}^{t}\overline A\\
+    \text{symétrique, }{}^{t}S=S&\text{hermitienne, }H^{*}=H\\
+    \text{antisymétrique, }{}^{t}\!A=-A&\text{anti-hermitienne, }A^{*}=-A\text{, soit }A=\ii H\\
+    \text{orthogonale, }{}^{t}O\,O=I_n&\text{unitaire, }U^{*}\,U=I_n\\
+    \det O=\pm1&\abs{\det U}=1\\
+    \text{forme quadratique }{}^{t}\!X\,S\,X&\text{forme hermitienne }X^{*}H\,X\text{, réelle}\\
+    S=P\,D\,{}^{t}\!P&H=U\,D\,U^{*}\\
+    \mathrm{O}_n(\R)\text{, }n(n-1)/2\text{ paramètres}&\mathrm{U}_n\text{, }n^2\text{ paramètres réels}\\
+    \mathrm{SO}_n(\R)\text{, }n(n-1)/2\text{ paramètres}&\mathrm{SU}_n\text{, }n^2-1\text{ paramètres réels}\end{array}}
+  \texte{Une différence : si $\ps x{f(x)}=0$ pour tout $x$, alors $f=0$ dans le cas complexe ; dans le cas réel, $f$ est seulement antisymétrique, comme le quart de tour du plan.}
+  \voir{matrice-hermitienne-unitaire, euclidien-dictionnaire, hermitien-spectral}
+  \motscles{hermitienne, unitaire, adjointe, SU(2), groupe unitaire, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-spectral}{Théorème spectral complexe}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Une matrice complexe $M$ est diagonalisable en base orthonormée, $M=U\,D\,U^{*}$ avec $U$ unitaire, si et seulement si elle est \textbf{normale} :}
+  \formule{M\,M^{*}=M^{*}M}
+  \colonnes{Matrice normale}{Condition}{Valeurs propres}
+  \ligne{Hermitienne}{}{H^{*}=H}{réelles}
+  \ligne{Anti-hermitienne}{}{A^{*}=-A}{imaginaires pures ou nulles}
+  \ligne{Unitaire}{}{U^{*}\,U=I_n}{de module $1$}
+  \texte{Pour $M$ quelconque : $M=U\,T\,U^{*}$ avec $T$ triangulaire supérieure (Schur). Toute unitaire s'écrit $\e^{\ii H}$, $H$ hermitienne.}
+  \texte{Dessin : place des valeurs propres dans le plan complexe ; pour une matrice réelle, lire symétrique, antisymétrique, orthogonale. Exemple, matrice de Pauli :}
+  \formule{\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}:\quad\lambda=\pm1,\quad\frac{1}{\sqrt2}\begin{pmatrix}1\\\pm\ii\end{pmatrix}}
+  \dessin[6.4cm]{Mathématiques/euclidien_spectres}
+  \voir{reduction-symetrique-reelle, hermitien-dictionnaire, mq-observable}
+  \motscles{matrice normale, Schur, unitairement diagonalisable, observable, Pauli}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-definition}{Espace hermitien}
+  \nature{définition}
+  \niveau{L3}
+  \texte{\textbf{Produit scalaire complexe} : $\ps xy\in\C$, linéaire à droite, avec $\ps yx=\overline{\ps xy}$ et $\ps xx>0$ pour $x\neq0_E$. À gauche, il est donc antilinéaire.}
+  \texte{\textbf{Préhilbertien complexe} : espace vectoriel complexe muni d'un tel produit. \textbf{Hermitien} : de dimension finie.}
+  \texte{\textbf{De Hilbert}, réel ou complexe : préhilbertien complet, où toute suite de Cauchy converge. En dimension finie, c'est toujours le cas ; les fonctions de carré intégrable, $L^2$, en sont l'exemple de dimension infinie.}
+  \voir{produit-scalaire-definition, prehilbertien-dimension-infinie, ortho-famille-complete}
+  \motscles{sesquilinéaire, Hilbert, complet, L2, antilinéaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Projections, formes linéaires, dimension infinie}
+
+\begin{fiche}{moindres-carres-ponderes}{Moindres carrés pondérés, régularisés, contraints}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Trouver $X$ qui approche $A\,X=B$, système de $n$ équations à $p$ inconnues :}
+  \colonnes{Cas}{À résoudre}{Quand}
+  \ligne{Pondérés}{}{{}^{t}\!A\,W\,A\,X={}^{t}\!A\,W\,B}{mesures $b_i$ d'incertitudes $u_i$ inégales : $W$ diagonale, $w_{ii}=1/u_i^2$}
+  \ligne{Mesures corrélées}{}{\text{même équation, }W=K^{-1}}{$K$ matrice de covariance des $b_i$}
+  \ligne{Incertitudes sur $X$}{}{\bigl({}^{t}\!A\,W\,A\bigr)^{-1}}{matrice de covariance de $X$ ; diagonale : carrés des incertitudes}
+  \ligne{Régularisés, Tikhonov}{}{\bigl({}^{t}\!A\,A+\mu\,I_p\bigr)\,X={}^{t}\!A\,B}{colonnes presque liées ; minimise $\norme{A\,X-B}^2+\mu\,\norme X^2$, $\mu>0$}
+  \ligne{Par les valeurs singulières}{}{X=\sum_{i=1}^{r}\frac{\sigma_i}{\sigma_i^2+\mu}\,\bigl({}^{t}U_i\,B\bigr)\,V_i}{régularisés ; $\mu\to0$ : pseudo-inverse}
+  \ligne{Contrainte $C\,X=D$}{}{\begin{pmatrix}{}^{t}\!A\,A&{}^{t}C\\ C&0\end{pmatrix}\begin{pmatrix}X\\ \Lambda\end{pmatrix}=\begin{pmatrix}{}^{t}\!A\,B\\ D\end{pmatrix}}{$\Lambda$ multiplicateurs de Lagrange}
+  \texte{Pondérer, c'est encore projeter $B$ sur l'espace des colonnes de $A$, pour le produit scalaire ${}^{t}\!X\,W\,Y$.}
+  \texte{Dessin, droite $y=a\,x+b$, colonnes de $A$ : les $x_i$ et des $1$. Avec les poids, les trois mesures incertaines ne tirent plus la droite : $a=0{,}52\pm0{,}05$ au lieu de $0{,}75$.}
+  \condition{colonnes de $A$ libres, sauf pour les régularisés ; lignes de $C$ libres.}
+  \dessin[7.4cm]{Mathématiques/euclidien_moindres_carres_ponderes}
+  \voir{systeme-moindres-carres, covariance-regression, projection-orthogonale, factorisation-valeurs-singulieres}
+  \motscles{ajustement, barres d'erreur, poids, ridge, Tikhonov, contrainte, incertitude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{riesz-forme-lineaire}{Une forme linéaire est un produit scalaire}
+  \nature{théorème}
+  \texte{Pour toute forme linéaire $\varphi$ sur $E$ euclidien, il existe un seul vecteur $a$ tel que}
+  \formule{\forall x\in E\quad\varphi(x)=\ps ax}
+  \formule{a=\sum_{i=1}^{n}\varphi(e_i)\,e_i}
+  \texte{Les hyperplans $\varphi=\text{constante}$ sont orthogonaux à $a$. Dessin : $x$ sur l'hyperplan $\varphi=1$, donc $\ps ax=1$.}
+  \colonnes{Forme linéaire}{Vecteur associé}{}
+  \ligne{Différentielle $h\mapsto\dd f(h)$}{}{\grad f}{}
+  \ligne{Produit mixte $\vv w\mapsto[\vv u,\vv v,\vv w]$}{}{\vv u\wedge\vv v}{}
+  \ligne{Matrices, $M\mapsto\tr(A\,M)$}{}{{}^{t}\!A\quad\text{pour }\ps MN=\tr({}^{t}\!M\,N)}{}
+  \condition{$(e_1,\dots,e_n)$ base orthonormée. Dimension infinie : vrai dans un espace de Hilbert, pour $\varphi$ continue.}
+  \dessin[6.4cm]{Mathématiques/euclidien_riesz}
+  \voir{orthogonal-sous-espace, espace-produit-mixte, prehilbertien-dimension-infinie}
+  \motscles{Riesz, représentation, vecteur normal, gradient, dual, hyperplan}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{projection-convexe}{Projection sur un convexe fermé}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{$C$ convexe fermé non vide : chaque $x$ a un seul point $p(x)$ de $C$ à la distance minimale. On le reconnaît à l'angle :}
+  \formule{\forall y\in C\quad\ps{x-p(x)}{y-p(x)}\leq0}
+  \texte{La projection rapproche les points :}
+  \formule{\norme{p(x)-p(x')}\leq\norme{x-x'}}
+  \texte{Si $C$ est un sous-espace, l'angle est droit : c'est la projection orthogonale. Non convexe, le point le plus proche peut ne pas être unique ; non fermé, ne pas exister.}
+  \condition{dans un espace euclidien, ou de Hilbert.}
+  \dessin{Mathématiques/euclidien_projection_convexe}
+  \voir{projection-orthogonale, prehilbertien-dimension-infinie}
+  \motscles{Hilbert, angle obtus, distance à un convexe, optimisation, contrainte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{projecteur-orthogonal-critere}{Projection orthogonale ou oblique ?}
+  \nature{propriété}
+  \texte{$p$ projecteur, $s$ symétrie, d'un espace euclidien :}
+  \formule{p\ \text{orthogonal}\iff p^{*}=p\iff\forall x\ \ \norme{p(x)}\leq\norme x}
+  \formule{s\ \text{orthogonale}\iff s^{*}=s\iff s\ \text{est une isométrie}}
+  \texte{Sur la matrice en base orthonormée : $M^2=M$ dit projecteur, ${}^{t}\!M=M$ dit orthogonal. Oblique, elle peut allonger.}
+  \dessin[8cm]{Mathématiques/euclidien_projecteur_oblique}
+  \voir{projection-orthogonale, projecteur-caracterisation, euclidien-dictionnaire}
+  \motscles{projecteur orthogonal, matrice symétrique, oblique, critère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{norme-euclidienne-critere}{Une norme vient-elle d'un produit scalaire ?}
+  \nature{théorème}
+  \texte{Si et seulement si elle vérifie l'identité du parallélogramme (Jordan-von Neumann) :}
+  \formule{\norme{x+y}^2+\norme{x-y}^2=2\,\norme x^2+2\,\norme y^2}
+  \texte{Le produit scalaire est alors donné par la polarisation. Un contre-exemple suffit pour dire non ; avec $x=(1\,;0)$ et $y=(0\,;1)$ :}
+  \colonnes{Norme de $\R^2$}{Côté gauche}{Côté droit}
+  \ligne{Norme euclidienne}{\norme{\cdot}_2}{2+2=4}{$2+2=4$, égaux}
+  \ligne{Norme infinie}{\norme{\cdot}_\infty}{1+1=2}{$2+2=4$, non}
+  \ligne{Norme 1}{\norme{\cdot}_1}{4+4=8}{$2+2=4$, non}
+  \dessin[5.4cm]{Mathématiques/euclidien_parallelogramme}
+  \voir{produit-scalaire-formules, variables-normes}
+  \motscles{parallélogramme, diagonales, norme infinie, norme 1, Fréchet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{prehilbertien-dimension-infinie}{Ce qui change en dimension infinie}
+  \nature{propriété}
+  \niveau{L3}
+  \colonnes{Énoncé}{Vrai en dimension finie}{En dimension infinie}
+  \ligne{Supplémentaire}{}{E=F\oplus F^{\perp}}{si $F$ est de dimension finie, ou complet}
+  \ligne{Double orthogonal}{}{(F^{\perp})^{\perp}=F}{de même ; dans un Hilbert, $(F^{\perp})^{\perp}=\overline F$}
+  \ligne{Formes linéaires}{}{\varphi=\ps a\cdot}{$\varphi$ continue, espace complet}
+  \ligne{Adjoint}{}{f^{*}\ \text{existe}}{$f$ continue, espace complet}
+  \ligne{Suites bornées}{}{\text{une suite extraite converge}}{faux : $\norme{e_i-e_j}=\sqrt2$}
+  \ligne{Base orthonormée}{}{x=\sum_{i=1}^{n}\ps{e_i}x\,e_i}{base hilbertienne, somme infinie}
+  \texte{Exemple : dans $\mathcal C^0([0\,;1])$ avec $\ps fg=\int_0^1f\,g$, prendre pour $F$ les polynômes. $F^{\perp}=\{0\}$ par le théorème de Weierstrass, et pourtant $F\neq E$.}
+  \texte{Autre exemple : aucun polynôme $A$ ne donne $P(0)=\int_0^1A\,P$ pour tout $P$ ; essayer $P=X^2A$.}
+  \voir{orthogonal-sous-espace, ortho-famille-complete, ortho-parseval, riesz-forme-lineaire}
+  \motscles{Hilbert, complet, dense, contre-exemple, base hilbertienne}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques classiques}
+
+\begin{fiche}{technique-montrer-produit-scalaire}{Montrer qu'on a un produit scalaire}
+  \nature{méthode}
+  \texte{\textbf{1.} Symétrie. \textbf{2.} Linéarité à droite ; la gauche suit. \textbf{3.} $\ps xx\geq0$. \textbf{4.} $\ps xx=0$ entraîne $x=0_E$ : le seul point qui demande une idée.}
+  \colonnes{Produit}{Pourquoi $\ps xx=0$ donne $x=0_E$}{}
+  \ligne{Intégrale}{\int_a^bf\,g}{f^2\text{ continue, positive, d'intégrale nulle : }f=0}{}
+  \ligne{Polynômes, intégrale}{\int_a^bP\,Q}{P\text{ nul sur }[a\,;b]\text{ a une infinité de racines}}{}
+  \ligne{Polynômes, points}{\sum_{k=0}^{n}P(a_k)\,Q(a_k)}{P\text{ de degré }\leq n\text{ a }n+1\text{ racines}}{}
+  \ligne{Dérivées}{f(0)\,g(0)+\int_0^1f'g'}{f'=0\text{ et }f(0)=0}{}
+  \ligne{Matrices}{\tr({}^{t}\!A\,B)}{\sum_{i,j}a_{ij}^2=0}{}
+  \condition{$f$, $g$ continues, ou de classe $\mathcal C^1$ pour les dérivées ; $a<b$ ; $a_0,\dots,a_n$ tous différents, $P$ et $Q$ dans $\R_n[X]$.}
+  \voir{produit-scalaire-definition, quadratique-definie-positive}
+  \motscles{définie positive, vérifier, polynômes, continuité, exercice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-cauchy-schwarz-sommes}{Majorer une somme par Cauchy-Schwarz}
+  \nature{méthode}
+  \texte{Écrire le terme comme un produit, puis choisir les deux vecteurs :}
+  \formule{\left(\sum_{i=1}^{n}x_i\,y_i\right)^2\leq\sum_{i=1}^{n}x_i^2\;\sum_{i=1}^{n}y_i^2}
+  \colonnes{Choix}{Résultat}{Condition}
+  \ligne{$y_i=1$}{y_i=1}{\left(\sum_{i=1}^{n}x_i\right)^2\leq n\sum_{i=1}^{n}x_i^2}{}
+  \ligne{$\sqrt{x_i}$ et $1/\sqrt{x_i}$}{\sqrt{x_i},\ \tfrac{1}{\sqrt{x_i}}}{n^2\leq\sum_{i=1}^{n}x_i\;\sum_{i=1}^{n}\frac{1}{x_i}}{$x_i>0$}
+  \ligne{Poids}{\sqrt{a_i}\,x_i,\ \tfrac{y_i}{\sqrt{a_i}}}{\left(\sum_{i=1}^{n}x_i\,y_i\right)^2\leq\sum_{i=1}^{n}a_i\,x_i^2\;\sum_{i=1}^{n}\frac{y_i^2}{a_i}}{$a_i>0$}
+  \ligne{Maximum sur une sphère}{(a,b,c)}{\max_{x^2+y^2+z^2=R^2}(a\,x+b\,y+c\,z)=R\sqrt{a^2+b^2+c^2}}{sans dériver}
+  \texte{Égalité quand les deux vecteurs sont liés : c'est là qu'est l'extremum. Pour la sphère, $(x,y,z)$ proportionnel à $(a,b,c)$, de même sens.}
+  \voir{produit-scalaire-formules, integrale-cauchy-schwarz, variables-exemple-lagrange}
+  \motscles{inégalité, moyenne quadratique, moyenne harmonique, extremum, cas d'égalité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-base-orthonormee-propre}{Diagonaliser en base orthonormée}
+  \nature{méthode}
+  \texte{\textbf{1.} Valeurs propres de $S$. \textbf{2.} Une base de chaque sous-espace propre. \textbf{3.} Gram-Schmidt \textbf{à l'intérieur} de chacun ; d'un sous-espace à l'autre, l'orthogonalité est acquise. \textbf{4.} Diviser par les normes : $P^{-1}={}^{t}\!P$, rien à inverser.}
+  \formule{S=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}\qquad\Sp S=\{4,1\},\ \ 1\ \text{double}}
+  \formule{P_1=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}\quad P_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix}}
+  \formule{P_3=\frac{1}{\sqrt6}\begin{pmatrix}1\\1\\-2\end{pmatrix}}
+  \texte{En dimension $3$, le dernier vecteur s'obtient par $\vv{P_1}\wedge\vv{P_2}$, au signe près. Contrôle : trace, $4+1+1=6$.}
+  \dessin{Mathématiques/euclidien_axes_propres}
+  \voir{reduction-symetrique-reelle, gram-schmidt, reduction-diagonaliser-methode}
+  \motscles{matrice symétrique, matrice de passage orthogonale, axes principaux, valeur propre double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-isometrie-espace}{Reconnaître une isométrie de l'espace}
+  \nature{méthode}
+  \texte{\textbf{1.} Colonnes unitaires et orthogonales : isométrie. \textbf{2.} $C_1\wedge C_2=C_3$ : $\det M=1$ ; $C_1\wedge C_2=-C_3$ : $\det M=-1$. Un seul coefficient suffit pour trancher.}
+  \texte{\textbf{3.} $M$ symétrique : la trace dit tout. \textbf{4.} Sinon, $\det M=1$ : lire l'angle et l'axe. \textbf{5.} $\det M=-1$ : le faire pour $-M$, qui est une rotation d'angle $\theta'$ ; $M$ est l'antirotation de même axe, d'angle $\theta'+\pi$.}
+  \formule{M=\frac13\begin{pmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{pmatrix}:\quad{}^{t}\!M=M,\quad\tr M=1}
+  \texte{Réflexion ; son plan est l'ensemble des solutions de $M\,X=X$ : $x+y+z=0$.}
+  \formule{M=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&-1\end{pmatrix}:\quad\det M=-1,\quad\tr M=-1}
+  \texte{Antirotation d'axe $(Oz)$ et d'angle $\frac\pi2$ : $\cos\theta=\frac{\tr M+1}{2}=0$.}
+  \voir{isometrie-espace-classification, rotation-lire-axe-angle, espace-rotation-angle-axe}
+  \motscles{nature d'une transformation, matrice orthogonale, déterminant, trace, exercice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-reduction-gauss}{Réduction de Gauss en carrés}
+  \nature{méthode}
+  \texte{Faire disparaître une variable à chaque étape :}
+  \colonnes{Il reste}{Écrire}{}
+  \ligne{Un carré $a\,x^2$}{a\,x^2+x\,\ell}{a\left(x+\frac{\ell}{2a}\right)^2-\frac{\ell^2}{4a}}{}
+  \ligne{Un produit $a\,x\,y$}{a\,xy+x\,\ell+y\,\ell'}{a\left(x+\frac{\ell'}{a}\right)\left(y+\frac{\ell}{a}\right)-\frac{\ell\,\ell'}{a}}{}
+  \ligne{Produit en carrés}{A\,B}{\frac14(A+B)^2-\frac14(A-B)^2}{}
+  \texte{Exemples :}
+  \formule{x^2+2y^2-z^2+2xy+4xz=(x+y+2z)^2+(y-2z)^2-9z^2}
+  \formule{xy+yz+zx=\frac14(x+y+2z)^2-\frac14(x-y)^2-z^2}
+  \texte{Signatures $(2,1)$ et $(1,2)$. Les formes obtenues sont indépendantes : rang et signature se lisent aussitôt. Ce ne sont pas des axes orthogonaux : pour cela, diagonaliser.}
+  \avec{$\ell$ et $\ell'$ sans $x$, ni $y$ dans le second cas ; $a\neq0$.}
+  \voir{quadratique-signature, quadratique-definie-positive, technique-base-orthonormee-propre}
+  \motscles{somme de carrés, compléter le carré, signature, rang, forme quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-calculer-adjoint}{Trouver un adjoint}
+  \nature{méthode}
+  \texte{Partir de $\ps{f(x)}y$ et faire passer $f$ de l'autre côté, sans matrice.}
+  \colonnes{Application}{Adjoint}{Pourquoi}
+  \ligne{Un produit de matrices}{M\mapsto A\,M}{M\mapsto{}^{t}\!A\,M}{$\ps MN=\tr({}^{t}\!M\,N)$}
+  \ligne{Transposition}{M\mapsto{}^{t}\!M}{\text{elle-même}}{$\tr(M\,N)=\tr(N\,M)$}
+  \ligne{Rang 1}{x\mapsto\ps ax\,b}{x\mapsto\ps bx\,a}{}
+  \ligne{Produit vectoriel}{\vv u\mapsto\vv\omega\wedge\vv u}{\vv u\mapsto-\vv\omega\wedge\vv u}{produit mixte}
+  \ligne{Dérivation}{f\mapsto f'}{f\mapsto-f'}{par parties, le crochet est nul}
+  \ligne{Dérivée seconde}{f\mapsto f''}{\text{elle-même}}{deux fois par parties}
+  \condition{pour les deux dérivations, fonctions de classe $\mathcal C^\infty$ et périodiques, produit scalaire $\int f\,g$ sur une période.}
+  \texte{$-f''$ est même positif : $\ps f{-f''}=\int f'^2\geq0$. D'où les valeurs propres réelles, positives ou nulles, des modes d'une corde.}
+  \voir{adjoint-formules, ortho-sturm-liouville}
+  \motscles{intégration par parties, opérateur, symétrique, exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-produit-scalaire-soi}{Faire le produit scalaire avec $X$ lui-même}
+  \nature{méthode}
+  \texte{Une égalité matricielle, multipliée à gauche par ${}^{t}\!X$, devient une égalité de nombres.}
+  \colonnes{On part de}{On obtient}{Conclusion}
+  \ligne{Noyau de tAA}{{}^{t}\!A\,A\,X=0}{\norme{A\,X}^2=0}{$A\,X=0$}
+  \ligne{Antisymétrique}{{}^{t}\!A=-A}{{}^{t}\!X\,A\,X=0}{seule valeur propre réelle possible : $0$ ; $I_n+A$ inversible}
+  \ligne{Isométrie}{M\,X=\lambda\,X}{\norme X^2=\lambda^2\,\norme X^2}{$\lambda=\pm1$}
+  \ligne{Positive}{S\,X=\lambda\,X}{\lambda\,\norme X^2={}^{t}\!X\,S\,X\geq0}{$\lambda\geq0$}
+  \ligne{Symétrique, deux vecteurs propres}{S\,X=\lambda\,X,\ S\,Y=\mu\,Y}{(\lambda-\mu)\,\ps XY=0}{orthogonaux si $\lambda\neq\mu$}
+  \condition{matrices et colonnes réelles, $X\neq0$ dans les lignes de valeurs propres.}
+  \voir{matrice-ata, matrice-orthogonale-usuelles, reduction-spectres-usuels}
+  \motscles{noyau, valeur propre réelle, astuce, norme au carré, exercice}
+  \ajout
+\end{fiche}
