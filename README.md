@@ -51,6 +51,10 @@ Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `pyth
 | `android` | l'enveloppe Android, sans aucune permission |
 | `tools`, `tests` | construction et essais |
 
+## L'ensemble
+
+Mordicus a été monté avec des agents de code, selon un manuel que j'ai écrit au fur et à mesure : [*Conduite agentique*](https://github.com/luyi-louis/conduite-agentique), un livre gratuit. Le même manuel a servi à d'autres projets, à disposition eux aussi : les calculs du labo sur le téléphone, des simulateurs de fibres optiques, une banque de dessins, la recherche dans tous ses PDF. [La liste est là](https://github.com/luyi-louis/conduite-agentique#ce-quil-a-servi-à-faire).
+
 ## Licence
 
 L'application, les fiches, le livre et les dessins sont sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
