@@ -1,0 +1,434 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Physique}{Optique}{Fibres optiques}
+
+\Rubrique{Guidage et modes}
+
+\begin{fiche}{fibre-frequence-normalisee}{Fréquence normalisée, fibre monomode}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Fréquence normalisée}{}{V=\frac{2\pi\,a}{\lambda_0}\,\sqrt{n_1^2-n_2^2}=\frac{2\pi\,a\,\mathrm{ON}}{\lambda_0}}{}
+  \ligne{Écart relatif d'indice}{}{\Delta=\frac{n_1^2-n_2^2}{2\,n_1^2}\simeq\frac{n_1-n_2}{n_1}\qquad\mathrm{ON}=n_1\sqrt{2\Delta}}{}
+  \ligne{Condition monomode}{}{V<2{,}405}{}
+  \ligne{Longueur d'onde de coupure}{}{\lambda_c=\frac{2\pi\,a\,\mathrm{ON}}{2{,}405}}{}
+  \ligne{Constante normalisée}{}{b=\frac{n_{\mathrm{eff}}^2-n_2^2}{n_1^2-n_2^2}}{}
+  \ligne{Mode fondamental}{}{b\simeq\left(1{,}1428-\frac{0{,}996}{V}\right)^2}{}
+  \ligne{Nombre de modes, V grand}{}{N\simeq\frac{V^2}{2}}{}
+  \texte{$a=4{,}1\ \mu\mathrm m$, indices $1{,}450$ et $1{,}445$ : $V=2{,}0$ à $1{,}55\ \mu\mathrm m$, monomode au-dessus de $\lambda_c=1{,}29\ \mu\mathrm m$. Cœur de $50\ \mu\mathrm m$ : des centaines de modes.}
+  \avec{$a$ rayon du cœur, $n_1$ cœur, $n_2$ gaine ; $N$ compte les deux polarisations ; formule de $b$ : $1{,}5<V<2{,}5$.}
+  \condition{saut d'indice, $\Delta\ll1$.}
+  \dessin{Physique/fibre_dispersion_modes}
+  \voir{fibre-technique-lire, fibre-ouverture-numerique, fibre-modes-lp}
+  \motscles{monomode, multimode, coupure, ouverture numérique, G.652}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-modes-lp}{Modes LP d'une fibre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ dans le cœur}{}{E\propto J_\ell\left(\frac{u\,r}{a}\right)\cos\ell\theta}{}
+  \ligne{Champ dans la gaine}{}{E\propto K_\ell\left(\frac{w\,r}{a}\right)\cos\ell\theta}{}
+  \ligne{Équation des modes}{}{\frac{u\,J_{\ell+1}(u)}{J_\ell(u)}=\frac{w\,K_{\ell+1}(w)}{K_\ell(w)}\qquad u^2+w^2=V^2}{}
+  \texte{Un mode est guidé si $V$ dépasse sa coupure :}
+  \formule{\begin{array}{c|ccccccc} \text{Mode} & \mathrm{LP_{01}} & \mathrm{LP_{11}} & \mathrm{LP_{21}},\ \mathrm{LP_{02}} & \mathrm{LP_{31}} & \mathrm{LP_{12}} & \mathrm{LP_{41}} & \mathrm{LP_{22}},\ \mathrm{LP_{03}}\\ \hline V & 0 & 2{,}405 & 3{,}832 & 5{,}136 & 5{,}520 & 6{,}380 & 7{,}016 \end{array}}
+  \texte{$\mathrm{LP}_{\ell m}$ : $2\ell$ lobes sur un tour, $m$ couronnes du centre au bord ; pour $\ell=0$, la tache centrale en est une. Dessin : $V=10$, teinte proportionnelle à $\abs E$, pour que les couronnes faibles se voient. Chaque mode compte double par la polarisation, et encore double si $\ell\geq1$, avec $\sin\ell\theta$.}
+  \avec{$J_\ell$, $K_\ell$ fonctions de Bessel ; $u$, $w$ comme dans le guide plan.}
+  \condition{guidage faible, $n_1-n_2\ll n_1$ : champ transverse polarisé rectilignement.}
+  \dessin{Physique/fibre_modes}
+  \voir{fibre-gradient-modes, fibre-frequence-normalisee, guide-plan-modes}
+  \motscles{Bessel, lobes, modes linéairement polarisés, profil transverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-mode-gaussien}{Diamètre de mode et raccords}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Mode fondamental, approché}{}{E(r)\simeq E_0\,\e^{-r^2/w_0^2}}{}
+  \ligne{Rayon de mode, Marcuse}{}{\frac{w_0}{a}\simeq0{,}65+\frac{1{,}619}{V^{3/2}}+\frac{2{,}879}{V^6}}{}
+  \ligne{Transmission entre deux modes}{}{T=\frac{\abs{\iint\underline{E_1}\,\underline{E_2}^*\,\dd S}^2}{\iint\abs{\underline{E_1}}^2\dd S\;\iint\abs{\underline{E_2}}^2\dd S}}{}
+  \ligne{Rayons différents}{}{T=\left(\frac{2\,w_1\,w_2}{w_1^2+w_2^2}\right)^2}{}
+  \ligne{Décalage d des axes}{}{T=\e^{-d^2/w_0^2}}{}
+  \ligne{Angle entre les axes}{}{T=\e^{-(\pi\,n\,w_0\,\theta/\lambda_0)^2}}{}
+  \texte{Fibre standard : diamètre $2w_0=10{,}4\ \mu\mathrm m$ à $1{,}55\ \mu\mathrm m$, plus large que le cœur ; un quart de la puissance est dans la gaine. Décalage de $1\ \mu\mathrm m$ : $0{,}16\ \mathrm{dB}$. Vers une fibre de $6\ \mu\mathrm m$ : $1{,}25\ \mathrm{dB}$.}
+  \avec{$w_0$ rayon à $\frac1\e$ en champ, $\frac{1}{\e^2}$ en intensité ; $\theta$ en rad.}
+  \condition{Marcuse : $1<V<2{,}5$, à $1\,\%$ près ; dessous, la formule sous-estime $w_0$. Dessin : $V=2$.}
+  \dessin{Physique/fibre_mode_gaussien}
+  \voir{fibre-frequence-normalisee}
+  \motscles{MFD, soudure, épissure, connecteur, couplage, recouvrement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-gradient}{Fibre à gradient d'indice}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Profil}{}{n^2(r)=n_1^2\left[1-2\Delta\left(\frac ra\right)^g\right]\qquad r<a}{}
+  \ligne{Rayon, profil parabolique}{}{r(z)=r_0\,\sin\left(\frac{2\pi z}{\Lambda}+\psi\right)}{}
+  \ligne{Période du rayon}{}{\Lambda=\frac{2\pi\,a\cos\theta_0}{\sqrt{2\Delta}}}{}
+  \ligne{Nombre de modes}{}{N\simeq\frac{g}{g+2}\,\frac{V^2}{2}}{}
+  \ligne{Étalement, saut d'indice}{}{\Delta t\simeq\frac{n_1\,\Delta}{c}\,L}{}
+  \ligne{Étalement, parabolique}{}{\Delta t\simeq\frac{n_1\,\Delta^2}{2\,c}\,L}{}
+  \ligne{Étalement, profil optimal}{}{\Delta t\simeq\frac{n_1\,\Delta^2}{8\,c}\,L}{}
+  \texte{Rayons exacts : plus l'angle est grand, plus la période est courte ; ils ne se rejoignent donc pas tous. Aux petits angles, $\cos\theta_0\simeq1$ : même période.}
+  \texte{Un rayon écarté de l'axe parcourt plus de chemin, mais là où l'indice est faible : il rattrape son retard. $\Delta=1\,\%$ : $49\ \mathrm{ns\cdot km^{-1}}$ en saut d'indice, $0{,}24$ en parabolique, $0{,}06$ au mieux.}
+  \avec{$g=2$ : parabolique ; $g\to\infty$ : saut d'indice ; optimum $g\simeq2-2\Delta$ ; $a=25\ \mu\mathrm m$, $\Delta=1\,\%$ : $\Lambda=1{,}1\ \mathrm{mm}$ ; $\theta_0$ angle du rayon sur l'axe, dans le verre.}
+  \condition{optique géométrique, $V$ grand ; rayon qui coupe l'axe ; étalements : $\Delta\ll1$.}
+  \dessin{Physique/fibre_gradient}
+  \voir{fibre-gradient-modes, refraction-milieu-stratifie, fibre-dispersion-intermodale}
+  \motscles{GRIN, multimode, OM3, autofocalisation, dispersion intermodale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-gradient-modes}{Modes d'une fibre à gradient d'indice}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Profil parabolique : les modes sont ceux de Hermite-Gauss, comme dans une cavité laser, avec un même rayon $w$ tout le long de la fibre.}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Champ}{}{E_{mn}\propto H_m\left(\frac{\sqrt2\,x}{w}\right)H_n\left(\frac{\sqrt2\,y}{w}\right)\e^{-(x^2+y^2)/w^2}}{}
+  \ligne{Rayon du fondamental}{}{w=a\,\sqrt{\frac2V}}{}
+  \ligne{Constante de propagation}{}{\beta_{mn}=n_1k_0\,\sqrt{1-\frac{2\,(m+n+1)\sqrt{2\Delta}}{n_1k_0\,a}}}{}
+  \ligne{Écart entre groupes voisins}{}{\delta\beta\simeq\frac{\sqrt{2\Delta}}{a}}{}
+  \ligne{Mode guidé}{}{m+n+1<\frac V2}{}
+  \texte{Un groupe $M=m+n+1$ réunit $M$ modes de même $\beta$, doublés par la polarisation : $\frac{V^2}{4}$ modes en tout, la moitié d'une fibre à saut d'indice. Les modes $\mathrm{LP}_{\ell p}$ se rangent dans les mêmes groupes, $M=2p+\ell-1$.}
+  \texte{$\delta\beta$ ne dépend pas de $\lambda_0$ : au premier ordre en $\Delta$, tous les groupes ont la même vitesse. De là vient le faible étalement ; et les battements se répètent tous les $\Lambda=\frac{2\pi}{\delta\beta}$, la période des rayons.}
+  \avec{$k_0=\frac{2\pi}{\lambda_0}$ ; $V=n_1k_0\,a\sqrt{2\Delta}$. $a=25\ \mu\mathrm m$, $\Delta=1\,\%$, $850\ \mathrm{nm}$ : $V=38{,}3$, $w=5{,}7\ \mu\mathrm m$, 19 groupes. Dessin : $V=16$, teinte proportionnelle à $\abs E$, cercle au bord du cœur.}
+  \condition{guidage faible ; modes loin de leur coupure, qui ne sentent pas la fin de la parabole ; $\Delta$ ne dépend pas de $\lambda_0$.}
+  \dessin{Physique/fibre_modes_gradient}
+  \voir{fibre-gradient, fibre-modes-lp, gaussien-hermite}
+  \motscles{GRIN, multimode, OM3, groupe de modes, oscillateur harmonique, multiplexage modal}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-reseau-bragg}{Réseau de Bragg dans une fibre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Longueur d'onde réfléchie}{}{\lambda_B=2\,n_{\mathrm{eff}}\,\Lambda}{}
+  \ligne{Couplage}{}{\kappa\simeq\frac{\pi\,\delta n}{\lambda_B}}{}
+  \ligne{Facteur de réflexion maximal}{}{R=\th^2(\kappa\,L)}{}
+  \ligne{Largeur entre les premiers zéros}{}{\Delta\lambda=\frac{\lambda_B^2}{\pi\,n_{\mathrm{eff}}\,L}\,\sqrt{(\kappa L)^2+\pi^2}}{}
+  \texte{$\Lambda=536\ \mathrm{nm}$, $L=1\ \mathrm{cm}$, $\delta n=10^{-4}$ : $\lambda_B=1550\ \mathrm{nm}$, $R=93\,\%$, $\Delta\lambda=0{,}2\ \mathrm{nm}$. Capteur : $\lambda_B$ glisse d'environ $1{,}2\ \mathrm{pm}$ par microdéformation et de $10\ \mathrm{pm}$ par kelvin.}
+  \avec{$\Lambda$ pas, $L$ longueur du réseau ; $\delta n$ amplitude de la variation sinusoïdale d'indice ; $n_{\mathrm{eff}}$ indice effectif.}
+  \condition{réseau uniforme, $\delta n\ll n_{\mathrm{eff}}$, cœur seul modulé et mode bien confiné.}
+  \dessin{Physique/fibre_bragg}
+  \voir{onde-em-bragg}
+  \motscles{FBG, capteur, filtre, jauge de déformation, multiplexage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-courbure}{Pertes par courbure}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Loi selon le rayon}{}{\alpha_c\propto\frac{1}{\sqrt R}\,\e^{-R/R_0}}{}
+  \ligne{Rayon caractéristique}{}{R_0=\frac{3\,\beta^2\,a^3}{2\,w^3}}{}
+  \ligne{Rayon critique, monomode}{}{R_c\simeq\frac{20\,\lambda}{(n_1-n_2)^{3/2}}\left(2{,}748-0{,}996\,\frac{\lambda}{\lambda_c}\right)^{-3}}{}
+  \texte{Exponentielle : quelques millimètres de rayon en moins, et la perte est multipliée par dix. Elle croît avec $\lambda$, et quand l'ouverture numérique baisse.}
+  \texte{Fibre standard à $1{,}55\ \mu\mathrm m$ : $R_c\approx23\ \mathrm{mm}$. Un tour de rayon $15\ \mathrm{mm}$ coûte $0{,}04\ \mathrm{dB}$, de rayon $10\ \mathrm{mm}$, $1{,}4\ \mathrm{dB}$. Fibre $10/125$, $\mathrm{ON}=0{,}08$, à $1{,}064\ \mu\mathrm m$ : $5{,}8\ \mathrm{dB}$ par tour de $15\ \mathrm{mm}$.}
+  \texte{Limites admises à $1{,}55\ \mu\mathrm m$, pour un seul tour : G.657.A1, $0{,}75\ \mathrm{dB}$ à $10\ \mathrm{mm}$ ; G.657.A2, $0{,}5\ \mathrm{dB}$ à $7{,}5\ \mathrm{mm}$ ; G.657.B3, $0{,}15\ \mathrm{dB}$ à $5\ \mathrm{mm}$.}
+  \avec{$a$ rayon du cœur, $w$ paramètre de gaine, $\lambda_c$ coupure, $\beta$ constante de propagation.}
+  \condition{saut d'indice et gaine supposée infinie : ordres de grandeur. Courbes : formule de Marcuse, rayon multiplié par $1{,}28$ à cause de la contrainte.}
+  \dessin{Physique/fibre_courbure}
+  \voir{fibre-frequence-normalisee, fibre-valeurs-telecom}
+  \motscles{enroulement, rayon de courbure, G.657, macrocourbure, filtrer les modes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-birefringence}{Fibre à maintien de polarisation}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Biréfringence}{}{B=\abs{n_{\text{lent}}-n_{\text{rapide}}}}{}
+  \ligne{Longueur de battement}{}{L_B=\frac{\lambda}{B}}{}
+  \ligne{Retard entre les axes}{}{\Delta\tau\simeq\frac{B\,L}{c}}{}
+  \ligne{Taux d'extinction}{}{\mathrm{PER}=10\,\log\frac{P_{\text{axe}}}{P_{\text{autre}}}}{}
+  \ligne{Entrée tournée de $\theta$}{}{\mathrm{PER}=-10\,\log\left(\tan^2\theta\right)}{}
+  \texte{Deux barreaux contraints de part et d'autre du cœur. $B=4\cdot10^{-4}$ : $L_B=3{,}9\ \mathrm{mm}$ à $1{,}55\ \mu\mathrm m$, retard de $1{,}3\ \mathrm{ps}$ par mètre.}
+  \texte{Une polarisation entrée selon un axe y reste ; à $45^\circ$, elle change sans cesse. Erreur d'angle de $1^\circ$ : $35\ \mathrm{dB}$ au mieux ; de $3^\circ$ : $26\ \mathrm{dB}$.}
+  \avec{$\theta$ angle entre la polarisation d'entrée et l'axe de la fibre ; en pratique $B=3$ à $5\cdot10^{-4}$, soit $L_B=3$ à $5\ \mathrm{mm}$ à $1{,}55\ \mu\mathrm m$. Le détrompeur d'un connecteur marque en général l'axe lent.}
+  \condition{$B$ dépend peu de $\lambda$, pour le retard. Une fibre ordinaire, elle, ne garde pas la polarisation.}
+  \dessin{Physique/fibre_battement}
+  \voir{fibre-dispersion-polarisation, birefringence-provoquee}
+  \motscles{PM, PANDA, axe lent, axe rapide, extinction, PER}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-constitution}{Constitution d'une fibre}
+  \nature{définition}
+  \niveau{L3}
+  \colonnes{Partie}{Diamètre}{Rôle}
+  \ligne{Cœur, monomode}{}{8\ \text{à}\ 10\ \mu\mathrm m}{Guide la lumière}
+  \ligne{Cœur, multimode}{}{50\ \text{ou}\ 62{,}5\ \mu\mathrm m}{Des centaines de modes}
+  \ligne{Gaine}{}{125\ \mu\mathrm m}{Indice plus faible : confine}
+  \ligne{Revêtement}{}{250\ \mu\mathrm m}{Polymère : protège le verre}
+  \texte{Silice, $n=1{,}444$ à $1{,}55\ \mu\mathrm m$. Le germanium élève l'indice du cœur, le fluor abaisse celui de la gaine : quelques millièmes d'écart suffisent.}
+  \texte{Une fibre se nomme par ses diamètres : $9/125$, cœur puis gaine. Double gaine : la seconde, d'indice plus bas, guide la pompe d'un laser.}
+  \texte{Microstructurée : des trous d'air font baisser l'indice moyen de la gaine. Cœur creux : la lumière reste dans l'air, renvoyée par de fines parois de verre.}
+  \avec{$n$ est tracé le long d'un diamètre ; dessin : cœurs agrandis. Tableau : fibres de télécommunications.}
+  \dessin{Physique/fibre_constitution}
+  \voir{fibre-ouverture-numerique, fibre-valeurs-speciales}
+  \motscles{cœur, gaine, saut d'indice, PANDA, microstructurée, cœur creux, double gaine}
+  \ajout
+\end{fiche}
+
+\Rubrique{Propagation}
+
+\begin{fiche}{fibre-attenuation}{Affaiblissement d'une fibre}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Puissance}{}{P(L)=P_0\cdot10^{-\alpha L/10}}{}
+  \ligne{Affaiblissement linéique}{}{\alpha=\frac{10}{L}\,\log\frac{P_0}{P(L)}}{}
+  \ligne{Diffusion de Rayleigh}{}{\alpha_R\simeq\frac{0{,}9}{\lambda^4}\ \ \mathrm{dB\cdot km^{-1}}}{}
+  \ligne{À 0,85 µm}{}{1{,}7\ \text{à}\ 2{,}5\ \mathrm{dB\cdot km^{-1}}}{}
+  \ligne{À 1,31 µm}{}{0{,}35\ \mathrm{dB\cdot km^{-1}}}{}
+  \ligne{À 1,55 µm}{}{0{,}2\ \mathrm{dB\cdot km^{-1}}}{}
+  \texte{La diffusion domine aux courtes longueurs d'onde, les vibrations de la silice au-delà de $1{,}6\ \mu\mathrm m$ : minimum à $1{,}55\ \mu\mathrm m$. Après $100\ \mathrm{km}$, il reste $1\,\%$ de la puissance.}
+  \avec{$\alpha$ en $\mathrm{dB\cdot km^{-1}}$, $L$ en km, $\lambda$ en $\mu\mathrm m$. Courbe : modèle d'une silice pure, sans le pic d'absorption de l'eau vers $1{,}38\ \mu\mathrm m$ ; valeurs du tableau : fibres courantes.}
+  \dessin{Physique/fibre_attenuation}
+  \voir{onde-em-rayleigh, onde-em-absorption, fibre-technique-bilan}
+  \motscles{pertes, dB par km, fenêtre de transmission, silice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dispersion-chromatique}{Dispersion chromatique d'une fibre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Étalement}{}{\Delta\tau=\abs D\,L\,\Delta\lambda}{}
+  \ligne{Définition}{}{D=\frac{\dd}{\dd\lambda}\left(\frac{1}{v_g}\right)=-\frac{\lambda}{c}\,\frac{\dd^2n_{\mathrm{eff}}}{\dd\lambda^2}}{}
+  \ligne{Deux causes}{}{D=D_{\text{matériau}}+D_{\text{guidage}}}{}
+  \ligne{Part du guidage}{}{D_{\text{guidage}}\simeq-\frac{n_1-n_2}{c\,\lambda}\;V\,\frac{\dd^2(Vb)}{\dd V^2}}{}
+  \ligne{Débit limite}{}{B\simeq\frac{1}{4\,\Delta\tau}}{}
+  \ligne{Compensation}{}{D_1\,L_1+D_2\,L_2=0}{}
+  \texte{Fibre standard : $D=0$ vers $1{,}3\ \mu\mathrm m$, $D=17\ \mathrm{ps\cdot nm^{-1}\cdot km^{-1}}$ à $1{,}55\ \mu\mathrm m$. $100\ \mathrm{km}$ et une source de $0{,}1\ \mathrm{nm}$ : $170\ \mathrm{ps}$, soit $1{,}5\ \mathrm{Gbit\cdot s^{-1}}$.}
+  \avec{$\Delta\lambda$ largeur du spectre de la source, modulation comprise ; $\lambda$ dans le vide ; $B$ débit usuel, bits étalés d'un quart de leur durée ; $b$, $V$ paramètres normalisés.}
+  \condition{fibre monomode ; loin du zéro de $D$. En multimode, l'étalement entre modes domine.}
+  \dessin{Physique/fibre_dispersion}
+  \voir{fibre-developpement-beta, fibre-valeurs-telecom, onde-em-etalement, onde-em-sellmeier, fibre-dispersion-intermodale}
+  \motscles{GVD, ps/(nm km), débit, fibre compensatrice, 1,3 µm}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-developpement-beta}{De $\beta(\omega)$ à $D$}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\beta(\omega)=\sum_{k=0}^{+\infty}\frac{\beta_k}{k!}\,(\omega-\omega_0)^k\qquad\beta_k=\frac{\dd^k\beta}{\dd\omega^k}\bigg|_{\omega_0}}
+  \colonnes{Terme}{Expression}{}
+  \ligne{Vitesse de phase}{}{\beta_0=\frac{n_{\mathrm{eff}}\,\omega_0}{c}}{}
+  \ligne{Vitesse de groupe}{}{\beta_1=\frac{1}{v_g}=\frac{n_g}{c}}{}
+  \ligne{Dispersion}{}{D=-\frac{2\pi c}{\lambda^2}\,\beta_2}{}
+  \ligne{Pente de dispersion}{}{S=\frac{\dd D}{\dd\lambda}=\left(\frac{2\pi c}{\lambda^2}\right)^2\beta_3+\frac{4\pi c}{\lambda^3}\,\beta_2}{}
+  \texte{Conversion : $1\ \mathrm{ps\cdot nm^{-1}\cdot km^{-1}}$ vaut $-1{,}28\ \mathrm{ps^2\cdot km^{-1}}$ à $1{,}55\ \mu\mathrm m$, et $-0{,}60$ à $1{,}064\ \mu\mathrm m$.}
+  \texte{Fibre standard à $1{,}55\ \mu\mathrm m$, $D=17$ et $S=0{,}056$ : $\beta_2=-21{,}7\ \mathrm{ps^2\cdot km^{-1}}$, $\beta_3=0{,}13\ \mathrm{ps^3\cdot km^{-1}}$.}
+  \texte{$\beta_2>0$, $D<0$ : dispersion normale, le rouge en tête. $\beta_2<0$, $D>0$ : anormale, le bleu en tête.}
+  \avec{$D$ en $\mathrm{ps\cdot nm^{-1}\cdot km^{-1}}$, $S$ en $\mathrm{ps\cdot nm^{-2}\cdot km^{-1}}$ ; $\lambda$ dans le vide ; $\beta$ se note aussi $k$.}
+  \voir{fibre-dispersion-chromatique, onde-em-etalement, nls-optique}
+  \motscles{GVD, bêta 2, bêta 3, TOD, vitesse de groupe, dispersion normale, anormale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-propagation-lineaire}{Propager une impulsion dans une fibre}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Enveloppe $A(z,T)$, dans le repère qui suit l'impulsion. Sans effet non linéaire, chaque composante du spectre est multipliée par un facteur :}
+  \formule{\hat A(L,\Omega)=\hat A(0,\Omega)\;\e^{-\alpha L/2}\;\exp\left(-\jj L\sum_{k=2}^{+\infty}\frac{\beta_k}{k!}\,\Omega^k\right)}
+  \formule{\simeq\hat A(0,\Omega)\;\e^{-\alpha L/2}\;\exp\left[-\jj L\left(\frac{\beta_2}{2}\,\Omega^2+\frac{\beta_3}{6}\,\Omega^3\right)\right]}
+  \texte{Le module ne change que par les pertes : la dispersion étale l'impulsion dans le temps, jamais son spectre. Un spectre qui s'élargit signale un effet non linéaire.}
+  \texte{En pratique : transformée de Fourier, multiplication, transformée inverse. Avec l'effet Kerr, la fibre se coupe en petits pas : équation de Schrödinger non linéaire.}
+  \avec{$\Omega=\omega-\omega_0$ ; $T=t-\beta_1z$ ; $\alpha$ pour la puissance, en $\mathrm{m^{-1}}$ : $\alpha=\frac{\alpha_{\mathrm{dB}}}{4{,}343}$ ; $\abs A^2$ puissance.}
+  \condition{un seul mode, une seule polarisation. Convention $\e^{\jj\omega t}$ ; dans l'autre, changer le signe de $\jj$.}
+  \voir{fibre-developpement-beta, fibre-duree-impulsion, nls-optique, nls-pas-fractionnes}
+  \motscles{fonction de transfert, phase spectrale, enveloppe, FFT, régime linéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-duree-impulsion}{Durée d'une impulsion après une fibre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Durée à mi-hauteur}{}{\Delta t=\Delta t_0\,\sqrt{1+\left(\frac{4\ln2\;\beta_2\,L}{\Delta t_0^2}\right)^2}}{}
+  \ligne{Fibre longue}{}{\Delta t\simeq\frac{4\ln2\;\abs{\beta_2}\,L}{\Delta t_0}\simeq\abs D\,L\,\Delta\lambda}{}
+  \ligne{Entrée la meilleure}{}{\Delta t_0=\sqrt{4\ln2\;\abs{\beta_2}\,L}\ \Rightarrow\ \Delta t=\sqrt2\,\Delta t_0}{}
+  \ligne{Avec une dérive C}{}{\frac{\Delta t}{\Delta t_0}=\sqrt{\left(1+\frac{C\beta_2L}{T_0^2}\right)^2+\left(\frac{\beta_2L}{T_0^2}\right)^2}}{}
+  \texte{Fibre standard à $1{,}55\ \mu\mathrm m$ : $100\ \mathrm{fs}$ deviennent $610\ \mathrm{fs}$ après $1\ \mathrm m$ ; $10\ \mathrm{ps}$ deviennent $11{,}7\ \mathrm{ps}$ après $1\ \mathrm{km}$. Plus l'impulsion est courte, plus elle s'étale : après $1\ \mathrm{km}$, aucune ne sort sous $11\ \mathrm{ps}$.}
+  \texte{$C\beta_2<0$ : l'impulsion se comprime d'abord, puis s'étale.}
+  \avec{$4\ln2=2{,}77$ ; $T_0=\frac{\Delta t_0}{1{,}665}$ ; $C>0$ si la fréquence croît au cours de l'impulsion ; $\Delta\lambda$ largeur du spectre à mi-hauteur.}
+  \condition{impulsion gaussienne, dispersion seule ; sans $C$, impulsion d'entrée aussi courte que son spectre le permet.}
+  \dessin{Physique/fibre_duree}
+  \voir{onde-em-etalement, fibre-propagation-lineaire, cpa-principe}
+  \motscles{étalement, femtoseconde, mi-hauteur, chirp, compression, gaussienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-dispersion-polarisation}{Dispersion modale de polarisation}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Fibre longue, retard moyen}{}{\overline{\Delta\tau}=D_p\,\sqrt L}{}
+  \ligne{Fibre courte ou à maintien}{}{\Delta\tau=\frac{B\,L}{c}}{}
+  \ligne{Plusieurs tronçons}{}{\overline{\Delta\tau}=\sqrt{\sum_i\overline{\Delta\tau_i}^{\,2}}}{}
+  \ligne{Règle usuelle}{}{\overline{\Delta\tau}<\frac{T_{\text{bit}}}{10}}{}
+  \texte{Une fibre n'est jamais parfaitement ronde : ses deux polarisations n'ont pas la même vitesse. Les axes tournent au hasard le long de la fibre : le retard croît comme une marche au hasard, en $\sqrt L$.}
+  \texte{$D_p=0{,}1\ \mathrm{ps\cdot km^{-1/2}}$ et $100\ \mathrm{km}$ : $1\ \mathrm{ps}$. À $10\ \mathrm{Gbit\cdot s^{-1}}$, un bit dure $100\ \mathrm{ps}$ : aucune gêne.}
+  \avec{$D_p$ en $\mathrm{ps\cdot km^{-1/2}}$ ; recommandations actuelles : $0{,}20$ au plus pour une liaison.}
+  \condition{fibre bien plus longue que quelques centaines de mètres, pour la loi en $\sqrt L$. Le retard varie avec la température et la longueur d'onde : seule sa moyenne se calcule.}
+  \voir{fibre-birefringence, fibre-dispersion-chromatique}
+  \motscles{PMD, DGD, biréfringence, marche au hasard, débit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-coefficient-non-lineaire}{Coefficient non linéaire d'une fibre}
+  \nature{formule}
+  \niveau{L3}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Aire effective}{}{A_{\mathrm{eff}}=\frac{\left(\iint\abs E^2\,\dd S\right)^2}{\iint\abs E^4\,\dd S}\simeq\pi\,w_0^2}{}
+  \ligne{Coefficient non linéaire}{}{\gamma=\frac{2\pi\,n_2}{\lambda\,A_{\mathrm{eff}}}}{}
+  \ligne{Phase non linéaire}{}{\varphi_{NL}=\gamma\,P\,L_{\mathrm{eff}}}{}
+  \ligne{Longueur efficace}{}{L_{\mathrm{eff}}=\frac{1-\e^{-\alpha L}}{\alpha}<\frac1\alpha}{}
+  \ligne{Longueur non linéaire}{}{L_{NL}=\frac{1}{\gamma\,P}}{}
+  \texte{Fibre standard à $1{,}55\ \mu\mathrm m$ : $A_{\mathrm{eff}}=80\ \mu\mathrm{m^2}$, $\gamma=1{,}3\ \mathrm{W^{-1}\cdot km^{-1}}$. À $0{,}2\ \mathrm{dB\cdot km^{-1}}$, $L_{\mathrm{eff}}$ ne dépasse pas $22\ \mathrm{km}$ : $35\ \mathrm{mW}$ suffisent pour $1\ \mathrm{rad}$.}
+  \texte{Fibre $10/125$ à $1{,}064\ \mu\mathrm m$ : $\gamma=1{,}6$, donc $1\ \mathrm{rad}$ par mètre dès $610\ \mathrm W$ de crête. Au-delà de $1\ \mathrm{rad}$, le spectre s'élargit.}
+  \avec{$n_2=2{,}6\cdot10^{-20}\ \mathrm{m^2\cdot W^{-1}}$, silice dopée ; $2{,}2\cdot10^{-20}$ en silice pure ; $w_0$ rayon de mode ; $P$ puissance de crête.}
+  \condition{un seul mode ; $\pi w_0^2$ : mode presque gaussien, écart de quelques pour cent au voisinage de la coupure.}
+  \dessin{Physique/fibre_gamma}
+  \voir{fibre-valeurs-un-micron, nls-automodulation, ampli-longueur-efficace, onl-kerr}
+  \motscles{gamma, aire effective, effet Kerr, automodulation, n2, longueur efficace}
+  \ajout
+\end{fiche}
+
+\Rubrique{Valeurs typiques}
+
+\begin{fiche}{fibre-valeurs-telecom}{Fibres monomodes à $1{,}55\ \mu\mathrm m$, valeurs typiques}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|ccc} \text{Fibre} & \alpha & D & S\\ \hline \text{G.652} & 0{,}20 & 17 & 0{,}056\\ \text{G.653} & 0{,}21 & 0 & 0{,}07\\ \text{G.654} & 0{,}17 & 21 & 0{,}06\\ \text{G.655} & 0{,}20 & 4{,}4 & 0{,}045 \end{array}}
+  \formule{\begin{array}{c|ccc} \text{Fibre} & 2w_0 & A_{\mathrm{eff}} & \gamma\\ \hline \text{G.652} & 10{,}4 & 80 & 1{,}3\\ \text{G.653} & 8{,}1 & 50 & 2{,}1\\ \text{G.654} & 12 & 110 & 0{,}8\\ \text{G.655} & 8{,}4 & 55 & 1{,}9 \end{array}}
+  \texte{G.652 : la fibre standard, $D=0$ vers $1{,}31\ \mu\mathrm m$. G.653 : dispersion décalée, nulle à $1{,}55\ \mu\mathrm m$ ; abandonnée avec le multiplexage, car le mélange à quatre ondes y est maximal.}
+  \texte{G.654 : silice pure et grand mode, liaisons sous-marines. G.655 : dispersion faible mais non nulle, $1$ à $10$ selon les modèles. G.657 : comme G.652, mais supporte les courbures.}
+  \avec{$\alpha$ en $\mathrm{dB\cdot km^{-1}}$, $D$ en $\mathrm{ps\cdot nm^{-1}\cdot km^{-1}}$, $S$ en $\mathrm{ps\cdot nm^{-2}\cdot km^{-1}}$, $2w_0$ en $\mu\mathrm m$, $A_{\mathrm{eff}}$ en $\mu\mathrm{m^2}$, $\gamma$ en $\mathrm{W^{-1}\cdot km^{-1}}$.}
+  \condition{rien d'autre n'est connu de la fibre : chaque modèle s'écarte un peu de ces valeurs typiques. $\gamma$ calculé avec $n_2=2{,}6\cdot10^{-20}\ \mathrm{m^2\cdot W^{-1}}$, et $2{,}2$ en silice pure.}
+  \dessin{Physique/fibre_dispersion_types}
+  \voir{fibre-dispersion-chromatique, fibre-coefficient-non-lineaire, fibre-courbure}
+  \motscles{SMF, DSF, NZDSF, G.652, G.655, G.657, UIT, télécommunications}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-valeurs-un-micron}{Fibres passives à $1{,}064\ \mu\mathrm m$, valeurs calculées}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|ccc} \text{Fibre, ON} & V & \text{Modes LP} & 2w_0\\ \hline 6/125,\ 0{,}13 & 2{,}3 & 1 & 6{,}8\\ 10/125,\ 0{,}08 & 2{,}4 & 1 & 11\\ 20/130,\ 0{,}08 & 4{,}7 & 4 & 16\\ 25/250,\ 0{,}06 & 4{,}4 & 4 & 21\\ 30/250,\ 0{,}06 & 5{,}3 & 5 & 24 \end{array}}
+  \formule{\begin{array}{c|ccc} \text{Fibre, ON} & A_{\mathrm{eff}} & \gamma & \beta_2\\ \hline 6/125,\ 0{,}13 & 35 & 4{,}4 & 19\\ 10/125,\ 0{,}08 & 94 & 1{,}6 & 17\\ 20/130,\ 0{,}08 & 230 & 0{,}67 & 16\\ 25/250,\ 0{,}06 & 370 & 0{,}42 & 16\\ 30/250,\ 0{,}06 & 490 & 0{,}31 & 16 \end{array}}
+  \texte{Dispersion normale, presque celle de la silice : $100\ \mathrm{fs}$ deviennent $480\ \mathrm{fs}$ après $1\ \mathrm m$ de fibre $10/125$. Pas de soliton à cette longueur d'onde dans ces fibres.}
+  \texte{À partir de $20\ \mu\mathrm m$, plusieurs modes sont guidés : enrouler la fibre et soigner l'injection pour ne garder que le premier.}
+  \avec{$2w_0$ en $\mu\mathrm m$, $A_{\mathrm{eff}}$ en $\mu\mathrm{m^2}$, $\gamma$ en $\mathrm{W^{-1}\cdot km^{-1}}$, $\beta_2$ en $\mathrm{ps^2\cdot km^{-1}}$ ; premier mode seulement.}
+  \condition{saut d'indice, gaine de silice pure, fibre droite, $n_2=2{,}6\cdot10^{-20}\ \mathrm{m^2\cdot W^{-1}}$ : hypothèses du calcul. Le dopage du cœur, négligé, ajoute quelques unités à $\beta_2$.}
+  \voir{fibre-technique-lire, fibre-coefficient-non-lineaire, limite-instabilites-modales}
+  \motscles{LMA, gros cœur, 10/125, 25/250, ytterbium, 1064 nm, 1030 nm}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-valeurs-speciales}{Fibres spéciales à $1{,}55\ \mu\mathrm m$}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|cccc} \text{Fibre} & \alpha & D & A_{\mathrm{eff}} & \gamma\\ \hline \text{Compensatrice} & 0{,}5 & -100 & 20 & 5\\ \text{Très non linéaire} & 0{,}8 & \approx0 & 12 & 11\\ \text{Cœur creux} & 0{,}1 & 3 & - & 5\cdot10^{-4} \end{array}}
+  \texte{Compensatrice : petit cœur, dispersion très négative ; elle annule celle d'une fibre standard cinq à six fois plus longue.}
+  \texte{Très non linéaire : cœur étroit, fortement dopé au germanium, dispersion presque nulle. Conversion de fréquence, supercontinuum.}
+  \texte{Cœur creux : la lumière voyage dans l'air. $1000$ fois moins d'effets non linéaires, $30\,\%$ de retard en moins ; $0{,}09\ \mathrm{dB\cdot km^{-1}}$ mesurés en 2025, moins que la silice.}
+  \texte{Microstructurée à cœur de $2\ \mu\mathrm m$ : dispersion nulle vers $0{,}8\ \mu\mathrm m$, $\gamma$ de l'ordre de $100\ \mathrm{W^{-1}\cdot km^{-1}}$.}
+  \texte{Ordres de grandeur : ces fibres varient beaucoup d'un modèle à l'autre.}
+  \avec{$\alpha$ en $\mathrm{dB\cdot km^{-1}}$, $D$ en $\mathrm{ps\cdot nm^{-1}\cdot km^{-1}}$, $A_{\mathrm{eff}}$ en $\mu\mathrm{m^2}$, $\gamma$ en $\mathrm{W^{-1}\cdot km^{-1}}$.}
+  \voir{fibre-technique-compensation, fibre-constitution, onl-quatre-ondes}
+  \motscles{DCF, HNLF, PCF, cœur creux, antirésonante, supercontinuum}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-valeurs-silice}{Silice pure selon la longueur d'onde}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|cccc} \lambda\ [\mu\mathrm m] & n & n_g & \beta_2 & D\\ \hline 0{,}80 & 1{,}4533 & 1{,}4671 & 36 & -106\\ 1{,}03 & 1{,}4500 & 1{,}4627 & 19 & -34\\ 1{,}064 & 1{,}4496 & 1{,}4624 & 16 & -27\\ 1{,}31 & 1{,}4468 & 1{,}4616 & -3{,}3 & 3{,}6\\ 1{,}55 & 1{,}4440 & 1{,}4626 & -28 & 22\\ 2{,}00 & 1{,}4381 & 1{,}4673 & -101 & 47 \end{array}}
+  \texte{$\beta_2=0$ à $1{,}27\ \mu\mathrm m$. Une fibre à gros cœur suit ces valeurs ; un petit cœur déplace le zéro vers les grandes longueurs d'onde, par le guidage.}
+  \texte{Un mètre de fibre : $4{,}9\ \mathrm{ns}$.}
+  \avec{$\beta_2$ en $\mathrm{ps^2\cdot km^{-1}}$ ou $\mathrm{fs^2\cdot mm^{-1}}$, même nombre ; $D$ en $\mathrm{ps\cdot nm^{-1}\cdot km^{-1}}$. Points du dessin : $1{,}064$, $1{,}31$, $1{,}55$ et $2\ \mu\mathrm m$.}
+  \condition{silice pure, à $20\ ^\circ\mathrm C$ ; formule de Sellmeier.}
+  \dessin{Physique/fibre_silice_beta2}
+  \voir{onde-em-sellmeier, fibre-developpement-beta}
+  \motscles{indice de la silice, indice de groupe, GVD, fs²/mm, dispersion du verre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-valeurs-multimodes}{Fibres multimodes usuelles à $850\ \mathrm{nm}$}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|ccc} \text{Fibre} & \text{Cœur} & \text{Bande} & \text{Portée}\\ \hline \text{OM1} & 62{,}5 & 200 & 33\\ \text{OM2} & 50 & 500 & 82\\ \text{OM3} & 50 & 2000 & 300\\ \text{OM4} & 50 & 4700 & 400 \end{array}}
+  \formule{f_{\max}\simeq\frac{\text{Bande}}{L}}
+  \texte{L'étalement entre modes limite le débit : gradient d'indice, réglé de mieux en mieux de OM1 à OM4. OM3 sur $300\ \mathrm m$ : $\frac{2000}{0{,}3}$, soit $6{,}7\ \mathrm{GHz}$. OM5 : OM4 garantie aussi jusqu'à $953\ \mathrm{nm}$, pour plusieurs longueurs d'onde.}
+  \texte{Affaiblissement à $850\ \mathrm{nm}$ : environ $2{,}3\ \mathrm{dB\cdot km^{-1}}$ pour la fibre nue, $3$ à $3{,}5$ au plus une fois câblée. Grand cœur, donc source bon marché et raccords faciles : réseaux d'un bâtiment.}
+  \avec{$L$ en km, $f_{\max}$ en MHz ; tableau : diamètre du cœur en $\mu\mathrm m$, bande minimale garantie en $\mathrm{MHz\cdot km}$, portée en m à $10\ \mathrm{Gbit\cdot s^{-1}}$.}
+  \condition{tous les modes sont excités, pour OM1 et OM2 ; injection par un laser, pour OM3 et OM4.}
+  \voir{fibre-gradient, fibre-dispersion-intermodale}
+  \motscles{OM1, OM3, OM4, OM5, bande passante modale, réseau local, 850 nm}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-valeurs-verres}{Autres verres pour fibres}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\begin{array}{c|cccc} \text{Verre} & n & \text{Fenêtre} & n_2 & \lambda_0\\ \hline \text{Silice} & 1{,}44 & 0{,}2\ \text{à}\ 2{,}3 & 2{,}6 & 1{,}27\\ \text{Fluoré} & 1{,}5 & 0{,}3\ \text{à}\ 4 & 3 & 1{,}6\\ \text{Tellurite} & 2{,}0 & 0{,}5\ \text{à}\ 4{,}5 & 30 & 2{,}2\\ \text{Sulfure} & 2{,}4 & 1\ \text{à}\ 6{,}5 & 300 & 5 \end{array}}
+  \texte{Au-delà de $2{,}3\ \mu\mathrm m$, la silice absorbe : verres fluorés pour les lasers vers $3\ \mu\mathrm m$, sulfures et séléniures plus loin dans l'infrarouge. Un grand indice va avec un grand $n_2$.}
+  \texte{Plastique (PMMA), $n=1{,}49$ : cœur de $1\ \mathrm{mm}$, $\mathrm{ON}=0{,}5$, environ $0{,}15\ \mathrm{dB}$ par mètre à $650\ \mathrm{nm}$. Éclairage, voiture, quelques dizaines de mètres.}
+  \avec{$n_2$ en $10^{-20}\ \mathrm{m^2\cdot W^{-1}}$ ; $\lambda_0$ zéro de dispersion du verre, et fenêtre de transparence, en $\mu\mathrm m$.}
+  \condition{fibre de quelques mètres, pour la fenêtre ; ordres de grandeur. Sulfure : $\mathrm{As_2S_3}$.}
+  \voir{fibre-valeurs-silice, fibre-dopee-ions}
+  \motscles{ZBLAN, chalcogénure, tellurite, PMMA, infrarouge moyen, fibre plastique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{fibre-technique-bilan}{Bilan de puissance d'une liaison}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Tout mettre en dBm et en dB : les produits deviennent des sommes.}
+  \formule{P_{\mathrm{dBm}}=10\,\log\frac{P}{1\ \mathrm{mW}}}
+  \formule{P_r=P_e-\alpha\,L-\sum_i A_i\qquad\text{marge}=P_r-P_{\text{seuil}}}
+  \texte{$1\ \mathrm{mW}$, $100\ \mathrm{km}$ à $0{,}2\ \mathrm{dB\cdot km^{-1}}$, quatre raccords de $0{,}5\ \mathrm{dB}$ : $0-20-2=-22\ \mathrm{dBm}$, soit $6{,}3\ \mu\mathrm W$. Seuil à $-28\ \mathrm{dBm}$ : $6\ \mathrm{dB}$ de marge.}
+  \avec{$A_i$ pertes des raccords, en dB ; $3\ \mathrm{dB}$ : facteur $2$, $10\ \mathrm{dB}$ : facteur $10$.}
+  \dessin{Physique/fibre_bilan}
+  \voir{fibre-attenuation, onde-em-friis}
+  \motscles{dBm, budget optique, marge, portée, télécommunications}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-technique-compensation}{Compenser la dispersion d'une liaison}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Compter la dispersion accumulée, en $\mathrm{ps\cdot nm^{-1}}$, puis choisir la longueur qui l'annule.}
+  \formule{D_1L_1+D_2L_2=0\ \Rightarrow\ L_2=\frac{D_1\,L_1}{\abs{D_2}}}
+  \formule{\text{toutes les couleurs à la fois :}\quad\frac{S_1}{D_1}=\frac{S_2}{D_2}}
+  \texte{$80\ \mathrm{km}$ de fibre standard : $80\times17=1360\ \mathrm{ps\cdot nm^{-1}}$. Fibre compensatrice à $-100$ : $13{,}6\ \mathrm{km}$, et $6{,}8\ \mathrm{dB}$ de pertes en plus. Sa pente devrait valoir $-0{,}33\ \mathrm{ps\cdot nm^{-2}\cdot km^{-1}}$.}
+  \texte{Garder un reste de dispersion dans la fibre de ligne : là où elle est nulle, les longueurs d'onde voisines se mélangent. Un récepteur cohérent compense par le calcul, sans fibre.}
+  \avec{$L_1$ fibre de ligne, $L_2$ fibre compensatrice. Dessin : trois tronçons, un module à chaque station ; le premier ne compense que $90\,\%$.}
+  \dessin{Physique/fibre_compensation}
+  \voir{fibre-dispersion-chromatique, fibre-valeurs-speciales, fibre-technique-bilan}
+  \motscles{DCF, carte de dispersion, pente, module, liaison longue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fibre-technique-lire}{Lire « $10/125$, ON $0{,}08$ »}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Deux diamètres et une ouverture numérique suffisent pour tout estimer.}
+  \formule{V=\frac{\pi\,d\,\mathrm{ON}}{\lambda}\qquad\lambda_c=\frac{\pi\,d\,\mathrm{ON}}{2{,}405}}
+  \texte{1. À $1{,}064\ \mu\mathrm m$ : $V=\frac{\pi\times10\times0{,}08}{1{,}064}=2{,}36$. Sous $2{,}405$ : monomode, tout juste.}
+  \texte{2. Coupure : $\lambda_c=1{,}05\ \mu\mathrm m$. À $980\ \mathrm{nm}$, la même fibre porte déjà deux modes.}
+  \texte{3. Mode, par la formule de Marcuse : $2w_0=11\ \mu\mathrm m$. Aire : $A_{\mathrm{eff}}\simeq94\ \mu\mathrm{m^2}$, donc $\gamma=1{,}6\ \mathrm{W^{-1}\cdot km^{-1}}$.}
+  \texte{4. Cône d'entrée : $\theta_{\max}=\arcsin0{,}08=4{,}6^\circ$. Une ouverture si faible ne supporte pas les petits rayons de courbure.}
+  \avec{$d$ diamètre du cœur, $\lambda$ même unité ; second nombre : diamètre de la gaine, celui que serrent connecteurs et soudeuses.}
+  \voir{fibre-frequence-normalisee, fibre-mode-gaussien, fibre-valeurs-un-micron, fibre-courbure}
+  \motscles{référence de fibre, coupure, monomode, ouverture numérique, diamètre de cœur}
+  \ajout
+\end{fiche}

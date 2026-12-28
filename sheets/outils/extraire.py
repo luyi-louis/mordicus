@@ -75,6 +75,7 @@ def fiches(t, f, M):
                 if y[1] != "formule" and (w := [z for z in re.findall(r"\\([A-Za-z]+)", re.sub(r"\$[^$]*\$", "", a[0])) if z not in ("textbf", "textit", "emph", "og", "fg")]): fautes.append(f"{ou} : commande de texte non permise {w[:3]}")
         if re.search(r"\\mathrm\{[^{}]*\\mu\b", c): fautes.append(f"{ou} : µ perdu à l'impression ; écrire \\mu\\mathrm m")
         if any("°" in re.sub(r"\\text\{[^{}]*\}", "", z) for b in blocs for z in [b.get("tex", "") if b["type"] == "formule" else "", b.get("gauche", ""), b.get("droite", ""), *re.findall(r"(?<!\\)\$([^$]*)(?<!\\)\$", b.get("tex", "") if b["type"] == "texte" else "")]): fautes.append(f"{ou} : degré perdu à l'impression ; écrire ^\\circ")
+        if m_grec := re.search(r"[\u0370-\u03ff]", re.sub(r"\\motscles\{[^{}]*\}", "", c)): fautes.append(f"{ou} : « {m_grec[0]} » arrête le livre ; écrire la lettre grecque dans une formule")
         if not d["motscles"]: fautes.append(f"{ou} : mots-clés absents")
         if d["nature"] not in NATURES: fautes.append(f"{ou} : \\nature absente ou inconnue ({', '.join(NATURES)}) ; {REGLE}")
         if d["niveau"] not in NIVEAUX["niveaux"]: fautes.append(f"{ou} : niveau absent ou inconnu ({', '.join(NIVEAUX['niveaux'])}) ; le donner au formulaire dans docs/niveaux.json, ou à la fiche par \\niveau")

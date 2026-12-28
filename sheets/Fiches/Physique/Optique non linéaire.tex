@@ -1,6 +1,6 @@
 % Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
-\Formulaire{Physique}{Lasers et fibres}{Optique non linéaire}
+\Formulaire{Physique}{Optique}{Optique non linéaire}
 
 \Rubrique{Schrödinger non linéaire dans une fibre}
 
@@ -191,8 +191,29 @@
   \texte{Choisir : $h$ petit devant $L_D$ et $L_{NL}$ (phase Kerr sous $0{,}05\ \mathrm{rad}$ par pas) ; fenêtre large, car la FFT la referme sur elle-même ; pas de temps assez fin pour tout le spectre. Contrôler : diviser $h$ par deux, suivre l'énergie.}
   \avec{$\mathcal F$ transformée de Fourier directe, en $\e^{-\ii\Omega T}$ ; $\Omega$ écart à $\omega_0$ ; $\abs A^2$ pris juste avant $\mathcal N$.}
   \dessin{Mathématiques/nls_pas_fractionnes}
-  \voir{fourier-discrete, nls-optique, nls-invariants}
+  \voir{nls-perturbations, fourier-discrete, nls-optique, nls-invariants}
   \motscles{split-step, méthode de Strang, simulation, FFT, propagation numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nls-perturbations}{Résoudre par perturbations}
+  \nature{méthode}
+  \niveau{M}
+  \texte{L'effet Kerr corrige à peine la propagation linéaire. Développer en puissances de $\gamma$, puis identifier les puissances : à chaque ordre, une équation linéaire dont le second membre est déjà connu.}
+  \formule{A=\sqrt{P(z)}\,U\qquad P(z)=P_0\,\e^{-\alpha z}\qquad U=\sum_{k=0}^{\infty}\gamma^k\,U_k}
+  \texte{La propagation linéaire sur $z$ est un produit en fréquence : $D_z(\Omega)=\e^{-\ii\beta_2\Omega^2z/2}$.}
+  \colonnes{Ordre}{Solution}{}
+  \ligne{0, dispersion seule}{}{\widetilde U_0(z)=D_z\,\widetilde U(0)}{}
+  \ligne{1}{}{\widetilde U_1(L)=-\ii\int_0^LP(z)\,D_{L-z}\,\mathcal F\left[\abs{U_0}^2U_0\right](z)\,\dd z}{}
+  \ligne{$k$, second membre}{}{-\ii P(z)\sum_{p+q+r=k-1}U_p\,U_q\,U_r^*}{}
+  \texte{En pratique : $N$ tranches, au milieu desquelles on prend $z_n$. Pour chacune, disperser jusqu'à $z_n$, multiplier par $\abs{U_0}^2$, disperser jusqu'à $L$ ; puis sommer, chaque branche avec le poids $-\ii\gamma P(z_n)\,\Delta z$, et ajouter l'ordre 0. Les $N$ branches se calculent en parallèle ; les pas fractionnés, eux, s'enchaînent.}
+  \texte{Écart à l'ordre 1 : proportionnel au carré de la phase non linéaire $\gamma P_0L_{\mathrm{eff}}$, $0{,}3\,\%$ à $0{,}1\ \mathrm{rad}$, $7\,\%$ à $0{,}5$, $29\,\%$ à $1$. L'énergie de $U$, hors pertes, n'est plus conservée : elle croît de $11\,\%$ à $0{,}5\ \mathrm{rad}$, bon signal d'alarme.}
+  \avec{$U(0)$ d'amplitude 1 au plus, $U_k(0)=0$ pour $k\geq1$ ; $\mathcal F$, notée aussi $\widetilde{\phantom U}$, en $\e^{-\ii\Omega T}$ ; $L_{\mathrm{eff}}=\frac{1-\e^{-\alpha L}}{\alpha}$. Écarts : impulsion gaussienne, $L=L_D$, dispersion anormale, $\alpha L=0{,}3$. Schéma : sans pertes, $\mathcal N$ : $A\mapsto\abs A^2A$.}
+  \condition{$\gamma P_0L_{\mathrm{eff}}\ll1$ ; au-delà, pas fractionnés. $\beta_3$ négligé.}
+  \dessin{Physique/nls_perturbation}
+  \dessin{Physique/nls_perturbation_erreur}
+  \voir{nls-optique, nls-pas-fractionnes, nls-invariants}
+  \motscles{perturbation régulière, RP1, premier ordre, développement, variation de la constante, calcul parallèle}
   \ajout
 \end{fiche}
 
@@ -204,7 +225,7 @@
   \texte{Un photon de pompe devient un photon Stokes, moins énergique, et une vibration du verre. Le Stokes déjà là en appelle d'autres : il croît en exponentielle.}
   \formule{\begin{cases}\dfrac{\dd I_s}{\dd z}=g_R\,I_p\,I_s-\alpha_s\,I_s\\[3mm] \dfrac{\dd I_p}{\dd z}=-\dfrac{\nu_p}{\nu_s}\,g_R\,I_p\,I_s-\alpha_p\,I_p\end{cases}}
   \colonnes{Silice}{Valeur}{Remarque}
-  \ligne{Écart du maximum}{}{\nu_p-\nu_s=13{,}2\ \mathrm{THz}}{$1064\to1116\ \mathrm{nm}$, $1550\to1663\ \mathrm{nm}$}
+  \ligne{Écart du maximum}{}{\nu_p-\nu_s=13{,}2\ \mathrm{THz}}{$1064\to1116\ \mathrm{nm}$, $1550\to1664\ \mathrm{nm}$}
   \ligne{Gain maximal}{}{g_R\approx\frac{10^{-13}\ \mathrm{m\cdot W^{-1}}}{\lambda\text{ en }\mu\mathrm m}}{Moitié si les polarisations sont brouillées}
   \ligne{Largeur}{}{\approx40\ \mathrm{THz}}{Aucun accord de phase à tenir}
   \texte{Sans pertes, un photon Stokes pour un photon de pompe : $\frac{I_p}{\nu_p}+\frac{I_s}{\nu_s}$ constant.}

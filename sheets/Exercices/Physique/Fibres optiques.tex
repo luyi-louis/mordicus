@@ -1,0 +1,235 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Fibres optiques}{Fibres optiques}{L3, M}{$a$ rayon du cœur, $n_1$ indice du cœur, $n_2$ de la gaine, $\lambda_0$ longueur d'onde dans le vide.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{fibre-frequence-normalisee}{1}{erreur}
+  \enonce{Fréquence normalisée d'une fibre à saut d'indice.}
+  \juste{V=\frac{2\pi\,a}{\lambda_0}\,\sqrt{n_1^2-n_2^2}}
+  \faux{V=\frac{2\pi\,a}{\lambda_0}\,\sqrt{n_1-n_2}}{L'ouverture numérique est $\sqrt{n_1^2-n_2^2}$.}
+  \faux{V=\frac{2\pi\,\lambda_0}{a}\,\sqrt{n_1^2-n_2^2}}{Un cœur plus large porte plus de modes, et une grande longueur d'onde en porte moins.}
+  \faux{V=\frac{\pi\,a}{\lambda_0}\,\sqrt{n_1^2-n_2^2}}{C'est $\frac{\pi d}{\lambda_0}$ avec le diamètre, $\frac{2\pi a}{\lambda_0}$ avec le rayon.}
+  \faux{V=\frac{2\pi\,a}{\lambda_0}\,\sqrt{n_1^2+n_2^2}}{Avec $n_1=n_2$, il n'y a plus de guide : $V$ doit s'annuler.}
+  \indice{Physique/fibre_constitution}
+\end{exercice}
+\begin{exercice}{fibre-frequence-normalisee}{1}{trou}
+  \enonce{Coupure du second mode, $\mathrm{LP_{11}}$, d'une fibre à saut d'indice : au-dessous, la fibre est monomode.}
+  \formule{V_c=\trou}
+  \juste{2{,}405}
+  \faux{3{,}832}{C'est la coupure de $\mathrm{LP_{21}}$ et de $\mathrm{LP_{02}}$, premier zéro non nul de $J_1$.}
+  \faux{5{,}520}{C'est la coupure de $\mathrm{LP_{12}}$, second zéro de $J_0$.}
+  \faux{1{,}841}{C'est le mode $\mathrm{TE_{11}}$ d'un guide métallique rond, premier zéro de $J_1'$.}
+  \faux{\sqrt2}{À cette valeur, la fibre est encore loin de guider un second mode.}
+\end{exercice}
+\begin{exercice}{fibre-attenuation}{1}{erreur}
+  \enonce{Puissance, en W, après une longueur $L$ de fibre. $\alpha$ en $\mathrm{dB\cdot km^{-1}}$, $L$ en km.}
+  \juste{P(L)=P_0\cdot10^{-\alpha L/10}}
+  \faux{P(L)=P_0\cdot10^{-\alpha L}}{$\alpha L$ est en décibels : un décibel est un dixième de bel, il faut diviser par 10.}
+  \faux{P(L)=P_0\,\e^{-\alpha L}}{Vrai avec $\alpha$ en $\mathrm{km^{-1}}$, qui vaut $\frac{\alpha_{\mathrm{dB}}}{4{,}343}$.}
+  \faux{P(L)=P_0\cdot10^{-\alpha L/20}}{C'est la loi du champ ; la puissance est son carré.}
+  \faux{P(L)=P_0-\alpha L}{Vrai avec les puissances en dBm, pas en W.}
+\end{exercice}
+\begin{exercice}{fibre-attenuation}{1}{ordre}
+  \enonce{Affaiblissement d'une fibre monomode standard à $1{,}55\ \mu\mathrm m$.}
+  \juste{0{,}2\ \mathrm{dB\cdot km^{-1}}}
+  \faux{2\ \mathrm{dB\cdot km^{-1}}}{C'est une fibre multimode à $0{,}85\ \mu\mathrm m$.}
+  \faux{20\ \mathrm{dB\cdot km^{-1}}}{C'est le seuil visé vers 1970 pour que la fibre devienne utile.}
+  \faux{0{,}02\ \mathrm{dB\cdot km^{-1}}}{La diffusion de Rayleigh du verre en prend déjà plus de $0{,}1$.}
+  \memo{Après $100\ \mathrm{km}$, $20\ \mathrm{dB}$ : il reste $1\,\%$ de la puissance.}
+\end{exercice}
+\begin{exercice}{fibre-constitution}{1}{sens}
+  \enonce{Pourquoi la lumière reste-t-elle dans le cœur d'une fibre à saut d'indice ?}
+  \juste{L'indice de la gaine est plus faible : réflexion totale}
+  \faux{L'indice de la gaine est plus élevé : réflexion totale}{Vers un indice plus élevé, la réflexion n'est jamais totale : la lumière fuit.}
+  \faux{La gaine est métallique : elle réfléchit}{La gaine est en verre. Un métal absorberait un peu à chaque réflexion.}
+  \faux{Le revêtement renvoie ce qui sort de la gaine}{Le revêtement de polymère protège le verre ; il absorbe ou laisse fuir la lumière de gaine.}
+\end{exercice}
+\begin{exercice}{fibre-dispersion-chromatique}{1}{erreur}
+  \enonce{Étalement d'une impulsion dû à la dispersion chromatique, fibre monomode, source de largeur spectrale $\Delta\lambda$, fibre longue.}
+  \juste{\Delta\tau=\abs D\,L\,\Delta\lambda}
+  \faux{\Delta\tau=\frac{\abs D\,L}{\Delta\lambda}}{Un spectre plus large contient des vitesses plus différentes : l'étalement augmente.}
+  \faux{\Delta\tau=\abs D\,\sqrt L\,\Delta\lambda}{En $\sqrt L$, c'est la dispersion modale de polarisation.}
+  \faux{\Delta\tau=\frac{\abs D\,\Delta\lambda}{L}}{L'étalement croît avec la longueur.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{1}{nom}
+  \enonce{Quel est ce mode ? Le cercle est le bord du cœur.}
+  \dessin{mode_lp21}
+  \juste{$\mathrm{LP_{21}}$}
+  \faux{$\mathrm{LP_{12}}$}{Deux lobes sur un tour, deux couronnes.}
+  \faux{$\mathrm{LP_{11}}$}{Deux lobes seulement sur un tour.}
+  \faux{$\mathrm{LP_{41}}$}{Huit lobes sur un tour.}
+  \faux{$\mathrm{LP_{02}}$}{Aucun lobe : un centre et une couronne.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{1}{dessin}
+  \enonce{Mode $\mathrm{LP_{02}}$ d'une fibre à saut d'indice.}
+  \juste{mode_lp02}
+  \faux{mode_lp03}{Deux couronnes autour du centre : $\mathrm{LP_{03}}$.}
+  \faux{mode_lp11}{Deux lobes : $\ell=1$, c'est $\mathrm{LP_{11}}$.}
+  \faux{mode_lp21}{Quatre lobes : $\ell=2$, c'est $\mathrm{LP_{21}}$. Les deux modes ont la même coupure.}
+\end{exercice}
+\begin{exercice}{fibre-reseau-bragg}{1}{erreur}
+  \enonce{Longueur d'onde réfléchie par un réseau de Bragg de pas $\Lambda$ et de longueur $L$, gravé dans une fibre : variation d'indice sinusoïdale.}
+  \juste{\lambda_B=2\,n_{\mathrm{eff}}\,\Lambda}
+  \faux{\lambda_B=n_{\mathrm{eff}}\,\Lambda}{La lumière fait l'aller et le retour sur un pas : facteur 2.}
+  \faux{\lambda_B=\frac{2\,\Lambda}{n_{\mathrm{eff}}}}{Dans le verre, la longueur d'onde est $\frac{\lambda_B}{n_{\mathrm{eff}}}$, et le pas en vaut la moitié.}
+  \faux{\lambda_B=2\,n_{\mathrm{eff}}\,L}{La longueur du réseau fixe la réflexion et la finesse, pas la couleur.}
+\end{exercice}
+\begin{exercice}{fibre-technique-bilan}{1}{ordre}
+  \enonce{On injecte $1\ \mathrm{mW}$ dans $100\ \mathrm{km}$ de fibre à $0{,}2\ \mathrm{dB\cdot km^{-1}}$. Aucune autre perte. Puissance reçue ?}
+  \juste{-20\ \mathrm{dBm}}
+  \faux{+20\ \mathrm{dBm}}{$100\ \mathrm{mW}$ : la fibre aurait amplifié.}
+  \faux{-2\ \mathrm{dBm}}{C'est après $10\ \mathrm{km}$.}
+  \faux{-200\ \mathrm{dBm}}{C'est après $1000\ \mathrm{km}$ : aucun récepteur ne le voit.}
+  \memo{$1\ \mathrm{mW}=0\ \mathrm{dBm}$, moins $20\ \mathrm{dB}$ : $10\ \mu\mathrm W$.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{fibre-modes-lp}{2}{dessin}
+  \enonce{Mode $\mathrm{LP_{12}}$ d'une fibre à saut d'indice.}
+  \juste{mode_lp12}
+  \faux{mode_lp21}{Les deux indices sont échangés : quatre lobes, une seule couronne.}
+  \faux{mode_lp11}{Une seule couronne : $m=1$.}
+  \faux{mode_lp22}{Quatre lobes sur un tour : $\ell=2$.}
+\end{exercice}
+\begin{exercice}{fibre-gradient-modes}{2}{dessin}
+  \enonce{Mode $\mathrm{HG_{21}}$ d'une fibre à gradient d'indice : $m=2$ selon l'horizontale, $n=1$ selon la verticale.}
+  \juste{mode_hg21}
+  \faux{mode_hg12}{Tourné d'un quart de tour : deux lobes en largeur, trois en hauteur.}
+  \faux{mode_hg11}{Deux lobes dans chaque sens.}
+  \faux{mode_hg22}{Trois lobes dans chaque sens.}
+\end{exercice}
+\begin{exercice}{fibre-gradient-modes}{2}{erreur}
+  \enonce{Rayon à $\frac1\e$ en champ du mode fondamental d'une fibre à profil d'indice parabolique, $V$ grand.}
+  \juste{w=a\,\sqrt{\frac2V}}
+  \faux{w=a\,\sqrt{\frac V2}}{Un guidage plus fort resserre le mode.}
+  \faux{w=\frac{2a}{V}}{C'est $w^2$ qui est en $\frac1V$.}
+  \faux{w=a}{Le fondamental n'occupe que le centre : $0{,}23\,a$ pour $V=38$.}
+\end{exercice}
+\begin{exercice}{fibre-gradient}{2}{sens}
+  \enonce{Pourquoi l'étalement entre modes est-il bien plus faible avec un gradient d'indice qu'avec un saut d'indice ?}
+  \juste{Le rayon le plus long passe par des zones d'indice plus faible, donc plus vite}
+  \faux{Tous les rayons parcourent la même longueur}{Un rayon écarté de l'axe fait toujours plus de chemin.}
+  \faux{Un seul mode est guidé}{Il y en a des centaines ; à $V$ égal, seulement moitié moins.}
+  \faux{Le rayon le plus long passe par des zones d'indice plus élevé, donc plus vite}{L'indice est maximal sur l'axe, et un indice élevé ralentit.}
+  \indice{Physique/fibre_gradient}
+\end{exercice}
+\begin{exercice}{fibre-mode-gaussien}{2}{trou}
+  \enonce{Soudure de deux fibres monomodes bien alignées, modes gaussiens de rayons $w_1$ et $w_2$. Transmission en puissance.}
+  \formule{T=\trou}
+  \juste{\left(\frac{2\,w_1\,w_2}{w_1^2+w_2^2}\right)^2}
+  \faux{\frac{2\,w_1\,w_2}{w_1^2+w_2^2}}{C'est le recouvrement des champs ; la puissance en est le carré.}
+  \faux{\left(\frac{w_1}{w_2}\right)^2}{Pas la même dans les deux sens, et plus grande que 1 si $w_1>w_2$.}
+  \faux{\frac{2\,w_1\,w_2}{(w_1+w_2)^2}}{Deux fibres identiques donneraient $\frac12$ au lieu de 1.}
+\end{exercice}
+\begin{exercice}{fibre-birefringence}{2}{erreur}
+  \enonce{Longueur de battement d'une fibre à maintien de polarisation, de biréfringence $B$.}
+  \juste{L_B=\frac{\lambda_0}{B}}
+  \faux{L_B=\lambda_0\,B}{Plus la fibre est biréfringente, plus le battement est court.}
+  \faux{L_B=\frac{\lambda_0}{2B}}{Après cette longueur, elle agit comme une lame demi-onde : la polarisation n'est pas encore revenue.}
+  \faux{L_B=\frac{B}{\lambda_0}}{C'est l'inverse d'une longueur.}
+  \indice{Physique/fibre_battement}
+\end{exercice}
+\begin{exercice}{fibre-birefringence}{2}{sens}
+  \enonce{Laser de raie très fine. On injecte une polarisation rectiligne à $45^\circ$ des axes d'une fibre à maintien de polarisation. Que sort-il, en général ?}
+  \juste{Une polarisation qui change avec la longueur et la température}
+  \faux{La même polarisation rectiligne, à $45^\circ$}{Seulement si la fibre mesure un nombre entier de longueurs de battement, de quelques millimètres.}
+  \faux{Une polarisation rectiligne selon l'axe lent}{Les deux axes n'échangent pas de puissance : la moitié reste sur chacun.}
+  \faux{De la lumière non polarisée}{Il faudrait une source large, dont les deux composantes ne sont plus cohérentes entre elles.}
+\end{exercice}
+\begin{exercice}{fibre-developpement-beta}{2}{erreur}
+  \enonce{Passage de $\beta_2=\frac{\dd^2\beta}{\dd\omega^2}$ à la dispersion $D=\frac{\dd\beta_1}{\dd\lambda}$. $\lambda$ dans le vide.}
+  \juste{D=-\frac{2\pi c}{\lambda^2}\,\beta_2}
+  \faux{D=\frac{2\pi c}{\lambda^2}\,\beta_2}{$\omega$ diminue quand $\lambda$ augmente. Fibre standard à $1{,}55\ \mu\mathrm m$ : $D>0$ et $\beta_2<0$.}
+  \faux{D=-\frac{\lambda^2}{2\pi c}\,\beta_2}{C'est le facteur inverse : $\beta_2=-\frac{\lambda^2}{2\pi c}\,D$.}
+  \faux{D=-\frac{2\pi c}{\lambda}\,\beta_2}{Il manque un $\lambda$ : $\frac{\dd\omega}{\dd\lambda}=-\frac{2\pi c}{\lambda^2}$.}
+\end{exercice}
+\begin{exercice}{fibre-propagation-lineaire}{2}{sens}
+  \enonce{Une impulsion courte, sans dérive de fréquence au départ, traverse une fibre où seule la dispersion agit. Qu'est-ce qui a changé à la sortie ?}
+  \juste{La durée, pas le spectre de puissance}
+  \faux{Le spectre de puissance, pas la durée}{C'est l'automodulation de phase, sans dispersion.}
+  \faux{La durée et le spectre de puissance}{Il faut la dispersion et l'effet Kerr ensemble.}
+  \faux{L'énergie, pas la durée}{Ce sont les pertes.}
+\end{exercice}
+\begin{exercice}{fibre-duree-impulsion}{2}{sens}
+  \enonce{Fibre bien plus longue que la longueur de dispersion. On envoie une impulsion gaussienne, puis une autre deux fois plus courte, sans dérive de fréquence. À la sortie, comparée à la première ?}
+  \juste{Elle sort deux fois plus longue}
+  \faux{Elle sort deux fois plus courte}{C'est vrai sans dispersion. Ici, un spectre deux fois plus large s'étale deux fois plus.}
+  \faux{Elle sort quatre fois plus longue}{La durée de sortie va comme $\frac{1}{\Delta t_0}$, pas comme son carré.}
+  \faux{Elle sort avec la même durée}{Il faudrait que l'étalement ne dépende pas du spectre.}
+\end{exercice}
+\begin{exercice}{fibre-duree-impulsion}{2}{homogene}
+  \enonce{Durée atteinte par une impulsion très étalée. $T_0$ durée d'entrée, $\beta_2$ en $\mathrm{s^2\cdot m^{-1}}$, $L$ longueur.}
+  \juste{T_1\simeq\frac{\abs{\beta_2}\,L}{T_0}}
+  \faux{T_1\simeq\abs{\beta_2}\,L\,T_0}{Des secondes au cube.}
+  \faux{T_1\simeq\frac{\abs{\beta_2}\,L}{T_0^2}}{Un nombre sans dimension : c'est $\frac{L}{L_D}$.}
+  \faux{T_1\simeq\frac{\sqrt{\abs{\beta_2}\,L}}{T_0}}{Un nombre sans dimension.}
+\end{exercice}
+\begin{exercice}{fibre-dispersion-polarisation}{2}{erreur}
+  \enonce{Retard moyen entre les deux polarisations d'une longue fibre ordinaire, de coefficient $D_p$.}
+  \juste{\overline{\Delta\tau}=D_p\,\sqrt L}
+  \faux{\overline{\Delta\tau}=D_p\,L}{Ce serait vrai si les axes gardaient leur direction, comme dans une fibre à maintien.}
+  \faux{\overline{\Delta\tau}=\frac{D_p}{\sqrt L}}{Le retard croît avec la longueur.}
+  \faux{\overline{\Delta\tau}=D_p\,L^2}{Les axes tournent au hasard : une marche au hasard croît moins vite que $L$, pas plus.}
+\end{exercice}
+\begin{exercice}{fibre-coefficient-non-lineaire}{2}{erreur}
+  \enonce{Coefficient non linéaire d'une fibre, en $\mathrm{W^{-1}\cdot m^{-1}}$. $n_2$ est ici l'indice non linéaire.}
+  \juste{\gamma=\frac{2\pi\,n_2}{\lambda_0\,A_{\mathrm{eff}}}}
+  \faux{\gamma=\frac{2\pi\,n_2\,A_{\mathrm{eff}}}{\lambda_0}}{Une lumière plus resserrée agit davantage : $A_{\mathrm{eff}}$ divise.}
+  \faux{\gamma=\frac{n_2}{\lambda_0\,A_{\mathrm{eff}}}}{Il manque le $2\pi$ : une phase vaut $\frac{2\pi}{\lambda_0}$ fois un chemin.}
+  \faux{\gamma=\frac{2\pi\,n_2\,\lambda_0}{A_{\mathrm{eff}}}}{Une même variation d'indice tourne moins la phase aux grandes longueurs d'onde.}
+\end{exercice}
+\begin{exercice}{fibre-coefficient-non-lineaire}{2}{trou}
+  \enonce{Longueur efficace d'une fibre de longueur $L$. $\alpha$ en $\mathrm{km^{-1}}$, pour la puissance.}
+  \formule{L_{\mathrm{eff}}=\trou}
+  \juste{\frac{1-\e^{-\alpha L}}{\alpha}}
+  \faux{\frac{\e^{-\alpha L}}{\alpha}}{Ne s'annule pas en $L=0$.}
+  \faux{\frac1\alpha}{Seulement sa limite, pour une fibre très longue.}
+  \faux{L\,\e^{-\alpha L}}{Diminue au-delà de $\frac1\alpha$ : ajouter de la fibre retirerait de la phase.}
+\end{exercice}
+\begin{exercice}{fibre-dispersion-chromatique}{2}{ordre}
+  \enonce{Dispersion $D$ de la fibre standard (G.652) à $1{,}55\ \mu\mathrm m$.}
+  \juste{17\ \mathrm{ps\cdot nm^{-1}\cdot km^{-1}}}
+  \faux{0\ \mathrm{ps\cdot nm^{-1}\cdot km^{-1}}}{C'est à $1{,}31\ \mu\mathrm m$, ou la fibre à dispersion décalée.}
+  \faux{-100\ \mathrm{ps\cdot nm^{-1}\cdot km^{-1}}}{C'est une fibre compensatrice, ou la silice à $0{,}8\ \mu\mathrm m$.}
+  \faux{1{,}7\ \mathrm{ps\cdot nm^{-1}\cdot km^{-1}}}{C'est l'ordre d'une fibre à dispersion décalée non nulle, au plus bas de sa plage.}
+  \memo{Soit $\beta_2=-22\ \mathrm{ps^2\cdot km^{-1}}$ : dispersion anormale.}
+\end{exercice}
+\begin{exercice}{fibre-frequence-normalisee}{2}{phrase}
+  \enonce{Fibre à saut d'indice, longueur d'onde de coupure $\lambda_c$.}
+  \juste{La fibre est monomode aux longueurs d'onde plus grandes que $\lambda_c$.}
+  \faux{La fibre est monomode aux longueurs d'onde plus petites que $\lambda_c$.}{En dessous de $\lambda_c$, $V$ dépasse $2{,}405$ : un second mode est guidé.}
+  \faux{La fibre ne guide plus rien aux longueurs d'onde plus grandes que $\lambda_c$.}{Le mode fondamental n'a pas de coupure ; il est seulement de moins en moins confiné.}
+  \faux{La fibre est monomode à la seule longueur d'onde $\lambda_c$.}{Elle l'est sur toute la plage au-dessus.}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus
+\begin{exercice}{fibre-gradient-modes}{3}{trou}
+  \enonce{Nombre de modes d'une fibre à profil parabolique, les deux polarisations comptées, $V$ grand.}
+  \formule{N\simeq\trou}
+  \juste{\frac{V^2}{4}}
+  \faux{\frac{V^2}{2}}{C'est la fibre à saut d'indice.}
+  \faux{\frac{V^2}{8}}{C'est le compte sans la polarisation.}
+  \faux{\frac V2}{C'est le nombre de groupes de modes.}
+\end{exercice}
+\begin{exercice}{fibre-courbure}{3}{sens}
+  \enonce{Une fibre monomode, enroulée sur un rayon donné, perd trop. Que faire ?}
+  \juste{Travailler à une longueur d'onde plus courte}
+  \faux{Travailler à une longueur d'onde plus grande}{Le mode s'étale davantage dans la gaine : la perte augmente.}
+  \faux{Choisir une ouverture numérique plus faible, à cœur égal}{Le mode est moins bien tenu : la perte augmente.}
+  \faux{Injecter moins de puissance}{La perte est une fraction de la puissance : elle ne dépend pas d'elle.}
+\end{exercice}
+\begin{exercice}{fibre-valeurs-telecom}{3}{sens}
+  \enonce{Pourquoi la fibre à dispersion nulle à $1{,}55\ \mu\mathrm m$ (G.653) a-t-elle été abandonnée avec le multiplexage en longueur d'onde ?}
+  \juste{Les canaux y restent en phase et se mélangent à quatre ondes}
+  \faux{Son affaiblissement est dix fois plus fort}{$0{,}21\ \mathrm{dB\cdot km^{-1}}$ : presque celui de la fibre standard.}
+  \faux{Elle étale trop les impulsions}{C'est le contraire : sa dispersion est nulle.}
+  \faux{Elle est multimode à $1{,}55\ \mu\mathrm m$}{Elle est monomode ; son cœur est même plus petit.}
+\end{exercice}
+\begin{exercice}{fibre-technique-compensation}{3}{equation}
+  \enonce{Deux fibres bout à bout.}
+  \formule{D_1\,L_1+D_2\,L_2=0}
+  \juste{Le retard pris par une couleur dans la première est rendu par la seconde}
+  \faux{Les pertes des deux fibres se compensent}{Des pertes s'ajoutent toujours. Il s'agit de dispersion.}
+  \faux{La dispersion est nulle tout le long de la liaison}{C'est la dispersion cumulée qui s'annule, et seulement au bout ; à l'intérieur, l'impulsion est étalée.}
+  \faux{Les deux fibres ont la même longueur}{Seulement si $D_2=-D_1$.}
+\end{exercice}

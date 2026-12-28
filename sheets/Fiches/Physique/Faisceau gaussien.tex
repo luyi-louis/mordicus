@@ -1,0 +1,159 @@
+\Formulaire{Physique}{Optique}{Faisceau gaussien}
+
+\Rubrique{Formules}
+
+\begin{fiche}{gaussien-dimensions}{Rayon, courbure, divergence}
+  \nature{formule}
+  \colonnes{Grandeur}{Expression}{Repère}
+  \ligne{Longueur de Rayleigh}{}{z_R=\frac{\pi\,w_0^2}{\lambda}}{$w(z_R)=\sqrt2\,w_0$}
+  \ligne{Rayon du faisceau}{}{w(z)=w_0\sqrt{1+\frac{z^2}{z_R^2}}}{$w_0$ au col}
+  \ligne{Rayon de courbure}{}{R(z)=z+\frac{z_R^2}{z}}{Plan au col, minimum $2z_R$ en $z_R$}
+  \ligne{Demi-angle de divergence}{}{\theta=\frac{\lambda}{\pi\,w_0}}{Loin du col, $z\gg z_R$}
+  \ligne{Phase de Gouy}{}{\zeta(z)=\arctan\frac{z}{z_R}}{$\pi$ d'avance d'un côté à l'autre du col}
+  \texte{Produit fixe : $w_0\,\theta=\frac{\lambda}{\pi}$. Col étroit, grande divergence. $w_0=1\ \mathrm{mm}$ à 633 nm : $z_R=5{,}0\ \mathrm m$, $\theta=0{,}20\ \mathrm{mrad}$.}
+  \condition{$\theta\ll1\ \mathrm{rad}$, soit $w_0\gg\lambda$.}
+  \avec{$z$ distance au col, $\lambda$ longueur d'onde dans le milieu.}
+  \dessin{Physique/laser_faisceau}
+  \voir{gaussien-champ, gaussien-parametre-q}
+  \motscles{col, waist, longueur de Rayleigh, divergence, Gouy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-champ}{Champ d'un faisceau gaussien}
+  \nature{formule}
+  \formule{\underline{E}(r,z)=\underline{E}_0\,\frac{w_0}{w(z)}\,\e^{-\frac{r^2}{w^2(z)}}\,\e^{-\jj\frac{k\,r^2}{2\,R(z)}}\,\e^{-\jj\left(kz-\zeta(z)\right)}}
+  \texte{Dans l'ordre : amplitude au col, étalement, profil, front d'onde sphérique, propagation. C'est une solution de l'équation des petits angles :}
+  \formule{\frac{\dpar^2\underline{A}}{\dpar x^2}+\frac{\dpar^2\underline{A}}{\dpar y^2}-2\,\jj\,k\,\frac{\dpar\underline{A}}{\dpar z}=0}
+  \avec{$\underline{A}$ enveloppe, $\underline{E}=\underline{A}\,\e^{-\jj kz}$ ; $k=\frac{2\pi}{\lambda}$ ; onde en $\e^{\jj(\omega t-kz)}$ ; $r$ distance à l'axe.}
+  \voir{gaussien-dimensions}
+  \motscles{équation paraxiale, TEM00, front d'onde, enveloppe}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-puissance}{Éclairement et puissance}
+  \nature{formule}
+  \formule{I(r)=I_0\,\e^{-2r^2/w^2}\qquad I_0=\frac{2\,P}{\pi\,w^2}}
+  \texte{Puissance à travers un trou centré de rayon $a$ :}
+  \formule{\frac{P(a)}{P}=1-\e^{-2a^2/w^2}}
+  \texte{$a=w$ : $86{,}5\,\%$. $a=1{,}5\,w$ : $98{,}9\,\%$. $a=2\,w$ : $99{,}97\,\%$. Largeur à mi-hauteur : $w\sqrt{2\ln2}=1{,}18\,w$.}
+  \avec{$P$ puissance totale, $I$ éclairement en $\mathrm{W\cdot m^{-2}}$, $w$ rayon où il tombe à $I_0/\e^2=13{,}5\,\%$ de $I_0$.}
+  \dessin{Physique/laser_profil}
+  \voir{gaussien-dimensions, technique-couteau}
+  \motscles{éclairement au centre, diaphragme, mi-hauteur, rayon du faisceau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-courbure}{Fronts d'onde près et loin du col}
+  \nature{formule}
+  \formule{z\ll z_R:\ R\approx\frac{z_R^2}{z}}
+  \formule{ z\gg z_R:\ R\approx z}
+  \texte{Près du col, onde presque plane. Loin, onde sphérique issue du col. La courbure est la plus forte en $z=z_R$, où $R=2\,z_R$.}
+  \dessin{Physique/laser_courbure}
+  \voir{gaussien-dimensions, cavite-stabilite}
+  \motscles{front d'onde, champ proche, champ lointain}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-parametre-q}{Paramètre complexe et loi ABCD}
+  \nature{formule}
+  \colonnes{Relation}{Expression}{}
+  \ligne{Définition, col en $z=0$}{}{\underline{q}(z)=z+\jj\,z_R}{}
+  \ligne{Courbure et rayon}{}{\frac{1}{\underline{q}}=\frac1R-\jj\,\frac{\lambda}{\pi\,w^2}}{}
+  \ligne{Système de matrice $ABCD$}{}{\underline{q}_2=\frac{A\,\underline{q}_1+B}{C\,\underline{q}_1+D}}{}
+  \ligne{Propagation sur $L$}{}{\underline{q}_2=\underline{q}_1+L}{}
+  \ligne{Lentille mince}{}{\frac{1}{\underline{q}_2}=\frac{1}{\underline{q}_1}-\frac{1}{f'}}{}
+  \condition{lentilles et miroirs plus larges que le faisceau, sans aberration ; même milieu à l'entrée et à la sortie.}
+  \avec{$A$, $B$, $C$, $D$ éléments de la matrice de transfert des rayons.}
+  \voir{matrice-transfert, gaussien-focalisation}
+  \motscles{Kogelnik, matrice ABCD, rayon complexe, propagation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-focalisation}{Image du col par une lentille}
+  \nature{formule}
+  \colonnes{Nouveau col}{Expression}{Remarque}
+  \ligne{Rayon, faisceau large et collimaté}{}{w_0'\approx\frac{\lambda\,f'}{\pi\,w}}{$z_R\gg f'$, col près de la lentille}
+  \ligne{Rayon, cas général}{}{w_0'=\frac{w_0\,f'}{\sqrt{(s-f')^2+z_R^2}}}{}
+  \ligne{Distance à la lentille}{}{s'=f'+\frac{f'^2\,(s-f')}{(s-f')^2+z_R^2}}{}
+  \texte{Col au foyer objet : nouveau col au foyer image, là où l'optique géométrique donne l'infini. $1064\ \mathrm{nm}$, $w=5\ \mathrm{mm}$, $f'=100\ \mathrm{mm}$ : $w_0'=6{,}8\ \mu\mathrm m$.}
+  \avec{$s$ distance du col à la lentille, $s'$ de la lentille au nouveau col, $w$ rayon sur la lentille.}
+  \dessin{Physique/laser_focalisation}
+  \voir{gaussien-parametre-q, technique-elargir-faisceau}
+  \motscles{tache focale, lentille, col image, conjugaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{gaussien-facteur-m2}{Facteur de qualité $M^2$}
+  \nature{formule}
+  \formule{w_0\,\theta=M^2\,\frac{\lambda}{\pi}\qquad M^2\geq1}
+  \formule{w^2(z)=w_0^2\left[1+\left(\frac{M^2\,\lambda\,z}{\pi\,w_0^2}\right)^2\right]}
+  \texte{$M^2=1$ : gaussien parfait. Un faisceau réel se focalise en une tache $M^2$ fois plus grande. Mode de Hermite-Gauss : $M_x^2=2m+1$, $M_y^2=2n+1$.}
+  \avec{$w_0$, $\theta$ : deux fois l'écart type du profil, au col et loin du col.}
+  \voir{gaussien-dimensions, technique-mesurer-m2}
+  \motscles{qualité de faisceau, BPP, faisceau réel, multimode}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gaussien-hermite}{Modes de Hermite-Gauss}
+  \nature{formule}
+  \formule{I_{mn}\propto\left[H_m\left(\frac{\sqrt2\,x}{w}\right)H_n\left(\frac{\sqrt2\,y}{w}\right)\right]^2\e^{-2(x^2+y^2)/w^2}}
+  \texte{Le champ s'annule sur $m$ lignes verticales et $n$ horizontales. Même $w$, même $R$ que le gaussien ; phase de Gouy multipliée par $m+n+1$.}
+  \avec{polynômes de Hermite : $H_0=1$, $H_1=2u$, $H_2=4u^2-2$.}
+  \dessin{Physique/laser_modes_hermite}
+  \voir{gaussien-laguerre, cavite-frequences}
+  \motscles{TEM, mode transverse, lignes nodales, symétrie rectangulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{gaussien-laguerre}{Modes de Laguerre-Gauss}
+  \nature{formule}
+  \niveau{M}
+  \formule{I_{pl}\propto\left(\frac{2\,r^2}{w^2}\right)^{\abs{l}}\left[L_p^{\abs{l}}\left(\frac{2\,r^2}{w^2}\right)\right]^2\e^{-2r^2/w^2}}
+  \texte{Le champ s'annule sur $p$ cercles, et au centre si $l\neq0$. La phase tourne de $2\pi l$ autour de l'axe : chaque photon porte le moment cinétique orbital $l\,\hbar$, au signe de convention près. Phase de Gouy multipliée par $2p+\abs{l}+1$.}
+  \avec{polynômes de Laguerre : $L_0^{l}=1$, $L_1^{l}(u)=l+1-u$.}
+  \dessin{Physique/laser_modes_laguerre}
+  \voir{gaussien-hermite}
+  \motscles{vortex, moment orbital, anneaux, symétrie de révolution}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{technique-couteau}{Mesurer un faisceau au couteau}
+  \nature{méthode}
+  \texte{Une lame coupe le faisceau, un puissance-mètre mesure ce qui passe :}
+  \formule{\frac{P(x)}{P_0}=\frac12\left[1-\operatorname{erf}\left(\frac{\sqrt2\,x}{w}\right)\right]}
+  \texte{Distance entre $84\,\%$ et $16\,\%$ : $w$. Entre $90\,\%$ et $10\,\%$ : $1{,}28\,w$.}
+  \avec{$x$ position de la lame depuis l'axe.}
+  \dessin{Physique/laser_couteau}
+  \voir{gaussien-puissance, technique-mesurer-m2}
+  \motscles{lame, fonction d'erreur, rayon, puissance-mètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesurer-m2}{Mesurer $M^2$ et la divergence}
+  \nature{méthode}
+  \texte{Focaliser le faisceau, relever $w$ en une dizaine de points, la moitié à moins de $z_R$ du col, les autres au-delà de $2z_R$. Ajuster une parabole :}
+  \colonnes{Grandeur}{Expression}{}
+  \ligne{Parabole ajustée}{}{w^2(z)=a+b\,z+c\,z^2}{}
+  \ligne{Facteur de qualité $M^2$}{}{M^2=\frac{\pi}{2\,\lambda}\sqrt{4\,a\,c-b^2}}{}
+  \ligne{Position du col}{}{z_0=-\frac{b}{2\,c}}{}
+  \ligne{Demi-angle de divergence}{}{\theta=\sqrt c}{}
+  \avec{$z_0$ position du col ; norme ISO 11146. Divergence seule : $\theta=w/f'$, avec $w$ mesuré au foyer d'une lentille.}
+  \voir{gaussien-facteur-m2, technique-couteau}
+  \motscles{caustique, ajustement, ISO 11146, divergence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-elargir-faisceau}{Élargir ou collimater un faisceau}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Deux lentilles, foyers confondus :}
+  \formule{\frac{w_2}{w_1}=\abs{\frac{f_2'}{f_1'}}=\frac{\theta_1}{\theta_2}}
+  \formule{ d=f_1'+f_2'}
+  \texte{Élargir dix fois divise la divergence par dix. Galilée, $f_1'<0$ : court, sans foyer réel, sûr à forte puissance. Kepler, $f_1'>0$ : foyer réel, on y place un trou pour épurer. Pour focaliser fort, élargir d'abord.}
+  \dessin{Physique/laser_elargisseur}
+  \voir{gaussien-focalisation, technique-epurateur}
+  \motscles{afocal, Galilée, Kepler, collimation, télescope}
+  \ajout
+\end{fiche}

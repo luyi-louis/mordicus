@@ -1,0 +1,273 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Optique non linéaire}{Optique non linéaire}{M}{Enveloppe $A$, champ $\propto A\,\e^{\ii(\omega_0t-\beta_0z)}$, $\abs A^2$ puissance. $P_0$ puissance de crête, $T_0$ durée, $n_2>0$.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{onl-kerr}{1}{erreur}
+  \enonce{Effet Kerr optique : indice d'un verre sous un éclairement $I$.}
+  \juste{n=n_0+n_2\,I}
+  \faux{n=n_0+n_2\,E}{Un terme en $E$, c'est l'effet Pockels, interdit dans un verre. Ici, $n_2$ est en $\mathrm{m^2\cdot W^{-1}}$.}
+  \faux{n=n_0+n_2\,I^2}{Ce serait un effet d'ordre 5 en champ.}
+  \faux{n=n_0\,n_2\,I}{Sans lumière, il reste l'indice ordinaire, pas zéro.}
+\end{exercice}
+\begin{exercice}{onl-polarisation}{1}{trou}
+  \enonce{Milieu à $\chi^{(3)}$ : le cube du champ crée la fréquence triple.}
+  \formule{\cos^3\omega t=\trou}
+  \juste{\frac{3\cos\omega t+\cos3\omega t}{4}}
+  \faux{\frac{1+\cos2\omega t}{2}}{C'est $\cos^2\omega t$ : le doublage, en $\chi^{(2)}$.}
+  \faux{\frac{3\cos\omega t-\cos3\omega t}{4}}{En $t=0$, cela ferait $\frac12$ au lieu de 1.}
+  \faux{\frac{\cos\omega t+\cos3\omega t}{4}}{En $t=0$, cela ferait $\frac12$ au lieu de 1. Le 3 manque devant $\cos\omega t$.}
+\end{exercice}
+\begin{exercice}{onl-polarisation}{1}{sens}
+  \enonce{Verre, ou cristal qui possède un centre de symétrie. Quel effet n'existe pas dans son volume, à l'approximation dipolaire ?}
+  \juste{Le doublage de fréquence}
+  \faux{Le triplage de fréquence}{Il vient de $\chi^{(3)}$, présent dans tout matériau.}
+  \faux{L'effet Kerr}{Il vient de $\chi^{(3)}$ : c'est lui qui gêne dans les fibres de verre.}
+  \faux{La réfraction}{C'est $\chi^{(1)}$, l'optique ordinaire.}
+\end{exercice}
+\begin{exercice}{nls-longueurs}{1}{erreur}
+  \enonce{Longueur non linéaire d'une fibre, celle qui donne une phase de $1\ \mathrm{rad}$. $\gamma$ en $\mathrm{W^{-1}\cdot m^{-1}}$.}
+  \juste{L_{NL}=\frac{1}{\gamma\,P_0}}
+  \faux{L_{NL}=\gamma\,P_0}{C'est l'inverse d'une longueur : la phase par mètre.}
+  \faux{L_{NL}=\frac{\gamma}{P_0}}{Plus la fibre est non linéaire, plus cette longueur est courte.}
+  \faux{L_{NL}=\frac{1}{\gamma\,P_0^2}}{La phase est proportionnelle à la puissance, pas à son carré.}
+\end{exercice}
+\begin{exercice}{nls-longueurs}{1}{trou}
+  \enonce{Longueur de dispersion d'une impulsion de durée $T_0$.}
+  \formule{L_D=\trou}
+  \juste{\frac{T_0^2}{\abs{\beta_2}}}
+  \faux{\frac{T_0}{\abs{\beta_2}}}{$\beta_2$ est en $\mathrm{s^2\cdot m^{-1}}$ : il faut $T_0^2$.}
+  \faux{\frac{\abs{\beta_2}}{T_0^2}}{C'est l'inverse d'une longueur.}
+  \faux{\abs{\beta_2}\,T_0^2}{Plus la fibre est dispersive, plus cette longueur est courte.}
+\end{exercice}
+\begin{exercice}{nls-automodulation}{1}{erreur}
+  \enonce{Automodulation de phase : phase non linéaire au sommet de l'impulsion, sans dispersion. $\gamma$ en $\mathrm{W^{-1}\cdot m^{-1}}$.}
+  \juste{\varphi_{\max}=\gamma\,P_0\,L_{\mathrm{eff}}}
+  \faux{\varphi_{\max}=\frac{\gamma\,P_0}{L_{\mathrm{eff}}}}{La phase s'accumule avec la longueur.}
+  \faux{\varphi_{\max}=\gamma\,P_0^2\,L_{\mathrm{eff}}}{L'indice suit la puissance, pas son carré.}
+  \faux{\varphi_{\max}=\gamma\,P_0\,T_0}{La durée n'entre pas dans la phase ; elle entre dans l'écart de fréquence.}
+\end{exercice}
+\begin{exercice}{onl-raman}{1}{ordre}
+  \enonce{Décalage du maximum de gain Raman dans la silice.}
+  \juste{13\ \mathrm{THz}}
+  \faux{11\ \mathrm{GHz}}{C'est le décalage Brillouin à $1{,}55\ \mu\mathrm m$.}
+  \faux{1{,}3\ \mathrm{THz}}{Seulement $5\ \mathrm{nm}$ vers $1\ \mu\mathrm m$ ; on en voit une cinquantaine.}
+  \faux{130\ \mathrm{THz}}{$1064\ \mathrm{nm}$ deviendraient $1{,}98\ \mu\mathrm m$.}
+  \memo{Soit $1064\to1116\ \mathrm{nm}$, ou $1550\to1664\ \mathrm{nm}$.}
+\end{exercice}
+\begin{exercice}{onl-brillouin}{1}{sens}
+  \enonce{Laser continu à raie fine, à $1{,}55\ \mu\mathrm m$, dans une longue fibre monomode. Le seuil Brillouin est dépassé. Où part la lumière en trop ?}
+  \juste{Elle revient vers la source}
+  \faux{Elle sort en bout de fibre, décalée vers le rouge de $13\ \mathrm{THz}$}{C'est l'effet Raman.}
+  \faux{Elle passe dans la gaine}{C'est une courbure trop serrée.}
+  \faux{Elle devient presque toute de la chaleur}{Une part infime seulement : le phonon emporte environ $11\ \mathrm{GHz}$ sur $193\ \mathrm{THz}$.}
+\end{exercice}
+\begin{exercice}{onl-quatre-ondes}{1}{erreur}
+  \enonce{Mélange à quatre ondes dégénéré : pompe $\nu_p$, signal $\nu_s$, onde complémentaire $\nu_i$.}
+  \juste{2\,\nu_p=\nu_s+\nu_i}
+  \faux{\nu_p=\nu_s+\nu_i}{C'est un mélange à trois ondes, en $\chi^{(2)}$.}
+  \faux{2\,\nu_p=\nu_s-\nu_i}{Deux photons de pompe disparaissent, un signal et un complémentaire naissent : une somme.}
+  \faux{\frac{2}{\nu_p}=\frac{1}{\nu_s}+\frac{1}{\nu_i}}{L'énergie d'un photon est $h\nu$ : ce sont les fréquences qui s'ajoutent, pas les longueurs d'onde.}
+\end{exercice}
+\begin{exercice}{nls-soliton}{1}{sens}
+  \enonce{Laser à $1064\ \mathrm{nm}$, fibre monomode ordinaire, $\beta_2>0$. On veut un soliton brillant.}
+  \juste{Impossible : dispersion et effet Kerr poussent dans le même sens}
+  \faux{Il suffit d'augmenter la puissance}{L'impulsion s'étale encore plus vite, et son spectre avec elle.}
+  \faux{Il suffit d'allonger la fibre}{Rien ne vient compenser la dispersion, à aucune longueur.}
+  \faux{Il suffit d'une impulsion plus longue}{Elle s'étalera plus lentement, sans jamais se stabiliser.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{nls-optique}{2}{erreur}
+  \enonce{Équation de Schrödinger non linéaire d'une fibre sans pertes, dans le repère de l'impulsion.}
+  \juste{\frac{\dpar A}{\dpar z}=\ii\,\frac{\beta_2}{2}\,\frac{\dpar^2A}{\dpar T^2}-\ii\,\gamma\,\abs A^2A}
+  \faux{\frac{\dpar A}{\dpar z}=\ii\,\frac{\beta_2}{2}\,\frac{\dpar^2A}{\dpar T^2}+\ii\,\gamma\,\abs A^2A}{Signes de deux conventions mélangés : le soliton brillant demanderait $\beta_2>0$.}
+  \faux{\frac{\dpar A}{\dpar z}=\ii\,\frac{\beta_2}{2}\,\frac{\dpar A}{\dpar T}-\ii\,\gamma\,\abs A^2A}{$\beta_2$ va avec la dérivée seconde.}
+  \faux{\frac{\dpar A}{\dpar z}=\ii\,\frac{\beta_2}{2}\,\frac{\dpar^2A}{\dpar T^2}-\gamma\,\abs A^2A}{Sans le $\ii$, l'effet Kerr absorberait la lumière au lieu de tourner sa phase.}
+\end{exercice}
+\begin{exercice}{nls-automodulation}{2}{sens}
+  \enonce{Automodulation de phase d'une impulsion gaussienne. Quelle partie glisse vers le bleu ?}
+  \juste{L'arrière}
+  \faux{L'avant}{La puissance monte, la phase retardée grandit : $\delta\omega=-\frac{\dd\varphi}{\dd T}<0$, vers le rouge.}
+  \faux{Le sommet}{La phase y est maximale : $\frac{\dd\varphi}{\dd T}=0$, aucun écart.}
+  \faux{Toute l'impulsion}{Le spectre s'élargit des deux côtés.}
+\end{exercice}
+\begin{exercice}{nls-automodulation}{2}{dessin}
+  \enonce{Spectre d'une impulsion gaussienne après automodulation de phase, $\varphi_{\max}=2{,}5\,\pi$, sans dispersion.}
+  \juste{spm_3}
+  \faux{spm_1}{Un seul pic : $\varphi_{\max}=0{,}5\,\pi$.}
+  \faux{spm_2}{Deux pics : $\varphi_{\max}=1{,}5\,\pi$.}
+  \faux{spm_4}{Quatre pics : $\varphi_{\max}=3{,}5\,\pi$.}
+\end{exercice}
+\begin{exercice}{nls-soliton}{2}{erreur}
+  \enonce{Puissance de crête du soliton fondamental, $A\propto\frac{1}{\ch(T/T_0)}$.}
+  \juste{P_0=\frac{\abs{\beta_2}}{\gamma\,T_0^2}}
+  \faux{P_0=\frac{\abs{\beta_2}}{\gamma\,T_0}}{$L_D=L_{NL}$ donne $\frac{T_0^2}{\abs{\beta_2}}=\frac{1}{\gamma P_0}$ : il faut $T_0^2$.}
+  \faux{P_0=\frac{\gamma\,\abs{\beta_2}}{T_0^2}}{Plus la fibre est non linéaire, moins il faut de puissance.}
+  \faux{P_0=\frac{\abs{\beta_2}\,T_0^2}{\gamma}}{Une impulsion courte s'étale plus vite : il faut plus de puissance pour la tenir.}
+\end{exercice}
+\begin{exercice}{nls-soliton}{2}{ordre}
+  \enonce{Énergie d'un soliton fondamental de $10\ \mathrm{ps}$ à mi-hauteur, fibre standard, $1{,}55\ \mu\mathrm m$.}
+  \juste{6\ \mathrm{pJ}}
+  \faux{6\ \mathrm{nJ}}{L'énergie va comme $\frac{1}{T_0}$ : il faudrait une impulsion mille fois plus courte.}
+  \faux{6\ \mu\mathrm J}{Un tel laser est déclenché, pas soliton.}
+  \faux{6\ \mathrm{fJ}}{Il faudrait une impulsion de $10\ \mathrm{ns}$.}
+  \memo{$2P_0T_0=2\times0{,}53\ \mathrm W\times5{,}7\ \mathrm{ps}$.}
+\end{exercice}
+\begin{exercice}{nls-longueurs}{2}{sens}
+  \enonce{Impulsion gaussienne dans une fibre : $L=5\,L_{NL}$ et $L$ des milliers de fois plus courte que $L_D$. Que voit-on à la sortie ?}
+  \juste{Un spectre élargi, une durée inchangée}
+  \faux{Une impulsion étalée, un spectre inchangé}{C'est la dispersion seule : $L\geq L_D$ et $L\ll L_{NL}$.}
+  \faux{Un soliton}{Il faut $L_D$ et $L_{NL}$ voisines, et une fibre au moins aussi longue.}
+  \faux{La même impulsion, le même spectre}{Il faudrait aussi $L\ll L_{NL}$.}
+  \indice{Mathématiques/nls_regimes}
+\end{exercice}
+\begin{exercice}{nls-instabilite}{2}{sens}
+  \enonce{Une onde continue et puissante parcourt une longue fibre. Une petite ondulation de sa puissance, assez lente, grandit-elle d'elle-même ?}
+  \juste{Oui, si $\beta_2<0$}
+  \faux{Oui, si $\beta_2>0$}{Avec une seule onde polarisée, en dispersion normale, l'ondulation va et vient sans grandir.}
+  \faux{Oui, quel que soit $\beta_2$}{Il faut que la dispersion resserre ce que l'effet Kerr module.}
+  \faux{Jamais}{En dispersion anormale, l'onde se casse en train d'impulsions.}
+  \indice{Mathématiques/nls_instabilite}
+\end{exercice}
+\begin{exercice}{nls-modulation-croisee}{2}{trou}
+  \enonce{Deux ondes de fréquences différentes et de même polarisation rectiligne. Phase non linéaire de la première.}
+  \formule{\varphi_1=\gamma\,L_{\mathrm{eff}}\left(P_1+\trou\,P_2\right)}
+  \juste{2}
+  \faux{1}{Ce serait deux moitiés d'une même onde. Deux fréquences distinctes : deux fois plus de termes.}
+  \faux{\frac23}{Même fréquence, polarisations rectilignes croisées.}
+  \faux{\frac12}{C'est l'autre onde qui compte double, pas l'inverse.}
+\end{exercice}
+\begin{exercice}{onl-raman}{2}{sens}
+  \enonce{Une impulsion à $1064\ \mathrm{nm}$ dépasse le seuil Raman d'une fibre de silice. Où apparaît la nouvelle raie ?}
+  \juste{Vers $1116\ \mathrm{nm}$}
+  \faux{Vers $1016\ \mathrm{nm}$}{C'est l'anti-Stokes, à $13\ \mathrm{THz}$ de l'autre côté : il prend son énergie aux vibrations, et ne croît pas de lui-même.}
+  \faux{À $532\ \mathrm{nm}$}{C'est le doublage.}
+  \faux{À $1064{,}06\ \mathrm{nm}$, en retour}{C'est l'effet Brillouin.}
+  \indice{Physique/raman_gain}
+\end{exercice}
+\begin{exercice}{onl-brillouin-seuil}{2}{sens}
+  \enonce{Un amplificateur continu à raie très fine bute sur le seuil Brillouin. Quel remède ?}
+  \juste{Élargir la raie du laser}
+  \faux{Affiner encore la raie}{Bien en dessous de la largeur du gain, le seuil ne bouge plus.}
+  \faux{Allonger la fibre}{Le seuil va comme $\frac{1}{L_{\mathrm{eff}}}$ : il baisse.}
+  \faux{Prendre un cœur plus petit}{Le seuil va comme $A_{\mathrm{eff}}$ : il baisse.}
+\end{exercice}
+\begin{exercice}{onl-brillouin-seuil}{2}{ordre}
+  \enonce{Seuil Brillouin de $20\ \mathrm{km}$ de fibre standard à $1{,}55\ \mu\mathrm m$, laser continu à raie fine.}
+  \juste{3\ \mathrm{mW}}
+  \faux{1{,}5\ \mathrm W}{C'est le seuil Raman de la même fibre.}
+  \faux{5\ \mathrm{kW}}{C'est le seuil Raman d'un amplificateur de quelques mètres, en puissance de crête.}
+  \faux{3\ \mu\mathrm W}{Aucune liaison ne marcherait.}
+  \memo{$\frac{21\,A_{\mathrm{eff}}}{g_B\,L_{\mathrm{eff}}}$, avec $80\ \mu\mathrm{m^2}$ et $13\ \mathrm{km}$ efficaces.}
+\end{exercice}
+\begin{exercice}{onl-raman-seuil}{2}{erreur}
+  \enonce{Seuil Raman d'une fibre, onde Stokes dans le sens de la pompe.}
+  \juste{P_{\mathrm{seuil}}=\frac{16\,A_{\mathrm{eff}}}{g_R\,L_{\mathrm{eff}}}}
+  \faux{P_{\mathrm{seuil}}=\frac{16\,L_{\mathrm{eff}}}{g_R\,A_{\mathrm{eff}}}}{Une fibre plus longue abaisse le seuil, un gros cœur le relève.}
+  \faux{P_{\mathrm{seuil}}=\frac{16\,g_R\,A_{\mathrm{eff}}}{L_{\mathrm{eff}}}}{Plus le gain est fort, plus le seuil est bas.}
+  \faux{P_{\mathrm{seuil}}=\frac{16}{g_R\,A_{\mathrm{eff}}\,L_{\mathrm{eff}}}}{Lumière étalée sur une plus grande aire : éclairement plus faible, seuil plus haut.}
+\end{exercice}
+\begin{exercice}{onl-doublage}{2}{trou}
+  \enonce{Doublage de fréquence à l'accord de phase, ondes planes, sans pertes. Part de l'éclairement convertie sur une longueur $L$ quelconque. $\Gamma$ en $\mathrm{m^{-1}}$, $\Gamma^2$ proportionnel à l'éclairement d'entrée.}
+  \formule{\eta=\trou}
+  \juste{\th^2(\Gamma L)}
+  \faux{(\Gamma L)^2}{Vrai seulement pour une faible conversion : dépasse 1 ensuite.}
+  \faux{\sin^2(\Gamma L)}{À l'accord, l'énergie ne revient pas ; un sinus, ce sont deux guides couplés.}
+  \faux{1-\e^{-\Gamma L}}{Le départ serait linéaire ; l'onde doublée part de zéro, et son éclairement va d'abord comme $L^2$.}
+  \indice{Mathématiques/onl_trois_ondes}
+\end{exercice}
+\begin{exercice}{onl-accord}{2}{erreur}
+  \enonce{Doublage sans accord de phase : longueur au bout de laquelle l'énergie commence à revenir. $\lambda$ dans le vide, à $\omega$.}
+  \juste{L_c=\frac{\lambda}{4\,\abs{n_{2\omega}-n_\omega}}}
+  \faux{L_c=\frac{\lambda}{2\,\abs{n_{2\omega}-n_\omega}}}{C'est $2L_c$ : l'aller et le retour, et le pas du quasi-accord.}
+  \faux{L_c=\frac{4\,\abs{n_{2\omega}-n_\omega}}{\lambda}}{C'est l'inverse d'une longueur.}
+  \faux{L_c=\frac{\lambda}{4\,(n_{2\omega}+n_\omega)}}{Des indices égaux doivent donner une longueur infinie.}
+  \indice{Mathématiques/onl_accord}
+\end{exercice}
+\begin{exercice}{onl-accord}{2}{ordre}
+  \enonce{Longueur de cohérence du doublage de $1064\ \mathrm{nm}$ dans le niobate de lithium, polarisations parallèles, $n=2{,}156$ et $2{,}234$.}
+  \juste{3{,}4\ \mu\mathrm m}
+  \faux{3{,}4\ \mathrm{mm}}{Il faudrait des indices mille fois plus proches.}
+  \faux{34\ \mathrm{nm}}{Moins qu'une longueur d'onde : l'écart d'indice devrait dépasser 7.}
+  \faux{3{,}4\ \mathrm{cm}}{C'est l'ordre de la longueur d'un cristal, pas de son retournement.}
+  \memo{$\frac{1{,}064}{4\times0{,}078}$, en $\mu\mathrm m$.}
+\end{exercice}
+\begin{exercice}{onl-trois-ondes}{2}{equation}
+  \enonce{Mélange à trois ondes sans pertes, $\omega_3=\omega_1+\omega_2$.}
+  \formule{\frac{I_1}{\omega_1}+\frac{I_3}{\omega_3}=\text{constante}}
+  \juste{Chaque photon 1 perdu donne un photon 3}
+  \faux{L'énergie totale est conservée}{Elle l'est, mais ce serait $I_1+I_2+I_3$ constant.}
+  \faux{Les photons 1 et 2 naissent ou disparaissent ensemble}{Vrai aussi, mais ce serait $\frac{I_1}{\omega_1}-\frac{I_2}{\omega_2}$ constant.}
+  \faux{Les ondes 1 et 3 gardent la même puissance}{L'une croît quand l'autre décroît.}
+\end{exercice}
+\begin{exercice}{nls-pas-fractionnes}{2}{phrase}
+  \enonce{Méthode des pas fractionnés, avec transformées de Fourier.}
+  \juste{La dispersion se calcule en fréquence, l'effet Kerr en temps.}
+  \faux{La dispersion se calcule en temps, l'effet Kerr en fréquence.}{En temps, la dispersion est une dérivée seconde ; en fréquence, un simple produit.}
+  \faux{La dispersion et l'effet Kerr se calculent en fréquence.}{En fréquence, $\abs A^2A$ devient une double convolution : on perd l'intérêt de la méthode.}
+  \faux{La dispersion et l'effet Kerr se calculent en temps.}{En temps, la dispersion est une dérivée seconde, pas un produit.}
+\end{exercice}
+\begin{exercice}{onl-reconnaitre}{2}{sens}
+  \enonce{On monte la puissance de crête, à durée fixe : le spectre s'élargit des deux côtés de la raie et se creuse en son milieu. Quel effet ?}
+  \juste{L'automodulation de phase}
+  \faux{L'effet Raman}{Une bosse d'un seul côté, vers le rouge.}
+  \faux{L'effet Brillouin}{Une raie fine, en retour vers la source.}
+  \faux{L'émission spontanée amplifiée}{Un fond large et lisse, qui diminue quand le signal grandit.}
+\end{exercice}
+\begin{exercice}{onl-kerr}{2}{analogie}
+  \enonce{Dans un soliton, l'effet Kerr compense la dispersion, qui étale l'impulsion dans le temps. Dans un faisceau large, il compense, à la puissance critique :}
+  \juste{La diffraction, qui étale le faisceau dans l'espace}
+  \faux{L'absorption, qui affaiblit le faisceau}{L'effet Kerr ne rend pas d'énergie ; il tourne la phase.}
+  \faux{La biréfringence, qui sépare les polarisations}{Elle n'étale pas le faisceau.}
+  \faux{La dispersion, qui sépare les couleurs}{C'est le cas du soliton dans la fibre ; un faisceau continu n'a qu'une couleur.}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus
+\begin{exercice}{nls-soliton-ordre}{3}{trou}
+  \enonce{Ordre $N$ d'un soliton, impulsion de départ en $\frac{1}{\ch(T/T_0)}$.}
+  \formule{N^2=\trou}
+  \juste{\frac{\gamma\,P_0\,T_0^2}{\abs{\beta_2}}}
+  \faux{\frac{\abs{\beta_2}}{\gamma\,P_0\,T_0^2}}{C'est $\frac{L_{NL}}{L_D}$ : l'ordre baisserait quand la puissance monte.}
+  \faux{\frac{\gamma\,P_0\,T_0}{\abs{\beta_2}}}{Il reste une unité : $\frac{T_0^2}{\abs{\beta_2}}$ est la longueur de dispersion.}
+  \faux{\gamma\,P_0\,T_0^2\,\abs{\beta_2}}{Plus la dispersion est forte, plus il faut de puissance pour le même $N$ : elle divise.}
+\end{exercice}
+\begin{exercice}{nls-soliton-raman}{3}{trou}
+  \enonce{Glissement d'un soliton fondamental vers le rouge, par effet Raman. Avec sa durée :}
+  \formule{\abs{\frac{\dd\omega}{\dd z}}\propto\trou}
+  \juste{\frac{1}{T_0^4}}
+  \faux{\frac{1}{T_0^2}}{C'est la puissance de crête du soliton.}
+  \faux{\frac{1}{T_0}}{C'est son énergie, ou la largeur de son spectre.}
+  \faux{T_0^4}{Une impulsion courte a un spectre plus large, et plus de puissance : elle glisse plus vite.}
+\end{exercice}
+\begin{exercice}{nls-instabilite}{3}{erreur}
+  \enonce{Instabilité de modulation d'une onde continue de puissance $P$, $\beta_2<0$, sans pertes : gain maximal, pour la puissance.}
+  \juste{g_{\max}=2\,\gamma P}
+  \faux{g_{\max}=\gamma P}{C'est le gain du champ ; celui de la puissance est le double.}
+  \faux{g_{\max}=2\,\gamma\,\abs{\beta_2}\,P}{La dispersion fixe la fréquence du maximum, pas sa hauteur.}
+  \faux{g_{\max}=\sqrt{\frac{2\,\gamma P}{\abs{\beta_2}}}}{C'est la pulsation du maximum.}
+\end{exercice}
+\begin{exercice}{onl-quasi-accord}{3}{trou}
+  \enonce{Quasi-accord de phase à l'ordre 1 : domaines retournés de même largeur. Coefficient effectif.}
+  \formule{d_{\mathrm{eff}}=\trou\;d}
+  \juste{\frac2\pi}
+  \faux{\frac\pi2}{Plus grand que 1 : le retournement ne peut pas dépasser l'accord parfait.}
+  \faux{\frac{4}{\pi^2}}{C'est le facteur sur le rendement, à faible conversion : $d_{\mathrm{eff}}^2$.}
+  \faux{\frac{2}{3\pi}}{C'est l'ordre 3, aux domaines trois fois plus larges.}
+\end{exercice}
+\begin{exercice}{nls-perturbations}{3}{sens}
+  \enonce{Méthode des perturbations au premier ordre en $\gamma$, comparée aux pas fractionnés. Son intérêt ?}
+  \juste{Les tranches de fibre se calculent en parallèle}
+  \faux{Elle reste exacte à forte puissance}{Elle exige une phase non linéaire petite devant $1\ \mathrm{rad}$.}
+  \faux{Elle conserve exactement l'énergie}{Arrêtée à l'ordre 1, elle ajoute $\gamma^2\int\abs{U_1}^2$ : l'énergie croît, c'est même son signal d'alarme.}
+  \faux{Elle évite de calculer la dispersion}{Chaque tranche se disperse deux fois : avant et après le terme de Kerr.}
+\end{exercice}
+\begin{exercice}{nls-perturbations}{3}{trou}
+  \enonce{Perturbations au premier ordre en $\gamma$ : l'écart relatif sur le champ, pour une phase non linéaire $\varphi\ll1$, est proportionnel à}
+  \formule{\trou}
+  \juste{\varphi^2}
+  \faux{\varphi}{C'est l'écart à l'ordre 0, dispersion seule.}
+  \faux{\varphi^3}{C'est l'écart à l'ordre 2.}
+  \faux{\sqrt\varphi}{Le premier terme négligé est en $\gamma^2$.}
+  \indice{Physique/nls_perturbation}
+\end{exercice}

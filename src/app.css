@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0. Colours and typeface of Lab in Pocket. */
 @font-face{font-family:"CMU Bright";src:url(fonts/cmu-bright-roman.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"CMU Bright";src:url(fonts/cmu-bright-semibold.woff2) format("woff2");font-weight:600 900}
-:root{color-scheme:light;--bg:#f4f0e5;--text:#273b36;--muted:#58665f;--border:#d3d7c9;--accent:#285b4c;--soft:#e5ece1;--stripe:#eae5d6;--c1:#0067a3;--c1b:#1d3f73;--c2:#b85500;--c3:#cd0a96;--c4:#1d7a45;--c5:#c21f1f}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121614;--text:#e2e7e1;--muted:#9ba7a0;--border:#2e3733;--accent:#8cc7ad;--soft:#1d2622;--stripe:#1b211e;--c1:#5aa9ff;--c1b:#a9cbff;--c2:#f0a030;--c3:#eb5ab4;--c4:#2fb673;--c5:#ff6b60}
+:root{color-scheme:light;--dark:#000;--bg:#f4f0e5;--text:#273b36;--muted:#58665f;--border:#d3d7c9;--accent:#285b4c;--soft:#e5ece1;--stripe:#eae5d6;--c1:#0067a3;--c1b:#1d3f73;--c2:#b85500;--c3:#cd0a96;--c4:#1d7a45;--c5:#c21f1f}
+:root[data-theme=dark]{color-scheme:dark;--dark:var(--bg);--bg:#121614;--text:#e2e7e1;--muted:#9ba7a0;--border:#2e3733;--accent:#8cc7ad;--soft:#1d2622;--stripe:#1b211e;--c1:#5aa9ff;--c1b:#a9cbff;--c2:#f0a030;--c3:#eb5ab4;--c4:#2fb673;--c5:#ff6b60}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:"CMU Bright",sans-serif;line-height:1.45}
 body{display:flex;flex-direction:column}
@@ -38,8 +38,6 @@ mjx-container{color:var(--text)}
 .values>:nth-child(3n+1){padding-left:0}.values>:nth-child(3n){justify-content:flex-end}
 .drawing{display:block;width:100%;margin:12px 0;cursor:zoom-in;color:var(--text);min-height:0}
 .drawing>span{max-height:70vh}
-.paper{--bg:#f4f0e5;--text:#273b36;--muted:#58665f;--border:#d3d7c9;--accent:#285b4c;--soft:#e5ece1;--stripe:#eae5d6;--c1:#0067a3;--c1b:#1d3f73;--c2:#b85500;--c3:#cd0a96;--c4:#1d7a45;--c5:#c21f1f;color:var(--text);background:var(--bg)}/* light and dark are the subject (fringes, rings, modes): the page keeps them, whatever its theme */
-[data-theme=dark] .drawing>.paper{padding:8px}
 .drawing svg{display:block;width:100%;height:auto;margin:auto;max-height:70vh}
 .levels{display:flex;margin:14px auto 6px;border:1px solid var(--accent);border-radius:6px;overflow:hidden}.levels button{flex:1;min-width:44px;min-height:44px;padding:0 4px;color:var(--accent);border-left:1px solid var(--accent);font-size:.95rem}.levels button:first-child{border-left:0}.levels button:disabled{color:var(--muted);opacity:.55;cursor:default}.levels button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:600}.levels button[aria-pressed=true]+button[aria-pressed=true]{border-left-color:var(--bg)}
 .folding{text-align:right}.folding button{padding:0 2px;color:var(--accent);font-size:.9rem}
@@ -135,7 +133,7 @@ mjx-container>mjx-assistive-mml{width:1px!important}
 .printed{display:none}
 @media print{
 @page{margin:16mm}
-:root,:root[data-theme=dark]{color-scheme:light;--bg:#fff;--text:#000;--muted:#444;--border:#bbb;--accent:#000;--soft:#eee;--stripe:#f2f2f2;--c1:#0067a3;--c1b:#1d3f73;--c2:#b85500;--c3:#cd0a96;--c4:#1d7a45;--c5:#c21f1f;font-size:11pt!important}
+:root,:root[data-theme=dark]{color-scheme:light;--dark:#000;--bg:#fff;--text:#000;--muted:#444;--border:#bbb;--accent:#000;--soft:#eee;--stripe:#f2f2f2;--c1:#0067a3;--c1b:#1d3f73;--c2:#b85500;--c3:#cd0a96;--c4:#1d7a45;--c5:#c21f1f;font-size:11pt!important}
 html,body{height:auto;overflow:visible;background:#fff}body{display:block}
 #bar,#tabs,#zoom,.ends,.where,.asked button,.view[hidden]{display:none!important}
 #views,.view{height:auto;overflow:visible;padding:0}.view>*{max-width:none}

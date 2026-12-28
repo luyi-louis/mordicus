@@ -106,12 +106,12 @@ class MainActivity : Activity() {
             return WebResourceResponse("text/plain", "utf-8", 404, "Not packaged", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
 
-        // Nothing outside the package is loaded here. The project's own page and the book, when touched, go to the phone's browser, which downloads the book.
+        // Nothing outside the package is loaded here. The project's own page, the two books and the author's other works, when touched, go to the phone's browser, which downloads the books.
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url.toString()
             if (url == ORIGIN + "print") { if (request.hasGesture()) print(); return true }
             if (url.startsWith(ORIGIN)) return false
-            if ((url == PROJECT || url == BOOK) && request.hasGesture()) try {
+            if ((url == PROJECT || url in BOOKS || url in OTHERS) && request.hasGesture()) try {
                 startActivity(Intent(Intent.ACTION_VIEW, request.url))
             } catch (_: ActivityNotFoundException) { /* no browser on this phone */ }
             return true
@@ -120,7 +120,8 @@ class MainActivity : Activity() {
 
     private companion object {
         const val PROJECT = "https://github.com/luyi-louis/mordicus"
-        const val BOOK = "$PROJECT/releases/latest/download/Mordicus.pdf" // GitHub leads it to the latest version: the file keeps this name in every release
+        val BOOKS = setOf("Mordicus.pdf", "Confessions-d-un-taupin.pdf").map { "$PROJECT/releases/latest/download/$it" } // GitHub leads them to the latest version: every release carries both files under these names
+        val OTHERS = setOf("lab-in-pocket", "fibre-simulators", "literature-search", "observatoire", "tikz-drawing-bank").map { "https://github.com/luyi-louis/$it" } // the list of the settings, OTHERS in app.js
         val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2")
     }
 }

@@ -56,7 +56,7 @@ const draw = root => root.querySelectorAll("[data-math]").forEach(n => observer(
 
 /* Pieces of page */
 const star = id => `<button class="star" data-star="${id}" aria-label="Favori" aria-pressed="${favourites.has(id)}"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.100l-5.300 2.900 1.100-6-4.400-4.200 6-.8z"/></svg></button>`;
-const framed = (name, k) => { const d = DATA.drawings[name]; return `<span${d[3] ? ' class="paper"' : ""} data-drawing="${name}" style="display:block;max-width:${Math.round(d[1] * k)}px;aspect-ratio:${d[1]}/${d[2]};margin:auto"></span>`; };
+const framed = (name, k) => { const d = DATA.drawings[name]; return `<span data-drawing="${name}" style="display:block;max-width:${Math.round(d[1] * k)}px;aspect-ratio:${d[1]}/${d[2]};margin:auto"></span>`; };
 function block(b) {
   switch (b[0]) {
     case "f": return `<div class="formula">${b[1].map(t => `<span>\\(\\displaystyle ${t}\\)</span>`).join("")}</div>`;
@@ -265,6 +265,15 @@ function series(view, lesson, n, kind, drill) { // ten questions at most, each e
 }
 
 /* Screens: address → title and content */
+const BOOKS = [ // the two files every published version carries, under these exact names
+  ["Mordicus", "Télécharger le livre : toutes les fiches, avec sommaire et index.", "Mordicus.pdf"],
+  ["Confessions d’un taupin", "Télécharger le guide : ce qu’est une prépa, les concours, les écoles.", "Confessions-d-un-taupin.pdf"]];
+const OTHERS = [ // « Du même auteur »: name, what it is, its public page if it has one; MainActivity.kt opens these addresses and no other
+  ["Lab in Pocket", "Calculs d’optique et de photonique : fibres, lasers, impulsions, faisceaux. Android.", "lab-in-pocket"],
+  ["Fibre Simulators", "La lumière dans les fibres : propagation, amplification, impulsions brèves. Ordinateur, en anglais.", "fibre-simulators"],
+  ["Literature Search", "Chercher dans tous ses PDF à la fois. Ordinateur, en anglais.", "literature-search"],
+  ["Observatoire", "Cours de l’or, de l’argent, du cuivre et du pétrole, en graphes. Navigateur.", "observatoire"],
+  ["TikZ drawing bank", "Plus de 3 000 dessins en LaTeX, à reprendre librement.", "tikz-drawing-bank"]];
 const screens = {
   ""() {
     let html = levels(); const all = listed(), off = struck("noShelves").size;
@@ -357,7 +366,8 @@ const screens = {
       + `<h2>Profil</h2>${row("#/start", WHO.find(([v]) => v === (teacher() ? "teacher" : "pupil"))[1], `${LEVELS.find(([v]) => v === level())[1].replace("Tout", "Tous niveaux")}, ${many(Object.entries(DATA.sections).filter(([m, l]) => l.some(s => !struck("noShelves").has(shelf(m, s)))).length, "matière")}`)}`
       + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
       + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`
-      + `<h2>Autour de la prépa</h2><p>Le livre, gratuit.</p><a class="where" href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf">Télécharger le PDF, dernière version</a><a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
+      + `<h2>Autour de la prépa</h2><p>Deux PDF gratuits, dernière version.</p>${BOOKS.map(([name, what, file]) => row(`https://github.com/luyi-louis/mordicus/releases/latest/download/${file}`, name, what)).join("")}<a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`
+      + `<h2>Du même auteur</h2>${OTHERS.map(([name, what, at]) => at ? row(`https://github.com/luyi-louis/${at}`, name, what) : `<div class="row"><span>${name}<small>${what}</small></span></div>`).join("")}`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
       ready(view) { view.addEventListener("change", e => { store.set(e.target.name, e.target.name === "size" ? Number(e.target.value) : e.target.value); applyTheme(); if (e.target.name === "size") refit(); });
         view.addEventListener("click", e => { const b = e.target.closest("[data-erase]"); if (!b) return; // two taps
           if (!b.dataset.erase) { b.dataset.erase = "sure"; b.textContent = "Toucher encore : scores, orientations et erreurs effacés"; return; }
@@ -451,7 +461,7 @@ function whole() { // the drawing whole, as large as the screen allows, upright 
 }
 function placeCopy(svg) {
   opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = [r.width, r.height];
-  copy.classList.toggle("paper", !!svg.closest(".paper")); zoomed.replaceChildren(copy); whole();
+  zoomed.replaceChildren(copy); whole();
 }
 function openZoom(svg) { $("zoom").hidden = false; $("album").hidden = !album; placeCopy(svg); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, ""); }
 function browse(all, at, choose) { album = { all, at, choose }; openZoom(all[at]); leaf(0); }
