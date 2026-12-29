@@ -1,0 +1,100 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Algèbre}{Espaces hermitiens}
+
+\Rubrique{Du réel au complexe}
+
+\begin{fiche}{hermitien-formules}{Produit scalaire complexe}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{Condition}
+  \ligne{Dans $\C^n$}{}{\ps xy=\sum_{i=1}^{n}\overline{x_i}\,y_i={}^{t}\overline X\,Y}{}
+  \ligne{Fonctions}{}{\ps fg=\int_a^b\overline{f(t)}\,g(t)\,\dd t}{continues, $a<b$}
+  \ligne{Symétrie hermitienne}{}{\ps yx=\overline{\ps xy}}{}
+  \ligne{Facteurs}{}{\ps{\lambda\,x}{\mu\,y}=\overline\lambda\,\mu\,\ps xy}{$\lambda$, $\mu\in\C$}
+  \ligne{Coordonnées}{}{x=\sum_{i=1}^{n}\ps{e_i}x\,e_i}{base orthonormée}
+  \ligne{Carré d'une somme}{}{\norme{x+y}^2=\norme x^2+\norme y^2+2\operatorname{Re}\ps xy}{}
+  \ligne{Polarisation}{}{\ps xy=\frac14\sum_{k=0}^{3}\ii^{-k}\,\norme{x+\ii^k\,y}^2}{}
+  \ligne{Cauchy-Schwarz}{}{\abs{\ps xy}\leq\norme x\,\norme y}{égalité si et seulement si $x$ et $y$ sont liés}
+  \texte{Piège : $\norme{x+y}^2=\norme x^2+\norme y^2$ ne prouve plus l'orthogonalité, seulement que $\ps xy$ est imaginaire pur.}
+  \texte{Piège : linéaire à droite ici, comme en physique ; certains livres prennent la gauche, tout est alors conjugué.}
+  \voir{hermitien-dictionnaire, produit-scalaire-formules, mq-dirac}
+  \motscles{hermitien, sesquilinéaire, conjugué, Pythagore complexe, bra-ket, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-dictionnaire}{Du réel au complexe}
+  \nature{formule}
+  \formule{\begin{array}{l|l}\text{Réel, espace euclidien}&\text{Complexe, espace hermitien}\\ \hline
+    \text{transposée }{}^{t}\!A&\text{adjointe }A^{*}={}^{t}\overline A\\
+    \text{symétrique, }{}^{t}S=S&\text{hermitienne, }H^{*}=H\\
+    \text{antisymétrique, }{}^{t}\!A=-A&\text{anti-hermitienne, }A^{*}=-A\text{, soit }A=\ii H\\
+    \text{orthogonale, }{}^{t}O\,O=I_n&\text{unitaire, }U^{*}\,U=I_n\\
+    \det O=\pm1&\abs{\det U}=1\\
+    \text{forme quadratique }{}^{t}\!X\,S\,X&\text{forme hermitienne }X^{*}H\,X\text{, réelle}\\
+    S=P\,D\,{}^{t}\!P&H=U\,D\,U^{*}\\
+    \mathrm{O}_n(\R)\text{, }n(n-1)/2\text{ paramètres}&\mathrm{U}_n\text{, }n^2\text{ paramètres réels}\\
+    \mathrm{SO}_n(\R)\text{, }n(n-1)/2\text{ paramètres}&\mathrm{SU}_n\text{, }n^2-1\text{ paramètres réels}\end{array}}
+  \texte{Une différence : si $\ps x{f(x)}=0$ pour tout $x$, alors $f=0$ dans le cas complexe ; dans le cas réel, $f$ est seulement antisymétrique, comme le quart de tour du plan.}
+  \voir{matrice-hermitienne-unitaire, euclidien-dictionnaire, hermitien-spectral}
+  \motscles{hermitienne, unitaire, adjointe, SU(2), groupe unitaire, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-spectral}{Théorème spectral complexe}
+  \nature{théorème}
+  \texte{Une matrice complexe $M$ est diagonalisable en base orthonormée, $M=U\,D\,U^{*}$ avec $U$ unitaire, si et seulement si elle est \textbf{normale} :}
+  \formule{M\,M^{*}=M^{*}M}
+  \colonnes{Matrice normale}{Condition}{Valeurs propres}
+  \ligne{Hermitienne}{}{H^{*}=H}{réelles}
+  \ligne{Anti-hermitienne}{}{A^{*}=-A}{imaginaires pures ou nulles}
+  \ligne{Unitaire}{}{U^{*}\,U=I_n}{de module $1$}
+  \texte{Pour $M$ quelconque : $M=U\,T\,U^{*}$ avec $T$ triangulaire supérieure (Schur). Toute unitaire s'écrit $\e^{\ii H}$, $H$ hermitienne.}
+  \texte{Dessin : place des valeurs propres dans le plan complexe ; pour une matrice réelle, lire symétrique, antisymétrique, orthogonale. Exemple, matrice de Pauli :}
+  \formule{\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}:\quad\lambda=\pm1,\quad\frac{1}{\sqrt2}\begin{pmatrix}1\\\pm\ii\end{pmatrix}}
+  \dessin[6.4cm]{Mathématiques/euclidien_spectres}
+  \voir{reduction-symetrique-reelle, hermitien-dictionnaire, mq-observable}
+  \motscles{matrice normale, Schur, unitairement diagonalisable, observable, Pauli}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-definition}{Espace hermitien}
+  \nature{définition}
+  \texte{\textbf{Produit scalaire complexe} : $\ps xy\in\C$, linéaire à droite, avec $\ps yx=\overline{\ps xy}$ et $\ps xx>0$ pour $x\neq0_E$. À gauche, il est donc antilinéaire.}
+  \texte{\textbf{Préhilbertien complexe} : espace vectoriel complexe muni d'un tel produit. \textbf{Hermitien} : de dimension finie.}
+  \texte{\textbf{De Hilbert}, réel ou complexe : préhilbertien complet, où toute suite de Cauchy converge. En dimension finie, c'est toujours le cas ; les fonctions de carré intégrable, $L^2$, en sont l'exemple de dimension infinie.}
+  \voir{produit-scalaire-definition, prehilbertien-dimension-infinie, ortho-famille-complete}
+  \motscles{sesquilinéaire, Hilbert, complet, L2, antilinéaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dimension infinie}
+
+\begin{fiche}{projection-convexe}{Projection sur un convexe fermé}
+  \nature{théorème}
+  \texte{$C$ convexe fermé non vide : chaque $x$ a un seul point $p(x)$ de $C$ à la distance minimale. On le reconnaît à l'angle :}
+  \formule{\forall y\in C\quad\ps{x-p(x)}{y-p(x)}\leq0}
+  \texte{La projection rapproche les points :}
+  \formule{\norme{p(x)-p(x')}\leq\norme{x-x'}}
+  \texte{Si $C$ est un sous-espace, l'angle est droit : c'est la projection orthogonale. Non convexe, le point le plus proche peut ne pas être unique ; non fermé, ne pas exister.}
+  \condition{dans un espace euclidien, ou de Hilbert.}
+  \dessin{Mathématiques/euclidien_projection_convexe}
+  \voir{projection-orthogonale, prehilbertien-dimension-infinie}
+  \motscles{Hilbert, angle obtus, distance à un convexe, optimisation, contrainte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{prehilbertien-dimension-infinie}{Ce qui change en dimension infinie}
+  \nature{propriété}
+  \colonnes{Énoncé}{Vrai en dimension finie}{En dimension infinie}
+  \ligne{Supplémentaire}{}{E=F\oplus F^{\perp}}{si $F$ est de dimension finie, ou complet}
+  \ligne{Double orthogonal}{}{(F^{\perp})^{\perp}=F}{de même ; dans un Hilbert, $(F^{\perp})^{\perp}=\overline F$}
+  \ligne{Formes linéaires}{}{\varphi=\ps a\cdot}{$\varphi$ continue, espace complet}
+  \ligne{Adjoint}{}{f^{*}\ \text{existe}}{$f$ continue, espace complet}
+  \ligne{Suites bornées}{}{\text{une suite extraite converge}}{faux : $\norme{e_i-e_j}=\sqrt2$}
+  \ligne{Base orthonormée}{}{x=\sum_{i=1}^{n}\ps{e_i}x\,e_i}{base hilbertienne, somme infinie}
+  \texte{Exemple : dans $\mathcal C^0([0\,;1])$ avec $\ps fg=\int_0^1f\,g$, prendre pour $F$ les polynômes. $F^{\perp}=\{0\}$ par le théorème de Weierstrass, et pourtant $F\neq E$.}
+  \texte{Autre exemple : aucun polynôme $A$ ne donne $P(0)=\int_0^1A\,P$ pour tout $P$ ; essayer $P=X^2A$.}
+  \voir{orthogonal-sous-espace, ortho-famille-complete, ortho-parseval, riesz-forme-lineaire}
+  \motscles{Hilbert, complet, dense, contre-exemple, base hilbertienne}
+  \ajout
+\end{fiche}

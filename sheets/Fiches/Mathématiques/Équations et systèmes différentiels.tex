@@ -1,0 +1,287 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Équations et systèmes différentiels}
+
+\Rubrique{Ordre $n$, matrice compagnon}
+
+\begin{fiche}{equadiff-ordre-n}{Ordre $n$ à coefficients constants}
+  \nature{formule}
+  \formule{\sum_{k=0}^{n}a_k\,y^{(k)}=0\qquad\sum_{k=0}^{n}a_k\,r^k=a_n\prod_{j=1}^{s}(r-r_j)^{m_j}}
+  \formule{y(t)=\sum_{j=1}^{s}\left(\sum_{l=0}^{m_j-1}c_{jl}\,t^l\right)\e^{r_jt}}
+  \avec{$r_1,\dots,r_s$ racines complexes distinctes, de multiplicités $m_1,\dots,m_s$ ; $c_{jl}$ constantes complexes.}
+  \texte{Coefficients réels : regrouper $\alpha\pm\ii\beta$ en $\e^{\alpha t}\cos(\beta t)$ et $\e^{\alpha t}\sin(\beta t)$, avec les mêmes facteurs $t^l$.}
+  \voir{reduction-equation-differentielle-ordre-p}
+  \motscles{polynôme caractéristique, multiplicité, ordre supérieur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reduction-equation-differentielle-ordre-p}{Équation différentielle linéaire d'ordre $p$}
+  \nature{formule}
+  \colonnes{Étape}{Formule}{}
+  \ligne{Équation}{}{y^{(p)}=\sum_{j=0}^{p-1}a_j\,y^{(j)}}{}
+  \ligne{Équation caractéristique}{}{r^p=\sum_{j=0}^{p-1}a_j\,r^j}{}
+  \ligne{Solutions}{}{y(t)=\sum_{i=1}^{q}Q_i(t)\,\e^{r_i t}}{}
+  \texte{Système du premier ordre équivalent : $X=(y,y',\dots,y^{(p-1)})$, de matrice compagnon.}
+  \condition{$a_j$ constantes.}
+  \avec{$r_1,\dots,r_q$ racines dans $\C$, de multiplicité $m(r_i)$ ; $Q_i$ polynôme de degré $<m(r_i)$, constant si $r_i$ est simple.}
+  \motscles{équation caractéristique, coefficients constants, racine multiple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-mise-en-systeme}{D'une équation d'ordre $n$ à un système}
+  \nature{méthode}
+  \formule{y^{(n)}=\sum_{k=0}^{n-1}\alpha_k\,y^{(k)}+d(t)\iff X'=\begin{pmatrix}0&1&&0\\ \vdots&&\ddots&\\ 0&&&1\\ \alpha_0&\alpha_1&\cdots&\alpha_{n-1}\end{pmatrix}X+\begin{pmatrix}0\\ \vdots\\ 0\\ d(t)\end{pmatrix}}
+  \avec{$X$ colonne de $y,y',\dots,y^{(n-1)}$.}
+  \texte{Ordre $2$, $a\,y''+b\,y'+c\,y=d$ :}
+  \formule{\begin{pmatrix}y\\ y'\end{pmatrix}'=\begin{pmatrix}0&1\\ -\frac ca&-\frac ba\end{pmatrix}\begin{pmatrix}y\\ y'\end{pmatrix}+\begin{pmatrix}0\\ \frac da\end{pmatrix}}
+  \motscles{matrice compagnon, espace des phases, représentation d'état}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-wronskien}{Wronskien}
+  \nature{propriété}
+  \formule{W=\begin{vmatrix}y_1&y_2\\ y_1'&y_2'\end{vmatrix}=y_1\,y_2'-y_1'\,y_2\qquad W(t)=W(t_0)\,\exp\left(-\int_{t_0}^{t}\frac{b(s)}{a(s)}\,\dd s\right)}
+  \texte{$y_1$ et $y_2$, solutions de $(H)$, forment une base de solutions si et seulement si $W$ est non nul en un point ; il ne s'annule alors nulle part.}
+  \condition{$a$, $b$, $c$ continues, $a$ ne s'annule pas sur $I$.}
+  \motscles{indépendance linéaire, base de solutions, Abel, Liouville}
+  \ajout
+\end{fiche}
+
+\Rubrique{Systèmes linéaires d'ordre 1}
+
+\begin{fiche}{equadiff-systeme-diagonalisable}{Système homogène, $A$ diagonalisable}
+  \nature{formule}
+  \formule{X(t)=\sum_{k=1}^{n}C_k\,\e^{\lambda_kt}\,X_k=P\begin{pmatrix}C_1\,\e^{\lambda_1t}\\ \vdots\\ C_n\,\e^{\lambda_nt}\end{pmatrix}}
+  \avec{$(X_1,\dots,X_n)$ base de vecteurs propres, $A\,X_k=\lambda_k\,X_k$, valeurs propres éventuellement répétées ; $P$ matrice de colonnes $X_1,\dots,X_n$ ; $C_k$ constantes.}
+  \texte{Conditions initiales : les $C_k$ sont les coordonnées de $X(0)$ dans cette base, $C=P^{-1}\,X(0)$. Avec un second membre : poser $X=P\,Y$, $Y'=D\,Y+P^{-1}B$, soit $n$ équations séparées.}
+  \voir{reduction-systeme-differentiel, equadiff-systeme-complexe}
+  \motscles{diagonalisation, valeurs propres, vecteurs propres, découplage, modes propres}
+\end{fiche}
+
+\begin{fiche}{equadiff-systeme-complexe}{Valeurs propres complexes conjuguées}
+  \nature{formule}
+  \texte{$A$ réelle, $\lambda=\alpha+\ii\beta$ avec $\beta\neq0$, vecteur propre $V=U+\ii W$ ($U$, $W$ réels). Deux solutions réelles indépendantes :}
+  \formule{\operatorname{Re}(\e^{\lambda t}V)=\e^{\alpha t}\big(\cos(\beta t)\,U-\sin(\beta t)\,W\big)}
+  \formule{\operatorname{Im}(\e^{\lambda t}V)=\e^{\alpha t}\big(\sin(\beta t)\,U+\cos(\beta t)\,W\big)}
+  \motscles{oscillations, partie réelle, partie imaginaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-systeme-exponentielle}{Solution par l'exponentielle de matrice}
+  \nature{formule}
+  \formule{X'=A\,X+B(t)\qquad X(t)=\e^{(t-t_0)A}\,X_0+\int_{t_0}^{t}\e^{(t-s)A}\,B(s)\,\dd s}
+  \texte{Taille $2$, selon les valeurs propres de $A$ :}
+  \colonnes{Valeurs propres}{$\e^{tA}$}{}
+  \ligne{Deux valeurs propres distinctes}{\lambda\neq\mu}{\frac{\e^{\lambda t}(A-\mu I_2)-\e^{\mu t}(A-\lambda I_2)}{\lambda-\mu}}{}
+  \ligne{Valeur propre double}{\lambda\ \text{double}}{\e^{\lambda t}\,\big(I_2+t\,(A-\lambda I_2)\big)}{}
+  \ligne{Valeurs propres complexes conjuguées}{\alpha\pm\ii\beta}{\e^{\alpha t}\left(\cos(\beta t)\,I_2+\frac{\sin(\beta t)}{\beta}\,(A-\alpha I_2)\right)}{}
+  \condition{$A$ constante, $B$ continue, $X_0=X(t_0)$.}
+  \voir{reduction-exponentielle}
+  \motscles{exp de matrice, Duhamel, valeur propre double, formule de Sylvester}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-systeme-structure}{Solutions d'un système, problème de Cauchy}
+  \nature{théorème}
+  \texte{$X'=A\,X$ : espace vectoriel de dimension $n$, sous-espace de $\mathcal{C}^1(I,\K^n)$. $X'=A\,X+B$ : solution particulière plus solutions du système homogène.}
+  \formule{\begin{cases}X'=A\,X+B\\ X(t_0)=X_0\end{cases}\quad\text{a une solution et une seule sur}\ I}
+  \condition{$B$ continue sur $I$, $t_0\in I$, $X_0\in\mathcal{M}_{n,1}(\K)$ ; vrai aussi si $A$ dépend continûment de $t$.}
+  \motscles{dimension, unicité, conditions initiales, solution particulière}
+\end{fiche}
+
+\begin{fiche}{equadiff-systeme-trigonalisable}{Système triangulaire, $A$ trigonalisable}
+  \nature{méthode}
+  \formule{A=P\,T\,P^{-1}\qquad X=P\,Y\qquad Y'=T\,Y+P^{-1}B}
+  \texte{$T$ triangulaire supérieure : résoudre de la dernière ligne à la première, chacune étant une équation d'ordre $1$ dont le second membre est déjà connu.}
+  \texte{Toujours possible dans $\C$. Une valeur propre qui manque de vecteurs propres fait apparaître des termes en $t^l\,\e^{\lambda t}$.}
+  \motscles{triangulaire, trigonalisation, résolution en cascade}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-systeme}{Système différentiel linéaire}
+  \nature{définition}
+  \formule{x_i'(t)=\sum_{j=1}^{n}a_{ij}\,x_j(t)+b_i(t)\qquad1\leq i\leq n}
+  \formule{X'(t)=A\,X(t)+B(t)\qquad X=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}\quad A=(a_{ij})_{1\leq i,j\leq n}\quad B=\begin{pmatrix}b_1\\ \vdots\\ b_n\end{pmatrix}}
+  \condition{$A$ constante ; $b_1,\dots,b_n$ continues sur l'intervalle $I$.}
+  \motscles{forme matricielle, équations couplées, coefficients constants}
+\end{fiche}
+
+\Rubrique{Se ramener à une équation linéaire}
+
+\begin{fiche}{nonlineaire-riccati}{Riccati rendue linéaire}
+  \nature{formule}
+  \texte{$y'=a\,y^2+b\,y+c$ : sans solution connue, passer à l'ordre 2.}
+  \formule{y=-\frac{u'}{a\,u}\ \Rightarrow\ u''-\left(b+\frac{a'}{a}\right)u'+a\,c\,u=0}
+  \texte{Coefficients constants, chute dans l'air partie de $v_0$ :}
+  \formule{v'=g\left(1-\frac{v^2}{v_\infty^2}\right)}
+  \formule{v=v_\infty\,\frac{v_0+v_\infty\,\th(t/\tau)}{v_\infty+v_0\,\th(t/\tau)}\qquad\tau=\frac{v_\infty}{g}}
+  \condition{$a$ de classe $\mathcal{C}^1$, sans zéro ; $b$, $c$ continues. $v_0\geq0$.}
+  \avec{$v_\infty$ vitesse limite. Autres exemples : paramètre $q$ d'un faisceau, commande optimale.}
+  \dessin{Mathématiques/nonlineaire_riccati}
+  \voir{equadiff-changements-usuels, point-chute-frottement, gaussien-parametre-q}
+  \motscles{linéarisation, vitesse limite, frottement quadratique, Bernoulli}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nonlineaire-clairaut}{Clairaut, Lagrange}
+  \nature{formule}
+  \texte{\textbf{Clairaut}, $y=x\,y'+f(y')$ : une famille de droites, et leur enveloppe.}
+  \formule{y=C\,x+f(C)}
+  \formule{\begin{cases}x=-f'(p)\\ y=f(p)-p\,f'(p)\end{cases}}
+  \texte{Dessin, $y=x\,y'-y'^2$ : droites $y=C\,x-C^2$, enveloppe $y=\frac{x^2}{4}$.}
+  \texte{\textbf{Lagrange}, $y=x\,\varphi(y')+\psi(y')$ : poser $p=y'$, l'équation devient linéaire en $x(p)$.}
+  \formule{\big(\varphi(p)-p\big)\,\frac{\dd x}{\dd p}+\varphi'(p)\,x=-\psi'(p)}
+  \condition{$f$, $\varphi$, $\psi$ dérivables ; enveloppe : $f''\neq0$.}
+  \avec{$C$ constante. L'enveloppe est une solution singulière : aucune valeur de $C$ ne la donne.}
+  \dessin{Mathématiques/nonlineaire_clairaut}
+  \voir{courbe-enveloppe, equadiff-ordre-1}
+  \motscles{solution singulière, famille de droites, enveloppe, paramètre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-changements-usuels}{Se ramener à une équation connue}
+  \nature{méthode}
+  \colonnes{Équation}{Poser}{On obtient}
+  \ligne{Homogène, fonction de y sur t}{y'=f\!\left(\frac yt\right)}{y=t\,u\qquad t\,u'=f(u)-u}{variables séparables}
+  \ligne{Fonction d'une combinaison affine}{y'=f(\alpha t+\beta y+\gamma)}{v=\alpha t+\beta y+\gamma\qquad v'=\alpha+\beta f(v)}{variables séparables}
+  \ligne{Bernoulli}{y'+a\,y=b\,y^\alpha}{z=y^{1-\alpha}\qquad z'+(1-\alpha)\,a\,z=(1-\alpha)\,b}{linéaire ; $y>0$}
+  \ligne{Riccati}{y'=a\,y^2+b\,y+c}{y=y_1+\frac1z\qquad z'+(2\,a\,y_1+b)\,z=-a}{linéaire ; $y_1$ solution connue}
+  \ligne{y absent}{y''=f(t,y')}{z=y'\qquad z'=f(t,z)}{ordre $1$}
+  \ligne{t absent}{y''=f(y,y')}{p(y)=y'\qquad p\,\frac{\dd p}{\dd y}=f(y,p)}{ordre $1$, variable $y$}
+  \avec{$a$, $b$, $c$ fonctions de $t$ ; Bernoulli, $\alpha\neq0$ et $\alpha\neq1$. Première ligne : solutions $y=u_0\,t$ en plus, si $f(u_0)=u_0$.}
+  \formule{\text{Exemple, Bernoulli : }y'+y=y^2\qquad z=\frac1y\qquad z'-z=-1\qquad y=\frac{1}{1+\lambda\,\e^t}}
+  \motscles{Bernoulli, Riccati, équation homogène, abaisser l'ordre, changement de fonction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-totale-exacte}{Équation $P\,\dd x+Q\,\dd y=0$}
+  \nature{méthode}
+  \formule{\frac{\dpar P}{\dpar y}=\frac{\dpar Q}{\dpar x}\implies P=\frac{\dpar U}{\dpar x},\quad Q=\frac{\dpar U}{\dpar y},\quad\text{solutions}\ U(x,y)=C}
+  \texte{Sinon, chercher un facteur intégrant $\mu$ qui rende $\mu P\,\dd x+\mu Q\,\dd y$ exacte. Il en existe un, $\mu(x)$, si le membre de droite ne dépend que de $x$ :}
+  \formule{\frac{\mu'(x)}{\mu(x)}=\frac1Q\left(\frac{\dpar P}{\dpar y}-\frac{\dpar Q}{\dpar x}\right)}
+  \condition{$P$ et $Q$ de classe $\mathcal{C}^1$ sur un ouvert sans trou (étoilé, par exemple).}
+  \voir{variables-forme-differentielle}
+  \motscles{différentielle totale, facteur intégrant, forme exacte}
+  \ajout
+\end{fiche}
+
+\Rubrique{Transformation de Laplace}
+
+\begin{fiche}{equadiff-laplace-table}{Transformées de Laplace usuelles}
+  \nature{formule}
+  \colonnes{$f(t)$, pour $t>0$}{$F(p)$}{Condition}
+  \ligne{Impulsion de Dirac}{\delta(t)}{1}{}
+  \ligne{Échelon}{1}{\frac1p}{}
+  \ligne{Puissance, rampe}{t^n}{\frac{n!}{p^{n+1}}}{$n\in\N$}
+  \ligne{Exponentielle}{\e^{-at}}{\frac{1}{p+a}}{}
+  \ligne{Puissance et exponentielle}{t^n\,\e^{-at}}{\frac{n!}{(p+a)^{n+1}}}{$n\in\N$}
+  \ligne{Réponse à un échelon, premier ordre}{1-\e^{-t/\tau}}{\frac{1}{p\,(1+\tau p)}}{$\tau>0$}
+  \ligne{Cosinus}{\cos(\omega t)}{\frac{p}{p^2+\omega^2}}{}
+  \ligne{Sinus}{\sin(\omega t)}{\frac{\omega}{p^2+\omega^2}}{}
+  \ligne{Cosinus hyperbolique}{\ch(kt)}{\frac{p}{p^2-k^2}}{}
+  \ligne{Sinus hyperbolique}{\sh(kt)}{\frac{k}{p^2-k^2}}{}
+  \ligne{Cosinus amorti}{\e^{-at}\cos(\omega t)}{\frac{p+a}{(p+a)^2+\omega^2}}{}
+  \ligne{Sinus amorti}{\e^{-at}\sin(\omega t)}{\frac{\omega}{(p+a)^2+\omega^2}}{}
+  \ligne{Réponse impulsionnelle, deuxième ordre}{\e^{-\xi\omega_0t}\sin(\omega t)}{\frac{\omega}{p^2+2\,\xi\,\omega_0\,p+\omega_0^2}}{$0<\xi<1$, $\omega=\omega_0\sqrt{1-\xi^2}$}
+  \condition{$f$ nulle pour $t<0$ ; $p$ de partie réelle assez grande.}
+  \motscles{table, original, image, dictionnaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-laplace-regles}{Règles de calcul}
+  \nature{formule}
+  \colonnes{Fonction}{Transformée}{Condition}
+  \ligne{Dérivée}{f'(t)}{p\,F(p)-f(0^+)}{}
+  \ligne{Dérivée seconde}{f''(t)}{p^2\,F(p)-p\,f(0^+)-f'(0^+)}{}
+  \ligne{Dérivée n-ième}{f^{(n)}(t)}{p^n\,F(p)-\sum_{k=0}^{n-1}p^{n-1-k}\,f^{(k)}(0^+)}{}
+  \ligne{Primitive}{\int_0^tf(s)\,\dd s}{\frac{F(p)}{p}}{}
+  \ligne{Amortissement}{\e^{-at}\,f(t)}{F(p+a)}{}
+  \ligne{Retard}{f(t-\tau)\,u(t-\tau)}{\e^{-\tau p}\,F(p)}{$\tau\geq0$}
+  \ligne{Changement d'échelle}{f(at)}{\frac1a\,F\!\left(\frac pa\right)}{$a>0$}
+  \ligne{Multiplication par une puissance de t}{t^n\,f(t)}{(-1)^n\,F^{(n)}(p)}{$n\in\N$}
+  \ligne{Convolution}{\int_0^tf(s)\,g(t-s)\,\dd s}{F(p)\,G(p)}{}
+  \texte{Valeurs initiale et finale, si les limites de $f$ existent :}
+  \formule{\lim_{t\to0^+}f(t)=\lim_{p\to+\infty}p\,F(p)\qquad\lim_{t\to+\infty}f(t)=\lim_{p\to0^+}p\,F(p)}
+  \avec{$u$ échelon unité.}
+  \motscles{retard, convolution, valeur finale, dérivée, fonction de transfert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-laplace-exemple}{Résoudre une équation par Laplace}
+  \nature{méthode}
+  \texte{Transformer l'équation, conditions initiales comprises ; isoler $Y(p)$ ; décomposer en éléments simples ; revenir par la table. Exemple, $\tau\,y'+y=1$ et $y(0)=0$ :}
+  \formule{(\tau p+1)\,Y=\frac1p\implies Y=\frac{1}{p\,(1+\tau p)}=\frac1p-\frac{\tau}{1+\tau p}\implies y=1-\e^{-t/\tau}}
+  \motscles{calcul opérationnel, éléments simples, original}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-laplace}{Transformation de Laplace}
+  \nature{définition}
+  \formule{F(p)=\mathcal{L}[f](p)=\int_0^{+\infty}f(t)\,\e^{-pt}\,\dd t}
+  \condition{$f$ nulle pour $t<0$, continue par morceaux, à croissance au plus exponentielle ; $\operatorname{Re}(p)$ assez grand.}
+  \texte{Linéaire. $f$ s'appelle l'original, $F$ l'image.}
+  \voir{equadiff-laplace-table, equadiff-laplace-regles}
+  \motscles{opérationnel, original, image}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{equadiff-solution-evidente}{Trouver une solution évidente}
+  \nature{méthode}
+  \texte{Essayer $1$, $t$, $t^\alpha$, $\e^t$, $\e^{-t}$. Pour $a\,y''+b\,y'+c\,y=0$, il suffit que :}
+  \colonnes{Si, pour tout $t$}{Solution}{}
+  \ligne{Coefficient c nul}{c=0}{y_1=1}{}
+  \ligne{Solution t}{b+t\,c=0}{y_1=t}{}
+  \ligne{Solution exponentielle}{a+b+c=0}{y_1=\e^t}{}
+  \ligne{Solution exponentielle décroissante}{a-b+c=0}{y_1=\e^{-t}}{}
+  \texte{Second membre constant ou proportionnel à $c(t)$ : essayer une constante. Puis chercher la seconde solution.}
+  \voir{equadiff-seconde-solution}
+  \motscles{solution particulière évidente, coefficients variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-seconde-solution}{Quand on connaît une solution de $(H)$}
+  \nature{méthode}
+  \texte{$y_1$ solution de $(H)$ qui ne s'annule pas : poser $y=y_1\,z$. L'équation devient d'ordre $1$ en $z'$ :}
+  \formule{a\,y_1\,z''+(2\,a\,y_1'+b\,y_1)\,z'=d}
+  \formule{y_2(t)=y_1(t)\int\frac{\e^{-B(t)}}{y_1(t)^2}\,\dd t}
+  \texte{Exemple, $(1-t^2)\,y''-2t\,y'+2y=0$, $y_1=t$ :}
+  \formule{y_2=t\int\frac{\dd t}{t^2\,(1-t^2)}=\frac t2\ln\frac{1+t}{1-t}-1\qquad(\abs t<1)}
+  \avec{$B$ primitive de $b/a$ ; $y_2$ seconde solution de $(H)$, non proportionnelle à $y_1$.}
+  \motscles{abaissement de l'ordre, Lagrange, d'Alembert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-ordre-2-variation-constantes}{Variation des constantes, ordre $2$}
+  \nature{méthode}
+  \texte{Chercher $y_p=\lambda_1(t)\,y_1(t)+\lambda_2(t)\,y_2(t)$ avec}
+  \formule{\begin{cases}\lambda_1'\,y_1+\lambda_2'\,y_2=0\\ \lambda_1'\,y_1'+\lambda_2'\,y_2'=\dfrac{d}{a}\end{cases}\qquad\lambda_1'=-\frac{d\,y_2}{a\,W}\qquad\lambda_2'=\frac{d\,y_1}{a\,W}}
+  \texte{Pour $y''+\omega_0^2\,y=d(t)$, solution nulle en $t_0$ ainsi que sa dérivée :}
+  \formule{y_p(t)=\frac{1}{\omega_0}\int_{t_0}^{t}\sin\big(\omega_0(t-s)\big)\,d(s)\,\dd s}
+  \avec{$(y_1,y_2)$ base de solutions de $(H)$, $W$ leur wronskien.}
+  \motscles{Lagrange, solution particulière, Duhamel, réponse impulsionnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-serie-entiere}{Solution en série entière}
+  \nature{méthode}
+  \formule{y=\sum_{n=0}^{+\infty}c_n\,t^n\qquad y'=\sum_{n=0}^{+\infty}(n+1)\,c_{n+1}\,t^n\qquad y''=\sum_{n=0}^{+\infty}(n+2)(n+1)\,c_{n+2}\,t^n}
+  \formule{t\,y'=\sum_{n=0}^{+\infty}n\,c_n\,t^n\qquad t\,y''=\sum_{n=0}^{+\infty}(n+1)\,n\,c_{n+1}\,t^n\qquad t^2\,y''=\sum_{n=0}^{+\infty}n(n-1)\,c_n\,t^n}
+  \texte{Reporter, ramener tout à $t^n$, annuler chaque coefficient (unicité), résoudre la récurrence, puis \textbf{calculer le rayon de convergence} : il valide la solution.}
+  \texte{Exemple, Airy, $y''=t\,y$ : $c_2=0$ et $(n+3)(n+2)\,c_{n+3}=c_n$, rayon infini.}
+  \condition{$\abs{t}<R$, rayon de convergence, $R>0$.}
+  \motscles{DSE, récurrence, rayon de convergence, Bessel, Airy}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{equadiff-raccordement}{Raccordement là où $a(t)$ s'annule}
+  \nature{méthode}
+  \texte{Si $a(t_0)=0$ : résoudre à gauche et à droite de $t_0$, avec une constante de chaque côté, puis imposer que $y$ soit continue et dérivable en $t_0$.}
+  \texte{L'unicité et la dimension $1$ peuvent se perdre. Exemple, solutions sur $\R$ de}
+  \formule{t\,y'=2\,y\ :\quad y(t)=\begin{cases}A\,t^2 & \text{si}\ t\geq0\\ B\,t^2 & \text{si}\ t<0\end{cases}}
+  \texte{$A$ et $B$ sont libres : espace de dimension $2$. À l'inverse, $t\,y'=y$ donne $y=A\,t$ sur $\R$, et $t\,y'=-y$ n'a que la solution nulle.}
+  \dessin{Mathématiques/equadiff_raccordement}
+  \motscles{recollement, point singulier, prolongement}
+  \ajout
+\end{fiche}

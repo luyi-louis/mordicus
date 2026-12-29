@@ -1,6 +1,6 @@
 % Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
-\Formulaire{Mathématiques}{Probabilités et ensembles}{Dénombrement}
+\Formulaire{Mathématiques}{Probabilités et statistiques}{Dénombrement}
 
 \Rubrique{Compter des choix}
 
@@ -205,68 +205,6 @@
   \texte{$n$ objets dans $p$ tiroirs, $n>p$ : un tiroir en contient au moins deux. Plus précisément, l'un d'eux en contient au moins $\left\lceil\frac np\right\rceil$.}
   \texte{Exemple : parmi $13$ personnes, deux sont nées le même mois.}
   \motscles{Dirichlet, pigeonhole, chaussettes}
-  \ajout
-\end{fiche}
-
-\Rubrique{Ensembles : règles de calcul}
-
-\begin{fiche}{ensemble-regles}{Réunion, intersection, complémentaire}
-  \nature{formule}
-  \colonnes{Règle}{Formule}{}
-  \ligne{Loi de De Morgan, complémentaire d'une réunion}{\text{De Morgan}}{\overline{\bigcup_{i\in I}A_i}=\bigcap_{i\in I}\overline{A_i}}{}
-  \ligne{Loi de De Morgan, complémentaire d'une intersection}{\text{De Morgan}}{\overline{\bigcap_{i\in I}A_i}=\bigcup_{i\in I}\overline{A_i}}{}
-  \ligne{Distributivité de l'intersection sur la réunion}{\text{Distributivité}}{B\cap\left(\bigcup_{i\in I}A_i\right)=\bigcup_{i\in I}(B\cap A_i)}{}
-  \ligne{Distributivité de la réunion sur l'intersection}{\text{Distributivité}}{B\cup\left(\bigcap_{i\in I}A_i\right)=\bigcap_{i\in I}(B\cup A_i)}{}
-  \ligne{Absorption}{\text{Absorption}}{A\cup(A\cap B)=A}{}
-  \ligne{Absorption, dans l'autre sens}{\text{Absorption}}{A\cap(A\cup B)=A}{}
-  \ligne{Différence}{\text{Différence}}{A\setminus B=A\cap\overline{B}}{}
-  \ligne{Double complémentaire}{\text{Deux fois}}{\overline{\overline{A}}=A}{}
-  \ligne{Inclusion, formes équivalentes}{\text{Inclusion}}{A\subset B\iff A\cap B=A\iff A\cup B=B\iff\overline{B}\subset\overline{A}}{}
-  \texte{$I$ quelconque : fini, dénombrable ou non. En mots, \og non (l'un ou l'autre)\fg{} vaut \og ni l'un ni l'autre\fg{}.}
-  \voir{ensemble-operations, probabilite-evenements}
-  \motscles{De Morgan, distributivité, négation, contraposée}
-\end{fiche}
-
-\begin{fiche}{ensemble-indicatrice}{Fonction indicatrice}
-  \nature{formule}
-  \colonnes{Ensemble}{Indicatrice}{}
-  \ligne{Indicatrice d'une partie}{A}{\mathbf{1}_A(x)=\begin{cases}1&\text{si }x\in A\\0&\text{sinon}\end{cases}}{}
-  \ligne{Indicatrice du complémentaire}{\overline{A}}{1-\mathbf{1}_A}{}
-  \ligne{Indicatrice d'une intersection}{A\cap B}{\mathbf{1}_A\,\mathbf{1}_B=\min(\mathbf{1}_A,\mathbf{1}_B)}{}
-  \ligne{Indicatrice d'une réunion}{A\cup B}{\mathbf{1}_A+\mathbf{1}_B-\mathbf{1}_A\,\mathbf{1}_B=\max(\mathbf{1}_A,\mathbf{1}_B)}{}
-  \ligne{Indicatrice d'une réunion de n ensembles}{\bigcup_{i=1}^{n}A_i}{1-\prod_{i=1}^{n}(1-\mathbf{1}_{A_i})}{}
-  \ligne{Indicatrice de la différence symétrique}{A\,\Delta\,B}{\left(\mathbf{1}_A-\mathbf{1}_B\right)^2}{}
-  \formule{\card(A)=\sum_{x\in E}\mathbf{1}_A(x)}
-  \formule{\E(\mathbf{1}_A)=\Pro(A)}
-  \texte{Développer le produit de la réunion, puis sommer sur $E$, donne la formule du crible.}
-  \voir{denombrement-crible, technique-variable-indicatrices}
-  \motscles{fonction caractéristique, zéro ou un, crible}
-  \ajout
-\end{fiche}
-
-\begin{fiche}[large]{ensemble-operations}{Opérations sur les parties}
-  \nature{définition}
-  \colonnes{Nom}{Ensemble}{Se lit}
-  \ligne{Réunion}{}{A\cup B=\{x\in E\mid x\in A\text{ ou }x\in B\}}{dans l'un au moins}
-  \ligne{Intersection}{}{A\cap B=\{x\in E\mid x\in A\text{ et }x\in B\}}{dans les deux}
-  \ligne{Complémentaire}{}{\overline{A}=\{x\in E\mid x\notin A\}}{hors de $A$}
-  \ligne{Différence}{}{A\setminus B=\{x\in A\mid x\notin B\}}{dans $A$ seulement}
-  \ligne{Différence symétrique}{}{A\,\Delta\,B=(A\cup B)\setminus(A\cap B)=(A\setminus B)\cup(B\setminus A)}{dans un seul des deux}
-  \texte{\og Ou\fg{} n'est pas exclusif : $A\cup B$ contient $A\cap B$. Le ou exclusif est $A\,\Delta\,B$.}
-  \dessin{Mathématiques/ensemble_operations}
-  \motscles{réunion, intersection, différence symétrique, complémentaire, Venn}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{ensemble-partition}{Partition}
-  \nature{définition}
-  \texte{Des parties non vides, deux à deux disjointes, qui recouvrent $E$ : chaque élément est dans une et une seule.}
-  \colonnes{Condition}{Écriture}{}
-  \ligne{Non vides}{}{\forall i\in I\quad A_i\neq\varnothing}{}
-  \ligne{Deux à deux disjointes}{}{i\neq j\Rightarrow A_i\cap A_j=\varnothing}{}
-  \ligne{Recouvrement}{}{\bigcup_{i\in I}A_i=E}{}
-  \voir{probabilite-systeme-complet}
-  \motscles{recouvrement disjoint, classes d'équivalence, découpage}
   \ajout
 \end{fiche}
 

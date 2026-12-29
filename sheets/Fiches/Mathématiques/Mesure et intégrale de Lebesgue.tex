@@ -1,0 +1,299 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Mesure et intégrale de Lebesgue}
+
+\Rubrique{Mesurer, intégrer}
+
+\begin{fiche}{mesure-exemples}{Mesures usuelles et leurs intégrales}
+  \nature{formule}
+  \colonnes{Mesure $\mu$}{$\int\varphi\,\dd\mu$}{$\mu(A)$}
+  \ligne{Longueur, mesure de Lebesgue}{}{\int\varphi(x)\,\dd x}{$\mu(A)$ : longueur, aire, volume}
+  \ligne{Comptage sur $\N$}{}{\sum_{n=0}^{+\infty}\varphi(n)}{$\mu(A)$ : nombre d'éléments}
+  \ligne{Dirac en $a$}{}{\varphi(a)}{$\mu(A)=1$ si $a\in A$, $0$ sinon}
+  \ligne{À densité $g\geq0$}{}{\int\varphi(x)\,g(x)\,\dd x}{$\mu(A)=\int_A g(x)\,\dd x$}
+  \ligne{Loi $\Pro_X$ d'une variable $X$}{}{\E\left(\varphi(X)\right)}{$\mu(A)=\Pro(X\in A)$}
+  \texte{Une somme de série est une intégrale, une espérance aussi : un même théorème sert aux trois.}
+  \condition{$\varphi\geq0$, ou $\int\abs\varphi\,\dd\mu<+\infty$.}
+  \voir{mesure-definition, dirac-definition, variable-loi, esperance-definition}
+  \motscles{comptage, Dirac, densité, loi, intégrale par rapport à une mesure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-tranches}{Intégrer par tranches horizontales}
+  \nature{formule}
+  \formule{\int f\,\dd\mu=\int_0^{+\infty}\mu(f>t)\,\dd t}
+  \formule{\int f^p\,\dd\mu=p\int_0^{+\infty}t^{p-1}\,\mu(f>t)\,\dd t}
+  \condition{$f\geq0$ mesurable, $p>0$, $\mu$ $\sigma$-finie.}
+  \avec{$\mu(f>t)$ mesure de l'ensemble des $x$ où $f(x)>t$.}
+  \texte{Variable positive : $\E(X)=\int_0^{+\infty}\Pro(X>t)\,\dd t$.}
+  \dessin{Mathématiques/lebesgue_queue}
+  \voir{lebesgue-fubini, esperance-calcul}
+  \motscles{fonction de répartition, gâteau, Cavalieri, queue}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-lp-inegalites}{Inégalités dans $L^p$}
+  \nature{formule}
+  \colonnes{Nom}{Inégalité}{Condition}
+  \ligne{Hölder}{}{\int\abs{f\,g}\leq\norme f_p\,\norme g_q}{$\frac1p+\frac1q=1$ ; Cauchy-Schwarz si $p=q=2$}
+  \ligne{Minkowski}{}{\norme{f+g}_p\leq\norme f_p+\norme g_p}{$p\geq1$}
+  \ligne{Mesure finie}{}{\norme f_p\leq\mu(E)^{\frac1p-\frac1q}\,\norme f_q}{$p\leq q$}
+  \ligne{Interpolation}{}{\norme f_r\leq\norme f_p^{\,\theta}\,\norme f_q^{\,1-\theta}}{$\frac1r=\frac\theta p+\frac{1-\theta}{q}$, $0\leq\theta\leq1$}
+  \ligne{Young, convolution}{}{\norme{f*g}_r\leq\norme f_p\,\norme g_q}{$1+\frac1r=\frac1p+\frac1q$, sur $\R$}
+  \ligne{Markov}{}{\mu\left(\abs f\geq t\right)\leq\frac{\norme f_p^{\,p}}{t^p}}{$t>0$}
+  \avec{$\norme f_p=\left(\int\abs f^p\,\dd\mu\right)^{1/p}$ ; $p,q,r\in[1\,;+\infty]$, avec $\frac1\infty=0$ ; $p$ fini pour Markov ; $E$ l'espace entier.}
+  \voir{lebesgue-lp, integrale-cauchy-schwarz, fourier-convolution}
+  \motscles{Hölder, Minkowski, Young, exposants conjugués, interpolation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Passer à la limite, échanger}
+
+\begin{fiche}{lebesgue-monotone}{Convergence monotone, Beppo Levi}
+  \nature{théorème}
+  \formule{0\leq f_n\leq f_{n+1}\implies\lim_{n\to+\infty}\int f_n\,\dd\mu=\int\lim_{n\to+\infty}f_n\,\dd\mu}
+  \formule{u_n\geq0\implies\int\sum_{n=0}^{+\infty}u_n\,\dd\mu=\sum_{n=0}^{+\infty}\int u_n\,\dd\mu}
+  \condition{fonctions mesurables ; les deux membres peuvent valoir $+\infty$.}
+  \texte{Aucune autre hypothèse : avec des fonctions positives, on intervertit d'abord, on regarde si c'est fini ensuite. Pour $u_n$ de signe quelconque, l'appliquer à $\abs{u_n}$, puis conclure par la convergence dominée.}
+  \texte{Suite décroissante : il faut en plus $\int f_0<+\infty$. Sinon c'est faux : $f_n=\mathbf{1}_{[n;+\infty[}$.}
+  \voir{serie-fonctions-integration-intervalle, lebesgue-dominee}
+  \motscles{série de fonctions positives, limite croissante, interversion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-dominee}{Convergence dominée, version de Lebesgue}
+  \nature{théorème}
+  \formule{\begin{cases}f_n\to f&\text{presque partout}\\\abs{f_n}\leq\varphi&\text{presque partout}\\\int\varphi\,\dd\mu<+\infty\end{cases}\implies\int\abs{f_n-f}\,\dd\mu\to0}
+  \texte{Donc $\int f_n\to\int f$. Par rapport à la version de deuxième année : les fonctions ne sont plus supposées continues par morceaux, seulement mesurables, et tout s'entend presque partout. La domination, elle, reste indispensable.}
+  \texte{Les théorèmes sur les intégrales à paramètre s'étendent de même. Mesure finie et $\abs{f_n}\leq M$ : dominer par la constante $M$.}
+  \voir{serie-fonctions-convergence-dominee, integrale-parametre-continuite, integrale-parametre-derivation, lebesgue-fatou}
+  \motscles{domination, presque partout, interversion limite et intégrale, L1}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-fatou}{Lemme de Fatou, où part la masse}
+  \nature{théorème}
+  \formule{\int\operatorname*{lim\,inf}_{n\to+\infty}f_n\,\dd\mu\leq\operatorname*{lim\,inf}_{n\to+\infty}\int f_n\,\dd\mu}
+  \condition{$f_n\geq0$ mesurables. Rien à dominer.}
+  \texte{À la limite, on peut perdre de l'aire, jamais en gagner. Les trois façons de la perdre, sur $\R_+$ : dans chaque cas $\int f_n=1$ et $f_n\to0$ presque partout. C'est ce que la domination interdit.}
+  \texte{Sert à borner une limite : $\int f_n\leq C$ et $f_n\to f$ presque partout donnent $\int f\leq C$.}
+  \dessin{Mathématiques/lebesgue_masse_perdue}
+  \voir{lebesgue-dominee, lebesgue-monotone}
+  \motscles{limite inférieure, bosse glissante, concentration, étalement, contre-exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-fubini}{Théorèmes de Tonelli et de Fubini}
+  \nature{théorème}
+  \formule{\iint f(x,y)\,\dd\mu(x)\,\dd\nu(y)=\int\left(\int f\,\dd\mu(x)\right)\dd\nu(y)}
+  \formule{\int\left(\int f\,\dd\mu(x)\right)\dd\nu(y)=\int\left(\int f\,\dd\nu(y)\right)\dd\mu(x)}
+  \texte{\textbf{Tonelli} : $f\geq0$, sans autre condition ; valeur finie ou non. \textbf{Fubini} : $f$ quelconque avec $\iint\abs f<+\infty$, ce que Tonelli permet de vérifier.}
+  \condition{$f$ mesurable, $\mu$ et $\nu$ $\sigma$-finies. Mesures de comptage : interversion de deux sommes.}
+  \texte{Sans l'hypothèse, les deux ordres peuvent différer :}
+  \formule{\int_0^1\!\int_0^1\frac{x^2-y^2}{(x^2+y^2)^2}\,\dd y\,\dd x=\frac\pi4}
+  \formule{\int_0^1\!\int_0^1\frac{x^2-y^2}{(x^2+y^2)^2}\,\dd x\,\dd y=-\frac\pi4}
+  \voir{variables-fubini, serie-double, lebesgue-tranches}
+  \motscles{intégrale double, ordre d'intégration, interversion, mesure produit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-changement-variable}{Mesure image, changement de variable}
+  \nature{théorème}
+  \texte{\textbf{Mesure image} de $\mu$ par $T$ : $\mu_T(B)=\mu\left(T^{-1}(B)\right)$. Alors}
+  \formule{\int\varphi\,\dd\mu_T=\int\varphi\left(T(x)\right)\dd\mu(x)}
+  \texte{C'est la formule de transfert : $\mu=\Pro$, $T=X$ et $\mu_T=\Pro_X$ donnent $\E(\varphi(X))=\int\varphi\,\dd\Pro_X$.}
+  \texte{\textbf{Dans $\R^d$}, $T:U\to V$ bijective, de classe $\mathcal{C}^1$ ainsi que sa réciproque :}
+  \formule{\int_V f(y)\,\dd y=\int_U f\left(T(x)\right)\abs{\det J_T(x)}\,\dd x}
+  \condition{$f\geq0$ mesurable, ou intégrable. Un ensemble négligeable peut être ôté : l'axe $\theta=0$ en polaires.}
+  \voir{variables-changement-variables, variable-loi}
+  \motscles{transfert, jacobien, mesure transportée, difféomorphisme}
+  \ajout
+\end{fiche}
+
+\Rubrique{Théorèmes et propriétés}
+
+\begin{fiche}{lebesgue-riemann}{Riemann ou Lebesgue}
+  \nature{théorème}
+  \texte{$f$ bornée sur un segment est intégrable au sens de Riemann si et seulement si ses points de discontinuité forment un ensemble négligeable. Les deux intégrales sont alors égales.}
+  \colonnes{Fonction}{Riemann}{Lebesgue}
+  \ligne{Continue par morceaux sur $[a\,;b]$}{}{\text{Riemann : oui}}{Lebesgue : oui, même valeur}
+  \ligne{Indicatrice de $\mathbb Q$ sur $[0\,;1]$}{}{\text{Riemann : non}}{Lebesgue : oui, vaut $0$}
+  \ligne{$\frac{1}{\sqrt t}$ sur $\left]0\,;1\right]$}{}{\text{en intégrale impropre}}{Lebesgue : oui, vaut $2$}
+  \ligne{$\frac{\sin t}{t}$ sur $\R_+$}{}{\text{en intégrale impropre, vaut }\frac\pi2}{Lebesgue : non, $\int\abs f=+\infty$}
+  \texte{L'intégrale de Lebesgue est toujours absolue. Son avantage n'est pas d'intégrer plus de fonctions, mais de passer à la limite sans convergence uniforme.}
+  \voir{lebesgue-construction, integrale-semi-convergence, mesure-nulle}
+  \motscles{fonction de Dirichlet, indicatrice des rationnels, semi-convergente, discontinuités}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-lp-complet}{Les espaces $L^p$ sont complets}
+  \nature{théorème}
+  \texte{\textbf{Riesz-Fischer} : pour $1\leq p\leq+\infty$, toute suite de Cauchy de $L^p$ converge dans $L^p$ ; une suite extraite converge aussi presque partout. $L^2$ est un espace de Hilbert, de produit scalaire}
+  \formule{\ps fg=\int\overline{f}\,g\,\dd\mu}
+  \texte{\textbf{Densité} : pour $p<+\infty$, tout $f\in L^p(\R)$ est limite de fonctions continues nulles hors d'un segment.}
+  \texte{\textbf{Dualité} : pour $1\leq p<+\infty$, $\mu$ $\sigma$-finie, les formes linéaires continues sur $L^p$ sont les $f\mapsto\int fg$, avec $g\in L^q$, $\frac1p+\frac1q=1$.}
+  \voir{ortho-famille-complete, lebesgue-lp, fonctions-cauchy-uniforme}
+  \motscles{Hilbert, Banach, Riesz, dual, densité, complétude}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-radon-nikodym}{Densité d'une mesure, Radon-Nikodym}
+  \nature{théorème}
+  \texte{$\nu$ a une densité $g$ par rapport à $\mu$ si et seulement si $\mu(A)=0$ entraîne $\nu(A)=0$ :}
+  \formule{\nu(A)=\int_A g\,\dd\mu\qquad g=\frac{\dd\nu}{\dd\mu}}
+  \condition{$\mu$ et $\nu$ $\sigma$-finies. $g$ est unique presque partout.}
+  \texte{\textbf{Décomposition} : toute mesure finie sur $\R$ est la somme d'une partie à densité, d'atomes (les sauts de $F$) et d'une partie singulière sans atome, comme celle de Cantor. Exemple d'une loi mixte : $\Pro_X$ n'a pas de densité $p_X$ dès qu'une valeur a une probabilité non nulle.}
+  \avec{$F(x)=\mu\left(\left]-\infty\,;x\right]\right)$.}
+  \dessin{Mathématiques/mesure_decomposition}
+  \voir{mesure-cantor, variable-discrete-ou-densite, dirac-saut}
+  \motscles{absolument continue, atome, partie singulière, loi mixte, dérivée d'une mesure}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-egorov-lusin}{Théorèmes d'Egorov et de Lusin}
+  \nature{théorème}
+  \texte{\textbf{Egorov} : sur un espace de mesure finie, si $f_n\to f$ presque partout, la convergence est \textbf{uniforme} hors d'un ensemble $A$ aussi petit qu'on veut :}
+  \formule{\forall\varepsilon>0,\ \exists A,\quad\mu(A)\leq\varepsilon\ \text{ et }\ \sup_{E\setminus A}\abs{f_n-f}\to0}
+  \texte{\textbf{Lusin} : une fonction mesurable sur $[a\,;b]$ est égale à une fonction continue, hors d'un ensemble aussi petit qu'on veut.}
+  \condition{$f_n$, $f$ mesurables, finies presque partout.}
+  \texte{Mesure infinie : Egorov est faux, $\mathbf{1}_{[n;n+1]}$ sur $\R$. Dessin : $x^n$, l'ensemble $A$ en orange.}
+  \dessin{Mathématiques/mesure_egorov}
+  \voir{mesure-convergences, mesure-fonction-mesurable}
+  \motscles{convergence presque uniforme, presque partout, continue, Littlewood}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-infinie}{Masse infinie : les pièges}
+  \nature{propriété}
+  \texte{Une mesure se calcule comme une probabilité : croissance, réunion disjointe, sous-additivité, limite croissante. Deux règles demandent en plus une mesure \textbf{finie} :}
+  \colonnes{Règle}{Égalité}{Condition}
+  \ligne{Différence}{}{\mu(A\setminus B)=\mu(A)-\mu(B)}{$B\subset A$, $\mu(B)<+\infty$}
+  \ligne{Limite décroissante}{}{\mu\left(\bigcap_{n=0}^{+\infty}A_n\right)=\lim_{n\to+\infty}\mu(A_n)}{$A_{n+1}\subset A_n$, $\mu(A_0)<+\infty$}
+  \texte{Contre-exemple : $A_n=[n\,;+\infty[$ est toujours de longueur infinie, et l'intersection est vide.}
+  \voir{probabilite-continuite-monotone, probabilite-sous-additivite, mesure-definition}
+  \motscles{mesure infinie, limite décroissante, différence d'ensembles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-cantor}{Ensemble de Cantor, escalier du diable}
+  \nature{propriété}
+  \texte{Retirer de $[0\,;1]$ le tiers central, puis celui de chaque morceau, sans fin. Ce qui reste :}
+  \formule{K=\left\{\sum_{n=1}^{+\infty}\frac{a_n}{3^n},\ a_n\in\{0,2\}\right\}}
+  \texte{est \textbf{négligeable}, de longueur $\lim\left(\frac23\right)^n=0$, mais aussi nombreux que $\R$. Dimension fractale $\frac{\ln2}{\ln3}\approx0{,}63$.}
+  \texte{L'\textbf{escalier}, limite des fonctions qui montent uniformément sur les morceaux restants, est continu et croît de $0$ à $1$, avec une dérivée nulle presque partout :}
+  \formule{\int_0^1F'(x)\,\dd x=0\neq F(1)-F(0)}
+  \dessin{Mathématiques/mesure_cantor}
+  \voir{mesure-nulle, mesure-radon-nikodym}
+  \motscles{fractale, non dénombrable, mesure nulle, contre-exemple, fonction singulière}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-convergences}{Presque partout, en mesure, dans $L^p$}
+  \nature{propriété}
+  \colonnes{De}{Vers}{Condition}
+  \ligne{Dans $L^p$}{}{\text{en mesure}}{Toujours}
+  \ligne{En mesure}{}{\text{presque partout, pour une suite extraite}}{Toujours}
+  \ligne{Presque partout}{}{\text{en mesure}}{Si la mesure est finie}
+  \ligne{Presque partout}{}{\text{dans }L^1}{Si $\abs{f_n}\leq\varphi$, $\varphi$ intégrable}
+  \ligne{Dans $L^q$}{}{\text{dans }L^p,\ p\leq q}{Si la mesure est finie}
+  \avec{en mesure : $\mu(\abs{f_n-f}\geq\varepsilon)\to0$ pour tout $\varepsilon>0$.}
+  \texte{$L^p$ n'entraîne pas presque partout, la \og machine à écrire\fg{} du dessin : $\int f_n\to0$, mais $f_n(x)=1$ une infinité de fois en chaque $x$.}
+  \dessin[.35\linewidth]{Mathématiques/mesure_machine}
+  \voir{variable-convergences-liens, mesure-egorov-lusin}
+  \motscles{convergence en mesure, convergence en moyenne, suite extraite, machine à écrire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{technique-mesure-dominee}{Limite de $\int_0^{+\infty}\frac{n\sin(x/n)}{x(1+x^2)}\,\dd x$}
+  \nature{méthode}
+  \texte{\textbf{1. Limite simple}, à $x$ fixé : $n\sin\frac xn\to x$. \textbf{2. Domination}, par une fonction sans $n$ : $\abs{\sin u}\leq u$ donne}
+  \formule{\abs{\frac{n\sin(x/n)}{x\,(1+x^2)}}\leq\frac{1}{1+x^2}\qquad\text{intégrable}}
+  \texte{\textbf{3. Échanger} :}
+  \formule{\lim_{n\to+\infty}\int_0^{+\infty}\frac{n\sin(x/n)}{x\,(1+x^2)}\,\dd x=\int_0^{+\infty}\frac{\dd x}{1+x^2}=\frac\pi2}
+  \texte{Majorants usuels : $\abs{\sin u}\leq\abs u$, $\ln(1+u)\leq u$, $\left(1-\frac xn\right)^n\leq\e^{-x}$ pour $x\leq n$, $\frac{1}{1+x^n}\leq\frac{1}{x^2}$ pour $x\geq1$ et $n\geq2$. Le meilleur majorant possible est $\sup_n\abs{f_n(x)}$ : s'il n'est pas intégrable, le théorème ne s'applique pas.}
+  \voir{lebesgue-dominee, technique-fonctions-gamma}
+  \motscles{convergence dominée, majorant, limite d'intégrale, trouver une domination}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-mesure-boule}{Volume de la boule en dimension $n$}
+  \nature{méthode}
+  \texte{Calculer $\int_{\R^n}\e^{-\norme x^2}\,\dd x$ de deux façons. Par Tonelli, c'est un produit de $n$ intégrales de Gauss ; par tranches sphériques, avec $V_n(r)=V_n\,r^n$ :}
+  \formule{\pi^{n/2}=\int_0^{+\infty}\e^{-r^2}\,n\,V_n\,r^{n-1}\,\dd r=V_n\,\Gamma\left(\frac n2+1\right)}
+  \formule{V_n=\frac{\pi^{n/2}}{\Gamma\left(\frac n2+1\right)}\qquad S_n=n\,V_n}
+  \formule{\begin{array}{c|cccccc}n&1&2&3&4&5&6\\ \hline V_n&2&\pi&\frac{4\pi}{3}&\frac{\pi^2}{2}&\frac{8\pi^2}{15}&\frac{\pi^3}{6}\end{array}}
+  \avec{boule de rayon $1$ : $V_n$ volume, $S_n$ aire de la sphère.}
+  \texte{Maximum en dimension $5$, puis $V_n\to0$ : presque tout le cube est alors dans ses coins. Sert à compter les états en physique statistique.}
+  \dessin{Mathématiques/mesure_volume_boule}
+  \voir{lebesgue-fubini, integrale-gauss}
+  \motscles{hypersphère, gaussienne, espace des phases, grande dimension, Gamma}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{mesure-definition}{Mesure, espace mesuré}
+  \nature{définition}
+  \texte{Application $\mu:\mathcal{A}\to[0\,;+\infty]$, définie sur une tribu $\mathcal{A}$ de parties de $E$ :}
+  \formule{\mu(\varnothing)=0}
+  \formule{\mu\left(\bigcup_{n=0}^{+\infty}A_n\right)=\sum_{n=0}^{+\infty}\mu(A_n)}
+  \condition{$A_n\in\mathcal{A}$, deux à deux disjoints.}
+  \texte{$(E,\mathcal{A},\mu)$ est un espace mesuré. \textbf{Finie} si $\mu(E)<+\infty$, probabilité si $\mu(E)=1$, \textbf{$\sigma$-finie} si $E$ est réunion dénombrable d'ensembles de mesure finie.}
+  \texte{\textbf{Boréliens} : la plus petite tribu qui contient les intervalles. \textbf{Mesure de Lebesgue} : la seule, sur les boréliens de $\R$, qui donne $b-a$ à $[a\,;b]$. Elle ne change pas par translation.}
+  \voir{probabilite-tribu, probabilite-definition, mesure-exemples}
+  \motscles{sigma-additive, borélien, sigma-finie, longueur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-nulle}{Ensemble négligeable, presque partout}
+  \nature{définition}
+  \texte{\textbf{Négligeable} : contenu dans un ensemble de mesure nulle. \textbf{Presque partout} : vrai sauf sur un ensemble négligeable.}
+  \texte{Pour la longueur, $A$ est négligeable si on peut, pour tout $\varepsilon>0$, le recouvrir par une suite d'intervalles de longueur totale au plus $\varepsilon$. Tout ensemble dénombrable l'est, dont $\mathbb Q$.}
+  \texte{Changer $f$ sur un ensemble négligeable ne change pas son intégrale. Pour $f\geq0$ :}
+  \formule{\int f\,\dd\mu=0\iff f=0\text{ presque partout}}
+  \formule{\int f\,\dd\mu<+\infty\implies f<+\infty\text{ presque partout}}
+  \voir{probabilite-negligeable, mesure-cantor, integrale-nullite}
+  \motscles{mesure nulle, dénombrable, rationnels, presque toujours}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mesure-fonction-mesurable}{Fonction mesurable}
+  \nature{définition}
+  \texte{$f:E\to\R$ est mesurable si $\{f>t\}\in\mathcal{A}$ pour tout réel $t$ ; alors $f^{-1}(B)\in\mathcal{A}$ pour tout borélien $B$. Une variable aléatoire est une fonction mesurable.}
+  \texte{Le sont : fonctions continues, monotones, indicatrices d'ensembles de $\mathcal{A}$ ; sommes, produits, composées par une fonction continue ; bornes supérieures et \textbf{limites simples} de suites.}
+  \texte{En pratique, toute fonction qu'on sait écrire est mesurable ; en construire une qui ne l'est pas demande l'axiome du choix (Vitali).}
+  \avec{$\{f>t\}=\{x\in E,\ f(x)>t\}$ ; $\mathcal{A}$ tribu sur $E$.}
+  \voir{mesure-definition, variable-loi}
+  \motscles{borélienne, image réciproque, limite simple, variable aléatoire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-construction}{Intégrale de Lebesgue}
+  \nature{définition}
+  \texte{\textbf{1. Étagée}, un nombre fini de valeurs $\alpha_i\geq0$, sur $A_i$ :}
+  \formule{\int\sum_{i}\alpha_i\,\mathbf{1}_{A_i}\,\dd\mu=\sum_{i}\alpha_i\,\mu(A_i)}
+  \texte{\textbf{2. Positive} mesurable : la borne supérieure, finie ou non,}
+  \formule{\int f\,\dd\mu=\sup\left\{\int\varphi\,\dd\mu,\ \varphi\text{ étagée},\ 0\leq\varphi\leq f\right\}}
+  \texte{\textbf{3. Signe quelconque} : intégrable si $\int\abs f\,\dd\mu<+\infty$, et}
+  \formule{\int f\,\dd\mu=\int f^+\,\dd\mu-\int f^-\,\dd\mu}
+  \avec{$\mathbf{1}_A$ vaut $1$ sur $A$, $0$ ailleurs ; $f^+=\max(f,0)$, $f^-=\max(-f,0)$.}
+  \dessin{Mathématiques/lebesgue_construction}
+  \voir{lebesgue-riemann, integrale-escalier, mesure-fonction-mesurable}
+  \motscles{fonction étagée, tranches horizontales, intégrable, partie positive}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lebesgue-lp}{Espaces $L^p$}
+  \nature{définition}
+  \formule{f\in L^p\iff\norme f_p=\left(\int\abs f^p\,\dd\mu\right)^{1/p}<+\infty}
+  \formule{\norme f_\infty=\min\left\{M,\ \abs f\leq M\text{ presque partout}\right\}}
+  \condition{$1\leq p<+\infty$ ; $f$ mesurable, réelle ou complexe.}
+  \texte{Deux fonctions égales presque partout y sont confondues. $L^1$ : intégrables. $L^2$ : énergie finie. Suites : $\ell^p$, avec la mesure de comptage.}
+  \texte{Inclusions : elles dépendent de l'espace.}
+  \dessin{Mathématiques/lebesgue_lp_inclusions}
+  \voir{lebesgue-lp-inegalites, lebesgue-lp-complet, integrale-carre-integrable}
+  \motscles{L1, L2, Lp, sup essentiel, carré intégrable, énergie finie}
+  \ajout
+\end{fiche}
