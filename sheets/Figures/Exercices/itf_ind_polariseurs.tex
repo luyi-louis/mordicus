@@ -1,0 +1,13 @@
+% Trous d'Young : un polariseur sur chaque trou, un analyseur devant l'écran. Écrit par sandbox/2026-12-29_draw-interference-quiz.py
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.9,0) -- (3.4,0);
+  \draw[very thick] (0,-1.2) -- (0,-0.65) (0,-0.55) -- (0,0.55) (0,0.65) -- (0,1.35);
+  \node[point] at (-1.6,0) {}; \node[above] at (-1.6,0) {$S$}; \node[above left=0pt and -1pt] at (0,0.6) {$S_1$}; \node[below left=0pt and -1pt] at (0,-0.6) {$S_2$};
+  \draw[rayon, fleche] (-1.6,0) -- (0,0.6); \draw[rayon deux, fleche] (-1.6,0) -- (0,-0.6);
+  \filldraw[matiere] (0.12,0.3) rectangle (0.24,0.9); \filldraw[matiere] (0.12,-0.9) rectangle (0.24,-0.3); \draw[thick, <->] (0.55,0.32) -- (0.55,0.88); \VersNous{(0.55,-0.6)}
+  \filldraw[matiere] (2.3,-1.1) rectangle (2.42,1.1); \draw[very thick] (3.1,-1.2) -- (3.1,1.35);
+  \node[above] at (2.3,1.35) {analyseur}; \node[below] at (3.1,-1.2) {écran}; \node[right] at (0.68,0.62) {vertical}; \node[right] at (0.68,-0.62) {horizontal};
+\end{tikzpicture}

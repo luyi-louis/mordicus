@@ -1,0 +1,18 @@
+% Oeil au repos, point à l'infini : image derrière la rétine. Écrit par sandbox/2026-12-29_draw-optics-complements.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \useasboundingbox (-2.35,-1.15) rectangle (1.85,1.15);
+  \draw[thick] (0,0) circle[radius=1];
+  \draw[line width=2.4pt] (-62:1) arc[start angle=-62, end angle=62, radius=1];
+  \draw[axe optique] (-2.3,0) -- (1.8,0);
+  \draw[matiere] (-0.72,.5) .. controls (-0.52,.22) and (-0.52,-.22) .. (-0.72,-.5) .. controls (-0.92,-.22) and (-0.92,.22) .. cycle;
+  \draw[rayon, fleche=0.45] (-2.3,0.42) -- (-0.72,0.42);
+  \draw[rayon] (-0.72,0.42) -- (0.994,0.110);
+  \draw[rayon, thin, dashed] (0.994,0.110) -- (1.600,0.000);
+  \draw[rayon, fleche=0.45] (-2.3,-0.42) -- (-0.72,-0.42);
+  \draw[rayon] (-0.72,-0.42) -- (0.994,-0.110);
+  \draw[rayon, thin, dashed] (0.994,-0.110) -- (1.600,0.000);
+  \node[point] at (1.6,0) {};
+\end{tikzpicture}

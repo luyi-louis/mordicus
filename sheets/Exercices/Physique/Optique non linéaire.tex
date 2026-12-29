@@ -271,3 +271,79 @@
   \faux{\sqrt\varphi}{Le premier terme négligé est en $\gamma^2$.}
   \indice{Physique/nls_perturbation}
 \end{exercice}
+
+% ---------- compléments : ondes couplées, absorbant saturable, soliton noir, réponse Raman, quantités conservées (29 décembre 2026)
+\begin{exercice}{onl-ondes-couplees}{1}{trou}
+  \enonce{Deux guides voisins identiques, sans pertes, de couplage $\kappa$ en $\mathrm{m^{-1}}$ : $a_2'=-\ii\beta\,a_2-\ii\kappa\,a_1$, et de même pour $a_1$. Toute la puissance entre par le premier. Plus courte longueur au bout de laquelle elle est toute dans le second.}
+  \formule{L=\trou}
+  \juste{\frac{\pi}{2\,\kappa}}
+  \faux{\frac{\pi}{\kappa}}{Tout est revenu dans le premier : $\sin^2\pi=0$.}
+  \faux{\frac{\pi}{4\,\kappa}}{La moitié seulement est passée : $\sin^2\frac\pi4=\frac12$. C'est un séparateur en deux parts égales.}
+  \faux{\frac{\pi\,\kappa}{2}}{C'est l'inverse d'une longueur. Plus le couplage est fort, plus le transfert est court.}
+\end{exercice}
+\begin{exercice}{onl-ondes-couplees}{2}{dessin}
+  \enonce{Deux guides voisins identiques, sans pertes, de couplage $\kappa$ : $a_2'=-\ii\beta\,a_2-\ii\kappa\,a_1$, et de même pour $a_1$. Toute la puissance entre par le premier. Part de cette puissance portée par le second, selon la distance $z$.}
+  \juste{cpl_couple_identiques}
+  \faux{cpl_couple_differents}{La moitié passe, au mieux : les deux guides sont différents, ici avec $\frac{\beta_1-\beta_2}{2}=\kappa$.}
+  \faux{cpl_couple_bragg}{Elle monte sans jamais revenir : c'est la réflexion d'un réseau de Bragg accordé, selon sa longueur. Les deux ondes y vont en sens opposés.}
+  \faux{cpl_couple_hasard}{Elle tend vers la moitié sans osciller : ce serait un échange au hasard, sans relation de phase entre les deux ondes.}
+\end{exercice}
+\begin{exercice}{onl-absorbant}{1}{erreur}
+  \enonce{Absorbant saturable à raie homogène, en régime permanent. Absorption linéique sous un éclairement $I$ ; $\alpha_0$ à faible lumière ; $I_{\mathrm{sat}}$ éclairement de saturation ; pas d'autres pertes.}
+  \juste{\alpha=\frac{\alpha_0}{1+\frac{I}{I_{\mathrm{sat}}}}}
+  \faux{\alpha=\alpha_0\left(1+\frac{I}{I_{\mathrm{sat}}}\right)}{Une lumière forte serait plus absorbée : c'est un limiteur, le contraire.}
+  \faux{\alpha=\frac{\alpha_0}{1+\frac{I_{\mathrm{sat}}}{I}}}{Nulle à faible lumière et maximale à forte lumière : le rapport est renversé.}
+  \faux{\alpha=\frac{\alpha_0}{1-\frac{I}{I_{\mathrm{sat}}}}}{Infinie pour $I=I_{\mathrm{sat}}$. Elle doit y être divisée par deux.}
+\end{exercice}
+\begin{exercice}{onl-absorbant}{2}{sens}
+  \enonce{Une impulsion forte, d'énergie bien plus grande que celle de saturation, traverse un absorbant saturable. Il met bien plus longtemps à revenir à l'équilibre que ne dure l'impulsion. Quelle partie perd la plus grande part de sa puissance ?}
+  \juste{Le début : l'absorbant n'est pas encore saturé}
+  \faux{Le sommet : la puissance y est la plus forte}{Ici, c'est l'énergie déjà passée qui sature. Et avec un absorbant très rapide, le sommet serait la partie la mieux transmise.}
+  \faux{La fin : l'absorbant a retrouvé son absorption}{Il faudrait un retour à l'équilibre plus rapide que l'impulsion.}
+  \faux{Aucune : toutes perdent la même part}{C'est vrai d'une impulsion faible, qui ne sature rien.}
+\end{exercice}
+\begin{exercice}{nls-soliton-noir}{2}{sens}
+  \enonce{Fibre sans pertes, $\beta_2>0$, effet Kerr avec $n_2>0$. À la bonne puissance, laquelle de ces formes avance sans changer ?}
+  \juste{Un trou dans un fond continu, en $\th(T/T_0)$ : la phase saute de $\pi$ en son centre}
+  \faux{Une impulsion en $\frac{1}{\ch(T/T_0)}$}{C'est le soliton brillant : il lui faut $\beta_2<0$.}
+  \faux{Une impulsion gaussienne}{La dispersion l'étale. Avec $\beta_2>0$, l'effet Kerr accélère cet étalement au lieu de le compenser.}
+  \faux{Un trou dans un fond continu, en $\abs{\th(T/T_0)}$ : même creux, sans saut de phase}{Il se sépare en deux trous, qui s'éloignent l'un de l'autre.}
+\end{exercice}
+\begin{exercice}{nls-invariants}{1}{phrase}
+  \enonce{Une impulsion brève quelconque dans une fibre sans pertes. La dispersion et l'effet Kerr agissent ensemble, rien d'autre.}
+  \juste{L'énergie de l'impulsion reste constante.}
+  \faux{La puissance de crête de l'impulsion reste constante.}{C'est vrai d'un soliton fondamental, ou sans dispersion.}
+  \faux{La durée de l'impulsion reste constante.}{La dispersion la change. C'est vrai avec l'effet Kerr seul.}
+  \faux{La largeur du spectre de l'impulsion reste constante.}{L'effet Kerr la change. C'est vrai avec la dispersion seule.}
+\end{exercice}
+\begin{exercice}{onl-raman-reponse}{2}{sens}
+  \enonce{Dans la silice, une part de l'effet Kerr arrive en retard, de quelques dizaines de femtosecondes. D'où vient-elle ?}
+  \juste{Des noyaux, trop lourds pour suivre aussitôt}
+  \faux{Des électrons, déplacés par le champ}{Leur réponse est presque instantanée : c'est l'autre part, la plus grande.}
+  \faux{D'une onde sonore dans la fibre}{C'est l'effet Brillouin, qui met des nanosecondes à s'établir.}
+  \faux{De l'échauffement du verre}{Il change l'indice pendant des microsecondes au moins, le temps que la chaleur quitte le cœur.}
+  \memo{$18\,\%$ pour les noyaux, $82\,\%$ pour les électrons. Ce retard donne le gain Raman.}
+\end{exercice}
+\begin{exercice}{onl-raman-reponse}{3}{erreur}
+  \enonce{Gain Raman en puissance, tiré de la réponse du verre. $n_2$ indice non linéaire total, $f_R$ part des noyaux, $\hat h_R$ transformée de Fourier de leur réponse, d'intégrale 1, $\lambda$ longueur d'onde. Ondes de même polarisation.}
+  \juste{g_R=\frac{4\pi\,n_2}{\lambda}\,f_R\,\abs{\operatorname{Im}\hat h_R}}
+  \faux{g_R=\frac{4\pi\,n_2}{\lambda}\,f_R\,\abs{\operatorname{Re}\hat h_R}}{La partie réelle change l'indice et tourne la phase, sans donner d'énergie.}
+  \faux{g_R=\frac{4\pi\,n_2}{\lambda}\,(1-f_R)\,\abs{\operatorname{Im}\hat h_R}}{$1-f_R$ est la part des électrons. Instantanée, elle ne donne aucun gain.}
+  \faux{g_R=\frac{2\pi\,n_2}{\lambda}\,f_R\,\abs{\operatorname{Im}\hat h_R}}{C'est le gain du champ. Celui de la puissance est le double.}
+  \faux[2]{g_R=\frac{4\pi\,n_2}{\lambda}\,(1-f_R)\,\abs{\operatorname{Re}\hat h_R}}{Le retard vient des noyaux, $f_R$, et le gain de la partie imaginaire.}
+\end{exercice}
+\begin{exercice}{nls-generalisee}{3}{sens}
+  \enonce{Impulsion de forme symétrique, de quelques dizaines de femtosecondes, $n_2>0$, dispersion négligée. À l'automodulation de phase, on ajoute l'auto-raidissement, rien d'autre. Quel bord de l'impulsion se redresse ?}
+  \juste{L'arrière}
+  \faux{L'avant}{Il faudrait que le sommet aille plus vite que les ailes. Avec $n_2>0$, il est ralenti : l'arrière le rattrape.}
+  \faux{Les deux, autant l'un que l'autre}{C'est l'effet Kerr avec une dispersion normale : l'impulsion devient presque rectangulaire.}
+  \faux{Aucun : seul le spectre change}{C'est l'automodulation de phase seule.}
+\end{exercice}
+\begin{exercice}{nls-invariants}{3}{sens}
+  \enonce{Fibre sans pertes, calculée par pas fractionnés, avec dispersion et effet Kerr. L'énergie de l'impulsion reste constante à $10^{-12}$ près. Qu'en déduire sur le pas ?}
+  \juste{Rien : chaque étape du calcul garde l'énergie, quel que soit le pas}
+  \faux{Il est assez petit}{Avec un pas bien trop grand, l'énergie se conserve aussi bien, et l'impulsion est fausse.}
+  \faux{Il est trop grand}{Un pas trop grand se voit sur le hamiltonien et sur la forme, pas sur l'énergie.}
+  \faux{Il est assez petit, si la fenêtre en temps est assez large}{La fenêtre n'y change rien : ce qui sort d'un côté rentre de l'autre, et l'énergie reste.}
+  \memo{Chaque étape multiplie par un nombre de module 1. Pour juger le pas : le diviser par deux, ou suivre le hamiltonien.}
+\end{exercice}

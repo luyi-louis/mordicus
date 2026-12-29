@@ -1,0 +1,295 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Polarisation}{Polarisation}{L2, L3}{$\mathcal{E}$ éclairement. Champs en $\cos(\omega t-kz)$, $\varphi$ retard de $E_y$ sur $E_x$. Gauche : sens trigonométrique, vu par qui reçoit la lumière.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{onde-em-loi-de-malus}{1}{erreur}
+  \enonce{Lumière polarisée rectiligne, d'éclairement $\mathcal{E}_0$, sur un polariseur parfait. $\alpha$ : angle entre la polarisation et la direction que laisse passer le polariseur.}
+  \juste{\mathcal{E}=\mathcal{E}_0\cos^2\alpha}
+  \faux{\mathcal{E}=\mathcal{E}_0\cos\alpha}{C'est la loi du champ. L'éclairement en est le carré.}
+  \faux{\mathcal{E}=\mathcal{E}_0\sin^2\alpha}{Pour $\alpha=0$, tout doit passer.}
+  \faux{\mathcal{E}=\mathcal{E}_0\cos2\alpha}{Négatif au-delà de $45^\circ$ : un éclairement ne l'est jamais.}
+  \faux{\mathcal{E}=\frac{\mathcal{E}_0}{2}}{C'est pour une lumière naturelle, ou circulaire : l'angle n'y compte pas.}
+\end{exercice}
+\begin{exercice}{technique-polariseurs}{1}{trou}
+  \enonce{Lumière naturelle d'éclairement $\mathcal{E}_0$. Elle traverse deux polariseurs parfaits, dont les axes font un angle de $60^\circ$. Éclairement à la sortie.}
+  \formule{\mathcal{E}=\trou}
+  \juste{\frac{\mathcal{E}_0}{8}}
+  \faux{\frac{\mathcal{E}_0}{4}}{Vrai si la lumière arrive déjà polarisée selon le premier axe. Naturelle, elle y perd d'abord la moitié.}
+  \faux{\frac{\mathcal{E}_0}{2}}{C'est après le premier polariseur seul.}
+  \faux{\frac{3\,\mathcal{E}_0}{8}}{C'est avec un sinus, ou avec des axes à $30^\circ$.}
+  \faux{\frac{\mathcal{E}_0}{16}}{Il faudrait une lumière déjà polarisée, à $60^\circ$ du premier axe.}
+  \memo{$\frac12\cos^260^\circ=\frac12\times\frac14=\frac18$.}
+  \indice{Physique/optique_malus_polariseur}
+\end{exercice}
+\begin{exercice}{polarisation-brewster}{1}{erreur}
+  \enonce{Angle de Brewster, du milieu 1 vers le milieu 2, transparents et non magnétiques. Angle compté depuis la normale.}
+  \juste{\tan i_B=\frac{n_2}{n_1}}
+  \faux{\tan i_B=\frac{n_1}{n_2}}{C'est l'angle de Brewster du trajet inverse, du milieu 2 vers le milieu 1.}
+  \faux{\sin i_B=\frac{n_2}{n_1}}{C'est l'angle limite de réflexion totale. Il n'existe que si $n_2<n_1$.}
+  \faux{\cos i_B=\frac{n_2}{n_1}}{De l'air vers le verre, ce cosinus dépasserait $1$.}
+  \indice{Physique/optique_brewster}
+\end{exercice}
+\begin{exercice}{polarisation-brewster}{1}{phrase}
+  \enonce{Lumière naturelle, de l'air vers le verre, à l'incidence de Brewster.}
+  \juste{La lumière réfléchie est polarisée perpendiculairement au plan d'incidence.}
+  \faux{La lumière réfléchie est polarisée parallèlement au plan d'incidence.}{Cette composante-là n'est pas réfléchie : elle passe en entier dans le verre.}
+  \faux{La lumière réfléchie est polarisée perpendiculairement à la surface du verre.}{Son champ est au contraire parallèle à la surface.}
+  \faux{La lumière transmise est polarisée perpendiculairement au plan d'incidence.}{Elle garde les deux composantes, un peu plus celle du plan d'incidence.}
+\end{exercice}
+\begin{exercice}{polarisation-vecteurs-de-jones}{1}{trou}
+  \enonce{Vecteur de Jones d'une lumière circulaire gauche. Champs complexes en $\e^{+\jj(\omega t-kz)}$.}
+  \formule{\vv{J}=\frac{1}{\sqrt2}\begin{pmatrix}1\\\trou\end{pmatrix}}
+  \juste{-\jj}
+  \faux{+\jj}{C'est la circulaire droite. Avec $\e^{-\jj\omega t}$, les deux s'échangent.}
+  \faux{1}{Aucun retard : c'est une rectiligne à $45^\circ$.}
+  \faux{-1}{Retard d'une demi-période : c'est une rectiligne à $-45^\circ$.}
+  \memo{$E_y$ est en retard d'un quart de période sur $E_x$ : $\e^{-\jj\pi/2}=-\jj$.}
+\end{exercice}
+\begin{exercice}{polarisation-stokes-usuels}{1}{equation}
+  \enonce{Paramètres de Stokes d'une lumière, divisés par le premier.}
+  \formule{\frac{1}{S_0}\begin{pmatrix}S_0\\ S_1\\ S_2\\ S_3\end{pmatrix}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}}
+  \juste{La lumière est naturelle}
+  \faux{La lumière est rectiligne, selon $x$}{Il faudrait $S_1=S_0$.}
+  \faux{La lumière est circulaire}{Il faudrait $S_3=\pm S_0$.}
+  \faux{Il n'y a pas de lumière}{L'éclairement est $S_0$ : c'est lui qui serait nul.}
+\end{exercice}
+\begin{exercice}{birefringence-epaisseurs}{1}{ordre}
+  \enonce{Épaisseur d'une lame quart d'onde de quartz, d'ordre zéro, à $589$ nm. Axe optique dans le plan de la lame, $\Delta n=0{,}0091$.}
+  \juste{16\ \mu\mathrm m}
+  \faux{0{,}15\ \mu\mathrm m}{C'est $\frac{\lambda_0}{4}$ : la différence de marche voulue, pas l'épaisseur.}
+  \faux{0{,}86\ \mu\mathrm m}{C'est la calcite, près de vingt fois plus biréfringente.}
+  \faux{0{,}99\ \mathrm{mm}}{C'est une lame d'ordre $15$ : quinze longueurs d'onde de retard, et un quart.}
+  \memo{$e=\frac{\lambda_0}{4\,\Delta n}=\frac{0{,}589\ \mu\mathrm m}{4\times0{,}0091}=16\ \mu\mathrm m$.}
+\end{exercice}
+\begin{exercice}{birefringence-effet-des-lames}{1}{sens}
+  \enonce{Une lumière polarisée rectiligne arrive sur une lame demi-onde, à $20^\circ$ de l'axe rapide. Que sort-il ?}
+  \juste{Une rectiligne, de l'autre côté de l'axe rapide : elle a tourné de $40^\circ$}
+  \faux{Une rectiligne, sur l'axe rapide : elle a tourné de $20^\circ$}{Un polariseur l'alignerait ainsi, en perdant de la lumière. La lame n'arrête aucune des deux composantes.}
+  \faux{Une ellipse, dont les axes sont les lignes neutres}{C'est l'effet d'une lame quart d'onde.}
+  \faux{La même rectiligne, seulement retardée}{Il faudrait qu'elle arrive sur une ligne neutre.}
+\end{exercice}
+\begin{exercice}{polarisation-diffusion}{1}{sens}
+  \enonce{Lumière naturelle, diffusée une seule fois par des sphères bien plus petites que la longueur d'onde. Dans quelle direction la lumière diffusée est-elle totalement polarisée ?}
+  \juste{À angle droit du faisceau}
+  \faux{Vers l'avant, dans l'axe du faisceau}{Autour de cet axe, rien ne privilégie une direction du champ : elle reste naturelle.}
+  \faux{Vers l'arrière, vers la source}{Autour de cet axe, rien ne privilégie une direction du champ : elle reste naturelle.}
+  \faux{À $45^\circ$ du faisceau}{Elle n'y est polarisée qu'au tiers.}
+  \memo{Un dipôle n'émet rien le long de son axe. À angle droit, il ne reste qu'une vibration sur deux.}
+\end{exercice}
+\begin{exercice}{polarisation-biot}{1}{homogene}
+  \enonce{Loi de Biot. $\alpha$ en degrés, $\ell$ en dm, $c$ en $\mathrm{g\cdot mL^{-1}}$, $\left[\alpha\right]$ en $^\circ\cdot\mathrm{mL\cdot g^{-1}\cdot dm^{-1}}$.}
+  \juste{\alpha=\left[\alpha\right]\,\ell\,c}
+  \faux{\alpha=\frac{\left[\alpha\right]\,\ell}{c}}{Le second membre est en $^\circ\cdot\mathrm{mL^2\cdot g^{-2}}$.}
+  \faux{\alpha=\frac{\left[\alpha\right]\,c}{\ell}}{Le second membre est en $^\circ\cdot\mathrm{dm^{-2}}$.}
+  \faux{\left[\alpha\right]=\alpha\,\ell\,c}{Le second membre est en $^\circ\cdot\mathrm{g\cdot dm\cdot mL^{-1}}$ : il faut diviser par $\ell\,c$.}
+\end{exercice}
+\begin{exercice}{polarisation-rotation}{1}{mot}
+  \enonce{Une solution de sucre fait tourner une polarisation rectiligne vers la droite, pour qui reçoit la lumière. Elle est}
+  \juste{dextrogyre}
+  \faux{lévogyre}{Lévogyre : elle tournerait vers la gauche.}
+  \faux{dichroïque}{Dichroïque : elle absorberait une polarisation plus que l'autre.}
+  \faux{racémique}{Racémique : une molécule et son image dans un miroir, à parts égales. Rien ne tourne.}
+\end{exercice}
+\begin{exercice}{polarisation-faraday}{1}{erreur}
+  \enonce{Effet Faraday : angle $\beta$ dont tourne une polarisation rectiligne sur une longueur $L$. Champ magnétique uniforme $B$, le long du rayon. $V$ : constante de Verdet du milieu.}
+  \juste{\beta=V\,B\,L}
+  \faux{\beta=V\,B^2\,L}{Retourner le champ doit retourner la rotation. En $B^2$, c'est l'effet Cotton-Mouton : une biréfringence, dans un champ perpendiculaire au rayon.}
+  \faux{\beta=\frac{V\,B}{L}}{Deux barreaux bout à bout tournent deux fois plus, pas deux fois moins.}
+  \faux{\beta=V\,L\,\frac{\dd B}{\dd t}}{Une dérivée du champ, c'est l'autre loi de Faraday : l'induction. Ici, un champ constant suffit.}
+\end{exercice}
+
+% ---------- niveau 2 : cas moins courants, effets voisins
+\begin{exercice}{onde-em-polarisation}{2}{nom}
+  \enonce{Champ d'une onde en un point fixe. Elle avance selon $+z$, trièdre $(x,y,z)$ direct.}
+  \dessin{pol_quadrature}
+  \juste{Circulaire gauche}
+  \faux{Circulaire droite}{$E_y$ serait en avance sur $E_x$. Il passe ici par son maximum un quart de période après.}
+  \faux{Rectiligne à $45^\circ$}{$E_x$ et $E_y$ passeraient par leurs maximums en même temps.}
+  \faux{Elliptique, de grand axe selon $x$}{L'amplitude de $E_x$ serait la plus grande. Elles sont égales.}
+  \memo{$E_x$ d'abord, $E_y$ ensuite : le champ tourne de $x$ vers $y$, le sens trigonométrique pour qui voit venir l'onde.}
+\end{exercice}
+\begin{exercice}{birefringence-effet-des-lames}{2}{dessin}
+  \enonce{Une lumière polarisée rectiligne, en tirets, arrive à $30^\circ$ de l'axe rapide d'une lame quart d'onde. En trait plein : ce que décrit le champ à la sortie.}
+  \juste{pol_quart_bon}
+  \faux{pol_quart_cercle}{Un cercle demande deux composantes égales : il faudrait arriver à $45^\circ$ de l'axe.}
+  \faux{pol_quart_penche}{Ses axes sont penchés : le retard serait d'un huitième d'onde, pas d'un quart.}
+  \faux{pol_quart_symetrique}{C'est l'effet d'une lame demi-onde.}
+\end{exercice}
+\begin{exercice}{birefringence-polariseurs-croises}{2}{erreur}
+  \enonce{Lame de différence de marche $\delta$ entre polariseurs croisés, lignes neutres à $45^\circ$, lumière monochromatique, aucune perte. $\mathcal{E}_0$ : éclairement après le premier polariseur.}
+  \juste{\frac{\mathcal{E}}{\mathcal{E}_0}=\sin^2\frac{\pi\,\delta}{\lambda_0}}
+  \faux{\frac{\mathcal{E}}{\mathcal{E}_0}=\cos^2\frac{\pi\,\delta}{\lambda_0}}{C'est entre polariseurs parallèles. Croisés, sans lame, rien ne passe.}
+  \faux{\frac{\mathcal{E}}{\mathcal{E}_0}=\sin^2\frac{2\pi\,\delta}{\lambda_0}}{Une lame demi-onde, $\delta=\frac{\lambda_0}{2}$, doit tout laisser passer.}
+  \faux{\frac{\mathcal{E}}{\mathcal{E}_0}=\frac12\sin^2\frac{\pi\,\delta}{\lambda_0}}{Ce serait vrai avec l'éclairement d'une lumière naturelle, avant le premier polariseur.}
+  \faux[2]{\frac{\mathcal{E}}{\mathcal{E}_0}=\cos^2\frac{2\pi\,\delta}{\lambda_0}}{Sans lame, rien ne passe : c'est un sinus. Et l'angle est la moitié du déphasage, $\frac{\pi\,\delta}{\lambda_0}$.}
+  \indice{Physique/polarisation_montage_lame}
+\end{exercice}
+\begin{exercice}{birefringence-montage}{2}{sens}
+  \enonce{Une lame biréfringente, mince et incolore à l'œil nu. Entre polariseurs croisés, en lumière blanche, lignes neutres à $45^\circ$, elle paraît colorée. On retire le second polariseur. Que voit-on ?}
+  \juste{Les couleurs disparaissent : la lame est incolore}
+  \faux{Les mêmes couleurs, plus lumineuses}{Le second polariseur ramenait les deux composantes sur une même direction. Sans lui, à angle droit, elles n'interfèrent pas.}
+  \faux{Les couleurs complémentaires}{C'est ce qui arrive si on le tourne de $90^\circ$, sans le retirer.}
+  \faux{Plus aucune lumière}{C'est ce qui arrive si on retire la lame, pas le polariseur.}
+  \indice{Physique/polarisation_montage_lame}
+\end{exercice}
+\begin{exercice}{birefringence-indice-extraordinaire}{2}{phrase}
+  \enonce{Cristal uniaxe transparent, longueur d'onde donnée. On compare toutes les directions de propagation.}
+  \juste{L'onde ordinaire a le même indice dans toutes les directions.}
+  \faux{L'onde extraordinaire a le même indice dans toutes les directions.}{Son indice va de $n_o$, le long de l'axe optique, à $n_e$, à angle droit de cet axe.}
+  \faux{L'onde ordinaire a le plus petit indice dans toutes les directions.}{Vrai pour un cristal positif, comme le quartz. Faux pour un négatif, comme la calcite.}
+  \faux{Les deux ondes ont le même indice dans toutes les directions.}{Vrai le long de l'axe optique seulement. Ailleurs, l'extraordinaire a un autre indice.}
+\end{exercice}
+\begin{exercice}{birefringence-valeurs}{2}{ordre}
+  \enonce{Biréfringence $\abs{n_e-n_o}$ du quartz, à $589$ nm.}
+  \juste{9\cdot10^{-3}}
+  \faux{2\cdot10^{-1}}{C'est la calcite, celle qui montre deux images.}
+  \faux{4\cdot10^{-4}}{C'est une fibre à maintien de polarisation.}
+  \faux{7\cdot10^{-5}}{C'est, le long de l'axe optique, l'écart d'indice entre les deux circulaires : son pouvoir rotatoire.}
+  \memo{$n_e-n_o=1{,}5533-1{,}5442=0{,}0091$.}
+\end{exercice}
+\begin{exercice}{birefringence-double-refraction}{2}{sens}
+  \enonce{Un cristal de calcite clivé, à faces parallèles, est posé sur un point d'encre. Vu de dessus, à la verticale, le point est double. On tourne le cristal, à plat sur la feuille. Que font les deux images ?}
+  \juste{L'une reste en place, l'autre tourne autour d'elle}
+  \faux{Elles tournent toutes deux autour de leur milieu}{L'onde ordinaire suit la loi de Descartes : à la verticale, elle n'est pas déviée, et son image ne bouge pas.}
+  \faux{Elles restent en place, seul leur éclat change}{Le décalage suit le cristal. L'éclat, lui, change quand on tourne un polariseur devant l'œil.}
+  \faux{Elles se rapprochent jusqu'à se confondre}{Leur écart dépend de l'épaisseur et de la direction de l'axe optique par rapport aux faces : tourner à plat n'y change rien.}
+  \indice{Physique/birefringence_calcite}
+\end{exercice}
+\begin{exercice}{polarisation-stokes}{2}{equation}
+  \enonce{Paramètres de Stokes d'une lumière, mesurés. Incertitudes négligeables.}
+  \formule{0<S_1^2+S_2^2+S_3^2<S_0^2}
+  \juste{La lumière est partiellement polarisée}
+  \faux{La lumière est totalement polarisée, elliptique}{La somme vaudrait $S_0^2$.}
+  \faux{La lumière est naturelle}{La somme serait nulle.}
+  \faux{La mesure est fausse : la somme doit valoir $S_0^2$}{Seulement pour une lumière totalement polarisée. L'impossible serait de dépasser $S_0^2$.}
+\end{exercice}
+\begin{exercice}{polarisation-polariseurs-usuels}{2}{sens}
+  \enonce{Grille de fils métalliques parallèles, très bons conducteurs, bien plus serrés que la longueur d'onde. Incidence normale. Quelle polarisation la traverse ?}
+  \juste{Celle dont le champ $\vv E$ est perpendiculaire aux fils}
+  \faux{Celle dont le champ $\vv E$ est parallèle aux fils : elle se glisse entre eux}{Elle met les électrons en mouvement tout le long des fils : elle est réfléchie.}
+  \faux{Les deux, à parts égales}{Il faudrait des fils bien plus écartés que la longueur d'onde.}
+  \faux{Aucune : le métal réfléchit tout}{C'est une plaque pleine. Perpendiculaire aux fils, le champ ne peut pas faire circuler de courant d'un fil à l'autre.}
+\end{exercice}
+\begin{exercice}{polarisation-aller-retour}{2}{phrase}
+  \enonce{Une lumière polarisée rectiligne traverse une cuve d'eau sucrée, se réfléchit sur un miroir en incidence normale, et retraverse la cuve. Rotations comptées dans le repère du laboratoire.}
+  \juste{Après l'aller-retour, la rotation totale est nulle.}
+  \faux{Après l'aller-retour, la rotation totale est le double de celle de l'aller.}{C'est l'effet Faraday : son sens est fixé par le champ magnétique, pas par celui de la lumière.}
+  \faux{Après l'aller-retour, la rotation totale est égale à celle de l'aller.}{Il faudrait que la cuve ne fasse rien au retour. Or elle fait tourner autant qu'à l'aller, en sens contraire dans le laboratoire.}
+  \faux{Après l'aller-retour, la rotation totale est l'opposée de celle de l'aller.}{C'est la rotation du retour seul : elle annule celle de l'aller.}
+\end{exercice}
+\begin{exercice}{technique-analyser-polarisation}{2}{sens}
+  \enonce{On tourne un polariseur devant une lumière inconnue : l'éclairement transmis ne change pas. Quelle est cette lumière ?}
+  \juste{Naturelle, circulaire, ou un mélange des deux}
+  \faux{Naturelle, à coup sûr}{Une circulaire donne la même observation. Une lame quart d'onde, placée avant le polariseur, les distingue.}
+  \faux{Circulaire, à coup sûr}{Une lumière naturelle donne la même observation. Une lame quart d'onde, placée avant le polariseur, les distingue.}
+  \faux{Rectiligne ou elliptique}{L'éclairement varierait, jusqu'à l'extinction pour une rectiligne.}
+\end{exercice}
+\begin{exercice}{polarisation-matrices-de-jones}{2}{ecriture}
+  \enonce{Une lumière, de vecteur de Jones $\vv J$, traverse l'élément $M_1$, puis $M_2$, puis $M_3$. Son état à la sortie.}
+  \juste{\vv{J'}=M_3\,M_2\,M_1\,\vv{J}}
+  \faux{\vv{J'}=M_1\,M_2\,M_3\,\vv{J}}{La lumière rencontrerait $M_3$ d'abord. L'ordre compte : un polariseur avant une lame ne vaut pas le même après.}
+  \faux{\vv{J'}=\vv{J}\,M_1\,M_2\,M_3}{$\vv J$ est une colonne : elle se place à droite d'une matrice.}
+  \faux{\vv{J'}=(M_1+M_2+M_3)\,\vv{J}}{Une somme, ce sont trois faisceaux cohérents superposés, un par élément. Ici, les éléments se suivent.}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus, vrais ailleurs ou à un mot près
+\begin{exercice}{polarisation-ellipse}{3}{sens}
+  \enonce{Amplitudes égales et fixes, $E_{0x}=E_{0y}$. Le retard $\varphi$ croît de $0$ vers $\frac\pi2$, sans l'atteindre. Que fait la courbe décrite par le champ ?}
+  \juste{Elle s'ouvre, son grand axe reste à $45^\circ$ de $x$}
+  \faux{Elle s'ouvre, son grand axe se rapproche de $x$}{C'est le cas si $E_{0x}>E_{0y}$.}
+  \faux{Elle tourne, sans changer de forme}{C'est l'effet d'un pouvoir rotatoire, pas d'un retard entre $E_x$ et $E_y$.}
+  \faux{Elle reste un segment, qui tourne}{Il faudrait garder $\varphi=0$ et changer le rapport des amplitudes.}
+  \indice{Physique/polarisation_ellipse}
+\end{exercice}
+\begin{exercice}{polarisation-jones-tourne}{3}{erreur}
+  \enonce{$M$ : matrice de Jones d'un élément dans ses axes propres. On le tourne de $\theta$, dans le sens trigonométrique. Sa matrice dans les axes fixes, avec $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.}
+  \juste{M(\theta)=R(\theta)\,M\,R(-\theta)}
+  \faux{M(\theta)=R(-\theta)\,M\,R(\theta)}{C'est l'élément tourné de $-\theta$.}
+  \faux{M(\theta)=R(\theta)\,M}{Une vitre, $M=I$, ferait tourner la polarisation dès qu'on la tourne.}
+  \faux{M(\theta)=R(\theta)\,M\,R(\theta)}{Avec $M=I$, il resterait une rotation de $2\theta$. Tourner une vitre ne change rien.}
+  \faux[2]{M(\theta)=R(-\theta)\,M}{L'angle a le mauvais signe, et la rotation inverse manque de l'autre côté.}
+\end{exercice}
+\begin{exercice}{polarisation-etats-orthogonaux}{3}{ecriture}
+  \enonce{Deux polarisations quelconques, de vecteurs de Jones $\vv J$ et $\vv K$, sont orthogonales : le polariseur de l'une arrête l'autre. $*$ : conjugué.}
+  \juste{J_x^*\,K_x+J_y^*\,K_y=0}
+  \faux{J_x\,K_x+J_y\,K_y=0}{Une circulaire serait orthogonale à elle-même : $1+\jj^2=0$. Cela ne convient qu'à deux rectilignes.}
+  \faux{J_x\,K_y-J_y\,K_x=0}{C'est le contraire : les deux vecteurs sont proportionnels, les deux états sont le même.}
+  \faux{J_x^*\,K_y+J_y^*\,K_x=0}{La rectiligne selon $x$ serait orthogonale à elle-même.}
+\end{exercice}
+\begin{exercice}{polarisation-degre}{3}{sens}
+  \enonce{Un polariseur parfait tourne devant une lumière inconnue. On trouve $\mathcal{E}_{\max}=3\,\mathcal{E}_{\min}$, et on ne mesure rien d'autre. Que sait-on de son degré de polarisation $p$ ?}
+  \juste{$p\geq\frac12$}
+  \faux{$p=\frac12$}{Vrai si la part polarisée est rectiligne. Rien ne le dit : une elliptique, totalement polarisée, peut donner la même mesure.}
+  \faux{$p\leq\frac12$}{La part rectiligne donne déjà $\frac12$. Une part circulaire ne peut qu'augmenter $p$.}
+  \faux{$p=1$}{Possible, si la lumière est elliptique. Mais un mélange de naturelle et de rectiligne donne la même mesure.}
+  \memo{$\frac{\mathcal{E}_{\max}-\mathcal{E}_{\min}}{\mathcal{E}_{\max}+\mathcal{E}_{\min}}=\frac{\sqrt{S_1^2+S_2^2}}{S_0}=\frac12$ : la part circulaire, $S_3$, n'y est pas.}
+\end{exercice}
+\begin{exercice}{polarisation-poincare}{3}{phrase}
+  \enonce{Deux états orthogonaux quelconques, totalement polarisés, sur la sphère de Poincaré. Les pôles sont les deux circulaires.}
+  \juste{Ils sont symétriques par rapport au centre de la sphère.}
+  \faux{Ils sont symétriques par rapport à l'axe des pôles.}{Vrai pour deux rectilignes. Deux ellipses orthogonales sont aussi de sens contraires : il faut changer d'hémisphère.}
+  \faux{Ils sont symétriques par rapport au plan de l'équateur.}{Vrai pour les deux circulaires. Sinon, c'est la même ellipse, parcourue à l'envers.}
+  \faux{Ils sont à angle droit, vus du centre de la sphère.}{Ainsi sont deux rectilignes à $0^\circ$ et $45^\circ$ : le polariseur de l'une laisse passer la moitié de l'autre.}
+\end{exercice}
+\begin{exercice}{polarisation-poincare-trajets}{3}{analogie}
+  \enonce{Lumière : un polariseur tourné de $\theta$ laisse passer la fraction $\cos^2\theta$ d'une lumière rectiligne. Spin $\frac12$ : un premier appareil de Stern et Gerlach ne garde que « haut » selon son axe, un second est incliné de $\theta$. Quelle fraction y sort « haut » ?}
+  \juste{$\cos^2\frac\theta2$}
+  \faux{$\cos^2\theta$}{À $180^\circ$, l'axe est retourné : rien ne doit sortir « haut ». Ici, tout sortirait.}
+  \faux{$\cos\theta$}{C'est la moyenne de la projection, en unités de $\frac\hbar2$. Négative au-delà de $90^\circ$ : ce n'est pas une fraction.}
+  \faux{$\frac12$}{C'est pour des spins non préparés, ou à $\theta=90^\circ$ seulement.}
+  \memo{Sur la sphère de Poincaré, où les angles sont doublés, la loi de Malus s'écrit elle aussi $\cos^2\frac\Omega2$.}
+\end{exercice}
+\begin{exercice}{birefringence-epaisseurs}{3}{trou}
+  \enonce{Lame quart d'onde d'épaisseur $e=\left(m+\frac14\right)\frac{\lambda_0}{\abs{\Delta n}}$, $m\in\N$. On s'écarte un peu de $\lambda_0$ : le déphasage entre les deux axes change de $\varepsilon_m$. On compare avec la lame $m=0$ du même cristal.}
+  \formule{\frac{\varepsilon_m}{\varepsilon_0}=\trou}
+  \juste{4m+1}
+  \faux{2m+1}{C'est pour une lame demi-onde, d'épaisseur $\left(m+\frac12\right)\frac{\lambda_0}{\abs{\Delta n}}$.}
+  \faux{m+1}{C'est pour une lame onde, d'épaisseur $\left(m+1\right)\frac{\lambda_0}{\abs{\Delta n}}$.}
+  \faux{4m}{Pour $m=0$, le rapport doit valoir $1$.}
+  \memo{Le déphasage est proportionnel à l'épaisseur, son erreur aussi : $\frac{m+1/4}{1/4}=4m+1$.}
+\end{exercice}
+\begin{exercice}{birefringence-lyot}{3}{analogie}
+  \enonce{Filtre de Lyot : $N$ lames d'épaisseurs $e$, $2e$, $4e$, …, chacune entre deux polariseurs parallèles, lignes neutres à $45^\circ$. Sa transmission, selon le déphasage $\Gamma$ de la lame la plus mince, est celle d'un réseau. De combien de traits ?}
+  \juste{$2^N$}
+  \faux{$N$}{Une seule lame donne déjà deux ondes, comme deux traits. Et chaque lame de plus en double le nombre.}
+  \faux{$2N$}{Chaque lame de plus double le nombre d'ondes qui interfèrent. Elle n'en ajoute pas deux.}
+  \faux{$N^2$}{Une seule lame donne déjà deux ondes, pas une.}
+  \memo{$2^N$ ondes de même amplitude, de retards $0$, $\Gamma$, $2\Gamma$, …, $(2^N-1)\,\Gamma$.}
+  \indice{Physique/birefringence_lyot}
+\end{exercice}
+\begin{exercice}{polarisation-rhomboedre}{3}{sens}
+  \enonce{Rhomboèdre de Fresnel : deux réflexions totales, dans du verre, font office de lame quart d'onde. Pourquoi convient-il à presque tout le visible, alors qu'une lame de quartz, même d'ordre zéro, ne convient qu'autour d'une longueur d'onde ?}
+  \juste{Son déphasage ne dépend que de l'angle et de l'indice, qui varie peu}
+  \faux{Deux milieux y compensent leurs dispersions}{C'est le principe d'une lame achromatique, faite de deux cristaux. Ici, un seul verre.}
+  \faux{La biréfringence de son verre est proportionnelle à $\lambda_0$}{Une lame ainsi faite conviendrait. Mais un verre sans contrainte n'est pas biréfringent.}
+  \faux{Il est si épais que les retards des couleurs se moyennent}{Dans une lame épaisse, chaque couleur garde son propre retard : c'est ce qui donne un spectre cannelé.}
+  \memo{Dans une lame, le déphasage va comme $\frac{1}{\lambda_0}$ : près de deux fois plus dans le violet que dans le rouge.}
+  \indice{Physique/polarisation_rhomboedre}
+\end{exercice}
+\begin{exercice}{polarisation-isolateur}{3}{trou}
+  \enonce{Isolateur mal réglé : polariseur $P_1$, rotateur de Faraday de $\beta$ au lieu de $45^\circ$, polariseur $P_2$ aligné sur la lumière qui sort du rotateur. Éléments parfaits. Un reflet retraverse $P_2$, puis le rotateur. $T$ : part de cette lumière que $P_1$ laisse passer.}
+  \formule{T=\trou}
+  \juste{\cos^22\beta}
+  \faux{\cos^2\beta}{C'est oublier la rotation du retour, qui s'ajoute à celle de l'aller.}
+  \faux{\sin^22\beta}{Vaut $1$ à $45^\circ$ : l'isolateur bien réglé laisserait tout revenir.}
+  \faux{1}{C'est avec un quartz, un rotateur naturel : le retour défait l'aller.}
+  \faux{0}{C'est l'isolateur bien réglé, $\beta=45^\circ$.}
+  \memo{À $\beta=40^\circ$, $P_1$ laisse repasser $\cos^280^\circ\approx3\,\%$ du retour.}
+\end{exercice}
+\begin{exercice}{technique-produire-circulaire}{3}{sens}
+  \enonce{Un polariseur, une lame quart d'onde aux lignes neutres à $45^\circ$ de son axe, un miroir métallique parfait, en incidence normale. La lumière revient sur ses pas. Que lui arrive-t-il au polariseur ?}
+  \juste{Elle est arrêtée : elle revient rectiligne, tournée de $90^\circ$}
+  \faux{Elle passe en entier : la lame défait au retour ce qu'elle a fait à l'aller}{Vrai d'un pouvoir rotatoire naturel. Deux retards, eux, s'ajoutent : deux quarts d'onde font une demi-onde.}
+  \faux{Elle passe à moitié : elle revient circulaire}{Circulaire, elle ne l'est qu'entre la lame et le miroir. La lame la rend rectiligne.}
+  \faux{Elle est arrêtée : le miroir a supprimé sa polarisation}{Naturelle, elle passerait à moitié. Un miroir change le sens d'une circulaire, il ne la dépolarise pas.}
+  \memo{C'est ainsi qu'un filtre circulaire éteint les reflets d'un écran.}
+\end{exercice}
+\begin{exercice}{birefringence-polariseurs-croises}{3}{dessin}
+  \enonce{Lame demi-onde entre polariseurs croisés, aucune perte. On la tourne dans son plan. $\alpha$ : angle de son axe rapide avec le premier polariseur. Transmission : part de la lumière sortie du premier polariseur.}
+  \juste{pol_tour_bon}
+  \faux{pol_tour_deux}{Deux maximums par tour : c'est un polariseur seul, tourné devant une rectiligne.}
+  \faux{pol_tour_paralleles}{Lignes neutres sur les polariseurs, la lame ne fait rien : croisés, ils éteignent. Ici, ils sont parallèles.}
+  \faux{pol_tour_quart}{Au plus la moitié passe : c'est une lame quart d'onde.}
+  \memo{$\sin^22\alpha$ : quatre extinctions et quatre maximums par tour.}
+\end{exercice}

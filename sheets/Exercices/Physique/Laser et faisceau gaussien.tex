@@ -1,0 +1,295 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md ; règles propres à chaque type : docs/programme-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% Fiches de Laser, Faisceau gaussien, Amplificateurs à fibre. Valeurs : sandbox/2026-12-29_check-laser-exercises.py, refaites par 2026-12-29_recheck-laser-exercises.py ; dessins : sandbox/2026-12-29_draw-laser-quiz.py
+\Exercices{Physique}{Laser et faisceau gaussien}{Laser}{L3, M}{}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{laser-principe}{1}{sens}
+  \enonce{Laser hélium-néon : son milieu amplifie la lumière de $2\,\%$ par passage. On retire le miroir de sortie, sans couper la décharge. Que devient le faisceau ?}
+  \juste{Il disparaît : en un passage ou deux, la lumière est à peine amplifiée.}
+  \faux{Il devient plus puissant : plus rien ne le retient.}{Ce miroir renvoie la lumière dans le milieu, une centaine de fois. C'est ainsi qu'elle devient forte.}
+  \faux{Il garde sa puissance, mais s'élargit.}{Il ne reste que la lueur de la décharge, dans toutes les directions.}
+  \faux{Il disparaît : les atomes ne sont plus excités.}{La décharge les excite toujours. Sans faisceau pour le vider, le niveau du haut est même plus peuplé.}
+  \indice{Physique/laser_schema}
+\end{exercice}
+\begin{exercice}{laser-einstein}{1}{mot}
+  \enonce{Un photon passe près d'un atome excité. L'atome en émet un second : même fréquence, même direction, même phase. C'est}
+  \juste{une émission stimulée}
+  \faux{une émission spontanée}{Elle part sans photon pour la déclencher, avec une direction et une phase au hasard.}
+  \faux{une absorption}{Le photon disparaît, et l'atome monte d'un niveau.}
+  \faux{une diffusion Rayleigh}{Un photon arrive, un seul repart, dévié. L'atome n'a pas besoin d'être excité.}
+\end{exercice}
+\begin{exercice}{laser-niveaux}{1}{sens}
+  \enonce{Même nombre d'atomes, même durée de vie du niveau du haut. L'inversion de population demande bien moins de pompe à quatre niveaux qu'à trois. Pourquoi ?}
+  \juste{À quatre niveaux, celui du bas de la transition laser est presque vide.}
+  \faux{À quatre niveaux, celui du haut de la transition laser se vide plus vite.}{L'inversion serait alors plus difficile. Et l'énoncé prend la même durée de vie.}
+  \faux{À quatre niveaux, les atomes excités ont plus de places où se ranger.}{Les niveaux de passage se vident aussitôt : presque personne n'y reste.}
+  \faux{À quatre niveaux, un photon de pompe excite plusieurs atomes.}{Un photon absorbé, un atome excité, dans les deux cas.}
+  \memo{À trois niveaux, celui du bas est le fondamental : il faut exciter plus de la moitié des atomes, à dégénérescences égales.}
+\end{exercice}
+\begin{exercice}{laser-gain}{1}{ecriture}
+  \enonce{Un amplificateur reçoit $10$ dBm. Son gain vaut $20$ dB. Puissance à la sortie.}
+  \juste{10\ \mathrm{dBm}+20\ \mathrm{dB}=30\ \mathrm{dBm}}
+  \faux{10\ \mathrm{dBm}+20\ \mathrm{dBm}=30\ \mathrm{dBm}}{$10$ mW et $100$ mW font $110$ mW, soit $20{,}4$ dBm. Deux puissances ne s'ajoutent pas en dBm.}
+  \faux{10\ \mathrm{dB}+20\ \mathrm{dB}=30\ \mathrm{dB}}{C'est le gain de deux amplificateurs à la suite. Une puissance s'écrit en dBm.}
+  \faux{10\ \mathrm{dBm}\times20\ \mathrm{dB}=200\ \mathrm{dBm}}{Multiplier une puissance, c'est ajouter des décibels. $200$ dBm feraient $10^{17}$ W.}
+  \faux{10\ \mathrm{dBm}+20\ \mathrm{dB}=30\ \mathrm{dB}}{$30$ dB, c'est mille fois. Mille fois quoi ?}
+  \memo{$10$ mW, cent fois plus à la sortie : $1$ W.}
+\end{exercice}
+\begin{exercice}{laser-seuil}{1}{erreur}
+  \enonce{Gain linéique au seuil d'oscillation, pour l'éclairement. Milieu de longueur $\ell$ et de pertes linéiques $\alpha$, entre deux miroirs de facteurs de réflexion en énergie $R_1$ et $R_2$, plus petits que $1$.}
+  \juste{g_s=\alpha+\frac{1}{2\,\ell}\,\ln\frac{1}{R_1R_2}}
+  \faux{g_s=\alpha+\frac{1}{\ell}\,\ln\frac{1}{R_1R_2}}{Un aller-retour traverse le milieu deux fois : $2\,\ell$.}
+  \faux{g_s=\alpha-\frac{1}{2\,\ell}\,\ln\frac{1}{R_1R_2}}{Les pertes des miroirs s'ajoutent aux autres. Ici, de mauvais miroirs aideraient le laser.}
+  \faux{g_s=\alpha+\frac{1}{2\,\ell}\,\frac{1}{R_1R_2}}{Avec des miroirs parfaits, il ne doit rester que $\alpha$.}
+  \faux{g_s=\alpha+2\,\ell\,\ln\frac{1}{R_1R_2}}{Un gain linéique est l'inverse d'une longueur.}
+  \indice{Physique/laser_schema}
+\end{exercice}
+\begin{exercice}{cavite-frequences}{1}{ordre}
+  \enonce{Deux miroirs face à face, à $30$ cm l'un de l'autre, du vide entre eux. Écart de fréquence entre deux modes longitudinaux voisins.}
+  \juste{500\ \mathrm{MHz}}
+  \faux{5\ \mathrm{GHz}}{C'est une cavité de $3$ cm.}
+  \faux{50\ \mathrm{MHz}}{C'est une cavité de $3$ m.}
+  \faux{500\ \mathrm{THz}}{C'est la fréquence de la lumière visible elle-même, un million de fois plus grande.}
+  \memo{$\frac{c}{2L}=\frac{3{,}0\cdot10^8}{2\times0{,}30}=5{,}0\cdot10^8$ Hz.}
+\end{exercice}
+\begin{exercice}{gaussien-dimensions}{1}{erreur}
+  \enonce{Demi-angle de divergence d'un faisceau gaussien, loin de son col. $w_0$ : rayon au col. Rayon et angle se lisent là où l'éclairement tombe à $\frac{1}{\e^2}$ de son maximum. $\lambda$ est bien plus petite que $w_0$.}
+  \juste{\theta=\frac{\lambda}{\pi\,w_0}}
+  \faux{\theta=\frac{\pi\,w_0}{\lambda}}{Un col plus étroit diverge davantage : $w_0$ divise.}
+  \faux{\theta=\frac{2\,\lambda}{\pi\,w_0}}{C'est l'angle d'un bord à l'autre, pas le demi-angle.}
+  \faux{\theta=1{,}22\,\frac{\lambda}{2\,w_0}}{C'est le premier anneau sombre d'un trou rond de rayon $w_0$, éclairé uniformément.}
+  \faux{\theta=\frac{\lambda\,w_0}{\pi}}{C'est une surface, pas un angle.}
+  \indice{Physique/laser_faisceau}
+\end{exercice}
+\begin{exercice}{gaussien-puissance}{1}{trou}
+  \enonce{Faisceau gaussien de puissance $P$. Son éclairement tombe à $\frac{1}{\e^2}$ du maximum à la distance $w$ de l'axe. Éclairement sur l'axe.}
+  \formule{I_0=\trou}
+  \juste{\frac{2\,P}{\pi\,w^2}}
+  \faux{\frac{P}{\pi\,w^2}}{C'est un disque de rayon $w$, éclairé uniformément. Le faisceau gaussien est deux fois plus fort au centre.}
+  \faux{\frac{P}{2\pi\,w^2}}{Vrai avec l'écart-type du profil, qui vaut $\frac w2$, à la place de $w$.}
+  \faux{\frac{4\,P}{\pi\,w^2}}{C'est un disque de diamètre $w$, éclairé uniformément.}
+  \indice{Physique/laser_profil}
+\end{exercice}
+\begin{exercice}{laser-puissance-crete}{1}{ordre}
+  \enonce{Un laser émet $1$ W en moyenne : $80$ millions d'impulsions par seconde, de $100$ fs chacune. Puissance crête.}
+  \juste{100\ \mathrm{kW}}
+  \faux{1\ \mathrm{W}}{C'est la puissance moyenne. Entre deux impulsions, le laser n'émet rien.}
+  \faux{1\ \mathrm{kW}}{Ce serait avec des impulsions de $10$ ps.}
+  \faux{10\ \mathrm{MW}}{Ce serait avec cent fois moins d'impulsions par seconde, à puissance moyenne égale.}
+  \memo{$\frac{1\ \mathrm W}{80\ \mathrm{MHz}}=12{,}5$ nJ par impulsion, puis $\frac{12{,}5\ \mathrm{nJ}}{100\ \mathrm{fs}}=125$ kW. Un peu moins, $117$ kW, pour une impulsion gaussienne.}
+\end{exercice}
+\begin{exercice}{laser-classes}{1}{sens}
+  \enonce{Un faisceau continu de $1$ mW, visible, est de classe 2. À $800$ nm, avec la même puissance, il passe en classe 3R, plus dangereuse. Pourquoi ?}
+  \juste{L'œil le voit à peine : le réflexe de clignement ne protège plus.}
+  \faux{La cornée l'absorbe et brûle.}{Vrai au-delà de $1{,}4\ \mu\mathrm m$ environ. À $800$ nm, l'œil le concentre encore sur la rétine.}
+  \faux{Ses photons portent plus d'énergie.}{Ils en portent moins : $h\nu$ diminue quand $\lambda$ augmente.}
+  \faux{Il diverge moins, et reste plus concentré.}{À col égal, il diverge davantage. Et c'est l'œil qui concentre, dans les deux cas.}
+  \replique{Regardez encore une fois, avec l'œil qui vous reste.}
+\end{exercice}
+\begin{exercice}{ampli-chaleur}{1}{erreur}
+  \enonce{Amplificateur à fibre idéal : chaque photon de pompe absorbé, à $\lambda_p$, donne un photon de signal, à $\lambda_s>\lambda_p$. Part de la pompe absorbée qui chauffe la fibre.}
+  \juste{\frac{P_{\text{chaleur}}}{P_{\text{pompe}}}=1-\frac{\lambda_p}{\lambda_s}}
+  \faux{\frac{P_{\text{chaleur}}}{P_{\text{pompe}}}=\frac{\lambda_p}{\lambda_s}}{C'est la part qui passe dans le signal.}
+  \faux{\frac{P_{\text{chaleur}}}{P_{\text{pompe}}}=1-\frac{\lambda_s}{\lambda_p}}{Négative : $\lambda_s$ est plus grande que $\lambda_p$.}
+  \faux{\frac{P_{\text{chaleur}}}{P_{\text{pompe}}}=\frac{\lambda_s}{\lambda_p}-1}{C'est la chaleur rapportée au signal gagné, pas à la pompe.}
+  \memo{Ytterbium, de $976$ à $1064$ nm : $8{,}3\,\%$.}
+\end{exercice}
+\begin{exercice}{cpa-principe}{1}{sens}
+  \enonce{Avant d'amplifier une impulsion de $100$ fs, on l'étire mille fois dans le temps, sans rien perdre. Pourquoi ?}
+  \juste{Pour baisser sa puissance crête dans l'amplificateur}
+  \faux{Pour baisser son énergie}{Elle la garde toute, répartie sur une durée mille fois plus longue.}
+  \faux{Pour rétrécir son spectre}{Elle le garde entier. C'est lui qui permettra de la refermer à la fin.}
+  \faux{Pour laisser à la pompe le temps d'exciter les ions pendant son passage}{Même étirée, elle ne dure que $100$ ps. La pompe met des microsecondes, souvent bien plus.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{cavite-mode}{2}{dessin}
+  \enonce{Cavité stable et vide : miroir plan à gauche, miroir concave à droite, de rayon de courbure $1{,}25$ fois la longueur de la cavité. En bleu, son mode fondamental, élargi pour être vu.}
+  \juste{las_cavite_bon}
+  \faux{las_cavite_inverse}{Le front d'onde est plan au col. Il épouse donc le miroir plan, pas le miroir concave.}
+  \faux{las_cavite_milieu}{Un col au milieu va avec deux miroirs concaves identiques. Sur le miroir plan, le front d'onde doit être plan.}
+  \faux{las_cavite_droit}{Un faisceau de largeur constante ne diffracterait pas. Et son front d'onde, plan, n'épouserait pas le miroir concave.}
+\end{exercice}
+\begin{exercice}{ampli-impulsion}{2}{dessin}
+  \enonce{Une impulsion carrée, de $t=0$ à $t=T$, traverse un amplificateur. Avant elle, le gain vaut $5$. Elle emporte presque toute l'énergie disponible, trop vite pour que la pompe la remplace. Sa forme à la sortie, temps de trajet déduit.}
+  \juste{las_carre_bon}
+  \faux{las_carre_plat}{Tous les instants auraient reçu le même gain. Vrai pour une impulsion trop faible pour vider l'amplificateur.}
+  \faux{las_carre_montant}{L'arrière aurait reçu le plus de gain. Or il passe en dernier, quand le milieu est déjà vidé.}
+  \faux{las_carre_bosse}{Le gain aurait été le plus fort au milieu de l'impulsion. Il ne fait que baisser, de l'avant à l'arrière.}
+\end{exercice}
+\begin{exercice}{gaussien-laguerre}{2}{nom}
+  \enonce{Mode de Laguerre-Gauss, d'indice radial $p$ et d'indice azimutal $l$. Plus la teinte est marquée, plus il y a de lumière. Lequel est-ce ?}
+  \dessin{las_laguerre_11}
+  \juste{$p=1$, $l=1$}
+  \faux{$p=1$, $l=0$}{Le centre serait éclairé : il ne s'éteint que si $l\neq0$.}
+  \faux{$p=0$, $l=1$}{Il n'y aurait qu'un anneau : $p$ compte les cercles sans lumière.}
+  \faux{$p=2$, $l=0$}{Le centre serait éclairé, avec deux cercles sans lumière autour.}
+\end{exercice}
+\begin{exercice}{cavite-stabilite}{2}{trou}
+  \enonce{Deux miroirs concaves identiques, de rayon de courbure $R$, face à face. On les éloigne peu à peu. À partir de quelle longueur la cavité cesse-t-elle pour de bon d'être stable ?}
+  \formule{L_{\max}=\trou}
+  \juste{2\,R}
+  \faux{R}{C'est la cavité confocale, $g_1=g_2=0$. Un peu plus longue, elle est stable.}
+  \faux{\frac R2}{C'est la focale d'un miroir. À cette longueur, $g_1g_2=\frac14$ : la cavité est stable.}
+  \faux{4\,R}{Elle ne l'est plus depuis longtemps : $g_1g_2=9$, un rayon s'échappe en quelques tours.}
+  \memo{$g_1g_2=\left(1-\frac LR\right)^2$ dépasse $1$ dès que $L>2R$ : les deux centres de courbure se sont croisés.}
+\end{exercice}
+\begin{exercice}{laser-principe}{2}{analogie}
+  \enonce{Un oscillateur électronique est un amplificateur rebouclé sur lui-même. Un laser en est un aussi : le milieu pompé répond à l'amplificateur. À quoi répond la cavité ?}
+  \juste{À la boucle de retour, qui choisit aussi la fréquence}
+  \faux{À l'alimentation de l'amplificateur}{Elle apporte l'énergie : c'est la pompe.}
+  \faux{Au bruit qui lance l'oscillation}{C'est l'émission spontanée.}
+  \faux{À la saturation, qui fixe l'amplitude}{C'est la saturation du gain : la lumière elle-même vide le niveau du haut.}
+\end{exercice}
+\begin{exercice}{laser-puissance}{2}{sens}
+  \enonce{Laser continu, pompe constante : au mieux quelques pour cent de gain par aller-retour, et un peu de pertes internes. On augmente la transmission du miroir de sortie, de zéro à $100\,\%$. Que fait la puissance de sortie ?}
+  \juste{Elle monte, passe par un maximum, puis tombe à zéro.}
+  \faux{Elle monte sans cesse : la lumière sort de mieux en mieux.}{Vrai au début seulement. Quand les pertes dépassent le gain que donne la pompe, le laser s'éteint.}
+  \faux{Elle baisse sans cesse : ce miroir ajoute des pertes.}{Un miroir qui ne transmet rien ne laisse rien sortir : elle part de zéro.}
+  \faux{Elle ne change pas : la pompe est constante.}{La pompe fixe ce qui est disponible. Le miroir partage entre la sortie et les pertes internes.}
+\end{exercice}
+\begin{exercice}{laser-verrouillage}{2}{phrase}
+  \enonce{Un laser émet sur $N$ modes longitudinaux équidistants, $N\gg1$, de même amplitude, aux phases quelconques. On les met tous en phase, sans rien changer d'autre.}
+  \juste{La puissance crête vaut $N$ fois la puissance moyenne, qui n'a pas changé.}
+  \faux{La puissance crête vaut $N^2$ fois la puissance moyenne, qui n'a pas changé.}{Elle vaut $N^2$ fois la puissance d'un seul mode. La puissance moyenne en vaut déjà $N$.}
+  \faux{La puissance crête vaut $N$ fois la puissance moyenne, qui est devenue $N$ fois plus grande.}{Mettre en phase ne crée pas d'énergie : elle se regroupe en impulsions.}
+  \faux{La puissance crête est égale à la puissance moyenne, qui n'a pas changé.}{Vrai pour un seul mode, dont la puissance est constante. À plusieurs, les champs s'ajoutent tous une fois par aller-retour.}
+\end{exercice}
+\begin{exercice}{fibre-dopee-saturation}{2}{homogene}
+  \enonce{Énergie de saturation d'une fibre dopée. $h\nu$ : énergie d'un photon. $S_d$ : aire de la section dopée. $\tau$ : durée de vie. $\sigma_a$, $\sigma_e$ : sections efficaces, en $\mathrm{m^2}$. $\Gamma$ : nombre sans dimension.}
+  \juste{E_{\mathrm{sat}}=\frac{h\nu\,S_d}{\Gamma\,(\sigma_a+\sigma_e)}}
+  \faux{E_{\mathrm{sat}}=\frac{h\nu}{\Gamma\,(\sigma_a+\sigma_e)}}{Des joules par mètre carré : une fluence.}
+  \faux{E_{\mathrm{sat}}=\frac{h\nu\,S_d}{\Gamma\,\tau\,(\sigma_a+\sigma_e)}}{Des watts : c'est la puissance de saturation.}
+  \faux{E_{\mathrm{sat}}=\frac{h\nu\,(\sigma_a+\sigma_e)}{\Gamma}}{Des joules fois des mètres carrés.}
+\end{exercice}
+\begin{exercice}{gaussien-courbure}{2}{sens}
+  \enonce{Où les fronts d'onde d'un faisceau gaussien sont-ils le plus courbés, sur l'axe ? $z_R$ : longueur de Rayleigh.}
+  \juste{À la distance $z_R$ du col}
+  \faux{Au col, là où le faisceau est le plus serré}{Au col, le front d'onde est plan.}
+  \faux{Très loin du col}{Le rayon de courbure y vaut à peu près la distance au col : le front s'aplatit en avançant.}
+  \faux{À la distance $2\,z_R$ du col}{Le rayon de courbure y vaut $2{,}5\,z_R$. À la distance $z_R$, seulement $2\,z_R$.}
+\end{exercice}
+\begin{exercice}{cpa-reseaux}{2}{sens}
+  \enonce{Une impulsion, sans dérive de fréquence au départ, s'est allongée dans une fibre à dispersion normale. Que doit faire le compresseur ?}
+  \juste{Retarder le rouge par rapport au bleu}
+  \faux{Retarder le bleu par rapport au rouge}{À dispersion normale, le bleu est déjà en retard. L'impulsion s'allongerait encore.}
+  \faux{Retarder toutes les couleurs d'autant}{L'impulsion sortirait plus tard, avec la même durée.}
+  \faux{Amplifier le bleu}{Un gain change la puissance d'une couleur, pas son heure d'arrivée.}
+  \memo{Deux réseaux parallèles le font : le rouge, plus dévié, y parcourt un plus long chemin.}
+\end{exercice}
+\begin{exercice}{fibre-dopee-absorption}{2}{erreur}
+  \enonce{Fibre à double gaine. La pompe se répartit uniformément dans la gaine interne, de diamètre $d_g$, cœur compris. Seul le cœur, de diamètre $d_c$, est dopé : $N$ ions par unité de volume, au repos, de section efficace $\sigma_a$. Absorption linéique de la pompe.}
+  \juste{\alpha_p=N\,\sigma_a\left(\frac{d_c}{d_g}\right)^2}
+  \faux{\alpha_p=N\,\sigma_a\left(\frac{d_g}{d_c}\right)^2}{Plus forte que si toute la pompe était dans le cœur. Or elle n'y est que par moments.}
+  \faux{\alpha_p=N\,\sigma_a\,\frac{d_c}{d_g}}{Ce sont les aires qui comptent, pas les diamètres.}
+  \faux{\alpha_p=N\,\sigma_a}{C'est une pompe tout entière dans le cœur.}
+  \faux{\alpha_p=N\,\sigma_a\left(1-\left(\frac{d_c}{d_g}\right)^2\right)}{La parenthèse est la part de pompe hors du cœur, là où il n'y a pas d'ions.}
+  \indice{Physique/fibre_double_gaine}
+\end{exercice}
+\begin{exercice}{technique-elargir-faisceau}{2}{sens}
+  \enonce{Laser à $633$ nm, col de $1$ mm de rayon à la sortie. On vise un écran à $1$ km ; l'air ne perturbe rien. Comment y faire une tache bien plus petite ?}
+  \juste{Élargir dix fois le col, au départ}
+  \faux{Rétrécir dix fois le col, au départ}{Un col dix fois plus étroit s'ouvre dix fois plus : une tache de $2$ m de rayon, au lieu de $20$ cm.}
+  \faux{Couper les bords du faisceau avec un diaphragme étroit}{Plus étroit au départ, il s'ouvre davantage. Et il perd de la puissance.}
+  \faux{Placer à la sortie une lentille de focale $1$ m}{La tache serait petite à $1$ m. Au-delà, le faisceau s'ouvre bien plus vite.}
+  \memo{Un col de $10$ mm s'ouvre dix fois moins : $2$ cm de rayon environ à $1$ km.}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus
+\begin{exercice}{laser-relaxation}{3}{ordre}
+  \enonce{Laser à quatre niveaux, pompé au double du seuil. Durée de vie du niveau du haut : $230\ \mu\mathrm s$. Durée de vie d'un photon dans la cavité : $10$ ns. On perturbe un peu la pompe : à quelle fréquence la puissance oscille-t-elle avant de se stabiliser ?}
+  \juste{100\ \mathrm{kHz}}
+  \faux{16\ \mathrm{MHz}}{C'est $\frac{1}{2\pi\tau_c}$ : la cavité seule.}
+  \faux{0{,}7\ \mathrm{kHz}}{C'est $\frac{1}{2\pi\tau}$ : le niveau du haut seul.}
+  \faux{100\ \mathrm{MHz}}{C'est l'écart entre deux modes longitudinaux d'une cavité de $1{,}5$ m.}
+  \memo{$\frac{1}{2\pi}\sqrt{\frac{r-1}{\tau\,\tau_c}}=105$ kHz, avec $r=2$ : la moyenne géométrique de $\frac{1}{2\pi\tau}$ et de $\frac{1}{2\pi\tau_c}$. Les atomes et les photons se répondent.}
+\end{exercice}
+\begin{exercice}{laser-schawlow-townes}{3}{sens}
+  \enonce{Laser continu à un seul mode, sans vibration ni dérive, pompe parfaitement stable. Sa raie garde pourtant une largeur, infime. Pourquoi ?}
+  \juste{Des photons émis spontanément s'ajoutent au champ, avec une phase au hasard.}
+  \faux{Sa raie a la largeur de la transition atomique.}{Celle-ci fixe quels modes peuvent osciller. La raie du laser est bien plus fine, souvent des millions de fois.}
+  \faux{Sa raie a la largeur de résonance de la cavité vide.}{Le gain compense les pertes : la raie du laser est bien plus fine que cette résonance.}
+  \faux{Sa puissance est trop forte.}{C'est l'inverse : à cavité égale, deux fois plus de puissance, raie deux fois plus fine.}
+\end{exercice}
+\begin{exercice}{laser-equations-cinetiques}{3}{equation}
+  \enonce{$\Phi$ : photons du mode laser par unité de volume. $N$ : population du niveau du haut. $\sigma$ : section efficace. $v$ : vitesse de la lumière. $\tau_c$ : durée de vie d'un photon dans la cavité. La pompe est forte, $N$ dépasse déjà le seuil, mais $\Phi=0$ au départ. Que prévoit cette équation ?}
+  \formule{\frac{\dd\Phi}{\dd t}=\sigma\,v\,N\,\Phi-\frac{\Phi}{\tau_c}}
+  \juste{$\Phi$ reste nul : l'émission spontanée n'y figure pas.}
+  \faux{$\Phi$ croît, puisque $N$ dépasse le seuil.}{Vrai s'il y a déjà un peu de lumière. Zéro, multiplié par un gain, fait toujours zéro.}
+  \faux{$\Phi$ croît, puis oscille autour de sa valeur finale.}{C'est le vrai démarrage : un photon émis au hasard l'amorce. L'équation l'a oublié.}
+  \faux{$\Phi$ devient négatif, à cause des pertes.}{Les pertes sont proportionnelles à $\Phi$ : nulles, elles aussi.}
+\end{exercice}
+\begin{exercice}{technique-cavite-abcd}{3}{equation}
+  \enonce{Matrice $ABCD$ d'un aller-retour dans une cavité, depuis un plan quelconque. $\underline{q}$ est le paramètre complexe d'un faisceau gaussien dans ce plan. Que demande cette équation ?}
+  \formule{\underline{q}=\frac{A\,\underline{q}+B}{C\,\underline{q}+D}}
+  \juste{Que le faisceau retrouve son rayon et sa courbure après un aller-retour}
+  \faux{Que chaque rayon revienne sur lui-même après un aller-retour}{Il faudrait la matrice identité. En général, chaque rayon change à chaque tour ; le faisceau, non.}
+  \faux{Que le col du faisceau soit dans ce plan}{$\underline{q}$ serait alors imaginaire pur. Ici, il peut avoir une partie réelle.}
+  \faux{Que la cavité n'ait pas de pertes}{Un miroir qui transmet un peu change la puissance, pas la forme du faisceau.}
+\end{exercice}
+\begin{exercice}{gaussien-hermite}{3}{trou}
+  \enonce{Mode de Hermite-Gauss $\mathrm{TEM_{20}}$ : deux lignes sans lumière, verticales. Rayon et divergence pris à deux fois l'écart-type du profil. Facteur de qualité selon l'horizontale.}
+  \formule{M_x^2=\trou}
+  \juste{5}
+  \faux{3}{C'est le nombre de lobes.}
+  \faux{2}{C'est le nombre de lignes sans lumière.}
+  \faux{\sqrt5}{C'est l'élargissement au col, et aussi celui de la divergence. $M_x^2$ est leur produit.}
+  \faux{1}{C'est $M_y^2$ : selon la verticale, le profil reste gaussien.}
+  \memo{$M_x^2=2m+1$, avec $m=2$.}
+\end{exercice}
+\begin{exercice}{laser-saturation}{3}{trou}
+  \enonce{Laser continu à quatre niveaux, raie homogène. Sans lumière laser, la pompe donnerait un gain linéique quatre fois plus grand que le gain au seuil. Éclairement $I$ dans le milieu, aller et retour ensemble, supposé uniforme, une fois le régime établi.}
+  \formule{\frac{I}{I_{\mathrm{sat}}}=\trou}
+  \juste{3}
+  \faux{4}{Il manque le $1$ : c'est $1+\frac{I}{I_{\mathrm{sat}}}$ qui vaut $4$.}
+  \faux{15}{C'est une raie inhomogène : $\sqrt{1+\frac{I}{I_{\mathrm{sat}}}}=4$.}
+  \faux{\frac14}{C'est le gain établi, rapporté au gain sans lumière laser.}
+  \memo{La lumière croît jusqu'à ramener le gain au seuil : $\frac{g_0}{1+I/I_{\mathrm{sat}}}=\frac{g_0}{4}$.}
+\end{exercice}
+\begin{exercice}{limite-bilan}{3}{sens}
+  \enonce{Impulsions courtes dans une fibre de silice. On la remplace par une autre, de cœur deux fois plus large, le mode aussi ; même longueur, même verre. Une seule de ces limites en puissance crête ne recule pas. Laquelle ?}
+  \juste{L'autofocalisation}
+  \faux{L'effet Raman}{Son seuil est proportionnel à l'aire du mode : il est quatre fois plus haut.}
+  \faux{L'automodulation de phase}{La phase non linéaire va comme l'inverse de l'aire du mode : quatre fois moins.}
+  \faux{Le dommage de la face de sortie}{La même énergie s'étale sur une aire quatre fois plus grande.}
+  \memo{Puissance critique : $0{,}15\,\frac{\lambda^2}{n_0\,n_2}$, environ $4$ MW à $1\ \mu\mathrm m$. L'aire n'y est pas.}
+\end{exercice}
+\begin{exercice}{limite-facette}{3}{trou}
+  \enonce{Face de sortie d'une fibre : la fluence qui la détruit croît comme $\sqrt{\tau_p}$, avec la durée $\tau_p$ de l'impulsion. On passe de $1$ à $4$ ns, même faisceau, même forme. La puissance crête permise est multipliée par}
+  \formule{\frac{P_{\max}(4\ \mathrm{ns})}{P_{\max}(1\ \mathrm{ns})}=\trou}
+  \juste{\frac12}
+  \faux{2}{C'est l'énergie permise. Elle s'étale sur une durée quatre fois plus longue.}
+  \faux{\frac14}{Il faudrait une fluence de dommage indépendante de la durée.}
+  \faux{1}{Il faudrait une fluence de dommage proportionnelle à la durée.}
+\end{exercice}
+\begin{exercice}{limite-instabilites-modales}{3}{sens}
+  \enonce{Amplificateur à fibre, cœur très large. Au-delà d'une certaine puissance moyenne, le faisceau saute d'un mode à l'autre, mille fois par seconde environ : instabilité modale. On remplace des impulsions de $10$ ps par des impulsions de $100$ ps, même énergie, même cadence, effets non linéaires faibles. Que devient cette puissance de seuil ?}
+  \juste{Elle ne change guère : la chaleur déposée est la même.}
+  \faux{Elle est dix fois plus grande : la crête est dix fois plus basse.}{Vrai pour l'effet Raman. Ici, c'est le verre chauffé qui couple les modes : seule compte la puissance moyenne.}
+  \faux{Elle triple environ : une impulsion plus longue abîme moins.}{C'est l'énergie que supporte la face de sortie, quand elle suit la racine carrée de la durée.}
+  \faux{Elle est dix fois plus petite : le verre chauffe plus longtemps.}{À énergie et cadence égales, il reçoit autant de chaleur par seconde.}
+\end{exercice}
+\begin{exercice}{ampli-longueur-efficace}{3}{sens}
+  \enonce{Une impulsion gagne $20$ dB, régulièrement répartis, dans $3$ m de fibre amplificatrice. Elle traverse ensuite $2$ m de fibre passive, même mode, sans pertes. Sa durée ne change pas. Où prend-elle le plus de phase non linéaire ?}
+  \juste{Dans la fibre passive : la puissance y est forte d'un bout à l'autre.}
+  \faux{Dans la fibre amplificatrice : elle est plus longue.}{La puissance n'y est forte qu'à la fin : ces $3$ m comptent comme $0{,}65$ m.}
+  \faux{Dans la fibre amplificatrice : c'est là qu'elle gagne son énergie.}{L'effet Kerr suit la puissance en chaque point, pas le gain.}
+  \faux{Autant dans les deux : même mode, même effet Kerr.}{Même effet Kerr par watt et par mètre. Mais les watts ne sont pas répartis de la même façon.}
+\end{exercice}
+\begin{exercice}{fibre-dopee-mccumber}{3}{sens}
+  \enonce{Ytterbium dans la silice, à température ambiante. À $1064$ nm, sa section efficace d'émission est soixante fois plus grande que celle d'absorption. Pourquoi ?}
+  \juste{Pour absorber à $1064$ nm, l'ion doit partir d'un sous-niveau élevé du fondamental, que la chaleur peuple peu.}
+  \faux{La pompe a vidé le niveau du bas.}{Elle change l'inversion, donc le gain. Les sections efficaces restent les mêmes, pompe éteinte.}
+  \faux{Le niveau du haut a une longue durée de vie.}{Vrai, mais cela ne dépend pas de la longueur d'onde. À $915$ nm, c'est l'absorption qui l'emporte.}
+  \faux{Les deux niveaux n'ont pas la même dégénérescence.}{Vrai, mais cela ne donne qu'un facteur $\frac43$, le même partout.}
+  \memo{L'émission, elle, part du bas du niveau excité, le plus peuplé. Rapport : $\exp\left[\frac{hc}{k_BT}\left(\frac{1}{\lambda_0}-\frac1\lambda\right)\right]$, avec $\lambda_0=975{,}5$ nm.}
+  \indice{Physique/ytterbium_sections}
+\end{exercice}
+\begin{exercice}{cpa-autocorrelation}{3}{phrase}
+  \enonce{Une impulsion ultracourte et sa trace d'autocorrélation en intensité.}
+  \juste{La trace est symétrique, même si l'impulsion ne l'est pas.}
+  \faux{La trace est symétrique, seulement si l'impulsion l'est.}{Retarder une copie ou l'autre revient au même : la trace est toujours symétrique.}
+  \faux{La trace est symétrique, donc l'impulsion l'est aussi.}{Une montée raide suivie d'une descente lente donne aussi une trace symétrique.}
+  \faux{La trace est symétrique, seulement si l'impulsion n'a pas de dérive de fréquence.}{La trace ne voit que la puissance, pas la phase. Elle est symétrique dans tous les cas.}
+\end{exercice}

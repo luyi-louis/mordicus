@@ -1,0 +1,302 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% Fiches : « Optique ondulatoire » et « Interférences ». Valeurs : sandbox/2026-12-29_check-interference-exercises.py ; dessins : sandbox/2026-12-29_draw-interference-quiz.py ; relecture : sandbox/2026-12-29_contradict-interference-exercises.py
+\Exercices{Physique}{Interférences}{Interférences}{L2, L3}{$\lambda_0$ longueur d'onde dans le vide, $\delta$ différence de marche, $\mathcal{E}$ éclairement.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{chemin-optique}{1}{sens}
+  \enonce{Un rayon parcourt $30$ cm d'air, d'indice $1$. Un autre parcourt $20$ cm d'un verre d'indice $1{,}5$. On compare leurs chemins optiques.}
+  \juste{Ils sont égaux.}
+  \faux{Le premier est plus long de $10$ cm.}{C'est l'écart des distances. Le chemin optique compte aussi l'indice.}
+  \faux{Le second est plus long : le verre ralentit la lumière.}{Il la ralentit $1{,}5$ fois, mais sur une distance $1{,}5$ fois plus courte.}
+  \faux{Le second est plus court : $13$ cm.}{C'est $\frac{20}{1{,}5}$. L'indice multiplie la distance, il ne la divise pas.}
+  \memo{$1\times30=1{,}5\times20=30$ cm. Les deux trajets durent autant.}
+\end{exercice}
+\begin{exercice}{interference-fresnel}{1}{dessin}
+  \enonce{Deux ondes cohérentes, de même polarisation, chacune d'éclairement $\mathcal{E}_1$. Elles partent en phase, sans réflexion en route. Éclairement selon la différence de marche.}
+  \juste{itf_deux_bon}
+  \faux{itf_deux_sombre}{Sombre pour $\delta=0$ : il faudrait qu'une seule des deux ondes ait subi une réflexion qui déphase de $\pi$.}
+  \faux{itf_deux_moitie}{Sur une frange brillante, les amplitudes s'ajoutent : $4\,\mathcal{E}_1$, pas $2\,\mathcal{E}_1$. La moyenne vaut $2\,\mathcal{E}_1$.}
+  \faux{itf_deux_plate}{Ce sont deux ondes incohérentes : les éclairements s'ajoutent, sans franges.}
+  \faux{itf_deux_serree}{Deux fois trop de franges : les brillantes sont séparées d'une longueur d'onde entière.}
+\end{exercice}
+\begin{exercice}{interference-conditions}{1}{sens}
+  \enonce{Une petite lampe au sodium éclaire deux trous d'Young : on voit des franges. On donne ensuite à chaque trou sa propre lampe, identique à la première. Les franges disparaissent. Pourquoi ?}
+  \juste{Le déphasage entre les deux lampes change au hasard, bien trop vite pour l'œil.}
+  \faux{Les deux lampes n'ont pas la même longueur d'onde.}{Lampes identiques, mêmes raies. Il faut plus : un déphasage qui reste fixe.}
+  \faux{Les franges sont devenues trop serrées pour l'œil.}{L'interfrange ne dépend que de $\lambda_0$, de l'écart des trous et de la distance à l'écran. Rien n'a changé.}
+  \faux{Chaque lampe est trop large : ses propres points se brouillent.}{Vrai quand une lampe large éclaire les deux trous à la fois. Ici, chacune n'en éclaire qu'un.}
+  \faux{Les deux ondes ne se recouvrent plus sur l'écran.}{Chaque trou diffracte comme avant : les deux taches se recouvrent toujours.}
+\end{exercice}
+\begin{exercice}{young-difference-de-marche}{1}{erreur}
+  \enonce{Interfrange des trous d'Young, dans l'air. $a$ distance des trous, $D$ distance à l'écran, $a\ll D$.}
+  \juste{i=\frac{\lambda_0\,D}{a}}
+  \faux{i=\frac{a\,D}{\lambda_0}}{Le rouge donnerait des franges plus serrées que le bleu. C'est l'inverse.}
+  \faux{i=\frac{\lambda_0\,a}{D}}{Reculer l'écran resserrerait les franges. Il les écarte.}
+  \faux{i=\frac{\lambda_0\,D}{2\,a}}{C'est la distance d'une frange brillante à la frange sombre voisine.}
+  \faux{i=\frac{\lambda_0}{a}}{C'est l'interfrange angulaire, en radians. Il manque la distance à l'écran.}
+  \indice{Physique/optique_young}
+\end{exercice}
+\begin{exercice}{young-lumiere-blanche}{1}{sens}
+  \enonce{Fentes d'Young en lumière blanche, source sur l'axe. Pourquoi la frange centrale est-elle blanche ?}
+  \juste{La différence de marche y est nulle : toutes les couleurs y sont brillantes.}
+  \faux{Toutes les couleurs ont le même interfrange.}{L'interfrange croît avec la longueur d'onde. Les couleurs ne s'accordent qu'au centre.}
+  \faux{La lumière y arrive tout droit, sans interférer.}{Face au centre, entre les fentes, la plaque est opaque. La lumière ne vient que des deux fentes, et elle interfère.}
+  \faux{Les franges des diverses couleurs y sont décalées : l'œil n'en voit que la moyenne.}{Au centre, elles coïncident. Loin du centre, elles se décalent : c'est le blanc d'ordre supérieur.}
+\end{exercice}
+\begin{exercice}{michelson-lame-air}{1}{erreur}
+  \enonce{Michelson réglé en lame d'air d'épaisseur $e$. Différence de marche à l'infini, sous l'incidence $i$.}
+  \juste{\delta=2\,e\,\cos i}
+  \faux{\delta=e\,\cos i}{La lumière traverse la lame à l'aller et au retour.}
+  \faux{\delta=\frac{2\,e}{\cos i}}{C'est le trajet en zigzag dans la lame. Pendant ce temps, l'autre rayon avance aussi : il faut retirer $2\,e\,\tan i\,\sin i$.}
+  \faux{\delta=2\,e\,\sin i}{Elle serait nulle au centre des anneaux. C'est là qu'elle est la plus grande.}
+  \faux{\delta=2\,e\,\tan i}{C'est la distance, le long du miroir, entre l'entrée du rayon dans la lame et sa sortie.}
+  \indice{Physique/optique_lame_air}
+\end{exercice}
+\begin{exercice}{michelson-chariotage}{1}{trou}
+  \enonce{Michelson dans l'air, lumière monochromatique. Au centre des anneaux, on compte $N$ franges qui défilent. De combien le miroir a-t-il avancé ?}
+  \formule{\Delta e=\trou}
+  \juste{\frac{N\,\lambda_0}{2}}
+  \faux{N\,\lambda_0}{C'est la variation de la différence de marche. L'aller et le retour la doublent.}
+  \faux{2\,N\,\lambda_0}{Le facteur 2 est du mauvais côté : $2\,\Delta e=N\,\lambda_0$.}
+  \faux{\frac{N\,\lambda_0}{4}}{Avancer de $\frac{\lambda_0}{4}$ mène du brillant au sombre : une demi-frange seulement.}
+  \faux{\frac{\lambda_0}{2\,N}}{Plus il défile de franges, plus le miroir a avancé.}
+  \indice{Physique/optique_michelson}
+\end{exercice}
+\begin{exercice}{coherence-ordres-de-grandeur}{1}{ordre}
+  \enonce{Longueur de cohérence de la lumière blanche, vue par l'œil.}
+  \juste{1\ \mu\mathrm m}
+  \faux{20\ \mu\mathrm m}{C'est une diode électroluminescente, large de $20$ nm.}
+  \faux{20\ \mathrm{cm}}{C'est un laser hélium-néon courant, à plusieurs modes.}
+  \faux{300\ \mathrm m}{C'est un laser monomode stabilisé, large de $1$ MHz.}
+  \memo{$\ell_c\approx\frac{\lambda_0^2}{\Delta\lambda}=\frac{0{,}55^2}{0{,}35}\approx0{,}9\ \mu\mathrm m$ : deux ou trois franges de chaque côté du centre, pas plus.}
+\end{exercice}
+\begin{exercice}{coherence-longueur}{1}{homogene}
+  \enonce{Longueur de cohérence $\ell_c$. $\lambda_0$ et $\Delta\lambda$ sont des longueurs, $\Delta\nu$ est en Hz, $c$ en $\mathrm{m\cdot s^{-1}}$.}
+  \juste{\ell_c\approx\frac{\lambda_0^2}{\Delta\lambda}}
+  \faux{\ell_c\approx\frac{\lambda_0}{\Delta\lambda}}{Un nombre : à peu près celui des franges visibles.}
+  \faux{\ell_c\approx c\,\Delta\nu}{Des $\mathrm{m\cdot s^{-2}}$ : une accélération. C'est $\frac{c}{\Delta\nu}$ qui est une longueur.}
+  \faux{\ell_c\approx\frac{\Delta\lambda}{\lambda_0^2}}{L'inverse d'une longueur.}
+  \faux{\ell_c\approx\frac{c}{\Delta\lambda}}{Des $\mathrm{s^{-1}}$ : une fréquence.}
+\end{exercice}
+\begin{exercice}{coherence-temporelle}{1}{mot}
+  \enonce{L'aptitude d'une onde à interférer avec elle-même après un retard est sa}
+  \juste{cohérence temporelle}
+  \faux{cohérence spatiale}{Elle compare l'onde en deux points du faisceau, pas à deux instants. Elle tient à la taille de la source.}
+  \faux{polarisation}{C'est la direction dans laquelle vibre le champ électrique.}
+  \faux{directivité}{C'est l'étroitesse du faisceau, en angle.}
+\end{exercice}
+\begin{exercice}{antireflet}{1}{trou}
+  \enonce{Verre d'indice $n_s$ dans l'air, sous une couche mince d'indice $n_c$, avec $1<n_c<n_s$. Incidence normale. Plus petite épaisseur qui réduit le plus la réflexion à $\lambda_0$.}
+  \formule{e_{\min}=\trou}
+  \juste{\frac{\lambda_0}{4\,n_c}}
+  \faux{\frac{\lambda_0}{4}}{C'est l'épaisseur optique, $n_c\,e$. Dans la couche, la longueur d'onde est $\frac{\lambda_0}{n_c}$.}
+  \faux{\frac{\lambda_0}{2\,n_c}}{Aller et retour : une longueur d'onde entière. Les deux reflets s'ajoutent, et l'on retrouve le verre nu.}
+  \faux{\frac{n_c\,\lambda_0}{4}}{Dans la couche, la longueur d'onde est divisée par $n_c$, pas multipliée.}
+  \faux{\frac{\lambda_0}{4\,n_s}}{L'aller et le retour se font dans la couche, pas dans le verre.}
+\end{exercice}
+\begin{exercice}{interferometre-mach-zehnder}{1}{nom}
+  \enonce{Quel est cet interféromètre ?}
+  \dessin{itf_nom_mach_zehnder}
+  \juste{Mach-Zehnder}
+  \faux{Michelson}{Une seule séparatrice. Deux miroirs y renvoient les faisceaux.}
+  \faux{Sagnac}{Une seule séparatrice, et une boucle parcourue dans les deux sens.}
+  \faux{Fabry-Perot}{Deux miroirs face à face, et des ondes multiples.}
+\end{exercice}
+
+% ---------- niveau 2 : cas moins courants, effets voisins
+\begin{exercice}{chemin-points-conjugues}{2}{sens}
+  \enonce{Une lentille convergente en verre, dans l'air, donne d'un point $A$ une image $A'$ sans aberration. Le rayon qui passe au bord parcourt plus de distance que celui de l'axe. Pourquoi arrivent-ils quand même en phase ?}
+  \juste{Celui de l'axe traverse plus de verre : les chemins optiques sont égaux.}
+  \faux{Celui du bord traverse plus de verre : les chemins optiques sont égaux.}{Une lentille convergente est plus épaisse au centre. Au bord, la distance en plus se fait dans l'air.}
+  \faux{L'écart de distance est bien plus petit que la longueur d'onde.}{À $20$ cm de $A$ et de $A'$, un rayon écarté de $1$ cm fait $0{,}5$ mm de plus : près de mille longueurs d'onde.}
+  \faux{Dans le verre, la lumière va plus vite au bord que sur l'axe.}{Même verre, même vitesse. Ce serait vrai d'une lentille à gradient d'indice.}
+\end{exercice}
+\begin{exercice}{young-lame}{2}{trou}
+  \enonce{Trous d'Young dans l'air, distants de $a$, écran à la distance $D$, $a\ll D$. Source sur l'axe. Une lame mince, d'épaisseur $e$ et d'indice $n$, couvre le trou $S_1$, situé du côté des $x$ positifs. Position de la frange d'ordre zéro, comptée depuis le centre $O$ de l'écran.}
+  \formule{x_0=\trou}
+  \juste{\frac{(n-1)\,e\,D}{a}}
+  \faux{-\frac{(n-1)\,e\,D}{a}}{La lame retarde la voie 1. Pour l'égaler, il faut allonger l'autre : aller du côté de $S_1$.}
+  \faux{\frac{n\,e\,D}{a}}{La lame prend la place d'une épaisseur $e$ d'air : elle n'ajoute que $(n-1)\,e$.}
+  \faux{\frac{2\,(n-1)\,e\,D}{a}}{Le facteur 2 est celui du Michelson, où la lame est traversée deux fois.}
+  \faux{\frac{(n-1)\,e\,a}{D}}{Plus l'écran est loin, plus la figure se déplace.}
+  \indice{itf_ind_lame}
+\end{exercice}
+\begin{exercice}{interference-doublet}{2}{ordre}
+  \enonce{Michelson en lame d'air, lampe au sodium : deux raies jaunes, $589{,}0$ et $589{,}6$ nm. De combien avancer le miroir, d'un brouillage des anneaux au suivant ?}
+  \juste{0{,}29\ \mathrm{mm}}
+  \faux{0{,}29\ \mu\mathrm m}{C'est $\frac{\lambda_0}{2}$ : une seule frange a défilé.}
+  \faux{0{,}58\ \mathrm{mm}}{C'est la variation de la différence de marche, double du déplacement.}
+  \faux{15\ \mathrm{cm}}{C'est l'épaisseur de lame où une raie seule, large de $1$ GHz, perd à son tour ses franges.}
+  \memo{$\Delta e=\frac{\lambda_0^2}{2\,\Delta\lambda}=\frac{589{,}3^2}{2\times0{,}6}\ \mathrm{nm}=0{,}29\ \mathrm{mm}$ : près de mille franges défilent.}
+\end{exercice}
+\begin{exercice}{interference-battement}{2}{analogie}
+  \enonce{Deux ondes planes de même fréquence, un peu inclinées : des franges dans l'espace, d'interfrange $i$. Deux ondes de même direction, de fréquences voisines $\nu_1$ et $\nu_2$ : des battements dans le temps. À quoi répond $i$ ?}
+  \juste{À la période des battements, $\dfrac{1}{\abs{\nu_2-\nu_1}}$}
+  \faux{À la période de l'onde, $\dfrac{1}{\nu_1}$}{Elle répond à la longueur d'onde.}
+  \faux{À la fréquence des battements, $\abs{\nu_2-\nu_1}$}{Elle répond au nombre de franges par mètre, $\dfrac1i$.}
+  \faux{Au déphasage des deux ondes à $t=0$}{Il répond à la position de la frange centrale.}
+\end{exercice}
+\begin{exercice}{interferometre-mach-zehnder}{2}{sens}
+  \enonce{Interféromètre de Mach-Zehnder éclairé par un laser, séparatrices moitié-moitié, aucune perte. On règle un bras jusqu'à éteindre l'une des deux sorties. Où passe la lumière ?}
+  \juste{Elle sort toute par l'autre sortie.}
+  \faux{Elle a disparu : les deux ondes se sont détruites.}{Une interférence déplace l'énergie, elle n'en détruit pas.}
+  \faux{Elle repart vers le laser.}{C'est ce qui arrive au Michelson : sa seconde sortie est le chemin de la source.}
+  \faux{Elle reste piégée entre les miroirs.}{C'est l'idée d'une cavité, où la lumière repasse. Ici, chaque bras n'est parcouru qu'une fois.}
+\end{exercice}
+\begin{exercice}{fabry-perot}{2}{sens}
+  \enonce{Deux miroirs identiques, parallèles, sans pertes, dans l'air. Seul, chacun ne laisse passer que $5\,\%$ de la lumière. Face à face, ils en laissent passer $100\,\%$ à certaines longueurs d'onde. Pourquoi ?}
+  \juste{Les ondes sorties après chaque aller-retour sont en phase : leurs amplitudes s'ajoutent.}
+  \faux{L'air entre les miroirs fournit de l'énergie à la lumière, comme dans un laser.}{Il faudrait un milieu à gain. Ici, la lumière s'accumule entre les miroirs, mais il n'en sort pas plus qu'il n'en entre.}
+  \faux{À ces longueurs d'onde, chaque miroir devient transparent.}{Chacun réfléchit toujours $95\,\%$. C'est l'ensemble qui ne réfléchit plus.}
+  \faux{À force d'allers et retours, toute la lumière finit par passer, même sans interférer.}{Sans interférence, elle sortirait des deux côtés : $2{,}6\,\%$ seulement de l'autre côté, à toutes les longueurs d'onde.}
+\end{exercice}
+\begin{exercice}{filtre-interferentiel}{2}{sens}
+  \enonce{Filtre interférentiel, une couche mince entre deux miroirs : en incidence normale, il ne laisse passer que $633$ nm. On l'incline de $10^\circ$. La longueur d'onde transmise …}
+  \juste{diminue : la différence de marche est plus petite.}
+  \faux{augmente : le trajet dans la couche est plus long.}{Le trajet, oui. Mais l'onde voisine avance aussi pendant ce temps, et la différence de marche, $2\,n\,e\,\cos r$, diminue.}
+  \faux{ne change pas : l'épaisseur est la même.}{La différence de marche dépend aussi de l'angle.}
+  \faux{ne change pas : le filtre absorbe les autres couleurs.}{Vrai d'un verre teinté dans la masse. Ce filtre-ci n'absorbe pas, il réfléchit.}
+  \memo{Avec une couche d'indice $2$ : $2{,}4$ nm de moins.}
+\end{exercice}
+\begin{exercice}{michelson-anneaux}{2}{dessin}
+  \enonce{Michelson en lame d'air, lumière monochromatique. Figure dans le plan focal d'une lentille, petits angles. Le centre est brillant.}
+  \juste{itf_anneaux_bon}
+  \faux{itf_anneaux_egaux}{Anneaux équidistants. Le rayon du $k$-ième va comme $\sqrt k$ : ils doivent se resserrer vers le bord.}
+  \faux{itf_anneaux_ecartes}{Les anneaux s'écartent vers le bord. Le rayon du $k$-ième va comme $\sqrt k$ : ils doivent s'y resserrer.}
+  \faux{itf_anneaux_sombre}{Le centre est sombre : l'ordre y serait demi-entier.}
+  \faux{itf_anneaux_droites}{Franges droites : c'est le coin d'air, et on les voit sur les miroirs.}
+\end{exercice}
+\begin{exercice}{interference-ondes-planes}{2}{erreur}
+  \enonce{Deux ondes planes cohérentes, de longueur d'onde $\lambda$ dans le milieu. Leurs directions font l'angle $\alpha$. Distance entre deux franges brillantes voisines, comptée perpendiculairement aux franges.}
+  \juste{i=\frac{\lambda}{2\,\sin(\alpha/2)}}
+  \faux{i=\frac{\lambda}{2\,\sin\alpha}}{Ondes de sens opposés, $\alpha=180^\circ$ : l'écart doit être $\frac\lambda2$, pas infini.}
+  \faux{i=\frac{\lambda}{\sin(\alpha/2)}}{Ondes de sens opposés : cela donnerait $\lambda$. Les ventres d'une onde stationnaire sont à $\frac\lambda2$.}
+  \faux{i=\frac{\lambda}{2\,\cos(\alpha/2)}}{Ondes parallèles, $\alpha=0$ : il n'y a plus de franges, l'écart doit devenir infini.}
+  \faux[2]{i=\frac{\lambda}{\cos(\alpha/2)}}{C'est un sinus, et il manque le facteur 2.}
+  \indice{Physique/optique_deux_ondes_planes}
+\end{exercice}
+\begin{exercice}{technique-deux-ondes-complexes}{2}{ecriture}
+  \enonce{Deux ondes cohérentes, de même polarisation, d'amplitudes complexes $\underline{s}_1$ et $\underline{s}_2$ au point $M$. Éclairement en $M$, à une constante multiplicative près.}
+  \juste{\abs{\underline{s}_1+\underline{s}_2}^2}
+  \faux{\abs{\underline{s}_1}^2+\abs{\underline{s}_2}^2}{C'est pour deux ondes incohérentes : pas de franges.}
+  \faux{\left(\abs{\underline{s}_1}+\abs{\underline{s}_2}\right)^2}{Vrai sur une frange brillante seulement : les phases ont disparu.}
+  \faux{\abs{\underline{s}_1^2+\underline{s}_2^2}}{En opposition, $\underline{s}_2=-\underline{s}_1$ : on doit trouver zéro, pas $2\abs{\underline{s}_1}^2$.}
+  \faux{\left(\underline{s}_1+\underline{s}_2\right)^2}{Un carré sans module : le résultat est complexe en général.}
+\end{exercice}
+\begin{exercice}{interference-fizeau}{2}{phrase}
+  \enonce{Coin d'air entre deux lames, lumière monochromatique, incidence presque normale.}
+  \juste{Une frange suit une ligne d'égale épaisseur.}
+  \faux{Une frange suit une ligne d'égale inclinaison.}{C'est la lame à faces parallèles : des anneaux, à l'infini.}
+  \faux{Une frange suit une ligne d'égale distance à la source.}{Le retard se prend entre les deux faces du coin. La distance à la source est commune aux deux ondes.}
+  \faux{Une frange suit une ligne de plus grande pente.}{L'épaisseur y change le plus vite : cette ligne coupe les franges à angle droit.}
+\end{exercice}
+\begin{exercice}{interferometre-sagnac}{2}{equation}
+  \enonce{Interféromètre de Sagnac à fibre : $N$ tours d'aire $\mathcal{A}$. Fibre, source et détecteur tournent ensemble, à la vitesse $\Omega$. On remplace la fibre de silice par une fibre à cœur d'air, enroulée à l'identique.}
+  \formule{\varphi=\frac{8\pi\,N\,\mathcal{A}\,\Omega}{\lambda_0\,c}}
+  \juste{Le déphasage ne change pas.}
+  \faux{Il diminue : dans l'air, la lumière fait le tour plus vite.}{Elle le fait plus vite. Mais le verre, en tournant, l'entraînait un peu : les deux effets se compensent exactement.}
+  \faux{Il diminue : dans l'air, la longueur d'onde est plus grande.}{$\lambda_0$ est la longueur d'onde dans le vide : elle ne dépend pas de la fibre.}
+  \faux{Il s'annule : sans verre, rien n'entraîne la lumière.}{L'effet existe même dans le vide : c'est la sortie qui se déplace pendant le trajet.}
+  \indice{Physique/interference_sagnac}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus, vrais ailleurs ou à un mot près
+\begin{exercice}{optique-fermat}{3}{phrase}
+  \enonce{Principe de Fermat, sous sa forme générale. On compare le trajet réel de la lumière aux trajets infiniment voisins.}
+  \juste{Le chemin optique est stationnaire.}
+  \faux{Le chemin optique est minimal.}{Souvent, pas toujours. Au fond d'un miroir concave assez creux, le trajet réel est plus long que ceux qui se réfléchissent juste à côté.}
+  \faux{Le chemin optique est maximal.}{En ligne droite dans l'air, il est minimal.}
+  \faux{Le chemin géométrique est stationnaire.}{Vrai si l'indice est le même partout. Sinon, la lumière irait droit de l'air dans l'eau, sans se réfracter.}
+\end{exercice}
+\begin{exercice}{interference-contraste}{3}{ordre}
+  \enonce{Un reflet parasite se superpose à un faisceau laser : même direction, même polarisation, cohérent avec lui. Son éclairement est dix mille fois plus faible. Sa phase dérive. Écart entre le plus fort et le plus faible éclairement, rapporté à celui du faisceau seul.}
+  \juste{4\cdot10^{-2}}
+  \faux{10^{-4}}{C'est l'éclairement du reflet seul. S'il était incohérent, il n'ajouterait que cela, sans rien faire varier.}
+  \faux{4\cdot10^{-4}}{Il manque une racine : le terme d'interférence suit l'amplitude du reflet, $\sqrt{10^{-4}}=10^{-2}$.}
+  \faux{4\cdot10^{-1}}{Il faudrait un reflet cent fois plus fort, d'un centième.}
+  \memo{$\pm2\sqrt{10^{-4}}$, soit $4\,\%$ du creux au sommet, pour un reflet de $0{,}01\,\%$.}
+\end{exercice}
+\begin{exercice}{coherence-degre-complexe}{3}{trou}
+  \enonce{Deux ondes de même polarisation, l'une d'éclairement neuf fois plus grand que l'autre. Le contraste des franges vaut $0{,}6$. Module de leur degré de cohérence.}
+  \formule{\abs{\underline{\gamma}}=\trou}
+  \juste{1}
+  \faux{0{,}6}{Vrai pour deux ondes de même éclairement. Ici, le déséquilibre abaisse déjà le contraste à $0{,}6$.}
+  \faux{0{,}36}{Le facteur des éclairements, $0{,}6$, divise le contraste mesuré. Il ne le multiplie pas.}
+  \faux{\frac13}{C'est le rapport des amplitudes, $\sqrt{\frac19}$.}
+  \faux{0}{Sans cohérence, aucune frange : le contraste serait nul.}
+  \memo{$\frac{2\sqrt{9\times1}}{9+1}=0{,}6$ : ce contraste est le plus grand possible. Les ondes sont parfaitement cohérentes.}
+\end{exercice}
+\begin{exercice}{coherence-profils-de-raie}{3}{sens}
+  \enonce{Michelson, deux voies de même éclairement. Dès que la différence de marche augmente, le contraste baisse, en exponentielle : $\e^{-\abs\delta/L}$, $L$ constante. Que dit-il de la raie ?}
+  \juste{Elle est lorentzienne : durée de vie ou chocs.}
+  \faux{Elle est gaussienne : effet Doppler.}{Le contraste serait une gaussienne : plat au départ, puis une chute plus rapide.}
+  \faux{Elle est double : deux composantes voisines.}{Le contraste passerait par un creux, puis remonterait.}
+  \faux{Elle a des bords raides, comme taillée par un filtre.}{Le contraste s'annulerait à intervalles réguliers : un sinus cardinal.}
+\end{exercice}
+\begin{exercice}{technique-diametre-etoile}{3}{erreur}
+  \enonce{Interféromètre stellaire à deux miroirs, lumière filtrée autour de $\lambda_0$. Étoile double : deux points de même éclat, séparés de l'angle $\theta$, alignés avec les miroirs. Plus petit écart des miroirs qui efface les franges.}
+  \juste{a=\frac{\lambda_0}{2\,\theta}}
+  \faux{a=\frac{\lambda_0}{\theta}}{Les deux systèmes de franges sont décalés d'une frange entière : ils se renforcent.}
+  \faux{a=1{,}22\,\frac{\lambda_0}{\theta}}{C'est une étoile seule : un disque uniforme, de diamètre apparent $\theta$.}
+  \faux{a=\frac{\lambda_0}{4\,\theta}}{Un quart de frange de décalage : il reste un contraste de $0{,}71$.}
+  \faux{a=\frac{2\,\lambda_0}{\theta}}{Deux franges entières de décalage : contraste maximal.}
+  \indice{Physique/interference_etoile}
+\end{exercice}
+\begin{exercice}{interference-polarisations}{3}{sens}
+  \enonce{Trous d'Young, source ponctuelle de raie étroite, lumière naturelle. Un polariseur vertical couvre un trou, un horizontal couvre l'autre. On regarde l'écran à travers un analyseur à $45^\circ$. Voit-on des franges ?}
+  \juste{Non : en lumière naturelle, les deux composantes n'ont pas de déphasage fixe.}
+  \faux{Oui : l'analyseur ramène les deux ondes sur une même direction.}{Il le faut, mais cela ne suffit pas. Vrai si un premier polariseur, à $45^\circ$, précédait les trous.}
+  \faux{Oui : les deux ondes viennent de la même source ponctuelle.}{Cela suffit sans les polariseurs. Ici, chaque trou ne garde qu'une composante, indépendante de l'autre.}
+  \faux{Non : l'analyseur arrête l'une des deux ondes.}{À $45^\circ$ de l'une et de l'autre, il laisse passer la moitié de chacune.}
+  \indice{itf_ind_polariseurs}
+\end{exercice}
+\begin{exercice}{fabry-perot-miroirs-reels}{3}{trou}
+  \enonce{Fabry-Perot à la résonance, incidence normale. Ses deux miroirs sont identiques : chacun réfléchit $95\,\%$, transmet $4\,\%$ et absorbe $1\,\%$. Transmission de l'ensemble.}
+  \formule{T_{\max}=\trou}
+  \juste{64\,\%}
+  \faux{100\,\%}{Vrai pour des miroirs sans absorption.}
+  \faux{98\,\%}{Un pour cent perdu à chaque miroir, en un seul passage. La lumière y revient des dizaines de fois.}
+  \faux{80\,\%}{C'est $\frac{4}{5}$, la part transmise de ce qui ne revient pas. Il reste à l'élever au carré.}
+  \faux{0{,}16\,\%}{C'est $4\,\%$ de $4\,\%$ : un seul passage, sans interférence.}
+  \memo{$T_{\max}=\left(\frac{0{,}04}{1-0{,}95}\right)^2=0{,}64$.}
+\end{exercice}
+\begin{exercice}{fabry-perot-rayons}{3}{sens}
+  \enonce{Cavité Fabry-Perot de $1$ cm, dans l'air, miroirs sans pertes qui réfléchissent $95\,\%$. On y envoie une impulsion de $100$ fs, centrée sur une résonance. Que sort-il de l'autre côté ?}
+  \juste{Une suite d'impulsions de plus en plus faibles.}
+  \faux{L'impulsion entière : elle est à la résonance.}{Il faudrait que les échos se recouvrent, pour interférer. Ils sortent l'un après l'autre.}
+  \faux{Rien : le premier miroir renvoie tout.}{Il laisse entrer $5\,\%$ de l'énergie.}
+  \faux{Une seule impulsion, étirée jusqu'à la durée d'un aller-retour.}{Dans l'air, rien n'étire les échos : chacun dure toujours $100$ fs.}
+  \memo{Un aller-retour dure $\frac{2\,e}{c}=67$ ps, bien plus que $100$ fs. La première impulsion sortie porte $0{,}25\,\%$ de l'énergie, chaque suivante $10\,\%$ de moins que la précédente.}
+\end{exercice}
+\begin{exercice}{michelson-spectroscopie-fourier}{3}{sens}
+  \enonce{Une impulsion courte traverse un Michelson. Un détecteur lent, linéaire, relève les franges pendant qu'un miroir avance. On recommence avec l'impulsion étirée, avant l'interféromètre, par un long bloc de verre, sans absorption ni effet non linéaire. Le nombre de franges visibles …}
+  \juste{ne change pas : le spectre de puissance est le même.}
+  \faux{augmente : l'impulsion est plus longue.}{Avec un détecteur lent, les franges ne disent que le spectre de puissance, jamais la durée.}
+  \faux{diminue : les couleurs n'arrivent plus en même temps.}{Chaque couleur n'interfère qu'avec elle-même. Le retard pris dans le verre est le même pour les deux copies.}
+  \faux{tombe à zéro : l'impulsion étirée n'est plus cohérente.}{Les deux copies ont subi le même étirement : elles se ressemblent toujours.}
+\end{exercice}
+\begin{exercice}{michelson-description}{3}{sens}
+  \enonce{Michelson sans compensatrice : un faisceau traverse trois fois le verre de la séparatrice, l'autre une fois. Avec un laser, reculer un miroir y remédie. Pourquoi cela ne suffit-il pas en lumière blanche ?}
+  \juste{L'indice du verre dépend de la couleur : le recul n'en compense qu'une à la fois.}
+  \faux{Le recul est bien plus grand que la longueur de cohérence.}{C'est vrai, mais ce n'est pas la cause. Avec un verre de même indice pour toutes les couleurs, ce même recul suffirait.}
+  \faux{La lumière blanche n'est pas cohérente : elle ne donne jamais de franges.}{Elle en donne quelques-unes, irisées, autour de $\delta=0$.}
+  \faux{Le verre absorbe trop la lumière blanche.}{Il est transparent dans tout le visible. Et un faisceau plus faible baisserait le contraste, sans effacer les franges.}
+  \indice{Physique/optique_michelson}
+\end{exercice}
+\begin{exercice}{interference-bifente}{3}{sens}
+  \enonce{Deux fentes identiques, très fines, éclairées par une onde plane en incidence normale. On double la largeur de chacune, sans déplacer leurs centres. À l'infini, la frange centrale devient …}
+  \juste{quatre fois plus éclairée, sans changer de largeur.}
+  \faux{quatre fois plus éclairée, et deux fois plus étroite.}{Vrai pour un réseau dont on double le nombre de fentes. Ici, l'interfrange tient à l'écart des centres, qui n'a pas changé.}
+  \faux{deux fois plus éclairée, sans changer de largeur.}{Il passe deux fois plus de puissance, dans une tache de diffraction deux fois plus étroite : quatre fois plus au centre.}
+  \faux{ni plus éclairée, ni plus large : il y a seulement moins de franges.}{Moins de franges, oui : la tache de diffraction se resserre. Mais chaque fente envoie aussi une amplitude double.}
+  \memo{Amplitude double, éclairement $2^2=4$ fois plus grand. Interfrange angulaire $\frac{\lambda_0}{a}$, avec $a$ l'écart des centres.}
+\end{exercice}
+\begin{exercice}{technique-source-incoherente}{3}{sens}
+  \enonce{Trous d'Young. La source est une fente centrée sur l'axe, monochromatique, incohérente, uniforme. On l'élargit des deux côtés, parallèlement à la ligne des trous : les franges pâlissent, puis s'effacent. On élargit encore un peu. Les franges …}
+  \juste{reviennent, plus pâles, brillantes et sombres échangées.}
+  \faux{reviennent, plus pâles, brillantes et sombres à leur place.}{Les points proches des bords de la source donnent des franges inversées, et ils l'emportent : le centre est sombre.}
+  \faux{reviennent, aussi nettes qu'au début.}{Vrai pour deux points que l'on écarte, pas pour une fente pleine.}
+  \faux{ne reviennent pas.}{Le contraste remonte, jusqu'à $0{,}22$, avant de s'annuler de nouveau.}
+  \memo{Le cosinus des franges est multiplié par $\frac{\sin u}{u}$, avec $u$ proportionnel à la largeur de la source. Ce facteur devient négatif.}
+\end{exercice}

@@ -1,0 +1,12 @@
+% Trous d'Young, lame de verre devant le trou du haut. Écrit par sandbox/2026-12-29_draw-interference-quiz.py
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.9,0) -- (3.4,0);
+  \draw[very thick] (0,-1.2) -- (0,-0.65) (0,-0.55) -- (0,0.55) (0,0.65) -- (0,1.35);
+  \node[point] at (-1.6,0) {}; \node[above] at (-1.6,0) {$S$}; \node[above left=0pt and -1pt] at (0,0.6) {$S_1$}; \node[below left=0pt and -1pt] at (0,-0.6) {$S_2$};
+  \draw[rayon, fleche] (-1.6,0) -- (0,0.6); \draw[rayon deux, fleche] (-1.6,0) -- (0,-0.6);
+  \filldraw[matiere] (0.12,0.3) rectangle (0.42,0.9); \draw[cote] (0.12,1.12) -- (0.42,1.12) node[midway, above] {$e$}; \node[right] at (0.45,0.85) {$n$};
+  \draw[very thick, ->] (3.1,-1.2) -- (3.1,1.6) node[right] {$x$}; \node[below right] at (3.1,0) {$O$}; \draw[cote] (0,-1.45) -- (3.1,-1.45) node[midway, below] {$D$}; \draw[cote] (-0.62,-0.6) -- (-0.62,0.6) node[pos=0.5, left=-1pt, inner sep=1.5pt, fill=white] {$a$};
+\end{tikzpicture}

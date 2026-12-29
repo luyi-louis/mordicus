@@ -1,0 +1,13 @@
+% Faisceau qui convergerait en A1, lentille placée avant ce point ; l'image n'est pas tracée. Écrit par sandbox/2026-12-29_draw-optics-complements.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.4,0) -- (2.9,0);
+  \LentilleConvergente{(0,0)}{1.05}
+  \draw[rayon, fleche=0.5] (-1.4,1.188) -- (0,0.75);
+  \draw[rayon, fleche=0.5] (-1.4,-1.188) -- (0,-0.75);
+  \draw[aide] (0,0.75) -- (2.4,0) (0,-0.75) -- (2.4,0);
+  \node[point] at (2.4,0) {}; \node[above, inner sep=4pt] at (2.4,0) {$A_1$};
+  \node[below left, inner sep=2pt] at (0,0) {$O_2$};
+\end{tikzpicture}

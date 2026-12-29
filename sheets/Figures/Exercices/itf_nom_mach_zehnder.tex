@@ -1,0 +1,10 @@
+% Interféromètre à nommer : Mach-Zehnder, sans lettres. Écrit par sandbox/2026-12-29_draw-interference-quiz.py
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[rayon, fleche=0.45] (-1.0,0) -- (0,0); \draw[rayon, fleche] (0,0) -- (2.6,0); \draw[rayon, fleche] (2.6,0) -- (2.6,1.8);
+  \draw[rayon deux, fleche] (0,0) -- (0,1.8); \draw[rayon deux, fleche] (0,1.8) -- (2.6,1.8); \draw[rayon trois, ->] (2.6,1.8) -- (3.7,1.8); \draw[rayon trois, ->] (2.6,1.8) -- (2.6,2.8);
+  \Lame{(0,0)}{0.12}{1.0}{-45} \Lame{(2.6,1.8)}{0.12}{1.0}{-45} \Miroir{(2.25,-0.35)}{(2.95,0.35)} \Miroir{(0.35,2.15)}{(-0.35,1.45)}
+  \node[above] at (-0.95,0) {laser};
+\end{tikzpicture}

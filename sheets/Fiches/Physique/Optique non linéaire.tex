@@ -174,7 +174,7 @@
   \ligne{Énergie}{}{\int_{-\infty}^{+\infty}\abs A^2\,\dd T}{}
   \ligne{Fréquence moyenne}{}{\operatorname{Im}\int_{-\infty}^{+\infty}\overline A\,\frac{\dpar A}{\dpar T}\,\dd T}{}
   \ligne{Hamiltonien}{}{\int_{-\infty}^{+\infty}\left(\frac{\beta_2}{2}\,\abs{\frac{\dpar A}{\dpar T}}^2+\frac\gamma2\,\abs A^4\right)\dd T}{}
-  \texte{À surveiller dans un calcul : une dérive dit que le pas est trop grand.}
+  \texte{Dans un calcul par pas fractionnés, une dérive du hamiltonien dit que le pas est trop grand. L'énergie et la fréquence moyenne, elles, se conservent quel que soit le pas.}
   \condition{$\alpha=0$, $\beta_3=0$, $A$ nulle à l'infini.}
   \voir{nls-optique, nls-pas-fractionnes}
   \motscles{conservation, invariant, contrôle numérique, énergie de l'impulsion}
@@ -188,7 +188,7 @@
   \formule{A(z+h)=\mathcal F^{-1}D\,\mathcal F\ \mathcal N\ \mathcal F^{-1}D\,\mathcal F\,A(z)}
   \formule{D(\Omega)=\exp\left[-\left(\frac\alpha2+\ii\,\frac{\beta_2}{2}\,\Omega^2+\ii\,\frac{\beta_3}{6}\,\Omega^3\right)\frac h2\right]\qquad\mathcal N=\exp\left(-\ii\gamma\abs A^2h\right)}
   \texte{Erreur finale en $h^2$ ; en $h$ seulement si l'on ne coupe pas la dispersion en deux moitiés.}
-  \texte{Choisir : $h$ petit devant $L_D$ et $L_{NL}$ (phase Kerr sous $0{,}05\ \mathrm{rad}$ par pas) ; fenêtre large, car la FFT la referme sur elle-même ; pas de temps assez fin pour tout le spectre. Contrôler : diviser $h$ par deux, suivre l'énergie.}
+  \texte{Choisir : $h$ petit devant $L_D$ et $L_{NL}$ (phase Kerr sous $0{,}05\ \mathrm{rad}$ par pas) ; fenêtre large, car la FFT la referme sur elle-même ; pas de temps assez fin pour tout le spectre. Contrôler : diviser $h$ par deux ; sans pertes, suivre le hamiltonien, car l'énergie se conserve même avec un pas trop grand.}
   \avec{$\mathcal F$ transformée de Fourier directe, en $\e^{-\ii\Omega T}$ ; $\Omega$ écart à $\omega_0$ ; $\abs A^2$ pris juste avant $\mathcal N$.}
   \dessin{Mathématiques/nls_pas_fractionnes}
   \voir{nls-perturbations, fourier-discrete, nls-optique, nls-invariants}

@@ -1,0 +1,301 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Diffraction}{Diffraction}{L2, L3}{$\lambda_0$ longueur d'onde dans le vide ; expériences dans l'air. « À l'infini » : écran très loin, ou dans le plan focal image d'une lentille.}
+
+% ---------- niveau 1 : le cours, les grandes formules
+\begin{exercice}{diffraction-fente}{1}{erreur}
+  \enonce{Fente de largeur $a$, lumière monochromatique, incidence normale. Directions sombres à l'infini ; $m$ entier non nul.}
+  \juste{\sin\theta_m=\frac{m\,\lambda_0}{a}}
+  \faux{\sin\theta_m=\left(m+\frac12\right)\frac{\lambda_0}{a}}{Ce sont à peu près les maxima secondaires. Le premier est en $1{,}43\,\frac{\lambda_0}{a}$.}
+  \faux{\sin\theta_m=\frac{m\,a}{\lambda_0}}{Une fente plus fine étale davantage la lumière.}
+  \faux{\sin\theta_m=\frac{1{,}22\,m\,\lambda_0}{a}}{$1{,}22$ va avec le premier anneau sombre d'un trou rond.}
+  \faux{\sin\theta_m=\frac{m\,\lambda_0}{2a}}{En $\frac{\lambda_0}{2a}$, on est encore dans la tache centrale, à $41\,\%$ du maximum.}
+\end{exercice}
+\begin{exercice}{diffraction-rayleigh}{1}{sens}
+  \enonce{Lunette sans défaut, air calme. Deux étoiles de même éclat, deux fois plus proches que la limite de Rayleigh de l'objectif : on voit une seule tache. On met un oculaire qui grossit dix fois plus. On voit …}
+  \juste{une seule tache, plus large.}
+  \faux{deux taches bien séparées.}{L'oculaire agrandit aussi la tache d'Airy de chaque étoile. Il faudrait un objectif plus large.}
+  \faux{deux taches qui se touchent.}{C'est ce qu'on voit à la limite de Rayleigh. Grossir ne change pas l'écart compté en taches d'Airy.}
+  \faux{une seule tache, plus fine.}{L'oculaire agrandit tout. Pour affiner la tache, il faut un objectif plus large, ou une longueur d'onde plus courte.}
+\end{exercice}
+\begin{exercice}{diffraction-pouvoir-separateur}{1}{ordre}
+  \enonce{Un télescope spatial de $2{,}4$ m de diamètre, sans défaut, vise la Lune à $550$ nm. Elle est à $380\,000$ km. Plus petit détail séparé, au sens de Rayleigh :}
+  \juste{100\ \mathrm m}
+  \faux{1\ \mathrm m}{Il faudrait un miroir de $250$ m de diamètre.}
+  \faux{10\ \mathrm{km}}{C'est une petite lunette, de $2{,}5$ cm d'ouverture.}
+  \faux{100\ \mathrm{km}}{C'est l'œil nu, avec une pupille de $2{,}5$ mm.}
+  \memo{$1{,}22\,\frac{\lambda_0}{D}=2{,}8\cdot10^{-7}$ rad, fois $3{,}8\cdot10^{8}$ m : $106$ m. Un engin de quelques mètres, posé là-bas, ne se voit pas.}
+\end{exercice}
+\begin{exercice}{diffraction-huygens-fresnel}{1}{ecriture}
+  \enonce{Chaque point $j$ de l'ouverture envoie en $M$ une ondelette d'amplitude complexe $\underline{s}_j$. Un seul laser les éclaire tous. Éclairement en $M$, avec $K$ une constante.}
+  \juste{\mathcal{E}=K\,\abs{\sum_j\underline{s}_j}^2}
+  \faux{\mathcal{E}=K\,\sum_j\abs{\underline{s}_j}^2}{Les éclairements s'ajoutent entre sources incohérentes. Il n'y aurait aucune frange.}
+  \faux{\mathcal{E}=K\left(\sum_j\abs{\underline{s}_j}\right)^2}{Toutes les ondelettes seraient en phase. C'est le centre de la figure à l'infini, pas un point quelconque.}
+  \faux{\mathcal{E}=K\,\sum_j\underline{s}_j^2}{Le carré d'un complexe est un complexe. Il faut un module, et la somme d'abord.}
+\end{exercice}
+\begin{exercice}{diffraction-babinet}{1}{sens}
+  \enonce{Un large faisceau laser éclaire un cheveu, puis une fente de même largeur. On compare les deux figures à l'infini, en dehors de la tache directe du laser. On voit …}
+  \juste{les mêmes franges, aux mêmes endroits.}
+  \faux{les mêmes franges, clair et sombre échangés.}{Ce sont les amplitudes qui sont opposées. Au carré, elles donnent le même éclairement.}
+  \faux{pour le cheveu, une ombre nette et sans frange.}{Cela se voit juste derrière lui, pas à l'infini.}
+  \faux{pour le cheveu, des franges deux fois plus serrées.}{Ce serait un cheveu deux fois plus large.}
+\end{exercice}
+\begin{exercice}{diffraction-figures}{1}{dessin}
+  \enonce{Un laser éclaire une fente verticale, haute et étroite. Figure à l'infini.}
+  \juste{dif_fente}
+  \faux{dif_fente_tournee}{C'est une fente horizontale. La lumière s'étale dans le sens où l'ouverture est étroite.}
+  \faux{dif_reseau}{Des taches de même largeur : c'est un réseau. Pour une fente, la tache centrale est deux fois plus large que les autres.}
+  \faux{dif_trou}{Des anneaux : c'est un trou rond.}
+\end{exercice}
+\begin{exercice}{diffraction-nombre-de-fresnel}{1}{mot}
+  \enonce{Assez loin d'une ouverture, la figure ne change plus de forme : elle ne fait que grandir avec la distance. C'est la diffraction de …}
+  \juste{Fraunhofer}
+  \faux{Fresnel}{C'est plus près : la figure change de forme quand on recule l'écran.}
+  \faux{Bragg}{C'est celle des plans d'atomes d'un cristal, aux rayons X.}
+  \faux{Rayleigh}{Son nom va à un critère de séparation, et à la diffusion par des particules très petites.}
+  \indice{Physique/diffraction_regimes}
+\end{exercice}
+\begin{exercice}{diffraction-zones-de-fresnel}{1}{homogene}
+  \enonce{Onde plane. Rayon extérieur de la zone de Fresnel numéro $m$, pour un point de l'axe à la distance $L$. $r_m$, $L$ et $\lambda_0$ sont des longueurs, $m$ est un nombre.}
+  \juste{r_m=\sqrt{m\,\lambda_0\,L}}
+  \faux{r_m=m\,\lambda_0\,L}{Une longueur à gauche, une surface à droite.}
+  \faux{r_m=\sqrt{\frac{m\,\lambda_0}{L}}}{Un nombre à droite : c'est le rapport $\frac{r_m}{L}$.}
+  \faux{r_m=\sqrt{m\,L}}{La racine d'une longueur n'est pas une longueur.}
+\end{exercice}
+\begin{exercice}{reseau-formule}{1}{erreur}
+  \enonce{Réseau de pas $a$, en transmission. $\theta_0$ incidence, $\theta_p$ direction de l'ordre $p$ : angles algébriques, comptés depuis la normale dans le même sens.}
+  \juste{a\,(\sin\theta_p-\sin\theta_0)=p\,\lambda_0}
+  \faux{a\,(\sin\theta_p+\sin\theta_0)=p\,\lambda_0}{L'ordre 0 doit continuer tout droit : $\theta=\theta_0$. Le signe $+$ est celui du réseau en réflexion.}
+  \faux{a\,(\cos\theta_p-\cos\theta_0)=p\,\lambda_0}{Le cosinus irait avec des angles comptés depuis le plan du réseau.}
+  \faux{a\,(\sin\theta_p-\sin\theta_0)=\left(p+\frac12\right)\lambda_0}{Deux fentes voisines y sont en opposition : elles s'éteignent l'une l'autre.}
+  \faux{\sin\theta_p-\sin\theta_0=p\,a\,\lambda_0}{Une surface à droite. Il y faudrait le nombre de traits par mètre, $\frac1a$.}
+  \indice{Physique/optique_reseau_marche}
+\end{exercice}
+\begin{exercice}{reseau-dispersion}{1}{phrase}
+  \enonce{Lumière blanche sur un réseau en transmission, incidence normale. On regarde l'ordre 1.}
+  \juste{Le rouge est plus dévié que le violet.}
+  \faux{Le rouge est moins dévié que le violet.}{C'est le prisme de verre. Pour un réseau, $\sin\theta$ est proportionnel à $\lambda_0$.}
+  \faux{Le rouge est autant dévié que le violet.}{C'est l'ordre 0 : toutes les couleurs y restent ensemble.}
+  \faux{Le rouge est plus dévié que l'infrarouge.}{L'infrarouge a une longueur d'onde plus grande : il l'est encore davantage.}
+\end{exercice}
+\begin{exercice}{reseau-ordres}{1}{trou}
+  \enonce{Réseau de $600$ traits par millimètre, en transmission, fentes très fines. Laser à $633$ nm, incidence normale. Nombre de faisceaux qui en sortent, ordre 0 compris.}
+  \formule{N=\trou}
+  \juste{5}
+  \faux{2}{Ce sont ceux d'un seul côté. Il y a aussi l'autre côté, et l'ordre 0.}
+  \faux{4}{L'ordre 0 a été oublié : il sort tout droit.}
+  \faux{7}{L'ordre 3 demanderait $\sin\theta=1{,}14$.}
+  \memo{$\frac{a}{\lambda_0}=\frac{1{,}667}{0{,}633}=2{,}6$ : $p$ va de $-2$ à $2$.}
+\end{exercice}
+\begin{exercice}{fourier-montage-4f}{1}{sens}
+  \enonce{Montage 4f éclairé par un laser. L'objet est une photo transparente. Dans le plan focal commun aux deux lentilles, on ne laisse ouvert qu'un petit trou rond, sur l'axe. Que montre l'image ?}
+  \juste{Toute la photo, sans ses détails fins}
+  \faux{Le centre de la photo seulement}{Il faudrait poser le trou contre la photo. Dans ce plan sont rangées ses fréquences spatiales, pas ses points.}
+  \faux{Les contours seuls, sur fond noir}{C'est l'inverse : un petit écran sur l'axe, et tout le reste ouvert.}
+  \faux{Toute la photo, aussi nette, plus sombre}{Il faudrait affaiblir autant toutes les fréquences : un filtre gris.}
+  \indice{Physique/diffraction_montage_4f}
+\end{exercice}
+\begin{exercice}{diffraction-aigrettes}{1}{nom}
+  \enonce{Un lampadaire lointain, photographié de nuit. Quelle est la forme de l'ouverture de l'objectif ?}
+  \dessin{dif_hexagone}
+  \juste{Un hexagone régulier}
+  \faux{Un carré}{Quatre branches : ses bords n'ont que deux directions.}
+  \faux{Un pentagone régulier}{Dix branches : aucun bord n'est parallèle à un autre, et chacun en donne deux.}
+  \faux{Un cercle}{Des anneaux, aucune branche.}
+  \memo{Trois directions de bords, deux branches chacune. Un triangle en donnerait six aussi.}
+\end{exercice}
+
+% ---------- niveau 2 : cas moins courants, effets voisins
+\begin{exercice}{diffraction-fraunhofer}{2}{analogie}
+  \enonce{Une impulsion brève a un spectre large : $\Delta t\cdot\Delta\nu\approx1$. Une fente fine donne une tache large à l'infini. La durée $\Delta t$ répond à la largeur $a$ de la fente. À quoi répond la largeur de spectre $\Delta\nu$ ?}
+  \juste{À la largeur de la tache, en $\frac{\sin\theta}{\lambda_0}$}
+  \faux{À la distance entre la fente et l'écran}{Une fois à l'infini, elle ne change que l'échelle de la figure.}
+  \faux{À la largeur de la raie du laser}{C'est une fréquence dans le temps. Ici, la fréquence est dans l'espace.}
+  \faux{À l'éclairement au centre de la figure}{C'est une hauteur, pas une largeur.}
+  \memo{$a\cdot\frac{\Delta(\sin\theta)}{\lambda_0}\approx1$ : la même transformée de Fourier.}
+\end{exercice}
+\begin{exercice}{diffraction-airy}{2}{trou}
+  \enonce{Un trou rond est éclairé en entier par une onde plane. On divise son diamètre par deux, rien d'autre ne change. Éclairement au centre de la figure à l'infini : $\mathcal{E}_1$ avant, $\mathcal{E}_2$ après.}
+  \formule{\frac{\mathcal{E}_1}{\mathcal{E}_2}=\trou}
+  \juste{16}
+  \faux{4}{C'est le rapport des puissances qui passent. La tache a en plus une surface quatre fois plus grande.}
+  \faux{2}{C'est le rapport des diamètres. L'éclairement au centre suit le carré de la surface du trou.}
+  \faux{8}{Le diamètre de la tache double, donc sa surface quadruple : $4\times4$, pas $4\times2$.}
+  \memo{Amplitude au centre proportionnelle à la surface du trou : divisée par $4$. L'éclairement est son carré.}
+  \indice{Physique/optique_airy_schema}
+\end{exercice}
+\begin{exercice}{reseau-eclairement}{2}{sens}
+  \enonce{Un laser, en onde plane, éclaire une partie des fentes d'un réseau. On en éclaire deux fois plus, côte à côte, avec le même éclairement incident. À l'infini, chaque pic principal devient …}
+  \juste{quatre fois plus haut, deux fois plus fin.}
+  \faux{deux fois plus haut, deux fois plus fin.}{L'énergie du pic n'aurait pas changé. Or deux fois plus de lumière passe.}
+  \faux{deux fois plus haut, de même largeur.}{Ce sont deux réseaux éclairés par deux lasers différents : les éclairements s'ajoutent.}
+  \faux{quatre fois plus haut, de même largeur.}{Quatre fois plus d'énergie, alors que deux fois plus de lumière passe.}
+  \memo{Hauteur en $N^2$, largeur en $\frac1N$, énergie en $N$.}
+\end{exercice}
+\begin{exercice}{reseau-recouvrement}{2}{trou}
+  \enonce{Lumière blanche sur un réseau. Dans une direction arrive le vert, $500$ nm, de l'ordre 3. Quelle longueur d'onde de l'ordre 2 y arrive aussi ?}
+  \formule{\lambda=\trou}
+  \juste{750\ \mathrm{nm}}
+  \faux{333\ \mathrm{nm}}{Le rapport est inversé : il faut $2\,\lambda=3\times500$ nm.}
+  \faux{500\ \mathrm{nm}}{La même couleur, dans un autre ordre, part dans une autre direction.}
+  \faux{1500\ \mathrm{nm}}{C'est celle de l'ordre 1.}
+  \memo{$2\times750=3\times500$. Un filtre coloré ne garde que l'une des deux.}
+\end{exercice}
+\begin{exercice}{reseau-reflexion}{2}{erreur}
+  \enonce{Réseau en réflexion, de pas $a$, orienté pour renvoyer la longueur d'onde $\lambda_0$ exactement vers la source, dans l'ordre $p$. $i$ incidence, comptée depuis la normale au réseau.}
+  \juste{2\,a\,\sin i=p\,\lambda_0}
+  \faux{a\,\sin i=p\,\lambda_0}{L'écart de chemin compte à l'aller et au retour. Ici, la lumière repartirait selon la normale.}
+  \faux{2\,a\,\cos i=p\,\lambda_0}{C'est une lame d'air d'épaisseur $a$. Pour un réseau, l'écart s'annule quand $i=0$.}
+  \faux{2\,a\,\tan i=p\,\lambda_0}{À peu près vrai aux petits angles seulement. L'écart de chemin est la projection du pas sur le rayon : un sinus.}
+  \faux[2]{a\,\cos i=p\,\lambda_0}{Le retour est oublié, et l'écart de chemin est en sinus.}
+  \indice{Physique/optique_reseau_reflexion}
+\end{exercice}
+\begin{exercice}{reseau-blaze}{2}{sens}
+  \enonce{Réseau en réflexion. Sans changer le pas, on incline ses facettes : c'est un réseau à échelettes. À quoi cela sert-il ?}
+  \juste{À concentrer la lumière dans un ordre choisi}
+  \faux{À séparer deux raies plus proches, dans un même ordre}{Le pouvoir de résolution vaut $\abs p\,N$ : la forme des traits n'y entre pas.}
+  \faux{À changer la direction des ordres}{Elle ne dépend que du pas, de l'incidence et de la longueur d'onde.}
+  \faux{À empêcher deux ordres de se superposer}{Là où l'ordre 1 est renforcé à $\lambda_0$, l'ordre 2 l'est à $\frac{\lambda_0}{2}$. Il faut un filtre.}
+\end{exercice}
+\begin{exercice}{reseau-efficacite}{2}{dessin}
+  \enonce{Réseau de fentes identiques, incidence normale. Le pas vaut trois fois la largeur d'une fente. Éclairement à l'infini ; tirets : une fente seule, ramenée à la même hauteur.}
+  \juste{dif_ordre3_absent}
+  \faux{dif_ordre2_absent}{L'ordre 2 manque : le pas vaut deux largeurs de fente.}
+  \faux{dif_ordre4_absent}{Le premier ordre absent est le quatrième : le pas vaut quatre largeurs de fente.}
+  \faux{dif_ordres_egaux}{Tous les ordres sont égaux : fentes infiniment fines.}
+\end{exercice}
+\begin{exercice}{reseau-transmission}{2}{sens}
+  \enonce{Spectromètre sans défaut : fente d'entrée, lentille, réseau, lentille, capteur à pixels très fins. L'image d'une raie très fine y est dix fois plus large que la tache de diffraction. Deux raies voisines se confondent. On garde les lentilles et le réseau. Que faire ?}
+  \juste{Resserrer la fente d'entrée}
+  \faux{Éclairer plus de traits du réseau}{C'est le bon geste quand la diffraction limite. Ici, elle ne compte presque pas : la largeur vient de l'image de la fente.}
+  \faux{Élargir la fente d'entrée}{Plus de lumière. Mais chaque raie est une image de la fente : elle s'élargirait encore.}
+  \faux{Allonger la pose}{Les deux raies montent ensemble. Elles restent confondues.}
+\end{exercice}
+\begin{exercice}{diffraction-tache-de-poisson}{2}{sens}
+  \enonce{Onde plane sur un petit disque opaque, au bord parfaitement rond. Au centre de l'ombre, sur l'axe, à une distance bien plus grande que le disque, l'éclairement est …}
+  \juste{le même que sans le disque.}
+  \faux{nul, à toute distance.}{C'est l'ombre géométrique. Or les ondes venues du bord font toutes le même chemin : elles arrivent en phase.}
+  \faux{tantôt fort, tantôt nul, selon la distance.}{C'est l'axe d'un trou rond. Derrière un disque, le centre ne s'éteint jamais.}
+  \faux{quatre fois celui sans le disque.}{C'est un trou qui ne découvre que la première zone de Fresnel.}
+\end{exercice}
+\begin{exercice}{diffraction-lentille-zonee}{2}{equation}
+  \enonce{Lentille zonée : une zone de Fresnel sur deux est opaque. Le rayon $r_1$ de la première zone est gravé une fois pour toutes. On envoie de la lumière blanche ; $f'$ est la focale principale.}
+  \formule{f'=\frac{r_1^2}{\lambda_0}}
+  \juste{Le rouge converge plus près que le bleu}
+  \faux{Le bleu converge plus près que le rouge}{C'est une lentille simple, en verre.}
+  \faux{Toutes les couleurs convergent au même point}{C'est un miroir. Ici, la focale dépend de $\lambda_0$.}
+  \faux{Une seule couleur converge}{Chaque couleur a son foyer, chacun à sa distance.}
+  \indice{Physique/diffraction_zones}
+\end{exercice}
+\begin{exercice}{diffraction-granularite}{2}{phrase}
+  \enonce{Un laser fait une tache sur un mur, rugueux à l'échelle de la longueur d'onde. Sans lentille, un écran lointain reçoit une figure de grains. On ne change qu'une chose à la fois.}
+  \juste{Une tache plus large donne des grains plus fins.}
+  \faux{Une tache plus lointaine donne des grains plus fins.}{À largeur égale, les grains grandissent avec la distance.}
+  \faux{Une tache plus rouge donne des grains plus fins.}{La taille des grains est proportionnelle à $\lambda_0$ : le rouge en donne de plus gros que le bleu.}
+  \faux{Une tache plus lumineuse donne des grains plus fins.}{Les grains sont plus clairs, mais de même taille.}
+  \memo{Taille d'un grain : environ $1{,}22\,\frac{\lambda_0\,L}{D}$, avec $D$ diamètre de la tache et $L$ distance à l'écran.}
+\end{exercice}
+\begin{exercice}{fourier-abbe}{2}{erreur}
+  \enonce{Microscope sans défaut, d'ouverture numérique $\mathrm{ON}$. L'objet est un réseau de fentes, éclairé par un laser en incidence normale. Plus petit pas encore visible dans l'image.}
+  \juste{a_{\min}=\frac{\lambda_0}{\mathrm{ON}}}
+  \faux{a_{\min}=\frac{\lambda_0}{2\,\mathrm{ON}}}{C'est en éclairage oblique : l'ordre 0 entre par un bord de l'objectif, l'ordre 1 par l'autre.}
+  \faux{a_{\min}=\frac{0{,}61\,\lambda_0}{\mathrm{ON}}}{C'est le critère de Rayleigh, pour deux points incohérents. Ici, il faut que l'ordre 1 entre dans l'objectif.}
+  \faux{a_{\min}=\lambda_0\cdot\mathrm{ON}}{Un objectif plus ouvert reçoit des ordres plus écartés, donc montre un pas plus fin.}
+  \faux[2]{a_{\min}=\frac{\lambda_0\cdot\mathrm{ON}}{2}}{L'ouverture divise, et le facteur 2 est celui d'un éclairage oblique.}
+\end{exercice}
+\begin{exercice}{technique-epurateur}{2}{ordre}
+  \enonce{On épure un faisceau laser gaussien, à $633$ nm, de rayon $w=0{,}5$ mm à $\frac{1}{\e^2}$ : un objectif de focale $10$ mm, un trou à son foyer. Diamètre du trou, pour garder le faisceau et arrêter ses défauts :}
+  \juste{13\ \mu\mathrm m}
+  \faux{1{,}3\ \mu\mathrm m}{La tache au foyer a un diamètre de $8\ \mu\mathrm m$ : il ne passerait que $5\,\%$ de la lumière.}
+  \faux{130\ \mu\mathrm m}{Seize fois le diamètre de la tache : une bonne part des défauts passerait aussi.}
+  \faux{1{,}3\ \mathrm{mm}}{Plus large que le faisceau à l'entrée : il n'arrêterait presque rien.}
+  \memo{$\frac{\lambda_0\,f'}{w}=\frac{0{,}633\times10}{0{,}5}=13\ \mu\mathrm m$. Il passe $99\,\%$ du faisceau.}
+  \indice{Physique/diffraction_epurateur}
+\end{exercice}
+
+% ---------- niveau 3 : résultats pointus
+\begin{exercice}{reseau-efficacite}{3}{sens}
+  \enonce{Réseau de fentes aussi larges que les barreaux opaques, éclairé par un laser en incidence normale. On remplace les barreaux par des bandes transparentes, qui retardent la lumière d'une demi-période. La puissance envoyée dans l'ordre 1 est multipliée par …}
+  \juste{quatre.}
+  \faux{deux.}{C'est la puissance totale transmise qui double. Dans l'ordre 1, c'est l'amplitude.}
+  \faux{un : elle ne change pas.}{Les bandes ajoutent dans l'ordre 1 autant d'amplitude que les fentes, et en phase.}
+  \faux{zéro : elle disparaît.}{C'est l'ordre 0 qui s'éteint : fentes et bandes s'y opposent.}
+  \memo{$\frac{1}{\pi^2}=10\,\%$, puis $\frac{4}{\pi^2}=41\,\%$.}
+\end{exercice}
+\begin{exercice}{reseau-pouvoir-de-resolution}{3}{erreur}
+  \enonce{Réseau plan éclairé sur une largeur $W$. On choisit au mieux le pas, l'ordre et les angles. Limite du pouvoir de résolution $\frac{\lambda_0}{\Delta\lambda}$, au sens de Rayleigh.}
+  \juste{\mathcal{R}_{\max}=\frac{2\,W}{\lambda_0}}
+  \faux{\mathcal{R}_{\max}=\frac{W}{\lambda_0}}{C'est la limite sous incidence normale. En incidence rasante, avec retour vers la source, l'écart de chemin double.}
+  \faux{\mathcal{R}_{\max}=\frac{W}{2\,\lambda_0}}{L'incidence normale fait déjà mieux : presque $\frac{W}{\lambda_0}$.}
+  \faux{\mathcal{R}_{\max}=\frac{\lambda_0}{2\,W}}{C'est l'inverse : le plus petit $\frac{\Delta\lambda}{\lambda_0}$.}
+  \faux[2]{\mathcal{R}_{\max}=\frac{\lambda_0}{W}}{Le rapport est inversé, et l'écart de chemin peut atteindre $2\,W$.}
+  \memo{$\mathcal{R}=\abs p\,N$ est l'écart de chemin entre les deux bords du réseau, compté en longueurs d'onde. On approche $2\,W$ sans l'atteindre. $W=10$ cm à $500$ nm : $4\cdot10^5$.}
+  \indice{Physique/optique_reseau_reflexion}
+\end{exercice}
+\begin{exercice}{diffraction-axe-trou}{3}{sens}
+  \enonce{Onde plane sur un écran percé d'un trou rond. D'un point de l'axe, bien plus loin que la taille du trou, on voit exactement la première zone de Fresnel. On enlève l'écran. En ce point, l'éclairement …}
+  \juste{est divisé par quatre.}
+  \faux{ne change pas.}{C'est vrai si l'on enlève un disque opaque centré sur l'axe.}
+  \faux{est multiplié par quatre.}{C'est le geste inverse : on pose l'écran percé.}
+  \faux{est multiplié par deux.}{Les zones suivantes ne s'ajoutent pas à la première. En somme, elles s'y opposent.}
+  \memo{La première zone seule donne une amplitude double de celle de l'onde entière.}
+\end{exercice}
+\begin{exercice}{diffraction-bord-ecran}{3}{trou}
+  \enonce{Onde plane sur un demi-plan opaque, à bord droit. Loin derrière, juste à la limite de l'ombre géométrique, l'éclairement est $\mathcal{E}$ ; sans écran, $\mathcal{E}_0$. Petits angles.}
+  \formule{\frac{\mathcal{E}}{\mathcal{E}_0}=\trou}
+  \juste{\frac14}
+  \faux{\frac12}{Par symétrie, c'est l'amplitude qui est divisée par deux. L'éclairement est son carré.}
+  \faux{0}{L'éclairement ne s'annule pas : il décroît peu à peu à l'intérieur de l'ombre.}
+  \faux{1}{Il faut s'écarter du bord, du côté éclairé.}
+  \faux{1{,}37}{C'est la première frange brillante, du côté éclairé.}
+\end{exercice}
+\begin{exercice}{diffraction-talbot}{3}{analogie}
+  \enonce{Derrière un réseau éclairé par un laser, l'ordre $p$ se déphase peu à peu de l'ordre 0, comme $p^2$. À certaines distances, tous sont de nouveau en phase : l'image du réseau se reforme. Quel système revient à son état de départ par des phases elles aussi en carré d'un entier ?}
+  \juste{Une particule quantique entre deux murs infranchissables}
+  \faux{Une corde fixée à ses deux bouts}{Elle revient aussi à son état de départ, mais ses fréquences vont comme $n$.}
+  \faux{Un oscillateur harmonique quantique}{Il y revient aussi, mais ses énergies vont comme $n+\frac12$.}
+  \faux{Une particule quantique libre, sans murs}{Phases en $k^2$, mais $k$ prend toutes les valeurs : le paquet d'ondes s'étale et ne se reforme pas.}
+  \memo{Entre deux murs, $E_n=n^2\,E_1$ : retour après la durée $\frac{h}{E_1}$. Réseau de pas $a$ : phase $\frac{\pi\,\lambda_0\,z}{a^2}\,p^2$, retour à $z=\frac{2a^2}{\lambda_0}$.}
+\end{exercice}
+\begin{exercice}{diffraction-granularite}{3}{trou}
+  \enonce{Contraste $C$ d'une figure de grains : écart type de l'éclairement, divisé par sa moyenne. Une seule figure, en lumière laser polarisée : $C=1$. On en superpose deux, indépendantes, de même moyenne, qui n'interfèrent pas.}
+  \formule{C=\trou}
+  \juste{\frac{1}{\sqrt2}}
+  \faux{\frac12}{La moyenne double, mais l'écart type est multiplié par $\sqrt2$. Pour $\frac12$, il faut quatre figures.}
+  \faux{1}{C'est le cas où elles interfèrent : la somme est encore une figure de grains.}
+  \faux{0}{Il faudrait une infinité de figures.}
+  \faux{\sqrt2}{C'est l'écart type qui est multiplié par $\sqrt2$. La moyenne, elle, double.}
+\end{exercice}
+\begin{exercice}{fourier-contraste-de-phase}{3}{equation}
+  \enonce{Contraste de phase : une lame retarde l'ordre 0 d'un quart de période. L'objet, transparent, retarde la lumière d'une phase $\varphi$, très petite devant 1 rad et de moyenne nulle : positive sur une bosse, négative dans un creux. $\mathcal{E}_0$ : éclairement du fond.}
+  \formule{\mathcal{E}\approx\mathcal{E}_0\,(1+2\,\varphi)}
+  \juste{Une bosse est plus claire que le fond, un creux plus sombre}
+  \faux{Une bosse et un creux sont également clairs, sur fond noir}{C'est la strioscopie, en $\varphi^2$ : le signe est perdu.}
+  \faux{Quand $\varphi$ double, l'éclairement double}{C'est l'écart au fond qui double.}
+  \faux{Une bosse et un creux restent invisibles}{C'est sans la lame de phase : $\abs{\e^{-\jj\varphi}}^2=1$.}
+\end{exercice}
+\begin{exercice}{fourier-filtres}{3}{trou}
+  \enonce{Montage 4f de grandissement $-1$, éclairé par un laser. L'objet est un réseau de pas $a$, à transmittance en amplitude sinusoïdale : trois ordres seulement. On cache l'ordre 0. Pas $i$ des franges de l'image :}
+  \formule{i=\trou}
+  \juste{\frac a2}
+  \faux{a}{C'est avec l'ordre 0, qui bat avec chacun des deux autres.}
+  \faux{2a}{L'écart entre les deux ordres restants a doublé : les franges se resserrent.}
+  \faux{\infty}{Un éclairement uniforme : c'est avec un seul ordre.}
+  \memo{Il reste une amplitude en $\cos\frac{2\pi x}{a}$, donc un éclairement en $\cos^2$.}
+  \indice{Physique/diffraction_montage_4f}
+\end{exercice}
+\begin{exercice}{technique-motif-repete}{3}{sens}
+  \enonce{Mille petits trous ronds identiques, placés au hasard sur un écran, sont éclairés par un laser en incidence normale. À l'infini, hors de la direction centrale, on voit en moyenne …}
+  \juste{la figure d'un seul trou, mille fois plus lumineuse.}
+  \faux{la figure d'un seul trou, un million de fois plus lumineuse.}{Il faudrait les mille ondes en phase : c'est la direction centrale, ou un ordre de réseau.}
+  \faux{des ordres fins, régulièrement espacés.}{Il faudrait des trous régulièrement espacés.}
+  \faux{un éclairement uniforme.}{Le hasard brouille les phases entre les trous. Chacun garde sa tache d'Airy et ses anneaux.}
+\end{exercice}
+\begin{exercice}{diffraction-lentille-fourier}{3}{phrase}
+  \enonce{Un objet transparent, éclairé par un laser en onde plane, est placé avant une lentille bien plus grande que lui. L'écran est dans le plan focal image.}
+  \juste{L'éclairement sur l'écran ne dépend pas de la distance de l'objet à la lentille.}
+  \faux{L'amplitude complexe sur l'écran ne dépend pas de la distance de l'objet à la lentille.}{Il s'y ajoute une phase, qui varie d'un point à l'autre de l'écran. Le module au carré l'efface.}
+  \faux{L'éclairement sur l'écran ne dépend pas de la focale de la lentille.}{La figure grandit avec la focale : $x=\lambda_0\,f'\,u$, avec $u$ fréquence spatiale.}
+  \faux{L'éclairement sur l'écran ne dépend pas de la longueur d'onde du laser.}{La figure grandit avec elle : $x=\lambda_0\,f'\,u$, avec $u$ fréquence spatiale.}
+  \indice{Physique/diffraction_lentille_fourier}
+\end{exercice}

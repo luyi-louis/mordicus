@@ -326,3 +326,53 @@
   \faux{4\cdot10^{12}}{Ce serait $0{,}5\ \mu$W.}
   \memo{$h\nu=1{,}28\cdot10^{-19}$ J, et $\frac{5\cdot10^{-3}}{1{,}28\cdot10^{-19}}=3{,}9\cdot10^{16}$.}
 \end{exercice}
+
+% ---------- compléments : valeurs des fibres, lire une référence (29 décembre 2026)
+\begin{exercice}{fibre-valeurs-silice}{1}{ordre}
+  \enonce{Temps que met une impulsion à $1{,}55\ \mu\mathrm m$ pour parcourir $1\ \mathrm m$ de fibre de silice, à cœur plein.}
+  \juste{4{,}9\ \mathrm{ns}}
+  \faux{3{,}3\ \mathrm{ns}}{C'est dans le vide. Dans la silice, l'indice de groupe est de $1{,}46$.}
+  \faux{4{,}9\ \mu\mathrm s}{C'est pour $1\ \mathrm{km}$.}
+  \faux{4{,}9\ \mathrm{ps}}{C'est pour $1\ \mathrm{mm}$.}
+  \memo{$\frac{n_g\,L}{c}=\frac{1{,}46\times1}{3{,}0\cdot10^8}=4{,}9\ \mathrm{ns}$.}
+\end{exercice}
+\begin{exercice}{fibre-technique-lire}{2}{trou}
+  \enonce{Fibre à saut d'indice marquée « $6/125$, ON $0{,}13$ ». Fréquence normalisée à $1{,}064\ \mu\mathrm m$.}
+  \formule{V=\trou}
+  \juste{2{,}3}
+  \faux{4{,}6}{On a pris $6\ \mu\mathrm m$ pour le rayon du cœur : c'est son diamètre.}
+  \faux{48}{On a pris $125\ \mu\mathrm m$, le diamètre de la gaine.}
+  \faux{1{,}15}{C'est la moitié : $V=\frac{2\pi\,a}{\lambda_0}\,\mathrm{ON}$, avec $a=3\ \mu\mathrm m$. Le $2$ a été oublié.}
+  \memo{$\frac{\pi\times6\times0{,}13}{1{,}064}=2{,}30$. Sous $2{,}405$ : la fibre est monomode.}
+\end{exercice}
+\begin{exercice}{fibre-valeurs-un-micron}{2}{sens}
+  \enonce{Fibre $25/250$, ON $0{,}06$, à $1{,}064\ \mu\mathrm m$ : elle guide quatre modes LP. On l'enroule sur un rayon bien choisi, pour améliorer le faisceau. Par quel effet ?}
+  \juste{Les modes supérieurs fuient bien plus que le fondamental}
+  \faux{Le mode fondamental devient plus large}{Courber la fibre resserre plutôt ce mode, et le pousse vers l'extérieur du virage.}
+  \faux{L'ouverture numérique augmente}{Elle ne dépend que des indices du cœur et de la gaine. Une fibre courbée guide moins bien, pas mieux.}
+  \faux{Les modes supérieurs se changent en mode fondamental}{La courbure ne trie pas ainsi : ils partent dans la gaine, et leur puissance est perdue.}
+  \memo{$V=4{,}4$ : $\mathrm{LP_{01}}$, $\mathrm{LP_{11}}$, $\mathrm{LP_{21}}$ et $\mathrm{LP_{02}}$.}
+\end{exercice}
+\begin{exercice}{fibre-valeurs-speciales}{2}{sens}
+  \enonce{Fibre à cœur creux, rempli d'air. À puissance égale, l'effet Kerr y est au moins mille fois plus faible que dans une fibre standard. Quelle en est la cause principale ?}
+  \juste{L'indice non linéaire de l'air est près de mille fois plus petit que celui de la silice}
+  \faux{Son mode a une aire mille fois plus grande}{Il aurait un diamètre de $0{,}3\ \mathrm{mm}$. Il mesure quelques dizaines de micromètres au plus : l'aire n'est que quelques fois plus grande.}
+  \faux{La lumière y va plus vite et agit moins longtemps}{Elle gagne environ $30\,\%$ de temps, pas un facteur mille.}
+  \faux{La lumière s'y affaiblit bien plus vite}{Les meilleures perdent $0{,}1\ \mathrm{dB\cdot km^{-1}}$, moins que la fibre standard.}
+\end{exercice}
+\begin{exercice}{fibre-valeurs-multimodes}{2}{ordre}
+  \enonce{Fibre OM3 à $850\ \mathrm{nm}$, de bande $2000\ \mathrm{MHz\cdot km}$. Fréquence de modulation maximale sur $100\ \mathrm m$, si seul l'étalement entre modes compte.}
+  \juste{20\ \mathrm{GHz}}
+  \faux{2\ \mathrm{GHz}}{C'est sur $1\ \mathrm{km}$.}
+  \faux{200\ \mathrm{MHz}}{On a multiplié par la longueur. Une fibre plus courte passe des fréquences plus hautes.}
+  \faux{20\ \mathrm{MHz}}{On a divisé par $100$, la longueur en mètres. Il la faut en kilomètres.}
+  \memo{$\frac{2000\ \mathrm{MHz\cdot km}}{0{,}1\ \mathrm{km}}=20\,000\ \mathrm{MHz}$.}
+\end{exercice}
+\begin{exercice}{fibre-valeurs-verres}{2}{sens}
+  \enonce{On veut conduire un laser à $2{,}94\ \mu\mathrm m$ dans quelques mètres de fibre à cœur plein. Quel matériau convient ?}
+  \juste{Un verre fluoré}
+  \faux{La silice pure, sans eau}{Sans eau, le pic de $1{,}38\ \mu\mathrm m$ disparaît. Mais au-delà de $2{,}3\ \mu\mathrm m$, c'est la silice elle-même qui absorbe.}
+  \faux{La silice dopée à l'erbium}{L'erbium émet vers $3\ \mu\mathrm m$ dans certains cristaux et dans les verres fluorés. La silice, elle, absorbe cette lumière.}
+  \faux{Un plastique, le PMMA}{Il sert dans le visible. Ses liaisons entre carbone et hydrogène absorbent l'infrarouge.}
+  \memo{Verre fluoré : transparent jusqu'à $4\ \mu\mathrm m$ environ.}
+\end{exercice}

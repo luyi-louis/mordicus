@@ -508,3 +508,169 @@
   \faux{achromatique}{Achromatique : la même image pour deux couleurs.}
   \faux{aplanétique}{Aplanétique : l'image d'un point reste un point pour les points voisins, dans un plan perpendiculaire à l'axe.}
 \end{exercice}
+
+% ---------- compléments : instruments, œil, aberrations, prisme, mesures de focale (29 décembre 2026)
+\begin{exercice}{instrument-grossissement}{1}{trou}
+  \enonce{Grossissement d'un instrument, image à l'infini. $\alpha$ : angle sous lequel on voit l'objet à l'œil nu. $\alpha'$ : angle à travers l'instrument.}
+  \formule{G=\trou}
+  \juste{\frac{\alpha'}{\alpha}}
+  \faux{\frac{\alpha}{\alpha'}}{C'est l'inverse : un instrument qui grossit donnerait moins de 1.}
+  \faux{\frac{\overline{A'B'}}{\overline{AB}}}{C'est le grandissement $\gamma$, un rapport de tailles. Ici, l'image est à l'infini : il serait infini.}
+  \faux{\alpha'-\alpha}{C'est un angle. Le grossissement est un nombre.}
+  \indice{Physique/optique_lunette}
+\end{exercice}
+\begin{exercice}{instrument-puissance}{2}{ordre}
+  \enonce{Puissance d'un microscope de grossissement commercial $400$, image à l'infini. $d_m=25\ \mathrm{cm}$.}
+  \juste{1\,600\ \delta}
+  \faux{400\ \delta}{C'est le grossissement, un nombre sans unité.}
+  \faux{100\ \delta}{C'est $G\,d_m$ : on a multiplié au lieu de diviser.}
+  \faux{40\ \delta}{C'est la puissance d'un oculaire $\times10$ tout seul.}
+  \memo{$P=\frac{G}{d_m}=\frac{400}{0{,}25}=1\,600\ \delta$ : un détail de $1\ \mu\mathrm m$ est vu sous $1{,}6\cdot10^{-3}\ \mathrm{rad}$.}
+\end{exercice}
+\begin{exercice}{instrument-defauts-oeil}{1}{dessin}
+  \enonce{Œil myope, au repos, sans lunettes, qui regarde une étoile. Le trait épais est la rétine.}
+  \juste{cpl_oeil_myope}
+  \faux{cpl_oeil_normal}{L'image est sur la rétine : c'est un œil normal.}
+  \faux{cpl_oeil_hypermetrope}{Les rayons se croiseraient derrière la rétine : c'est un œil hypermétrope.}
+  \faux{cpl_oeil_diverge}{Les rayons s'écartent : l'œil entier serait divergent. Même hypermétrope, un œil fait converger la lumière.}
+  \memo{L'œil myope est trop convergent, ou trop long. Une lentille divergente recule l'image jusqu'à la rétine.}
+\end{exercice}
+\begin{exercice}{instrument-defauts-oeil}{2}{trou}
+  \enonce{Œil presbyte : au repos, il voit net à l'infini, mais il n'accommode plus que de $1\ \delta$. Verre collé à l'œil. Plus petite vergence du verre pour lire à $25\ \mathrm{cm}$.}
+  \formule{V_{\min}=\trou}
+  \juste{3\ \delta}
+  \faux{4\ \delta}{Il lirait sans accommoder du tout. Cela marche, mais ce n'est pas la plus petite.}
+  \faux{1\ \delta}{Avec son accommodation, cela fait $2\ \delta$ : il lirait à $50\ \mathrm{cm}$, pas plus près.}
+  \faux{-1\ \delta}{C'est le verre d'un myope qui voit net jusqu'à $1\ \mathrm m$.}
+  \memo{$\frac{1}{0{,}25}=4\ \delta$ à fournir, dont $1\ \delta$ par l'œil.}
+\end{exercice}
+\begin{exercice}{optique-aberrations}{1}{dessin}
+  \enonce{Image d'un quadrillage à mailles carrées, par un objectif qui a une distorsion en barillet.}
+  \juste{cpl_dist_barillet}
+  \faux{cpl_dist_coussinet}{Les côtés se creusent : c'est la distorsion en coussinet. Le grandissement augmente vers les bords.}
+  \faux{cpl_dist_aucune}{Aucune distorsion : le grandissement est le même partout.}
+  \faux{cpl_dist_perspective}{Les droites restent droites. C'est la perspective d'un appareil penché, pas un défaut de l'objectif.}
+  \memo{En barillet, le grandissement diminue du centre vers les bords.}
+\end{exercice}
+\begin{exercice}{optique-aberrations}{2}{nom}
+  \enonce{Lumière d'une seule couleur, faisceau parallèle à l'axe de la lentille. Quel défaut voit-on ?}
+  \dessin{cpl_aberration_spherique}
+  \juste{L'aberration sphérique}
+  \faux{L'aberration chromatique}{Il faut deux couleurs au moins : le bleu converge avant le rouge.}
+  \faux{La coma}{Elle naît d'un faisceau incliné sur l'axe : l'image d'un point prend une queue, comme une comète.}
+  \faux{La distorsion}{Elle déforme l'image d'un objet étendu, sans la rendre floue. Ici, l'objet est un seul point, à l'infini.}
+  \memo{Les rayons du bord se croisent avant ceux du centre.}
+\end{exercice}
+\begin{exercice}{optique-caustique}{1}{sens}
+  \enonce{Une lampe éclaire de côté une tasse de café, ronde et brillante. À la surface du café, une ligne lumineuse courbe dessine une pointe. Qu'est-ce que c'est ?}
+  \juste{L'enveloppe des rayons réfléchis par la paroi}
+  \faux{L'image nette de la lampe}{La lampe éclaire une grande part de la paroi, loin des conditions de Gauss : il n'y a pas d'image nette.}
+  \faux{Une frange d'interférences}{Les rayons suffisent à l'expliquer. Des franges seraient bien plus fines, et brouillées par une lampe ordinaire.}
+  \faux{L'ombre du bord de la tasse}{Une ombre est une zone sans lumière. Ici, la lumière se concentre.}
+\end{exercice}
+\begin{exercice}{focometrie-autocollimation}{2}{sens}
+  \enonce{Autocollimation réglée : l'image est nette, dans le plan de l'objet. On écarte de quelques centimètres le miroir de la lentille, sans l'incliner. Conditions de Gauss. Que devient l'image ?}
+  \juste{Elle reste nette, au même endroit, de même taille}
+  \faux{Elle devient floue}{Entre la lentille et le miroir, la lumière venue d'un point est un faisceau parallèle : la distance n'y change rien.}
+  \faux{Elle recule de deux fois le déplacement du miroir}{C'est vrai d'un miroir plan seul, sans la lentille.}
+  \faux{Elle reste nette, mais elle grandit}{$\gamma=-1$, où que soit le miroir : la même lentille sert à l'aller et au retour.}
+  \memo{Seul le champ diminue : quelques rayons inclinés manquent le miroir ou la lentille.}
+\end{exercice}
+\begin{exercice}{focometrie-silbermann}{1}{trou}
+  \enonce{Méthode de Silbermann, lentille mince : sur l'écran, l'image est renversée et de même taille que l'objet. $D$ sépare l'objet de l'écran.}
+  \formule{f'=\trou}
+  \juste{\frac D4}
+  \faux{\frac D2}{C'est la distance de la lentille à l'objet, et à l'écran : $2f'$.}
+  \faux{D}{C'est la longueur du montage entier, $4f'$.}
+  \faux{4D}{La focale serait plus longue que le montage. C'est l'inverse : $D=4f'$.}
+\end{exercice}
+\begin{exercice}{focometrie-badal}{3}{erreur}
+  \enonce{Méthode de Badal. La lentille $L_2$, convergente, de focale $f_2'$, concentre un faisceau parallèle en son foyer. On ajoute la lentille inconnue, divergente, de focale $f'$, dans le plan focal objet de $L_2$ : le point de convergence s'éloigne de $L_2$, d'une distance $d>0$. Lentilles minces, dans l'air.}
+  \juste{f'=-\frac{f_2'^{\,2}}{d}}
+  \faux{f'=\frac{f_2'^{\,2}}{d}}{La lentille inconnue est divergente : $f'<0$.}
+  \faux{f'=-\frac{d^2}{f_2'}}{Une lentille peu divergente, de grande focale, déplace peu l'image : $d$ est au dénominateur.}
+  \faux{f'=-\frac{f_2'}{d}}{C'est un nombre, pas une longueur.}
+  \faux[2]{f'=\frac{d^2}{f_2'}}{Le signe est celui d'une lentille convergente, et $d$ devrait être au dénominateur.}
+  \indice{cpl_badal}
+\end{exercice}
+\begin{exercice}{miroir-rotation}{2}{sens}
+  \enonce{Deux miroirs plans perpendiculaires. Un rayon se réfléchit une fois sur chacun, dans un plan perpendiculaire à leur arête. On tourne l'ensemble de $10^\circ$ autour de l'arête, et le rayon touche encore les deux. De combien tourne le rayon qui ressort ?}
+  \juste{De rien : il repart toujours parallèle au rayon incident}
+  \faux{De $10^\circ$, comme les miroirs}{La déviation ne dépend que de l'angle entre les deux miroirs : $2\times90^\circ=180^\circ$.}
+  \faux{De $20^\circ$, le double}{C'est vrai d'un seul miroir.}
+  \faux{De $40^\circ$, le double pour chaque miroir}{Les deux effets ne s'ajoutent pas : ils se compensent.}
+  \memo{Un catadioptre de vélo fait de même dans l'espace, avec trois miroirs.}
+\end{exercice}
+\begin{exercice}{miroir-champ}{1}{sens}
+  \enonce{Petit miroir plan, au mur : on s'y voit de la tête à la ceinture. On recule, toujours debout. Que voit-on de soi ?}
+  \juste{Toujours de la tête à la ceinture}
+  \faux{Jusqu'aux pieds, si l'on recule assez}{L'image recule autant que nous. Pour se voir en entier, il faut un miroir haut de la moitié de sa taille, à toute distance.}
+  \faux{De moins en moins}{C'est vrai du mur derrière soi, qui, lui, ne recule pas.}
+  \faux{Tout, en plus petit}{L'image paraît plus petite, mais le miroir aussi, dans le même rapport.}
+\end{exercice}
+\begin{exercice}{technique-minimum-deviation}{2}{sens}
+  \enonce{Au goniomètre, on suit une raie à travers un prisme. On tourne le prisme toujours dans le même sens. À quoi reconnaît-on le minimum de déviation ?}
+  \juste{La raie s'arrête, puis repart dans l'autre sens}
+  \faux{La raie disparaît}{C'est la réflexion totale sur la seconde face. Juste avant, la déviation est la plus grande.}
+  \faux{La raie arrive dans l'axe du collimateur}{La déviation serait nulle : il faudrait retirer le prisme.}
+  \faux{Toutes les raies de la lampe se rejoignent}{La dispersion ne s'annule pas au minimum : chaque raie a le sien.}
+  \indice{ind_prisme_minimum}
+\end{exercice}
+\begin{exercice}{technique-petits-angles-prisme}{2}{trou}
+  \enonce{Prisme de verre, $n=\frac32$, de petit angle $A$, plongé dans l'eau, d'indice $\frac43$. Faible incidence.}
+  \formule{D\approx\trou}
+  \juste{\frac A8}
+  \faux{\frac A2}{C'est dans l'air. Dans l'eau, seul compte l'indice relatif, $\frac98$.}
+  \faux{\frac A6}{C'est la différence des deux indices. Il faut leur rapport, moins 1.}
+  \faux{\frac{9A}{8}}{C'est $i_1+i_2$. La déviation retire $A$.}
+  \memo{$\left(\frac{3/2}{4/3}-1\right)A=\frac A8$ : quatre fois moins que dans l'air.}
+  \indice{ind_prisme_petit}
+\end{exercice}
+\begin{exercice}{technique-image-deux-lentilles}{2}{trou}
+  \enonce{Une première lentille ferait converger la lumière en $A_1$. Avant ce point, on place une lentille mince de centre $O_2$ : $f_2'=3\ \mathrm{cm}$ et $\overline{O_2A_1}=+6\ \mathrm{cm}$.}
+  \formule{\overline{O_2A'}=\trou}
+  \juste{2\ \mathrm{cm}}
+  \faux{6\ \mathrm{cm}}{C'est pour un objet réel, $6\ \mathrm{cm}$ avant la lentille. Ici, $A_1$ est après elle : objet virtuel.}
+  \faux{3\ \mathrm{cm}}{C'est pour un objet à l'infini. Ici, la lumière converge déjà : l'image est plus près.}
+  \faux{-6\ \mathrm{cm}}{C'est pour une lentille divergente, $f_2'=-3\ \mathrm{cm}$.}
+  \memo{$\frac{1}{\overline{O_2A'}}=\frac13+\frac16=\frac12$, en $\mathrm{cm^{-1}}$.}
+  \indice{cpl_objet_virtuel}
+\end{exercice}
+\begin{exercice}{optique-foyers-secondaires}{2}{ordre}
+  \enonce{Photo de la Lune, de diamètre apparent $0{,}5^\circ$, avec un objectif de focale $50\ \mathrm{mm}$. Diamètre de son image sur le capteur.}
+  \juste{0{,}44\ \mathrm{mm}}
+  \faux{4{,}4\ \mathrm{mm}}{Il faudrait une focale de $500\ \mathrm{mm}$.}
+  \faux{44\ \mu\mathrm m}{Il faudrait une focale de $5\ \mathrm{mm}$, comme dans un téléphone.}
+  \faux{36\ \mathrm{mm}}{C'est la largeur d'un capteur « plein format », qui voit $40^\circ$ avec cet objectif.}
+  \memo{$f'\,\alpha=50\ \mathrm{mm}\times8{,}7\cdot10^{-3}=0{,}44\ \mathrm{mm}$ : d'où ces Lunes minuscules sur les photos.}
+\end{exercice}
+\begin{exercice}{instrument-grossissements}{2}{sens}
+  \enonce{On remplace l'oculaire convergent d'une lunette par un oculaire divergent, de même focale en valeur absolue. Les deux lunettes sont réglées à l'infini. Qu'est-ce qui change ?}
+  \juste{L'image devient droite, et la lunette est plus courte}
+  \faux{L'image devient droite, et la lunette est plus longue}{La longueur est $f_1'+f_2'$, avec $f_2'<0$.}
+  \faux{L'image reste renversée, et la lunette est plus courte}{$G=-\frac{f_1'}{f_2'}$ devient positif : l'image se redresse.}
+  \faux{L'image devient droite, et elle est moins grossie}{$\abs G$ ne change pas : c'est le même rapport de focales.}
+  \memo{C'est la lunette de Galilée, et les jumelles de théâtre.}
+\end{exercice}
+\begin{exercice}{optique-foyers}{1}{phrase}
+  \enonce{Lentille mince convergente dans l'air, traversée de gauche à droite. $F$ est à gauche, $F'$ à droite. Objet réel ou virtuel, sur l'axe.}
+  \juste{Un objet placé au foyer objet a son image à l'infini.}
+  \faux{Un objet placé au foyer image a son image à l'infini.}{$F'$ est l'image d'un objet à l'infini : le chemin inverse. Un objet virtuel placé en $F'$ a son image à $\frac{f'}{2}$ de la lentille.}
+  \faux{Un objet placé au foyer objet a son image au foyer image.}{$F$ et $F'$ ne sont pas conjugués : l'image de $F$ est à l'infini.}
+  \faux{Un objet placé au centre optique a son image à l'infini.}{Le centre optique est sa propre image.}
+\end{exercice}
+\begin{exercice}{optique-fermat}{1}{sens}
+  \enonce{Un maître-nageur court sur le sable plus vite qu'il ne nage. Un baigneur l'appelle, au large et plus loin le long de la plage. Quel trajet est le plus rapide ?}
+  \juste{Entrer dans l'eau entre la ligne droite et le point en face du baigneur}
+  \faux{Suivre la ligne droite}{C'est le plus court, pas le plus rapide. Il faudrait courir et nager à la même vitesse.}
+  \faux{Entrer dans l'eau juste en face du baigneur}{La nage est la plus courte possible, mais la course est trop longue. Il faudrait courir infiniment vite.}
+  \faux{Entrer dans l'eau plus tôt que par la ligne droite}{Ce serait bon s'il nageait plus vite qu'il ne court.}
+  \memo{La lumière fait de même à la surface de l'eau : principe de Fermat, $\frac{\sin i_1}{v_1}=\frac{\sin i_2}{v_2}$.}
+\end{exercice}
+\begin{exercice}{optique-fermat}{2}{analogie}
+  \enonce{Pour arriver au plus vite, un maître-nageur court sur le sable, puis nage. Son trajet se brise au bord de l'eau, comme un rayon qui change de milieu. À quoi répond l'indice d'un milieu ?}
+  \juste{À l'inverse de sa vitesse dans ce milieu}
+  \faux{À sa vitesse dans ce milieu}{Un grand indice ralentit la lumière : $v=\frac cn$.}
+  \faux{À la distance qu'il parcourt dans ce milieu}{Elle répond à la longueur du rayon, $s$.}
+  \faux{Au temps qu'il passe dans ce milieu}{Il répond au chemin optique, $n\,s$, qui vaut $c$ fois ce temps.}
+\end{exercice}
