@@ -77,7 +77,7 @@ function body(s) {
   const close = () => { flushFormulas(); if (rows) out += `<div class="values">${rows}</div>`; if (lines) out += `<table class="lines">${head}<tbody>${lines}</tbody></table>`; rows = lines = head = ""; };
   for (const b of s.b) switch (b[0]) {
     case "v": rows += `<span>${b[1]}</span><span>\\(${b[2]}\\)</span><span>\\(${b[3]}\\)</span>`; break;
-    case "h": close(); head = `<thead><tr><th>${b[1]}</th><th>${b[2]}</th></tr></thead>`; break;
+    case "h": close(); head = `<thead><tr><th>${b[1]}</th><th>${b[2]}${b[3] ? `<p class="cond">${b[3]}</p>` : ""}</th></tr></thead>`; break;
     case "l": lines += `<tr id="l-${s.id}-${n++}"><td${b[2] ? ` aria-label="${text(b[1])}">\\(\\displaystyle ${b[2]}\\)` : ` class="name">${b[1]}`}</td><td><div class="cell formula">${b[3].map(t => `<span>\\(\\displaystyle ${t}\\)</span>`).join("")}</div>${b[4] ? `<p class="cond">${b[4]}</p>` : ""}</td></tr>`; break;
     case "f": if (rows || lines) close(); b[1].forEach((p, i) => i && /^\\(Rightarrow|Leftrightarrow|Longrightarrow|iff)/.test(p) ? formulas.at(-1).push(p) : formulas.push([p])); break;
     default: close(); out += block(b);

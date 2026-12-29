@@ -183,6 +183,7 @@ def draw(job):
 
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()).strip("-")
 
+PLAIN = {"Remarque", "Précision", "Condition", "Conditions", "Détail", "Où"}  # third column titles that say nothing more than the grey line itself
 PICTURED, WORDED = ("dessin", "graphe"), ("mot", "nom", "sens", "analogie", "equation", "phrase")  # kinds of exercises answered by a picture, by words; the others by a formula
 def lessons(source, sheets):
     """The learning mode: Exercices/ of the sheets project, read by its own tool, which refuses what the page could not show."""
@@ -220,7 +221,7 @@ def main():
             if k == "formule": g = grid(b["tex"]); blocks.append(["g", *g] if g else ["f", pieces(b["tex"])])
             elif k == "dessin": blocks.append(["d", b["nom"]]); names.append(b["nom"])
             elif k == "valeur": blocks.append(["v", rich(b["nom"], w), html.escape(b["symbole"], quote=False), html.escape(b["valeur"] + (r"\;\mathrm{" + b["unite"] + "}" if b["unite"] else ""), quote=False)])
-            elif k == "colonnes": blocks.append(["h", *(rich(x, w) for x in b["titres"][:2])])
+            elif k == "colonnes": third = b["titres"][2].strip(); blocks.append(["h", *(rich(x, w) for x in b["titres"][:2]), *([rich(third, w)] if third and third not in PLAIN else [])])
             elif k == "ligne": blocks.append(["l", rich(b["nom"], w), html.escape(b["gauche"], quote=False), pieces(b["droite"]), rich(b["condition"], w)])
             else: blocks.append([{"texte": "t", "condition": "c", "avec": "a"}[k], rich(b["tex"], w)])
         out.append({"id": s["id"], "n": rich(s["nom"], w), "m": s["matiere"], "s": s["section"], "f": s["formulaire"], "r": rich(s["rubrique"], w), "k": s["motscles"], "t": s["nature"], "lv": s.get("niveau", ""), "v": s["voir"], "b": blocks})
