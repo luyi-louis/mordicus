@@ -29,7 +29,7 @@ import java.io.IOException
 private const val ORIGIN = "https://formulaire.invalid/"
 
 /** One screen: the packaged page. It is served from the assets under a name that exists nowhere, and nothing else is ever loaded. */
-class MainActivity : Activity() {
+open class MainActivity : Activity() {
     private lateinit var page: WebView
     private lateinit var frame: FrameLayout
     private var paper = Color.WHITE
@@ -46,9 +46,7 @@ class MainActivity : Activity() {
             settings.allowContentAccess = false
             settings.textZoom = (100 * resources.configuration.fontScale).toInt()
             webViewClient = PackagedPage()
-            webChromeClient = object : WebChromeClient() {
-                override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) paintBars(title.endsWith("dark")) }
-            }
+            webChromeClient = Bars()
         }
         frame.addView(page)
         setContentView(frame)
@@ -62,7 +60,16 @@ class MainActivity : Activity() {
             } else insets
         }
         if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, ::goBack)
+        prepare(page)
         if (state == null || page.restoreState(state) == null) page.loadUrl(ORIGIN + "index.html")
+    }
+
+    /** Called once, before the page is loaded. */
+    protected open fun prepare(page: WebView) {}
+
+    /** The page tells its theme through its title. */
+    protected open inner class Bars : WebChromeClient() {
+        override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) paintBars(title.endsWith("dark")) }
     }
 
     override fun onSaveInstanceState(state: Bundle) { super.onSaveInstanceState(state); page.saveState(state) }

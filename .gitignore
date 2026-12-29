@@ -1,6 +1,7 @@
 # built, or kept on the author's computer
 private/
 sandbox/
+admin/
 AGENTS.md
 CLAUDE.md
 .claude/
