@@ -39,14 +39,15 @@ const split = (list, key) => { const m = new Map(); for (const a of list) { cons
 const weakness = list => { const { asked, good } = sumUp(list); return (asked - good + 1) / (asked + 2); };
 const weak = list => [...split(list, x => `${owner.get(x).n}\n${partOf(x)}`)].map(([k, l]) => ({ chapter: k.split("\n")[0], part: k.split("\n")[1], ...sumUp(l), rank: weakness(l) })).filter(p => p.asked > 2 && p.good < .8 * p.asked).sort((a, b) => b.rank - a.rank);
 
-/* Training: ten questions, the errors not put right first, then the parts where they are frequent */
+/* Training: ten questions, up to seven errors not put right, whatever the size of the bank, then the parts where errors are frequent */
 function drill(what, a, b) {
   const list = answers(true), last = latest(list), all = [...owner.keys()];
   if (what === "past") { const s = PAST.all().find(s => s.d === Number(a)); return s ? unfold(s).filter(a => a.mark === 0).map(a => a.x) : []; }
   if (what === "faults") return shuffled(unsolved(answers()).map(a => a.x)).slice(0, 10); // those of the period shown
   const own = all.filter(x => what === "weak" || (what === "kind" ? family(x) === a : what === "effort" ? String(x.n) === a : owner.get(x).n === a && (!b || partOf(x) === b))), efforts = new Set(list.map(a => a.x.n)), parts = new Map([...split(list, x => owner.get(x).n + partOf(x))].map(([k, l]) => [k, weakness(l)]));
   const near = own.filter(x => what === "effort" || !efforts.size || efforts.has(x.n)), weight = x => { const l = last.get(x); return (l ? l.mark === 0 ? 8 : l.mark < 1 ? 2 : .3 : 1) * (parts.get(owner.get(x).n + partOf(x)) ?? .3); };
-  return (near.length ? near : own).map(x => [Math.random() ** (1 / weight(x)), x]).sort((a, b) => b[0] - a[0]).slice(0, 10).map(p => p[1]); // drawn without putting back, each in proportion to its weight
+  const pool = near.length ? near : own, draw = (l, n) => l.map(x => [Math.random() ** (1 / weight(x)), x]).sort((a, b) => b[0] - a[0]).slice(0, n).map(p => p[1]); // drawn without putting back, each in proportion to its weight
+  const missed = draw(pool.filter(x => last.get(x)?.mark === 0), 7); return shuffled([...missed, ...draw(pool.filter(x => !missed.includes(x)), 10 - missed.length)]);
 }
 
 /* Pieces of page */
