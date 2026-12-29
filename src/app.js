@@ -36,6 +36,7 @@ async function flush() {
     const batch = [...waiting].slice(0, 6); batch.forEach(n => waiting.delete(n));
     await Promise.all(batch.flatMap(n => [...n.querySelectorAll("[data-drawing]:empty")].map(picture)));
     try { await MathJax.typesetPromise(batch); } catch (error) { console.error(error); }
+    MathJax.typesetClear(batch); // otherwise MathJax holds on to every formula ever drawn, closed screens included, and goes through them all again each time
     batch.forEach(n => { n.dataset.drawn = "1"; n.querySelectorAll("mjx-container>svg").forEach(inEm); n.querySelectorAll(FITTED).forEach(fit); });
     await new Promise(requestAnimationFrame);
   }
