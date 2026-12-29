@@ -8,8 +8,8 @@ android {
         applicationId = "fr.labtools.formulaire"
         minSdk = 26
         targetSdk = 36
-        versionCode = 31
-        versionName = "0.17.0"
+        versionCode = 32
+        versionName = "0.17.1"
     }
     // The page is packaged as it stands in ../src: one copy, nothing to keep in step.
     sourceSets["main"].assets.directories.add(rootDir.parentFile.resolve("src").path)
