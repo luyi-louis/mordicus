@@ -59,7 +59,9 @@ def fiches(t, f, M):
             elif y[1] == "nature": d["nature"] = a[0]
             elif y[1] == "niveau": d["niveau"] = a[0]
             elif y[1] == "voir": d["voir"] = [z.strip() for z in a[0].split(",") if z.strip()]
-            elif y[1] == "colonnes": blocs.append({"type": "colonnes", "titres": a})
+            elif y[1] == "colonnes":
+                blocs.append({"type": "colonnes", "titres": a})
+                if not a[1].strip(): fautes.append(f"{ou} : deuxième colonne sans titre, la question de cours ne dirait pas ce qu'elle attend")
             elif y[1] == "ligne":
                 if not any(b["type"] == "colonnes" for b in blocs): fautes.append(f"{ou} : \\ligne sans \\colonnes avant")
                 if a[3].strip() and not next((b["titres"][2].strip() for b in reversed(blocs) if b["type"] == "colonnes"), "-"): fautes.append(f"{ou} : troisième colonne sans titre, sa remarque « {a[3][:30]} » ne s'imprime pas")
