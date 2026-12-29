@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file: data:">
 <title>Mordicus</title>
 <link rel="stylesheet" href="app.css">
 <script src="boot.js"></script>
@@ -27,6 +27,7 @@
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Agrandissement" hidden><div id="zoomed"></div><button id="close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="album" hidden><button id="before" aria-label="Graphe précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><p id="which" role="status"></p><button id="choose">Choisir ce graphe</button></div><button id="after" aria-label="Graphe suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <script src="content/content.js"></script>
 <script src="history.js"></script>
+<script src="day.js"></script>
 <script src="app.js"></script>
 <script src="vendor/tex-svg-full.js" async></script>
 </body>

@@ -245,7 +245,7 @@ function series(view, lesson, n, kind, drill) { // ten questions at most, each e
       prize += `<p class="score"><b>${points(good)}</b> sur ${list.length}</p>${drawn ? surface(drawn) : ""}${drawn?.by === "chapitre" ? "" : `<div class="parts">${parts.map(m => `<p><span>${m.name}</span><span class="count">${points(m.good)} sur ${m.asked}</span></p>`).join("")}</div>`}`;
     }
     const sheets = [...new Set(missed.map(x => x.f))].filter(id => byId.has(id));
-    render(`${prize || `<p class="score"><b>${points(good)}</b> sur ${list.length}</p>`}${contest && missed.length ? row(link("past", sitting.d), "Les erreurs en détail", "Réponse donnée, bonne réponse", missed.length) : ""}${sheets.length ? `<h2>À revoir</h2>${sheets.map(id => row(link("x", id), byId.get(id).n)).join("")}` : ""}<div class="ends">${missed.length ? `<button class="go" data-again="missed">Reprendre les ${many(missed.length, "erreur").replace(/^1\s.*/, "erreurs")}</button>` : ""}<button class="go" data-again="all">${drill?.again ?? (lesson ? "Nouvelle série" : "Nouveau concours")}</button></div>`);
+    render(`${prize || `<p class="score"><b>${points(good)}</b> sur ${list.length}</p>`}${contest && missed.length ? row(link("past", sitting.d), "Les erreurs en détail", "Réponse donnée, bonne réponse", missed.length) : ""}${sheets.length ? `<h2>À revoir</h2>${sheets.map(id => row(link("x", id), byId.get(id).n)).join("")}` : ""}<div class="ends">${missed.length ? `<button class="go" data-again="missed">Reprendre les ${many(missed.length, "erreur").replace(/^1\s.*/, "erreurs")}</button>` : ""}${!drill || drill.draw().length ? `<button class="go" data-again="all">${drill?.again ?? (lesson ? "Nouvelle série" : "Nouveau concours")}</button>` : `<a class="go" href="#/analysis">Analyse</a>`}</div>`); // no error left: nothing to begin again
   };
   view.addEventListener("click", e => {
     const again = e.target.closest("[data-again]"); if (again) { start(again.dataset.again === "missed" ? missed : undefined); return; }
@@ -256,7 +256,7 @@ function series(view, lesson, n, kind, drill) { // ten questions at most, each e
     reply(Number(b.dataset.answer), buttons);
   });
   const reply = (chosen, buttons) => {
-    const q = own, good = q.options[chosen].ok; if (!good) missed.push(q.x); else if (q.helped) helped.push(q.x); sitting.a.push(PAST.answer(q, chosen)); PAST.write(sitting); view.querySelector("[data-hint]")?.remove();
+    const q = own, good = q.options[chosen].ok; if (!good) missed.push(q.x); else if (q.helped) helped.push(q.x); sitting.a.push(PAST.answer(q, chosen, sitting)); PAST.write(sitting); view.querySelector("[data-hint]")?.remove();
     streak = good ? 0 : streak + 1; const line = good ? (Math.random() < .25 ? remark("juste") : "") : q.x.p ?? remark(q.helped ? "indice" : streak % 3 ? CASES[q.x.t] ?? q.x.t : "serie");
     buttons.forEach((c, i) => { c.disabled = !("look" in c.dataset); const ok = q.options[i].ok; if (ok || i === chosen) { c.dataset.state = ok ? "right" : "wrong"; c.insertAdjacentHTML("beforeend", ok ? MARK.yes : MARK.no); c.setAttribute("aria-label", ok ? "Bonne réponse" : "Ta réponse, fausse"); } });
     if (q.x.s?.includes("\\trou")) { const g = view.querySelector(".given>span"); g.innerHTML = maths(q.x.s.replace("\\trou", `{${q.x.r}}`)); }
@@ -278,7 +278,7 @@ const OTHERS = [ // « Du même auteur »: name, what it is, its public page if 
   ["TikZ drawing bank", "Plus de 3 000 dessins en LaTeX, à reprendre librement.", "tikz-drawing-bank"]];
 const screens = {
   ""() {
-    let html = levels(); const all = listed(), off = struck("noShelves").size;
+    let html = DAY.card() + levels(); const all = listed(), off = struck("noShelves").size;
     const parts = Object.entries(DATA.sections).map(([subject, sections]) => [subject, all.filter(s => s.m === subject).length, sections.map(x => { const n = all.filter(s => s.m === subject && s.s === x).length; return n ? row(link("s", subject, x), x, "", n) : ""; }).join("")]);
     parts.push(["Par nature", all.filter(s => KINDS.some(([kind]) => kind === s.t)).length, KINDS.map(([kind, name]) => { const n = all.filter(s => s.t === kind).length; return n ? row(link("n", kind), name, "", n) : ""; }).join("")]);
     html += fold(parts.filter(p => p[1]), false) + row("#/shelves", "Ce qui s’affiche", "", off ? many(off, "masquée") : ""); // one panel per subject, folded
@@ -362,9 +362,10 @@ const screens = {
     return { title: `${lesson ? name : "Concours"}, ${EFFORT.find(([v]) => v === n)[1].toLowerCase()}`, html: "", ready(view) { series(view, lesson, n, kind); } };
   },
   settings() {
-    const choice = (name, legend, options) => `<fieldset><legend>${legend}</legend>${options.map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"${String(store.get(name, options[0][2])) === String(v) ? " checked" : ""}>${l}</label>`).join("")}</fieldset>`;
+    const now = (name, options) => { const v = String(store.get(name, options[0][2])); return options.some(o => String(o[0]) === v) ? v : String(options[0][2]); }, choice = (name, legend, options) => `<fieldset><legend>${legend}</legend>${options.map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"${now(name, options) === String(v) ? " checked" : ""}>${l}</label>`).join("")}</fieldset>`;
     const count = PAST.all().reduce((n, s) => n + s.a.length, 0);
     return { title: "Paramètres", html: `<div style="height:16px"></div>` + choice("theme", "Thème", [["auto", "Système", "auto"], ["light", "Clair"], ["dark", "Sombre"]]) + choice("size", "Taille du texte", [[1, "Normale", 1], [1.15, "Grande"], [1.3, "Très grande"]])
+      + (DAY.bank.length ? choice("picture", "Image du jour", DAY.themes) + row("#/days", "Toutes les images", "", DAY.bank.length) : "")
       + `<h2>Profil</h2>${row("#/start", WHO.find(([v]) => v === (teacher() ? "teacher" : "pupil"))[1], `${LEVELS.find(([v]) => v === level())[1].replace("Tout", "Tous niveaux")}, ${many(Object.entries(DATA.sections).filter(([m, l]) => l.some(s => !struck("noShelves").has(shelf(m, s)))).length, "matière")}`)}`
       + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
       + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`
@@ -375,7 +376,7 @@ const screens = {
           if (!b.dataset.erase) { b.dataset.erase = "sure"; b.textContent = "Toucher encore : scores, orientations et erreurs effacés"; return; }
           for (const k of ["past", "schools", "best"]) store.set(k, undefined); for (const [a, k] of [...kept]) if (k !== current) { k.node.remove(); kept.delete(a); } Object.assign(visited, ROOT); show(); }); } };
   },
-  ...HISTORY,
+  ...HISTORY, ...DAY.screens,
 };
 
 function met() { // the end of the first screen: the contest starts from the same choices, unless it has already been composed
@@ -388,22 +389,23 @@ function met() { // the end of the first screen: the contest starts from the sam
 /* Navigation: a screen left forwards is kept, so that coming back finds it as it was. */
 const kept = new Map(); let current = null;
 /* Five tabs at the bottom, as in Vers sans blason. A tab comes back where it was left, a series half-way included; touched again, it returns to its first screen. A sheet, a chapter's formulas, a drill belong to the tab they were opened from. */
-const HOME = { "": "sheets", s: "sheets", n: "sheets", favourites: "favourites", search: "sheets", learn: "contest", lesson: "contest", lines: "contest", course: "contest", questions: "contest", start: "settings", analysis: "analysis", settings: "settings" }, ROOT = { sheets: "", favourites: "favourites", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets";
+const HOME = { "": "sheets", s: "sheets", n: "sheets", favourites: "favourites", search: "sheets", learn: "contest", lesson: "contest", lines: "contest", course: "contest", questions: "contest", start: "settings", analysis: "analysis", kind: "analysis", effort: "analysis", faults: "analysis", settings: "settings" }, ROOT = { sheets: "", favourites: "favourites", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets";
 const refit = () => kept.forEach(k => { k.width = 0; if (k === current) settle(k); });
 function settle(k) { if (k.width !== k.node.clientWidth) { k.width = k.node.clientWidth; k.node.querySelectorAll(FITTED).forEach(fit); } } // a screen kept while the phone was turned
 function show() {
   const address = location.hash.replace(/^#\/?/, ""), [name, ...parts] = address.split("/").map(decodeURIComponent);
   if (current) { current.top = current.node.scrollTop; current.node.hidden = true; }
   document.body.classList.toggle("meeting", name === "start" && !store.get("met", false));
-  const live = ["", "start", "course", "shelves", "lines", "favourites", "learn", "analysis", "settings"].includes(name) || address === "past"; let view = live ? null : kept.get(address);
+  const live = ["", "start", "course", "shelves", "lines", "favourites", "learn", "analysis", "kind", "effort", "faults", "day", "days", "settings"].includes(name) || address === "past"; let view = live ? null : kept.get(address);
   if (!view) {
     const top = kept.get(address)?.top ?? 0; kept.get(address)?.node.remove();
     const screen = (Object.hasOwn(screens, name) ? screens[name] : screens[""])(...parts), node = document.createElement("div");
-    node.className = "view"; node.innerHTML = screen.html; views.append(node); view = { screen, node, top, tab: kept.get(address)?.tab, resumed: kept.get(address)?.resumed }; kept.delete(address); kept.set(address, view);
+    node.className = "view"; node.innerHTML = screen.html; views.append(node); view = { screen, node, top, tab: kept.get(address)?.tab, resumed: kept.get(address)?.resumed, day: DAY.number }; kept.delete(address); kept.set(address, view);
     screen.ready?.(node); draw(node);
     if (kept.size > 8) { const [old, v] = [...kept].find(([k, v]) => v !== view && v !== current && k !== "search" && !Object.values(visited).includes(k)) ?? []; if (v) { v.node.remove(); kept.delete(old); } }
   }
-  tab = view.tab = HOME[name] ?? view.tab ?? tab; visited[tab] = address; $("tabs").querySelectorAll("a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  tab = view.tab = HOME[name] ?? view.tab ?? tab; visited[tab] = address; for (const t in visited) if (t !== tab && visited[t] === address) visited[t] = ROOT[t]; // an address belongs to one tab only: otherwise the other tab would lead to where one already is
+  $("tabs").querySelectorAll("a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   view.node.hidden = false; settle(view); view.node.scrollTop = view.top; current = view;
   view.node.querySelectorAll("[data-star]").forEach(b => b.setAttribute("aria-pressed", favourites.has(b.dataset.star)));
   $("title").textContent = view.screen.title; $("back").hidden = address === ROOT[tab] || document.body.classList.contains("meeting"); $("search").hidden = name === "search" || tab !== "sheets"; $("hide").hidden = !view.screen.study;
@@ -437,7 +439,7 @@ views.addEventListener("click", e => {
   const all = e.target.closest("[data-fold]"); if (all) { const parts = [...current.node.querySelectorAll(".part")], open = !parts.every(p => p.open); parts.forEach(p => { p.open = open; }); return; }
   const cell = e.target.closest(".hiding .lines tr:not(.shown)"); if (cell) { cell.classList.add("shown"); return; }
   const covered = e.target.closest(".hiding .sheet:not(.shown):not(:has(.lines))>.body"); if (covered) { covered.parentNode.classList.add("shown"); return; }
-  const big = e.target.closest(".drawing,.formula>span"); if (big?.querySelector("svg")) openZoom(big.querySelector("svg"));
+  const big = e.target.closest(".drawing,.formula>span,[data-picture]"), shown = big?.querySelector("svg,img"); if (shown) openZoom(shown);
 });
 
 views.addEventListener("change", e => { // the contest's sections, one by one or a whole subject
@@ -462,7 +464,7 @@ function whole() { // the drawing whole, as large as the screen allows, upright 
   zoomed.firstElementChild.style.cssText = `width:${size[0]}px;height:${size[1]}px;max-height:none`; home = { x: (W - size[0]) / 2, y: (H - size[1]) / 2, k: 1 }; tap = null; setPlace(home);
 }
 function placeCopy(svg) {
-  opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = [r.width, r.height];
+  opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = svg.naturalWidth ? [svg.naturalWidth, svg.naturalHeight] : [r.width, r.height];
   zoomed.replaceChildren(copy); whole();
 }
 function openZoom(svg) { $("zoom").hidden = false; $("album").hidden = !album; placeCopy(svg); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, ""); }

@@ -209,6 +209,37 @@ def remarks(source):
     p = source / "donnees/colleurs.json"
     return {k: [html.escape(x, quote=False) for x in v] for k, v in json.loads(p.read_text(encoding="utf-8")).items()} if p.exists() else {}
 
+FREE = {"Apache 2.0", "CC BY 3.0", "CC BY 4.0", "CC0", "Domaine public"}  # a public application: naming the source is not enough, the licence must allow the copy
+def webp_size(b):
+    kind = b[12:16]; n = lambda i, k: int.from_bytes(b[i:i + k], "little")
+    if kind == b"VP8X": return 1 + n(24, 3), 1 + n(27, 3)
+    if kind == b"VP8L": return 1 + (n(21, 4) & 0x3fff), 1 + (n(21, 4) >> 14 & 0x3fff)
+    return n(26, 2) & 0x3fff, n(28, 2) & 0x3fff
+
+def pictures_of_the_day(source, known):
+    """Images/ of the sheets project: catalogues in JSON beside the pictures. Rules: docs/consignes-images.md there. Returns the entries and the files to copy."""
+    found, files, attribute = [], {}, lambda t: html.escape(t, quote=True)
+    for catalogue in sorted((source / "Images").glob("*.json")):
+        for x in json.loads(catalogue.read_text(encoding="utf-8")):
+            w, f, s, wrong = f"picture {x['id']}", source / "Images" / f"{x['id']}.webp", x["source"], []
+            if x["id"] in files: wrong.append("twice")
+            if not re.fullmatch(r"[a-z0-9-]+", x["id"]): wrong.append("identifier")
+            if x["theme"] not in ("Optique", "Mathématiques"): wrong.append("theme")
+            if s["licence"] not in FREE: wrong.append(f"licence {s['licence']!r} does not allow the copy")
+            if s["sorte"] not in ("calcul", "publication") or not s["credit"]: wrong.append("kind or credit of the source")
+            if (s["sorte"] == "publication" and not (s.get("titre") and s["lien"])) or (s["lien"] and not s["lien"].startswith("https://doi.org/")): wrong.append("a publication needs its title, its authors and its DOI")  # MainActivity.kt opens no other address
+            if x.get("fiche") and x["fiche"] not in known: wrong.append(f"unknown sheet {x['fiche']}")
+            if not x.get("alt") or not x["texte"] or len(x["texte"]) > 340: wrong.append("text")
+            if not f.exists(): faults.append(f"{w}: no file"); continue
+            b = f.read_bytes(); wide, tall = webp_size(b)
+            if len(b) > 184320 or not 700 <= wide <= 1200 or not .95 <= wide / tall <= 1.95: wrong.append(f"{len(b) // 1024} kB, {wide} by {tall}")
+            faults.extend(f"{w}: {y}" for y in wrong); files[x["id"]] = b
+            found.append({"id": x["id"], "theme": x["theme"], "n": rich(x["titre"], w), "text": rich(x["texte"], w), "c": rich(x.get("conditions", ""), w), "f": x.get("fiche", ""), "alt": attribute(x["alt"]), "w": wide, "h": tall,
+                          "source": {"title": attribute(s.get("titre", "")), "by": attribute(s["credit"]).rstrip("."), "licence": attribute(s["licence"]), "at": attribute(s["lien"]), "changed": attribute(s.get("modification", "")).rstrip(".")}})
+    for f in (source / "Images").glob("*.webp"):
+        if f.stem not in files: faults.append(f"picture {f.stem}: in no catalogue")
+    return sorted(found, key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest()), files  # a fixed order that mixes the catalogues
+
 def main():
     source = Path(sys.argv[1]).resolve(); check, draft = "--check" in sys.argv, "--draft" in sys.argv
     subprocess.run([sys.executable, "-B", str(source / "outils/extraire.py")], check=not check and not draft, capture_output=True)
@@ -228,7 +259,7 @@ def main():
     known = {s["id"] for s in out}; pending = sorted({v for s in out for v in s["v"]} - known)
     if pending: print("references to sheets not written yet, left out:", ", ".join(pending))
     for s in out: s["v"] = [v for v in s["v"] if v in known]
-    learning = lessons(source, out); shown = {n: f"Exercices, {l['n']}" for l in learning for x in l["x"] for n in [x[k] for k in "hgd" if k in x] + ([x["r"], *(v[0] for v in x["w"])] if x["t"] in PICTURED else [])}; names += shown
+    days, images = pictures_of_the_day(source, known); learning = lessons(source, out); shown = {n: f"Exercices, {l['n']}" for l in learning for x in l["x"] for n in [x[k] for k in "hgd" if k in x] + ([x["r"], *(v[0] for v in x["w"])] if x["t"] in PICTURED else [])}; names += shown
     with ThreadPoolExecutor(4) as pool: done = list(pool.map(draw, [(source, n) for n in dict.fromkeys(names)]))
     drawings = {n: d for n, d, _ in done if d}; faults.extend(f"drawing {n}: {e}" for n, d, e in done if not d)
     if stray: faults.append(f"colours outside the style, kept as they are: {sorted(stray)}")
@@ -241,13 +272,16 @@ def main():
     for n, f in shown.items():
         if n in drawings: packs.setdefault(n, f)
     order = list(dict.fromkeys(packs.values())); sizes = {n: [order.index(f), drawings[n]["w"], drawings[n]["h"]] for n, f in packs.items()}
-    data = {"version": version, "lessons": learning, "schools": schools(source), "remarks": remarks(source), "macros": m, "sections": sections, "drawings": sizes, "sheets": out}
+    data = {"version": version, "lessons": learning, "schools": schools(source), "remarks": remarks(source), "macros": m, "sections": sections, "drawings": sizes, "pictures": days, "sheets": out}
     text = "window.FORMULAIRE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     pictures = ["Object.assign(window.FORMULAIRE_DRAWINGS," + json.dumps({n: drawings[n]["s"] for n, g in packs.items() if g == f}, ensure_ascii=False, separators=(",", ":")) + ");\n" for f in order]
     if not check:
         folder = ROOT / "src/content"; folder.mkdir(parents=True, exist_ok=True); (folder / "content.js").write_text(text, encoding="utf-8")
         for old in folder.glob("drawings*.js"): old.unlink()  # written by this tool
+        bank = folder / "pictures"; bank.mkdir(exist_ok=True)
+        for old in bank.glob("*.webp"): old.unlink()  # written by this tool
+        for name, b in images.items(): (bank / f"{name}.webp").write_bytes(b)
         for i, x in enumerate(pictures): (folder / f"drawings-{i}.js").write_text(x, encoding="utf-8")
-    print(f"{len(out)} sheets, {len(drawings)} drawings, content {len(text.encode())//1024} kB, drawings {sum(len(x.encode()) for x in pictures)//1024} kB in {len(pictures)} files, the largest {max((len(x.encode()) for x in pictures), default=0)//1024} kB, {len(faults)} faults"); [print("  -", x) for x in faults[:40]]
+    print(f"{len(out)} sheets, {len(drawings)} drawings, content {len(text.encode())//1024} kB, drawings {sum(len(x.encode()) for x in pictures)//1024} kB in {len(pictures)} files, the largest {max((len(x.encode()) for x in pictures), default=0)//1024} kB, {len(days)} pictures of the day {sum(map(len, images.values()))//1024} kB, {len(faults)} faults"); [print("  -", x) for x in faults[:40]]
     return bool(faults) and not draft
 if __name__ == "__main__": sys.exit(main())

@@ -113,12 +113,12 @@ open class MainActivity : Activity() {
             return WebResourceResponse("text/plain", "utf-8", 404, "Not packaged", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
 
-        // Nothing outside the package is loaded here. The project's own page, the two books and the author's other works, when touched, go to the phone's browser, which downloads the books.
+        // Nothing outside the package is loaded here. The project's own page, the two books, the author's other works and the publications the pictures come from, when touched, go to the phone's browser, which downloads the books.
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url.toString()
             if (url == ORIGIN + "print") { if (request.hasGesture()) print(); return true }
             if (url.startsWith(ORIGIN)) return false
-            if ((url == PROJECT || url in BOOKS || url in OTHERS) && request.hasGesture()) try {
+            if ((url == PROJECT || url in BOOKS || url in OTHERS || SOURCES.any(url::startsWith)) && request.hasGesture()) try {
                 startActivity(Intent(Intent.ACTION_VIEW, request.url))
             } catch (_: ActivityNotFoundException) { /* no browser on this phone */ }
             return true
@@ -129,6 +129,7 @@ open class MainActivity : Activity() {
         const val PROJECT = "https://github.com/luyi-louis/mordicus"
         val BOOKS = setOf("Mordicus.pdf", "Confessions-d-un-taupin.pdf").map { "$PROJECT/releases/latest/download/$it" } // GitHub leads them to the latest version: every release carries both files under these names
         val OTHERS = setOf("lab-in-pocket", "conduite-agentique", "fibre-simulators", "literature-search", "observatoire", "tikz-drawing-bank").map { "https://github.com/luyi-louis/$it" } // the list of the settings, OTHERS in app.js
-        val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2")
+        val SOURCES = listOf("https://doi.org/", "https://creativecommons.org/") // the pictures of the day: the publication, the licence
+        val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2", "webp" to "image/webp")
     }
 }
