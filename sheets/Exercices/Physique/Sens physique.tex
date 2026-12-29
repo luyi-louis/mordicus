@@ -239,3 +239,47 @@
   \faux{il y a un champ, qui emporte une petite partie de l'énergie.}{Vrai si un second verre est tout près, ou si l'air absorbait. Sinon, en moyenne, rien ne s'éloigne de la face.}
   \faux{il y a une onde, qui s'éloigne en rasant la face.}{Vrai juste à l'angle limite. Au-delà, elle longe la face et s'éteint en profondeur.}
 \end{exercice}
+
+% ---------- banc laser : erreurs de mesure et de lecture (29 décembre 2026)
+\begin{exercice}{gaussien-facteur-m2}{1}{sens}
+  \enonce{Un faisceau laser réel traverse une lentille, sans aberration ni diaphragme. Que garde-t-il, quelle que soit la lentille ?}
+  \juste{Son facteur de qualité $M^2$}
+  \faux{Sa divergence}{La lentille fait un nouveau col, donc une nouvelle divergence. Seul le produit des deux est fixe.}
+  \faux{Son rayon au col}{Une lentille sert justement à le changer.}
+  \faux{Sa longueur de Rayleigh}{Elle varie comme le carré du rayon au col, qui change.}
+\end{exercice}
+\begin{exercice}{gaussien-facteur-m2}{2}{sens}
+  \enonce{Un faisceau sort d'une fibre, sans effet thermique ni non linéaire. Qu'est-ce qui fixe son $M^2$ ?}
+  \juste{Les modes de la fibre que la lumière occupe}
+  \faux{Sa puissance}{$10$ mW ou $10$ W dans le même mode : même $M^2$.}
+  \faux{Le collimateur, supposé sans aberration}{Il change le col et la divergence, pas leur produit.}
+  \faux{Son régime, continu ou pulsé}{C'est sa forme dans le temps. $M^2$ décrit sa forme dans l'espace.}
+\end{exercice}
+\begin{exercice}{gaussien-facteur-m2}{3}{sens}
+  \enonce{Un appareil lit le rayon à $1/\e^2$ du maximum. La norme prend deux fois l'écart-type du profil. Quand est-on sûr que les deux s'accordent ?}
+  \juste{Quand le profil est gaussien}
+  \faux{Toujours : ce sont deux noms du même rayon}{Quelques pour cent de lumière dans des ailes étendues : l'écart-type s'envole, le rayon à $1/\e^2$ bouge à peine.}
+  \faux{Au col, quel que soit le profil}{Au col, le faisceau est étroit. Il n'en devient pas gaussien.}
+  \faux{Loin du col, quel que soit le profil}{Loin du col, on voit la figure de diffraction : un faisceau à bords francs y donne des anneaux, pas une gaussienne.}
+\end{exercice}
+\begin{exercice}{gaussien-focalisation}{3}{sens}
+  \enonce{Faisceau gaussien, lentille mince convergente. Quand le nouveau col est-il exactement dans le plan focal image ?}
+  \juste{Quand le premier col est dans le plan focal objet}
+  \faux{Toujours : c'est la définition du foyer}{Le foyer est l'image d'un point à l'infini. Un faisceau a un col à distance finie.}
+  \faux{Quand le premier col est sur la lentille}{Le nouveau col est alors avant le foyer.}
+  \faux{Quand le premier col est à $2f'$ de la lentille}{Il est alors au-delà du foyer. C'est l'optique géométrique qui place l'image à $2f'$.}
+\end{exercice}
+\begin{exercice}{electrostatique-dipole-actions}{2}{sens}
+  \enonce{Une bille de verre neutre, dans l'eau, est ramenée vers le point le plus éclairé d'un faisceau laser très focalisé. Par quelle force ?}
+  \juste{La force de gradient, sur les dipôles induits}
+  \faux{La pression de radiation}{Elle pousse la bille dans le sens de la lumière. Elle ne la ramène pas vers le foyer.}
+  \faux{La force électrique, sur sa charge}{La bille est neutre. Et sur une charge, ce champ alternatif aurait un effet moyen presque nul.}
+  \faux{La poussée d'Archimède}{Elle est verticale, et ignore la lumière.}
+\end{exercice}
+\begin{exercice}{electrostatique-dipole-actions}{3}{sens}
+  \enonce{Énergie d'un dipôle rigide dans un champ : $-\vv p\cdot\vv E$. D'un dipôle induit : $-\frac12\,\vv p\cdot\vv E$. D'où vient la moitié ?}
+  \juste{Le dipôle grandit avec le champ : créer $\vv p$ a coûté l'autre moitié.}
+  \faux{Seule la moitié des charges se déplace.}{Toutes les charges liées répondent au champ. Le facteur ne dépend pas de leur nombre.}
+  \faux{Le champ subi vaut la moitié du champ appliqué.}{La force, elle, porte bien sur le champ entier.}
+  \faux{L'autre moitié part en chaleur.}{Rien n'est perdu : elle est stockée dans le dipôle étiré, comme dans un ressort.}
+\end{exercice}

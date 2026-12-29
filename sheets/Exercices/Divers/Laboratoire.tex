@@ -238,3 +238,94 @@
   \faux{gr_diode_log_unite}{Un courant de $-4$ ampères ? C'est son logarithme qui est gradué, et l'axe ne le dit pas.}
   \faux{gr_diode_log_log}{Avec deux axes logarithmiques, c'est une loi de puissance qui donne une droite, pas une exponentielle.}
 \end{exercice}
+
+% ---------- banc laser : erreurs de mesure et de lecture (29 décembre 2026)
+\begin{exercice}{rapport-unites}{1}{ordre}
+  \enonce{Une incertitude de $0{,}198$ mm, en micromètres.}
+  \juste{198\ \mu\mathrm m}
+  \faux{19{,}8\ \mu\mathrm m}{C'est $0{,}0198$ mm : un zéro perdu en route.}
+  \faux{1{,}98\ \mu\mathrm m}{C'est $0{,}00198$ mm : deux zéros perdus en route.}
+  \faux{1\,980\ \mu\mathrm m}{Ce sont presque $2$ mm.}
+  \memo{$1$ mm $=1\,000\ \mu$m, donc $0{,}198\times1\,000=198$.}
+\end{exercice}
+\begin{exercice}{graphe-ajuster}{1}{erreur}
+  \enonce{Moindres carrés : somme à rendre minimale pour ajuster une courbe $f$ sur $n$ points $(x_i,y_i)$ de même incertitude.}
+  \juste{S=\sum_{i=1}^{n}\left(y_i-f(x_i)\right)^2}
+  \faux{S=\sum_{i=1}^{n}\left(y_i-f(x_i)\right)}{Aucun minimum : il suffit de monter la courbe pour que la somme descende sans fin.}
+  \faux{S=\sum_{i=1}^{n}\left(y_i^2-f(x_i)^2\right)}{Aucun minimum : plus $f$ est grande, plus la somme est petite.}
+  \faux{S=\left(\sum_{i=1}^{n}\left(y_i-f(x_i)\right)\right)^2}{Nulle dès que les écarts se compensent : une courbe fausse en chaque point peut y arriver.}
+\end{exercice}
+\begin{exercice}{graphe-ajuster}{2}{sens}
+  \enonce{Soixante points bien étalés, un modèle à trois paramètres. La courbe est lisse et passe près des points, mais elle donne un résultat impossible. Est-ce un sur-ajustement ?}
+  \juste{Non : trois paramètres ne suivent pas le bruit de soixante points.}
+  \faux{Oui : un résultat impossible en est la marque.}{La marque, c'est une courbe qui ondule d'un point à l'autre. Un résultat impossible fait plutôt chercher une erreur systématique.}
+  \faux{Oui : les mesures ne sont pas assez bruitées.}{Un bruit trop faible n'a jamais gêné un ajustement.}
+  \faux{Oui : il y a trop de points.}{C'est l'inverse : on sur-ajuste avec trop de paramètres pour trop peu de points.}
+\end{exercice}
+\begin{exercice}{mesure-justesse}{2}{sens}
+  \enonce{À chaque mesure d'une longueur, un programme ajoute un nombre tiré au hasard entre $0$ et $20\ \mu$m, toutes valeurs équiprobables. Effet sur la moyenne d'un grand nombre de mesures ?}
+  \juste{Elle monte de $10\ \mu$m.}
+  \faux{Aucun : un bruit se moyenne.}{Un bruit centré, oui. Celui-ci est toujours positif, et sa moyenne vaut $10\ \mu$m.}
+  \faux{Elle monte de $20\ \mu$m.}{C'est le plus grand tirage, pas le tirage moyen.}
+  \faux{Elle monte de $5{,}8\ \mu$m.}{C'est l'écart-type du tirage, $20/\sqrt{12}$, pas sa moyenne.}
+\end{exercice}
+\begin{exercice}{mesure-rms}{2}{sens}
+  \enonce{Notice d'un laser : moins de $0{,}1\ \%$ RMS, à cent mesures par seconde. On trouve $0{,}05\ \%$ avec un appareil qui moyenne chaque point sur une seconde. Que conclure sur la notice ?}
+  \juste{Rien : les fluctuations rapides ont été effacées.}
+  \faux{La notice est respectée, deux fois mieux que promis.}{Deux valeurs RMS ne se comparent qu'à cadence et durée égales.}
+  \faux{La notice est fausse.}{On n'en sait rien non plus. Il faut mesurer cent fois par seconde.}
+  \faux{La notice sera vérifiée en mesurant cent fois plus longtemps.}{Plus longtemps montre les dérives lentes, jamais les fluctuations rapides.}
+\end{exercice}
+\begin{exercice}{mesure-rms}{3}{sens}
+  \enonce{Photodiode devant un laser. Laser masqué, l'écart-type de la tension vaut déjà $7$ mV, avec l'ancien câble comme avec le nouveau. On change le câble et on refait le réglage : la tension moyenne passe de $1{,}0$ à $1{,}4$ V, son écart-type reste à $7$ mV. La stabilité affichée passe de $0{,}70$ à $0{,}50\ \%$ RMS. Pourquoi ?}
+  \juste{Le signal est plus grand, le bruit est le même.}
+  \faux{Le nouveau câble est moins bruyant.}{Laser masqué, les deux câbles donnent le même écart-type.}
+  \faux{Le laser est devenu plus stable.}{Ses fluctuations sont noyées dans les $7$ mV de l'électronique : on ne les voit pas.}
+  \faux{La mesure est mieux moyennée.}{L'écart-type aurait baissé.}
+\end{exercice}
+\begin{exercice}{mesure-comparer}{2}{sens}
+  \enonce{Deux laboratoires mesurent le facteur de bruit du même amplificateur : $5{,}0\pm0{,}1$ dB et $5{,}8\pm0{,}1$ dB, incertitudes-types. Que faire d'abord ?}
+  \juste{Comparer les définitions et les méthodes.}
+  \faux{Donner la moyenne, $5{,}4$ dB.}{Écart normalisé de $5{,}7$ : erreur systématique, ou incertitude sous-estimée. La moyenne cache le désaccord.}
+  \faux{Élargir les incertitudes jusqu'à l'accord.}{C'est maquiller le désaccord, pas l'expliquer.}
+  \faux{Refaire cent mesures de chaque côté.}{Chacun retrouvera la sienne, avec plus d'assurance.}
+\end{exercice}
+\begin{exercice}{gaussien-puissance}{2}{trou}
+  \enonce{Faisceau gaussien, sans pertes. Éclairement sur l'axe au col, divisé par l'éclairement sur l'axe à la distance $2\,z_R$.}
+  \formule{\frac{I_0(0)}{I_0(2\,z_R)}=\trou}
+  \juste{5}
+  \faux{\sqrt5}{C'est le rapport des rayons. L'éclairement varie comme l'inverse du carré du rayon.}
+  \faux{2}{C'est à la distance $z_R$.}
+  \faux{4}{Il manque le $1$ de $1+\frac{z^2}{z_R^2}$.}
+  \memo{$1+2^2=5$. Un détecteur réglé à $2\,z_R$ peut saturer au col.}
+\end{exercice}
+\begin{exercice}{technique-mesurer-m2}{2}{sens}
+  \enonce{Pour trouver $M^2$, on relève le rayon le long du faisceau. Le détecteur sature près du col : on ne garde que des points à plus de $2\,z_R$, de chaque côté. Que connaît-on le plus mal ?}
+  \juste{Le rayon au col, donc $M^2$}
+  \faux{La divergence}{Loin du col, le rayon croît comme la distance : la pente est ce que ces points donnent le mieux.}
+  \faux{La position du col}{Les deux branches la donnent par symétrie.}
+  \faux{Rien, s'il y a assez de points}{Le nombre ne remplace pas la place : à $3\,z_R$, le terme du col ne compte que pour $5\ \%$ du rayon.}
+\end{exercice}
+\begin{exercice}{technique-mesurer-m2}{2}{sens}
+  \enonce{Un détecteur saturé rabote la crête d'un profil gaussien. L'appareil lit le diamètre à $13{,}5\ \%$ du maximum qu'il voit. Que vaut ce diamètre ?}
+  \juste{Il est trop grand.}
+  \faux{Il est trop petit.}{Le maximum lu est trop bas, donc le seuil aussi : on lit plus loin dans les ailes.}
+  \faux{Il est juste : seule la crête est touchée.}{Le seuil se calcule sur cette crête. Rabotée de $20\ \%$, elle donne un diamètre $5\ \%$ trop grand.}
+  \faux{Il est juste, si l'on moyenne assez de profils.}{Tous sont rabotés de la même façon : l'erreur est systématique.}
+\end{exercice}
+\begin{exercice}{technique-mesurer-m2}{2}{sens}
+  \enonce{Mesure de $M^2$ : le détecteur sature au col, mais pas loin de lui. Que faire ?}
+  \juste{Atténuer davantage pour les points proches du col.}
+  \faux{Sauter la zone du col.}{C'est là que se lit $w_0$, et $M^2$ lui est proportionnel.}
+  \faux{Garder les points saturés, et les corriger ensuite.}{Il faudrait supposer le profil gaussien, alors que $M^2$ mesure justement l'écart au faisceau gaussien.}
+  \faux{Allonger le temps de pose au col.}{Plus de lumière reçue : il sature encore plus.}
+  \memo{Le diamètre ne dépend pas du niveau reçu, tant que l'atténuateur ne déforme pas le faisceau.}
+\end{exercice}
+\begin{exercice}{technique-mesurer-m2}{3}{sens}
+  \enonce{Rayons mesurés comme le veut la norme, par l'écart-type du profil. L'ajustement donne $M^2=0{,}80\pm0{,}05$, incertitude-type. Que faire ?}
+  \juste{Écarter ce résultat, et chercher l'erreur systématique.}
+  \faux{Ajouter du bruit aux rayons jusqu'à ce que $M^2$ dépasse $1$.}{On choisit alors le résultat : même un faisceau impossible en sortirait juste au-dessus de $1$.}
+  \faux{Écrire $M^2=1$, puisque c'est la borne.}{La mesure est fausse. Elle ne dit pas que le faisceau est parfait.}
+  \faux{Publier : ce laser fait mieux qu'un faisceau gaussien.}{La diffraction l'interdit : $w_0\,\theta\geq\frac{\lambda}{\pi}$.}
+  \replique{Un résultat, ça se mesure. Ça ne se négocie pas.}
+\end{exercice}

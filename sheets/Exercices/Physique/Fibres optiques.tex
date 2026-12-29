@@ -233,3 +233,96 @@
   \faux{La dispersion est nulle tout le long de la liaison}{C'est la dispersion cumulée qui s'annule, et seulement au bout ; à l'intérieur, l'impulsion est étalée.}
   \faux{Les deux fibres ont la même longueur}{Seulement si $D_2=-D_1$.}
 \end{exercice}
+
+% ---------- banc laser : erreurs de mesure et de lecture (29 décembre 2026)
+\begin{exercice}{fibre-dopee-ions}{1}{sens}
+  \enonce{Quel ion mettre dans une fibre de silice pour amplifier un signal à $1064$ nm ?}
+  \juste{L'ytterbium}
+  \faux{L'erbium}{Il amplifie de $1530$ à $1610$ nm, dans la bande des télécommunications.}
+  \faux{Le thulium}{Il émet surtout de $1850$ à $2050$ nm.}
+  \faux{Le praséodyme}{Il sert vers $1300$ nm, et dans un verre fluoré.}
+\end{exercice}
+\begin{exercice}{fibre-dopee-ions}{1}{sens}
+  \enonce{Un signal de $10$ mW entre dans une fibre dopée. Il en sort à $10$ W. D'où vient l'énergie ?}
+  \juste{De la lumière de pompe}
+  \faux{Du laser qui fournit le signal}{Il a donné $10$ mW, et la longueur d'onde. Pas les watts.}
+  \faux{Des ions dopants, qui s'usent peu à peu}{Un ion rend l'énergie qu'il vient de recevoir, puis recommence.}
+  \faux{De la chaleur de la fibre}{La fibre chauffe parce qu'une part de la pompe s'y perd. C'est une sortie, pas une entrée.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{1}{sens}
+  \enonce{Amplificateur à fibre, sans signal à l'entrée : de la lumière sort quand même. D'où part-elle ?}
+  \juste{De photons émis au hasard par les ions excités}
+  \faux{Des ions qui se désexcitent sans rayonner}{Sans rayonner, donc sans photon : ils ne font que chauffer le verre.}
+  \faux{Du reste de pompe, converti par le verre}{Le reste de pompe sort à sa propre longueur d'onde, et ce n'est pas lui qui est amplifié.}
+  \faux{Du rayonnement thermique de la fibre}{À $1{,}55\ \mu\mathrm m$ et à température ambiante, il y a bien moins d'un photon par mode.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{2}{sens}
+  \enonce{Bruit d'un amplificateur, mesuré à la sortie d'une fibre monomode : $P_{\mathrm{ASE}}=2\,n_{sp}\,h\nu\,\Delta\nu\,(G-1)$. D'où vient le $2$ ?}
+  \juste{Des deux polarisations}
+  \faux{Des fréquences positives et négatives}{$\Delta\nu$ est la bande optique vraie, à fréquences positives : elles y sont déjà comptées.}
+  \faux{Des deux sens de propagation}{La lumière qui repart en arrière ne passe pas par cette sortie.}
+  \faux{Des deux niveaux de la transition}{Leur part est dans $n_{sp}$.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{2}{trou}
+  \enonce{Tous les ions sont excités : inversion totale. Facteur d'inversion.}
+  \formule{n_{sp}=\trou}
+  \juste{1}
+  \faux{0}{Ce serait un amplificateur sans émission spontanée. Il n'existe pas.}
+  \faux{2}{C'est le facteur de bruit à grand gain, $2\,n_{sp}$.}
+  \faux{+\infty}{C'est à la transparence, quand le gain s'annule.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{3}{trou}
+  \enonce{Inversion totale, gain de $10$ dB, signal d'entrée sans bruit ajouté. Facteur de bruit, en décibels.}
+  \formule{F_{\mathrm{dB}}=\trou}
+  \juste{2{,}8\ \mathrm{dB}}
+  \faux{3{,}0\ \mathrm{dB}}{C'est la limite des grands gains. À $10$ dB, on est un peu dessous.}
+  \faux{1{,}9\ \mathrm{dB}}{$1{,}9$ est $F$ lui-même. Il reste à prendre $10\log_{10}$.}
+  \faux{3{,}2\ \mathrm{dB}}{C'est avec $+\frac1G$ au bout, au lieu de $-\frac1G$ : $F=2-\frac1G$.}
+  \memo{$F=\frac{2\times9+1}{10}=1{,}9$, soit $2{,}8$ dB.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{2}{sens}
+  \enonce{Deux amplificateurs se suivent, sans pertes entre eux. Le premier a un grand gain. Lequel fixe surtout le facteur de bruit de l'ensemble ?}
+  \juste{Le premier}
+  \faux{Le second : c'est lui qui sort la puissance}{Son bruit s'ajoute à un signal déjà grand : ramené à l'entrée, il est divisé par le premier gain.}
+  \faux{Le plus bruyant des deux, où qu'il soit}{La place compte : un second étage bruyant se voit à peine.}
+  \faux{Les deux, à parts égales}{Il faudrait un premier gain voisin de $1$.}
+  \memo{$F=F_1+\frac{F_2-1}{G_1}$. Un premier étage mal pompé ne se rattrape pas.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{3}{sens}
+  \enonce{On tire le facteur de bruit d'un amplificateur de l'ASE lue à sa sortie. La source en émet déjà un peu, à la même longueur d'onde, et on l'oublie. Que vaut le résultat ?}
+  \juste{Il est trop grand.}
+  \faux{Il est trop petit.}{On met au compte de l'amplificateur un bruit qui n'est pas le sien : on en compte trop.}
+  \faux{Il est juste, si le gain est grand.}{L'ASE de la source est amplifiée comme le reste : l'erreur sur $F$ ne dépend pas du gain.}
+  \faux{Il est juste : la source ne compte qu'à l'entrée.}{Ce qui entre ressort, multiplié par $G$.}
+  \memo{Il faut mesurer l'ASE de la source, et retirer $G$ fois sa valeur.}
+\end{exercice}
+\begin{exercice}{ampli-emission-spontanee}{3}{sens}
+  \enonce{On mesure le facteur de bruit d'un amplificateur en oubliant l'ASE de la source. Un atténuateur, juste après la source, règle la puissance d'entrée. Quand l'erreur est-elle la plus grande ?}
+  \juste{Quand on atténue le moins}
+  \faux{Quand on atténue le plus}{L'atténuateur réduit l'ASE de la source avec le signal. Le bruit propre de l'amplificateur, lui, ne baisse pas.}
+  \faux{Jamais : elle est toujours la même}{Le rapport du signal à l'ASE de la source ne change pas. Mais l'erreur compare cette ASE à $h\nu\,\Delta\nu$, qui est fixe.}
+  \faux{Jamais : l'atténuateur bloque l'ASE}{Il réduit tout autant le signal et l'ASE. Pour les séparer, il faut un filtre.}
+\end{exercice}
+\begin{exercice}{fibre-dopee-gain}{3}{sens}
+  \enonce{Amplificateur à erbium, bande de $1530$ à $1565$ nm. On baisse la pompe, sans changer la fibre ni le signal : l'inversion moyenne baisse. Quels canaux y gagnent, par rapport aux autres ?}
+  \juste{Ceux des grandes longueurs d'onde, vers $1560$ nm}
+  \faux{Ceux de $1530$ nm}{Absorption et émission y sont les plus fortes : quand l'inversion baisse, ce sont eux qui perdent le plus.}
+  \faux{Aucun : le gain reste plat}{Il n'est plat que pour une inversion donnée.}
+  \faux{Aucun : tous perdent autant de décibels}{Il faudrait les mêmes sections efficaces à toutes les longueurs d'onde.}
+\end{exercice}
+\begin{exercice}{fibre-dopee-ions}{2}{ordre}
+  \enonce{Durée de vie du niveau excité de l'erbium dans la silice, celui qui émet vers $1{,}55\ \mu\mathrm m$.}
+  \juste{10\ \mathrm{ms}}
+  \faux{0{,}8\ \mathrm{ms}}{C'est l'ytterbium.}
+  \faux{10\ \mu\mathrm s}{C'est l'ordre de grandeur du niveau où arrive la pompe à $980$ nm. Il se vide aussitôt vers celui qui émet.}
+  \faux{1\ \mathrm{ns}}{C'est celle des porteurs dans une diode laser.}
+  \memo{Si longue que l'amplificateur ne suit pas les bits : il ne voit que la puissance moyenne.}
+\end{exercice}
+\begin{exercice}{quantique-flux-photons}{2}{ordre}
+  \enonce{Signal de $5$ mW à $1550$ nm : nombre de photons par seconde.}
+  \juste{4\cdot10^{16}}
+  \faux{4\cdot10^{20}}{Ce serait $50$ W.}
+  \faux{4\cdot10^{18}}{Ce serait $0{,}5$ W.}
+  \faux{4\cdot10^{12}}{Ce serait $0{,}5\ \mu$W.}
+  \memo{$h\nu=1{,}28\cdot10^{-19}$ J, et $\frac{5\cdot10^{-3}}{1{,}28\cdot10^{-19}}=3{,}9\cdot10^{16}$.}
+\end{exercice}
