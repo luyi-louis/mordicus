@@ -225,20 +225,26 @@ def pictures_of_the_day(source, known):
             if x["id"] in files: wrong.append("twice")
             if not re.fullmatch(r"[a-z0-9-]+", x["id"]): wrong.append("identifier")
             if x["theme"] not in ("Optique", "Mathématiques"): wrong.append("theme")
-            if s["licence"] not in FREE: wrong.append(f"licence {s['licence']!r} does not allow the copy")
-            if s["sorte"] not in ("calcul", "publication") or not s["credit"]: wrong.append("kind or credit of the source")
+            written = "equation" in x
+            if (s["sorte"] == "equation") != written: wrong.append("an equation has its field, and no other kind has it")
+            if not written and s["licence"] not in FREE: wrong.append(f"licence {s['licence']!r} does not allow the copy")
+            if s["sorte"] not in ("calcul", "publication", "equation") or not s["credit"]: wrong.append("kind or credit of the source")
             if (s["sorte"] == "publication" and not (s.get("titre") and s["lien"])) or (s["lien"] and not s["lien"].startswith("https://doi.org/")): wrong.append("a publication needs its title, its authors and its DOI")  # MainActivity.kt opens no other address
             if x.get("fiche") and x["fiche"] not in known: wrong.append(f"unknown sheet {x['fiche']}")
             if not x.get("alt") or not x["texte"] or len(x["texte"]) > 340: wrong.append("text")
-            if not f.exists(): faults.append(f"{w}: no file"); continue
-            b = f.read_bytes(); wide, tall = webp_size(b)
-            if len(b) > 184320 or not 700 <= wide <= 1200 or not .95 <= wide / tall <= 1.95: wrong.append(f"{len(b) // 1024} kB, {wide} by {tall}")
+            if written: files[x["id"]] = b""; faults.extend(f"{w}: {y}" for y in wrong)
+            elif not f.exists(): faults.append(f"{w}: no file"); continue
+            b = b"" if written else f.read_bytes(); wide, tall = (0, 0) if written else webp_size(b)
+            if written: look = {"e": html.escape(x["equation"].strip(), quote=False)}
+            else: look = {"w": wide, "h": tall}
+            if written: wrong = []
+            elif len(b) > 184320 or not 700 <= wide <= 1200 or not .95 <= wide / tall <= 1.95: wrong.append(f"{len(b) // 1024} kB, {wide} by {tall}")
             faults.extend(f"{w}: {y}" for y in wrong); files[x["id"]] = b
-            found.append({"id": x["id"], "theme": x["theme"], "n": rich(x["titre"], w), "text": rich(x["texte"], w), "c": rich(x.get("conditions", ""), w), "f": x.get("fiche", ""), "alt": attribute(x["alt"]), "w": wide, "h": tall,
+            found.append({"id": x["id"], "theme": x["theme"], "n": rich(x["titre"], w), "text": rich(x["texte"], w), "c": rich(x.get("conditions", ""), w), "f": x.get("fiche", ""), "alt": attribute(x["alt"]), **look,
                           "source": {"title": attribute(s.get("titre", "")), "by": attribute(s["credit"]).rstrip("."), "licence": attribute(s["licence"]), "at": attribute(s["lien"]), "changed": attribute(s.get("modification", "")).rstrip(".")}})
     for f in (source / "Images").glob("*.webp"):
         if f.stem not in files: faults.append(f"picture {f.stem}: in no catalogue")
-    return sorted(found, key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest()), files  # a fixed order that mixes the catalogues
+    return sorted(found, key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest()), {k: b for k, b in files.items() if b}  # a fixed order that mixes the catalogues
 
 def main():
     source = Path(sys.argv[1]).resolve(); check, draft = "--check" in sys.argv, "--draft" in sys.argv
@@ -282,6 +288,6 @@ def main():
         for old in bank.glob("*.webp"): old.unlink()  # written by this tool
         for name, b in images.items(): (bank / f"{name}.webp").write_bytes(b)
         for i, x in enumerate(pictures): (folder / f"drawings-{i}.js").write_text(x, encoding="utf-8")
-    print(f"{len(out)} sheets, {len(drawings)} drawings, content {len(text.encode())//1024} kB, drawings {sum(len(x.encode()) for x in pictures)//1024} kB in {len(pictures)} files, the largest {max((len(x.encode()) for x in pictures), default=0)//1024} kB, {len(days)} pictures of the day {sum(map(len, images.values()))//1024} kB, {len(faults)} faults"); [print("  -", x) for x in faults[:40]]
+    print(f"{len(out)} sheets, {len(drawings)} drawings, content {len(text.encode())//1024} kB, drawings {sum(len(x.encode()) for x in pictures)//1024} kB in {len(pictures)} files, the largest {max((len(x.encode()) for x in pictures), default=0)//1024} kB, {len(days)} pictures and equations of the day {sum(map(len, images.values()))//1024} kB, {len(faults)} faults"); [print("  -", x) for x in faults[:40]]
     return bool(faults) and not draft
 if __name__ == "__main__": sys.exit(main())
