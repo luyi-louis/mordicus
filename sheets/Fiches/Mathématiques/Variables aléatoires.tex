@@ -176,21 +176,6 @@
   \motscles{rho, non corrélées, dépendance linéaire, R carré}
 \end{fiche}
 
-\begin{fiche}{covariance-regression}{Droite de régression}
-  \nature{formule}
-  \texte{Meilleure approximation affine de $Y$ par $aX+b$, au sens des moindres carrés :}
-  \colonnes{Quantité}{Avec les lois}{Avec $n$ mesures $(x_i,y_i)$}
-  \ligne{Pente}{}{a=\frac{\cov(X,Y)}{\Var(X)}}{$a=\dfrac{\sum_{i=1}^{n}(x_i-\overline{x})(y_i-\overline{y})}{\sum_{i=1}^{n}(x_i-\overline{x})^2}$}
-  \ligne{Ordonnée à l'origine}{}{b=\E(Y)-a\,\E(X)}{$b=\overline{y}-a\,\overline{x}$}
-  \ligne{Écart quadratique restant}{}{\min_{a,b}\E\left((Y-aX-b)^2\right)=\Var(Y)\,\left(1-\rho^2\right)}{$\rho$ coefficient de corrélation}
-  \texte{Elle passe par le point moyen $(\overline{x},\overline{y})$.}
-  \condition{$\Var(X)\neq0$ ; les $x_i$ ne sont pas tous égaux.}
-  \dessin[6cm]{Mathématiques/regression_lineaire}
-  \voir{systeme-moindres-carres}
-  \motscles{moindres carrés, ajustement affine, point moyen, régression linéaire}
-  \ajout
-\end{fiche}
-
 \begin{fiche}{covariance-matrice}{Matrice de covariance}
   \nature{formule}
   \niveau{L3}
@@ -453,7 +438,7 @@
   \ajout
 \end{fiche}
 
-\Rubrique{Inégalités, limites, estimation}
+\Rubrique{Inégalités, limites}
 
 \begin{fiche}{inegalites-probabilites}{Inégalités usuelles}
   \nature{formule}
@@ -484,20 +469,6 @@
   \dessin{Mathématiques/loi_approximation}
   \voir{loi-evenements-rares, theoreme-central-limite}
   \motscles{approximation, correction de continuité, Moivre-Laplace, événements rares}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{estimation-intervalle}{Estimer une moyenne, une proportion}
-  \nature{formule}
-  \colonnes{Grandeur}{Formule}{Condition}
-  \ligne{Moyenne empirique}{\text{Moyenne}}{\overline{x}_n=\frac1n\sum_{i=1}^{n}x_i}{$n$ mesures indépendantes}
-  \ligne{Écart type estimé, expérimental}{\text{Écart type}}{s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\overline{x}_n)^2}}{$n\geq2$ ; $n-1$ : la moyenne est elle-même estimée}
-  \ligne{Incertitude-type sur la moyenne}{\text{Sur la moyenne}}{u(\overline{x}_n)=\frac{s}{\sqrt n}}{Incertitude-type, évaluation de type A}
-  \ligne{Intervalle de confiance d'une moyenne}{\text{Intervalle à }95\,\%}{\overline{x}_n\pm t\,\frac{s}{\sqrt n}}{$t=2{,}78$ ; $2{,}26$ ; $2{,}05$ pour $n=5$ ; $10$ ; $30$ (Student) ; $1{,}96$ au-delà}
-  \ligne{Intervalle de confiance d'une proportion, sondage}{\text{Proportion à }95\,\%}{\widehat{p}\pm1{,}96\,\sqrt{\frac{\widehat{p}\,(1-\widehat{p})}{n}}}{$n\widehat{p}$ et $n(1-\widehat{p})$ au moins $5$ ; au plus large, $\pm\frac{1}{\sqrt n}$}
-  \texte{Pourquoi $n-1$ : l'estimateur $S_n^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\overline{X}_n)^2$, dont $s^2$ est la valeur obtenue, est sans biais, $\E(S_n^2)=\sigma^2$. Diviser par $n$ donnerait $\frac{n-1}{n}\,\sigma^2$.}
-  \voir{theoreme-central-limite, technique-variable-sondage}
-  \motscles{intervalle de confiance, écart type expérimental, Student, incertitude de type A, sondage}
   \ajout
 \end{fiche}
 
@@ -666,18 +637,6 @@
   \texte{Loi normale (Box-Muller), avec $U$ et $V$ indépendantes, uniformes sur $]0,1[$ :}
   \formule{\sqrt{-2\ln U}\,\cos(2\pi V)\hookrightarrow\mathcal{N}(0,1)}
   \motscles{méthode d'inversion, Monte-Carlo, Box-Muller, nombre au hasard}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{technique-variable-sondage}{Taille d'un échantillon}
-  \nature{méthode}
-  \texte{Estimer une proportion à $\varepsilon$ près, avec un risque $\alpha$ au plus. $p$ est inconnu : majorer $pq$ par $\frac14$.}
-  \texte{Par Tchebychev, puis par le théorème central limite avec $\alpha=0{,}05$ :}
-  \formule{n\geq\frac{1}{4\,\alpha\,\varepsilon^2}}
-  \formule{n\geq\left(\frac{1{,}96}{2\,\varepsilon}\right)^2}
-  \texte{Pour $\varepsilon=0{,}03$ et $\alpha=0{,}05$ : $5\,556$ personnes par Tchebychev, $1\,068$ par la loi normale.}
-  \voir{inegalites-probabilites, estimation-intervalle}
-  \motscles{sondage, marge d'erreur, risque, Bienaymé-Tchebychev}
   \ajout
 \end{fiche}
 

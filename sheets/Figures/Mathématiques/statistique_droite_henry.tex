@@ -1,0 +1,29 @@
+% Droite de Henry : 40 tirages d'une loi normale, puis d'une loi exponentielle décalée, espérance 5 et écart type 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0.0cm, yshift=0cm]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=3.1cm, height=3.10cm, xmin=-3, xmax=3, ymin=2, ymax=10, xtick distance=1, ytick distance=2, minor x tick num=1, minor y tick num=3, xlabel={$z_i$}, ylabel={$x_{(i)}$}]
+    \addplot[black, line width=1pt] coordinates {(-3,2) (3,8)};
+    \addplot[only marks, mark=*, mark size=1.1pt, dzUn] coordinates {(-2.241,2.172) (-1.78,2.444) (-1.534,2.98) (-1.356,3.331) (-1.213,3.945) (-1.092,4.04) (-0.9842,4.114) (-0.8871,4.135) (-0.7978,4.332) (-0.7144,4.432) (-0.6357,4.495) (-0.5607,4.547) (-0.4888,4.609) (-0.4193,4.647) (-0.3518,4.708) (-0.2858,4.719) (-0.2211,4.73) (-0.1573,4.756) (-0.09414,4.761) (-0.03134,4.768) (0.03134,4.784) (0.09414,4.8) (0.1573,4.817) (0.2211,5.024) (0.2858,5.092) (0.3518,5.226) (0.4193,5.418) (0.4888,5.482) (0.5607,5.541) (0.6357,5.545) (0.7144,5.58) (0.7978,5.67) (0.8871,5.883) (0.9842,5.958) (1.092,6.002) (1.213,6.021) (1.356,6.546) (1.534,6.935) (1.78,7.041) (2.241,8.323)};
+    \node[font=\small, anchor=north west, fill=white, inner sep=1pt] at (axis cs:-2.85,9.75) {loi normale};
+  \end{axis}
+  \end{scope}
+  \begin{scope}[xshift=4.05cm, yshift=0cm]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=3.1cm, height=3.10cm, xmin=-3, xmax=3, ymin=2, ymax=10, xtick distance=1, ytick distance=2, minor x tick num=1, minor y tick num=3, xlabel={$z_i$}, ylabel={}, yticklabels={}]
+    \addplot[black, line width=1pt] coordinates {(-3,2) (3,8)};
+    \addplot[only marks, mark=*, mark size=1.1pt, dzUn] coordinates {(-2.241,4.078) (-1.78,4.082) (-1.534,4.125) (-1.356,4.128) (-1.213,4.153) (-1.092,4.187) (-0.9842,4.197) (-0.8871,4.197) (-0.7978,4.204) (-0.7144,4.206) (-0.6357,4.311) (-0.5607,4.328) (-0.4888,4.344) (-0.4193,4.389) (-0.3518,4.439) (-0.2858,4.517) (-0.2211,4.549) (-0.1573,4.568) (-0.09414,4.612) (-0.03134,4.714) (0.03134,4.758) (0.09414,4.801) (0.1573,5.035) (0.2211,5.092) (0.2858,5.112) (0.3518,5.157) (0.4193,5.157) (0.4888,5.466) (0.5607,5.698) (0.6357,5.77) (0.7144,5.802) (0.7978,6.04) (0.8871,6.38) (0.9842,6.434) (1.092,6.517) (1.213,6.74) (1.356,7.129) (1.534,7.382) (1.78,8.254) (2.241,8.44)};
+    \node[font=\small, anchor=north west, fill=white, inner sep=1pt] at (axis cs:-2.85,9.75) {loi exponentielle};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

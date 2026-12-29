@@ -1,0 +1,462 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% Valeurs et formules : sandbox/2026-12-29_check-statistics-chapter.py
+\Formulaire{Mathématiques}{Probabilités et statistiques}{Statistiques}
+
+\Rubrique{Décrire une série}
+
+\begin{fiche}{statistique-position-dispersion}{Position et dispersion d'une série}
+  \nature{formule}
+  \niveau{L1}
+  \texte{$n$ valeurs $x_1,\dots,x_n$.}
+  \colonnes{Quantité}{Formule}{Remarque}
+  \ligne{Moyenne}{}{\overline x=\frac1n\sum_{i=1}^{n}x_i}{sensible aux valeurs extrêmes}
+  \ligne{Moyenne, par effectifs}{}{\overline x=\frac{\sum_{k}n_k\,v_k}{\sum_{k}n_k}}{la valeur $v_k$ apparaît $n_k$ fois}
+  \ligne{Variance}{}{v=\frac1n\sum_{i=1}^{n}(x_i-\overline x)^2=\overline{x^2}-\overline x^2}{la série est tout ce qu'on veut décrire}
+  \ligne{Variance estimée}{}{s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\overline x)^2}{la série est un échantillon}
+  \ligne{Écart type}{}{\sqrt v\ \text{ ou }\ s}{même unité que les $x_i$}
+  \ligne{Étendue}{}{x_{\max}-x_{\min}}{ne dépend que de deux valeurs}
+  \ligne{Écart interquartile}{}{Q_3-Q_1}{la moitié centrale de la série}
+  \ligne{Écart absolu médian}{}{\operatorname{med}_i\,\abs{x_i-\operatorname{med}(x)}}{le plus robuste}
+  \texte{Exemple : $3$ ; $5$ ; $6$ ; $7$ ; $7$ ; $8$ ; $9$ ; $11$ ; $30$. Moyenne $9{,}56$, médiane $7$, $s=8{,}00$, écart absolu médian $2$.}
+  \voir{statistique-quantiles, estimation-intervalle, mesure-serie}
+  \motscles{moyenne, variance, écart type, étendue, écart interquartile, MAD}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-regrouper}{Regrouper deux séries, changer d'unité}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Opération}{Résultat}{}
+  \ligne{Moyenne de l'ensemble}{}{\overline z=\frac{n\,\overline x+m\,\overline y}{n+m}}{}
+  \ligne{Variance de l'ensemble}{}{v_z=\frac{n\,v_x+m\,v_y}{n+m}+\frac{n\,m}{(n+m)^2}\,(\overline x-\overline y)^2}{}
+  \ligne{Changement affine, moyenne}{}{\overline{a\,x+b}=a\,\overline x+b}{}
+  \ligne{Changement affine, écart type}{}{s_{a\,x+b}=\abs a\,s_x}{}
+  \ligne{Ajouter une valeur}{}{\overline x_{n+1}=\overline x_n+\frac{x_{n+1}-\overline x_n}{n+1}}{}
+  \texte{La variance de l'ensemble a deux parts : la dispersion dans chaque groupe, et l'écart entre les groupes. Piège : une moyenne de moyennes n'est juste que si les groupes ont le même effectif.}
+  \avec{$x$, $n$ valeurs ; $y$, $m$ valeurs ; $v$ variances calculées en divisant par l'effectif.}
+  \motscles{variance intra, variance inter, moyenne de moyennes, moyenne glissante, analyse de variance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{statistique-histogramme}{Histogramme : hauteur et classes}
+  \nature{formule}
+  \niveau{L1}
+  \colonnes{Quantité}{Formule}{Remarque}
+  \ligne{Hauteur d'une classe}{}{h_k=\frac{n_k}{n\,\Delta_k}}{aire $=$ fréquence, aire totale $1$}
+  \ligne{Nombre de classes, premier essai}{}{\sqrt n}{}
+  \ligne{Nombre de classes, Sturges}{}{1+\log_2n}{loi presque normale, $n$ modéré}
+  \ligne{Largeur, Freedman-Diaconis}{}{\Delta=\frac{2\,(Q_3-Q_1)}{n^{1/3}}}{ne craint pas les valeurs extrêmes}
+  \texte{La hauteur est une densité : elle se compare à $p_X$ et porte l'unité inverse de $x$. Classes trop larges : la forme disparaît ; trop fines : on ne voit que le hasard.}
+  \avec{$n_k$ valeurs dans la classe $k$, de largeur $\Delta_k$ ; $n$ valeurs en tout. Dessin : $400$ tirages, $5$, $16$ puis $80$ classes ; en orange, la densité.}
+  \dessin{Mathématiques/statistique_histogramme}
+  \voir{densite-formules, statistique-quantiles}
+  \motscles{classe, fréquence, densité, Sturges, Freedman-Diaconis}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-moyenne-ou-mediane}{Moyenne ou médiane}
+  \nature{propriété}
+  \niveau{L1}
+  \colonnes{Question}{Moyenne}{Médiane}
+  \ligne{Ce qu'elle rend minimal}{}{c\mapsto\sum_{i=1}^{n}(x_i-c)^2}{$c\mapsto\displaystyle\sum_{i=1}^{n}\abs{x_i-c}$}
+  \ligne{Une valeur part à l'infini}{}{\text{elle part aussi}}{elle ne bouge pas, ou presque}
+  \ligne{Loi normale, incertitude}{}{\frac{\sigma}{\sqrt n}}{$\approx1{,}25\,\dfrac{\sigma}{\sqrt n}$, $n$ grand}
+  \ligne{Loi de Cauchy, lorentzienne}{}{\text{ne converge pas}}{converge vers le centre}
+  \texte{Sans valeur aberrante, la moyenne est plus précise. Avec, la médiane tient. Série étalée vers la droite, comme des salaires : la moyenne dépasse d'ordinaire la médiane.}
+  \voir{statistique-position-dispersion, statistique-valeur-aberrante}
+  \motscles{robuste, valeur extrême, moindres carrés, moindres écarts}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-quantiles}{Médiane, quartiles, boîte à moustaches}
+  \nature{définition}
+  \niveau{L1}
+  \texte{\textbf{Médiane} : autant de valeurs au-dessous qu'au-dessus ; $n$ pair, le milieu des deux valeurs centrales. \textbf{Quartile} $Q_1$, $Q_3$ : la plus petite valeur telle qu'un quart, trois quarts au moins de la série soient au-dessous ou égaux.}
+  \texte{\textbf{Quantile} d'ordre $p$ : de même avec la proportion $p$. Les logiciels interpolent, chacun à sa façon : écart visible quand $n$ est petit.}
+  \texte{\textbf{Boîte à moustaches} : la boîte va de $Q_1$ à $Q_3$, coupée à la médiane ; chaque moustache s'arrête à la dernière valeur située à moins de $\frac32\,(Q_3-Q_1)$ de la boîte ; au-delà, des points.}
+  \dessin{Mathématiques/statistique_boite}
+  \texte{Dessin : la série $3$ ; $5$ ; $6$ ; $7$ ; $7$ ; $8$ ; $9$ ; $11$ ; $30$.}
+  \voir{statistique-position-dispersion, loi-normale-probabilites}
+  \motscles{quartile, décile, percentile, box plot, diagramme en boîte, Tukey}
+  \ajout
+\end{fiche}
+
+\Rubrique{Estimer}
+
+\begin{fiche}{estimation-intervalle}{Estimer une moyenne, une proportion}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Condition}
+  \ligne{Moyenne empirique}{\text{Moyenne}}{\overline{x}_n=\frac1n\sum_{i=1}^{n}x_i}{$n$ mesures indépendantes}
+  \ligne{Écart type estimé, expérimental}{\text{Écart type}}{s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\overline{x}_n)^2}}{$n\geq2$ ; $n-1$ : la moyenne est elle-même estimée}
+  \ligne{Incertitude-type sur la moyenne}{\text{Sur la moyenne}}{u(\overline{x}_n)=\frac{s}{\sqrt n}}{Incertitude-type, évaluation de type A}
+  \ligne{Intervalle de confiance d'une moyenne}{\text{Moyenne à }95\,\%}{\overline{x}_n\pm1{,}96\,\frac{s}{\sqrt n}}{$n\geq30$. Moins de mesures : donner $s/\sqrt n$ et $n$, sans pourcentage}
+  \ligne{Intervalle de confiance d'une proportion, sondage}{\text{Proportion à }95\,\%}{\widehat{p}\pm1{,}96\,\sqrt{\frac{\widehat{p}\,(1-\widehat{p})}{n}}}{$n\widehat{p}$ et $n(1-\widehat{p})$ au moins $5$ ; au plus large, $\pm\frac{1}{\sqrt n}$}
+  \texte{Pourquoi $n-1$ : l'estimateur $S_n^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\overline{X}_n)^2$, dont $s^2$ est la valeur obtenue, est sans biais, $\E(S_n^2)=\sigma^2$. Diviser par $n$ donnerait $\frac{n-1}{n}\,\sigma^2$.}
+  \voir{theoreme-central-limite, technique-variable-sondage, statistique-confiance, statistique-estimateurs-usuels}
+  \motscles{intervalle de confiance, écart type expérimental, incertitude de type A, sondage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-estimateurs-usuels}{Estimateurs usuels et leur incertitude}
+  \nature{formule}
+  \texte{$X_1,\dots,X_n$ indépendantes, de même loi.}
+  \colonnes{À estimer}{Estimateur}{Son écart type}
+  \ligne{Espérance}{m}{\overline X_n=\frac1n\sum_{i=1}^{n}X_i}{$\dfrac{\sigma}{\sqrt n}$}
+  \ligne{Variance}{\sigma^2}{S_n^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\overline X_n)^2}{$\sigma^2\sqrt{\dfrac{2}{n-1}}$, loi normale}
+  \ligne{Proportion}{p}{\text{fréquence }\overline X_n}{$\sqrt{\dfrac{p\,(1-p)}{n}}$}
+  \ligne{Paramètre de Poisson}{\lambda}{\overline X_n}{$\sqrt{\dfrac\lambda n}$}
+  \ligne{Borne d'une loi uniforme}{\mathcal U([0,\theta])}{\frac{n+1}{n}\,\max(X_1,\dots,X_n)}{$\dfrac{\theta}{\sqrt{n\,(n+2)}}$}
+  \texte{Tous sont sans biais. On remplace ensuite $\sigma$, $p$ ou $\lambda$ par sa valeur estimée.}
+  \texte{Dernière ligne : l'erreur décroît comme $1/n$, et non $1/\sqrt n$ ; c'est une exception. Pour $n=10$ : $9{,}1\,\%$, contre $18{,}3\,\%$ avec $2\,\overline X_n$.}
+  \voir{statistique-estimateur, statistique-maximum-vraisemblance, estimation-intervalle}
+  \motscles{sans biais, variance empirique, fréquence, erreur standard, loi uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-maximum-vraisemblance}{Maximum de vraisemblance}
+  \nature{formule}
+  \texte{Choisir le paramètre qui rend le plus probable ce qu'on a observé. Le logarithme change le produit en somme :}
+  \formule{\ln L(\theta)=\sum_{i=1}^{n}\ln p_\theta(x_i)\qquad\frac{\dpar\ln L}{\dpar\theta}(\widehat\theta)=0}
+  \colonnes{Loi}{Maximum atteint en}{}
+  \ligne{Normale, espérance}{}{\widehat\mu=\overline x}{}
+  \ligne{Normale, variance}{}{\widehat{\sigma^2}=\frac1n\sum_{i=1}^{n}(x_i-\overline x)^2}{}
+  \ligne{Bernoulli, Poisson}{}{\widehat p=\overline x\ ;\quad\widehat\lambda=\overline x}{}
+  \ligne{Exponentielle}{}{\widehat\lambda=\frac{1}{\overline x}}{}
+  \ligne{Rayleigh}{}{\widehat{\sigma^2}=\frac{1}{2n}\sum_{i=1}^{n}x_i^2}{}
+  \ligne{Laplace, centre}{}{\text{médiane des }x_i}{}
+  \ligne{Uniforme sur $[0,\theta]$}{}{\widehat\theta=\max(x_1,\dots,x_n)}{}
+  \texte{Bruit normal de même écart type partout : maximum de vraisemblance et moindres carrés donnent le même ajustement.}
+  \condition{observations indépendantes. Loi uniforme : pas de dérivée nulle, le maximum est au bord.}
+  \avec{$p_\theta(x)$ densité de la loi de paramètre $\theta$, ou $\Pro_\theta(X=x)$ si elle est discrète ; $L$ est une fonction de $\theta$, pas une densité en $\theta$.}
+  \voir{statistique-fisher, statistique-estimateurs-usuels, systeme-moindres-carres}
+  \motscles{vraisemblance, log-vraisemblance, estimateur, moindres carrés, MLE}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-combiner}{Réunir des mesures d'incertitudes différentes}
+  \nature{formule}
+  \texte{$x_i$ mesurée avec l'incertitude-type $u_i$, même grandeur. Peser chacune par $1/u_i^2$ :}
+  \formule{\widehat x=\frac{\displaystyle\sum_{i=1}^{n}x_i/u_i^2}{\displaystyle\sum_{i=1}^{n}1/u_i^2}}
+  \formule{\frac{1}{u(\widehat x)^2}=\sum_{i=1}^{n}\frac{1}{u_i^2}}
+  \texte{Exemple : $10{,}2\pm0{,}1$ et $10{,}6\pm0{,}3$ donnent $10{,}24\pm0{,}09$. La mesure trois fois moins précise pèse neuf fois moins.}
+  \texte{Vérifier d'abord que les mesures s'accordent : $\sum_{i=1}^{n}\frac{(x_i-\widehat x)^2}{u_i^2}$ de l'ordre de $n-1$. Sinon, une incertitude est fausse, et la formule n'y changera rien.}
+  \condition{mesures indépendantes, sans erreur systématique commune.}
+  \voir{mesure-comparer, moindres-carres-ponderes}
+  \motscles{moyenne pondérée, poids, inverse de la variance, méta-analyse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-comptage}{Compter des événements : $\pm\sqrt N$}
+  \nature{formule}
+  \colonnes{Grandeur}{Valeur et incertitude-type}{}
+  \ligne{Nombre compté}{}{N\pm\sqrt N}{}
+  \ligne{Incertitude relative}{}{\frac{1}{\sqrt N}}{}
+  \ligne{Taux, durée $t$}{}{\frac Nt\pm\frac{\sqrt N}{t}}{}
+  \ligne{Fond retiré, même durée}{}{(N-N_0)\pm\sqrt{N+N_0}}{}
+  \ligne{Rien vu en $n$ essais}{}{p\leq\frac3n\ \text{ à }95\,\%}{}
+  \texte{$400$ coups : $\pm20$, soit $5\,\%$. Pour $1\,\%$, il en faut $10\,000$. Les incertitudes d'une différence s'ajoutent en carré : $520$ coups moins $400$ de fond font $120\pm30$.}
+  \condition{événements indépendants, de taux constant : loi de Poisson. $N\geq20$ pour lire $\pm\sqrt N$ comme sur une loi normale ; $n\geq30$ pour la dernière ligne.}
+  \voir{loi-discretes-usuelles, loi-approximations}
+  \motscles{photons, radioactivité, coups, bruit de grenaille, Poisson, règle de trois}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-biais-variance}{Biais et variance d'un estimateur}
+  \nature{formule}
+  \formule{\E\left((T-\theta)^2\right)=\left(\E(T)-\theta\right)^2+\Var(T)}
+  \texte{Écart quadratique moyen : biais au carré, plus variance. Un peu de biais peut faire gagner beaucoup de variance. Estimer $\sigma^2$, loi normale :}
+  \colonnes{Diviser $\sum(X_i-\overline X_n)^2$ par}{Écart quadratique moyen}{Pour $n=10$}
+  \ligne{$n-1$, sans biais}{}{\frac{2}{n-1}\,\sigma^4}{$0{,}222\,\sigma^4$}
+  \ligne{$n$, vraisemblance}{}{\frac{2n-1}{n^2}\,\sigma^4}{$0{,}190\,\sigma^4$}
+  \ligne{$n+1$, le plus petit}{}{\frac{2}{n+1}\,\sigma^4}{$0{,}182\,\sigma^4$}
+  \texte{Ajuster un modèle : trop simple, le biais domine ; trop souple, il suit le bruit et c'est la variance.}
+  \avec{$T$ estimateur de $\theta$.}
+  \voir{statistique-estimateur, mesure-justesse}
+  \motscles{erreur quadratique moyenne, compromis, surajustement, estimateur biaisé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-fisher}{Information de Fisher, borne de Cramér-Rao}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Aucun estimateur sans biais de $\theta$, tiré de $n$ observations indépendantes, ne fait mieux que}
+  \formule{\Var(T)\geq\frac{1}{n\,I(\theta)}}
+  \formule{I(\theta)=\E\left(\left(\frac{\dpar\ln p_\theta(X)}{\dpar\theta}\right)^2\right)=-\E\left(\frac{\dpar^2\ln p_\theta(X)}{\dpar\theta^2}\right)}
+  \colonnes{Loi, paramètre}{$I(\theta)$}{}
+  \ligne{Normale, $\mu$}{}{\frac{1}{\sigma^2}}{}
+  \ligne{Bernoulli, $p$}{}{\frac{1}{p\,(1-p)}}{}
+  \ligne{Poisson, $\lambda$}{}{\frac1\lambda}{}
+  \ligne{Exponentielle, $\lambda$}{}{\frac{1}{\lambda^2}}{}
+  \texte{Pour les trois premières, $\overline X_n$ atteint la borne. Pour $n$ grand, le maximum de vraisemblance l'atteint : $\widehat\theta$ suit à peu près $\mathcal N\left(\theta,\frac{1}{n\,I(\theta)}\right)$.}
+  \condition{loi régulière en $\theta$, dont le support ne dépend pas de $\theta$ : exclut $\mathcal U([0,\theta])$.}
+  \voir{statistique-maximum-vraisemblance, statistique-estimateurs-usuels}
+  \motscles{efficace, score, limite de précision, variance minimale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-bayes}{Estimer par la formule de Bayes}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Le paramètre est lui-même une variable $\Theta$, de loi donnée avant la mesure ; les observations la mettent à jour :}
+  \formule{p_{\Theta\mid X=x}(\theta)=\frac{L(\theta)\,p_\Theta(\theta)}{\displaystyle\int L(t)\,p_\Theta(t)\,\dd t}}
+  \colonnes{Avant, et observation}{Après}{Espérance}
+  \ligne{$\text{B}(\alpha,\beta)$ ; $k$ succès sur $n$}{}{\text{B}(\alpha+k,\ \beta+n-k)}{$\dfrac{\alpha+k}{\alpha+\beta+n}$}
+  \ligne{$\Gamma(\alpha,\beta)$ ; $N$ coups pendant $t$}{}{\Gamma(\alpha+N,\ \beta+t)}{$\dfrac{\alpha+N}{\beta+t}$}
+  \ligne{$\mathcal N(\mu_0,\sigma_0^2)$ ; mesure $x\pm u$}{}{\text{normale},\ \frac{1}{\sigma^2}=\frac{1}{\sigma_0^2}+\frac{1}{u^2}}{$\sigma^2\left(\dfrac{\mu_0}{\sigma_0^2}+\dfrac{x}{u^2}\right)$}
+  \texte{Aucun succès sur $10$, loi uniforme avant ($\alpha=\beta=1$) : espérance $\frac{1}{12}$, et $p\leq0{,}24$ à $95\,\%$. La fréquence observée, $0$, serait trompeuse.}
+  \texte{Beaucoup de données : la loi de départ ne compte plus.}
+  \avec{$L(\theta)$ vraisemblance des observations.}
+  \voir{probabilite-bayes, statistique-combiner, loi-densite-usuelles}
+  \motscles{a priori, a posteriori, loi conjuguée, intervalle de crédibilité, bayésien}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-echantillon-normal}{Échantillon d'une loi normale}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{$X_1,\dots,X_n$ indépendantes, de loi $\mathcal N(\mu,\sigma^2)$ : $\overline X_n$ et $S_n^2$ sont indépendantes, et}
+  \formule{\overline X_n\hookrightarrow\mathcal N\left(\mu,\frac{\sigma^2}{n}\right)}
+  \formule{\frac{(n-1)\,S_n^2}{\sigma^2}\hookrightarrow\chi^2(n-1)}
+  \texte{L'écart type mesuré est lui-même incertain, à $\frac{1}{\sqrt{2(n-1)}}$ près en valeur relative :}
+  \colonnes{Mesures}{Incertitude relative sur $s$}{}
+  \ligne{$n=5$}{}{35\,\%}{}
+  \ligne{$n=10$}{}{24\,\%}{}
+  \ligne{$n=50$}{}{10\,\%}{}
+  \texte{D'où un ou deux chiffres pour une incertitude, jamais quatre.}
+  \voir{loi-stabilite, mesure-ecrire, statistique-khi-deux-quantiles}
+  \motscles{Cochran, Fisher, degrés de liberté, chiffres significatifs, écart type de l'écart type}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-estimateur}{Échantillon, estimateur, estimation}
+  \nature{définition}
+  \texte{\textbf{Échantillon} : $n$ variables $X_1,\dots,X_n$ indépendantes et de même loi ; les valeurs obtenues sont $x_1,\dots,x_n$.}
+  \texte{\textbf{Estimateur} de $\theta$ : une variable $T_n=g(X_1,\dots,X_n)$ calculée sans connaître $\theta$. \textbf{Estimation} : le nombre $\widehat\theta=g(x_1,\dots,x_n)$ obtenu ce jour-là.}
+  \colonnes{Qualité}{Condition, pour tout $\theta$}{}
+  \ligne{Biais}{}{b(T_n)=\E(T_n)-\theta}{}
+  \ligne{Sans biais}{}{\E(T_n)=\theta}{}
+  \ligne{Convergent}{}{\Pro\left(\abs{T_n-\theta}\geq\varepsilon\right)\xrightarrow[n\to+\infty]{}0}{}
+  \texte{Sans biais et $\Var(T_n)\to0$ : convergent, par Bienaymé-Tchebychev.}
+  \texte{Sans biais ne se garde pas en changeant de fonction : $S_n^2$ est sans biais pour $\sigma^2$, $S_n$ ne l'est pas pour $\sigma$.}
+  \voir{statistique-biais-variance, loi-grands-nombres, inegalites-probabilites}
+  \motscles{population, statistique, biais, consistant, réalisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-confiance}{Intervalle de confiance : ce qu'il dit}
+  \nature{définition}
+  \texte{Au niveau $1-\alpha$, deux variables $A_n\leq B_n$ calculées sur l'échantillon, telles que, quel que soit $\theta$,}
+  \formule{\Pro(A_n\leq\theta\leq B_n)\geq1-\alpha}
+  \texte{C'est l'intervalle qui est au hasard, pas $\theta$. Refaire cent fois l'expérience : environ $95$ intervalles sur $100$ contiennent $\theta$.}
+  \texte{Une fois calculé, $[9{,}7\,;10{,}1]$ contient $\theta$ ou non : \og il y a $95\,\%$ de chances que $\theta$ y soit\fg{} est l'erreur classique. Cette phrase-là demande une loi a priori.}
+  \dessin{Mathématiques/statistique_confiance}
+  \texte{Dessin : $40$ échantillons de $25$ mesures, intervalles à $95\,\%$ ; en magenta, ceux qui manquent la valeur vraie, $\mu=10$.}
+  \voir{estimation-intervalle, statistique-bayes}
+  \motscles{niveau de confiance, risque, interprétation, intervalle aléatoire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ajuster une droite}
+
+\begin{fiche}{covariance-regression}{Droite de régression}
+  \nature{formule}
+  \texte{Meilleure approximation affine de $Y$ par $aX+b$, au sens des moindres carrés :}
+  \colonnes{Quantité}{Avec les lois}{Avec $n$ mesures $(x_i,y_i)$}
+  \ligne{Pente}{}{a=\frac{\cov(X,Y)}{\Var(X)}}{$a=\dfrac{\sum_{i=1}^{n}(x_i-\overline{x})(y_i-\overline{y})}{\sum_{i=1}^{n}(x_i-\overline{x})^2}$}
+  \ligne{Ordonnée à l'origine}{}{b=\E(Y)-a\,\E(X)}{$b=\overline{y}-a\,\overline{x}$}
+  \ligne{Écart quadratique restant}{}{\min_{a,b}\E\left((Y-aX-b)^2\right)=\Var(Y)\,\left(1-\rho^2\right)}{$\rho$ coefficient de corrélation}
+  \texte{Elle passe par le point moyen $(\overline{x},\overline{y})$.}
+  \condition{$\Var(X)\neq0$ ; les $x_i$ ne sont pas tous égaux.}
+  \dessin[6cm]{Mathématiques/regression_lineaire}
+  \voir{systeme-moindres-carres}
+  \motscles{moindres carrés, ajustement affine, point moyen, régression linéaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{statistique-regression-incertitudes}{Droite ajustée : les incertitudes}
+  \nature{formule}
+  \texte{$y_i=a\,x_i+b$, plus un bruit indépendant de même écart type partout. Avec $S_{xx}=\sum_{i=1}^{n}(x_i-\overline x)^2$ :}
+  \colonnes{Quantité}{Formule}{Remarque}
+  \ligne{Écart type des résidus}{}{s_r=\sqrt{\frac{1}{n-2}\sum_{i=1}^{n}(y_i-a\,x_i-b)^2}}{$n-2$ : deux paramètres estimés}
+  \ligne{Pente}{}{u(a)=\frac{s_r}{\sqrt{S_{xx}}}}{étaler les $x_i$}
+  \ligne{Ordonnée à l'origine}{}{u(b)=s_r\,\sqrt{\frac1n+\frac{\overline x^2}{S_{xx}}}}{grande si l'origine est loin}
+  \ligne{Covariance}{}{\cov(a,b)=-\frac{\overline x\,s_r^2}{S_{xx}}}{nulle en centrant les $x_i$}
+  \ligne{Droite en $x$}{}{u\left(a\,x+b\right)=s_r\,\sqrt{\frac1n+\frac{(x-\overline x)^2}{S_{xx}}}}{la plus sûre au point moyen}
+  \ligne{Nouvelle mesure en $x$}{}{s_r\,\sqrt{1+\frac1n+\frac{(x-\overline x)^2}{S_{xx}}}}{le bruit s'ajoute}
+  \texte{Dessin, neuf mesures : $a=0{,}53\pm0{,}07$, $b=0{,}9\pm0{,}4$, $s_r=0{,}56$. Zone claire : $\pm$ un écart type sur la droite.}
+  \dessin{Mathématiques/statistique_regression_bande}
+  \voir{covariance-regression, graphe-ajuster, moindres-carres-ponderes}
+  \motscles{incertitude sur la pente, résidus, extrapoler, bande de confiance, prédiction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{statistique-coefficient-determination}{Coefficient $R^2$, et ce qu'il ne voit pas}
+  \nature{formule}
+  \formule{R^2=1-\frac{\displaystyle\sum_{i=1}^{n}(y_i-\widehat y_i)^2}{\displaystyle\sum_{i=1}^{n}(y_i-\overline y)^2}}
+  \texte{Part de la variance expliquée par le modèle. Droite des moindres carrés avec ordonnée à l'origine : $R^2$ est le carré du coefficient de corrélation.}
+  \texte{Un bon $R^2$ ne prouve pas la loi. Les quatre séries d'Anscombe ont la même droite, $y=3{,}00+0{,}500\,x$, et le même $R^2=0{,}67$ : seule la première s'y prête. Regarder le graphe et les écarts.}
+  \avec{$\widehat y_i$ valeur du modèle en $x_i$.}
+  \dessin{Mathématiques/statistique_anscombe}
+  \voir{graphe-ajuster, covariance-correlation}
+  \motscles{coefficient de détermination, qualité d'un ajustement, Anscombe, variance expliquée}
+  \ajout
+\end{fiche}
+
+\Rubrique{Tester une hypothèse}
+
+\begin{fiche}[large]{statistique-tests-usuels}{Tests usuels : la quantité à calculer}
+  \nature{formule}
+  \texte{Sous l'hypothèse testée $H_0$, elle suit à peu près la loi de droite.}
+  \colonnes{Question}{Quantité}{Loi sous $H_0$}
+  \ligne{Moyenne égale à $\mu_0$ ?}{}{z=\frac{\overline x-\mu_0}{s/\sqrt n}}{$\mathcal N(0,1)$, $n\geq30$}
+  \ligne{Deux moyennes égales ?}{}{z=\frac{\overline x-\overline y}{\sqrt{s_x^2/n+s_y^2/m}}}{$\mathcal N(0,1)$, $n$, $m\geq30$}
+  \ligne{Même objet, avant et après ?}{}{\text{première ligne, sur les différences }x_i-y_i}{bien plus sensible}
+  \ligne{Proportion égale à $p_0$ ?}{}{z=\frac{\widehat p-p_0}{\sqrt{p_0\,(1-p_0)/n}}}{$\mathcal N(0,1)$, $np_0$ et $n(1-p_0)\geq5$}
+  \ligne{Deux proportions égales ?}{}{z=\frac{\widehat p_1-\widehat p_2}{\sqrt{\widehat p\,(1-\widehat p)\left(\frac1n+\frac1m\right)}}}{$\mathcal N(0,1)$ ; $\widehat p$ sur l'ensemble}
+  \ligne{Effectifs conformes à une loi ?}{}{\chi^2=\sum_{k=1}^{c}\frac{(n_k-n\,p_k)^2}{n\,p_k}}{$\chi^2(c-1-q)$, $q$ paramètres estimés}
+  \ligne{Deux caractères indépendants ?}{}{\chi^2=\sum_{i=1}^{l}\sum_{j=1}^{c}\frac{(n_{ij}-e_{ij})^2}{e_{ij}},\quad e_{ij}=\frac{n_{i\cdot}\,n_{\cdot j}}{n}}{$\chi^2\big((l-1)(c-1)\big)$}
+  \texte{Deux côtés : $H_0$ rejetée à $5\,\%$ si $\abs z>1{,}96$ ; un seul côté : si $z>1{,}645$. Khi-deux : effectifs attendus d'au moins $5$.}
+  \avec{$n_{i\cdot}$ et $n_{\cdot j}$ totaux de la ligne $i$ et de la colonne $j$.}
+  \voir{statistique-test-demarche, statistique-khi-deux-quantiles, mesure-comparer}
+  \motscles{test z, khi-deux, ajustement, tableau de contingence, comparaison, appariés}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-khi-deux-quantiles}{Loi du khi-deux : seuils}
+  \nature{formule}
+  \texte{Valeur dépassée une fois sur vingt, une fois sur cent, selon le nombre $\nu$ de degrés de liberté :}
+  \formule{\begin{array}{c|cc}\nu&5\,\%&1\,\%\\ \hline
+    1&3{,}84&6{,}63\\ 2&5{,}99&9{,}21\\ 3&7{,}81&11{,}34\\ 4&9{,}49&13{,}28\\ 5&11{,}07&15{,}09\\ 7&14{,}07&18{,}48\\ 10&18{,}31&23{,}21\\ 20&31{,}41&37{,}57\\ 30&43{,}77&50{,}89\end{array}}
+  \texte{Espérance $\nu$, écart type $\sqrt{2\nu}$ : le khi-deux réduit $\chi^2/\nu$ vaut $1\pm\sqrt{2/\nu}$. Pour $\nu=1$, $3{,}84=1{,}96^2$.}
+  \voir{loi-densite-usuelles, statistique-tests-usuels, graphe-ajuster}
+  \motscles{table, quantile, degrés de liberté, seuil critique, khi-deux réduit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-taille-echantillon}{Combien de mesures pour voir un écart}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Voir un écart $\delta$ sur une moyenne, au risque $\alpha$ (deux côtés) et avec la puissance $1-\beta$ :}
+  \formule{n\geq\left(\frac{(z_{1-\alpha/2}+z_{1-\beta})\,\sigma}{\delta}\right)^2}
+  \texte{Réglage courant, $5\,\%$ et $80\,\%$ : $1{,}96+0{,}84$, donc $n\geq7{,}85\,(\sigma/\delta)^2$. Un écart de $\sigma/2$ demande $32$ mesures ; dix fois plus petit, cent fois plus.}
+  \texte{Comparer deux groupes : le double, dans chaque groupe.}
+  \avec{$z_p$ quantile de $\mathcal N(0,1)$ : $\Phi(z_p)=p$ ; $\sigma$ écart type d'une mesure.}
+  \voir{statistique-test-risques, technique-variable-sondage}
+  \motscles{puissance, plan d'expérience, effectif, taille d'effet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-neyman-pearson}{Lemme de Neyman-Pearson}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Entre deux lois entièrement connues, $H_0$ et $H_1$, le test le plus puissant au risque $\alpha$ rejette $H_0$ quand le rapport des vraisemblances est grand :}
+  \formule{\frac{L_1(x_1,\dots,x_n)}{L_0(x_1,\dots,x_n)}>c}
+  \texte{Le seuil $c$ se règle sur $\alpha$. Deux lois normales de même écart type, $\mu_1>\mu_0$ : cela revient à $\overline x>\text{seuil}$. C'est le récepteur optimal d'une détection : radar, bit reçu.}
+  \texte{Modèles emboîtés, $H_0$ vraie, $n$ grand : $2\,\ln\frac{L_1^{\max}}{L_0^{\max}}$ suit à peu près $\chi^2(q)$, $q$ paramètres de plus (Wilks).}
+  \voir{statistique-maximum-vraisemblance, statistique-test-risques}
+  \motscles{rapport de vraisemblance, puissance, détection, Wilks, courbe ROC}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{statistique-test-risques}{Hypothèse, risques, puissance}
+  \nature{définition}
+  \texte{\textbf{$H_0$} : l'hypothèse testée, en général \og pas d'effet\fg{}. \textbf{$H_1$} : l'autre.}
+  \formule{\begin{array}{c|cc}&\text{on garde }H_0&\text{on rejette }H_0\\ \hline
+    H_0\text{ vraie}&1-\alpha&\alpha\text{, première espèce}\\
+    H_1\text{ vraie}&\beta\text{, seconde espèce}&1-\beta\text{, puissance}\end{array}}
+  \texte{$\alpha$ : fausse alarme. $\beta$ : effet manqué. À $n$ fixé, baisser l'un monte l'autre ; mesurer plus baisse les deux.}
+  \texte{\textbf{p-valeur} : probabilité, si $H_0$ est vraie, d'un résultat au moins aussi extrême que celui obtenu. On rejette si elle est $\leq\alpha$.}
+  \dessin{Mathématiques/statistique_test_risques}
+  \texte{Dessin : un seul côté, $\alpha=0{,}05$, seuil $1{,}645$ ; effet de $2{,}5$ écarts types, $\beta=0{,}20$.}
+  \voir{statistique-tests-usuels, statistique-p-valeur}
+  \motscles{hypothèse nulle, faux positif, faux négatif, seuil, significatif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-p-valeur}{Ce qu'une p-valeur ne dit pas}
+  \nature{propriété}
+  \colonnes{On lit}{La vérité}{}
+  \ligne{\og $H_0$ a $3\,\%$ de chances d'être vraie\fg{}}{}{\text{non : }\Pro_{H_0}(\text{résultat}),\ \text{pas }\Pro_{\text{résultat}}(H_0)}{}
+  \ligne{\og Non significatif : pas d'effet\fg{}}{}{\text{non : pas vu, avec ce }n}{}
+  \ligne{\og Très significatif : grand effet\fg{}}{}{\text{non : un effet infime se voit si }n\text{ est grand}}{}
+  \ligne{\og Un test sur vingt est positif\fg{}}{}{20\text{ tests sans effet : }1-0{,}95^{20}=64\,\%}{}
+  \texte{Donner la grandeur de l'effet et son intervalle, pas seulement la p-valeur. Pour $m$ tests, comparer chacune à $\alpha/m$ (Bonferroni).}
+  \voir{statistique-test-risques, technique-probabilite-test}
+  \motscles{significativité, tests multiples, Bonferroni, erreur d'interprétation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-test-demarche}{Mener un test}
+  \nature{méthode}
+  \texte{\textbf{1.} Écrire $H_0$, puis $H_1$, d'un ou de deux côtés, avant de voir les données. \textbf{2.} Choisir $\alpha$. \textbf{3.} Calculer la quantité du test. \textbf{4.} La comparer au seuil. \textbf{5.} Conclure par une phrase, avec l'écart et son incertitude.}
+  \texte{Pièce : $60$ piles sur $100$, $H_0$ : $p=0{,}5$.}
+  \formule{z=\frac{0{,}60-0{,}50}{\sqrt{0{,}5\cdot0{,}5/100}}=2{,}0}
+  \texte{$\abs z>1{,}96$ : rejet de justesse, p-valeur $0{,}046$. Le calcul exact, binomial, donne $0{,}057$ : si près du seuil, ne rien affirmer.}
+  \texte{Dé lancé $60$ fois, effectifs $8$ ; $12$ ; $9$ ; $11$ ; $6$ ; $14$ : $\chi^2=4{,}2$, sous $11{,}07$ pour $5$ degrés de liberté. Rien contre ce dé.}
+  \voir{statistique-tests-usuels, statistique-test-risques}
+  \motscles{rédaction, seuil, conclure, pièce, dé, unilatéral, bilatéral}
+  \ajout
+\end{fiche}
+
+\Rubrique{Techniques}
+
+\begin{fiche}{technique-variable-sondage}{Taille d'un échantillon}
+  \nature{méthode}
+  \texte{Estimer une proportion à $\varepsilon$ près, avec un risque $\alpha$ au plus. $p$ est inconnu : majorer $pq$ par $\frac14$.}
+  \texte{Par Tchebychev, puis par le théorème central limite avec $\alpha=0{,}05$ :}
+  \formule{n\geq\frac{1}{4\,\alpha\,\varepsilon^2}}
+  \formule{n\geq\left(\frac{1{,}96}{2\,\varepsilon}\right)^2}
+  \texte{Pour $\varepsilon=0{,}03$ et $\alpha=0{,}05$ : $5\,556$ personnes par Tchebychev, $1\,068$ par la loi normale.}
+  \voir{inegalites-probabilites, estimation-intervalle}
+  \motscles{sondage, marge d'erreur, risque, Bienaymé-Tchebychev}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-methode-moments}{Estimer par les moments}
+  \nature{méthode}
+  \texte{Autant de paramètres, autant de moments : écrire $\E(X)$ et $\Var(X)$ en fonction des paramètres, les remplacer par $\overline x$ et $s^2$, résoudre. Loi $\Gamma(\alpha,\lambda)$ : $\E(X)=\frac\alpha\lambda$, $\Var(X)=\frac{\alpha}{\lambda^2}$, d'où}
+  \formule{\widehat\lambda=\frac{\overline x}{s^2}}
+  \formule{\widehat\alpha=\frac{\overline x^2}{s^2}}
+  \texte{Immédiat, moins précis que le maximum de vraisemblance, et bon point de départ pour lui.}
+  \voir{statistique-maximum-vraisemblance, variable-moment}
+  \motscles{moment empirique, loi gamma, estimateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-droite-henry}{Les valeurs suivent-elles une loi normale ?}
+  \nature{méthode}
+  \texte{Ranger les valeurs, $x_{(1)}\leq\dots\leq x_{(n)}$, et tracer $x_{(i)}$ en fonction du quantile $z_i$ :}
+  \formule{\Phi(z_i)=\frac{i-1/2}{n}}
+  \texte{Une droite : loi normale, d'ordonnée à l'origine $\mu$ et de pente $\sigma$. Bouts relevés en S : queues trop longues. Une arche : loi dissymétrique, essayer $\ln x$.}
+  \dessin{Mathématiques/statistique_droite_henry}
+  \texte{Dessin : $40$ tirages d'une loi normale, puis d'une loi exponentielle, de mêmes espérance et écart type.}
+  \voir{loi-normale-calculs, statistique-histogramme}
+  \motscles{droite de Henry, QQ-plot, normalité, quantiles, papier gausso-arithmétique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-valeur-aberrante}{Une valeur aberrante}
+  \nature{méthode}
+  \texte{Ne pas la juger avec la moyenne et l'écart type : elle les a déjà tirés à elle. Prendre la médiane et l'écart absolu médian $D$ :}
+  \formule{z_i=\frac{\abs{x_i-\operatorname{med}(x)}}{1{,}4826\,D}}
+  \texte{$z_i>3{,}5$ : suspecte. Série $3$ ; $5$ ; $6$ ; $7$ ; $7$ ; $8$ ; $9$ ; $11$ ; $30$ : $z=7{,}8$ pour $30$, alors qu'elle n'est qu'à $2{,}6$ écarts types de la moyenne.}
+  \texte{Suspecte ne veut pas dire fausse. Chercher la cause, refaire la mesure ; si on l'écarte, l'écrire. Jamais parce qu'elle dérange.}
+  \avec{$1{,}4826\,D$ estime $\sigma$ pour une loi normale.}
+  \voir{statistique-moyenne-ou-mediane, statistique-position-dispersion}
+  \motscles{outlier, point douteux, rejet, robuste, MAD}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{statistique-bootstrap}{Incertitude sans formule : rééchantillonner}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Pour une médiane, un rapport, un paramètre ajusté : \textbf{1.} tirer $n$ valeurs parmi les $n$ mesures, avec remise ; \textbf{2.} refaire le calcul ; \textbf{3.} recommencer $B$ fois. L'écart type des $B$ résultats est l'incertitude-type ; leurs quantiles à $2{,}5\,\%$ et $97{,}5\,\%$, un intervalle à $95\,\%$.}
+  \formule{u(\widehat\theta)\approx\sqrt{\frac{1}{B-1}\sum_{b=1}^{B}\left(\widehat\theta_b-\overline{\theta}\right)^2}}
+  \texte{$B=1000$ suffit pour l'écart type. Chaque tirage oublie environ $37\,\%$ des mesures : $\left(1-\frac1n\right)^n\to\e^{-1}$.}
+  \condition{mesures indépendantes, $n$ d'au moins vingt. Échoue pour un maximum ou un minimum.}
+  \avec{$\widehat\theta_b$ résultat du tirage $b$, $\overline\theta$ leur moyenne.}
+  \voir{technique-variable-simulation, estimation-intervalle}
+  \motscles{bootstrap, Monte-Carlo, tirage avec remise, simulation}
+  \ajout
+\end{fiche}
