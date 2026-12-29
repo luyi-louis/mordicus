@@ -1,0 +1,21 @@
+% Éprouvette de traction : au repos, sous charge, après rupture ; repères de mesure en bleu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \filldraw[thick, fill=dzMatiere] (0.000,0.360) -- (0.700,0.360) -- (0.900,0.200) -- (4.100,0.200) -- (4.300,0.360) -- (5.000,0.360) -- (5.000,-0.360) -- (4.300,-0.360) -- (4.100,-0.200) -- (0.900,-0.200) -- (0.700,-0.360) -- (0.000,-0.360) -- cycle;
+  \draw[dzUn, line width=1.6pt] (1.0,-0.200) -- (1.0,0.200) (4.000,-0.200) -- (4.000,0.200);
+  \draw[axe optique] (-.15,0) -- (5.15,0);
+  \filldraw[thick, fill=dzMatiere] (0.000,-1.390) -- (0.700,-1.390) -- (0.900,-1.550) -- (4.400,-1.550) -- (4.600,-1.390) -- (5.300,-1.390) -- (5.300,-2.110) -- (4.600,-2.110) -- (4.400,-1.950) -- (0.900,-1.950) -- (0.700,-2.110) -- (0.000,-2.110) -- cycle;
+  \draw[dzUn, line width=1.6pt] (1.0,-1.950) -- (1.0,-1.550) (4.300,-1.950) -- (4.300,-1.550);
+  \draw[axe optique] (-.15,-1.75) -- (5.449999999999999,-1.75);
+  \filldraw[thick, fill=dzMatiere] (0.000,-3.140) -- (0.700,-3.140) -- (0.900,-3.300) -- (2.650,-3.300) -- (3.070,-3.400) -- (3.070,-3.600) -- (2.650,-3.700) -- (0.900,-3.700) -- (0.700,-3.860) -- (0.000,-3.860) -- cycle;
+  \filldraw[thick, fill=dzMatiere] (3.230,-3.400) -- (3.650,-3.300) -- (5.000,-3.300) -- (5.200,-3.140) -- (5.900,-3.140) -- (5.900,-3.860) -- (5.200,-3.860) -- (5.000,-3.700) -- (3.650,-3.700) -- (3.230,-3.600) -- cycle;
+  \draw[dzUn, line width=1.6pt] (1.0,-3.700) -- (1.0,-3.300) (4.900,-3.700) -- (4.900,-3.300);
+  \draw[axe optique] (-.15,-3.5) -- (6.050000000000001,-3.5);
+  \draw[thin] (1.0,0.240) -- (1.0,0.680) (4.000,0.240) -- (4.000,0.680); \draw[cote] (1.0,0.58) -- (4.0,0.58) node[midway, above, inner sep=2pt] {$L_0$};
+  \draw[thin] (1.0,-1.510) -- (1.0,-1.070) (4.300,-1.510) -- (4.300,-1.070); \draw[cote] (1.0,-1.17) -- (4.3,-1.17) node[midway, above, inner sep=2pt] {$L$};
+  \draw[thin] (1.0,-3.260) -- (1.0,-2.820) (4.900,-3.260) -- (4.900,-2.820); \draw[cote] (1.0,-2.92) -- (4.9,-2.92) node[midway, above, inner sep=2pt] {$L_u$};
+  \draw[vecteur, dzDeux] (-.15,-1.75) -- (-.75,-1.75) node[above] {$F$}; \draw[vecteur, dzDeux] (5.45,-1.75) -- (6.05,-1.75) node[above] {$F$};
+  \node[anchor=north, font=\footnotesize] at (2.5,-.3) {au repos, section $S_0$}; \node[anchor=north, font=\footnotesize] at (2.65,-2.05) {sous charge}; \node[anchor=north, font=\footnotesize] at (3.1,-3.8) {après rupture : striction, section $S_u$};
+\end{tikzpicture}

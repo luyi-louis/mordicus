@@ -535,6 +535,7 @@
     T_d&=&\nearrow&\nearrow&\nearrow\\
     \text{retard}&=&=&\searrow&=
   \end{array}}
+  \texte{\textbf{Ce qui déstabilise une boucle} : trop de gain, un retard, un intégrateur, qui coûte $90^\circ$ de phase.}
   \texte{Un gain seul ne donne pas tout : trop faible, la boucle est lente et imprécise ; trop fort, elle oscille.}
   \condition{tendances autour d'un réglage courant. Trop de $T_d$ fait rebaisser les marges, surtout avec un retard.}
   \avec{dessin : $\frac{K}{p\,(p+1)(p+4)}$, gain limite $20$.}
@@ -556,7 +557,7 @@
   \ligne{PID, forme parallèle}{}{K_p+\frac{K_i}{p}+K_d\,p}{$K_i=\frac{K_p}{T_i}$, $K_d=K_p\,T_d$}
   \ligne{PID, forme série}{}{K_s\left(1+\frac{1}{T_1p}\right)(1+T_2p)}{$K_p=K_s\frac{T_1+T_2}{T_1}$, $T_i=T_1+T_2$, $T_d=\frac{T_1T_2}{T_1+T_2}$}
   \formule{u(t)=K_p\left[\varepsilon(t)+\frac{1}{T_i}\int_0^t\varepsilon(t')\,\dd t'+T_d\,\frac{\dd\varepsilon}{\dd t}\right]}
-  \texte{Proportionnel : le présent. Intégral : le passé. Dérivé : la tendance. Dériver la mesure plutôt que l'écart évite un pic de commande à chaque échelon de consigne.}
+  \texte{Proportionnel : le présent. Intégral : le passé. Dérivé : la tendance. Dériver la mesure plutôt que l'écart évite un pic de commande à chaque échelon de consigne. La forme série n'existe que si $T_i\geq4\,T_d$ : deux zéros réels.}
   \avec{$T_i$, $T_d$ en s ; $N$ filtre la dérivée. Dessin : $K_p=1$, $N=10$ ; PD : $T_d=T_i$ ; PID : $T_d=\frac{T_i}{4}$.}
   \dessin{Physique/auto_correcteurs}
   \voir{auto-ziegler-nichols, auto-reglages-modele, auto-pid-numerique, auto-compromis}

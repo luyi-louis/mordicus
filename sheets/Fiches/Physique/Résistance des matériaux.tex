@@ -363,6 +363,19 @@
   \motscles{Euler-Bernoulli, Timoshenko, double intégration, section réduite}
   \ajout
 \end{fiche}
+\begin{fiche}{rdm-petits-deplacements}{Torseur des petits déplacements}
+  \nature{formule}
+  \niveau{L2}
+  \formule{[\mathcal U]=\begin{bmatrix}\theta&u\\ 0&y\\ \omega&0\end{bmatrix}_{(G\,;x,y,z)}\qquad\omega=\frac{\dd y}{\dd x}}
+  \colonnes{Sollicitation}{Effort et déplacement}{Rigidité}
+  \ligne{Traction}{}{N=E\,S\,\frac{\dd u}{\dd x}}{$E\,S$}
+  \ligne{Torsion}{}{M_t=G\,I_0\,\frac{\dd\theta}{\dd x}}{$G\,I_0$}
+  \ligne{Flexion}{}{M_f=E\,I\,\frac{\dd\omega}{\dd x}}{$E\,I$}
+  \avec{première colonne : rotations de la section, $\theta$ autour de $x$, $\omega$ autour de $z$, en rad ; seconde : déplacements de $G$, $u$ le long de la poutre, $y$ la flèche.}
+  \condition{petits déplacements, flexion dans le plan $(x,y)$, section restée plane et perpendiculaire à la fibre moyenne.}
+  \voir{rdm-hypotheses, rdm-deformee, rdm-cohesion, rdm-appuis}
+  \motscles{déplacement, rotation d'une section, rigidité, torseur, Navier-Bernoulli}
+\end{fiche}
 
 \begin{fiche}{rdm-raideurs}{Raideurs usuelles}
   \nature{formule}
@@ -424,9 +437,10 @@
   \ligne{Coefficient de striction}{}{Z\,\%=100\,\frac{S_0-S_u}{S_0}}{}
   \ligne{Contrainte et déformation vraies}{}{\sigma_v=\sigma\,(1+\varepsilon),\quad\varepsilon_v=\ln(1+\varepsilon)}{avant striction, volume constant}
   \texte{Écrouissage : $\sigma_v=K\,\varepsilon_v^{\,n}$. La striction démarre quand $\frac{\dd\sigma_v}{\dd\varepsilon_v}=\sigma_v$ (Considère), donc à $\varepsilon_v=n$.}
-  \avec{figure : acier doux S235, allure ; palier de $R_e$, montée jusqu'à $R_m$, chute par striction ; un matériau fragile casse sans prévenir.}
+  \avec{$L_0$, $S_0$ longueur entre repères et section au repos ; $L_u$, $S_u$ après rupture ; $\varepsilon$ se mesure à l'extensomètre. Figure : acier doux S235, allure ; palier de $R_e$, montée jusqu'à $R_m$, chute par striction ; un matériau fragile casse sans prévenir.}
   \dessin{Physique/rdm_courbe_traction}
-  \voir{rdm-hooke, rdm-materiaux, milieux-plasticite}
+  \dessin{SI/eprouvette}
+  \voir{rdm-hooke, rdm-materiaux, materiaux-modeles-traction, milieux-plasticite}
   \motscles{limite d'élasticité, striction, ductile, fragile, éprouvette, Considère, Hollomon}
   \ajout
 \end{fiche}
@@ -451,12 +465,16 @@
   \ligne{Petit trou rond}{}{K_t=3}{aux deux bouts du diamètre perpendiculaire à la traction}
   \ligne{Trou elliptique}{}{K_t=1+2\,\frac ab=1+2\,\sqrt{\frac a\rho}}{$a$ en travers de la traction, $\rho$ rayon au bout}
   \ligne{Épaulement, gorge, entaille}{}{K_t\simeq1{,}5\ \text{à}\ 3}{abaques ; arrondir les angles}
+  \texte{Plaque épaulée tirée, $\sigma_{nom}=\dfrac{N}{e\,d}$, au pied du congé :}
+  \formule{\begin{array}{c|ccccc} r/t & 0{,}1 & 0{,}2 & 0{,}5 & 1 & 2 \\ \hline d/D=0{,}5 & 3{,}4 & 2{,}6 & 1{,}9 & 1{,}6 & 1{,}35 \\ d/D=0{,}8 & 3{,}8 & 2{,}9 & 2{,}1 & 1{,}8 & 1{,}5 \end{array}}
+  \avec{$D$, $d$ largeurs, $e$ épaisseur, $r$ rayon du congé, $t=\frac{D-d}{2}$ ; valeurs lues sur abaque, à $10\,\%$ près.}
   \texte{Sur la ligne $\theta=90^\circ$ d'un trou rond de rayon $a$ :}
   \formule{\frac{\sigma}{\sigma_0}=1+\frac{a^2}{2\,r^2}+\frac{3\,a^4}{2\,r^4}}
   \condition{élastique, trou petit devant la plaque. Un métal ductile se plastifie au bord et redistribue ; un matériau fragile casse là. En fatigue, tout compte.}
   \dessin{Physique/rdm_concentration}
+  \dessin{Physique/rdm_epaulement}
   \voir{milieux-kirsch, rdm-tenacite}
-  \motscles{Kt, trou, congé, entaille, Kirsch, Inglis}
+  \motscles{Kt, trou, congé, épaulement, abaque, entaille, Kirsch, Inglis}
   \ajout
 \end{fiche}
 

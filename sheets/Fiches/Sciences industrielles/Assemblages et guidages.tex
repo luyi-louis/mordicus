@@ -70,6 +70,25 @@
   \motscles{matage, moyeu, rainure, pression admissible, arbre}
   \ajout
 \end{fiche}
+\begin{fiche}{conception-passer-effort}{Passer l'effort : adhérence ou obstacle}
+  \nature{formule}
+  \niveau{L2}
+  \texte{\textbf{Adhérence} : les vis serrent, rien ne glisse. \textbf{Obstacle} : une pièce mise en travers porte l'effort, les vis ne font plus que serrer. Pion ou douille, matage et cisaillement :}
+  \formule{p=\frac{2\,T}{d\,\ell}\leq p_{adm}\qquad\tau=\frac TS\leq\tau_{adm}}
+  \colonnes{Solution}{Passe par}{Remarque}
+  \ligne{Vis seules}{}{\text{adhérence}}{$T\leq n\,f\,F_0$. Si cela glisse, le centrage court porte tout.}
+  \ligne{Pion de centrage}{}{\text{obstacle}}{H7/m6 dans les deux pièces, qu'il place aussi.}
+  \ligne{Douille autour du boulon}{}{\text{obstacle}}{Centrage court. Le boulon ne voit pas $T$.}
+  \ligne{Goupille, vis de pression}{}{\text{obstacle, adhérence}}{Petits efforts.}
+  \ligne{Clavette, cannelures}{}{\text{obstacle}}{Couple moyen ou fort.}
+  \ligne{Moyeu fendu, pincé}{}{\text{adhérence}}{Se règle. Petits couples.}
+  \texte{Douille de $16$ sur $12$ mm, longue de $10$, $T=8$ kN : $p=100$ MPa, $\tau=91$ MPa.}
+  \avec{$T$ effort transversal, en N ; $d$ diamètre extérieur du pion ou de la douille ; $\ell$ sa longueur, moitié dans chaque pièce ; $S$ sa section, en $\mathrm{mm^2}$ ; longueurs en mm, contraintes en MPa.}
+  \condition{pression uniforme, un seul obstacle. Avec deux, compter sur un seul, sauf ajustement soigné.}
+  \dessin[13cm]{SI/passer_effort}
+  \voir{conception-vis, conception-clavette, rdm-assemblages}
+  \motscles{pion de centrage, douille, bague de centrage, pincement, goupille, cisaillement, matage}
+\end{fiche}
 \begin{fiche}{conception-centrages}{Mise en position : court ou long}
   \nature{propriété}
   \texte{Une liaison encastrement se fait en deux temps : \textbf{mise en position} (les surfaces en contact), puis \textbf{maintien en position} (ce qui serre).}
@@ -84,6 +103,19 @@
   \voir{liaison-serie-parallele, conception-encastrement}
   \motscles{MIP, MAP, appui plan, épaulement, bride, hyperstatique}
 \end{fiche}
+\begin{fiche}{conception-six-degres}{Encastrement : compter jusqu'à six}
+  \nature{propriété}
+  \texte{Encastrer, c'est supprimer six degrés, chacun une seule fois. La surface principale, la plus étendue, en supprime le plus.}
+  \colonnes{Surface principale}{Compte}{Ce qui complète}
+  \ligne{Appui plan}{}{3+2+1}{Centrage court ; puis adhérence, pion ou clavette.}
+  \ligne{Appui plan, deux pions}{}{3+2+1}{Le second pion est dégagé : il n'arrête que la rotation.}
+  \ligne{Cylindre long}{}{4+1+1}{Épaulement étroit ; puis clavette ou vis à téton.}
+  \ligne{Cylindre long, pincé}{}{4+2}{L'adhérence arrête translation et rotation.}
+  \texte{Deux pions pleins : $3+2+2=7$, un de trop. Cela monte si l'entraxe est serré.}
+  \avec{vis à téton : son bout cylindrique, sans filet, entre dans une rainure ou un trou de l'arbre.}
+  \voir{conception-centrages, conception-encastrement, liaison-hyperstatisme}
+  \motscles{MIP, appui plan prépondérant, pivot glissant prépondérant, isostatique, pion dégagé, vis à téton}
+\end{fiche}
 \begin{fiche}{conception-encastrement}{Choisir une liaison encastrement}
   \nature{définition}
   \colonnes{Mise en position}{Maintien}{Quand}
@@ -94,7 +126,7 @@
   \ligne{Cylindre serré}{}{\text{frettage}}{Ni clavette ni vis. Difficile à démonter.}
   \texte{Non démontable : soudage, collage, rivetage.}
   \texte{Arrêt axial, de l'effort le plus faible au plus fort : vis de pression, anneau élastique, écrou, épaulement. Couple : goupille, clavette, cannelures.}
-  \voir{conception-centrages, conception-vis, conception-clavette}
+  \voir{conception-centrages, conception-six-degres, conception-passer-effort, conception-vis, conception-clavette}
   \motscles{frettage, pincement, goupille, circlips, cannelures, démontable}
 \end{fiche}
 \begin{fiche}{conception-visserie}{Vis, boulon, goujon}
@@ -104,10 +136,11 @@
   \ligne{Boulon}{}{\text{l'écrou seul}}{Accès des deux côtés. Rien à tarauder dans les pièces.}
   \ligne{Goujon}{}{\text{la dernière pièce}}{Implanté une fois pour toutes ; pièce en matériau tendre.}
   \texte{La pièce du dessus a toujours un trou lisse, plus grand que la vis. Sans ce jeu, la vis ne serre rien.}
+  \texte{\textbf{Rondelle} : étale la pression sous la tête. \textbf{Lamage} : donne à la tête un appui plan sur une pièce brute, ou la noie.}
   \texte{Contre le desserrage : écrou freiné, frein-filet, contre-écrou, et surtout assez de tension.}
   \dessin[13cm]{SI/visserie}
   \voir{conception-vis}
-  \motscles{taraudage, trou lisse, écrou, contre-écrou, frein filet}
+  \motscles{taraudage, trou lisse, écrou, contre-écrou, frein filet, rondelle, lamage}
 \end{fiche}
 \Rubrique{Guidage en rotation}
 \begin{fiche}{conception-duree-roulement}{Durée d'un roulement chargé en biais}
@@ -129,9 +162,11 @@
   \formule{p\,V\leq(p\,V)_{max}}
   \texte{Le produit $pV$ mesure la chaleur du frottement par unité de surface. Bronze fritté huilé : $(pV)_{max}$ autour de $1{,}8\ \mathrm{MPa\cdot m\cdot s^{-1}}$.}
   \avec{$F$ charge radiale, en N ; $D$ diamètre de l'arbre, $L$ longueur du coussinet : en mm pour $p$ en MPa, $D$ en m pour $V$ en $\mathrm{m\cdot s^{-1}}$ ; $N$ en tr/min.}
+  \texte{Monté serré dans le moyeu, avec du jeu sur l'arbre. Une collerette lui fait porter aussi un effort axial.}
   \condition{pression supposée uniforme sur la surface projetée $D\,L$.}
+  \dessin{SI/coussinet_montage}
   \voir{lubrification-palier, conception-guidages}
-  \motscles{palier lisse, bronze fritté, PTFE, facteur PV, échauffement}
+  \motscles{palier lisse, bronze fritté, PTFE, facteur PV, échauffement, collerette}
   \ajout
 \end{fiche}
 \begin{fiche}{conception-bagues}{Quelle bague serrer}
@@ -147,15 +182,28 @@
 \end{fiche}
 \begin{fiche}{conception-montage-roulements}{Arrêts axiaux de deux roulements}
   \nature{propriété}
-  \texte{\textbf{Roulements rigides à billes, montage fixe et libre.} Les deux bagues serrées sont arrêtées des deux côtés, soit quatre arrêts. Des deux autres, une seule est arrêtée des deux côtés, soit deux arrêts ; l'autre coulisse et laisse l'arbre se dilater.}
+  \texte{\textbf{Roulements rigides à billes, montage fixe et libre.} Les deux bagues serrées sont arrêtées des deux côtés, soit quatre arrêts. Des deux autres, une seule est arrêtée des deux côtés, soit deux arrêts ; l'autre coulisse et laisse l'arbre se dilater. Modèle : une rotule et une linéaire annulaire.}
+  \texte{Du côté libre, les deux arrêts de la bague serrée sont une sécurité : le serrage la tient déjà.}
   \texte{\textbf{Roulements à contact oblique}, par paire et en opposition :}
   \colonnes{Montage}{Bagues réglées}{Quand}
   \ligne{En X, ou direct}{}{\text{extérieures}}{Arbre tournant. Simple à régler.}
   \ligne{En O, ou indirect}{}{\text{intérieures}}{Moyeu tournant, charge en porte-à-faux : les centres de poussée s'écartent, l'ensemble est plus raide.}
-  \texte{Un épaulement, un anneau élastique, un écrou à encoches, une entretoise ou un couvercle font un arrêt.}
+  \texte{Les rigides à billes se montent aussi en X ou en O : quatre arrêts, un par bague, et un petit jeu axial.}
   \dessin[13cm]{SI/roulements_x_o}
-  \voir{conception-bagues, liaison-cas-types}
+  \voir{conception-bagues, conception-reglage-oblique, conception-arrets-axiaux, liaison-cas-types}
   \motscles{montage en X, montage en O, contact oblique, rouleaux coniques, dilatation}
+\end{fiche}
+\begin{fiche}{conception-reglage-oblique}{Contact oblique : où se fait le réglage}
+  \nature{propriété}
+  \texte{Le jeu se règle en poussant les deux bagues montées glissantes. Les deux autres, serrées, butent.}
+  \colonnes{Cas}{Bagues poussées}{Moyen}
+  \ligne{Arbre tournant, en X}{}{\text{extérieures, dehors}}{Couvercle et cales. Le plus simple.}
+  \ligne{Arbre tournant, en O}{}{\text{extérieures, au milieu}}{Entre les roulements : peu pratique.}
+  \ligne{Moyeu tournant, en O}{}{\text{intérieures, dehors}}{Écrou freiné en bout d'arbre. Le plus simple.}
+  \ligne{Moyeu tournant, en X}{}{\text{intérieures, au milieu}}{Cales, ou entretoise faite à la cote.}
+  \condition{tournant ou non : par rapport à la direction de la charge.}
+  \voir{conception-bagues, conception-montage-roulements, conception-arrets-axiaux}
+  \motscles{jeu axial, précharge, cales, écrou freiné, montage en X, montage en O}
 \end{fiche}
 \begin{fiche}{conception-types-roulements}{Types de roulements}
   \nature{définition}
@@ -165,10 +213,25 @@
   \ligne{À rouleaux coniques}{}{\text{radiale et axiale fortes}}{Par paire. Moyeux, réducteurs.}
   \ligne{À rouleaux cylindriques}{}{\text{radiale forte}}{Charge axiale nulle ou faible, selon les épaulements.}
   \ligne{À rotule}{}{\text{radiale, un peu axiale}}{Accepte un défaut d'alignement de $2$ à $3^\circ$.}
-  \ligne{À aiguilles}{}{\text{radiale}}{Très peu encombrant.}
+  \ligne{À aiguilles}{}{\text{radiale}}{Très peu encombrant. En simple cage, l'arbre trempé sert de piste.}
   \ligne{Butée à billes}{}{\text{axiale seule}}{Vitesse limitée.}
+  \texte{Deux rangées à contact oblique dans un même roulement : il tient seul les deux sens axiaux.}
+  \texte{Vue simplifiée : le trait long est l'axe du corps roulant, chaque trait court une rangée.}
+  \dessin[13cm]{SI/roulements_types}
   \voir{conception-duree-roulement, contact-hertz}
-  \motscles{billes, rouleaux, aiguilles, rotule, butée}
+  \motscles{billes, rouleaux, aiguilles, rotule, butée, représentation simplifiée, symbole}
+\end{fiche}
+\begin{fiche}{conception-arrets-axiaux}{Arrêter une bague de roulement}
+  \nature{définition}
+  \colonnes{Arrêt}{Bague}{Quand}
+  \ligne{Épaulement}{}{\text{les deux}}{Taillé dans la pièce, moins haut que la bague pour pouvoir démonter. Le plus sûr.}
+  \ligne{Anneau élastique}{}{\text{les deux}}{Dans une gorge. Bon marché, effort moyen.}
+  \ligne{Écrou à encoches}{}{\text{intérieure}}{Avec sa rondelle frein. Effort fort ; se règle.}
+  \ligne{Entretoise}{}{\text{les deux}}{Reporte l'arrêt sur la pièce voisine.}
+  \ligne{Couvercle}{}{\text{extérieure}}{Vissé au carter. Des cales règlent le jeu.}
+  \dessin[13cm]{SI/arrets_axiaux}
+  \voir{conception-montage-roulements, conception-reglage-oblique}
+  \motscles{circlips, épaulement, entretoise, écrou à encoches, rondelle frein, butée}
 \end{fiche}
 \begin{fiche}{conception-guidages}{Quatre façons de guider en rotation}
   \nature{définition}
@@ -188,7 +251,8 @@
   \ligne{Plat}{}{\text{fixe}}{Carters, brides.}
   \ligne{À lèvre}{}{\text{arbre tournant}}{La lèvre est tournée vers ce qu'il faut retenir.}
   \ligne{Chicane}{}{\text{arbre tournant, sans contact}}{Grande vitesse ; graisse seulement.}
-  \texte{Lèvre vers l'intérieur : garde l'huile. Vers l'extérieur : arrête la poussière. Les deux à la fois : joint à deux lèvres. Roulement étanche : graissé à vie.}
+  \texte{Lèvre vers l'intérieur : garde l'huile. Vers l'extérieur : arrête la poussière. Les deux à la fois : joint à deux lèvres. Roulement étanche : graissé à vie. Sinon, on emplit de graisse, au montage, un logement fermé.}
+  \dessin{SI/joint_levre}
   \voir{conception-guidages}
   \motscles{joint torique, joint à lèvre, chicane, lubrification, graisse, huile}
 \end{fiche}

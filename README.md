@@ -6,7 +6,7 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 
 ![Une fiche, le résultat d'un concours, l'analyse, le thème sombre](docs/images/ecrans.png)
 
-- **4 115 fiches**, 12 251 formules, 2 304 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
+- **4 123 fiches**, 12 304 formules, 2 312 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
 - **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 463 exercices, onze chapitres.
 - **Pour les profs et les khôlleurs** : des questions de cours tirées au sort, par niveau et par chapitre, à imprimer avec leur corrigé.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.

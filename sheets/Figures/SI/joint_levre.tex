@@ -1,0 +1,25 @@
+% Joint à lèvre sur un arbre, demi-coupe, et son symbole dans le carré : sens de la lèvre selon ce qu'elle arrête
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!60] (-0.550,1.900) -- (-0.150,1.900) -- (-0.150,1.450) -- (0.450,1.450) -- (0.450,1.150) -- (-0.550,1.150) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.550,1.900) -- (-0.150,1.900) -- (-0.150,1.450) -- (0.450,1.450) -- (0.450,1.150) -- (-0.550,1.150) -- cycle;
+  \fill[white] (-0.150,1.450) rectangle (1.350,1.900); \draw[thick, pattern=north east lines, pattern color=black!45] (-0.150,1.450) rectangle (1.350,1.900);
+  \fill[dzUn!18] (-1.000,-0.050) rectangle (1.500,0.400); \draw[thick] (-1.0,.4) -- (1.5,.4);
+  \draw[line width=2.6pt, dzQuatre!80!black, line join=miter, line cap=butt] (-0.410,1.1) -- (0.270,1.1) -- (0.270,.72) -- (-0.130,.45) -- (-0.410,.62);
+  \fill (-0.150,.64) circle (.07);
+  \fill[white] (0.550,0.400) rectangle (1.200,0.670); \draw[thick, pattern=north east lines, pattern color=black!45] (0.550,0.400) rectangle (1.200,0.670);
+  \fill[white] (0.550,1.180) rectangle (1.200,1.450); \draw[thick, pattern=north west lines, pattern color=black!45] (0.550,1.180) rectangle (1.200,1.450);
+  \filldraw[thick, fill=dzMatiereDeux] (0.875,0.925) circle (0.28);
+  \draw[thick] (-1.350,1.300) rectangle (-0.830,1.820); \draw[thick] (-1.27,1.72) -- (-0.91,1.72) (-0.93,1.72) -- (-1.25,1.38);
+  \fill[dzMatiere!60] (3.550,1.900) -- (3.950,1.900) -- (3.950,1.450) -- (4.550,1.450) -- (4.550,1.150) -- (3.550,1.150) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (3.550,1.900) -- (3.950,1.900) -- (3.950,1.450) -- (4.550,1.450) -- (4.550,1.150) -- (3.550,1.150) -- cycle;
+  \fill[white] (3.950,1.450) rectangle (5.450,1.900); \draw[thick, pattern=north east lines, pattern color=black!45] (3.950,1.450) rectangle (5.450,1.900);
+  \fill[dzUn!18] (3.100,-0.050) rectangle (5.600,0.400); \draw[thick] (3.0999999999999996,.4) -- (5.6,.4);
+  \draw[line width=2.6pt, dzQuatre!80!black, line join=miter, line cap=butt] (4.410,1.1) -- (3.730,1.1) -- (3.730,.72) -- (4.130,.45) -- (4.410,.62);
+  \fill (4.150,.64) circle (.07);
+  \fill[white] (4.650,0.400) rectangle (5.300,0.670); \draw[thick, pattern=north east lines, pattern color=black!45] (4.650,0.400) rectangle (5.300,0.670);
+  \fill[white] (4.650,1.180) rectangle (5.300,1.450); \draw[thick, pattern=north west lines, pattern color=black!45] (4.650,1.180) rectangle (5.300,1.450);
+  \filldraw[thick, fill=dzMatiereDeux] (4.975,0.925) circle (0.28);
+  \draw[thick] (2.750,1.300) rectangle (3.270,1.820); \draw[thick] (2.83,1.72) -- (3.19,1.72) (2.85,1.72) -- (3.17,1.38);
+  \node[below, align=center, font=\footnotesize] at (.1,-.15) {lèvre vers l'extérieur :\\arrête la poussière}; \node[below, align=center, font=\footnotesize] at (4.2,-.15) {lèvre vers le roulement :\\retient le lubrifiant};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Plaque épaulée tirée : largeurs D et d, congé de rayon r, saillie t ; contrainte maximale au pied du congé, points magenta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \filldraw[thick, fill=dzMatiere] (-2.4,1.0) -- (0,1.0) -- (0,0.88) arc[start angle=180, end angle=270, radius=0.28] -- (2.4,0.6) -- (2.4,-0.6) -- (0.28,-0.6) arc[start angle=90, end angle=180, radius=0.28] -- (0,-1.0) -- (-2.4,-1.0) -- cycle;
+  \draw[axe optique] (-2.6,0) -- (2.6,0); \draw[vecteur, dzDeux] (-2.4,0) -- (-3.1,0) node[above] {$N$}; \draw[vecteur, dzDeux] (2.4,0) -- (3.1,0) node[above] {$N$};
+  \draw[cote] (-1.7,-1.0) -- (-1.7,1.0) node[pos=.7, right] {$D$}; \draw[cote] (1.6,-0.6) -- (1.6,0.6) node[pos=.75, right] {$d$};
+  \draw[thin] (0,1.0) -- (1.1,1.0); \draw[cote] (.95,0.6) -- (.95,1.0) node[midway, right] {$t$}; \draw[thin, ->] (.55,1.45) node[right, inner sep=2pt] {$r$} -- (0.082,0.682);
+  \fill[dzTrois] (0.184,0.617) circle (.07) (0.184,-0.617) circle (.07);
+\end{tikzpicture}

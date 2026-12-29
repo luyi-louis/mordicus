@@ -1,0 +1,16 @@
+% Trois modèles de la courbe de traction, en grandeurs réduites : fragile, plastique parfait, écrouissable (pente plastique : 6 % de E)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm}, width=5.82cm, height=3.6cm, xmin=0, xmax=8, ymin=0, ymax=2.5, xtick={0,2,...,8}, ytick={0,0.5,...,2.5}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, minor x tick num=3, minor y tick num=4, xlabel={Déformation $E\varepsilon/R_e$ [–]}, ylabel={Contrainte $\sigma/R_e$ [–]}, legend pos=north east]
+    \addplot[dzTrois, line width=1.3pt, dash pattern=on 2pt off 2pt] coordinates {(0,0) (1.5,1.5)}; \addlegendentry{élastique, fragile}
+    \addplot[dzDeux, line width=1.3pt, dash pattern=on 6pt off 2.5pt] coordinates {(0,0) (1,1) (8,1.42)}; \addlegendentry{élastique, écrouissable}
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,0) (1,1) (8,1)}; \addlegendentry{élastique, plastique parfait}
+    \addplot[dzTrois, only marks, mark=x, mark size=3pt, very thick, forget plot] coordinates {(1.5,1.5)};
+  \end{axis}
+\end{tikzpicture}

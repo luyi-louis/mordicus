@@ -1,0 +1,31 @@
+% Trois façons de passer un effort dans une liaison encastrement : pion de centrage, douille autour du boulon, moyeu fendu pincé ; la pièce qui travaille en orange
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!60] (-0.200,0.000) rectangle (-1.300,0.850); \draw[thick, pattern=north east lines, pattern color=black!45] (-0.200,0.000) rectangle (-1.300,0.850);
+  \fill[dzUn!18] (-0.200,-0.850) rectangle (-1.300,0.000); \draw[thick, pattern=north west lines, pattern color=black!45] (-0.200,-0.850) rectangle (-1.300,0.000);
+  \fill[dzMatiere!60] (0.200,0.000) rectangle (1.300,0.850); \draw[thick, pattern=north east lines, pattern color=black!45] (0.200,0.000) rectangle (1.300,0.850);
+  \fill[dzUn!18] (0.200,-0.850) rectangle (1.300,0.000); \draw[thick, pattern=north west lines, pattern color=black!45] (0.200,-0.850) rectangle (1.300,0.000);
+  \filldraw[thick, fill=dzDeux!55] (-0.200,-0.780) rectangle (0.200,0.720);
+  \draw[axe optique] (0,-1.15) -- (0,1.15);
+  \node[anchor=south, font=\footnotesize] at (.75,1.0) {H7/m6}; \draw[thin] (.6,1.05) -- (.21,.4);
+  \fill[dzMatiere!60] (4.340,0.850) -- (3.300,0.850) -- (3.300,0.000) -- (4.180,0.000) -- (4.180,0.400) -- (4.340,0.400) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (4.340,0.850) -- (3.300,0.850) -- (3.300,0.000) -- (4.180,0.000) -- (4.180,0.400) -- (4.340,0.400) -- cycle;
+  \fill[dzUn!18] (4.340,-0.850) -- (3.300,-0.850) -- (3.300,0.000) -- (4.180,0.000) -- (4.180,-0.400) -- (4.340,-0.400) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (4.340,-0.850) -- (3.300,-0.850) -- (3.300,0.000) -- (4.180,0.000) -- (4.180,-0.400) -- (4.340,-0.400) -- cycle;
+  \fill[dzMatiere!60] (4.860,0.850) -- (5.900,0.850) -- (5.900,0.000) -- (5.020,0.000) -- (5.020,0.400) -- (4.860,0.400) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (4.860,0.850) -- (5.900,0.850) -- (5.900,0.000) -- (5.020,0.000) -- (5.020,0.400) -- (4.860,0.400) -- cycle;
+  \fill[dzUn!18] (4.860,-0.850) -- (5.900,-0.850) -- (5.900,0.000) -- (5.020,0.000) -- (5.020,-0.400) -- (4.860,-0.400) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (4.860,-0.850) -- (5.900,-0.850) -- (5.900,0.000) -- (5.020,0.000) -- (5.020,-0.400) -- (4.860,-0.400) -- cycle;
+  \filldraw[thick, fill=white] (4.400,-1.270) rectangle (4.800,0.850);
+  \filldraw[thick, fill=white] (4.200,0.850) rectangle (5.000,1.150); \draw[thin] (4.400,0.850) -- (4.400,1.150) (4.800,0.850) -- (4.800,1.150);
+  \filldraw[thick, fill=white] (4.200,-1.150) rectangle (5.000,-0.850); \draw[thin] (4.400,-1.150) -- (4.400,-0.850) (4.800,-1.150) -- (4.800,-0.850);
+  \filldraw[thick, fill=dzDeux!55] (4.340,-0.400) rectangle (4.180,0.400);
+  \filldraw[thick, fill=dzDeux!55] (4.860,-0.400) rectangle (5.020,0.400);
+  \draw[axe optique] (4.6,-1.5) -- (4.6,1.4);
+  \draw[cote] (6.1,-.4) -- (6.1,.4) node[midway, right] {$\ell$}; \draw[thin] (5.02,.4) -- (6.22,.4) (5.02,-.4) -- (6.22,-.4);
+  \filldraw[thick, fill=dzMatiere!60] (8.753,0.62) arc[start angle=143.81, end angle=-143.81, radius=1.05] -- (7.6499999999999995,-0.62) -- (7.6499999999999995,-0.1) -- (8.988,-0.1) arc[start angle=-170.72, end angle=170.72, radius=0.62] -- (7.6499999999999995,0.1) -- (7.6499999999999995,0.62) -- cycle;
+  \filldraw[thick, fill=dzUn!18] (9.6,0) circle (0.59); \draw[axe optique] (8.75,0) -- (10.9,0) (9.6,-1.3) -- (9.6,1.3);
+  \draw[thin, dashed] (7.97,-0.62) -- (7.97,0.62) (8.23,-0.62) -- (8.23,0.62); \filldraw[thick, fill=dzDeux!55] (7.830,0.620) rectangle (8.370,0.880) (7.830,-0.860) rectangle (8.370,-0.620); \filldraw[thick, fill=dzDeux!55] (7.970,-0.980) rectangle (8.230,-0.860);
+  \draw[axe optique] (8.1,-1.25) -- (8.1,1.15);
+  \node[below, align=center, font=\footnotesize] at (0,-1.62) {pion : obstacle};
+  \node[below, align=center, font=\footnotesize] at (4.6,-1.62) {douille autour du boulon :\\obstacle};
+  \node[below, align=center, font=\footnotesize] at (9.1,-1.62) {pincement :\\adhérence};
+\end{tikzpicture}

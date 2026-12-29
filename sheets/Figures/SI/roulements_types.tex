@@ -1,0 +1,105 @@
+% Types de roulements : demi-coupe au-dessus de l'axe, représentation simplifiée au-dessous ; trait long : axe du corps roulant, trait court : une rangée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[shift={(0.00,-0.00)}]
+  \fill[dzMatiere!60] (-0.475,1.380) -- (0.475,1.380) -- (0.475,1.110) -- (0.158,1.110) -- (0.158,1.110) -- (-0.158,1.110) -- (-0.158,1.110) -- (-0.475,1.110) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.475,1.380) -- (0.475,1.380) -- (0.475,1.110) -- (0.158,1.110) -- (0.158,1.110) -- (-0.158,1.110) -- (-0.158,1.110) -- (-0.475,1.110) -- cycle;
+  \fill[dzUn!18] (-0.475,0.380) -- (0.475,0.380) -- (0.475,0.650) -- (0.158,0.650) -- (0.158,0.650) -- (-0.158,0.650) -- (-0.158,0.650) -- (-0.475,0.650) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (-0.475,0.380) -- (0.475,0.380) -- (0.475,0.650) -- (0.158,0.650) -- (0.158,0.650) -- (-0.158,0.650) -- (-0.158,0.650) -- (-0.475,0.650) -- cycle;
+  \filldraw[thick, fill=dzMatiereDeux] (0.000,0.880) circle (0.3);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.475,-0.380) rectangle (0.475,-1.380);
+  \draw[very thick] (-0.300,-0.880) -- (0.300,-0.880) (0.000,-1.050) -- (0.000,-0.710);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {rigide à billes};
+  \end{scope}
+  \begin{scope}[shift={(2.30,-0.00)}]
+  \fill[dzMatiere!60] (-0.750,1.380) -- (0.750,1.380) -- (0.750,1.110) -- (0.250,1.110) -- (0.250,1.110) -- (-0.250,1.110) -- (-0.250,1.110) -- (-0.750,1.110) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.750,1.380) -- (0.750,1.380) -- (0.750,1.110) -- (0.250,1.110) -- (0.250,1.110) -- (-0.250,1.110) -- (-0.250,1.110) -- (-0.750,1.110) -- cycle;
+  \fill[dzUn!18] (-0.750,0.380) -- (0.750,0.380) -- (0.750,0.650) -- (0.250,0.650) -- (0.250,0.650) -- (-0.250,0.650) -- (-0.250,0.650) -- (-0.750,0.650) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (-0.750,0.380) -- (0.750,0.380) -- (0.750,0.650) -- (0.250,0.650) -- (0.250,0.650) -- (-0.250,0.650) -- (-0.250,0.650) -- (-0.750,0.650) -- cycle;
+  \filldraw[thick, fill=dzMatiereDeux] (-0.360,0.880) circle (0.3);
+  \filldraw[thick, fill=dzMatiereDeux] (0.360,0.880) circle (0.3);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.750,-0.380) rectangle (0.750,-1.380);
+  \draw[very thick] (-.38,-0.880) -- (.38,-0.880) (-.24,-1.050) -- (-.24,-0.710) (.24,-1.050) -- (.24,-0.710);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {rigide,\\deux rangées};
+  \end{scope}
+  \begin{scope}[shift={(4.60,-0.00)}]
+  \fill[dzMatiere!60] (-0.475,1.380) -- (0.475,1.380) -- (0.475,1.050) -- (0.158,1.050) -- (0.158,1.250) -- (-0.158,1.250) -- (-0.158,1.250) -- (-0.475,1.250) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.475,1.380) -- (0.475,1.380) -- (0.475,1.050) -- (0.158,1.050) -- (0.158,1.250) -- (-0.158,1.250) -- (-0.158,1.250) -- (-0.475,1.250) -- cycle;
+  \fill[dzUn!18] (-0.475,0.380) -- (0.475,0.380) -- (0.475,0.510) -- (0.158,0.510) -- (0.158,0.510) -- (-0.158,0.510) -- (-0.158,0.710) -- (-0.475,0.710) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (-0.475,0.380) -- (0.475,0.380) -- (0.475,0.510) -- (0.158,0.510) -- (0.158,0.510) -- (-0.158,0.510) -- (-0.158,0.710) -- (-0.475,0.710) -- cycle;
+  \filldraw[thick, fill=dzMatiereDeux] (0.000,0.880) circle (0.36);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.475,-0.380) rectangle (0.475,-1.380);
+  \draw[very thick] (-0.282,-0.983) -- (0.282,-0.777) (0.058,-1.040) -- (-0.058,-0.720);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {contact oblique};
+  \end{scope}
+  \begin{scope}[shift={(6.90,-0.00)}]
+  \fill[dzMatiere!60] (-0.750,1.380) -- (0.750,1.380) -- (0.750,1.250) -- (0.250,1.250) -- (0.250,0.980) -- (-0.250,0.980) -- (-0.250,1.250) -- (-0.750,1.250) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.750,1.380) -- (0.750,1.380) -- (0.750,1.250) -- (0.250,1.250) -- (0.250,0.980) -- (-0.250,0.980) -- (-0.250,1.250) -- (-0.750,1.250) -- cycle;
+  \fill[dzUn!18] (-0.750,0.380) -- (0.750,0.380) -- (0.750,0.710) -- (0.250,0.710) -- (0.250,0.510) -- (-0.250,0.510) -- (-0.250,0.710) -- (-0.750,0.710) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (-0.750,0.380) -- (0.750,0.380) -- (0.750,0.710) -- (0.250,0.710) -- (0.250,0.510) -- (-0.250,0.510) -- (-0.250,0.710) -- (-0.750,0.710) -- cycle;
+  \filldraw[thick, fill=dzMatiereDeux] (-0.380,0.880) circle (0.33);
+  \filldraw[thick, fill=dzMatiereDeux] (0.380,0.880) circle (0.33);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.750,-0.380) rectangle (0.750,-1.380);
+  \draw[very thick] (-0.582,-0.983) -- (-0.018,-0.777) (-0.245,-1.030) -- (-0.355,-0.730);
+  \draw[very thick] (0.018,-0.777) -- (0.582,-0.983) (0.245,-1.030) -- (0.355,-0.730);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {oblique,\\deux rangées};
+  \end{scope}
+  \begin{scope}[shift={(1.15,-4.05)}]
+  \fill[dzMatiere!60] (-0.75,1.38) -- (0.75,1.38) -- (0.75,0.962) arc[start angle=52.07, end angle=127.93, radius=1.220] -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.75,1.38) -- (0.75,1.38) -- (0.75,0.962) arc[start angle=52.07, end angle=127.93, radius=1.220] -- cycle;
+  \fill[dzUn!18] (-0.750,0.380) rectangle (0.750,0.620); \draw[thick, pattern=north east lines, pattern color=black!45] (-0.750,0.380) rectangle (0.750,0.620);
+  \filldraw[thick, fill=dzMatiereDeux] (-0.261,0.882) circle (0.3);
+  \filldraw[thick, fill=dzMatiereDeux] (0.261,0.882) circle (0.3);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.750,-0.380) rectangle (0.750,-1.380);
+  \draw[very thick] (-0.386,-0.791) arc[start angle=244, end angle=296, radius=0.880];
+  \draw[very thick] (-0.198,-0.692) -- (-0.287,-1.000);
+  \draw[very thick] (0.198,-0.692) -- (0.287,-1.000);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {à rotule,\\sur billes};
+  \end{scope}
+  \begin{scope}[shift={(3.45,-4.05)}]
+  \fill[dzMatiere!60] (-0.575,1.380) -- (0.575,1.380) -- (0.575,1.000) -- (0.360,1.000) -- (0.360,1.180) -- (-0.360,1.180) -- (-0.360,1.000) -- (-0.575,1.000) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.575,1.380) -- (0.575,1.380) -- (0.575,1.000) -- (0.360,1.000) -- (0.360,1.180) -- (-0.360,1.180) -- (-0.360,1.000) -- (-0.575,1.000) -- cycle;
+  \fill[dzUn!18] (-0.575,0.380) rectangle (0.575,0.600); \draw[thick, pattern=north east lines, pattern color=black!45] (-0.575,0.380) rectangle (0.575,0.600);
+  \filldraw[thick, fill=dzMatiereDeux] (-0.360,0.600) rectangle (0.360,1.180);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.575,-0.380) rectangle (0.575,-1.380);
+  \draw[very thick] (-0.300,-0.880) -- (0.300,-0.880) (0.000,-1.050) -- (0.000,-0.710);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {à rouleaux\\cylindriques};
+  \end{scope}
+  \begin{scope}[shift={(5.75,-4.05)}]
+  \fill[dzMatiere!60] (-0.320,1.380) -- (0.420,1.380) -- (0.420,1.020) -- (-0.320,1.180) -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.320,1.380) -- (0.420,1.380) -- (0.420,1.020) -- (-0.320,1.180) -- cycle;
+  \fill[dzUn!18] (-0.450,0.380) -- (0.360,0.380) -- (0.360,0.510) -- (0.270,0.510) -- (0.270,0.580) -- (-0.330,0.740) -- (-0.330,0.820) -- (-0.450,0.820) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (-0.450,0.380) -- (0.360,0.380) -- (0.360,0.510) -- (0.270,0.510) -- (0.270,0.580) -- (-0.330,0.740) -- (-0.330,0.820) -- (-0.450,0.820) -- cycle;
+  \filldraw[thick, fill=dzMatiereDeux, rotate around={-14:(0.005,0.880)}] (-0.295,0.670) rectangle (0.305,1.090);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.475,-0.380) rectangle (0.475,-1.380);
+  \draw[very thick] (-0.291,-0.953) -- (0.291,-0.807) (0.041,-1.045) -- (-0.041,-0.715);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {à rouleaux\\coniques};
+  \end{scope}
+  \begin{scope}[shift={(1.15,-8.10)}]
+  \fill[dzMatiere!60] (-0.75,1.38) -- (0.75,1.38) -- (0.75,0.962) arc[start angle=52.07, end angle=127.93, radius=1.220] -- cycle; \draw[thick, pattern=north west lines, pattern color=black!45] (-0.75,1.38) -- (0.75,1.38) -- (0.75,0.962) arc[start angle=52.07, end angle=127.93, radius=1.220] -- cycle;
+  \fill[dzUn!18] (-0.750,0.380) -- (0.750,0.380) -- (0.750,0.580) -- (0.000,0.760) -- (-0.750,0.580) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (-0.750,0.380) -- (0.750,0.380) -- (0.750,0.580) -- (0.000,0.760) -- (-0.750,0.580) -- cycle;
+  \filldraw[thick, fill=dzMatiereDeux, rotate around={17:(-0.278,0.908)}] (-0.548,0.673) rectangle (-0.008,1.143);
+  \filldraw[thick, fill=dzMatiereDeux, rotate around={-17:(0.278,0.908)}] (0.008,0.673) rectangle (0.548,1.143);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.750,-0.380) rectangle (0.750,-1.380);
+  \draw[very thick] (-0.386,-0.791) arc[start angle=244, end angle=296, radius=0.880];
+  \draw[very thick] (-0.198,-0.692) -- (-0.287,-1.000);
+  \draw[very thick] (0.198,-0.692) -- (0.287,-1.000);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {à rotule,\\sur rouleaux};
+  \end{scope}
+  \begin{scope}[shift={(3.45,-8.10)}]
+  \fill[dzMatiere!60] (-0.550,0.760) rectangle (0.550,0.880); \draw[thick, pattern=north west lines, pattern color=black!45] (-0.550,0.760) rectangle (0.550,0.880);
+  \fill[dzUn!18] (-0.550,0.380) rectangle (0.550,0.500); \draw[thick, pattern=north east lines, pattern color=black!45] (-0.550,0.380) rectangle (0.550,0.500);
+  \filldraw[thick, fill=dzMatiereDeux] (-0.420,0.500) rectangle (0.420,0.760);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.550,-0.380) rectangle (0.550,-0.880);
+  \draw[very thick] (-0.300,-0.630) -- (0.300,-0.630) (0.000,-0.760) -- (0.000,-0.500);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {à aiguilles};
+  \end{scope}
+  \begin{scope}[shift={(5.75,-8.10)}]
+  \fill[dzMatiere!60] (-0.470,0.380) rectangle (-0.200,1.380); \draw[thick, pattern=north west lines, pattern color=black!45] (-0.470,0.380) rectangle (-0.200,1.380);
+  \fill[dzUn!18] (0.200,0.380) rectangle (0.470,1.380); \draw[thick, pattern=north east lines, pattern color=black!45] (0.200,0.380) rectangle (0.470,1.380);
+  \filldraw[thick, fill=dzMatiereDeux] (0.000,0.880) circle (0.29);
+  \draw[axe optique] (-.95,0) -- (.95,0);
+  \draw[thick] (-0.475,-0.380) rectangle (0.475,-1.380);
+  \draw[very thick] (-0.000,-1.180) -- (0.000,-0.580) (0.170,-0.880) -- (-0.170,-0.880);
+  \node[below, align=center, font=\footnotesize] at (0,-1.46) {butée à billes};
+  \end{scope}
+\end{tikzpicture}
