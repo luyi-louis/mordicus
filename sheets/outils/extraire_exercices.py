@@ -96,6 +96,8 @@ def repliques(f):
 def main():
     fiches = {m for f in (E.R / "Fiches").rglob("*.tex") for m in re.findall(r"\\begin\{fiche\}(?:\[\w+\])?\{([^}]*)\}", f.read_text(encoding="utf-8"))}
     M = E.macros(); out = [lire(f, fiches, M) for m in E.SECTIONS for f in sorted((E.R / "Exercices" / m).glob("*.tex"))]
+    titres = {i: r for f in (E.R / "Fiches").rglob("*.tex") for r, corps in re.findall(r"\\Rubrique\{((?:[^{}]|\{[^{}]*\})*)\}([\s\S]*?)(?=\\Rubrique\{|\Z)", f.read_text(encoding="utf-8")) for i in re.findall(r"\\begin\{fiche\}(?:\[\w+\])?\{([^}]*)\}", corps)}   # rubrique de chaque fiche : un axe de la surface des résultats
+    for r in sorted({titres[x["fiche"]] for d in out for x in d["exercices"] if "$" in titres.get(x["fiche"], "")}): E.fautes.append(f"rubrique « {r} » : une formule dans un titre ne s'affiche pas sur la surface des résultats")
     liste = E.R / "Exercices/Écoles.txt"; prix = ecoles(liste, {d["nom"] for d in out}) if liste.exists() else []
     mots = E.R / "Exercices/Khôlleurs.txt"; dits = repliques(mots) if mots.exists() else {}
     if not E.fautes and "--verifier" not in sys.argv: (E.R / "donnees/colleurs.json").write_text(json.dumps(dits, ensure_ascii=False, indent=1), encoding="utf-8")

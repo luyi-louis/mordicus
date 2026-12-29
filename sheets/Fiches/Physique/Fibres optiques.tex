@@ -264,6 +264,27 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}[large]{fibre-analogie-faisceau}{Faisceau et impulsion : le dictionnaire}
+  \nature{formule}
+  \texte{Diffraction dans l'espace, dispersion dans le temps : la même équation. On passe de l'une à l'autre par $x\leftrightarrow T$ et $\frac1k\leftrightarrow-\beta_2$.}
+  \colonnes{Quantité}{Faisceau}{Impulsion}
+  \ligne{Variable}{}{x,\text{ écart à l'axe}}{$T=t-\beta_1z$, écart au centre}
+  \ligne{Équation}{}{\frac{\dpar A}{\dpar z}=-\frac{\jj}{2k}\,\frac{\dpar^2A}{\dpar x^2}}{$\dfrac{\dpar A}{\dpar z}=\jj\,\dfrac{\beta_2}{2}\,\dfrac{\dpar^2A}{\dpar T^2}$}
+  \ligne{Départ, profil gaussien}{}{A\propto\e^{-x^2/w_0^2}}{$A\propto\e^{-T^2/(2T_0^2)}$}
+  \ligne{Longueur propre}{}{z_R=\frac{k\,w_0^2}{2}=\frac{\pi\,w_0^2}{\lambda}}{$L_D=\dfrac{T_0^2}{\abs{\beta_2}}$}
+  \ligne{Largeur en $z$}{}{w_0\,\sqrt{1+\frac{z^2}{z_R^2}}}{$T_0\,\sqrt{1+\dfrac{z^2}{L_D^2}}$}
+  \ligne{Variable de Fourier}{}{k_x,\text{ direction}}{$\Omega$, écart de fréquence}
+  \ligne{Phase parabolique}{}{\text{front d'onde courbe}}{fréquence qui dérive}
+  \ligne{Ce qui l'impose}{}{\text{une lentille}}{un modulateur de phase}
+  \ligne{Effet Kerr}{}{\text{autofocalisation}}{automodulation de phase}
+  \ligne{Équilibre avec lui}{}{\text{soliton spatial}}{soliton, si $\beta_2<0$}
+  \texte{Où cela casse. $\beta_2$ a les deux signes : une seconde fibre recomprime l'impulsion ; la diffraction n'en a qu'un, il faut une lentille. Le faisceau a deux dimensions transverses : l'effet Kerr le fait alors s'effondrer ou s'étaler, là où le soliton d'une fibre tient.}
+  \condition{enveloppe lente, faisceau proche de l'axe, une seule dimension transverse, ni pertes ni ordres supérieurs. $T_0$ est la demi-durée à $1/\e$ de l'intensité, $w_0$ le rayon à $1/\e^2$. Convention $\e^{\jj\omega t}$.}
+  \voir{gaussien-dimensions, gaussien-champ, fibre-dispersion-chromatique, nls-longueurs, nls-soliton}
+  \motscles{analogie espace-temps, lentille temporelle, longueur de Rayleigh, longueur de dispersion, chirp}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{fibre-dispersion-polarisation}{Dispersion modale de polarisation}
   \nature{formule}
   \niveau{L3}

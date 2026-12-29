@@ -205,3 +205,36 @@
   \faux{La pente diminue, donc $g$ est trop grand.}{Vrai si l'on calculait $g$ avec un seul point. La droite, elle, garde sa pente.}
   \faux{Les points se dispersent autour de la droite.}{L'erreur est la même partout : systématique, elle décale sans disperser.}
 \end{exercice}
+
+% ---------- le graphe recevable, la phrase exacte (section d'essai du 28 décembre 2026)
+\begin{exercice}{graphe-tracer}{1}{graphe}
+  \enonce{Tension aux bornes d'une résistance selon l'intensité : huit mesures, incertitude-type de $0{,}2$ V sur chacune.}
+  \juste{gr_ohm_bon}
+  \faux{gr_ohm_sans_unite}{Les axes n'ont pas d'unité : des volts, des millivolts ? La pente ne vaut rien.}
+  \faux{gr_ohm_brise}{Les points sont reliés un à un. La loi est une droite : on trace la droite, et les points autour.}
+  \faux{gr_ohm_sans_barres}{L'incertitude est connue et n'est pas tracée. Impossible de dire si la droite passe assez près des points.}
+  \faux{gr_ohm_coin}{Les mesures tiennent dans un coin. Les axes se règlent sur elles.}
+\end{exercice}
+\begin{exercice}{mesure-comparer}{2}{phrase}
+  \enonce{On mesure $g=9{,}79\pm0{,}12\ \mathrm{m\cdot s^{-2}}$. La valeur de référence est $9{,}81\ \mathrm{m\cdot s^{-2}}$.}
+  \juste{La mesure est compatible avec la référence.}
+  \faux{La mesure prouve la valeur de référence.}{Elle est tout aussi compatible avec $9{,}75$ ou $9{,}85$. Une mesure n'est pas une preuve.}
+  \faux{La mesure contredit la référence, de $0{,}02\ \mathrm{m\cdot s^{-2}}$.}{L'écart est six fois plus petit que l'incertitude : il ne contredit rien.}
+  \faux{$g$ vaut exactement $9{,}79\ \mathrm{m\cdot s^{-2}}$.}{Aucune mesure n'est exacte. Celle-ci est donnée à $0{,}12$ près.}
+\end{exercice}
+\begin{exercice}{graphe-tracer}{2}{graphe}
+  \enonce{Puissance d'une diode laser selon le courant : dix mesures, incertitude plus petite que les points. On cherche le courant de seuil.}
+  \juste{gr_laser_bon}
+  \faux{gr_laser_une_droite}{Une seule droite pour deux régimes. Elle manque presque tous les points et place le seuil à 16 mA au lieu de 20.}
+  \faux{gr_laser_polynome}{Un polynôme de degré 9 passe par les dix points et ondule entre eux : vers 42 mA, il retombe à 3 mW, puis il sort du cadre. Il ne dit rien du seuil.}
+  \faux{gr_laser_point_perdu}{Dix mesures annoncées, neuf tracées : il manque celle de 38 mA. Un point écarté se montre, et se justifie.}
+  \faux{gr_laser_sans_unite}{Les axes n'ont pas d'unité : le seuil lu ne vaut rien.}
+\end{exercice}
+\begin{exercice}{graphe-tracer}{3}{graphe}
+  \enonce{Courant d'une diode en fonction de la tension : douze mesures, incertitude plus petite que les points. Le graphe doit montrer que le courant est exponentiel, sur cinq décades.}
+  \juste{gr_diode_bon}
+  \faux{gr_diode_lineaire}{L'échelle linéaire écrase quatre décades sur l'axe : on ne voit ni leurs valeurs, ni la loi.}
+  \faux{gr_diode_axes}{« Courant en fonction de la tension » : la tension va en abscisse. Ici, c'est l'inverse.}
+  \faux{gr_diode_log_unite}{Un courant de $-4$ ampères ? C'est son logarithme qui est gradué, et l'axe ne le dit pas.}
+  \faux{gr_diode_log_log}{Avec deux axes logarithmiques, c'est une loi de puissance qui donne une droite, pas une exponentielle.}
+\end{exercice}

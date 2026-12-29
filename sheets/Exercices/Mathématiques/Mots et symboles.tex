@@ -217,3 +217,142 @@
   \faux{unique}{C'est une autre propriété, que donne le théorème de Cauchy-Lipschitz.}
   \faux{bornée}{Sans rapport : $\e^t$ est maximale sur $\R$.}
 \end{exercice}
+
+% ----- La phrase exacte, niveau 1 (29 décembre 2026) -----
+\begin{exercice}{polynome-nombre-de-racines}{1}{phrase}
+  \enonce{$P$ est un polynôme réel de degré $n\geq1$.}
+  \juste{$P$ a au plus $n$ racines réelles.}
+  \faux{$P$ a $n$ racines réelles.}{$X^2+1$ n'en a aucune.}
+  \faux{$P$ a au moins $n$ racines réelles.}{Jamais plus de $n$, et parfois aucune : $X^2+1$.}
+  \faux{$P$ a au moins une racine réelle.}{Vrai si $n$ est impair. $X^2+1$ n'en a aucune.}
+\end{exercice}
+\begin{exercice}{suite-limite}{1}{phrase}
+  \enonce{$u_n=\dfrac1n$, pour $n\geq1$.}
+  \juste{$u_n$ tend vers $0$.}
+  \faux{$u_n$ finit par valoir $0$.}{Aucun $n$ ne donne $\frac1n=0$. Elle s'en approche autant qu'on veut, sans y arriver.}
+  \faux{$u_n$ tend vers un nombre très proche de $0$.}{La limite est $0$ lui-même. Ce sont les termes qui sont proches de lui.}
+  \faux{$u_n$ vaut $0$ en $+\infty$.}{$+\infty$ n'est pas un indice : il n'y a pas de terme numéro $+\infty$.}
+\end{exercice}
+\begin{exercice}{derivation-monotonie}{1}{phrase}
+  \enonce{$f$ est dérivable sur un intervalle $I$, et $f'\geq0$ sur $I$.}
+  \juste{$f$ est croissante sur $I$.}
+  \faux{$f$ est positive sur $I$.}{C'est $f'$ qui l'est. $x\mapsto x$ a pour dérivée $1$, et vaut $-3$ en $-3$.}
+  \faux{$f$ est strictement croissante sur $I$.}{Une constante a une dérivée nulle, donc $\geq0$.}
+  \faux{$f'$ est croissante sur $I$.}{Il faudrait $f''\geq0$ : c'est la convexité de $f$.}
+\end{exercice}
+\begin{exercice}{complexe-racines-carrees}{1}{phrase}
+  \enonce{Dans $\C$.}
+  \juste{$\ii$ est une racine carrée de $-1$.}
+  \faux{$\ii$ est la racine carrée de $-1$.}{« La » : $-\ii$ convient aussi, et rien ne les départage.}
+  \faux{$\ii$ est la racine carrée positive de $-1$.}{Un complexe non réel n'est ni positif, ni négatif.}
+  \faux{$\ii$ est la seule racine de $X^2+1$.}{$X^2+1=(X-\ii)(X+\ii)$ : il y en a deux.}
+\end{exercice}
+\begin{exercice}{logique-connecteurs}{1}{phrase}
+  \enonce{On sait ceci, et rien d'autre : « S'il pleut, la route est mouillée. »}
+  \juste{Si la route n'est pas mouillée, il ne pleut pas.}
+  \faux{Si la route est mouillée, il pleut.}{C'est la réciproque. Le camion de nettoyage vient de passer.}
+  \faux{S'il ne pleut pas, la route n'est pas mouillée.}{C'est la réciproque, dite autrement. Le même camion.}
+  \faux{Il pleut si et seulement si la route est mouillée.}{Un seul des deux sens est donné.}
+\end{exercice}
+\begin{exercice}{logique-quantificateurs}{1}{phrase}
+  \enonce{Une classe de trente élèves. On nie : « Tous les élèves ont un stylo. »}
+  \juste{Un élève au moins n'a pas de stylo.}
+  \faux{Aucun élève n'a de stylo.}{C'est beaucoup plus fort. Un seul étourdi suffit à démentir « tous ».}
+  \faux{Un élève au moins a un stylo.}{Cela ne dément rien : tous peuvent en avoir un.}
+  \faux{Un élève exactement n'a pas de stylo.}{S'ils sont deux à l'avoir oublié, « tous » est faux aussi.}
+\end{exercice}
+
+% ----- La phrase exacte, niveau 2 -----
+\begin{exercice}{sous-espaces-supplementaires}{2}{phrase}
+  \enonce{$F$ est un sous-espace vectoriel de $E=\R^3$, ni réduit à $0$, ni égal à $E$.}
+  \juste{$F$ a un supplémentaire dans $E$.}
+  \faux{$F$ a un seul supplémentaire dans $E$.}{Un plan a pour supplémentaire toute droite qui n'y est pas contenue. Seul l'orthogonal est unique.}
+  \faux{Tout supplémentaire de $F$ dans $E$ lui est orthogonal.}{Une droite oblique suffit. L'orthogonal n'en est qu'un parmi d'autres.}
+  \faux{Le complémentaire de $F$ dans $E$ est un sous-espace.}{Il ne contient pas le vecteur nul. Complémentaire n'est pas supplémentaire.}
+\end{exercice}
+\begin{exercice}{suite-borne-superieure}{2}{phrase}
+  \enonce{$A=\left[0\,;1\right[$, partie de $\R$.}
+  \juste{$1$ est la borne supérieure de $A$.}
+  \faux{$1$ est le maximum de $A$.}{Il faudrait que $1$ soit dans $A$.}
+  \faux{$1$ est le seul majorant de $A$.}{$2$ en est un aussi. $1$ est le plus petit.}
+  \faux{$A$ n'a pas de borne supérieure : $1$ n'y est pas.}{Une borne supérieure n'a pas à en faire partie. C'est le maximum qui manque.}
+\end{exercice}
+\begin{exercice}{courbe-extremum}{2}{phrase}
+  \enonce{$f(x)=x^3-3x$, sur $\R$. Il s'agit du point $-1$.}
+  \juste{$f$ a un maximum local en $-1$.}
+  \faux{$f$ a son maximum en $-1$.}{$f(-1)=2$, mais $f(3)=18$. Elle n'a pas de maximum sur $\R$.}
+  \faux{$f$ a un minimum local en $-1$.}{$f''(-1)=-6<0$ : c'est une bosse. Le creux est en $1$.}
+  \faux{$f$ a un point d'inflexion en $-1$.}{$f''$ s'annule en $0$, pas en $-1$.}
+\end{exercice}
+\begin{exercice}{logique-necessaire-suffisant}{2}{phrase}
+  \enonce{$f$ est dérivable sur un intervalle ouvert contenant $a$. Il s'agit d'un extremum local de $f$ en $a$.}
+  \juste{La condition $f'(a)=0$ est nécessaire.}
+  \faux{La condition $f'(a)=0$ est suffisante.}{$x^3$ en $0$ : dérivée nulle, pas d'extremum.}
+  \faux{La condition $f'(a)=0$ est nécessaire et suffisante.}{Nécessaire, oui. Pour la suite, $x^3$ en $0$.}
+  \faux{La condition $f'(a)=0$ n'est ni nécessaire, ni suffisante.}{Nécessaire si : $f$ est dérivable et $a$ est à l'intérieur. $\abs x$ y échappe, mais n'est pas dérivable en $0$.}
+\end{exercice}
+\begin{exercice}{matrice-regles-produit-pieges}{2}{phrase}
+  \enonce{$A$ et $B$ sont deux matrices carrées de même taille, et $A\,B=0$.}
+  \juste{L'une au moins des deux n'est pas inversible.}
+  \faux{L'une au moins des deux est nulle.}{$\begin{pmatrix}0&1\\0&0\end{pmatrix}$ a un carré nul, sans être nulle.}
+  \faux{Aucune des deux n'est inversible.}{$A=0$ et $B=I$ conviennent.}
+  \faux{Le produit $B\,A$ est nul aussi.}{$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ : $AB=0$, mais $BA=A$.}
+\end{exercice}
+\begin{exercice}{probabilite-independance-incompatibilite}{2}{phrase}
+  \enonce{$A$ et $B$ sont incompatibles, et de probabilités non nulles.}
+  \juste{$A$ et $B$ ne sont pas indépendants.}
+  \faux{$A$ et $B$ sont indépendants.}{$\Pro(A\cap B)=0$, alors que $\Pro(A)\,\Pro(B)>0$. Savoir que l'un a lieu exclut l'autre : c'est tout sauf indépendant.}
+  \faux{$A$ et $B$ sont contraires l'un de l'autre.}{Il faudrait aussi que l'un des deux ait toujours lieu. Faire $1$ et faire $2$ avec un dé : ni l'un ni l'autre, si l'on fait $3$.}
+  \faux{$A$ et $B$ ont la même probabilité.}{Rien ne le dit : faire $6$, et faire moins de $4$.}
+\end{exercice}
+\begin{exercice}{magnetostatique-potentiel-vecteur}{2}{phrase}
+  \enonce{Dans tout l'espace, $\rot\vv A=\vv B$. Aucune jauge n'est imposée.}
+  \juste{$\vv A$ est un potentiel vecteur de $\vv B$.}
+  \faux{$\vv A$ est le potentiel vecteur de $\vv B$.}{« Le » : $\vv A+\grad f$ convient aussi, quelle que soit $f$.}
+  \faux{$\vv A$ est un potentiel vecteur de $\vv B$, de divergence nulle.}{C'est la jauge de Coulomb : un choix, que rien n'impose ici.}
+  \faux{$\vv A$ est un champ parallèle à $\vv B$.}{Pour $\vv B$ uniforme, $\vv A=\frac12\,\vv B\wedge\vv r$ lui est perpendiculaire.}
+\end{exercice}
+\begin{exercice}{statistique-p-valeur}{2}{phrase}
+  \enonce{Un test de $H_0$ donne une p-valeur de $0{,}03$.}
+  \juste{Si $H_0$ est vraie, un résultat au moins aussi extrême arrive 3 fois sur 100.}
+  \faux{$H_0$ a 3 chances sur 100 d'être vraie.}{La p-valeur suppose $H_0$ vraie : elle ne peut pas en donner la probabilité.}
+  \faux{L'hypothèse contraire a 97 chances sur 100 d'être vraie.}{Même erreur, vue de l'autre côté.}
+  \faux{L'effet mesuré est de $3\,\%$.}{Elle ne dit rien de sa grandeur : un effet infime passe, avec assez de mesures.}
+\end{exercice}
+
+% ----- La phrase exacte, niveau 3 -----
+\begin{exercice}{equadiff-usuelles}{3}{phrase}
+  \enonce{Sur $\R$, on cherche les fonctions dérivables telles que $y'=y$.}
+  \juste{$x\mapsto\e^x$ est une solution.}
+  \faux{$x\mapsto\e^x$ est la solution.}{« La » : $x\mapsto2\,\e^x$ en est une autre. Il manque une condition initiale.}
+  \faux{$x\mapsto\e^x$ est la solution générale.}{Elle s'écrit $x\mapsto C\,\e^x$, avec $C$ réel quelconque.}
+  \faux{$x\mapsto\e^x$ est la solution positive.}{« La » encore : $x\mapsto2\,\e^x$ est positive aussi.}
+\end{exercice}
+\begin{exercice}{suite-extraite}{3}{phrase}
+  \enonce{$u_n=(-1)^n$, pour $n\in\N$.}
+  \juste{$1$ est une valeur d'adhérence de la suite.}
+  \faux{$1$ est la valeur d'adhérence de la suite.}{« La » : $-1$ en est une autre. Une suite bornée qui n'en a qu'une converge.}
+  \faux{$1$ est une limite de la suite.}{Une suite a au plus une limite, et celle-ci n'en a pas. C'est la suite extraite $u_{2n}$ qui tend vers $1$.}
+  \faux{$1$ est la limite supérieure de la suite, et sa limite.}{Limite supérieure, oui. Elle ne serait la limite que si la limite inférieure, $-1$, lui était égale.}
+\end{exercice}
+\begin{exercice}{logique-quantificateurs}{3}{phrase}
+  \enonce{$f:\R\to\R$, $f(x)=x+1$. On écrit que $f$ est surjective.}
+  \juste{Pour tout $y$, il existe $x$ tel que $y=x+1$.}
+  \faux{Il existe $x$ tel que, pour tout $y$, $y=x+1$.}{Un même $x$ servirait à tous les $y$ : $x+1$ ne prend pas toutes les valeurs à la fois.}
+  \faux{Pour tout $x$, il existe $y$ tel que $y=x+1$.}{C'est vrai, mais de toute fonction : chaque $x$ a une image. On demande que chaque $y$ soit atteint.}
+  \faux{Pour tout $x$ et pour tout $y$, $y=x+1$.}{Faux dès $x=0$, $y=5$.}
+\end{exercice}
+\begin{exercice}{statistique-confiance}{3}{phrase}
+  \enonce{Cent mesures, de loi normale d'écart type connu, donnent pour $\mu$ l'intervalle $[9{,}7\,;10{,}1]$, au niveau de confiance de $95\,\%$. Aucune loi a priori sur $\mu$.}
+  \juste{La méthode suivie donne un intervalle qui contient $\mu$ 95 fois sur 100.}
+  \faux{$\mu$ a 95 chances sur 100 d'être entre $9{,}7$ et $10{,}1$.}{$\mu$ ne tire pas au sort : il y est, ou non. C'est l'intervalle qui change d'une série à l'autre.}
+  \faux{95 mesures sur 100 sont entre $9{,}7$ et $10{,}1$.}{L'intervalle porte sur la moyenne. Les mesures s'étalent dix fois plus.}
+  \faux{Une nouvelle moyenne tomberait entre $9{,}7$ et $10{,}1$ 95 fois sur 100.}{Plutôt 83 : la première moyenne n'était pas elle-même en $\mu$.}
+\end{exercice}
+\begin{exercice}{serie-convergence-absolue-theoreme}{3}{phrase}
+  \enonce{$\sum u_n$ est une série de réels.}
+  \juste{Si $\sum\abs{u_n}$ converge, alors $\sum u_n$ converge.}
+  \faux{Si $\sum u_n$ converge, alors $\sum\abs{u_n}$ converge.}{$\sum\frac{(-1)^n}{n}$ converge, $\sum\frac1n$ diverge.}
+  \faux{Si $u_n$ tend vers $0$, alors $\sum u_n$ converge.}{$\sum\frac1n$ : le terme tend vers $0$, la somme vers $+\infty$.}
+  \faux{Si $\sum\abs{u_n}$ diverge, alors $\sum u_n$ diverge.}{$\sum\frac{(-1)^n}{n}$ encore : elle converge, sans converger absolument.}
+\end{exercice}

@@ -1,0 +1,221 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md ; règles des types « analogie » et « equation » : docs/programme-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% L'énoncé dit quelle correspondance est prise. Au niveau 3, la question porte souvent sur l'endroit où l'analogie casse.
+\Exercices{Physique}{Analogies et équations}{Transferts thermiques}{L1, L2, L3, M}{}
+
+% ---------- niveau 1
+\begin{exercice}{point-analogie-electrique}{1}{analogie}
+  \enonce{Masse et ressort d'un côté, circuit $RLC$ série de l'autre. La position $x$ répond à la charge $q$. À quoi répond la masse $m$ ?}
+  \juste{À l'inductance $L$}
+  \faux{À la capacité $C$}{$C$ répond à l'inverse de la raideur, $1/k$.}
+  \faux{À la résistance $R$}{$R$ répond au frottement : l'une et l'autre dissipent.}
+  \faux{À l'intensité $i$}{$i=\dot q$ répond à la vitesse $\dot x$.}
+\end{exercice}
+\begin{exercice}{transfert-equation-chaleur}{1}{equation}
+  \enonce{Équation de la chaleur, sans source, $D>0$. On y remplace $t$ par $-t$.}
+  \formule{\frac{\dpar T}{\dpar t}=D\,\lap T}
+  \juste{Elle change : la diffusion est irréversible.}
+  \faux{Elle ne change pas : la diffusion est réversible.}{Une seule dérivée en temps : le membre de gauche change de signe, pas celui de droite. Pour l'équation des ondes, à deux dérivées en temps, ce serait vrai.}
+  \faux{Elle change, comme si l'on remplaçait $x$ par $-x$.}{Deux dérivées en espace : les deux signes se compensent. Remplacer $x$ par $-x$ ne change rien.}
+  \faux{Elle ne change pas : $T$ ne dépend pas de $t$.}{Seulement en régime permanent.}
+\end{exercice}
+\begin{exercice}{solide-analogie-rotation}{1}{analogie}
+  \enonce{Un solide avance ; un autre tourne autour d'un axe fixe. La vitesse $v$ répond à la vitesse angulaire $\omega$. À quoi répond la masse $m$ ?}
+  \juste{Au moment d'inertie $J$}
+  \faux{Au moment cinétique $L$}{$L=J\omega$ répond à la quantité de mouvement $p=mv$.}
+  \faux{Au moment des forces $M$}{$M=J\dot\omega$ répond à la force $F=m\dot v$.}
+  \faux{À l'accélération angulaire $\dot\omega$}{Elle répond à l'accélération $\dot v$.}
+\end{exercice}
+\begin{exercice}{transfert-resistances}{1}{analogie}
+  \enonce{Un mur et un conducteur électrique, en régime permanent. L'écart de température répond à la tension $U$. À quoi répond l'intensité $I$ ?}
+  \juste{Au flux thermique, en watts}
+  \faux{À la chaleur, en joules}{Elle répond à la charge électrique, en coulombs.}
+  \faux{À la conductivité thermique $\lambda$}{Elle répond à la conductivité électrique $\sigma$.}
+  \faux{À la densité de flux, en $\mathrm{W\cdot m^{-2}}$}{Elle répond à la densité de courant, en $\mathrm{A\cdot m^{-2}}$.}
+\end{exercice}
+\begin{exercice}{diffusion-analogies}{1}{analogie}
+  \enonce{Trois lois de même forme : Fourier, $\vv j=-\lambda\,\grad T$ ; Ohm, $\vv j=-\sigma\,\grad V$ ; Fick, $\vv j=-D\,\grad n$. À quoi répond, chez Fick, le potentiel électrique $V$ ?}
+  \juste{À la densité de particules $n$}
+  \faux{Au coefficient $D$}{Il répond à la conductivité $\sigma$.}
+  \faux{Au courant de particules $\vv j$}{Il répond au courant électrique, de même nom.}
+  \faux{Au gradient de densité}{Il répond au champ électrique, au signe près : $\vv E=-\grad V$.}
+\end{exercice}
+\begin{exercice}{noyau-decroissance}{1}{analogie}
+  \enonce{Un condensateur se décharge, $u=u_0\,\e^{-t/(RC)}$. Des noyaux se désintègrent, $N=N_0\,\e^{-\lambda t}$. À quoi répond la durée $RC$ ?}
+  \juste{À $\dfrac1\lambda$, la durée de vie moyenne}
+  \faux{À $\dfrac{\ln2}{\lambda}$, la demi-vie}{Elle répond à $RC\ln2$ : la moitié de la charge est partie.}
+  \faux{À $\lambda$, la constante radioactive}{Elle répond à $\dfrac{1}{RC}$.}
+  \faux{À $N_0$, le nombre de noyaux au départ}{Il répond à la tension de départ, $u_0$.}
+\end{exercice}
+\begin{exercice}{corde-equation}{1}{equation}
+  \enonce{Les ondes d'une corde, sans frottement. On filme, et l'on passe le film à l'envers : $t$ devient $-t$.}
+  \formule{\frac{\dpar^2y}{\dpar t^2}=c^2\,\frac{\dpar^2y}{\dpar x^2}}
+  \juste{L'équation ne change pas : le film à l'envers montre un mouvement possible.}
+  \faux{L'équation change : le film à l'envers montre un mouvement impossible.}{Deux dérivées en temps, deux signes moins : ils se compensent. C'est la chaleur qui changerait.}
+  \faux{L'équation change : $c$ devient $-c$.}{Seul $c^2$ apparaît. L'onde qui allait à droite va à gauche, et la corde le permet aussi.}
+  \faux{L'équation ne change pas : une onde est la même dans les deux sens du temps.}{L'équation est la même, pas l'onde : celle qui allait à droite va à gauche.}
+\end{exercice}
+\begin{exercice}{transfert-regimes}{1}{equation}
+  \enonce{Un mur plan, homogène, sans source de chaleur. Ses deux faces restent à des températures différentes. Longtemps après, la température dans l'épaisseur}
+  \formule{\frac{\dpar T}{\dpar t}=D\,\frac{\dpar^2T}{\dpar x^2}}
+  \juste{suit une droite.}
+  \faux{suit une exponentielle.}{Vrai pour une ailette, qui perd de la chaleur par ses côtés.}
+  \faux{suit une parabole.}{Vrai si le mur produit de la chaleur partout, comme un conducteur parcouru par un courant.}
+  \faux{est uniforme.}{Vrai si les deux faces étaient à la même température.}
+\end{exercice}
+\begin{exercice}{point-oscillateur-amorti}{1}{equation}
+  \enonce{Un oscillateur est écarté puis lâché. $\lambda>0$, et $\lambda$ est plus grand que $\omega_0$.}
+  \formule{\ddot x+2\lambda\,\dot x+\omega_0^2\,x=0}
+  \juste{Il revient sans osciller.}
+  \faux{Il oscille de moins en moins.}{Vrai si $\lambda<\omega_0$.}
+  \faux{Il revient le plus vite possible.}{Vrai si $\lambda=\omega_0$, le régime critique. Au-delà, le frottement le retarde.}
+  \faux{Il oscille de plus en plus.}{Il faudrait $\lambda<0$ : un amortissement qui donne de l'énergie.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{electrostatique-gravitation}{2}{analogie}
+  \enonce{Champ d'une charge, $\vv E=\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{q}{r^2}\,\vv u_r$ ; champ d'une masse, $\vv g=-G\,\dfrac{m}{r^2}\,\vv u_r$. Théorème de Gauss : le flux de $\vv E$ vaut $\dfrac{Q}{\varepsilon_0}$. Combien vaut celui de $\vv g$ ?}
+  \juste{$-4\pi G\,M$}
+  \faux{$-G\,M$}{Il manque l'aire de la sphère de rayon $1$ : $4\pi$. En électrostatique, elle se simplifie avec celui du champ.}
+  \faux{$4\pi G\,M$}{Deux masses s'attirent : le champ rentre, son flux est négatif.}
+  \faux{$-\dfrac{M}{4\pi G}$}{$\dfrac{1}{4\pi\varepsilon_0}$ répond à $-G$, donc $\dfrac{1}{\varepsilon_0}$ à $-4\pi G$.}
+\end{exercice}
+\begin{exercice}{quantique-courant}{2}{analogie}
+  \enonce{Charge électrique : densité $\rho$, courant $\rho\,\vv v$. En mécanique quantique, la densité de probabilité est $\abs\psi^2$. Quel est le courant de l'onde plane $\psi=A\,\e^{\ii(\vv k\cdot\vv r-\omega t)}$ d'une particule libre de masse $m$ ?}
+  \juste{$\abs A^2\,\dfrac{\hbar\,\vv k}{m}$}
+  \faux{$\abs A^2\,\hbar\,\vv k$}{$\hbar\,\vv k$ est la quantité de mouvement. La vitesse est $\hbar\,\vv k/m$.}
+  \faux{$A\,\dfrac{\hbar\,\vv k}{m}$}{La densité est $\abs\psi^2=\abs A^2$, pas l'amplitude.}
+  \faux{$\abs A^2\,\dfrac{\omega}{k^2}\,\vv k$}{$\omega/k$ est la vitesse de phase : la moitié de la vitesse de la particule.}
+\end{exercice}
+\begin{exercice}{transfert-duree-diffusion}{2}{equation}
+  \enonce{La chaleur met une certaine durée à se faire nettement sentir à la distance $L$. Et à la distance $2L$ ?}
+  \formule{\frac{\dpar T}{\dpar t}=D\,\lap T}
+  \juste{Quatre fois plus : la durée varie comme $L^2/D$}
+  \faux{Deux fois plus : la durée varie comme $L/D$}{$L/D$ n'est pas une durée. Deux fois plus de temps, c'est une onde, à vitesse constante.}
+  \faux{$\sqrt2$ fois plus : la durée varie comme $\sqrt{L/D}$}{C'est l'inverse : en deux fois plus de temps, elle va $\sqrt2$ fois plus loin.}
+  \faux{Autant : la diffusion est instantanée}{Un effet infime est immédiat partout. Pour qu'il se sente nettement, il faut une durée de l'ordre de $L^2/D$.}
+\end{exercice}
+\begin{exercice}{fluides-poiseuille}{2}{analogie}
+  \enonce{On double le rayon d'un fil : sa résistance électrique est divisée par quatre. On double le rayon d'un tuyau, écoulement laminaire établi, débit $Q$ pour $I$, chute de pression pour $U$. Sa résistance est divisée par}
+  \juste{seize.}
+  \faux{quatre.}{C'est l'effet de la section seule. Le liquide colle à la paroi : au centre, il va aussi quatre fois plus vite.}
+  \faux{huit.}{La loi de Poiseuille va en $1/r^4$, pas en $1/r^3$.}
+  \faux{deux.}{Ni l'aire ni la vitesse ne varient comme $r$.}
+\end{exercice}
+\begin{exercice}{ligne-analogie}{2}{analogie}
+  \enonce{Ligne sans pertes : inductance $\Lambda$ et capacité $\Gamma$ par mètre. Onde plane dans le vide : $\mu_0$ répond à $\Lambda$, $\varepsilon_0$ à $\Gamma$. À quoi répond l'impédance caractéristique de la ligne ?}
+  \juste{$\sqrt{\dfrac{\mu_0}{\varepsilon_0}}$, soit $377\ \Omega$}
+  \faux{$\dfrac{1}{\sqrt{\varepsilon_0\mu_0}}$, soit $c$}{C'est la vitesse, qui répond à $1/\sqrt{\Lambda\Gamma}$.}
+  \faux{$\sqrt{\dfrac{\varepsilon_0}{\mu_0}}$, soit $2{,}65\ \mathrm{mS}$}{C'est l'inverse : une admittance.}
+  \faux{$\sqrt{\varepsilon_0\mu_0}$, soit $3{,}34\ \mathrm{ns\cdot m^{-1}}$}{C'est le retard par mètre, l'inverse de la vitesse.}
+\end{exercice}
+\begin{exercice}{maxwell-poynting}{2}{analogie}
+  \enonce{Conservation de la charge : $\dfrac{\dpar\rho}{\dpar t}+\dive\vv j=0$. Énergie électromagnétique, de densité $u$ et de courant $\vv\Pi$, là où circule un courant $\vv j$ : $\dfrac{\dpar u}{\dpar t}+\dive\vv\Pi$ est égal à}
+  \juste{$-\vv j\cdot\vv E$}
+  \faux{$0$}{Vrai sans courant. La charge ne disparaît jamais ; l'énergie du champ, si : elle passe à la matière.}
+  \faux{$\vv j\cdot\vv E$}{Dans une résistance, $\vv j\cdot\vv E>0$ : le champ gagnerait de l'énergie en la chauffant.}
+  \faux{$-\rho\,\vv E\cdot\vv\Pi$}{Ce n'est pas une puissance par unité de volume.}
+\end{exercice}
+\begin{exercice}{quantique-puits-infini}{2}{analogie}
+  \enonce{Une corde fixée aux deux bouts, une particule libre entre deux murs infinis : mêmes sinusoïdes, $k_n=\dfrac{n\pi}{L}$. Les fréquences de la corde sont proportionnelles à $n$. Les énergies de la particule sont proportionnelles à}
+  \juste{$n^2$}
+  \faux{$n$}{Vrai pour un photon entre deux miroirs. La particule a une masse : $E=\dfrac{\hbar^2k^2}{2m}$.}
+  \faux{$\dfrac{1}{n^2}$}{C'est l'atome d'hydrogène, au signe près.}
+  \faux{$n+\dfrac12$}{C'est l'oscillateur harmonique.}
+\end{exercice}
+\begin{exercice}{fibre-analogie-faisceau}{2}{analogie}
+  \enonce{Un faisceau laser s'élargit par diffraction, une impulsion s'allonge par dispersion : même équation. La longueur de Rayleigh est celle où l'aire du faisceau a doublé. Pour l'impulsion, à quoi répond-elle ?}
+  \juste{À la longueur de dispersion $\dfrac{T_0^2}{\abs{\beta_2}}$}
+  \faux{À la longueur non linéaire $\dfrac{1}{\gamma\,P_0}$}{Elle répond à la distance où le faisceau commence à se focaliser tout seul.}
+  \faux{À la longueur d'absorption $\dfrac1\alpha$}{L'absorption affaiblit l'impulsion, elle ne l'allonge pas.}
+  \faux{À la longueur de l'impulsion dans la fibre}{Elle répond à la largeur du faisceau, pas à une distance de propagation.}
+\end{exercice}
+\begin{exercice}{edp-conditions}{2}{equation}
+  \enonce{Une corde infinie, sans frottement. Que faut-il connaître à $t=0$, en tout point, pour prévoir la suite ?}
+  \formule{\frac{\dpar^2u}{\dpar t^2}=c^2\,\frac{\dpar^2u}{\dpar x^2}}
+  \juste{$u$ et $\dfrac{\dpar u}{\dpar t}$}
+  \faux{$u$ seulement}{Suffisant pour la chaleur, première en temps. Une photo de la corde ne dit pas si l'onde va à droite ou à gauche.}
+  \faux{$u$ et $\dfrac{\dpar u}{\dpar x}$}{La seconde se déduit de la première : elle n'apprend rien.}
+  \faux{$\dfrac{\dpar u}{\dpar t}$ seulement}{La forme de départ manque.}
+\end{exercice}
+\begin{exercice}{edp-alembert}{2}{equation}
+  \enonce{Une corde qui frotte dans l'air, $\gamma>0$. On remplace $t$ par $-t$.}
+  \formule{\frac{\dpar^2u}{\dpar t^2}+\gamma\,\frac{\dpar u}{\dpar t}=c^2\,\frac{\dpar^2u}{\dpar x^2}}
+  \juste{Le frottement devient une amplification : irréversible.}
+  \faux{Rien ne change : elle est du second ordre en temps.}{Le terme en $\gamma$ n'a qu'une dérivée : lui change de signe.}
+  \faux{L'onde repart dans l'autre sens, rien de plus.}{Vrai sans $\gamma$.}
+  \faux{L'onde ralentit : $c$ diminue.}{$c^2$ ne change pas.}
+\end{exercice}
+\begin{exercice}{equadiff-lineaire}{2}{equation}
+  \enonce{$y_1$ et $y_2$ sont deux solutions qui ne s'annulent pas, sur un même intervalle. Et $y_1+y_2$ ?}
+  \formule{y'=y^2}
+  \juste{Elle n'est pas solution : le carré ajoute $2\,y_1y_2$.}
+  \faux{Elle est solution, comme pour toute équation différentielle.}{Vrai pour une équation linéaire et sans second membre seulement.}
+  \faux{Elle n'est pas solution : l'équation est du premier ordre.}{L'ordre n'y est pour rien. Pour $y'=2y$, la somme convient.}
+  \faux{Elle est solution si $y_1$ et $y_2$ sont proportionnelles.}{$(y_1+y_2)^2$ contient encore $2\,y_1y_2$, qui n'est pas nul.}
+\end{exercice}
+\begin{exercice}{fluides-navier-stokes}{2}{equation}
+  \enonce{Un fluide incompressible, de masse volumique et de viscosité constantes. Deux écoulements conviennent, leur somme non. À cause de quel terme ?}
+  \formule{\rho\left(\frac{\dpar\vv v}{\dpar t}+(\vv v\cdot\grad)\,\vv v\right)=-\grad p+\eta\,\lap\vv v+\rho\,\vv g}
+  \juste{$(\vv v\cdot\grad)\,\vv v$}
+  \faux{$\eta\,\lap\vv v$}{Il est linéaire : doubler la vitesse le double. Seul avec la pression, il laisse superposer les écoulements très visqueux.}
+  \faux{$\dfrac{\dpar\vv v}{\dpar t}$}{Une dérivée est linéaire.}
+  \faux{$-\grad p$}{Linéaire aussi : les pressions s'ajoutent.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{cinetique-langmuir}{3}{analogie}
+  \enonce{Milieu à quatre niveaux, régime permanent : les atomes sont pompés, avec la probabilité $W_p$ par unité de temps, et retombent seuls en une durée moyenne $\tau$. La part d'atomes excités est $\frac{W_p\tau}{1+W_p\tau}$. Les molécules d'un gaz se fixent sur une surface, une par site, puis repartent seules ; sites équivalents, sans interaction. $K$ est la constante d'adsorption, $p=K\,P/P^\circ$. À l'équilibre, quelle est la part de sites occupés ?}
+  \juste{$\dfrac{p}{1+p}$}
+  \faux{$p$}{Vrai à basse pression seulement. Au-delà, elle dépasserait $1$.}
+  \faux{$1-\e^{-p}$}{Elle tend aussi vers $1$, mais ne vérifie pas le bilan $p\,(1-\theta)=\theta$.}
+  \faux{$\dfrac{1}{1+p}$}{C'est la part de sites libres.}
+  \memo{Même bilan partout où la place est comptée : atomes, sites, enzymes.}
+\end{exercice}
+\begin{exercice}{edp-lineaires}{3}{equation}
+  \enonce{Équation d'une particule libre. Est-elle réversible, elle qui ressemble à celle de la chaleur ?}
+  \formule{\ii\hbar\,\frac{\dpar\psi}{\dpar t}=-\frac{\hbar^2}{2m}\,\lap\psi}
+  \juste{Oui : $t\to-t$ se compense en prenant le conjugué.}
+  \faux{Non : première en temps, seconde en espace.}{Ce serait vrai avec un coefficient réel. Ici, il est imaginaire.}
+  \faux{Non : le paquet d'onde s'étale.}{Il s'étale, mais rien ne se perd. L'évolution inverse le resserre.}
+  \faux{Oui : elle ne change pas par $t\to-t$.}{Le membre de gauche change de signe. Il faut aussi prendre le conjugué.}
+\end{exercice}
+\begin{exercice}{electrostatique-gravitation}{3}{analogie}
+  \enonce{Une cage métallique protège son intérieur d'un champ électrique extérieur. Aucune cage ne protège de la pesanteur, dont la loi est pourtant aussi en $1/r^2$. Pourquoi ?}
+  \juste{Il faudrait des masses des deux signes, pour créer un champ opposé.}
+  \faux{La pesanteur est bien trop forte.}{Entre deux protons, elle est $10^{36}$ fois plus faible que la répulsion électrique.}
+  \faux{La pesanteur porte plus loin.}{Les deux lois sont en $1/r^2$ : même portée.}
+  \faux{Le théorème de Gauss ne vaut pas pour elle.}{Il vaut. Il dit d'ailleurs qu'une couche sphérique n'ajoute rien à l'intérieur : elle n'enlève rien non plus.}
+\end{exercice}
+\begin{exercice}{fibre-analogie-faisceau}{3}{analogie}
+  \enonce{Une impulsion allongée par une fibre passive se recomprime dans une seconde fibre passive. Un faisceau élargi par l'air ne se resserre pas dans une seconde épaisseur d'air. Pourquoi l'analogie casse-t-elle ?}
+  \juste{$\beta_2$ peut changer de signe, pas la diffraction de l'air.}
+  \faux{La dispersion est réversible, pas la diffraction.}{Les deux le sont. Une lentille resserre le faisceau, sans énergie ajoutée.}
+  \faux{La diffraction perd de l'énergie, pas la dispersion.}{Ni l'une ni l'autre n'en perd : la puissance s'étale.}
+  \faux{Le faisceau a deux dimensions transverses, l'impulsion une seule.}{Vrai, et cela compte pour les solitons. Ici, un faisceau étalé dans une seule direction ne se resserrerait pas non plus.}
+\end{exercice}
+\begin{exercice}{edp-lineaires}{3}{equation}
+  \enonce{Un profil transporté à la vitesse $c>0$. Une seule dérivée en temps : est-ce réversible ?}
+  \formule{\frac{\dpar u}{\dpar t}+c\,\frac{\dpar u}{\dpar x}=0}
+  \juste{Oui : le profil avance sans se perdre ; à l'envers, il recule.}
+  \faux{Non : une seule dérivée en temps suffit à rendre irréversible.}{Vrai pour la chaleur. Ici, $c$ devient $-c$ : un transport dans l'autre sens, tout aussi possible.}
+  \faux{Oui : l'équation ne change pas par $t\to-t$.}{Elle change : $c$ devient $-c$. Il faut aussi retourner l'axe des $x$.}
+  \faux{Non : le profil s'étale en avançant.}{Il garde sa forme : $u(x,t)=f(x-ct)$.}
+\end{exercice}
+\begin{exercice}{fibre-dispersion-chromatique}{3}{equation}
+  \enonce{Un filtre spectral réparti le long d'une fibre, centré sur l'impulsion ; $\kappa$ est réel et positif. On cherche à défaire son effet avec une autre fibre passive.}
+  \formule{\frac{\dpar A}{\dpar z}=\kappa\,\frac{\dpar^2A}{\dpar T^2}}
+  \juste{Impossible : le filtre a retiré de l'énergie, qui ne revient pas.}
+  \faux{Possible : une fibre de dispersion opposée.}{Vrai si le coefficient était imaginaire : ce serait de la dispersion.}
+  \faux{Possible : la même fibre, parcourue à l'envers.}{Elle filtrerait une seconde fois. Il faudrait $\kappa<0$, donc du gain.}
+  \faux{Inutile : l'impulsion a gardé son énergie en s'étalant.}{$\int A\,\dd T$ est conservée, comme la chaleur. L'énergie, $\int\abs A^2\,\dd T$, diminue.}
+\end{exercice}
+\begin{exercice}{edp-harmonique}{3}{equation}
+  \enonce{Une région sans charge, entre des conducteurs à des potentiels différents. Le potentiel peut-il y passer par un maximum, en un point intérieur ?}
+  \formule{\lap V=0}
+  \juste{Non : en chaque point, $V$ est la moyenne de ses voisins.}
+  \faux{Oui, là où le champ s'annule.}{Il peut s'annuler, mais en un col : $V$ monte d'un côté et descend de l'autre.}
+  \faux{Oui, au centre, le plus loin des conducteurs.}{Il y prend une valeur moyenne, entre celles des bords.}
+  \faux{Non : $V$ y est constant.}{Il faudrait que tous les conducteurs soient au même potentiel.}
+  \memo{D'où l'impossibilité de piéger une charge par un champ électrostatique seul.}
+\end{exercice}

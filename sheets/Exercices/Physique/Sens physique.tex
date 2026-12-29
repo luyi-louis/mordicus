@@ -1,0 +1,241 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md ; règles du type « sens » : docs/programme-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% Une réponse fausse : un fait faux, ou un fait vrai qui n'est pas la cause ici ; la raison dit lequel. Valeurs : sandbox/2026-12-29_check-new-exercises.py
+\Exercices{Physique}{Sens physique}{Mécanique du point}{L1, L2, L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{transfert-contact}{1}{sens}
+  \enonce{Du métal et du bois sont depuis des heures dans une pièce à 20 °C. On pose la main sur l'un, puis sur l'autre. Le métal paraît plus froid. Pourquoi ?}
+  \juste{Il prend plus vite la chaleur de la main.}
+  \faux{Avant le contact, il était plus froid que le bois.}{Tous deux étaient à 20 °C. La main sent la température de sa propre peau, et le métal la refroidit davantage.}
+  \faux{Il isole la main de l'air tiède.}{Une main isolée garderait sa chaleur : on aurait chaud.}
+  \faux{Il envoie du froid dans la main.}{Le froid ne se déplace pas. C'est la chaleur qui va du chaud vers le froid.}
+\end{exercice}
+\begin{exercice}{point-poids-apparent}{1}{sens}
+  \enonce{Dans une station spatiale, à 400 km d'altitude, les astronautes flottent. Pourquoi ?}
+  \juste{La station et eux tombent ensemble autour de la Terre.}
+  \faux{À cette altitude, la pesanteur est presque nulle.}{Elle vaut encore $8{,}7\ \mathrm{m\cdot s^{-2}}$. C'est elle qui les garde en orbite.}
+  \faux{Dans l'espace, il n'y a pas d'air.}{Il y en a dans la station. Et sur la Lune, sans air, on ne flotte pas.}
+  \faux{La Lune les attire autant que la Terre.}{À cet endroit, plus de deux cent mille fois moins.}
+\end{exercice}
+\begin{exercice}{laser-seuil}{1}{sens}
+  \enonce{Un laser émet en continu. On double sa puissance de pompe, sans l'échauffer. Que devient le gain du milieu, une fois le régime permanent revenu ?}
+  \juste{Il ne change pas : il reste égal aux pertes.}
+  \faux{Il double, comme la pompe.}{C'est la puissance émise qui monte. Un gain plus grand que les pertes ferait croître la lumière sans fin.}
+  \faux{Il s'annule : la lumière a vidé le niveau du haut.}{Sans gain, la lumière s'éteindrait en quelques allers et retours.}
+  \faux{Il baisse, car il y a plus de lumière.}{Plus de lumière vide davantage, plus de pompe remplit davantage : les deux se compensent exactement.}
+\end{exercice}
+\begin{exercice}{quantique-photoelectrique}{1}{sens}
+  \enonce{Une lampe éclaire un métal. Sa fréquence est sous le seuil : aucun électron ne sort. On la rend dix fois plus intense, sans changer sa fréquence. Que se passe-t-il ?}
+  \juste{Rien : chaque photon reste trop faible.}
+  \faux{Des électrons sortent, dix fois moins vite.}{L'électron n'absorbe qu'un photon à la fois. Il lui manque toujours la même énergie.}
+  \faux{Rien d'abord, puis des électrons sortent.}{Un électron ne garde pas l'énergie d'un photon en attendant le suivant.}
+  \faux{Des électrons sortent : dix fois plus d'énergie arrive.}{Dix fois plus de photons, pas des photons dix fois plus forts.}
+\end{exercice}
+\begin{exercice}{machine-cycle-frigorifique}{1}{sens}
+  \enonce{Une cuisine fermée, aux murs isolants. On y laisse un réfrigérateur branché, porte ouverte. Le lendemain, la cuisine est}
+  \juste{plus chaude.}
+  \faux{plus froide.}{Il fait froid devant la porte. Derrière, il rend la chaleur prise, plus tout le travail du compresseur.}
+  \faux{à la même température.}{Le courant électrique apporte de l'énergie, et rien ne sort : elle finit en chaleur.}
+  \faux{à la température de l'intérieur du réfrigérateur.}{Porte ouverte, il refroidit et chauffe la même pièce. Le bilan est un radiateur.}
+\end{exercice}
+\begin{exercice}{etat-clapeyron}{1}{sens}
+  \enonce{Les légumes cuisent plus vite dans un autocuiseur. Pourquoi ?}
+  \juste{Sous pression, l'eau bout plus chaud.}
+  \faux{La pression écrase les légumes et les attendrit.}{Un gaz presse de tous les côtés à la fois. C'est la température, vers 120 °C, qui cuit.}
+  \faux{Sous pression, l'eau bout plus tôt.}{C'est l'inverse. En altitude, elle bout plus tôt, moins chaud, et l'on cuit plus lentement.}
+  \faux{Le couvercle garde la chaleur, l'eau bouillante monte plus haut.}{Une casserole couverte garde aussi la chaleur, et son eau reste à 100 °C. Il faut la pression.}
+\end{exercice}
+\begin{exercice}{induction-technique-aimant-tube}{1}{sens}
+  \enonce{Un aimant tombe dans un tube de cuivre vertical, sans le toucher. Il descend très lentement. Pourquoi ?}
+  \juste{Sa chute crée dans le cuivre des courants qui le freinent.}
+  \faux{Le cuivre l'attire.}{Un aimant ne colle pas au cuivre. Immobile, il ne sent rien.}
+  \faux{L'air, coincé dessous, le retient.}{Dans un tube de plastique de même taille, il tombe normalement.}
+  \faux{Le cuivre fait écran à la pesanteur.}{Rien ne fait écran à la pesanteur.}
+\end{exercice}
+\begin{exercice}{induction-transformateur}{1}{sens}
+  \enonce{Transformateur, dix fois plus de spires au secondaire qu'au primaire. On branche le primaire sur une batterie de 12 V, avec une résistance. Une fois le courant établi, la tension du secondaire est}
+  \juste{nulle.}
+  \faux{de 120 V.}{Le rapport des spires vaut pour une tension alternative. Ici, le flux ne varie plus.}
+  \faux{de 1,2 V.}{Le rapport est pris à l'envers, et il ne vaut qu'en alternatif.}
+  \faux{de 12 V.}{Les deux bobines ne se touchent pas. Seul un flux qui varie passe de l'une à l'autre.}
+\end{exercice}
+\begin{exercice}{elec-courant}{1}{sens}
+  \enonce{On ferme l'interrupteur : la lampe, à dix mètres, s'allume aussitôt. Dans le cuivre, les électrons n'avancent pourtant que d'un millimètre par seconde au plus. Pourquoi si vite ?}
+  \juste{Ceux de la lampe se mettent en marche presque tout de suite.}
+  \faux{Ceux de l'interrupteur arrivent les premiers.}{À cette vitesse, il leur faudrait près de trois heures.}
+  \faux{Le courant les accélère jusqu'à la vitesse de la lumière.}{C'est le champ électrique qui s'établit à cette allure. Eux avancent toujours aussi lentement.}
+  \faux{La lampe garde des électrons en réserve, au bout du filament.}{Le fil en est plein partout. Il n'y a rien à stocker.}
+\end{exercice}
+\begin{exercice}{diffraction-fente}{1}{sens}
+  \enonce{Un laser traverse une fente fine et éclaire un écran lointain. On resserre la fente. La tache centrale}
+  \juste{s'élargit et pâlit.}
+  \faux{se resserre et pâlit.}{C'est l'ombre géométrique, juste pour une fente large. Ici, la largeur angulaire vaut $2\lambda/a$.}
+  \faux{s'élargit et brille davantage.}{Moins de lumière passe, sur plus de place.}
+  \faux{garde sa largeur et pâlit.}{Sa largeur varie comme l'inverse de celle de la fente.}
+\end{exercice}
+\begin{exercice}{point-coriolis-vents}{1}{sens}
+  \enonce{Un lavabo ordinaire se vide en tournant. Le sens de rotation vient surtout}
+  \juste{du mouvement qu'avait déjà l'eau, et de la forme du lavabo.}
+  \faux{de la rotation de la Terre.}{Vrai pour un cyclone, large de centaines de kilomètres. Dans un lavabo, son effet est noyé.}
+  \faux{de l'attraction de la Lune.}{Elle fait les marées, à l'échelle d'un océan.}
+  \faux{du champ magnétique terrestre.}{L'eau n'est presque pas magnétique : il n'a aucune prise sur elle.}
+\end{exercice}
+\begin{exercice}{fluides-archimede}{1}{sens}
+  \enonce{Un glaçon d'eau douce flotte dans un verre d'eau douce, plein à ras bord. Il fond. On néglige la dilatation de l'eau. Le niveau}
+  \juste{ne bouge pas.}
+  \faux{monte : la partie qui dépassait s'ajoute, le verre déborde.}{Vrai pour un glaçon posé sur une cale. Celui qui flotte déplace déjà son poids d'eau.}
+  \faux{baisse : l'eau occupe moins de place que la glace.}{Elle en occupe moins, juste assez pour que ce qui dépassait tienne sous la surface.}
+  \faux{baisse : il n'y a plus de poussée d'Archimède.}{La poussée égalait le poids du glaçon. L'eau déplacée pèse donc autant que l'eau fondue.}
+\end{exercice}
+\begin{exercice}{transfert-newton}{1}{sens}
+  \enonce{Air sec à 5 °C, grand vent. Un thermomètre sec, à l'ombre, y reste une heure. Il indique}
+  \juste{5 °C.}
+  \faux{moins de 5 °C : le vent refroidit.}{Il refroidit plus vite ce qui est plus chaud que l'air, comme la peau. Il ne descend rien sous 5 °C.}
+  \faux{nettement plus de 5 °C : l'air frotte.}{Deux dixièmes de degré, à vingt mètres par seconde.}
+  \faux{la température ressentie donnée par la météo.}{Elle décrit la perte de chaleur d'un visage à 33 °C environ. Un thermomètre ne ressent rien.}
+\end{exercice}
+\begin{exercice}{onde-em-rayleigh}{1}{sens}
+  \enonce{Au coucher, le Soleil paraît rouge. Pourquoi ?}
+  \juste{L'air a diffusé le bleu en chemin.}
+  \faux{L'air diffuse surtout le rouge.}{C'est l'inverse, en $1/\lambda^4$. Le ciel serait rouge à midi.}
+  \faux{Le Soleil est plus froid le soir.}{À la même heure, d'autres le voient à midi, bien blanc.}
+  \faux{L'air le décompose comme un prisme, et le rouge arrive seul.}{Cette dispersion existe, minuscule : elle fait le rayon vert, pas un disque rouge.}
+\end{exercice}
+\begin{exercice}{rayonnement-serre}{1}{sens}
+  \enonce{Sans vent, une nuit étoilée est en général plus froide qu'une nuit couverte. Pourquoi ?}
+  \juste{Le sol rayonne vers le ciel, qui lui rend peu.}
+  \faux{Les nuages produisent de la chaleur.}{Ils n'en font pas, ils en renvoient : ils absorbent le rayonnement du sol et rayonnent vers lui.}
+  \faux{Sans nuages, l'air chaud du sol s'élève.}{C'est l'après-midi. La nuit, le sol est plus froid que l'air : il ne monte rien.}
+  \faux{Les étoiles éclairent, mais ne chauffent pas.}{Vrai, et sans rapport : elles sont aussi là derrière les nuages.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{laser-gain}{2}{sens}
+  \enonce{Milieu amplificateur très court, à quatre niveaux. Ni signal, ni miroirs, ni échauffement. On pompe toujours plus fort : le gain finit par plafonner. Pourquoi ?}
+  \juste{Le nombre d'atomes est fini : une fois presque tous excités, il n'en reste guère à pomper.}
+  \faux{L'émission stimulée vide le niveau du haut de la transition laser.}{Vrai dans un amplificateur traversé par un signal fort. Ici, pas de signal.}
+  \faux{Le gain est bloqué à la valeur des pertes.}{Vrai dans un laser qui oscille. Ici, pas de miroirs.}
+  \faux{L'énergie d'un photon de pompe ne suffit plus.}{Elle dépend de la longueur d'onde, pas de la puissance.}
+\end{exercice}
+\begin{exercice}{laser-saturation}{2}{sens}
+  \enonce{Un amplificateur à quatre niveaux, pompe constante, régime permanent. Le signal d'entrée devient très fort. Que devient le gain ?}
+  \juste{Il baisse : le signal vide le niveau du haut plus vite que la pompe ne le remplit.}
+  \faux{Il baisse : tous les atomes sont excités, on ne peut plus en ajouter.}{C'est la limite de la pompe, sans signal. Ici, il y a au contraire de moins en moins d'atomes excités.}
+  \faux{Il ne change pas : il est fixé par la pompe.}{Vrai pour un signal faible seulement.}
+  \faux{Il augmente : plus de photons, plus d'émission stimulée.}{Plus de photons en tout, mais moins pour chaque photon qui entre.}
+\end{exercice}
+\begin{exercice}{point-satellites}{2}{sens}
+  \enonce{Un satellite, sur une orbite basse presque circulaire, est légèrement freiné par l'atmosphère. Au fil des jours}
+  \juste{il descend et va plus vite.}
+  \faux{il descend et va moins vite.}{Sur un cercle, $v=\sqrt{GM/r}$ : plus bas, plus vite. La descente rend le double de ce que prend le frottement.}
+  \faux{il garde son altitude et va moins vite.}{Moins vite sur ce cercle, la pesanteur l'emporterait : il descend.}
+  \faux{il monte et va moins vite.}{Monter coûte de l'énergie. Le frottement en prend, il n'en donne pas.}
+\end{exercice}
+\begin{exercice}{fluides-aile}{2}{sens}
+  \enonce{Un avion vole en palier, ailes à plat. D'où vient la portance ?}
+  \juste{L'aile dévie l'air vers le bas ; il la pousse vers le haut.}
+  \faux{L'air du dessus doit rejoindre celui du dessous au même instant : il va plus vite, sa pression baisse.}{Il va bien plus vite, mais rien ne l'oblige à ce rendez-vous. Il arrive d'ailleurs le premier.}
+  \faux{L'air du dessus va plus vite : sa pression est donc plus forte.}{Plus vite, donc plus faible, le long d'une ligne de courant.}
+  \faux{La poussée d'Archimède porte l'avion.}{Vrai pour un dirigeable. Un avion est bien plus dense que l'air.}
+\end{exercice}
+\begin{exercice}{quantique-tunnel}{2}{sens}
+  \enonce{Une particule d'énergie $E$ bien définie arrive sur une barrière constante, plus haute que $E$. Elle a une petite chance de se trouver derrière. Pourquoi ?}
+  \juste{Son onde s'amortit dans la barrière, sans s'y annuler.}
+  \faux{Elle emprunte l'énergie qui manque, et la rend à la sortie.}{Image répandue. L'énergie vaut $E$ avant, dedans et derrière.}
+  \faux{Elle a parfois plus d'énergie que la barrière.}{Vrai par agitation thermique. Ici, l'énergie est fixée.}
+  \faux{Son onde traverse la barrière sans s'amortir.}{Vrai au-dessus de la barrière. Dessous, elle décroît comme $\e^{-\kappa x}$.}
+\end{exercice}
+\begin{exercice}{thermo-joule-gay-lussac}{2}{sens}
+  \enonce{Un gaz parfait occupe la moitié d'une boîte rigide et isolée. L'autre moitié est vide. On ouvre la cloison. À la fin, la température du gaz}
+  \juste{n'a pas changé : il n'a rien poussé, il n'a cédé aucune énergie.}
+  \faux{a baissé : un gaz qui se détend refroidit.}{Vrai s'il pousse un piston. Ici, il se répand dans le vide sans fournir de travail.}
+  \faux{n'a pas changé : la détente est réversible.}{Elle ne l'est pas : le gaz ne revient jamais de lui-même. L'entropie a augmenté.}
+  \faux{a monté : le désordre a augmenté.}{L'entropie a augmenté, pas l'énergie. Pour un gaz parfait, la température ne suit que l'énergie.}
+\end{exercice}
+\begin{exercice}{son-doppler}{2}{sens}
+  \enonce{Une sirène à une seule note fonce droit sur vous, à vitesse constante. Air calme. Tant qu'elle approche, la note entendue est}
+  \juste{plus aiguë, et toujours la même.}
+  \faux{de plus en plus aiguë.}{De plus en plus forte, oui. La hauteur ne dépend que de la vitesse, qui ne change pas.}
+  \faux{de plus en plus grave.}{Vrai pour une sirène qui passe à côté : sa vitesse vers vous diminue. Ici, elle vient droit.}
+  \faux{la vraie note : vous ne bougez pas.}{Il suffit que l'un des deux bouge.}
+\end{exercice}
+\begin{exercice}{solide-moment-cinetique}{2}{sens}
+  \enonce{Une patineuse tourne sur elle-même, sans frottement. Elle ramène les bras et tourne plus vite. Son énergie cinétique}
+  \juste{augmente : ses bras ont travaillé.}
+  \faux{ne change pas : rien d'extérieur n'agit.}{C'est son moment cinétique $L$ qui ne change pas. Les forces intérieures peuvent travailler.}
+  \faux{diminue : son moment d'inertie diminue.}{À $L$ constant, elle vaut $L^2/(2J)$ : $J$ diminue, elle monte.}
+  \faux{augmente : son moment cinétique augmente.}{Il reste constant, faute de couple extérieur.}
+\end{exercice}
+\begin{exercice}{point-resonance-vitesse}{2}{sens}
+  \enonce{Un oscillateur linéaire, peu amorti, est excité exactement à sa fréquence propre. Son amplitude monte, puis plafonne. Pourquoi ?}
+  \juste{Le frottement dissipe alors tout ce que l'excitation apporte.}
+  \faux{L'excitation finit par se trouver en opposition de phase.}{En régime établi, la force reste en phase avec la vitesse : elle pousse toujours dans le bon sens.}
+  \faux{La raideur augmente avec l'amplitude.}{Vrai pour un oscillateur non linéaire. Celui-ci est linéaire.}
+  \faux{L'excitateur n'apporte plus d'énergie.}{Il en apporte plus que jamais, et tout part en frottement.}
+\end{exercice}
+\begin{exercice}{technique-polariseurs}{2}{sens}
+  \enonce{Deux polariseurs parfaits, croisés, ne laissent rien passer. On en glisse un troisième entre eux, à 45°. À la sortie, on trouve}
+  \juste{le quart de la lumière qui sort du premier.}
+  \faux{rien : un polariseur ne peut qu'enlever de la lumière.}{Il en enlève, mais il fait aussi tourner la polarisation de ce qui reste.}
+  \faux{la moitié de la lumière qui sort du premier.}{La moitié au deuxième, puis encore la moitié au dernier.}
+  \faux{toute la lumière qui sort du premier.}{Chaque passage à 45° en garde la moitié, par la loi de Malus.}
+\end{exercice}
+\begin{exercice}{electrostatique-energie}{2}{sens}
+  \enonce{Un condensateur plan est chargé, puis débranché. On écarte ses armatures. Son énergie}
+  \juste{augmente : il a fallu tirer.}
+  \faux{diminue : sa capacité baisse.}{Vrai s'il reste branché, car alors $\frac12CU^2$ à $U$ fixée. Ici, la charge est fixée : $\frac{Q^2}{2C}$.}
+  \faux{ne change pas : il est isolé.}{Isolé du circuit, pas de la main qui tire.}
+  \faux{ne change pas : le champ entre les armatures est le même.}{Le champ est le même, dans un volume plus grand : l'énergie suit le volume.}
+\end{exercice}
+\begin{exercice}{son-impedance}{2}{sens}
+  \enonce{Une sonde d'échographie est posée sur la peau, avec du gel. Sans gel, il resterait une mince couche d'air. À quoi sert le gel ?}
+  \juste{À éviter que l'air ne renvoie presque tout l'ultrason.}
+  \faux{À éviter que l'air n'absorbe l'ultrason.}{Sur une couche si mince, il n'en absorbe presque rien. Il le réfléchit : son impédance est des milliers de fois trop faible.}
+  \faux{À amplifier l'ultrason.}{Une couche passive n'ajoute pas d'énergie.}
+  \faux{À ralentir l'ultrason, pour mieux le voir revenir.}{Il va même plus vite dans le gel que dans l'air.}
+\end{exercice}
+\begin{exercice}{semi-gap-temperature}{2}{sens}
+  \enonce{On chauffe de 20 à 100 °C un fil de cuivre, puis un barreau de silicium pur. Que font leurs résistances ?}
+  \juste{Celle du cuivre monte, celle du silicium s'effondre.}
+  \faux{Les deux montent : les électrons sont davantage gênés.}{Ils le sont dans les deux cas. Mais dans le silicium, la chaleur en libère plus de cent fois plus.}
+  \faux{Les deux baissent : la chaleur libère des électrons.}{Dans le cuivre, ils sont déjà tous libres. Il ne reste que la gêne.}
+  \faux{Celle du cuivre baisse, celle du silicium monte.}{C'est l'inverse.}
+\end{exercice}
+\begin{exercice}{thermo-premier-principe}{2}{phrase}
+  \enonce{Un gaz est comprimé dans un cylindre isolé. Le piston lui a fourni l'énergie $W$.}
+  \juste{Le gaz a reçu le travail $W$, et son énergie interne a varié de $W$.}
+  \faux{Le gaz a reçu le travail $W$, et sa chaleur a varié de $W$.}{Un corps ne contient pas de chaleur : c'est un transfert. Ici, il n'y en a aucun.}
+  \faux{Le travail du gaz a varié de $W$, et son énergie interne aussi.}{Un corps ne contient pas de travail non plus : il en reçoit ou il en fournit.}
+  \faux{Le gaz a reçu le travail $W$, et sa température a varié de $W$.}{Une température n'est pas une énergie. Pour un gaz parfait, elle varie de $W/C_V$.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{laser-gain}{3}{sens}
+  \enonce{Des atomes à deux niveaux, de même dégénérescence, éclairés à la fréquence de leur transition, en régime permanent. La lumière est aussi intense que l'on veut. Qu'obtient-on ?}
+  \juste{Un milieu transparent : au mieux, presque autant d'atomes en haut qu'en bas}
+  \faux{Une inversion de population, au-delà d'un seuil}{Vrai à trois ou quatre niveaux. Ici, la lumière fait redescendre un atome aussi bien qu'elle le fait monter.}
+  \faux{Un gain maximal : tous les atomes en haut}{Dès que les deux niveaux sont également peuplés, elle en fait redescendre autant qu'elle en fait monter.}
+  \faux{Un milieu qui absorbe toujours la même fraction de la lumière}{L'absorption suit $N_1-N_2$, qui tend vers $0$.}
+\end{exercice}
+\begin{exercice}{quantique-consequences-heisenberg}{3}{sens}
+  \enonce{Atome d'hydrogène, état fondamental. Le proton attire l'électron. Pourquoi l'électron n'est-il pas collé au proton ?}
+  \juste{Le serrer davantage coûterait plus d'énergie cinétique qu'il n'en rendrait d'électrique.}
+  \faux{Sa rotation autour du proton le retient.}{C'est l'image des planètes. L'état fondamental a un moment cinétique orbital nul, et une charge en orbite rayonnerait.}
+  \faux{Le proton le repousse à très courte distance.}{L'attraction électrique tient jusqu'au proton lui-même.}
+  \faux{Il est immobile, faute d'énergie.}{Son énergie cinétique moyenne vaut $13{,}6$ eV.}
+\end{exercice}
+\begin{exercice}{rayonnement-planck}{3}{sens}
+  \enonce{Deux corps noirs de même surface, à $3\,000$ K et à $6\,000$ K. À la longueur d'onde de $10\ \mu\mathrm m$, lequel rayonne le plus ?}
+  \juste{Le plus chaud, comme à toutes les longueurs d'onde.}
+  \faux{Le plus froid : son maximum est dans l'infrarouge.}{Son maximum est bien plus près de l'infrarouge, vers $0{,}97\ \mu\mathrm m$. Mais sa courbe reste partout sous l'autre.}
+  \faux{Autant l'un que l'autre : seule la surface compte, si loin du maximum.}{Loin du maximum, le rayonnement est encore proportionnel à $T$ : environ deux fois plus.}
+  \faux{Aucun : à ces températures, ils n'émettent que du visible.}{Un corps noir émet à toutes les longueurs d'onde.}
+\end{exercice}
+\begin{exercice}{onde-em-reflexion-totale}{3}{sens}
+  \enonce{De la lumière, dans du verre, subit la réflexion totale sur une face plane au contact de l'air. Verre et air transparents. Dans l'air, derrière la face}
+  \juste{il y a un champ, qui s'éteint en une longueur d'onde environ, sans rien emporter.}
+  \faux{il n'y a aucun champ : tout est réfléchi.}{Toute l'énergie est réfléchie, mais le champ ne tombe pas à zéro d'un coup. Un second verre, posé tout près, le capte.}
+  \faux{il y a un champ, qui emporte une petite partie de l'énergie.}{Vrai si un second verre est tout près, ou si l'air absorbait. Sinon, en moyenne, rien ne s'éloigne de la face.}
+  \faux{il y a une onde, qui s'éloigne en rasant la face.}{Vrai juste à l'angle limite. Au-delà, elle longe la face et s'éteint en profondeur.}
+\end{exercice}

@@ -1,0 +1,159 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-29. Format : docs/consignes-exercices.md ; règles du type « sens » : docs/programme-exercices.md
+% SPDX-License-Identifier: Apache-2.0
+% Une réponse fausse : un fait faux, ou un fait vrai qui n'est pas la cause ici ; la raison dit lequel. Valeurs : sandbox/2026-12-29_check-new-exercises.py
+\Exercices{Chimie}{Sens chimique}{Thermochimie}{L1, L2, L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{cinetique-catalyse}{1}{sens}
+  \enonce{Un mélange gazeux est à l'équilibre chimique. On y place un catalyseur solide de la réaction. Que devient l'équilibre ?}
+  \juste{Il ne bouge pas.}
+  \faux{Il se déplace vers les produits.}{Le catalyseur accélère les deux sens autant l'un que l'autre. Il fait arriver plus vite, pas plus loin.}
+  \faux{Il se déplace vers les réactifs, puis revient.}{Rien ne l'en éloigne : les pressions partielles n'ont pas changé.}
+  \faux{Il se déplace vers le côté qui a le moins de gaz.}{Vrai si l'on comprime le mélange.}
+\end{exercice}
+\begin{exercice}{molecule-liaison-hydrogene}{1}{sens}
+  \enonce{L'eau bout à 100 °C. $\mathrm{H_2S}$, presque deux fois plus lourd, bout à $-60$ °C. Pourquoi ?}
+  \juste{Les molécules d'eau s'accrochent par des liaisons hydrogène.}
+  \faux{La liaison $\mathrm{O-H}$ est plus solide que la liaison $\mathrm{S-H}$.}{C'est vrai, mais bouillir n'en casse aucune : les molécules se séparent, entières.}
+  \faux{L'eau est plus légère, elle devrait bouillir plus tard.}{À liaisons semblables, c'est le plus lourd qui bout plus tard.}
+  \faux{L'eau n'est pas polaire, $\mathrm{H_2S}$ l'est.}{Les deux le sont, et l'eau davantage.}
+\end{exercice}
+\begin{exercice}{electrochimie-protection}{1}{sens}
+  \enonce{Des blocs de zinc sont vissés sur la coque en acier d'un bateau. La coque ne rouille plus. Pourquoi ?}
+  \juste{Le zinc s'oxyde à la place du fer.}
+  \faux{Le zinc sépare le fer de l'eau de mer.}{Vrai pour une peinture. Quelques blocs ne couvrent presque rien.}
+  \faux{Le zinc s'oxyde plus difficilement que le fer.}{C'est l'inverse, et c'est tout l'intérêt. Avec du cuivre, la coque rouillerait plus vite.}
+  \faux{Le zinc retire l'oxygène de l'eau, tout autour.}{L'eau se renouvelle sans cesse, et l'oxygène réagit toujours sur la coque.}
+\end{exercice}
+\begin{exercice}{redox-zones-corrosion}{1}{sens}
+  \enonce{L'aluminium s'oxyde plus facilement que le fer. Une fenêtre en aluminium dure pourtant des dizaines d'années. Pourquoi ?}
+  \juste{Une mince couche d'oxyde, étanche, protège le métal.}
+  \faux{L'aluminium ne réagit pas avec l'oxygène.}{Il réagit en un instant. En poudre, il brûle.}
+  \faux{Son oxyde s'écaille et découvre du métal propre.}{C'est ce que fait la rouille : le fer y passe tout entier.}
+  \faux{Il s'oxyde comme le fer, mais sa rouille est blanche.}{Il ne s'oxyde que sur quelques nanomètres, puis s'arrête.}
+\end{exercice}
+\begin{exercice}{cinetique-michaelis}{1}{sens}
+  \enonce{Une enzyme transforme un substrat. On ajoute de plus en plus de substrat : la vitesse initiale monte, puis plafonne. Pourquoi ?}
+  \juste{Tous les sites de l'enzyme sont occupés.}
+  \faux{Le substrat est épuisé.}{Il est en large excès, et l'on mesure la vitesse au départ.}
+  \faux{L'enzyme a été consommée.}{C'est un catalyseur : elle ressort intacte de chaque cycle.}
+  \faux{L'équilibre est atteint.}{Au départ, il n'y a pas encore de produit : on en est loin.}
+\end{exercice}
+\begin{exercice}{solution-solubilite}{1}{sens}
+  \enonce{De l'eau est saturée en chlorure d'argent, peu soluble. On y dissout un peu de chlorure de sodium. Que voit-on ?}
+  \juste{Un peu de chlorure d'argent se dépose.}
+  \faux{Un peu de chlorure d'argent se dissout.}{Il y a plus d'ions chlorure : le produit de solubilité serait dépassé.}
+  \faux{Rien : ce n'est pas le même sel.}{C'est le même ion chlorure. L'eau ne sait pas d'où il vient.}
+  \faux{Du chlorure de sodium se dépose.}{Il en faudrait 360 g par litre pour saturer l'eau.}
+\end{exercice}
+\begin{exercice}{melange-proprietes-colligatives}{1}{sens}
+  \enonce{Une route verglacée, à $-5$ °C. On y jette du sel, et la glace fond. Pourquoi ?}
+  \juste{L'eau salée gèle plus bas que $-5$ °C.}
+  \faux{Le sel chauffe la glace en se dissolvant.}{Il prend un peu de chaleur au contraire : le mélange se refroidit.}
+  \faux{Le sel réagit avec la glace.}{Rien ne se transforme : on retrouve le sel en séchant l'eau.}
+  \faux{Le sel, plus rugueux, casse la glace.}{Le sable aussi est rugueux : il accroche, il ne fait pas fondre.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{thermochimie-le-chatelier}{2}{sens}
+  \enonce{$\mathrm{N_2+3\,H_2=2\,NH_3}$, à l'équilibre, gaz parfaits. On ajoute de l'argon, à température et volume constants. Que devient l'équilibre ?}
+  \juste{Il ne bouge pas : les pressions partielles des trois autres gaz n'ont pas changé.}
+  \faux{Il se forme $\mathrm{NH_3}$, car la pression totale augmente.}{Vrai si l'on réduit le volume. Ici, seule la pression de l'argon s'ajoute.}
+  \faux{$\mathrm{NH_3}$ se décompose, car l'argon dilue le mélange.}{Vrai à pression constante : le volume augmente alors.}
+  \faux{Il est rompu, puis revient, plus lentement.}{Les concentrations n'ont pas bougé : il n'a jamais été rompu.}
+\end{exercice}
+\begin{exercice}{thermochimie-le-chatelier}{2}{sens}
+  \enonce{Une réaction en phase gazeuse dégage de la chaleur ; son énergie d'activation est positive. On la refait à température plus haute, tout le reste étant égal. Elle est}
+  \juste{plus rapide, et moins avancée à l'équilibre.}
+  \faux{plus rapide, et plus avancée à l'équilibre.}{Aller plus vite n'est pas aller plus loin. Chauffer favorise le sens qui prend de la chaleur : le retour.}
+  \faux{plus lente, et moins avancée à l'équilibre.}{L'équilibre recule, mais les chocs efficaces sont bien plus nombreux.}
+  \faux{plus rapide, et tout aussi avancée à l'équilibre.}{Vrai si l'on ajoutait un catalyseur. La température, elle, change la constante d'équilibre.}
+\end{exercice}
+\begin{exercice}{cristal-diamant}{2}{sens}
+  \enonce{À température et pression ordinaires, le graphite est plus stable que le diamant. Les diamants ne deviennent pourtant pas des mines de crayon. Pourquoi ?}
+  \juste{La transformation est permise, mais infiniment trop lente.}
+  \faux{Elle demanderait un apport d'énergie au total.}{Elle en libère, près de $2\ \mathrm{kJ\cdot mol^{-1}}$. C'est l'énergie à franchir en chemin qui est énorme.}
+  \faux{Le diamant est plus dur, donc plus stable.}{La dureté dit comment il se raye, pas ce qu'il préfère devenir.}
+  \faux{Les deux sont en équilibre.}{À une température donnée, une seule pression le permet : plus de dix mille fois l'atmosphère.}
+\end{exercice}
+\begin{exercice}{thermochimie-enthalpie-libre}{2}{sens}
+  \enonce{Le nitrate d'ammonium se dissout tout seul dans l'eau, et la refroidit nettement. Pourquoi se dissout-il, si cela lui coûte de la chaleur ?}
+  \juste{L'entropie gagnée fait plus que compenser.}
+  \faux{La dissolution dégage en fait de la chaleur.}{L'eau refroidit : la dissolution en prend.}
+  \faux{Une transformation qui prend de la chaleur est toujours permise.}{L'eau à 20 °C ne devient pas de la vapeur d'un coup. C'est $\Delta_{\mathrm r}G$ qui tranche.}
+  \faux{L'agitation l'y force.}{Elle l'accélère. Sans remuer, il se dissout aussi.}
+\end{exercice}
+\begin{exercice}{solution-tampon}{2}{sens}
+  \enonce{Une solution tampon contient $0{,}1\ \mathrm{mol\cdot L^{-1}}$ d'un acide faible et autant de sa base, pH 5. On la dilue dix fois. Son pH}
+  \juste{ne bouge presque pas : le rapport des deux n'a pas changé.}
+  \faux{monte d'une unité : l'acide est dix fois plus dilué.}{Vrai pour un acide fort seul. Ici, la base est diluée tout autant.}
+  \faux{monte d'une demi-unité.}{Vrai pour un acide faible seul, en $\frac12\log c$.}
+  \faux{ne bouge presque pas : l'eau pure est neutre.}{L'eau tirerait plutôt vers 7. Ce qui tient le pH, c'est le rapport de la base à l'acide.}
+\end{exercice}
+\begin{exercice}{cinetique-arrhenius}{2}{sens}
+  \enonce{Énergie d'activation de $50\ \mathrm{kJ\cdot mol^{-1}}$. De 27 à 37 °C, la réaction va près de deux fois plus vite. Pourquoi ?}
+  \juste{Bien plus de chocs ont l'énergie qu'il faut.}
+  \faux{Les molécules se heurtent deux fois plus souvent.}{Moins de $2\,\%$ plus souvent : la vitesse des molécules varie comme $\sqrt T$.}
+  \faux{L'énergie d'activation a baissé.}{C'est ce que fait un catalyseur. La chaleur donne l'élan, elle n'abaisse pas la marche.}
+  \faux{La réaction dégage plus de chaleur.}{La chaleur dégagée ne change presque pas, et ne dit rien de la vitesse.}
+\end{exercice}
+\begin{exercice}{orga-sn1}{2}{sens}
+  \enonce{Substitution $\mathrm{S_N1}$ sur un carbone asymétrique, à partir d'un seul énantiomère. On obtient les deux, presque à égalité. Pourquoi ?}
+  \juste{Le carbocation est plan : il est attaqué par ses deux faces.}
+  \faux{Le nucléophile arrive à l'opposé du groupe qui part.}{C'est la $\mathrm{S_N2}$ : une seule face, et la configuration s'inverse partout.}
+  \faux{La moitié des molécules n'a pas réagi.}{Les deux énantiomères obtenus sont des produits : le groupe a bien été remplacé.}
+  \faux{Le produit de départ se change en son image avant de réagir.}{Il faut rompre une liaison : c'est justement l'étape qui donne le carbocation.}
+\end{exercice}
+\begin{exercice}{molecule-mesomerie}{2}{sens}
+  \enonce{On écrit le benzène de deux façons, avec trois doubles liaisons. Les six liaisons mesurées ont pourtant la même longueur. Pourquoi ?}
+  \juste{La molécule est une seule structure, entre les deux dessins.}
+  \faux{Elle passe très vite d'un dessin à l'autre.}{Elle ne bat pas : elle n'est jamais ni l'un, ni l'autre. Ce sont nos dessins qui vont par deux.}
+  \faux{Une liaison double a la longueur d'une simple.}{134 pm contre 154. Dans le benzène, 139 partout.}
+  \faux{La moitié des molécules suit un dessin, l'autre moitié le second.}{On mesurerait alors deux longueurs.}
+\end{exercice}
+\begin{exercice}{redox-pile}{2}{sens}
+  \enonce{Une pile à deux couples différents débite, sans épuiser aucun réactif. Elle finit par s'arrêter. Quand ?}
+  \juste{Quand ses deux électrodes sont au même potentiel.}
+  \faux{Quand les ions des deux côtés ont la même concentration.}{Vrai pour une pile de concentration : un seul couple, deux concentrations.}
+  \faux{Quand ses deux potentiels standard sont égaux.}{Ils ne changent pas : ce sont des constantes des couples.}
+  \faux{Quand le pont salin n'a plus d'électrons à faire passer.}{Il n'en passe jamais : les électrons prennent le fil, le pont fait passer des ions.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{solution-ph-general}{3}{sens}
+  \enonce{Acide chlorhydrique à $10^{-8}\ \mathrm{mol\cdot L^{-1}}$, 25 °C. Quel est le pH ?}
+  \juste{$6{,}98$ : l'eau fournit presque tous les ions.}
+  \faux{$8{,}00$ : c'est $-\log c$.}{Un acide versé dans l'eau ne la rend pas basique. $-\log c$ oublie l'eau.}
+  \faux{$6{,}96$ : on ajoute $10^{-8}$ aux $10^{-7}$ de l'eau.}{L'eau s'ionise un peu moins quand on ajoute de l'acide : ses $10^{-7}$ reculent.}
+  \faux{$7{,}00$ : une quantité si faible ne change rien.}{Elle change la deuxième décimale : $h=1{,}05\cdot10^{-7}$.}
+  \memo{$h^2-c\,h-K_e=0$, donc $h=\frac12\left(c+\sqrt{c^2+4K_e}\right)=1{,}05\cdot10^{-7}$.}
+\end{exercice}
+\begin{exercice}{electrochimie-corrosion-differentielle}{3}{sens}
+  \enonce{Une goutte d'eau salée reste sur une plaque d'acier bien propre. Où le fer se dissout-il ?}
+  \juste{Au centre, là où l'oxygène manque.}
+  \faux{Au bord, là où l'oxygène arrive.}{C'est là que l'oxygène est réduit, et souvent là que se dépose la rouille. Le fer, lui, part du centre.}
+  \faux{Partout pareil, sous la goutte.}{L'oxygène ne traverse pas la goutte aussi vite partout : deux zones se partagent les rôles.}
+  \faux{Nulle part : il faudrait un second métal.}{Deux zones d'un même métal suffisent, si l'oxygène y diffère.}
+\end{exercice}
+\begin{exercice}{thermochimie-le-chatelier}{3}{sens}
+  \enonce{$\mathrm{N_2+3\,H_2=2\,NH_3}$, gaz parfaits, à l'équilibre. Le mélange est fait aux trois quarts de $\mathrm{N_2}$. On y ajoute un peu de $\mathrm{N_2}$, à température et pression constantes. Dans quel sens évolue-t-il ?}
+  \juste{Vers les réactifs : on a surtout dilué $\mathrm{H_2}$ et $\mathrm{NH_3}$.}
+  \faux{Vers les produits : on a ajouté un réactif.}{Vrai à volume constant, ou si $\mathrm{N_2}$ faisait moins de la moitié du mélange.}
+  \faux{Il n'évolue pas : la pression n'a pas changé.}{La pression totale, non. Les trois pressions partielles, si.}
+  \faux{Vers les produits : il y a moins de gaz de ce côté.}{Vrai si l'on comprimait.}
+  \memo{Le quotient de réaction varie comme $\frac{n_{\mathrm{tot}}^2}{n(\mathrm{N_2})}$ : il augmente dès que $n(\mathrm{N_2})>\frac{n_{\mathrm{tot}}}{2}$.}
+\end{exercice}
+\begin{exercice}{cinetique-etape-limitante}{3}{sens}
+  \enonce{$\mathrm{2\,NO+O_2\to2\,NO_2}$ : chose rare, la vitesse initiale baisse quand on chauffe, à concentrations égales. Mécanisme : $\mathrm{2\,NO}$ et $\mathrm{N_2O_2}$ en équilibre rapide, puis $\mathrm{N_2O_2}$ réagit lentement avec $\mathrm{O_2}$. Pourquoi ?}
+  \juste{La chaleur défait $\mathrm{N_2O_2}$, dont la formation dégage de la chaleur.}
+  \faux{L'étape lente va moins vite à chaud.}{Elle va plus vite, comme toute étape à barrière. Mais elle manque de $\mathrm{N_2O_2}$.}
+  \faux{Les chocs sont plus rares à chaud.}{Un peu plus fréquents au contraire, en $\sqrt T$.}
+  \faux{L'équilibre final recule, la réaction étant exothermique.}{Il recule, c'est vrai. La vitesse initiale n'en sait rien : il n'y a pas encore de $\mathrm{NO_2}$.}
+\end{exercice}
+\begin{exercice}{melange-azeotrope}{3}{sens}
+  \enonce{On distille de l'éthanol et de l'eau sous une atmosphère. Même avec une colonne parfaite, l'éthanol ne dépasse pas 96 pour cent environ. Pourquoi ?}
+  \juste{À ce point, la vapeur a la composition du liquide : distiller ne trie plus.}
+  \faux{À ce point, l'eau et l'éthanol forment un composé.}{Un composé aurait une composition fixe. Celle-ci change avec la pression.}
+  \faux{L'eau et l'éthanol purs bouillent à la même température.}{À 100 et à 78,4 °C. Et l'azéotrope bout un peu plus bas encore.}
+  \faux{Les liaisons hydrogène empêchent l'eau de s'évaporer.}{Elle s'évapore : la vapeur en contient autant que le liquide.}
+\end{exercice}

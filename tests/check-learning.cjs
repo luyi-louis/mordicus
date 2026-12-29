@@ -61,7 +61,7 @@ const press = s => run(`(async () => { const e = current.node.querySelector(${JS
   }
   if (!part || part === "contest") {
   // the contest: every possible set of marks leads to a result, every result can be reached; then three played on the screen
-  const rules = await run(`(() => { if (!SCHOOLS.length) return null; const sizes = marks(paper("1"), []).map(m => [m.name, m.asked]), reached = new Set(); let none = 0, all = 0;
+  const rules = await run(`(() => { if (!SCHOOLS.length) return null; const named = new Set(SCHOOLS.flatMap(r => [...r.strong, ...r.weak])); let drawn; for (let i = 0; i < 500; i++) { drawn = marks(paper("1"), []); if (drawn.every(m => m.asked > 1 || !named.has(m.name))) break; } /* a half-right section takes two questions */ const sizes = drawn.map(m => [m.name, m.asked]), reached = new Set(); let none = 0, all = 0;
     const walk = (i, got) => { if (i === sizes.length) { all++; const r = school(got); r ? r.names.forEach(n => reached.add(n)) : none++; return; } for (let g = 0; g <= sizes[i][1]; g++) walk(i + 1, [...got, { name: sizes[i][0], asked: sizes[i][1], good: g }]); }; walk(0, []);
     const papers = [1, 2, 3].flatMap(n => Array.from({ length: 40 }, () => paper(String(n)))); return { all, none, missing: [...results].filter(n => !reached.has(n)), wrong: papers.filter(p => p.length !== 20 || new Set(p).size !== 20 || new Set(p.map(x => owner.get(x))).size !== LESSONS.length).length }; })()`);
   if (rules) {
