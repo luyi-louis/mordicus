@@ -2,6 +2,67 @@
 % SPDX-License-Identifier: Apache-2.0
 \Formulaire{Mathématiques}{Algèbre}{Ensembles et logique}
 
+\Rubrique{Logique}
+
+\begin{fiche}{logique-connecteurs}{Nier, combiner deux énoncés}
+  \nature{formule}
+  \colonnes{Énoncé}{Équivaut à}{}
+  \ligne{Négation d'un \og et\fg{}, De Morgan}{\text{non}(P\text{ et }Q)}{(\text{non }P)\text{ ou }(\text{non }Q)}{}
+  \ligne{Négation d'un \og ou\fg{}, De Morgan}{\text{non}(P\text{ ou }Q)}{(\text{non }P)\text{ et }(\text{non }Q)}{}
+  \ligne{Implication}{P\implies Q}{(\text{non }P)\text{ ou }Q}{}
+  \ligne{Contraposée}{P\implies Q}{(\text{non }Q)\implies(\text{non }P)}{}
+  \ligne{Négation d'une implication}{\text{non}(P\implies Q)}{P\text{ et }(\text{non }Q)}{}
+  \ligne{Équivalence}{P\iff Q}{(P\implies Q)\text{ et }(Q\implies P)}{}
+  \ligne{Distributivité}{P\text{ et }(Q\text{ ou }R)}{(P\text{ et }Q)\text{ ou }(P\text{ et }R)}{}
+  \texte{La négation d'une implication n'est pas une implication : \og s'il pleut, je prends un parapluie\fg{} est démenti par \og il pleut, et je n'en ai pas\fg{}.}
+  \texte{La réciproque $Q\implies P$ est un autre énoncé : l'un peut être vrai sans l'autre.}
+  \voir{logique-table-verite, logique-quantificateurs, ensemble-regles}
+  \motscles{négation, implication, contraposée, réciproque, De Morgan, équivalence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{logique-quantificateurs}{Nier un énoncé avec $\forall$ et $\exists$}
+  \nature{formule}
+  \colonnes{Énoncé}{Négation}{}
+  \ligne{Pour tout}{\forall x\in E\quad P(x)}{\exists x\in E\quad\text{non }P(x)}{}
+  \ligne{Il existe}{\exists x\in E\quad P(x)}{\forall x\in E\quad\text{non }P(x)}{}
+  \ligne{Pour tout, il existe}{\forall x\ \exists y\quad P(x,y)}{\exists x\ \forall y\quad\text{non }P(x,y)}{}
+  \texte{Échanger $\forall$ et $\exists$ de gauche à droite, sans changer l'ordre, puis nier la fin. Suite qui ne tend pas vers $\ell$ :}
+  \formule{\exists\varepsilon>0\quad\forall N\in\N\quad\exists n\geq N\quad\abs{u_n-\ell}>\varepsilon}
+  \texte{L'ordre compte : dans $\R$, $\forall x\ \exists y\ \ y>x$ est vrai, $\exists y\ \forall x\ \ y>x$ est faux. Dans le premier, $y$ dépend de $x$. C'est la différence entre continuité et continuité uniforme, entre convergence simple et uniforme.}
+  \texte{Sur l'ensemble vide, tout \og pour tout\fg{} est vrai, tout \og il existe\fg{} est faux.}
+  \voir{logique-connecteurs, suite-limite}
+  \motscles{pour tout, il existe, négation, ordre des quantificateurs, uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{logique-table-verite}{Table de vérité}
+  \nature{formule}
+  \formule{\begin{array}{cc|ccccc}P&Q&P\text{ et }Q&P\text{ ou }Q&P\implies Q&P\iff Q&\text{ou exclusif}\\ \hline
+    V&V&V&V&V&V&F\\ V&F&F&V&F&F&V\\ F&V&F&V&V&F&V\\ F&F&F&F&V&V&F\end{array}}
+  \texte{Une implication dont l'hypothèse est fausse est vraie : \og si $1=2$, alors $\pi=3$\fg{} est un énoncé vrai, qui n'apprend rien sur $\pi$.}
+  \texte{Le \og ou\fg{} des mathématiques n'est pas exclusif.}
+  \voir{logique-connecteurs}
+  \motscles{vrai, faux, implication, ou exclusif, XOR}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{logique-necessaire-suffisant}{Condition nécessaire, condition suffisante}
+  \nature{définition}
+  \colonnes{$P\implies Q$ se dit}{}{}
+  \ligne{$P$ est suffisante}{}{\text{il suffit }P\text{ pour avoir }Q}{}
+  \ligne{$Q$ est nécessaire}{}{\text{il faut }Q\text{ pour avoir }P}{}
+  \ligne{Avec \og seulement si\fg{}}{}{P\text{ seulement si }Q}{}
+  \ligne{Avec \og si\fg{}}{}{Q\text{ si }P}{}
+  \texte{$P\iff Q$ : nécessaire et suffisante, \og si et seulement si\fg{}. En ensembles, $P\implies Q$ est une inclusion :}
+  \formule{\{x\mid P(x)\}\subset\{x\mid Q(x)\}}
+  \texte{$f$ dérivable en $a$, intérieur à l'intervalle : $f'(a)=0$ est nécessaire pour un extremum, pas suffisante, $x^3$ en $0$. Pour une série, $u_n\to0$ est nécessaire à la convergence, pas suffisante, $\sum\frac1n$.}
+  \dessin[5.6cm]{Mathématiques/logique_implication}
+  \voir{logique-connecteurs, raisonnement-types}
+  \motscles{il faut, il suffit, si et seulement si, inclusion, CNS}
+  \ajout
+\end{fiche}
+
 \Rubrique{Ensembles}
 
 \begin{fiche}{ensemble-regles}{Réunion, intersection, complémentaire}
@@ -64,6 +125,69 @@
   \ajout
 \end{fiche}
 
+\Rubrique{Applications, relations}
+
+\begin{fiche}{application-images}{Image directe, image réciproque}
+  \nature{formule}
+  \texte{$f:E\to F$. Image de $A\subset E$ : $f(A)=\{f(x),\ x\in A\}$. Image réciproque de $B\subset F$ : $f^{-1}(B)=\{x\in E\mid f(x)\in B\}$, qui existe même si $f$ n'est pas bijective.}
+  \colonnes{Opération}{Image directe}{Image réciproque}
+  \ligne{Réunion}{}{f(A\cup A')=f(A)\cup f(A')}{$f^{-1}(B\cup B')=f^{-1}(B)\cup f^{-1}(B')$}
+  \ligne{Intersection}{}{f(A\cap A')\subset f(A)\cap f(A')}{$f^{-1}(B\cap B')=f^{-1}(B)\cap f^{-1}(B')$}
+  \ligne{Complémentaire}{}{\text{pas de règle}}{$f^{-1}(\overline B)=\overline{f^{-1}(B)}$}
+  \ligne{Aller, puis retour}{}{A\subset f^{-1}\big(f(A)\big)}{égalité si $f$ injective}
+  \ligne{Retour, puis aller}{}{f\big(f^{-1}(B)\big)=B\cap f(E)}{vaut $B$ si $f$ surjective}
+  \texte{L'image réciproque respecte tout ; l'image directe, pas l'intersection : $f(x)=x^2$, $A=\{-1\}$, $A'=\{1\}$. Égalité pour toutes les parties si et seulement si $f$ est injective.}
+  \voir{fonction-injection-surjection-bijection, variable-image-reciproque}
+  \motscles{antécédent, préimage, inclusion, parties}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{application-composee}{Composée, injection et surjection}
+  \nature{propriété}
+  \colonnes{Si}{Alors}{}
+  \ligne{$f$ et $g$ injectives}{}{g\circ f\text{ injective}}{}
+  \ligne{$f$ et $g$ surjectives}{}{g\circ f\text{ surjective}}{}
+  \ligne{$g\circ f$ injective}{}{f\text{ injective}}{}
+  \ligne{$g\circ f$ surjective}{}{g\text{ surjective}}{}
+  \ligne{$g\circ f=\id_E$ et $f\circ g=\id_F$}{}{f\text{ bijective},\ g=f^{-1}}{}
+  \ligne{$f$ et $g$ bijectives}{}{(g\circ f)^{-1}=f^{-1}\circ g^{-1}}{}
+  \texte{$g\circ f=\id_E$ seul ne suffit pas : décaler une suite vers la droite, puis vers la gauche, rend la suite ; l'inverse perd le premier terme.}
+  \avec{$f:E\to F$, $g:F\to G$ ; ici $G=E$ pour les égalités à l'identité.}
+  \voir{fonction-injection-surjection-bijection, denombrement-injection-cardinal}
+  \motscles{composition, réciproque, inverse à gauche, inverse à droite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relation-equivalence}{Relation d'équivalence, classes}
+  \nature{définition}
+  \colonnes{Propriété}{Pour tous $x$, $y$, $z$ de $E$}{}
+  \ligne{Réflexive}{}{x\sim x}{}
+  \ligne{Symétrique}{}{x\sim y\implies y\sim x}{}
+  \ligne{Transitive}{}{x\sim y\text{ et }y\sim z\implies x\sim z}{}
+  \texte{\textbf{Classe} de $x$ : tous les éléments équivalents à $x$. Deux classes sont égales ou disjointes : elles forment une partition de $E$, et toute partition vient ainsi d'une relation d'équivalence.}
+  \texte{\textbf{Ensemble quotient} $E/{\sim}$ : l'ensemble des classes. Une fonction passe au quotient si elle prend la même valeur sur toute une classe.}
+  \texte{Exemples : même reste modulo $n$, même direction de droites, matrices semblables, fonctions égales presque partout.}
+  \dessin[5.4cm]{Mathématiques/relation_classes}
+  \voir{ensemble-partition, arithmetique-congruence}
+  \motscles{réflexive, symétrique, transitive, quotient, représentant}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{relation-ordre}{Relation d'ordre}
+  \nature{définition}
+  \colonnes{Propriété}{Pour tous $x$, $y$, $z$ de $E$}{}
+  \ligne{Réflexive}{}{x\leq x}{}
+  \ligne{Antisymétrique}{}{x\leq y\text{ et }y\leq x\implies x=y}{}
+  \ligne{Transitive}{}{x\leq y\text{ et }y\leq z\implies x\leq z}{}
+  \texte{\textbf{Total} : deux éléments se comparent toujours, comme $\leq$ dans $\R$. \textbf{Partiel} sinon : l'inclusion, ou \og divise\fg{} dans $\N^*$.}
+  \texte{\textbf{Maximum} : plus grand que tous. \textbf{Élément maximal} : aucun n'est plus grand que lui ; il peut y en avoir plusieurs si l'ordre est partiel.}
+  \texte{Dessin : les diviseurs de $12$ ; un trait monte de $a$ à $b$ si $a$ divise $b$, sans intermédiaire. $4$ et $6$ ne se comparent pas.}
+  \dessin[4.4cm]{Mathématiques/relation_ordre_diviseurs}
+  \voir{suite-borne-superieure, relation-equivalence}
+  \motscles{ordre total, ordre partiel, antisymétrique, maximal, diagramme de Hasse}
+  \ajout
+\end{fiche}
+
 \Rubrique{Infini dénombrable}
 
 \begin{fiche}{ensemble-denombrable-operations}{Opérations sur les ensembles dénombrables}
@@ -84,4 +208,48 @@
   \texte{Dénombrables : $\N$, $\Z$, $\N^2$, $\mathbb{Q}$. Non dénombrables : $\R$, tout intervalle $[a,b]$ avec $a<b$, $\mathcal{P}(\N)$, l'ensemble des suites de $0$ et de $1$.}
   \voir{denombrement-ensemble-fini, ensemble-denombrable-operations}
   \motscles{infini dénombrable, numéroter, diagonale de Cantor}
+\end{fiche}
+
+\begin{fiche}{ensemble-cantor}{Théorèmes de Cantor et de Cantor-Bernstein}
+  \nature{théorème}
+  \niveau{L2}
+  \texte{\textbf{Cantor} : aucune application de $E$ dans $\mathcal{P}(E)$ n'est surjective. La partie}
+  \formule{D=\{x\in E\mid x\notin f(x)\}}
+  \texte{n'a pas d'antécédent : si $f(a)=D$, alors $a\in D\iff a\notin D$. Il y a donc des infinis de plus en plus grands ; $\mathcal{P}(\N)$ et $\R$ ne sont pas dénombrables.}
+  \texte{\textbf{Cantor-Bernstein} : s'il existe une injection de $E$ dans $F$ et une de $F$ dans $E$, il existe une bijection entre $E$ et $F$.}
+  \voir{ensemble-denombrable, denombrement-injection-cardinal}
+  \motscles{diagonale, puissance du continu, équipotents, parties d'un ensemble}
+  \ajout
+\end{fiche}
+
+\Rubrique{Raisonner}
+
+\begin{fiche}{raisonnement-recurrence}{Récurrence : simple, double, forte}
+  \nature{théorème}
+  \texte{Pour prouver $P(n)$ pour tout entier $n\geq n_0$ :}
+  \colonnes{Récurrence}{Départ}{Hérédité, pour tout $n\geq n_0$}
+  \ligne{Simple}{}{P(n_0)}{$P(n)\implies P(n+1)$}
+  \ligne{Double}{}{P(n_0)\text{ et }P(n_0+1)}{$P(n)$ et $P(n+1)\implies P(n+2)$}
+  \ligne{Forte}{}{P(n_0)}{$P(n_0),\dots,P(n)\implies P(n+1)$}
+  \texte{Écrire $P(n)$ en entier, avec ses quantificateurs ; fixer $n$, supposer $P(n)$ pour \emph{ce} $n$ seulement ; conclure.}
+  \texte{Oublier le départ : \og $2^n$ est divisible par $3$\fg{} est héréditaire, et toujours faux. Hérédité qui saute un cas : \og tous les chevaux ont la même couleur\fg{} casse entre $n=1$ et $n=2$.}
+  \voir{raisonnement-types, suite-recurrence-lineaire-ordre-2}
+  \motscles{initialisation, hérédité, récurrence forte, récurrence double, entiers}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{raisonnement-types}{Quel raisonnement choisir}
+  \nature{méthode}
+  \colonnes{Raisonnement}{Ce qu'on écrit}{Quand}
+  \ligne{Direct}{}{\text{Soit }x\text{ tel que }P(x).\text{ Alors … }Q(x)}{d'abord}
+  \ligne{Contraposée}{}{\text{non }Q\implies\text{non }P}{$\text{non }Q$ donne plus à manier}
+  \ligne{Absurde}{}{P\text{ et non }Q\text{, puis contradiction}}{unicité, irrationnels, infinité}
+  \ligne{Cas par cas}{}{P\implies(A\text{ ou }B)\text{, puis }A\implies Q,\ B\implies Q}{parité, signe, reste}
+  \ligne{Contre-exemple}{}{\exists x\quad P(x)\text{ et non }Q(x)}{démentir un \og pour tout\fg{}}
+  \ligne{Analyse et synthèse}{}{\text{s'il y a une solution, c'est }x_0\text{ ; vérifier }x_0}{existence et unicité}
+  \texte{Contraposée : si $n^2$ est pair, $n$ est pair, car $n=2k+1$ donne $n^2=2(2k^2+2k)+1$. Analyse et synthèse : $f=\text{paire}+\text{impaire}$ impose $\frac{f(x)+f(-x)}{2}$ et $\frac{f(x)-f(-x)}{2}$, qui conviennent.}
+  \texte{Un exemple ne prouve pas un \og pour tout\fg{}. Partir de la conclusion pour arriver à une chose vraie ne prouve rien.}
+  \voir{raisonnement-recurrence, logique-connecteurs}
+  \motscles{contraposée, absurde, contre-exemple, disjonction de cas, analyse-synthèse}
+  \ajout
 \end{fiche}

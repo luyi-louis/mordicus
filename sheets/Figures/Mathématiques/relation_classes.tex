@@ -1,0 +1,23 @@
+% Les entiers de 0 à 11 rangés par leur reste modulo 3 : trois classes, une partition
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[line width=0.8pt, black!93] (0,0) rectangle (5.0,3.09);
+  \node[font=\small, dzUn] at (0.833,2.72) {reste $0$};
+  \fill[dzUn] (0.503,1.850) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$0$};
+  \fill[dzUn] (1.163,1.600) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$3$};
+  \fill[dzUn] (0.503,0.900) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$6$};
+  \fill[dzUn] (1.163,0.650) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$9$};
+  \draw[line width=0.8pt, black!60] (1.667,0) -- (1.667,3.09);
+  \node[font=\small, dzDeux!80!black] at (2.500,2.72) {reste $1$};
+  \fill[dzDeux] (2.170,1.850) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$1$};
+  \fill[dzDeux] (2.830,1.600) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$4$};
+  \fill[dzDeux] (2.170,0.900) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$7$};
+  \fill[dzDeux] (2.830,0.650) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$10$};
+  \draw[line width=0.8pt, black!60] (3.333,0) -- (3.333,3.09);
+  \node[font=\small, dzQuatre] at (4.167,2.72) {reste $2$};
+  \fill[dzQuatre] (3.837,1.850) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$2$};
+  \fill[dzQuatre] (4.497,1.600) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$5$};
+  \fill[dzQuatre] (3.837,0.900) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$8$};
+  \fill[dzQuatre] (4.497,0.650) circle (1.4pt) node[right, font=\small, text=black!80, inner sep=2.5pt] {$11$};
+\end{tikzpicture}

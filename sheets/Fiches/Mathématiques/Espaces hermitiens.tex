@@ -40,6 +40,80 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{hermitien-adjointe-regles}{Règles de l'adjointe}
+  \nature{formule}
+  \colonnes{Quantité}{Formule}{}
+  \ligne{Définition}{}{\ps{x}{A\,y}=\ps{A^{*}x}{y}}{}
+  \ligne{Combinaison}{}{(\lambda\,A+\mu\,B)^{*}=\overline\lambda\,A^{*}+\overline\mu\,B^{*}}{}
+  \ligne{Produit}{}{(A\,B)^{*}=B^{*}A^{*}}{}
+  \ligne{Deux fois, inverse}{}{(A^{*})^{*}=A\ ;\quad(A^{-1})^{*}=(A^{*})^{-1}}{}
+  \ligne{Déterminant, trace}{}{\det A^{*}=\overline{\det A}\ ;\quad\tr A^{*}=\overline{\tr A}}{}
+  \ligne{Valeurs propres}{}{\lambda\in\Sp A\iff\overline\lambda\in\Sp A^{*}}{}
+  \ligne{Noyau et image}{}{\Ker A^{*}=(\Img A)^{\perp}\ ;\quad\Img A^{*}=(\Ker A)^{\perp}}{}
+  \ligne{Exponentielle}{}{\left(\e^{A}\right)^{*}=\e^{A^{*}}}{}
+  \ligne{Norme}{}{\norme{A\,x}^2=\ps{x}{A^{*}A\,x}}{}
+  \condition{dimension finie, produit scalaire linéaire à droite.}
+  \voir{hermitien-dictionnaire, adjoint-formules}
+  \motscles{adjoint, dague, conjuguée, transposée, noyau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-decomposer}{Décomposer une matrice complexe}
+  \nature{formule}
+  \texte{Comme un nombre complexe : parties réelle et imaginaire, module et argument.}
+  \colonnes{Décomposition}{Formule}{Facteurs}
+  \ligne{Cartésienne}{}{A=H+\ii K}{$H=\dfrac{A+A^{*}}{2}$, $K=\dfrac{A-A^{*}}{2\,\ii}$, hermitiennes}
+  \ligne{Polaire}{}{A=U\,P}{$P=\sqrt{A^{*}A}$ hermitienne positive, $U$ unitaire}
+  \ligne{Valeurs singulières}{}{A=U\,\Sigma\,V^{*}}{$U$, $V$ unitaires, $\sigma_i=\sqrt{\lambda_i(A^{*}A)}\geq0$}
+  \ligne{Schur}{}{A=U\,T\,U^{*}}{$T$ triangulaire supérieure}
+  \texte{$A$ est normale si et seulement si $H$ et $K$ commutent. $\abs{\det A}=\prod_{i}\sigma_i$.}
+  \voir{factorisation-polaire, factorisation-valeurs-singulieres, hermitien-spectral}
+  \motscles{partie hermitienne, polaire, SVD, Schur, normale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-unitaires-usuelles}{Matrices unitaires usuelles}
+  \nature{formule}
+  \colonnes{Matrice}{Expression}{Remarque}
+  \ligne{Déphasages}{}{\begin{pmatrix}\e^{\ii\varphi_1}&0\\ 0&\e^{\ii\varphi_2}\end{pmatrix}}{ne change aucun module}
+  \ligne{Taille $2$, déterminant $1$}{}{\begin{pmatrix}a&-\overline b\\ b&\overline a\end{pmatrix}}{$\abs a^2+\abs b^2=1$ : tout $\mathrm{SU}_2$}
+  \ligne{Lame ou coupleur 50/50}{}{\frac{1}{\sqrt2}\begin{pmatrix}1&\ii\\ \ii&1\end{pmatrix}}{énergie partagée et conservée}
+  \ligne{Hadamard}{}{\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}}{unitaire et hermitienne : son carré est $I_2$}
+  \ligne{Exponentielle}{}{U=\e^{\ii H}}{$H$ hermitienne ; $\det U=\e^{\ii\tr H}$}
+  \ligne{Cayley}{}{U=(I_n+\ii H)(I_n-\ii H)^{-1}}{sans exponentielle ; schéma de Crank-Nicolson}
+  \texte{$X'=-\ii H\,X$ avec $H$ hermitienne constante : $X(t)=\e^{-\ii Ht}\,X(0)$, et $\norme{X(t)}$ ne change pas.}
+  \voir{hermitien-spectral, matrice-hermitienne-unitaire, mq-pauli}
+  \motscles{SU(2), coupleur, lame séparatrice, Hadamard, Cayley, évolution unitaire, Jones}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-fourier-circulante}{Matrice de Fourier, matrices circulantes}
+  \nature{formule}
+  \formule{F_{jk}=\frac{1}{\sqrt n}\,\e^{2\ii\pi jk/n}\qquad F^{*}F=I_n}
+  \texte{Une matrice est \textbf{circulante} quand chaque ligne est la précédente décalée d'un cran : $M_{ij}=c_{i-j}$, indices modulo $n$. Toutes se diagonalisent dans les colonnes de $F$ :}
+  \formule{M=F\,D\,F^{*}\qquad\lambda_k=\sum_{j=0}^{n-1}c_j\,\e^{-2\ii\pi jk/n}}
+  \texte{Les valeurs propres sont la transformée de Fourier discrète de la première colonne : multiplier par $M$, c'est convoluer par $c$, donc multiplier dans l'espace de Fourier.}
+  \avec{$j$, $k$, $i$ de $0$ à $n-1$.}
+  \voir{fourier-discrete, hermitien-spectral}
+  \motscles{DFT, FFT, convolution circulaire, décalage, conditions périodiques}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hermitien-positive}{Matrice hermitienne positive}
+  \nature{propriété}
+  \texte{$H$ hermitienne. Ces énoncés se valent :}
+  \colonnes{Critère}{Positive}{Définie positive}
+  \ligne{Forme hermitienne}{}{\forall X\quad X^{*}H\,X\geq0}{$>0$ pour $X\neq0$}
+  \ligne{Valeurs propres}{}{\text{toutes }\geq0}{toutes $>0$}
+  \ligne{Factorisation}{}{H=B^{*}B}{$B$ inversible}
+  \ligne{Mineurs}{}{\text{tous les mineurs principaux }\geq0}{les $n$ mineurs du coin haut gauche $>0$}
+  \texte{Piège : pour \og positive\fg{}, les mineurs du coin ne suffisent pas : $\begin{pmatrix}0&0\\ 0&-1\end{pmatrix}$ a des mineurs du coin nuls.}
+  \texte{Matrices de covariance, de Gram, matrice densité : toutes positives.}
+  \voir{quadratique-definie-positive, covariance-matrice, hermitien-decomposer}
+  \motscles{semi-définie, Sylvester, Cholesky, mineurs principaux}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{hermitien-spectral}{Théorème spectral complexe}
   \nature{théorème}
   \texte{Une matrice complexe $M$ est diagonalisable en base orthonormée, $M=U\,D\,U^{*}$ avec $U$ unitaire, si et seulement si elle est \textbf{normale} :}
@@ -69,6 +143,23 @@
 
 \Rubrique{Dimension infinie}
 
+\begin{fiche}{hilbert-operateurs-adjoints}{Adjoint d'un opérateur différentiel}
+  \nature{formule}
+  \texte{$\ps fg=\int_a^b\overline f\,g\,\dd x$. Intégrer par parties ; l'adjoint est ce qui reste quand le terme de bord s'annule :}
+  \formule{\ps{f}{g'}=\Bigl[\overline f\,g\Bigr]_a^b-\ps{f'}{g}}
+  \colonnes{Opérateur}{Adjoint}{}
+  \ligne{Multiplier par $V(x)$}{V}{\overline V}{}
+  \ligne{Dériver}{\frac{\dd}{\dd x}}{-\frac{\dd}{\dd x}}{}
+  \ligne{Impulsion, à un facteur près}{-\ii\,\frac{\dd}{\dd x}}{-\ii\,\frac{\dd}{\dd x}}{}
+  \ligne{Dérivée seconde}{\frac{\dd^2}{\dd x^2}}{\frac{\dd^2}{\dd x^2}}{}
+  \ligne{Dilatation}{x\,\frac{\dd}{\dd x}}{-x\,\frac{\dd}{\dd x}-1}{}
+  \ligne{Sturm-Liouville}{\frac{\dd}{\dd x}\left(p\,\frac{\dd}{\dd x}\right)+q}{\text{lui-même, }p\text{ et }q\text{ réels}}{}
+  \texte{Les conditions aux bords font partie de l'opérateur : fonctions nulles aux bords, périodiques, ou nulles à l'infini. Sans elles, $\frac{\dd^2}{\dd x^2}$ n'est plus son propre adjoint.}
+  \voir{separation-sturm-liouville, mq-observable, hermitien-adjointe-regles}
+  \motscles{autoadjoint, hermitien, intégration par parties, terme de bord, conditions aux limites}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{projection-convexe}{Projection sur un convexe fermé}
   \nature{théorème}
   \texte{$C$ convexe fermé non vide : chaque $x$ a un seul point $p(x)$ de $C$ à la distance minimale. On le reconnaît à l'angle :}
@@ -96,5 +187,19 @@
   \texte{Autre exemple : aucun polynôme $A$ ne donne $P(0)=\int_0^1A\,P$ pour tout $P$ ; essayer $P=X^2A$.}
   \voir{orthogonal-sous-espace, ortho-famille-complete, ortho-parseval, riesz-forme-lineaire}
   \motscles{Hilbert, complet, dense, contre-exemple, base hilbertienne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{hilbert-lax-milgram}{Théorème de Lax-Milgram}
+  \nature{théorème}
+  \niveau{M}
+  \texte{$E$ espace de Hilbert réel, $a$ forme bilinéaire, $\ell$ forme linéaire continue. Il existe un seul $u\in E$ tel que}
+  \formule{\forall v\in E\quad a(u,v)=\ell(v)}
+  \condition{$a$ continue, $\abs{a(u,v)}\leq C\,\norme u\,\norme v$, et coercive, $a(u,u)\geq c\,\norme u^2$ avec $c>0$.}
+  \texte{Si $a$ est symétrique, $u$ rend minimale l'énergie $\frac12\,a(v,v)-\ell(v)$.}
+  \texte{\textbf{Éléments finis} : chercher $u_h$ dans un sous-espace de dimension finie, c'est résoudre un système linéaire. L'erreur vaut au plus $\frac Cc$ fois la meilleure possible dans ce sous-espace (Céa).}
+  \texte{Exemple : $-u''=f$ sur $\left]0\,;1\right[$, $u(0)=u(1)=0$ ; $a(u,v)=\int_0^1u'\,v'\,\dd x$, $\ell(v)=\int_0^1f\,v\,\dd x$.}
+  \voir{riesz-forme-lineaire, projection-convexe}
+  \motscles{formulation faible, variationnelle, éléments finis, coercivité, Céa, Galerkin}
   \ajout
 \end{fiche}

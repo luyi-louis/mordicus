@@ -15,16 +15,20 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{reduction-equation-differentielle-ordre-p}{Équation différentielle linéaire d'ordre $p$}
+\begin{fiche}{reduction-equation-differentielle-ordre-p}{Matrice compagnon}
   \nature{formule}
-  \colonnes{Étape}{Formule}{}
-  \ligne{Équation}{}{y^{(p)}=\sum_{j=0}^{p-1}a_j\,y^{(j)}}{}
-  \ligne{Équation caractéristique}{}{r^p=\sum_{j=0}^{p-1}a_j\,r^j}{}
-  \ligne{Solutions}{}{y(t)=\sum_{i=1}^{q}Q_i(t)\,\e^{r_i t}}{}
-  \texte{Système du premier ordre équivalent : $X=(y,y',\dots,y^{(p-1)})$, de matrice compagnon.}
-  \condition{$a_j$ constantes.}
-  \avec{$r_1,\dots,r_q$ racines dans $\C$, de multiplicité $m(r_i)$ ; $Q_i$ polynôme de degré $<m(r_i)$, constant si $r_i$ est simple.}
-  \motscles{équation caractéristique, coefficients constants, racine multiple}
+  \texte{Une équation d'ordre $p$ est un système d'ordre $1$ sur $X=(y,y',\dots,y^{(p-1)})$ :}
+  \formule{y^{(p)}=\sum_{j=0}^{p-1}a_j\,y^{(j)}\iff X'=C\,X\qquad C=\begin{pmatrix}0&1&&0\\ \vdots&&\ddots&\\ 0&0&\cdots&1\\ a_0&a_1&\cdots&a_{p-1}\end{pmatrix}}
+  \colonnes{Quantité}{Formule}{Remarque}
+  \ligne{Polynôme caractéristique}{}{\chi_C(r)=r^p-\sum_{j=0}^{p-1}a_j\,r^j}{l'équation caractéristique}
+  \ligne{Vecteur propre pour $r_i$}{}{V_i=\begin{pmatrix}1\\ r_i\\ \vdots\\ r_i^{p-1}\end{pmatrix}}{le seul, à un facteur près}
+  \ligne{Solution associée}{}{X(t)=\e^{r_it}\,V_i}{première ligne : $y=\e^{r_it}$}
+  \ligne{Trace, déterminant}{}{\tr C=a_{p-1}\ ;\quad\det C=(-1)^{p+1}a_0}{somme et produit des racines}
+  \texte{$C$ est diagonalisable si et seulement si ses $p$ racines sont distinctes ; la matrice de passage est alors celle de Vandermonde. Racine multiple : d'où les facteurs $t^l$ des solutions.}
+  \texte{Exemple : $y'''=6\,y''-11\,y'+6\,y$, racines $1$, $2$, $3$.}
+  \condition{$a_j$ constantes, $p\geq2$ ; diagonalisable dans $\C$.}
+  \voir{equadiff-ordre-n, equadiff-mise-en-systeme, equadiff-systeme-diagonalisable}
+  \motscles{équation caractéristique, coefficients constants, racine multiple, Vandermonde}
   \ajout
 \end{fiche}
 

@@ -43,6 +43,35 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}[large]{trajectoire-definition}{Trajectoire, orbite, portrait de phase}
+  \nature{définition}
+  \texte{Système autonome $X'=F(X)$, $X\in\R^n$ : $F$ est un \textbf{champ de vecteurs}, la vitesse imposée en chaque point.}
+  \texte{\textbf{Solution} : $t\mapsto X(t)$. \textbf{Orbite} : la courbe parcourue dans l'espace des phases, sans l'horaire. \textbf{Portrait de phase} : quelques orbites bien choisies. \textbf{Flot} $\varphi_t$ : envoie le point de départ sur sa position à l'instant $t$ ;}
+  \formule{\varphi_{t+s}=\varphi_t\circ\varphi_s\qquad\varphi_0=\id}
+  \texte{Équilibre : une orbite réduite à un point. Solution périodique : une orbite fermée. Si $F$ dépend de $t$, ajouter $t$ aux coordonnées, avec $t'=1$ : une dimension de plus.}
+  \texte{Dessin, $x'=y$, $y'=-x-0{,}3\,y$ : la même solution vue dans l'espace des phases et dans le temps ; un point toutes les $1{,}5$ unités de temps.}
+  \dessin{Mathématiques/trajectoire_phase_et_temps}
+  \voir{equadiff-stabilite, technique-nonlineaire-isoclines, trajectoire-regles}
+  \motscles{espace des phases, flot, champ de vecteurs, autonome, orbite fermée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trajectoire-regles}{Ce qu'une trajectoire ne peut pas faire}
+  \nature{propriété}
+  \texte{$X'=F(X)$, $F$ de classe $\mathcal C^1$ :}
+  \colonnes{Elle ne peut pas}{Pourquoi}{}
+  \ligne{En croiser une autre}{}{\text{un point, une seule solution}}{}
+  \ligne{Se recouper sans être périodique}{}{\text{même raison}}{}
+  \ligne{Atteindre un équilibre en temps fini}{}{\text{il est lui-même une solution}}{}
+  \ligne{Sortir d'une orbite fermée du plan}{}{\text{il faudrait la croiser}}{}
+  \ligne{Osciller, sur une droite}{}{\text{il faudrait rebrousser chemin}}{}
+  \ligne{Être chaotique dans le plan}{}{\text{Poincaré-Bendixson}}{}
+  \texte{Le chaos demande au moins trois dimensions, ou un forçage qui dépend du temps. Deux courbes qui se croisent sur un tracé $x(t)$ sont permises pour un ordre $2$ : elles n'ont pas la même vitesse au croisement.}
+  \voir{equadiff-cauchy-lipschitz, nonlineaire-poincare-bendixson, trajectoire-definition}
+  \motscles{unicité, croisement, plan de phase, chaos, dimension}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{technique-nonlineaire-isoclines}{Tracer un portrait de phase}
   \nature{méthode}
   \texte{$x'=f(x,y)$, $y'=g(x,y)$ :}
@@ -56,6 +85,17 @@
   \dessin{Mathématiques/nonlineaire_isoclines}
   \voir{equadiff-stabilite, equadiff-stabilite-lineaire, variables-jacobienne, point-portrait-phase}
   \motscles{nullclines, plan de phase, bassin d'attraction, compétition, séparatrice}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trajectoire-methode}{Étudier un système plan, la marche à suivre}
+  \nature{méthode}
+  \texte{\textbf{1.} Équilibres : $f=g=0$. \textbf{2.} Jacobienne en chacun, trace et déterminant : col, nœud, foyer. \textbf{3.} Isoclines $x'=0$ et $y'=0$, sens des flèches. \textbf{4.} Centre possible : chercher une quantité conservée. \textbf{5.} Cycles : Bendixson-Dulac les exclut, Poincaré-Bendixson en fournit un. \textbf{6.} Tracer, en commençant par les courbes qui partent des cols.}
+  \texte{Double puits amorti :}
+  \formule{\begin{cases}x'=y\\ y'=x-x^3-\frac12\,y\end{cases}\qquad J=\begin{pmatrix}0&1\\ 1-3x^2&-\frac12\end{pmatrix}}
+  \texte{$(0,0)$ : $\det J=-1$, col. $(\pm1,0)$ : $\det J=2$, $\tr J=-\frac12$, foyers qui attirent. Divergence $-\frac12$ : aucun cycle. Presque toute trajectoire finit dans l'un des deux puits ; les courbes qui arrivent au col séparent les deux bassins.}
+  \voir{equadiff-stabilite, equadiff-stabilite-lineaire, nonlineaire-bendixson-dulac, nonlineaire-double-puits}
+  \motscles{plan de phase, jacobienne, isocline, bassin d'attraction, démarche}
   \ajout
 \end{fiche}
 
@@ -212,6 +252,65 @@
   \ajout
 \end{fiche}
 
+\Rubrique{Énergie, volume, structure}
+
+\begin{fiche}[large]{trajectoire-hamiltonien-gradient}{Système hamiltonien, système gradient}
+  \nature{formule}
+  \colonnes{Propriété}{Hamiltonien}{Gradient}
+  \ligne{Équations}{}{x'=\frac{\dpar H}{\dpar y},\quad y'=-\frac{\dpar H}{\dpar x}}{$x'=-\dfrac{\dpar V}{\dpar x},\quad y'=-\dfrac{\dpar V}{\dpar y}$}
+  \ligne{Le long d'une trajectoire}{}{H=\text{constante}}{$V$ décroît strictement, hors équilibre}
+  \ligne{Trajectoires}{}{\text{lignes de niveau de }H}{orthogonales aux lignes de niveau de $V$}
+  \ligne{Équilibres non dégénérés}{}{\text{centres ou cols}}{nœuds ou cols ; valeurs propres réelles}
+  \ligne{Cycles}{}{\text{des familles entières}}{aucun}
+  \ligne{Divergence}{}{0}{$-\lap V$}
+  \texte{Reconnaître : $x'=f$, $y'=g$ est hamiltonien si $\frac{\dpar f}{\dpar x}+\frac{\dpar g}{\dpar y}=0$, gradient si $\frac{\dpar f}{\dpar y}=\frac{\dpar g}{\dpar x}$, sur un domaine sans trou.}
+  \texte{Dessin : la même fonction $\frac{y^2}{2}-\frac{x^2}{2}+\frac{x^4}{4}$, prise pour $H$ à gauche, pour $V$ à droite ; en gris, ses lignes de niveau.}
+  \dessin{Mathématiques/trajectoire_hamiltonien_gradient}
+  \voir{equadiff-integrale-premiere, nonlineaire-double-puits, nonlineaire-lyapounov}
+  \motscles{intégrale première, énergie, conservatif, dissipatif, descente de gradient, potentiel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trajectoire-volume}{Volume dans l'espace des phases}
+  \nature{théorème}
+  \texte{Un ensemble de points de départ, emporté par $X'=F(X)$, occupe à l'instant $t$ le volume $\mathcal V(t)$ :}
+  \formule{\frac{\dd\mathcal V}{\dd t}=\int_{\mathcal V(t)}\dive F\,\dd^nX}
+  \colonnes{Système}{Divergence}{Volume}
+  \ligne{Hamiltonien}{}{0}{conservé : théorème de Liouville}
+  \ligne{Oscillateur amorti}{}{-2\lambda}{$\mathcal V_0\,\e^{-2\lambda t}$}
+  \ligne{Lorenz}{}{-(\sigma+1+b)=-13{,}7}{réduit de $\e^{-13{,}7}$ par unité de temps}
+  \texte{Un système conservatif n'a donc pas d'attracteur. Un volume qui tend vers $0$ n'empêche pas le chaos : il s'étire dans une direction et s'écrase dans une autre.}
+  \avec{Lorenz : $\sigma=10$, $b=\frac83$, $r=28$.}
+  \voir{nonlineaire-lorenz, trajectoire-hamiltonien-gradient}
+  \motscles{Liouville, divergence, dissipatif, attracteur, contraction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trajectoire-varietes}{Variétés stable et instable d'un col}
+  \nature{théorème}
+  \texte{$X^*$ équilibre dont aucune valeur propre n'a une partie réelle nulle. Les points qui tendent vers $X^*$ quand $t\to+\infty$ forment sa \textbf{variété stable} $W^s$ ; quand $t\to-\infty$, sa \textbf{variété instable} $W^u$.}
+  \texte{$W^s$ est tangente en $X^*$ aux directions propres de partie réelle $<0$, et en a la dimension ; de même $W^u$, avec $>0$. Près de $X^*$, le portrait est celui du système linéarisé, à une déformation continue près (Hartman-Grobman).}
+  \texte{Dans le plan, $W^s$ d'un col est une \textbf{séparatrice} : elle sépare deux destins. Pendule sans frottement : elle sépare balancements et tours complets.}
+  \formule{\frac12\,\dot\theta^2-\omega_0^2\cos\theta=\omega_0^2}
+  \voir{equadiff-stabilite-lineaire, nonlineaire-double-puits, nonlineaire-pendule-exact}
+  \motscles{séparatrice, hyperbolique, Hartman-Grobman, homocline, bassin}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trajectoire-section-poincare}{Section de Poincaré}
+  \nature{définition}
+  \texte{Couper les trajectoires par une surface $\Sigma$ qu'elles traversent, et ne garder que les passages, dans un seul sens. \textbf{Application de premier retour} $P$ : d'un passage au suivant. Forçage de période $T$ : une photographie toutes les périodes.}
+  \colonnes{Mouvement}{Sur la section}{}
+  \ligne{Périodique}{}{\text{un point, ou quelques-uns}}{}
+  \ligne{Quasi périodique}{}{\text{une courbe fermée}}{}
+  \ligne{Chaotique}{}{\text{un nuage structuré, à toutes les échelles}}{}
+  \texte{Un cycle du système est un point fixe de $P$. Dans le plan, $\Sigma$ est une ligne et le cycle attire si}
+  \formule{\abs{P'(s^*)}<1}
+  \voir{nonlineaire-suite-logistique, nonlineaire-poincare-bendixson}
+  \motscles{premier retour, stroboscopie, cycle limite, chaos, Floquet}
+  \ajout
+\end{fiche}
+
 \Rubrique{Bifurcations, chaos}
 
 \begin{fiche}[large]{nonlineaire-bifurcations}{Bifurcations usuelles}
@@ -273,6 +372,22 @@
   \texte{Deux courbes intégrales distinctes ne se coupent donc jamais.}
   \texte{La solution peut exploser en temps fini : $y'=y^2$, $y(0)=y_0>0$ donne $y=\frac{y_0}{1-y_0\,t}$, pour $t<\frac{1}{y_0}$. Sans l'hypothèse, l'unicité tombe : $y'=2\sqrt{\abs{y}}$, $y(0)=0$ a pour solutions $0$ et $t\,\abs{t}$.}
   \motscles{existence, unicité, solution maximale, explosion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{trajectoire-explosion}{Une solution existe-t-elle pour toujours ?}
+  \nature{théorème}
+  \texte{$y'=f(t,y)$, avec $f$ de classe $\mathcal C^1$ sur $I\times\R^n$. Si la solution maximale s'arrête à l'instant $T$, intérieur à $I$, c'est qu'elle n'est pas bornée :}
+  \formule{\norme{y(t)}\xrightarrow[t\to T^-]{}+\infty}
+  \texte{Bornée sur tout intervalle de temps borné, elle existe donc jusqu'au bout. C'est le cas si, avec $\alpha$ et $\beta$ continues,}
+  \formule{\norme{f(t,y)}\leq\alpha(t)\,\norme y+\beta(t)}
+  \colonnes{Équation, $y(0)=y_0$}{Solution}{Jusqu'à}
+  \ligne{$y'=y^2$, $y_0>0$}{}{\frac{y_0}{1-y_0\,t}}{$t=\frac{1}{y_0}$}
+  \ligne{$y'=1+y^2$, $y_0=0$}{}{\tan t}{$t=\frac\pi2$}
+  \ligne{$y'=-y^3$}{}{\frac{y_0}{\sqrt{1+2\,y_0^2\,t}}}{toujours, pour $t\geq0$}
+  \ligne{Linéaire, $y'=a(t)\,y+b(t)$}{}{\text{variation de la constante}}{toujours, sur $I$}
+  \voir{equadiff-cauchy-lipschitz, equadiff-gronwall}
+  \motscles{solution maximale, solution globale, explosion en temps fini, sortie de tout compact}
   \ajout
 \end{fiche}
 

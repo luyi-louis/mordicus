@@ -1,0 +1,31 @@
+% Sommes de Darboux de la même fonction, huit morceaux : 8.83 et 10.61
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.2cm, height=3.83cm, xmin=0, xmax=5, ymin=0, ymax=4, xtick distance=1, ytick distance=1, minor x tick num=4, minor y tick num=4, xlabel={$t$}, ylabel={$f(t)$}]
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:0,0) rectangle (axis cs:0.625,1.2);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:0.625,0) rectangle (axis cs:1.25,1.946);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:1.25,0) rectangle (axis cs:1.875,2.433);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:1.875,0) rectangle (axis cs:2.5,2.243);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:2.5,0) rectangle (axis cs:3.125,1.813);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:3.125,0) rectangle (axis cs:3.75,1.501);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:3.75,0) rectangle (axis cs:4.375,1.463);
+    \draw[fill=dzUn!25, draw=dzUn, line width=0.6pt] (axis cs:4.375,0) rectangle (axis cs:5,1.53);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:0,1.2) rectangle (axis cs:0.625,1.946);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:0.625,1.946) rectangle (axis cs:1.25,2.433);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:1.25,2.433) rectangle (axis cs:1.875,2.536);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:1.875,2.243) rectangle (axis cs:2.5,2.518);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:2.5,1.813) rectangle (axis cs:3.125,2.243);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:3.125,1.501) rectangle (axis cs:3.75,1.813);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:3.75,1.463) rectangle (axis cs:4.375,1.53);
+    \draw[fill=dzDeux!35, draw=dzDeux, line width=0.6pt] (axis cs:4.375,1.53) rectangle (axis cs:5,1.965);
+    \addplot[black, line width=1.2pt] coordinates {(0,1.2) (0.06329,1.28) (0.1266,1.36) (0.1899,1.44) (0.2532,1.518) (0.3165,1.596) (0.3797,1.671) (0.443,1.746) (0.5063,1.818) (0.5696,1.887) (0.6329,1.954) (0.6962,2.019) (0.7595,2.08) (0.8228,2.138) (0.8861,2.193) (0.9494,2.244) (1.013,2.291) (1.076,2.335) (1.139,2.374) (1.203,2.409) (1.266,2.44) (1.329,2.467) (1.392,2.489) (1.456,2.507) (1.519,2.521) (1.582,2.53) (1.646,2.535) (1.709,2.536) (1.772,2.532) (1.835,2.525) (1.899,2.514) (1.962,2.498) (2.025,2.48) (2.089,2.457) (2.152,2.432) (2.215,2.403) (2.278,2.372) (2.342,2.338) (2.405,2.302) (2.468,2.263) (2.532,2.223) (2.595,2.181) (2.658,2.139) (2.722,2.095) (2.785,2.05) (2.848,2.005) (2.911,1.96) (2.975,1.916) (3.038,1.872) (3.101,1.828) (3.165,1.786) (3.228,1.746) (3.291,1.707) (3.354,1.67) (3.418,1.636) (3.481,1.604) (3.544,1.574) (3.608,1.548) (3.671,1.525) (3.734,1.505) (3.797,1.489) (3.861,1.477) (3.924,1.468) (3.987,1.464) (4.051,1.464) (4.114,1.468) (4.177,1.476) (4.241,1.488) (4.304,1.505) (4.367,1.527) (4.43,1.552) (4.494,1.582) (4.557,1.616) (4.62,1.655) (4.684,1.697) (4.747,1.743) (4.81,1.793) (4.873,1.847) (4.937,1.904) (5,1.965)};
+    \node[font=\small, anchor=north west, fill=white, inner sep=1.5pt] at (axis cs:0.15,3.82) {\textcolor{dzUn}{bleu} : somme des $m_k$};
+    \node[font=\small, anchor=north west, fill=white, inner sep=1.5pt] at (axis cs:0.15,3.34) {\textcolor{dzDeux!80!black}{orange} : ce qu'ajoutent les $M_k$};
+  \end{axis}
+\end{tikzpicture}

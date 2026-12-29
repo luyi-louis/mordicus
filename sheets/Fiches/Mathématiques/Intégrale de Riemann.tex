@@ -858,6 +858,19 @@
 
 \Rubrique{Définitions}
 
+\begin{fiche}{integrale-darboux}{Intégrable au sens de Riemann}
+  \nature{définition}
+  \texte{$f$ bornée sur le segment $[a\,;b]$, coupé en $a=t_0<\dots<t_n=b$. Sur chaque morceau, $m_k$ et $M_k$ sont les bornes inférieure et supérieure de $f$ :}
+  \formule{\sum_{k=1}^{n}m_k\,(t_k-t_{k-1})\ \leq\ \int_a^b f(t)\,\dd t\ \leq\ \sum_{k=1}^{n}M_k\,(t_k-t_{k-1})}
+  \texte{$f$ est intégrable si l'écart entre les deux sommes peut être rendu aussi petit qu'on veut en coupant plus fin ; l'intégrale est le nombre qu'elles enserrent.}
+  \texte{Intégrables : les fonctions continues, continues par morceaux, monotones. Non intégrable : l'indicatrice de $\mathbb Q$, où l'écart reste $b-a$.}
+  \texte{Toute intégrale de ce formulaire est de Riemann ; sur un intervalle qui n'est pas un segment, elle est \og généralisée\fg{}, limite d'intégrales de Riemann. Celle de Lebesgue, en L3, coupe l'axe des ordonnées et non celui des abscisses.}
+  \dessin{Mathématiques/integrale_darboux}
+  \voir{integrale-somme-riemann, integrale-segment, integrale-generalisee, lebesgue-riemann}
+  \motscles{sommes de Darboux, Riemann, subdivision, borne supérieure, Lebesgue}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{primitive-definition}{Primitive}
   \nature{définition}
   \formule{F\ \text{primitive de}\ f\ \text{sur}\ I\iff\forall x\in I,\quad F'(x)=f(x)}
