@@ -1,0 +1,578 @@
+[
+ {
+  "id": "ensemble-de-mandelbrot",
+  "theme": "Mathématiques",
+  "titre": "Ensemble de Mandelbrot",
+  "texte": "En noir, les nombres complexes $c$ pour lesquels la suite $z_{n+1}=z_n^2+c$, partie de 0, reste bornée. Dans le grand cœur, elle se stabilise sur une valeur ; dans le disque à sa gauche, elle finit par osciller entre deux. Au bord, un écart infime change tout.",
+  "conditions": "Centre $-0{,}72$, largeur 3,5 ; 3 000 itérations. Couleur : distance au bord, échelle logarithmique, plus clair quand on s’approche.",
+  "fiche": "complexe-suite-limite",
+  "alt": "Une forme noire en cœur, prolongée à gauche par un disque puis une aiguille, bordée de filaments jaunes sur fond violet.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "detail-de-mandelbrot",
+  "theme": "Mathématiques",
+  "titre": "Vallée des hippocampes",
+  "texte": "Un morceau du bord de l’ensemble de Mandelbrot, grossi près de 30 000 fois. Au centre, la tache noire est une copie en miniature de l’ensemble entier : il y en a une infinité. La règle, elle, tient en une ligne : $z_{n+1}=z_n^2+c$.",
+  "conditions": "Centre $-0{,}7436438+0{,}1318259\\,\\ii$, largeur $1{,}2\\cdot10^{-4}$ ; 20 000 itérations. Couleur : distance à l’ensemble, échelle logarithmique.",
+  "fiche": "suite-recurrente",
+  "alt": "Des spirales crème, garnies de volutes plus petites, partent d’une minuscule tache noire au centre d’un fond sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "ensemble-de-julia",
+  "theme": "Mathématiques",
+  "titre": "Ensemble de Julia",
+  "texte": "La suite $z_{n+1}=z_n^2+c$, pour un seul $c$. Clair : tout près des départs d’où elle ne s’échappe jamais, une poussière de points séparés. Le cœur de la grande spirale de gauche est un point fixe répulsif, $z=z^2+c$ : tout s’en éloigne en tournant.",
+  "conditions": "$c=-0{,}7269+0{,}1889\\,\\ii$, largeur 3,24 ; 4 000 itérations. Couleur : surtout la distance à l’ensemble, échelle logarithmique.",
+  "fiche": "suite-point-fixe-attractif",
+  "alt": "Une dentelle blanche en forme de nuage allongé, faite de spirales de toutes tailles, luit sur un fond bleu nuit.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "bassins-de-newton",
+  "theme": "Mathématiques",
+  "titre": "Trois réponses, une frontière",
+  "texte": "On résout $z^3=1$ par la méthode de Newton. Chaque point est un départ, sa couleur la solution atteinte. Au bord d’une couleur, on trouve toujours les deux autres : là, un écart infime sur le départ change la réponse.",
+  "conditions": "$z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}$, largeur 4,2. Nuance : nombre de pas, de 2 au voisinage des solutions à plus de 12 aux frontières.",
+  "fiche": "derivation-newton",
+  "alt": "Trois régions, bleue, orange et crème, séparées par des chapelets de gouttes où les trois couleurs alternent.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "navire-en-feu",
+  "theme": "Mathématiques",
+  "titre": "Le navire en feu",
+  "texte": "Presque la règle de Mandelbrot, mais on prend la valeur absolue des deux parties de $z$ avant d’élever au carré. Les bourgeons ronds deviennent coque, mâts et voiles. Michael Michelitsch et Otto Rössler ont publié cette figure en 1992.",
+  "conditions": "$z_{n+1}=(\\abs{\\operatorname{Re}z_n}+\\ii\\,\\abs{\\operatorname{Im}z_n})^2+c$. Centre $-1{,}7615-0{,}0385\\,\\ii$, largeur 0,118, partie imaginaire vers le bas, 10 000 itérations. Couleurs réparties à surfaces égales.",
+  "fiche": "",
+  "alt": "Un bateau à coque noire et hautes mâtures orange semble flotter sur une mer violette.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "buddhabrot",
+  "theme": "Mathématiques",
+  "titre": "Buddhabrot",
+  "texte": "L’ensemble de Mandelbrot vu autrement. On ne garde que les suites $z_{n+1}=z_n^2+c$ qui finissent par s’échapper, et on compte leurs passages en chaque point : plus il y en a, plus c’est clair. Melinda Green a trouvé cette silhouette en 1993.",
+  "conditions": "60 millions de $c$ tirés au hasard. Moyenne de deux comptages : suites échappées en 20 à 200 pas, puis en 200 à 4 000. Axe réel vertical. Clarté : nombre de passages à la puissance 0,62.",
+  "fiche": "complexe-suite-limite",
+  "alt": "Une silhouette assise, symétrique, faite d’une brume bleutée, avec un petit disque au-dessus de la tête.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "suite-logistique",
+  "theme": "Mathématiques",
+  "titre": "La route vers le chaos",
+  "texte": "De gauche à droite, on augmente $r$ dans $x_{n+1}=r\\,x_n(1-x_n)$. En hauteur, les valeurs où la suite revient sans cesse : deux, puis quatre, puis huit, puis une infinité. Dans la large bande noire, à droite, elle n’en prend plus que trois.",
+  "conditions": "$r$ de 3,4 à 4, $x$ de 0 à 1 vers le haut. 1 000 pas écartés, 2 000 gardés, 60 départs. Couleur : fréquence de passage, échelle logarithmique. Bande de période 3 à partir de $1+\\sqrt8\\approx3{,}83$.",
+  "fiche": "nonlineaire-suite-logistique",
+  "alt": "Deux lignes claires se dédoublent plusieurs fois vers la droite et se fondent en un voile violet coupé de bandes noires.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "papillon-de-lorenz",
+  "theme": "Mathématiques",
+  "titre": "Papillon de Lorenz",
+  "texte": "Trois nombres décrivent un air chauffé par le bas ; leur trajet dessine deux ailes, sans jamais repasser au même point. Deux départs voisins s’écartent d’un facteur 10 toutes les 2,5 unités de temps : la prévision a une limite. Edward Lorenz, 1963.",
+  "conditions": "$\\sigma=10$, $r=28$, $b=\\frac83$. 24 trajets de 60 unités de temps, vue tournée de 38° autour de la verticale, hauteurs réduites d’un quart. Plus clair où le mouvement est lent, échelle en racine carrée.",
+  "fiche": "nonlineaire-lorenz",
+  "alt": "Des centaines de boucles bleues tournent autour de deux trous noirs et dessinent un papillon.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "pendule-magnetique",
+  "theme": "Mathématiques",
+  "titre": "Un pendule et trois aimants",
+  "texte": "Une bille de fer pend au-dessus de trois aimants. On la lâche ; elle hésite, puis s’arrête près de l’un d’eux. Chaque point de l’image est un départ, sa couleur l’aimant final. Loin du centre, les couleurs se mêlent : en pratique, on ne peut plus prévoir.",
+  "conditions": "Rappel $\\omega_0^2=0{,}5$, frottement 0,2, aimants à distance 1 de l’axe, bille 0,25 plus haut. Modèle : chaque aimant attire en $1/d^2$. Largeur 7. Plus sombre : arrêt plus tardif.",
+  "fiche": "equadiff-stabilite-lineaire",
+  "alt": "Trois grandes taches, crème, bleue et orange, se touchent au centre, entourées de volutes emmêlées des mêmes couleurs.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "pendule-double",
+  "theme": "Mathématiques",
+  "titre": "Pendule double : quand bascule-t-il ?",
+  "texte": "Deux tiges articulées, lâchées sans vitesse. En largeur, l’angle de la première ; en hauteur, celui de la seconde. Clair : une tige passe vite par-dessus son axe ; sombre : tard. Au centre, en noir, l’énergie ne suffit pas.",
+  "conditions": "Masses et tiges égales, sans frottement, angles de −180° à 180°. Temps de 1,5 à 120 $\\sqrt{\\ell/g}$, échelle logarithmique. Impossible si $2\\cos\\theta_1+\\cos\\theta_2>1$ ; presque noir aussi : rien avant 120.",
+  "fiche": "analytique-pendule-double",
+  "alt": "Une grande lentille noire au centre d’un carré, entourée de plumes orange et violettes de plus en plus fines.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "liouville-pendule",
+  "theme": "Mathématiques",
+  "titre": "Le théorème de Liouville",
+  "texte": "Une foule de pendules identiques, lâchés presque de la même façon : le disque crème. Du crème au rouge, le même groupe à cinq instants suivants. Il s’étire et se tord, mais son aire ne change pas. Joseph Liouville, 1838.",
+  "conditions": "$\\ddot\\theta=-\\sin\\theta$. En largeur, l’angle, sur 12,4 rad ; en hauteur, la vitesse angulaire, ±3,27, même échelle. Instants 0 ; 1,35 ; 2,5 ; 3,6 ; 4,8 ; 6, en $\\sqrt{\\ell/g}$. Aire 0,849.",
+  "fiche": "trajectoire-volume",
+  "alt": "Un disque crème se déforme de gauche à droite en virgule, puis en long ruban rouge, sur des lignes bleues ondulées.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "van-der-pol",
+  "theme": "Mathématiques",
+  "titre": "Un cycle limite",
+  "texte": "Un oscillateur qui s’entretient seul : position en largeur, vitesse en hauteur. D’où qu’il parte, sauf du repos, il finit sur la boucle jaune : même amplitude, même période. Trop faible, il reçoit de l’énergie ; trop fort, il en perd.",
+  "conditions": "$\\ddot x-1{,}5\\,(1-x^2)\\,\\dot x+x=0$ ; $x$ entre ±4,6, $\\dot x$ entre ±3,9. Cycle : période 7,10, amplitude 2,02. Traits bleus : le sens du mouvement, plus clairs où il est rapide.",
+  "fiche": "nonlineaire-van-der-pol",
+  "alt": "Une boucle jaune en losange arrondi, au milieu d’un pelage bleu qui s’enroule vers elle de l’intérieur et de l’extérieur.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "application-standard",
+  "theme": "Mathématiques",
+  "titre": "Îles d’ordre, mer de chaos",
+  "texte": "Un volant tourne librement et reçoit à intervalles réguliers un coup, toujours de même direction. En couleur, les départs au mouvement régulier ; en noir, les chaotiques. C’est pour cette force de coup que cède la dernière barrière qui enfermait le chaos.",
+  "conditions": "$p'=p-\\frac{K}{2\\pi}\\sin2\\pi x$, $x'=x+p'$, $K=0{,}971635$ (John Greene, 1979). $x$ en largeur, $p$ en hauteur, une période chacun. Couleur : moyenne de $\\cos2\\pi x$, à surfaces égales ; noir si elle change de plus de 0,001 entre 1 200 coups et les 1 200 suivants.",
+  "fiche": "trajectoire-section-poincare",
+  "alt": "De grandes îles jaunes et orange, entourées d’îlots violets, dans une mer noire aux rives déchiquetées.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "motifs-de-turing",
+  "theme": "Mathématiques",
+  "titre": "Motifs de Turing",
+  "texte": "Deux substances réagissent et diffusent, l’une deux fois plus vite que l’autre. Partout le même mélange, à 1 % près : il se défait seul en taches et en rubans d’écart régulier. Alan Turing a proposé ce mécanisme en 1952, des taches d’un pelage aux tentacules d’une hydre.",
+  "conditions": "Modèle de Gray-Scott, apport 0,055, retrait 0,062, diffusions 0,32 et 0,16 ; grille de 600 × 400 mailles, 14 000 pas, écart de 17 mailles environ. Sans diffusion, le mélange resterait uniforme. Relief ajouté.",
+  "fiche": "edp-turing",
+  "alt": "Un filet crème percé de taches noires, rondes ou allongées en rubans, comme un pelage de félin.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "turbulence-a-deux-dimensions",
+  "theme": "Mathématiques",
+  "titre": "Turbulence à deux dimensions",
+  "texte": "Un fluide qui ne bouge que dans un plan. Jaune et bleu foncé : deux sens de rotation. Les tourbillons de même sens s’enroulent et fusionnent : les gros grossissent, à l’inverse de la turbulence ordinaire, où ils se brisent en petits.",
+  "conditions": "Tourbillon, saturé en $\\th$. Boîte $3\\pi\\times2\\pi$ périodique, vitesse efficace 1 au départ, viscosité $5\\cdot10^{-4}$, instant 7. Jaune : sens des aiguilles d’une montre.",
+  "fiche": "fluides-tourbillon",
+  "alt": "Des tourbillons jaunes et bleu foncé, étirés en filaments, s’enroulent les uns autour des autres sur fond gris.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "allee-de-karman",
+  "theme": "Mathématiques",
+  "titre": "Allée de Kármán",
+  "texte": "Un courant venu de la gauche contourne un cylindre et lâche des tourbillons, tantôt en haut, tantôt en bas. Orange et bleu : sens de rotation opposés. À chaque lâcher, le cylindre est poussé de côté : c’est ce qui fait chanter un câble dans le vent.",
+  "conditions": "$Re=180$, écoulement plan, tourbillon saturé en $\\th$. Fréquence calculée : $0{,}19\\,v/D$ ; haut et bas périodiques, soit un cylindre tous les 10,4 diamètres.",
+  "fiche": "fluides-reynolds",
+  "alt": "Derrière un disque blanc, une file de tourbillons orange et bleus alternés s’éloigne vers la droite sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "spirales-de-ginzburg-landau",
+  "theme": "Mathématiques",
+  "titre": "Spirales de Ginzburg-Landau",
+  "texte": "Un milieu où chaque point oscille et entraîne ses voisins. Parti du désordre, il s’organise seul en spirales qui tournent sur place. On en voit de semblables dans certaines réactions chimiques et, lors de troubles du rythme, dans le muscle du cœur.",
+  "conditions": "$\\frac{\\partial A}{\\partial t}=A+\\lap A-(1+1{,}35\\,\\ii)\\,\\abs A^2A$, partie réelle de $A$, instant 200, champ de 275 × 183 unités de longueur.",
+  "fiche": "edp-ginzburg-landau",
+  "alt": "Des dizaines de spirales jaunes et noires, collées les unes aux autres, remplissent l’image.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "solitons-de-korteweg",
+  "theme": "Mathématiques",
+  "titre": "Naissance des solitons",
+  "texte": "En bas, une seule bosse lisse sur l’eau. Le temps monte : elle se brise en vagues solitaires, les plus hautes étant les plus rapides. Elles se croisent et repartent intactes, juste décalées. Ce calcul de 1965 leur a donné leur nom : solitons.",
+  "conditions": "$\\frac{\\partial u}{\\partial t}+u\\,\\frac{\\partial u}{\\partial x}+0{,}022^2\\,\\frac{\\partial^3u}{\\partial x^3}=0$, $u(x,0)=\\cos\\pi x$. En largeur, une période, 2, le bord droit rejoignant le gauche ; en hauteur, $t$ de 0 à 3,2. Calcul de Zabusky et Kruskal.",
+  "fiche": "edp-kdv",
+  "alt": "D’une zone rose en bas montent des traits jaunes et orange qui se croisent en gardant leur éclat, sur fond violet sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "paquet-d-ondes-et-barriere",
+  "theme": "Mathématiques",
+  "titre": "Effet tunnel",
+  "texte": "Une particule arrive de la gauche, en bas, sur une barrière plus haute que son énergie moyenne. Une bille de cette énergie rebondirait. Ici, 23 % de l’onde ressort de l’autre côté ; le reste repart et interfère avec ce qui arrive : les franges.",
+  "conditions": "$\\hbar=m=1$ ; barrière de hauteur 1, largeur 2,2 ; énergie moyenne 0,91 ; 12 % de l’onde est au-dessus de 1 et fournit 18 % du passage. $x$ entre ±62, temps vers le haut, de 0 à 76. Clarté : densité à la puissance 0,55.",
+  "fiche": "quantique-tunnel",
+  "alt": "Une bande orange monte vers un mur gris vertical, s’y raye de franges claires, repart à gauche et passe, plus pâle, à droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "figures-de-chladni",
+  "theme": "Mathématiques",
+  "titre": "Figures de Chladni",
+  "texte": "Du sable sur une plaque carrée qui vibre : il quitte les zones agitées et se range sur les lignes immobiles. À chaque note, son dessin. Ernst Chladni a publié ces figures en 1787 ; elles servent encore à régler la table des violons.",
+  "conditions": "Plaque mince à bords libres, coefficient de Poisson 0,225, excitée au centre. Six modes : $\\omega\\,a^2\\sqrt{\\rho h/D}$ = 286,0 ; 346,5 ; 556,0 ; 664,9 ; 891,1 ; 1 063,4 ; côté $a$, épaisseur $h$, rigidité $D$.",
+  "fiche": "oscillateurs-modes-propres",
+  "alt": "Six carrés bleu nuit portent des lignes de sable claires : quadrillages, losanges, cercles et étoiles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "orbitales-de-l-hydrogene",
+  "theme": "Mathématiques",
+  "titre": "L’électron de l’hydrogène",
+  "texte": "Où trouver l’électron d’un atome d’hydrogène ? Souvent là où c’est clair, jamais sur les lignes noires. Six états, coupés par un plan passant par le noyau. L’énergie ne dépend que d’un entier, $n$ = 2, 3 ou 4 ici : $E_n=-13{,}6/n^2$ eV.",
+  "conditions": "$(n,\\ell,m)$ : (2,1,0), (3,2,0), (3,1,0), puis (4,2,1), (4,3,0), (4,1,0). Demi-largeurs : 11, 21, 21, 36, 34 et 38 rayons de Bohr. Clarté : densité à la puissance 0,4, propre à chaque case, saturée au-delà de 64 % du maximum.",
+  "fiche": "atome-orbitales",
+  "alt": "Six cases où des lobes jaunes et violets, séparés par des lignes et des cercles noirs, entourent un point central.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "billard-en-stade",
+  "theme": "Mathématiques",
+  "titre": "Cicatrices dans un stade",
+  "texte": "Une onde enfermée dans un stade. Une bille y rebondirait de façon chaotique ; l’onde, elle, se renforce le long d’un losange, un trajet qui se referme après quatre rebonds. Orange et bleu : signes opposés. Eric Heller a nommé ces traces « cicatrices » en 1984.",
+  "conditions": "$\\lap u+k^2u=0$, $u=0$ au bord ; demi-cercles de rayon $R$, côtés droits $2R$. $kR=46{,}808$, soit une longueur d’onde de $0{,}134\\,R$ ; environ le 1 200e mode. Le long du losange, l’intensité vaut 1,9 fois la moyenne.",
+  "fiche": "separation-modes-propres",
+  "alt": "Un stade rempli de petites taches orange et bleues, plus vives le long d’un grand losange qui touche les quatre bords.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "zeros-et-poles",
+  "theme": "Mathématiques",
+  "titre": "Zéros et pôles",
+  "texte": "La couleur donne l’argument de $f(z)$. Autour d’un zéro, elle fait autant de tours que l’ordre du zéro ; autour d’un pôle aussi, mais en sens inverse. Ici, en haut un zéro double, en bas un pôle triple. Le long d’une boucle, le nombre de tours donne les zéros moins les pôles.",
+  "conditions": "$f(z)=\\frac{(z-1{,}55)(z+0{,}2-0{,}95\\,\\ii)^2}{(z+1{,}75-0{,}35\\,\\ii)(z-0{,}25+1{,}05\\,\\ii)^3}$, largeur 6,6. Chaque marche de clarté multiplie $\\abs f$ par $\\e$.",
+  "fiche": "holomorphe-argument",
+  "alt": "Quatre centres d’anneaux serrés dans un paysage de bandes blanches, bleues, violettes et rouille qui tournent autour d’eux.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "zeta-de-riemann",
+  "theme": "Mathématiques",
+  "titre": "Zéros de la fonction zêta",
+  "texte": "Chaque petit tourbillon de couleurs est un zéro de $\\zeta$. Tous sont sur la ligne pointillée, $\\operatorname{Re}s=\\frac12$. Riemann a supposé en 1859 qu’il en va ainsi de tous les zéros non réels. Personne ne l’a démontré ; la répartition des nombres premiers en dépend.",
+  "conditions": "$\\operatorname{Im}s$ de 11 à 35 en largeur, $\\operatorname{Re}s$ vers le haut. Zéros à 14,13 ; 21,02 ; 25,01 ; 30,42 ; 32,94. Couleur : argument de $\\zeta(s)$ ; chaque marche de clarté multiplie $\\abs\\zeta$ par $\\e$.",
+  "fiche": "serie-fonctions-zeta",
+  "alt": "Cinq petits tourbillons alignés sur une ligne pointillée ; dessous, de larges bandes blanches, bleues et violettes en éventail.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "inversion-d-un-damier",
+  "theme": "Mathématiques",
+  "titre": "Un damier par inversion",
+  "texte": "Un damier infini, vu à travers $z\\mapsto\\frac1z$. Ses droites deviennent des cercles passant par le centre, sauf les deux qui passaient déjà par 0. Les coins restent à angle droit. Les cases les plus lointaines s’entassent au milieu, de plus en plus petites.",
+  "conditions": "Cases de côté $\\frac12$, image de largeur 3. Au centre, gris moyen là où une case est plus petite qu’un pixel.",
+  "fiche": "complexe-inversion-image",
+  "alt": "Un damier bleu nuit et ocre courbé en pétales, dont les cases rapetissent vers le centre de l’image.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "ensemble-limite-de-klein",
+  "theme": "Mathématiques",
+  "titre": "La ligne limite de Klein",
+  "texte": "Deux homographies du plan et leurs inverses, composées dans tous les ordres : les images d’un point s’accumulent sur cette ligne. Chaque volute en porte de plus petites, sans fin. Felix Klein étudiait ces groupes dans les années 1880 ; il a fallu l’ordinateur pour en voir le détail.",
+  "conditions": "Matrices de traces $1{,}91+0{,}05\\,\\ii$ toutes deux, commutateur de trace $-2$ ; 1,6 million de points, reliés dans l’ordre de la ligne. Couleur : distance à la ligne, échelle logarithmique.",
+  "fiche": "holomorphe-homographie",
+  "alt": "Une ligne dorée très découpée, garnie de crosses et de spirales, dessine de grandes boucles sur fond violet et noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "racines-de-polynomes",
+  "theme": "Mathématiques",
+  "titre": "Toutes les racines à la fois",
+  "texte": "On prend tous les polynômes de degré 18 dont les coefficients valent 1 ou $-1$, et on marque leurs 4,7 millions de racines. Toutes ont un module entre $\\frac12$ et 2. Les trous noirs entourent des racines de l’unité, comme $\\e^{\\ii\\pi/3}$ et $\\e^{\\ii\\pi/4}$.",
+  "conditions": "262 144 polynômes, au signe près. Centre $0{,}78+0{,}62\\,\\ii$, largeur 1,5. Couleur : nombre de racines, échelle logarithmique.",
+  "fiche": "polynome-localisation-racines",
+  "alt": "Un arc orange lumineux, percé de petits trous noirs, aux bords violets découpés en fougères.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "surface-de-costa",
+  "theme": "Mathématiques",
+  "titre": "Surface de Costa",
+  "texte": "Elle se courbe partout comme un film de savon : autant dans un sens que dans l’autre. Des tunnels relient ses trois nappes, qui s’étendent sans fin et ne se recoupent jamais. Celso Costa a trouvé ses équations en 1982.",
+  "conditions": "Représentation de Weierstrass sur un tore privé de trois points ; surface coupée à 3,1 unités de l’axe.",
+  "fiche": "surfaces-minimales",
+  "alt": "Trois nappes superposées, crème, ocre et orange, reliées par des tunnels aux bords lisses, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "surface-de-riemann",
+  "theme": "Mathématiques",
+  "titre": "Les deux étages de la racine carrée",
+  "texte": "Au-dessus de chaque nombre $z\\neq0$, deux points : ses deux racines carrées. Un tour autour de 0, et l’on a changé d’étage ; deux tours, et l’on est revenu au départ. La ligne où les nappes semblent se couper n’existe que dans le dessin.",
+  "conditions": "Hauteur : $0{,}95\\operatorname{Re}\\sqrt z$. Rayons tous les 30°, cercles tous les 0,2 en $\\abs z$, bord à 1,05.",
+  "fiche": "holomorphe-puissances",
+  "alt": "Une nappe jaune quadrillée tourne sur elle-même comme une rampe et passe à travers sa propre moitié basse.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "mode-d-un-tambour",
+  "theme": "Mathématiques",
+  "titre": "La peau d’un tambour",
+  "texte": "Une peau de tambour, figée au plus fort de sa déformation. Trois diamètres et un cercle restent immobiles. Ce mode vibre 4,06 fois plus vite que le plus grave : les rapports ne sont pas entiers, d’où un son sans hauteur nette.",
+  "conditions": "$J_3(9{,}761\\,r)\\cos3\\theta$, rayon 1, hauteur exagérée. Le mode le plus grave correspond au premier zéro de $J_0$, 2,405.",
+  "fiche": "bessel-zeros",
+  "alt": "Une membrane bleue ronde, tendue dans un cercle blanc, porte des bosses claires et des creux sombres alternés.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "disque-de-poincare",
+  "theme": "Mathématiques",
+  "titre": "Disque de Poincaré",
+  "texte": "Tous ces triangles ont la même taille : c’est la carte qui les rétrécit vers le bord, situé à l’infini. Dans cette géométrie, la somme des angles d’un triangle est inférieure à 180° : ici 90°, 60° et 25,7°. Elle a inspiré plusieurs gravures à M. C. Escher.",
+  "conditions": "Pavage du plan hyperbolique de courbure $-1$ par des triangles d’angles $\\frac\\pi2$, $\\frac\\pi3$, $\\frac\\pi7$, d’aire $\\frac\\pi{42}$ chacun. Au bord, teinte moyenne là où ils sont plus petits qu’un pixel ou deux.",
+  "fiche": "surface-courbure-constante",
+  "alt": "Un disque pavé de triangles crème et violet sombre, groupés en étoiles, de plus en plus petits vers le bord.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "baderne-d-apollonius",
+  "theme": "Mathématiques",
+  "titre": "Baderne d’Apollonius",
+  "texte": "Dans chaque vide entre trois cercles tangents, on loge le cercle qui les touche tous les trois, et on recommence. Si le grand cercle a pour rayon 1, tous les autres ont pour rayon l’inverse d’un entier : $\\frac12$, $\\frac13$, $\\frac16$, $\\frac1{11}$…",
+  "conditions": "Descartes, 1643 : $(a+b+c+d)^2=2\\,(a^2+b^2+c^2+d^2)$ pour les inverses des rayons, $-1$, 2, 2 et 3 au départ. Une teinte par reste de l’entier modulo 24 ; il n’y en a que huit.",
+  "fiche": "plan-deux-cercles",
+  "alt": "Un grand cercle rempli de disques tangents, violets, bruns, orange et crème, de plus en plus petits dans les vides.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "nombres-premiers-de-gauss",
+  "theme": "Mathématiques",
+  "titre": "Nombres premiers de Gauss",
+  "texte": "Un point pour chaque nombre premier parmi les $a+\\ii\\,b$, $a$ et $b$ entiers : ceux qui ne sont pas un produit de deux plus petits. 3 en est un ; 5 non : $5=(2+\\ii)(2-\\ii)$. Peut-on partir à l’infini en sautant de point en point, à pas bornés ? Personne ne le sait.",
+  "conditions": "$\\abs a\\leq50$, $\\abs b\\leq33$. Comme 1 chez les entiers, $\\pm1$ et $\\pm\\ii$ ne comptent pas. Couleur : distance à 0, plus claire près du centre.",
+  "fiche": "arithmetique-deux-carres",
+  "alt": "Une constellation de points à huit symétries, jaunes au centre, rouges vers les bords, sur fond bleu nuit.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "sommes-de-gauss",
+  "theme": "Mathématiques",
+  "titre": "Dix mille pas sans hasard",
+  "texte": "Dix mille pas de même longueur ; le $n$-ième part dans la direction d’angle $\\pi\\sqrt2\\,n^2$. Rien n’est tiré au sort. La direction tourne de plus en plus vite, comme sur une clothoïde, mais par sauts : le tracé se replie en motifs qui se répètent en plus grand.",
+  "conditions": "Sommes $\\sum_{n<N}\\e^{\\ii\\pi\\sqrt2\\,n^2}$ pour $N$ de 0 à 10 000, reliées par des segments. Halo ajouté.",
+  "fiche": "galerie-clothoide",
+  "alt": "Une ligne brisée orange forme des amas anguleux hérissés de pointes, reliés par des ponts étroits, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "mouvement-brownien",
+  "theme": "Mathématiques",
+  "titre": "Mouvement brownien",
+  "texte": "Le trajet simulé d’un grain de poussière dans l’eau, bousculé au hasard par les molécules. Du violet au jaune pâle : le temps qui passe. Pour s’éloigner deux fois plus, il faut en moyenne quatre fois plus de temps : $\\sqrt{\\langle r^2\\rangle}\\propto\\sqrt t$.",
+  "conditions": "Simulation : 3 millions de pas gaussiens indépendants, dans un plan.",
+  "fiche": "diffusion-marche-au-hasard",
+  "alt": "Un tracé déchiqueté, en grappes, passe du violet à l’orange puis au jaune pâle de gauche à droite sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "fonctions-de-weierstrass",
+  "theme": "Mathématiques",
+  "titre": "Dérivable nulle part",
+  "texte": "Des vagues de plus en plus serrées, additionnées : $\\sum a^n\\cos(3^n\\pi x)$. En haut, la courbe a partout une pente. À partir de la cinquième, $a\\geq\\frac13$ : la somme reste continue, mais n’a de pente en aucun point. Karl Weierstrass, 1872.",
+  "conditions": "$a$ de 0,20 en haut à 0,70 en bas, $x$ de $-1$ à 1, neuf termes tracés, hauteurs ajustées d’une courbe à l’autre. Seuil $a\\geq\\frac13$ : Hardy, 1916.",
+  "fiche": "fonctions-weierstrass-monstre",
+  "alt": "Quinze profils de montagnes superposés, lisses et bruns en haut, hérissés et crème en bas.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ }
+]

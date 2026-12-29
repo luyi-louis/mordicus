@@ -1,0 +1,690 @@
+[
+ {
+  "id": "trous-d-young-lumiere-blanche",
+  "theme": "Optique",
+  "titre": "Trous d'Young en lumière blanche",
+  "texte": "Deux petits trous éclairés en lumière blanche. Chaque couleur a son interfrange, $i=\\frac{\\lambda_0 f'}{a}$ : seule la frange du milieu leur est commune, elle est blanche. En s'éloignant, les couleurs se décalent, puis se mélangent.",
+  "conditions": "Trous de 0,1 mm distants de 0,4 mm, plan focal d'une lentille de 1 m, 14,5 mm de large. Couleurs calculées du spectre ; clarté : éclairement à la puissance 0,6.",
+  "fiche": "young-lumiere-blanche",
+  "alt": "Franges verticales : une blanche au centre, puis des franges irisées de plus en plus sombres vers les bords.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "anneaux-de-newton-lumiere-blanche",
+  "theme": "Optique",
+  "titre": "Anneaux de Newton",
+  "texte": "Une lentille presque plate posée sur une vitre, vue par réflexion. La couche d'air, épaisse de $e=\\frac{r^2}{2R}$, fait interférer la lumière. Au contact : noir. Puis les teintes de Newton, toujours dans le même ordre, et du blanc quand trop de couleurs se superposent.",
+  "conditions": "Rayon de courbure 1 m, verre d'indice 1,5, 3,9 mm de large. Couleurs calculées du spectre, lumière du jour.",
+  "fiche": "interference-anneaux-de-newton",
+  "alt": "Disque noir entouré d'anneaux colorés, vifs près du centre, pâles au bord.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "film-de-savon",
+  "theme": "Optique",
+  "titre": "Film de savon",
+  "texte": "Un film d'eau savonneuse dressé, puis remué. Les ondes réfléchies par ses deux faces interfèrent : la couleur donne l'épaisseur. En haut, blanc et brun, de $0{,}1$ à $0{,}2\\ \\mu\\mathrm m$ ; en bas, roses et verts, près de $0{,}8\\ \\mu\\mathrm m$. L'épaisseur dessine l'écoulement.",
+  "conditions": "Écoulement plan d'un film pesant, équations de Boussinesq ; viscosité, pesanteur et échelle d'épaisseur choisies. Épaisseur de 30 nm à 0,88 µm, indice 1,33, lumière du jour. Couleurs calculées du spectre.",
+  "fiche": "interference-lame-mince",
+  "alt": "Volutes de couleurs vives, blanches et brunes en haut, bleues et violettes au milieu, roses et vertes en bas.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "teintes-de-newton",
+  "theme": "Optique",
+  "titre": "Teintes de Newton",
+  "texte": "Lames de cristal entre deux polariseurs croisés : plus épaisses vers la droite, plus biréfringentes vers le haut. La couleur ne dépend que du retard $\\delta=e\\,\\Delta n$, d'où ces hyperboles. Le géologue connaît l'épaisseur, lit la couleur, en déduit le minéral.",
+  "conditions": "Épaisseur 0 à 60 µm vers la droite, biréfringence 0 à 0,05 vers le haut, lignes neutres à 45°. Couleurs calculées du spectre, lumière du jour.",
+  "fiche": "interference-teintes-de-newton",
+  "alt": "Bandes de couleurs en forme d'hyperboles, noires près des axes, vives puis pâles en s'éloignant.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "figure-conoscopique-calcite",
+  "theme": "Optique",
+  "titre": "La croix d'un cristal de calcite",
+  "texte": "Une lame de calcite traversée par un cône de lumière blanche, entre polariseurs croisés. Au centre, le long de l'axe optique, aucune biréfringence : noir. Chaque anneau réunit les directions de même retard. La croix suit les deux polariseurs : elle signe un cristal à un seul axe.",
+  "conditions": "Lame de 0,3 mm perpendiculaire à l'axe, indices 1,658 et 1,486. En abscisse, sinus de l'angle dans l'air, de −0,53 à 0,53. Couleurs calculées du spectre.",
+  "fiche": "birefringence-uniaxe",
+  "alt": "Croix noire sur des anneaux colorés concentriques.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "figure-conoscopique-aragonite",
+  "theme": "Optique",
+  "titre": "Les deux yeux d'un cristal d'aragonite",
+  "texte": "Un cristal d'aragonite traversé par un cône de lumière blanche, entre polariseurs croisés. Il a deux axes optiques, à 19° l'un de l'autre : ce sont les deux yeux, où le retard s'annule. Autour, les lignes d'égal retard passent de deux boucles à une seule. L'écart des yeux identifie le minéral.",
+  "conditions": "Lame de 0,35 mm, indices 1,530, 1,681 et 1,686, plan des axes à 45° des polariseurs croisés. En abscisse, sinus de l'angle dans l'air, de −0,56 à 0,56. Couleurs calculées du spectre.",
+  "fiche": "birefringence-polariseurs-croises",
+  "alt": "Deux foyers entourés d'anneaux colorés qui se rejoignent en huit, traversés par deux branches noires.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "disque-comprime",
+  "theme": "Optique",
+  "titre": "Voir les contraintes",
+  "texte": "Une rondelle de résine serrée à gauche et à droite, entre polariseurs. La contrainte rend la matière biréfringente, $\\delta=C\\,e\\,(\\sigma_1-\\sigma_2)$ : chaque couleur suit une ligne d'égal écart des contraintes principales. Près des appuis elles se serrent : la contrainte y monte très vite.",
+  "conditions": "Époxy, diamètre 60 mm, épaisseur 6 mm, force 450 N, $C=55\\cdot10^{-12}\\ \\mathrm{Pa^{-1}}$, polariseurs circulaires croisés. Couleurs calculées du spectre.",
+  "fiche": "birefringence-provoquee",
+  "alt": "Disque sur fond noir, bandes colorées qui convergent vers les deux points d'appui.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "deux-etoiles-rayleigh",
+  "theme": "Optique",
+  "titre": "Deux étoiles ou une seule ?",
+  "texte": "Deux étoiles égales dans un télescope parfait. À gauche, trop proches : une seule tache. Au milieu, la limite de Rayleigh, $\\Delta\\theta=1{,}22\\,\\frac{\\lambda_0}{D}$ : un léger creux. À droite, deux fois plus loin : séparées. Doubler le diamètre $D$ divise la limite par deux.",
+  "conditions": "Écarts de 0,6, 1 et 2 fois la limite de Rayleigh, ouverture ronde, une seule longueur d'onde. Éclairement à la puissance 0,45, chaque vignette rapportée à son maximum.",
+  "fiche": "diffraction-rayleigh",
+  "alt": "Trois vignettes : une tache allongée, une tache en huit, deux taches entourées d'anneaux.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "etoile-miroir-segmente",
+  "theme": "Optique",
+  "titre": "Une étoile, dix-huit miroirs",
+  "texte": "Une étoile est un point ; le télescope en fait cette fleur. Chaque bord droit du miroir, chaque bras du support étale la lumière perpendiculairement à lui. L'angle croît comme $\\frac{\\lambda_0}{D}$ : le rouge va plus loin que le bleu, d'où les couleurs.",
+  "conditions": "Dix-huit hexagones de 1,32 m, trois bras de 0,1 m, lumière blanche, 0,52 seconde d'arc de large. Clarté logarithmique sur plus de quatre décades ; couleurs calculées du spectre.",
+  "fiche": "diffraction-aigrettes",
+  "alt": "Point blanc entouré d'une rosace colorée à branches symétriques sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "tache-de-poisson",
+  "theme": "Optique",
+  "titre": "Un point clair au milieu de l'ombre",
+  "texte": "L'ombre d'une bille, en lumière laser. Au centre exact, un point aussi clair que sans la bille : toutes les ondes venues du bord y arrivent en phase. Poisson y voyait la preuve que la théorie ondulatoire était absurde ; Arago fit l'expérience, et vit le point.",
+  "conditions": "Bille de 2 mm, écran à 60 cm, 633 nm, image de 4,4 mm de large. Éclairement à la puissance 0,75.",
+  "fiche": "diffraction-tache-de-poisson",
+  "alt": "Disque sombre cerclé d'anneaux gris, avec un petit point clair au centre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "ouverture-carree",
+  "theme": "Optique",
+  "titre": "Derrière un trou carré",
+  "texte": "Lumière laser à 10 cm d'un trou carré. Le bord de l'ombre n'est pas net : chaque côté fait ses franges, plus serrées vers l'intérieur, et les deux directions se croisent comme un tissu écossais. Beaucoup plus loin, il ne resterait qu'une croix.",
+  "conditions": "Côté 2 mm, 633 nm, nombre de Fresnel 15,8 sur le demi-côté, image de 2,9 mm de large. Éclairement à la puissance 0,75.",
+  "fiche": "diffraction-integrale-fresnel",
+  "alt": "Carré lumineux quadrillé de franges fines, plus clair aux quatre coins.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "fente-de-fresnel-a-fraunhofer",
+  "theme": "Optique",
+  "titre": "La lumière après une fente",
+  "texte": "Un faisceau laser qui sort d'une fente, vu de profil. D'abord l'ombre de la fente, hachée de franges ; vers 2 cm, la lumière se resserre ; ensuite elle s'étale, d'un angle de l'ordre de $\\frac{\\lambda_0}{a}$. Une fente plus fine étale davantage.",
+  "conditions": "Fente de 0,2 mm, 633 nm. Distance de 0 à 60 mm vers la droite, hauteur 0,8 mm. Éclairement à la puissance 0,6.",
+  "fiche": "diffraction-nombre-de-fresnel",
+  "alt": "Faisceau clair venu de la gauche, strié près de la fente, resserré, puis élargi vers la droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "tapis-de-talbot",
+  "theme": "Optique",
+  "titre": "Tapis de Talbot",
+  "texte": "La lumière laser derrière un réseau de fentes fines, vue de profil. À la distance $z_T=\\frac{2a^2}{\\lambda_0}$, à droite, l'image des fentes se reforme sans aucune lentille ; à mi-chemin aussi, décalée d'une demi-période ; entre les deux, des images plus serrées.",
+  "conditions": "Pas de 0,1 mm, fentes de 10 µm à bords adoucis, 633 nm. Une distance de Talbot, 31,6 mm, vers la droite ; deux pas en hauteur. Éclairement à la puissance 0,5.",
+  "fiche": "diffraction-talbot",
+  "alt": "Entrelacs de losanges violets et de points clairs, symétrique, traversé de lignes noires.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "filtrage-spatial-grille",
+  "theme": "Optique",
+  "titre": "Effacer la moitié d'une grille",
+  "texte": "En bas à gauche, l'image d'une grille ; au-dessus, son spectre au foyer d'une lentille. Une fente horizontale posée sur le spectre ne laisse que les fils verticaux. Une fente oblique fait naître des lignes à 45° que la grille ne contient pas.",
+  "conditions": "Expérience d'Abbe et Porter, montage 4f, fils d'un quart de pas. En haut, amplitude en échelle logarithmique, masque en gris ; en bas, éclairement à la puissance 0,9.",
+  "fiche": "fourier-filtres",
+  "alt": "Six vignettes : trois spectres de points clairs, puis une grille, des barres verticales et des barres obliques.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "arc-en-ciel",
+  "theme": "Optique",
+  "titre": "Les deux arcs-en-ciel",
+  "texte": "Soleil dans le dos, chaque goutte renvoie surtout la lumière à 42° de l'ombre de la tête : c'est l'arc principal, rouge dehors. Deux réflexions dans la goutte font le second, vers 51°, couleurs inversées. Entre les deux, le ciel est plus sombre.",
+  "conditions": "Gouttes de rayon 0,4 mm à 8 % près, diffusion de Mie, disque du Soleil compris, ciel noir, champ de 52°. Couleurs calculées du spectre ; clarté : éclairement à la puissance 1,15.",
+  "fiche": "refraction-snell-descartes",
+  "alt": "Arc vif au milieu, second arc pâle au-dessus, bande sombre entre les deux.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "cylindre-de-verre",
+  "theme": "Optique",
+  "titre": "Une fibre vue en bout",
+  "texte": "Une onde plane venue de la gauche traverse une fibre de verre de 10 µm, vue en bout. La fibre fait lentille : la lumière se resserre juste derrière elle, sur $0{,}4\\ \\mu\\mathrm m$, dix-huit fois plus intense qu'à l'entrée. Dehors, les ondes se croisent et font des franges.",
+  "conditions": "Indice 1,46, 633 nm, champ électrique parallèle à la fibre, solution exacte en série, image de 27 µm de large. Éclairement à la puissance 0,5, saturé au-delà de 14 fois l'onde incidente.",
+  "fiche": "optique-caustique",
+  "alt": "Cercle strié de franges fines, avec un jet de lumière vif à sa droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "caustique-de-la-tasse",
+  "theme": "Optique",
+  "titre": "La courbe au fond de la tasse",
+  "texte": "Le Soleil entre dans une tasse par la gauche ; le bord fait l'ombre, la paroi d'en face réfléchit. Les rayons réfléchis restent tangents à une même courbe, la caustique : c'est là que la lumière s'accumule. Sa pointe est à mi-chemin du centre et du bord.",
+  "conditions": "Tasse vue de dessus : rayon 40 mm, profondeur 20 mm, Soleil à 45°, paroi qui réfléchit 80 %, lumière du ciel ajoutée à 15 %. 36 millions de rayons. Éclairement à la puissance 0,55, fausses couleurs.",
+  "fiche": "optique-caustique",
+  "alt": "Disque orangé, croissant d'ombre à gauche, courbe blanche à deux arcs qui se rejoignent en pointe à droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "caustiques-piscine",
+  "theme": "Optique",
+  "titre": "Au fond de la piscine",
+  "texte": "Les vaguelettes font lentilles : les creux écartent la lumière, les bosses la rassemblent en ce filet clair. L'eau pure absorbe le rouge des dizaines de fois plus que le bleu : après six mètres aller et retour, il reste ce bleu-vert, sans aucun colorant.",
+  "conditions": "Surface au hasard, pente de 2,6° en écart-type, 3 m d'eau, Soleil au zénith, son disque compris, fond blanc de 3 m de large. Absorption de l'eau pure mesurée ; couleurs calculées du spectre.",
+  "fiche": "refraction-snell-descartes",
+  "alt": "Réseau de lignes blanches aux mailles irrégulières sur fond bleu-vert.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "halo-solaire",
+  "theme": "Optique",
+  "titre": "Halo de 22 degrés",
+  "texte": "Le Soleil, petit disque au centre, derrière un voile de cristaux de glace. Chaque cristal hexagonal agit comme un prisme de 60°. Aucun ne dévie de moins de 22° : la lumière s'accumule à cet angle, le rouge en dedans. Les cristaux posés à plat font les deux taches latérales.",
+  "conditions": "Prismes d'indice 1,31, trois quarts au hasard, un quart à plat à 1,2° près ; Soleil à 18° de haut, champ de 68°, ciel noir. Couleurs calculées du spectre ; clarté : éclairement à la puissance 1,3.",
+  "fiche": "prisme-deviation-minimale",
+  "alt": "Grand anneau clair bordé d'orange autour d'un petit point blanc, avec une tache vive de chaque côté.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "fronce-de-pearcey",
+  "theme": "Optique",
+  "titre": "La pointe d'une caustique",
+  "texte": "Là où deux caustiques se rejoignent en pointe, les rayons prédisent un éclairement infini. L'onde le garde fini : elle se resserre, puis se divise en ce réseau de taches. Le même dessin apparaît au fond d'une tasse et derrière un verre d'eau, à l'échelle près.",
+  "conditions": "Intégrale de Pearcey $\\int\\e^{\\ii(t^4+xt^2+yt)}\\,\\dd t$, $x$ de 3 à −11 vers la droite, $y$ de −9,3 à 9,3. Module carré à la puissance 0,55.",
+  "fiche": "optique-caustique",
+  "alt": "Tache allongée très claire qui s'ouvre vers la droite en réseau de taches ovales.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "aberrations-etoile",
+  "theme": "Optique",
+  "titre": "Six défauts d'un miroir",
+  "texte": "La même étoile vue avec six défauts différents, tous d'un quart de longueur d'onde en moyenne quadratique. En haut : mise au point, astigmatisme, coma. En bas : trèfle, aberration sphérique, trèfle à quatre feuilles. La forme de la tache dit quel réglage reprendre.",
+  "conditions": "Pupille ronde, polynômes de Zernike, écart-type de l'onde $\\frac{\\lambda_0}{4}$, diffraction à l'infini. Module du champ, chaque vignette rapportée à son maximum.",
+  "fiche": "optique-aberrations",
+  "alt": "Six taches : anneau, croix, comète, triangle, cercles concentriques, réseau de points.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "faisceau-gaussien-col",
+  "theme": "Optique",
+  "titre": "Le col d'un faisceau",
+  "texte": "Un faisceau laser qui converge puis diverge, figé à un instant. Au col, les fronts d'onde sont plans ; plus loin, ils se courbent, et leur rayon tend vers la distance au col. Plus le col est fin, plus le faisceau s'ouvre, $\\theta=\\frac{\\lambda}{\\pi w_0}$.",
+  "conditions": "Rayon au col 1,2 longueur d'onde, 45 longueurs d'onde de large. Carré du champ, chaque verticale rapportée à son maximum, à la puissance 0,7.",
+  "fiche": "gaussien-courbure",
+  "alt": "Faisceau horizontal en sablier, strié de fronts d'onde plans au centre et courbes aux extrémités.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "modes-hermite-gauss",
+  "theme": "Optique",
+  "titre": "Les modes d'une cavité laser",
+  "texte": "Un laser ne fait pas que des taches rondes. Ces douze profils se réfléchissent entre deux miroirs sans changer de forme : modes de Hermite-Gauss. Le premier indice compte les lignes noires verticales, de 0 à 3 ; le second, les horizontales, de 0 à 2.",
+  "conditions": "Même rayon $w$ pour tous. Module du champ, chaque vignette rapportée à son maximum.",
+  "fiche": "gaussien-hermite",
+  "alt": "Douze motifs de taches rangées en lignes et en colonnes, d'une seule tache à douze.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "modes-laguerre-gauss",
+  "theme": "Optique",
+  "titre": "Modes de Laguerre-Gauss",
+  "texte": "Les modes d'une cavité laser à symétrie ronde. Vers la droite, le champ change de signe 0, 2, 4 puis 8 fois en un tour ; vers le haut, on ajoute un cercle noir, puis deux. Tout faisceau s'écrit comme une somme de tels motifs.",
+  "conditions": "Indices $\\ell=0,1,2,4$ et $p=0,1,2$, famille en $\\cos\\ell\\theta$, même rayon $w$. Module du champ, chaque vignette rapportée à son maximum.",
+  "fiche": "gaussien-laguerre",
+  "alt": "Douze motifs en pétales et en anneaux, de plus en plus découpés vers la droite et vers le haut.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "tourbillon-optique",
+  "theme": "Optique",
+  "titre": "Tourbillon de lumière",
+  "texte": "Un faisceau dont la phase fait trois tours autour de l'axe : son centre est noir. On la révèle en ajoutant une autre onde. Avec une onde plane inclinée, à gauche, trois franges de plus en haut qu'en bas. Avec une onde sphérique, à droite, une spirale à trois bras.",
+  "conditions": "Mode de Laguerre-Gauss $\\ell=3$, $p=0$. Éclairement à la puissance 0,8.",
+  "fiche": "gaussien-laguerre",
+  "alt": "À gauche, franges verticales en fourche ; à droite, spirale claire à trois bras.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "modes-lp-fibre",
+  "theme": "Optique",
+  "titre": "Les neuf modes d'une fibre",
+  "texte": "La lumière ne remplit pas une fibre n'importe comment : elle y prend l'une de ces formes, les modes. Leur nombre dépend de $V=\\frac{2\\pi a}{\\lambda_0}\\,\\mathrm{ON}$. Ici neuf ; au-dessous de 2,405, un seul, comme dans les fibres des télécoms.",
+  "conditions": "Fibre à saut d'indice, $V=7{,}5$, modes LP rangés par constante de propagation décroissante. Éclairement à la puissance 0,75, chaque vignette rapportée à son maximum ; cercle fin : bord du cœur.",
+  "fiche": "fibre-modes-lp",
+  "alt": "Neuf motifs dans des cercles : une tache, des lobes, des anneaux.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "coupleur-de-guides",
+  "theme": "Optique",
+  "titre": "La lumière change de guide",
+  "texte": "Deux guides de verre qui se frôlent sans se toucher. Le champ déborde un peu du premier, le second le capte : toute la lumière passe de l'un à l'autre, puis revient. La longueur où ils se côtoient fixe le partage à la sortie, ici 58 % et 42 %.",
+  "conditions": "Guides de 6 µm, écart d'indice 0,005, axes distants de 11,5 µm au milieu, 1,55 µm. Longueur 30 mm, hauteur 62 µm. Éclairement à la puissance 0,6.",
+  "fiche": "onl-ondes-couplees",
+  "alt": "Faisceau venu de la gauche qui alterne sept fois entre deux guides, puis se partage en deux.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "diffraction-discrete",
+  "theme": "Optique",
+  "titre": "Une vague dans un réseau de guides",
+  "texte": "Quarante et un guides parallèles ; la lumière entre dans celui du milieu seulement. De voisin en voisin, elle s'étale, mais pas comme dans l'air : le plus fort est aux bords, pas au centre. Dans le guide $n$, l'éclairement suit $J_n(2\\kappa z)^2$.",
+  "conditions": "Guides de 5 µm au pas de 11 µm, écart d'indice 0,0015, 1 µm. Longueur 15 mm, 37 guides montrés. Éclairement à la puissance 0,5, saturé au départ.",
+  "fiche": "onl-ondes-couplees",
+  "alt": "Éventail de lignes claires qui s'ouvre depuis la gauche, plus vif sur ses deux bords.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "oscillations-de-bloch-lumiere",
+  "theme": "Optique",
+  "titre": "Oscillations de Bloch",
+  "texte": "Des guides de verre parallèles, dont l'indice monte un peu de l'un au suivant. Le faisceau devrait dévier toujours du même côté : il fait demi-tour, et oscille. Un électron dans un cristal soumis à un champ électrique ferait de même, si aucun choc ne l'arrêtait.",
+  "conditions": "41 guides au pas de 11 µm, indice croissant vers le haut de $3{,}6\\cdot10^{-5}$ par guide, 1 µm. Longueur 85 mm, période 28 mm. Éclairement à la puissance 0,6.",
+  "fiche": "solide-oscillations-bloch",
+  "alt": "Ruban de lignes claires qui ondule trois fois de gauche à droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "double-prisme-tunnel",
+  "theme": "Optique",
+  "titre": "Passer là où c'est interdit",
+  "texte": "Un faisceau dans le verre arrive sur une lame d'air à 45° : réflexion totale. Mais l'air n'a qu'un tiers de longueur d'onde d'épaisseur, et un second verre l'attend : 38 % de la lumière traverse. Même loi que l'effet tunnel : plus épais, l'exponentielle éteint tout.",
+  "conditions": "Indice 1,5, lame d'air de $0{,}32\\,\\lambda_0$, champ électrique perpendiculaire à l'image, 36 longueurs d'onde de large. Carré du champ à un instant, à la puissance 0,62.",
+  "fiche": "onde-em-reflexion-frustree",
+  "alt": "Faisceau strié venu d'en bas à gauche, qui se partage en un faisceau réfléchi et un faisceau transmis.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "anneau-resonant",
+  "theme": "Optique",
+  "titre": "Anneau résonant",
+  "texte": "La lumière entre en bas à gauche. À la bonne longueur d'onde, un tour de l'anneau fait un nombre entier de longueurs d'onde : elle s'y accumule, puis ressort par le guide du haut. Presque rien ne continue tout droit. C'est un filtre, large de 9 µm.",
+  "conditions": "Guides d'indice 2 dans l'air, larges de 0,46 µm, anneau de rayon 4,2 µm, vers 1,53 µm, équation de Helmholtz à deux dimensions. Éclairement à la puissance 0,5.",
+  "fiche": "cavite-frequences",
+  "alt": "Anneau très lumineux entre deux guides horizontaux éclairés seulement à gauche.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "cristal-photonique",
+  "theme": "Optique",
+  "titre": "Tourner à angle droit",
+  "texte": "Des piliers régulièrement espacés réfléchissent toute une bande de longueurs d'onde : la lumière n'entre pas. Une rangée ôtée devient un couloir, qui peut tourner à angle droit : 97 % de la lumière passe le virage. Dans une fibre, un tel coude la perdrait.",
+  "conditions": "Piliers d'indice 3,4 et de rayon $0{,}18\\,a$, réseau carré de pas $a=0{,}38\\,\\lambda_0$, champ parallèle aux piliers, calcul à deux dimensions. Carré du champ à un instant, à la puissance 0,55.",
+  "fiche": "onde-em-bragg",
+  "alt": "Taches lumineuses alignées qui suivent un couloir horizontal puis vertical entre des points gris.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "fibre-microstructuree",
+  "theme": "Optique",
+  "titre": "Une fibre percée de trous",
+  "texte": "Le cœur et la gaine sont du même verre : seuls des trous d'air, tirés sur des kilomètres, retiennent la lumière. Elle s'échappe un peu entre eux, en étoile. Le pas et le diamètre des trous règlent la dispersion bien plus loin que dans une fibre classique.",
+  "conditions": "Silice, trous de 4,4 µm au pas de 9 µm, 1,03 µm, mode fondamental scalaire. Éclairement en échelle logarithmique sur 56 dB ; cercles : bords des trous.",
+  "fiche": "fibre-constitution",
+  "alt": "Tache claire en étoile au centre d'un réseau hexagonal de cercles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "soliton-ordre-trois",
+  "theme": "Optique",
+  "titre": "Soliton d'ordre trois",
+  "texte": "Une impulsion neuf fois plus puissante qu'un soliton, le long d'une fibre. L'effet Kerr la comprime en un pic, elle se coupe en deux, se recomprime, et retrouve sa forme de départ. Sur une période $z_0=\\frac\\pi2\\,L_D$, exactement.",
+  "conditions": "Équation de Schrödinger non linéaire, entrée $3/\\ch(T/T_0)$. Une période vers la droite, temps de $-2{,}6\\,T_0$ à $2{,}6\\,T_0$. Puissance à l'exposant 0,42.",
+  "fiche": "nls-soliton-ordre",
+  "alt": "Motif symétrique : deux pics très clairs, et entre eux deux bandes claires séparées.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "collision-de-solitons",
+  "theme": "Optique",
+  "titre": "Trois solitons se croisent",
+  "texte": "Trois impulsions de vitesses différentes dans une même fibre, distance vers la droite. Au croisement elles interfèrent. Puis chacune ressort avec sa forme et sa vitesse, seulement décalée : c'est ce qui définit un soliton, et une onde ordinaire ne le fait pas.",
+  "conditions": "Équation de Schrödinger non linéaire, amplitudes 1,5, 1,1 et 0,8. Douze longueurs de dispersion vers la droite, 30 durées $T_0$ en hauteur. Puissance à l'exposant 0,5.",
+  "fiche": "nls-soliton",
+  "alt": "Trois traînées lumineuses qui se croisent au centre et repartent.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "choc-optique",
+  "theme": "Optique",
+  "titre": "Déferlement",
+  "texte": "Une impulsion forte sur un fond continu, en dispersion normale. L'effet Kerr et la dispersion poussent les flancs vers l'extérieur ; ils se raidissent comme une vague, mais au lieu de se briser, ils se découpent en ondulations. Le même choc existe dans l'eau et les atomes froids.",
+  "conditions": "Équation de Schrödinger non linéaire, dispersion normale, entrée $1+3\\,\\e^{-T^2/9}$. Distance de 0 à 5 vers la droite, temps sur 44, unités réduites. Puissance à l'exposant 0,5.",
+  "fiche": "nls-automodulation",
+  "alt": "Tache claire à gauche qui s'ouvre en éventail bordé de fines stries.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "instabilite-de-modulation",
+  "theme": "Optique",
+  "titre": "Une onde continue se brise",
+  "texte": "À gauche, une lumière constante, avec un bruit cent mille fois plus faible. En dispersion anormale, l'effet Kerr amplifie ce bruit : vers huit longueurs non linéaires, l'onde se casse en impulsions, jusqu'à dix fois plus puissantes que l'entrée.",
+  "conditions": "Équation de Schrödinger non linéaire. Distance de 0 à 24 $L_{NL}$ vers la droite, temps en hauteur. Puissance à l'exposant 0,6.",
+  "fiche": "nls-instabilite",
+  "alt": "Fond violet uniforme à gauche, puis lignes brillantes irrégulières.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "supercontinuum",
+  "theme": "Optique",
+  "titre": "Naissance d'une lumière blanche",
+  "texte": "Une impulsion infrarouge de 50 fs entre, en haut, dans une fibre à trous. En moins d'un centimètre elle éclate en solitons et en ondes dispersives ; au bout de 15 cm, en bas, elle couvre plus d'une octave, du bleu-vert à l'infrarouge. C'est ainsi qu'on fait un laser blanc.",
+  "conditions": "835 nm, 10 kW, équation généralisée, paramètres publiés par Dudley, Genty et Coen (2006). Longueur d'onde de 440 à 1300 nm vers la droite, distance de 0 à 15 cm vers le bas, 42 dB.",
+  "fiche": "nls-generalisee",
+  "alt": "Spectre étroit en haut, qui s'élargit brusquement en nombreuses bandes verticales.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "spectrogramme-supercontinuum",
+  "theme": "Optique",
+  "titre": "Quand arrive chaque couleur",
+  "texte": "Une impulsion de 50 fs, élargie par une fibre à trous : instant d'arrivée vers la droite, longueur d'onde vers le bas. L'infrarouge et le bleu-vert arrivent les derniers, d'où ce V couché. En bas à droite, un soliton parti vers le rouge ; tout en haut, au même instant, le bleu-vert qu'il a piégé.",
+  "conditions": "835 nm, 10 kW, 15 cm de fibre, équation généralisée, paramètres publiés par Dudley, Genty et Coen (2006). Fenêtre glissante de 60 fs. Retard de −0,6 à 4,6 ps vers la droite, longueur d'onde de 440 nm en haut à 1300 nm en bas, 45 dB.",
+  "fiche": "nls-soliton-raman",
+  "alt": "Courbe claire en V couché sur fond noir, avec une tache vive isolée en bas à droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "cones-photons-jumeaux",
+  "theme": "Optique",
+  "titre": "Photons jumeaux",
+  "texte": "Un laser ultraviolet traverse un cristal. De temps en temps, un photon se partage en deux, l'un visible, l'autre presque toujours infrarouge, avec $\\omega_p=\\omega_1+\\omega_2$. L'accord de phase envoie chaque couleur sur son cône. Ces paires servent à préparer des photons intriqués.",
+  "conditions": "Pompe à 351 nm, borate de baryum taillé à 50°, 1 mm, type II, champ de 34° dans l'air. Lumière visible seule, couleurs calculées du spectre ; clarté : éclairement à la puissance 0,8.",
+  "fiche": "onl-trois-ondes",
+  "alt": "Anneau lumineux, blanc à gauche, étalé du rouge au bleu à droite, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "anneaux-fabry-perot-sodium",
+  "theme": "Optique",
+  "titre": "Le doublet du sodium",
+  "texte": "La lumière jaune d'une lampe au sodium après deux miroirs parallèles. Seuls passent les angles où $2e\\cos\\theta=p\\,\\lambda_0$, d'où ces anneaux fins. Ils vont par deux : le jaune du sodium est fait de deux raies, à 589,0 et 589,6 nm.",
+  "conditions": "Miroirs distants de 1,1025 mm, réflexion 90 %, champ de 4,4°. Raies à 588,995 et 589,592 nm, dans le rapport 2. Éclairement à la puissance 0,75, saturé vers le blanc.",
+  "fiche": "fabry-perot-anneaux",
+  "alt": "Anneaux orangés très fins, groupés par deux, l'un clair et l'autre plus faible.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "diagramme-de-l-oeil",
+  "theme": "Optique",
+  "titre": "Diagramme de l'œil",
+  "texte": "Des milliers de morceaux d'un signal de télécoms, superposés. Quatre niveaux, donc deux bits à la fois. Là où les trois yeux s'ouvrent, au milieu, on peut lire le niveau sans erreur ; bruit et gigue les ferment. L'ingénieur juge une liaison à leur ouverture.",
+  "conditions": "5200 symboles, impulsions en cosinus surélevé de retombée 0,35, bruit de 2,2 % et gigue de 1,5 % en écart-type. Deux durées de symbole vers la droite. Densité à la puissance 0,55.",
+  "fiche": "elec-modulations-numeriques",
+  "alt": "Entrelacs de courbes claires qui laissent au centre trois ouvertures sombres superposées.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "constellation-16-etats",
+  "theme": "Optique",
+  "titre": "Seize états de lumière",
+  "texte": "Chaque point est un symbole reçu au bout d'une fibre : amplitude, distance au centre ; phase, angle. Seize taches, donc quatre bits d'un coup. Le bruit des amplificateurs les arrondit ; la phase du laser, qui flotte, étire celles du bord en arc de cercle.",
+  "conditions": "900 000 symboles, rapport signal sur bruit 21 dB, phase de 3,2° en écart-type. Nombre de symboles par point, échelle logarithmique.",
+  "fiche": "elec-modulations-numeriques",
+  "alt": "Seize taches claires en carré, rondes au centre, étirées aux coins.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ }
+]

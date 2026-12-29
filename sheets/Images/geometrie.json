@@ -1,0 +1,354 @@
+[
+ {
+  "id": "ruban-de-mobius",
+  "theme": "Mathématiques",
+  "titre": "Ruban de Möbius",
+  "texte": "Un ruban refermé après un demi-tour de torsion : une seule face, un seul bord. Le long de la face, la couleur va du crème au rouge sombre en un tour, et met un second tour pour revenir. Coupé le long de son milieu, il ne donne pas deux rubans, mais un seul, deux fois plus long.",
+  "conditions": "Un segment tourne de π pendant que son milieu fait le tour d’un cercle. Largeur : 0,92 fois le rayon ; épaisseur ajoutée pour le dessin.",
+  "fiche": "nappe-plan-tangent",
+  "alt": "Un large ruban tordu refermé en anneau, dont la couleur passe du jaune clair au rouge sombre, posé sur un fond bleu.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "bouteille-de-klein",
+  "theme": "Mathématiques",
+  "titre": "Bouteille de Klein",
+  "texte": "Un tube qui rentre en lui-même et se referme à l’envers : ni dedans ni dehors, une seule face, aucun bord. Dans notre espace, il doit traverser sa propre paroi ; avec une quatrième dimension, il l’éviterait. Bien coupée en deux, elle donne deux rubans de Möbius.",
+  "conditions": "Tube de rayon variable autour d’une courbe à point de rebroussement (Gregorio Franzoni, 2012), rendu comme un verre mince, sans réfraction ; seules les lampes et le ciel s’y reflètent.",
+  "fiche": "",
+  "alt": "Une bouteille de verre bleuté dont le col se recourbe, traverse la paroi et rejoint le fond par l’intérieur.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "tranche-de-calabi-yau",
+  "theme": "Mathématiques",
+  "titre": "Tranche d’un espace de Calabi-Yau",
+  "texte": "La théorie des cordes cache six dimensions dans un espace de Calabi-Yau, impossible à dessiner. Ceci n’en est qu’une tranche : la surface $z_1^5+z_2^5=1$, qui vit dans quatre dimensions, projetée dans nos trois. D’où les feuilles qui se traversent.",
+  "conditions": "Construction d’Andrew Hanson (1994) pour la quintique : 25 morceaux, un par couple de racines cinquièmes de l’unité (k₁, k₂), de couleur k₁ + k₂ modulo 5. Projection : Re z₁, Re z₂, (Im z₁ + Im z₂)/√2. La surface continue au-delà du bord.",
+  "fiche": "plan-racines-de-l-unite",
+  "alt": "Une forme ronde faite de voiles colorés, crème, orange, rose, violet et bleu nuit, qui se creusent et s’entrecroisent.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "surface-de-boy",
+  "theme": "Mathématiques",
+  "titre": "Surface de Boy",
+  "texte": "Collez chaque point du bord d’un disque au point opposé : on obtient le plan projectif, à une seule face et sans bord. Werner Boy a montré en 1901 qu’il tient dans notre espace, sans pli ni pointe, à condition de se traverser. Découpé ici en anneaux, pour voir dedans.",
+  "conditions": "Paramétrage de Robert Bryant et Robert Kusner ; un intervalle est retiré entre deux anneaux. Du clair au sombre : du centre au bord du disque. Le dernier anneau, recollé sur lui-même, est un ruban de Möbius.",
+  "fiche": "",
+  "alt": "Des rubans courbes emboîtés, crème en haut puis jaunes, orange et rouge sombre, qui plongent vers un creux.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "gyroide",
+  "theme": "Mathématiques",
+  "titre": "Gyroïde",
+  "texte": "Une surface sans fin qui partage l’espace en deux labyrinthes jumeaux, un de chaque côté, qui ne se rejoignent jamais. En chaque point, elle se creuse autant dans un sens que dans l’autre. De tels réseaux, de maille 0,3 µm, donnent leur vert à certains papillons.",
+  "conditions": "Surface sin x cos y + sin y cos z + sin z cos x = 0, à moins d’un millième de maille du gyroïde exact d’Alan Schoen (1970). Une face crème, une face bleue.",
+  "fiche": "courbure-gauss-moyenne",
+  "alt": "Une surface lisse percée de tunnels ronds, crème d’un côté et bleue de l’autre, qui remplit toute l’image.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "sextique-de-barth",
+  "theme": "Mathématiques",
+  "titre": "Sextique de Barth",
+  "texte": "Une équation de degré 6, une surface à 65 pointes : le maximum possible à ce degré, atteint par Wolf Barth en 1996. Ici, 30 pointes où deux morceaux se touchent, 20 au bout des branches ; les 15 autres sont à l’infini. Ses symétries sont celles de l’icosaèdre.",
+  "conditions": "4(φ²x² − y²)(φ²y² − z²)(φ²z² − x²) = (1 + 2φ)(x² + y² + z² − 1)², φ nombre d’or. Surface coupée à la distance √3 du centre : elle repart au-delà des 20 pointes.",
+  "fiche": "",
+  "alt": "Une étoile dorée faite de vingt morceaux triangulaires et pointus qui se touchent par leurs coins, sur fond bleu nuit.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "cubique-de-clebsch",
+  "theme": "Mathématiques",
+  "titre": "Les 27 droites d’une surface courbe",
+  "texte": "Aucune partie plate, et pourtant 27 droites sont couchées sur cette surface, ici en tiges bleues. Arthur Cayley et George Salmon ont montré en 1849 que toute surface lisse de degré 3 en a 27, certaines parfois complexes ; sur celle d’Alfred Clebsch, toutes sont réelles.",
+  "conditions": "x₀³ + x₁³ + x₂³ + x₃³ + x₄³ = 0 et x₀ + x₁ + x₂ + x₃ + x₄ = 0, vue de sorte que les 27 droites passent dans la boule dessinée.",
+  "fiche": "",
+  "alt": "Une surface jaune et orange en forme de selle à plusieurs branches, parcourue de tiges bleues toutes droites.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "mandelbulb",
+  "theme": "Mathématiques",
+  "titre": "Mandelbulb",
+  "texte": "Une version dans l’espace de l’ensemble de Mandelbrot, proposée en 2009 par Daniel White et Paul Nylander. À chaque étape, la distance au centre est élevée à la puissance 8, les deux angles sont multipliés par 8, puis on ajoute $c$. On garde les $c$ qui ne s’échappent pas.",
+  "conditions": "Huit étapes, surface suivie à 0,0005 près, pour un rayon de 1,1. Le choix des angles est une convention : l’espace n’a pas de produit comparable à celui des complexes.",
+  "fiche": "espace-coordonnees-spheriques",
+  "alt": "Une forme ronde couleur ivoire, couverte de bourgeons, de colliers de perles et de creux, sur fond brun sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "julia-quaternions",
+  "theme": "Mathématiques",
+  "titre": "Ensemble de Julia à quatre dimensions",
+  "texte": "Les quaternions prolongent les nombres complexes à quatre dimensions. On y répète $q\\mapsto q^2+c$ : les points de départ qui ne s’échappent pas forment un ensemble de Julia, dont voici une tranche à trois dimensions. Ces mêmes nombres servent à orienter satellites et objets de jeux vidéo.",
+  "conditions": "c = −0,2 + 0,6 i + 0,2 j + 0,2 k, tranche où la quatrième coordonnée est nulle. Surface suivie à 0,00025 près, pour un rayon de 1,35.",
+  "fiche": "rotation-quaternion",
+  "alt": "Une masse bleue et blanche faite de fils étirés et de plis profonds, comme un drap tordu, sur fond brun.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "eponge-de-menger",
+  "theme": "Mathématiques",
+  "titre": "Éponge de Menger",
+  "texte": "Un cube percé de part en part, puis ses 20 petits cubes percés de même, sans fin. À la limite : volume nul, surface infinie, dimension $\\ln20/\\ln3\\approx2{,}73$. Coupée en biais par son centre, l’éponge révèle des étoiles à six branches.",
+  "conditions": "Quatre étapes, soit 160 000 petits cubes avant la coupe. Plan de coupe perpendiculaire à une grande diagonale du cube.",
+  "fiche": "mesure-cantor",
+  "alt": "Un hexagone blanc percé d’étoiles bleues à six branches de toutes tailles, coupe d’un cube troué.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "fibration-de-hopf",
+  "theme": "Mathématiques",
+  "titre": "Fibration de Hopf",
+  "texte": "Des cercles rangés sur trois tores emboîtés. Deux quelconques sont toujours enlacés, comme deux maillons d’une chaîne. Avec tous les autres de la même famille, ils remplissent la sphère de l’espace à quatre dimensions sans jamais se toucher : Heinz Hopf, 1931.",
+  "conditions": "114 cercles, projection stéréographique dans nos trois dimensions. Tubes de même épaisseur sur la sphère, que la projection grossit loin du centre. Une partie des deux tores extérieurs est retirée, pour voir dedans.",
+  "fiche": "surface-tore",
+  "alt": "Des anneaux fins, blancs, dorés et rouges, rangés en spirale les uns dans les autres, sur fond violet sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "noeud-torique",
+  "theme": "Mathématiques",
+  "titre": "Nœud torique",
+  "texte": "Un fil fermé, posé sur un tore : trois tours autour de l’axe, huit autour du tube. Comme 3 et 8 sont premiers entre eux, il n’y a bien qu’un fil. Impossible de le dénouer sans le couper ; tout dessin de ce nœud a au moins 16 croisements.",
+  "conditions": "Nœud torique (3, 8), tore de rayons 2 et 0,8. La couleur suit le fil.",
+  "fiche": "surface-tore",
+  "alt": "Un tube épais noué en couronne, dont la couleur change le long du fil : crème, orange, rouge, violet, bleu.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "anneaux-borromeens",
+  "theme": "Mathématiques",
+  "titre": "Anneaux borroméens",
+  "texte": "Trois anneaux inséparables, et pourtant deux quelconques ne sont jamais enlacés : retirez-en un, les autres se libèrent. Avec des cercles parfaits, c’est impossible ; des ellipses suffisent.",
+  "conditions": "Trois ellipses égales, demi-axes 1,62 et 1, dans trois plans perpendiculaires.",
+  "fiche": "plan-ellipse",
+  "alt": "Trois anneaux ovales, blanc, orange et bleu, passés les uns dans les autres, sur fond bleu-vert sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "surface-de-seifert",
+  "theme": "Mathématiques",
+  "titre": "Une surface pour un nœud",
+  "texte": "Une surface à deux faces, l’une jaune, l’autre bleue, dont le bord unique est un nœud de trèfle. Herbert Seifert a donné en 1934 une méthode pour en tendre une sur n’importe quel nœud. Celle-ci, malgré son allure, n’est qu’un tore percé d’un trou.",
+  "conditions": "Points de la sphère de l’espace à quatre dimensions où z² + w³ est un réel positif, en projection stéréographique ; bord : z² + w³ = 0.",
+  "fiche": "",
+  "alt": "Une surface tordue, jaune d’un côté et bleue de l’autre, bordée d’un tube blanc noué en trèfle.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "coquille-spirale",
+  "theme": "Mathématiques",
+  "titre": "Coquille",
+  "texte": "À chaque tour, la coquille est trois fois plus grande, sans changer de forme : une spirale logarithmique dans l’espace. L’animal n’ajoute de matière qu’au bord de l’ouverture, toujours dans les mêmes proportions.",
+  "conditions": "Modèle de David Raup (1966) : ouverture presque ronde, facteur 3 par tour, 7 tours. Côtes et bandes ajoutées.",
+  "fiche": "gauche-helice-conique",
+  "alt": "Une coquille d’escargot rayée de brun et de crème, l’ouverture blanche tournée vers nous, sur fond bleu-vert.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "ombre-stereographique",
+  "theme": "Mathématiques",
+  "titre": "L’ombre d’une sphère",
+  "texte": "Une lampe au sommet de la sphère projette ses bandes sur la table. Sur la sphère, elles coupent tous les méridiens sous le même angle, comme un bateau à cap constant. Leurs ombres sont des spirales logarithmiques : cette projection conserve les angles.",
+  "conditions": "Douze loxodromies à 48° des méridiens. Projection stéréographique obtenue en suivant la lumière d’une petite lampe placée au pôle.",
+  "fiche": "orthodromie-loxodromie",
+  "alt": "Une boule ajourée en bandes spirales, éclairée du dedans, jette sur une table orange de grandes ombres en spirale.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "hyperboloide-de-droites",
+  "theme": "Mathématiques",
+  "titre": "Une taille faite de droites",
+  "texte": "Rien que des tiges droites, et pourtant un profil courbe : une hyperbole. L’hyperboloïde à une nappe contient deux familles de droites, ici blanche et orange, et par chaque point passe une droite de chaque. Bien des tours de refroidissement ont cette forme.",
+  "conditions": "Quarante droites par famille. Du cercle du bas à celui du haut, chacune tourne de 120° : la taille est deux fois plus étroite que les bords.",
+  "fiche": "espace-quadriques",
+  "alt": "Un treillis de tiges droites blanches et orange, resserré au milieu comme un sablier, entre deux anneaux blancs.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "phyllotaxie",
+  "theme": "Mathématiques",
+  "titre": "L’angle d’or",
+  "texte": "Chaque bille est posée à 137,5° de la précédente, un peu plus loin du centre. Personne n’a tracé les spirales : elles apparaissent. Vers le bord, on en compte 34 dans un sens et 55 dans l’autre, deux nombres de Fibonacci, comme au cœur d’un tournesol.",
+  "conditions": "620 billes, modèle de Helmut Vogel (1979) : distance au centre proportionnelle à √n, ici sur un dôme. À plat, 89 spirales commenceraient à se voir au bord.",
+  "fiche": "suite-recurrence-lineaire-ordre-2",
+  "alt": "Un dôme de billes serrées, crème au centre et rouges au bord, alignées en spirales, sur fond violet sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "courbe-de-hilbert",
+  "theme": "Mathématiques",
+  "titre": "Courbe de Hilbert",
+  "texte": "Un seul tube passe une fois et une seule par chacune des 512 cases d’un cube, sans se croiser. Avec des cases toujours plus petites, la courbe finit par passer par tous les points du cube. Deux points proches le long du tube restent proches dans le cube.",
+  "conditions": "Version à trois dimensions de la courbe de David Hilbert (1891), troisième étape, coins arrondis. Couleur : longueur parcourue, du bleu au blanc.",
+  "fiche": "arc-abscisse-curviligne",
+  "alt": "Un tube replié en boucles serrées qui remplit un cube, bleu à gauche, orange à droite et crème devant.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "courbes-de-lissajous",
+  "theme": "Mathématiques",
+  "titre": "Courbes de Lissajous",
+  "texte": "Deux vibrations perpendiculaires, trois battements pour l’une pendant quatre pour l’autre : le point trace une courbe de Lissajous. En voici 34, un peu décalées dans le temps. À l’oscilloscope, la figure donne le rapport des deux fréquences.",
+  "conditions": "x = sin(3t + φ), y = sin(4t), φ de 0,12 à 0,62 rad.",
+  "fiche": "galerie-lissajous",
+  "alt": "Des rubans de fines lignes orange qui se croisent en losanges dans un cadre arrondi, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "harmonographe",
+  "theme": "Mathématiques",
+  "titre": "Harmonographe",
+  "texte": "Un stylo mené par des pendules qui s’amortissent, comme les machines à dessiner du XIXe siècle. Les fréquences sont presque dans le rapport 2 à 3 : l’écart déforme lentement la figure pendant que l’amortissement la resserre.",
+  "conditions": "Quatre sinusoïdes amorties, deux par axe. Pulsations 2 et 2,005 en largeur, 3 et 3,002 en hauteur ; amplitude divisée par 14 du début à la fin.",
+  "fiche": "point-oscillateur-amorti",
+  "alt": "De fines lignes bleues qui tournent et se resserrent autour d’un œil sombre, sur fond bleu nuit.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "table-de-multiplication",
+  "theme": "Mathématiques",
+  "titre": "La table de 7 sur un cercle",
+  "texte": "Mille points numérotés sur un cercle ; une corde relie chaque point $n$ au point $7n$, compté modulo 1000. Aucune courbe n’est tracée, mais les cordes en frôlent toutes une, leur enveloppe : une épicycloïde à six pointes. La table de 2 donnerait une cardioïde.",
+  "conditions": "Cordes de n à 7n modulo 1000. Les six pointes sont aux trois quarts du rayon.",
+  "fiche": "courbe-enveloppe",
+  "alt": "Un disque rouge sombre tissé de fines cordes, où se dessine en clair une rosace à six lobes.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ }
+]

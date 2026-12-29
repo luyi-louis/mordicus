@@ -1,0 +1,338 @@
+[
+ {
+  "id": "ellipse-de-kepler-quantique",
+  "theme": "Mathématiques",
+  "titre": "Une orbite pour un électron",
+  "texte": "L’électron de l’hydrogène, étalé le long d’une ellipse de planète. Couleur : phase de l’onde ; un tour de couleurs vaut une longueur d’onde, il en faut 33 pour boucler l’orbite. À gauche, près du noyau, l’électron va plus vite, donc l’onde se resserre : $\\lambda=h/p$.",
+  "conditions": "État stationnaire de niveau $n=34$, excentricité 0,6, dans le plan de l’orbite. Largeur : 0,22 µm. Clarté : module de l’onde, puissance 0,7.",
+  "fiche": "quantique-de-broglie",
+  "alt": "Sur fond noir, une couronne ovale de rayons bleus, crème et orange, serrés à gauche et larges à droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "laser-injecte-bifurcations",
+  "theme": "Optique",
+  "titre": "Un laser poussé au chaos",
+  "texte": "On injecte dans un laser à semi-conducteur la lumière d’un autre laser, plus forte vers la droite. Orange : maxima de la puissance émise ; bleu : minima. Une oscillation simple, une double, puis le chaos, coupé de fenêtres calmes, et le retour à l’oscillation simple.",
+  "conditions": "Équations cinétiques réduites : facteur de Henry $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$. Désaccord : 1,2 fois la pulsation de relaxation. Champ injecté réduit de 0 à 1,32. En hauteur, racine carrée de la puissance ; de rares pics sortent du cadre. Clarté : nombre de passages, échelle logarithmique.",
+  "fiche": "nonlineaire-bifurcations",
+  "alt": "Sur fond noir, une courbe orange se dédouble, éclate en voiles de points, puis se referme en une seule ligne ; en dessous, une courbe bleue fait de même.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "papillon-de-hofstadter",
+  "theme": "Mathématiques",
+  "titre": "Papillon de Hofstadter",
+  "texte": "Un électron dans un cristal carré, sous champ magnétique : champ vers la droite, énergie vers le haut. En couleur, les énergies interdites, à toutes les échelles : une fractale. Dans chacune, la conductance de Hall est un entier fois $e^2/h$ ; bleu et orange : signes opposés.",
+  "conditions": "Équation de Harper ; flux par maille de 0 à 1 quantum $h/e$, énergie de $-4{,}15$ à $4{,}15$ fois le couplage entre voisins. Clair : entier petit, de 1 à 9. Noir : énergies permises, entiers plus grands, hors du spectre.",
+  "fiche": "semi-hall-quantique",
+  "alt": "Un papillon géométrique : quatre grandes ailes bleues et orange, bordées d’ailes de plus en plus petites, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "trou-noir",
+  "theme": "Optique",
+  "titre": "Trou noir et son disque",
+  "texte": "Un disque de gaz chaud, plat, tourne autour d’un trou noir. La lumière de l’arrière est courbée par-dessus et par-dessous : on voit les deux faces du disque à la fois. À gauche, le gaz vient vers nous, plus clair ; à droite, il s’éloigne, plus sombre.",
+  "conditions": "Métrique de Schwarzschild ; disque mince de 6 à 22 $GM/c^2$, vu à 10° de son plan, de plus en plus transparent vers le bord. Corps noir, 2 800 K au plus chaud, bien plus froid qu’un vrai. Clarté : luminance, puissance 0,5.",
+  "fiche": "relativite-generale-trou-noir",
+  "alt": "Un disque orange vu presque par la tranche, relevé en arche au-dessus d’un rond noir et replié dessous, plus lumineux à gauche.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "rosace-de-l-hydrogene",
+  "theme": "Mathématiques",
+  "titre": "Rosace dans un atome",
+  "texte": "Deux états de l’hydrogène superposés : l’un tourne dans un sens, l’autre en sens inverse. Leurs ondes interfèrent en vingt et une branches, $7+14$. Couleur : phase de l’onde ; noir : aucune chance d’y trouver l’électron. Même énergie : la probabilité ne change pas avec le temps.",
+  "conditions": "États $(n,l,m)=(18,7,7)$ et $(18,14,-14)$, à parts égales dans le plan de l’image. Largeur : 75 nm. Clarté : $\\left(\\abs{\\psi}\\sqrt r\\right)^{0{,}85}$.",
+  "fiche": "quantique-superposition",
+  "alt": "Une rosace de vitrail : des taches bleues, crème, orange et violettes, rangées en cercles autour d’une petite roue, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "attracteur-d-ikeda",
+  "theme": "Optique",
+  "titre": "Attracteur d’Ikeda",
+  "texte": "À chaque tour d’une cavité en anneau, l’onde lumineuse s’affaiblit, tourne d’un angle qui dépend de sa puissance, puis reçoit de la lumière neuve. Tour après tour, ses valeurs dessinent ce feuilletage : elles y restent, sans jamais se répéter.",
+  "conditions": "$E_{n+1}=1+0{,}9\\,E_n\\,\\e^{\\ii\\varphi_n}$, avec $\\varphi_n=0{,}4-\\dfrac{6}{1+\\abs{E_n}^2}$. Partie réelle vers le haut, imaginaire vers la droite. 300 millions de points ; clarté : densité, échelle logarithmique.",
+  "fiche": "onl-kerr",
+  "alt": "Sur fond noir, une grande volute faite de centaines de fils orange, enroulée à droite et effilée en griffes à gauche.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "trois-corps-en-huit",
+  "theme": "Mathématiques",
+  "titre": "Trois corps sur un huit",
+  "texte": "Trois étoiles de même masse se poursuivent sur le même huit, chacune un tiers de période après l’autre. En bleu, les mêmes, un peu poussées au départ : le huit tourne lentement sur lui-même, sans se défaire. Trouvé en 1993, démontré en 2000.",
+  "conditions": "Gravitation de Newton, mouvement plan. Bleu : 60 périodes, vitesses de départ changées de 0,45 % au plus.",
+  "fiche": "point-kepler",
+  "alt": "Trois points lumineux suivis d’une traînée orange sur un même huit couché ; derrière, un disque de fils bleus entrecroisés.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "chevrons-de-rabi",
+  "theme": "Optique",
+  "titre": "Chevrons de Rabi",
+  "texte": "Un atome éclairé par un laser passe du niveau bas au niveau haut, redescend, recommence. Le temps va vers le bas. Clair : atome en haut. Au centre, laser accordé : le passage est complet. Sur les côtés, désaccordé : il oscille plus vite et monte moins.",
+  "conditions": "$P=\\dfrac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\dfrac{\\sqrt{\\Omega^2+\\Delta^2}\\,t}{2}$, avec $\\Delta$ de $-4{,}2\\,\\Omega$ à $4{,}2\\,\\Omega$, pendant 4,25 périodes. Sans émission spontanée. Clarté : puissance 0,55.",
+  "fiche": "mq-rabi",
+  "alt": "Des chevrons emboîtés, clairs et larges au centre, qui s’affinent et s’assombrissent en violet vers les deux côtés.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "champignons-de-rayleigh-taylor",
+  "theme": "Mathématiques",
+  "titre": "Champignons de Rayleigh-Taylor",
+  "texte": "Un liquide lourd, clair, posé sur un liquide léger, sombre. La moindre ride de la surface grandit : le lourd tombe, le léger monte, et chaque colonne s’enroule en champignon. La même instabilité mélange la matière d’une étoile qui explose.",
+  "conditions": "Fluide de Boussinesq à deux dimensions, départ ridé au hasard. Unités : hauteur, pesanteur réduite ; $\\nu=\\kappa=2{,}5\\cdot10^{-5}$, instant 3,6.",
+  "fiche": "fluides-instabilites",
+  "alt": "Un fluide crème en haut et un fluide noir en bas se mêlent en volutes et en champignons bruns et orange.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "peigne-de-kerr",
+  "theme": "Optique",
+  "titre": "Naissance d’un peigne de fréquences",
+  "texte": "La lumière d’un anneau, déroulée de haut en bas, pendant qu’on décale la fréquence du laser, de gauche à droite. Un fond uni, un motif régulier, un désordre, puis des solitons, impulsions qui gardent leur forme. Trop loin de l’accord, ils s’éteignent tous.",
+  "conditions": "Équation de Lugiato-Lefever, dispersion anormale, puissance réduite 10, désaccord réduit de $-3$ à 13. Un soliton n’existe plus au-delà de 12,3, soit $\\pi^2/8$ fois la puissance. Clarté : intensité un peu lissée dans le temps, puissance 0,6.",
+  "fiche": "nls-soliton",
+  "alt": "De gauche à droite, un fond violet, des lignes horizontales régulières, un enchevêtrement, puis cinq lignes jaunes nettes qui s’arrêtent ensemble.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "section-de-henon-heiles",
+  "theme": "Mathématiques",
+  "titre": "Ordre et chaos dans une galaxie",
+  "texte": "Une étoile dans une galaxie simplifiée. À chaque passage dans un plan, un point : sa position, sa vitesse. Orange : orbites régulières, les points dessinent des courbes. Bleu : orbites chaotiques, les points couvrent toute la mer entre les îles.",
+  "conditions": "$H=\\frac12(p_x^2+p_y^2+x^2+y^2)+x^2y-\\frac13y^3$, énergie $\\frac18$, plan $x=0$, $p_x>0$ : $y$ en largeur, $p_y$ en hauteur. 420 orbites, 6 000 passages chacune, et les mêmes parcourues à l’envers.",
+  "fiche": "trajectoire-section-poincare",
+  "alt": "Une forme d’œuf bleue sur fond noir, percée d’îles sombres cerclées de courbes orange emboîtées.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "etoile-de-chats",
+  "theme": "Optique",
+  "titre": "Cinq états à la fois",
+  "texte": "Une impulsion laser traverse un milieu dont l’indice dépend de la puissance. À un instant précis, sa lumière est dans cinq états à la fois, les cinq taches orange. Entre elles, leurs interférences ; en bleu, les valeurs négatives, impossibles pour une lumière classique.",
+  "conditions": "Fonction de Wigner d’un état cohérent, $\\alpha=3{,}6$, dont la composante à $n$ photons a tourné de $\\frac{2\\pi}{5}n^2$ par effet Kerr. Sans pertes. En largeur et en hauteur, les deux quadratures. Clarté : puissance 0,6.",
+  "fiche": "mq-lumiere-etats",
+  "alt": "Cinq taches orange en pentagone, reliées par des franges orange et bleues ; au centre, une rosace pentagonale de fines rayures.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "etat-de-stark",
+  "theme": "Mathématiques",
+  "titre": "Hydrogène dans un champ électrique",
+  "texte": "Un champ électrique découpe l’onde de l’électron en paraboles, toutes de foyer le noyau, au centre des plus petites. Bleu et orange : signe de l’onde ; noir : aucune chance d’y trouver l’électron. Il penche d’un côté : l’atome est devenu un dipôle.",
+  "conditions": "État $n=18$, $n_1=13$, $n_2=4$, $m=0$, champ faible et horizontal. Coupe large de 82 nm. Clarté : $\\left(\\abs{\\psi}\\sqrt\\rho\\right)^{0{,}7}$, avec $\\rho$ la distance à l’axe.",
+  "fiche": "mq-stark",
+  "alt": "Un damier courbe bleu et orange, découpé par deux familles de paraboles noires, serré près d’un point à gauche et étalé vers la droite.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "laser-injecte-regimes",
+  "theme": "Optique",
+  "titre": "Verrouillé, oscillant ou chaotique",
+  "texte": "Chaque point est un laser à semi-conducteur qui reçoit la lumière d’un autre. Vers la droite, lumière plus forte ; vers le haut, fréquence injectée plus élevée. Bleu : verrouillé, il émet à la fréquence de l’autre. Brun : sa puissance oscille. Clair : chaos.",
+  "conditions": "Équations cinétiques réduites : $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$. Champ injecté de 0,03 à 1,36 ; désaccord de $-2{,}05$ à $2{,}35$ pulsations de relaxation. Clarté du chaos : exposant de Lyapounov. Même état de départ partout ; un autre changerait le régime d’environ 1 % des points.",
+  "fiche": "laser-equations-cinetiques",
+  "alt": "Une carte brune traversée d’un large coin bleu ; dans le brun, des îles claires feuilletées, en forme d’amande.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "sillage-de-kelvin",
+  "theme": "Mathématiques",
+  "titre": "Sillage de Kelvin",
+  "texte": "Un bateau avance vers la gauche, en eau profonde. Derrière lui, les vagues tiennent dans un angle de 39°, le même à toute vitesse selon la théorie de Kelvin, car un groupe de vagues avance deux fois moins vite que ses crêtes. Au milieu, des vagues en travers, distantes de $2\\pi U^2/g$.",
+  "conditions": "Vagues linéaires créées par une tache de pression qui avance à la vitesse $U$, faiblement amorties. Largeur : 13,5 fois $2\\pi U^2/g$. Clarté : pente de l’eau, éclairée de face et d’un peu de côté.",
+  "fiche": "vague-sillage",
+  "alt": "Sur une eau bleue, un V de vagues claires et sombres s’ouvre vers la droite, rempli de vagues transversales plus douces.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "anneau-d-einstein",
+  "theme": "Optique",
+  "titre": "Anneau d’Einstein",
+  "texte": "Une galaxie massive, en orange, courbe la lumière d’une galaxie bleue placée juste derrière elle. Les rayons la contournent de tous les côtés à la fois : on voit un anneau. Son diamètre et les distances donnent la masse qu’il entoure, matière noire comprise.",
+  "conditions": "Lentille isotherme elliptique, rapport d’axes 0,82 ; source décalée de 0,08 rayon d’Einstein. Déviation calculée rayon par rayon ; galaxies inventées, couleurs conventionnelles.",
+  "fiche": "relativite-generale-lentille",
+  "alt": "Un anneau bleu lumineux, fait de deux bras enroulés, autour d’un cœur orange ; de petites galaxies parsèment le fond sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "reseau-de-tourbillons",
+  "theme": "Mathématiques",
+  "titre": "Réseau de tourbillons",
+  "texte": "Un gaz d’atomes ultrafroid mis en rotation. Il ne peut pas tourner d’un bloc, comme l’eau d’un seau : sa rotation se partage en tourbillons tous identiques, les points noirs. Ils se repoussent et se rangent presque en triangles.",
+  "conditions": "Équation de Gross-Pitaevskii à deux dimensions, rotation à 0,95 fois la fréquence du piège, interaction 1 000, le plus bas en énergie de huit essais. Largeur : 22,6 $\\sqrt{\\hbar/(m\\omega)}$. Clarté : densité, puissance 0,8.",
+  "fiche": "stat-condensat-piege",
+  "alt": "Un disque lumineux, jaune au centre et violet au bord, percé d’environ quatre-vingt-dix points noirs régulièrement espacés.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "eventail-de-landau-zener",
+  "theme": "Mathématiques",
+  "titre": "Éventail de Landau-Zener",
+  "texte": "Un système à deux niveaux dont on balaie l’écart, aller et retour, sans fin. À chaque croisement il peut changer de niveau, et tous ses chemins interfèrent. Clair : il passe la moitié du temps dans l’autre niveau ; sombre : il reste. Chaque colonne : un photon absorbé de plus.",
+  "conditions": "Écart $\\varepsilon_0+A\\cos\\omega t$, couplage $0{,}8\\,\\hbar\\omega$. En largeur, $\\varepsilon_0$ de $-13{,}5$ à $13{,}5\\,\\hbar\\omega$ ; en hauteur, $A$ de 0 à $17\\,\\hbar\\omega$. Départ au sommet du balayage, moyenne sur un temps infini. Clarté : probabilité de 0 à ½, puissance 0,8.",
+  "fiche": "mq-landau-zener",
+  "alt": "Sur fond noir, des lames verticales blanches et bleues, étranglées à intervalles réguliers, ouvertes en éventail depuis le bas de l’image.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "foule-qui-se-synchronise",
+  "theme": "Mathématiques",
+  "titre": "Une foule qui se synchronise",
+  "texte": "Chaque ligne est un métronome, du plus rapide, en haut, au plus lent, en bas. Le temps va vers la droite ; la couleur est la phase. Partis ensemble, ils se décalent. Puis chacun suit un peu la moyenne : ceux du milieu finissent par battre d’accord, pas les extrêmes.",
+  "conditions": "Modèle de Kuramoto, fréquences gaussiennes d’écart type 1, lignes de 2,5 à $-2{,}5$, vues au rythme moyen. Couplage 1,9 à partir de $t=3{,}3$, au-dessus du seuil 1,6 ; durée 46.",
+  "fiche": "oscillateurs-couples",
+  "alt": "Des bandes courbes bleues, crème et orange, qui s’écartent d’une ligne centrale et s’effacent à droite dans un coin bleu presque uni.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "chat-de-schrodinger",
+  "theme": "Optique",
+  "titre": "Chat de Schrödinger",
+  "texte": "Une lumière dans deux états à la fois, comme le chat mort et vivant. Les deux taches sont les deux états. Entre elles, des franges orange, positives, et bleues, négatives : aucune probabilité ordinaire n’est négative, un simple mélange des deux n’a pas ces franges.",
+  "conditions": "Fonction de Wigner de $\\lvert\\alpha\\rangle+\\lvert-\\alpha\\rangle$, $\\alpha=3{,}2$, soit 10 photons en moyenne. En largeur et en hauteur, les deux quadratures du champ. Sans pertes. Clarté : racine carrée de la valeur absolue.",
+  "fiche": "mq-coherent",
+  "alt": "Deux taches rondes orange à gauche et à droite ; au milieu, une pile de franges horizontales orange et bleues.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "laser-et-son-echo",
+  "theme": "Optique",
+  "titre": "Un laser et son écho",
+  "texte": "Un miroir renvoie à un laser à semi-conducteur sa propre lumière, un peu plus tard. Sa puissance bat à deux rythmes à la fois : l’état ne repasse pas au même point, mais reste sur un tore, vu ici en projection. Clair : là où il passe le plus souvent.",
+  "conditions": "Équations de Lang et Kobayashi : $\\alpha=5$, taux de retour 0,006, retard et vie des porteurs de 1 000 durées de vie du photon, pompage réduit $10^{-3}$. En largeur, phase gagnée pendant le retard ; en hauteur, inversion. Clarté : puissance 0,42.",
+  "fiche": "laser-relaxation",
+  "alt": "Sur fond noir, une forme violette lisse, comme un coquillage translucide percé d’un trou, aux bords orange vif et aux deux pointes jaunes.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ }
+]

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "fibre-a-coeur-creux",
+  "theme": "Optique",
+  "titre": "Fibre à cœur creux",
+  "texte": "La lumière voyage dans l’air, au centre de la fibre. Cinq jeux de tubes de verre emboîtés, aux parois plus fines que la longueur d’onde, la renvoient vers l’axe. Perte à 1 550 nm : $0{,}091$ dB/km, contre $0{,}14$ pour la meilleure fibre à cœur de silice.",
+  "conditions": "Section vue au microscope électronique à balayage. Cœur de 29 µm de diamètre.",
+  "fiche": "fibre-attenuation",
+  "alt": "Section d’une fibre : un grand disque sombre bordé de verre clair, avec cinq groupes de trois anneaux fins emboîtés contre la paroi.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre",
+   "credit": "Marco Petrovich et al., Nature Photonics, 2025, figure 2a",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41566-025-01747-5",
+   "modification": "Panneau (a) seul, recadré et agrandi, sans la barre d’échelle"
+  }
+ },
+ {
+  "id": "resonateur-de-verre",
+  "theme": "Optique",
+  "titre": "Résonateur de verre",
+  "texte": "Un barreau de verre de 2,7 mm, éclairé par une fibre optique très amincie tendue contre lui. La lumière y entre par l’onde évanescente, puis court le long du bord par réflexion totale : plus de mille tours avant de perdre les deux tiers de son énergie.",
+  "conditions": "Photographie, laser rouge pour rendre le trajet visible. Mesures de l’article vers 1,55 µm, Q intrinsèque de 7·10⁷ ; nombre de tours calculé avec ces valeurs et n = 1,444.",
+  "fiche": "onde-em-reflexion-totale",
+  "alt": "Un cylindre de verre vu de biais, cerclé d’anneaux roses lumineux, touché par un fil de lumière rose qui traverse l’image.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Symmetry Breaking of Counter-Propagating Light in a Nonlinear Resonator",
+   "credit": "Leonardo Del Bino et al., Scientific Reports, 2017, figure 1f",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/srep43142",
+   "modification": "Panneau (f) seul, recadré et agrandi"
+  }
+ },
+ {
+  "id": "anneau-laser-nd-yag",
+  "theme": "Optique",
+  "titre": "Anneau laser",
+  "texte": "Un disque de cristal large de 30 µm, moins qu’un cheveu. La lumière laser en fait le tour, piégée au bord par réflexion totale ; le bord en diffuse un peu, en points brillants. En haut, une fibre très amincie apporte la pompe et emporte le laser. Le seuil : 5 µW de pompe.",
+  "conditions": "Photographie au microscope, cristal dopé au néodyme, émission vers 1 064 nm. Pompe de 15 mW à 810 nm, retirée par un filtre. Infrarouge : la couleur affichée n’est pas celle du laser.",
+  "fiche": "laser-seuil",
+  "alt": "Un anneau de lumière mauve sur fond noir, semé de points blancs très brillants.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Optically pumped Milliwatt Whispering-Gallery microcavity laser",
+   "credit": "Huiqi Li et al., Light: Science & Applications, 2023, figure 4b",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41377-023-01264-6",
+   "modification": "Panneau (b) seul, recadré et agrandi, sans la barre d’échelle"
+  }
+ },
+ {
+  "id": "lumiere-torsadee-plans",
+  "theme": "Optique",
+  "titre": "Trois coupes dans une lumière torsadée",
+  "texte": "Trois coupes dans la lumière qu’émet un anneau gravé sur une puce. À son niveau, un cercle net ; 30 µm plus loin, des taches. Deux ondes torsadées en sens contraires interfèrent, $l=4$ et $l=-4$ : $2\\abs{l}=8$ taches sur un tour.",
+  "conditions": "Images infrarouges mesurées. De haut en bas, plans à environ +30, 0 et −30 µm de l’anneau ; chaque cadre couvre 80 µm sur 100 µm.",
+  "fiche": "gaussien-laguerre",
+  "alt": "Trois plans superposés vus en perspective : un nuage de taches rouges, un anneau clair très net, puis deux anneaux découpés en taches.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Highly-twisted states of light from a high quality factor photonic crystal ring",
+   "credit": "Xiyuan Lu et al., Nature Communications, 2023, figure 2a",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41467-023-36589-8",
+   "modification": "Trois des cinq plans du panneau (a), recadrés et agrandis, sans les axes"
+  }
+ },
+ {
+  "id": "petales-de-lumiere",
+  "theme": "Optique",
+  "titre": "Pétales de lumière",
+  "texte": "Neuf figures calculées près d’un anneau qui émet de la lumière. Deux ondes torsadées en sens contraires y interfèrent et dessinent $2\\abs{l}$ pétales : aucun pour $l=0$, puis 2, 4, 6, 8, 10, 20, 30 et 40. L’entier $l$ compte les tours de phase autour de l’axe.",
+  "conditions": "Simulation par différences finies à trois dimensions, anneau de 12 µm de rayon, flux d’énergie vers le haut. De gauche à droite, puis de haut en bas : |l| = 0, 1, 2, 3, 4, 5, 10, 15, 20. Échelle des couleurs non donnée par l’article.",
+  "fiche": "gaussien-laguerre",
+  "alt": "Un anneau puis huit rosaces, rouges et jaunes sur fond sombre, avec de plus en plus de pétales.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Highly-twisted states of light from a high quality factor photonic crystal ring",
+   "credit": "Xiyuan Lu et al., Nature Communications, 2023, figure 3e",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41467-023-36589-8",
+   "modification": "Neuf vignettes du panneau (e), recadrées, disposées en carré et agrandies, sans leurs numéros"
+  }
+ },
+ {
+  "id": "rides-de-lumiere",
+  "theme": "Optique",
+  "titre": "Rides de lumière",
+  "texte": "Neuf ondulations calculées, loin d’un petit anneau qui émet de la lumière torsadée. Deux ondes s’y superposent ; leurs photons portent un moment cinétique $l\\,\\hbar$ ou $-l\\,\\hbar$. Leur interférence coupe chaque cercle en $2\\abs{l}$ arcs. Au centre de l’image, $l=0$ : des cercles entiers.",
+  "conditions": "Simulation par différences finies à trois dimensions, anneau de 5 µm de rayon, |E|² à 1 m. De gauche à droite, puis de haut en bas : l = 4, 3, 2, 1, 0, −1, −2, −3, −4. Échelle des couleurs non donnée par l’article.",
+  "fiche": "gaussien-laguerre",
+  "alt": "Neuf figures d’anneaux concentriques rouges et jaunes sur fond noir, entiers au centre, découpés en arcs sur les bords.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Highly-twisted states of light from a high quality factor photonic crystal ring",
+   "credit": "Xiyuan Lu et al., Nature Communications, 2023, figure 4e",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41467-023-36589-8",
+   "modification": "Neuf vignettes du panneau (e), recadrées, disposées en carré et agrandies, sans leurs numéros"
+  }
+ },
+ {
+  "id": "etats-lies-dans-le-continu",
+  "theme": "Optique",
+  "titre": "Résonances qui s’effacent",
+  "texte": "Un guide de lumière touche un anneau qui porte un défaut. En jaune, toute la lumière passe ; en bleu nuit, rien. Les fils noirs marquent des résonances très fines. Là où un fil s’interrompt, flèche blanche, la lumière piégée dans l’anneau ne peut plus en sortir.",
+  "conditions": "Calcul exact, un défaut, couplage v₀ = 0,3. En abscisse, ka de 0 à 3,5 : nombre d’onde fois rayon. En ordonnée, position du défaut, de 0 à 2π. Flèche des auteurs.",
+  "fiche": "cavite-duree-de-vie",
+  "alt": "Bandes verticales ondulées, jaunes et bleu nuit, parcourues par trois fils noirs sinueux et interrompus ; une flèche blanche montre une interruption.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Bound states in the continuum in whispering gallery resonators with pointlike impurities",
+   "credit": "M. A. Figueroa et al., Scientific Reports, 2024, figure 3",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41598-024-79094-8",
+   "modification": "Intérieur du graphique seul, sans axes ni échelle de couleur, agrandi"
+  }
+ },
+ {
+  "id": "puce-a-reseau-d-antennes",
+  "theme": "Optique",
+  "titre": "Soixante-quatre antennes à lumière",
+  "texte": "Dans le cadre rouge, une puce de silicium et ses 64 antennes, qui émettent la même lumière. Un retard réglé pour chacune dévie le faisceau commun, sans pièce mobile : 28° de balayage, pour un faisceau large de 0,25°. Les fils d’or portent les commandes.",
+  "conditions": "Photographie de la puce sur son circuit imprimé, barre de 1,5 mm, cadre ajouté par les auteurs. Longueur d’onde de 1 550 nm.",
+  "fiche": "reseau-eclairement",
+  "alt": "Une puce sombre entourée d’un cadre rouge, reliée par des fils d’or à des rangées de contacts dorés.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Review of Photonic Integrated Optical Phased Arrays for Space Optical Communication",
+   "credit": "Jingwen He et al., IEEE Access, 2020, figure 15",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1109/ACCESS.2020.3030627",
+   "modification": "Recadré et réduit"
+  }
+ },
+ {
+  "id": "guide-suspendu",
+  "theme": "Optique",
+  "titre": "Filtre suspendu",
+  "texte": "Une poutre de silicium suspendue dans l’air guide la lumière. Chaque dent, une tous les 725 nm, en renvoie un peu. Vers 1 530 nm, tous ces échos s’ajoutent : au bout de 1 mm, il passe moins d’un millionième de la lumière. Les longueurs d’onde voisines passent.",
+  "conditions": "Microscope électronique à balayage. Poutre large de 1,1 µm, épaisse de 500 nm. Résonance de Bragg d’ordre 3. Cotes des auteurs : creux de 3 µm, supports tous les 10,15 µm.",
+  "fiche": "fibre-reseau-bragg",
+  "alt": "Une fine poutre claire bordée de dents régulières traverse l’image en diagonale, tenue par des bras au-dessus d’un creux sombre.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Diffraction-less propagation beyond the sub-wavelength regime: a new type of nanophotonic waveguide",
+   "credit": "Carlos Alonso-Ramos et al., Scientific Reports, 2019, figure 3d",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41598-019-41810-0",
+   "modification": "Panneau (d) seul, recadré et agrandi, contraste renforcé"
+  }
+ },
+ {
+  "id": "microtore-deforme",
+  "theme": "Optique",
+  "titre": "Un anneau pas tout à fait rond",
+  "texte": "Un anneau de silice, déformé exprès : 5,6 % d’écart entre son plus petit et son plus grand diamètre. Le cercle en tirets sert de repère. Un laser à 1 550 nm y fait naître des raies de 450 à 2 008 nm ; la déformation les aide toutes à sortir de l’anneau.",
+  "conditions": "Microscope électronique à balayage, barre de 20 µm. Cercle ajouté par les auteurs.",
+  "fiche": "onl-quatre-ondes",
+  "alt": "Un anneau gris en relief, légèrement ovale, entouré d’un cercle en tirets orange.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Chaos-assisted two-octave-spanning microcombs",
+   "credit": "Hao-Jing Chen et al., Nature Communications, 2020, figure 1a",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/s41467-020-15914-5",
+   "modification": "Panneau (a) seul, recadré et agrandi, sans ses textes"
+  }
+ },
+ {
+  "id": "franges-du-demi-anneau",
+  "theme": "Optique",
+  "titre": "Franges d’un demi-anneau",
+  "texte": "Un laser en demi-anneau émet par ses deux bouts, distants d’environ 100 µm. Les deux lumières, nées dans la même cavité, sont cohérentes : elles interfèrent et tracent ces franges fines sur le capteur. Avec un seul bout, l’autre étant masqué, les franges disparaissent.",
+  "conditions": "Image d’un capteur placé devant le laser, demi-anneau de 100 µm de diamètre. Champ d’environ 118° sur 103°. Essai à un seul bout : sur un demi-anneau de 200 µm.",
+  "fiche": "interference-deux-sources",
+  "alt": "Des franges claires et sombres, fines et courbes, serrées à gauche et à droite sur fond noir.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Half-Ring Microlasers Based on InGaAs Quantum Well-Dots with High Material Gain",
+   "credit": "Fedor Zubov et al., Photonics, 2023, figure 5b",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.3390/photonics10030290",
+   "modification": "Panneau (b) seul, recadré et agrandi, sans les flèches"
+  }
+ },
+ {
+  "id": "marche-de-la-polarisation",
+  "theme": "Optique",
+  "titre": "Une polarisation qui dérive",
+  "texte": "Au bout d’une longue fibre, la polarisation de la lumière dérive au hasard. Chaque point de cette sphère, dite de Poincaré, est un état : circulaire aux pôles, rectiligne sur l’équateur. Partie du pôle nord, la polarisation a fait ici 3 000 pas.",
+  "conditions": "Simulation : marche au hasard de même loi dans toutes les directions, sans bruit. Axes s₁, s₂, s₃ : paramètres de Stokes.",
+  "fiche": "polarisation-poincare",
+  "alt": "Une sphère quadrillée sur fond noir, couverte d’un long trajet orange en zigzag, avec trois axes blancs.",
+  "source": {
+   "sorte": "publication",
+   "titre": "Polarization Drift Channel Model for Coherent Fibre-Optic Systems",
+   "credit": "Cristian B. Czegledi et al., Scientific Reports, 2016, figure 2c",
+   "licence": "CC BY 4.0",
+   "lien": "https://doi.org/10.1038/srep21217",
+   "modification": "Panneau (c) seul, recadré, couleurs inversées pour un fond noir"
+  }
+ }
+]

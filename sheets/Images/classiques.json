@@ -1,0 +1,322 @@
+[
+ {
+  "id": "cerfs-volants-de-penrose",
+  "theme": "Mathématiques",
+  "titre": "Cerfs-volants et fléchettes de Penrose",
+  "texte": "Deux tuiles couvrent le plan ; aucune translation ne redonne le pavage. Ici, une rotation de 72° autour du centre le redonne. Chaque tuile est faite de deux triangles isocèles identiques, aux côtés dans le rapport $\\varphi\\approx1{,}618$, le nombre d'or. Il faut aussi $\\varphi$ cerfs-volants pour une fléchette.",
+  "conditions": "Cinq cerfs-volants autour d'un point, subdivisés sept fois. Long côté sur petit côté : $\\varphi=\\frac{1+\\sqrt5}{2}$. Règle d'assemblage vérifiée à chaque sommet. Carreaux biseautés, éclairage calculé.",
+  "fiche": "",
+  "alt": "Carrelage de tuiles bleues et dorées, en étoiles et en décagones qui ne se répètent jamais régulièrement.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "toit-de-wieringa",
+  "theme": "Mathématiques",
+  "titre": "Le toit caché dans un pavage de Penrose",
+  "texte": "Vu d'en haut, ce toit plissé est un pavage de Penrose à deux losanges, un large et un étroit. Dans l'espace, tous les losanges sont égaux : leurs diagonales ont pour rapport $\\varphi$, le nombre d'or. Les sommets n'occupent que quatre hauteurs. C'est le toit de Wieringa.",
+  "conditions": "Dix triangles autour d'un point, subdivisés huit fois. Deux étages voisins sont séparés d'un demi-côté vu d'en haut. En orange, les losanges qui paraissent étroits d'en haut.",
+  "fiche": "",
+  "alt": "Relief plissé de losanges bleus et orange, tous de même forme, bordés d'un fil doré.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "arcs-de-conway",
+  "theme": "Mathématiques",
+  "titre": "Les arcs de Conway",
+  "texte": "Deux arcs de cercle sur chaque tuile d'un pavage de Penrose, qui coupent ses côtés selon le nombre d'or. Les tuiles bien assemblées raccordent les arcs. Toute courbe qui se ferme a la symétrie du pentagone : une rotation de 72° la redonne.",
+  "conditions": "Cerfs-volants et fléchettes, sept subdivisions. Petit côté 1, long côté $\\varphi$ ; rayons 1 et $1/\\varphi^2$ sur le cerf-volant. Symétrie contrôlée sur les 1 774 courbes fermées d'un pavage de huit subdivisions.",
+  "fiche": "",
+  "alt": "Anneaux et rosaces dorés entrelacés de courbes bleues, sur un carrelage sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "diffraction-quasicristal",
+  "theme": "Mathématiques",
+  "titre": "Diffraction d'un quasi-cristal",
+  "texte": "Figure de diffraction d'un pavage de Penrose : des taches nettes comme celles d'un cristal, mais dix fois répétées autour du centre. Aucun réseau périodique ne le permet. Dan Shechtman a vu cette symétrie en 1982 dans un alliage d'aluminium et de manganèse : Nobel de chimie 2011.",
+  "conditions": "Carré du module de la transformée de Fourier des sommets d'un pavage à losanges, fenêtre gaussienne d'écart type 50 côtés. Intensité à la puissance 0,3 ; taches sous $4\\cdot10^{-5}$ du centre effacées ; halo ajouté, plus large pour les taches fortes.",
+  "fiche": "solide-laue",
+  "alt": "Taches blanches et bleues sur fond noir, disposées en étoiles à dix branches autour d'une tache centrale.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "triangle-de-sierpinski",
+  "theme": "Mathématiques",
+  "titre": "Sierpinski dans le triangle de Pascal",
+  "texte": "Triangle de Pascal, 128 lignes. En clair, les coefficients impairs : ils dessinent le triangle de Sierpinski, de dimension $\\ln3/\\ln2\\approx1{,}58$. Plus une case est foncée, plus $\\binom nk$ contient de facteurs 2 : autant que de retenues en ajoutant $k$ et $n-k$ en base deux.",
+  "conditions": "$0\\leq k\\leq n\\leq127$ : 2 187 coefficients impairs sur 8 256. Teintes : exposant de 2, de 0 (clair) à 6 (foncé).",
+  "fiche": "denombrement-triangle-pascal",
+  "alt": "Grand triangle de pastilles bleues où les pastilles claires forment des triangles emboîtés.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "tetraedre-de-sierpinski",
+  "theme": "Mathématiques",
+  "titre": "Tétraèdre de Sierpinski",
+  "texte": "Un tétraèdre remplacé par quatre copies deux fois plus petites, une à chaque sommet, puis on recommence. À chaque étape le volume est divisé par 2 et l'aire totale ne change pas. Dimension : $\\ln4/\\ln2=2$, celle d'une surface.",
+  "conditions": "Six étapes, 4 096 petits tétraèdres. Éclairage calculé par lancer de rayons.",
+  "fiche": "",
+  "alt": "Pyramide ajourée orange et ivoire, percée de triangles de plus en plus petits, posée sur un sol bleu nuit.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "cardioide-de-revolution",
+  "theme": "Mathématiques",
+  "titre": "Cinq cardioïdes en pelures",
+  "texte": "Cinq cardioïdes emboîtées, tournées autour de leur axe, puis ouvertes. Toutes ont leur point de rebroussement au même endroit, au creux du haut. Cette forme décrit un micro cardioïde : sensible devant, sourd juste derrière lui, dans la direction du creux.",
+  "conditions": "$r=k\\,(1-\\cos\\theta)$, $\\theta$ compté depuis la verticale, $k=0{,}2$ ; $0{,}4$ ; $0{,}6$ ; $0{,}8$ ; $1$. Secteur de 124° retiré. Volume entier : $\\frac{8\\pi}{3}k^3$.",
+  "fiche": "surface-revolution",
+  "alt": "Coques rouges, orange et jaunes emboîtées en forme de pomme, ouvertes sur le devant.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "limacons-de-pascal",
+  "theme": "Mathématiques",
+  "titre": "Du cercle à la cardioïde",
+  "texte": "Limaçons $r=b+\\cos\\theta$, empilés de $b=0$, un cercle, en haut, à $b=2{,}4$ en bas. Tant que $b<1$, la courbe a une boucle intérieure. À $b=1$, la boucle se réduit à une pointe : la cardioïde, en jaune. Puis un creux, et plus rien au-delà de $b=2$. Nommés d'après Étienne Pascal, père de Blaise.",
+  "conditions": "25 courbes, $b$ de 0 à 2,4 par pas de 0,1. La hauteur ne sert qu'à les séparer.",
+  "fiche": "galerie-cardioide",
+  "alt": "Colline de courbes fermées bleues et blanches empilées, dont une jaune, en forme de cœur.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "triangle-de-penrose",
+  "theme": "Mathématiques",
+  "titre": "Triangle de Penrose, vu dans un miroir",
+  "texte": "Trois poutres à angle droit paraissent se refermer ; le miroir montre l'objet, ouvert. Chaque coin est possible, l'ensemble ne l'est pas : d'une poutre à la suivante on avance toujours vers l'œil, donc on ne revient pas au départ.",
+  "conditions": "Objet réel calculé, projection parallèle le long de la diagonale $(1\\,;1\\,;1)$ d'un cube : elle superpose les deux bouts. Le dernier bout est entaillé dans l'axe de visée.",
+  "fiche": "espace-projections-et-symetries",
+  "alt": "Triangle impossible fait de trois poutres, à côté d'un miroir où les poutres ne se touchent plus.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "escalier-de-penrose",
+  "theme": "Mathématiques",
+  "titre": "Escalier de Penrose",
+  "texte": "Quatorze marches : les pions montent toujours, et reviennent au départ. Chaque marche est plus haute que la précédente, ce qu'aucune boucle ne permet. Le bâtiment calculé est ouvert au fond : la quinzième marche serait plus haute et plus proche de l'œil, juste devant la première.",
+  "conditions": "Côtés de 5, 4, 3 et 2 marches, chacune haute de $\\frac17$ de sa largeur. Projection parallèle le long de la diagonale $(1\\,;1\\,;1)$. Dessin publié par Lionel et Roger Penrose en 1958.",
+  "fiche": "",
+  "alt": "Tour orange coiffée d'un escalier clair qui tourne sans fin, avec des pions bleus.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "cube-impossible",
+  "theme": "Mathématiques",
+  "titre": "Cube impossible",
+  "texte": "À gauche, une barre de la face arrière passe devant la face avant ; à droite, une autre passe derrière. Or, dans un cube, la face avant est tout entière plus proche de l'œil. Chaque croisement se comprend seul, les deux ensemble se contredisent.",
+  "conditions": "Objet réel calculé : la barre avant du haut est sciée dans l'axe de visée, juste là où l'on voit le montant arrière. Projection parallèle, douze barres d'épaisseur 0,15 côté.",
+  "fiche": "",
+  "alt": "Cube fait de barres, blanches devant et orange derrière, dont un montant arrière passe devant une barre avant.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "collision-de-protons",
+  "theme": "Mathématiques",
+  "titre": "Collision de protons, simulée",
+  "texte": "Simulation simplifiée, pas une mesure du CERN. Les faisceaux arrivent perpendiculairement à l'image. Le champ magnétique courbe les particules chargées : rayon $r=\\frac{p_T}{0{,}3\\,B}$, en m, GeV/c et T. Les moins énergiques s'enroulent, deux jets filent en jaune, deux muons traversent tout.",
+  "conditions": "Tirage au sort : 280 hadrons, de charge $\\pm e$, de huit collisions simultanées. $p_T$ : quantité de mouvement perpendiculaire au faisceau, du violet (faible) au jaune. $B=4$ T, détecteur de traces de 1,2 m de rayon, perte de 30 MeV par mètre ; un boson Z donne les deux muons, de $p_T$ 185 et 11 GeV/c. Barres : énergie reçue par les calorimètres, échelle logarithmique ; ils ne couvrent que les directions à plus de 28° du faisceau.",
+  "fiche": "particule-chargee-cyclotron",
+  "alt": "Gerbe de trajectoires violettes et jaunes dans un disque, entourée de barres bleues et orange et traversée par un trait blanc.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "collision-vue-de-biais",
+  "theme": "Mathématiques",
+  "titre": "La même collision, de biais",
+  "texte": "Simulation simplifiée, pas une mesure du CERN. Le champ magnétique, parallèle au faisceau, ne change pas la vitesse le long de l'axe : une particule chargée peu énergique s'enroule en hélice et sort par un bout du cylindre. Les blocs marquent les cellules des calorimètres qui ont reçu de l'énergie.",
+  "conditions": "Même tirage que la vue de face : $B=4$ T parallèle au faisceau, cylindre de 1,2 m de rayon et 5,6 m de long. Blocs bleus : premier calorimètre, qui arrête les photons ; orange : second, qui arrête les hadrons ; longueur logarithmique, cellules de plus de 2,5 GeV, à plus de 28° du faisceau.",
+  "fiche": "particule-chargee-cyclotron",
+  "alt": "Cylindre en fil de fer rempli de spirales violettes et de traits jaunes, entouré de blocs bleus et orange.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "attracteur-de-thomas",
+  "theme": "Mathématiques",
+  "titre": "Attracteur de Thomas",
+  "texte": "Une seule trajectoire, regardée le long de l'axe $x=y=z$ : échanger $x$, $y$ et $z$ en rond redonne l'équation. Le frottement $b$ la retient, le sinus la relance. Deux départs voisins s'écartent d'un facteur 10 toutes les 47 unités de temps : c'est le chaos.",
+  "conditions": "$x'=\\sin y-b\\,x$, $y'=\\sin z-b\\,y$, $z'=\\sin x-b\\,z$, $b=0{,}185$. Exposant de Lyapounov calculé : 0,05. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
+  "fiche": "nonlineaire-exposant-lyapounov",
+  "alt": "Fleur à six pétales de filaments violets et bleus autour d'un cœur orange en spirale.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "attracteur-de-halvorsen",
+  "theme": "Mathématiques",
+  "titre": "Attracteur de Halvorsen",
+  "texte": "Une seule trajectoire, vue le long de l'axe $x=y=z$, d'où la symétrie d'ordre 3. Les volumes se contractent, mais l'écart entre deux départs voisins décuple toutes les 3,4 unités de temps. Étiré puis replié sans fin, le trajet reste borné et ne se répète pas.",
+  "conditions": "$x'=-a\\,x-4y-4z-y^2$, puis les deux équations obtenues en permutant $x\\to y\\to z\\to x$ ; $a=1{,}4$. Exposant de Lyapounov calculé : 0,68. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
+  "fiche": "trajectoire-volume",
+  "alt": "Trois boucles torsadées bleues et rouges, disposées en triangle autour d'un vide.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "attracteur-d-aizawa",
+  "theme": "Mathématiques",
+  "titre": "Attracteur dit d'Aizawa",
+  "texte": "La trajectoire monte en vrille dans l'axe, ressort au sommet, redescend en spirale le long d'une sphère, puis recommence, jamais au même endroit. Deux départs voisins s'écartent d'un facteur 10 toutes les 24 unités de temps.",
+  "conditions": "$x'=(z-b)x-d\\,y$, $y'=d\\,x+(z-b)y$, $z'=c+a\\,z-\\frac{z^3}{3}-(x^2+y^2)(1+e\\,z)+f\\,z\\,x^3$ ; $a=0{,}95$, $b=0{,}7$, $c=0{,}6$, $d=3{,}5$, $e=0{,}25$, $f=0{,}1$. Exposant de Lyapounov calculé : 0,095. Équations de William Langford, 1984 ; le nom d'Aizawa leur est resté. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
+  "fiche": "nonlineaire-exposant-lyapounov",
+  "alt": "Sphère de filaments rouges et violets traversée par une colonne bleue en vrille.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "attracteur-de-de-jong",
+  "theme": "Mathématiques",
+  "titre": "Attracteur de Peter de Jong",
+  "texte": "Un point saute dans le plan, toujours par la même formule. Après 250 millions de sauts, les endroits les plus visités brillent. Presque tous les départs donnent la même figure. Mais deux points voisins s'écartent d'un facteur 10 en cinq sauts environ.",
+  "conditions": "$x\\to\\sin(a\\,y)-\\cos(b\\,x)$, $y\\to\\sin(c\\,x)-\\cos(d\\,y)$ ; $a=1{,}4$, $b=-2{,}3$, $c=2{,}4$, $d=-2{,}1$. Exposant de Lyapounov calculé : 0,49 par saut. Clarté : visites, échelle logarithmique ; couleur : longueur du saut.",
+  "fiche": "nonlineaire-exposant-lyapounov",
+  "alt": "Voiles lumineux orange, violets et bleus, plissés en forme de cœur.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "paraboloide-hyperbolique",
+  "theme": "Mathématiques",
+  "titre": "Une selle faite de droites",
+  "texte": "Des fils tendus, tous droits, et pourtant une surface courbe : le paraboloïde hyperbolique $z=k\\,xy$. Deux droites passent par chaque point, une de chaque famille. Des toits minces en béton ont cette forme, car on les coffre avec des planches droites.",
+  "conditions": "$z=0{,}95\\,xy$ sur le carré $\\abs x\\leq1$, $\\abs y\\leq1$ ; 31 fils par famille. Courbure de Gauss négative partout.",
+  "fiche": "surface-reglee",
+  "alt": "Filet de fils bleus et dorés tendu entre quatre barres blanches, en forme de selle.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "conoide-de-plucker",
+  "theme": "Mathématiques",
+  "titre": "Conoïde de Plücker",
+  "texte": "Un fil horizontal tourne autour d'un axe vertical ; à chaque tour, il monte et descend deux fois. La surface qu'il balaie est réglée, mais on ne peut pas la mettre à plat sans l'étirer. En mécanique, elle porte les axes de toutes les combinaisons de deux torseurs.",
+  "conditions": "$z=0{,}62\\,\\sin2\\theta$, soit $z\\,(x^2+y^2)=1{,}24\\,xy$ ; 120 fils de longueur 2.",
+  "fiche": "surface-reglee",
+  "alt": "Éventail de fils bleus et dorés qui ondule autour d'une tige verticale, bordé d'un fil d'acier.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "tangentes-d-une-helice",
+  "theme": "Mathématiques",
+  "titre": "Les tangentes d'une hélice",
+  "texte": "En chaque point d'une hélice, un fil suit la tangente. Ces 200 droites forment une surface développable : elle se déroule à plat sans s'étirer, car le plan tangent reste le même le long de chaque fil. C'est la forme du flanc d'une dent d'engrenage hélicoïdal.",
+  "conditions": "Hélice de rayon 0,55, de pas 1,04, sur 2,1 tours ; fils de longueur 1,75, d'un seul côté. Courbure de Gauss nulle.",
+  "fiche": "surface-reglee",
+  "alt": "Deux tours d'un escalier en colimaçon fait de fils bleus et orange tangents à une hélice dorée.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  }
+ }
+]

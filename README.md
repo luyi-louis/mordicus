@@ -8,6 +8,7 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 
 - **4 123 fiches**, 12 304 formules, 2 312 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
 - **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 673 exercices, quinze chapitres, dont sept d'optique.
+- **Une image ou une équation par jour**, à l'ouverture : optique, maths, physique. 154 images, presque toutes calculées par les programmes de [`sheets/outils/images`](sheets/outils/images), et 36 équations. Le thème se choisit, et cela se coupe.
 - **Pour les profs et les khôlleurs** : des questions de cours tirées au sort, par niveau et par chapitre, à imprimer avec leur corrigé.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
 - **Un livre** : les mêmes fiches en PDF, classées par matière puis par niveau, avec sommaire et index. À télécharger dans [Releases](https://github.com/luyi-louis/mordicus/releases), avec l'application.
@@ -22,7 +23,7 @@ Quand j'étais en classe préparatoire, j'aurais aimé que beaucoup plus d'outil
 
 **Les formules n'ont pas toutes été vérifiées une à une. Des erreurs peuvent subsister.**
 
-- 783 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 276 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
+- 790 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 333 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
 - Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'IA. Mon domaine est l'optique, et je n'ai relu qu'une partie des fiches.
 
 Avant un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.
@@ -47,6 +48,7 @@ Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `pyth
 | `sheets/Fiches`, `sheets/Figures` | les fiches et les dessins, en LaTeX : la seule source du contenu |
 | `sheets/Settings` | la mise en page des fiches et du livre, les styles des dessins |
 | `sheets/Exercices` | les exercices, les écoles, les répliques |
+| `sheets/Images`, `sheets/outils/images` | les images et les équations du jour, et les programmes qui les calculent |
 | `src` | la page de l'application |
 | `android` | l'enveloppe Android, sans aucune permission |
 | `tools`, `tests` | construction et essais |
@@ -58,5 +60,7 @@ Mordicus a été monté avec des agents de code, selon un manuel que j'ai écrit
 ## Licence
 
 L'application, les fiches, le livre et les dessins sont sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
+
+Exception : 12 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et sous chaque image dans l'application.
 
 Les écoles citées par le concours le sont pour rire ; aucune n'est liée à ce projet.
