@@ -1,0 +1,18 @@
+% Sans couvercle : exponentielle ajustée, écarts dessous ; barres d'un écart-type, 0,3 °C
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-two-method-guides.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=90, ymin=20, ymax=90, xtick={0,30,60,90}, ytick={20,40,60,80}, minor x tick num=2, minor y tick num=3, name=haut, xticklabels={}, ylabel={Température [$^\circ$C]}, title={\small sans couvercle}, title style={yshift=-2mm}]
+    \addplot[only marks, mark=*, mark size=1.5pt, okbleu] coordinates {(0,82.0) (2,77.9) (4,74.0) (6,70.3) (9,66.2) (12,62.1) (16,57.4) (20,53.3) (25,49.2) (30,46.1) (40,40.3) (50,35.6) (60,32.3) (75,28.2) (90,25.7)};
+    \addplot[thick, okbleu, domain=0:90, samples=60, forget plot] {21+59.54*exp(-x/34.273)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(haut.south west)}, anchor=north west, yshift=-3mm, height=1.6cm, xmin=0, xmax=90, ymin=-2, ymax=2, xtick={0,30,60,90}, ytick={-2,-1,0,1,2}, yticklabels={$-2$,,$0$,,$2$}, minor x tick num=2, minor y tick num=1, xlabel={Temps [min]}, ylabel={Écart [$^\circ$C]}]
+    \addplot[thick, black, domain=0:90, samples=2] {0};
+    \addplot[only marks, mark=*, mark size=1.5pt, okbleu, error bars/.cd, y dir=both, y explicit] coordinates {(0,1.46) +- (0,0.3) (2,0.74) +- (0,0.3) (4,0.02) +- (0,0.3) (6,-0.68) +- (0,0.3) (9,-0.59) +- (0,0.3) (12,-0.85) +- (0,0.3) (16,-0.93) +- (0,0.3) (20,-0.92) +- (0,0.3) (25,-0.51) +- (0,0.3) (30,0.29) +- (0,0.3) (40,0.77) +- (0,0.3) (50,0.76) +- (0,0.3) (60,0.96) +- (0,0.3) (75,0.53) +- (0,0.3) (90,0.39) +- (0,0.3)};
+  \end{axis}
+\end{tikzpicture}

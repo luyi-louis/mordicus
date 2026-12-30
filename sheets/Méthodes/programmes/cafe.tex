@@ -1,0 +1,29 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{cmbright}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+\pgfplotsset{technique/.style={
+  scale only axis, width=8cm, height=4.94cm, axis lines=box,
+  grid=both, tick align=inside,
+  major grid style={black!40, line width=0.45pt},
+  minor grid style={black!15, line width=0.3pt},
+  label style={font=\small\bfseries}, tick label style={font=\small},
+  legend style={draw=black!18, font=\footnotesize},
+  legend cell align=left, /pgf/number format/use comma}}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[technique, xmin=0, xmax=90, ymin=20, ymax=90,
+      xtick={0,15,...,90}, ytick={20,30,...,90},
+      minor x tick num=2, minor y tick num=1,
+      xlabel={Temps [min]}, ylabel={Température [$^\circ$C]}]
+    \addplot[only marks, mark=*, okbleu, mark size=1.5pt]
+      table[x index=0, y index=1] {cafe.txt};
+    \addplot[only marks, mark=square*, okverm, mark size=1.5pt]
+      table[x index=0, y index=2] {cafe.txt};
+    \addplot[thick, okbleu, domain=0:90, samples=60] {21+59.54*exp(-x/34.27)};
+    \addplot[thick, dashed, okverm, domain=0:90, samples=60]
+      {21+60.70*exp(-x/60.01)};
+    \legend{sans couvercle, avec couvercle}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

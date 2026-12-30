@@ -12,6 +12,7 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 - **Pour les profs et les khôlleurs** : des questions de cours tirées au sort, par niveau et par chapitre, à imprimer avec leur corrigé.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
 - **Un livre** : les mêmes fiches en PDF, classées par matière puis par niveau, avec sommaire et index. À télécharger dans [Releases](https://github.com/luyi-louis/mordicus/releases), avec l'application.
+- **Deux guides de méthode** : *Faire un graphe* et *Écrire un rapport*, une même expérience suivie de la mesure au rapport terminé. Sources et programmes : `sheets/Méthodes`.
 - **Un guide, *Confessions d'un taupin*** : ce qu'est une classe préparatoire, les concours, les écoles, vus de l'intérieur. [Télécharger le PDF](https://github.com/luyi-louis/mordicus/releases/latest/download/Confessions-d-un-taupin.pdf), gratuit. Il n'est pas sous licence Apache : tous droits réservés, lecture et téléchargement libres.
 - **Tous les dessins en LaTeX** (TikZ), un fichier par dessin, dans [`sheets/Figures`](sheets/Figures). Ils peuvent être repris et modifiés, y compris dans un cadre commercial, à condition de joindre la licence. Ils sont aussi réunis, avec d'autres dessins d'optique et d'électronique, dans une banque à part : [tikz-drawing-bank](https://github.com/luyi-louis/tikz-drawing-bank).
 
@@ -41,11 +42,12 @@ GRADLE_FLAGS= tools/build-android.sh   # la première fois, Gradle télécharge 
 tools/build-android.sh                 # ensuite
 ```
 
-Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `python3 -B sheets/outils/compiler.py --livre`. Un chapitre seul : son fichier `.tex` à la place de `--livre`. Résultat dans `sheets/pdf/`, un dossier par matière.
+Le premier passage dessine plus de 2 000 figures : il est long. Le livre : `python3 -B sheets/outils/compiler.py --livre`. Les deux guides : `--methodes`. Un chapitre seul : son fichier `.tex` à la place de `--livre`. Résultat dans `sheets/pdf/`, un dossier par matière.
 
 | Dossier | Contenu |
 |---|---|
 | `sheets/Fiches`, `sheets/Figures` | les fiches et les dessins, en LaTeX : la seule source du contenu |
+| `sheets/Méthodes` | les deux guides de méthode, leurs mesures et leurs programmes |
 | `sheets/Settings` | la mise en page des fiches et du livre, les styles des dessins |
 | `sheets/Exercices` | les exercices, les écoles, les répliques |
 | `sheets/Images`, `sheets/outils/images` | les images et les équations du jour, et les programmes qui les calculent |

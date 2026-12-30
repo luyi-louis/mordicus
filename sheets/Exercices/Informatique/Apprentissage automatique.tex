@@ -147,3 +147,113 @@
   \faux{Il est trop sévère.}{Le choix du maximum ne peut que l'embellir.}
   \faux{Il ne veut rien dire, quel que soit le nombre de données.}{Avec beaucoup de données d'essai, l'embellissement devient petit.}
 \end{exercice}
+
+% ---------- 30 décembre 2026, quatorze heures : les chapitres demandés ce jour-là
+\begin{exercice}{ml-chaine}{1}{phrase}
+  \enonce{Avant de choisir un modèle, que fait-on d'abord ?}
+  \juste{On écrit la question et la mesure du succès, puis on regarde les données.}
+  \faux{On lance le plus gros réseau de neurones disponible.}{Sans point de comparaison, on ne saura pas s'il vaut mieux qu'une moyenne.}
+  \faux{On mélange les données d'essai avec les autres pour en avoir plus.}{L'essai ne sert qu'une fois, à la fin. Mélangé, il ne mesure plus rien.}
+  \faux{On règle les paramètres jusqu'à zéro erreur sur l'apprentissage.}{Zéro erreur là, c'est souvent du par cœur.}
+\end{exercice}
+\begin{exercice}{ml-familles-regression}{1}{phrase}
+  \enonce{On veut prédire une réponse par oui ou non. Quelle régression ?}
+  \juste{La régression logistique.}
+  \faux{La régression linéaire.}{Elle rend n'importe quel nombre, $-3$ ou $12$, pas une probabilité.}
+  \faux{La régression polynomiale.}{Toujours un nombre sans borne, avec des bosses en plus.}
+  \faux{La régression de Poisson.}{Elle est faite pour un comptage : $0$, $1$, $2$, $3$.}
+\end{exercice}
+\begin{exercice}{ml-familles-regression}{1}{trou}
+  \enonce{Régression linéaire à $d$ variables, avec un terme constant $w_0$ : on cherche les poids qui minimisent la somme des carrés des écarts. Écrire la prédiction.}
+  \formule{\hat y=\trou}
+  \juste{w_0+\displaystyle\sum_{j=1}^{d}w_j\,x_j}
+  \faux{w_0\displaystyle\prod_{j=1}^{d}x_j^{w_j}}{Une loi de puissances. Linéaire seulement après avoir pris le logarithme.}
+  \faux{\displaystyle\sum_{j=1}^{d}w_j\,x_j}{Sans $w_0$, la prédiction passe de force par l'origine.}
+  \faux{w_0+\displaystyle\sum_{j=1}^{d}x_j^{w_j}}{Les poids multiplient les variables, ils n'en sont pas les exposants.}
+\end{exercice}
+\begin{exercice}{ml-lire-regression}{2}{sens}
+  \enonce{On ajoute une variable tirée au hasard à une régression linéaire. Sur les données d'apprentissage, que devient $R^2$ ?}
+  \juste{Il ne baisse jamais, et monte presque toujours un peu.}
+  \faux{Il baisse, puisque la variable est inutile.}{Les moindres carrés peuvent toujours lui donner un poids nul : ils ne feront pas pire.}
+  \faux{Il ne change pas du tout.}{Il faudrait que la variable ne ressemble en rien aux écarts. Le hasard ressemble toujours un peu.}
+  \faux{Il devient négatif.}{Pas sur les données qui ont servi au réglage.}
+\end{exercice}
+\begin{exercice}{ml-lire-regression}{2}{phrase}
+  \enonce{Deux variables disent presque la même chose : la même longueur, mesurée deux fois, à un écart infime près. Régression sans pénalité. Que deviennent leurs poids ?}
+  \juste{Le plus souvent énormes, de signes contraires, et sans signification.}
+  \faux{Égaux, chacun prend la moitié.}{C'est ce que donnerait une pénalité sur les poids. Sans elle, seule leur somme est fixée.}
+  \faux{Nuls tous les deux.}{La somme des deux garde tout l'effet.}
+  \faux{Inchangés.}{Le système est presque singulier : un rien les fait bouger.}
+\end{exercice}
+\begin{exercice}{ml-svm}{2}{phrase}
+  \enonce{Machine à vecteurs de support, classes séparables. Quels points fixent la frontière ?}
+  \juste{Seulement ceux qui sont sur le bord de la marge.}
+  \faux{Tous, à égalité.}{Ce serait plutôt l'analyse discriminante : elle utilise les moyennes et l'étalement de toutes les données.}
+  \faux{Les plus éloignés de la frontière.}{On peut les enlever sans rien changer.}
+  \faux{Le centre de chaque classe.}{C'est le classement par le centre le plus proche.}
+\end{exercice}
+\begin{exercice}{ml-svm}{2}{trou}
+  \enonce{Frontière $w\cdot x+b=0$, bords $w\cdot x+b=\pm1$. Largeur de la marge.}
+  \formule{\ell=\trou}
+  \juste{\dfrac{2}{\norme w}}
+  \faux{\dfrac{1}{\norme w}}{C'est la distance d'un seul bord à la frontière.}
+  \faux{2\,\norme w}{Des poids plus grands resserrent la marge.}
+  \faux{\dfrac{2}{\norme w^2}}{Un carré de trop : la distance d'un point à un plan divise par la norme.}
+\end{exercice}
+\begin{exercice}{ml-noyaux}{3}{phrase}
+  \enonce{À quoi sert l'astuce du noyau ?}
+  \juste{À séparer par un plan dans un espace plus grand, sans jamais calculer les coordonnées dans cet espace.}
+  \faux{À réduire le nombre de variables.}{C'est le contraire : elle en ajoute, parfois une infinité.}
+  \faux{À enlever les exemples inutiles.}{Ce tri vient de la marge, pas du noyau.}
+  \faux{À accélérer le calcul quand il y a des millions d'exemples.}{Il faut une valeur par paire d'exemples : c'est ce qui la rend lente.}
+\end{exercice}
+\begin{exercice}{ml-impurete}{1}{phrase}
+  \enonce{Un nœud d'arbre de décision ne contient que des exemples de la même classe. Son indice de Gini ?}
+  \juste{$0$}
+  \faux{$1$}{Jamais atteint : l'indice reste sous $1$, et plus il est grand, plus c'est mélangé.}
+  \faux{$\frac12$}{Deux classes à égalité : le pire nœud, à deux classes.}
+  \faux{Il dépend du nombre d'exemples.}{Il ne dépend que des proportions.}
+\end{exercice}
+\begin{exercice}{ml-foret}{2}{sens}
+  \enonce{Une forêt aléatoire passe de cent à mille arbres. Que risque-t-on ?}
+  \juste{Rien que du temps de calcul : l'erreur se stabilise.}
+  \faux{Un surapprentissage, comme avec un arbre plus profond.}{Ajouter un arbre à une moyenne ne la rend pas plus sensible aux données.}
+  \faux{Une erreur qui remonte après un minimum.}{C'est ce qui guette le boosting, où chaque arbre corrige les précédents.}
+  \faux{Des arbres de moins en moins profonds.}{Leur profondeur ne dépend pas de leur nombre.}
+\end{exercice}
+\begin{exercice}{ml-foret}{3}{sens}
+  \enonce{Pourquoi une forêt ne montre-t-elle à chaque nœud qu'une partie des variables ?}
+  \juste{Pour que les arbres se trompent moins ensemble : moyenner des erreurs semblables ne gagne rien.}
+  \faux{Pour que chaque arbre soit meilleur.}{Chacun est un peu moins bon ; c'est leur moyenne qui gagne.}
+  \faux{Pour pouvoir se passer de données d'essai.}{Ce sont les exemples non tirés qui permettent cela.}
+  \faux{Pour rendre le modèle plus facile à expliquer.}{C'est le contraire : cinq cents arbres ne se lisent plus.}
+\end{exercice}
+\begin{exercice}{ml-bayes-naif}{2}{sens}
+  \enonce{Un filtre à courriels de type « Bayes naïf » multiplie les fréquences des mots. Un mot du message n'a jamais été vu parmi les indésirables. Que faire ?}
+  \juste{Ajouter un à tous les comptes : sinon ce seul zéro annule tout le produit.}
+  \faux{Rien : le message n'est pas indésirable.}{Il suffirait d'un mot rare pour passer tous les filtres.}
+  \faux{Remplacer le produit par une somme de fréquences.}{Ce ne serait plus une probabilité. On additionne bien les logarithmes, mais celui de zéro n'existe pas.}
+  \faux{Apprendre plus longtemps sur les mêmes messages.}{Il compte des mots : recompter donne les mêmes nombres.}
+\end{exercice}
+\begin{exercice}{ml-roc}{2}{phrase}
+  \enonce{Un classifieur a une aire sous la courbe ROC de $0{,}5$. Que vaut-il ?}
+  \juste{Rien de mieux qu'une pièce de monnaie.}
+  \faux{Il a raison une fois sur deux, ce qui est honorable.}{Il note un cas positif plus haut qu'un négatif une fois sur deux : c'est le hasard.}
+  \faux{Il est parfait.}{Il faudrait une aire de $1$.}
+  \faux{Il se trompe toujours.}{Une aire de $0$ : il suffirait alors d'inverser ses réponses.}
+\end{exercice}
+\begin{exercice}{ml-bootstrap}{2}{ordre}
+  \enonce{On tire $n$ exemples parmi $n$, avec remise, $n$ grand. Part des exemples jamais tirés.}
+  \juste{37\ \%}
+  \faux{3{,}7\ \%}{Dix fois trop peu : chaque exemple échappe à un tirage avec la probabilité $1-\frac1n$, et cela $n$ fois.}
+  \faux{0{,}37\ \%}{Ce serait vrai après $5{,}6\,n$ tirages.}
+  \faux{0\ \%}{Seulement sans remise.}
+  \memo{$\left(1-\frac1n\right)^n\to\e^{-1}\approx0{,}37$.}
+\end{exercice}
+\begin{exercice}{ml-lda}{3}{phrase}
+  \enonce{Analyse en composantes principales ou analyse discriminante : laquelle regarde les classes ?}
+  \juste{L'analyse discriminante ; l'autre ne connaît que l'étalement des points.}
+  \faux{L'analyse en composantes principales.}{Elle travaille sans étiquettes : sa première direction peut mélanger les classes.}
+  \faux{Les deux.}{Une seule reçoit les étiquettes.}
+  \faux{Aucune des deux.}{L'une d'elles écarte les moyennes des classes : il faut bien les connaître.}
+\end{exercice}

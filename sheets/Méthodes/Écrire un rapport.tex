@@ -1,0 +1,228 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+% couverture : Écrire\\un rapport
+% sujet : La méthode, pas à pas
+% objet : Guide de méthode, des notes au rapport relu
+\Page{Avertissement}\label{avertissement}
+\Point{Ce que c'est} Une méthode, en onze étapes, pour passer d'un cahier de notes à un rapport. Un seul exemple, du début à la fin : deux tasses d'eau chaude, l'une avec un couvercle. Le rapport terminé est à la fin du guide.
+\Point{Pour qui} Étudiants de licence et de classe préparatoire : compte rendu de travaux pratiques, rapport de projet ou de stage. L'ordre des étapes vaut aussi pour un article.
+\Point{Les mesures} Elles sont fabriquées : calculées par un bilan de chaleur, puis brouillées par un bruit tiré au sort. Elles sont traitées ensuite comme de vraies mesures.
+\Point{Origine} Ce guide a été écrit à la demande de l'auteur, sur ses règles, par une intelligence artificielle générative, Claude, d'Anthropic. Les valeurs ont été calculées. Des erreurs peuvent subsister ; les corrections sont bienvenues à l'adresse \url{\livreadresse}, rubrique «~Issues~».
+\Point{Et avant} Le guide voisin, \emph{Faire un graphe}, part des mêmes mesures et construit la figure principale du rapport.
+\Sommaire
+
+\Page{Des notes au rapport}
+Un rapport répond à une question, pour quelqu'un qui n'était pas là. Il ne raconte pas ce que l'on a fait dans l'ordre où on l'a fait.
+
+On ne l'écrit pas non plus dans l'ordre où il se lit. On part de ce qui est sûr, les figures, et l'on s'en éloigne pas à pas : figure~\ref{r:ordre}.
+\Fig{r:ordre}{Les parties d'un rapport. À gauche, l'ordre de lecture ; à droite, l'ordre d'écriture.}{\Graphe{Méthode/ordre}}
+\Point{Pourquoi cet ordre} Les résultats ne dépendent de rien d'autre que des mesures. La discussion a besoin des résultats, la conclusion a besoin de la discussion. L'introduction annonce tout cela : il faut l'avoir écrit. Le résumé vient en dernier, et sera lu en premier.
+\Point{Commencer le jour même} Le soir de la mesure : les figures, leurs légendes, et une phrase par figure. Le reste peut attendre ; cela, non.
+
+\Etape{La question}
+\Point{Une phrase, avec un point d'interrogation} «~Un couvercle garde-t-il le café chaud, et par quel moyen ?~» On peut y répondre par oui ou par non, ou par un nombre. «~Étude du refroidissement d'une tasse~» n'est pas une question : on ne saura jamais si elle est terminée.
+\Point{Un lecteur} Un camarade de la même année, absent ce jour-là. Il connaît le cours, pas le montage. Tout ce qu'il demanderait doit s'y trouver ; tout ce qu'il sait déjà peut s'enlever.
+\Point{Une réponse} L'écrire tout de suite, même provisoire :
+\begin{quote}«~Oui. Au bout d'une heure, l'eau est à \vTAvecSoixante\ $^\circ$C au lieu de \vTSansSoixante\ $^\circ$C. Le couvercle arrête la vapeur, qui emportait la moitié de la chaleur au début.~»\end{quote}
+Tout ce qui ne mène pas de la question à cette réponse ira en annexe, ou à la corbeille.
+\Retenir{Une question, une réponse. Le rapport est le chemin entre les deux.}
+
+\Etape{Les notes}
+\Point{Le cahier} On y écrit pendant la mesure, pas après. Voici la page du jour :
+\par\vspace{1mm}{\setlength{\fboxsep}{4mm}\noindent\fcolorbox{black!30}{white}{\begin{minipage}{\dimexpr\linewidth-9mm}\itshape\setlength{\parskip}{.35em}
+14 h 05. Pièce : $21{,}0\ ^\circ$C, loin de la fenêtre. Encore $21{,}0$ à la fin.\par
+2 tasses pareilles, $300$ g vides. $200$ g d'eau dans chacune (de l'eau, pas du café : même chose, et ça se lave).\par
+Thermomètres à fil, au milieu. 10 lectures dans la même eau : écart-type $0{,}3\ ^\circ$C.\par
+Tasse 1 sans couvercle, sur la balance ($0{,}1$ g). Tasse 2 avec une soucoupe dessus.\par
+$t=0$ : $82{,}0$ / $81{,}9$\par
+$12$ min : $62{,}1$ / $70{,}4$. La porte s'est ouverte, refermée tout de suite.\par
+$30$ min : la soucoupe est mouillée dessous.\par
+$60$ min : $32{,}3$ / $43{,}6$. La tasse 1 a perdu $9{,}8$ g !! La vapeur ?\par
+\end{minipage}}}\par\vspace{2mm}
+\Point{Ce qu'il faut y trouver}
+\begin{itemize}
+\item La date, l'heure, le lieu ; les appareils et leur précision.
+\item Les nombres lus, sans calcul, avec leur unité.
+\item Ce qui a changé en route : une porte, un réglage, une panne.
+\item Ce qui surprend. C'est souvent la phrase la plus utile du rapport : ici, les deux points d'exclamation.
+\end{itemize}
+\Point{Rien ne s'efface} Une erreur se barre et reste lisible. Un point écarté se note, avec la raison.
+\Retenir{Ce qui n'est pas noté le jour même est perdu. Personne ne se rappelle un calibre.}
+
+\Etape{Les figures d'abord}
+\Point{Une pile de figures} Poser côte à côte celles qui portent la réponse, dans l'ordre où elles la construisent. Si l'histoire se comprend en ne regardant qu'elles, le rapport est fait ; il reste à l'écrire.
+\Tab{r:figures}{Les figures du rapport, et ce que chacune ajoute.}{\begin{tabular}{@{}lll@{}}\toprule \textbf{Figure} & \textbf{Ce qu'elle montre} & \textbf{La phrase du texte}\\\midrule
+1 & le montage & deux tasses, une seule différence\\
+\pair 2 & température et temps, les deux tasses & avec couvercle, elle baisse moins vite\\
+3 & écarts à l'exponentielle & sans couvercle, la loi ne suffit pas\\
+\pair 4 & masse perdue & l'eau s'en va, surtout au début\\\bottomrule\end{tabular}}
+Le tableau~\ref{r:figures} tient lieu de plan. Une figure à qui l'on ne trouve pas de phrase s'enlève.
+\Point{Figure ou tableau} Une allure se montre par une figure. Des valeurs que l'on voudra recopier vont dans un tableau. Jamais les deux pour les mêmes nombres.
+\Point{La légende tout de suite} Pendant que l'on se souvient des conditions. Numéro, grandeurs, objet, conditions, signes, incertitude.
+\Retenir{D'abord les figures, ensuite leurs légendes, ensuite le texte qui les relie.}
+
+\Etape{Les résultats}
+\Point{Des faits} Ce que l'on a mesuré, avec une incertitude et une unité. Pas encore ce que l'on en pense.
+\Avant{On voit bien sur le graphe que les résultats sont bons et que la courbe est une exponentielle presque parfaite ($R^2=0{,}998$).}
+\Apres{La figure 2 montre la température des deux tasses. Au bout de $60$ min, elle vaut $\vTAvecSoixante\pm0{,}3\ ^\circ$C avec couvercle, et $\vTSansSoixante\pm0{,}3\ ^\circ$C sans. L'ajustement de l'équation (1) donne $\tau=\vTauAvec\pm\vuTauAvec$ min avec couvercle. Sans couvercle, les écarts à la loi atteignent \vEcartSansMax\ $^\circ$C, cinq fois l'écart-type des lectures (figure 3).}
+\Point{Ce qui a changé}
+\begin{itemize}
+\item «~On voit bien que~» a disparu : la phrase dit quelle figure, et quoi regarder.
+\item «~Bons~», «~presque parfaite~» sont devenus des nombres.
+\item Le résultat gênant, l'écart de la tasse sans couvercle, est dit. C'est lui qui mènera à la réponse.
+\end{itemize}
+\Point{Un paragraphe par figure} La première phrase la cite, les suivantes en tirent les valeurs. On garde l'ordre des figures.
+\Point{Combien de chiffres} L'incertitude à un ou deux chiffres, la valeur arrondie au même rang : $\vTauAvec\pm\vuTauAvec$ min, pas $60{,}00578\pm0{,}40182$ min.
+\Retenir{Des nombres, des unités, des incertitudes, et l'endroit où regarder. Aucun adjectif.}
+
+\Etape{Le principe et le montage}
+\Point{Le principe} La loi dont on se sert, ses hypothèses, ses symboles. Pas le cours entier : ce qu'il faut pour comprendre les résultats, et rien de plus.
+\Point{Le montage} Un schéma légendé, comme la figure~\ref{r:montage}, puis de quoi refaire la mesure : appareils, réglages, quantités, ordre des gestes.
+\Fig{r:montage}{Un schéma, pas une photographie : on n'y dessine que ce qui compte pour la mesure.}{\Graphe{Méthode/montage}}
+\Avant{On a pris deux tasses et on a mis de l'eau chaude dedans. Ensuite on a mesuré la température plusieurs fois avec un thermomètre pendant un certain temps.}
+\Apres{Deux tasses identiques, de $300$ g, reçoivent chacune $200$ g d'eau à $82\ ^\circ$C. L'une est couverte d'une soucoupe. Deux thermomètres à fil, plongés au milieu de l'eau, sont lus à quinze instants pendant $90$ min, d'abord toutes les deux minutes. L'écart-type d'une lecture, sur dix répétitions, est de $0{,}3\ ^\circ$C. La tasse découverte est posée sur une balance, à $0{,}1$ g près.}
+\Point{L'épreuve} Un camarade doit pouvoir refaire la mesure avec cette seule page. S'il pose une question, la réponse manque au texte.
+\Point{Une seule différence} Dire ce qui est pareil dans les deux cas : tasse, masse d'eau, pièce, thermomètre. C'est ce qui permet d'accuser le couvercle, et lui seul.
+\Retenir{Assez pour refaire, pas davantage. Les détails longs vont en annexe.}
+
+\Etape{La discussion}
+\Point{C'est ici que l'on pense} Trois questions, dans l'ordre : la mesure s'accorde-t-elle avec la loi ? sinon, pourquoi ? que valent les conclusions ?
+\Point{Une cause a un sens et une taille} L'eau de la tasse découverte s'évapore : cela refroidit, le sens est bon. Est-ce assez ? Il faut le calcul.
+\Avant{L'écart est sûrement dû à des erreurs humaines, à l'imprécision des appareils et à l'évaporation.}
+\Apres{En une heure, la tasse découverte a perdu $\vMasse$ g d'eau. La chaleur de vaporisation, $2{,}35$ MJ/kg, donne $\vVapeur\pm\vuVapeur$ kJ emportés par la vapeur. Or cette tasse a cédé $\vTotal\pm\vuTotal$ kJ de plus que par ses seules parois. Les deux valeurs s'accordent : l'évaporation explique toute la différence.}
+\Point{Les phrases qui ne disent rien} Le tableau~\ref{r:phrases} en donne six, avec ce qu'il faut écrire à la place.
+\Tab{r:phrases}{Au lieu de, écrire.}{\begin{tabular}{@{}p{4.6cm}p{5.2cm}p{4.2cm}@{}}\toprule \textbf{Au lieu de} & \textbf{Écrire} & \textbf{Parce que}\\\midrule
+«~Erreur humaine~» & «~Temps de réaction : $0{,}2$ s~» & une cause se nomme et se chiffre\\
+\pair «~Les résultats sont bons~» & «~L'écart vaut $0{,}5$ écart-type~» & un nombre, pas une note\\
+«~La loi est prouvée~» & «~Les mesures s'accordent avec la loi, de $82$ à $35\ ^\circ$C~» & une mesure ne prouve pas, elle peut contredire\\
+\pair «~Très précis~» & «~À $0{,}5$ \% près~» & précis par rapport à quoi ?\\
+«~L'appareil est mauvais~» & «~Résolution : $0{,}1\ ^\circ$C, cent fois moins que l'effet~» & la limite se compare à l'effet\\
+\pair «~Il doit y avoir une erreur~» & «~Une lecture sur quinze s'écarte de deux écarts-types : c'est attendu~» & le hasard a ses règles\\\bottomrule\end{tabular}}
+\Point{Les limites} Les dire soi-même, avant le lecteur. Une seule tasse de chaque sorte ; une seule pièce ; une soucoupe qui ne ferme pas tout à fait. Pour chacune : dans quel sens, et de combien, cela peut changer la réponse.
+\Retenir{Jamais agrandir une incertitude pour que cela passe. Un désaccord expliqué vaut mieux qu'un accord fabriqué.}
+
+\Etape{La conclusion, puis l'introduction}
+\Point{La conclusion} Elle répond à la question, avec ses nombres. Puis la limite principale, puis ce que l'on ferait ensuite. Rien de neuf : un résultat qui n'apparaît que là n'a pas été démontré.
+\Avant{Ce TP nous a permis de mieux comprendre les échanges de chaleur et de manipuler un thermomètre. Il a été très enrichissant.}
+\Apres{Oui, un couvercle garde l'eau chaude : elle reste au-dessus de $50\ ^\circ$C pendant \vCinquanteAvec\ min au lieu de \vCinquanteSans. Il agit en arrêtant la vapeur, qui emportait \vVapeur\ kJ en une heure. La mesure porte sur une seule forme de tasse. Il resterait à la refaire avec une tasse isolante : le couvercle y compterait encore plus, puisque les parois n'y perdent presque rien.}
+\Point{L'introduction} Du connu vers la question, en quatre phrases : le sujet ; ce que l'on sait ; ce que l'on ne sait pas ; ce que l'on a fait pour le savoir. Pas d'histoire depuis l'Antiquité.
+\Avant{De tout temps, l'homme a cherché à garder ses boissons chaudes.}
+\Apres{Une tasse perd sa chaleur par ses parois et par sa surface. La loi de Newton décrit les premières ; elle ne dit rien de l'eau qui s'évapore. Un couvercle arrête-t-il surtout l'air, ou surtout la vapeur ? On a comparé deux tasses identiques, dont l'une couverte, en suivant leur température et leur masse.}
+\Point{L'épreuve} Lire l'introduction, puis la conclusion, sans le reste. La seconde doit répondre à la première.
+\Retenir{L'introduction pose la question, la conclusion y répond. Avec les mêmes mots.}
+
+\Etape{Le titre et le résumé}
+\Point{Le titre} Ce que l'on a étudié, et sur quoi. Les mots que quelqu'un taperait pour le trouver. «~Effet d'un couvercle sur le refroidissement d'une tasse d'eau~», plutôt que «~Compte rendu du TP 4~».
+\Point{Le résumé} Une phrase par partie, écrite en dernier : la question, la méthode, le résultat avec ses nombres, ce qu'il faut en penser. Dix lignes. Il doit se comprendre seul : ni renvoi, ni sigle.
+\begin{quote}Un couvercle ralentit le refroidissement d'une tasse, mais retient-il l'air ou la vapeur ? La température de deux tasses de $200$ g d'eau, l'une couverte, a été suivie pendant $90$ min à partir de $82\ ^\circ$C. Avec couvercle, l'écart à la pièce décroît en exponentielle, avec une constante de temps de $\vTauAvec\pm\vuTauAvec$ min. Sans couvercle, l'eau est plus froide de \vEcartSoixante\ $^\circ$C au bout d'une heure, et ne suit plus cette loi. La masse perdue, \vMasse\ g, rend compte de toute la différence. Le couvercle agit donc en arrêtant l'évaporation.\end{quote}
+\Point{Résumé et introduction} Le résumé donne la réponse, l'introduction non. Beaucoup de lecteurs s'arrêtent au résumé : ils doivent repartir avec le résultat.
+\Retenir{Le dernier écrit est le premier lu. Lui garder du temps.}
+
+\Etape{La langue et les signes}
+\Point{Des phrases courtes} Une idée chacune. La première d'un paragraphe dit de quoi il parle.
+\Point{Un seul mot par chose} «~Tasse couverte~» du début à la fin, jamais «~récipient fermé~» pour varier. À l'école, répéter est une faute ; ici, c'est changer de mot qui en est une : le lecteur cherche un autre objet.
+\Point{Le temps des verbes} Passé pour ce que l'on a fait, présent pour ce qui est vrai : «~On a lu les températures. La figure 2 montre deux décroissances.~»
+\Point{Les symboles} Chacun est défini à son premier emploi, avec son unité. Grandeurs en italique, unités et noms en lettres droites : $T_{\text{pièce}}=21{,}0\ ^\circ$C.
+\Point{Les équations} Elles font partie de la phrase, avec leur ponctuation. On ne numérote que celles auxquelles on renvoie. Les lettres d'abord, les nombres à la fin.
+\Tab{r:signes}{Les signes, en français.}{\begin{tabular}{@{}lll@{}}\toprule \textbf{Signe} & \textbf{Règle} & \textbf{Exemple}\\\midrule
+; : ! ? & une espace insécable avant & Pourquoi ?\\
+\pair Guillemets & espaces insécables à l'intérieur & «~ainsi~»\\
+Nombre et unité & une espace insécable entre les deux & $200$ g, $21{,}0\ ^\circ$C, $5$ \%\\
+\pair Décimales & une virgule & $0{,}3$\\
+Unité & ni pluriel, ni point, ni crochets dans le texte & $90$ min\\
+\pair Produit d'unités & un point ; puissances négatives & W$\cdot$K$^{-1}$\\
+Et cetera & «~etc.~», jamais «~etc...~» & \\\bottomrule\end{tabular}}
+Le tableau~\ref{r:signes} réunit ce que l'on corrige le plus souvent.
+\Retenir{Écrire pour être compris du premier coup, pas pour paraître savant.}
+
+\Etape{Les sources et les aides}
+\Point{Tout ce qui vient d'ailleurs a sa source} Une valeur, une figure, une idée, une phrase. Un numéro dans le texte, la liste à la fin. Une phrase reprise mot pour mot se met entre guillemets. Copier sans le dire est un plagiat, même par oubli.
+\Tab{r:sources}{Ce qu'il faut noter, le jour où l'on ouvre le document.}{\begin{tabular}{@{}ll@{}}\toprule \textbf{Source} & \textbf{Ce qu'il faut}\\\midrule
+Livre & auteurs, titre, éditeur, année, page\\
+\pair Article & auteurs, titre, revue, volume, pages, année, DOI\\
+Page web & auteur ou organisme, titre, adresse, date de consultation\\
+\pair Notice & fabricant, modèle, version\\\bottomrule\end{tabular}}
+Le tableau~\ref{r:sources} se remplit au fil des lectures : retrouver une page un mois plus tard prend plus de temps que la noter.
+\Point{Avec une intelligence artificielle} Demander d'abord ce que l'établissement permet. Puis :
+\begin{itemize}
+\item \textbf{Bon usage} : relire la langue, signaler une phrase obscure, chercher une objection, vérifier que la conclusion répond à l'introduction.
+\item \textbf{Mauvais usage} : inventer un résultat, une incertitude, une source. Elle le fait sans prévenir, et bien. Chaque référence qu'elle donne s'ouvre et se lit avant d'être citée.
+\item \textbf{Le dire} : quel outil, pour quoi faire. Une ligne suffit.
+\item \textbf{L'épreuve} : savoir expliquer chaque phrase à l'oral. Celle que l'on ne saurait pas défendre s'enlève.
+\end{itemize}
+\Point{Les autres} Remercier qui a prêté l'appareil, aidé au montage, relu le texte.
+\Retenir{On signe ce que l'on peut défendre, seul, devant un tableau.}
+
+\Etape{La relecture}
+\Point{Le lendemain} Pas le soir même : on lit ce que l'on a voulu dire, pas ce qui est écrit.
+\Point{Trois passages, un seul sujet chacun}
+\begin{enumerate}
+\item \textbf{Le fond.} Lire seulement la première phrase de chaque paragraphe. Elles doivent raconter le rapport. Refaire au crayon un calcul par partie.
+\item \textbf{Les figures et les nombres.} Chaque figure est citée, numérotée, légendée. Chaque nombre a son unité et son incertitude, et le même partout : résumé, texte, tableau, conclusion.
+\item \textbf{La langue.} À voix haute. Où l'on reprend son souffle, il manque un point.
+\end{enumerate}
+\Point{Un autre lecteur} Quelqu'un qui n'a pas fait la mesure. Ne rien lui expliquer. Noter chaque question : ce sont les trous du texte.
+\Point{Enlever} Après la relecture, couper une phrase sur dix. Il s'en trouve toujours.
+\Point{Avant de rendre}
+\Coche{La question est posée dans l'introduction, la réponse est dans la conclusion et dans le résumé.}
+\Coche{Chaque figure est citée avant de paraître, et se comprend seule.}
+\Coche{Chaque axe a sa grandeur et son unité.}
+\Coche{Chaque valeur a son unité, son incertitude, et un nombre de chiffres raisonnable.}
+\Coche{Chaque symbole, chaque sigle est défini à son premier emploi.}
+\Coche{Un même nombre est le même partout.}
+\Coche{Chaque cause proposée a un sens et une taille.}
+\Coche{Les limites sont dites.}
+\Coche{Chaque source est dans la liste, chaque entrée de la liste est citée.}
+\Coche{Nom, date, pages numérotées, format PDF, nom de fichier qui dit ce que c'est.}
+
+\Page{Les outils}
+\Point{Avec \LaTeX{}} Le squelette ci-dessous suffit pour commencer. Il numérote, renvoie, met les espaces et les unités à leur place. Il est dans le dossier \emph{sheets/Méthodes/programmes} du dépôt :\\\url{\livreadresse}
+{\setlength{\parskip}{0pt}\Programme{rapport.tex}}
+\Point{Avec un traitement de texte} Quatre réglages, avant la première phrase :
+\begin{enumerate}
+\item Des \textbf{styles} pour les titres : la table des matières et la numérotation suivent toutes seules.
+\item Des \textbf{légendes insérées} par le logiciel, et des \textbf{renvois} vers elles : ajouter une figure ne casse plus rien.
+\item L'\textbf{éditeur d'équations}, jamais une image de formule.
+\item Les figures \textbf{insérées depuis un fichier}, à leur taille finale, pas collées depuis l'écran.
+\end{enumerate}
+\Point{Dans tous les cas} Un dossier par rapport : mesures, programmes, figures, texte. Une copie ailleurs que sur l'ordinateur. Un numéro de version dans le nom du fichier, plutôt que «~final~», «~final2~» et «~vraiment final~».
+
+% ---------- le rapport fini
+\newcommand{\Partie}[1]{\par\vspace{3mm}{\large\bfseries #1\par}\vspace{.5mm}}
+\newcommand{\FigR}[3]{\par\vspace{1mm}\begin{minipage}{\linewidth}\centering #3\legende{Figure #1}{#2}\end{minipage}\par\vspace{1mm}}
+\Page{Le rapport terminé}
+{\centering{\Large\bfseries Effet d'un couvercle sur le refroidissement d'une tasse d'eau\par}\vspace{1.5mm}Prénom Nom, groupe 3\par\vspace{1.5mm}}
+\begin{quote}\small\textbf{Résumé.} Un couvercle ralentit le refroidissement d'une tasse, mais retient-il l'air ou la vapeur ? La température de deux tasses de $200$ g d'eau, l'une couverte, a été suivie pendant $90$ min à partir de $82\ ^\circ$C. Avec couvercle, l'écart à la pièce décroît en exponentielle, avec une constante de temps de $\vTauAvec\pm\vuTauAvec$ min. Sans couvercle, l'eau est plus froide de \vEcartSoixante\ $^\circ$C au bout d'une heure, et ne suit plus cette loi. La masse perdue, \vMasse\ g, rend compte de toute la différence. Le couvercle agit donc en arrêtant l'évaporation.\end{quote}
+\Partie{Introduction}
+Une tasse perd sa chaleur par ses parois et par sa surface. La loi de Newton décrit les premières ; elle ne dit rien de l'eau qui s'évapore. Un couvercle arrête-t-il surtout l'air, ou surtout la vapeur ? On a comparé deux tasses identiques, dont l'une couverte, en suivant leur température et leur masse.
+\Partie{1. Principe et montage}
+Un corps de capacité thermique $C$ [J$\cdot$K$^{-1}$], à la température $T$, perd par ses parois une puissance proportionnelle à son écart à la température $T_{\text{pièce}}$ de la pièce. S'il perd aussi de l'eau par évaporation, une masse $m(t)$ [kg] à la date $t$, son bilan s'écrit
+\begin{equation*}C\,\frac{\mathrm dT}{\mathrm dt}=-K\,\bigl(T-T_{\text{pièce}}\bigr)-L\,\frac{\mathrm dm}{\mathrm dt},\tag{1}\end{equation*}
+où $K$ [W$\cdot$K$^{-1}$] rassemble les pertes par les parois et $L=2{,}35$ MJ$\cdot$kg$^{-1}$ est la chaleur de vaporisation de l'eau vers $60\ ^\circ$C. Sans évaporation, la solution est
+\begin{equation*}T(t)=T_{\text{pièce}}+\Delta T\;\mathrm e^{-t/\tau},\qquad\tau=\frac CK.\tag{2}\end{equation*}
+Deux tasses identiques, de $300$ g, reçoivent chacune $200$ g d'eau à $82\ ^\circ$C (figure 1). L'une est couverte d'une soucoupe. Deux thermomètres à fil, plongés au milieu de l'eau, sont lus à quinze instants pendant $90$ min. L'écart-type d'une lecture, sur dix répétitions, est de $0{,}3\ ^\circ$C. La tasse découverte est posée sur une balance, à $0{,}1$ g près. La pièce est restée à $21{,}0\ ^\circ$C.
+\FigR{1}{Montage. Tasse découverte à gauche, sur la balance ; tasse couverte à droite.}{\Graphe{Méthode/montage}}
+La capacité thermique est celle de l'eau, $0{,}200\times4\,180$, plus celle de la tasse, $0{,}300\times800$ : $C=\vCapacite\pm25$ J$\cdot$K$^{-1}$, l'incertitude venant de la tasse.
+\Partie{2. Résultats}
+La figure 2 montre la température des deux tasses. Au bout de $60$ min, elle vaut $\vTAvecSoixante\pm0{,}3\ ^\circ$C avec couvercle, et $\vTSansSoixante\pm0{,}3\ ^\circ$C sans. L'eau reste au-dessus de $50\ ^\circ$C pendant \vCinquanteAvec\ min avec couvercle, \vCinquanteSans\ min sans.
+\FigR{2}{Température de $200$ g d'eau en fonction du temps, dans une pièce à $21{,}0\ ^\circ$C. Points : mesures, à $0{,}3\ ^\circ$C près. Traits : équation (2) ajustée.}{\Graphe{Méthode/arrivee}}
+L'ajustement de l'équation (2) donne $\tau=\vTauAvec\pm\vuTauAvec$ min avec couvercle. Les écarts à la loi, figure 3 (a), sont répartis au hasard : la somme de leurs carrés, réduits, vaut \vChiAvec\ pour \vLiberte\ degrés de liberté. Sans couvercle, on trouve $\tau=\vTauSans\pm\vuTauSans$ min, mais les écarts forment une vague, figure 3 (b), et cette somme vaut \vChiSans\ : l'équation (2) ne décrit pas cette tasse.
+\FigR{3}{Mesures, équation (2) ajustée, et écarts de la mesure à la loi. Barres : un écart-type, $0{,}3\ ^\circ$C.}{\Paire{Méthode/ecarts_avec}{avec couvercle}{Méthode/ecarts_sans}{sans couvercle}}
+La tasse découverte a perdu \vMasse\ g en $60$ min, et \vMasseFin\ g en $90$ min, surtout au début (figure 4).
+\FigR{4}{Masse d'eau perdue par la tasse découverte, à $0{,}1$ g près.}{\Graphe{Méthode/masse}}
+\Partie{3. Discussion}
+Avec couvercle, l'évaporation est négligeable et la loi de Newton suffit. Elle donne les pertes par les parois : $K=\frac C\tau=\vhS\pm\vuhS$ W$\cdot$K$^{-1}$.
+
+Sans couvercle, la vapeur emporte de la chaleur. En $60$ min : $L\,m=\vVapeur\pm\vuVapeur$ kJ. Est-ce assez pour expliquer l'écart entre les deux tasses ? À cette date, la tasse découverte est plus froide de \vEcartSoixante\ $^\circ$C : elle a cédé $\vManque\pm\vuManque$ kJ de plus. Comme elle a été plus froide pendant toute l'heure, ses parois ont perdu moins : $\vMurs\pm\vuMurs$ kJ de moins, d'après $K$ et l'aire entre les deux courbes de la figure 2. L'évaporation doit donc fournir la somme, $\vTotal\pm\vuTotal$ kJ. La balance en donne \vVapeur. Les deux valeurs s'accordent : l'évaporation explique toute la différence.
+
+Elle explique aussi la forme de la figure 3 (b). La vapeur s'échappe d'autant plus que l'eau est chaude, et bien plus vite qu'en proportion de l'écart de température : au début, la tasse se refroidit plus vite que la loi ; à la fin, moins vite.
+
+Deux limites. Une seule tasse de chaque sorte a été mesurée : une différence entre les deux tasses passerait inaperçue ; il faudrait échanger leurs rôles. Et la soucoupe était mouillée dessous : un peu de vapeur s'y condense et rend sa chaleur, ce qui ne change pas le bilan de l'eau découverte.
+\Partie{Conclusion}
+Oui, un couvercle garde l'eau chaude : elle reste au-dessus de $50\ ^\circ$C pendant \vCinquanteAvec\ min au lieu de \vCinquanteSans. Il agit en arrêtant la vapeur, qui emportait \vVapeur\ kJ en une heure. La mesure porte sur une seule forme de tasse. Il resterait à la refaire avec une tasse isolante : le couvercle y compterait encore plus, puisque les parois n'y perdent presque rien.
+\Partie{Sources}
+{\small Chaleur de vaporisation et capacité thermique de l'eau : tables usuelles, par exemple \textbf{W. M. Haynes} (dir.), \emph{CRC Handbook of Chemistry and Physics}, CRC Press, 97\textsuperscript{e} édition, 2016.}
+\vspace{2mm}
+
+\hrule\vspace{2mm}
+{\small\color{encregris} Fin du rapport. Quatre figures, deux équations, une réponse. Les mesures sont fabriquées, pour l'exemple.\par}

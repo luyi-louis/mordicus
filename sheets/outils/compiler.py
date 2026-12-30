@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile les formulaires : python3 -B outils/compiler.py [un/fichier.tex ...] ; sans argument, chaque formulaire puis le livre ; --livre : le livre seul ; --livres [mots] : les livres découpés par matière et par niveau, dans pdf/livres/
+"""Compile les formulaires : python3 -B outils/compiler.py [un/fichier.tex ...] ; sans argument, chaque formulaire puis le livre ; --livre : le livre seul ; --livres [mots] : les livres découpés par matière et par niveau, dans pdf/livres/ ; --methodes : les deux guides de méthode, dans pdf/methodes/
 (tous les chapitres, par matière et par niveau). pdf/<matière>/<chapitre>.pdf, le livre à la racine de pdf/ ; aux/ pour le reste ; aux/<nom>-1.png, -2.png... pour regarder les pages."""
 # SPDX-License-Identifier: Apache-2.0
 import fcntl, hashlib, json, re, subprocess, sys, unicodedata
@@ -55,6 +55,19 @@ def dessins(fichiers=None):
             for fait in ex.map(paquet, [a_faire[i:i + 40] for i in range(0, len(a_faire), 40)]): index.update(fait); (D / "index.tmp").write_text(json.dumps(index, ensure_ascii=False)); (D / "index.tmp").rename(f)
     seul = lambda m: m if m[3] and m[0] - m[2] - m[3] <= .12 * m[3] and m[2] <= .4 * m[3] else [m[0], m[1], 0, 0]  # beaucoup de texte à côté du cadre : le dessin compte pour sa largeur entière, sinon il sort de la page
     return [f"\\dessinfait{{{n}}}{{aux/dessins/{index[n][1]}}}{{{index[n][2]}}}{{{seul(index[n][3])[2]}}}{{{seul(index[n][3])[3]}}}" for n in noms if index.get(n, [0])[0] == cles[n]]
+def images_chapitres():
+    """L'image calculée de chaque chapitre, posée sur un rectangle d'or noir, et ses quelques lignes (Images/chapitres/chapitres.json) ; rend les lignes \\imagechapitre{chapitre}{fichier}{ce que l'on voit}{un peu d'histoire}."""
+    from PIL import Image
+    D = R / "aux/chapitres"; D.mkdir(parents=True, exist_ok=True); L = []; W, H = 1200, 742
+    for x in json.loads((R / "Images/chapitres/chapitres.json").read_text(encoding="utf-8")):
+        s = next(f for f in (R / "Images/chapitres" / f"{x['image']}.webp", R / "Images/grand" / f"{x['image']}.webp", R / "Images" / f"{x['image']}.webp") if f.exists()); d = D / f"{x['image']}.jpg"
+        if not d.exists() or d.stat().st_mtime < s.stat().st_mtime:
+            i = Image.open(s).convert("RGB"); w, h = i.size
+            if w / h > 1.45:  # presque le rectangle d'or : on rogne un peu ; sinon l'image entière, le noir autour
+                c = min(w, h * W / H), min(h, w * H / W); i = i.crop((int((w - c[0]) / 2), int((h - c[1]) / 2), int((w + c[0]) / 2), int((h + c[1]) / 2)))
+            i.thumbnail((W, H), Image.LANCZOS); i = i if i.size[1] == H or i.size[0] == W else i.resize((round(i.size[0] * H / i.size[1]), H), Image.LANCZOS); f = Image.new("RGB", (W, H)); f.paste(i, ((W - i.size[0]) // 2, (H - i.size[1]) // 2)); f.save(d, quality=84, optimize=True)
+        L.append(f"\\imagechapitre{{{x['chapitre']}}}{{aux/chapitres/{x['image']}.jpg}}{{{x['voir']}}}{{{x['histoire']}}}")
+    return L
 def licence():
     """Le texte de ../LICENSE, mot pour mot : ses paragraphes, sans ses fins de ligne."""
     P = re.split(r"\n[ \t]*\n", (R.parent / "LICENSE").read_text(encoding="utf-8").strip("\n")); r = []
@@ -96,7 +109,7 @@ def livre(sujet=None, niveau=None):
     for f in (R / "Fiches").rglob("*.tex"):
         m = re.search(r"\\Formulaire\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}", f.read_text(encoding="utf-8"))
         if chapitre({"matiere": m[1], "formulaire": m[3]}): T.setdefault((m[1], N["formulaires"][m[3]]), []).append((S[m[1]].index(m[2]), ordre.index(m[3]), f))
-    c = ["\\Couverture\\Prologue\\Sommaire"]
+    c = [*images_chapitres(), "\\Couverture\\Prologue\\Sommaire"]  # les légendes se lisent après \begin{document} : avant, « : » et « ? » n'ont pas leur espace insécable
     for matiere in S:
         c.append(f"\\Matiere{{{matiere}}}")
         for n, sens in N["niveaux"].items():
@@ -110,12 +123,27 @@ def livre(sujet=None, niveau=None):
             c.append(f"\\entree{{{d['id']}}}{{{d['nom']}}}")
         c.append("\\end{multicols}}")
     assert sum(l.startswith("\\entree") for l in c) == len(F), "index : des fiches manquent"
-    nom = nom_livre(sujet, niveau); return tex(nom, "\n".join(c + [("\\Application" if entier else "") + f"\\Licence{{{licence()}}}\\Quatrieme"]), False, r + "\\input{Settings/Livre}\n" + "\n".join(dessins([f for L in T.values() for _, _, f in L])) + "\n", sous=nom if entier else f"livres/{nom}")
+    nom = nom_livre(sujet, niveau); fichier = f"{'' if entier else 'livres/'}{nom}_v{version}"; court = R / "pdf" / f"{'' if entier else 'livres/'}{nom}.pdf"  # le numéro de version à la fin du nom (Louis, 30 décembre 2026)
+    if court.exists() and not court.is_symlink(): court.rename(R / "pdf" / f"{fichier}.pdf")
+    s = tex(nom, "\n".join(c + [("\\Application" if entier else "") + f"\\Licence{{{licence()}}}\\Quatrieme"]), False, r + "\\input{Settings/Livre}\n" + "\n".join(dessins([f for L in T.values() for _, _, f in L])) + "\n", sous=fichier)
+    sans = set(N["formulaires"]) - {x["chapitre"] for x in json.loads((R / "Images/chapitres/chapitres.json").read_text(encoding="utf-8"))}
+    if entier and sans: s = (s[0] + f"\n   chapitres sans image : {', '.join(sorted(sans))}", s[1])
+    if entier and (R / "pdf" / f"{fichier}.pdf").exists(): court.unlink(missing_ok=True); court.symlink_to(f"{nom}_v{version}.pdf")  # Mordicus.pdf mène toujours au dernier
+    return s
+def methode(f):
+    """Un guide de méthode, Méthodes/<titre>.tex : même couverture, mêmes pages que les livres ; en tête du fichier, « % couverture : », « % sujet : », « % objet : »."""
+    t = f.read_text(encoding="utf-8"); dit = lambda k: re.search(rf"(?m)^% {k} : (.*)$", t)[1]; j = date.today(); version = re.search(r'versionName = "(.*)"', (R.parent / "android/app/build.gradle.kts").read_text())[1]
+    r = "".join(f"\\newcommand{{\\livre{k}}}{{{v}}}\n" for k, v in (("version", version), ("date", f"{j.day} {MOIS[j.month - 1]} {j.year}"), ("sujet", dit("sujet")), ("objet", dit("objet")), ("contenu", ""), ("autres", "")))
+    r += f"\\input{{Settings/Livre}}\n\\input{{Settings/Methode}}\n\\renewcommand{{\\livretitre}}{{{f.stem}}}\\renewcommand{{\\livregrandtitre}}{{{dit('couverture')}}}\\hypersetup{{pdftitle={{{f.stem}}}}}\n"
+    return tex(f.stem, f'\\Couverture\\input{{"Méthodes/{f.stem}"}}\n\\MargesLivre\\Licence{{{licence()}}}\\Quatrieme', False, r, sous=f"methodes/{unicodedata.normalize('NFD', f.stem).encode('ascii', 'ignore').decode().replace(' ', '-')}_v{version}")
 cle = lambda s: re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", re.sub(r"\\[a-zA-Z]+", "", s)).replace("œ", "oe").replace("’", " ").replace("'", " ").lower()).strip()
 if __name__ == "__main__":
     if sys.argv[1:] == ["--livre"]: s, bon = livre(); print(s); sys.exit(not bon)
     if sys.argv[1:2] == ["--livres"]:  # les livres découpés, tous ou ceux dont le nom contient un des mots donnés
         with ThreadPoolExecutor(3) as ex: S = list(ex.map(lambda k: livre(*k), [k for k in decoupage() if k[0] and (not sys.argv[2:] or any(m in nom_livre(*k) for m in sys.argv[2:]))]))
+        print("\n".join(x for x, _ in S)); sys.exit(not all(k for _, k in S))
+    if sys.argv[1:] == ["--methodes"]:  # les deux guides : faire un graphe, écrire un rapport
+        with ThreadPoolExecutor(2) as ex: S = list(ex.map(methode, [f for f in sorted((R / "Méthodes").glob("*.tex")) if f.stem != "valeurs"]))
         print("\n".join(x for x, _ in S)); sys.exit(not all(k for _, k in S))
     A = sys.argv[1:] or sorted((R / "Fiches").rglob("*.tex"))
     with ThreadPoolExecutor(3) as ex: S = list(ex.map(un, A))

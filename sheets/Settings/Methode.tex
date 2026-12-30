@@ -1,0 +1,32 @@
+% Les guides de méthode, « Faire un graphe » et « Écrire un rapport » : la mise en page des livres, un texte suivi. Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+% Lu après Settings/Livre, par outils/compiler.py --methodes
+\geometry{left=2.7cm,right=2.7cm}\setlength{\headwidth}{\textwidth}\usepackage{colortbl,fancyvrb}
+\input{Méthodes/valeurs}\definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+\setlength{\parskip}{.55em}
+\renewcommand{\livreaussi}{De la même famille : Mordicus, formulaire de sciences, en livre et en application, gratuit :}
+\renewcommand{\livreprudence}{Des erreurs peuvent subsister}
+\newcommand{\libre}[1]{\Page{#1}}
+\newcounter{etape}\newcommand{\Etape}[1]{\clearpage\stepcounter{etape}\Tete{Étape \theetape{} : #1}\phantomsection\addcontentsline{toc}{part}{\protect\makebox[7mm][l]{\theetape}#1}\GrandTitre{Étape \theetape}{#1}}
+% un tableau : lignes alternées à la main (\pair), titres de colonnes en gras ; légende dessous, comme les figures
+\newcommand{\pair}{\rowcolor{fligne}}\renewcommand{\arraystretch}{1.18}
+\newcommand{\legende}[2]{\par\vspace{1.5mm}{\small\color{encregris}\textbf{#1.} #2\par}}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\newcommand{\Fig}[3]{\par\vspace{1.5mm}\begin{minipage}{\linewidth}\refstepcounter{figure}\label{#1}\centering #3\legende{Figure \thefigure}{#2}\end{minipage}\par\vspace{2mm}}
+\newcommand{\Tab}[3]{\par\vspace{1.5mm}\begin{minipage}{\linewidth}\refstepcounter{table}\label{#1}\centering\small #3\legende{Tableau \thetable}{#2}\end{minipage}\par\vspace{2mm}}
+% deux dessins côte à côte : (a), (b), alignés par le bas
+\newcommand{\Paire}[4]{\begin{tabular}[b]{@{}c@{}}\input{Figures/#1}\\[-.5mm]{\small (a) #2}\end{tabular}\hfill\begin{tabular}[b]{@{}c@{}}\input{Figures/#3}\\[-.5mm]{\small (b) #4}\end{tabular}}
+\newcommand{\Graphe}[1]{\input{Figures/#1}}
+\newcommand{\Retenir}[1]{\par\vspace{2mm}\noindent{\setlength{\fboxsep}{3mm}\colorbox{fligne}{\begin{minipage}{\dimexpr\linewidth-6mm}\setlength{\parskip}{.4em}\textbf{À retenir.} #1\end{minipage}}}\par\vspace{2mm}}
+% un même passage, avant puis après
+\newcommand{\Avant}[1]{\par\vspace{1mm}\noindent\begin{tabular}{@{}p{1.6cm}@{}p{\dimexpr\linewidth-1.6cm}@{}}{\bfseries\color{okverm}Avant}&\color{encregris}\itshape #1\end{tabular}\par}
+\newcommand{\Apres}[1]{\par\vspace{1mm}\noindent\begin{tabular}{@{}p{1.6cm}@{}p{\dimexpr\linewidth-1.6cm}@{}}{\bfseries\color{okbleu}Après}&#1\end{tabular}\par\vspace{1mm}}
+\newcommand{\Case}{\raisebox{-.2mm}{\tikz\draw[line width=.5pt] (0,0) rectangle (2.6mm,2.6mm);}}
+\newcommand{\Coche}[1]{\par\noindent\hangindent=7mm\hangafter=1\makebox[7mm][l]{\Case}#1\par\vspace{-.25em}}
+\newcommand{\Programme}[1]{\edef\cheminprogramme{\detokenize{Méthodes/programmes/#1}}\expandafter\LireProgramme\expandafter{\cheminprogramme}}\newcommand{\LireProgramme}[1]{\VerbatimInput[fontsize=\footnotesize, frame=single, framesep=3mm, rulecolor=\color{black!25}]{#1}}
+% la licence garde les marges des livres : elle tient en une page
+\newcommand{\MargesLivre}{\clearpage\newgeometry{margin=1.7cm,top=2.1cm,bottom=1.9cm,headheight=15pt}\setlength{\headwidth}{\textwidth}}
+% sommaire sur une colonne
+\makeatletter\renewcommand{\Sommaire}{\clearpage\begingroup\pagestyle{empty}\hypertarget{sommaire}{}\GrandTitre{}{Sommaire}\setcounter{tocdepth}{0}\noindent\hspace*{\retrait}\begin{minipage}{\dimexpr\linewidth-\retrait}\@starttoc{toc}\end{minipage}\clearpage\endgroup\pagestyle{fancy}}\makeatother
+\titlecontents{part}[0pt]{\addvspace{1.9mm}\normalsize}{}{}{\titlerule*[2mm]{\textcolor{black!35}{.}}\contentspage}
+\newcommand{\source}[1]{\par\noindent\hangindent=5mm\hangafter=1 #1\par}

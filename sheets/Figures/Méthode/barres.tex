@@ -1,0 +1,14 @@
+% Points, barres d'un écart-type de 2 °C, modèle en trait
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-two-method-guides.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=30, ymin=40, ymax=90, xtick={0,10,20,30}, ytick={40,50,...,90}, minor x tick num=4, minor y tick num=1, xlabel={Temps [min]}, ylabel={Température [$^\circ$C]}]
+    \addplot[only marks, mark=*, mark size=1.5pt, okbleu, error bars/.cd, y dir=both, y explicit] coordinates {(0,80.50) +- (0,2) (2,77.80) +- (0,2) (4,73.40) +- (0,2) (6,69.20) +- (0,2) (9,65.90) +- (0,2) (12,61.00) +- (0,2) (16,58.50) +- (0,2) (20,56.90) +- (0,2) (25,48.70) +- (0,2) (30,44.60) +- (0,2)};
+    \addplot[thick, black, domain=0:30, samples=50] {21+59.54*exp(-x/34.273)};
+  \end{axis}
+\end{tikzpicture}

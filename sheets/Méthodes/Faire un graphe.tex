@@ -1,0 +1,218 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+% couverture : Faire\\un graphe
+% sujet : La méthode, pas à pas
+% objet : Guide de méthode, de la mesure au graphe imprimé
+\Page{Avertissement}\label{avertissement}
+\Point{Ce que c'est} Une méthode, en douze étapes. Un seul exemple, du début à la fin : deux tasses d'eau chaude qui refroidissent, l'une avec un couvercle. Le graphe du départ est celui que rend un tableur. Celui de l'arrivée peut entrer dans un rapport.
+\Point{Pour qui} Étudiants de licence et de classe préparatoire, et tous ceux qui ont des mesures à montrer.
+\Point{Les mesures} Elles sont fabriquées : calculées par un bilan de chaleur, puis brouillées par un bruit tiré au sort. Elles sont traitées ensuite comme de vraies mesures, et tous les nombres du texte en viennent.
+\Point{Origine} Ce guide a été écrit à la demande de l'auteur, sur ses règles, par une intelligence artificielle générative, Claude, d'Anthropic. Les programmes ont été exécutés, les valeurs calculées. Des erreurs peuvent subsister ; les corrections sont bienvenues à l'adresse \url{\livreadresse}, rubrique «~Issues~».
+\Point{Et ensuite} Le guide voisin, \emph{Écrire un rapport}, reprend les mêmes tasses et le graphe terminé ici. Les règles en une page se trouvent dans \emph{Mordicus}, partie «~Laboratoire et outils~».
+\Sommaire
+
+\Page{Du départ à l'arrivée}
+La question : \textbf{un couvercle garde-t-il le café chaud ?} On verse $200$ g d'eau à $82\ ^\circ$C dans deux tasses identiques, on couvre l'une, on lit les deux températures pendant une heure et demie.
+
+La figure~\ref{g:depart} montre ce que rend un tableur, sans y toucher. La figure~\ref{g:arrivee}, les mêmes nombres, à la fin du guide.
+\Fig{g:depart}{Au départ : le graphe d'un tableur, réglages d'origine. De quoi s'agit-il ?}{\Graphe{Méthode/depart}}
+\Fig{g:arrivee}{À l'arrivée : température de $200$ g d'eau, avec et sans couvercle, dans une pièce à $21{,}0\ ^\circ$C. Points : mesures, à $0{,}3\ ^\circ$C près. Traits : exponentielles ajustées.}{\Graphe{Méthode/arrivee}}
+Entre les deux, aucun nombre n'a changé. Douze décisions, une par étape.
+
+\Etape{La question}
+\Point{Une phrase, avant tout trait} Écrire ce que le graphe doit montrer. Ici : «~La température baisse moins vite avec un couvercle.~» Une phrase, un graphe. Deux phrases, souvent deux graphes.
+
+Cette phrase guide tout le reste : ce qui va sur chaque axe, ce qui se compare, ce qui s'enlève. Elle ne s'écrit pas sur le graphe, elle va dans le texte.
+\Point{Quel graphe pour quelle question} Le tableau~\ref{g:quel} part de la question, pas du menu du logiciel.
+\Tab{g:quel}{De la question au graphe.}{\begin{tabular}{@{}lll@{}}\toprule \textbf{La question} & \textbf{Le graphe} & \textbf{À éviter}\\\midrule
+Comment $y$ dépend-il de $x$ ? & points, et modèle en trait & les points reliés un à un\\
+\pair Comment cela change-t-il dans le temps ? & courbe, temps en abscisse & une barre par instant\\
+Comment les mesures se répartissent-elles ? & histogramme & la moyenne toute seule\\
+\pair Deux grandeurs varient-elles ensemble ? & nuage de points & deux axes verticaux\\
+Lequel est le plus grand ? & barres, à partir de zéro & le camembert, le relief\\
+\pair Une grandeur sur un plan ? & carte de couleurs, avec son échelle & l'arc-en-ciel\\
+Quatre nombres seulement ? & un tableau & un graphe\\\bottomrule\end{tabular}}
+\Point{Pourquoi pas un camembert} L'œil compare bien des positions sur une même échelle, moins bien des longueurs, mal des angles et des aires. Le résultat est mesuré depuis 1984 [1]. Un point sur un axe est ce qui se lit le mieux : commencer par là.
+\Retenir{Une phrase d'abord. Le graphe répond à une question ; sans question, il ne montre rien.}
+
+\Etape{Les mesures}
+\Point{Un tableau propre} Une ligne par mesure, une colonne par grandeur, l'unité en tête de colonne, jamais dans la case. Le fichier brut ne se retouche plus : tout calcul se fait ailleurs.
+\Tab{g:mesures}{Les premières lignes du fichier \emph{cafe.txt}. Écart-type d'une lecture : $0{,}3\ ^\circ$C.}{\begin{tabular}{@{}rrrr@{}}\toprule \textbf{Temps} & \textbf{Sans couvercle} & \textbf{Avec couvercle} & \textbf{Masse perdue, sans}\\{}[min] & [$^\circ$C] & [$^\circ$C] & [g]\\\midrule
+$0$ & $82{,}0$ & $81{,}9$ & $0{,}0$\\\pair $2$ & $77{,}9$ & $79{,}3$ & $1{,}1$\\$4$ & $74{,}0$ & $77{,}9$ & $2{,}0$\\\pair $6$ & $70{,}3$ & $76{,}4$ & $2{,}7$\\$9$ & $66{,}2$ & $73{,}0$ & $3{,}7$\\\bottomrule\end{tabular}}
+\Point{Où prendre ses points} Là où la courbe tourne. Le tableau~\ref{g:mesures} commence par une lecture toutes les deux minutes ; à la fin, une tous les quarts d'heure suffit. La figure~\ref{g:pas} le montre sur un cas plus sévère, une résonance : neuf points dans les deux cas.
+\Fig{g:pas}{La même résonance, neuf points. (a) À intervalles égaux, on lirait un maximum de \vMaxReguliers\ V ; (b) serrés autour du pic, \vMaxSerres\ V. Trait plein : la vraie courbe.}{\Paire{Méthode/points_reguliers}{intervalles égaux}{Méthode/points_serres}{serrés au sommet}}
+\Point{Tracer pendant la mesure} Un point après l'autre, au crayon ou à l'écran. Un point aberrant se refait tant que le montage est là ; un creux entre deux points se comble. Le soir, il est trop tard.
+\Retenir{Peu de points sur les droites, beaucoup dans les virages. Et tracer tout de suite.}
+
+\Etape{Les axes}
+\Point{Une grandeur et une unité} Ce que l'on règle va en abscisse, ce que l'on lit en ordonnée. Chaque axe porte le nom de la grandeur en toutes lettres, puis son unité entre crochets : «~Temps [min]~». La figure~\ref{g:axes} compare.
+\Fig{g:axes}{Les mêmes points. (a) $t$ et $T$ : secondes ou heures, tension ou température ? (b) Le lecteur n'a rien à deviner.}{\Paire{Méthode/axes_sans}{sans nom ni unité}{Méthode/axes_avec}{grandeur et unité}}
+\Point{Des graduations rondes} Un pas de $1$, $2$ ou $5$, ou l'un d'eux multiplié par une puissance de dix. Pour des minutes : $15$ ou $30$. Un axe gradué $0$, $23$, $46$ oblige à calculer pour lire. Cinq à sept nombres par axe, pas davantage, avec le même nombre de décimales.
+\Point{Le bon préfixe} Écrire $5\ \mu$m, pas $0{,}000005$ m ni $5\cdot10^{-6}$ m. L'unité de l'axe s'adapte, pas les nombres.
+\Point{Sans unité} Un rapport, un indice : «~Transmission [-]~». Le tiret dit que l'on n'a pas oublié. En mathématiques, où rien n'a d'unité, il ne sert pas.
+\Retenir{Un graphe dont on cache le texte autour doit encore dire ce qu'il mesure, et en quoi.}
+
+\Etape{Les bornes}
+\Point{Ce que les mesures occupent} Un peu de blanc autour des points, et c'est tout. Les logiciels arrondissent souvent trop large, comme sur la figure~\ref{g:bornes}~(a).
+\Fig{g:bornes}{(a) Moins d'un dixième du cadre sert. (b) Les bornes suivent les mesures : on voit la courbe, et l'on peut lire une valeur.}{\Paire{Méthode/bornes_larges}{trop larges}{Méthode/bornes_serrees}{réglées sur la mesure}}
+\Point{Faut-il partir de zéro ?} Cela dépend de ce que l'œil compare.
+\begin{itemize}
+\item \textbf{Des barres} : oui, toujours. L'œil compare leurs longueurs ; coupées en bas, elles mentent.
+\item \textbf{Une grandeur dont le zéro a un sens}, une puissance, un courant, une masse : oui, si la courbe reste lisible.
+\item \textbf{Une température en degrés Celsius} : non. Son zéro est celui de la glace ; le plancher naturel est ici la pièce, à $21\ ^\circ$C.
+\item \textbf{Une petite variation} sur une grande valeur : non, mais le dire dans la légende.
+\end{itemize}
+\Point{Deux graphes à comparer} Les mêmes bornes, sinon la comparaison est fausse. C'est la faute la plus fréquente, et la plus discrète.
+\Retenir{Les bornes se choisissent. Celles du logiciel sont une proposition.}
+
+\Etape{Le cadre et le quadrillage}
+\Point{Un cadre fermé} Quatre côtés : on reporte une valeur au bord, de n'importe quel point.
+\Point{Un quadrillage qui se tait} Il aide à lire, il ne se regarde pas. Deux gris clairs, l'un pour les graduations, l'autre plus pâle entre elles ; traits fins ; toujours \emph{sous} les points. La figure~\ref{g:grille} montre ce qui arrive quand il parle trop fort.
+\Fig{g:grille}{(a) Un quadrillage noir passe avant les mesures. (b) Deux gris clairs : on le trouve quand on le cherche.}{\Paire{Méthode/grille_lourde}{trop lourd}{Méthode/grille_claire}{à sa place}}
+\Point{Les proportions} Un rectangle couché, à peu près une fois et demie plus large que haut. Ce guide emploie le rapport $1{,}618$, le nombre d'or : c'est une habitude, pas une loi. L'important est que tous les graphes d'un même document aient le même.
+\Point{Rien d'autre} Ni fond gris, ni ombre, ni relief, ni dégradé. Le titre va dans la légende.
+\Retenir{Tout ce qui n'est pas une mesure doit être plus pâle qu'une mesure.}
+
+\Etape{Les points et les barres}
+\Point{Un point est une mesure} Il se montre comme un point. Relier deux points, c'est affirmer ce qui se passe entre eux. Sur la figure~\ref{g:barres}~(a), le trait descend, hésite, plonge : il dessine le bruit.
+\Fig{g:barres}{Les mêmes lectures, avec un thermomètre médiocre, à $2\ ^\circ$C près. (a) Reliées, elles semblent hésiter. (b) Avec leurs barres, une seule courbe lisse les explique toutes.}{\Paire{Méthode/relies}{points reliés}{Méthode/barres}{points, barres, modèle}}
+\Point{La barre d'incertitude} Sa longueur est celle d'un écart-type de chaque côté. La légende le dit : écart-type, ou deux écarts-types, ou étendue. Sans cette précision, la barre ne veut rien dire.
+
+Avec des barres d'un écart-type, une mesure sur trois environ manque la courbe. C'est normal. Si toutes la touchent, les barres sont trop longues.
+\Point{Barre plus petite que le point} C'est le cas des tasses : $0{,}3\ ^\circ$C sur un axe de $70\ ^\circ$C. On ne la dessine pas, et on l'écrit dans la légende.
+\Point{Quand relier} Quand les points sont si serrés qu'on ne les voit plus un à un : un spectre, une trace d'oscilloscope. Ou d'un trait fin et pâle, pour guider l'œil, en le disant.
+\Retenir{Les mesures en points, le modèle en trait. Jamais l'inverse.}
+
+\Etape{Le modèle, et ce qui reste}
+\Point{Proposer une loi} Un corps qui perd sa chaleur à proportion de son écart à la pièce suit une exponentielle :
+\[T(t)=T_{\text{pièce}}+\Delta T\;\mathrm e^{-t/\tau}\]
+On fixe ce que l'on a mesuré, $T_{\text{pièce}}=21{,}0\ ^\circ$C, et l'on ajuste le reste par moindres carrés. Avec couvercle, $\tau=\vTauAvec\pm\vuTauAvec$ min ; sans, $\tau=\vTauSans\pm\vuTauSans$ min.
+\Point{Regarder les écarts} Les deux courbes de la figure~\ref{g:ecarts} semblent bonnes. Dessous, à la même abscisse, ce qui reste quand on retire le modèle.
+\Fig{g:ecarts}{Mesures, exponentielle ajustée et écarts, de la mesure au modèle. Barres : un écart-type, $0{,}3\ ^\circ$C. (a) Écarts au hasard autour de zéro. (b) Écarts en vague : jusqu'à \vEcartSansMax\ $^\circ$C.}{\Paire{Méthode/ecarts_avec}{avec couvercle}{Méthode/ecarts_sans}{sans couvercle}}
+\Point{Ce qu'ils disent} À gauche, ils sautent d'un côté à l'autre de zéro : la loi suffit. À droite, ils sont positifs, puis négatifs, puis positifs. Le hasard ne fait pas cela : \textbf{il manque quelque chose au modèle}. Sans couvercle, l'eau s'évapore, et l'évaporation croît beaucoup plus vite que l'écart de température.
+\Point{Un nombre, pour confirmer} La somme des carrés des écarts, chacun divisé par son écart-type, doit être proche du nombre de points moins le nombre de paramètres, ici \vLiberte. On trouve \vChiAvec\ avec couvercle, et \vChiSans\ sans.
+\Point{Méfiance envers $R^2$} Il dépasse $0{,}99$ dans les deux cas. Il dit que la courbe descend comme les points, pas que la loi est bonne.
+\Retenir{Un ajustement sans ses écarts est une affirmation sans preuve. C'est dans les écarts que l'on découvre quelque chose.}
+
+\Etape{L'échelle}
+\Point{Rendre droit} L'œil juge mal une courbe et très bien une droite. Choisir les axes qui rendent droite la loi attendue.
+\Tab{g:echelles}{La loi que l'on soupçonne, et les axes qui la rendent droite.}{\begin{tabular}{@{}llll@{}}\toprule \textbf{Loi} & \textbf{Abscisse} & \textbf{Ordonnée} & \textbf{La pente donne}\\\midrule
+$y=a\,x+b$ & $x$ & $y$ & $a$\\
+\pair $y=a\,\mathrm e^{-x/\tau}$ & $x$ & $y$, logarithmique & $-\frac1\tau$\\
+$y=a\,x^n$ & $x$, logarithmique & $y$, logarithmique & $n$\\
+\pair $y=a\,x^2$ & $x^2$ & $y$ & $a$\\
+$\frac1y=\frac1a+\frac1{b\,x}$ & $\frac1x$ & $\frac1y$ & $\frac1b$\\\bottomrule\end{tabular}}
+\Point{Les tasses} D'après le tableau~\ref{g:echelles}, il faut l'écart à la pièce, sur un axe logarithmique. La figure~\ref{g:log} répond d'un coup d'œil : une droite avec couvercle, une courbe sans.
+\Fig{g:log}{Écart à la température de la pièce, axe logarithmique. Avec couvercle, une droite. Sans, les points quittent la pente du début : l'eau se refroidit de moins en moins vite, à mesure que l'évaporation faiblit.}{\Graphe{Méthode/logarithme}}
+\Point{Quand un axe logarithmique} Quand les valeurs couvrent plusieurs puissances de dix, ou quand la loi est une exponentielle ou une puissance. Jamais pour faire paraître petite une différence gênante. Zéro et les nombres négatifs n'y ont pas de place : le dire si des points ont disparu.
+\Point{Attention aux petites valeurs} Sur cet axe, une même incertitude s'étire vers le bas : à $90$ min, $0{,}3\ ^\circ$C fait $6$ \% de la valeur. Les derniers points comptent moins, l'ajustement doit le savoir.
+\Retenir{Chercher la droite. Quand on s'attend à une droite et qu'on voit une courbe, on vient d'apprendre quelque chose.}
+
+\Etape{Plusieurs courbes}
+\Point{Trois signes, pas un} Chaque courbe a sa couleur, son trait et son marqueur. Un homme sur douze et une femme sur deux cents environ distinguent mal le rouge du vert, et beaucoup de rapports s'impriment en noir et blanc, comme sur la figure~\ref{g:gris}.
+\Fig{g:gris}{Le graphe imprimé en noir et blanc. (a) Deux couleurs seulement : laquelle est laquelle ? (b) Couleur, trait et marqueur : plus de doute.}{\Paire{Méthode/gris_couleur}{deux couleurs}{Méthode/gris_tirete}{trois signes}}
+\Point{Quelles couleurs} La palette d'Okabe et Ito, figure~\ref{g:palette}, a été choisie pour rester lisible par tous [2]. Elle s'emploie dans un ordre fixe, et la même courbe garde sa couleur d'un bout à l'autre du document.
+\Fig{g:palette}{En haut, la palette d'Okabe et Ito, telle quelle, puis telle que la voit un œil sans cônes sensibles au vert. En bas, quatre couleurs à ne pas mélanger.}{\Graphe{Divers/graphe_palette}}
+\Point{Combien} Quatre courbes par graphe, cinq peut-être. Au-delà : plusieurs petits graphes, mêmes axes, mêmes bornes. Ou toutes les courbes en gris, et une seule en couleur, celle dont on parle.
+\Point{Presque superposées} Les décaler vers le haut, d'une quantité dite dans la légende. Sur la figure~\ref{g:decalees}, on voit alors le pic se déplacer.
+\Fig{g:decalees}{Quatre spectres décalés d'une unité chacun. Superposés, on ne verrait qu'un paquet. Spectres fabriqués.}{\Graphe{Divers/graphe_decalees}}
+\Retenir{Imprimer le graphe en gris. Si l'on s'y retrouve, tout le monde s'y retrouvera.}
+
+\Etape{Deux grandeurs}
+\Point{Deux graphes, une abscisse} La tasse sans couvercle maigrit en refroidissant. Température et masse n'ont ni la même unité, ni la même échelle : deux graphes, l'un sur l'autre, comme sur la figure~\ref{g:deux}. L'œil descend tout droit d'une courbe à l'autre.
+\Fig{g:deux}{Tasse sans couvercle : température, et masse perdue. Même abscisse. L'eau s'en va surtout au début, quand elle est chaude.}{\Graphe{Méthode/deux_grandeurs}}
+\Point{Pourquoi pas deux axes verticaux} Parce que leurs échelles sont libres. En les étirant, on fait se croiser les courbes où l'on veut, et le lecteur cherche un sens à ce croisement. Il n'en a pas.
+\Point{La bonne exception} Une \emph{même} grandeur en deux unités : une seule courbe, deux lectures. Figure~\ref{g:unites}, la puissance se lit en décibels à gauche et en milliwatts à droite.
+\Fig{g:unites}{Puissance dans une fibre optique à $0{,}2$ dB/km. À gauche en dBm, à droite en mW : une seule courbe.}{\Graphe{Divers/graphe_deux_unites}}
+\Retenir{Deux grandeurs, deux graphes. Une grandeur en deux unités, deux axes.}
+
+\Etape{La légende}
+\Point{Dans le graphe} Le nom de chaque courbe, court : «~avec couvercle~». Dans un coin vide, ou au bout de la courbe. Jamais «~Série1~», jamais sur les points. L'ordre des noms suit celui des courbes, de haut en bas, quand c'est possible.
+\Point{Sous le graphe} Un numéro, puis assez pour comprendre sans lire le texte :
+\begin{enumerate}
+\item les deux grandeurs et l'objet : «~Température de $200$ g d'eau en fonction du temps~» ;
+\item les conditions : «~pièce à $21{,}0\ ^\circ$C, tasses identiques~» ;
+\item ce que sont les signes : «~points : mesures ; traits : exponentielles ajustées~» ;
+\item l'incertitude : «~$0{,}3\ ^\circ$C, plus petite que les points~».
+\end{enumerate}
+\Avant{Figure 3 : graphe de la température en fonction du temps.}
+\Apres{\textbf{Figure 3.} Température de $200$ g d'eau en fonction du temps, avec et sans couvercle, dans une pièce à $21{,}0\ ^\circ$C. Points : mesures, à $0{,}3\ ^\circ$C près. Traits : exponentielles ajustées, $\tau=\vTauAvec$ et $\vTauSans$ min.}
+\Point{Dans le texte} C'est là que va la phrase de l'étape 1 : «~La figure 3 montre que le couvercle ralentit le refroidissement.~» Citer la figure \emph{avant} qu'elle paraisse, et dire où regarder.
+\Retenir{La légende dit ce que c'est. Le texte dit ce que l'on en pense.}
+
+\Etape{La taille et le format}
+\Point{Dessiner à la taille d'impression} Une colonne d'article fait $8$ à $9$ cm de large, une page de rapport $16$ cm. Dessiné en grand puis réduit, un graphe perd son texte : figure~\ref{g:taille}.
+\Fig{g:taille}{La même place sur la page. (a) Dessiné bien plus grand, puis réduit. (b) Dessiné à sa taille.}{\Paire{Méthode/texte_petit}{réduit}{Méthode/arrivee_petit}{à sa taille}}
+\Point{Le texte} Aussi grand que celui de la page, ou un point de moins. La même police partout, sans empattement de préférence.
+\Point{Le format}
+\begin{itemize}
+\item \textbf{PDF ou SVG} pour tout ce qui est fait de traits : net à toute échelle.
+\item \textbf{PNG} pour une carte de millions de points ou une photo d'écran, à $300$ points par pouce au moins à la taille finale.
+\item \textbf{JPEG} pour les photographies seulement : autour d'un trait, il laisse des salissures.
+\item Jamais une capture d'écran de son propre graphe.
+\end{itemize}
+\Point{Garder de quoi le refaire} Les mesures, le programme, la date, dans un même dossier. On redemande toujours un graphe avec «~juste une petite modification~», six mois plus tard.
+\Retenir{Le regarder imprimé, à bout de bras. Ce qui ne se lit pas s'agrandit ou s'enlève.}
+
+\Page{D'autres graphes}
+\Point{Histogramme} Il montre une répartition ; le nombre de classes change l'histoire. Partir de $\sqrt N$ classes pour $N$ mesures, essayer plus fin et plus large, garder ce qui résiste. Dire la largeur choisie, comme sous la figure~\ref{g:histo}.
+\Fig{g:histo}{Deux cents mesures fabriquées, classes de $0{,}5$. En trait, la gaussienne de mêmes moyenne et écart-type.}{\Graphe{Divers/graphe_histogramme}}
+\Point{Carte de couleurs} Une couleur par valeur, et toujours l'échelle à côté. La clarté doit monter sans détour, du sombre au clair : celle de l'arc-en-ciel monte et redescend, figure~\ref{g:clarte}, et l'œil voit des bords là où il n'y en a pas [3, 4]. Pour un écart autour de zéro : deux teintes, et le blanc ou le noir au milieu.
+\Fig{g:clarte}{Clarté de trois échelles de couleurs, de la plus petite valeur à la plus grande.}{\Graphe{Divers/graphe_clarte}}
+\Point{Très grand et très petit ensemble} Un axe logarithmique : figure~\ref{g:lobes}, les lobes d'une figure de diffraction n'existent que sur le second graphe.
+\Fig{g:lobes}{La même fonction, $\left(\frac{\sin\pi x}{\pi x}\right)^2$. En haut, axe linéaire ; en bas, logarithmique.}{\Graphe{Divers/graphe_log_lobes}}
+\Point{Barres} Pour comparer quelques objets. Elles partent de zéro ; rangées par taille, sauf si l'ordre a un sens ; couchées quand les noms sont longs.
+
+\Page{Un beau graphe}
+Un rapport se feuillette. On regarde les figures avant de lire, et souvent on ne lit qu'elles. Un graphe soigné dit que la mesure l'a été aussi.
+
+\textbf{Beau ne veut pas dire décoré.} C'est l'élégance d'une démonstration : rien à ajouter, rien à enlever. Edward Tufte parle de la part de l'encre qui montre des données [5] ; elle doit être la plus grande.
+\Point{Sept gestes}
+\begin{enumerate}
+\item \textbf{Enlever} tout trait dont l'absence ne se remarque pas.
+\item \textbf{Hiérarchiser} : les mesures en couleur et en épais, les axes plus fins, le quadrillage à peine visible.
+\item \textbf{Aligner} : d'une figure à l'autre, mêmes cadres, mêmes marges, mêmes graduations.
+\item \textbf{Laisser de l'air} entre la courbe et le cadre.
+\item \textbf{Une police}, celle du document. Deux tailles au plus.
+\item \textbf{Peu de couleurs}, et chacune veut dire quelque chose.
+\item \textbf{Recommencer.} Le premier jet sert à comprendre, le cinquième à montrer.
+\end{enumerate}
+\Fig{g:anatomie}{Un graphe et ses parties, chacune à sa place.}{\Graphe{Divers/graphe_anatomie}}
+La figure~\ref{g:anatomie} les rassemble. \textbf{L'épreuve} : le montrer cinq secondes à quelqu'un, le cacher, demander ce qu'il a vu.
+
+\Page{Le faire}
+\Point{Avec Python} Le programme suivant lit les mesures, ajuste les deux lois, trace le graphe et ses écarts. Il se copie, avec le fichier \emph{cafe.txt}, dans le dossier \emph{sheets/Méthodes/programmes} du dépôt :\\\url{\livreadresse}
+
+La figure~\ref{g:python} est ce qu'il rend.
+{\setlength{\parskip}{0pt}\Programme{cafe.py}}
+\Fig{g:python}{Ce que rend le programme, sans retouche.}{\includegraphics{Méthodes/programmes/cafe.pdf}}
+\Point{Avec \LaTeX{}} Le paquet \emph{pgfplots} trace dans la police du document. Réunir les réglages dans un style, une fois pour toutes : tous les graphes du rapport se ressemblent alors sans effort.
+{\setlength{\parskip}{0pt}\Programme{cafe.tex}}
+\needspace{7cm}\Point{Avec un tableur} C'est possible, à condition de défaire ce qu'il propose.
+\begin{enumerate}
+\item Choisir \textbf{nuage de points}, jamais «~courbe~» ni «~lignes~» : ces derniers espacent les mesures également, quelles que soient les abscisses. L'axe du temps devient faux.
+\item Enlever le titre, le fond, les ombres. Fermer le cadre.
+\item Écrire les titres des axes, avec leurs unités.
+\item Fixer les bornes et le pas des graduations à la main.
+\item Points sans trait pour les mesures ; trait sans point pour le modèle, calculé dans une colonne à part.
+\item Quadrillage principal et secondaire en gris clairs.
+\item Régler la taille du graphe en centimètres, puis le texte à $9$ ou $10$ points.
+\item Exporter en PDF.
+\end{enumerate}
+La «~courbe de tendance~» du tableur donne une formule et un $R^2$, sans incertitude et sans les écarts : calculer ces derniers dans une colonne, et les tracer.
+
+\Page{Avant de remettre}
+\Point{La question} \Coche{La phrase que montre ce graphe est écrite dans le texte.}\Coche{Le graphe est cité avant de paraître.}\Coche{Quatre nombres en feraient un tableau : ce n'est pas le cas.}
+\Point{Les axes} \Coche{Chaque axe a sa grandeur, en toutes lettres, et son unité.}\Coche{Graduations rondes, cinq à sept par axe.}\Coche{Bornes choisies ; les mêmes pour deux graphes à comparer.}\Coche{Axe logarithmique annoncé.}
+\Point{Les mesures} \Coche{Points pour les mesures, trait pour le modèle.}\Coche{Barres d'incertitude, ou une phrase qui dit pourquoi il n'y en a pas.}\Coche{La légende dit ce que valent les barres.}\Coche{Aucun point écarté sans le dire.}\Coche{Les écarts au modèle ont été regardés.}
+\Point{La lecture} \Coche{Chaque courbe se reconnaît en noir et blanc.}\Coche{La légende ne couvre aucun point.}\Coche{Le texte se lit à la taille d'impression.}\Coche{La légende suffit à comprendre, sans le texte.}\Coche{Rien à enlever.}
+\Point{Plus tard} \Coche{Mesures et programme rangés ensemble : le graphe peut être refait.}
+
+\Point{Pour aller plus loin}
+{\small\setlength{\parskip}{.3em}
+\source{[1] \textbf{W. S. Cleveland} et R. McGill, «~Graphical perception: theory, experimentation, and application to the development of graphical methods~», \emph{Journal of the American Statistical Association}, 79, 531-554, 1984.}
+\source{[2] \textbf{M. Okabe} et K. Ito, «~Color universal design: how to make figures and presentations that are friendly to colorblind people~», 2002, revu en 2008.}
+\source{[3] \textbf{D. Borland} et R. M. Taylor, «~Rainbow color map (still) considered harmful~», \emph{IEEE Computer Graphics and Applications}, 27(2), 14-17, 2007.}
+\source{[4] \textbf{F. Crameri}, G. E. Shephard et P. J. Heron, «~The misuse of colour in science communication~», \emph{Nature Communications}, 11, 5444, 2020.}
+\source{[5] \textbf{E. R. Tufte}, \emph{The Visual Display of Quantitative Information}, Graphics Press, 1983.}
+}

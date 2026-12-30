@@ -368,3 +368,75 @@
   \faux{Les points se dispersent autour de la droite.}{L'erreur suit la même règle partout : ils restent alignés.}
   \memo{Pente $\frac{4\pi^2}{g}$ divisée par $1{,}01$ : $g$ trop grand de $1\ \%$. La droite passe encore par l'origine : rien ne trahit l'erreur.}
 \end{exercice}
+
+% ---------- 30 décembre 2026, quatorze heures : les chapitres demandés ce jour-là
+\begin{exercice}{graphe-choisir}{1}{phrase}
+  \enonce{Comment montrer la répartition de deux cents mesures de la même grandeur ?}
+  \juste{Par un histogramme.}
+  \faux{Par une courbe qui relie les mesures dans l'ordre.}{Elle montre une dérive dans le temps, pas une répartition.}
+  \faux{Par un camembert.}{Il montre des parts d'un total, et l'œil les compare mal.}
+  \faux{Par un tableau de deux cents lignes.}{Personne ne le lira.}
+\end{exercice}
+\begin{exercice}{graphe-faire}{1}{sens}
+  \enonce{Que reproche-t-on à un graphe dont l'axe vertical s'appelle « Tension » ?}
+  \juste{Il manque l'unité.}
+  \faux{Il manque la valeur maximale.}{Les graduations la donnent.}
+  \faux{Le nom devrait être celui de l'appareil.}{L'appareil va dans les conditions, pas sur l'axe.}
+  \faux{Rien.}{Des volts, ou des millivolts ? Trois ordres de grandeur d'écart.}
+\end{exercice}
+\begin{exercice}{graphe-daltonisme}{1}{phrase}
+  \enonce{En Europe, combien d'hommes distinguent mal le rouge du vert ?}
+  \juste{Un sur douze environ.}
+  \faux{Un sur mille environ.}{On pourrait alors l'oublier ; ce n'est pas le cas.}
+  \faux{Un sur deux environ.}{Les feux de circulation seraient d'une autre couleur.}
+  \faux{Aucun : seules les femmes sont concernées.}{Elles le sont bien moins : une sur deux cents.}
+\end{exercice}
+\begin{exercice}{graphe-daltonisme}{2}{sens}
+  \enonce{Quatre courbes de quatre couleurs. Comment être sûr que tout le monde s'y retrouve ?}
+  \juste{Donner aussi à chacune un tireté ou un marqueur, puis regarder le graphe en gris.}
+  \faux{Prendre des couleurs plus vives.}{Vifs ou pâles, un rouge et un vert de même clarté se confondent.}
+  \faux{Écrire les couleurs dans la légende.}{« La courbe rouge » n'aide pas qui ne la voit pas rouge.}
+  \faux{Épaissir tous les traits.}{Quatre traits semblables, en plus gros.}
+\end{exercice}
+\begin{exercice}{graphe-axes-multiples}{2}{sens}
+  \enonce{Un graphe a deux axes verticaux sans rapport : température à gauche, ventes de glaces à droite. Les courbes se croisent en juillet. Qu'en conclure ?}
+  \juste{Rien : avec d'autres échelles, elles se croiseraient ailleurs.}
+  \faux{En juillet, ventes et température sont égales.}{Des degrés égaux à des glaces ?}
+  \faux{Juillet est le mois où les ventes l'emportent.}{Changer les bornes d'un axe suffit à déplacer le croisement.}
+  \faux{La chaleur fait vendre.}{C'est plausible, mais le croisement n'en dit rien.}
+\end{exercice}
+\begin{exercice}{graphe-axes-multiples}{2}{phrase}
+  \enonce{Quand deux axes verticaux sont-ils sans danger ?}
+  \juste{Quand ils portent la même grandeur en deux unités.}
+  \faux{Quand les deux courbes ont la même allure.}{Avec deux échelles libres, on donne l'allure que l'on veut.}
+  \faux{Quand la place manque.}{Deux graphes l'un sous l'autre, même abscisse, tiennent aussi bien.}
+  \faux{Jamais.}{Des dBm à gauche, des milliwatts à droite : une seule courbe, deux lectures.}
+\end{exercice}
+\begin{exercice}{graphe-superposer}{2}{sens}
+  \enonce{Cinq spectres presque semblables, un par température. Comment montrer que le pic se déplace ?}
+  \juste{Les décaler vers le haut, l'un au-dessus de l'autre, dans l'ordre des températures.}
+  \faux{Les superposer en cinq couleurs.}{Presque semblables : on ne verra qu'un paquet.}
+  \faux{N'en garder que deux.}{On cache que le déplacement est régulier.}
+  \faux{Les additionner.}{La somme élargit le pic et efface le déplacement.}
+\end{exercice}
+\begin{exercice}{graphe-carte}{2}{sens}
+  \enonce{Pourquoi éviter les couleurs de l'arc-en-ciel pour une carte de température ?}
+  \juste{Leur clarté monte puis redescend : l'œil voit des bords qui n'existent pas.}
+  \faux{Elles sont trop nombreuses pour l'imprimante.}{Toute imprimante couleur sait les faire.}
+  \faux{Le rouge est réservé au danger.}{Une habitude, pas la raison.}
+  \faux{Elles ne vont qu'aux longueurs d'onde.}{Pour un spectre visible, elles ont un sens. Mais ce n'est pas ce qui trompe l'œil ici.}
+\end{exercice}
+\begin{exercice}{graphe-histogramme}{2}{sens}
+  \enonce{Avec dix classes, l'histogramme a une bosse ; avec quarante, deux. Que faire ?}
+  \juste{Essayer d'autres largeurs, comparer le creux à la racine du nombre de mesures de la classe, et dire ce que l'on a choisi.}
+  \faux{Garder dix classes, c'est plus joli.}{Deux populations se cachent peut-être sous une seule bosse.}
+  \faux{Garder quarante classes, c'est plus précis.}{Peu de mesures par classe : le creux n'est peut-être que du bruit.}
+  \faux{Faire la moyenne des deux histogrammes.}{Elle n'a pas de sens : une classe de l'un en vaut quatre de l'autre.}
+\end{exercice}
+\begin{exercice}{graphe-exporter}{1}{phrase}
+  \enonce{Dans quel format enregistrer une courbe pour un rapport ?}
+  \juste{PDF ou SVG : nets à toute échelle.}
+  \faux{JPEG.}{Fait pour les photos : il laisse des salissures autour des traits et du texte.}
+  \faux{Une capture d'écran.}{Des pixels, ceux de l'écran, et rien de plus.}
+  \faux{Le format du tableur.}{Le lecteur ne le verra pas, l'imprimeur non plus.}
+\end{exercice}

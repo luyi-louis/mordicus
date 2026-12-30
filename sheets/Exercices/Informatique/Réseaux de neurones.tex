@@ -120,3 +120,72 @@
   \faux{Son texte d'apprentissage contenait cette fausse référence.}{Il l'a le plus souvent composée de morceaux vrais.}
   \faux{Il est mal entraîné : un bon modèle n'en donne jamais.}{Moins souvent, mais jamais zéro : toute référence se vérifie.}
 \end{exercice}
+
+% ---------- 30 décembre 2026, quatorze heures : les chapitres demandés ce jour-là
+\begin{exercice}{nn-perceptron}{1}{trou}
+  \enonce{Perceptron, sortie $\hat y=\pm1$. Un exemple $x$ de réponse $y$ est mal classé ; $\eta>0$. Correction des poids.}
+  \formule{w\leftarrow w+\trou}
+  \juste{\eta\,y\,x}
+  \faux{-\eta\,y\,x}{Le mauvais sens : l'exemple serait encore plus mal classé.}
+  \faux{\eta\,x}{Sans $y$, on pousse toujours du même côté.}
+  \faux{\eta\,\hat y\,x}{$\hat y$ est la réponse fausse : on la renforcerait.}
+\end{exercice}
+\begin{exercice}{nn-xor}{1}{phrase}
+  \enonce{Pourquoi un perceptron seul ne sait-il pas calculer « ou exclusif » ?}
+  \juste{Aucune droite ne sépare les deux classes.}
+  \faux{Il n'a pas été entraîné assez longtemps.}{Il peut tourner toujours : la solution n'existe pas.}
+  \faux{Il lui faut plus d'exemples.}{Il n'y en a que quatre, et il les a tous.}
+  \faux{Son pas d'apprentissage est mal réglé.}{Le pas change le chemin, pas l'existence d'un but.}
+  \indice{Informatique/nn_perceptron}
+\end{exercice}
+\begin{exercice}{nn-xor}{2}{sens}
+  \enonce{On empile dix couches sans fonction d'activation. Que sait faire le réseau de plus qu'une seule couche ?}
+  \juste{Rien : un produit de matrices est une matrice.}
+  \faux{Dix fois plus.}{Les dix matrices se multiplient en une seule.}
+  \faux{Séparer n'importe quelles classes.}{Il lui manque ce qui plie l'espace : la fonction non linéaire.}
+  \faux{Apprendre plus vite.}{Plus de poids à régler, pour la même famille de fonctions.}
+\end{exercice}
+\begin{exercice}{nn-couches}{1}{phrase}
+  \enonce{Dans un réseau convolutif, à quoi sert une couche de réduction, le \textit{pooling} ?}
+  \juste{À résumer une petite zone par un nombre : l'image rétrécit et le détail de position compte moins.}
+  \faux{À trouver des contours.}{C'est le travail des filtres de convolution.}
+  \faux{À décider de la classe.}{C'est la couche dense, à la fin.}
+  \faux{À régler l'échelle de chaque canal.}{C'est la normalisation.}
+\end{exercice}
+\begin{exercice}{nn-couches}{2}{trou}
+  \enonce{Convolution de $32$ filtres $3\times3$ sur une entrée à $16$ canaux, avec un biais par filtre. Nombre de paramètres.}
+  \formule{N=\trou}
+  \juste{(3\times3\times16+1)\times32=4\,640}
+  \faux{3\times3\times32=288}{Chaque filtre traverse tous les canaux d'entrée.}
+  \faux{3\times3\times16\times32=4\,608}{Il manque les $32$ biais.}
+  \faux{(3\times3+1)\times16\times32=5\,120}{Un biais par filtre, pas un par canal d'entrée.}
+\end{exercice}
+\begin{exercice}{nn-champ}{2}{trou}
+  \enonce{Trois convolutions $3\times3$ à la suite, pas de $1$. Côté du champ réceptif d'un neurone de sortie.}
+  \formule{r=\trou}
+  \juste{7}
+  \faux{9}{Les fenêtres se recouvrent : on ajoute $2$ à chaque couche, on ne multiplie pas.}
+  \faux{3}{C'est celui de la première couche.}
+  \faux{27}{$3^3$ : c'est ce que donneraient des filtres écartés de $1$, $3$ puis $9$.}
+\end{exercice}
+\begin{exercice}{nn-dropout}{2}{sens}
+  \enonce{Extinction au hasard, le \textit{dropout} : que fait-on quand le réseau est en service ?}
+  \juste{On n'éteint plus rien.}
+  \faux{On éteint la même part de neurones.}{La réponse changerait d'une fois à l'autre.}
+  \faux{On enlève pour de bon les neurones éteints à l'apprentissage.}{Ils ont changé à chaque lot : tous y seraient passés.}
+  \faux{On éteint les neurones les plus faibles.}{C'est l'élagage, une autre idée.}
+\end{exercice}
+\begin{exercice}{nn-gel}{2}{phrase}
+  \enonce{On adapte à de nouvelles images un réseau déjà entraîné. Quelles couches gèle-t-on d'abord ?}
+  \juste{Les premières : bords et textures servent à toutes les images.}
+  \faux{Les dernières.}{Ce sont elles qui portent l'ancienne tâche : elles sont à refaire.}
+  \faux{Toutes, tête comprise.}{Il n'apprendrait plus rien.}
+  \faux{Une sur deux.}{Rien ne distingue les couches paires des impaires.}
+\end{exercice}
+\begin{exercice}{nn-boucle}{1}{sens}
+  \enonce{L'erreur d'apprentissage baisse toujours, celle de validation remonte depuis dix époques. Que faire ?}
+  \juste{Arrêter, et reprendre les poids du minimum de validation.}
+  \faux{Continuer : elle finira par redescendre.}{Le réseau apprend le bruit par cœur. Il existe des redescentes tardives, mais on ne parie pas dessus.}
+  \faux{Agrandir le réseau.}{Il retiendrait encore mieux par cœur.}
+  \faux{Apprendre aussi sur la validation.}{Elle ne pourrait plus rien surveiller.}
+\end{exercice}

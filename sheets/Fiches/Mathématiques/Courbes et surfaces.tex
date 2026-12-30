@@ -864,6 +864,65 @@
   \ajout
 \end{fiche}
 
+\Rubrique{Dans la vraie vie}
+
+\begin{fiche}{reel-courbes-machines}{Courbes des machines}
+  \nature{formule}
+  \colonnes{Courbe}{Équation}{Où}
+  \ligne{Épicycloïde}{}{\begin{aligned}x&=(R+r)\cos t-r\cos\tfrac{R+r}{r}t\\ y&=(R+r)\sin t-r\sin\tfrac{R+r}{r}t\end{aligned}}{un point du bord d'un satellite, dans un train épicycloïdal ; lobes de pompe}
+  \ligne{Épitrochoïde}{}{\begin{aligned}x&=e\cos3t+R\cos t\\ y&=e\sin3t+R\sin t\end{aligned}}{carter du moteur Wankel}
+  \ligne{Développante de cercle}{}{\begin{aligned}x&=R\,(\cos t+t\sin t)\\ y&=R\,(\sin t-t\cos t)\end{aligned}}{flanc des dents d'engrenage, compresseur à spirales}
+  \ligne{Cycloïde}{}{\begin{aligned}x&=R\,(t-\sin t)\\ y&=R\,(1-\cos t)\end{aligned}}{valve d'une roue de vélo ; dents d'horlogerie}
+  \ligne{Hélice}{}{x=R\cos t,\ y=R\sin t,\ z=\tfrac{pt}{2\pi}}{vis, ressort, foret, escalier tournant}
+  \ligne{Tractrice}{}{x=a\left(t-\th t\right),\ y=\tfrac a{\ch t}}{essieu arrière d'une remorque que l'on tire}
+  \avec{Train : $R$ rayon du pignon central, fixe, $r$ celui du satellite. Wankel : $e$ excentricité, $R$ distance du centre du rotor à un sommet ; $R\approx7e$.}
+  \dessin{Mathématiques/reel_train}
+  \dessin{Mathématiques/reel_wankel}
+  \voir{galerie-epicycloides, courbe-developpante, galerie-cycloide}
+  \motscles{train épicycloïdal, engrenage, moteur rotatif, applications, exemples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reel-courbes-ouvrages}{Courbes des routes, des ponts, des ondes}
+  \nature{formule}
+  \colonnes{Courbe}{Équation}{Où}
+  \ligne{Clothoïde}{}{R\,s=A^2}{sortie d'autoroute, voie ferrée, boucle de montagne russe}
+  \ligne{Chaînette}{}{y=a\ch\frac xa}{ligne électrique ; retournée, une arche}
+  \ligne{Parabole}{}{y=\frac{q\,x^2}{2T_0}}{câble d'un pont suspendu ; jet d'eau}
+  \ligne{Cardioïde}{}{r=\frac{1+\cos\theta}{2}}{sensibilité d'un microphone de chanteur}
+  \ligne{Spirale d'Archimède}{}{r=\frac{p\,\theta}{2\pi}}{sillon d'un disque, ressort de montre, rouleau de papier}
+  \ligne{Spirale logarithmique}{}{r=a\,\e^{b\theta}}{coquille du nautile, antenne à large bande}
+  \ligne{Ellipse}{}{r=\frac p{1+e\cos\theta}}{orbite ; galerie où l'on chuchote d'un foyer à l'autre}
+  \texte{Passer d'une droite à un cercle sans clothoïde : la courbure saute, le volant devrait tourner d'un coup, et le passager reçoit l'accélération $\frac{v^2}R$ d'un coup.}
+  \avec{$s$ longueur parcourue depuis la droite, $A$ paramètre ; $R=300\ \mathrm m$ au bout de $75\ \mathrm m$ : $A=150\ \mathrm m$. $q$ charge par mètre, $T_0$ tension au point bas, $a=\frac{T_0}q$, $p$ pas.}
+  \dessin{Mathématiques/reel_route}
+  \dessin{Mathématiques/reel_arche}
+  \dessin{Mathématiques/reel_micro}
+  \voir{galerie-clothoide, galerie-chainette, galerie-cardioide, galerie-spirales}
+  \motscles{autoroute, pont suspendu, arche, microphone, applications, exemples}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{reel-surfaces}{Surfaces que l'on construit}
+  \nature{formule}
+  \colonnes{Surface}{Équation}{Où, et pourquoi}
+  \ligne{Hyperboloïde à une nappe}{}{\frac{x^2+y^2}{a^2}-\frac{z^2}{c^2}=1}{tour de refroidissement ; tour Choukhov, à Moscou : courbe, et pourtant tressée de barres droites}
+  \ligne{Paraboloïde de révolution}{}{z=\frac{x^2+y^2}{4f}}{antenne, phare, télescope ; surface d'un liquide qui tourne, $f=\frac g{2\omega^2}$}
+  \ligne{Paraboloïde hyperbolique}{}{z=\frac{xy}c}{toit mince et raide, chips empilées}
+  \ligne{Tore}{}{\left(\sqrt{x^2+y^2}-R\right)^2+z^2=r^2}{joint, chambre à air, tokamak}
+  \ligne{Hélicoïde}{}{z=\frac{p\,\theta}{2\pi}}{vis, rampe de parking, vis d'Archimède}
+  \ligne{Caténoïde}{}{r=a\ch\frac za}{film de savon entre deux anneaux}
+  \ligne{Gyroïde}{}{\sin x\cos y+\sin y\cos z+\sin z\cos x=0}{remplissage en impression 3D ; ailes de certains papillons}
+  \ligne{Ellipsoïde aplati}{}{\frac{x^2+y^2}{a^2}+\frac{z^2}{b^2}=1}{la Terre : $1-\frac ba=\frac1{298}$}
+  \avec{$f$ distance focale, $R$ et $r$ rayons du tore, $p$ pas, $\omega$ vitesse de rotation.}
+  \dessin{Mathématiques/reel_tour}
+  \dessin{Mathématiques/reel_toit}
+  \dessin{Mathématiques/reel_antenne}
+  \voir{surface-reconnaitre, surface-reglee, quadriques-nappes, surfaces-minimales}
+  \motscles{architecture, tour, antenne, toit, tokamak, applications, exemples}
+  \ajout
+\end{fiche}
+
 \Rubrique{Courbures d'une surface}
 
 \begin{fiche}[large]{premiere-forme}{Première forme fondamentale}

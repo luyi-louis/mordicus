@@ -253,3 +253,112 @@
   \faux{Vérifier que le code s'exécute sans erreur.}{Un signe faux ne fait planter aucun programme.}
   \faux{Lui faire écrire l'essai, et regarder s'il passe.}{L'essai peut porter la même erreur que le code : il faut une référence indépendante.}
 \end{exercice}
+
+% ---------- 30 décembre 2026, quatorze heures : les chapitres demandés ce jour-là
+\begin{exercice}{algo-recurrences}{2}{phrase}
+  \enonce{Une fonction fait un travail constant, puis s'appelle une fois avec $n-1$. Son coût ?}
+  \juste{Proportionnel à $n$.}
+  \faux{Proportionnel à $\log n$.}{Il faudrait diviser $n$, pas lui enlever un.}
+  \faux{Proportionnel à $2^n$.}{Il faudrait deux appels à chaque fois.}
+  \faux{Proportionnel à $n^2$.}{Il faudrait un travail proportionnel à $n$ à chaque appel.}
+\end{exercice}
+\begin{exercice}{algo-arbre-appels}{2}{sens}
+  \enonce{Fibonacci récursif, sans mémoire : $F_n=F_{n-1}+F_{n-2}$. Pourquoi est-il si lent ?}
+  \juste{Il recalcule les mêmes termes un nombre de fois qui croît comme $1{,}6^n$.}
+  \faux{Il fait de grandes additions.}{Les nombres restent petits bien après que le calcul est devenu interminable.}
+  \faux{Sa pile déborde.}{Elle n'a que $n$ étages : quarante pour $F_{40}$.}
+  \faux{Un appel de fonction est toujours lent.}{Une version avec mémoire fait aussi des appels : deux par terme.}
+\end{exercice}
+\begin{exercice}{algo-arbre-appels}{3}{trou}
+  \enonce{Fibonacci récursif, sans mémoire, cas de base $F_0$ et $F_1$. Nombre d'appels pour calculer $F_5$, le premier compris.}
+  \formule{A=\trou}
+  \juste{15}
+  \faux{5}{C'est la hauteur de l'arbre.}
+  \faux{9}{C'est avec une mémoire : $2n-1$.}
+  \faux{31}{$2^5-1$ : un arbre complet de cinq étages. Ici, une branche sur deux est plus courte.}
+\end{exercice}
+\begin{exercice}{algo-puissance}{2}{ordre}
+  \enonce{Nombre de multiplications pour calculer $x^{1000}$ par puissance rapide.}
+  \juste{14}
+  \faux{999}{Une par une.}
+  \faux{500}{On n'a coupé en deux qu'une fois ; il faut continuer.}
+  \faux{3}{$\log_{10}1000$ : on coupe en deux, pas en dix.}
+  \memo{$1000=1111101000_2$ : neuf carrés et cinq produits.}
+\end{exercice}
+\begin{exercice}{algo-pile-appels}{1}{phrase}
+  \enonce{Une fonction récursive a oublié son cas de base. Que se passe-t-il ?}
+  \juste{La pile d'appels se remplit, et le programme s'arrête sur une erreur.}
+  \faux{Elle rend zéro.}{Pour rendre quelque chose, il faudrait qu'elle s'arrête.}
+  \faux{L'ordinateur détecte la boucle et la saute.}{Aucun programme ne sait le faire dans tous les cas.}
+  \faux{Elle tourne sans fin, sans rien consommer.}{Chaque appel en attente garde sa place en mémoire.}
+\end{exercice}
+\begin{exercice}{algo-allocation}{1}{sens}
+  \enonce{On remplit un tableau de cent mille cases en l'agrandissant d'une case à chaque tour. Pourquoi est-ce si lent ?}
+  \juste{À chaque agrandissement, tout le tableau peut être recopié ailleurs.}
+  \faux{La mémoire est trop petite.}{Cent mille nombres font moins d'un mégaoctet.}
+  \faux{Écrire dans un tableau est lent.}{C'est l'une des opérations les plus rapides qui soient.}
+  \faux{La boucle fait trop de tours.}{Autant que la version où l'on réserve la place d'avance.}
+\end{exercice}
+\begin{exercice}{algo-allocation}{2}{phrase}
+  \enonce{Une bibliothèque double la taille du tableau quand il est plein. Coût moyen d'un ajout ?}
+  \juste{Constant.}
+  \faux{Proportionnel à $n$.}{C'est le coût du pire ajout, qui n'arrive que de plus en plus rarement.}
+  \faux{Proportionnel à $\log n$.}{C'est le nombre d'agrandissements, pas leur coût par ajout.}
+  \faux{Proportionnel à $n^2$.}{C'est le coût total, quand on agrandit d'une case à la fois.}
+\end{exercice}
+\begin{exercice}{code-portee}{1}{phrase}
+  \enonce{En Python, une variable créée dans une fonction, sans mot particulier, est visible :}
+  \juste{dans cette fonction seulement, le temps d'un appel.}
+  \faux{dans tout le programme.}{C'est une variable globale.}
+  \faux{dans toutes les fonctions du même fichier.}{Chacune a les siennes, même quand elles portent le même nom.}
+  \faux{jusqu'à la fin du programme.}{Elle disparaît quand la fonction rend la main.}
+\end{exercice}
+\begin{exercice}{code-portee}{2}{sens}
+  \enonce{Pourquoi éviter qu'une fonction lise une variable globale qui change ?}
+  \juste{Le même appel peut alors donner deux résultats différents, sans que rien ne le montre.}
+  \faux{C'est interdit par les langages modernes.}{Presque tous le permettent ; c'est bien le problème.}
+  \faux{Cela prend trop de mémoire.}{Une variable globale n'est pas plus grosse qu'une autre.}
+  \faux{Une fonction ne peut pas la lire.}{Elle le peut, et ne prévient personne.}
+\end{exercice}
+\begin{exercice}{code-parametres}{1}{sens}
+  \enonce{Que reproche-t-on à la ligne « y = 1.55 * x + 0.003 » ?}
+  \juste{Ses nombres n'ont ni nom, ni unité, ni origine.}
+  \faux{Il lui faut plus de chiffres.}{La précision n'est pas en cause ; le sens, si.}
+  \faux{Une addition suit une multiplication.}{L'ordre des opérations est sans ambiguïté.}
+  \faux{Rien, elle est courte.}{Courte, et incompréhensible dans six mois.}
+\end{exercice}
+\begin{exercice}{code-noms}{1}{phrase}
+  \enonce{Que doit dire un bon commentaire ?}
+  \juste{Pourquoi on fait ainsi, quand le code ne le dit pas.}
+  \faux{Ce que fait chaque ligne, avec des mots.}{« On ajoute 1 à i » : le code le disait déjà.}
+  \faux{L'historique de toutes les modifications.}{C'est le travail du gestionnaire de versions.}
+  \faux{Rien : un code bien écrit n'en a jamais besoin.}{Aucun nom de variable n'explique qu'un capteur ment en dessous de deux volts.}
+\end{exercice}
+\begin{exercice}{code-fonction}{1}{phrase}
+  \enonce{Combien de choses doit faire une fonction ?}
+  \juste{Une seule, que son nom suffit à dire.}
+  \faux{Autant que possible, pour en écrire moins.}{On ne peut plus ni la vérifier, ni s'en resservir.}
+  \faux{Cinq au plus.}{Un nom avec un « et » au milieu est déjà un aveu.}
+  \faux{Lire, calculer et tracer.}{Trois fonctions : on veut pouvoir calculer sans rouvrir le fichier.}
+\end{exercice}
+\begin{exercice}{code-dossiers}{2}{phrase}
+  \enonce{Dans un projet, où range-t-on les données brutes ?}
+  \juste{Dans un dossier à part, que le programme lit et ne modifie jamais.}
+  \faux{À côté du code, corrigées à la main si besoin.}{La correction ne laisse aucune trace : la mesure est perdue.}
+  \faux{Avec les résultats.}{Les résultats se jettent et se refont ; une mesure, non.}
+  \faux{Dans le code, recopiées.}{Une faute de copie, et personne ne la verra.}
+\end{exercice}
+\begin{exercice}{code-bibliotheques}{2}{sens}
+  \enonce{Pourquoi noter la version exacte des bibliothèques d'un projet ?}
+  \juste{Une autre version peut donner un autre résultat, ou ne plus marcher.}
+  \faux{La loi l'impose.}{Pour un projet d'étudiant, elle demande de respecter leur licence, pas de noter leur numéro.}
+  \faux{Pour aller plus vite.}{La noter n'accélère aucun calcul.}
+  \faux{Pour toujours prendre la dernière.}{Justement non : on change quand on l'a décidé, et on vérifie.}
+\end{exercice}
+\begin{exercice}{code-erreurs}{1}{phrase}
+  \enonce{En Python, un long message d'erreur s'affiche. Par où commencer ?}
+  \juste{Par la dernière ligne, qui dit ce qui s'est passé ; puis remonter jusqu'à la première ligne de son propre code.}
+  \faux{Par le début, tout lire dans l'ordre.}{Le début dit d'où le programme est parti ; la panne est à la fin.}
+  \faux{Par relancer, pour voir.}{La même cause donnera la même erreur.}
+  \faux{Par changer une ligne au hasard.}{Deux erreurs au lieu d'une.}
+\end{exercice}

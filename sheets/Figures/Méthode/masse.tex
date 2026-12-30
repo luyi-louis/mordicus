@@ -1,0 +1,13 @@
+% Masse d'eau perdue par la tasse sans couvercle
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-two-method-guides.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=9.6cm, height=5.93cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=90, ymin=0, ymax=12, xtick={0,15,...,90}, ytick={0,2,...,12}, minor x tick num=2, minor y tick num=1, xlabel={Temps [min]}, ylabel={Masse perdue [g]}]
+    \addplot[only marks, mark=*, mark size=1.6pt, black] coordinates {(0,0.0) (2,1.1) (4,2.0) (6,2.7) (9,3.7) (12,4.5) (16,5.5) (20,6.2) (25,7.0) (30,7.4) (40,8.6) (50,9.2) (60,9.8) (75,10.3) (90,10.8)};
+  \end{axis}
+\end{tikzpicture}

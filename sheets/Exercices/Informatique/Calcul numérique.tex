@@ -209,3 +209,71 @@
   \faux{Que la figure ait l'air physique.}{La diffusion numérique donne de très belles figures.}
   \faux{Qu'elle soit écrite dans un langage rapide.}{La vitesse ne dit rien de la justesse.}
 \end{exercice}
+
+% ---------- 30 décembre 2026, quatorze heures : les chapitres demandés ce jour-là
+\begin{exercice}{num-newton}{1}{trou}
+  \enonce{Méthode de Newton pour $f(x)=0$.}
+  \formule{x_{n+1}=\trou}
+  \juste{x_n-\dfrac{f(x_n)}{f'(x_n)}}
+  \faux{x_n+\dfrac{f(x_n)}{f'(x_n)}}{On s'éloigne : pour $f(x)=x$, on trouve $2x_n$ au lieu de $0$.}
+  \faux{x_n-\dfrac{f'(x_n)}{f(x_n)}}{La fraction est renversée : elle explose justement près de la racine.}
+  \faux{x_n-f(x_n)\,f'(x_n)}{Les unités ne vont plus : $f\,f'$ n'a pas l'unité de $x$.}
+\end{exercice}
+\begin{exercice}{num-newton}{1}{phrase}
+  \enonce{Newton, près d'une racine simple : cinq chiffres justes. Et au pas suivant ?}
+  \juste{Une dizaine.}
+  \faux{Six.}{Un chiffre de plus à chaque pas : ce serait une convergence linéaire.}
+  \faux{Cinq, plus un bit.}{C'est la dichotomie.}
+  \faux{Une cinquantaine.}{Les chiffres doublent, ils ne se multiplient pas par dix.}
+\end{exercice}
+\begin{exercice}{num-newton}{2}{trou}
+  \enonce{Newton pour calculer $\sqrt a$, en partant de $f(x)=x^2-a$.}
+  \formule{x_{n+1}=\trou}
+  \juste{\dfrac12\left(x_n+\dfrac a{x_n}\right)}
+  \faux{\dfrac12\left(x_n-\dfrac a{x_n}\right)}{Au point $x_n=\sqrt a$, on trouverait $0$.}
+  \faux{x_n+\dfrac a{x_n}}{Sans le $\frac12$, on trouve $2\sqrt a$ une fois arrivé.}
+  \faux{\dfrac a{x_n}}{Le $2$ de la dérivée est oublié : on passe de $x$ à $\frac ax$, puis on revient à $x$, sans fin.}
+\end{exercice}
+\begin{exercice}{num-newton-echecs}{2}{phrase}
+  \enonce{Où Newton a-t-il le plus de chances de partir au loin ?}
+  \juste{Là où la tangente est presque horizontale.}
+  \faux{Là où la courbe est presque droite.}{C'est là qu'il réussit du premier coup.}
+  \faux{Là où la pente est très forte.}{Il avance à petits pas, mais il avance.}
+  \faux{Là où $f(x)$ est grand.}{Ce qui compte est le rapport $\frac{f}{f'}$.}
+\end{exercice}
+\begin{exercice}{sim-rk-idee}{1}{phrase}
+  \enonce{Quelle est l'idée des méthodes de Runge-Kutta ?}
+  \juste{Essayer la pente en plusieurs endroits du pas, puis avancer avec leur moyenne pondérée.}
+  \faux{Diviser le pas par deux jusqu'à ne plus rien voir changer.}{C'est une façon de choisir le pas, valable pour toutes les méthodes.}
+  \faux{Garder en mémoire les pentes des pas précédents.}{Ce sont les méthodes d'Adams.}
+  \faux{Résoudre une équation à chaque pas.}{C'est le propre des méthodes implicites, comme Euler arrière.}
+\end{exercice}
+\begin{exercice}{sim-rk-familles}{1}{phrase}
+  \enonce{Runge-Kutta d'ordre $4$, solution lisse, pas déjà petit : on le divise par deux. L'erreur finale ?}
+  \juste{Divisée par $16$.}
+  \faux{Divisée par $2$.}{C'est Euler.}
+  \faux{Divisée par $4$.}{Un ordre $2$ : le point milieu, Heun.}
+  \faux{Divisée par $32$.}{C'est l'erreur d'un seul pas, en $h^5$ ; mais il y a deux fois plus de pas.}
+\end{exercice}
+\begin{exercice}{sim-rk-familles}{2}{trou}
+  \enonce{Runge-Kutta classique, pentes $k_1$ à $k_4$.}
+  \formule{y_{n+1}=y_n+\trou}
+  \juste{\dfrac h6\left(k_1+2k_2+2k_3+k_4\right)}
+  \faux{\dfrac h4\left(k_1+k_2+k_3+k_4\right)}{Une moyenne sans poids : l'ordre retombe à $2$.}
+  \faux{\dfrac h6\left(2k_1+k_2+k_3+2k_4\right)}{Les poids sont renversés : ce sont les deux pentes du milieu qui comptent double. Ensemble, elles font le $4$ de Simpson.}
+  \faux{h\left(k_1+2k_2+2k_3+k_4\right)}{La somme des poids vaut $6$ : il faut diviser.}
+\end{exercice}
+\begin{exercice}{sim-rk-idee}{2}{sens}
+  \enonce{Runge-Kutta $4$ demande quatre fois plus de calculs par pas qu'Euler. Pourquoi le préférer ?}
+  \juste{À même précision, ses pas sont bien plus grands : il faut moins de calculs en tout.}
+  \faux{Il est exact.}{Seulement si la solution est un polynôme de degré $4$ au plus en $t$, avec $f$ fonction de $t$ seul.}
+  \faux{Il est stable quel que soit le pas.}{Aucune méthode explicite de cette famille ne l'est.}
+  \faux{Il garde l'énergie d'un oscillateur.}{Non, il en perd un peu : pour cela, il y a le saute-mouton.}
+\end{exercice}
+\begin{exercice}{sim-rk-choisir}{3}{sens}
+  \enonce{Un solveur d'ordres $4$ et $5$ à pas adaptatif met des heures sur une réaction chimique dont une étape est un million de fois plus rapide que l'autre. Que changer ?}
+  \juste{La méthode : prendre un solveur implicite, fait pour les problèmes raides.}
+  \faux{La tolérance : la serrer.}{Encore plus de pas. Ce n'est pas la précision qui le bride, c'est la stabilité.}
+  \faux{L'ordre : passer à $8$.}{Le domaine de stabilité reste borné.}
+  \faux{L'ordinateur.}{Dix fois plus rapide, contre un million.}
+\end{exercice}

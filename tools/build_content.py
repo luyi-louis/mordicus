@@ -261,8 +261,9 @@ def pictures_of_the_day(source, known):
             faults.extend(f"{w}: {y}" for y in wrong); files[x["id"]] = b
             found.append({"id": x["id"], "theme": x["theme"], "n": rich(x["titre"], w), "text": rich(x["texte"], w), "c": rich(x.get("conditions", ""), w), "f": x.get("fiche", ""), "alt": attribute(x["alt"]), "k": s["sorte"], **look,
                           "source": {"title": attribute(s.get("titre", "")), "by": attribute(s["credit"]).rstrip("."), "licence": attribute(s["licence"]), "at": attribute(s["lien"]), "changed": attribute(s.get("modification", "")).rstrip(".")}})
+    chapters = {f"chapitres/{x['image']}" for x in json.loads((source / "Images/chapitres/chapitres.json").read_text(encoding="utf-8"))} if (source / "Images/chapitres/chapitres.json").exists() else set()  # under the contents of each chapter of the book: not in the application
     for f in (source / "Images").rglob("*.webp"):
-        if (n := f.relative_to(source / "Images").with_suffix("").as_posix()) not in files: faults.append(f"picture {n}: in no catalogue")
+        if (n := f.relative_to(source / "Images").with_suffix("").as_posix()) not in files and n not in chapters: faults.append(f"picture {n}: in no catalogue")
     return sorted(found, key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest()), {k: b for k, b in files.items() if b}  # a fixed order that mixes the catalogues
 
 def main():

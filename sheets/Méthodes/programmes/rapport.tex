@@ -1,0 +1,40 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, graphicx, booktabs, siunitx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\sisetup{locale=FR, separate-uncertainty=true}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+
+\title{Effet d'un couvercle sur le refroidissement d'une tasse}
+\author{Prénom Nom}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+  Le résumé, écrit en dernier.
+\end{abstract}
+
+\section*{Introduction}
+La question, en une phrase.
+
+\section{Principe et montage}
+L'écart de température décroît selon l'équation~\eqref{eq:newton}.
+\begin{equation}\label{eq:newton}
+  T(t) = T_\text{pièce} + \Delta T\, \mathrm{e}^{-t/\tau}
+\end{equation}
+
+\section{Résultats}
+La figure~\ref{fig:cafe} montre les mesures.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{cafe.pdf}
+  \caption{Température en fonction du temps.}\label{fig:cafe}
+\end{figure}
+Avec couvercle, $\tau = \qty{60.0(4)}{min}$.
+
+\section{Discussion}
+\section*{Conclusion}
+\end{document}

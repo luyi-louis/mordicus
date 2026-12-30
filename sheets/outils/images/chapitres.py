@@ -3,7 +3,7 @@
 
 Louis, 30 December 2026: « à chaque chapitre, juste en dessous du sommaire, mettre une belle image […] qui a été calculée et qui a un
 lien avec le chapitre en question ». Each function computes one picture from the equation named in its first line; the look comes
-from style.py. Which chapter takes which picture, and its caption: Images/chapitres.json.
+from style.py. Which chapter takes which picture, and its caption: Images/chapitres/chapitres.json.
 
   python3 -B outils/images/chapitres.py [name ...]      Images/chapitres/<name>.webp"""
 # SPDX-License-Identifier: Apache-2.0

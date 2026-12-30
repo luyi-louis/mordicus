@@ -1,0 +1,17 @@
+% Le même, à la fin, en petit
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-two-method-guides.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=90, ymin=20, ymax=90, xtick={0,30,60,90}, ytick={20,40,60,80}, minor x tick num=2, minor y tick num=3, xlabel={Temps [min]}, ylabel={Température [$^\circ$C]}]
+    \addplot[only marks, mark=*, mark size=1.5pt, okbleu] coordinates {(0,82.0) (2,77.9) (4,74.0) (6,70.3) (9,66.2) (12,62.1) (16,57.4) (20,53.3) (25,49.2) (30,46.1) (40,40.3) (50,35.6) (60,32.3) (75,28.2) (90,25.7)};
+    \addplot[only marks, mark=square*, mark size=1.5pt, okverm] coordinates {(0,81.9) (2,79.3) (4,77.9) (6,76.4) (9,73.0) (12,70.4) (16,67.4) (20,64.8) (25,60.9) (30,57.9) (40,52.1) (50,47.3) (60,43.6) (75,38.2) (90,34.6)};
+    \addplot[thick, okbleu, domain=0:90, samples=60, forget plot] {21+59.54*exp(-x/34.273)};
+    \addplot[thick, okverm, dash pattern=on 5pt off 2.5pt, domain=0:90, samples=60, forget plot] {21+60.70*exp(-x/60.006)};
+    \legend{sans couvercle, avec couvercle}
+  \end{axis}
+\end{tikzpicture}

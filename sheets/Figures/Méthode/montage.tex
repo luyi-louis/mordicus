@@ -1,0 +1,24 @@
+% Deux tasses, un thermomètre dans chacune ; celle sans couvercle est sur une balance
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-two-method-guides.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \definecolor{okbleu}{HTML}{0072B2}\definecolor{okverm}{HTML}{D55E00}
+  \definecolor{okgris}{HTML}{555555}
+  \fill[blue!8] (0,.15) rectangle (1.6,1.55);
+  \draw[thick] (0,2) -- (0,.15) to[rounded corners=2pt] (0,0) -- (1.6,0) -- (1.6,2);
+  \draw[thick] (1.6,1.5) to[out=0,in=90] (2.05,1) to[out=-90,in=0] (1.6,.5);
+  \draw[thin] (0,1.55) -- (1.6,1.55);
+  \draw[okbleu, -{Stealth[length=1.6mm]}] (0.3,1.7) to[out=80,in=-100] (0.42,2.45);
+  \draw[okbleu, -{Stealth[length=1.6mm]}] (1.15,1.7) to[out=80,in=-100] (1.27,2.45);
+  \draw[line width=1.6pt, black!70] (0.8,.6) -- (0.8,2.9); \fill[okverm] (0.8,.6) circle (2.2pt);
+  \fill[blue!8] (5.2,.15) rectangle (6.800000000000001,1.55);
+  \draw[thick] (5.2,2) -- (5.2,.15) to[rounded corners=2pt] (5.2,0) -- (6.800000000000001,0) -- (6.800000000000001,2);
+  \draw[thick] (6.800000000000001,1.5) to[out=0,in=90] (7.25,1) to[out=-90,in=0] (6.800000000000001,.5);
+  \draw[thin] (5.2,1.55) -- (6.800000000000001,1.55);
+  \fill[black!35] (5.08,2) rectangle (6.92,2.14);
+  \draw[line width=1.6pt, black!70] (6.0,.6) -- (6.0,2.9); \fill[okverm] (6.0,.6) circle (2.2pt);
+  \draw[thick, fill=black!10] (-.35,-.12) rectangle (2.25,-.55); \node[font=\footnotesize] at (.95,-.335) {balance, $0{,}1$ g};
+  \draw[thick] (-1,-.55) -- (8.2,-.55); \draw[thick, fill=black!10] (4.85,-.12) rectangle (7.45,-.55); \node[font=\footnotesize] at (6.15,-.335) {cale};
+  \node[font=\small, above] at (.8,2.95) {thermomètre 1}; \node[font=\small, above] at (6,2.95) {thermomètre 2}; \node[font=\footnotesize, okbleu, right] at (1.75,2.3) {vapeur}; \node[font=\footnotesize, right] at (7.35,2.07) {couvercle}; \draw[thin] (6.92,2.07) -- (7.35,2.07);
+  \node[font=\footnotesize] at (.42,.4) {eau}; \node[font=\footnotesize] at (5.62,.4) {eau};
+\end{tikzpicture}

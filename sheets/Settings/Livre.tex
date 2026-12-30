@@ -4,9 +4,10 @@
 % Mise en page de « Conduite agentique » depuis le 30 décembre 2026 (Louis : « il faut vraiment tout uniformiser sur le modèle de la conduite agentique ») ; l'index garde ses titres bleus, repris par l'autre livre.
 % Lu après Settings/Fiches, par outils/compiler.py, qui donne \livreversion, \livredate, \livrefiches, \livredessins, \livrenotes, et, pour un livre découpé, \livresujet (vide : le livre entier), \livreobjet, \livrecontenu, \livreautres.
 \usepackage{titletoc,multicol}
-\newcommand{\livretitre}{Mordicus}\newcommand{\livreadresse}{https://github.com/luyi-louis/mordicus}\newcommand{\livredepotdessins}{https://github.com/luyi-louis/tikz-drawing-bank}
+\newcommand{\livretitre}{Mordicus}\newcommand{\livregrandtitre}{\livretitre}\newcommand{\livreadresse}{https://github.com/luyi-louis/mordicus}\newcommand{\livredepotdessins}{https://github.com/luyi-louis/tikz-drawing-bank}
 \definecolor{anthracite}{HTML}{111214}\definecolor{clair}{HTML}{ECECEA}\definecolor{encre}{HTML}{16181D}\definecolor{encregris}{HTML}{6B6F78}\definecolor{lieninterne}{HTML}{0B5394}\definecolor{lienadresse}{HTML}{9A3B00}
 \hypersetup{colorlinks=true, linkcolor=., urlcolor=lienadresse, pdftitle={\livretitre}, pdfauthor={ℓouis}, bookmarksopen=false, bookmarksdepth=4}
+\newcommand{\livreaussi}{Existe aussi en application Android, gratuite et sans connexion :}\newcommand{\livreprudence}{Toutes les formules n'ont pas été vérifiées}
 % pages blanches ; \Verso : la suite commence sur une page paire. La licence y tient en une page : une seule page blanche la sépare alors de la quatrième
 \newcommand{\Blanche}{\clearpage\thispagestyle{empty}\null\clearpage}
 \newcommand{\Verso}{\clearpage\ifodd\value{page}\Blanche\fi}
@@ -25,7 +26,7 @@
   \fill[anthracite] (current page.south west) rectangle (current page.north east);
   \coordinate (titre) at ([xshift=5.6cm, yshift=8.4cm]current page.south west);
   \draw[clair, line width=0.5pt] ([xshift=-0.85cm]titre |- current page.north) -- ([xshift=-0.85cm]titre);
-  \node[anchor=south west, inner sep=0, align=left, text=clair, font=\fontsize{58}{66}\selectfont] at (titre) {\livretitre};
+  \node[anchor=south west, inner sep=0, align=left, text=clair, font=\fontsize{58}{66}\selectfont] at (titre) {\livregrandtitre};
   \ifdefempty{\livresujet}{}{\node[anchor=north west, inner sep=0, align=left, text=clair, font=\fontsize{24}{30}\selectfont] (sujet) at ([yshift=-7mm]titre) {\livresujet}; \draw[clair, line width=0.5pt] ([xshift=-0.85cm]titre) -- ([xshift=-0.85cm]titre |- sujet.south);}
 \end{tikzpicture}\Blanche
 \thispagestyle{empty}\null\begin{tikzpicture}[remember picture, overlay]
@@ -33,8 +34,8 @@
     {\normalsize\emph{\livretitre}\ifdefempty{\livresujet}{}{\\\livresujet}}\\\livreobjet\par Version \livreversion\\\livredate\par © 2015-2026 $\ell$ouis\par Licence Apache 2.0\par
     Ce livre, ses sources et ses dessins peuvent être utilisés, copiés, modifiés et redistribués, y compris dans un cadre commercial, à condition de joindre la licence, de garder les mentions d'origine et de signaler ses modifications. Ils sont fournis en l'état, sans garantie d'aucune sorte.\par
     Le texte de la licence, seul à faire foi, est à la fin du livre\\et à l'adresse \url{http://www.apache.org/licenses/LICENSE-2.0}.\par
-    Existe aussi en application Android, gratuite et sans connexion :\\\url{\livreadresse}\par
-    Écrit avec l'aide d'une intelligence artificielle, Claude, d'Anthropic. Toutes les formules n'ont pas été vérifiées : voir l'avertissement, page~\pageref{avertissement}.};
+    \livreaussi\\\url{\livreadresse}\par
+    Écrit avec l'aide d'une intelligence artificielle, Claude, d'Anthropic. \livreprudence{} : voir l'avertissement, page~\pageref{avertissement}.};
   \node[anchor=south, inner sep=0] at ([yshift=1.8cm]current page.south) {\asticot};
 \end{tikzpicture}\Blanche}
 % quatrième : une page blanche, puis l'anthracite de la première et l'asticot en blanc, au centre, sur une page paire
@@ -58,12 +59,12 @@
   \Point{Origine du contenu} Ce livre réunit \livrefiches{} fiches. \ifnum\livrenotes=0 Elles ont été rédigées à la demande de l'auteur\else\livrenotes{} sont issues des formulaires de classes préparatoires de l'auteur (2015-2017) et ont été réécrites. Les autres ont été rédigées à sa demande\fi{} par une intelligence artificielle générative, Claude, d'Anthropic.
   \Point{Limites de la vérification} Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'intelligence artificielle. L'auteur, dont le domaine est l'optique, n'en a relu qu'une partie. \textbf{Les formules n'ont pas toutes été vérifiées une à une, et des erreurs peuvent subsister.} Avant tout usage qui engage, comme un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.
   \Point{Signaler une erreur} Les corrections et les suggestions sont bienvenues à l'adresse \url{\livreadresse}, rubrique «~Issues~». Le nom de la fiche et la nature de l'erreur suffisent.
-  \Point{Organisation} \livrecontenu{} Les chapitres sont classés selon le niveau d'études auquel ils sont habituellement abordés pour la première fois. Lorsqu'une fiche relève d'un autre niveau que son chapitre, celui-ci est indiqué à côté de son nom. Un index des fiches, par ordre alphabétique, figure à la fin.
+  \Point{Organisation} \livrecontenu{} \textbf{La répartition entre L1, L2, L3 et master ne suit pas les programmes officiels} : elle relève de choix de l'auteur, en partie arbitraires, et varie d'un établissement à l'autre. Lorsqu'une fiche relève d'un autre niveau que son chapitre, celui-ci est indiqué à côté de son nom. Un index des fiches, par ordre alphabétique, figure à la fin.
   \par\vspace{1mm}{\small\begin{tabular}{@{}ll@{}} \textbf{L1} & licence 1, première année de classe préparatoire\\ \textbf{L2} & licence 2, deuxième année de classe préparatoire\\ \textbf{L3} & licence 3, première année d'école d'ingénieurs\\ \textbf{Master} & master et au-delà\end{tabular}}
-  \Point{Plus court, plus long, ou une autre matière} Mordicus se décline en plusieurs livres, tous gratuits : le livre entier ; une matière, tous niveaux réunis ; une matière à un seul niveau. Ils se trouvent à l'adresse \url{\livreadresse}, rubrique «~Releases~». Le tableau donne leur nombre de fiches ; celui-ci est en gras.\ifdefempty{\livresujet}{ Les mêmes fiches sont dans une application Android gratuite, présentée en \hyperlink{application}{\color{lieninterne}annexe, page~\pageref*{application}}.}{ Une application Android, gratuite et sans connexion, réunit toutes les fiches, avec des exercices, à la même adresse.}
+  \Point{Plus court, plus long, ou une autre matière} Mordicus se décline en plusieurs livres, tous gratuits : le livre entier ; une matière ; une matière à un seul niveau. Ils sont à l'adresse \url{\livreadresse}, rubrique «~Releases~», avec deux guides de méthode, \emph{Faire un graphe} et \emph{Écrire un rapport}. Le tableau donne leur nombre de fiches ; celui-ci est en gras.\ifdefempty{\livresujet}{ Les mêmes fiches sont dans une application Android gratuite, présentée en \hyperlink{application}{\color{lieninterne}annexe, page~\pageref*{application}}.}{ Une application Android, gratuite et sans connexion, réunit toutes les fiches, avec des exercices, à la même adresse.}
   \par\vspace{1.5mm}{\small\livreautres}\par
   \Point{Lecture d'une fiche} Chaque fiche énonce un résultat, ses conditions de validité, introduites par «~Si~», puis la signification des symboles et leurs unités, introduites par «~Où~». Dans une rubrique, les formules viennent en premier ; les autres fiches portent leur nature : {\small\bfseries\color{floi}Loi}, {\small\bfseries\color{ftheo}Théorème}, {\small\bfseries\color{fprop}Propriété}, {\small\bfseries\color{fdef}Définition} ou {\small\bfseries\color{fdiscret}Méthode}.
-  \Point{Dessins} Les \livredessins{} dessins sont écrits en \LaTeX{} avec TikZ, à raison d'un fichier par dessin. Leurs sources sont publiées sous licence Apache 2.0 et peuvent être reprises et modifiées. Elles sont réunies, avec d'autres dessins d'optique et d'électronique, dans une banque distincte : \url{\livredepotdessins}.
+  \Point{Dessins} Les \livredessins{} dessins sont écrits en \LaTeX{} avec TikZ, un fichier chacun, sous licence Apache 2.0. Leurs sources sont dans une banque à part, avec d'autres : \url{\livredepotdessins}.
   \Page{Pourquoi c'est gratuit}
   Quand j'étais en classe préparatoire, j'aurais aimé que beaucoup plus d'outils soient gratuits. Je n'aurais alors eu aucune excuse pour ne pas comprendre, ni pour ne pas m'y mettre.\par
   C'est pour cette raison que Mordicus est gratuit : le livre, l'application, les fiches et les dessins. Chacun peut les prendre, les copier, les corriger et les partager.\par
@@ -96,10 +97,14 @@
   \null\vspace{.6cm}{\noindent\hspace*{2.2cm}\color{encre}\rule[-4mm]{.5pt}{3.8cm}\hspace{8mm}\fontsize{38}{44}\selectfont #1\par}\vspace{.8cm}
   \noindent\hspace*{3.1cm}\begin{minipage}{11.6cm}\printcontents[matiere]{}{1}{\setcounter{tocdepth}{2}}\end{minipage}\clearpage}
 \newcommand{\Niveau}[2]{\clearpage\renewcommand{\livreniveau}{#1}\phantomsection\addcontentsline{toc}{section}{#1\enspace{\normalfont\color{fdiscret}#2}}}
+% sous le sommaire du chapitre : une image calculée, ce que l'on y voit, et un peu d'histoire (Louis, 30 décembre 2026) ; les fiches commencent à la page suivante
+\newcommand{\imagechapitre}[4]{\expandafter\gdef\csname image@\detokenize{#1}\endcsname{\MettreImage{#2}{#3}{#4}}}
+\newcommand{\PoserImage}[1]{\ifcsname image@\detokenize{#1}\endcsname\csname image@\detokenize{#1}\endcsname\else\vspace{5mm}\fi}
+\newcommand{\MettreImage}[3]{\vfill\noindent\hspace*{\retrait}\begin{minipage}{\dimexpr\linewidth-\retrait}\includegraphics[width=\linewidth]{#1}\par\vspace{2.5mm}\begin{minipage}[t][4.6cm]{\linewidth}{\small\color{encregris}#2\par}\vspace{2.5mm}{\setlength{\parskip}{0pt}#3\par}\end{minipage}\end{minipage}\par\vspace*{1.6cm}\clearpage}
 % un chapitre : sa section au-dessus du titre, puis la liste de ses rubriques, sur deux colonnes
 \titlecontents{csubsubsection}[0pt]{\small\color{lieninterne}}{}{}{\hspace{1.5mm}\titlerule*[2mm]{\textcolor{black!35}{.}}\makebox[8mm][r]{\color{encregris}\contentspage}}
 \RenewDocumentCommand{\Formulaire}{mmm}{\clearpage\Tete{#1 \livreniveau, #3}\phantomsection\addcontentsline{toc}{subsection}{#3}\startcontents[chapitre]\GrandTitre{#1, \livreniveau, #2}{#3}%
-  \noindent\hspace*{\retrait}\begin{minipage}[t]{\dimexpr\linewidth-\retrait}{\normalsize\bfseries Sommaire du chapitre\par}\vspace{-1.5mm}\setlength{\multicolsep}{1.5mm}\setlength{\columnsep}{7mm}\begin{multicols}{2}\raggedcolumns\printcontents[chapitre]{c}{3}{\setcounter{tocdepth}{3}}\end{multicols}\end{minipage}\par\vspace{5mm}}
+  \noindent\hspace*{\retrait}\begin{minipage}[t]{\dimexpr\linewidth-\retrait}{\normalsize\bfseries Sommaire du chapitre\par}\vspace{-1.5mm}\setlength{\multicolsep}{1.5mm}\setlength{\columnsep}{7mm}\begin{multicols}{2}\raggedcolumns\printcontents[chapitre]{c}{3}{\setcounter{tocdepth}{3}}\end{multicols}\end{minipage}\par\PoserImage{#3}}
 \NewCommandCopy{\RubriqueFeuille}{\Rubrique}
 \RenewDocumentCommand{\Rubrique}{m}{\RubriqueFeuille{\phantomsection\addcontentsline{toc}{subsubsection}{#1}#1}}
 % index : une partie par matière, son nom en tête de page ; une lettre, ou un chapitre, ne reste pas seule en bas de colonne
