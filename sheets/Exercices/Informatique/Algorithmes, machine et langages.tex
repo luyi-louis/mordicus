@@ -1,6 +1,6 @@
-% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py et _check-memory-architectures.py
 % SPDX-License-Identifier: Apache-2.0
-\Exercices{Informatique}{Algorithmes, machine et langages}{Algorithmes et complexité}{L1, L2}{$n$ : taille des données ; $\log$ : logarithme en base deux.}
+\Exercices{Informatique}{Algorithmes, machine et langages}{Algorithmes et complexité}{L1, L2, L3}{$n$ : taille des données ; $\log$ : logarithme en base deux.}
 
 % ---------- niveau 1
 \begin{exercice}{algo-grand-o}{1}{phrase}
@@ -46,6 +46,13 @@
   \faux{Cache, registre, mémoire vive, disque.}{Le registre est dans le cœur même : un seul cycle.}
   \faux{Mémoire vive, cache, registre, disque.}{L'ordre inverse, au disque près : la mémoire vive est cent fois plus lente que le premier cache.}
   \faux{Registre, mémoire vive, cache, disque.}{Le cache existe justement pour éviter d'attendre la mémoire vive.}
+\end{exercice}
+\begin{exercice}{mem-sram-dram}{1}{phrase}
+  \enonce{Après les registres, quelle mémoire est la plus proche des unités de calcul ?}
+  \juste{La SRAM des caches.}
+  \faux{La DRAM de la mémoire vive.}{Elle est dans d'autres puces, sur la carte.}
+  \faux{La HBM.}{Très près, empilée contre le processeur, mais c'est encore de la DRAM, hors de la puce qui calcule.}
+  \faux{La mémoire flash du disque SSD.}{La plus lointaine des quatre : mille fois plus lente que la mémoire vive.}
 \end{exercice}
 \begin{exercice}{sys-octets}{1}{trou}
   \enonce{Place d'une matrice de $10\,000\times10\,000$ nombres en double précision.}
@@ -159,6 +166,35 @@
   \faux{Pour avoir moins de lignes.}{Il y en a souvent un peu plus.}
   \faux{Parce que les langages l'imposent.}{Aucun ne l'impose : tout mettre dans un seul fichier marche, jusqu'au jour où il faut le changer.}
 \end{exercice}
+\begin{exercice}{mem-sram-dram}{2}{phrase}
+  \enonce{Pourquoi la mémoire vive d'un ordinateur n'est-elle pas en SRAM ?}
+  \juste{Chaque bit y demande six transistors : trop de place, trop cher.}
+  \faux{La SRAM est plus lente.}{Elle est plus rapide : les caches en sont faits.}
+  \faux{La SRAM oublie tout quand on coupe le courant.}{C'est vrai, mais la DRAM aussi : ce n'est pas la raison.}
+  \faux{La SRAM doit être relue et réécrite sans cesse.}{C'est la DRAM, dont la charge fuit.}
+\end{exercice}
+\begin{exercice}{mem-debit}{2}{phrase}
+  \enonce{D'où vient le grand débit de la mémoire HBM, celle des processeurs d'intelligence artificielle ?}
+  \juste{De son nombre de fils.}
+  \faux{De la vitesse de chacun de ses fils.}{Un fil de GDDR7, la mémoire des cartes de jeu, va trois fois plus vite.}
+  \faux{De cellules plus rapides que celles de la DRAM.}{Ce sont des cellules de DRAM.}
+  \faux{De sa place, à l'intérieur de la puce qui calcule.}{Elle est contre la puce, pas dedans. Dedans, c'est la SRAM.}
+\end{exercice}
+\begin{exercice}{mem-lecture}{2}{trou}
+  \enonce{Un calcul relit $40\ \mathrm{Go}$ à chaque pas ; la mémoire débite $400\ \mathrm{Go/s}$. Nombre de pas par seconde, au mieux.}
+  \formule{N_{\max}=\trou}
+  \juste{10}
+  \faux{0{,}1}{C'est la durée d'un pas, en secondes.}
+  \faux{80}{On a converti en bits le débit seul ; il est déjà en octets, comme la taille.}
+  \faux{16\,000}{C'est le produit, pas le quotient.}
+\end{exercice}
+\begin{exercice}{mem-unifiee}{2}{phrase}
+  \enonce{Qu'apporte une mémoire unifiée, commune au processeur et à la carte graphique ?}
+  \juste{Un grand tableau sert aux deux sans être copié.}
+  \faux{Le débit double, car chacun a le sien.}{Il n'y a qu'un débit, et ils se le partagent.}
+  \faux{Les caches deviennent inutiles.}{Chacun garde les siens : la mémoire commune reste de la DRAM, loin des unités de calcul.}
+  \faux{On peut ajouter de la mémoire après l'achat.}{Au contraire : elle est soudée près du processeur.}
+\end{exercice}
 
 % ---------- niveau 3
 \begin{exercice}{algo-np}{3}{phrase}
@@ -174,6 +210,20 @@
   \faux{L'annonce compte des opérations sur des entiers.}{Elle compte des opérations flottantes, sur des données déjà à portée du cœur.}
   \faux{Le système d'exploitation en prend neuf dixièmes.}{Il en prend d'ordinaire un ou deux pour cent.}
   \faux{Le compilateur ajoute des opérations inutiles.}{Il en retire plutôt.}
+\end{exercice}
+\begin{exercice}{mem-energie}{3}{phrase}
+  \enonce{Qu'est-ce qui consomme le plus : multiplier deux nombres, ou en lire un en mémoire vive ?}
+  \juste{Le lire : des centaines de fois plus.}
+  \faux{Le lire : deux ou trois fois plus.}{C'est le prix d'une toute petite SRAM, voisine du calcul.}
+  \faux{Les multiplier : dix fois plus.}{C'est l'inverse : l'énergie part dans les fils, pas dans le calcul.}
+  \faux{Les deux se valent.}{Il y a des centaines de fois entre les deux ; c'est ce qui commande le dessin des puces.}
+\end{exercice}
+\begin{exercice}{mem-cache-programme}{3}{phrase}
+  \enonce{Une puce n'a pas de cache : le compilateur décide d'avance quelles données approcher du calcul. Quel travail lui convient le moins ?}
+  \juste{Suivre les liens d'un graphe, de sommet en sommet.}
+  \faux{Multiplier deux grandes matrices pleines.}{Tous les accès sont connus d'avance : c'est le cas idéal.}
+  \faux{Appliquer un filtre à une image.}{Accès réguliers, connus d'avance.}
+  \faux{Calculer une FFT de taille fixe.}{L'ordre des accès est compliqué, mais ne dépend pas des valeurs : il se prépare.}
 \end{exercice}
 \begin{exercice}{arch-reproductible}{3}{phrase}
   \enonce{Que faut-il garder pour refaire, dans un an, une figure calculée aujourd'hui ?}
