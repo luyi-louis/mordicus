@@ -33,12 +33,15 @@
   \ligne{Équation des modes}{}{\frac{u\,J_{\ell+1}(u)}{J_\ell(u)}=\frac{w\,K_{\ell+1}(w)}{K_\ell(w)}\qquad u^2+w^2=V^2}{}
   \texte{Un mode est guidé si $V$ dépasse sa coupure :}
   \formule{\begin{array}{c|ccccccc} \text{Mode} & \mathrm{LP_{01}} & \mathrm{LP_{11}} & \mathrm{LP_{21}},\ \mathrm{LP_{02}} & \mathrm{LP_{31}} & \mathrm{LP_{12}} & \mathrm{LP_{41}} & \mathrm{LP_{22}},\ \mathrm{LP_{03}}\\ \hline V & 0 & 2{,}405 & 3{,}832 & 5{,}136 & 5{,}520 & 6{,}380 & 7{,}016 \end{array}}
-  \texte{$\mathrm{LP}_{\ell m}$ : $2\ell$ lobes sur un tour, $m$ couronnes du centre au bord ; pour $\ell=0$, la tache centrale en est une. Dessin : $V=10$, teinte proportionnelle à $\abs E$, pour que les couronnes faibles se voient. Chaque mode compte double par la polarisation, et encore double si $\ell\geq1$, avec $\sin\ell\theta$.}
+  \texte{$\mathrm{LP}_{\ell m}$ : $2\ell$ lobes sur un tour, $m$ couronnes du centre au bord ; pour $\ell=0$, la tache centrale en est une. Dessins : $V=10$. Le premier : gris proportionnel à $\abs E$, pour que les couronnes faibles se voient. Chaque mode compte double par la polarisation, et encore double si $\ell\geq1$, avec $\sin\ell\theta$.}
+  \texte{Second dessin, le champ : il change de signe d'un lobe au suivant, d'une couronne à la suivante. $\cos\ell\theta+\jj\sin\ell\theta=\e^{\jj\ell\theta}$ : les lobes deviennent des anneaux, et la phase, donnée par la teinte, fait $\ell$ tours autour de l'axe. Une caméra ne voit ni ce signe ni cette phase.}
+  \texte{$\mathrm{LP_{01}}$ est un vrai mode, $\mathrm{HE_{11}}$. Dès $\ell=1$, un mode LP est une somme de vrais modes, de constantes de propagation presque égales : $\mathrm{TE_{01}}$, $\mathrm{TM_{01}}$ et les deux $\mathrm{HE_{21}}$ donnent les quatre $\mathrm{LP_{11}}$.}
   \avec{$J_\ell$, $K_\ell$ fonctions de Bessel ; $u$, $w$ comme dans le guide plan.}
   \condition{guidage faible, $n_1-n_2\ll n_1$ : champ transverse polarisé rectilignement.}
   \dessin{Physique/fibre_modes}
+  \dessin{Physique/fibre_modes_champ}
   \voir{fibre-gradient-modes, fibre-frequence-normalisee, guide-plan-modes}
-  \motscles{Bessel, lobes, modes linéairement polarisés, profil transverse}
+  \motscles{Bessel, lobes, modes linéairement polarisés, profil transverse, signe du champ, phase, vortex, modes vectoriels}
   \ajout
 \end{fiche}
 
@@ -92,11 +95,13 @@
   \ligne{Constante de propagation}{}{\beta_{mn}=n_1k_0\,\sqrt{1-\frac{2\,(m+n+1)\sqrt{2\Delta}}{n_1k_0\,a}}}{}
   \ligne{Écart entre groupes voisins}{}{\delta\beta\simeq\frac{\sqrt{2\Delta}}{a}}{}
   \ligne{Mode guidé}{}{m+n+1<\frac V2}{}
+  \texte{$m$ lignes sans lumière verticales, $n$ horizontales : le premier indice va avec l'horizontale, par convention. Le champ change de signe à chaque ligne.}
   \texte{Un groupe $M=m+n+1$ réunit $M$ modes de même $\beta$, doublés par la polarisation : $\frac{V^2}{4}$ modes en tout, la moitié d'une fibre à saut d'indice. Les modes $\mathrm{LP}_{\ell p}$ se rangent dans les mêmes groupes, $M=2p+\ell-1$.}
   \texte{$\delta\beta$ ne dépend pas de $\lambda_0$ : au premier ordre en $\Delta$, tous les groupes ont la même vitesse. De là vient le faible étalement ; et les battements se répètent tous les $\Lambda=\frac{2\pi}{\delta\beta}$, la période des rayons.}
-  \avec{$k_0=\frac{2\pi}{\lambda_0}$ ; $V=n_1k_0\,a\sqrt{2\Delta}$. $a=25\ \mu\mathrm m$, $\Delta=1\,\%$, $850\ \mathrm{nm}$ : $V=38{,}3$, $w=5{,}7\ \mu\mathrm m$, 19 groupes. Dessin : $V=16$, teinte proportionnelle à $\abs E$, cercle au bord du cœur.}
+  \avec{$k_0=\frac{2\pi}{\lambda_0}$ ; $V=n_1k_0\,a\sqrt{2\Delta}$. $a=25\ \mu\mathrm m$, $\Delta=1\,\%$, $850\ \mathrm{nm}$ : $V=38{,}3$, $w=5{,}7\ \mu\mathrm m$, 19 groupes. Dessins : $V=16$, cercle au bord du cœur ; $\abs E$, puis le champ et son signe.}
   \condition{guidage faible ; modes loin de leur coupure, qui ne sentent pas la fin de la parabole ; $\Delta$ ne dépend pas de $\lambda_0$.}
   \dessin{Physique/fibre_modes_gradient}
+  \dessin{Physique/fibre_modes_gradient_champ}
   \voir{fibre-gradient, fibre-modes-lp, gaussien-hermite}
   \motscles{GRIN, multimode, OM3, groupe de modes, oscillateur harmonique, multiplexage modal}
   \ajout

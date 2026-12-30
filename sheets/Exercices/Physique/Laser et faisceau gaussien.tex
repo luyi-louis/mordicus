@@ -293,3 +293,47 @@
   \faux{La trace est symétrique, donc l'impulsion l'est aussi.}{Une montée raide suivie d'une descente lente donne aussi une trace symétrique.}
   \faux{La trace est symétrique, seulement si l'impulsion n'a pas de dérive de fréquence.}{La trace ne voit que la puissance, pas la phase. Elle est symétrique dans tous les cas.}
 \end{exercice}
+
+% ---------- champ, éclairement, phase des modes (29 décembre 2026). Valeurs : sandbox/2026-12-29_check-field-exercises.py ; dessins : sandbox/2026-12-29_draw-field-and-phase-of-modes.py
+\begin{exercice}{gaussien-hermite}{1}{sens}
+  \enonce{Éclairement du mode $\mathrm{TEM_{20}}$, au col. Signe du champ dans les trois lobes, de gauche à droite, à un instant donné ?}
+  \dessin{las_hermite_20}
+  \juste{$+\ -\ +$}
+  \faux{$+\ +\ +$}{Le champ change de signe à chaque ligne noire. C'est son carré qui reste positif.}
+  \faux{$+\ +\ -$}{Le champ s'annule aussi entre les deux premiers lobes : il y change de signe.}
+  \faux{$+\ 0\ -$}{Le lobe du milieu est éclairé : le champ n'y est pas nul.}
+  \memo{$H_2(u)=4u^2-2$ : négatif près de l'axe, positif loin de lui. Une demi-période plus tard, les trois signes sont inversés.}
+\end{exercice}
+\begin{exercice}{gaussien-laguerre}{2}{nom}
+  \enonce{Mode de Laguerre-Gauss au col, champ en $\e^{\jj l\theta}$. La teinte donne la phase, selon la roue de droite ; la clarté donne l'amplitude.}
+  \dessin{las_phase_l3}
+  \juste{$l=3$}
+  \faux{$l=6$}{On a compté les secteurs orange et les bleus. Un tour de phase contient un de chaque.}
+  \faux{$l=1$}{Les couleurs de la roue ne passeraient qu'une fois autour de l'axe.}
+  \faux{$l=0$}{La teinte serait la même tout autour, et le centre serait éclairé.}
+  \memo{Trois secteurs orange : la phase fait trois tours.}
+\end{exercice}
+\begin{exercice}{gaussien-courbure}{2}{dessin}
+  \enonce{Faisceau gaussien fondamental, coupé par un plan loin de son col. La teinte donne la phase du champ : orange $0$, rose $\frac\pi2$, bleu $\pi$, vert $\frac{3\pi}2$. La clarté donne l'amplitude.}
+  \juste{las_phase_loin}
+  \faux{las_phase_col}{La même phase partout : c'est au col, où le front d'onde est plan.}
+  \faux{las_phase_tour}{La phase tourne autour de l'axe : mode de Laguerre-Gauss, $l=1$. Le fondamental est éclairé au centre.}
+  \faux{las_phase_moities}{Deux moitiés en opposition, rien entre elles : $\mathrm{TEM_{10}}$, au col.}
+  \memo{Le front d'onde est courbé : la phase varie comme $\frac{k\,r^2}{2R}$, en anneaux de plus en plus serrés.}
+\end{exercice}
+\begin{exercice}{gaussien-laguerre}{3}{sens}
+  \enonce{On superpose $\mathrm{TEM_{10}}$ et $\mathrm{TEM_{01}}$ : même col, même polarisation, même puissance, un quart de période de décalage. Que montre une caméra ?}
+  \juste{Un anneau}
+  \faux{Deux lobes, inclinés à $45^\circ$}{C'est sans décalage : les deux champs passent alors par leur maximum en même temps.}
+  \faux{Deux lobes qui tournent}{À chaque instant, le champ a bien deux lobes. Mais ils tournent à la fréquence de la lumière : la caméra n'en voit que la moyenne.}
+  \faux{Quatre lobes en carré}{C'est $\mathrm{TEM_{11}}$. Son champ est un produit, pas une somme.}
+  \memo{$\cos\theta+\jj\sin\theta=\e^{\jj\theta}$ : même module sur un tour, et la phase tourne. C'est un mode de Laguerre-Gauss, $p=0$, $\abs l=1$.}
+\end{exercice}
+\begin{exercice}{gaussien-laguerre}{3}{dessin}
+  \enonce{Un anneau de lumière, de phase $\e^{\jj\theta}$ autour de son axe, interfère avec une onde plane un peu inclinée. Éclairement observé.}
+  \juste{las_fourche_un}
+  \faux{las_fourche_zero}{Franges droites : l'anneau aurait la même phase tout autour.}
+  \faux{las_fourche_deux}{Deux franges naissent au centre, au lieu d'une : phase en $\e^{2\jj\theta}$.}
+  \faux{las_fourche_spirale}{Une spirale : c'est avec une onde sphérique de même axe.}
+  \memo{D'une frange à la suivante, $2\pi$. Un tour autour du centre gagne $2\pi$ : une frange y naît. La caméra voit ainsi une phase qu'elle ne verrait pas sans la seconde onde.}
+\end{exercice}

@@ -283,3 +283,68 @@
   \faux{Le champ subi vaut la moitié du champ appliqué.}{La force, elle, porte bien sur le champ entier.}
   \faux{L'autre moitié part en chaleur.}{Rien n'est perdu : elle est stockée dans le dipôle étiré, comme dans un ressort.}
 \end{exercice}
+
+% ---------- variantes : même scène, un mot ou la logique changés. Valeurs : sandbox/2026-12-29_check-question-variants.py
+% refroidir au lieu de chauffer
+\begin{exercice}{semi-gap-temperature}{2}{sens}
+  \enonce{On refroidit de 20 à $-50$ °C un fil de cuivre, puis un barreau de silicium pur. Que font leurs résistances ?}
+  \juste{Celle du cuivre baisse, celle du silicium s'envole.}
+  \faux{Celle du cuivre monte, celle du silicium s'effondre.}{C'est en chauffant.}
+  \faux{Les deux baissent : les électrons sont moins gênés.}{Ils le sont moins dans les deux cas. Mais dans le silicium, il en reste plus de mille fois moins.}
+  \faux{Les deux montent : le froid retient les électrons.}{Dans le cuivre, ils restent tous libres. Seule la gêne change, et elle diminue.}
+  \memo{Le cuivre perd un quart de sa résistance. Celle du silicium est multipliée par plus de mille.}
+\end{exercice}
+% du tungstène au lieu du silicium
+\begin{exercice}{semi-gap-temperature}{2}{sens}
+  \enonce{On chauffe de 20 à 100 °C un fil de cuivre, puis un filament de tungstène. Que font leurs résistances ?}
+  \juste{Les deux montent, d'un tiers environ.}
+  \faux{Celle du cuivre monte, celle du tungstène s'effondre.}{C'est ce que fait le silicium, un semi-conducteur. Le tungstène est un métal.}
+  \faux{Les deux baissent : la chaleur libère des électrons.}{Dans un métal, ils sont déjà tous libres. Il ne reste que la gêne.}
+  \faux{Aucune ne change : ce sont deux métaux.}{La chaleur agite les atomes, qui gênent davantage les électrons.}
+  \memo{Cuivre : $+31\,\%$. Tungstène : $+36\,\%$. C'est le matériau qui décide, pas la chaleur seule.}
+\end{exercice}
+% de l'eau salée au lieu de l'eau douce
+\begin{exercice}{fluides-archimede}{1}{sens}
+  \enonce{Un glaçon d'eau douce flotte dans un verre d'eau très salée. Il fond. On néglige la dilatation de l'eau. Le niveau …}
+  \juste{monte un peu.}
+  \faux{ne bouge pas.}{C'est dans l'eau douce. L'eau salée est plus dense : le glaçon en déplaçait un volume plus petit que celui de son eau fondue.}
+  \faux{baisse : l'eau occupe moins de place que la glace.}{Que la glace entière, oui. Mais elle en occupe plus que la partie immergée du glaçon.}
+  \faux{monte de tout ce qui dépassait.}{En fondant, la glace se contracte : une partie seulement de ce qui dépassait s'ajoute.}
+  \memo{Le glaçon déplace son poids d'eau salée, puis rend le même poids d'eau douce, moins dense. Dans l'eau de mer, le surplus fait $2{,}4\,\%$ de l'eau fondue.}
+\end{exercice}
+% au-dessus du seuil au lieu d'en dessous
+\begin{exercice}{quantique-photoelectrique}{1}{sens}
+  \enonce{Une lampe éclaire un métal. Sa fréquence est au-dessus du seuil : des électrons sortent. On la rend dix fois plus intense, sans changer sa fréquence. Que se passe-t-il ?}
+  \juste{Il en sort dix fois plus, pas plus vite.}
+  \faux{Il en sort autant, mais plus vite.}{Leur vitesse dépend de l'énergie d'un photon, donc de la fréquence. Elle n'a pas changé.}
+  \faux{Il en sort dix fois plus, et plus vite.}{Dix fois plus, oui. Mais chacun n'a absorbé qu'un photon, le même qu'avant.}
+  \faux{Rien ne change : les photons sont les mêmes.}{Les mêmes, mais dix fois plus nombreux. Sous le seuil, oui, rien ne change.}
+  \memo{Intensité : le nombre. Fréquence : l'énergie de chacun, et le seuil.}
+\end{exercice}
+% la sirène s'éloigne au lieu d'approcher
+\begin{exercice}{son-doppler}{2}{sens}
+  \enonce{Une sirène à une seule note s'éloigne droit devant vous, à vitesse constante. Air calme. Tant qu'elle s'éloigne, la note entendue est …}
+  \juste{plus grave, et toujours la même.}
+  \faux{de plus en plus grave.}{Vrai pour une sirène passée à l'écart : sa vitesse d'éloignement augmente. Ici, elle va droit : seul le son faiblit.}
+  \faux{plus aiguë, et toujours la même.}{C'est quand elle approche.}
+  \faux{la vraie note : vous ne bougez pas.}{Il suffit que l'un des deux bouge.}
+  \memo{Elle approche, puis s'éloigne : deux notes fixes. À $72$ km/h, la seconde est $6\,\%$ plus grave que la vraie.}
+\end{exercice}
+% le condensateur reste branché
+\begin{exercice}{electrostatique-energie}{2}{sens}
+  \enonce{Un condensateur plan reste branché sur une pile. On écarte ses armatures. Son énergie …}
+  \juste{diminue : la pile en reprend.}
+  \faux{augmente : il a fallu tirer.}{On tire, oui. Mais la pile reprend le double de ce travail. Débranché, oui, elle augmente.}
+  \faux{ne change pas : la pile fixe la tension.}{Elle la fixe, et la capacité baisse : $\frac12CU^2$ baisse aussi.}
+  \faux{ne change pas : la charge reste sur les armatures.}{Une part retourne à la pile : $Q=CU$, à $U$ fixée. La charge ne reste que s'il est débranché.}
+  \memo{Débranché, $Q$ est fixée : $\frac{Q^2}{2C}$ monte. Branché, $U$ est fixée : $\frac12CU^2$ descend.}
+\end{exercice}
+% le troisième polariseur derrière, et non entre les deux
+\begin{exercice}{technique-polariseurs}{2}{sens}
+  \enonce{Lumière naturelle sur deux polariseurs parfaits, croisés. On en ajoute un troisième après eux, à 45°. À la sortie, on trouve …}
+  \juste{rien, quel que soit son angle.}
+  \faux{le quart de la lumière qui sort du premier.}{C'est en le glissant entre les deux autres.}
+  \faux{la moitié de la lumière qui sort du premier.}{C'est sans le deuxième, celui qui arrête tout.}
+  \faux{rien, mais seulement à 45°.}{À tout angle : le deuxième a déjà tout arrêté.}
+  \memo{Un polariseur fait tourner la polarisation de la lumière qui reste. Après deux polariseurs croisés, il n'en reste pas.}
+\end{exercice}

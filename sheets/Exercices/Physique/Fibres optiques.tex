@@ -92,11 +92,12 @@
   \faux{mode_lp22}{Quatre lobes sur un tour : $\ell=2$.}
 \end{exercice}
 \begin{exercice}{fibre-gradient-modes}{2}{dessin}
-  \enonce{Mode $\mathrm{HG_{21}}$ d'une fibre à gradient d'indice : $m=2$ selon l'horizontale, $n=1$ selon la verticale.}
+  \enonce{Mode $\mathrm{HG_{21}}$ d'une fibre à gradient d'indice.}
   \juste{mode_hg21}
-  \faux{mode_hg12}{Tourné d'un quart de tour : deux lobes en largeur, trois en hauteur.}
-  \faux{mode_hg11}{Deux lobes dans chaque sens.}
-  \faux{mode_hg22}{Trois lobes dans chaque sens.}
+  \faux{mode_hg10}{Deux lobes : c'est $\mathrm{HG_{10}}$. Un indice compte les lignes sans lumière, pas les lobes.}
+  \faux{mode_hg11}{Une ligne sans lumière dans chaque sens : c'est $\mathrm{HG_{11}}$.}
+  \faux{mode_hg22}{Deux lignes sans lumière dans chaque sens : c'est $\mathrm{HG_{22}}$.}
+  \memo{Deux lignes verticales, une horizontale. Le premier indice va avec l'horizontale : c'est une convention.}
 \end{exercice}
 \begin{exercice}{fibre-gradient-modes}{2}{erreur}
   \enonce{Rayon à $\frac1\e$ en champ du mode fondamental d'une fibre à profil d'indice parabolique, $V$ grand.}
@@ -375,4 +376,71 @@
   \faux{La silice dopée à l'erbium}{L'erbium émet vers $3\ \mu\mathrm m$ dans certains cristaux et dans les verres fluorés. La silice, elle, absorbe cette lumière.}
   \faux{Un plastique, le PMMA}{Il sert dans le visible. Ses liaisons entre carbone et hydrogène absorbent l'infrarouge.}
   \memo{Verre fluoré : transparent jusqu'à $4\ \mu\mathrm m$ environ.}
+\end{exercice}
+
+% ---------- champ, éclairement, phase des modes (29 décembre 2026). Valeurs : sandbox/2026-12-29_check-field-exercises.py ; dessins : sandbox/2026-12-29_draw-field-and-phase-of-modes.py
+\begin{exercice}{fibre-modes-lp}{1}{sens}
+  \enonce{Champ du mode $\mathrm{LP_{11}}$, à un instant donné. Orange : positif ; bleu : négatif ; noir : nul. Que veulent dire ces deux signes ?}
+  \dessin{chp_lp11}
+  \juste{Les deux lobes oscillent en opposition}
+  \faux{L'un des lobes porte une puissance négative}{La puissance va comme le carré du champ : elle est positive dans les deux.}
+  \faux{Un lobe se propage vers la sortie, l'autre vers l'entrée}{Un mode avance d'un bloc, avec une seule constante de propagation.}
+  \faux{Les deux lobes ont des polarisations perpendiculaires}{Dans un mode LP, la direction du champ est la même partout. Seul son sens s'inverse.}
+  \memo{Une demi-période plus tard, les signes sont échangés. L'éclairement moyen, lui, n'a pas bougé.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{1}{dessin}
+  \enonce{Une fibre ne porte que le mode $\mathrm{LP_{11}}$, lobes côte à côte. Image de sa face de sortie sur une caméra. Blanc : beaucoup de lumière. Le cercle est le bord du cœur.}
+  \juste{chp_camera_bon}
+  \faux{chp_camera_un}{Le lobe où le champ est négatif éclaire autant que l'autre : l'éclairement va comme le carré.}
+  \faux{chp_camera_anneau}{Il faudrait un second $\mathrm{LP_{11}}$ de même puissance, tourné d'un quart de tour, sans interférence visible avec le premier.}
+  \faux{chp_camera_gris}{C'est le champ, en gris : sombre là où il est négatif. Une caméra ne voit pas son signe.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{2}{dessin}
+  \enonce{Champ du mode $\mathrm{LP_{21}}$ d'une fibre à saut d'indice, à un instant donné. Orange : positif ; bleu : négatif ; noir : nul.}
+  \juste{chp_lp21_bon}
+  \faux{chp_lp21_meme}{C'est le module. Le champ, lui, change de signe quand il traverse une ligne noire.}
+  \faux{chp_lp21_cotes}{Le champ ne changerait pas de signe en traversant la ligne noire horizontale.}
+  \faux{chp_lp21_seul}{Sur un tour, les signes alternent : deux lobes de chaque.}
+  \memo{Avec d'autres signes, l'éclairement serait le même : une caméra ne les voit pas.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{2}{trou}
+  \enonce{Mode $\mathrm{LP_{31}}$, champ en $\cos3\theta$. On fait un tour complet autour de l'axe, à distance constante. Nombre de changements de signe du champ.}
+  \formule{N=\trou}
+  \juste{6}
+  \faux{3}{C'est le nombre de lobes positifs. Il y a autant de lobes négatifs.}
+  \faux{5}{Après un tour, le champ retrouve sa valeur : il a changé de signe un nombre pair de fois.}
+  \faux{12}{C'est $\cos6\theta$.}
+  \memo{$2\ell$ lobes de signes alternés, donc $2\ell$ changements de signe.}
+\end{exercice}
+\begin{exercice}{fibre-mode-gaussien}{2}{sens}
+  \enonce{Deux fibres identiques, bout à bout, parfaitement alignées. Le $\mathrm{LP_{01}}$ de la première n'envoie rien dans le $\mathrm{LP_{11}}$ de la seconde. Pourquoi ?}
+  \juste{Le produit des deux champs change de signe d'un côté à l'autre}
+  \faux{Le $\mathrm{LP_{11}}$ est nul au centre, là où le $\mathrm{LP_{01}}$ est le plus fort}{Le $\mathrm{LP_{02}}$ est fort au centre, et ne reçoit rien non plus.}
+  \faux{Les deux modes n'éclairent pas les mêmes endroits}{Ils se recouvrent largement. Avec deux lobes de même signe, plus de la moitié de la puissance passerait.}
+  \faux{Les deux modes ont des polarisations perpendiculaires}{Chaque mode existe dans les deux polarisations. Avec la même, rien ne passe non plus.}
+  \memo{La somme $\iint E_{01}\,E_{11}\,\dd S$ est nulle. Un décalage dans la direction des lobes rompt l'équilibre : $0{,}3\,a$, pour $V=3$, et le $\mathrm{LP_{11}}$ reçoit $9\,\%$ de la puissance.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{2}{sens}
+  \enonce{Fibre parfaite, laser de raie fine. $\mathrm{LP_{01}}$ et $\mathrm{LP_{11}}$ y sont excités ensemble, avec la même polarisation. D'un point à l'autre de la fibre, la tache va et vient de part et d'autre de l'axe. Pourquoi ?}
+  \juste{Les deux modes n'ont pas la même vitesse de phase}
+  \faux{Les deux modes s'échangent leur puissance}{Dans une fibre parfaite, chacun garde la sienne. C'est leur interférence qui se déplace.}
+  \faux{Les deux modes n'ont pas la même fréquence}{Un seul laser, une seule fréquence. Avec deux, la tache bougerait au cours du temps, même en un point fixe de la fibre.}
+  \faux{Les deux modes ne s'atténuent pas de la même façon}{À la fin, il ne resterait qu'un mode : une image fixe, pas un va-et-vient.}
+  \memo{D'un côté de l'axe, les champs s'ajoutent ; de l'autre, ils se retranchent. Période : $\frac{\lambda_0}{\Delta n_{\mathrm{eff}}}$, soit $0{,}45\ \mathrm{mm}$ à $1{,}064\ \mu\mathrm m$, pour $V=3$ et une ouverture numérique de $0{,}12$.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{3}{dessin}
+  \enonce{Fibre parfaite, laser de raie fine. $\mathrm{LP_{01}}$ porte $75\,\%$ de la puissance, $\mathrm{LP_{11}}$ le reste, même polarisation. À l'entrée, leurs champs s'ajoutent à droite et se retranchent à gauche. Éclairement une demi-période de battement plus loin. Le cercle est le bord du cœur.}
+  \juste{bat_gauche}
+  \faux{bat_droite}{C'est l'entrée. Il faut une période entière pour la retrouver.}
+  \faux{bat_centre}{C'est à un quart de période : les deux éclairements s'ajoutent, sans interférence.}
+  \faux{bat_lobes}{C'est le $\mathrm{LP_{11}}$ seul. Or chaque mode garde sa puissance.}
+  \memo{Une demi-période : déphasage de $\pi$. Le lobe qui s'ajoutait se retranche.}
+\end{exercice}
+\begin{exercice}{fibre-modes-lp}{3}{sens}
+  \enonce{Fibre à faible écart d'indice. Un $\mathrm{LP_{11}}$, lobes côte à côte, polarisé selon l'horizontale, est la somme de deux vrais modes de la fibre. Lesquels ?}
+  \juste{$\mathrm{TM_{01}}$ et $\mathrm{HE_{21}}$}
+  \faux{$\mathrm{TE_{01}}$ et $\mathrm{HE_{21}}$}{La polarisation serait perpendiculaire à la ligne qui joint les deux lobes.}
+  \faux{$\mathrm{TE_{01}}$ et $\mathrm{TM_{01}}$}{Leurs champs sont partout perpendiculaires, et de même module sur un tour : un anneau, sans ligne noire.}
+  \faux{$\mathrm{HE_{11}}$ et $\mathrm{HE_{21}}$}{$\mathrm{HE_{11}}$ est le $\mathrm{LP_{01}}$. Sa constante de propagation est bien différente : la somme changerait de forme en avançant.}
+  \memo{$\mathrm{TM_{01}}$ est radial : $(\cos\theta,\ \sin\theta)$. $\mathrm{HE_{21}}$ : $(\cos\theta,\ -\sin\theta)$. Somme : $(2\cos\theta,\ 0)$.}
 \end{exercice}

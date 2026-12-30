@@ -107,7 +107,7 @@
 
 % ---------- niveau 2 : cas moins courants, effets voisins
 \begin{exercice}{diffraction-fraunhofer}{2}{analogie}
-  \enonce{Une impulsion brève a un spectre large : $\Delta t\cdot\Delta\nu\approx1$. Une fente fine donne une tache large à l'infini. La durée $\Delta t$ répond à la largeur $a$ de la fente. À quoi répond la largeur de spectre $\Delta\nu$ ?}
+  \enonce{Une impulsion de durée $\Delta t$ a un spectre de largeur $\Delta\nu$, avec $\Delta t\cdot\Delta\nu\approx1$. Un laser éclaire une fente de largeur $a$, et l'on regarde à l'infini. La durée $\Delta t$ répond à $a$. À quoi répond $\Delta\nu$ ?}
   \juste{À la largeur de la tache, en $\frac{\sin\theta}{\lambda_0}$}
   \faux{À la distance entre la fente et l'écran}{Une fois à l'infini, elle ne change que l'échelle de la figure.}
   \faux{À la largeur de la raie du laser}{C'est une fréquence dans le temps. Ici, la fréquence est dans l'espace.}
@@ -298,4 +298,100 @@
   \faux{L'éclairement sur l'écran ne dépend pas de la focale de la lentille.}{La figure grandit avec la focale : $x=\lambda_0\,f'\,u$, avec $u$ fréquence spatiale.}
   \faux{L'éclairement sur l'écran ne dépend pas de la longueur d'onde du laser.}{La figure grandit avec elle : $x=\lambda_0\,f'\,u$, avec $u$ fréquence spatiale.}
   \indice{Physique/diffraction_lentille_fourier}
+\end{exercice}
+
+% ---------- variantes : même scène, un mot ou la logique changés. Valeurs : sandbox/2026-12-29_check-question-variants.py
+% fente horizontale au lieu de verticale
+\begin{exercice}{diffraction-figures}{1}{dessin}
+  \enonce{Un laser éclaire une fente horizontale, longue et étroite. Figure à l'infini.}
+  \juste{dif_fente_tournee}
+  \faux{dif_fente}{C'est une fente verticale. La lumière s'étale dans le sens où l'ouverture est étroite.}
+  \faux{dif_reseau}{Des taches de même largeur, côte à côte : c'est un réseau de traits verticaux.}
+  \faux{dif_trou}{Des anneaux : c'est un trou rond.}
+  \memo{Fente et figure sont toujours à angle droit : tourner l'une tourne l'autre.}
+\end{exercice}
+% la fente est deux fois plus large que le cheveu
+\begin{exercice}{diffraction-babinet}{1}{sens}
+  \enonce{Un large faisceau laser éclaire un cheveu, puis une fente deux fois plus large que lui. On compare les deux figures à l'infini, en dehors de la tache directe du laser. Pour la fente, on voit …}
+  \juste{des franges deux fois plus serrées.}
+  \faux{les mêmes franges, aux mêmes endroits.}{Il faudrait une fente de même largeur que le cheveu.}
+  \faux{des franges deux fois plus écartées.}{Ce serait une fente deux fois plus étroite que le cheveu.}
+  \faux{les mêmes franges, clair et sombre échangés.}{À largeur égale, un plein et un vide donnent la même figure. Ici, les largeurs diffèrent.}
+  \memo{Seule la largeur compte, pas le plein ou le vide : le pas des franges va comme $\frac{\lambda_0}{a}$, avec $a$ cette largeur.}
+\end{exercice}
+% un objectif plus large au lieu d'un oculaire plus fort
+\begin{exercice}{diffraction-rayleigh}{1}{sens}
+  \enonce{Lunette sans défaut, air calme. Deux étoiles de même éclat, deux fois plus proches que la limite de Rayleigh de l'objectif : on voit une seule tache. On prend un objectif dix fois plus large ; toute sa lumière entre dans l'œil. On voit …}
+  \juste{deux taches bien séparées.}
+  \faux{deux taches qui se touchent.}{Il suffirait pour cela d'un objectif deux à quatre fois plus large.}
+  \faux{une seule tache, plus large.}{C'est l'effet d'un oculaire plus fort : il agrandit tout, sans rien séparer.}
+  \faux{une seule tache, plus lumineuse.}{Plus de lumière, oui. Mais la tache de chaque étoile est aussi dix fois plus fine.}
+  \memo{Limite divisée par $10$ : les étoiles sont maintenant à cinq fois cette limite. Grossir ne sépare pas, élargir l'objectif sépare.}
+\end{exercice}
+% laser vert au lieu de rouge
+\begin{exercice}{reseau-ordres}{1}{trou}
+  \enonce{Réseau de $600$ traits par millimètre, en transmission, fentes très fines. Laser à $532$ nm, incidence normale. Nombre de faisceaux qui en sortent, ordre 0 compris.}
+  \formule{N=\trou}
+  \juste{7}
+  \faux{5}{C'est avec un laser rouge, à $633$ nm. Dans le vert, l'ordre 3 sort aussi : $\sin\theta=0{,}96$.}
+  \faux{6}{L'ordre 0 a été oublié : il sort tout droit.}
+  \faux{3}{Ce sont ceux d'un seul côté. Il y a aussi l'autre côté, et l'ordre 0.}
+  \faux{9}{L'ordre 4 demanderait $\sin\theta=1{,}28$.}
+  \memo{$\frac{a}{\lambda_0}=\frac{1{,}667}{0{,}532}=3{,}1$ : $p$ va de $-3$ à $3$.}
+\end{exercice}
+% même puissance au lieu de même éclairement
+\begin{exercice}{reseau-eclairement}{2}{sens}
+  \enonce{Un laser, en onde plane, éclaire une partie des fentes d'un réseau. On étale le faisceau dans un seul sens, en travers des fentes, sans changer sa puissance : il en éclaire deux fois plus. À l'infini, chaque pic principal devient …}
+  \juste{deux fois plus haut, deux fois plus fin.}
+  \faux{quatre fois plus haut, deux fois plus fin.}{C'est à éclairement incident égal. Ici, il est divisé par deux.}
+  \faux{aussi haut, deux fois plus fin.}{Il aurait perdu la moitié de son énergie. Or il passe autant de lumière qu'avant.}
+  \faux{deux fois plus haut, de même largeur.}{Il aurait gagné de l'énergie. Et plus de fentes affinent toujours le pic.}
+  \memo{Hauteur : $2^2$ pour deux fois plus de fentes, divisé par $2$ pour l'éclairement. L'énergie du pic ne change pas.}
+\end{exercice}
+% deux largeurs de fente au lieu de trois
+\begin{exercice}{reseau-efficacite}{2}{dessin}
+  \enonce{Réseau de fentes identiques, incidence normale. Le pas vaut deux fois la largeur d'une fente. Éclairement à l'infini ; tirets : une fente seule, ramenée à la même hauteur.}
+  \juste{dif_ordre2_absent}
+  \faux{dif_ordre3_absent}{Le premier ordre absent est le troisième : le pas vaut trois largeurs de fente.}
+  \faux{dif_ordre4_absent}{Le premier ordre absent est le quatrième : le pas vaut quatre largeurs de fente.}
+  \faux{dif_ordres_egaux}{Tous les ordres sont égaux : fentes infiniment fines.}
+  \memo{Le premier ordre absent donne le rapport du pas à la largeur.}
+\end{exercice}
+% une fente au lieu d'un trou rond
+\begin{exercice}{diffraction-airy}{2}{trou}
+  \enonce{Une longue fente est éclairée en entier par une onde plane. On divise sa largeur par deux, rien d'autre ne change. Éclairement au centre de la figure à l'infini : $\mathcal{E}_1$ avant, $\mathcal{E}_2$ après.}
+  \formule{\frac{\mathcal{E}_1}{\mathcal{E}_2}=\trou}
+  \juste{4}
+  \faux{16}{C'est un trou rond dont on divise le diamètre par deux : sa surface est divisée par quatre. Celle de la fente ne l'est que par deux.}
+  \faux{2}{C'est le rapport des puissances qui passent. La tache est en plus deux fois plus large.}
+  \faux{8}{La tache ne s'élargit que dans un sens : $2\times2$, pas $2\times4$.}
+  \memo{Amplitude au centre proportionnelle à la surface ouverte : divisée par $2$. L'éclairement est son carré.}
+\end{exercice}
+% un petit écran au lieu d'un petit trou
+\begin{exercice}{fourier-montage-4f}{1}{sens}
+  \enonce{Montage 4f éclairé par un laser. L'objet est une photo transparente. Dans le plan focal commun aux deux lentilles, un petit écran rond, posé sur l'axe, cache le centre. Que montre l'image ?}
+  \juste{Les contours seuls, sur fond sombre}
+  \faux{Toute la photo, sans ses détails fins}{C'est l'inverse : un petit trou sur l'axe, et tout le reste caché.}
+  \faux{La photo, avec une tache noire au centre}{Il faudrait poser l'écran contre la photo. Dans ce plan sont rangées ses fréquences spatiales, pas ses points.}
+  \faux{Toute la photo, aussi nette, plus sombre}{Il faudrait affaiblir autant toutes les fréquences : un filtre gris.}
+  \memo{Sur l'axe passent les plages unies, loin de l'axe les détails. Trou ou écran : on garde les unes ou les autres.}
+\end{exercice}
+% deux zones au lieu d'une
+\begin{exercice}{diffraction-axe-trou}{3}{sens}
+  \enonce{Onde plane sur un écran percé d'un trou rond. D'un point de l'axe, bien plus loin que la taille du trou, on voit exactement les deux premières zones de Fresnel. On enlève l'écran. En ce point, l'éclairement …}
+  \juste{augmente : il était presque nul.}
+  \faux{est divisé par quatre.}{C'est avec un trou qui ne découvre que la première zone.}
+  \faux{ne change pas.}{C'est vrai si l'on enlève un disque opaque centré sur l'axe.}
+  \faux{est multiplié par quatre.}{Il serait parti du quart. C'est ce qu'on trouve à la limite de l'ombre d'un bord droit.}
+  \memo{Les deux premières zones s'opposent, à amplitudes presque égales. La première seule donnait quatre fois l'onde entière.}
+\end{exercice}
+% l'ordre +1 caché au lieu de l'ordre 0
+\begin{exercice}{fourier-filtres}{3}{trou}
+  \enonce{Montage 4f de grandissement $-1$, éclairé par un laser. L'objet est un réseau de pas $a$, à transmittance en amplitude sinusoïdale : trois ordres seulement. On cache l'ordre $+1$. Pas $i$ des franges de l'image :}
+  \formule{i=\trou}
+  \juste{a}
+  \faux{\frac a2}{C'est en cachant l'ordre 0 : il reste deux ordres deux fois plus écartés.}
+  \faux{2a}{L'ordre 0 et l'ordre $-1$ sont aussi écartés qu'avant : le pas ne change pas.}
+  \faux{\infty}{Un éclairement uniforme : c'est avec un seul ordre.}
+  \memo{Il reste deux ordres voisins, 0 et $-1$ : des franges de pas $a$, un peu pâlies.}
 \end{exercice}

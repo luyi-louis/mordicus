@@ -111,7 +111,6 @@
   \faux{24^\circ}{C'est le diamant vers l'air, $n=2{,}42$ : d'où ses reflets.}
   \faux{79^\circ}{C'est l'eau vers la glace, deux indices voisins.}
   \memo{$\arcsin\frac{1}{1{,}5}=41{,}8^\circ$.}
-  \indice{Physique/optique_reflexion_totale}
 \end{exercice}
 \begin{exercice}{indice-et-longueur-onde}{1}{ordre}
   \enonce{Vitesse de la lumière dans un verre d'indice 1,5.}
@@ -673,4 +672,91 @@
   \faux{À sa vitesse dans ce milieu}{Un grand indice ralentit la lumière : $v=\frac cn$.}
   \faux{À la distance qu'il parcourt dans ce milieu}{Elle répond à la longueur du rayon, $s$.}
   \faux{Au temps qu'il passe dans ce milieu}{Il répond au chemin optique, $n\,s$, qui vaut $c$ fois ce temps.}
+\end{exercice}
+
+% ---------- variantes : même scène, un mot ou la logique changés. Valeurs : sandbox/2026-12-29_check-question-variants.py
+% hypermétrope au lieu de myope
+\begin{exercice}{instrument-defauts-oeil}{1}{dessin}
+  \enonce{Œil hypermétrope, au repos, sans lunettes, qui regarde une étoile. Le trait épais est la rétine.}
+  \juste{cpl_oeil_hypermetrope}
+  \faux{cpl_oeil_myope}{Les rayons se croisent avant la rétine : c'est un œil myope.}
+  \faux{cpl_oeil_normal}{L'image est sur la rétine : c'est un œil normal.}
+  \faux{cpl_oeil_diverge}{Les rayons s'écartent : l'œil entier serait divergent. Même hypermétrope, un œil fait converger la lumière.}
+  \memo{L'inverse du myope : pas assez convergent, ou trop court. Une lentille convergente avance l'image jusqu'à la rétine.}
+\end{exercice}
+% coussinet au lieu de barillet
+\begin{exercice}{optique-aberrations}{1}{dessin}
+  \enonce{Image d'un quadrillage à mailles carrées, par un objectif qui a une distorsion en coussinet.}
+  \juste{cpl_dist_coussinet}
+  \faux{cpl_dist_barillet}{Les côtés se bombent : c'est la distorsion en barillet. Le grandissement diminue vers les bords.}
+  \faux{cpl_dist_aucune}{Aucune distorsion : le grandissement est le même partout.}
+  \faux{cpl_dist_perspective}{Les droites restent droites. C'est la perspective d'un appareil penché, pas un défaut de l'objectif.}
+  \memo{En coussinet, le grandissement augmente du centre vers les bords : les coins sont tirés vers l'extérieur.}
+\end{exercice}
+% vers l'eau au lieu de l'air
+\begin{exercice}{refraction-angle-limite}{1}{ordre}
+  \enonce{Angle limite de réflexion totale, d'un verre d'indice $1{,}5$ vers l'eau, d'indice $1{,}33$.}
+  \juste{62^\circ}
+  \faux{42^\circ}{C'est le même verre, vers l'air.}
+  \faux{49^\circ}{C'est l'eau vers l'air.}
+  \faux{24^\circ}{C'est le diamant vers l'air, $n=2{,}42$.}
+  \memo{$\arcsin\frac{1{,}33}{1{,}5}=62^\circ$. Plus les deux indices sont proches, plus il faut raser la surface.}
+\end{exercice}
+% le mur derrière soi au lieu de soi-même
+\begin{exercice}{miroir-champ}{1}{sens}
+  \enonce{Petit miroir plan, au mur. On y voit une partie du mur d'en face, derrière soi. On recule vers ce mur, droit devant le miroir. De ce mur, on voit …}
+  \juste{une partie de plus en plus petite.}
+  \faux{toujours la même partie.}{C'est vrai de soi-même : notre image recule avec nous. Celle du mur ne bouge pas.}
+  \faux{une partie de plus en plus grande.}{C'est ce qui arrive quand on s'approche du miroir, comme d'une fenêtre.}
+  \faux{le mur entier, dès qu'on est assez loin.}{Un petit miroir, vu de loin, n'est plus qu'une lucarne.}
+  \memo{Mur à $3$ m, miroir haut de $20$ cm : on voit $80$ cm du mur à $1$ m du miroir, $50$ cm à $2$ m.}
+\end{exercice}
+% plus vite dans l'eau que sur le sable
+\begin{exercice}{optique-fermat}{1}{sens}
+  \enonce{Un phoque, sur le sable, nage bien plus vite qu'il ne rampe. Son petit l'appelle, au large et plus loin le long de la plage. Quel trajet est le plus rapide ?}
+  \juste{Entrer dans l'eau entre le point en face de lui et la ligne droite}
+  \faux{Suivre la ligne droite}{C'est le plus court, pas le plus rapide. Il faudrait ramper et nager à la même vitesse.}
+  \faux{Entrer dans l'eau entre la ligne droite et le point en face du petit}{C'est pour un maître-nageur, qui court plus vite qu'il ne nage.}
+  \faux{Ramper droit vers l'eau, au plus court}{Le trajet sur le sable est le plus court possible, mais la nage est trop longue. Il faudrait nager infiniment vite.}
+  \memo{Le chemin s'allonge du côté rapide. La lumière fait de même, du verre vers l'air : elle s'écarte de la normale.}
+\end{exercice}
+% une lentille divergente au lieu d'une convergente
+\begin{exercice}{technique-image-deux-lentilles}{2}{trou}
+  \enonce{Une première lentille ferait converger la lumière en $A_1$. Avant ce point, on place une lentille mince divergente, de centre $O_2$ : $f_2'=-3\ \mathrm{cm}$ et $\overline{O_2A_1}=+6\ \mathrm{cm}$.}
+  \formule{\overline{O_2A'}=\trou}
+  \juste{-6\ \mathrm{cm}}
+  \faux{2\ \mathrm{cm}}{C'est pour une lentille convergente, $f_2'=+3\ \mathrm{cm}$.}
+  \faux{-2\ \mathrm{cm}}{C'est pour un objet réel, $6\ \mathrm{cm}$ avant la lentille. Ici, $A_1$ est après elle : objet virtuel.}
+  \faux{6\ \mathrm{cm}}{Le signe : $\frac{1}{\overline{O_2A'}}=-\frac13+\frac16$ est négatif. La lumière sort divergente.}
+  \faux{-3\ \mathrm{cm}}{C'est pour un objet à l'infini. Ici, la lumière arrive déjà convergente.}
+  \memo{La lentille divergente l'emporte. Placée à moins de $3\ \mathrm{cm}$ de $A_1$, elle laisserait la lumière converger, plus loin que $A_1$.}
+\end{exercice}
+% un seul miroir au lieu de deux
+\begin{exercice}{miroir-rotation}{2}{sens}
+  \enonce{Un miroir plan, et un rayon qui s'y réfléchit une fois. On tourne le miroir de $10^\circ$, autour d'un axe perpendiculaire au plan des deux rayons. De combien tourne le rayon réfléchi ?}
+  \juste{De $20^\circ$, le double}
+  \faux{De $10^\circ$, comme le miroir}{L'angle d'incidence change de $10^\circ$, et l'angle de réflexion aussi.}
+  \faux{De $5^\circ$, la moitié}{C'est l'inverse : pour tourner le rayon de $10^\circ$, on tourne le miroir de $5^\circ$.}
+  \faux{De rien : il repart dans la même direction}{C'est vrai de deux miroirs perpendiculaires, tournés ensemble, après une réflexion sur chacun.}
+  \memo{La normale tourne de $10^\circ$, et le rayon réfléchi est le symétrique de l'autre par rapport à elle.}
+\end{exercice}
+% le miroir incliné au lieu de reculé
+\begin{exercice}{focometrie-autocollimation}{2}{sens}
+  \enonce{Autocollimation réglée : l'image est nette, dans le plan de l'objet. On incline un peu le miroir, sans toucher à la lentille. Conditions de Gauss. Que devient l'image ?}
+  \juste{Elle se décale, toujours nette}
+  \faux{Elle devient floue}{Un faisceau parallèle le reste après un miroir plan : la lentille le fait converger dans son plan focal.}
+  \faux{Elle ne bouge pas}{C'est vrai quand on recule le miroir sans l'incliner.}
+  \faux{Elle reste centrée, mais change de taille}{$\gamma=-1$ : la même lentille sert à l'aller et au retour.}
+  \memo{Miroir tourné de $\varepsilon$, faisceau de $2\varepsilon$, image déplacée de $2\,\varepsilon\,f'$ : c'est ainsi qu'on mesure de très petits angles.}
+\end{exercice}
+% la même lentille dans l'eau
+\begin{exercice}{lentille-rayons-de-courbure}{2}{trou}
+  \enonce{Lentille mince en verre, $n=\frac32$, de focale image $f'$ dans l'air. On la plonge dans l'eau, d'indice $\frac43$. Sa focale image y devient :}
+  \formule{f'_{\mathrm{eau}}=\trou}
+  \juste{4\,f'}
+  \faux{f'}{C'est vrai d'un miroir : sa focale ne dépend que de sa courbure.}
+  \faux{3\,f'}{C'est avec la différence des deux indices, $\frac16$. Il faut leur rapport, moins 1 : $\frac18$.}
+  \faux{\frac43\,f'}{L'indice de l'eau ne multiplie pas la focale. Il entre dans l'indice relatif du verre, $\frac98$.}
+  \faux{\frac{f'}{4}}{Le verre et l'eau sont plus proches que le verre et l'air : la lentille dévie moins, sa focale s'allonge.}
+  \memo{$n-1$ passe de $\frac12$ à $\frac98-1=\frac18$ : quatre fois moins, donc une focale quatre fois plus longue.}
 \end{exercice}

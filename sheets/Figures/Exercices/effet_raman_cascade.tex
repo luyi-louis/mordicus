@@ -1,0 +1,13 @@
+% Impulsions de 1 kW de crête à 1064 nm après 56 m de fibre de 95 um2 : pompe, première et deuxième raies Stokes, impulsion gaussienne entière, analyseur de 0,4 THz. Écrit par sandbox/2026-12-29_draw-nonlinear-effect-quiz.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Longueur d'onde [nm]}, ylabel={Spectre [dB]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.6cm, xmin=1040, xmax=1200, ymin=-40, ymax=5, xtick distance=40, ytick distance=10, minor x tick num=3, minor y tick num=4, clip=true, xticklabel style={/pgf/number format/1000 sep=}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(1040,-40.00) (1057.6,-40.00) (1061.2,-40.00) (1062.6,-9.91) (1063.3,-2.34) (1063.7,-0.59) (1064,0.00) (1064.3,-0.59) (1064.7,-2.34) (1065.4,-9.91) (1066.8,-40.00) (1075.8,-40.00) (1094.7,-40.00) (1101.5,-39.99) (1111.9,-13.42) (1114.3,-8.12) (1115.7,-6.03) (1116.3,-5.44) (1117,-5.12) (1117.5,-5.08) (1118,-5.21) (1119.8,-6.54) (1120.1,-6.64) (1120.4,-6.51) (1121,-5.45) (1122.4,-1.17) (1122.8,-0.66) (1123,-0.67) (1123.2,-0.89) (1124,-3.53) (1124.9,-9.37) (1127.6,-39.97) (1134.5,-40.00) (1155.5,-40.00) (1156.7,-39.97) (1162.3,-21.01) (1164.2,-16.03) (1166.4,-12.05) (1168,-9.95) (1169.6,-8.63) (1170.8,-8.09) (1177.3,-5.87) (1178.2,-5.78) (1179,-5.86) (1179.7,-6.12) (1180.3,-6.56) (1181.5,-8.05) (1182.7,-10.49) (1184.2,-14.99) (1186.9,-25.52) (1189.2,-32.83) (1190.7,-40.00) (1200,-40.00)};
+  \end{axis}
+\end{tikzpicture}

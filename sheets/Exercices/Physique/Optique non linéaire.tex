@@ -215,12 +215,13 @@
   \faux{L'effet Brillouin}{Une raie fine, en retour vers la source.}
   \faux{L'émission spontanée amplifiée}{Un fond large et lisse, qui diminue quand le signal grandit.}
 \end{exercice}
-\begin{exercice}{onl-kerr}{2}{analogie}
-  \enonce{Dans un soliton, l'effet Kerr compense la dispersion, qui étale l'impulsion dans le temps. Dans un faisceau large, il compense, à la puissance critique :}
-  \juste{La diffraction, qui étale le faisceau dans l'espace}
-  \faux{L'absorption, qui affaiblit le faisceau}{L'effet Kerr ne rend pas d'énergie ; il tourne la phase.}
-  \faux{La biréfringence, qui sépare les polarisations}{Elle n'étale pas le faisceau.}
-  \faux{La dispersion, qui sépare les couleurs}{C'est le cas du soliton dans la fibre ; un faisceau continu n'a qu'une couleur.}
+\begin{exercice}{onl-kerr}{2}{sens}
+  \enonce{Faisceau laser continu et puissant dans un bloc de silice. L'indice monte là où l'éclairement est fort, donc au centre : par effet Kerr, le bloc agit comme une lentille convergente. À la puissance critique, cette lentille compense juste l'élargissement naturel du faisceau. D'où vient cet élargissement ?}
+  \juste{De la diffraction}
+  \faux{De la dispersion}{Elle étale une impulsion dans le temps, pas un faisceau dans l'espace. Et un laser continu n'a presque qu'une couleur.}
+  \faux{De l'absorption}{Elle affaiblit le faisceau sans l'élargir.}
+  \faux{De l'échauffement du verre}{L'indice de la silice monte avec la température : cette lentille-là ferait aussi converger.}
+  \memo{Même équilibre dans un soliton : l'effet Kerr y compense la dispersion, qui étale l'impulsion dans le temps.}
 \end{exercice}
 
 % ---------- niveau 3 : résultats pointus
@@ -346,4 +347,177 @@
   \faux{Il est trop grand}{Un pas trop grand se voit sur le hamiltonien et sur la forme, pas sur l'énergie.}
   \faux{Il est assez petit, si la fenêtre en temps est assez large}{La fenêtre n'y change rien : ce qui sort d'un côté rentre de l'autre, et l'énergie reste.}
   \memo{Chaque étape multiplie par un nombre de module 1. Pour juger le pas : le diviser par deux, ou suivre le hamiltonien.}
+\end{exercice}
+
+% ---------- reconnaître un effet sur un spectre ou une carte (29 décembre 2026). Dessins calculés : sandbox/2026-12-29_compute-nonlinear-effect-spectra.py, 2026-12-29_compute-pulse-evolution-maps.py
+\begin{exercice}{onl-raman}{1}{nom}
+  \enonce{Impulsions d'une nanoseconde à $1064\ \mathrm{nm}$, de forte puissance. Spectre à la sortie de la fibre ; le laser est à 0. Quel effet crée la bosse ?}
+  \dessin{effet_raman}
+  \juste{L'effet Raman}
+  \faux{L'effet Brillouin}{Une raie fine à $16\ \mathrm{GHz}$ du laser, huit cents fois plus près, dans la lumière qui revient vers la source.}
+  \faux{L'automodulation de phase}{Elle élargit la raie du laser elle-même, des deux côtés.}
+  \faux{Le mélange à quatre ondes}{Il crée des raies des deux côtés, à égale distance.}
+  \memo{Le gain Raman de la silice est maximal $13\ \mathrm{THz}$ sous le laser.}
+\end{exercice}
+\begin{exercice}{onl-brillouin}{1}{nom}
+  \enonce{Laser continu à raie fine, à $1550\ \mathrm{nm}$, dans $20\ \mathrm{km}$ de fibre. Spectre de la lumière qui revient vers le laser. À 0, un simple reflet du laser. Quel effet crée l'autre raie ?}
+  \dessin{effet_brillouin_1550}
+  \juste{L'effet Brillouin}
+  \faux{L'effet Raman}{Une bosse à $13\ \mathrm{THz}$, mille fois plus loin : l'axe est en gigahertz.}
+  \faux{La diffusion Rayleigh}{Elle renvoie la lumière sans changer sa fréquence : elle reste à 0.}
+  \faux{L'instabilité de modulation}{Deux lobes, un de chaque côté du laser.}
+  \memo{Vers $1550\ \mathrm{nm}$, environ $11\ \mathrm{GHz}$ sous le laser.}
+\end{exercice}
+\begin{exercice}{nls-longueurs}{1}{nom}
+  \enonce{Une impulsion et son spectre, le long d'une fibre. Clair : forte puissance. Qu'est-ce qui agit ?}
+  \dessin{effet_evolution_dispersion}
+  \juste{La dispersion seule}
+  \faux{L'effet Kerr seul}{C'est l'inverse : le spectre s'élargit, l'impulsion garde sa durée.}
+  \faux{Les pertes seules}{L'impulsion et son spectre faibliraient ensemble, sans s'élargir.}
+  \faux{La dispersion et l'effet Kerr, qui se compensent}{C'est le soliton : ni l'impulsion ni le spectre ne changent.}
+\end{exercice}
+\begin{exercice}{onl-quatre-ondes}{1}{dessin}
+  \enonce{Deux lasers continus, de fréquences voisines et de même puissance, entrent ensemble dans une fibre peu dispersive. Spectre à la sortie, après mélange à quatre ondes.}
+  \juste{effet_quatre_ondes}
+  \faux{effet_raman}{Un seul laser, et une bosse $13\ \mathrm{THz}$ plus bas : l'effet Raman.}
+  \faux{effet_automodulation}{Une raie qui s'élargit et se creuse : l'automodulation de phase d'une impulsion brève.}
+  \faux{effet_instabilite}{Un seul laser et deux lobes larges, nés du bruit : l'instabilité de modulation.}
+\end{exercice}
+\begin{exercice}{nls-soliton}{1}{dessin}
+  \enonce{Soliton fondamental : l'impulsion et son spectre, le long de la fibre. Clair : forte puissance.}
+  \juste{effet_evolution_soliton}
+  \faux{effet_evolution_dispersion}{L'impulsion s'étale, le spectre ne change pas : la dispersion seule.}
+  \faux{effet_evolution_kerr}{Le spectre s'élargit, l'impulsion ne change pas : l'effet Kerr seul.}
+  \faux{effet_evolution_soliton3}{L'impulsion se resserre, se divise, puis revient : un soliton d'ordre 3.}
+  \faux{effet_evolution_normal}{L'impulsion et le spectre s'élargissent : effet Kerr et dispersion normale.}
+\end{exercice}
+
+\begin{exercice}{nls-instabilite}{2}{nom}
+  \enonce{Un seul laser, en impulsions d'une nanoseconde, $10\ \mathrm W$ de crête, à $1550\ \mathrm{nm}$. Spectre après $700\ \mathrm m$ de fibre standard ; le laser est à 0. Quel effet crée les deux lobes ?}
+  \dessin{effet_instabilite_ghz}
+  \juste{L'instabilité de modulation}
+  \faux{L'effet Raman}{Une bosse d'un seul côté, à $13\ \mathrm{THz}$. Ici, moins de $0{,}2\ \mathrm{THz}$.}
+  \faux{L'effet Brillouin}{Une seule raie, à $11\ \mathrm{GHz}$, dans la lumière qui revient.}
+  \faux{L'automodulation de phase}{Elle élargit la raie sans en détacher de lobes. Sur une nanoseconde, de quelques gigahertz seulement.}
+  \memo{$\frac{1}{2\pi}\sqrt{\frac{2\,\gamma P}{\abs{\beta_2}}}=173\ \mathrm{GHz}$, avec $\gamma=1{,}3\ \mathrm{W^{-1}\cdot km^{-1}}$ et $\beta_2=-22\ \mathrm{ps^2\cdot km^{-1}}$.}
+\end{exercice}
+\begin{exercice}{nls-automodulation}{2}{nom}
+  \enonce{Une impulsion et son spectre, le long d'une fibre. Clair : forte puissance. Qu'est-ce qui agit ?}
+  \dessin{effet_evolution_kerr}
+  \juste{L'effet Kerr seul}
+  \faux{La dispersion seule}{C'est l'inverse : l'impulsion s'étale, le spectre ne change pas.}
+  \faux{L'effet Kerr et une dispersion normale}{L'impulsion s'étalerait aussi.}
+  \faux{L'effet Kerr et une dispersion anormale}{L'impulsion changerait aussi, sauf pour un soliton fondamental, dont le spectre ne change pas.}
+\end{exercice}
+\begin{exercice}{onl-raman}{2}{nom}
+  \enonce{Impulsions d'une nanoseconde à $1064\ \mathrm{nm}$, dans une fibre de silice où $\beta_2>0$. Leur spectre, le long de la fibre. Clair : forte puissance. Quel effet ?}
+  \dessin{effet_cascade}
+  \juste{Une cascade Raman}
+  \faux{Un soliton qui glisse vers le rouge}{Il glisserait sans saut, et il lui faut $\beta_2<0$.}
+  \faux{Une instabilité de modulation}{Deux lobes symétriques, et il faut $\beta_2<0$.}
+  \faux{Une automodulation de phase}{La raie du laser s'élargirait, sans saut.}
+  \memo{Chaque raie pompe la suivante, $13$ à $15\ \mathrm{THz}$ plus bas : vers $1120$, puis $1180\ \mathrm{nm}$.}
+\end{exercice}
+\begin{exercice}{onl-quatre-ondes}{2}{sens}
+  \enonce{Deux lasers continus, à $\nu_1$ et $\nu_2$, entrent dans une fibre. Spectre à la sortie ; le 0 est au milieu des deux. À quelle fréquence est la raie marquée d'un point d'interrogation ?}
+  \dessin{effet_raie_nouvelle}
+  \juste{$2\,\nu_1-\nu_2$}
+  \faux{$2\,\nu_2-\nu_1$}{C'est la raie symétrique, à $+150\ \mathrm{GHz}$.}
+  \faux{$3\,\nu_1-2\,\nu_2$}{C'est la raie suivante, à $-250\ \mathrm{GHz}$.}
+  \faux{$\nu_1-\nu_2$}{Une différence de deux fréquences optiques : $100\ \mathrm{GHz}$ en tout, une onde radio.}
+  \memo{Deux photons $\nu_1$ donnent un photon $\nu_2$ et un photon à $\nu_1-100\ \mathrm{GHz}$.}
+\end{exercice}
+\begin{exercice}{nls-longueurs}{2}{dessin}
+  \enonce{Impulsion puissante, dispersion normale : $\beta_2>0$. L'effet Kerr et la dispersion agissent ensemble. L'impulsion et son spectre, le long de la fibre. Clair : forte puissance.}
+  \juste{effet_evolution_normal}
+  \faux{effet_evolution_soliton}{Rien ne change : c'est le soliton fondamental, qui demande $\beta_2<0$.}
+  \faux{effet_evolution_soliton3}{L'impulsion se resserre : il faut $\beta_2<0$. C'est un soliton d'ordre 3.}
+  \faux{effet_evolution_dispersion}{Le spectre ne change pas : la dispersion seule.}
+  \faux{effet_evolution_kerr}{L'impulsion garde sa durée : l'effet Kerr seul.}
+\end{exercice}
+\begin{exercice}{nls-soliton-ordre}{2}{nom}
+  \enonce{Une impulsion et son spectre, le long d'une fibre sans pertes. Clair : forte puissance. De quoi s'agit-il ?}
+  \dessin{effet_evolution_soliton3}
+  \juste{Un soliton d'ordre 3}
+  \faux{Un soliton fondamental}{Il garderait sa forme d'un bout à l'autre.}
+  \faux{Un soliton d'ordre 2}{Il se resserre une seule fois entre deux retours à la forme de départ. Ici, deux fois.}
+  \faux{La fission d'un soliton}{Les morceaux s'éloigneraient pour de bon. Ici, l'impulsion de départ revient.}
+\end{exercice}
+\begin{exercice}{nls-soliton-raman}{2}{nom}
+  \enonce{Impulsion de $70\ \mathrm{fs}$ à $1550\ \mathrm{nm}$ dans une fibre standard. Son spectre, le long de la fibre. Clair : forte puissance. De quoi s'agit-il ?}
+  \dessin{effet_glissement}
+  \juste{Un soliton qui glisse vers le rouge}
+  \faux{Une cascade Raman}{Des raies séparées, par sauts de $13\ \mathrm{THz}$ : plus de $100\ \mathrm{nm}$ ici.}
+  \faux{Une automodulation de phase}{Le spectre s'élargirait des deux côtés, sans se déplacer d'un bloc.}
+  \faux{Une impulsion étalée par la dispersion}{La dispersion seule ne change pas le spectre.}
+  \memo{Effet Raman à l'intérieur de l'impulsion : son bleu amplifie son rouge.}
+\end{exercice}
+\begin{exercice}{nls-automodulation}{2}{sens}
+  \enonce{Impulsion gaussienne, sans dérive de fréquence à l'entrée ; automodulation de phase seule. Son spectre tous les $50\ \mathrm{cm}$ ; chaque courbe est ramenée à son maximum. Que vaut la phase non linéaire au sommet de l'impulsion, à $2\ \mathrm m$ ?}
+  \dessin{effet_pics}
+  \juste{$4{,}5\,\pi$}
+  \faux{$0{,}5\,\pi$}{Le spectre n'aurait qu'un pic.}
+  \faux{$2{,}5\,\pi$}{Trois pics. À $2\ \mathrm m$, il y en a cinq.}
+  \faux{$9\,\pi$}{Neuf ou dix pics : un de plus chaque fois que la phase gagne $\pi$.}
+  \memo{$M$ pics : environ $\left(M-\frac12\right)\pi$.}
+\end{exercice}
+
+\begin{exercice}{nls-longueurs}{3}{sens}
+  \enonce{Impulsion gaussienne puissante, sans dérive de fréquence à l'entrée. Seuls agissent l'effet Kerr, avec $n_2>0$, et la dispersion. Sa puissance tous les $40\ \mathrm m$ ; chaque courbe est ramenée à son maximum. Que dire de $\beta_2$ ?}
+  \dessin{effet_deferlement}
+  \juste{$\beta_2>0$}
+  \faux{$\beta_2<0$}{L'impulsion commencerait par se resserrer.}
+  \faux{$\beta_2=0$}{La puissance garderait sa forme ; seul le spectre s'élargirait.}
+  \faux{Rien : son signe ne se voit pas}{Vrai si la dispersion agit seule. L'effet Kerr, lui, distingue les deux signes.}
+  \memo{L'effet Kerr met du rouge à l'avant, du bleu à l'arrière. Avec $\beta_2>0$, le rouge va plus vite : l'impulsion s'étale, ses bords se raidissent, puis déferlent.}
+\end{exercice}
+\begin{exercice}{nls-instabilite}{3}{nom}
+  \enonce{Impulsion d'une nanoseconde, $10\ \mathrm W$ de crête, dans une fibre standard à $1550\ \mathrm{nm}$. On en regarde $40\ \mathrm{ps}$, près du sommet. Puissance selon le temps et la distance. Clair : forte puissance. Quel effet ?}
+  \dessin{effet_train}
+  \juste{L'instabilité de modulation}
+  \faux{Le battement de deux lasers}{La puissance serait modulée dès l'entrée. Ici, rien ne se voit avant $600\ \mathrm m$.}
+  \faux{L'automodulation de phase seule}{Elle ne change pas la puissance, seulement la phase.}
+  \faux{La compression d'un soliton d'ordre élevé}{L'impulsion entière se resserrerait vers son sommet. Ici naît un train d'impulsions brèves, à partir du bruit.}
+  \memo{Une impulsion toutes les $6\ \mathrm{ps}$ environ : l'inverse de $173\ \mathrm{GHz}$, l'écart des lobes sur le spectre.}
+\end{exercice}
+\begin{exercice}{nls-instabilite}{3}{dessin}
+  \enonce{Instabilité de modulation dans une fibre standard, à $1550\ \mathrm{nm}$. Avec $10\ \mathrm W$, les lobes sont à $173\ \mathrm{GHz}$ du laser. Spectre avec $40\ \mathrm W$, dans la même fibre coupée quatre fois plus courte.}
+  \juste{effet_lobes_40}
+  \faux{effet_lobes_10}{Toujours $173\ \mathrm{GHz}$ : l'écart ne dépend pas de la longueur, mais il dépend de la puissance.}
+  \faux{effet_lobes_20}{$245\ \mathrm{GHz}$ : c'est le spectre à $20\ \mathrm W$. L'écart va comme $\sqrt P$.}
+  \faux{effet_lobes_160}{$692\ \mathrm{GHz}$ : quatre fois plus loin, il faudrait $160\ \mathrm W$.}
+  \memo{$173\times\sqrt4=346\ \mathrm{GHz}$.}
+\end{exercice}
+\begin{exercice}{nls-soliton-ordre}{3}{nom}
+  \enonce{Impulsion de $100\ \mathrm{fs}$, $47\ \mathrm{kW}$ de crête, à $1550\ \mathrm{nm}$, dans une fibre standard. L'impulsion et son spectre, le long de la fibre. Clair : forte puissance. De quoi s'agit-il ?}
+  \dessin{effet_fission}
+  \juste{La fission d'un soliton d'ordre 3}
+  \faux{Un soliton d'ordre 3 sans perturbation}{Il reprendrait sa forme de départ à chaque période : ici, tous les $23\ \mathrm{cm}$.}
+  \faux{Un soliton fondamental qui glisse vers le rouge}{Une seule trace. Ici, l'impulsion se sépare en plusieurs ; la plus décalée glisse ainsi.}
+  \faux{Une instabilité de modulation}{Elle part du bruit et donne un train régulier. Ici, tout part d'une seule impulsion brève.}
+  \memo{L'effet Raman et la dispersion d'ordre 3 séparent les solitons. Le plus bref glisse vers le rouge et prend du retard, car $\beta_2<0$.}
+\end{exercice}
+\begin{exercice}{nls-soliton-ordre}{3}{dessin}
+  \enonce{Fibre sans pertes : $\beta_2=-22\ \mathrm{ps^2\cdot km^{-1}}$, $\gamma=1{,}3\ \mathrm{W^{-1}\cdot km^{-1}}$. Impulsion en $\frac{1}{\ch(T/T_0)}$, $T_0=5{,}7\ \mathrm{ps}$, $2{,}1\ \mathrm W$ de crête. Sa puissance selon le temps et la distance, sur une période. Clair : forte puissance.}
+  \juste{effet_ordre_2}
+  \faux{effet_ordre_1}{Rien ne change : ordre 1, à $0{,}53\ \mathrm W$.}
+  \faux{effet_ordre_3}{Deux compressions par période : ordre 3, à $4{,}7\ \mathrm W$.}
+  \faux{effet_ordre_4}{Ordre 4, à $8{,}4\ \mathrm W$.}
+  \memo{$\frac{\gamma P_0T_0^2}{\abs{\beta_2}}=4$, donc un ordre 2 : une seule compression, au milieu de la période.}
+\end{exercice}
+\begin{exercice}{onl-brillouin}{3}{dessin}
+  \enonce{Un laser continu à raie fine, à $1550\ \mathrm{nm}$, dépasse le seuil Brillouin d'une longue fibre : la raie qui revient est $10{,}8\ \mathrm{GHz}$ sous lui. On le remplace par un laser à $1064\ \mathrm{nm}$, au-dessus du seuil lui aussi. Spectre de la lumière qui revient ; à 0, un reflet du laser.}
+  \juste{effet_brillouin_1064}
+  \faux{effet_brillouin_1550}{Toujours $10{,}8\ \mathrm{GHz}$ : le décalage dépend de la longueur d'onde du laser.}
+  \faux{effet_brillouin_2258}{$7{,}4\ \mathrm{GHz}$ : décalage pris proportionnel à $\lambda$. Il va comme $\frac1\lambda$.}
+  \faux{effet_brillouin_730}{$22{,}9\ \mathrm{GHz}$ : décalage pris en $\frac{1}{\lambda^2}$. C'est la largeur du gain qui varie ainsi.}
+  \memo{$10{,}8\times\frac{1550}{1064}=15{,}7\ \mathrm{GHz}$.}
+\end{exercice}
+\begin{exercice}{onl-raman}{3}{sens}
+  \enonce{Impulsions d'une nanoseconde à $1064\ \mathrm{nm}$. Spectre après une longue fibre de silice, loin de tout accord de phase. D'où vient surtout la bosse vers $1180\ \mathrm{nm}$ ?}
+  \dessin{effet_raman_cascade}
+  \juste{De l'effet Raman, pompé par la raie vers $1120\ \mathrm{nm}$}
+  \faux{De l'effet Raman, pompé par la raie à $1064\ \mathrm{nm}$}{À $27\ \mathrm{THz}$ de la pompe, le gain de la silice est plus de dix fois sous son maximum.}
+  \faux{Du mélange à quatre ondes des deux premières}{Il donnerait une raie de ce côté, mais il lui faut l'accord de phase.}
+  \faux{De l'automodulation de phase de la raie à $1064\ \mathrm{nm}$}{Elle élargit la raie sur place. Sur une nanoseconde, de bien moins d'un nanomètre.}
 \end{exercice}

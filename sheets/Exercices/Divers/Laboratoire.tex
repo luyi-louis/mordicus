@@ -46,7 +46,7 @@
   \enonce{Appareil limité : son étalonnage n'est garanti qu'à $1\ \%$. On moyenne de plus en plus de mesures, sans dérive. Que devient l'incertitude sur la moyenne ?}
   \juste{Elle baisse, puis bute sur l'étalonnage.}
   \faux{Elle tend vers zéro.}{Vrai d'un appareil parfait. L'erreur d'étalonnage est la même à chaque mesure : elle ne se moyenne pas.}
-  \faux{Elle ne baisse pas du tout.}{La part due à la dispersion baisse, en $1/\sqrt n$.}
+  \faux{Elle ne change pas : seul l'étalonnage compte.}{La dispersion compte aussi, et sa part baisse, en $1/\sqrt n$. L'étalonnage n'est que le plancher.}
   \faux{Elle baisse, puis remonte.}{Il faudrait une dérive, et l'énoncé l'exclut.}
 \end{exercice}
 \begin{exercice}{mesure-etendue}{2}{sens}
@@ -260,7 +260,7 @@
   \juste{Non : trois paramètres ne suivent pas le bruit de soixante points.}
   \faux{Oui : un résultat impossible en est la marque.}{La marque, c'est une courbe qui ondule d'un point à l'autre. Un résultat impossible fait plutôt chercher une erreur systématique.}
   \faux{Oui : les mesures ne sont pas assez bruitées.}{Un bruit trop faible n'a jamais gêné un ajustement.}
-  \faux{Oui : il y a trop de points.}{C'est l'inverse : on sur-ajuste avec trop de paramètres pour trop peu de points.}
+  \faux{Non : une courbe sur-ajustée passe loin des points.}{C'est l'inverse : elle passe trop près d'eux, et ondule entre deux.}
 \end{exercice}
 \begin{exercice}{mesure-justesse}{2}{sens}
   \enonce{À chaque mesure d'une longueur, un programme ajoute un nombre tiré au hasard entre $0$ et $20\ \mu$m, toutes valeurs équiprobables. Effet sur la moyenne d'un grand nombre de mesures ?}
@@ -277,11 +277,12 @@
   \faux{La notice sera vérifiée en mesurant cent fois plus longtemps.}{Plus longtemps montre les dérives lentes, jamais les fluctuations rapides.}
 \end{exercice}
 \begin{exercice}{mesure-rms}{3}{sens}
-  \enonce{Photodiode devant un laser. Laser masqué, l'écart-type de la tension vaut déjà $7$ mV, avec l'ancien câble comme avec le nouveau. On change le câble et on refait le réglage : la tension moyenne passe de $1{,}0$ à $1{,}4$ V, son écart-type reste à $7$ mV. La stabilité affichée passe de $0{,}70$ à $0{,}50\ \%$ RMS. Pourquoi ?}
-  \juste{Le signal est plus grand, le bruit est le même.}
-  \faux{Le nouveau câble est moins bruyant.}{Laser masqué, les deux câbles donnent le même écart-type.}
+  \enonce{Photodiode devant un laser. Laser masqué, sa tension fluctue déjà de $7$ mV RMS, quel que soit le câble. On change le câble : la tension moyenne passe de $1{,}0$ à $1{,}4$ V, et la stabilité affichée de $0{,}70$ à $0{,}50\ \%$ RMS. Pourquoi ?}
+  \juste{Le même bruit, sur une moyenne plus grande.}
+  \faux{Le nouveau câble est moins bruyant.}{Laser masqué, les deux câbles donnent les mêmes $7$ mV.}
   \faux{Le laser est devenu plus stable.}{Ses fluctuations sont noyées dans les $7$ mV de l'électronique : on ne les voit pas.}
-  \faux{La mesure est mieux moyennée.}{L'écart-type aurait baissé.}
+  \faux{La mesure est mieux moyennée.}{L'écart-type aurait baissé. Il vaut toujours $7$ mV.}
+  \memo{$\frac{7}{1\,000}=0{,}70\ \%$, puis $\frac{7}{1\,400}=0{,}50\ \%$ : c'est toujours le bruit de l'électronique, pas celui du laser.}
 \end{exercice}
 \begin{exercice}{mesure-comparer}{2}{sens}
   \enonce{Deux laboratoires mesurent le facteur de bruit du même amplificateur : $5{,}0\pm0{,}1$ dB et $5{,}8\pm0{,}1$ dB, incertitudes-types. Que faire d'abord ?}
@@ -314,7 +315,7 @@
   \faux{Il est juste, si l'on moyenne assez de profils.}{Tous sont rabotés de la même façon : l'erreur est systématique.}
 \end{exercice}
 \begin{exercice}{technique-mesurer-m2}{2}{sens}
-  \enonce{Mesure de $M^2$ : le détecteur sature au col, mais pas loin de lui. Que faire ?}
+  \enonce{Mesure de $M^2$. Au col, le détecteur sature. Aux autres positions, non. Que faire ?}
   \juste{Atténuer davantage pour les points proches du col.}
   \faux{Sauter la zone du col.}{C'est là que se lit $w_0$, et $M^2$ lui est proportionnel.}
   \faux{Garder les points saturés, et les corriger ensuite.}{Il faudrait supposer le profil gaussien, alors que $M^2$ mesure justement l'écart au faisceau gaussien.}
@@ -328,4 +329,42 @@
   \faux{Écrire $M^2=1$, puisque c'est la borne.}{La mesure est fausse. Elle ne dit pas que le faisceau est parfait.}
   \faux{Publier : ce laser fait mieux qu'un faisceau gaussien.}{La diffraction l'interdit : $w_0\,\theta\geq\frac{\lambda}{\pi}$.}
   \replique{Un résultat, ça se mesure. Ça ne se négocie pas.}
+\end{exercice}
+
+% ---------- variantes : même scène, un mot ou la logique changés. Valeurs : sandbox/2026-12-29_check-question-variants.py
+% l'incertitude sur la moyenne au lieu de l'écart-type des mesures
+\begin{exercice}{mesure-serie}{1}{sens}
+  \enonce{Appareil parfait. On passe de $10$ à $1\,000$ mesures, dans les mêmes conditions. Que devient l'incertitude-type sur leur moyenne ?}
+  \juste{Elle est divisée par $10$.}
+  \faux{Elle ne change guère.}{C'est vrai de l'écart-type $s$ des mesures : il décrit la dispersion d'une seule.}
+  \faux{Elle est divisée par $100$.}{Cent fois plus de mesures, mais c'est la racine qui compte.}
+  \faux{Elle est divisée par $\sqrt{10}$.}{Ce serait avec dix fois plus de mesures. Il y en a cent fois plus.}
+  \memo{$u(\overline x)=\frac{s}{\sqrt n}$ : $s$ ne bouge pas, $\sqrt n$ est multiplié par $10$.}
+\end{exercice}
+% un bruit centré
+\begin{exercice}{mesure-justesse}{2}{sens}
+  \enonce{À chaque mesure d'une longueur, un programme ajoute un nombre tiré au hasard entre $-10$ et $+10\ \mu$m, toutes valeurs équiprobables. Effet sur la moyenne d'un grand nombre de mesures ?}
+  \juste{Elle ne bouge presque pas.}
+  \faux{Elle monte de $10\ \mu$m.}{C'est pour un tirage entre $0$ et $20\ \mu$m, toujours positif.}
+  \faux{Elle monte de $5{,}8\ \mu$m.}{C'est l'écart-type du tirage, $20/\sqrt{12}$. Il élargit la dispersion, sans déplacer la moyenne.}
+  \faux{Elle s'écarte de plus en plus.}{La somme des tirages, oui. Leur moyenne se resserre autour de zéro.}
+  \memo{Même largeur de tirage, même dispersion qu'entre $0$ et $20\ \mu$m. Seul le centre change : un bruit centré se moyenne, un décalage reste.}
+\end{exercice}
+% deux appareils au lieu d'un
+\begin{exercice}{incertitude-bilan}{3}{sens}
+  \enonce{Transmission $T=P_2/P_1$ : deux puissances lues avec deux appareils différents, linéaires, même longueur d'onde. L'étalonnage de chacun est faux d'un facteur inconnu, à $3\ \%$ près en incertitude-type, sans lien avec l'autre. Quelle part en reste dans $T$ ?}
+  \juste{$4{,}2\ \%$ : deux fois $3\ \%$, en somme quadratique.}
+  \faux{Aucune : le même facteur se simplifie.}{C'est avec un seul appareil pour les deux lectures. Ici, il y a deux facteurs.}
+  \faux{$6\ \%$ : les deux erreurs s'ajoutent.}{C'est le pire des cas. Indépendantes, elles s'ajoutent en carrés.}
+  \faux{$3\ \%$ : l'une compense l'autre.}{Parfois. Aussi souvent, elles s'aggravent.}
+  \memo{$\sqrt{3^2+3^2}=4{,}2$. Pour un rapport, mieux vaut un seul appareil linéaire, même mal étalonné.}
+\end{exercice}
+% 1 % de trop au lieu de 1 cm
+\begin{exercice}{rapport-discussion}{3}{sens}
+  \enonce{Pendule : on trace $T^2$ en fonction de la longueur mesurée, toujours trop grande de $1\ \%$. Effet sur la droite ?}
+  \juste{La pente diminue, donc $g$ est trop grand.}
+  \faux{L'ordonnée à l'origine change, pas la pente.}{C'est pour $1$ cm de trop, à toute longueur. Ici, l'erreur grandit avec la longueur.}
+  \faux{La pente augmente, donc $g$ est trop petit.}{Les points glissent vers la droite, les plus hauts davantage : la droite se couche.}
+  \faux{Les points se dispersent autour de la droite.}{L'erreur suit la même règle partout : ils restent alignés.}
+  \memo{Pente $\frac{4\pi^2}{g}$ divisée par $1{,}01$ : $g$ trop grand de $1\ \%$. La droite passe encore par l'origine : rien ne trahit l'erreur.}
 \end{exercice}

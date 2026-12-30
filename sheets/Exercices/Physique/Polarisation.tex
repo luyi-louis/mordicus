@@ -126,8 +126,8 @@
   \indice{Physique/polarisation_montage_lame}
 \end{exercice}
 \begin{exercice}{birefringence-montage}{2}{sens}
-  \enonce{Une lame biréfringente, mince et incolore à l'œil nu. Entre polariseurs croisés, en lumière blanche, lignes neutres à $45^\circ$, elle paraît colorée. On retire le second polariseur. Que voit-on ?}
-  \juste{Les couleurs disparaissent : la lame est incolore}
+  \enonce{Une lame biréfringente mince, taillée dans un cristal transparent. Entre polariseurs croisés, en lumière blanche, lignes neutres à $45^\circ$, elle paraît colorée. On retire le second polariseur. Que voit-on ?}
+  \juste{Plus aucune couleur}
   \faux{Les mêmes couleurs, plus lumineuses}{Le second polariseur ramenait les deux composantes sur une même direction. Sans lui, à angle droit, elles n'interfèrent pas.}
   \faux{Les couleurs complémentaires}{C'est ce qui arrive si on le tourne de $90^\circ$, sans le retirer.}
   \faux{Plus aucune lumière}{C'est ce qui arrive si on retire la lame, pas le polariseur.}
@@ -292,4 +292,100 @@
   \faux{pol_tour_paralleles}{Lignes neutres sur les polariseurs, la lame ne fait rien : croisés, ils éteignent. Ici, ils sont parallèles.}
   \faux{pol_tour_quart}{Au plus la moitié passe : c'est une lame quart d'onde.}
   \memo{$\sin^22\alpha$ : quatre extinctions et quatre maximums par tour.}
+\end{exercice}
+
+% ---------- variantes : même scène, un mot ou la logique changés. Valeurs : sandbox/2026-12-29_check-question-variants.py
+% lumière déjà polarisée au lieu de naturelle
+\begin{exercice}{technique-polariseurs}{1}{trou}
+  \enonce{Lumière déjà polarisée rectiligne, d'éclairement $\mathcal{E}_0$. Elle traverse deux polariseurs parfaits : l'axe du premier est aligné sur elle, celui du second fait un angle de $60^\circ$ avec le premier. Éclairement à la sortie.}
+  \formule{\mathcal{E}=\trou}
+  \juste{\frac{\mathcal{E}_0}{4}}
+  \faux{\frac{\mathcal{E}_0}{8}}{C'est en lumière naturelle : le premier polariseur en prend d'abord la moitié. Ici, il laisse tout passer.}
+  \faux{\frac{\mathcal{E}_0}{2}}{C'est $\cos60^\circ$, la loi du champ. L'éclairement en est le carré.}
+  \faux{\frac{3\,\mathcal{E}_0}{4}}{C'est avec un sinus, ou avec des axes à $30^\circ$.}
+  \faux{\frac{\mathcal{E}_0}{16}}{Il faudrait que le premier axe soit lui aussi à $60^\circ$ de la lumière.}
+  \memo{$1\times\cos^260^\circ=\frac14$. En lumière naturelle : $\frac12\times\frac14=\frac18$.}
+\end{exercice}
+% lumière polarisée dans le plan d'incidence au lieu de naturelle
+\begin{exercice}{polarisation-brewster}{1}{phrase}
+  \enonce{Lumière polarisée rectiligne, dans le plan d'incidence. Elle va de l'air vers le verre, à l'incidence de Brewster.}
+  \juste{Toute la lumière passe dans le verre.}
+  \faux{Toute la lumière est réfléchie par le verre.}{La réflexion totale demande l'inverse : du verre vers l'air, au-delà de l'angle limite.}
+  \faux{La moitié de la lumière est réfléchie par le verre.}{Même polarisée perpendiculairement au plan d'incidence, elle ne le serait qu'à $15\,\%$.}
+  \faux{La lumière réfléchie est polarisée perpendiculairement au plan d'incidence.}{C'est en lumière naturelle. Ici, cette composante manque : rien n'est réfléchi.}
+  \memo{C'est pourquoi les fenêtres de certains lasers sont inclinées à cet angle : aucune perte pour cette polarisation.}
+\end{exercice}
+% lame demi-onde au lieu de quart d'onde
+\begin{exercice}{birefringence-effet-des-lames}{2}{dessin}
+  \enonce{Une lumière polarisée rectiligne, en tirets, arrive à $30^\circ$ de l'axe rapide d'une lame demi-onde. En trait plein : ce que décrit le champ à la sortie.}
+  \juste{pol_quart_symetrique}
+  \faux{pol_quart_bon}{C'est l'effet d'une lame quart d'onde.}
+  \faux{pol_quart_cercle}{Un cercle demande une lame quart d'onde, et une arrivée à $45^\circ$ de l'axe.}
+  \faux{pol_quart_penche}{C'est l'effet d'un retard d'un huitième d'onde.}
+  \memo{Une demi-onde change le signe d'une composante : une rectiligne reste rectiligne, de l'autre côté de l'axe.}
+\end{exercice}
+% polariseurs parallèles au lieu de croisés
+\begin{exercice}{birefringence-polariseurs-croises}{2}{erreur}
+  \enonce{Lame de différence de marche $\delta$ entre polariseurs parallèles, lignes neutres à $45^\circ$, lumière monochromatique, aucune perte. $\mathcal{E}_0$ : éclairement après le premier polariseur.}
+  \juste{\frac{\mathcal{E}}{\mathcal{E}_0}=\cos^2\frac{\pi\,\delta}{\lambda_0}}
+  \faux{\frac{\mathcal{E}}{\mathcal{E}_0}=\sin^2\frac{\pi\,\delta}{\lambda_0}}{C'est entre polariseurs croisés. Parallèles, sans lame, tout passe.}
+  \faux{\frac{\mathcal{E}}{\mathcal{E}_0}=\cos^2\frac{2\pi\,\delta}{\lambda_0}}{Une lame demi-onde, $\delta=\frac{\lambda_0}{2}$, doit tout arrêter.}
+  \faux{\frac{\mathcal{E}}{\mathcal{E}_0}=\frac12\cos^2\frac{\pi\,\delta}{\lambda_0}}{Ce serait vrai avec l'éclairement d'une lumière naturelle, avant le premier polariseur.}
+  \faux[2]{\frac{\mathcal{E}}{\mathcal{E}_0}=\sin^2\frac{2\pi\,\delta}{\lambda_0}}{Sans lame, tout passe : c'est un cosinus. Et l'angle est la moitié du déphasage, $\frac{\pi\,\delta}{\lambda_0}$.}
+  \memo{Croisés et parallèles se complètent : $\sin^2+\cos^2=1$. La lame n'absorbe rien.}
+\end{exercice}
+% le second polariseur tourné, et non retiré
+\begin{exercice}{birefringence-montage}{2}{sens}
+  \enonce{Une lame biréfringente mince, taillée dans un cristal transparent. Entre polariseurs croisés, en lumière blanche, lignes neutres à $45^\circ$, elle paraît colorée. On tourne le second polariseur de $90^\circ$. Que voit-on ?}
+  \juste{Les couleurs complémentaires}
+  \faux{Les mêmes couleurs, plus lumineuses}{Ce que le polariseur laissait passer, il l'arrête maintenant, et l'inverse.}
+  \faux{Plus aucune couleur}{C'est ce qui arrive si on le retire.}
+  \faux{Plus aucune lumière}{C'est ce qui arrive entre polariseurs croisés, sans la lame. Ici, ils sont devenus parallèles.}
+  \memo{Pour chaque longueur d'onde, $\sin^2\frac{\pi\delta}{\lambda_0}$ devient $\cos^2\frac{\pi\delta}{\lambda_0}$ : les deux teintes s'ajoutent en blanc.}
+\end{exercice}
+% effet Faraday au lieu de l'eau sucrée
+\begin{exercice}{polarisation-aller-retour}{2}{phrase}
+  \enonce{Une lumière polarisée rectiligne traverse un barreau de verre, dans un champ magnétique parallèle au rayon. Elle se réfléchit sur un miroir en incidence normale, et retraverse le barreau. Rotations comptées dans le repère du laboratoire.}
+  \juste{Après l'aller-retour, la rotation totale est le double de celle de l'aller.}
+  \faux{Après l'aller-retour, la rotation totale est nulle.}{C'est dans l'eau sucrée : le sens de rotation s'y retourne avec la lumière. Ici, le champ magnétique le fixe.}
+  \faux{Après l'aller-retour, la rotation totale est égale à celle de l'aller.}{Il faudrait que le barreau ne fasse rien au retour. Il fait tourner autant qu'à l'aller.}
+  \faux{Après l'aller-retour, la rotation totale est l'opposée de celle de l'aller.}{Il faudrait que le retour défasse l'aller, et davantage. Il s'y ajoute.}
+  \memo{Un sens fixé par le champ, pas par la lumière : c'est ce qui rend l'isolateur optique possible.}
+\end{exercice}
+% on demande la polarisation réfléchie
+\begin{exercice}{polarisation-polariseurs-usuels}{2}{sens}
+  \enonce{Grille de fils métalliques parallèles, très bons conducteurs, bien plus serrés que la longueur d'onde. Incidence normale. Quelle polarisation est réfléchie ?}
+  \juste{Celle dont le champ $\vv E$ est le long des fils}
+  \faux{Celle dont le champ $\vv E$ est en travers des fils}{Celle-là traverse : le courant ne peut pas passer d'un fil à l'autre.}
+  \faux{Les deux, à parts égales}{C'est une plaque pleine, qui réfléchit tout, ou presque.}
+  \faux{Aucune : la lumière passe entre les fils}{Ils sont bien plus serrés que la longueur d'onde. Le long des fils, le champ met les électrons en mouvement, comme dans un miroir.}
+  \memo{Réfléchie : $\vv E$ le long des fils. Transmise : $\vv E$ en travers.}
+\end{exercice}
+% l'éclairement varie au lieu de rester constant
+\begin{exercice}{technique-analyser-polarisation}{2}{sens}
+  \enonce{On tourne un polariseur parfait devant une lumière inconnue : l'éclairement transmis varie, sans jamais s'annuler. Quelle est cette lumière ?}
+  \juste{Elliptique, ou partiellement polarisée}
+  \faux{Elliptique, à coup sûr}{Un mélange de naturelle et de rectiligne donne la même observation. Une lame quart d'onde les distingue.}
+  \faux{Partiellement polarisée, à coup sûr}{Une elliptique donne la même observation. Une lame quart d'onde les distingue.}
+  \faux{Rectiligne}{L'éclairement s'annulerait deux fois par tour.}
+  \faux{Naturelle, ou circulaire}{L'éclairement ne varierait pas.}
+  \memo{Constant : naturelle, circulaire ou un mélange. Nul deux fois par tour : rectiligne. Entre les deux, le polariseur seul ne tranche pas.}
+\end{exercice}
+% lame demi-onde au lieu de quart d'onde
+\begin{exercice}{technique-produire-circulaire}{3}{sens}
+  \enonce{Un polariseur, une lame demi-onde aux lignes neutres à $45^\circ$ de son axe, un miroir métallique parfait, en incidence normale. La lumière revient sur ses pas. Que lui arrive-t-il au polariseur ?}
+  \juste{Elle passe en entier : elle revient comme elle est partie}
+  \faux{Elle est arrêtée : elle revient rectiligne, tournée de $90^\circ$}{C'est avec une lame quart d'onde. Ici, elle est à $90^\circ$ au miroir, mais la lame la ramène au retour.}
+  \faux{Elle passe à moitié : elle revient circulaire}{Une demi-onde ne fait jamais d'une rectiligne une circulaire.}
+  \faux{Elle est arrêtée : le miroir a supprimé sa polarisation}{Naturelle, elle passerait à moitié. Un miroir ne dépolarise pas.}
+  \memo{Deux demi-ondes font une onde entière : aucun effet. Deux quarts font une demi-onde : $90^\circ$ de rotation.}
+\end{exercice}
+% lame quart d'onde au lieu de demi-onde
+\begin{exercice}{birefringence-polariseurs-croises}{3}{dessin}
+  \enonce{Lame quart d'onde entre polariseurs croisés, aucune perte. On la tourne dans son plan. $\alpha$ : angle de son axe rapide avec le premier polariseur. Transmission : part de la lumière sortie du premier polariseur.}
+  \juste{pol_tour_quart}
+  \faux{pol_tour_bon}{Tout passe à $45^\circ$ : c'est une lame demi-onde. Une circulaire, elle, ne passe qu'à moitié.}
+  \faux{pol_tour_deux}{Deux maximums par tour : c'est un polariseur seul, tourné devant une rectiligne.}
+  \faux{pol_tour_paralleles}{Tout passe à $0^\circ$, où la lame ne fait rien : les polariseurs seraient parallèles.}
+  \memo{$\frac12\sin^22\alpha$. À $45^\circ$, la lumière sort circulaire de la lame : le second polariseur en prend la moitié.}
 \end{exercice}

@@ -138,8 +138,8 @@
   \faux{Au déphasage des deux ondes à $t=0$}{Il répond à la position de la frange centrale.}
 \end{exercice}
 \begin{exercice}{interferometre-mach-zehnder}{2}{sens}
-  \enonce{Interféromètre de Mach-Zehnder éclairé par un laser, séparatrices moitié-moitié, aucune perte. On règle un bras jusqu'à éteindre l'une des deux sorties. Où passe la lumière ?}
-  \juste{Elle sort toute par l'autre sortie.}
+  \enonce{Interféromètre de Mach-Zehnder éclairé par un laser, séparatrices moitié-moitié, aucune perte. On règle un bras jusqu'à ne plus rien recevoir sur le détecteur, à la sortie. Où passe la lumière ?}
+  \juste{Elle sort toute par une seconde sortie.}
   \faux{Elle a disparu : les deux ondes se sont détruites.}{Une interférence déplace l'énergie, elle n'en détruit pas.}
   \faux{Elle repart vers le laser.}{C'est ce qui arrive au Michelson : sa seconde sortie est le chemin de la source.}
   \faux{Elle reste piégée entre les miroirs.}{C'est l'idée d'une cavité, où la lumière repasse. Ici, chaque bras n'est parcouru qu'une fois.}
@@ -299,4 +299,104 @@
   \faux{reviennent, aussi nettes qu'au début.}{Vrai pour deux points que l'on écarte, pas pour une fente pleine.}
   \faux{ne reviennent pas.}{Le contraste remonte, jusqu'à $0{,}22$, avant de s'annuler de nouveau.}
   \memo{Le cosinus des franges est multiplié par $\frac{\sin u}{u}$, avec $u$ proportionnel à la largeur de la source. Ce facteur devient négatif.}
+\end{exercice}
+
+% ---------- variantes : même scène, un mot ou la logique changés. Valeurs : sandbox/2026-12-29_check-question-variants.py
+% de l'eau au lieu du verre
+\begin{exercice}{chemin-optique}{1}{sens}
+  \enonce{Un rayon parcourt $30$ cm d'air, d'indice $1$. Un autre parcourt $20$ cm d'eau, d'indice $1{,}33$. On compare leurs chemins optiques.}
+  \juste{Le premier est plus long de $3{,}4$ cm.}
+  \faux{Ils sont égaux.}{C'est avec un verre d'indice $1{,}5$. L'eau ralentit moins la lumière.}
+  \faux{Le premier est plus long de $10$ cm.}{C'est l'écart des distances. Le chemin optique compte aussi l'indice.}
+  \faux{Le premier est plus long de $15$ cm.}{C'est $30-\frac{20}{1{,}33}$. L'indice multiplie la distance, il ne la divise pas.}
+  \faux{Le second est plus long de $3{,}4$ cm.}{Le signe est inversé : $1{,}33\times20=26{,}6$ cm, moins que $30$ cm.}
+  \memo{$30-1{,}33\times20=3{,}4$ cm. Avec du verre d'indice $1{,}5$ à la place de l'eau, les deux chemins seraient égaux.}
+\end{exercice}
+% une réflexion en route
+\begin{exercice}{interference-fresnel}{1}{dessin}
+  \enonce{Deux ondes cohérentes, de même polarisation, chacune d'éclairement $\mathcal{E}_1$. Elles partent en phase, mais l'une se réfléchit en route sur un milieu d'indice plus grand, en incidence presque normale. Éclairement selon $\delta$, différence des seuls trajets.}
+  \juste{itf_deux_sombre}
+  \faux{itf_deux_bon}{C'est sans réflexion en route. Celle-ci ajoute $\pi$ au déphasage : à $\delta=0$, les deux ondes s'opposent.}
+  \faux{itf_deux_moitie}{Brillant à $\delta=0$, comme sans réflexion. Et sur une frange brillante, il faut $4\,\mathcal{E}_1$.}
+  \faux{itf_deux_plate}{Ce sont deux ondes incohérentes : les éclairements s'ajoutent, sans franges.}
+  \faux{itf_deux_serree}{Deux fois trop de franges, et brillant à $\delta=0$, comme sans réflexion.}
+  \memo{Réflexion sur un indice plus grand : le champ change de signe. Clair et sombre sont échangés.}
+\end{exercice}
+% dans l'eau au lieu de l'air
+\begin{exercice}{young-difference-de-marche}{1}{erreur}
+  \enonce{Interfrange des trous d'Young, tout le montage plongé dans l'eau, d'indice $n$. $\lambda_0$ longueur d'onde dans le vide, $a$ distance des trous, $D$ distance à l'écran, $a\ll D$.}
+  \juste{i=\frac{\lambda_0\,D}{n\,a}}
+  \faux{i=\frac{\lambda_0\,D}{a}}{C'est dans l'air. Dans l'eau, la longueur d'onde est $\frac{\lambda_0}{n}$.}
+  \faux{i=\frac{n\,\lambda_0\,D}{a}}{Dans l'eau, la longueur d'onde est plus courte : les franges se resserrent.}
+  \faux{i=\frac{\lambda_0\,D}{(n-1)\,a}}{$n-1$ sert pour une lame qui prend la place de l'air sur une seule voie. Ici, l'eau est partout.}
+  \faux{i=\frac{\lambda_0\,a}{n\,D}}{Reculer l'écran resserrerait les franges. Il les écarte.}
+  \memo{Dans l'eau, l'interfrange est divisé par $1{,}33$.}
+  \indice{Physique/optique_young}
+\end{exercice}
+% une lame sur chaque trou
+\begin{exercice}{young-lame}{2}{trou}
+  \enonce{Trous d'Young dans l'air, distants de $a$, écran à la distance $D$, $a\ll D$. Source sur l'axe. Une même lame mince, à faces parallèles, d'épaisseur $e$ et d'indice $n$, couvre les deux trous. Position de la frange d'ordre zéro, comptée depuis le centre $O$ de l'écran.}
+  \formule{x_0=\trou}
+  \juste{0}
+  \faux{\frac{(n-1)\,e\,D}{a}}{C'est avec une lame sur un seul trou, celui du côté des $x$ positifs.}
+  \faux{-\frac{(n-1)\,e\,D}{a}}{C'est avec une lame sur un seul trou, celui du côté des $x$ négatifs.}
+  \faux{\frac{2\,(n-1)\,e\,D}{a}}{Les deux retards ne s'ajoutent pas : c'est leur différence qui compte.}
+  \faux{\frac{n\,e\,D}{a}}{Un seul trou couvert, et l'air que la lame remplace oublié.}
+  \memo{Même retard sur les deux voies : la différence de marche ne change pas. Ni la figure.}
+\end{exercice}
+% un Michelson au lieu du Mach-Zehnder
+\begin{exercice}{interferometre-mach-zehnder}{2}{sens}
+  \enonce{Interféromètre de Michelson éclairé par un laser, séparatrice moitié-moitié, aucune perte. On règle un bras jusqu'à ne plus rien recevoir sur le détecteur, à la sortie. Où passe la lumière ?}
+  \juste{Elle repart vers la source.}
+  \faux{Elle a disparu : les deux ondes se sont détruites.}{Une interférence déplace l'énergie, elle n'en détruit pas.}
+  \faux{Elle reste piégée entre les miroirs.}{C'est l'idée d'une cavité, où la lumière repasse. Ici, elle fait un seul aller-retour dans chaque bras.}
+  \faux{Elle passe toute dans l'autre bras.}{La séparatrice partage toujours par moitié. Le réglage ne change que la phase, au retour.}
+  \memo{Le Mach-Zehnder a deux sorties, à l'écart de la source. Au Michelson, le chemin de la source est la seconde.}
+\end{exercice}
+% entre deux résonances au lieu d'une résonance
+\begin{exercice}{fabry-perot}{2}{sens}
+  \enonce{Deux miroirs identiques, parallèles, sans pertes, dans l'air. Seul, chacun ne laisse passer que $5\,\%$ de la lumière. Face à face, à mi-chemin entre deux résonances, combien en laissent-ils passer, à peu près ?}
+  \juste{$0{,}07\,\%$}
+  \faux{$100\,\%$}{C'est à la résonance, quand les échos sortent en phase.}
+  \faux{$2{,}6\,\%$}{C'est sans interférence : les éclairements des échos s'ajoutent. Ici, chaque écho s'oppose au précédent.}
+  \faux{$0{,}25\,\%$}{$5\,\%$ de $5\,\%$ : c'est le premier passage seul. L'écho suivant lui est opposé, et presque aussi fort.}
+  \faux{$5\,\%$}{C'est un miroir seul.}
+  \memo{$\left(\frac{0{,}05}{1+0{,}95}\right)^2=0{,}07\,\%$. À la résonance, $\left(\frac{0{,}05}{1-0{,}95}\right)^2=100\,\%$ : un signe change tout.}
+\end{exercice}
+% coin d'air au lieu de lame d'air
+\begin{exercice}{michelson-anneaux}{2}{dessin}
+  \enonce{Michelson réglé en coin d'air, lumière monochromatique. Figure vue sur les miroirs, incidence presque normale.}
+  \juste{itf_anneaux_droites}
+  \faux{itf_anneaux_bon}{Des anneaux qui se resserrent vers le bord : c'est la lame d'air, vue à l'infini.}
+  \faux{itf_anneaux_sombre}{C'est encore la lame d'air, vue à l'infini, avec un centre sombre.}
+  \faux{itf_anneaux_egaux}{Des anneaux équidistants : l'épaisseur croîtrait comme la distance au centre. Celle d'un coin croît dans une seule direction.}
+  \memo{Coin d'air : des droites, parallèles à l'arête, sur les miroirs. Lame d'air : des anneaux, à l'infini.}
+\end{exercice}
+% même longueur de fibre, autre bobine
+\begin{exercice}{interferometre-sagnac}{2}{equation}
+  \enonce{Interféromètre de Sagnac à fibre : $N$ tours d'aire $\mathcal{A}$. Fibre, source et détecteur tournent ensemble, à la vitesse $\Omega$. On enroule la même longueur de fibre sur une bobine de diamètre deux fois plus petit.}
+  \formule{\varphi=\frac{8\pi\,N\,\mathcal{A}\,\Omega}{\lambda_0\,c}}
+  \juste{Le déphasage est divisé par deux.}
+  \faux{Le déphasage ne change pas.}{Il y a deux fois plus de tours, mais chacun a une aire quatre fois plus petite.}
+  \faux{Le déphasage est divisé par quatre.}{C'est l'aire d'un tour. Il y a aussi deux fois plus de tours.}
+  \faux{Le déphasage est doublé.}{C'est le nombre de tours. L'aire de chacun est quatre fois plus petite.}
+  \memo{Longueur $L$, diamètre $d$ : $N\,\mathcal{A}=\frac{L\,d}{4}$. Changer la fibre sans changer la bobine ne ferait rien : seule compte la géométrie.}
+\end{exercice}
+% le verre dans un seul bras, et non avant l'interféromètre
+\begin{exercice}{michelson-spectroscopie-fourier}{3}{sens}
+  \enonce{Une impulsion courte traverse un Michelson. Un détecteur lent, linéaire, relève les franges pendant qu'un miroir avance. On recommence avec un long bloc de verre dans un seul bras, sans absorption ni effet non linéaire. L'autre miroir recule pour retrouver les franges. Elles …}
+  \juste{s'étalent sur une plus longue course, et pâlissent.}
+  \faux{sont les mêmes : le spectre de puissance n'a pas changé.}{C'est vrai si le verre est avant l'interféromètre : il étire les deux copies. Ici, il n'en étire qu'une.}
+  \faux{sont les mêmes, décalées de l'épaisseur optique du verre.}{Il faudrait un verre de même indice pour toutes les couleurs. Celui-ci les retarde inégalement.}
+  \faux{pâlissent, sur la même course.}{C'est l'effet d'une absorption dans un bras. Ici, chaque couleur a gardé toute sa puissance.}
+  \memo{Chaque couleur retrouve $\delta=0$ à une position différente du miroir. $1$ cm de verre courant, une impulsion de $20$ fs à $800$ nm : course trois fois plus longue, contraste $0{,}55$.}
+\end{exercice}
+% un premier polariseur avant les trous
+\begin{exercice}{interference-polarisations}{3}{sens}
+  \enonce{Trous d'Young, source ponctuelle de raie étroite, lumière naturelle. Un premier polariseur, à $45^\circ$, est posé devant la source. Un polariseur vertical couvre un trou, un horizontal couvre l'autre. On regarde le centre de l'écran à travers un analyseur, lui aussi à $45^\circ$. Voit-on des franges ?}
+  \juste{Oui, de contraste $1$.}
+  \faux{Oui, de contraste $\frac12$.}{L'analyseur prend la moitié de chaque onde. Elles restent égales : les franges sombres sont noires.}
+  \faux{Non : deux polarisations perpendiculaires n'interfèrent pas.}{Entre elles, non. Mais l'analyseur n'en garde que les projections à $45^\circ$, parallèles.}
+  \faux{Non : les deux composantes n'ont pas de déphasage fixe.}{C'est vrai sans le premier polariseur, en lumière naturelle. Ici, elles sortent d'une même vibration à $45^\circ$.}
+  \memo{Deux conditions : un déphasage fixe, que donne le premier polariseur, et une direction commune, que donne l'analyseur. Ôter l'un ou l'autre efface les franges.}
 \end{exercice}

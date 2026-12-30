@@ -1,0 +1,56 @@
+% Impulsion en 1/ch de 10 ps et son spectre sur 2,3 km de fibre, |beta2| = 22 ps2/km : soliton fondamental, 0,53 W ; teinte : puissance 0,6 de P, rapportée au maximum de la carte. Écrit par sandbox/2026-12-29_draw-nonlinear-effect-quiz.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% éclairement
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+  \fill[black] (0.00,0.00) rectangle (2.75,3.10);
+  \fill[white!10!black, even odd rule] (0.80,0.00) -- (1.95,0.00) -- (1.95,3.10) -- (0.80,3.10) -- cycle;
+  \fill[white!17!black, even odd rule] (0.91,0.00) -- (1.84,0.00) -- (1.84,3.10) -- (0.91,3.10) -- cycle;
+  \fill[white!23!black, even odd rule] (0.98,0.00) -- (1.77,0.00) -- (1.77,3.10) -- (0.98,3.10) -- cycle;
+  \fill[white!30!black, even odd rule] (1.03,0.00) -- (1.72,0.00) -- (1.72,3.10) -- (1.03,3.10) -- cycle;
+  \fill[white!37!black, even odd rule] (1.07,0.00) -- (1.68,0.00) -- (1.68,3.10) -- (1.07,3.10) -- cycle;
+  \fill[white!43!black, even odd rule] (1.10,0.00) -- (1.65,0.00) -- (1.65,3.10) -- (1.10,3.10) -- cycle;
+  \fill[white!50!black, even odd rule] (1.13,0.00) -- (1.62,0.00) -- (1.62,3.10) -- (1.13,3.10) -- cycle;
+  \fill[white!57!black, even odd rule] (1.16,0.00) -- (1.59,0.00) -- (1.59,3.10) -- (1.16,3.10) -- cycle;
+  \fill[white!63!black, even odd rule] (1.18,0.00) -- (1.57,0.00) -- (1.57,3.10) -- (1.18,3.10) -- cycle;
+  \fill[white!70!black, even odd rule] (1.21,0.00) -- (1.54,0.00) -- (1.54,3.10) -- (1.21,3.10) -- cycle;
+  \fill[white!77!black, even odd rule] (1.23,0.00) -- (1.52,0.00) -- (1.52,3.10) -- (1.23,3.10) -- cycle;
+  \fill[white!83!black, even odd rule] (1.25,0.00) -- (1.50,0.00) -- (1.50,3.10) -- (1.25,3.10) -- cycle;
+  \fill[white!90!black, even odd rule] (1.28,0.00) -- (1.47,0.00) -- (1.47,3.10) -- (1.28,3.10) -- cycle;
+  \fill[white!100!black, even odd rule] (1.31,0.00) -- (1.44,0.00) -- (1.44,3.10) -- (1.31,3.10) -- cycle;
+  \draw[trait] (0,0) rectangle (2.75,3.1);
+  \draw[thin] (0.34,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$-30$};
+  \draw[thin] (1.38,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$0$};
+  \draw[thin] (2.41,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$30$};
+  \draw[thin] (0,0.00) -- ++(-0.08,0) node[left, inner sep=2pt] {$0$};
+  \draw[thin] (0,1.35) -- ++(-0.08,0) node[left, inner sep=2pt] {$1$};
+  \draw[thin] (0,2.70) -- ++(-0.08,0) node[left, inner sep=2pt] {$2$};
+  \node[rotate=90, font=\small\bfseries, text=black!80] at (-0.62,1.55) {Distance [km]};
+  \node[font=\small\bfseries, text=black!80] at (1.375,-0.72) {Temps [ps]};
+  \node[above, inner sep=3pt] at (1.375,3.1) {Impulsion};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+  \fill[black] (0.00,0.00) rectangle (2.75,3.10);
+  \fill[white!10!black, even odd rule] (1.19,0.00) -- (1.56,0.00) -- (1.56,3.10) -- (1.19,3.10) -- cycle;
+  \fill[white!17!black, even odd rule] (1.23,0.00) -- (1.52,0.00) -- (1.52,3.10) -- (1.23,3.10) -- cycle;
+  \fill[white!23!black, even odd rule] (1.25,0.00) -- (1.50,0.00) -- (1.50,3.10) -- (1.25,3.10) -- cycle;
+  \fill[white!30!black, even odd rule] (1.27,0.00) -- (1.48,0.00) -- (1.48,3.10) -- (1.27,3.10) -- cycle;
+  \fill[white!37!black, even odd rule] (1.28,0.00) -- (1.47,0.00) -- (1.47,3.10) -- (1.28,3.10) -- cycle;
+  \fill[white!43!black, even odd rule] (1.29,0.00) -- (1.46,0.00) -- (1.46,3.10) -- (1.29,3.10) -- cycle;
+  \fill[white!50!black, even odd rule] (1.30,0.00) -- (1.45,0.00) -- (1.45,3.10) -- (1.30,3.10) -- cycle;
+  \fill[white!57!black, even odd rule] (1.31,0.00) -- (1.44,0.00) -- (1.44,3.10) -- (1.31,3.10) -- cycle;
+  \fill[white!63!black, even odd rule] (1.31,0.00) -- (1.44,0.00) -- (1.44,3.10) -- (1.31,3.10) -- cycle;
+  \fill[white!70!black, even odd rule] (1.32,0.00) -- (1.43,0.00) -- (1.43,3.10) -- (1.32,3.10) -- cycle;
+  \fill[white!77!black, even odd rule] (1.33,0.00) -- (1.42,0.00) -- (1.42,3.10) -- (1.33,3.10) -- cycle;
+  \fill[white!83!black, even odd rule] (1.34,0.00) -- (1.41,0.00) -- (1.41,3.10) -- (1.34,3.10) -- cycle;
+  \fill[white!90!black, even odd rule] (1.34,0.00) -- (1.41,0.00) -- (1.41,3.10) -- (1.34,3.10) -- cycle;
+  \fill[white!100!black, even odd rule] (1.35,0.00) -- (1.40,0.00) -- (1.40,3.10) -- (1.35,3.10) -- cycle;
+  \draw[trait] (0,0) rectangle (2.75,3.1);
+  \draw[thin] (0.34,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$-300$};
+  \draw[thin] (1.38,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$0$};
+  \draw[thin] (2.41,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$300$};
+  \node[font=\small\bfseries, text=black!80] at (1.375,-0.72) {Écart [GHz]};
+  \node[above, inner sep=3pt] at (1.375,3.1) {Spectre};
+  \end{scope}
+\end{tikzpicture}

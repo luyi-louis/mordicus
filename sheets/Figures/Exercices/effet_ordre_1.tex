@@ -1,0 +1,32 @@
+% Soliton d'ordre 1 de 10 ps sur une période de 2,3 km : puissance selon le temps et la distance ; teinte : puissance 0,6 de P, rapportée au maximum. Écrit par sandbox/2026-12-29_draw-nonlinear-effect-quiz.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% éclairement
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+  \fill[black] (0.00,0.00) rectangle (5.00,3.10);
+  \fill[white!10!black, even odd rule] (0.00,0.00) -- (5.00,0.00) -- (5.00,3.10) -- (0.00,3.10) -- cycle;
+  \fill[white!17!black, even odd rule] (0.27,0.00) -- (4.73,0.00) -- (4.73,3.10) -- (0.27,3.10) -- cycle;
+  \fill[white!23!black, even odd rule] (0.59,0.00) -- (4.41,0.00) -- (4.41,3.10) -- (0.59,3.10) -- cycle;
+  \fill[white!30!black, even odd rule] (0.83,0.00) -- (4.17,0.00) -- (4.17,3.10) -- (0.83,3.10) -- cycle;
+  \fill[white!37!black, even odd rule] (1.02,0.00) -- (3.98,0.00) -- (3.98,3.10) -- (1.02,3.10) -- cycle;
+  \fill[white!43!black, even odd rule] (1.18,0.00) -- (3.82,0.00) -- (3.82,3.10) -- (1.18,3.10) -- cycle;
+  \fill[white!50!black, even odd rule] (1.32,0.00) -- (3.68,0.00) -- (3.68,3.10) -- (1.32,3.10) -- cycle;
+  \fill[white!57!black, even odd rule] (1.45,0.00) -- (3.55,0.00) -- (3.55,3.10) -- (1.45,3.10) -- cycle;
+  \fill[white!63!black, even odd rule] (1.56,0.00) -- (3.44,0.00) -- (3.44,3.10) -- (1.56,3.10) -- cycle;
+  \fill[white!70!black, even odd rule] (1.68,0.00) -- (3.32,0.00) -- (3.32,3.10) -- (1.68,3.10) -- cycle;
+  \fill[white!77!black, even odd rule] (1.79,0.00) -- (3.21,0.00) -- (3.21,3.10) -- (1.79,3.10) -- cycle;
+  \fill[white!83!black, even odd rule] (1.91,0.00) -- (3.09,0.00) -- (3.09,3.10) -- (1.91,3.10) -- cycle;
+  \fill[white!90!black, even odd rule] (2.03,0.00) -- (2.97,0.00) -- (2.97,3.10) -- (2.03,3.10) -- cycle;
+  \fill[white!100!black, even odd rule] (2.18,0.00) -- (2.82,0.00) -- (2.82,3.10) -- (2.18,3.10) -- cycle;
+  \draw[trait] (0,0) rectangle (5.0,3.1);
+  \draw[thin] (0.83,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$-10$};
+  \draw[thin] (2.50,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$0$};
+  \draw[thin] (4.17,0) -- ++(0,-0.08) node[below, inner sep=2pt] {$10$};
+  \draw[thin] (0,0.00) -- ++(-0.08,0) node[left, inner sep=2pt] {$0$};
+  \draw[thin] (0,1.35) -- ++(-0.08,0) node[left, inner sep=2pt] {$1$};
+  \draw[thin] (0,2.70) -- ++(-0.08,0) node[left, inner sep=2pt] {$2$};
+  \node[rotate=90, font=\small\bfseries, text=black!80] at (-0.62,1.55) {Distance [km]};
+  \node[font=\small\bfseries, text=black!80] at (2.5,-0.72) {Temps [ps]};
+  \end{scope}
+\end{tikzpicture}

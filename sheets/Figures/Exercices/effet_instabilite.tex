@@ -1,0 +1,13 @@
+% Onde de 20 W après 42 m de fibre très non linéaire, beta2 = -0,2 ps2/km : instabilité de modulation née du bruit, équation généralisée, moyenne de 16 tirages. Écrit par sandbox/2026-12-29_draw-nonlinear-effect-quiz.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Écart de fréquence [THz]}, ylabel={Spectre [dB]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.6cm, xmin=-20, xmax=20, ymin=-40, ymax=5, xtick distance=5, ytick distance=10, minor x tick num=4, minor y tick num=4, clip=true, xticklabel style={/pgf/number format/1000 sep=}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(-20,-40.00) (-15,-40.00) (-13.789,-40.00) (-13.438,-39.79) (-13.242,-40.00) (-10,-40.00) (-9.4727,-40.00) (-9.082,-34.27) (-8.6133,-28.82) (-8.3203,-26.47) (-7.9492,-24.11) (-7.4023,-21.87) (-6.9727,-21.44) (-6.543,-21.99) (-6.4062,-22.32) (-5.4883,-26.51) (-5,-29.75) (-3.5938,-40.00) (-2.207,-40.00) (-1.7188,-37.93) (-1.3867,-37.09) (-1.0352,-35.34) (-0.91797,-35.10) (-0.66406,-35.02) (-0.60547,-34.84) (-0.50781,-31.68) (-0.21484,-6.17) (-0.097656,-1.28) (0,0.00) (0.097656,-1.28) (0.21484,-6.17) (0.50781,-31.66) (0.60547,-34.80) (0.66406,-34.97) (0.91797,-35.10) (1.0352,-35.34) (1.4062,-37.01) (1.7188,-37.74) (2.2656,-40.00) (3.6914,-40.00) (4.2773,-35.36) (5,-30.28) (5.5078,-27.06) (6.4258,-23.22) (6.5625,-22.94) (6.9727,-22.56) (7.3828,-23.16) (7.8906,-25.41) (8.3984,-29.13) (8.75,-32.74) (9.2578,-39.92) (9.2773,-40.00) (10,-40.00) (12.539,-40.00) (12.773,-39.23) (13.145,-39.02) (13.398,-38.75) (13.77,-39.14) (14.082,-40.00) (15,-40.00) (20,-40.00)};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Instabilité de modulation, 20 W à 1550 nm après 350 m de fibre standard : lobes à 245 GHz, moyenne de 60 tirages. Écrit par sandbox/2026-12-29_draw-nonlinear-effect-quiz.py
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Écart de fréquence [GHz]}, ylabel={Spectre [dB]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.6cm, xmin=-1000, xmax=1000, ymin=-40, ymax=5, xtick distance=500, ytick distance=10, minor x tick num=4, minor y tick num=4, clip=true, xticklabel style={/pgf/number format/1000 sep=}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(-996.09,-40.00) (-747.07,-40.00) (-498.05,-40.00) (-317.38,-40.00) (-312.5,-39.48) (-297.85,-33.88) (-278.32,-28.84) (-263.67,-26.59) (-258.79,-26.17) (-249.02,-25.83) (-234.38,-26.02) (-224.61,-26.56) (-200.2,-29.48) (-170.9,-34.95) (-151.37,-39.80) (-146.48,-40.00) (-39.062,-40.00) (-14.648,-6.46) (-4.8828,-0.72) (0,0.00) (4.8828,-0.72) (14.648,-6.46) (39.062,-40.00) (146.48,-40.00) (151.37,-39.81) (170.9,-34.93) (200.2,-29.47) (224.61,-26.56) (234.38,-26.03) (249.02,-25.83) (258.79,-26.17) (263.67,-26.59) (278.32,-28.84) (297.85,-33.88) (312.5,-39.49) (317.38,-40.00) (498.05,-40.00) (747.07,-40.00) (996.09,-40.00)};
+  \end{axis}
+\end{tikzpicture}
