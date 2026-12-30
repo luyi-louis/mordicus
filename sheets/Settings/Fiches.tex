@@ -49,7 +49,9 @@
 \NewDocumentCommand{\dessin}{O{\linewidth}m}{ \tl_gput_right:Nn \g_fiche_dessins_tl { \MettreDessin{#1}{#2} } }
 % dessins déjà compilés par outils/compiler.py : \dessinfait{nom}{fichier}{page}
 \NewDocumentCommand{\dessinfait}{mmm}{ \expandafter\gdef\csname dessin@#1\endcsname{\includegraphics[page=#3]{#2}} }
-\NewDocumentCommand{\MettreDessin}{mm}{ {\centering\adjustbox{max~width=\dim_min:nn{#1}{\linewidth}}{\ifcsname dessin@#2\endcsname\csname dessin@#2\endcsname\else\input{Figures/#2}\fi}\par}\vspace{3pt} }
+% dans la colonne d'un tableau [cote], la largeur demandée pour la page entière ne compte pas : elle réduirait le dessin deux fois
+\bool_new:N \l_fiche_cote_bool
+\NewDocumentCommand{\MettreDessin}{mm}{ {\centering\adjustbox{max~width=\bool_if:NTF \l_fiche_cote_bool {\linewidth} {\dim_min:nn{#1}{\linewidth}}}{\ifcsname dessin@#2\endcsname\csname dessin@#2\endcsname\else\input{Figures/#2}\fi}\par}\vspace{3pt} }
 \NewDocumentCommand{\FicheNiveau}{}{ \tl_if_empty:NF \g_fiche_niveau_tl { {\footnotesize\color{fdiscret}\str_if_eq:VnTF \g_fiche_niveau_tl {M} {Master} {\tl_use:N \g_fiche_niveau_tl}} } }
 \NewDocumentCommand{\FicheNature}{}{ \str_if_eq:VnF \g_fiche_nature_tl {formule} { {\footnotesize\bfseries\str_case:Vn \g_fiche_nature_tl { {définition}{\color{fdef}} {propriété}{\color{fprop}} {théorème}{\color{ftheo}} {loi}{\color{floi}} {méthode}{\color{fdiscret}} } \text_titlecase_first:V \g_fiche_nature_tl\par} } } \cs_generate_variant:Nn \text_titlecase_first:n {V} \cs_generate_variant:Nn \str_case:nn {Vn}
 % \begin{fiche}[large]{identifiant}{Nom} ; large : dessins sous le texte, sur toute la largeur ; cote : dessins à côté du tableau, à la même place et à la même largeur que partout ailleurs
@@ -62,7 +64,7 @@
   \bool_gset_false:N \g_fiche_rang_bool \par
   \vbox_set:Nn \l_fiche_boite_box { \noindent\hypertarget{#2}{}\label{f:#2}
   \tl_if_in:nnTF {#4}{\ligne} { {\small\bfseries #3}\enspace\FicheNiveau\hfill\FicheNature\par\vspace{2pt}
-    \str_if_eq:nnTF {#1}{cote} { \nointerlineskip\noindent\begin{minipage}[t]{.585\linewidth}\vspace{0pt}#4\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\tl_use:N \g_fiche_dessins_tl\end{minipage}\par\vspace{3pt} } { #4 \par\vspace{3pt} \tl_use:N \g_fiche_dessins_tl } } {
+    \str_if_eq:nnTF {#1}{cote} { \nointerlineskip\noindent\begin{minipage}[t]{.585\linewidth}\vspace{0pt}#4\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\bool_set_true:N \l_fiche_cote_bool \tl_use:N \g_fiche_dessins_tl\end{minipage}\par\vspace{3pt} } { #4 \par\vspace{3pt} \tl_use:N \g_fiche_dessins_tl } } {
   \bool_if:NTF \l_fiche_dessin_bool {\dim_set:Nn \l_tmpa_dim {.165\linewidth}} {\dim_set:Nn \l_tmpa_dim {.2\linewidth}} \begin{minipage}[t]{\l_tmpa_dim}\raggedright\small\vspace{0pt}{\bfseries #3\par}\FicheNature\FicheNiveau\end{minipage}\hspace{.015\linewidth}
   \bool_if:NTF \l_fiche_dessin_bool
    { \begin{minipage}[t]{.415\linewidth}\vspace{0pt}#4\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\tl_use:N \g_fiche_dessins_tl\end{minipage} }
