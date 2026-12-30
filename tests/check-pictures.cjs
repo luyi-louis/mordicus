@@ -33,6 +33,7 @@ const here = () => run("({ id: decodeURIComponent(location.hash.split('/').at(-1
   const { targetId } = await call("Target.createTarget", { url: "about:blank" }); session = (await call("Target.attachToTarget", { targetId, flatten: true })).sessionId;
   await call("Emulation.setDeviceMetricsOverride", { width: 384, height: 832, deviceScaleFactor: 2, mobile: true }); await call("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   for (const d of ["Page", "Runtime"]) await call(d + ".enable");
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: "try { localStorage.setItem('formulaire.opening', 'false'); } catch {}" }); // the opening has its own test, check-opening.cjs
   await call("Page.navigate", { url: "file://" + path.resolve(__dirname, "../src/index.html") }); await sleep(600); await run("store.set('met', true)");
   const n = await run("({ all: DAY.bank.length, computed: DAY.bank.filter(p => p.k === 'calcul').length, published: DAY.bank.filter(p => p.k === 'publication').length, written: DAY.bank.filter(p => p.e).length })"); check(n.all === n.computed + n.published + n.written && n.computed && n.published && n.written, "origins do not add up: " + JSON.stringify(n));
   /* the filter, then the pictures one after the other in the order of the page they were opened from */

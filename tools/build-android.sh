@@ -10,7 +10,7 @@ helper="${LABTOOLS_DELIVERY_HELPER:-../../loc_98_tools/chaine-empaquetage/packag
 if [ -f "$helper" ]; then source "$helper"; else livrer_telechargements() { LIVRE="$1"; }; fi
 python3 -B tools/build_content.py "$SHEETS" ${FORMULAIRE_DRAFT:+--draft}
 # two browsers at a time, never more
-(node tests/check-page.cjs --only use && node tests/check-learning.cjs --part versions && node tests/check-learning.cjs --part contest && node tests/check-learning.cjs --part graphs && node tests/check-learning.cjs --part memory && node tests/check-page.cjs --only screens --part 1/2) & use=$!; (node tests/check-page.cjs --only reader && node tests/check-learning.cjs --part series && node tests/check-page.cjs --only screens --part 2/2) & page=$!
+(node tests/check-page.cjs --only use && node tests/check-learning.cjs --part versions && node tests/check-learning.cjs --part contest && node tests/check-learning.cjs --part graphs && node tests/check-learning.cjs --part memory && node tests/check-page.cjs --only screens --part 1/2) & use=$!; (node tests/check-opening.cjs && node tests/check-pictures.cjs && node tests/check-page.cjs --only reader && node tests/check-learning.cjs --part series && node tests/check-page.cjs --only screens --part 2/2) & page=$!
 (cd android && ./gradlew ${GRADLE_FLAGS---offline} -q -Dorg.gradle.daemon.idletimeout=600000 :app:assembleDebug :app:lintDebug)
 wait "$page"; wait "$use"
 version="$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' android/app/build.gradle.kts)"; apk="android/app/build/outputs/apk/debug/mordicus-$version-debug.apk"

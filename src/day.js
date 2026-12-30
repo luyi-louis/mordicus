@@ -4,12 +4,9 @@
 const DAY = {
   themes: [["both", "Optique et maths", "both"], ["Optique", "Optique"], ["Mathématiques", "Maths et physique"], ["none", "Aucune"]],
   get bank() { return DATA.pictures ?? []; },
-  get theme() { const t = store.get("picture", "both"); return DAY.themes.some(([v]) => v === t) ? t : "both"; },
-  get number() { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }, // the reader's own day, not Greenwich's
-  of(day = DAY.number) { // with both themes, optics and mathematics take turns
-    const there = ["Optique", "Mathématiques"].filter(t => (DAY.theme === "both" || DAY.theme === t) && DAY.bank.some(p => p.theme === t)); if (!there.length) return null;
-    const list = DAY.bank.filter(p => p.theme === there[day % there.length]); return list[Math.floor(day / there.length) % list.length];
-  },
+  get theme() { return TODAY.theme; },
+  get number() { return TODAY.number; },
+  of: (day = TODAY.number) => TODAY.of(Object.fromEntries(TODAY.themes.map(t => [t, DAY.bank.filter(p => p.theme === t)])), day),
   licences: { "CC BY 4.0": "licenses/by/4.0/", "CC BY 3.0": "licenses/by/3.0/", CC0: "publicdomain/zero/1.0/" },
   label: p => `${p.e ? "Équation" : "Image"} du jour`, called: t => DAY.themes.find(([v]) => v === t)[1],
   /* Where it comes from: computed by a program of the project, or taken from an article. */

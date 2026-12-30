@@ -40,6 +40,7 @@ const tap = async s => { const b = await run(`(() => { const e = [...document.qu
   const { targetId } = await call("Target.createTarget", { url: "about:blank" }); session = (await call("Target.attachToTarget", { targetId, flatten: true })).sessionId;
   await call("Emulation.setDeviceMetricsOverride", { width: 384, height: 832, deviceScaleFactor: 2, mobile: true });
   for (const d of ["Page", "Runtime", "Log"]) await call(d + ".enable");
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: "try { localStorage.setItem('formulaire.opening', 'false'); } catch {}" }); // the opening has its own test, check-opening.cjs
   await call("Page.navigate", { url: "file://" + path.resolve(__dirname, "../src/index.html") }); await sleep(600); await settle(); await shot("01-home");
   const size = await run("[DATA.sheets.length, Object.keys(DATA.drawings).length]"); check(size[0] > 0, "no sheet");
   const audit = fs.readFileSync(path.join(__dirname, "audit.js"), "utf8");

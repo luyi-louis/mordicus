@@ -135,7 +135,7 @@ const pool = (lesson, n, kind) => lesson.x.filter(x => String(x.n) === n && (kin
 const pick = a => a[Math.floor(Math.random() * a.length)], shuffled = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const maths = t => `\\(\\displaystyle ${t}\\)`, HOLE = "\\boxed{\\;?\\;}";
 let question = null; // the one on the screen
-/* The contest: twenty questions, as many from each section, and a school at the end. The schools and their rules come with the exercises; the first rule that fits wins. */
+/* The contest: twenty questions, from as many sections as possible, every subject among them, and a school at the end. The schools and their rules come with the exercises; the first rule that fits wins. */
 const CONTEST = "*", SCHOOLS = DATA.schools ?? [], owner = new Map(LESSONS.flatMap(l => l.x.map(x => [x, l]))), results = new Set(SCHOOLS.flatMap(r => r.names));
 /* Its composition: what was struck off is kept, not what was chosen, so that a new section comes in by itself. */
 const GRADES = [["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["M", "Master"]], grade = x => byId.get(x.f)?.lv ?? "", graded = new Set(LESSONS.flatMap(l => l.x.map(grade)));
@@ -145,8 +145,8 @@ const chosen = n => { const s = struck("noSections"); return LESSONS.filter(l =>
 const signature = () => [...LESSONS.map(l => l.n).filter(n => struck("noSections").has(n)), ...[...struck("noGrades")].filter(g => graded.has(g)).sort()].join("+"); // a best score holds for one composition
 /* Drawn at random, but two questions on one sheet, often the same scene with a word changed, only come when every other sheet has had its turn. */
 const apart = a => { const seen = new Map(), turn = x => { const k = seen.get(x.f) ?? 0; seen.set(x.f, k + 1); return k; }; return shuffled(a).map(x => [turn(x), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); };
-function paper(n) { // each section in turn, down to the last question or to twenty
-  const decks = shuffled(chosen(n)).map(d => apart(d).reverse()), list = [];
+function paper(n) { // each section in turn, down to the last question or to twenty; with more than twenty sections, one of each subject first, so that none is left out by chance
+  const met = new Set(), first = d => { const m = owner.get(d[0]).m, is = !met.has(m); met.add(m); return is; }, drawn = shuffled(chosen(n)).map(d => [first(d), d]), decks = [...drawn.filter(d => d[0]), ...drawn.filter(d => !d[0])].map(d => apart(d[1]).reverse()), list = [];
   while (list.length < 20 && decks.some(d => d.length)) for (const d of decks) if (d.length && list.length < 20) list.push(d.pop());
   return shuffled(list);
 }
@@ -378,13 +378,13 @@ const screens = {
     const now = (name, options) => { const v = String(store.get(name, options[0][2])); return options.some(o => String(o[0]) === v) ? v : String(options[0][2]); }, choice = (name, legend, options) => `<fieldset><legend>${legend}</legend>${options.map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"${now(name, options) === String(v) ? " checked" : ""}>${l}</label>`).join("")}</fieldset>`;
     const count = PAST.all().reduce((n, s) => n + s.a.length, 0);
     return { title: "Paramètres", html: `<div style="height:16px"></div>` + choice("theme", "Thème", [["auto", "Système", "auto"], ["light", "Clair"], ["dark", "Sombre"]]) + choice("size", "Taille du texte", [[1, "Normale", 1], [1.15, "Grande"], [1.3, "Très grande"]])
-      + (DAY.bank.length ? choice("picture", "Image ou équation du jour", DAY.themes) + row("#/days", "Toutes les images et équations", "", DAY.bank.length) : "")
+      + (DAY.bank.length ? choice("picture", "Image ou équation du jour", DAY.themes) + `<label class="choice"><input type="checkbox" name="opening"${store.get("opening", true) ? " checked" : ""}>Image du jour à l’ouverture</label>` + row("#/days", "Toutes les images et équations", "", DAY.bank.length) : "")
       + `<h2>Profil</h2>${row("#/start", WHO.find(([v]) => v === (teacher() ? "teacher" : "pupil"))[1], `${LEVELS.find(([v]) => v === level())[1].replace("Tout", "Tous niveaux")}, ${many(Object.entries(DATA.sections).filter(([m, l]) => l.some(s => !struck("noShelves").has(shelf(m, s)))).length, "matière")}`)}`
       + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
       + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`
       + `<h2>Autour de la prépa</h2><p>Deux PDF gratuits, dernière version.</p>${BOOKS.map(([name, what, file]) => row(`https://github.com/luyi-louis/mordicus/releases/latest/download/${file}`, name, what)).join("")}<a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`
       + `<h2>Du même auteur</h2>${OTHERS.map(([name, what, at]) => at ? row(`https://github.com/luyi-louis/${at}`, name, what) : `<div class="row"><span>${name}<small>${what}</small></span></div>`).join("")}`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
-      ready(view) { view.addEventListener("change", e => { store.set(e.target.name, e.target.name === "size" ? Number(e.target.value) : e.target.value); applyTheme(); if (e.target.name === "size") refit(); });
+      ready(view) { view.addEventListener("change", e => { store.set(e.target.name, e.target.type === "checkbox" ? e.target.checked : e.target.name === "size" ? Number(e.target.value) : e.target.value); applyTheme(); if (e.target.name === "size") refit(); });
         view.addEventListener("click", e => { const b = e.target.closest("[data-erase]"); if (!b) return; // two taps
           if (!b.dataset.erase) { b.dataset.erase = "sure"; b.textContent = "Toucher encore : scores, orientations et erreurs effacés"; return; }
           for (const k of ["past", "schools", "best"]) store.set(k, undefined); for (const [a, k] of [...kept]) if (k !== current) { k.node.remove(); kept.delete(a); } Object.assign(visited, ROOT); show(); }); } };

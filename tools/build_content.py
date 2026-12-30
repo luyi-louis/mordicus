@@ -216,10 +216,13 @@ def webp_size(b):
     if kind == b"VP8L": return 1 + (n(21, 4) & 0x3fff), 1 + (n(21, 4) >> 14 & 0x3fff)
     return n(26, 2) & 0x3fff, n(28, 2) & 0x3fff
 
+BROAD = 1.25  # from this width over height on, the opening turns the picture on an upright screen
+
 def pictures_of_the_day(source, known):
     """Images/ of the sheets project: catalogues in JSON beside the pictures. Rules: docs/consignes-images.md there. Returns the entries and the files to copy."""
     found, files, attribute = [], {}, lambda t: html.escape(t, quote=True)
     programs = {n: f"{p.name}, fonction {d}" for p in sorted((source / "outils/images").glob("*.py")) for n, d in re.findall(r'^@picture\("([^"]+)"\)\ndef (\w+)', p.read_text(encoding="utf-8"), re.M)}  # which function drew which picture
+    programs |= {n: f"art_in_pocket.py, figure {f} d’Art in Pocket" for n, f in re.findall(r'^    "([a-z0-9-]+)": \("([a-z0-9-]+)",', (source / "outils/images/art_in_pocket.py").read_text(encoding="utf-8"), re.M)}
     for catalogue in sorted((source / "Images").glob("*.json")):
         for x in json.loads(catalogue.read_text(encoding="utf-8")):
             w, f, s, wrong = f"picture {x['id']}", source / "Images" / f"{x['id']}.webp", x["source"], []
@@ -297,8 +300,12 @@ def main():
     data = {"version": version, "lessons": learning, "schools": schools(source), "remarks": remarks(source), "macros": m, "sections": sections, "drawings": sizes, "pictures": days, "sheets": out}
     text = "window.FORMULAIRE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     pictures = ["Object.assign(window.FORMULAIRE_DRAWINGS," + json.dumps({n: drawings[n]["s"] for n, g in packs.items() if g == f}, ensure_ascii=False, separators=(",", ":")) + ");\n" for f in order]
+    seen = json.loads((source / "outils/images/ouverture.json").read_text(encoding="utf-8")); there = {x["id"] for x in days}
+    faults.extend(f"outils/images/ouverture.json: no picture {n}" for n in [*seen["entieres"], *seen["mots"]] if n not in there)
+    lists = {t: [0 if "e" in x or x["id"] in seen["mots"] else [("grand/" if "q" in x else "") + x["id"], int(x["w"] >= BROAD * x["h"]), seen["entieres"].get(x["id"], 0)] for x in days if x["theme"] == t] for t in ("Optique", "Mathématiques")}  # read by src/boot.js before anything else
     if not check:
         folder = ROOT / "src/content"; folder.mkdir(parents=True, exist_ok=True); (folder / "content.js").write_text(text, encoding="utf-8")
+        (folder / "opening.js").write_text("window.FORMULAIRE_OPENING=" + json.dumps(lists, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         for old in folder.glob("drawings*.js"): old.unlink()  # written by this tool
         bank = folder / "pictures"; bank.mkdir(exist_ok=True)
         for old in bank.rglob("*.webp"): old.unlink()  # written by this tool

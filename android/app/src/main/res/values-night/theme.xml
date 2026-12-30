@@ -2,8 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <bool name="dark">true</bool>
-    <color name="paper">#121614</color>
     <style name="Theme.Formulaire" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowBackground">@android:color/black</item>
     </style>
 </resources>

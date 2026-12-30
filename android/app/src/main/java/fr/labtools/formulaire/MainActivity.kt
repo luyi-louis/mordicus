@@ -45,6 +45,7 @@ open class MainActivity : Activity() {
     private lateinit var frame: FrameLayout
     private var paper = Color.WHITE
     private var shownWide: Boolean? = null
+    private var shownFull = false
 
     @SuppressLint("SetJavaScriptEnabled") // Only the packaged page runs, without any bridge to the native side.
     override fun onCreate(state: Bundle?) {
@@ -63,10 +64,11 @@ open class MainActivity : Activity() {
         frame.addView(page)
         setContentView(frame)
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false // the three-button bar keeps the colour of the page
+        alone(false, true) // the application opens on the picture of the day, alone on black; the first title of the page confirms it or brings the bars back
         paintBars(resources.getBoolean(R.bool.dark))
         frame.setOnApplyWindowInsetsListener { view, insets ->
             if (Build.VERSION.SDK_INT >= 30) {
-                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
+                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.ime() or if (shownFull) 0 else WindowInsets.Type.displayCutout())
                 view.setPadding(i.left, i.top, i.right, i.bottom)
                 WindowInsets.CONSUMED
             } else insets
@@ -81,11 +83,12 @@ open class MainActivity : Activity() {
 
     /** The page tells its theme through its title. */
     protected open inner class Bars : WebChromeClient() {
-        override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) { paintBars(title.endsWith("dark")); alone(if ("|wide|" in title) true else if ("|tall|" in title) false else null) } }
+        override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) { val full = "|full|" in title; alone(if ("|wide|" in title) true else if (full || "|tall|" in title) false else null, full); paintBars(title.endsWith("dark")) } }
     }
 
-    /** A picture alone on the screen: no bars, and the phone turned on its side for a wide one, whatever its lock says. Null: back to the page. */
-    private fun alone(wide: Boolean?) {
+    /** A picture alone on the screen: no bars, and the phone turned on its side for a wide one, whatever its lock says; full, around the camera too. Null: back to the page. */
+    private fun alone(wide: Boolean?, full: Boolean) {
+        if (full != shownFull) { shownFull = full; frame.requestApplyInsets() }
         if (wide == shownWide) return
         shownWide = wide
         requestedOrientation = if (wide == true) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
@@ -94,7 +97,6 @@ open class MainActivity : Activity() {
             if (wide != null) hide(WindowInsets.Type.systemBars()) else show(WindowInsets.Type.systemBars())
         }
         if (Build.VERSION.SDK_INT >= 28) window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = if (wide != null) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT }
-        if (wide != null) { frame.setBackgroundColor(Color.BLACK); page.setBackgroundColor(Color.BLACK) }
     }
 
     /** One of the packaged pictures, whole, into the phone's own (Pictures/Mordicus), in PNG so that every other application reads it. Before Android 10 that folder asks for a permission: the application's own folder instead. */
@@ -148,7 +150,7 @@ open class MainActivity : Activity() {
     }
 
     private fun paintBars(dark: Boolean) {
-        paper = Color.parseColor(if (dark) "#121614" else "#f4f0e5")
+        paper = if (shownWide != null) Color.BLACK else Color.parseColor(if (dark) "#121614" else "#f4f0e5") // a picture alone: black at once, never the page's colour first
         frame.setBackgroundColor(paper); page.setBackgroundColor(paper)
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR

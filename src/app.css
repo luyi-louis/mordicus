@@ -155,11 +155,14 @@ mjx-container>mjx-assistive-mml{width:1px!important}
 .answers{list-style:none;padding:0;margin:0;counter-reset:q}.answers>li{counter-increment:q}.answers h3::before{content:counter(q) ". ";color:var(--accent)}
 .view:has([data-math]:not([data-drawn])) [data-print]{opacity:.5;pointer-events:none}
 .printed{display:none}
+/* the opening: the picture fills the screen; a broad one is turned a quarter on an upright screen, as the phone would be */
+#opening{position:fixed;inset:0;z-index:99;background:#000;overflow:hidden}#opening.leaving{background:var(--bg);pointer-events:none}#opening.leaving img{opacity:0}#opening.leaving,#opening.leaving img{transition:opacity .25s ease-out,background-color .25s ease-out}@media(prefers-reduced-motion:reduce){#opening.leaving,#opening.leaving img{transition:none}}
+#opening img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}#opening.whole img{object-fit:contain}@media(orientation:portrait){#opening:is(.broad,.whole) img{left:50%;top:50%;max-width:none;width:calc(100vw*var(--grown,1));height:calc(100vh*var(--grown,1));transform:translate(-50%,-50%)}#opening.broad img{width:calc(100vh*var(--grown,1));height:calc(100vw*var(--grown,1));transform:translate(-50%,-50%) rotate(90deg)}}
 @media print{
 @page{margin:16mm}
 :root,:root[data-theme=dark]{color-scheme:light;--dark:#000;--bg:#fff;--text:#000;--muted:#444;--border:#bbb;--accent:#000;--head:#000;--band:#fff;--soft:#eee;--stripe:#f2f2f2;--c1:#0067a3;--c1b:#1d3f73;--c2:#b85500;--c3:#cd0a96;--c4:#1d7a45;--c5:#c21f1f;font-size:11pt!important}
 html,body{height:auto;overflow:visible;background:#fff}body{display:block}
-#bar,#tabs,#zoom,.today,.ends,.where,.asked button,.view[hidden]{display:none!important}
+#bar,#tabs,#zoom,#opening,.today,.ends,.where,.asked button,.view[hidden]{display:none!important}
 #views,.view{height:auto;overflow:visible;padding:0}.view>*{max-width:none}
 .printed{display:block;margin:0 0 8mm;padding-bottom:2mm;border-bottom:1px solid #000}
 .asked>li,.answers>li{break-inside:avoid}.key{break-before:page}.part>summary{position:static}.part>summary::after{display:none}

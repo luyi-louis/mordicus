@@ -1,14 +1,14 @@
 # Mordicus
 
-**Formulaire de mathématiques, de physique, de chimie et de sciences industrielles, de la L1 au master.**
+**Formulaire de mathématiques, de physique, de chimie, de sciences industrielles et d'informatique, de la L1 au master.**
 
 Une application Android et un livre, gratuits. Ni publicité, ni compte, ni connexion, ni donnée recueillie.
 
 ![Une fiche, le résultat d'un concours, l'analyse, le thème sombre](docs/images/ecrans.png)
 
-- **4 123 fiches**, 12 304 formules, 2 312 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
-- **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 756 exercices, quinze chapitres, dont sept d'optique.
-- **Une image ou une équation par jour**, à l'ouverture : optique, maths, physique. 172 images, presque toutes calculées par les programmes de [`sheets/outils/images`](sheets/outils/images), et 54 équations. Sous chaque image calculée, les équations et les réglages pour la refaire ; les modes d'un laser ou d'une fibre se voient aussi en champ et en phase. Une image s'enregistre dans le téléphone. Le thème se choisit, et cela se coupe.
+- **4 248 fiches**, 12 573 formules, 2 344 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
+- **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 1 110 exercices, vingt-huit chapitres, dont sept d'optique.
+- **Une image ou une équation par jour**, à l'ouverture : optique, maths, physique. Pendant une seconde, elle a tout l'écran ; puis l'application. 195 images, presque toutes calculées par les programmes de [`sheets/outils/images`](sheets/outils/images), et 50 équations. Sous chaque image calculée, les équations et les réglages pour la refaire ; les modes d'un laser ou d'une fibre se voient aussi en champ et en phase. Une image s'enregistre dans le téléphone. Le thème se choisit, et cela se coupe.
 - **Pour les profs et les khôlleurs** : des questions de cours tirées au sort, par niveau et par chapitre, à imprimer avec leur corrigé.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
 - **Un livre** : les mêmes fiches en PDF, classées par matière puis par niveau, avec sommaire et index. À télécharger dans [Releases](https://github.com/luyi-louis/mordicus/releases), avec l'application.
@@ -23,7 +23,7 @@ Quand j'étais en classe préparatoire, j'aurais aimé que beaucoup plus d'outil
 
 **Les formules n'ont pas toutes été vérifiées une à une. Des erreurs peuvent subsister.**
 
-- 790 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 333 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
+- 790 fiches sont issues de mes formulaires de classes préparatoires (2015-2017) et ont été réécrites. Les 3 458 autres ont été rédigées à ma demande par une intelligence artificielle générative, Claude, d'Anthropic.
 - Le contenu a fait l'objet de contrôles par le calcul et de relectures par l'IA. Mon domaine est l'optique, et je n'ai relu qu'une partie des fiches.
 
 Avant un examen, une publication ou un dimensionnement, il convient de se reporter à un ouvrage de référence.
@@ -61,6 +61,6 @@ Mordicus a été monté avec des agents de code, selon un manuel que j'ai écrit
 
 L'application, les fiches, le livre et les dessins sont sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
 
-Exception : 10 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et sous chaque image dans l'application.
+Exception : 9 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et sous chaque image dans l'application.
 
 Les écoles citées par le concours le sont pour rire ; aucune n'est liée à ce projet.
