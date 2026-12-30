@@ -12,16 +12,16 @@
 \usepackage[hidelinks]{hyperref}
 \pgfplotsset{compat=1.18}\sisetup{locale=FR,per-mode=power,inter-unit-product=\ensuremath{{\cdot}}}
 \usetikzlibrary{arrows.meta,calc,intersections,patterns,positioning,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,angles,quotes}
-\definecolor{ftitre}{RGB}{0,0,170}\colorlet{ffilet}{black!18}\colorlet{fligne}{black!6}\colorlet{fdef}{green!30!black}\colorlet{fprop}{blue!70!black}\colorlet{ftheo}{red!60!black}\colorlet{floi}{orange!55!black}\colorlet{fdiscret}{black!60}
+\definecolor{ftitre}{HTML}{16181D}\definecolor{fbleu}{RGB}{0,0,170}\colorlet{ffilet}{black!18}\colorlet{fligne}{black!6}\colorlet{fdef}{green!30!black}\colorlet{fprop}{blue!70!black}\colorlet{ftheo}{red!60!black}\colorlet{floi}{orange!55!black}\colorlet{fdiscret}{black!60}
 \input{Settings/1_Dessins}\input{Settings/Notations}
 \setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}\setlist{nosep,leftmargin=1.2em}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.6pt}
-\fancyfoot[R]{\footnotesize\thepage/\pageref{LastPage}}\fancyfoot[L]{\footnotesize\color{fdiscret}$\ell$ouis, Apache 2.0}
+\renewcommand{\headrulewidth}{0.4pt}\fancyfoot[C]{\thepage}\fancyfoot[L]{\scriptsize\color{black!55}$\ell$ouis, Apache 2.0}
 \ExplSyntaxOn
 \tl_new:N \g_fiche_matiere_tl \tl_new:N \g_fiche_dessins_tl \tl_new:N \g_fiche_notes_tl \dim_new:N \l_fiche_corps_dim \bool_new:N \l_fiche_dessin_bool \bool_new:N \g_fiche_rang_bool \box_new:N \l_fiche_boite_box \dim_new:N \l_fiche_place_dim \tl_new:N \g_fiche_rubrique_tl
 \cs_new_protected:Npn \fiche_sous_tableau: { \bool_if:NT \g_fiche_rang_bool { \par\vspace{3pt} \bool_gset_false:N \g_fiche_rang_bool } } % texte sous un tableau
 % \Formulaire{matière}{section}{titre} : ouvre un formulaire ; matières et sections permises : docs/sections.json
-\NewDocumentCommand{\Formulaire}{mmm}{ \clearpage \tl_gset:Nn \g_fiche_matiere_tl {#1} \fancyhead[L]{\small\color{fdiscret}#1,~#2} \fancyhead[R]{\small\bfseries\color{ftitre}#3}
+\NewDocumentCommand{\Formulaire}{mmm}{ \clearpage \tl_gset:Nn \g_fiche_matiere_tl {#1} \fancyhead[L]{\footnotesize Mordicus} \fancyhead[R]{\footnotesize #1,~#3}
   \phantomsection\addcontentsline{toc}{section}{#1,~#2~:~#3} {\LARGE\bfseries\color{ftitre}#3\par} \vspace{2mm} }
 \NewDocumentCommand{\Rubrique}{m}{ \tl_gput_right:Nn \g_fiche_rubrique_tl { \vspace{3mm} {\raggedleft\large\bfseries\color{ftitre}#1\par} \vspace{.5mm}{\color{black}\hrule~height~.8pt}\vspace{2mm} } } % posée par la fiche qui suit, jamais seule en bas de page
 % champs
@@ -47,10 +47,13 @@
 \tl_new:N \g_fiche_nature_tl \tl_new:N \g_fiche_niveau_tl \NewDocumentCommand{\nature}{m}{} \NewDocumentCommand{\niveau}{m}{} \NewDocumentCommand{\voir}{m}{}
 \NewDocumentCommand{\ajout}{}{} \NewDocumentCommand{\motscles}{m}{} \NewDocumentCommand{\correction}{+m+m}{}
 \NewDocumentCommand{\dessin}{O{\linewidth}m}{ \tl_gput_right:Nn \g_fiche_dessins_tl { \MettreDessin{#1}{#2} } }
-\NewDocumentCommand{\MettreDessin}{mm}{ {\centering\adjustbox{max~width=#1}{\input{Figures/#2}}\par}\vspace{3pt} }
+% dessins déjà compilés par outils/compiler.py : \dessinfait{nom}{fichier}{page}
+\NewDocumentCommand{\dessinfait}{mmm}{ \expandafter\gdef\csname dessin@#1\endcsname{\includegraphics[page=#3]{#2}} }
+\NewDocumentCommand{\MettreDessin}{mm}{ {\centering\adjustbox{max~width=\dim_min:nn{#1}{\linewidth}}{\ifcsname dessin@#2\endcsname\csname dessin@#2\endcsname\else\input{Figures/#2}\fi}\par}\vspace{3pt} }
 \NewDocumentCommand{\FicheNiveau}{}{ \tl_if_empty:NF \g_fiche_niveau_tl { {\footnotesize\color{fdiscret}\str_if_eq:VnTF \g_fiche_niveau_tl {M} {Master} {\tl_use:N \g_fiche_niveau_tl}} } }
 \NewDocumentCommand{\FicheNature}{}{ \str_if_eq:VnF \g_fiche_nature_tl {formule} { {\footnotesize\bfseries\str_case:Vn \g_fiche_nature_tl { {définition}{\color{fdef}} {propriété}{\color{fprop}} {théorème}{\color{ftheo}} {loi}{\color{floi}} {méthode}{\color{fdiscret}} } \text_titlecase_first:V \g_fiche_nature_tl\par} } } \cs_generate_variant:Nn \text_titlecase_first:n {V} \cs_generate_variant:Nn \str_case:nn {Vn}
-% \begin{fiche}[large]{identifiant}{Nom} ; large : dessins sous le texte, sur toute la largeur
+% \begin{fiche}[large]{identifiant}{Nom} ; large : dessins sous le texte, sur toute la largeur ; cote : dessins à côté du tableau, à la même place et à la même largeur que partout ailleurs
+% [cote] est posé par sandbox/2026-12-30_drawing-beside-table.py, là où le tableau tient sans déborder
 \NewDocumentEnvironment{fiche}{O{}mm+b}{
   \tl_gclear:N \g_fiche_dessins_tl \tl_if_in:nnTF {#4}{\dessin}{\bool_set_true:N \l_fiche_dessin_bool}{\bool_set_false:N \l_fiche_dessin_bool}
   \str_if_eq:nnT {#1}{large}{\bool_set_false:N \l_fiche_dessin_bool}
@@ -58,7 +61,8 @@
   \regex_extract_once:nnNTF { \c{niveau}\s*\{([^\}]*)\} } {#4} \l_tmpa_seq { \tl_gset:Nx \g_fiche_niveau_tl { \seq_item:Nn \l_tmpa_seq {2} } }{ \tl_gclear:N \g_fiche_niveau_tl }
   \bool_gset_false:N \g_fiche_rang_bool \par
   \vbox_set:Nn \l_fiche_boite_box { \noindent\hypertarget{#2}{}\label{f:#2}
-  \tl_if_in:nnTF {#4}{\ligne} { {\small\bfseries #3}\enspace\FicheNiveau\hfill\FicheNature\par\vspace{2pt} #4 \par\vspace{3pt} \tl_use:N \g_fiche_dessins_tl } {
+  \tl_if_in:nnTF {#4}{\ligne} { {\small\bfseries #3}\enspace\FicheNiveau\hfill\FicheNature\par\vspace{2pt}
+    \str_if_eq:nnTF {#1}{cote} { \nointerlineskip\noindent\begin{minipage}[t]{.585\linewidth}\vspace{0pt}#4\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\tl_use:N \g_fiche_dessins_tl\end{minipage}\par\vspace{3pt} } { #4 \par\vspace{3pt} \tl_use:N \g_fiche_dessins_tl } } {
   \bool_if:NTF \l_fiche_dessin_bool {\dim_set:Nn \l_tmpa_dim {.165\linewidth}} {\dim_set:Nn \l_tmpa_dim {.2\linewidth}} \begin{minipage}[t]{\l_tmpa_dim}\raggedright\small\vspace{0pt}{\bfseries #3\par}\FicheNature\FicheNiveau\end{minipage}\hspace{.015\linewidth}
   \bool_if:NTF \l_fiche_dessin_bool
    { \begin{minipage}[t]{.415\linewidth}\vspace{0pt}#4\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\tl_use:N \g_fiche_dessins_tl\end{minipage} }
