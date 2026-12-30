@@ -1,5 +1,6 @@
 // One page for each figure of Art in Pocket shown as a picture of the day: only what its drawing needs, taken from the application's own code.
 // Called by tools/picture_programs.py:  node --expose-internals tools/figure_page.mjs <folder of art-in-pocket> < {name: [figure, settings, width, height, points drawn for each one, title]}  > {name: [[kind, text], …]}
+// Drawn on twice the points each way, as sheets/outils/images/art_in_pocket.py does before reducing: at the size of the picture, the dust came out a third brighter.
 // SPDX-License-Identifier: Apache-2.0
 import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const { parse } = createRequire(import.meta.url)("internal/deps/acorn/acorn/dist/acorn"), art = process.argv[2], wanted = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -29,7 +30,7 @@ for (const [name, [id, settings, width, height, fine, title]] of Object.entries(
   const q = new URLSearchParams(settings), given = { p: {} }; for (const [k, v] of q) { if (k === "zoom") given.view = { zoom: Number(v) }; else if (k === "palette") given.palette = v; else given.p[k] = Number(v); }
   const solid = own.kind === "space", list = there.filter(s => keep.has(s));
   const engine = list.filter(s => s.file.startsWith("src/") && !s.file.startsWith("src/figures")), helpers = list.filter(s => s.file.startsWith("src/figures")), twice = helpers.some(s => s.defines.some(n => engine.some(e => e.defines.includes(n)))); // the same name twice: the figure's in a block of its own, as in its file
-  out[name] = [["head", `<!DOCTYPE html>\n<html lang="fr"><meta charset="utf-8"><title>${title}. Image du jour de Mordicus</title>\n<!-- À ouvrir dans un navigateur. Clic droit sur la figure pour l’enregistrer.${solid ? " Il faut three.js à côté : src/vendor/three.js d’Art in Pocket." : ""} -->\n<style>html{background:#000}canvas{display:block;margin:auto;max-width:100%;max-height:100vh}</style>\n<canvas width="${width}" height="${height}"></canvas>\n${solid ? '<script src="three.js"></script>\n' : ""}<script>\n"use strict";`],
-    ...engine.map(s => ["help", s.code]), ...(twice ? [["help", "{"]] : []), ...helpers.map(s => ["help", s.code]), ["own", own.code], ["end", `${twice ? "}\n" : ""}const f = BY_ID.get(${JSON.stringify(id)});\npaint(f, settingsOf(f, ${JSON.stringify(given)}), document.querySelector("canvas"), { fine: ${2 * fine} });\n</script></html>`]];
+  out[name] = [["head", `<!DOCTYPE html>\n<html lang="fr"><meta charset="utf-8"><title>${title}. Image du jour de Mordicus</title>\n<!-- À ouvrir dans un navigateur. Clic droit sur la figure pour l’enregistrer.${solid ? " Il faut three.js à côté : src/vendor/three.js d’Art in Pocket." : ""} -->\n<style>html{background:#000}canvas{display:block;margin:auto;max-width:100%;max-height:100vh}</style>\n<canvas width="${2 * width}" height="${2 * height}"></canvas>\n${solid ? '<script src="three.js"></script>\n' : ""}<script>\n"use strict";`],
+    ...engine.map(s => ["help", s.code]), ...(twice ? [["help", "{"]] : []), ...helpers.map(s => ["help", s.code]), ["own", own.code], ["end", `${twice ? "}\n" : ""}const f = BY_ID.get(${JSON.stringify(id)});\npaint(f, settingsOf(f, ${JSON.stringify(given)}), document.querySelector("canvas"), { fine: ${fine} });\n</script></html>`]];
 }
 process.stdout.write(JSON.stringify(out));
