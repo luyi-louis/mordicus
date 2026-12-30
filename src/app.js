@@ -67,12 +67,12 @@ function block(b) {
     case "t": return `<p>${b[1]}</p>`;
     case "c": return `<p class="cond">Si ${b[1]}</p>`;
     case "a": return `<p class="with">Où ${b[1]}</p>`;
-    case "d": return DATA.drawings[b[1]] ? `<button class="drawing" aria-label="Agrandir le dessin">${framed(b[1], 1.9)}</button>` : "";
+    case "d": return DATA.drawings[b[1]] ? `<button class="drawing" aria-label="Agrandir le dessin">${framed(b[1], SIDE.on ? 1.65 : 1.9)}</button>` : "";
   }
   return "";
 }
 function body(s) {
-  let out = "", rows = "", lines = "", head = "", n = 0, formulas = [];
+  let out = "", rows = "", lines = "", head = "", n = 0, formulas = [], beside = "", below = "";
   const flushFormulas = () => { // three formulas or more: one per line, alternating, an implication staying with what it follows
     if (formulas.length > 2) out += `<div class="listed">${formulas.map(p => block(["f", p])).join("")}</div>`; else if (formulas.length) out += block(["f", formulas.flat()]);
     formulas = [];
@@ -83,10 +83,11 @@ function body(s) {
     case "h": close(); head = `<thead><tr><th>${b[1]}</th><th>${b[2]}${b[3] ? `<p class="cond">${b[3]}</p>` : ""}</th></tr></thead>`; break;
     case "l": lines += `<tr id="l-${s.id}-${n++}"><td${b[2] ? ` aria-label="${text(b[1])}">\\(\\displaystyle ${b[2]}\\)` : ` class="name">${b[1]}`}</td><td><div class="cell formula">${b[3].map(t => `<span>\\(\\displaystyle ${t}\\)</span>`).join("")}</div>${b[4] ? `<p class="cond">${b[4]}</p>` : ""}</td></tr>`; break;
     case "f": if (rows || lines) close(); b[1].forEach((p, i) => i && /^\\(Rightarrow|Leftrightarrow|Longrightarrow|iff)/.test(p) ? formulas.at(-1).push(p) : formulas.push([p])); break;
+    case "d": if (SIDE.on && DATA.drawings[b[1]]) { DATA.drawings[b[1]][1] > 270 ? below += block(b) : beside += block(b); break; } // a computer: beside the text, or under it when it is broad
     default: close(); out += block(b);
   }
-  close(); if (s.v.length) out += `<p class="see">Voir ${s.v.map(id => `<a href="${link("x", id)}">${byId.get(id).n}</a>`).join(", ")}</p>`;
-  return out;
+  close(); const told = out; out = ""; if (s.v.length) out += `<p class="see">Voir ${s.v.map(id => `<a href="${link("x", id)}">${byId.get(id).n}</a>`).join(", ")}</p>`;
+  return SIDE.on && beside ? `<div class="told">${told}${out}</div><div class="beside">${beside}</div>${below}` : told + out + below;
 }
 const nature = s => s.t && s.t !== "formule" ? `<span class="nature" data-nature="${flat(s.t)}">${s.t === "méthode" ? "Technique" : s.t[0].toUpperCase() + s.t.slice(1)}</span>` : "";
 const sheet = s => `<article class="sheet" data-math id="s-${s.id}"><header><h3>${nature(s)}${s.n}</h3>${star(s.id)}</header><div class="body">${body(s)}</div></article>`;
@@ -291,6 +292,7 @@ const OTHERS = [ // « Du même auteur »: name, what it is, its public page if 
   ["TikZ drawing bank", "Plus de 3 000 dessins en LaTeX, à reprendre librement.", "tikz-drawing-bank"]];
 const screens = {
   ""() {
+    if (SIDE.on) { const kinds = KINDS.map(([kind, name]) => [link("n", kind), name, listed().filter(s => s.t === kind).length]).filter(k => k[2]), off = struck("noShelves").size; return { title: "Table des matières", page: true, html: DAY.card() + SIDE.plan() + `<h2>Par nature</h2><div class="plan"><section><ul>${kinds.map(([to, name, n]) => `<li><a href="${to}">${name}</a><span class="count">${n}</span></li>`).join("")}</ul></section></div>` + row("#/shelves", "Ce qui s’affiche", "", off ? many(off, "masquée") : "") }; }
     let html = DAY.card() + levels(); const all = listed(), off = struck("noShelves").size;
     const parts = Object.entries(DATA.sections).map(([subject, sections]) => [subject, all.filter(s => s.m === subject).length, sections.map(x => { const n = all.filter(s => s.m === subject && s.s === x).length; return n ? row(link("s", subject, x), x, "", n) : ""; }).join("")]);
     parts.push(["Par nature", all.filter(s => KINDS.some(([kind]) => kind === s.t)).length, KINDS.map(([kind, name]) => { const n = all.filter(s => s.t === kind).length; return n ? row(link("n", kind), name, "", n) : ""; }).join("")]);
@@ -325,16 +327,18 @@ const screens = {
     if (teacher()) return { title: "Répliques", html: `<div class="heard"><p class="remark" role="status">${quote(anyLine())}</p></div><button class="go" data-line>Une autre</button>${fold(FAULTS.filter(([k]) => REMARKS[k]?.length).map(([k, name]) => [name, REMARKS[k].length, REMARKS[k].map(l => `<div class="heard"><p class="remark">${quote(l)}</p></div>`).join("")]), false)}<h2>Les miennes</h2>${typed(all)}`, ready: keepLine };
     return { title: "Punchlines de profs", html: typed(all), ready: keepLine };
   },
+  m(subject, section) { return SIDE.subject(subject, section) ?? screens[""](); }, // the contents of a subject, or of one of its sections
   s(subject, section) {
+    if (SIDE.on) return screens.m(subject, section);
     const html = [...group(levelled().filter(s => s.m === subject && s.s === section), "f")].map(([f, list]) => row(link("f", subject, section, f), f, [...group(list, "r").keys()].filter(Boolean).slice(0, 4).join(", "), list.length)).join("");
     return { title: section, html };
   },
-  f(subject, section, name, id) { // id: the sheet one comes from, shown in its unfolded part
+  f(subject, section, name, id, line) { // id: the sheet one comes from, shown in its unfolded part
     const from = id && level() && byId.get(id)?.lv !== level() ? DATA.sheets : levelled(), parts = [...group(from.filter(s => s.m === subject && s.s === section && s.f === name), "r")]; let first = true;
-    return { title: name, study: true, html: fold(parts.map(([r, l]) => [r, l.length, l.map(sheet).join("")])), shown(view) { const s = first && id && view.querySelector("#s-" + id); first = false; if (s) { s.closest("details")?.setAttribute("open", ""); s.scrollIntoView(); } } };
+    return { title: name, study: true, page: true, html: fold(parts.map(([r, l]) => [r, l.length, l.map(sheet).join("")]), SIDE.on || undefined) + (SIDE.on ? SIDE.nearby(subject, section, name) : ""), shown(view) { const s = first && id && view.querySelector("#s-" + id); first = false; if (s) { s.closest("details")?.setAttribute("open", ""); const l = line !== undefined && view.querySelector(`#l-${id}-${line}`); if (SIDE.on) (l || s).classList.add(l ? "found" : "aimed"); s.scrollIntoView(); if (l && l.getBoundingClientRect().bottom > view.getBoundingClientRect().bottom) l.scrollIntoView({ block: "center" }); } } };
   },
   x(id, line) {
-    const s = byId.get(id); if (!s) return screens[""]();
+    const s = byId.get(id); if (!s) return screens[""](); if (SIDE.on) return screens.f(s.m, s.s, s.f, id, line); // a computer has room for the whole chapter around it
     return { title: s.f, study: true, html: sheet(s) + `<a class="where" href="${link("f", s.m, s.s, s.f, s.id)}">Tout le formulaire</a>`, shown(view) { const l = line && view.querySelector(`#l-${id}-${line}`); if (l && !l.classList.contains("found")) { l.classList.add("found"); l.scrollIntoView({ block: "center" }); } } };
   },
   n(kind) { // every sheet of one nature, whatever its subject
@@ -343,10 +347,10 @@ const screens = {
   },
   favourites() {
     const list = DATA.sheets.filter(s => favourites.has(s.id));
-    return { title: "Favoris", study: list.length > 0, html: list.length ? fold([...group(list, "f")].map(([f, l]) => [f, l.length, l.map(sheet).join("")]), true) : `<p class="note">Toucher l’étoile d’une fiche pour la garder ici.</p>` };
+    return { title: "Favoris", page: true, study: list.length > 0, html: list.length ? fold([...group(list, "f")].map(([f, l]) => [f, l.length, l.map(sheet).join("")]), true) : `<p class="note">Toucher l’étoile d’une fiche pour la garder ici.</p>` };
   },
   search() {
-    return { title: "Chercher", html: `<div class="query"><input type="search" id="q" placeholder="Nom ou mot-clé" aria-label="Chercher une fiche" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><div id="results"></div>`,
+    return { title: "Chercher", page: true, html: `<div class="query"><input type="search" id="q" placeholder="Nom ou mot-clé" aria-label="Chercher une fiche" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><div id="results"></div>`,
       ready(view) {
         const input = view.querySelector("#q"), results = view.querySelector("#results"); let timer = 0;
         input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
@@ -355,7 +359,7 @@ const screens = {
           view.scrollTop = 0; draw(results);
         }, 120); });
         input.addEventListener("keydown", e => { if (e.key === "Enter") input.blur(); });
-      }, shown(view) { const q = view.querySelector("#q"); if (!q.value) q.focus(); } };
+      }, shown(view) { const q = view.querySelector("#q"); if (SIDE.on) SIDE.asked(view); else if (!q.value) q.focus(); } };
   },
   learn(name) {
     const lesson = LESSONS.find(l => l.n === name), n = effort(), best = store.get("best", {}), difficulty = `<div class="levels" role="group" aria-label="Difficulté">${EFFORT.map(([v, l]) => `<button data-effort="${v}" aria-pressed="${v === n}">${l}</button>`).join("")}</div><p class="note">${EFFORT.find(([v]) => v === n)[2]}</p>`;
@@ -380,7 +384,7 @@ const screens = {
     return { title: "Paramètres", html: `<div style="height:16px"></div>` + choice("theme", "Thème", [["auto", "Système", "auto"], ["light", "Clair"], ["dark", "Sombre"]]) + choice("size", "Taille du texte", [[1, "Normale", 1], [1.15, "Grande"], [1.3, "Très grande"]])
       + (DAY.bank.length ? choice("picture", "Image ou équation du jour", DAY.themes) + `<label class="choice"><input type="checkbox" name="opening"${store.get("opening", true) ? " checked" : ""}>Image du jour à l’ouverture</label>` + row("#/days", "Toutes les images et équations", "", DAY.bank.length) : "")
       + `<h2>Profil</h2>${row("#/start", WHO.find(([v]) => v === (teacher() ? "teacher" : "pupil"))[1], `${LEVELS.find(([v]) => v === level())[1].replace("Tout", "Tous niveaux")}, ${many(Object.entries(DATA.sections).filter(([m, l]) => l.some(s => !struck("noShelves").has(shelf(m, s)))).length, "matière")}`)}`
-      + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur ce téléphone, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
+      + (count || store.get("schools", []).length ? `<h2>Historique</h2><p class="note">${many(count, "réponse")} sur cet appareil, nulle part ailleurs.</p><button class="erase" data-erase>Effacer l’historique</button>` : "")
       + `<h2>À propos</h2><p>Version ${DATA.version ?? "inconnue"}</p><p data-math>\\(\\ell\\)ouis, Apache 2.0</p>`
       + `<h2>Autour de la prépa</h2><p>Deux PDF gratuits, dernière version.</p>${BOOKS.map(([name, what, file]) => row(`https://github.com/luyi-louis/mordicus/releases/latest/download/${file}`, name, what)).join("")}<a class="where" href="https://github.com/luyi-louis/mordicus">github.com/luyi-louis/mordicus</a>`
       + `<h2>Du même auteur</h2>${OTHERS.map(([name, what, at]) => at ? row(`https://github.com/luyi-louis/${at}`, name, what) : `<div class="row"><span>${name}<small>${what}</small></span></div>`).join("")}`, // Louis's wording: version, first name, licence; then the pointer to the other works he asked for. Third-party licences travel in the package (vendor/, fonts/)
@@ -402,7 +406,7 @@ function met() { // the end of the first screen: the contest starts from the sam
 /* Navigation: a screen left forwards is kept, so that coming back finds it as it was. */
 const kept = new Map(); let current = null;
 /* Five tabs at the bottom, as in Vers sans blason. A tab comes back where it was left, a series half-way included; touched again, it returns to its first screen. A sheet, a chapter's formulas, a drill belong to the tab they were opened from. */
-const HOME = { "": "sheets", s: "sheets", n: "sheets", favourites: "favourites", search: "sheets", learn: "contest", lesson: "contest", lines: "contest", course: "contest", questions: "contest", start: "settings", analysis: "analysis", kind: "analysis", effort: "analysis", faults: "analysis", settings: "settings" }, ROOT = { sheets: "", favourites: "favourites", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets";
+const HOME = { "": "sheets", m: "sheets", s: "sheets", n: "sheets", favourites: "favourites", search: "sheets", learn: "contest", lesson: "contest", lines: "contest", course: "contest", questions: "contest", start: "settings", analysis: "analysis", kind: "analysis", effort: "analysis", faults: "analysis", settings: "settings" }, ROOT = { sheets: "", favourites: "favourites", contest: link("learn", CONTEST).slice(2), analysis: "analysis", settings: "settings" }, visited = { ...ROOT }; let tab = "sheets", from = "";
 const refit = () => kept.forEach(k => { k.width = 0; if (k === current) settle(k); });
 function settle(k) { if (k.width !== k.node.clientWidth) { k.width = k.node.clientWidth; k.node.querySelectorAll(FITTED).forEach(fit); } } // a screen kept while the phone was turned
 function show() {
@@ -413,18 +417,22 @@ function show() {
   if (!view) {
     const top = kept.get(address)?.top ?? 0; kept.get(address)?.node.remove();
     const screen = (Object.hasOwn(screens, name) ? screens[name] : screens[""])(...parts), node = document.createElement("div");
-    node.className = "view"; node.innerHTML = screen.html; views.append(node); view = { screen, node, top, tab: kept.get(address)?.tab, resumed: kept.get(address)?.resumed, day: DAY.number }; kept.delete(address); kept.set(address, view);
+    node.className = screen.page ? "view page" : "view"; node.tabIndex = -1; node.innerHTML = screen.html; views.append(node); view = { screen, node, top, tab: kept.get(address)?.tab, resumed: kept.get(address)?.resumed, day: DAY.number }; kept.delete(address); kept.set(address, view);
     screen.ready?.(node); draw(node);
     if (kept.size > 8) { const [old, v] = [...kept].find(([k, v]) => v !== view && v !== current && k !== "search" && !Object.values(visited).includes(k)) ?? []; if (v) { v.node.remove(); kept.delete(old); } }
   }
-  tab = view.tab = HOME[name] ?? view.tab ?? tab; visited[tab] = address; for (const t in visited) if (t !== tab && visited[t] === address) visited[t] = ROOT[t]; // an address belongs to one tab only: otherwise the other tab would lead to where one already is
-  $("tabs").querySelectorAll("a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  tab = view.tab = HOME[name] ?? (SIDE.on && /^[fx]$/.test(name) ? "sheets" : view.tab) ?? tab; visited[tab] = address; for (const t in visited) if (t !== tab && visited[t] === address) visited[t] = ROOT[t]; // an address belongs to one tab only: otherwise the other tab would lead to where one already is
+  document.body.dataset.tab = tab; $("tabs").querySelectorAll("a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   view.node.hidden = false; settle(view); view.node.scrollTop = view.top; current = view;
   view.node.querySelectorAll("[data-star]").forEach(b => b.setAttribute("aria-pressed", favourites.has(b.dataset.star)));
   $("title").textContent = view.screen.title; $("back").hidden = address === ROOT[tab] || document.body.classList.contains("meeting"); $("search").hidden = name === "search" || tab !== "sheets"; $("hide").hidden = !view.screen.study;
   $("hide").setAttribute("aria-pressed", view.node.classList.contains("hiding"));
-  view.screen.shown?.(view.node);
+  if (SIDE.on && name !== "search" && !(name === "x" && from === "search")) $("find").value = ""; from = name; // what was searched stays above the sheet it led to
+  SIDE.place(name, parts, view); view.screen.shown?.(view.node);
+  if (SIDE.on && document.activeElement !== $("find") && !document.activeElement?.closest("#levels")) view.node.focus({ preventScroll: true }); // the arrows and the space bar move the page, not the contents
 }
+function renew() { for (const [a, k] of [...kept]) if (!/^(lesson|drill)\//.test(a)) { k.node.remove(); kept.delete(a); } current = kept.size && current?.node.isConnected ? current : null; show(); } // every list drawn again, a series under way left alone
+function setLevel(v) { store.set("level", v); renew(); }
 addEventListener("hashchange", () => { if (!$("zoom").hidden) { album = null; closeZoom(); } show(); });
 function readdress(to) { // the screen goes on under another address: the next picture, under the finger
   const was = location.hash.replace(/^#\/?/, ""), now = to.replace(/^#\/?/, ""); if (was === now) return; history.replaceState(history.state, "", to);
@@ -444,7 +452,7 @@ views.addEventListener("click", e => {
   const ef = e.target.closest("[data-effort]"); if (ef) { store.set("effort", ef.dataset.effort); show(); views.querySelector(`.view:not([hidden]) [data-effort="${effort()}"]`)?.focus(); return; }
   const gr = e.target.closest("[data-grade]"); if (gr) { strike("noGrades", [gr.dataset.grade], gr.getAttribute("aria-pressed") === "true"); show(); current.node.querySelector(`[data-grade="${gr.dataset.grade}"]`)?.focus(); return; }
   const sp = e.target.closest("[data-span]"); if (sp) { store.set("span", sp.dataset.span); show(); current.node.querySelector(`[data-span="${span()}"]`)?.focus(); return; }
-  const lv = e.target.closest("[data-level]"); if (lv) { store.set("level", lv.dataset.level); for (const [a, k] of [...kept]) if (!/^(lesson|drill)\//.test(a)) { k.node.remove(); kept.delete(a); } current = null; show(); views.querySelector(`[data-level="${level()}"]`)?.focus(); return; }
+  const lv = e.target.closest("[data-level]"); if (lv) { setLevel(lv.dataset.level); views.querySelector(`[data-level="${level()}"]`)?.focus(); return; }
   const un = e.target.closest("[data-unsay]"); if (un) { if (!un.dataset.sure) { un.dataset.sure = 1; un.textContent = "Toucher encore"; return; } store.set("lines", heard().filter((l, i) => i !== Number(un.dataset.unsay))); delete bags.heard; delete bags.any; show(); return; }
   const sh = e.target.closest("[data-shelves]"); if (sh) { store.set("noShelves", sh.dataset.shelves === "all" ? [] : Object.entries(DATA.sections).flatMap(([m, list]) => list.map(s => shelf(m, s)))); show(); return; }
   const ro = e.target.closest("[data-role]"); if (ro) { store.set("role", ro.dataset.role); show(); current.node.querySelector(`[data-role="${ro.dataset.role}"]`)?.focus(); return; }
@@ -518,4 +526,4 @@ for (const t of ["pointerup", "pointercancel"]) $("zoom").addEventListener(t, e 
 });
 $("zoom").addEventListener("wheel", e => scaleAt(e.clientX, e.clientY, Math.exp(-e.deltaY / 400)), { passive: true });
 if (!store.get("met", false) && !location.hash.replace(/^#\/?/, "")) history.replaceState(null, "", "#/start"); // the very first time
-show();
+SIDE.start(); show();

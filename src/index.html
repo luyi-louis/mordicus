@@ -13,10 +13,13 @@
 <body>
 <header id="bar">
   <button id="back" aria-label="Retour" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <nav id="trail" aria-label="Où l’on est"></nav>
   <h1 id="title"></h1>
+  <input type="search" id="find" placeholder="Chercher une formule, un mot" aria-label="Chercher une fiche" title="Ctrl K" autocomplete="off" autocapitalize="off" spellcheck="false">
   <button id="hide" aria-label="Réviser : masquer les formules" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20L20 4"/></svg></button>
   <button id="search" aria-label="Chercher"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
 </header>
+<aside id="side" aria-label="Table des matières"><div id="levels"></div><nav id="contents"></nav></aside>
 <main id="views"></main>
 <nav id="tabs" aria-label="Onglets">
   <a href="#/" data-tab="sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg>Formulaire</a>
@@ -29,6 +32,7 @@
 <script src="content/content.js"></script>
 <script src="history.js"></script>
 <script src="day.js"></script>
+<script src="side.js"></script>
 <script src="app.js"></script>
 <script src="vendor/tex-svg-full.js" async></script>
 </body>

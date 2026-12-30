@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: Apache-2.0
+// A computer's window: the table of contents stays on the left, the search at the top, and a chapter is read from one end to the other, its drawings beside the formulas, as in the book. Narrower than that, or on a phone, nothing here shows.
+"use strict";
+const SIDE = {
+  wide: matchMedia("(min-width:960px) and (min-height:521px)"), get on() { return SIDE.wide.matches; },
+  drawn: null, aimed: null, typed: null, // what the contents were drawn from; the part being read; what is being typed, until the search screen has it
+
+  /* Subject, section, chapter, as the lists show them: the level chosen, the sections struck off left out. A section with a single chapter, whatever the level, is that chapter. */
+  tree() { const all = listed(); return Object.entries(DATA.sections).map(([m, sections]) => [m, sections.map(s => [s, [...group(all.filter(x => x.m === m && x.s === s), "f")]]).filter(([, l]) => l.length)]).filter(([, l]) => l.length); },
+  single: (m, s) => new Set(DATA.sheets.filter(x => x.m === m && x.s === s).map(x => x.f)).size < 2,
+  count: list => list.reduce((n, [, l]) => n + l.length, 0),
+
+  draw() {
+    const now = JSON.stringify([level(), [...struck("noShelves")]]); if (SIDE.drawn === now) return; SIDE.drawn = now;
+    const open = new Set([...$("contents").querySelectorAll("details[open]")].map(d => d.dataset.branch)), leaf = (m, s, f) => `<a class="leaf" href="${link("f", m, s, f)}">${f}</a>`, branch = (key, href, name, inner) => `<details data-branch="${key}"${open.has(key) ? " open" : ""}><summary><a href="${href}">${name}</a></summary>${inner}</details>`;
+    $("levels").innerHTML = levels();
+    $("contents").innerHTML = SIDE.tree().map(([m, sections]) => branch(m, link("m", m), m, sections.map(([s, chapters]) => SIDE.single(m, s) ? leaf(m, s, chapters[0][0]) : branch(shelf(m, s), link("m", m, s), s, chapters.map(([f]) => leaf(m, s, f)).join(""))).join(""))).join("");
+  },
+
+  /* Where one is: the branch opens, the chapter is marked, its parts are listed under it. */
+  place(name, parts, view) {
+    if (!SIDE.on) return; SIDE.draw();
+    const s = name === "x" ? byId.get(parts[0]) : null, [m, section, f] = s ? [s.m, s.s, s.f] : name === "f" || name === "m" ? parts : name === "s" ? parts : [], here = f ? link("f", m, section, f) : m ? link("m", ...[m, section].filter(Boolean)) : ""; let mine = null;
+    $("contents").querySelectorAll(".parts").forEach(n => n.remove()); SIDE.aimed = null; const led = [...$("contents").querySelectorAll("[data-led]")]; // opened by a page and not by the reader: closed when one leaves
+    for (const a of $("contents").querySelectorAll("a")) { const own = here && a.getAttribute("href") === here; own ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (!own) continue;
+      for (let d = a.closest("details"); d; d = d.parentElement.closest("details")) { if (led.includes(d)) led.splice(led.indexOf(d), 1); else if (!d.open) d.dataset.led = 1; d.open = true; }
+      const titles = f ? [...view.node.querySelectorAll(".part>summary>h2")] : []; if (titles.length > 1) { const list = document.createElement("div"); list.className = "parts"; list.innerHTML = titles.map((h, i) => `<a href="${here}" data-part="${i}">${h.innerHTML}</a>`).join(""); a.after(list); list.scrollIntoView({ block: "nearest" }); SIDE.follow(view.node); }
+      mine = a; }
+    for (const d of led) { d.open = false; delete d.dataset.led; } mine?.scrollIntoView({ block: "nearest" });
+    $("trail").innerHTML = f || section ? [[m, link("m", m)], ...(f && !SIDE.single(m, section) ? [[section, link("m", m, section)]] : [])].map(([n, to]) => `<a href="${to}">${n}</a>`).join("") : "";
+  },
+  follow(node) { // the part being read, marked in the contents
+    const list = $("contents").querySelector(".parts"); if (!list || node !== current?.node && current) return;
+    const top = node.getBoundingClientRect().top + 90, titles = [...node.querySelectorAll(".part")]; let at = 0; titles.forEach((p, i) => { if (p.getBoundingClientRect().top <= top) at = i; }); if (node.scrollTop > 0 && node.scrollTop + node.clientHeight >= node.scrollHeight - 2) at = Math.max(at, titles.findLastIndex(p => p.getBoundingClientRect().top < node.getBoundingClientRect().bottom - 60));
+    if (at === SIDE.aimed) return; SIDE.aimed = at; [...list.children].forEach((a, i) => i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); list.children[at]?.scrollIntoView({ block: "nearest" });
+  },
+
+  /* The search: one field, always there; the results come in the page as one types, and leave with the last letter. */
+  ask() { const q = kept.get("search")?.node.querySelector("#q"); if (!q || SIDE.typed === null) return; q.value = SIDE.typed; SIDE.typed = null; q.dispatchEvent(new Event("input")); },
+  asked(view) { if (SIDE.typed !== null) SIDE.ask(); else $("find").value = view.querySelector("#q").value; },
+
+  /* Pages of contents: every chapter at once for the home page; a subject or a section down to the parts of its chapters. */
+  plan() { return SIDE.tree().map(([m, sections]) => `<h2><a href="${link("m", m)}">${m}</a><span class="count">${sections.reduce((n, [, c]) => n + SIDE.count(c), 0)}</span></h2><div class="plan">${sections.map(([s, chapters]) => `<section>${SIDE.single(m, s) ? "" : `<h3><a href="${link("m", m, s)}">${s}</a></h3>`}<ul>${chapters.map(([f, l]) => `<li><a href="${link("f", m, s, f)}">${f}</a><span class="count">${l.length}</span></li>`).join("")}</ul></section>`).join("")}</div>`).join(""); },
+  subject(m, section) {
+    const own = (SIDE.tree().find(([x]) => x === m)?.[1] ?? []).filter(([s]) => !section || s === section); if (!own.length) return null;
+    return { title: section ?? m, page: true, html: own.map(([s, chapters]) => `${section ? "" : `<h2><a href="${link("m", m, s)}">${s}</a></h2>`}<div class="plan">${chapters.map(([f, l]) => { const parts = [...group(l, "r")]; return `<section><h3><a href="${link("f", m, s, f)}">${f}</a><span class="count">${l.length}</span></h3>${parts.length > 1 ? `<ul>${parts.map(([r, x]) => `<li><a href="${link("f", m, s, f, x[0].id)}">${r}</a><span class="count">${x.length}</span></li>`).join("")}</ul>` : ""}</section>`; }).join("")}</div>`).join("") };
+  },
+  nearby(m, s, f) { // the chapter before, the chapter after, in the order of the contents
+    const all = SIDE.tree().flatMap(([m, sections]) => sections.flatMap(([s, chapters]) => chapters.map(([f]) => [m, s, f]))), at = all.findIndex(c => c[0] === m && c[1] === s && c[2] === f); if (at < 0) return "";
+    return `<nav class="nearby" aria-label="Chapitres voisins">${[[all[at - 1], "Chapitre précédent"], [all[at + 1], "Chapitre suivant"]].map(([c, what]) => c ? `<a href="${link("f", ...c)}"><small>${what}</small>${c[2]}</a>` : "<span></span>").join("")}</nav>`;
+  },
+
+  start() {
+    SIDE.wide.addEventListener("change", () => { SIDE.drawn = null; renew(); });
+    views.addEventListener("scroll", e => { if (SIDE.on && e.target === current?.node) requestAnimationFrame(() => current && SIDE.follow(current.node)); }, { capture: true, passive: true });
+    $("side").addEventListener("click", e => {
+      const s = e.target.closest("summary"); if (s) delete s.parentElement.dataset.led; // the reader has taken this branch in hand
+      const lv = e.target.closest("[data-level]"); if (lv) { setLevel(lv.dataset.level); $("levels").querySelector(`[data-level="${level()}"]`)?.focus(); return; }
+      const a = e.target.closest("a"); if (!a) return;
+      if (a.dataset.part) { e.preventDefault(); const p = current.node.querySelectorAll(".part")[a.dataset.part]; p.open = true; p.scrollIntoView(); current.node.focus({ preventScroll: true }); return; }
+      if (a.getAttribute("href") === location.hash) { e.preventDefault(); current.node.scrollTop = 0; const d = a.closest("summary")?.parentElement; if (d) d.open = !d.open; } // touched again: from the top, and the branch closes
+    });
+    $("find").addEventListener("input", () => {
+      const on = location.hash === "#/search", field = $("find"); SIDE.typed = field.value;
+      if (!field.value.trim()) { SIDE.typed = null; if (on) { const q = current.node.querySelector("#q"); q.value = ""; q.dispatchEvent(new Event("input")); history.length > 1 ? history.back() : location.replace("#/"); } } else on ? SIDE.ask() : location.hash = "#/search";
+    });
+    addEventListener("keydown", e => {
+      if (!SIDE.on || !$("zoom").hidden || document.body.classList.contains("meeting")) return; const field = $("find"), typing = e.target.closest?.("input:not([type=radio],[type=checkbox]),textarea"), key = e.key.toLowerCase();
+      if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (key === "k" || (key === "f" && window.nw)))) { e.preventDefault(); field.focus(); field.select(); return; } // a browser keeps its own Ctrl F
+      if (e.altKey && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); e.key === "ArrowLeft" ? history.back() : history.forward(); return; }
+      if (e.target === field && e.key === "Escape") { if (field.value) { field.value = ""; field.dispatchEvent(new Event("input")); } field.blur(); return; }
+      if (location.hash !== "#/search") return; const rows = [...current.node.querySelectorAll("#results .row")], at = rows.indexOf(document.activeElement);
+      if (e.target === field && e.key === "Enter") { e.preventDefault(); rows[0]?.click(); }
+      else if (/^Arrow(Up|Down)$/.test(e.key) && (e.target === field || at >= 0)) { e.preventDefault(); const to = at + (e.key === "ArrowDown" ? 1 : -1); (rows[to] ?? (to < 0 ? field : rows.at(-1)))?.focus(); }
+    });
+  },
+};
