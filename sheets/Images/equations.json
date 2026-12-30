@@ -1,22 +1,5 @@
 [
  {
-  "id": "equation-maxwell",
-  "theme": "Optique",
-  "titre": "Équations de Maxwell",
-  "equation": "\\begin{gathered}\\dive\\vv E=\\frac{\\rho}{\\varepsilon_0}\\qquad\\dive\\vv B=0\\\\ \\rot\\vv E=-\\frac{\\dpar\\vv B}{\\dpar t}\\\\ \\rot\\vv B=\\mu_0\\,\\vv j+\\mu_0\\,\\varepsilon_0\\,\\frac{\\dpar\\vv E}{\\dpar t}\\end{gathered}",
-  "texte": "Quatre équations pour l’électricité, le magnétisme et la lumière. Les charges sont les sources de $\\vv E$ ; $\\vv B$ n’a pas de charges, il tourne autour des courants. Chaque champ, quand il varie, crée l’autre : ils s’entretiennent, et l’onde avance dans le vide à $c=\\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$.",
-  "conditions": "$\\vv E$ champ électrique, en $\\mathrm{V\\cdot m^{-1}}$ ; $\\vv B$ champ magnétique, en $\\mathrm T$ ; $\\rho$ charge par unité de volume, en $\\mathrm{C\\cdot m^{-3}}$ ; $\\vv j$ densité de courant, en $\\mathrm{A\\cdot m^{-2}}$. $\\varepsilon_0=8{,}85\\cdot10^{-12}\\ \\mathrm{F\\cdot m^{-1}}$ et $\\mu_0=1{,}26\\cdot10^{-6}\\ \\mathrm{H\\cdot m^{-1}}$, constantes du vide. Dans la matière, $\\rho$ et $\\vv j$ comptent tout, charges et courants liés compris.",
-  "fiche": "maxwell-forme-locale",
-  "alt": "Divergence de E égale rho sur epsilon zéro. Divergence de B égale zéro. Rotationnel de E égale moins la dérivée de B par rapport au temps. Rotationnel de B égale mu zéro j, plus mu zéro epsilon zéro fois la dérivée de E par rapport au temps.",
-  "source": {
-   "sorte": "equation",
-   "credit": "James Clerk Maxwell, 1865 ; forme vectorielle : Oliver Heaviside",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-iconale",
   "theme": "Optique",
   "titre": "Équation iconale",
@@ -85,23 +68,6 @@
   }
  },
  {
-  "id": "equation-faisceau-gaussien",
-  "theme": "Optique",
-  "titre": "Faisceau gaussien et loi ABCD",
-  "equation": "\\begin{aligned}\\frac{1}{\\underline{q}}&=\\frac1R-\\jj\\,\\frac{\\lambda}{\\pi\\,w^2}\\\\[2mm] \\underline{q}_2&=\\frac{A\\,\\underline{q}_1+B}{C\\,\\underline{q}_1+D}\\end{aligned}",
-  "texte": "Un seul nombre complexe, $\\underline{q}$, décrit un faisceau laser : il contient la courbure $R$ du front d’onde et le rayon $w$ du faisceau. Une lentille, un miroir, un trajet dans l’air sont chacun une matrice de quatre nombres, $A$, $B$, $C$, $D$, celle des rayons. Leur produit donne le faisceau de sortie.",
-  "conditions": "$\\underline{q}_1$ à l’entrée, $\\underline{q}_2$ à la sortie, en $\\mathrm m$ ; $R$ rayon de courbure et $w$ rayon où l’éclairement est divisé par $\\e^2$, en $\\mathrm m$ ; $\\lambda$ longueur d’onde dans le milieu, en $\\mathrm m$. Mode fondamental, petits angles, pas d’aberration, même milieu à l’entrée et à la sortie. Onde en $\\e^{\\jj(\\omega t-kz)}$.",
-  "fiche": "gaussien-parametre-q",
-  "alt": "Un sur q égale un sur R moins j lambda sur pi w carré. q deux égale A q un plus B, sur C q un plus D.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Herwig Kogelnik",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-schrodinger-non-lineaire",
   "theme": "Optique",
   "titre": "Schrödinger non linéaire",
@@ -113,23 +79,6 @@
   "source": {
    "sorte": "equation",
    "credit": "Dans les fibres : Akira Hasegawa et Frederick Tappert, 1973",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-seuil-raman",
-  "theme": "Optique",
-  "titre": "Seuil Raman d’une fibre",
-  "equation": "P_{\\mathrm{seuil}}\\simeq\\frac{16\\,A_{\\mathrm{eff}}}{g_R\\,L_{\\mathrm{eff}}}",
-  "texte": "Trop de puissance dans une fibre, et la lumière change de couleur. Des photons cèdent un peu d’énergie aux vibrations du verre et repartent plus rouges ; ils en entraînent d’autres. Un gros cœur et une fibre courte repoussent ce seuil : $1{,}5\\ \\mathrm W$ pour 20 km de fibre de télécommunication.",
-  "conditions": "$P_{\\mathrm{seuil}}$ puissance à l’entrée, en $\\mathrm W$, pour laquelle l’onde Raman égale la pompe à la sortie ; $A_{\\mathrm{eff}}$ aire du mode, en $\\mathrm{m^2}$ ; $g_R$ gain Raman, en $\\mathrm{m\\cdot W^{-1}}$ ; $L_{\\mathrm{eff}}$ longueur utile, pertes déduites, en $\\mathrm m$. Estimation, ondes de même sens, polarisation gardée. Exemple : $80\\ \\mu\\mathrm{m^2}$, $1550\\ \\mathrm{nm}$.",
-  "fiche": "onl-raman-seuil",
-  "alt": "La puissance de seuil vaut environ seize fois l’aire effective, divisé par le gain Raman fois la longueur effective.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Chandrasekhara Venkata Raman, 1928 ; seuil : R. G. Smith, 1972",
    "licence": "",
    "lien": "",
    "modification": ""
@@ -153,102 +102,17 @@
   }
  },
  {
-  "id": "equation-cinetique-du-laser",
-  "theme": "Optique",
-  "titre": "Équations cinétiques d’un laser",
-  "equation": "\\begin{aligned}\\frac{\\dd N}{\\dd t}&=W-\\frac N\\tau-\\sigma\\,v\\,\\Phi\\,N\\\\ \\frac{\\dd\\Phi}{\\dd t}&=\\sigma\\,v\\,\\Phi\\,N-\\frac{\\Phi}{\\tau_c}\\end{aligned}",
-  "texte": "Deux populations liées, comme des proies et des prédateurs : les atomes excités, $N$, et les photons de la cavité, $\\Phi$. Le pompage $W$ excite les atomes ; le terme $\\sigma v\\Phi N$ en retire un et ajoute un photon. $\\frac N\\tau$ : atomes retombés seuls. $\\frac{\\Phi}{\\tau_c}$ : photons perdus ou sortis.",
-  "conditions": "$N$, $\\Phi$ en $\\mathrm{m^{-3}}$ ; $W$ en $\\mathrm{m^{-3}\\cdot s^{-1}}$ ; $\\tau$ durée de vie du niveau excité, $\\tau_c$ du photon dans la cavité, en $\\mathrm s$ ; $\\sigma$ section efficace, en $\\mathrm{m^2}$ ; $v$ vitesse de la lumière dans le milieu. Quatre niveaux, un mode, milieu remplissant la cavité, émission spontanée dans le mode négligée.",
-  "fiche": "laser-equations-cinetiques",
-  "alt": "La dérivée de N égale W moins N sur tau moins sigma v phi N. La dérivée de phi égale sigma v phi N moins phi sur tau c.",
-  "source": {
-   "sorte": "equation",
-   "credit": "H. Statz et G. deMars, 1960",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-schawlow-townes",
-  "theme": "Optique",
-  "titre": "Largeur de raie ultime d’un laser",
-  "equation": "\\delta\\nu_L=\\frac{\\pi\\,h\\,\\nu\\,(\\delta\\nu_c)^2}{P_s}",
-  "texte": "Même parfait, un laser n’a pas une seule couleur. Chaque photon émis spontanément décale au hasard la phase de l’onde. Plus de puissance, une cavité qui garde mieux la lumière : la raie s’affine, moins d’un millihertz pour un hélium-néon de $1\\ \\mathrm{mW}$. En pratique, les vibrations l’élargissent bien plus.",
-  "conditions": "$\\delta\\nu_L$, $\\delta\\nu_c$ largeurs à mi-hauteur du laser et de la cavité sans gain, en $\\mathrm{Hz}$ ; $h\\nu$ énergie d’un photon, en $\\mathrm J$, $\\nu$ fréquence du laser ; $P_s$ puissance de sortie, en $\\mathrm W$. Un seul mode, loin au-dessus du seuil, quatre niveaux, pertes par le seul miroir de sortie. Exemple : $\\delta\\nu_c=0{,}8\\ \\mathrm{MHz}$.",
-  "fiche": "laser-schawlow-townes",
-  "alt": "Delta nu L égale pi h nu fois delta nu c au carré, divisé par P s.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Arthur Schawlow et Charles Townes, 1958 ; divisée par deux loin du seuil : Melvin Lax",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-fabry-perot",
-  "theme": "Optique",
-  "titre": "Cavité de Fabry-Perot",
-  "equation": "\\begin{aligned}T&=\\frac{1}{1+M\\,\\sin^2(\\varphi/2)}\\\\[2mm] M&=\\frac{4\\,R}{(1-R)^2}\\end{aligned}",
-  "texte": "Deux miroirs face à face, qui réfléchissent chacun 95 % de la lumière, peuvent en laisser passer 100 %. Il suffit qu’un aller-retour contienne un nombre entier de longueurs d’onde : tous les échos sortent en phase. À mi-chemin de deux pics, moins d’un millième passe : un filtre très fin.",
-  "conditions": "$T$ part de la puissance transmise ; $R$ facteur de réflexion en énergie de chaque miroir ; $\\varphi=\\frac{4\\pi\\,n\\,e\\,\\cos r}{\\lambda_0}$ déphasage d’un aller-retour, $e$ épaisseur, $n$ indice et $r$ angle dans la cavité, $\\lambda_0$ longueur d’onde dans le vide. Miroirs identiques, plans, parallèles, sans absorption. Exemple : $R=0{,}95$.",
-  "fiche": "fabry-perot",
-  "alt": "T égale un sur un plus M sinus carré de phi sur deux, avec M égale quatre R sur un moins R au carré.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Charles Fabry et Alfred Perot ; fonction de George Airy",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-malus",
-  "theme": "Optique",
-  "titre": "Loi de Malus",
-  "equation": "I=I_0\\,\\cos^2\\alpha",
-  "texte": "Un polariseur ne laisse passer que la part du champ $E_0$ dirigée selon son axe, $E_0\\cos\\alpha$ ; l’éclairement varie comme son carré. Deux polariseurs croisés, $\\alpha=90^\\circ$ : noir. Un troisième, glissé entre eux à $45^\\circ$, rend de la lumière : le quart de ce qui sort du premier.",
-  "conditions": "$I_0$ éclairement d’une lumière polarisée rectilignement, $I$ après le polariseur, en $\\mathrm{W\\cdot m^{-2}}$ ; $\\alpha$ angle entre la polarisation et l’axe. Polariseur idéal. Lumière naturelle : $I=\\frac{I_0}{2}$ quelle que soit l’orientation.",
-  "fiche": "onde-em-loi-de-malus",
-  "alt": "I égale I zéro cosinus carré de alpha.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Étienne Louis Malus, 1809",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-friis-bruit",
   "theme": "Optique",
   "titre": "Formule de Friis, bruit d’une chaîne",
-  "equation": "F=F_1+\\frac{F_2-1}{G_1}+\\frac{F_3-1}{G_1\\,G_2}+\\cdots",
-  "texte": "Dans une chaîne d’amplificateurs, électroniques ou à fibre optique, le premier décide presque seul du bruit si son gain est grand. Celui qu’ajoute le deuxième est divisé par le gain $G_1$, celui du troisième par $G_1G_2$. On place donc en tête un étage peu bruyant, avant les pertes, pas après.",
-  "conditions": "$F$ facteur de bruit de la chaîne, $F_k$ et $G_k$ facteur de bruit et gain en puissance de l’étage $k$ : des rapports sans unité, jamais des dB. Étages adaptés ; en optique, signal bien plus fort que l’émission spontanée. Un câble à 290 K ou une fibre qui perd la moitié de la puissance compte comme un étage : $G=\\frac12$, $F=2$.",
+  "equation": "F-1=\\sum_{k=1}^{n}\\,\\frac{F_k-1}{\\displaystyle\\prod_{j<k}G_j}",
+  "texte": "Dans une chaîne d’amplificateurs, électroniques ou à fibre optique, le premier décide presque seul du bruit si son gain est grand : le bruit qu’ajoute l’étage $k$ est divisé par tous les gains placés avant lui. On met donc en tête un étage peu bruyant, avant les pertes, pas après.",
+  "conditions": "$F$ facteur de bruit de la chaîne de $n$ étages ; $F_k$, $G_k$ facteur de bruit et gain en puissance de l’étage $k$ : des rapports sans unité, jamais des dB. Pour $k=1$, le produit, vide, vaut $1$. Étages adaptés ; en optique, signal bien plus fort que l’émission spontanée. Un câble à 290 K ou une fibre qui perd la moitié de la puissance compte pour un étage : $G=\\frac12$, $F=2$.",
   "fiche": "bruit-friis",
-  "alt": "F égale F un, plus F deux moins un sur G un, plus F trois moins un sur G un G deux, et ainsi de suite.",
+  "alt": "F moins un égale la somme, pour k de un à n, de F k moins un sur le produit des gains G j, pour j plus petit que k.",
   "source": {
    "sorte": "equation",
    "credit": "Harald Friis, 1944",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-bruit-de-grenaille",
-  "theme": "Optique",
-  "titre": "Bruit de grenaille",
-  "equation": "i=\\sqrt{2\\,e\\,I\\,B}",
-  "texte": "La lumière arrive par grains, les photons, au hasard, comme la pluie sur un toit. Le courant $I$ d’une photodiode tremble donc toujours un peu : de $i$ en valeur efficace. Cent fois plus de lumière ne donne que dix fois plus de bruit ; le signal en ressort mieux.",
-  "conditions": "$I$ courant moyen et $i$ valeur efficace de ses fluctuations, en $\\mathrm A$ ; $e=1{,}60\\cdot10^{-19}\\ \\mathrm C$ charge élémentaire ; $B$ bande passante de la mesure, en $\\mathrm{Hz}$. Charges créées indépendamment les unes des autres. $1\\ \\mathrm{mA}$ : $18\\ \\mathrm{pA}$ dans $1\\ \\mathrm{Hz}$, $18\\ \\mathrm{nA}$ dans $1\\ \\mathrm{MHz}$.",
-  "fiche": "bruit-sources",
-  "alt": "i égale racine carrée de deux e grand I B.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Walter Schottky, 1918",
    "licence": "",
    "lien": "",
    "modification": ""
@@ -272,48 +136,14 @@
   }
  },
  {
-  "id": "equation-coefficients-einstein",
-  "theme": "Optique",
-  "titre": "Coefficients d’Einstein",
-  "equation": "\\begin{aligned}\\frac{A_{21}}{B_{21}}&=\\frac{8\\pi\\,h\\,\\nu^3}{c^3}\\\\ g_1\\,B_{12}&=g_2\\,B_{21}\\end{aligned}",
-  "texte": "Un atome excité émet un photon tout seul, coefficient $A_{21}$, ou en copie un qui passe, coefficient $B_{21}$ : cette émission stimulée fait le laser. Le rapport des deux croît comme $\\nu^3$. À haute fréquence, l’atome émet surtout seul : le maser, en micro-ondes, est venu avant le laser.",
-  "conditions": "$A_{21}$ en $\\mathrm{s^{-1}}$ ; $B_{21}$, et $B_{12}$ pour l’absorption, en $\\mathrm{m^3\\cdot J^{-1}\\cdot s^{-2}}$, la densité d’énergie étant prise par unité de fréquence ; $\\nu$ fréquence de la transition, en $\\mathrm{Hz}$ ; $g_1$, $g_2$ nombres d’états des niveaux du bas et du haut. $h$ constante de Planck, $c$ vitesse de la lumière. Atomes dans le vide.",
-  "fiche": "laser-einstein",
-  "alt": "A deux un sur B deux un égale huit pi h nu cube sur c cube. g un B un deux égale g deux B deux un.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Albert Einstein, 1916",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-ouverture-numerique",
-  "theme": "Optique",
-  "titre": "Ouverture numérique et nombre V",
-  "equation": "\\begin{aligned}\\mathrm{ON}&=\\sqrt{n_1^2-n_2^2}\\\\ V&=\\frac{2\\pi\\,a}{\\lambda_0}\\,\\mathrm{ON}\\end{aligned}",
-  "texte": "Une fibre optique ne garde que la lumière entrée dans un cône ; $\\mathrm{ON}$ est le sinus de son demi-angle, dans l’air. $V$ compare le cœur à la longueur d’onde : en dessous de $2{,}405$, un seul mode est guidé, une seule façon de voyager. Fibre de télécommunication à $1{,}55\\ \\mu\\mathrm m$ : $V=2{,}0$.",
-  "conditions": "$n_1$ indice du cœur, $n_2$ de la gaine, sans unité ; $a$ rayon du cœur et $\\lambda_0$ longueur d’onde dans le vide, en $\\mathrm m$. Fibre à saut d’indice, $n_1$ et $n_2$ proches. Exemple : $a=4{,}1\\ \\mu\\mathrm m$, $n_1=1{,}450$, $n_2=1{,}445$.",
-  "fiche": "fibre-frequence-normalisee",
-  "alt": "L’ouverture numérique égale racine carrée de n un carré moins n deux carré. V égale deux pi a sur lambda zéro, fois l’ouverture numérique.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Ouverture numérique : Ernst Abbe ; modes d’une fibre : Elias Snitzer, 1961 ; Daniel Gloge, 1971",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-navier-stokes",
   "theme": "Mathématiques",
   "titre": "Équation de Navier-Stokes",
-  "equation": "\\begin{gathered}\\rho\\left[\\frac{\\dpar\\vv v}{\\dpar t}+(\\vv v\\cdot\\grad)\\,\\vv v\\right]\\\\ =-\\grad p+\\eta\\,\\lap\\vv v+\\rho\\,\\vv g\\\\[2mm] \\dive\\vv v=0\\end{gathered}",
+  "equation": "\\begin{gathered}\\rho\\left[\\frac{\\dpar\\vv v}{\\dpar t}+(\\vv v\\cdot\\grad)\\,\\vv v\\right]=\\hspace{6.4em}\\\\ \\hspace{7.5em}-\\grad p+\\eta\\,\\lap\\vv v+\\rho\\,\\vv g\\end{gathered}",
   "texte": "La loi de Newton pour une goutte de fluide : masse fois accélération égale somme des forces. $-\\grad p$ pousse vers les basses pressions, $\\eta\\,\\lap\\vv v$ est le frottement entre couches, $\\rho\\,\\vv g$ le poids. En trois dimensions, on ignore encore si une solution lisse le reste toujours.",
-  "conditions": "$\\vv v$ vitesse, en $\\mathrm{m\\cdot s^{-1}}$ ; $p$ pression, en $\\mathrm{Pa}$ ; $\\rho$ masse volumique, en $\\mathrm{kg\\cdot m^{-3}}$ ; $\\eta$ viscosité, en $\\mathrm{Pa\\cdot s}$ ; $\\vv g$ pesanteur, en $\\mathrm{m\\cdot s^{-2}}$. Première équation par unité de volume, chaque terme en $\\mathrm{N\\cdot m^{-3}}$ ; seconde : le volume se conserve. Fluide newtonien, écoulement incompressible, référentiel galiléen.",
+  "conditions": "$\\vv v$ vitesse, en $\\mathrm{m\\cdot s^{-1}}$ ; $p$ pression, en $\\mathrm{Pa}$ ; $\\rho$ masse volumique, en $\\mathrm{kg\\cdot m^{-3}}$ ; $\\eta$ viscosité, en $\\mathrm{Pa\\cdot s}$ ; $\\vv g$ pesanteur, en $\\mathrm{m\\cdot s^{-2}}$. Chaque terme est une force par unité de volume, en $\\mathrm{N\\cdot m^{-3}}$. Fluide newtonien, écoulement incompressible ($\\dive\\vv v=0$), référentiel galiléen.",
   "fiche": "fluides-navier-stokes",
-  "alt": "Rho fois la dérivée de v par rapport au temps plus v scalaire gradient de v, égale moins gradient de p, plus êta laplacien de v, plus rho g. Divergence de v égale zéro.",
+  "alt": "Rho fois la dérivée de v par rapport au temps plus v scalaire gradient de v, égale moins gradient de p, plus êta laplacien de v, plus rho g.",
   "source": {
    "sorte": "equation",
    "credit": "Claude Navier, 1822 ; George Stokes, 1845",
@@ -362,46 +192,12 @@
   "titre": "Équation d’Einstein",
   "equation": "R_{\\mu\\nu}-\\frac12\\,R\\,g_{\\mu\\nu}=\\frac{8\\pi\\,G}{c^4}\\,T_{\\mu\\nu}",
   "texte": "À gauche, la courbure de l’espace-temps ; à droite, la matière et l’énergie, qui le courbent. Corps et lumière suivent ensuite cette courbure : c’est la gravitation. Le coefficient $\\frac{8\\pi G}{c^4}=2{,}1\\cdot10^{-43}\\ \\mathrm{N^{-1}}$ est minuscule : le Soleil ne dévie la lumière que de 1,75 seconde d’arc.",
-  "conditions": "$g_{\\mu\\nu}$ métrique, qui mesure distances et durées ; $R_{\\mu\\nu}$ et $R$ courbures qu’on en tire, en $\\mathrm{m^{-2}}$ ; $T_{\\mu\\nu}$ énergie, impulsion et pressions, en $\\mathrm{J\\cdot m^{-3}}$. Dix équations, une par couple $\\mu$, $\\nu$. $G$ constante de gravitation, $c$ vitesse de la lumière. Constante cosmologique omise, sans effet à l’échelle du système solaire ; la fiche garde son terme, $-\\Lambda\\,g_{\\mu\\nu}$ à gauche, signes $(+,-,-,-)$. Exemple : lumière rasant le Soleil.",
+  "conditions": "$g_{\\mu\\nu}$ métrique, qui mesure distances et durées ; $R_{\\mu\\nu}$ et $R$ courbures qu’on en tire, en $\\mathrm{m^{-2}}$ ; $T_{\\mu\\nu}$ énergie, impulsion et pressions, en $\\mathrm{J\\cdot m^{-3}}$. Dix équations, une par couple $\\mu$, $\\nu$. $G$ constante de gravitation, $c$ vitesse de la lumière. Constante cosmologique omise, sans effet à l’échelle du système solaire ; la fiche la garde. Signes $(+,-,-,-)$.",
   "fiche": "relativite-generale-einstein",
   "alt": "R mu nu moins un demi de R g mu nu égale huit pi G sur c puissance quatre, fois T mu nu.",
   "source": {
    "sorte": "equation",
    "credit": "Albert Einstein, 1915",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-chaleur",
-  "theme": "Mathématiques",
-  "titre": "Équation de la chaleur",
-  "equation": "\\frac{\\dpar T}{\\dpar t}=D\\,\\lap T",
-  "texte": "Un point plus froid que son voisinage se réchauffe, un point plus chaud refroidit. Le laplacien $\\lap T$ mesure cet écart, $D$ dit à quelle vitesse il s’efface. Pour aller deux fois plus loin, la chaleur met quatre fois plus de temps : un gros rôti cuit longtemps. L’encre dans l’eau suit la même équation.",
-  "conditions": "$T$ température, en $\\mathrm K$ ; $D=\\frac{\\lambda}{\\rho\\,c}$ diffusivité, en $\\mathrm{m^2\\cdot s^{-1}}$ : cuivre $1{,}2\\cdot10^{-4}$, eau $1{,}4\\cdot10^{-7}$ ; $\\lambda$ conductivité, en $\\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$ ; $\\rho$ masse volumique, en $\\mathrm{kg\\cdot m^{-3}}$ ; $c$ capacité massique, en $\\mathrm{J\\cdot kg^{-1}\\cdot K^{-1}}$. Milieu homogène au repos, sans source de chaleur.",
-  "fiche": "transfert-equation-chaleur",
-  "alt": "La dérivée de T par rapport au temps égale D fois le laplacien de T.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Joseph Fourier, 1822",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-d-alembert",
-  "theme": "Mathématiques",
-  "titre": "Équation de d’Alembert",
-  "equation": "\\frac{\\dpar^2u}{\\dpar t^2}=c^2\\,\\frac{\\dpar^2u}{\\dpar x^2}",
-  "texte": "Une corde de guitare : là où elle est courbée, elle accélère pour se redresser. De ce rappel naît une onde, qui file à la vitesse $c$ sans se déformer. Toute solution est une forme qui va à droite plus une forme qui va à gauche : $u=f(x-ct)+g(x+ct)$. Le son et la lumière suivent la même équation.",
-  "conditions": "$u$ déplacement de la corde, surpression du son ou champ électrique ; $x$ position, en $\\mathrm m$ ; $c$ célérité, en $\\mathrm{m\\cdot s^{-1}}$ : pour une corde, $c=\\sqrt{\\frac{F}{\\mu}}$, tension $F$, en $\\mathrm N$, masse par mètre $\\mu$, en $\\mathrm{kg\\cdot m^{-1}}$. Petits mouvements, une dimension, milieu homogène sans pertes ni dispersion.",
-  "fiche": "edp-alembert",
-  "alt": "La dérivée seconde de u par rapport au temps égale c carré fois la dérivée seconde de u par rapport à x.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Jean Le Rond d’Alembert, 1747",
    "licence": "",
    "lien": "",
    "modification": ""
@@ -459,23 +255,6 @@
   }
  },
  {
-  "id": "equation-fourier",
-  "theme": "Mathématiques",
-  "titre": "Transformée de Fourier",
-  "equation": "\\begin{aligned}\\hat f(\\omega)&=\\int_{-\\infty}^{+\\infty}f(t)\\,\\e^{-\\ii\\omega t}\\,\\dd t\\\\ f(t)&=\\frac{1}{2\\pi}\\int_{-\\infty}^{+\\infty}\\hat f(\\omega)\\,\\e^{+\\ii\\omega t}\\,\\dd\\omega\\end{aligned}",
-  "texte": "Tout son est une somme de notes pures. Ligne 1 : combien le signal $f$ contient de chaque pulsation $\\omega$. Ligne 2 : le signal, refait à partir de ses notes. Plus il est bref, plus il lui en faut : un claquement les contient presque toutes. Une lentille fait ce calcul avec la lumière, dans son plan focal.",
-  "conditions": "$t$ temps, en $\\mathrm s$ ; $\\omega$ pulsation, en $\\mathrm{rad\\cdot s^{-1}}$. $f$ continue et intégrable, $\\hat f$ intégrable ; sinon, égalités au sens de l’énergie ou des distributions.",
-  "fiche": "fourier-definition",
-  "alt": "f chapeau de oméga égale l’intégrale de f de t exponentielle de moins i oméga t. f de t égale un sur deux pi fois l’intégrale de f chapeau de oméga exponentielle de i oméga t.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Joseph Fourier, 1822",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-cauchy",
   "theme": "Mathématiques",
   "titre": "Formule intégrale de Cauchy",
@@ -527,23 +306,6 @@
   }
  },
  {
-  "id": "equation-bayes",
-  "theme": "Mathématiques",
-  "titre": "Formule de Bayes",
-  "equation": "\\Pro_B(A)=\\frac{\\Pro(A)\\,\\Pro_A(B)}{\\Pro(B)}",
-  "texte": "Elle remonte de l’effet à la cause. Une maladie touche une personne sur mille ; un test se trompe une fois sur cent. Il est positif : la probabilité d’être malade n’est pourtant que de 9 %. Les bien-portants sont si nombreux que leurs fausses alertes dépassent de loin les vrais malades.",
-  "conditions": "$\\Pro_B(A)$ probabilité de $A$ sachant $B$, notée aussi $\\Pro(A\\mid B)$ ; $\\Pro(A)$ et $\\Pro(B)$ non nulles. Exemple : $A$ malade, $B$ test positif, $\\Pro(A)=0{,}001$, $\\Pro_A(B)=0{,}99$, $\\Pro(B)=0{,}011$.",
-  "fiche": "probabilite-bayes",
-  "alt": "Probabilité de A sachant B égale probabilité de A fois probabilité de B sachant A, divisé par probabilité de B.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Thomas Bayes, 1763 ; Pierre-Simon de Laplace, 1774",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-theoreme-central-limite",
   "theme": "Mathématiques",
   "titre": "Théorème central limite",
@@ -578,34 +340,578 @@
   }
  },
  {
-  "id": "equation-noether",
+  "id": "equation-black-scholes",
   "theme": "Mathématiques",
-  "titre": "Théorème de Noether",
-  "equation": "\\begin{aligned}q_i\\to q_i+\\varepsilon\\,K_i&\\quad\\text{symétrie}\\\\ \\sum_ip_i\\,K_i-F=\\text{cte}&\\quad\\text{conservé}\\end{aligned}",
-  "texte": "À chaque symétrie continue, une grandeur conservée. Les lois sont les mêmes ici et un peu plus loin : la quantité de mouvement se conserve. Les mêmes dans toutes les directions : le moment cinétique. Les mêmes aujourd’hui et demain : l’énergie. La seconde ligne calcule cette grandeur.",
-  "conditions": "$q_i$ coordonnées ; $p_i=\\frac{\\dpar L}{\\dpar\\dot q_i}$ moments conjugués ; $\\varepsilon$ petit nombre. La transformation ne change le lagrangien $L$, au premier ordre, que de $\\varepsilon\\,\\frac{\\dd F}{\\dd t}$. Décalage dans le temps, si $L$ ne contient pas $t$ : $K_i=\\dot q_i$, $F=L$. Mouvement réel, qui suit les équations de Lagrange.",
-  "fiche": "analytique-noether",
-  "alt": "Si remplacer q i par q i plus epsilon K i est une symétrie, alors la somme des p i K i, moins F, est constante.",
+  "titre": "Équation de Black-Scholes",
+  "equation": "\\begin{aligned}{}&\\frac{\\dpar V}{\\dpar t}+\\frac{\\sigma^2S^2}2\\,\\frac{\\dpar^2V}{\\dpar S^2}=\\\\&\\hskip9em r\\left(V-S\\,\\frac{\\dpar V}{\\dpar S}\\right)\\end{aligned}",
+  "texte": "Une option est le droit d’acheter une action plus tard, à un prix fixé d’avance. Son prix $V$ suit l’équation de la chaleur, déguisée : avec d’autres variables, il reste $\\frac{\\dpar u}{\\dpar\\tau}=\\frac{\\sigma^2}{2}\\,\\frac{\\dpar^2u}{\\dpar x^2}$. L’incertitude sur le cours diffuse comme la chaleur dans une barre.",
+  "conditions": "$S$ cours de l’action, $V$ prix de l’option, en euros ; $\\sigma$ volatilité, en $\\mathrm{an}^{-1/2}$, et $r$ taux d’intérêt, en $\\mathrm{an}^{-1}$, constants ; $t$ en années. Cours en mouvement brownien géométrique, option exercée à l’échéance seulement, ni frais ni dividende. Déguisement : $\\tau$ temps qui reste, $x=\\ln S+\\left(r-\\frac{\\sigma^2}{2}\\right)\\tau$, $u=V\\,\\e^{r\\tau}$.",
+  "fiche": "technique-edp-changement-fonction",
+  "alt": "La dérivée de V par rapport au temps, plus sigma carré S carré sur deux fois la dérivée seconde de V par rapport à S, égale r fois V moins S fois la dérivée de V par rapport à S.",
   "source": {
    "sorte": "equation",
-   "credit": "Emmy Noether, 1918",
+   "credit": "Fischer Black et Myron Scholes, 1973 ; Robert Merton, 1973",
    "licence": "",
    "lien": "",
    "modification": ""
   }
  },
  {
-  "id": "equation-black-scholes",
+  "id": "equation-regroupement-flou",
   "theme": "Mathématiques",
-  "titre": "Équation de Black-Scholes",
-  "equation": "\\begin{aligned}\\frac{\\dpar V}{\\dpar t}+\\frac{\\sigma^2S^2}{2}\\,\\frac{\\dpar^2V}{\\dpar S^2}&\\\\ +\\,r\\,S\\,\\frac{\\dpar V}{\\dpar S}-r\\,V&=0\\end{aligned}",
-  "texte": "Une option est le droit d’acheter une action plus tard, à un prix fixé d’avance. Son prix $V$ suit l’équation de la chaleur, déguisée : avec d’autres variables, il reste $\\frac{\\dpar u}{\\dpar\\tau}=\\frac{\\sigma^2}{2}\\,\\frac{\\dpar^2u}{\\dpar x^2}$. L’incertitude sur le cours diffuse comme la chaleur dans une barre.",
-  "conditions": "$S$ cours de l’action, $V$ prix de l’option, en euros ; $\\sigma$ volatilité, en $\\mathrm{an}^{-1/2}$, et $r$ taux d’intérêt, en $\\mathrm{an}^{-1}$, constants ; $t$ en années. Cours en mouvement brownien géométrique, option exercée à l’échéance seulement, ni frais ni dividende. Déguisement : $\\tau$ temps qui reste, $x=\\ln S+\\left(r-\\frac{\\sigma^2}{2}\\right)\\tau$, $u=V\\,\\e^{r\\tau}$.",
-  "fiche": "technique-edp-changement-fonction",
-  "alt": "La dérivée de V par rapport au temps, plus sigma carré S carré sur deux fois la dérivée seconde de V par rapport à S, plus r S fois la dérivée de V par rapport à S, moins r V, égale zéro.",
+  "titre": "Regroupement flou",
+  "equation": "\\begin{aligned}J&=\\sum_{i=1}^{n}\\sum_{j=1}^{c}u_{ij}^{\\,m}\\,\\norme{\\vv x_i-\\vv c_j}^2\\\\ \\frac1{u_{ij}}&=\\sum_{k=1}^{c}\\left(\\frac{\\norme{\\vv x_i-\\vv c_j}}{\\norme{\\vv x_i-\\vv c_k}}\\right)^{\\frac2{m-1}}\\end{aligned}",
+  "texte": "Ranger des points en $c$ groupes sans trancher : chacun appartient un peu à tous, avec des parts $u_{ij}$ de somme $1$. Les centres sont placés pour rendre $J$, la dispersion, minimale. Plus un centre est proche, plus sa part est grande. Idée venue des ensembles flous, créés en 1965 par Lotfi Zadeh, né à Bakou.",
+  "conditions": "$\\vv x_i$ les $n$ points, $\\vv c_j$ les $c$ centres, même unité ; $u_{ij}$, de $0$ à $1$, part du point $i$ dans le groupe $j$ ; $m>1$ degré de flou, souvent $2$ : près de $1$, chaque point n’a plus qu’un groupe. Chaque centre est la moyenne des points, pesés par $u_{ij}^{\\,m}$ ; on alterne les deux calculs, vers un minimum local. Méthode : Dunn, 1973, pour $m=2$ ; Bezdek, 1973, pour tout $m$.",
+  "fiche": "",
+  "alt": "J égale la somme, sur tous les points i et tous les groupes j, de u i j puissance m fois le carré de la distance de x i à c j. Un sur u i j égale la somme sur k du rapport des distances de x i à c j et de x i à c k, puissance deux sur m moins un.",
   "source": {
    "sorte": "equation",
-   "credit": "Fischer Black et Myron Scholes, 1973 ; Robert Merton, 1973",
+   "credit": "Ensembles flous : Lotfi Zadeh, 1965 ; regroupement : J. C. Dunn, 1973, et James Bezdek, 1973",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-disque-d-ahmes",
+  "theme": "Mathématiques",
+  "titre": "Le disque d’Ahmès",
+  "equation": "\\begin{gathered}\\mathcal A=\\left(d-\\frac d9\\right)^2\\\\ \\pi\\approx4\\left(\\frac89\\right)^2=\\frac{256}{81}\\end{gathered}",
+  "texte": "Pour l’aire d’un disque, ôter au diamètre son neuvième, puis prendre le carré. Le scribe Ahmès l’écrit en Égypte vers 1550 avant notre ère, sur un papyrus copié d’un texte plus ancien. Erreur : 0,6 %. Un carré de côté $9$, coins coupés au tiers, a pour aire $63$ : presque le disque, et presque $8^2$.",
+  "conditions": "$\\mathcal A$ aire du disque, $d$ diamètre ; valeur exacte : $\\frac{\\pi d^2}4$. Papyrus Rhind, au British Museum : problème 50, un champ rond de diamètre $9$, aire $64$ ; problème 48, le carré aux coins coupés, un octogone, d’où la règle vient peut-être. Écriture moderne : Ahmès calcule sur un exemple, sans lettres ni nombre $\\pi$. Date discutée : 1550 ou 1650.",
+  "fiche": "plan-aires-usuelles",
+  "alt": "L’aire égale d moins un neuvième de d, au carré. Donc pi vaut à peu près quatre fois le carré de huit neuvièmes, soit deux cent cinquante-six sur quatre-vingt-un.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Ahmès, Égypte, vers 1550 avant notre ère, d’après un texte plus ancien",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-serie-de-madhava",
+  "theme": "Mathématiques",
+  "titre": "Série de Madhava et son reste",
+  "equation": "\\begin{aligned}\\frac\\pi4\\approx{}&\\sum_{n=0}^{N-1}\\frac{(-1)^n}{2n+1}\\\\&+(-1)^N\\,\\frac{N^2+1}{4N^3+5N}\\end{aligned}",
+  "texte": "La somme $1-\\frac13+\\frac15-\\cdots$ mène à $\\frac\\pi4$, mais très lentement : vingt termes donnent $\\pi$ à 0,05 près. La dernière fraction devine ce qui manque : avec elle, l’erreur tombe à $4\\cdot10^{-10}$. Trouvé au Kerala, au sud de l’Inde, vers 1400, plus de deux siècles avant Leibniz.",
+  "conditions": "$N$ nombre de termes gardés ; plus $N$ est grand, plus l’erreur est petite. Écriture moderne d’une règle en vers. Aucun écrit de Madhava sur cette série ne reste : ses successeurs, au XVIe siècle, la citent et la lui attribuent, sans dire d’où vient cette fraction ; les historiens en débattent. Série seule, retrouvée en Europe par James Gregory, 1671, et Gottfried Leibniz, 1673.",
+  "fiche": "serie-alternees-critere",
+  "alt": "Pi sur quatre égale à peu près la somme, pour n de zéro à N moins un, de moins un puissance n sur deux n plus un, plus moins un puissance N fois N carré plus un, sur quatre N cube plus cinq N.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Attribué à Madhava de Sangamagrama, vers 1400 ; transmis par l’école du Kerala",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-serie-de-ming-antu",
+  "theme": "Mathématiques",
+  "titre": "Série de Ming Antu",
+  "equation": "\\begin{aligned}\\sin2a={}&2\\sin a\\\\&-\\sum_{n=1}^{+\\infty}\\frac{C_{n-1}}{4^{\\,n-1}}\\,\\sin^{2n+1}a\\\\ C_n={}&\\frac1{n+1}\\,\\binom{2n}{n}\\end{aligned}",
+  "texte": "Le sinus du double, par les seules puissances du sinus. Dans les coefficients se cachent $1$, $1$, $2$, $5$, $14$, $42$… : les nombres de Catalan, qui comptent aussi les découpages d’un polygone en triangles. Ming Antu, savant mongol de l’observatoire impérial de Chine, les écrit dans les années 1730, avant Euler.",
+  "conditions": "$a$ angle, de $-\\frac\\pi2$ à $\\frac\\pi2$ ; $C_n$ nombres de Catalan. Début : $2\\sin a-\\sin^3a-\\frac14\\sin^5a-\\frac18\\sin^7a-\\cdots$, plus lent quand $a$ approche $\\frac\\pi2$. Écriture moderne d’un calcul sur les cordes d’un cercle ; livre imprimé en 1839 seulement. Chez lui, ces nombres ne dénombrent rien : le lien avec Catalan a été vu par Luo Jianjin en 1988.",
+  "fiche": "denombrement-nombres-classiques",
+  "alt": "Sinus de deux a égale deux sinus a moins la somme, pour n à partir de un, de C n moins un sur quatre puissance n moins un, fois sinus a puissance deux n plus un. C n égale un sur n plus un, fois n parmi deux n.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Ming Antu, années 1730, imprimé en 1839",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-couple-de-tusi",
+  "theme": "Mathématiques",
+  "titre": "Couple de Tusi",
+  "equation": "\\underbrace{\\frac R2\\,\\e^{\\ii\\theta}}_{\\text{centre du petit}}+\\underbrace{\\frac R2\\,\\e^{-\\ii\\theta}}_{\\text{du centre au point}}=R\\cos\\theta",
+  "texte": "Un cercle roule dans un cercle deux fois plus grand : chaque point de son bord va et vient sur une droite. Deux rotations contraires font une ligne droite. Nasir al-Din al-Tusi, savant persan, s’en sert au XIIIe siècle pour les planètes. De même, deux lumières polarisées circulaires contraires en font une rectiligne.",
+  "conditions": "$R$ rayon du grand cercle, $\\frac R2$ celui du petit, qui roule sans glisser ; $\\theta$ angle dont a tourné le centre du petit cercle. Plan complexe, origine au centre du grand ; point suivi : celui qui touche le grand cercle sur l’axe réel quand $\\theta=0$. Écriture moderne : al-Tusi raisonne sur des figures. Copernic emploie le même dispositif en 1543 ; d’où il le tenait reste discuté.",
+  "fiche": "galerie-epicycloides",
+  "alt": "R sur deux exponentielle de i thêta, plus R sur deux exponentielle de moins i thêta, égale R cosinus thêta.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Nasir al-Din al-Tusi, Perse, XIIIe siècle",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-racines-d-al-kashi",
+  "theme": "Mathématiques",
+  "titre": "Les vingt-huit racines d’al-Kashi",
+  "equation": "\\begin{gathered}2\\pi\\approx3\\cdot2^{28}\\,\\times\\\\ \\underbrace{\\sqrt{2-\\sqrt{2+\\sqrt{2+\\cdots+\\sqrt{2+1}}}}}_{28\\ \\text{racines}}\\end{gathered}",
+  "texte": "Le tour d’un polygone de 805 306 368 côtés, à peine moins long que celui du cercle. On part de l’hexagone ; chaque racine carrée de plus double le nombre de côtés. À Samarcande, en 1424, al-Kashi en tire à la main seize décimales justes de $2\\pi$ : record tenu plus de cent cinquante ans.",
+  "conditions": "Cercle de rayon $1$, polygone régulier inscrit de $3\\cdot2^{28}$ côtés ; écart de la formule avec $2\\pi$ : $1{,}6\\cdot10^{-17}$. Théorème d’al-Kashi : une corde $c$ part d’un bout du diamètre ; celle qui va du même bout au milieu du reste du demi-cercle vaut $\\sqrt{2+c}$. Écriture moderne : il calcule en base soixante, entre polygones inscrit et circonscrit. $2\\pi\\approx6{,}2831853071795865$.",
+  "fiche": "plan-racines-de-l-unite",
+  "alt": "Deux pi égale à peu près trois fois deux puissance vingt-huit, fois racine de deux moins racine de deux plus racine de deux plus, et ainsi de suite, jusqu’à racine de deux plus un : vingt-huit racines emboîtées.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Jamshid al-Kashi, Samarcande, 1424",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-ambartsoumian",
+  "theme": "Optique",
+  "titre": "Équation d’Ambartsoumian",
+  "equation": "\\begin{aligned}H(\\mu)=1&+\\frac\\varpi2\\,\\mu\\,H(\\mu)\\\\&\\times\\int_0^1\\frac{H(\\mu')}{\\mu+\\mu'}\\,\\dd\\mu'\\end{aligned}",
+  "texte": "La lumière que renvoie un brouillard sans fond. Ajoutez-lui une couche très mince : il en renvoie toujours autant. De cette seule remarque sort l’équation, et l’on connaît la lumière qui ressort sans calculer celle du dedans. Viktor Ambartsoumian, astronome arménien, 1943 ; elle sert aux atmosphères des planètes.",
+  "conditions": "$\\mu$ cosinus de l’angle avec la verticale, de $0$ à $1$ ; $\\varpi$ chance qu’une rencontre renvoie la lumière au lieu de l’absorber ; $H$ sans unité. Lumière entrée sous $\\mu_0$, chance de sortir entre $\\mu$ et $\\mu+\\dd\\mu$ : $\\frac\\varpi2\\,\\frac{\\mu\\,H(\\mu)\\,H(\\mu_0)}{\\mu+\\mu_0}\\,\\dd\\mu$. Couche plane, infiniment épaisse, qui diffuse autant dans toutes les directions ; une longueur d’onde.",
+  "fiche": "",
+  "alt": "H de mu égale un, plus pi rond sur deux, fois mu, fois H de mu, fois l’intégrale de zéro à un de H de mu prime sur mu plus mu prime.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Viktor Ambartsoumian, 1943 ; notation H : Subrahmanyan Chandrasekhar",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-diffraction-dans-le-temps",
+  "theme": "Optique",
+  "titre": "Diffraction dans le temps",
+  "equation": "\\begin{gathered}\\abs{\\psi(x,t)}^2=\\frac12\\,\\abs{\\int_{-\\infty}^{u}\\e^{\\ii\\pi s^2/2}\\,\\dd s}^2\\\\ u=\\sqrt{\\frac{m}{\\pi\\hbar\\,t}}\\,(v\\,t-x)\\end{gathered}",
+  "texte": "On ouvre d’un coup l’obturateur d’un faisceau d’atomes. Plus loin, leur densité ne saute pas de $0$ à $1$ : elle monte, dépasse de 37 %, puis ondule. C’est la figure de la lumière au bord d’un écran, mais dans le temps. Prédite à Mexico en 1952 par Marcos Moshinsky, né à Kiev ; vue en 1996, avec des atomes froids.",
+  "conditions": "$\\psi$ onde de matière, densité $1$ dans le faisceau ; $x$ distance à l’obturateur, en $\\mathrm m$ ; $t$ temps depuis l’ouverture, en $\\mathrm s$ ; $m$ masse, en $\\mathrm{kg}$ ; $v$ vitesse, en $\\mathrm{m\\cdot s^{-1}}$ ; $\\hbar$ constante de Planck réduite. Arrivée classique, $x=v\\,t$ : densité $\\frac14$. Obturateur absorbant, ouverture instantanée, atomes libres, une dimension.",
+  "fiche": "diffraction-bord-ecran",
+  "alt": "Le carré du module de psi égale un demi du carré du module de l’intégrale, de moins l’infini à u, de exponentielle de i pi s carré sur deux. u égale racine de m sur pi h barre t, fois v t moins x.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Marcos Moshinsky, Mexico, 1952",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-reseau-de-toda",
+  "theme": "Mathématiques",
+  "titre": "Réseau de Toda",
+  "equation": "\\frac{\\dd^2q_n}{\\dd t^2}=\\e^{\\,q_{n-1}-q_n}-\\e^{\\,q_n-q_{n+1}}",
+  "texte": "Des masses en ligne, reliées par des ressorts qui durcissent vite quand on les serre. La plupart de ces chaînes n’ont pas de solution exacte. Celle-ci, trouvée par le Japonais Morikazu Toda en 1967, en a une : des impulsions, les solitons, la parcourent sans se déformer et se traversent, intactes.",
+  "conditions": "$q_n$ écart de la masse $n$ à sa place d’équilibre ; temps et longueurs en unités réduites, masses $1$, chaîne infinie. Énergie d’un ressort allongé de $r$ : $\\e^{-r}+r-1$, soit $\\frac{r^2}2$ pour $r$ petit, le ressort ordinaire. Un soliton de paramètre $\\kappa>0$ avance de $\\frac{\\sh\\kappa}\\kappa$ mailles par unité de temps : plus il est haut, plus il est étroit et rapide.",
+  "fiche": "",
+  "alt": "La dérivée seconde de q n par rapport au temps égale exponentielle de q n moins un moins q n, moins exponentielle de q n moins q n plus un.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Morikazu Toda, 1967",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-raychaudhuri",
+  "theme": "Mathématiques",
+  "titre": "Équation de Raychaudhuri",
+  "equation": "\\begin{aligned}\\frac{\\dd\\theta}{\\dd\\tau}={}&-\\frac{\\theta^2}3-\\sigma_{ab}\\,\\sigma^{ab}\\\\&+\\omega_{ab}\\,\\omega^{ab}-R_{ab}\\,u^au^b\\end{aligned}",
+  "texte": "Un nuage de poussière en chute libre : va-t-il se resserrer ? $\\theta$ mesure son expansion. La déformation et la matière la freinent, seule la rotation résiste ; sans elle, un nuage qui se contracte se focalise en un temps fini. Amal Raychaudhuri, Calcutta, 1955 : une clé des théorèmes de Penrose et Hawking.",
+  "conditions": "$\\theta$ taux de variation relatif du volume, en $\\mathrm{s^{-1}}$ ; $\\tau$ temps propre, en $\\mathrm s$ ; $\\sigma_{ab}$ cisaillement, $\\omega_{ab}$ rotation ; $u^a$ quadrivitesse ; $R_{ab}$ courbure de Ricci, avec $R_{ab}u^au^b=4\\pi G\\,(\\rho+3p)$ : $\\rho$ masse volumique, $p$ pression, avec $\\rho+3p\\geq0$. $c=1$ ; signes $(-,+,+,+)$ ; indice répété, sommé. Chute libre.",
+  "fiche": "relativite-generale-geodesiques",
+  "alt": "La dérivée de thêta par rapport à tau égale moins thêta carré sur trois, moins sigma a b sigma a b, plus oméga a b oméga a b, moins R a b u a u b.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Amal Kumar Raychaudhuri, 1955 ; indépendamment, Lev Landau",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-mirzakhani",
+  "theme": "Mathématiques",
+  "titre": "Les boucles de Mirzakhani",
+  "equation": "s_X(L)\\underset{L\\to+\\infty}{\\sim}n_X\\,L^{\\,6g-6+2n}",
+  "texte": "Sur une surface à $g$ trous, combien de boucles tendues ne se recoupent jamais ? Leur nombre suit une puissance de leur longueur $L$ ; avec celles qui se croisent, il monte comme $\\frac{\\e^L}L$. Maryam Mirzakhani, née à Téhéran, le montre dans sa thèse, 2004 ; première femme à recevoir la médaille Fields, en 2014.",
+  "conditions": "$X$ surface de courbure $-1$, d’aire finie, à $g$ trous et $n$ pointes qui filent à l’infini ; $s_X(L)$ nombre de géodésiques fermées sans croisement, de longueur au plus $L$ ; $n_X$ constante propre à $X$. Exemple calculé ici, $g=n=1$, le tore à une pointe le plus symétrique : 2 724 boucles pour $L=100$, 10 854 pour $L=200$, quatre fois plus. Ce cas : McShane et Rivin, avant elle.",
+  "fiche": "surface-courbure-constante",
+  "alt": "s X de L équivaut, quand L tend vers l’infini, à n X fois L puissance six g moins six plus deux n.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Maryam Mirzakhani, 2004, publié en 2008",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-surface-de-costa",
+  "theme": "Mathématiques",
+  "titre": "Équation de la surface de Costa",
+  "equation": "\\begin{gathered}\\vv X=\\operatorname{Re}\\int\\begin{pmatrix}\\frac12\\,(1-G^2)\\\\[1mm]\\frac{\\ii}2\\,(1+G^2)\\\\[1mm]G\\end{pmatrix}\\wp\\,\\dd w\\\\ G=\\frac{2\\sqrt{2\\pi}\\;e_1}{\\wp'}\\end{gathered}",
+  "texte": "Une surface courbée partout comme un film de savon, qui s’étend sans fin et ne se recoupe jamais. On croyait le plan, la caténoïde et l’hélicoïde seuls de leur espèce ; le Brésilien Celso Costa trouve celle-ci en 1982. Elle a la forme d’un tore percé de trois trous, tirés jusqu’à l’infini.",
+  "conditions": "$\\vv X$ point de la surface ; $w$ dans un carré de côté $1$ aux bords opposés recollés, un tore, privé de $0$, $\\frac12$ et $\\frac\\ii2$ ; $\\wp$ fonction de Weierstrass de périodes $1$ et $\\ii$, $\\wp'$ sa dérivée, $e_1=\\wp\\left(\\frac12\\right)=6{,}875$. Formule de Weierstrass et Enneper : toute surface minimale, par deux fonctions. Hoffman et Meeks, 1985 : elle ne se recoupe pas.",
+  "fiche": "surfaces-minimales",
+  "alt": "X égale la partie réelle de l’intégrale du vecteur de coordonnées un demi de un moins G carré, i sur deux de un plus G carré, et G, multiplié par la fonction p de Weierstrass. G égale deux racine de deux pi fois e un, sur la dérivée de p.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Celso José da Costa, 1982",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-fokker-planck-laser",
+  "theme": "Optique",
+  "titre": "Fokker-Planck : naissance d’un laser",
+  "equation": "\\frac{\\dpar P}{\\dpar t}=-\\dive\\left[\\left(a-\\abs E^2\\right)E\\,P\\right]+\\lap P",
+  "texte": "Un laser hésite avant de s’allumer. $P$ dit la probabilité que son champ vaille $E$. Le premier terme tire le champ vers son intensité stable ; le second l’étale, sous les secousses de l’émission spontanée. Sous le seuil, $P$ est une tache centrée sur zéro ; au-dessus, un anneau : intensité réglée, phase libre.",
+  "conditions": "$E$ champ complexe, vu comme un point du plan : $\\dive$ et $\\lap$ portent sur ses deux coordonnées ; $P$ densité de probabilité ; $t$ temps ; $a$ pompage, négatif sous le seuil, positif au-dessus. Unités réduites, sans dimension. Un seul mode, accordé sur l’atome, près du seuil. Au repos : $P\\propto\\exp\\left(\\frac a2\\,\\abs E^2-\\frac14\\,\\abs E^4\\right)$.",
+  "fiche": "laser-seuil",
+  "alt": "La dérivée de P par rapport au temps égale moins la divergence de a moins module de E au carré, fois E, fois P, plus le laplacien de P.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Adriaan Fokker, 1914 ; Max Planck, 1917 ; pour le laser, Hannes Risken",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-elliott",
+  "theme": "Optique",
+  "titre": "Formule d’Elliott : la raie d’un laser",
+  "equation": "\\begin{aligned}{}&S_E(\\nu)=P_0\\int_{-\\infty}^{+\\infty}\\e^{-2\\ii\\pi(\\nu-\\nu_0)\\tau}\\\\&\\hskip0em \\times\\exp\\left(-2\\int_0^{+\\infty}S_\\nu(f)\\,\\frac{\\sin^2(\\pi f\\tau)}{f^2}\\,\\dd f\\right)\\dd\\tau\\end{aligned}",
+  "texte": "La couleur d’un laser tremble sans cesse. Cette formule part du tremblement, $S_\\nu$, et donne la raie : la puissance à chaque fréquence. Un tremblement lent et ample élargit la raie ; un tremblement rapide et faible ne lui ajoute que des pieds. Un bruit blanc $h_0$ donne une lorentzienne de largeur $\\pi h_0$.",
+  "conditions": "$S_E$ densité de puissance, en $\\mathrm{W\\cdot Hz^{-1}}$ ; $P_0$ puissance, en $\\mathrm W$ ; $\\nu$ fréquence optique, $\\nu_0$ sa moyenne, en $\\mathrm{Hz}$ ; $\\tau$ retard, en $\\mathrm s$ ; $S_\\nu(f)$ bruit de fréquence à la fréquence $f>0$, en $\\mathrm{Hz^2\\cdot Hz^{-1}}$, compté d’un seul côté. Puissance constante ; bruit stationnaire et gaussien. Largeur prise à mi-hauteur.",
+  "fiche": "laser-schawlow-townes",
+  "alt": "S E de nu égale P zéro fois l’intégrale sur tau de exponentielle de moins deux i pi, nu moins nu zéro, tau, fois exponentielle de moins deux fois l’intégrale, de zéro à l’infini, de S nu de f fois sinus carré de pi f tau sur f au carré.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Elliott, Roy et Smith, 1982",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-schrodinger-deux-polarisations",
+  "theme": "Optique",
+  "titre": "Deux polarisations dans une fibre",
+  "equation": "\\begin{aligned}{}&\\frac{\\dpar A}{\\dpar z}=-\\ii\\,\\frac{\\beta_2}2\\,\\frac{\\dpar^2A}{\\dpar t^2}\\\\&\\hskip3em +\\ii\\gamma\\left[\\rho\\circ\\sigma_0+\\frac23\\left(\\sigma_2\\,\\rho\\,\\sigma_2\\right)\\circ\\sigma_0\\right]A\\end{aligned}",
+  "texte": "Deux ondes avancent ensemble dans une fibre, une par polarisation. La matrice $\\rho=AA^\\dagger$ contient leurs puissances ; le produit $\\circ$, case par case, n’en garde que la diagonale. Chaque onde sent sa puissance en entier et celle de l’autre aux deux tiers : $\\sigma_2$ ne fait qu’échanger les deux.",
+  "conditions": "$A$ colonne des champs $A_x$, $A_y$, en $\\mathrm{W^{1/2}}$ ; $z$, en $\\mathrm m$ ; $t$ temps suivant l’impulsion, en $\\mathrm s$ ; $\\beta_2$ dispersion, en $\\mathrm{s^2/m}$ ; $\\gamma$ effet Kerr, en $\\mathrm{W^{-1}m^{-1}}$ ; $\\sigma_0$ identité, $\\sigma_2$ échange $x$ et $y$. Axes $x$, $y$ fixes, distincts ; ni retard ni pertes. Champ en $\\e^{\\ii(\\beta_0z-\\omega_0t)}$, signes opposés à la fiche.",
+  "fiche": "nls-modulation-croisee",
+  "alt": "La dérivée de A par rapport à z égale moins i bêta deux sur deux fois la dérivée seconde de A par rapport au temps, plus i gamma, crochet, rho terme à terme avec sigma zéro, plus deux tiers de sigma deux rho sigma deux, terme à terme avec sigma zéro, crochet, fois A.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Matrices : Wolfgang Pauli, 1927",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-schrodinger-pauli-stokes",
+  "theme": "Optique",
+  "titre": "La lumière de Pauli et de Stokes",
+  "equation": "\\begin{aligned}{}&\\frac{\\dpar A}{\\dpar z}=-\\ii\\,\\frac{\\beta_2}2\\,\\frac{\\dpar^2A}{\\dpar t^2}\\\\&\\hskip3.5em +\\ii\\gamma\\left(S_0\\,\\sigma_0-\\frac13\\,S_3\\,\\sigma_3\\right)A\\end{aligned}",
+  "texte": "L’effet Kerr dépend de la polarisation : une lumière circulaire le sent un tiers plus faible. $S_0$ est la puissance totale ; $S_3$ dit si la lumière tourne, et dans quel sens. Les matrices de Pauli, venues du spin des électrons, et les paramètres de Stokes, $S_k=A^\\dagger\\sigma_kA$, l’écrivent en une parenthèse.",
+  "conditions": "$A$ colonne des champs $A_x$, $A_y$, en $\\mathrm{W^{1/2}}$ ; $S_k$, en $\\mathrm W$ ; $z$, en $\\mathrm m$ ; $t$ temps suivant l’impulsion, en $\\mathrm s$ ; $\\beta_2$, en $\\mathrm{s^2/m}$ ; $\\gamma$, en $\\mathrm{W^{-1}m^{-1}}$ ; $\\sigma_0$ identité ; $\\sigma_3A$ : colonne $-\\ii A_y$, $\\ii A_x$. Verre sans biréfringence ni pertes. Champ en $\\e^{\\ii(\\beta_0z-\\omega_0t)}$, signes opposés à la fiche.",
+  "fiche": "polarisation-stokes",
+  "alt": "La dérivée de A par rapport à z égale moins i bêta deux sur deux fois la dérivée seconde de A par rapport au temps, plus i gamma, parenthèse, S zéro sigma zéro moins un tiers de S trois sigma trois, parenthèse, fois A.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Paramètres : George Stokes, 1851 ; matrices : Wolfgang Pauli, 1927",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-manakov",
+  "theme": "Optique",
+  "titre": "Équation de Manakov",
+  "equation": "\\frac{\\dpar A}{\\dpar z}=-\\ii\\,\\frac{\\beta_2}2\\,\\frac{\\dpar^2A}{\\dpar t^2}+\\ii\\,\\frac89\\,\\gamma\\,\\norme A^2A",
+  "texte": "Dans une longue fibre, la polarisation de la lumière tourne sans cesse, au hasard. En moyenne, l’effet Kerr n’en dépend plus : il reste la puissance totale, et un facteur $\\frac89$. L’équation obtenue se résout exactement, solitons compris : S. V. Manakov l’avait étudiée dès 1974.",
+  "conditions": "$A$ colonne des champs $A_x$, $A_y$ ; $\\norme A^2$ puissance totale, en $\\mathrm W$ ; $z$, en $\\mathrm m$ ; $t$ temps suivant l’impulsion, en $\\mathrm s$ ; $\\beta_2$ dispersion, en $\\mathrm{s^2/m}$ ; $\\gamma$ effet Kerr, en $\\mathrm{W^{-1}m^{-1}}$. Biréfringence changeant vite, au hasard ; ni pertes, ni retard entre polarisations. Champ en $\\e^{\\ii(\\beta_0z-\\omega_0t)}$, signes opposés à la fiche.",
+  "fiche": "nls-optique",
+  "alt": "La dérivée de A par rapport à z égale moins i bêta deux sur deux fois la dérivée seconde de A par rapport au temps, plus i huit neuvièmes gamma norme de A au carré fois A.",
+  "source": {
+   "sorte": "equation",
+   "credit": "S. V. Manakov, 1974 ; dans les fibres : Wai et Menyuk",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-klein-gordon",
+  "theme": "Mathématiques",
+  "titre": "Équation de Klein-Gordon",
+  "equation": "\\left(\\frac1{c^2}\\,\\frac{\\dpar^2}{\\dpar t^2}-\\lap+\\frac{m^2c^2}{\\hbar^2}\\right)\\psi=0",
+  "texte": "L’équation des ondes, avec une masse en plus. Sans $m$, c’est celle de la lumière dans le vide. Avec $m$, elle dit $E^2=p^2c^2+m^2c^4$ : aucune onde sous la fréquence $\\frac{mc^2}h$, et un champ immobile s’éteint sur une distance $\\frac\\hbar{mc}$. Schrödinger l’avait écrite fin 1925, sans la publier.",
+  "conditions": "$\\psi$ onde d’une particule libre et sans spin ; $m$ sa masse, en $\\mathrm{kg}$ ; $E$ énergie, en $\\mathrm J$, et $p$ impulsion, en $\\mathrm{kg\\cdot m\\cdot s^{-1}}$ ; $c$ vitesse de la lumière, en $\\mathrm{m\\cdot s^{-1}}$ ; $\\hbar=\\frac h{2\\pi}$ constante de Planck réduite, en $\\mathrm{J\\cdot s}$ ; $\\lap$ laplacien, en $\\mathrm{m^{-2}}$ ; $t$ temps, en $\\mathrm s$.",
+  "fiche": "edp-dispersion",
+  "alt": "Un sur c carré fois la dérivée seconde par rapport au temps, moins le laplacien, plus m carré c carré sur h barre carré, le tout appliqué à psi, égale zéro.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Oskar Klein et Walter Gordon, 1926 ; Vladimir Fock, la même année",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-green-ostrogradski",
+  "theme": "Mathématiques",
+  "titre": "Théorème de Green-Ostrogradski",
+  "equation": "\\oint_\\Sigma\\vv A\\cdot\\vv{\\dd S}=\\iiint_{\\mathcal V}\\dive\\vv A\\;\\dd\\tau",
+  "texte": "Ce qui sort d’une boîte est ce qui naît dedans. À gauche, le flux du champ à travers la surface fermée ; à droite, la somme de ses sources, $\\dive\\vv A$, dans tout le volume. Lagrange s’en sert en 1762, Gauss en 1813 ; Mikhaïl Ostrogradski, né dans l’actuelle Ukraine, en présente la preuve générale à Paris, en 1826.",
+  "conditions": "$\\vv A$ champ de vecteurs, dérivable, à dérivées continues dans $\\mathcal V$ ; $\\Sigma$ surface fermée qui borde le volume $\\mathcal V$ ; $\\vv{\\dd S}$ élément de surface, dirigé vers l’extérieur, en $\\mathrm{m^2}$ ; $\\dd\\tau$ élément de volume, en $\\mathrm{m^3}$ ; $\\dive\\vv A$ divergence, en unité de $A$ par mètre. Avec $\\dive\\vv E=\\frac\\rho{\\varepsilon_0}$, c’est le théorème de Gauss.",
+  "fiche": "analyse-vectorielle-ostrogradski",
+  "alt": "L’intégrale de A scalaire d S sur la surface fermée sigma égale l’intégrale de la divergence de A dans le volume.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Joseph-Louis Lagrange, 1762 ; Carl Friedrich Gauss, 1813 ; Mikhaïl Ostrogradski, 1826",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-hamilton",
+  "theme": "Mathématiques",
+  "titre": "Équations de Hamilton",
+  "equation": "\\frac{\\dd q}{\\dd t}=\\frac{\\dpar H}{\\dpar p}\\qquad\\frac{\\dd p}{\\dd t}=-\\frac{\\dpar H}{\\dpar q}",
+  "texte": "La mécanique en deux équations jumelles, à un signe près. Une seule fonction, l’énergie $H$, suffit. Dessinez-la comme un relief au-dessus du plan $(q,p)$ : le mouvement suit une ligne de niveau, sans monter ni descendre. William Hamilton, Irlande, 1833 ; la mécanique quantique reprendra $H$.",
+  "conditions": "$q$ position, en $\\mathrm m$, ou angle, en $\\mathrm{rad}$ ; $p$ impulsion associée, en $\\mathrm{kg\\cdot m\\cdot s^{-1}}$, ou moment cinétique ; $H(q,p)$ hamiltonien, en $\\mathrm J$ : l’énergie totale dans les cas usuels ; $t$ temps, en $\\mathrm s$. Une paire d’équations par degré de liberté. Forces dérivant d’un potentiel, sans frottement ; ligne de niveau si $H$ ne dépend pas de $t$.",
+  "fiche": "analytique-hamilton",
+  "alt": "La dérivée de q par rapport au temps égale la dérivée partielle de H par rapport à p ; la dérivée de p par rapport au temps égale moins la dérivée partielle de H par rapport à q.",
+  "source": {
+   "sorte": "equation",
+   "credit": "William Rowan Hamilton, 1833",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-particule-chargee",
+  "theme": "Mathématiques",
+  "titre": "Une charge et son potentiel vecteur",
+  "equation": "\\frac{\\dd}{\\dd t}\\left(m\\,\\vv v+q\\,\\vv A\\right)=q\\,\\grad\\left(\\vv v\\cdot\\vv A-V\\right)",
+  "texte": "Dans un champ magnétique, une charge porte plus que son élan $m\\vv v$ : le potentiel vecteur lui ajoute $q\\vv A$. La mécanique quantique garde cette somme. Développée, l’équation redonne la force de Lorentz. Parmi d’autres charges, chacune a la sienne, et $\\vv A$ et $V$ comptent les champs de toutes les autres.",
+  "conditions": "$m$ masse, en $\\mathrm{kg}$ ; $q$ charge, en $\\mathrm C$ ; $\\vv v$ vitesse, en $\\mathrm{m\\cdot s^{-1}}$, petite devant celle de la lumière ; $\\vv A$ potentiel vecteur, en $\\mathrm{T\\cdot m}$, et $V$ potentiel électrique, en $\\mathrm V$, pris là où est la charge : $\\vv B=\\rot\\vv A$, $\\vv E=-\\grad V-\\frac{\\dpar\\vv A}{\\dpar t}$. Gradient pris à $\\vv v$ fixé. $\\vv p=m\\vv v+q\\vv A$ est l’impulsion.",
+  "fiche": "analytique-hamiltoniens",
+  "alt": "La dérivée par rapport au temps de m v plus q A égale q fois le gradient de v scalaire A moins V.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Mécanique de Hamilton, 1833 ; force : Hendrik Lorentz, 1895",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-stokes-general",
+  "theme": "Mathématiques",
+  "titre": "Théorème de Stokes, cas général",
+  "equation": "\\int_{\\dpar\\Omega}\\omega=\\int_\\Omega\\dd\\omega",
+  "texte": "Faire le bilan au bord, c’est additionner les variations du dedans. Cette seule ligne contient le lien entre intégrale et primitive, la formule de Green-Riemann, le théorème de Stokes et celui de Green-Ostrogradski : seul change le nombre de dimensions. Élie Cartan lui donne cette forme en 1945.",
+  "conditions": "$\\Omega$ domaine à $n$ dimensions, borné et orienté ; $\\dpar\\Omega$ son bord, orienté vers l’extérieur ; $\\omega$ forme différentielle de degré $n-1$, à dérivées continues : ce qu’on intègre sur une ligne, une surface… ; $\\dd\\omega$ sa différentielle, de degré $n$. Même unité des deux côtés. Pour $n=1$ : $f(b)-f(a)=\\int_a^bf'(x)\\,\\dd x$.",
+  "fiche": "analyse-vectorielle-stokes",
+  "alt": "L’intégrale de oméga sur le bord de grand oméga égale l’intégrale de d oméga sur grand oméga.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Kelvin, lettre à George Stokes, 1850 ; Hermann Hankel, 1861 ; Élie Cartan, 1945",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-integrale-de-chemin",
+  "theme": "Mathématiques",
+  "titre": "Intégrale de chemin de Feynman",
+  "equation": "K(a\\to b)=\\int\\e^{\\,\\ii\\,S[x(t)]/\\hbar}\\;\\mathcal Dx(t)",
+  "texte": "Pour aller de $a$ à $b$, une particule quantique essaie tous les chemins à la fois. Chacun compte pour une flèche de même longueur, tournée d’un angle $\\frac S\\hbar$. Près du chemin de la mécanique classique, les flèches s’alignent et s’ajoutent ; ailleurs, elles s’annulent, comme des ondes. Richard Feynman, 1948.",
+  "conditions": "$a$, $b$ : départ et arrivée, lieu et instant ; $K$ amplitude de probabilité, en $\\mathrm{m^{-1}}$ sur une droite ; $x(t)$ un chemin quelconque de $a$ à $b$ ; $S=\\int L\\,\\dd t$ son action, en $\\mathrm{J\\cdot s}$, où $L$ est l’énergie cinétique moins la potentielle ; $\\hbar$ constante de Planck réduite ; $\\mathcal Dx$ : somme sur tous les chemins, limite de chemins en ligne brisée.",
+  "fiche": "mq-propagateur",
+  "alt": "K de a vers b égale l’intégrale, sur tous les chemins x de t, de exponentielle de i sur h barre fois l’action S du chemin.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Richard Feynman, 1948, d’après une idée de Paul Dirac, 1933",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-lugiato-lefever",
+  "theme": "Optique",
+  "titre": "Équation de Lugiato-Lefever",
+  "equation": "\\begin{aligned}{}&\\frac{\\dpar E}{\\dpar t}=-(1+\\ii\\Delta)\\,E\\\\&\\hskip7em +\\,\\ii\\,\\abs E^2E+\\ii\\,\\frac{\\dpar^2E}{\\dpar x^2}+E_0\\end{aligned}",
+  "texte": "La lumière tourne dans un petit anneau de verre. Elle s’affaiblit, change l’indice du verre, s’étale ; le laser $E_0$ recharge l’anneau. Quand tout se compense, une impulsion tourne sans fin, et il sort un peigne de couleurs, à intervalles réguliers. Équation écrite en 1987, vingt ans avant ces peignes.",
+  "conditions": "$E$ champ dans l’anneau, $E_0$ champ du laser d’entrée ; $\\Delta$ écart à la résonance, compté en demi-largeurs, positif quand le laser est sous la résonance ; $t$ temps, compté en durées de vie du champ ; $x$ position le long de l’anneau. Grandeurs réduites, sans dimension. Peu de pertes par tour, dispersion anormale. Champ en $\\e^{-\\ii\\omega t}$.",
+  "fiche": "nls-soliton",
+  "alt": "La dérivée de E par rapport au temps égale moins un plus i delta, fois E, plus i module de E au carré fois E, plus i fois la dérivée seconde de E par rapport à x, plus E zéro.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Luigi Lugiato et René Lefever, 1987",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-pearcey",
+  "theme": "Optique",
+  "titre": "Intégrale de Pearcey",
+  "equation": "P(x,y)=\\int_{-\\infty}^{+\\infty}\\e^{\\ii\\left(t^4+x\\,t^2+y\\,t\\right)}\\,\\dd t",
+  "texte": "Au fond d’une tasse au soleil, la lumière dessine une pointe brillante. Les rayons y prévoient un éclat infini ; cette intégrale donne le vrai, fini : elle additionne toutes les ondes, chacune avec sa phase. Des franges naissent alors autour de la pointe. Trevor Pearcey, 1946.",
+  "conditions": "$x$ position le long de l’axe de la pointe, $y$ en travers ; $t$ repère le point de l’onde d’où part chaque contribution, dont la phase est $t^4+xt^2+yt$. Grandeurs réduites, sans dimension ; $\\abs P^2$ est proportionnel à l’éclairement. Bord brillant selon les rayons : $8x^3+27y^2=0$, pointe en $(0,0)$. Petits angles, lumière d’une seule couleur.",
+  "fiche": "optique-caustique",
+  "alt": "P de x, y égale l’intégrale de moins l’infini à plus l’infini de exponentielle de i fois t puissance quatre, plus x t carré, plus y t, d t.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Trevor Pearcey, 1946",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-wigner",
+  "theme": "Mathématiques",
+  "titre": "Fonction de Wigner",
+  "equation": "\\begin{aligned}{}&W(x,p)=\\frac1{\\pi\\hbar}\\int_{-\\infty}^{+\\infty}\\e^{2\\ii py/\\hbar}\\\\&\\hskip7em \\times\\,\\psi^*(x+y)\\,\\psi(x-y)\\;\\dd y\\end{aligned}",
+  "texte": "La carte d’un objet quantique : position en largeur, impulsion en hauteur. Vue de côté, elle donne de vraies probabilités ; mais elle est parfois négative, ce qu’aucune probabilité ne fait. Chat de Schrödinger (voir l’image) : deux taches, et entre elles des rides de signes alternés. Eugene Wigner, 1932.",
+  "conditions": "$\\psi$ fonction d’onde, en $\\mathrm{m^{-1/2}}$, $\\psi^*$ sa conjuguée ; $x$ position et $y$ décalage, en $\\mathrm m$ ; $p$ impulsion, en $\\mathrm{kg\\cdot m\\cdot s^{-1}}$ ; $W$, en $\\mathrm{J^{-1}\\cdot s^{-1}}$ ; $\\hbar$ constante de Planck réduite. Une dimension, état pur. $\\int W\\,\\dd p=\\abs{\\psi(x)}^2$ ; $\\int W\\,\\dd x$ est la densité de probabilité de $p$ ; $\\abs W\\leq\\frac1{\\pi\\hbar}$.",
+  "fiche": "mq-coherent",
+  "alt": "W de x, p égale un sur pi h barre fois l’intégrale sur y de exponentielle de deux i p y sur h barre, fois psi conjugué de x plus y, fois psi de x moins y.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Eugene Wigner, 1932",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-feigenbaum-cvitanovic",
+  "theme": "Mathématiques",
+  "titre": "Équation de Feigenbaum-Cvitanović",
+  "equation": "g(x)=-\\alpha\\;g\\left(g\\left(\\frac x\\alpha\\right)\\right)",
+  "texte": "Appliquer $g$ deux fois, agrandir, retourner : on retrouve $g$. La courbe se contient elle-même. Quand une suite double sa période, encore et encore, jusqu’au chaos, c’est toujours cette courbe qui apparaît, et le même nombre $\\alpha\\approx2{,}5029$, quelle que soit la suite de départ. Image : La route vers le chaos.",
+  "conditions": "$g$ fonction paire, avec $g(0)=1$ et un sommet arrondi, comme une parabole ; $x$ sans unité ; $\\alpha=-\\frac1{g(1)}\\approx2{,}5029$, seconde constante de Feigenbaum. Vaut pour les suites $u_{n+1}=f(u_n)$ où $f$ a un seul maximum, parabolique, au réglage précis où commence le chaos : $\\lambda\\approx3{,}5699$ pour $f(u)=\\lambda\\,u\\,(1-u)$.",
+  "fiche": "nonlineaire-suite-logistique",
+  "alt": "g de x égale moins alpha fois g de g de x sur alpha.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Predrag Cvitanović et Mitchell Feigenbaum, publiée en 1978",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-quatre-cercles-de-descartes",
+  "theme": "Mathématiques",
+  "titre": "Les quatre cercles de Descartes",
+  "equation": "\\left(\\sum_{i=1}^4\\frac1{r_i}\\right)^{\\!2}=2\\,\\sum_{i=1}^4\\frac1{r_i^2}",
+  "texte": "Quatre cercles se touchent deux à deux. Trois rayons fixent le quatrième, et il y a deux réponses : un petit cercle dans le creux, et un grand, souvent tout autour. En recommençant dans chaque vide, on remplit un disque de cercles sans fin. Descartes l’écrit en 1643 à Élisabeth de Bohême. Image : Baderne d’Apollonius.",
+  "conditions": "$r_i$ rayons, tous dans la même unité ; quatre cercles tangents deux à deux, en six points distincts. Signe : $r_i>0$ si les cercles se touchent par l’extérieur, $r_i<0$ pour celui qui contient les autres ; $\\frac1{r_i}=0$ pour une droite. Rayons $1$, $2$, $3$ : le quatrième vaut $\\frac6{23}$, ou $-6$, le grand cercle autour.",
+  "fiche": "plan-deux-cercles",
+  "alt": "Le carré de la somme des quatre inverses des rayons égale deux fois la somme des carrés de ces inverses.",
+  "source": {
+   "sorte": "equation",
+   "credit": "René Descartes, 1643 ; retrouvée par Jakob Steiner, 1826, et Frederick Soddy, 1936",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-harper",
+  "theme": "Mathématiques",
+  "titre": "Équation de Harper",
+  "equation": "\\psi_{n+1}+\\psi_{n-1}+2\\cos(2\\pi n\\alpha+\\nu)\\,\\psi_n=E\\psi_n",
+  "texte": "Un électron saute de case en case dans un cristal, sous un champ magnétique. Les énergies permises forment $q$ bandes si $\\alpha=\\frac pq$, une poussière de points si $\\alpha$ n’est pas une fraction. Tracées pour tous les $\\alpha$, elles dessinent un papillon, le Papillon de Hofstadter (1976) : voir l’image.",
+  "conditions": "$\\psi_n$ amplitude de l’électron sur la colonne $n$ du réseau carré ; $E$ énergie divisée par l’énergie de saut, entre $-4$ et $4$ ; $\\alpha$ flux magnétique à travers une maille, divisé par $\\frac he$ ; $\\nu$ phase, fixée par l’impulsion le long des colonnes. Tout est sans unité. Une seule bande, électrons sans interaction. Pour $q$ pair, deux bandes se touchent en $E=0$.",
+  "fiche": "semi-hall-quantique",
+  "alt": "Psi n plus un, plus psi n moins un, plus deux cosinus de deux pi n alpha plus nu, fois psi n, égale E psi n.",
+  "source": {
+   "sorte": "equation",
+   "credit": "P. G. Harper, 1955, élève de Rudolf Peierls",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-kuramoto",
+  "theme": "Mathématiques",
+  "titre": "Modèle de Kuramoto",
+  "equation": "\\frac{\\dd\\theta_i}{\\dd t}=\\omega_i+\\frac KN\\,\\sum_{j=1}^N\\sin(\\theta_j-\\theta_i)",
+  "texte": "Des horloges inégales qui s’écoutent. Chacune bat à son rythme $\\omega_i$, et se laisse tirer vers les autres, d’autant plus que $K$ est grand. Sous un seuil, chacune reste seule ; au-dessus, un groupe se met à battre ensemble. Yoshiki Kuramoto, Japon, 1975 ; on s’en sert, entre autres, pour des neurones.",
+  "conditions": "$\\theta_i$ phase de l’horloge $i$, en $\\mathrm{rad}$ ; $\\omega_i$ sa pulsation propre et $K$ couplage, en $\\mathrm{rad\\cdot s^{-1}}$ ; $N$ nombre d’horloges ; $t$ temps, en $\\mathrm s$. Toutes agissent sur toutes, également. Seuil pour $N$ grand : $K_c=\\frac2{\\pi\\,g(\\bar\\omega)}$, où $g$ est la densité des $\\omega_i$, symétrique, à une seule bosse au centre $\\bar\\omega$.",
+  "fiche": "oscillateurs-couples",
+  "alt": "La dérivée de thêta i par rapport au temps égale oméga i plus K sur N fois la somme sur j du sinus de thêta j moins thêta i.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Yoshiki Kuramoto, 1975",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-entropie-d-un-trou-noir",
+  "theme": "Mathématiques",
+  "titre": "Entropie d’un trou noir",
+  "equation": "S=\\frac{k_{\\mathrm B}\\,c^3\\,\\mathcal A}{4\\,G\\,\\hbar}",
+  "texte": "Le désordre d’un trou noir se lit sur sa surface, pas dans son volume. Chaleur ($k_{\\mathrm B}$), relativité ($c$), gravitation ($G$) et quantique ($\\hbar$) tiennent dans une fraction. Pour la masse du Soleil : $10^{77}\\,k_{\\mathrm B}$. Jacob Bekenstein l’imagine en 1972 ; Stephen Hawking fixe le quart en 1974.",
+  "conditions": "$S$ entropie, en $\\mathrm{J\\cdot K^{-1}}$ ; $\\mathcal A$ aire de l’horizon, en $\\mathrm{m^2}$ : $16\\pi\\left(\\frac{GM}{c^2}\\right)^2$ pour une masse $M$, en $\\mathrm{kg}$, sans rotation ; $k_{\\mathrm B}$ constante de Boltzmann, $c$ vitesse de la lumière, $G$ constante de gravitation, $\\hbar$ constante de Planck réduite. Trou noir bien plus grand que $10^{-35}\\ \\mathrm m$. Jamais mesurée.",
+  "fiche": "relativite-generale-hawking",
+  "alt": "S égale k B c au cube fois l’aire A, sur quatre G h barre.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Jacob Bekenstein, 1972 ; Stephen Hawking, 1974",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-miroir-de-zeta",
+  "theme": "Mathématiques",
+  "titre": "Le miroir de la fonction zêta",
+  "equation": "\\begin{aligned}{}&\\pi^{-\\frac s2}\\;\\Gamma\\left(\\frac s2\\right)\\zeta(s)=\\\\&\\hskip6.5em \\pi^{-\\frac{1-s}2}\\;\\Gamma\\left(\\frac{1-s}2\\right)\\zeta(1-s)\\end{aligned}",
+  "texte": "Zêta, habillée de deux facteurs, est la même en $s$ et en $1-s$. La somme $1+\\frac1{2^s}+\\frac1{3^s}+\\cdots$ ne vaut que d’un côté du plan complexe ; ce miroir donne l’autre. Selon l’hypothèse de Riemann, les zéros liés aux nombres premiers sont tous sur l’axe, $\\mathrm{Re}\\,s=\\frac12$.",
+  "conditions": "$s$ nombre complexe, sauf $0$ et $1$ ; $\\zeta(s)=\\sum_{n\\geq1}\\frac1{n^s}$ pour $\\mathrm{Re}\\,s>1$, prolongée ensuite au plan ; $\\Gamma$ fonction gamma, qui prolonge la factorielle : $\\Gamma(n)=(n-1)!$. Zéros en $s=-2$, $-4$, $-6$… à part. Miroir : $s\\mapsto1-s$ suivi de la conjugaison garde l’axe et échange ses deux côtés.",
+  "fiche": "serie-fonctions-zeta",
+  "alt": "Pi puissance moins s sur deux, gamma de s sur deux, zêta de s, égale pi puissance moins un moins s sur deux, gamma de un moins s sur deux, zêta de un moins s.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Bernhard Riemann, 1859",
+   "licence": "",
+   "lien": "",
+   "modification": ""
+  }
+ },
+ {
+  "id": "equation-jarzynski",
+  "theme": "Mathématiques",
+  "titre": "Égalité de Jarzynski",
+  "equation": "\\left\\langle\\e^{-W/k_{\\mathrm B}T}\\right\\rangle=\\e^{-\\Delta F/k_{\\mathrm B}T}",
+  "texte": "Étirer une molécule demande un travail $W$, différent à chaque essai : la chaleur la secoue. En moyenne, il dépasse le minimum $\\Delta F$, surtout si l’on va vite. Pourtant la moyenne des exponentielles tombe juste, même pour le geste le plus brutal. Christopher Jarzynski, 1997 ; vérifiée par l’expérience en 2002.",
+  "conditions": "$W$ travail fourni lors d’un essai, en $\\mathrm J$ ; $\\langle\\ \\rangle$ moyenne sur beaucoup d’essais, tous faits de la même façon ; $\\Delta F$ différence d’énergie libre entre les deux réglages, à la température $T$, en $\\mathrm J$ ; $T$, en $\\mathrm K$ ; $k_{\\mathrm B}$ constante de Boltzmann. Départ à l’équilibre à $T$ ; l’arrivée peut en être loin. D’où $\\langle W\\rangle\\geq\\Delta F$.",
+  "fiche": "thermo-identites",
+  "alt": "La moyenne de exponentielle de moins W sur k B T égale exponentielle de moins delta F sur k B T.",
+  "source": {
+   "sorte": "equation",
+   "credit": "Christopher Jarzynski, 1997",
    "licence": "",
    "lien": "",
    "modification": ""
