@@ -88,8 +88,10 @@
 \NewDocumentCommand{\dessin}{O{\linewidth}m}{ \fiche_vider: \bool_if:NF \l_fiche_mesure_bool { \int_gincr:N \g_fiche_dessins_int \tl_gput_right:Nn \g_fiche_dessins_tl { \MettreDessin{#1}{#2} } } } \int_new:N \g_fiche_dessins_int \int_new:N \l_fiche_rangee_int
 % un graphe, un dessin : dans la colonne ils s'empilent ; dessous, deux ou trois tiennent sur une ligne, quatre en font deux
 \cs_new_protected:Npn \fiche_zero_dessin: { \tl_gclear:N \g_fiche_dessins_tl \int_gzero:N \g_fiche_dessins_int }
+% le plus large des dessins de la fiche : quatre petits tiennent sur une ligne
+\dim_new:N \g_fiche_large_dim \cs_new_protected:Npn \fiche_plus_large: { \dim_gzero:N \g_fiche_large_dim \group_begin: \RenewDocumentCommand{\MettreDessin}{mm}{ \hbox_set:Nn \l_tmpa_box { \fiche_dessin:n {##2} } \dim_gset:Nn \g_fiche_large_dim { \dim_max:nn { \g_fiche_large_dim } { \box_wd:N \l_tmpa_box } } } \tl_use:N \g_fiche_dessins_tl \group_end: }
 \cs_new_protected:Npn \fiche_dessins_dessous: { \int_compare:nNnTF { \g_fiche_dessins_int } < { 2 } { \tl_use:N \g_fiche_dessins_tl }
-  { \int_set:Nn \l_fiche_rangee_int { \int_case:nnF { \g_fiche_dessins_int } { {2}{2} {4}{2} } {3} } \par\noindent{\centering\tl_use:N \g_fiche_dessins_tl\par}\vspace{3pt} } }
+  { \int_set:Nn \l_fiche_rangee_int { \int_case:nnF { \g_fiche_dessins_int } { {2}{2} {4}{2} } {3} } \int_compare:nNnT { \g_fiche_dessins_int } = {4} { \fiche_plus_large: \dim_compare:nNnT { \g_fiche_large_dim } < { .235\linewidth } { \int_set:Nn \l_fiche_rangee_int {4} } } \par\noindent{\centering\tl_use:N \g_fiche_dessins_tl\par}\vspace{3pt} } }
 % dessins déjà compilés par outils/compiler.py : \dessinfait{nom}{fichier}{page}{gauche du cadre}{largeur du cadre, 0 sans graphe}, en pt ; 12 pt de marge autour, retirés sans couper ce qui dépasse
 \NewDocumentCommand{\dessinfait}{mmmmm}{ \expandafter\gdef\csname dessin@#1\endcsname{\includegraphics[page=#3,trim=12pt~12pt~12pt~12pt]{#2}} \expandafter\gdef\csname gauche@#1\endcsname{#4} \expandafter\gdef\csname cadre@#1\endcsname{#5} }
 \cs_new_protected:Npn \fiche_dessin:n #1 { \ifcsname dessin@#1\endcsname\csname dessin@#1\endcsname\else\input{Figures/#1}\fi }

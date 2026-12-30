@@ -53,7 +53,7 @@ def dessins(fichiers=None):
         a_faire = [n for n in noms if index.get(n, [0])[0] != cles[n] or index[n][1] not in ici]
         with ThreadPoolExecutor(2) as ex:
             for fait in ex.map(paquet, [a_faire[i:i + 40] for i in range(0, len(a_faire), 40)]): index.update(fait); (D / "index.tmp").write_text(json.dumps(index, ensure_ascii=False)); (D / "index.tmp").rename(f)
-    seul = lambda m: m if m[3] and m[0] - m[2] - m[3] <= .12 * m[3] and m[2] <= .4 * m[3] else [m[0], m[1], 0, 0]  # beaucoup de texte à côté du cadre : le dessin compte pour sa largeur entière, sinon il sort de la page
+    seul = lambda m: m if m[3] >= 90 and m[0] - m[2] - m[3] <= .12 * m[3] and m[2] <= .4 * m[3] else [m[0], m[1], 0, 0]  # sous 3 cm, un petit cadre garde sa taille ; beaucoup de texte à côté du cadre : le dessin compte pour sa largeur entière, sinon il sort de la page
     return [f"\\dessinfait{{{n}}}{{aux/dessins/{index[n][1]}}}{{{index[n][2]}}}{{{seul(index[n][3])[2]}}}{{{seul(index[n][3])[3]}}}" for n in noms if index.get(n, [0])[0] == cles[n]]
 def images_chapitres():
     """L'image calculée de chaque chapitre, posée sur un rectangle d'or noir, et ses quelques lignes (Images/chapitres/chapitres.json) ; rend les lignes \\imagechapitre{chapitre}{fichier}{ce que l'on voit}{un peu d'histoire}."""
