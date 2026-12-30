@@ -8,7 +8,7 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 
 - **4 123 fiches**, 12 304 formules, 2 312 dessins : la formule, quand elle est vraie, à quoi elle ressemble. Une fiche, un écran.
 - **Un concours** à composer : matières, chapitres, niveau. À la fin, une note, une école, et des khôlleurs qui n'ont pas été recrutés pour leur gentillesse. Prototype : 756 exercices, quinze chapitres, dont sept d'optique.
-- **Une image ou une équation par jour**, à l'ouverture : optique, maths, physique. 154 images, presque toutes calculées par les programmes de [`sheets/outils/images`](sheets/outils/images), et 36 équations. Sous chaque image calculée, les équations et les réglages pour la refaire ; les modes d'un laser ou d'une fibre se voient aussi en champ et en phase. Une image s'enregistre dans le téléphone. Le thème se choisit, et cela se coupe.
+- **Une image ou une équation par jour**, à l'ouverture : optique, maths, physique. 172 images, presque toutes calculées par les programmes de [`sheets/outils/images`](sheets/outils/images), et 54 équations. Sous chaque image calculée, les équations et les réglages pour la refaire ; les modes d'un laser ou d'une fibre se voient aussi en champ et en phase. Une image s'enregistre dans le téléphone. Le thème se choisit, et cela se coupe.
 - **Pour les profs et les khôlleurs** : des questions de cours tirées au sort, par niveau et par chapitre, à imprimer avec leur corrigé.
 - **Une analyse** : les erreurs, les points faibles, et de quoi les reprendre. Tout reste sur le téléphone.
 - **Un livre** : les mêmes fiches en PDF, classées par matière puis par niveau, avec sommaire et index. À télécharger dans [Releases](https://github.com/luyi-louis/mordicus/releases), avec l'application.
@@ -61,6 +61,6 @@ Mordicus a été monté avec des agents de code, selon un manuel que j'ai écrit
 
 L'application, les fiches, le livre et les dessins sont sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
 
-Exception : 12 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et sous chaque image dans l'application.
+Exception : 10 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et sous chaque image dans l'application.
 
 Les écoles citées par le concours le sont pour rire ; aucune n'est liée à ce projet.
