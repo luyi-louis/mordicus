@@ -16,7 +16,7 @@
 \input{Settings/1_Dessins}\input{Settings/Notations}
 \setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}\setlist{nosep,leftmargin=1.2em}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.6pt}
-\renewcommand{\headrulewidth}{0.4pt}\fancyfoot[C]{\thepage}\fancyfoot[L]{\scriptsize\color{black!55}$\ell$ouis, Apache 2.0}
+\renewcommand{\headrulewidth}{0.4pt}\fancyfoot[C]{\thepage}\fancyfoot[L]{\scriptsize\color{black!55}$\ell$ouis}
 \ExplSyntaxOn
 \tl_new:N \g_fiche_matiere_tl \tl_new:N \g_fiche_dessins_tl \tl_new:N \g_fiche_notes_tl \dim_new:N \l_fiche_corps_dim \bool_new:N \l_fiche_dessin_bool \bool_new:N \g_fiche_rang_bool \box_new:N \l_fiche_boite_box \dim_new:N \l_fiche_place_dim \tl_new:N \g_fiche_rubrique_tl
 \cs_new_protected:Npn \fiche_sous_tableau: { \bool_if:NT \g_fiche_rang_bool { \par\vspace{3pt} \bool_gset_false:N \g_fiche_rang_bool } } % texte sous un tableau
