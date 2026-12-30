@@ -2,26 +2,27 @@
 """Compute the pictures of waves, lasers and motion of the picture of the day: Images/<id>.webp.
 
 Usage:  python3 -B outils/images/dynamique.py [--out DIR] [id ...]     compute (every picture by default)
+        python3 -B outils/images/dynamique.py --large [id ...]         the double size, Images/grand/, for the pictures in LARGE
         python3 -B outils/images/dynamique.py --check [id ...]         convergence and invariants, nothing written
         python3 -B outils/images/dynamique.py --list
 
-Needs numpy, scipy, Pillow, matplotlib (colour maps only) and a C compiler named cc: the loops that numpy cannot
-vectorise are C text, next to the picture they serve, compiled once a run into a temporary folder.
+Needs numpy, scipy, Pillow and a C compiler named cc: the loops that numpy cannot vectorise are C text, next to the picture
+they serve, compiled once a run into a temporary folder.
 Every picture is computed from its equation; the captions are in Images/dynamique.json.
-Colour: lightness carries the information; the maps are monotone in lightness, or cyclic for a phase."""
+Colour: light on pure black (style.py); lightness carries the information, in gradients monotone in lightness."""
 # SPDX-License-Identifier: Apache-2.0
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "2")
-import ctypes, io, math, subprocess, sys, tempfile, time
+import ctypes, math, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
-from PIL import Image
 from scipy import fft as sfft, linalg, ndimage, special
-import matplotlib
+import style
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "Images"
 PICTURES, CHECKS = {}, {}
+LARGE = ("chat-de-schrodinger", "trois-corps-en-huit")     # drawn with style.Canvas: the double size is computed too
 W, H = 1080, 720
 CORES = 2
 
@@ -43,26 +44,6 @@ _C = [r"""
 #include <stdint.h>
 #define PI 3.14159265358979323846
 #define L 16                                              /* lanes integrated together */
-
-/* Segments of light added to a picture: half-width in pixels, soft edge of one pixel; peak: keep the brightest. */
-void segments(long n, const double *x0, const double *y0, const double *x1, const double *y1, const float *v,
-              double half, int peak, int w, int h, float *out) {
-    double r = half + 1;
-    for (long k = 0; k < n; k++) {
-        double ax = x0[k], ay = y0[k], bx = x1[k] - ax, by = y1[k] - ay, l2 = bx * bx + by * by;
-        int i0 = fmax(0, floor(fmin(ax, x1[k]) - r)), i1 = fmin(w - 1, ceil(fmax(ax, x1[k]) + r));
-        int j0 = fmax(0, floor(fmin(ay, y1[k]) - r)), j1 = fmin(h - 1, ceil(fmax(ay, y1[k]) + r));
-        for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
-            double px = i + .5 - ax, py = j + .5 - ay, t = l2 > 0 ? (px * bx + py * by) / l2 : 0;
-            if (!peak && (t < 0 || t >= 1) && l2 > 0) continue;       /* added light: no double count at the joints */
-            t = t < 0 ? 0 : t > 1 ? 1 : t;
-            double d = hypot(px - t * bx, py - t * by), a = half + .5 - d;
-            if (a <= 0) continue;
-            float q = v[k] * (a > 1 ? 1 : a), *o = out + (long)j * w + i;
-            if (peak) { if (q > *o) *o = q; } else *o += q;
-        }
-    }
-}
 """]
 _LIB = None
 
@@ -96,34 +77,17 @@ def call(name, *args):
     return getattr(_LIB, name)(*conv)
 
 
-# ---------------------------------------------------------------- colour and files
+# ---------------------------------------------------------------- colour
 CUSTOM = {   # monotone in lightness, but the last one, cyclic
-    "ocean": "#03060f #0a1f3d #12406b #1f6a94 #4c9bb8 #9cc9d6 #f2f7f5",
-    "braise": "#050308 #2a0a1e #6a1423 #b23a1e #e8842a #f8c763 #fff6d8",
-    "froid": "#0a0c12 #0d2745 #15497c #3079b8 #74b0dd #d5eaf8",
-    "chaud": "#0a0c12 #391a10 #7d3510 #c4661a #eda84a #fdeccb",
-    "nuit": "#05060c #11162c #28305a #4d5590 #8689bd #c3c4e0 #fbf8f2",
+    "froid": "#000000 #0d2745 #15497c #3079b8 #74b0dd #d5eaf8",
+    "chaud": "#000000 #391a10 #7d3510 #c4661a #eda84a #fdeccb",
     "phase": "#24508f #6fa9dc #f4ecd8 #f0a24c #a43c22 #4a2a52 #24508f",
 }
 
 
 def colour(t, name):
-    """Map t in [0, 1] to sRGB floats, with linear interpolation between the entries of the map."""
-    if name in CUSTOM:
-        stops = np.array([[int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)] for c in CUSTOM[name].split()])
-    else:
-        stops = matplotlib.colormaps[name](np.linspace(0, 1, 256))[:, :3]
-    x = np.clip(np.nan_to_num(np.asarray(t, dtype=np.float32)), 0, 1) * (len(stops) - 1)
-    i = np.minimum(x.astype(np.int32), len(stops) - 2)
-    f = (x - i)[..., None]
-    s = stops.astype(np.float32)
-    return s[i] * (1 - f) + s[i + 1] * f
-
-
-def signed(t):
-    """A signed quantity from -1 to 1: lightness gives its size, dark at zero, blue under it, amber above it."""
-    t = np.asarray(t, np.float32)
-    return np.where(t[..., None] < 0, colour(-t, "froid"), colour(t, "chaud"))
+    """Map t in [0, 1] to sRGB floats, with linear interpolation between the entries of a map of CUSTOM."""
+    return style.shade(t, CUSTOM[name])
 
 
 def wheel(z, top=None, power=.6):
@@ -140,44 +104,15 @@ def shrink(a, k):
     return a.reshape(h // k, k, w // k, k, *a.shape[2:]).mean(axis=(1, 3))
 
 
+def halve(rgb):
+    """Mean over 2 x 2 pixels, in linear light: thin curves keep their brightness."""
+    return style.srgb(shrink(style.linear(rgb), 2))
+
+
 def enlarge(a, w, h):
     """Bicubic enlargement of a smooth field sampled at pixel centres."""
     y = (np.arange(h) + .5) * a.shape[0] / h - .5; x = (np.arange(w) + .5) * a.shape[1] / w - .5
     return ndimage.map_coordinates(a, np.meshgrid(y, x, indexing="ij"), order=3, mode="nearest").astype(np.float32)
-
-
-def lines(x, y, w, h, half=.7, value=1.0, peak=False):
-    """One polyline, NaN lifts the pen: brightness added, or the brightest kept with peak=True."""
-    x, y = np.asarray(x, float), np.asarray(y, float)
-    val = np.broadcast_to(np.asarray(value, np.float32), x.shape)
-    ok = np.isfinite(x[:-1] + x[1:] + y[:-1] + y[1:])
-    buf = np.zeros((h, w), np.float32)
-    call("segments", ("l", int(ok.sum())), *(np.ascontiguousarray(a[ok]) for a in (x[:-1], y[:-1], x[1:], y[1:])),
-         np.ascontiguousarray(val[:-1][ok]), float(half), int(peak), w, h, buf)
-    return buf
-
-
-def save(name, rgb, folder, limit=130_000):
-    """Write the WebP at the best quality under the size limit; under quality 60 the picture is made smaller instead."""
-    img = Image.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8))
-    for width in (img.width, 1000, 900, 800, 720):
-        if width > img.width:
-            continue
-        im = img if width == img.width else img.resize((width, round(img.height * width / img.width)), Image.LANCZOS)
-        lo, hi, best = 60, 92, None
-        while lo <= hi:
-            q = (lo + hi) // 2
-            b = io.BytesIO()
-            im.save(b, "WEBP", quality=q, method=6)
-            if b.tell() <= limit:
-                best, lo = (q, b.getvalue()), q + 1
-            else:
-                hi = q - 1
-        if best:
-            folder.mkdir(parents=True, exist_ok=True)
-            (folder / f"{name}.webp").write_bytes(best[1])
-            return f"{im.width} x {im.height}, quality {best[0]}, {len(best[1]) / 1000:.0f} kB"
-    raise SystemExit(f"{name}: too heavy at every width")
 
 
 # ---------------------------------------------------------------- the hydrogen atom, in atomic units
@@ -272,9 +207,11 @@ def rose_wave(X, Y, step=.25):
 
 @picture("rosace-de-l-hydrogene")
 def rose():
-    X, Y = plane(W, 1000, 1420.)
-    z = rose_wave(X, Y) * np.sqrt(np.hypot(X, Y))
-    return wheel(z, np.abs(z).max() * .6, .85)
+    """The real part of the wave at one instant: rose where positive, lilac where negative, black at zero."""
+    X, Y = plane(W * style.SCALE, 1000 * style.SCALE, 1420.)
+    z = -rose_wave(X, Y) * np.sqrt(np.hypot(X, Y))                             # the sign of the whole wave is free: the pale petals are rose
+    f = z.real / (.8 * np.abs(z).max())
+    return style.signed(np.sign(f) * np.abs(f) ** .85, "rose-lilas")
 
 
 def parabolic(n1, n2, m, xi, eta):
@@ -286,13 +223,14 @@ def parabolic(n1, n2, m, xi, eta):
 
 @picture("etat-de-stark")
 def stark_state():
+    """The wave across a plane that holds the field: rose where positive, lilac where negative, black at zero."""
     n1, n2, m = 13, 4, 0
     n = n1 + n2 + m + 1
-    X, Y = plane(2 * W, 1960, 4.8 * n * n, cx=.8 * n * n)
+    X, Y = plane(2 * W, 2 * W, 4.8 * n * n, cx=.62 * n * n)
     r = np.hypot(X, Y)
     psi = parabolic(n1, n2, m, r + X, r - X) * np.sqrt(np.abs(Y))
-    psi /= np.sqrt(np.mean(psi ** 2)) * 3.6
-    return shrink(signed(np.sign(psi) * np.minimum(np.abs(psi), 1) ** .7), 2)
+    psi /= np.abs(psi).max()                                                   # no clipping: a gradient up to the brightest point
+    return halve(style.signed(np.sign(psi) * np.abs(psi) ** .6, "rose-lilas"))
 
 
 # ---------------------------------------------------------------- semiconductor laser under optical injection
@@ -415,16 +353,16 @@ def injection(k, w, dt=.1, skip=500., keep=700., a=INJ_A):
 
 @picture("laser-injecte-bifurcations")
 def injected_bifurcations():
+    """Maxima (orange) and minima (blue) of the intensity, column by column: brightness for their number."""
     high, low = np.zeros((2 * H, W), np.float32), np.zeros((2 * H, W), np.float32)
     call("injection_extrema", W, 2 * H, 1.32, 1.2, INJ_A, INJ_B, INJ_G, .05, 20000, 100000, -.09, 3.05, 16, high, low)
     tone = lambda a: np.clip(np.log1p(ndimage.gaussian_filter(a, (1.1, .5)) / 5) / np.log1p(1000 / 5), 0, 1) ** .85
-    rgb = colour(tone(high), "chaud") + colour(tone(low), "froid") - colour(0., "froid")
-    return shrink(np.repeat(rgb, 2, 1), 2)
+    return shrink(np.repeat(colour(tone(high), "chaud") + colour(tone(low), "froid"), 2, 1), 2)
 
 
 @picture("laser-injecte-regimes")
 def injected_map():
-    """One run a pixel, then three more where the neighbours differ: edges and chaos."""
+    """A map of the regimes. One run a pixel, then three more where the neighbours differ: edges and chaos."""
     dk, do = 1.33 / W, 4.4 / H
     k, o = np.meshgrid(.03 + (np.arange(W) + .25) * dk, 2.35 - (np.arange(H) + .25) * do)
     rgb = regime_colour(k, o)
@@ -436,15 +374,15 @@ def injected_map():
 
 
 def regime_colour(k, o):
+    """Locked: green, darker where the laser comes back faster to its steady state. Free: violet, lighter for a wider swing of the
+    intensity, then pink to white for chaos, lighter for a larger Lyapunov exponent."""
     lyap, lo, hi, rate, distinct = injection(k, o)
-    swing = (hi - lo) / (1 + hi - lo)
-    still = np.clip(1 - (hi - lo) / 2e-2, 0, 1) * (lyap < -.003)
-    beat = colour(.05 + .40 * swing + .05 * np.log2(np.clip(distinct, 1, 8)), "chaud")
-    chaos = colour(.62 + .38 * np.clip(lyap / .14, 0, 1) ** .8, "chaud")
+    still = (np.clip(1 - (hi - lo) / 2e-2, 0, 1) * (lyap < -.003))[..., None]
+    beat = style.shade(.54 * np.clip(np.sqrt(hi - lo) / 2.8, 0, 1) ** 1.8 + .035 * np.log2(np.clip(distinct, 1, 8)), "orchidee")
+    chaos = style.shade(.62 + .36 * np.clip(lyap / .14, 0, 1) ** .8, "orchidee")
     t = np.clip((lyap - .004) / .008, 0, 1)[..., None]
-    rgb = beat * (1 - t) + chaos * t
-    locked = colour(.88 - .62 * np.clip(-lyap / .35, 0, 1) ** .6, "froid")
-    return rgb * (1 - still[..., None]) + locked * still[..., None]
+    locked = style.shade(.88 - .88 * np.clip(-lyap / .44, 0, 1) ** .6, "lagon")
+    return (beat * (1 - t) + chaos * t) * (1 - still) + locked * still
 
 
 # ---------------------------------------------------------------- semiconductor laser with delayed feedback (Lang and Kobayashi)
@@ -528,10 +466,11 @@ def ikeda_density(w, h, box, points=300_000_000, runs=1024):
 
 @picture("attracteur-d-ikeda")
 def ikeda():
+    """Density of the values of the field in the complex plane: copper on black."""
     box = (-.55, 1.92, -2.42, 1.10)                                            # drawn on its side: real part upwards
     n = ikeda_density(2 * 758, 2 * W, box).T[::-1, ::-1]
     t = np.log1p(n / 3.) / np.log1p(np.percentile(n[n > 0], 99.7) / 3.)
-    return shrink(colour(t, "braise"), 2)
+    return halve(style.shade(np.minimum(t, 1) ** 2, "cuivre"))
 
 
 # ---------------------------------------------------------------- light in fibres and rings
@@ -611,18 +550,22 @@ def comb_scan(n=512, dt=2e-3, frames=W, seed=3, start=None, **change):
 
 @picture("peigne-de-kerr")
 def comb():
+    """Intensity round the ring, downwards, while the detuning grows to the right."""
     a = ndimage.gaussian_filter1d(comb_scan(frames=4 * W)[0], 3.6, axis=0).reshape(W, 4, -1).mean(1).T
-    return colour(enlarge(np.clip(a / 24, 0, 1) ** .6, W, H), "inferno")
+    return style.shade(enlarge(np.clip((a - .1) / 20, 0, 1) ** .55, W, H), "aurore")
 
 
 # ---------------------------------------------------------------- Wigner functions; vacuum: exp(-x^2 - p^2) / pi
 @picture("chat-de-schrodinger")
 def cat(alpha=3.2):
-    x, p = plane(W, 640, 12.6)
+    """Wigner function of two opposite coherent states, seen in relief: a thread for each value of p, rose above zero, lilac below."""
     x0 = math.sqrt(2) * alpha
+    x, p = np.meshgrid(np.linspace(-7.6, 7.6, 1400), np.arange(-3.7, 3.7, .045))
     g = np.exp(-(x - x0) ** 2 - p * p) + np.exp(-(x + x0) ** 2 - p * p) + 2 * np.exp(-x * x - p * p) * np.cos(2 * p * x0)
     g /= 2 * (1 + math.exp(-2 * alpha ** 2))
-    return signed(np.sign(g) * np.abs(g) ** .5)
+    c = style.Canvas(style.camera((-9, -14, 13), (-.1, 0, .12), 32.5, W, 660, shift=(.022, 0)))
+    c.threads(np.stack([x, p, 3.4 * g], -1), style.linear(style.signed(np.sign(g) * np.minimum(1.15 * np.abs(g), 1) ** .8)), .85)
+    return c.picture(1.5)
 
 
 def kerr_state(alpha, fraction, size=90):
@@ -652,19 +595,21 @@ def wigner(c, x, p, m=600, reach=9.):
 
 @picture("etoile-de-chats")
 def star():
+    """Wigner function of a coherent state cut into five by the Kerr effect: rose above zero, lilac below."""
     h, d = 980, 15. / W
     x, p = (np.arange(W) + .5 - W / 2) * d - .35, (h / 2 - np.arange(h) - .5) * d
     c = kerr_state(3.6, 2 / 5)
     g = wigner(c, x, p) * np.pi
-    return signed(np.sign(g) * np.minimum(np.abs(g) / .55, 1) ** .6)
+    return style.signed(np.sign(g) * np.minimum(np.abs(g) / .5, 1) ** .7, "rose-lilas")
 
 
 # ---------------------------------------------------------------- two levels, and electrons in a magnetic field
 @picture("chevrons-de-rabi")
 def rabi():
+    """Chance to find the atom in its upper level: detuning across, time downwards."""
     d, t = np.meshgrid(np.linspace(-4.2, 4.2, W), np.linspace(0, 1, H) * 4.25 * 2 * np.pi)
     p = np.sin(np.sqrt(1 + d * d) * t / 2) ** 2 / (1 + d * d)
-    return colour(np.clip(p, 0, 1) ** .55, "magma")
+    return style.shade(p ** .65, "feu")
 
 
 kernel(r"""
@@ -713,8 +658,9 @@ def swept_levels(w, h, box, d=.8, steps=256):
 
 @picture("eventail-de-landau-zener")
 def interferometer():
+    """Mean chance to be in the other level: mean spacing across, sweep upwards."""
     a = swept_levels(4 * W, H, (-13.5, 13.5, 0, 17.))                            # the blades end thinner than a pixel
-    return colour((2 * a.reshape(H, W, 4).mean(2)) ** .8, "ocean")
+    return style.shade((2 * a.reshape(H, W, 4).mean(2)) ** .8, "lagon")
 
 
 kernel(r"""
@@ -749,16 +695,33 @@ def gap_numbers(cols, rows, n=4000, most=9, phase=.3):
         miss = frac - t * alpha[:, None]
         label[flat & (np.abs(miss - np.round(miss)) < 2.2 / n)] = t
     label[(k[:, :-1] <= 1) | (k[:, 1:] >= n - 1)] = 0
-    return label.T
+    # the same integer above and below: what is between is a state of the ends of the chain, not a band
+    i, known = np.arange(rows), label != 99
+    before = np.maximum.accumulate(np.where(known, i, 0), 1)
+    after = np.minimum.accumulate(np.where(known, i, rows - 1)[:, ::-1], 1)[:, ::-1]
+    a, b = np.take_along_axis(label, before, 1), np.take_along_axis(label, after, 1)
+    return np.where(a == b, a, label).T
+
+
+def to_edge(label):
+    """Down each column, distance in pixels to the nearest edge of the gap."""
+    n = len(label)
+    i, new, last = np.arange(n)[:, None], np.ones(label.shape, bool), np.ones(label.shape, bool)
+    new[1:] = last[:-1] = label[1:] != label[:-1]
+    start = np.maximum.accumulate(np.where(new, i, 0), 0)
+    end = np.minimum.accumulate(np.where(last, i, n)[::-1], 0)[::-1]
+    return np.minimum(i - start, end - i) + .5
 
 
 @picture("papillon-de-hofstadter")
 def butterfly():
-    t = gap_numbers(2 * W, 2 * 800)
+    """The gaps, rose for a positive integer, lilac for a negative one: brightest at their edges, darker far from every level."""
+    rows = 2 * 800
+    t = gap_numbers(2 * W, rows)
     t = np.concatenate([t, np.where(t[:, ::-1] == 99, 99, -t[:, ::-1])], 1)
-    shade = np.where(np.abs(t) == 99, 0, .84 - .07 * (np.abs(t) - 1.))
-    rgb = signed(np.sign(t) * np.where(t == 99, 0, shade) * (t != 0))
-    return shrink(rgb, 2)
+    size = np.abs(t)
+    light = (.94 - .05 * (size - 1.)) * (.24 + .76 * np.exp(-to_edge(t) * 8.3 / rows / .22))
+    return halve(style.signed(np.where((size == 99) | (size == 0), 0, np.sign(t) * light)))
 
 
 # ---------------------------------------------------------------- three bodies, and a star in a galaxy
@@ -798,28 +761,25 @@ def three_bodies(steps_a_period, periods, every, push=0.):
 
 @picture("trois-corps-en-huit")
 def eight():
-    w, h, scale = 2 * W, 2 * 860, 2 * W / 2.78
-    px = lambda o, i: (w / 2 + o[:, 2 * i] * scale, h / 2 - o[:, 2 * i + 1] * scale)
-    glow = np.zeros((h, w), np.float32)
+    """Three bodies and their trails on the figure eight; behind, sixty periods of a neighbour of this motion, from violet to pink as time goes."""
+    c = style.Canvas(style.camera((0, 0, 5), (0, 0, 0), 0, W, 1040, (0, 1, 0), 2.5))
+    body = lambda o, i: np.stack([o[:, 2 * i], o[:, 2 * i + 1], 0 * o[:, 0]], -1)
     o, _ = three_bodies(2000, 60, 10, .002)
     for i in range(3):
-        glow += lines(*px(o, i), w, h, .7, .1)
-    rgb = colour(np.clip(ndimage.gaussian_filter(glow, .8) / .55, 0, 1) ** .8 * .66, "froid")
+        c.threads(body(o, i), style.glow(.16 + .40 * np.linspace(0, 1, len(o)), "aube") * .3, .55)
     o, _ = three_bodies(3000, 1, 1)
     o = np.roll(o, 700, 0)                                                   # any instant: the motion is periodic
-    path = lines(*px(np.concatenate([o, o[:1]]), 0), w, h, 1.2, .5, peak=True)
-    trail = np.zeros((h, w), np.float32)
-    yy, xx = np.mgrid[:h, :w] + .5
+    c.threads(body(o, 0), style.glow(.6, "aube") * .8, .9, True)
+    h, w = c.light.shape[:2]
+    y, x = np.mgrid[:h, :w] + .5
     for i in range(3):
-        tail = o[-840:]
-        a = np.linspace(0, 1, len(tail)) ** 1.6
-        x, y = px(tail, i)
-        for k in range(0, len(tail) - 1, 20):
-            trail = np.maximum(trail, lines(x[k:k + 21], y[k:k + 21], w, h, .8 + 9 * a[k], a[k], peak=True))
-        r = np.hypot(xx - x[-1], yy - y[-1])
-        trail = np.maximum(trail, np.maximum(np.clip(23.5 - r, 0, 1), .75 * np.exp(-(np.maximum(r - 22, 0) / 22) ** 1.)))
-    t = np.maximum(path, trail)[..., None]
-    return shrink(np.maximum(rgb, colour(t[..., 0], "braise")), 2)
+        tail = body(o, i)[-900::6]
+        a = np.linspace(0, 1, len(tail))
+        c.threads(tail, style.glow(.35 + .65 * a, "aube") * a[:, None] ** 1.2 * 1.6, .8 + 3.4 * a ** 1.6)
+        px, py = c.cam.see(tail[-1])[0] * c.k
+        r2 = ((x - px) ** 2 + (y - py) ** 2)[..., None] / (c.k * style.SCALE) ** 2
+        c.light += (6 * np.exp(-r2 / 81) * style.glow(1., "aube") + .5 * np.exp(-r2 / 676) * style.glow(.75, "aube")).astype(np.float32)
+    return c.picture(1.5, .15)
 
 
 kernel(r"""
@@ -867,25 +827,24 @@ def henon_heiles(y, p, energy=.125, h=.05, hits=3000):
 
 @picture("section-de-henon-heiles")
 def section():
+    """The plane x = 0 crossed by 420 orbits: curves for the regular ones, a violet sea for the others; the lighter, the faster the crossing."""
     w, h, d = 2 * W, 2 * 900, 1.30 / (2 * W)
     rng = np.random.default_rng(4)
     y, p = rng.uniform(-.5, .72, 4000), rng.uniform(-.5, .5, 4000)
     ok = 2 * .125 - p * p - y * y + 2 * y ** 3 / 3 > 1e-4
     y, p = y[ok][:420], p[ok][:420]
     points, growth, _ = henon_heiles(y, p, hits=6000)
-    wild = growth > 40
-    out = [np.zeros((h, w), np.float32) for _ in range(2)]
-    tone = .35 + .65 * rng.permutation(len(y)) / len(y)
-    for q, g, t in zip(points, wild, tone):
+    out = np.zeros((2, h, w), np.float32)
+    for q, g in zip(points, growth):
         i, j = np.floor(w / 2 + (q[:, 0] - .10) / d).astype(int), np.floor(h / 2 - q[:, 1] / d).astype(int)
         good = (i >= 0) & (i < w) & (j >= 0) & (j < h)
-        if g:
-            np.add.at(out[0], (j[good], i[good]), 1)
-        else:
-            out[1][j[good], i[good]] = np.maximum(out[1][j[good], i[good]], t)
-    out = [out[0] + out[0][::-1], np.maximum(out[1], out[1][::-1])]              # backwards in time, p_y changes sign: also an orbit
-    sea = colour(.58 * (1 - np.exp(-ndimage.gaussian_filter(out[0], 2.2) / 1.)), "froid"); isle = colour(ndimage.grey_dilation(out[1], (2, 2)), "chaud")
-    return shrink(np.maximum(sea, isle), 2)
+        np.add.at(out[int(g > 40)], (j[good], i[good]), 1)
+    out += out[:, ::-1]                                                        # backwards in time, p_y changes sign: also an orbit
+    Y, P = plane(w, h, 1.30, .10)
+    speed = (np.maximum(.25 - P * P - Y * Y + 2 * Y ** 3 / 3, 0) / .25)[..., None] ** .75     # (p_x over its largest value) ^ 1.5
+    curves = style.glow(.42 + .58 * speed[..., 0], "aube") * ndimage.grey_dilation(out[0] > 0, (2, 2))[..., None]
+    sea = style.glow((1 - np.exp(-ndimage.gaussian_filter(out[1], 1.2) / 1.2)) * (.06 + .40 * speed[..., 0]), "aube")
+    return style.srgb(shrink(np.maximum(sea, curves), 2))
 
 
 # ---------------------------------------------------------------- synchronisation
@@ -908,19 +867,21 @@ def crowd(n=1440, frames=W, end=46., sub=16, start=3.3, strength=1.9, reach=2.5,
 
 @picture("foule-qui-se-synchronise")
 def kuramoto():
-    q, _ = crowd()
-    a = colour(q / (2 * np.pi) % 1, "phase")
-    return np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((W, H), Image.BOX), np.float32) / 255
+    """A row for each metronome, time to the right: white at phase 0, black half a turn away, rose when ahead, lilac when behind."""
+    q = (crowd()[0] / np.pi + 1) % 2 - 1
+    rgb = style.signed(np.where(q < 0, -1, 1) * (1 - np.abs(q)) ** 2.5)
+    return style.srgb(style.linear(rgb).reshape(H, -1, W, 3).mean(1))
 
 
 @picture("laser-et-son-echo")
 def echo():
+    """Where the laser passes most often: phase gained in one trip of the light across, inversion upwards."""
     shape = dict(P=.001, c=.006)
     _, tr = feedback(8, 8, (-1, 1, -1, 1), keep=1.5e6, every=10, rows=300_000, **shape)
     (g0, n0, _), (g1, n1, _) = tr.min(0), tr.max(0)
     mg, mn = .07 * (g1 - g0), .09 * (n1 - n0)
     a, _ = feedback(2 * W, 2 * H, (g0 - mg, g1 + mg, n0 - mn, n1 + mn), keep=1e8, **shape)
-    return shrink(colour(np.clip(a / np.percentile(a[a > 0], 99.6), 0, 1) ** .42, "inferno"), 2)
+    return halve(style.shade(np.clip(a / np.percentile(a[a > 0], 99.6), 0, 1) ** .42, "feu"))
 
 
 # ---------------------------------------------------------------- fluids
@@ -987,9 +948,10 @@ def rayleigh_taylor(nx=720, end=3.6, nu=2.5e-5, seed=8, courant=.55):
 
 @picture("champignons-de-rayleigh-taylor")
 def mushrooms():
+    """The skin between the two liquids: light grows with the gradient of the density, black wherever a liquid is still pure."""
     r, _ = rayleigh_taylor()
-    a = enlarge(r[::-1], W, H)
-    return colour(np.clip(a + .5, 0, 1) * .97 + .02, "braise")
+    y, x = np.gradient(np.clip(enlarge(r[::-1], W, H), -.5, .5) * H)                              # per height of the box
+    return style.shade(.95 * (1 - np.exp(-np.hypot(x, y) / 40)) ** .9, "aube")
 
 
 def wake(n=(1024, 8192), cell=1 / 48, length=.12, width=.05, damping=.002):
@@ -1006,13 +968,11 @@ def wake(n=(1024, 8192), cell=1 / 48, length=.12, width=.05, damping=.002):
 
 @picture("sillage-de-kelvin")
 def kelvin():
+    """Water above its level at rest, the crests, in light; black elsewhere."""
     z = wake()
     n = z.shape[0]
-    z = np.roll(z, (n // 2, 48), (0, 1))
-    gy, gx = np.gradient(z)
-    s = enlarge((-gx + .30 * gy)[n // 2 - 216:n // 2 + 216, :648], W, H)          # light low on the horizon, ahead and a little aside
-    s /= np.percentile(np.abs(s), 97)
-    return colour(.44 + .5 * np.tanh(.9 * s), "ocean")
+    z = enlarge(np.roll(z, (n // 2, 48), (0, 1))[n // 2 - 216:n // 2 + 216, :648], W, H)
+    return style.shade(.9 * np.clip(z / np.percentile(np.abs(z), 98.5) - .015, 0, 1) ** .8, "glace")
 
 
 # ---------------------------------------------------------------- a quantum fluid that turns
@@ -1046,12 +1006,13 @@ def lattice(omega=.95, strength=1000., n=256, box=27., dt=.036, steps=6000, seed
 
 @picture("reseau-de-tourbillons")
 def vortices():
+    """Density of the cloud: each black hole is a vortex."""
     f, x = lattice()
     d = np.abs(f) ** 2
-    X, Y = plane(W, 1000, 22.6)
+    X, Y = plane(W, 1040, 24.4)
     step = x[1] - x[0]
     a = ndimage.map_coordinates(d / d.max(), [(Y - x[0]) / step, (X - x[0]) / step], order=3, mode="nearest")
-    return colour(np.clip(a, 0, 1) ** .8, "inferno")
+    return style.shade(np.clip(a, 0, 1) ** .8, "feu")
 
 
 # ---------------------------------------------------------------- light and gravity
@@ -1073,8 +1034,9 @@ def spiral(x, y, size, tilt, axis, twist=2.6, arms=2):
 
 @picture("anneau-d-einstein")
 def ring():
+    """A massive galaxy, rose, and the image of a young one behind it, lilac, bent into a ring; small galaxies around."""
     w, h = 2 * W, 2 * H
-    x, y = plane(w, h, 6.6)
+    x, y = plane(w, h, 5.4)
     ax, ay = deflection(x, y, 1., .82)
     sx, sy = x - ax, y - ay                                                    # where each ray meets the plane of the source
     blue = 1.5 * spiral(sx - .06, sy + .05, .34, .75, .6)
@@ -1091,8 +1053,9 @@ def ring():
         (blue if young else warm)[near] += g
     r = np.sqrt(.82 * x * x + y * y / .82)
     warm += 34 * np.exp(-7.67 * ((r + .004) / .62) ** .25) * 6                 # the lens: law of de Vaucouleurs
-    cold = colour(1 - np.exp(-1.25 * blue), "froid"); hot = colour(1 - np.exp(-1.2 * warm), "chaud")
-    return shrink(1 - (1 - cold) * (1 - hot), 2)
+    lilac, rose = style.SIGNED["rose-lilas"]
+    light = style.glow(.97 * (1 - np.exp(-1.1 * blue)), lilac) + style.glow(1 - np.exp(-1.2 * warm), rose)
+    return style.srgb(style.bloom(shrink(light, 2), .1))
 
 
 kernel(r"""
@@ -1460,6 +1423,12 @@ def main():
     folder = OUT
     if "--list" in args:
         return print("\n".join(PICTURES))
+    if "--large" in args:
+        args.remove("--large")
+        for name in args or LARGE:
+            assert name in LARGE, f"{name}: no double size"
+            print(f"grand/{name}: {style.large(name, PICTURES[name])}", flush=True)
+        return
     if "--out" in args:
         i = args.index("--out")
         folder = Path(args[i + 1])
@@ -1477,7 +1446,8 @@ def main():
         sys.exit(bool(bad))
     for name in args or PICTURES:
         t = time.time()
-        print(f"{name}: {save(name, PICTURES[name](), folder)}, {time.time() - t:.0f} s, "
+        folder.mkdir(parents=True, exist_ok=True)
+        print(f"{name}: {style.save(name, PICTURES[name](), 160_000, folder)}, {time.time() - t:.0f} s, "
               f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB", flush=True)
 
 

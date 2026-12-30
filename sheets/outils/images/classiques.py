@@ -5,6 +5,7 @@ Penrose tilings, Sierpinski, cardioids, impossible figures, a simulated collisio
 
 Usage:  python3 -B outils/images/classiques.py [--out DIR] [--fast] [id ...]   compute (every picture by default)
         python3 -B outils/images/classiques.py --check [id ...]                checks of the mathematics, nothing written
+        python3 -B outils/images/classiques.py --large [id ...]                twice the points each way, in Images/grand/
         python3 -B outils/images/classiques.py --list
 
 Needs numpy, scipy, Pillow and a C compiler named cc with OpenMP: the loops that numpy cannot vectorise (ray tracing, trajectories) are the C text KERNELS, compiled into a temporary folder.
@@ -14,11 +15,11 @@ The captions are in Images/classiques.json. Colour: lightness carries the inform
 # SPDX-License-Identifier: Apache-2.0
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "2")
-import ctypes, io, math, subprocess, sys, tempfile, time
+import ctypes, math, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
-from PIL import Image
 from scipy import ndimage
+import style
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "Images"
@@ -75,7 +76,7 @@ static void draw2(Q *q, float *a, float *b) {
 
 /* ---- the scene. kind 0: triangle a b c, normals n?, colours c?; kind 1: rod from a to b, radius c.x, colours at a and b */
 typedef struct { V a, b, c, na, nb, nc, ca, cb, cc; float kind, mat, spare; } Prim;
-typedef struct { float f0, rough, metal, mirror, opacity, glow, floor, spare; } Mat;
+typedef struct { float f0, rough, mirror, glow; } Mat;
 typedef struct { float lo[3], hi[3]; int a, n; } Node;
 static const Prim *S; static const Mat *M; static Node *B; static int NB, *ID; static float *BB;
 
@@ -175,27 +176,17 @@ static int trace(V o, V d, float tmax, Hit *h) {
         for (;;) { if (!sp) return h->id >= 0; node = st[--sp]; break; }
     }
 }
-static float reach(V o, V d, float tmax) {                                       /* part of the light that crosses the veils */
-    float k = 1; Hit h;
-    for (int n = 0; n < 24; n++) {
-        if (!trace(o, d, tmax, &h)) return k;
-        k *= 1 - M[(int)S[h.id].mat].opacity; if (k < .01f) return 0;
-        o = mad(o, d, h.t + 2e-4f); tmax -= h.t + 2e-4f; if (tmax <= 0) return k;
-    }
-    return 0;
-}
 static void frame(V n, V *a, V *b) { *a = unit(fabsf(n.x) < .7f ? cross(n, v3(1, 0, 0)) : cross(n, v3(0, 1, 0))); *b = cross(n, *a); }
-typedef struct { V eye, right, up, front; float field, ortho; V sky0, sky1, back0, back1; float cx, cy, spread, fade0, fade1; V centre; int nl; } View;
+typedef struct { V eye, right, up, front; float field, ortho; V sky0, sky1; int nl; } View;
 static V sky(const View *w, V d) { return mix(w->sky0, w->sky1, .5f + .5f * d.z); }
 static float ggx(float nh, float a) { float a2 = a * a, d = nh * nh * (a2 - 1) + 1; return a2 / (PI * d * d); }
 static float smith(float c, float a) { float a2 = a * a; return 2 * c / (c + sqrtf(a2 + (1 - a2) * c * c)); }
 
-static V radiance(V o, V d, V back, const View *w, const float *lamps, Q *q) {
+static V radiance(V o, V d, const View *w, const float *lamps, Q *q) {
     V sum = v3(0, 0, 0), thr = v3(1, 1, 1); int straight = 1, depth = 0;
     for (int n = 0; n < 40 && depth < 3; n++) {
-        Hit h; if (!trace(o, d, 1e30f, &h)) return add(sum, had(thr, straight ? back : sky(w, d)));
+        Hit h; if (!trace(o, d, 1e30f, &h)) return straight ? sum : add(sum, had(thr, sky(w, d)));
         const Prim *p = S + h.id; Mat m = M[(int)p->mat]; V x = mad(o, d, h.t), ng, ns, c; float ra, rb;
-        if (m.opacity < 1) { draw2(q, &ra, &rb); if (ra >= m.opacity) { o = mad(x, d, 2e-4f); continue; } }
         if (p->kind > 0) {
             V e = sub(p->b, p->a); float l = dot(e, e), s = l > 0 ? dot(sub(x, p->a), e) / l : 0; s = s < 0 ? 0 : s > 1 ? 1 : s;
             ng = ns = unit(sub(x, mad(p->a, e, s))); c = mix(p->ca, p->cb, s);
@@ -206,14 +197,10 @@ static V radiance(V o, V d, V back, const View *w, const float *lamps, Q *q) {
             if (dot(ns, ng) < 0) ns = mul(ns, -1);
         }
         if (m.glow > 0) { sum = add(sum, had(thr, mul(c, m.glow))); if (m.glow > 50) return sum; }
-        if (m.floor > 0 && straight) {                                            /* the floor melts into the ground colour */
-            V f = sub(x, w->centre); f = mad(f, w->front, 0); float r = sqrtf(f.x * f.x + f.y * f.y), k = (r - w->fade0) / (w->fade1 - w->fade0);
-            k = k < 0 ? 0 : k > 1 ? 1 : k; k = k * k * (3 - 2 * k); sum = add(sum, had(thr, mul(back, k))); thr = mul(thr, 1 - k); if (k > .999f) return sum;
-        }
         if (dot(ns, d) > -1e-3f) ns = ng;
         V on = mad(x, ng, 3e-4f), v = mul(d, -1);
         if (m.mirror > 0) { thr = had(thr, c); d = mad(d, ns, -2 * dot(d, ns)); o = on; continue; }
-        float nv = fmaxf(dot(ns, v), 1e-3f), al = m.rough * m.rough; V spec = m.metal > 0 ? c : v3(m.f0, m.f0, m.f0), dif = m.metal > 0 ? v3(0, 0, 0) : c;
+        float nv = fmaxf(dot(ns, v), 1e-3f), al = m.rough * m.rough; V spec = v3(m.f0, m.f0, m.f0), dif = c;
         int all = depth == 0 || w->nl < 2, one = 0;                               /* after a bounce, one lamp drawn at random stands for all */
         if (!all) { draw2(q, &ra, &rb); one = ra * w->nl; }
         for (int k = 0; k < w->nl; k++) {
@@ -221,14 +208,14 @@ static V radiance(V o, V d, V back, const View *w, const float *lamps, Q *q) {
             const float *L = lamps + 7 * k; V to = sub(v3(L[0], L[1], L[2]), x); float d2 = dot(to, to), dist = sqrtf(d2), s2 = L[3] * L[3] / d2, cm = sqrtf(fmaxf(0, 1 - s2)), r1, r2;
             draw2(q, &r1, &r2); float ct = 1 - r1 * (1 - cm), stt = sqrtf(fmaxf(0, 1 - ct * ct)), ph = 2 * PI * r2; V z = mul(to, 1 / dist), a, b; frame(z, &a, &b);
             V l = unit(add(mul(z, ct), add(mul(a, stt * cosf(ph)), mul(b, stt * sinf(ph))))); float nl = dot(ns, l); if (nl <= 0 || dot(ng, l) <= 0) continue;
-            float vis = reach(on, l, dist - L[3] * 1.001f); if (vis <= 0) continue;
+            Hit g0; if (trace(on, l, dist - L[3] * 1.001f, &g0)) continue;
             V hh = unit(add(l, v)); float vh = fmaxf(dot(v, hh), 0), fr = powf(1 - vh, 5), g = ggx(fmaxf(dot(ns, hh), 0), al) * smith(nl, al) * smith(nv, al) / (4 * nl * nv);
             V F = add(spec, mul(sub(v3(1, 1, 1), spec), fr)), f = add(mul(F, g), mul(had(dif, v3(1 - F.x, 1 - F.y, 1 - F.z)), 1 / PI));
-            V e = mul(had(had(thr, f), v3(L[4], L[5], L[6])), nl * 2 * PI * (1 - cm) * vis * (all ? 1 : w->nl)); float t = fmaxf(e.x, fmaxf(e.y, e.z));
+            V e = mul(had(had(thr, f), v3(L[4], L[5], L[6])), nl * 2 * PI * (1 - cm) * (all ? 1 : w->nl)); float t = fmaxf(e.x, fmaxf(e.y, e.z));
             sum = add(sum, depth && t > .6f ? mul(e, .6f / t) : e);                  /* rare bright paths, seen as sparks, are held back */
         }
         depth++; straight = 0; draw2(q, &ra, &rb); V a, b; frame(ns, &a, &b);
-        float fv = m.f0 + (1 - m.f0) * powf(1 - nv, 5), pick, rc; draw2(q, &pick, &rc); float ps = m.metal > 0 ? 1 : fminf(.5f, .15f + fv);
+        float fv = m.f0 + (1 - m.f0) * powf(1 - nv, 5), pick, rc; draw2(q, &pick, &rc); float ps = fminf(.5f, .15f + fv);
         if (pick < ps) {
             float ct = sqrtf((1 - ra) / (1 + (al * al - 1) * ra)), stt = sqrtf(1 - ct * ct), ph = 2 * PI * rb;
             V hh = add(mul(ns, ct), add(mul(a, stt * cosf(ph)), mul(b, stt * sinf(ph)))), l = mad(d, hh, -2 * dot(d, hh)); float nl = dot(ns, l), vh = dot(v, hh);
@@ -244,30 +231,18 @@ static V radiance(V o, V d, V back, const View *w, const float *lamps, Q *q) {
     return sum;
 }
 void render(int w, int h, int spp, const float *f, int nl, const float *lamps, float *out) {
-    View k; memcpy(&k.eye, f, 12 * 4); k.field = f[12]; k.ortho = f[13]; memcpy(&k.sky0, f + 14, 12 * 4); k.cx = f[26]; k.cy = f[27]; k.spread = f[28];
-    k.fade0 = f[29]; k.fade1 = f[30]; k.centre = v3(f[31], f[32], f[33]); k.nl = nl; float cap = f[34];
+    View k; memcpy(&k.eye, f, 12 * 4); k.field = f[12]; k.ortho = f[13]; memcpy(&k.sky0, f + 14, 6 * 4); k.nl = nl; float cap = f[20];
     #pragma omp parallel for schedule(dynamic, 4)
     for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
-        V s = v3(0, 0, 0); float gx = ((i + .5f) / w - k.cx) * w / h, gy = (j + .5f) / h - k.cy, g = sqrtf(gx * gx + gy * gy) / k.spread; g = g > 1 ? 1 : g;
-        V back = mix(k.back0, k.back1, g * g * (3 - 2 * g));
+        V s = v3(0, 0, 0);
         for (int n = 0; n < spp; n++) {
-            Q q = {mix32(j * 73856093u ^ i * 19349663u), n, spp, 0}; float a, b; draw2(&q, &a, &b);
+            Q q = {mix32(j * 73856093u ^ i * 19349663u), n, spp, 0}; float a, b; draw2(&q, &a, &b); if (spp == 1) a = b = .5f;
             float x = ((i + a) / w - .5f) * k.field, y = (.5f * h - j - b) / w * k.field; V o, d;
             if (k.ortho > 0) { o = add(k.eye, add(mul(k.right, x), mul(k.up, y))); d = k.front; }
             else { o = k.eye; d = unit(add(k.front, add(mul(k.right, x), mul(k.up, y)))); }
-            V c = radiance(o, d, back, &k, lamps, &q); float t = fmaxf(c.x, fmaxf(c.y, c.z)); if (t > cap) c = mul(c, cap / t); s = add(s, c);
+            V c = radiance(o, d, &k, lamps, &q); float t = fmaxf(c.x, fmaxf(c.y, c.z)); if (t > cap) c = mul(c, cap / t); s = add(s, c);
         }
         float *p = out + 3 * ((long)j * w + i); p[0] = s.x / spp; p[1] = s.y / spp; p[2] = s.z / spp;
-    }
-}
-
-/* ---- light added to a picture: points (x, y) in pixels, three weights each, shared between four pixels */
-void splat(long n, const float *xy, const float *c, int w, int h, float *out) {
-    for (long k = 0; k < n; k++) {
-        float x = xy[2 * k] - .5f, y = xy[2 * k + 1] - .5f; int i = floorf(x), j = floorf(y); if (i < 0 || j < 0 || i > w - 2 || j > h - 2) continue;
-        float u = x - i, v = y - j, q[4] = {(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v};
-        float *p[4]; p[0] = out + 3 * ((long)j * w + i); p[1] = p[0] + 3; p[2] = p[0] + 3 * w; p[3] = p[2] + 3;
-        for (int e = 0; e < 4; e++) for (int b = 0; b < 3; b++) p[e][b] += q[e] * c[3 * k + b];
     }
 }
 
@@ -381,46 +356,9 @@ def srgb(x):
     return np.where(x <= .0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - .055)
 
 
-_M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
-_M2 = np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.4285922050, .4505937099], [.0259040371, .7827717662, -.8086757660]])
-
-
-def oklab(c):
-    return np.cbrt(np.asarray(c) @ _M1.T) @ _M2.T
-
-
-def ramp(t, colours, at=None):
-    """Colours met in the perceptual space OKLab, in linear light."""
-    lab = oklab(np.array([linear(c) for c in colours]))
-    at = np.linspace(0, 1, len(colours)) if at is None else at
-    t = np.clip(t, 0, 1)
-    x = np.stack([np.interp(t, at, lab[:, k]) for k in range(3)], -1)
-    return np.clip((x @ np.linalg.inv(_M2).T) ** 3 @ np.linalg.inv(_M1).T, 0, None)
-
-
-def tone(x, exposure=1.):
-    """Soft shoulder above mid grey, in linear light."""
-    x = np.asarray(x) * exposure
-    return srgb(x * (1 + x / 5) / (1 + x))
-
-
 def shrink(a, k):
     h, w = a.shape[0] // k * k, a.shape[1] // k * k
     return a[:h, :w].reshape(h // k, k, w // k, k, *a.shape[2:]).mean((1, 3))
-
-
-def save(name, rgb, limit=128_000, out=None):
-    """rgb: sRGB from 0 to 1. The best WebP quality that stays under the limit."""
-    a = np.clip(rgb, 0, 1) * 255
-    a += np.random.default_rng(1).uniform(-.5, .5, a.shape[:2])[..., None]        # against bands in the dark gradients
-    im = Image.fromarray(np.clip(np.round(a), 0, 255).astype(np.uint8))
-    for q in (94, 92, 90, 87, 84, 80, 76, 72, 67, 62, 56, 50, 44):
-        f = io.BytesIO(); im.save(f, "WEBP", quality=q, method=6)
-        if f.tell() <= limit:
-            break
-    path = (out or OUT) / f"{name}.webp"
-    path.write_bytes(f.getvalue())
-    print(f"{path}  {im.width} x {im.height}  {f.tell() // 1000} kB  quality {q}", flush=True)
 
 
 # ---------------------------------------------------------------- solids: rows of 30 numbers, the Prim of the C text
@@ -461,28 +399,16 @@ def rods(a, b, r, col, mat=0, col2=None, cut=1):
     return p
 
 
-def grid(p, n, col, mat=0):
-    """Smooth surface: points and normals (i, j, 3), one colour or an array (i, j, 3)."""
-    c = np.broadcast_to(linear(col) if isinstance(col, str) else np.asarray(col), p.shape)
-    f = lambda x: (x[:-1, :-1].reshape(-1, 3), x[1:, :-1].reshape(-1, 3), x[1:, 1:].reshape(-1, 3), x[:-1, 1:].reshape(-1, 3))
-    P, N, C = f(p), f(n), f(c)
-    out = np.vstack([tri(P[0], P[i], P[j], (C[0], C[i], C[j]), mat, (N[0], N[i], N[j])) for i, j in ((1, 2), (2, 3))])
-    area = np.linalg.norm(np.cross(out[:, 3:6] - out[:, 0:3], out[:, 6:9] - out[:, 0:3]), axis=1)
-    return out[area > 1e-12]
+def material(f0=0, rough=1, mirror=0, glow=0):
+    return [f0, rough, mirror, glow]
 
 
-def material(f0=.04, rough=.35, metal=0, mirror=0, opacity=1, glow=0, floor=0):
-    return [f0, rough, metal, mirror, opacity, glow, floor, 0]
-
-
-def shot(w, h, solid, mats, eye, look, field, lamps, up=(0, 0, 1), ortho=False, sky=("#0a0c12", "#5a6884"), back=("#22304a", "#05070d"),
-         halo=(.5, .5, .9), fade=(5, 12), spp=48, cap=6.):
+def shot(w, h, solid, mats, eye, look, field, lamps, up=(0, 0, 1), ortho=False, sky=("#000000", "#000000"), spp=48, cap=6.):
     """field: width seen, in units of length (ortho) or of the distance to the eye. lamps: (centre, radius, linear colour)."""
     eye, look = np.asarray(eye, float), np.asarray(look, float)
     front = look - eye; front /= np.linalg.norm(front)
     right = np.cross(front, up); right /= np.linalg.norm(right)
-    f = np.concatenate([eye, right, np.cross(right, front), front, [field, float(ortho)], linear(sky[0]), linear(sky[1]), linear(back[0]), linear(back[1]),
-                        halo, fade, look, [cap]]).astype(np.float32)
+    f = np.concatenate([eye, right, np.cross(right, front), front, [field, float(ortho)], linear(sky[0]), linear(sky[1]), [cap]]).astype(np.float32)
     L = np.array([[*c, r, *rgb] for c, r, rgb in lamps], np.float32)
     solid, mats = np.ascontiguousarray(solid, np.float32), np.array(mats, np.float32)
     if FAST:
@@ -493,10 +419,10 @@ def shot(w, h, solid, mats, eye, look, field, lamps, up=(0, 0, 1), ortho=False, 
     return out
 
 
-def lamp(centre, radius, power, tint=(1, 1, 1)):
+def lamp(centre, radius, power):
     """power: the light received at the origin, facing the lamp."""
     d2 = float(np.dot(centre, centre))
-    return centre, radius, np.array(tint, float) * power * d2 / (math.pi * radius ** 2)
+    return centre, radius, np.full(3, power * d2 / (math.pi * radius ** 2))
 
 
 # ---------------------------------------------------------------- Penrose tilings, by inflation of half tiles
@@ -576,28 +502,15 @@ def inset(p, d):
     return p + d * (e - f) / (f.conjugate() * e).imag                                    # crossing of the two moved lines
 
 
-def tiles3d(p, colour, gap, bevel, h, mat, z=0.):
-    """Tiles with a bevelled edge; p (n, 4), the diagonal from corner 0 to corner 2 lies inside."""
-    turn = ((p[:, 1] - p[:, 0]).conjugate() * (p[:, 2] - p[:, 0])).imag < 0
-    p = np.where(turn[:, None], p[:, ::-1][:, [3, 0, 1, 2]], p)
-    lo, hi = inset(p, gap), inset(p, gap + bevel)
-    out = [quad(*(xy(hi[:, k], z + h) for k in range(4)), colour, mat)]
-    for k in range(4):
-        j = (k + 1) % 4
-        out += [quad(xy(lo[:, k], z), xy(lo[:, j], z), xy(hi[:, j], z + h), xy(hi[:, k], z + h), colour, mat)]
-    return np.vstack(out)
-
-
 @picture("cerfs-volants-de-penrose")
 def penrose_kites():
-    q, a, b, c, d = whole(*kites(7, view=26))
-    ang = np.round(np.angle(c - a) / (np.pi / 5)) % 10
-    col = np.where(q[:, None], ramp(.45 + .28 * np.cos(ang * np.pi / 5 - .6), ["#0b2350", "#1f5fa8", "#79b8e6"]),
-                   ramp(.55 + .25 * np.cos(ang * np.pi / 5 - .6), ["#b05a10", "#f0a830", "#ffe9a8"]))
-    s = tiles3d(np.stack([a, b, c, d], 1), col, .035, .06, .07, 0)
-    s = np.vstack([s, quad([-60, -60, 0], [60, -60, 0], [60, 60, 0], [-60, 60, 0], "#0a0d14", 1)])
-    return tone(shot(1080, 1080, s, [material(rough=.22, f0=.05), material(rough=.8)], (0, -17, 30), (0, -.4, 0), .62,
-                     [lamp((-26, 18, 22), 5, 2.4, (1, .93, .82)), lamp((30, 24, 26), 9, .8, (.75, .85, 1))], sky=("#0a0c12", "#7a8cab"), spp=48), 1.6)
+    """The kites and darts whose middle is within 12.6 short edges of the centre: one gradient with the distance to the centre, the darts later in it."""
+    R = 12.6; q, a, b, c, d = whole(*kites(7, view=26)); k = np.abs(a + b + c + d) / 4 < R; q, p = q[k], np.stack([a, b, c, d], 1)[k]
+    p = np.where((((p[:, 1] - p[:, 0]).conjugate() * (p[:, 2] - p[:, 0])).imag < 0)[:, None], p[:, [0, 3, 2, 1]], p)      # counterclockwise
+    p = inset(p, .035); n = len(p); r = np.abs(p) / R; f = np.where(q, 1, .8)[:, None] * [[.8, .93, 1, .93]]
+    col = style.glow(np.where(q[:, None], .98 - .75 * r ** 1.15, .62 - .47 * r ** 1.15), "feu") * f[..., None]
+    i = np.arange(4 * n).reshape(n, 4); c = style.Canvas(style.camera((0, 0, 9), wide=2.2 * R, up=(0, 1, 0)), 3)
+    return c.film(xy(p), np.broadcast_to([0, 0, 1.], (n, 4, 3)), col, np.vstack([i[:, [0, 1, 2]], i[:, [0, 2, 3]]]), 1.).picture(1.9, .1, 7)
 
 
 @picture("toit-de-wieringa")
@@ -609,14 +522,16 @@ def roof():
     d = b + c - a; zd = z0[1] + z0[2] - z0[0]
     P = [xy(a, z0[0]), xy(b, z0[1]), xy(d, zd), xy(c, z0[2])]
     key = np.round(np.stack([(b + c).real, (b + c).imag], -1), 3); _, k = np.unique(key, axis=0, return_index=True)
-    P = [p[k] for p in P]; q = acute[k]; zm = (z0[1] + z0[2])[k] / 2
-    col = np.where(q[:, None], linear("#e8902a"), ramp((zm - zm.min()) / np.ptp(zm) * .6 + .25, ["#10204a", "#2f6fae", "#a9d6ee"]))
-    s = [quad(*P, col, 0)]
-    e = np.vstack([np.hstack([P[j], P[(j + 1) % 4]]) for j in range(4)])
-    _, k = np.unique(np.round(e[:, :3] + e[:, 3:], 3), axis=0, return_index=True)         # an edge belongs to two rhombs: drawn once
-    s.append(rods(e[k, :3], e[k, 3:], .035, "#f3e3c0", 1))
-    return tone(shot(1200, 800, np.vstack(s), [material(rough=.4), material(rough=.3, metal=1)], (0, -19, 17), (0, 1.2, 0), .78,
-                     [lamp((-24, 6, 18), 3, 2.6, (1, .92, .8)), lamp((24, 10, 30), 9, .5, (.7, .82, 1))], sky=("#0a0c12", "#7488aa"), back=("#0a1020", "#04060c"), spp=48), 1.6)
+    P = [p[k] for p in P]
+    top = level.max() / 2; fade = lambda x: np.clip((13.6 - np.hypot(x[..., 0], x[..., 1])) / 8, 0, 1)   # the roof melts into the black
+    corners = lambda *x: np.stack(x, 1); S = quad(*P, "#ffffff"); near = np.hypot(*S[:, :2].T) < 15.5; t = corners(*(x[:, 2] / top for x in (S[:, :3], S[:, 3:6], S[:, 6:9])))
+    e = np.vstack([np.hstack([P[j], P[(j + 1) % 4]]) for j in range(4)]); e = e[np.hypot(*e[:, :2].T) < 14.5]
+    _, k = np.unique(np.round(e[:, :3] + e[:, 3:], 3), axis=0, return_index=True); e = e[k]                    # an edge belongs to two rhombs: drawn once
+    L = mark(rods(e[:, :3], e[:, 3:], .022, "#ffffff"), .6 + .75 * corners(e[:, 2], e[:, 5], e[:, 5]) / top, corners(fade(e[:, :3]), fade(e[:, 3:]), fade(e[:, 3:])))
+    S = mark(S, .4 + .6 * t, corners(fade(S[:, :3]), fade(S[:, 3:6]), fade(S[:, 6:9])))[near]
+    view = (0, -17, 19), (0, .1, 0), 1.04
+    c, u, f = flat(1200, 800, np.vstack([S, L]), *view); r = received(1200, 800, S, *view, lamps=[lamp((-24, -6, 15), 3, 2.)], fill="#55") / np.maximum(c, 1e-6)
+    return lit(u * f * np.minimum(r, 1) ** .5, "lagon", c)
 
 
 def heights(z, i, n):
@@ -656,34 +571,17 @@ def check_roof():
 
 @picture("arcs-de-conway")
 def conway():
-    n, w = 7, 1000
-    q, a, b, c, d = whole(*kites(n, view=20))
-    k, half = 3, 11.2
-    from PIL import ImageDraw
-    im = Image.new("RGB", (w * k, w * k)); dr = ImageDraw.Draw(im)
-    f = lambda z: np.stack([(z.real / half + 1) * w * k / 2, (1 - z.imag / half) * w * k / 2], -1)
-    pts = f(np.stack([a, b, c, d], 1))
-    tint = {True: (14, 27, 66), False: (44, 52, 104)}
-    for j in range(len(q)):
-        o = [tuple(x) for x in pts[j]]
-        dr.polygon(o, fill=tint[bool(q[j])]); dr.line(o + o[:1], fill=(5, 8, 22), width=4)
-    base = shrink(linear(np.asarray(im) / 255), k)
-    img = base
-    for first, core, r in ((False, ("#4fa8ff", "#e6f4ff"), 3.0), (True, ("#ff9a14", "#fff0c4"), 5.0)):
-        dist = np.full((w, w), 99., np.float32)
-        for o, radius, m, g in zip(*arc_shapes(q, a, b, c, first)):                       # exact distance of each pixel to the nearest arc
-            x, y, R = (o.real / half + 1) * w / 2, (1 - o.imag / half) * w / 2, radius / half * w / 2
-            i0, i1, j0, j1 = (int(np.clip(v, 0, w)) for v in (x - R - 40, x + R + 40, y - R - 40, y + R + 40))
-            if i0 >= i1 or j0 >= j1:
-                continue
-            z = (np.arange(i0, i1) + .5 - x) - 1j * (np.arange(j0, j1)[:, None] + .5 - y)
-            in_ = np.abs(np.angle(z / m)) <= g; e = R * m * np.exp(1j * np.array([-g, g]))
-            v = np.where(in_, np.abs(np.abs(z) - R), np.minimum(np.abs(z - e[0]), np.abs(z - e[1])))
-            dist[j0:j1, i0:i1] = np.minimum(dist[j0:j1, i0:i1], v)
-        cover = np.clip(r + .5 - dist, 0, 1)[..., None]; glow = np.exp(-dist / 7)[..., None]
-        body = ramp(np.clip(1 - dist / r, 0, 1) ** .8, core)
-        img = img * (1 - cover) * (1 - .55 * np.exp(-np.maximum(dist - r, 0) / 2.5)[..., None]) + body * cover + glow * linear(core[0]) * .16
-    return srgb(img)
+    """Two arcs on each kite and each dart; the light of a curve goes down with the number of its arcs."""
+    from scipy.sparse import coo_matrix, csgraph
+    half, dots = 12.7, 96 * style.SCALE + 1; q, a, b, c, _ = whole(*kites(8, view=48)); C = style.Canvas(style.camera((-1.3, 0, 9), (-1.3, 0, 0), wide=2 * half, up=(0, 1, 0)), 3)      # no curve in the corners
+    for z, wide, gain in zip(arcs(q, a, b, c, dots), (3.6, 2.4), (1., .85)):
+        e = np.concatenate([z[:, 0], z[:, -1]]); m = len(z)
+        u, i, n = np.unique(np.round(np.stack([e.real, e.imag], -1), 4), axis=0, return_inverse=True, return_counts=True); i = i.ravel()
+        _, lab = csgraph.connected_components(coo_matrix((np.ones(m), (i[:m], i[m:])), (len(u), len(u))), directed=False)
+        size = np.where(np.bincount(lab, n < 2) > 0, 9999, np.bincount(lab[i[:m]], minlength=lab.max() + 1))[lab[i[:m]]]       # 9999: goes out of the piece computed
+        near = np.abs(z).min(1) < 1.5 * half; t = np.log(size[near] / 5) / math.log(400)
+        C.threads(xy(z[near]), np.repeat((gain * style.glow(.95 - .62 * np.clip(t, 0, 1), "aurore"))[:, None], dots, 1), wide)
+    return C.picture(2., .12, 1.6)
 
 
 R_LONG, R_SHORT = 1., 1 / PHI ** 2                  # radii of the arcs around the tail and around the head of a kite; edges cut in the golden ratio
@@ -746,11 +644,10 @@ def spectrum2(n=4096, step=1 / 8, r=1080):
 
 @picture("diffraction-quasicristal")
 def diffraction():
-    i = spectrum2()
-    spot = i ** .30                                                                       # weak spots lifted, as on an overexposed plate
-    spot = np.where(i > 4e-5, spot, 0)
-    bloom = shrink(6 * ndimage.gaussian_filter(spot, 3.2) + 70 * ndimage.gaussian_filter(spot * i ** .12, 8.) + 60 * ndimage.gaussian_filter(spot * i ** .2, 24), 2)
-    return srgb(ramp(1 - np.exp(-2.3 * bloom), ["#050a18", "#12306e", "#3b86d0", "#b9e4f7", "#ffffff"], [0, .25, .5, .75, 1]))
+    """Bright spots of the squared Fourier transform of the vertices of a rhomb tiling; the strong ones have a wider halo."""
+    i = spectrum2(); spot = np.where(i > 4e-5, i ** .30, 0)                                # weak spots lifted, as on an overexposed plate
+    halo = shrink(6 * ndimage.gaussian_filter(spot, 3.2) + 70 * ndimage.gaussian_filter(spot * i ** .12, 8.) + 60 * ndimage.gaussian_filter(spot * i ** .2, 24), 2 // style.SCALE)
+    return style.shade(1.07 * (1 - np.exp(-2.6 * halo)) - .09, "glace")
 
 
 WINDOW = 50.                    # standard deviation of the Gaussian window, in edges
@@ -774,27 +671,16 @@ def check_diffraction():
 # ---------------------------------------------------------------- Sierpinski
 @picture("triangle-de-sierpinski")
 def pascal():
-    """Exponent of 2 in the binomial coefficients: the carries when k and n - k are added in base two (Kummer)."""
-    rows, w, h, k = 128, 1080, 960, 3
-    W, H = w * k, h * k
-    pitch = W * .985 / rows; top = (H - rows * pitch * math.sqrt(3) / 2) * .62
-    y, x = np.meshgrid(np.arange(H, dtype=np.float32) + .5, np.arange(W, dtype=np.float32) + .5, indexing="ij")
-    dy = pitch * math.sqrt(3) / 2
-    best, val = np.full((H, W), 1e9, np.float32), np.full((H, W), -1, np.int16)
-    n0 = np.floor((y - top) / dy).astype(np.int32)
-    table = np.full((rows + 4, rows + 4), -1, np.int16)
-    for n in range(rows):
-        table[n, :n + 1] = [bin(j).count("1") + bin(n - j).count("1") - bin(n).count("1") for j in range(n + 1)]
-    for e in (-1, 0, 1):                                                                  # centres of the cells: x = W/2 + (j - n/2) pitch, y = top + (n + 2/3) dy
-        n = n0 + e; j = np.round((x - W / 2) / pitch + n / 2).astype(np.int32)
-        d = np.hypot(x - W / 2 - (j - n / 2) * pitch, y - top - (n + .6667) * dy)
-        ok = d < best
-        best = np.where(ok, d, best)
-        val = np.where(ok, np.where((n >= 0) & (n < rows) & (j >= 0) & (j <= n), table[np.clip(n, 0, rows), np.clip(j, 0, rows)], -1), val)
-    shade = ramp(np.array([1, .60, .49, .39, .30, .22, .15, .1]), ["#0a1330", "#17306e", "#2b62a8", "#58a4cf", "#fff3d2"], [0, .2, .4, .62, 1]).astype(np.float32)
-    back = ramp(np.clip(1 - np.hypot(x / W - .5, y / H - .55)[::k, ::k] * 1.4, 0, 1), ["#05070f", "#0d1730"]).astype(np.float32).repeat(k, 0).repeat(k, 1)
-    cell = np.where((best < .46 * pitch)[..., None] & (val >= 0)[..., None], shade[np.clip(val, 0, 7)], back)
-    return srgb(shrink(cell, k))
+    """The odd binomial coefficients of 128 rows, one small white column each, seen aslant from above on black."""
+    rows, h = 128, .022; k, j = np.array([(k, j) for k in range(rows) for j in range(k + 1) if not j & (k - j)]).T; g = math.sqrt(3) / 2
+    a = math.radians(-22); turn = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+    at = lambda x, y, z: np.column_stack([np.stack([(j - k / 2 + x) / rows, 2 * g / 3 - (k + y) * g / rows], -1) @ turn.T, np.full(len(j), z)])
+    lo, hi = ([at(0, 0, z), at(-.5, 1, z), at(.5, 1, z)] for z in (0, h)); S = [tri(*hi, "#ffffff")]
+    for m in range(3):
+        o = (m + 1) % 3; S += [tri(lo[m], lo[o], hi[o], "#ffffff"), tri(lo[m], hi[o], hi[m], "#ffffff")]
+    view = (0, -1.8, 1.75), (-.07, .0, 0), .45; S = mark(np.vstack(S)); c, _, _ = flat(1080, 800, S, *view)
+    e = received(1080, 800, S, *view, lamps=[lamp((-.9, .8, 1.1), .12, 7.5)], spp=200) / np.maximum(c, 1e-6)
+    return lit(np.minimum(e, 1) ** .5, "perle", c, .04)
 
 
 @check("triangle-de-sierpinski")
@@ -819,19 +705,46 @@ def tetrix(level):
     return o, v
 
 
+# solids on black: the light received by a matt grey solid, and numbers painted flat on it, each traced once; then the gradient
+def mark(s, *values):
+    """The rows of tri() or rods() with numbers in place of colours: up to two, one or an array (rows,), or (rows, 3), one per corner."""
+    s = s.copy(); s[:, 18:27:3] = 1; s[:, 28] = 0
+    for k, v in enumerate(values):
+        s[:, 19 + k:27:3] = np.broadcast_to(np.reshape(v, (-1, 1)) if np.ndim(v) == 1 else v, (len(s), 3))
+    return s
+
+
+def flat(w, h, S, *view, mats=(), spp=16, **more):
+    """Pictures h x w of the cover and of the numbers of mark(), without any light. mats: the materials 1, 2... of the scene."""
+    S = np.array(S); S[:, 18:27] /= np.where(S[:, 28:29] == 0, 100, 1); k = style.SCALE
+    a = shot(w * k, h * k, S, [material(glow=100), *mats], *view, [], spp=max(spp // k ** 2, 1), cap=1e9, **more)
+    c = a[..., 0]; return c, *(a[..., j] / np.maximum(c, 1e-6) for j in (1, 2))
+
+
+def received(w, h, S, *view, lamps=(), fill="#30", spp=48, **more):
+    """Picture h x w of the light received by the solid, painted in one matt grey: far or near lamps, and a weak sky."""
+    S = np.array(S); S[:, 18:27] = .6; k = style.SCALE
+    a = shot(w * k, h * k, S, [material()], *view, list(lamps), sky=("#000000", "#" + fill[1:] * 3), spp=max(spp // k ** 2, 8), **more)
+    return a[..., 0] / .6
+
+
+def lit(u, name, cover, halo=.1, wide=8., extra=0.):
+    """Places u in a gradient, black at 0, to the picture; extra: light added, h x w x 3."""
+    c = style.srgb(style.bloom(style.glow(u, name) * cover[..., None] + extra, halo, wide * style.SCALE))
+    return style.finish(c + np.random.default_rng(1).triangular(-1, 0, 1, c.shape[:2])[..., None] / 255)
+
+
 @picture("tetraedre-de-sierpinski")
 def tetrahedron():
     n = 6
     o, v = tetrix(n); g = v.mean(0) * [1, 1, 0]; s = 1 / 2 ** n
-    a = math.radians(-14); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+    a = math.radians(-10); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
     p = [((o + s * x) - g) @ R.T for x in v]
-    mid = sum(p) / 4; t = mid[:, 2] / math.sqrt(2 / 3)
-    col = ramp(.1 + .95 * t, ["#c2451e", "#ee8f2c", "#ffd98a", "#fff6df"])
-    S = [tri(p[i], p[j], p[k], col, 0) for i, j, k in ((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3))]
-    S.append(quad([-9, -9, -.001], [9, -9, -.001], [9, 9, -.001], [-9, 9, -.001], "#1a2438", 1))
-    return tone(shot(1080, 960, np.vstack(S), [material(rough=.45), material(rough=.28, f0=.05, floor=1)], (.0, -3.3, 1.35), (0, 0, .335), .378,
-                     [lamp((-2.6, -2.2, 3.4), .35, 3.0, (1, .93, .84)), lamp((3.2, -.8, 1.6), .5, .7, (.6, .75, 1))], sky=("#0c1018", "#6b7fa3"),
-                     back=("#1b2a47", "#05070e"), halo=(.5, .55, .8), fade=(.8, 3.2), spp=48), 1.6)
+    S = np.vstack([mark(tri(p[i], p[j], p[k], "#ffffff"), np.stack([p[q][:, 2] for q in (i, j, k)], 1) / math.sqrt(2 / 3)) for i, j, k in ((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3))])
+    view = (0, -3.3, .8), (0, 0, .385), .355
+    c, t, _ = flat(1080, 960, S, *view)
+    e = received(1080, 960, S, *view, lamps=[lamp((-2.4, -2.8, 1.8), .35, 2.2)], fill="#58") / np.maximum(c, 1e-6)
+    return lit((.42 + .58 * t) * np.minimum(e, 1) ** .5, "feu", c)
 
 
 @check("tetraedre-de-sierpinski")
@@ -844,27 +757,12 @@ def check_tetrix():
 # ---------------------------------------------------------------- cardioids
 @picture("cardioide-de-revolution")
 def cardioid():
-    """r = k (1 - cos t), t the angle from the vertical axis, for five values of k; a sector of the turn is taken away."""
-    ks, S = (1, .8, .6, .4, .2), []
-    f0, f1 = math.radians(-90 + 62), math.radians(270 - 62)
-    t = np.pi * (1 - (1 - np.linspace(0, 1, 121)) ** 1.0); f = np.linspace(f0, f1, 181)
-    T, F = np.meshgrid(t, f, indexing="ij")
-    for i, k in enumerate(ks):
-        r, dr = k * (1 - np.cos(T)), k * np.sin(T)
-        rho, z = r * np.sin(T), r * np.cos(T)
-        p = np.stack([rho * np.cos(F), rho * np.sin(F), z], -1)
-        a, b = dr * np.cos(T) - r * np.sin(T), dr * np.sin(T) + r * np.cos(T)            # dz/dt, drho/dt
-        l = np.hypot(a, b) + 1e-12
-        n = np.stack([-a / l * np.cos(F), -a / l * np.sin(F), b / l], -1)
-        col = ramp(np.array([.30, .47, .62, .78, .95])[i], ["#3a0d2e", "#8e1b3f", "#dd4a2f", "#f7a13a", "#ffe9a6"])
-        S.append(grid(p, n, col, 0))
-        for g in (f0, f1):
-            c = np.stack([rho[:, 0] * math.cos(g), rho[:, 0] * math.sin(g), z[:, 0]], -1)
-            S.append(rods(c[:-1], c[1:], .009, "#fff0c8", 1))
-    S.append(quad([-30, -30, -2.02], [30, -30, -2.02], [30, 30, -2.02], [-30, 30, -2.02], "#1c3350", 2))
-    return tone(shot(1080, 900, np.vstack(S), [material(rough=.32, f0=.05), material(rough=.3, metal=1), material(rough=.3, f0=.05, floor=1)],
-                     (0, -9.4, 4.2), (0, 0, -.94), .325, [lamp((-5, -7, 9), 1.1, 2.7, (1, .94, .86)), lamp((8, -3, 4), 1.6, .8, (.65, .78, 1))],
-                     sky=("#0d1119", "#6f83a6"), back=("#1c3350", "#050a12"), fade=(2.6, 8), spp=48), 1.6)
+    """r = k (1 - cos t), t the angle from the vertical axis, turned half a turn about that axis, for five values of k: luminous films, bright on the cut."""
+    t, f = np.pi * np.linspace(0, 1, 361)[:, None], np.pi * np.linspace(0, 1, 361); c = style.Canvas(style.camera((0, -9, 2.7), (0, 0, -.79), 17, 1080, 940))
+    for k in (1, .8, .6, .4, .2):
+        r = k * (1 - np.cos(t)); p = np.stack([r * np.sin(t) * np.cos(f), r * np.sin(t) * np.sin(f), r * np.cos(t) + 0 * f], -1); col = style.glow(1.04 - .66 * k, "orchidee")
+        c.veil(p, col, .085, 7); c.threads(p[:, 15:-1:15].swapaxes(0, 1), col * .28, .6); c.threads(np.concatenate([p[:, 0], p[-2:0:-1, -1]]), col * 1.25, 2., True)
+    return c.picture(1.6)
 
 
 # ---------------------------------------------------------------- impossible figures: real solids, seen from the one direction where they close
@@ -896,6 +794,24 @@ def solid(faces, col, mat=0):
     return np.vstack([tri(f[0], f[i], f[i + 1], col, mat) for f in faces for i in range(1, len(f) - 1)])
 
 
+def facets(s, u, plane=True):
+    """Rows of flat faces marked for flat(): the place in the gradient, u(corners, axis of the face), and a number for each plane (or for
+    each axis only), so that outlined() finds where two faces meet on the picture."""
+    c = s[:, :9].reshape(-1, 3, 3); axis = np.abs(s[:, 9:12]).argmax(1); d = c[np.arange(len(s)), 0, axis]
+    _, i = np.unique(np.round(np.stack([axis, d * plane], 1), 4), axis=0, return_inverse=True)
+    return mark(s, u(c, axis[:, None]), (i.ravel() + 1) / (i.max() + 2))
+
+
+def outlined(w, h, S, name, *view, width=1., edge=.5, halo=.12, **more):
+    """Flat faces of three tones on black, the edges seen between two of them drawn as threads of light."""
+    c, u, _ = flat(w, h, S, *view, spp=144, **more); k = max(2, 4 // style.SCALE)
+    a, _, i = flat(k * w, k * h, S, *view, spp=1, **more); i = ndimage.median_filter(np.where(a > .2, i, 0), 3); e = np.zeros(a.shape); k = len(a) // len(c)
+    e[1:] = np.abs(np.diff(i, axis=0)) > 1e-4; e[:, 1:] += np.abs(np.diff(i, axis=1)) > 1e-4
+    e = np.minimum(shrink(ndimage.gaussian_filter(np.minimum(e, 1), .5 * width * k), k) * 1.6, 1)
+    v = ndimage.maximum_filter(u, 3)                                                      # a silhouette also lights the pixels just outside
+    return lit(u, name, c, halo, extra=edge * (e * np.maximum(c, .8))[..., None] * style.glow(np.minimum(v + np.minimum(1.4 * v, .35), 1), name))
+
+
 VIEW = np.ones(3) / math.sqrt(3)              # towards the viewer: the diagonal of the cube, so p and p + t (1, 1, 1) are seen at one place
 
 
@@ -909,13 +825,14 @@ def tribar(L=5):
 
 
 @picture("triangle-de-penrose")
-def penrose_triangle():
+def penrose_triangle(name="aurore"):
     L = 5
     right = np.cross(-VIEW, (0, 0, 1)); right /= np.linalg.norm(right); up = np.cross(right, -VIEW)
     parts = tribar(L); pts = np.concatenate([f for q in parts for f in q])
     x, y = pts @ right, pts @ up; o = right * (x.max() + x.min()) / 2 + up * (y.max() + y.min()) / 2
     o = o + VIEW * ((pts @ VIEW).max() + (pts @ VIEW).min()) / 2
-    S = [solid([f - o for f in q], c) for q, c in zip(parts, ("#e2723a", "#efe3c8", "#3f86c6", "#3f86c6", "#e2723a", "#e2723a"))]
+    across = (x.max() - x.min()) / 2
+    S = [facets(np.vstack([solid([f - o for f in q], "#ffffff") for q in parts]), lambda p, axis: np.array([.36, .62, .88])[axis] + .1 * (p @ up - p @ right) / across, False)]
     # the mirror holds the vertical of the picture: its image is the solid turned about that vertical
     psi = math.radians(58); m = math.cos(psi) * VIEW - math.sin(psi) * right
     dist = .25 - ((pts - o) @ m).min(); along = np.cross(up, m)
@@ -923,14 +840,11 @@ def penrose_triangle():
     image = (pts - o) @ right - 2 * ((pts - o) @ m + dist) * (m @ right)                  # where the reflection falls, across
     x0, x1, y1 = image.min() - .55, image.max() + .55, (y.max() - y.min()) / 2 + .75
     c = [at(x0, -y1), at(x1, -y1), at(x1, y1), at(x0, y1)]
-    S.append(quad(*c, "#ccd8e8", 1))
-    S.append(rods(np.array(c), np.roll(c, -1, 0), .1, "#d8ad5c", 0))
-    left = (x.min() - x.max()) / 2 - .55; look = right * (left + x1 + .35) / 2; field = x1 + .35 - left
+    S.append(quad(*c, linear("#e6e6e6"), 1))
+    S.append(mark(rods(np.array(c), np.roll(c, -1, 0), .025, "#ffffff"), .9, .99))
+    left = (x.min() - x.max()) / 2 - .35; look = right * (left + x1 + .35) / 2; field = x1 + .35 - left
     print(f"    object {x.max() - x.min():.2f} wide, reflection from {image.min():.2f} to {image.max():.2f}, field {field:.2f} x {2 * y1:.2f}")
-    # far lamps, one of them behind the eye: no shadow is seen on the solid and each face keeps one tone, or the join would show
-    return tone(shot(1200, 660, np.vstack(S), [material(rough=.38, f0=.05), material(mirror=1)], look + VIEW * 60, look, field,
-                     [lamp(right * -2600 + up * 4000 + VIEW * 3000, 500, 2.5, (1, .95, .88)), lamp(VIEW * 6000, 12, 1.4, (.92, .96, 1))],
-                     ortho=True, sky=("#161b28", "#5a6888"), back=("#2b4069", "#0a1020"), halo=(.3, .5, .9), spp=48), 1.65)
+    return outlined(1200, 660, np.vstack(S), name, look + VIEW * 60, look, field, mats=[material(mirror=1)], ortho=True)
 
 
 @check("triangle-de-penrose")
@@ -967,19 +881,14 @@ def stairs(n=STAIRS):
 
 @picture("escalier-de-penrose")
 def penrose_stairs():
-    p, h, N = stairs(); base = -3.4; S = []
-    for k in range(N):
-        x, y = p[k]; z = k * h
-        S.append(solid(box((x, y, base), (x + 1, y + 1, z - .07)), "#c9744a"))
-        S.append(solid(box((x, y, z - .07), (x + 1, y + 1, z)), "#f6ead0"))
-        if k in (0, 2, 5, 7, 9, 11):                                                     # pawns, all going up
-            o = np.array([x + .5, y + .5, z]); c = "#1f5fa8"
-            S += [rods(o + [0, 0, .13], o + [0, 0, .15], .15, c, 1), rods(o + [0, 0, .2], o + [0, 0, .42], .09, c, 1), rods(o + [0, 0, .62], o + [0, 0, .62], .145, c, 1)]
-    S.append(quad([-90, -90, base], [90, -90, base], [90, 90, base], [-90, 90, base], "#22335a", 2))
-    look = np.array([3.42, 2.08, .42]); right = np.cross(-VIEW, (0, 0, 1)); right /= np.linalg.norm(right); up = np.cross(right, -VIEW)
-    return tone(shot(1080, 800, np.vstack(S), [material(rough=.5), material(rough=.25, f0=.05), material(rough=.6, floor=1)], look + VIEW * 60, look, 8.3,
-                     [lamp(np.array([30, 9, 38]), 3, 2.5, (1, .94, .85)), lamp(np.array([4, 50, 20]), 9, .55, (.7, .82, 1))],
-                     ortho=True, sky=("#11151f", "#7f93b8"), back=("#22335a", "#0a0f1e"), fade=(5, 14), spp=48), 1.6)
+    p, h, N = stairs(); base = -6; p = np.array(p, float); d = np.repeat(np.diff(p, axis=0), 12, 0)[:, None]; m = np.repeat(p[:N] + .5, 12, 0)[:, None]
+    S = np.vstack([solid(box((*p[k], base), (*(p[k] + 1), k * h)), "#ffffff") for k in range(N)])
+    look = np.array([3.5, 2., .42]) - np.array([-1, -1, 2]) / math.sqrt(6) * .55
+    def place(q, axis):                                                                   # a step grows lighter forwards, a wall melts into the black downwards
+        y = (q - look) @ [-1, -1, 2] / math.sqrt(6)
+        return np.where(axis == 2, .74 + .4 * np.sum((q[..., :2] - m) * d, -1), np.array([.6, .4, 0])[axis] * (y + 2.7) / 2.9)
+    o = np.array([[*(p[k] + .5), k * h + .13] for k in (0, 2, 5, 7, 9, 11)])              # beads, all going up
+    return outlined(1080, 800, np.vstack([facets(S, place), mark(rods(o, o, .12, "#ffffff"), 1., .99)]), "aube", look + VIEW * 60, look, 7.6, ortho=True)
 
 
 @check("escalier-de-penrose")
@@ -1026,20 +935,16 @@ def crossed():
 def impossible_cube():
     B = cube_bars(); S = []; cut = crossed()[0]
     for i, (a, l, u) in enumerate(B):
-        c = "#e2843c" if a == 0 else "#f3e2bd" if l[0] > 0 else "#d9652f"
         if i == cut[0]:                                                                   # the front bar is sawn along the line of sight of the back bar
-            S += [solid(box(l, u, (cut[4], cut[2])), c), solid(box(l, u, (-cut[4], -cut[3])), c)]
+            S += box(l, u, (cut[4], cut[2])), box(l, u, (-cut[4], -cut[3]))
         else:
-            S.append(solid(box(l, u), c))
+            S.append(box(l, u))
     for k in range(8):
         m = np.array([(1 if k >> i & 1 else -1) * .425 for i in range(3)])
-        S.append(solid(box(m - .075, m + .075), "#f3e2bd" if m[0] > 0 else "#d9652f"))
-    z = -.5
-    S.append(quad([-9, -9, z], [9, -9, z], [9, 9, z], [-9, 9, z], "#1d4d55", 1))
-    look = np.array([-.10, .06, -.09])
-    return tone(shot(1080, 1000, np.vstack(S), [material(rough=.42, f0=.05), material(rough=.45, floor=1)], look + CUBE_VIEW * 20, look, 1.95,
-                     [lamp(np.array([5., -7., 9.]), .28, 2.7, (1, .95, .87)), lamp(np.array([6, 7, 3]), 2, .5, (.7, .82, 1))],
-                     ortho=True, sky=("#11151f", "#8094b8"), back=("#1d4d55", "#06100f"), fade=(.9, 3.0), spp=48), 1.6)
+        S.append(box(m - .075, m + .075))
+    far = .5 * CUBE_VIEW.sum()
+    S = facets(np.vstack([solid(q, "#ffffff") for q in S]), lambda p, axis: np.array([.72, .45, .95])[axis] * (.62 + .38 * (p @ CUBE_VIEW) / far))
+    return outlined(1080, 1000, S, "glace", CUBE_VIEW * 20, (0, 0, 0), 1.75, ortho=True)
 
 
 @check("cube-impossible")
@@ -1050,8 +955,7 @@ def check_cube():
 
 
 # ---------------------------------------------------------------- a collision, simulated
-FIELD, YOKE = 4.0, -1.9                       # tesla: inside the coil (radius 3 m), and in the iron outside
-R_TRACK, R_ECAL, R_HCAL, R_COIL, Z_TRACK = 1.20, 1.30, 1.80, 3.0, 2.8     # metres
+FIELD, R_TRACK, Z_TRACK = 4.0, 1.20, 2.8      # tesla, metres
 LOSS = .03                                    # GeV lost by a charged particle per metre of the tracker
 
 
@@ -1099,7 +1003,7 @@ def spectrum(g, p0, n=7):
     return p0 * a / b
 
 
-def path(part, stop=9., step=.006):
+def path(part, stop=3., step=.006):
     """Points (n, 3) of a track, metres: the curvature follows the field, the momentum falls in the tracker."""
     kind, q, px, py, pz, z0 = part
     pt, f, slope = math.hypot(px, py), math.atan2(py, px), pz / math.hypot(px, py)
@@ -1111,10 +1015,9 @@ def path(part, stop=9., step=.006):
                 break
         elif r > R_TRACK or abs(z) > Z_TRACK:
             break
-        B = FIELD if r < R_COIL else YOKE
-        f -= .5 * .299792 * q * B / pt * step                                             # a positive charge turns clockwise, field towards the viewer
+        f -= .5 * .299792 * q * FIELD / pt * step                                             # a positive charge turns clockwise, field towards the viewer
         x += math.cos(f) * step; y += math.sin(f) * step; z += slope * step
-        f -= .5 * .299792 * q * B / pt * step
+        f -= .5 * .299792 * q * FIELD / pt * step
         if q and r < R_TRACK:
             pt = pt - LOSS * step
             if pt < .04:
@@ -1123,123 +1026,29 @@ def path(part, stop=9., step=.006):
     return np.array(out)
 
 
-def towers(parts):
-    """Energy received by the cells of the two calorimeters, 72 sectors x cells of 0.087 in pseudorapidity: {(which, eta, phi): GeV}."""
-    e = {}
-    for p in parts:
-        if p[0] == 3:
-            continue
-        t = path(p, step=.02) if p[1] else None
-        if t is not None and (math.hypot(*t[-1][:2]) < R_TRACK - .03):
-            continue                                                                      # the curlers never reach the calorimeters
-        d = np.array(p[2:5]); f = math.atan2(d[1], d[0]); r = R_ECAL
-        if t is not None:
-            s = t[-1] - t[-2]; f = math.atan2(*(t[-1] + s / np.hypot(*s[:2]) * .1)[1::-1])
-        eta = math.asinh(d[2] / math.hypot(d[0], d[1]))
-        if abs(eta) > 1.4:
-            continue
-        E = float(np.linalg.norm(d)); key = (int(math.floor(eta / .087)), int(math.floor(f / (2 * np.pi) * 72)))
-        share = {0: (.3, .7), 1: (1, 0), 2: (.2, .8)}[p[0]]
-        for w in (0, 1):
-            if share[w]:
-                e[(w, *key)] = e.get((w, *key), 0) + share[w] * E
-    return e
-
-
-def lights(w, h, k, curves):
-    """Curves drawn by added light on a w x h picture, k times finer: (points in pixels, linear colour, weight)."""
-    m = np.zeros((h * k, w * k, 3), np.float32)
-    for p, c, g in curves:
-        d = np.hypot(*np.diff(p, axis=0).T) * k; n = np.maximum(1, np.ceil(d / .6)).astype(int); i = np.repeat(np.arange(len(d)), n)
-        t = (np.arange(len(i)) - np.repeat(np.cumsum(n) - n, n) + .5) / n[i]
-        x = (p[i] + (p[i + 1] - p[i]) * t[:, None]) * k
-        g = np.broadcast_to(g, (len(p),))[i] * d[i] / n[i]
-        call("splat", ("l", len(x)), np.ascontiguousarray(x, np.float32), (g[:, None] * np.asarray(c)).astype(np.float32), w * k, h * k, m)
-    return m
-
-
-def halo(m, k, core, glow):
-    """Lines given the width core (standard deviation, pixels of the final picture), with a wide and weak halo."""
-    a = shrink(np.stack([ndimage.gaussian_filter(m[..., c], core * k) for c in range(3)], -1), k)
-    for s, g in glow:
-        a = a + g * np.stack([ndimage.gaussian_filter(a[..., c], s) for c in range(3)], -1)
-    return a
-
-
-GOLD, VIOLET, WHITE, SKY, EMBER = (linear(c) for c in ("#ffc24a", "#8a5cff", "#e8fbff", "#4fc3ff", "#ff6a2a"))
+def tracks(cam, width):
+    """The charged hadrons, coloured by their transverse momentum, and the two muons in white; the hadrons fade towards the edge of the detector."""
+    c = style.Canvas(cam)
+    for p in event()[0]:
+        if p[0] == 0:
+            x = path(p); t = min(1, max(0, math.log(math.hypot(p[2], p[3]) / .25) / math.log(24)))
+            fade = 1 - np.clip((np.hypot(x[:, 0], x[:, 1]) / R_TRACK - .5) / .5, 0, 1) ** 2
+            c.threads(x, style.glow(.4 + .44 * t, "aube") * (fade * (.4 + .7 * t))[:, None], .75 + .9 * t)
+        elif p[0] == 3:
+            c.threads(path(p, 4.), style.linear("#fff6f2"), width)                                 # out of the frame at both ends
+    return c.picture(1.5, .2, 5)
 
 
 @picture("collision-de-protons")
 def collision():
-    """Transverse view: the beams are perpendicular to the picture."""
-    w, h, k, R = 1080, 1080, 2, 2.4
-    parts, _ = event(); at = lambda p: np.stack([w / 2 + p[:, 0] / R * w / 2, h / 2 - p[:, 1] / R * w / 2], -1)
-    C, ring = [], np.exp(1j * np.linspace(0, 2 * np.pi, 1500))
-    for r in (.08, .28, .48, .68, .88, 1.08):
-        C.append((at(np.stack([ring.real, ring.imag], -1) * r), linear("#2f5aa8"), .10))
-    for r, g in ((R_TRACK, .3), (R_ECAL, .35), (R_HCAL, .28)):
-        C.append((at(np.stack([ring.real, ring.imag], -1) * r), linear("#4a7fd0"), g))
-    for p in parts:
-        if p[0] == 0:
-            pt = math.hypot(p[2], p[3]); t = min(1, max(0, math.log(pt / .25) / math.log(24)))
-            c = np.exp((1 - t) * np.log(VIOLET + .01) + t * np.log(GOLD + .01))
-            C.append((at(path(p)), c, .55 + 1.5 * t))
-    m = lights(w, h, k, C)
-    img = 2.2 * halo(m, k, .62, ((4, .5), (18, .4)))
-    mu = lights(w, h, k, [(at(path(p, stop=4.)), WHITE, 1.) for p in parts if p[0] == 3])
-    img += 4.5 * halo(mu, k, 1.25, ((3.5, .5), (12, .35))) * linear("#d5f5ff")
-    e = {}
-    for (which, eta, f), E in towers(parts).items():
-        e[(which, f)] = e.get((which, f), 0) + E
-    y, x = np.meshgrid((np.arange(h * k) + .5) / k, (np.arange(w * k) + .5) / k, indexing="ij")
-    x, y = (x - w / 2) / (w / 2) * R, (h / 2 - y) / (w / 2) * R
-    r, a = np.hypot(x, y), np.arctan2(y, x) / (2 * np.pi) * 72
-    s = np.floor(a).astype(int); inside = np.abs(a - s - .5) < .43
-    for which, r0, room, c in ((0, R_ECAL, .45, SKY), (1, R_HCAL, .85, EMBER)):
-        L = np.zeros(72); E = np.array([e.get((which, f), 0) for f in range(-36, 36)])
-        L[:] = room * np.log1p(E / 1.5) / math.log1p(150 / 1.5)
-        l = L[np.clip(s + 36, 0, 71)]; on = inside & (r > r0 + .015) & (r < r0 + .015 + l)
-        img += shrink((on * (.35 + .65 * (r - r0) / (l + 1e-6))).astype(np.float32), k)[..., None] * c * 1.1
-    yy, xx = (np.mgrid[:h, :w] + .5) / h - .5
-    img += linear("#0b1836") * np.exp(-(xx ** 2 + yy ** 2) * 5)[..., None] + linear("#04060d")
-    return tone(img, 1.25)
+    """Transverse view: the beams are perpendicular to the picture. The tracks fade towards the edge of the detector."""
+    return tracks(style.camera((0, 0, 9), wide=2.5, up=(0, 1, 0)), 1.6)
 
 
 @picture("collision-vue-de-biais")
 def collision_oblique():
-    """The same collision in perspective: towers path traced, tracks added as light."""
-    w, h, k = 1200, 800, 2
-    parts, _ = event(); eye, look, up = np.array([3.6, 2.5, 5.0]), np.array([.12, -.12, .1]), np.array([0, 1., 0]); field = .92
-    front = look - eye; front /= np.linalg.norm(front); right = np.cross(front, up); right /= np.linalg.norm(right); top = np.cross(right, front)
-
-    def at(p):
-        d = p - eye; z = np.maximum(d @ front, .3)
-        return np.stack([w / 2 + d @ right / z / field * w, h / 2 - d @ top / z / field * w], -1)
-    C, a = [], np.linspace(0, 2 * np.pi, 700)
-    for z in np.linspace(-2.8, 2.8, 9):
-        C.append((at(np.stack([R_TRACK * np.cos(a), R_TRACK * np.sin(a), 0 * a + z], -1)), linear("#3a6cc0"), .30))
-    for f in np.arange(24) * np.pi / 12:
-        C.append((at(np.stack([R_TRACK * np.cos(f) + 0 * a, R_TRACK * np.sin(f) + 0 * a, np.linspace(-2.8, 2.8, 700)], -1)), linear("#3a6cc0"), .16))
-    C.append((at(np.stack([0 * a, 0 * a, np.linspace(-9, 3.6, 700)], -1)), linear("#9fc8ff"), .7))
-    for p in parts:
-        if p[0] == 0:
-            pt = math.hypot(p[2], p[3]); t = min(1, max(0, math.log(pt / .25) / math.log(24)))
-            c = np.exp((1 - t) * np.log(VIOLET + .01) + t * np.log(GOLD + .01))
-            C.append((at(path(p)), c, .55 + 1.5 * t))
-    img = 2.2 * halo(lights(w, h, k, C), k, .62, ((4, .5), (18, .4)))
-    mu = lights(w, h, k, [(at(path(p, stop=7.)), WHITE, 1.) for p in parts if p[0] == 3])
-    img += 4.5 * halo(mu, k, 1.4, ((3.5, .5), (12, .35))) * linear("#d5f5ff")
-    S = []
-    for (which, eta, f), E in towers(parts).items():
-        r0, room, c = ((R_ECAL, .45, "#3fb4f5"), (R_HCAL, 1.05, "#ff7a35"))[which]; L = room * math.log1p(E / 1.5) / math.log1p(150 / 1.5)
-        if E < 2.5:
-            continue
-        c8 = np.array([[r * math.cos(q), r * math.sin(q), r * math.sinh(e)] for r in (r0, r0 + L) for q in ((f + .08) / 72 * 2 * np.pi, (f + .92) / 72 * 2 * np.pi)
-                       for e in ((eta + .06) * .087, (eta + .94) * .087)])
-        S.append(solid([c8[list(i)] for i in ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5))], c))
-    solids = shot(w, h, np.vstack(S), [material(rough=.4, opacity=.55)], eye, look, field, [lamp((-6, 9, 9), 1, 2.6), lamp((9, 3, 2), 2, .8, (.7, .8, 1))], up=up,
-                sky=("#101a30", "#5a76a8"), back=("#0b1836", "#03050b"), halo=(.5, .52, .85), spp=48)
-    return tone(img + (solids.repeat(2, 0).repeat(2, 1) if FAST else solids), 1.25)
+    """The same collision in perspective: the soft tracks are helices along the beam."""
+    return tracks(style.camera((5.2, 2.4, 4.6), (-.05, -.12, .3), 46, 1200, 800, (0, 1, 0)), 1.6)
 
 
 @check("collision-de-protons")
@@ -1275,36 +1084,40 @@ def attractor(name, w, h, view, palettes, n=60_000_000, gain=60., fill=.95, blur
     kind, p, q, dt = FLOWS[name]; p = np.array(p, float); R = turn(*view)
     q = np.array(q, float); pts = np.zeros((60000, 3), np.float32); call("orbit", kind, p, q, float(dt), ("l", 20000), ("l", 1), pts[:20000])
     call("orbit", kind, p, q, float(dt), ("l", 60000), ("l", 12), pts)
-    x, y = pts @ R[0], pts @ R[1]; k = 2; W, H = w * k, h * k
+    x, y = pts @ R[0], pts @ R[1]; k = 2; W, H = w * k * style.SCALE, h * k * style.SCALE
     s = min(W / np.ptp(x), H / np.ptp(y)) * fill
     m = np.array([*(s * R[0]), W / 2 - s * (x.max() + x.min()) / 2, *(-s * R[1]), H / 2 + s * (y.max() + y.min()) / 2])
     if FAST:
         n //= 5
     hist = np.zeros((H, W, 2), np.float32)
     call("light", kind, p, q, float(dt), ("l", 20000), ("l", n), m, W, H, hist)
-    d = shrink(hist, k); d = np.stack([ndimage.gaussian_filter(d[..., c], blur) for c in (0, 1)], -1)
-    a = d[..., 0]; v = d[..., 1] / (a + 1e-9); ok = a > np.percentile(a[a > 0], 5)
-    lo, hi = np.percentile(v[ok], [4, 96]); u = np.clip((v - lo) / (hi - lo), 0, 1)[..., None]
-    a = a / np.percentile(a[a > 0], 99.7); t = np.clip(np.log1p(gain * a) / math.log1p(gain), 0, 1) ** power
-    return srgb((1 - u) * ramp(t, palettes[0]) + u * ramp(t, palettes[1]))
+    return density(hist, k, blur * style.SCALE, gain, palettes, lambda v, ok: np.percentile(v[ok], [4, 96]), 99.7, power)
 
 
-COLD, WARM = ["#060814", "#1c2c78", "#3f7fd6", "#a8dcf5", "#ffffff"], ["#060814", "#5c1550", "#d8483a", "#ffb04a", "#fffbe6"]
+def density(hist, k, blur, gain, palettes, span, top, power=1.):
+    """Two gradients from pure black: the light is the logarithm of the time spent, the place between the two the mean of the second value."""
+    d = shrink(hist, k); d = np.stack([ndimage.gaussian_filter(d[..., c], blur) for c in (0, 1)], -1) if blur else d
+    a = d[..., 0]; v = d[..., 1] / (a + 1e-9); lo, hi = span(v, a > np.percentile(a[a > 0], 5)); u = np.clip((v - lo) / (hi - lo), 0, 1)[..., None]
+    a = a / np.percentile(a[a > 0], top); t = np.clip(np.log1p(gain * a) / math.log1p(gain), 0, 1) ** power
+    return srgb((1 - u) * style.glow(t, palettes[0]) + u * style.glow(t, palettes[1]))
 
 
 @picture("attracteur-de-thomas")
 def thomas():
-    return attractor("attracteur-de-thomas", 1080, 1080, (135, 35.26), (WARM, COLD), gain=160.)
+    """Thomas attractor along x = y = z, fire where it is slow, orchid where it is fast."""
+    return attractor("attracteur-de-thomas", 1080, 1080, (135, 35.26), ("feu", "orchidee"), gain=400.)
 
 
 @picture("attracteur-de-halvorsen")
 def halvorsen():
-    return attractor("attracteur-de-halvorsen", 1080, 1000, (135, 35.26), (COLD, WARM))
+    """Halvorsen attractor along x = y = z, dawn where it is slow, fire where it is fast."""
+    return attractor("attracteur-de-halvorsen", 1080, 1000, (135, 35.26), ("aube", "feu"))
 
 
 @picture("attracteur-d-aizawa")
 def aizawa():
-    return attractor("attracteur-d-aizawa", 1080, 1000, (30, 18), (COLD, WARM))
+    """Langford's flow, called Aizawa attractor, from 18 degrees above: ice where it is slow, orchid where it is fast."""
+    return attractor("attracteur-d-aizawa", 1080, 1000, (30, 18), ("glace", "orchidee"))
 
 
 JONG = (1.4, -2.3, 2.4, -2.1)
@@ -1312,12 +1125,11 @@ JONG = (1.4, -2.3, 2.4, -2.1)
 
 @picture("attracteur-de-de-jong")
 def dejong():
-    w, h, k = 1080, 1080, 2; p = np.array(JONG, float); W = w * k
+    """Visits of the de Jong map: ice after the short jumps, lagoon after the long ones."""
+    w, k = 1080 * style.SCALE, 2; p = np.array(JONG, float); W = w * k
     hist = np.zeros((W, W, 2), np.float32); s = 4.12 / W
     call("dejong", p, ("l", 40_000_000 if FAST else 250_000_000), W, W, -2.06, 2.06, s, hist)
-    d = shrink(hist, k); a = d[..., 0]; u = np.clip((d[..., 1] / (a + 1e-9) - .6) / 2.4, 0, 1)[..., None]
-    a = a / np.percentile(a[a > 0], 99.6); t = np.clip(np.log1p(30 * a) / math.log1p(30), 0, 1)
-    return srgb((1 - u) * ramp(t, COLD) + u * ramp(t, WARM))
+    return density(hist, k, 0, 30, ("glace", "lagon"), lambda v, ok: (.6, 3.), 99.6)
 
 
 def _exponent(name):
@@ -1342,55 +1154,34 @@ def check_dejong():
 
 
 # ---------------------------------------------------------------- ruled surfaces: straight threads
-def studio(light, dark):
-    return dict(sky=("#0f1219", "#8496b6"), back=(light, dark))
-
-
 @picture("paraboloide-hyperbolique")
 def saddle():
-    """z = x y on the square |x|, |y| <= 1: two families of threads stretched between the sides of a skew quadrilateral."""
-    n = 31; u = np.linspace(-1, 1, n); one = np.ones(n); hgt = .95
-    S = [rods(np.stack([u, -one, -hgt * u], -1), np.stack([u, one, hgt * u], -1), .0085, "#ffc55c", 0, cut=14),
-         rods(np.stack([-one, u, -hgt * u], -1), np.stack([one, u, hgt * u], -1), .0085, "#3f93e6", 0, cut=14)]
-    c = np.array([[-1, -1, hgt], [1, -1, -hgt], [1, 1, hgt], [-1, 1, -hgt]])
-    S += [rods(c, np.roll(c, -1, 0), .035, "#f4ead2", 1), rods(c, c, .07, "#f4ead2", 1)]
-    z = -hgt - .07
-    S.append(quad([-30, -30, z], [30, -30, z], [30, 30, z], [-30, 30, z], "#17464a", 2))
-    return tone(shot(1200, 900, np.vstack(S), [material(rough=.3, f0=.06), material(rough=.25, f0=.05), material(rough=.3, f0=.05, floor=1)],
-                     (.9, -6.6, 3.3), (-.05, 0, -.10), .55, [lamp((-5, -4, 8), .5, 3.0, (1, .94, .86)), lamp((7, -3, 4), 1.4, .9, (.65, .78, 1))],
-                     fade=(2.2, 7.5), spp=48, **studio("#17464a", "#050d10")), 1.65)
+    """z = h x y on the square |x|, |y| <= 1: two families of straight threads, coloured by the height, on a luminous film."""
+    h, u, s = .8, np.linspace(-1, 1, 33), np.linspace(-1, 1, 121); z = lambda x, y: np.stack(np.broadcast_arrays(x, y, h * x * y), -1)
+    tint = lambda p: style.glow(.62 + .29 * p[..., 2] / h, "aurore"); c = style.Canvas(style.camera((3.6, -5.4, 1.7), (-.05, -.03, -.25), 27, 1080, 860))
+    p = z(s[:, None], s); c.veil(p, tint(p), .1, 6)
+    for p in (z(u[:, None], s), z(s, u[:, None])):
+        side = np.abs(u) == 1; c.threads(p, tint(p) * np.where(side, 1.1, .6)[:, None, None], np.where(side, 1.9, .8)[:, None])
+    return c.picture(1.8)
 
 
 @picture("conoide-de-plucker")
 def conoid():
-    """z = sin 2t: a horizontal thread turns about the axis while it goes up and down twice a turn."""
-    n = 120; t = np.arange(n) * np.pi / n; h = .62
-    d = np.stack([np.cos(t), np.sin(t), 0 * t], -1); z = np.stack([0 * t, 0 * t, h * np.sin(2 * t)], -1)
-    c = ramp(.5 + .5 * np.sin(2 * t), ["#1d3f92", "#3f8fd8", "#ffc862", "#fff0c4"])
-    S = [rods(z - d, z + d, .0085, c, 0, cut=20)]
-    f = np.linspace(0, 2 * np.pi, 721); e = np.stack([np.cos(f), np.sin(f), h * np.sin(2 * f)], -1)
-    S += [rods(e[:-1], e[1:], .022, "#f6ecd6", 1), rods([0, 0, -h - .28], [0, 0, h + .28], .016, "#f6ecd6", 1)]
-    g = -h - .28
-    S.append(quad([-30, -30, g], [30, -30, g], [30, 30, g], [-30, 30, g], "#41203f", 2))
-    return tone(shot(1200, 900, np.vstack(S), [material(rough=.3, f0=.06), material(rough=.25, metal=1), material(rough=.3, f0=.05, floor=1)],
-                     (-1.2, -6.4, 3.4), (0, 0, .02), .385, [lamp((-5, -4, 8), .5, 3.0, (1, .94, .86)), lamp((7, -3, 4), 1.4, .9, (.65, .78, 1))],
-                     fade=(1.8, 7), spp=48, **studio("#41203f", "#0c060e")), 1.65)
+    """z = h sin 2t: a horizontal thread turns about the axis while it goes up and down twice a turn; coloured by the height."""
+    h = .62; t = np.arange(720) * np.pi / 360; e = np.stack([np.cos(t), np.sin(t), h * np.sin(2 * t)], -1); s = np.linspace(0, 1, 60)[:, None, None]; c = style.Canvas(style.camera((-1.2, -6.4, 3.4), (.02, 0, 0), 19.4, 1080, 860))
+    tint = lambda p: style.glow(.56 + .29 * p[..., 2] / h, "aube"); p = s * e * [1, 1, 0] + e * [0, 0, 1]; c.veil(p, tint(p), .1, 6, (False, True))
+    c.threads(p[:, ::4].swapaxes(0, 1), tint(p[:, ::4].swapaxes(0, 1)) * .5, .75); c.threads(e, tint(e) * 1.1, 1.8, True)
+    return c.picture(1.6)
 
 
 @picture("tangentes-d-une-helice")
 def developable():
-    """The tangents of a circular helix, one side only, all cut at the same length."""
-    n = 200; turns = 2.1; t = (np.arange(n) / (n - 1) - .5) * 2 * np.pi * turns; r, p, l = .55, .165, 1.75
-    a = np.stack([r * np.cos(t), r * np.sin(t), p * t], -1); d = np.stack([-r * np.sin(t), r * np.cos(t), p + 0 * t], -1); d /= np.linalg.norm(d, axis=1)[:, None]
-    c = ramp(np.arange(n) / (n - 1), ["#1f4fa8", "#4fa6e6", "#ffd98c", "#ff9a3c"])
-    S = [rods(a, a + l * d, .0085, "#fff0cc", 0, c, cut=14)]
-    f = np.linspace(t[0], t[-1], 900); e = np.stack([r * np.cos(f), r * np.sin(f), p * f], -1); S.append(rods(e[:-1], e[1:], .03, "#ffe2a0", 1))
-    q = np.stack([-r * np.sin(f), r * np.cos(f), p + 0 * f], -1); q = e + l * q / np.linalg.norm(q, axis=1)[:, None]; S.append(rods(q[:-1], q[1:], .014, "#f4ead2", 1))
-    z = min(e[:, 2].min(), q[:, 2].min()) - .06
-    S.append(quad([-30, -30, z], [30, -30, z], [30, 30, z], [-30, 30, z], "#1f3157", 2))
-    return tone(shot(1080, 1000, np.vstack(S), [material(rough=.3, f0=.06), material(rough=.25, metal=1), material(rough=.3, f0=.05, floor=1)],
-                     (0, -8.2, 5.2), (0, 0, .3), .50, [lamp((-5, -4, 8), .5, 3.0, (1, .94, .86)), lamp((7, -3, 4), 1.4, .9, (.65, .78, 1))],
-                     fade=(2.6, 8), spp=48, **studio("#1f3157", "#060912")), 1.65)
+    """The tangents of a circular helix, one side only, all cut at the same length; coloured by the place on the helix."""
+    turns, r, p, l = 2.1, .55, .165, 1.75; t = np.linspace(-turns, turns, 1401) * np.pi; a = np.stack([r * np.cos(t), r * np.sin(t), p * t], -1)
+    d = np.stack([-r * np.sin(t), r * np.cos(t), p + 0 * t], -1) / math.hypot(r, p); q = a + np.linspace(0, l, 50)[:, None, None] * d
+    col = style.glow(.34 + .5 * (t - t[0]) / np.ptp(t), "glace"); c = style.Canvas(style.camera((0, -8.2, 5.2), (0, 0, .52), 25.5, 1080, 940))
+    c.veil(q, np.broadcast_to(col, q.shape), .07, 6); c.threads(q[:, ::7].swapaxes(0, 1), np.repeat(col[::7, None], 50, 1) * .5, .8); c.threads(a, col * 1.3, 2.4); c.threads(q[-1], col, 1.5)
+    return c.picture(1.6)
 
 
 @check("tangentes-d-une-helice")
@@ -1405,7 +1196,7 @@ def check_ruled():
     r, p = .55, .165
     helix = lambda t, s: np.array([r * math.cos(t) - s * r * math.sin(t), r * math.sin(t) + s * r * math.cos(t), p * (t + s)])
     cone = lambda t, s: np.array([s * math.cos(t), s * math.sin(t), .62 * math.sin(2 * t)])
-    sad = lambda x, y: np.array([x, y, .95 * x * y])
+    sad = lambda x, y: np.array([x, y, .8 * x * y])
     yield "curvature of the tangent surface", max(abs(curvature(helix, t, s)) for t in (0, 1, 2) for s in (.5, 1, 2)), 1e-5
     yield "curvature of the saddle not negative", float(max(curvature(sad, x, y) for x in (-.5, 0, .7) for y in (-.3, 0, .9)) >= 0), 0
     yield "curvature of the conoid not negative", float(max(curvature(cone, t, s) for t in (0, .3, 1) for s in (.3, .7, 1)) >= 0), 0
@@ -1413,17 +1204,12 @@ def check_ruled():
 
 @picture("limacons-de-pascal")
 def limacons():
-    """r = b + cos t, one curve for each height, from b = 0 at the top to b = 2.4 on the ground; the cardioid is b = 1."""
-    S, t = [], np.linspace(0, 2 * np.pi, 361)
-    for b in np.linspace(0, 2.4, 25):
-        r = b + np.cos(t); p = np.stack([r * np.cos(t), r * np.sin(t), 0 * t + 1.35 * (2.4 - b)], -1); gold = abs(b - 1) < 1e-9
-        c = "#ffcf5a" if gold else ramp(np.array([.95 - .75 * b / 2.4])[0], ["#3457c8", "#56a0e4", "#a6dcf0", "#ffffff"])
-        S.append(rods(p[:-1], p[1:], .055 if gold else .024, c, 0))
-    z = -.03
-    S.append(quad([-60, -60, z], [60, -60, z], [60, 60, z], [-60, 60, z], "#15233f", 2))
-    return tone(shot(1080, 960, np.vstack(S), [material(rough=.3, f0=.06), material(rough=.22, metal=1), material(rough=.3, f0=.05, floor=1)],
-                     (-6.5, -11.5, 11.0), (.35, 0, .95), .385, [lamp((-9, -8, 16), 1, 3.0, (1, .94, .86)), lamp((14, -6, 8), 2.8, .9, (.65, .78, 1))],
-                     fade=(5, 16), spp=48, **studio("#15233f", "#04060c")), 1.65)
+    """r = b + cos t, one curve for each height, from b = 0 at the top to b = 2.4 at the bottom; the cardioid, b = 1, is the bright one."""
+    t = np.linspace(0, 2 * np.pi, 721); c = style.Canvas(style.camera((-6.5, -11.5, 11.0), (.62, -.16, 1.22), 21, 1080, 960))
+    for i in range(49):
+        b = i / 20; r = b + np.cos(t); p = np.stack([r * np.cos(t), r * np.sin(t), 0 * t + 1.35 * (2.4 - b)], -1); heart = i == 20
+        c.threads(p, style.glow(.98 if heart else .92 - .54 * i / 48, "lagon") * (1.4 if heart else .95), 2.6 * np.clip(7 * r, .3, 1) if heart else 1.1)
+    return c.picture(1.6)
 
 
 # ---------------------------------------------------------------- command line
@@ -1444,9 +1230,13 @@ def main():
                 ok = abs(value) <= limit; bad += not ok
                 print(f"  {'ok ' if ok else 'BAD'} {what}: {value:.4g} (limit {limit:g})", flush=True)
         return bad > 0
+    big = "--large" in a
+    if big:
+        a.remove("--large")
     out.mkdir(parents=True, exist_ok=True)
     for name in a or PICTURES:
-        t = time.time(); save(name, PICTURES[name](), out=out); print(f"    {time.time() - t:.0f} s", flush=True)
+        t = time.time(); r = style.large(name, PICTURES[name]) if big else style.save(name, PICTURES[name](), 170_000, out)
+        print(f"{name}: {r}, {time.time() - t:.0f} s", flush=True)
     return 0
 
 

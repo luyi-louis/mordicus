@@ -49,10 +49,10 @@
   "id": "papillon-de-hofstadter",
   "theme": "Mathématiques",
   "titre": "Papillon de Hofstadter",
-  "texte": "Un électron dans un cristal carré, sous champ magnétique : champ vers la droite, énergie vers le haut. En couleur, les énergies interdites, à toutes les échelles : une fractale. Dans chacune, la conductance de Hall est un entier fois $e^2/h$ ; bleu et orange : signes opposés.",
-  "conditions": "Équation de Harper ; flux par maille de 0 à 1 quantum $h/e$, énergie de $-4{,}15$ à $4{,}15$ fois le couplage entre voisins. Clair : entier petit, de 1 à 9. Noir : énergies permises, entiers plus grands, hors du spectre.",
+  "texte": "Un électron dans un cristal carré, sous champ magnétique : champ vers la droite, énergie vers le haut. En couleur, les énergies interdites, à toutes les échelles : une fractale. Dans chacune, la conductance de Hall est un entier fois $e^2/h$ ; rose et bleu lilas : signes opposés.",
+  "conditions": "Équation de Harper ; flux par maille de 0 à 1 quantum $h/e$, énergie de $-4{,}15$ à $4{,}15$ fois le couplage entre voisins. Clair : bord d’une énergie interdite ; sombre : loin de tout niveau. Entiers de 1 à 9. Noir : énergies permises, entiers plus grands, hors du spectre.",
   "fiche": "semi-hall-quantique",
-  "alt": "Un papillon géométrique : quatre grandes ailes bleues et orange, bordées d’ailes de plus en plus petites, sur fond noir.",
+  "alt": "Un papillon géométrique sur fond noir : quatre grandes ailes roses et bleu lilas aux bords lumineux, bordées d’ailes de plus en plus petites.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -66,7 +66,7 @@
     "q_0=V_0-E,\\quad q_j=V_j-E-\\frac1{q_{j-1}}",
     "\\frac1N\\card\\{j\\,:\\,q_j<0\\}=s+t\\,\\alpha"
    ],
-   "texte": "$\\alpha$ : flux par maille, en $h/e$ ; $E$ de $-4{,}15$ (bas) à 4,15 (haut), couplage 1. $N=4\\,000$ sites, $\\varphi=0{,}3$. $q_j<0$ : un niveau sous $E$ (Sturm). Nombre constant, à 1 près, d’un pixel au suivant : bande interdite ; $s$ et $t$ entiers, $\\abs t\\leq9$. Orange : $t>0$, bleu : $t<0$, clarté $0{,}84-0{,}07\\,(\\abs t-1)$. Calcul pour $\\alpha<\\frac12$, 1 080 × 1 600 points, puis $\\alpha\\to1-\\alpha$, $t\\to-t$."
+   "texte": "$\\alpha$ : flux par maille, en $h/e$ ; $E$ de $-4{,}15$ (bas) à 4,15 (haut), couplage 1. $N=4\\,000$ sites, $\\varphi=0{,}3$. $q_j<0$ : un niveau sous $E$ (Sturm). Nombre constant, à 1 près, d’un pixel au suivant : énergie interdite ; $s$ et $t$ entiers, $\\abs t\\leq9$. Rose : $t>0$, bleu lilas : $t<0$ ; clarté $(0{,}94-0{,}05\\,(\\abs t-1))\\,(0{,}24+0{,}76\\,\\e^{-d/0{,}22})$, $d$ : écart en énergie au bord le plus proche. $\\alpha<\\frac12$ : 1 080 × 1 600 points, puis $\\alpha\\to1-\\alpha$, $t\\to-t$."
   }
  },
  {
@@ -97,10 +97,10 @@
   "id": "rosace-de-l-hydrogene",
   "theme": "Mathématiques",
   "titre": "Rosace dans un atome",
-  "texte": "Deux états de l’hydrogène superposés : l’un tourne dans un sens, l’autre en sens inverse. Leurs ondes interfèrent en vingt et une branches, $7+14$. Couleur : phase de l’onde ; noir : aucune chance d’y trouver l’électron. Même énergie : la probabilité ne change pas avec le temps.",
-  "conditions": "États $(n,l,m)=(18,7,7)$ et $(18,14,-14)$, à parts égales dans le plan de l’image. Largeur : 75 nm. Clarté : $\\left(\\abs{\\psi}\\sqrt r\\right)^{0{,}85}$.",
+  "texte": "Deux états de l’hydrogène superposés : l’onde de l’un fait sept périodes par tour, celle de l’autre quatorze, en sens inverse. Leur somme se répète sept fois autour du noyau. Rose : onde positive ; lilas : négative ; noir : nulle. Même énergie : la probabilité de trouver l’électron ne change pas avec le temps.",
+  "conditions": "États $(n,l,m)=(18,7,7)$ et $(18,14,-14)$, à parts égales dans le plan de l’image ; partie réelle de l’onde, à un instant. Largeur : 75 nm. Clarté : $\\left(\\abs{\\operatorname{Re}\\psi}\\sqrt r\\right)^{0{,}85}$.",
   "fiche": "quantique-superposition",
-  "alt": "Une rosace de vitrail : des taches bleues, crème, orange et violettes, rangées en cercles autour d’une petite roue, sur fond noir.",
+  "alt": "Sur fond noir, une rosace à sept branches : des taches roses et lilas, cernées de noir, de plus en plus petites vers le centre.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -110,11 +110,11 @@
   },
   "refaire": {
    "equations": [
-    "\\psi=\\frac{R_{18,14}}{N_{14}}\\,\\e^{-14\\ii\\varphi}-\\frac{R_{18,7}}{N_7}\\,\\e^{7\\ii\\varphi}",
+    "\\psi=\\frac{R_{18,7}}{N_7}\\,\\e^{7\\ii\\varphi}-\\frac{R_{18,14}}{N_{14}}\\,\\e^{-14\\ii\\varphi}",
     "\\begin{aligned}R_{nl}&\\propto\\rho^l\\,\\e^{-\\rho/2}\\,L_{n-l-1}^{2l+1}(\\rho)\\\\ \\rho&=\\frac{2r}{n\\,a_0}\\end{aligned}",
     "N_l^2=\\int_0^\\infty R_{18,l}^2\\,r\\,\\dd r"
    ],
-   "texte": "$a_0=0{,}0529$ nm ; $(r\\,;\\varphi)$ : polaires ; $L_k^a$ : polynômes de Laguerre généralisés ; $N_l$ donne le même poids aux deux états dans le plan de l’image. Noyau au centre, largeur $1\\,420\\,a_0$, 1 080 × 1 000 points. Teinte : $\\arg\\psi$, palette cyclique bleu, crème, orange, violet. Clarté : $\\left(\\abs\\psi\\sqrt r\\right)^{0{,}85}$, saturée à 60 % du maximum."
+   "texte": "$a_0=0{,}0529$ nm ; $(r\\,;\\varphi)$ : polaires ; $L_k^a$ : polynômes de Laguerre généralisés ; $N_l$ donne le même poids aux deux états dans le plan de l’image. Noyau au centre, largeur $1\\,420\\,a_0$, 1 080 × 1 000 points. Couleur : $\\operatorname{Re}\\psi\\,\\sqrt r$, palette « rose-lilas », noire à zéro ; clarté à la puissance 0,85, saturée à 80 % du maximum de $\\abs\\psi\\sqrt r$."
   }
  },
  {
@@ -124,7 +124,7 @@
   "texte": "À chaque tour d’une cavité en anneau, l’onde lumineuse s’affaiblit, tourne d’un angle qui dépend de sa puissance, puis reçoit de la lumière neuve. Tour après tour, ses valeurs dessinent ce feuilletage : elles y restent, sans jamais se répéter.",
   "conditions": "$E_{n+1}=1+0{,}9\\,E_n\\,\\e^{\\ii\\varphi_n}$, avec $\\varphi_n=0{,}4-\\dfrac{6}{1+\\abs{E_n}^2}$. Partie réelle vers le haut, imaginaire vers la droite. 300 millions de points ; clarté : densité, échelle logarithmique.",
   "fiche": "onl-kerr",
-  "alt": "Sur fond noir, une grande volute faite de centaines de fils orange, enroulée à droite et effilée en griffes à gauche.",
+  "alt": "Sur fond noir, une grande volute faite de centaines de fils cuivrés, enroulée à droite et effilée en griffes à gauche.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -136,17 +136,17 @@
    "equations": [
     "\\begin{aligned}E_{n+1}&=A+B\\,E_n\\,\\e^{\\ii\\varphi_n}\\\\ \\varphi_n&=\\kappa-\\frac p{1+\\abs{E_n}^2}\\end{aligned}"
    ],
-   "texte": "$E_n$ : champ au tour $n$ ; $A=1$, $B=0{,}9$, $\\kappa=0{,}4$, $p=6$. 1 024 départs, partie réelle de 0,1 à 3,2 ; 293 000 tours chacun, 200 jetés. Fenêtre : partie réelle de $-0{,}55$ (bas) à 1,92 (haut), imaginaire de $-2{,}42$ (gauche) à 1,10 (droite) ; 2 160 × 1 516 cases, moyennées par 4. Clarté : $\\ln(1+N/3)$, $N$ passages par case, saturée au centile 99,7 ; palette du noir au rouge, à l’orange, au crème."
+   "texte": "$E_n$ : champ au tour $n$ ; $A=1$, $B=0{,}9$, $\\kappa=0{,}4$, $p=6$. 1 024 départs, partie réelle de 0,1 à 3,2 ; 293 000 tours chacun, 200 jetés. Fenêtre : partie réelle de $-0{,}55$ (bas) à 1,92 (haut), imaginaire de $-2{,}42$ (gauche) à 1,10 (droite) ; 2 160 × 1 516 cases, moyennées par 4. Clarté : carré de $\\ln(1+N/3)$, $N$ passages par case, saturé au centile 99,7 ; palette du noir au brun, au cuivre, au crème."
   }
  },
  {
   "id": "trois-corps-en-huit",
   "theme": "Mathématiques",
   "titre": "Trois corps sur un huit",
-  "texte": "Trois étoiles de même masse se poursuivent sur le même huit, chacune un tiers de période après l’autre. En bleu, les mêmes, un peu poussées au départ : le huit tourne lentement sur lui-même, sans se défaire. Trouvé en 1993, démontré en 2000.",
-  "conditions": "Gravitation de Newton, mouvement plan. Bleu : 60 périodes, vitesses de départ changées de 0,45 % au plus.",
+  "texte": "Trois étoiles de même masse se poursuivent sur le même huit, chacune un tiers de période après l’autre. Derrière, les mêmes, un peu poussées au départ, du violet au rose avec le temps : le huit tourne lentement sur lui-même, sans se défaire. Trouvé en 1993, démontré en 2000.",
+  "conditions": "Gravitation de Newton, mouvement plan. Fils du fond : 60 périodes, vitesses de départ changées de 0,45 % au plus.",
   "fiche": "point-kepler",
-  "alt": "Trois points lumineux suivis d’une traînée orange sur un même huit couché ; derrière, un disque de fils bleus entrecroisés.",
+  "alt": "Trois points lumineux suivis d’une traînée claire sur un même huit couché ; derrière, un disque de fils violets et roses entrecroisés, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -159,7 +159,7 @@
     "\\frac{\\dd^2\\vv r_i}{\\dd t^2}=\\sum_{j\\neq i}\\frac{\\vv r_j-\\vv r_i}{\\norme{\\vv r_j-\\vv r_i}^3}",
     "\\begin{aligned}\\vv r_1&=(0{,}97000436\\,;-0{,}24308753)\\\\ \\vv r_2&=-\\vv r_1,\\quad\\vv r_3=\\vv 0\\\\ \\vv v_3&=(-0{,}93240737\\,;-0{,}86473146)\\\\ \\vv v_1&=\\vv v_2=-\\tfrac12\\,\\vv v_3\\end{aligned}"
    ],
-   "texte": "$G=m=1$ ; période 6,32591398. Runge-Kutta 4. Orange : une période, 3 000 pas ; traînée longue de 0,28 période. Bleu : 0,002 ajouté aux deux composantes de $\\vv v_1$, 0,001 retiré à celles de $\\vv v_2$ et $\\vv v_3$ ; 60 périodes de 2 000 pas. Clarté du bleu : nombre de passages, puissance 0,8. Fenêtre large de 2,78, centrée à l’origine."
+   "texte": "$G=m=1$ ; période 6,32591398. Runge-Kutta 4. Le huit : une période, 3 000 pas ; traînées de 0,3 période, plus claires vers l’astre. Voisin : 0,002 ajouté aux deux composantes de $\\vv v_1$, 0,001 retiré à celles de $\\vv v_2$ et $\\vv v_3$ ; 60 périodes de 2 000 pas. Sa couleur va du violet (début) au rose (fin) ; les lumières s’ajoutent. Fenêtre large de 2,5, centrée à l’origine."
   }
  },
  {
@@ -167,9 +167,9 @@
   "theme": "Optique",
   "titre": "Chevrons de Rabi",
   "texte": "Un atome éclairé par un laser passe du niveau bas au niveau haut, redescend, recommence. Le temps va vers le bas. Clair : atome en haut. Au centre, laser accordé : le passage est complet. Sur les côtés, désaccordé : il oscille plus vite et monte moins.",
-  "conditions": "$P=\\dfrac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\dfrac{\\sqrt{\\Omega^2+\\Delta^2}\\,t}{2}$, avec $\\Delta$ de $-4{,}2\\,\\Omega$ à $4{,}2\\,\\Omega$, pendant 4,25 périodes. Sans émission spontanée. Clarté : puissance 0,55.",
+  "conditions": "$P=\\dfrac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\dfrac{\\sqrt{\\Omega^2+\\Delta^2}\\,t}{2}$, avec $\\Delta$ de $-4{,}2\\,\\Omega$ à $4{,}2\\,\\Omega$, pendant 4,25 périodes. Sans émission spontanée. Clarté : puissance 0,65.",
   "fiche": "mq-rabi",
-  "alt": "Des chevrons emboîtés, clairs et larges au centre, qui s’affinent et s’assombrissent en violet vers les deux côtés.",
+  "alt": "Des chevrons emboîtés, jaunes et larges au centre, qui s’affinent et s’assombrissent en violet vers les deux côtés.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -182,17 +182,17 @@
     "P=\\frac{\\Omega^2}{\\Omega_g^2}\\,\\sin^2\\frac{\\Omega_g\\,t}2",
     "\\Omega_g=\\sqrt{\\Omega^2+\\Delta^2}"
    ],
-   "texte": "$P$ : probabilité du niveau haut ; $\\Omega$ : pulsation de Rabi, 1 dans le calcul ; $\\Delta$ : désaccord du laser ; atome dans le niveau bas à $t=0$. En largeur, $\\Delta/\\Omega$ de $-4{,}2$ à 4,2 ; de haut en bas, $\\Omega t$ de 0 à $4{,}25\\times2\\pi$. Formule évaluée en 1 080 × 720 points, sans intégration. Couleur : $P^{0{,}55}$, palette magma, du noir (0) au crème (1)."
+   "texte": "$P$ : probabilité du niveau haut ; $\\Omega$ : pulsation de Rabi, 1 dans le calcul ; $\\Delta$ : désaccord du laser ; atome dans le niveau bas à $t=0$. En largeur, $\\Delta/\\Omega$ de $-4{,}2$ à 4,2 ; de haut en bas, $\\Omega t$ de 0 à $4{,}25\\times2\\pi$. Formule évaluée en 1 080 × 720 points, sans intégration. Couleur : $P^{0{,}65}$, du noir (0) au violet, à l’orange, au jaune pâle (1)."
   }
  },
  {
   "id": "champignons-de-rayleigh-taylor",
   "theme": "Mathématiques",
   "titre": "Champignons de Rayleigh-Taylor",
-  "texte": "Un liquide lourd, clair, posé sur un liquide léger, sombre. La moindre ride de la surface grandit : le lourd tombe, le léger monte, et chaque colonne s’enroule en champignon. La même instabilité mélange la matière d’une étoile qui explose.",
+  "texte": "Un liquide lourd posé sur un liquide léger. La moindre ride de la surface grandit : le lourd tombe, le léger monte, et chaque colonne s’enroule en champignon. La lumière suit la peau entre les deux ; noir, un liquide encore pur. La même instabilité mélange la matière d’une étoile qui explose.",
   "conditions": "Fluide de Boussinesq à deux dimensions, départ ridé au hasard. Unités : hauteur, pesanteur réduite ; $\\nu=\\kappa=2{,}5\\cdot10^{-5}$, instant 3,6.",
   "fiche": "fluides-instabilites",
-  "alt": "Un fluide crème en haut et un fluide noir en bas se mêlent en volutes et en champignons bruns et orange.",
+  "alt": "Sur fond noir, des volutes et des champignons faits de fines peaux de lumière, violettes, roses et pêche, repliées les unes sur les autres.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -206,7 +206,7 @@
     "\\lap f=-\\omega,\\quad\\vv u=\\left(\\frac{\\dpar f}{\\dpar y}\\,;-\\frac{\\dpar f}{\\dpar x}\\right)",
     "\\rho(t{=}0)=\\tfrac12\\th\\frac{y-\\frac12-0{,}0035\\,b(x)}{0{,}006}"
    ],
-   "texte": "$\\omega$ : tourbillon, $\\rho$ : densité réduite, $f$ : fonction de courant. Boîte $1{,}5\\times1$, périodique en $x$, parois glissantes ; $\\nu=\\kappa=2{,}5\\cdot10^{-5}$ ; $\\vv u=\\vv 0$ au départ. $b$ : 14 cosinus, de 3 à 16 périodes par largeur, au hasard, écart type 1. Grille 720 × 481 ; advection décentrée d’ordre 5, $f$ par Fourier, Adams-Bashforth 2. À $t=3{,}6$ : $\\rho$, du noir ($-\\frac12$) au crème ($\\frac12$)."
+   "texte": "$\\omega$ : tourbillon, $\\rho$ : densité réduite, $f$ : fonction de courant. Boîte $1{,}5\\times1$, périodique en $x$, parois glissantes ; $\\nu=\\kappa=2{,}5\\cdot10^{-5}$ ; $\\vv u=\\vv 0$ au départ. $b$ : 14 cosinus, de 3 à 16 périodes par largeur, au hasard, écart type 1. Grille 720 × 481 ; advection décentrée d’ordre 5, $f$ par Fourier, Adams-Bashforth 2. À $t=3{,}6$, clarté : $0{,}95\\left(1-\\e^{-\\abs{\\grad\\rho}/40}\\right)^{0{,}9}$, du noir au pêche."
   }
  },
  {
@@ -214,9 +214,9 @@
   "theme": "Optique",
   "titre": "Naissance d’un peigne de fréquences",
   "texte": "La lumière d’un anneau, déroulée de haut en bas, pendant qu’on décale la fréquence du laser, de gauche à droite. Un fond uni, un motif régulier, un désordre, puis des solitons, impulsions qui gardent leur forme. Trop loin de l’accord, ils s’éteignent tous.",
-  "conditions": "Équation de Lugiato-Lefever, dispersion anormale, puissance réduite 10, désaccord réduit de $-3$ à 13. Un soliton n’existe plus au-delà de 12,3, soit $\\pi^2/8$ fois la puissance. Clarté : intensité un peu lissée dans le temps, puissance 0,6.",
+  "conditions": "Équation de Lugiato-Lefever, dispersion anormale, puissance réduite 10, désaccord réduit de $-3$ à 13. Un soliton n’existe plus au-delà de 12,3, soit $\\pi^2/8$ fois la puissance. Clarté : intensité un peu lissée dans le temps, puissance 0,55.",
   "fiche": "nls-soliton",
-  "alt": "De gauche à droite, un fond violet, des lignes horizontales régulières, un enchevêtrement, puis cinq lignes jaunes nettes qui s’arrêtent ensemble.",
+  "alt": "De gauche à droite, un fond indigo, des lignes horizontales violettes régulières, un enchevêtrement, puis cinq lignes rose pâle nettes qui s’arrêtent ensemble, sur du noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -229,17 +229,17 @@
     "\\begin{aligned}\\frac{\\dpar E}{\\dpar t}&=-(1+\\ii\\Delta)\\,E+\\ii\\abs E^2E\\\\&\\quad+\\ii\\,\\frac{\\dpar^2E}{\\dpar x^2}+\\sqrt X\\end{aligned}",
     "\\Delta(t)=-3+16\\,\\frac t{500}"
    ],
-   "texte": "$E$ : champ, $\\Delta$ : désaccord, $X=10$ : puissance. $t$ de 0 à 500 vers la droite ; $x$ périodique, de longueur 56, vers le bas, 512 points. Départ : $E=0{,}3$ plus un bruit gaussien de $10^{-3}$. Fourier à pas fractionné (Strang), pas $h=2\\cdot10^{-3}$ ; garder $h\\,k_{\\max}^2<\\pi$, sinon les solitons meurent trop tôt. Intensité lissée sur 0,4 en $t$ ; couleur : $\\left(\\abs E^2/24\\right)^{0{,}6}$, palette inferno."
+   "texte": "$E$ : champ, $\\Delta$ : désaccord, $X=10$ : puissance. $t$ de 0 à 500 vers la droite ; $x$ périodique, de longueur 56, vers le bas, 512 points. Départ : $E=0{,}3$ plus un bruit gaussien de $10^{-3}$. Fourier à pas fractionné (Strang), pas $h=2\\cdot10^{-3}$ ; garder $h\\,k_{\\max}^2<\\pi$, sinon les solitons meurent trop tôt. Intensité lissée sur 0,4 en $t$ ; couleur : $\\left((\\abs E^2-0{,}1)/20\\right)^{0{,}55}$, du noir à l’indigo, au rose, au crème."
   }
  },
  {
   "id": "section-de-henon-heiles",
   "theme": "Mathématiques",
   "titre": "Ordre et chaos dans une galaxie",
-  "texte": "Une étoile dans une galaxie simplifiée. À chaque passage dans un plan, un point : sa position, sa vitesse. Orange : orbites régulières, les points dessinent des courbes. Bleu : orbites chaotiques, les points couvrent toute la mer entre les îles.",
-  "conditions": "$H=\\frac12(p_x^2+p_y^2+x^2+y^2)+x^2y-\\frac13y^3$, énergie $\\frac18$, plan $x=0$, $p_x>0$ : $y$ en largeur, $p_y$ en hauteur. 420 orbites, 6 000 passages chacune, et les mêmes parcourues à l’envers.",
+  "texte": "Une étoile dans une galaxie simplifiée. À chaque passage dans un plan, un point : sa position, sa vitesse. Courbes claires : orbites régulières. Nappe violette : orbites chaotiques, les points couvrent toute la mer entre les îles.",
+  "conditions": "$H=\\frac12(p_x^2+p_y^2+x^2+y^2)+x^2y-\\frac13y^3$, énergie $\\frac18$, plan $x=0$, $p_x>0$ : $y$ en largeur, $p_y$ en hauteur. 420 orbites, 6 000 passages chacune, et les mêmes parcourues à l’envers. Clarté : vitesse $p_x$ de traversée du plan.",
   "fiche": "trajectoire-section-poincare",
-  "alt": "Une forme d’œuf bleue sur fond noir, percée d’îles sombres cerclées de courbes orange emboîtées.",
+  "alt": "Une forme d’œuf violette sur fond noir, percée d’îles sombres cerclées de courbes emboîtées, crème au centre, roses vers le bord.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -252,17 +252,17 @@
     "\\begin{aligned}H&=\\tfrac12\\left(p_x^2+p_y^2+x^2+y^2\\right)\\\\&\\quad+x^2y-\\tfrac13y^3=\\tfrac18\\end{aligned}",
     "\\begin{aligned}\\dot x&=p_x,&\\dot p_x&=-x-2xy\\\\ \\dot y&=p_y,&\\dot p_y&=-y-x^2+y^2\\end{aligned}"
    ],
-   "texte": "420 départs au hasard : $x=0$, $-0{,}5<y<0{,}72$, $\\abs{p_y}<0{,}5$, $p_x>0$ tiré de $H$. Schéma symplectique d’ordre 4, pas 0,05. Un point $(y\\,;p_y)$ à chaque passage par $x=0$ avec $p_x>0$, instant interpolé ; 6 000 par orbite, plus leurs images $p_y\\to-p_y$. Bleu, chaos : écart linéarisé à une voisine multiplié par plus de $\\e^{40}$, clarté selon la densité ; sinon orange. Largeur 1,30, centre $y=0{,}10$."
+   "texte": "420 départs au hasard : $x=0$, $-0{,}5<y<0{,}72$, $\\abs{p_y}<0{,}5$, $p_x>0$ tiré de $H$. Schéma symplectique d’ordre 4, pas 0,05. Un point $(y\\,;p_y)$ à chaque passage par $x=0$ avec $p_x>0$, instant interpolé ; 6 000 par orbite, plus leurs images $p_y\\to-p_y$. Chaos : écart linéarisé à une voisine multiplié par plus de $\\e^{40}$. Clarté, avec $s=(2p_x)^{1{,}5}$ : $0{,}42+0{,}58\\,s$ si régulier, $0{,}06+0{,}40\\,s$ si chaos ; du noir au violet, au rose, au crème. Largeur 1,30, centre $y=0{,}10$."
   }
  },
  {
   "id": "etoile-de-chats",
   "theme": "Optique",
   "titre": "Cinq états à la fois",
-  "texte": "Une impulsion laser traverse un milieu dont l’indice dépend de la puissance. À un instant précis, sa lumière est dans cinq états à la fois, les cinq taches orange. Entre elles, leurs interférences ; en bleu, les valeurs négatives, impossibles pour une lumière classique.",
-  "conditions": "Fonction de Wigner d’un état cohérent, $\\alpha=3{,}6$, dont la composante à $n$ photons a tourné de $\\frac{2\\pi}{5}n^2$ par effet Kerr. Sans pertes. En largeur et en hauteur, les deux quadratures. Clarté : puissance 0,6.",
+  "texte": "Une impulsion laser traverse un milieu dont l’indice dépend de la puissance. À un instant précis, sa lumière est dans cinq états à la fois, les cinq taches roses. Entre elles, leurs interférences ; en bleu lilas, les valeurs négatives, impossibles pour une lumière classique.",
+  "conditions": "Fonction de Wigner d’un état cohérent, $\\alpha=3{,}6$, dont la composante à $n$ photons a tourné de $\\frac{2\\pi}{5}n^2$ par effet Kerr. Sans pertes. En largeur et en hauteur, les deux quadratures. Clarté : puissance 0,7.",
   "fiche": "mq-lumiere-etats",
-  "alt": "Cinq taches orange en pentagone, reliées par des franges orange et bleues ; au centre, une rosace pentagonale de fines rayures.",
+  "alt": "Sur fond noir, cinq taches roses en pentagone, reliées par des franges roses et bleu lilas ; au centre, une rosace pentagonale de fines rayures.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -276,17 +276,17 @@
     "\\begin{aligned}\\psi&=\\sum_{n=0}^{89}c_n\\,h_n,\\quad h_0=\\pi^{-1/4}\\,\\e^{-x^2/2}\\\\ h_n&=\\sqrt{\\tfrac2n}\\,x\\,h_{n-1}-\\sqrt{\\tfrac{n-1}n}\\,h_{n-2}\\end{aligned}",
     "\\begin{aligned}W(x,p)&=\\frac1\\pi\\int\\psi^*(x+y)\\\\&\\quad\\times\\psi(x-y)\\,\\e^{2\\ii py}\\,\\dd y\\end{aligned}"
    ],
-   "texte": "$c_n$ : composante à $n$ photons ; $\\alpha=3{,}6$ ; $x$, $p$ : quadratures, le vide donne $W=\\frac1\\pi\\e^{-x^2-p^2}$. Intégrale par trapèzes, $y$ de $-9$ à 9, 1 201 points. Fenêtre 15 × 13,6 centrée en $x=-0{,}35$, $p=0$ ; 1 080 × 980 points. Couleur : orange si $W>0$, bleu si $W<0$, noir à 0 ; clarté : $\\left(\\pi\\abs W/0{,}55\\right)^{0{,}6}$, écrêtée à 1."
+   "texte": "$c_n$ : composante à $n$ photons ; $\\alpha=3{,}6$ ; $x$, $p$ : quadratures, le vide donne $W=\\frac1\\pi\\e^{-x^2-p^2}$. Intégrale par trapèzes, $y$ de $-9$ à 9, 1 201 points. Fenêtre 15 × 13,6 centrée en $x=-0{,}35$, $p=0$ ; 1 080 × 980 points. Couleur : rose si $W>0$, bleu lilas si $W<0$, noir à 0 ; clarté : $\\left(\\pi\\abs W/0{,}5\\right)^{0{,}7}$, écrêtée à 1."
   }
  },
  {
   "id": "etat-de-stark",
   "theme": "Mathématiques",
   "titre": "Hydrogène dans un champ électrique",
-  "texte": "Un champ électrique découpe l’onde de l’électron en paraboles, toutes de foyer le noyau, au centre des plus petites. Bleu et orange : signe de l’onde ; noir : aucune chance d’y trouver l’électron. Il penche d’un côté : l’atome est devenu un dipôle.",
-  "conditions": "État $n=18$, $n_1=13$, $n_2=4$, $m=0$, champ faible et horizontal. Coupe large de 82 nm. Clarté : $\\left(\\abs{\\psi}\\sqrt\\rho\\right)^{0{,}7}$, avec $\\rho$ la distance à l’axe.",
+  "texte": "Un champ électrique découpe l’onde de l’électron en paraboles, toutes de foyer le noyau, au centre des plus petites. Rose et bleu lilas : signe de l’onde ; noir : aucune chance d’y trouver l’électron. Il penche d’un côté : l’atome est devenu un dipôle.",
+  "conditions": "État $n=18$, $n_1=13$, $n_2=4$, $m=0$, champ faible et horizontal. Coupe large de 82 nm. Clarté : $\\left(\\abs{\\psi}\\sqrt\\rho\\right)^{0{,}6}$, avec $\\rho$ la distance à l’axe.",
   "fiche": "mq-stark",
-  "alt": "Un damier courbe bleu et orange, découpé par deux familles de paraboles noires, serré près d’un point à gauche et étalé vers la droite.",
+  "alt": "Sur fond noir, un damier courbe rose et bleu lilas, découpé par deux familles de paraboles noires, serré près d’un point à gauche et étalé vers la droite.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -299,17 +299,17 @@
     "\\psi=\\e^{-\\frac{\\xi+\\eta}{2n}}\\,L_{13}\\!\\left(\\frac\\xi n\\right)L_4\\!\\left(\\frac\\eta n\\right)",
     "\\xi=r+x,\\quad\\eta=r-x"
    ],
-   "texte": "$n=13+4+1=18$ ; $L_k$ : polynômes de Laguerre ; longueurs en rayons de Bohr, 0,0529 nm ; $x$ : axe du champ, noyau à l’origine. Fenêtre large de $4{,}8\\,n^2$, centrée à $0{,}8\\,n^2$ à droite du noyau ; 2 160 × 1 960 points, moyennés par 4. Tracé : $\\psi\\sqrt{\\abs y}$, écrêté à 3,6 fois sa valeur efficace, puissance 0,7. Orange : positif ; bleu : négatif ; noir : nul."
+   "texte": "$n=13+4+1=18$ ; $L_k$ : polynômes de Laguerre ; longueurs en rayons de Bohr, 0,0529 nm ; $x$ : axe du champ, noyau à l’origine. Fenêtre carrée de côté $4{,}8\\,n^2$, centrée à $0{,}62\\,n^2$ à droite du noyau ; 2 160 × 2 160 points, moyennés par 4. Tracé : $\\psi\\sqrt{\\abs y}$, rapporté à son maximum, puissance 0,6. Rose : positif ; bleu lilas : négatif ; noir : nul."
   }
  },
  {
   "id": "laser-injecte-regimes",
   "theme": "Optique",
   "titre": "Verrouillé, oscillant ou chaotique",
-  "texte": "Chaque point est un laser à semi-conducteur qui reçoit la lumière d’un autre. Vers la droite, lumière plus forte ; vers le haut, fréquence injectée plus élevée. Bleu : verrouillé, il émet à la fréquence de l’autre. Brun : sa puissance oscille. Clair : chaos.",
-  "conditions": "Équations cinétiques réduites : $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$. Champ injecté de 0,03 à 1,36 ; désaccord de $-2{,}05$ à $2{,}35$ pulsations de relaxation. Clarté du chaos : exposant de Lyapounov. Même état de départ partout ; un autre changerait le régime d’environ 1 % des points.",
+  "texte": "Chaque point est un laser à semi-conducteur qui reçoit la lumière d’un autre. Vers la droite, lumière plus forte ; vers le haut, fréquence injectée plus élevée. Vert : verrouillé, il émet à la fréquence de l’autre. Violet : sa puissance oscille. Rose clair : chaos.",
+  "conditions": "Équations cinétiques réduites : $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$. Champ injecté de 0,03 à 1,36 ; désaccord de $-2{,}05$ à $2{,}35$ pulsations de relaxation. Clarté du violet : ampleur de l’oscillation ; du rose : exposant de Lyapounov. Vert plus sombre : le laser revient plus vite à son état stable. Même état de départ partout ; un autre changerait le régime d’environ 1 % des points.",
   "fiche": "laser-equations-cinetiques",
-  "alt": "Une carte brune traversée d’un large coin bleu ; dans le brun, des îles claires feuilletées, en forme d’amande.",
+  "alt": "Une carte violette traversée d’un large coin vert ; dans le violet, des îles rose clair feuilletées, en forme d’amande.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -322,7 +322,7 @@
     "\\begin{aligned}\\frac{\\dd E}{\\dd t}&=K+\\tfrac12(1+\\ii\\alpha)\\,nE-\\ii\\omega E\\\\ \\frac{\\dd n}{\\dd t}&=-2\\Gamma n\\\\&\\quad-(1+2Bn)\\left(\\abs E^2-1\\right)\\end{aligned}",
     "\\lambda=\\lim_{t\\to\\infty}\\frac1t\\,\\ln\\frac{\\norme{\\delta(t)}}{\\norme{\\delta(0)}}"
    ],
-   "texte": "$E$ : champ, $n$ : inversion ; $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$ ; temps : inverse de la pulsation de relaxation. Champ injecté $K$ de 0,03 à 1,36, désaccord $\\omega$ de $-2{,}05$ (bas) à 2,35. Départ $E=1{,}01+0{,}02\\,\\ii$, $n=0{,}01$ ; Runge-Kutta 4, pas 0,1 ; 500 unités jetées, 700 gardées. $\\delta$ : écart linéarisé. Bleu : $\\abs E$ constant, $\\lambda<0$ ; brun : variable ; clair : $\\lambda>0{,}008$."
+   "texte": "$E$ : champ, $n$ : inversion ; $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$ ; temps : inverse de la pulsation de relaxation. Champ injecté $K$ de 0,03 à 1,36, désaccord $\\omega$ de $-2{,}05$ (bas) à 2,35. Départ $E=1{,}01+0{,}02\\,\\ii$, $n=0{,}01$ ; Runge-Kutta 4, pas 0,1 ; 500 unités jetées, 700 gardées. $\\delta$ : écart linéarisé. Vert : $\\abs E$ constant, $\\lambda<0$, plus sombre si $\\lambda$ est plus bas ; violet : variable ; rose à blanc : $\\lambda>0{,}008$."
   }
  },
  {
@@ -330,9 +330,9 @@
   "theme": "Mathématiques",
   "titre": "Sillage de Kelvin",
   "texte": "Un bateau avance vers la gauche, en eau profonde. Derrière lui, les vagues tiennent dans un angle de 39°, le même à toute vitesse selon la théorie de Kelvin, car un groupe de vagues avance deux fois moins vite que ses crêtes. Au milieu, des vagues en travers, distantes de $2\\pi U^2/g$.",
-  "conditions": "Vagues linéaires créées par une tache de pression qui avance à la vitesse $U$, faiblement amorties. Largeur : 13,5 fois $2\\pi U^2/g$. Clarté : pente de l’eau, éclairée de face et d’un peu de côté.",
+  "conditions": "Vagues linéaires créées par une tache de pression qui avance à la vitesse $U$, faiblement amorties. Largeur : 13,5 fois $2\\pi U^2/g$. Clarté : hauteur des crêtes ; noir : eau au repos, ou creux.",
   "fiche": "vague-sillage",
-  "alt": "Sur une eau bleue, un V de vagues claires et sombres s’ouvre vers la droite, rempli de vagues transversales plus douces.",
+  "alt": "Sur fond noir, un V de crêtes bleues, presque blanches le long de ses bords, s’ouvre vers la droite, rempli de vagues transversales plus sombres.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -345,17 +345,17 @@
     "\\hat h=-\\frac{k\\,\\hat p}{k-\\left(k_x-\\frac{\\ii\\varepsilon}2(1+k)\\right)^2}",
     "\\begin{aligned}\\hat p&=\\e^{-2\\pi^2\\left(a^2k_x^2+b^2k_y^2\\right)}\\\\ k&=\\sqrt{k_x^2+k_y^2}\\end{aligned}"
    ],
-   "texte": "Longueurs en $2\\pi U^2/g$, $k$ en $g/U^2$, $U$ : vitesse. $h$ : hauteur d’eau ; $p$ : pression ; chapeau : Fourier. $a=0{,}12$, $b=0{,}05$, amortissement $\\varepsilon=0{,}002$. FFT inverse, 8 192 × 1 024 points, pas $\\frac1{48}$ ; $\\hat h=0$ en $k=0$. Fenêtre 13,5 × 9, bateau à 1 du bord gauche. Couleur : pente $s=-\\dpar_xh+0{,}3\\,\\dpar_yh$, $y$ vers le bas ; $\\th(0{,}9\\,s)$, $s$ divisée par son centile 97."
+   "texte": "Longueurs en $2\\pi U^2/g$, $k$ en $g/U^2$, $U$ : vitesse. $h$ : hauteur d’eau ; $p$ : pression ; chapeau : Fourier. $a=0{,}12$, $b=0{,}05$, amortissement $\\varepsilon=0{,}002$. FFT inverse, 8 192 × 1 024 points, pas $\\frac1{48}$ ; $\\hat h=0$ en $k=0$. Fenêtre 13,5 × 9, bateau à 1 du bord gauche. Couleur : crêtes seules, $0{,}9\\,(h/h_0-0{,}015)^{0{,}8}$, $h_0$ : centile 98,5 de $\\abs h$ ; du noir au bleu, au blanc."
   }
  },
  {
   "id": "anneau-d-einstein",
   "theme": "Optique",
   "titre": "Anneau d’Einstein",
-  "texte": "Une galaxie massive, en orange, courbe la lumière d’une galaxie bleue placée juste derrière elle. Les rayons la contournent de tous les côtés à la fois : on voit un anneau. Son diamètre et les distances donnent la masse qu’il entoure, matière noire comprise.",
+  "texte": "Une galaxie massive, en rose, courbe la lumière d’une galaxie bleu lilas placée juste derrière elle. Les rayons la contournent de tous les côtés à la fois : on voit un anneau. Son diamètre et les distances donnent la masse qu’il entoure, matière noire comprise.",
   "conditions": "Lentille isotherme elliptique, rapport d’axes 0,82 ; source décalée de 0,08 rayon d’Einstein. Déviation calculée rayon par rayon ; galaxies inventées, couleurs conventionnelles.",
   "fiche": "relativite-generale-lentille",
-  "alt": "Un anneau bleu lumineux, fait de deux bras enroulés, autour d’un cœur orange ; de petites galaxies parsèment le fond sombre.",
+  "alt": "Sur fond noir, un anneau bleu lilas lumineux, fait de deux bras enroulés, autour d’un cœur rose ; de petites galaxies parsèment le ciel.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -369,7 +369,7 @@
     "\\begin{aligned}\\alpha_x&=\\tfrac{\\sqrt q}e\\arctan\\tfrac{e\\,x}s,\\quad\\alpha_y=\\tfrac{\\sqrt q}e\\operatorname{artanh}\\tfrac{e\\,y}s\\\\ s&=\\sqrt{q^2x^2+y^2},\\quad e=\\sqrt{1-q^2}\\end{aligned}",
     "\\begin{aligned}I&=\\e^{-\\rho/0{,}55}\\,(1+0{,}85\\,c)+1{,}6\\,\\e^{-(\\rho/0{,}13)^2}\\\\ c&=\\cos\\left(2\\varphi-5{,}2\\ln(\\rho+0{,}06)\\right)\\end{aligned}"
    ],
-   "texte": "Unité : rayon d’Einstein ; rapport d’axes $q=0{,}82$. $\\vv\\theta$ : pixel ; $\\vv\\beta$ : point visé de la source, de brillance $I$. Source en $(0{,}06\\,;-0{,}05)$, axes 0,34 et 0,255, tournée de 0,6 rad ; $(\\rho\\,;\\varphi)$ : polaires, axes ramenés à 1 ; $c$ multiplié par $\\rho/0{,}35$ si $\\rho<0{,}35$. Lentille : loi de Vaucouleurs, rayon 0,62 ; fond : 90 galaxies. Largeur 6,6. Bleu : $1-\\e^{-1{,}9\\,I}$."
+   "texte": "Unité : rayon d’Einstein ; rapport d’axes $q=0{,}82$. $\\vv\\theta$ : pixel ; $\\vv\\beta$ : point visé de la source, de brillance $I$. Source en $(0{,}06\\,;-0{,}05)$, axes 0,34 et 0,255, tournée de 0,6 rad ; $(\\rho\\,;\\varphi)$ : polaires, axes ramenés à 1 ; $c$ multiplié par $\\rho/0{,}35$ si $\\rho<0{,}35$. Lentille : loi de Vaucouleurs, rayon 0,62 ; fond : 90 galaxies. Largeur 5,4. Lilas : $0{,}97\\,(1-\\e^{-1{,}65\\,I})$."
   }
  },
  {
@@ -377,7 +377,7 @@
   "theme": "Mathématiques",
   "titre": "Réseau de tourbillons",
   "texte": "Un gaz d’atomes ultrafroid mis en rotation. Il ne peut pas tourner d’un bloc, comme l’eau d’un seau : sa rotation se partage en tourbillons tous identiques, les points noirs. Ils se repoussent et se rangent presque en triangles.",
-  "conditions": "Équation de Gross-Pitaevskii à deux dimensions, rotation à 0,95 fois la fréquence du piège, interaction 1 000, le plus bas en énergie de huit essais. Largeur : 22,6 $\\sqrt{\\hbar/(m\\omega)}$. Clarté : densité, puissance 0,8.",
+  "conditions": "Équation de Gross-Pitaevskii à deux dimensions, rotation à 0,95 fois la fréquence du piège, interaction 1 000, le plus bas en énergie de huit essais. Largeur : 24,4 $\\sqrt{\\hbar/(m\\omega)}$. Clarté : densité, puissance 0,8.",
   "fiche": "stat-condensat-piege",
   "alt": "Un disque lumineux, jaune au centre et violet au bord, percé d’environ quatre-vingt-dix points noirs régulièrement espacés.",
   "source": {
@@ -392,17 +392,17 @@
     "-\\frac{\\dpar\\psi}{\\dpar\\tau}=\\left(\\hat H+g\\abs\\psi^2\\right)\\psi",
     "\\begin{aligned}\\hat H&=\\tfrac12(\\hat p_x+\\Omega y)^2+\\tfrac12(\\hat p_y-\\Omega x)^2\\\\&\\quad+\\tfrac12(1-\\Omega^2)\\,r^2\\end{aligned}"
    ],
-   "texte": "Unités du piège : $\\sqrt{\\hbar/(m\\omega)}$, $\\hbar\\omega$. Rotation $\\Omega=0{,}95$, interaction $g=1\\,000$, $\\int\\abs\\psi^2=1$ rétabli à chaque pas. Temps imaginaire $\\tau$ : 6 000 pas de 0,036 puis 800 de 0,009 ; Fourier à pas fractionné. Grille 256 × 256 de côté 27. Départ : bruit complexe fois $\\e^{-r^2/60}$. Largeur vue : 22,6. Couleur : $\\abs\\psi^2$ sur son maximum, puissance 0,8, palette inferno."
+   "texte": "Unités du piège : $\\sqrt{\\hbar/(m\\omega)}$, $\\hbar\\omega$. Rotation $\\Omega=0{,}95$, interaction $g=1\\,000$, $\\int\\abs\\psi^2=1$ rétabli à chaque pas. Temps imaginaire $\\tau$ : 6 000 pas de 0,036 puis 800 de 0,009 ; Fourier à pas fractionné. Grille 256 × 256 de côté 27. Départ : bruit complexe fois $\\e^{-r^2/60}$. Largeur vue : 24,4. Couleur : $\\abs\\psi^2$ sur son maximum, puissance 0,8, du noir au violet, à l’orange, au jaune."
   }
  },
  {
   "id": "eventail-de-landau-zener",
   "theme": "Mathématiques",
   "titre": "Éventail de Landau-Zener",
-  "texte": "Un système à deux niveaux dont on balaie l’écart, aller et retour, sans fin. À chaque croisement il peut changer de niveau, et tous ses chemins interfèrent. Clair : il passe la moitié du temps dans l’autre niveau ; sombre : il reste. Chaque colonne : un photon absorbé de plus.",
+  "texte": "Un système à deux niveaux dont on balaie l’écart, aller et retour, sans fin. À chaque croisement il peut changer de niveau (Lev Landau, né à Bakou, et Clarence Zener, 1932), et tous ses chemins interfèrent. Clair : il passe la moitié du temps dans l’autre niveau ; sombre : il reste. Chaque colonne : un photon absorbé de plus.",
   "conditions": "Écart $\\varepsilon_0+A\\cos\\omega t$, couplage $0{,}8\\,\\hbar\\omega$. En largeur, $\\varepsilon_0$ de $-13{,}5$ à $13{,}5\\,\\hbar\\omega$ ; en hauteur, $A$ de 0 à $17\\,\\hbar\\omega$. Départ au sommet du balayage, moyenne sur un temps infini. Clarté : probabilité de 0 à ½, puissance 0,8.",
   "fiche": "mq-landau-zener",
-  "alt": "Sur fond noir, des lames verticales blanches et bleues, étranglées à intervalles réguliers, ouvertes en éventail depuis le bas de l’image.",
+  "alt": "Sur fond noir, des lames verticales vertes, blanches en leur milieu, étranglées à intervalles réguliers, ouvertes en éventail depuis le bas de l’image.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -416,17 +416,17 @@
     "\\varepsilon(t)=\\varepsilon_0+A\\cos\\omega t",
     "\\bar P=\\tfrac12\\left(1-n_z\\,\\overline{s_z}\\right)"
    ],
-   "texte": "Énergies en $\\hbar\\omega$ : écart $\\varepsilon$, couplage $\\Delta=0{,}8$, $\\abs{\\varepsilon_0}\\leq13{,}5$, $A$ de 0 (bas) à 17. $\\bar P$ : probabilité moyenne de l’autre niveau, départ en $\\sigma_z=1$ à $t=0$. $\\vv n$ : axe de la rotation du spin en une période, 256 pas ; $\\overline{s_z}$ : moyenne de $\\langle\\sigma_z\\rangle$ sur cette période, spin parti selon $\\vv n$. Couleur : $(2\\bar P)^{0{,}8}$, noir à blanc."
+   "texte": "Énergies en $\\hbar\\omega$ : écart $\\varepsilon$, couplage $\\Delta=0{,}8$, $\\abs{\\varepsilon_0}\\leq13{,}5$, $A$ de 0 (bas) à 17. $\\bar P$ : probabilité moyenne de l’autre niveau, départ en $\\sigma_z=1$ à $t=0$. $\\vv n$ : axe de la rotation du spin en une période, 256 pas ; $\\overline{s_z}$ : moyenne de $\\langle\\sigma_z\\rangle$ sur cette période, spin parti selon $\\vv n$. Couleur : $(2\\bar P)^{0{,}8}$, du noir au vert, au blanc."
   }
  },
  {
   "id": "foule-qui-se-synchronise",
   "theme": "Mathématiques",
   "titre": "Une foule qui se synchronise",
-  "texte": "Chaque ligne est un métronome, du plus rapide, en haut, au plus lent, en bas. Le temps va vers la droite ; la couleur est la phase. Partis ensemble, ils se décalent. Puis chacun suit un peu la moyenne : ceux du milieu finissent par battre d’accord, pas les extrêmes.",
-  "conditions": "Modèle de Kuramoto, fréquences gaussiennes d’écart type 1, lignes de 2,5 à $-2{,}5$, vues au rythme moyen. Couplage 1,9 à partir de $t=3{,}3$, au-dessus du seuil 1,6 ; durée 46.",
+  "texte": "Chaque ligne est un métronome, du plus rapide, en haut, au plus lent, en bas. Le temps va vers la droite ; la couleur est la phase : blanc, il bat ; noir, il est à contretemps. Partis ensemble, ils se décalent. Puis chacun suit un peu la moyenne : ceux du milieu s’accordent, pas les extrêmes.",
+  "conditions": "Modèle de Kuramoto, fréquences gaussiennes d’écart type 1, lignes de 2,5 à $-2{,}5$, vues au rythme moyen. Couplage 1,9 à partir de $t=3{,}3$, au-dessus du seuil 1,6 ; durée 46. Rose : en avance d’un demi-tour au plus ; bleu lilas : en retard.",
   "fiche": "oscillateurs-couples",
-  "alt": "Des bandes courbes bleues, crème et orange, qui s’écartent d’une ligne centrale et s’effacent à droite dans un coin bleu presque uni.",
+  "alt": "Sur fond noir, des traits courbes blancs, bordés de rose et de bleu lilas, s’écartent d’une ligne centrale et s’effacent à droite dans un coin clair, rose en haut, bleu lilas en bas.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -439,17 +439,17 @@
     "\\frac{\\dd\\theta_j}{\\dd t}=\\omega_j+K\\,r\\sin(\\psi-\\theta_j)",
     "r\\,\\e^{\\ii\\psi}=\\sum_jg_j\\,\\e^{\\ii\\theta_j},\\quad g_j\\propto\\e^{-\\omega_j^2/2}"
    ],
-   "texte": "$\\sum_jg_j=1$ ; 3 456 oscillateurs, fréquences $\\omega_j$ régulières, de 6 à $-6$ ; seuls les 1 440 de $\\abs{\\omega_j}\\leq2{,}5$ sont montrés. $\\theta_j=0$ au départ. Couplage $K=0$ jusqu’à $t=3{,}3$, puis 1,9. Runge-Kutta 4, 16 pas par colonne, soit 0,0027 ; $t$ de 0 à 46 en 1 080 colonnes. Couleur : $\\theta_j$ modulo $2\\pi$, palette cyclique bleu, crème, orange, violet."
+   "texte": "$\\sum_jg_j=1$ ; 3 456 oscillateurs, fréquences $\\omega_j$ régulières, de 6 à $-6$ ; seuls les 1 440 de $\\abs{\\omega_j}\\leq2{,}5$ sont montrés. $\\theta_j=0$ au départ. Couplage $K=0$ jusqu’à $t=3{,}3$, puis 1,9. Runge-Kutta 4, 16 pas par colonne, soit 0,0027 ; $t$ de 0 à 46 en 1 080 colonnes. Couleur : $\\theta_j$ ramené entre $-\\pi$ et $\\pi$, rose si positif, bleu lilas si négatif ; clarté $(1-\\abs{\\theta_j}/\\pi)^{2{,}5}$."
   }
  },
  {
   "id": "chat-de-schrodinger",
   "theme": "Optique",
   "titre": "Chat de Schrödinger",
-  "texte": "Une lumière dans deux états à la fois, comme le chat mort et vivant. Les deux taches sont les deux états. Entre elles, des franges orange, positives, et bleues, négatives : aucune probabilité ordinaire n’est négative, un simple mélange des deux n’a pas ces franges.",
-  "conditions": "Fonction de Wigner de $\\lvert\\alpha\\rangle+\\lvert-\\alpha\\rangle$, $\\alpha=3{,}2$, soit 10 photons en moyenne. En largeur et en hauteur, les deux quadratures du champ. Sans pertes. Clarté : racine carrée de la valeur absolue.",
+  "texte": "Une lumière dans deux états à la fois, comme le chat mort et vivant. Les deux collines sont les deux états. Entre elles, des vagues : roses au-dessus de zéro, bleu lilas au-dessous. Aucune probabilité ordinaire n’est négative ; un simple mélange des deux états n’a pas ces vagues.",
+  "conditions": "Fonction de Wigner de $\\lvert\\alpha\\rangle+\\lvert-\\alpha\\rangle$, $\\alpha=3{,}2$, soit 10 photons en moyenne, vue en relief. À plat, les deux quadratures du champ ; un fil par valeur de la seconde. Sans pertes. Clarté : valeur absolue, puissance 0,8.",
   "fiche": "mq-coherent",
-  "alt": "Deux taches rondes orange à gauche et à droite ; au milieu, une pile de franges horizontales orange et bleues.",
+  "alt": "Sur fond noir, deux collines de fils roses, à gauche et à droite ; au milieu, un faisceau de vagues, roses vers le haut, bleu lilas vers le bas, blanches aux sommets.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -461,7 +461,7 @@
    "equations": [
     "\\begin{aligned}\\pi W&=\\frac{G(x-x_0)+G(x+x_0)+F}{2\\left(1+\\e^{-2\\alpha^2}\\right)}\\\\ G(x)&=\\e^{-x^2-p^2}\\\\ F&=2\\,G(x)\\cos(2\\,p\\,x_0)\\end{aligned}"
    ],
-   "texte": "$\\alpha=3{,}2$, $x_0=\\alpha\\sqrt2$ ; $x$, $p$ : quadratures, le vide donne $W=\\frac1\\pi\\e^{-x^2-p^2}$. $F$ : franges, de période $\\pi/x_0=0{,}69$ en $p$. Formule évaluée en 1 080 × 640 points ; $x$ de $-6{,}3$ à 6,3, $p$ de $-3{,}73$ à 3,73. Couleur : orange si $W>0$, bleu si $W<0$, noir à 0 ; clarté : $\\sqrt{\\pi\\abs W}$."
+   "texte": "$\\alpha=3{,}2$, $x_0=\\alpha\\sqrt2$ ; $x$, $p$ : quadratures, le vide donne $W=\\frac1\\pi\\e^{-x^2-p^2}$. $F$ : franges, de période $\\pi/x_0=0{,}69$ en $p$. 165 fils, $p$ de $-3{,}7$ à 3,7 par pas de 0,045 ; 1 400 points chacun, $x$ de $-7{,}6$ à 7,6 ; hauteur : $3{,}4\\,\\pi W$. Œil en $(-9\\,;-14\\,;13)$, champ de 32,5°. Couleur : rose si $W>0$, bleu lilas si $W<0$, noir à 0 ; clarté : $(1{,}15\\,\\pi\\abs W)^{0{,}8}$, écrêtée à 1 ; les lumières s’ajoutent."
   }
  },
  {
@@ -483,7 +483,7 @@
    "equations": [
     "\\begin{aligned}\\frac{\\dd E}{\\dd t}&=(1+\\ii\\alpha)\\,NE+\\kappa\\,E(t-\\tau)\\\\ T\\,\\frac{\\dd N}{\\dd t}&=P-N-(1+2N)\\abs E^2\\end{aligned}"
    ],
-   "texte": "$E$ : champ, $N$ : inversion ; retour $\\kappa=0{,}006$, pompage $P=10^{-3}$, $\\alpha=5$. Temps en durées de vie du photon : $\\tau=T=1\\,000$. Départ : $N=0$, $E\\approx0{,}1$ sur tout le retard. Runge-Kutta 4, pas 0,5, retard interpolé ; $4\\cdot10^5$ unités jetées, $10^8$ gardées. Un point par pas : en largeur, $\\arg E(t)-\\arg E(t-\\tau)$, déroulé ; en hauteur, $N$. Couleur : nombre de points, puissance 0,42, inferno."
+   "texte": "$E$ : champ, $N$ : inversion ; retour $\\kappa=0{,}006$, pompage $P=10^{-3}$, $\\alpha=5$. Temps en durées de vie du photon : $\\tau=T=1\\,000$. Départ : $N=0$, $E\\approx0{,}1$ sur tout le retard. Runge-Kutta 4, pas 0,5, retard interpolé ; $4\\cdot10^5$ unités jetées, $10^8$ gardées. Un point par pas : en largeur, $\\arg E(t)-\\arg E(t-\\tau)$, déroulé ; en hauteur, $N$. Couleur : nombre de points, puissance 0,42, du noir au violet, à l’orange, au jaune pâle."
   }
  }
 ]

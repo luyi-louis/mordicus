@@ -1,0 +1,308 @@
+[
+ {
+  "id": "serie-de-fourier-sur-un-cercle",
+  "theme": "Mathématiques",
+  "titre": "Série de Fourier sur un cercle",
+  "texte": "Neuf cordes refermées en cercles, photographiées pendant qu’elles vibrent. Au centre, une seule longueur d’onde fait le tour ; au bord, neuf. Il en faut un nombre entier, sinon la corde ne se referme pas. En dosant ces vibrations et les suivantes, on refait toute fonction périodique : c’est la série de Fourier.",
+  "conditions": "Du centre au bord, du grave à l’aigu : $n=1$ à $9$ longueurs d’onde par tour ; 40 instants de chaque vibration, superposés. La même condition choisit les fréquences d’un anneau de lumière. Joseph Fourier, 1822.",
+  "fiche": "serie-fourier-complexe",
+  "alt": "Sur fond noir, neuf anneaux de fuseaux lumineux emboîtés, violets au centre, roses puis orangés, beiges au bord ; l’ensemble fait une rosace.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}f(\\theta)&=\\sum_{n}c_n\\,\\e^{\\ii n\\theta}\\\\ c_n&=\\frac1{2\\pi}\\int_0^{2\\pi}f(\\theta)\\,\\e^{-\\ii n\\theta}\\,\\dd\\theta\\end{aligned}",
+    "r_n(\\theta)=R_n+A\\cos(n\\theta)\\cos\\varphi_k"
+   ],
+   "texte": "$\\theta$ compté depuis le haut ; $R_n=0{,}055+0{,}1\\,n$, $A=0{,}06$, $n$ de 1 à 9 ; $\\varphi_k=\\pi\\,(k+\\frac12)/40$, $k$ de 0 à 39. 4 000 points par courbe ; cadre de 2,06 de côté. Couleur : un seul dégradé, du violet pour $n=1$ au beige pour $n=9$, par le rose et l’orangé. Les lumières s’ajoutent : une corde est plus claire là où elle s’attarde, aux nœuds et au bout de sa course."
+  }
+ },
+ {
+  "id": "epicycles",
+  "theme": "Mathématiques",
+  "titre": "Des cercles sur des cercles",
+  "texte": "Un bras tourne ; à son bout, un deuxième, sept fois plus vite ; au bout du deuxième, un troisième, dix-sept fois, à l’envers. Sa pointe trace la courbe claire. Six branches, car $1$, $7$ et $-17$ ont le même reste dans la division par $6$. Avec assez de bras, on approche toute courbe fermée : c’est sa série de Fourier.",
+  "conditions": "Longueurs des bras : $1$, $\\frac12$ et $\\frac13$. Voiles : les trois bras à tous les instants d’un tour, le premier au centre. Courbe de Frank Farris, Mathematics Magazine, 1996.",
+  "fiche": "serie-fourier-complexe",
+  "alt": "Sur fond noir, une fleur à six branches faite de voiles violets et roses, bordée d’une courbe presque blanche qui fait des boucles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z(t)=\\e^{\\ii t}+\\tfrac12\\,\\e^{7\\ii t}+\\tfrac{\\ii}3\\,\\e^{-17\\ii t}",
+    "z\\left(t+\\tfrac\\pi3\\right)=\\e^{\\ii\\pi/3}\\,z(t)"
+   ],
+   "texte": "$t$ de 0 à $2\\pi$, 9 000 instants. À chacun, trois segments : de 0 à la première somme partielle, de la première à la deuxième, de la deuxième à $z(t)$. Figure tournée de $-0{,}28$ rad ; cadre de 3,72 de côté. Couleur : un dégradé du violet, premier bras, au rose, troisième bras, puis au blanc rosé, la courbe. Les lumières s’ajoutent : un voile est plus clair là où le bras va lentement."
+  }
+ },
+ {
+  "id": "signal-enroule",
+  "theme": "Mathématiques",
+  "titre": "Enrouler un signal",
+  "texte": "Un signal, trois battements par seconde, enroulé autour d’un point à neuf vitesses. Au milieu, trois tours par seconde : tous les tours se superposent, et le point clair, le centre de gravité, s’écarte le plus. Ailleurs, il revient vers le centre. Sa place, vitesse par vitesse, est la transformée de Fourier.",
+  "conditions": "Signal $\\frac12\\left(1+\\cos2\\pi f_0t\\right)$, $f_0=3$ Hz, pendant 8 s ; couleur : le temps, du violet au beige. Vitesses, en tours par seconde : $f_0$ au milieu, puis $f_0\\pm0{,}07$, $\\pm0{,}18$, $\\pm0{,}37$, $\\pm0{,}62$. Au milieu, l’écart vaut un quart du plus grand rayon.",
+  "fiche": "fourier-definition",
+  "alt": "Neuf figures sur fond noir : huit rosaces de cercles entrelacés, du violet au beige, et, au milieu, une seule courbe en forme de cœur avec un point clair dedans.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_f(t)=\\frac{1+\\cos(2\\pi f_0t)}2\\,\\e^{-2\\ii\\pi ft}",
+    "\\hat g(f)=\\frac1T\\int_0^Tz_f(t)\\,\\dd t"
+   ],
+   "texte": "$f_0=3$ Hz, $T=8$ s, 9 001 instants par figure. De gauche à droite et de haut en bas : $f-f_0=-0{,}62$ ; $-0{,}37$ ; $-0{,}18$ ; $-0{,}07$ ; 0 ; 0,07 ; 0,18 ; 0,37 ; 0,62. Point clair : $\\hat g(f)$, moyenne des $z_f$ ; $\\hat g(f_0)=\\frac14$. Figures espacées de 2,13, cadre de 6,42 de côté. Couleur : $t$, du violet au beige ; fil quatre fois plus pâle au milieu, où 24 tours se superposent."
+  }
+ },
+ {
+  "id": "naissance-d-un-laser",
+  "theme": "Optique",
+  "titre": "Naissance d’un laser",
+  "vue": "Pompage",
+  "vues": [
+   {
+    "nom": "Allumage",
+    "fichier": "naissance-d-un-laser--allumage",
+    "conditions": "Pompage porté d’un coup de $-6$ à $14$. De gauche à droite, le temps, de $0$ à $0{,}36$, unités réduites. La tache grossit d’abord sans se creuser : d’un allumage à l’autre, l’intensité est imprévisible. Puis l’anneau se forme."
+   }
+  ],
+  "texte": "Le champ d’un laser, vu comme un point d’un plan : clair là où il se trouve le plus souvent. À gauche, sous le seuil, une tache autour de zéro. Le pompage monte vers la droite et la tache s’ouvre en anneau : l’intensité se règle, la phase reste libre. Équation de Fokker-Planck, appliquée au laser par Risken en 1965.",
+  "conditions": "Régime établi. Pompage $a$ de $-6$, à gauche, à $14$ ; seuil à $a=0$, aux trois dixièmes du chemin. Douze coupes, dans le voile de toutes les autres. Unités réduites. Clarté : probabilité, puissance 0,7.",
+  "fiche": "laser-seuil",
+  "alt": "Sur fond noir, une file de douze taches de lumière en perspective : petites et violettes à gauche, elles grandissent, se creusent et deviennent à droite de grands anneaux beiges.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar P}{\\dpar t}=-\\dive\\left[\\left(a-\\abs E^2\\right)E\\,P\\right]+\\lap P",
+    "P_{\\text{établi}}\\propto\\exp\\left(\\frac a2\\,\\abs E^2-\\frac14\\,\\abs E^4\\right)"
+   ],
+   "texte": "Régime établi : 600 valeurs de $a$, $\\int P=1$ pour chacune. Allumage : $\\abs E$ de 0 à 5 en 600 anneaux, échanges en bilan détaillé, matrice tridiagonale diagonalisée, donc exact en temps ; départ $a=-6$, puis $a=14$ ; 600 instants. Vue : axe long de 16, $\\abs E$ × 0,8, œil en $(17\\,;-17\\,;7)$, champ 35,5°. Lumière : $P^{0{,}7}$, sommée le long du regard. Couleur : $a$ ou $t$, du violet au beige."
+  }
+ },
+ {
+  "id": "couple-de-tusi",
+  "theme": "Mathématiques",
+  "titre": "Deux cercles font une droite",
+  "texte": "Un cercle roule dans un cercle deux fois plus grand. Un point de son bord va et vient sur une droite ; le point opposé, sur la droite perpendiculaire ; les points entre les deux, sur des ellipses. Ensemble, elles remplissent une étoile, l’astroïde. Nasir al-Din al-Tusi s’en sert au XIIIe siècle pour les planètes.",
+  "conditions": "121 points d’un même diamètre du petit cercle, suivis pendant un tour. Clair : vers l’horizontale ; brun rouge : vers la verticale. Points marqués : le centre du petit cercle, et les deux bouts de ce diamètre, chacun sur sa droite.",
+  "fiche": "galerie-astroide",
+  "alt": "Un grand cercle contient une étoile à quatre pointes faite de fines ellipses, rouge en haut et en bas, claire à gauche et à droite ; un petit cercle clair avec un diamètre marqué est posé dessus.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}z_s&=\\tfrac12\\,\\e^{\\ii\\theta}+\\left(s-\\tfrac12\\right)\\e^{-\\ii\\theta}\\\\&=s\\cos\\theta+\\ii\\,(1-s)\\sin\\theta\\end{aligned}",
+    "\\abs x^{2/3}+\\abs y^{2/3}=1"
+   ],
+   "texte": "Grand cercle : rayon 1 ; petit : $\\frac12$. $s$ : place du point sur le diamètre, de 0 à 1, 121 valeurs ; $\\theta$ : 2 400 points. Petit cercle dessiné à $\\theta=0{,}95$ rad. Cadre de 2,1 de côté. Couleur : $s$, du brun rouge au beige ; les lumières s’ajoutent. L’astroïde n’est pas tracée : c’est l’enveloppe des ellipses, seconde équation."
+  }
+ },
+ {
+  "id": "collier-de-six-spheres",
+  "theme": "Mathématiques",
+  "titre": "Un collier de six sphères",
+  "texte": "Dans une grande sphère, deux sphères qui se touchent ; autour d’elles, un collier où chacune touche ses voisines. Il se ferme toujours avec six, où qu’on place la première. Une tablette offerte en 1822 au sanctuaire de Samukawa, au Japon, calcule déjà leurs tailles ; Frederick Soddy retrouve le théorème en 1937.",
+  "conditions": "Rayons du collier, la grande sphère valant $1$ : 0,41 ; 0,38 ; 0,30 ; 0,26 ; 0,27 ; 0,34. Au milieu : 0,53 et 0,44 ; elles se touchent, l’une derrière l’autre. Pour deux sphères opposées du collier, la somme $\\frac1r+\\frac1{r'}$ est la même. Auteur de la tablette, perdue mais recopiée dans un livre de 1832 : Irisawa Shintaro Hiroatsu. Sphères vues comme des bulles, plus claires sur les bords.",
+  "fiche": "complexe-inversion-image",
+  "alt": "Sur fond noir, une grande bulle verte ; dedans, six bulles en couronne, du vert sombre au vert presque blanc, autour de deux bulles vertes, l’une derrière l’autre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv x\\mapsto\\vv p+\\frac{\\vv x-\\vv p}{\\norme{\\vv x-\\vv p}^2}",
+    "\\frac1{r_1}+\\frac1{r_4}=\\frac1{r_2}+\\frac1{r_5}=\\frac1{r_3}+\\frac1{r_6}"
+   ],
+   "texte": "Départ : sept boules de rayon 1 entre les plans $z=\\pm1$, six autour d’une. L’inversion de centre $\\vv p=(0{,}17\\,;0{,}04\\,;0{,}09)$ garde les contacts : les plans deviennent les deux sphères du milieu, la boule centrale devient la grande. Vue à 17° de l’axe, champ 18,6°. Lumière d’une paroi : $1/\\cos$ de l’angle entre le regard et la normale, 14 au plus, puissance 1,9 ou 2. Couleur du collier : le rayon, du vert sombre, grand, au vert pâle, petit."
+  }
+ },
+ {
+  "id": "carres-latins",
+  "theme": "Mathématiques",
+  "titre": "Quatre-vingt-une fleurs",
+  "texte": "De un à neuf pétales, et neuf couleurs, du violet au blanc. Chaque ligne et chaque colonne porte chaque forme une fois et chaque couleur une fois ; aucune fleur ne se répète. Ce double carré est dans un livre du Coréen Choi Seok-jeong (1646-1715), plus de soixante ans avant ceux d’Euler.",
+  "conditions": "Deux carrés latins orthogonaux d’ordre $9$ : nombre de pétales $a$, couleur $b$, de $1$ à $9$. Les nombres $9(a-1)+b$ font un carré magique, de somme 369. Livre : Gusuryak. Choi y dit n’avoir pas trouvé d’ordre $10$ ; il faudra attendre 1959.",
+  "fiche": "",
+  "alt": "Une grille de neuf sur neuf petites fleurs lumineuses sur fond noir, de une à neuf pétales, violettes, roses ou blanches.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "r(\\theta)=0{,}465\\,m\\,(0{,}6+0{,}4\\cos a\\theta)"
+   ],
+   "texte": "Couples $ab$, ligne par ligne : 51 63 42 87 99 78 24 36 15 ; 43 52 61 79 88 97 16 25 34 ; 62 41 53 98 77 89 35 14 26 ; 27 39 18 54 66 45 81 93 72 ; 19 28 37 46 55 64 73 82 91 ; 38 17 29 65 44 56 92 71 83 ; 84 96 75 21 33 12 57 69 48 ; 76 85 94 13 22 31 49 58 67 ; 95 74 86 32 11 23 68 47 59. D’après J.-L. Kim et al., arXiv 1812.02202. Une fleur : 16 courbes, $m$ de 0,1 à 1, $\\theta$ depuis le haut. Couleur : $b$."
+  }
+ },
+ {
+  "id": "amas-flous",
+  "theme": "Mathématiques",
+  "titre": "Des points partagés",
+  "texte": "Des points à ranger en cinq groupes, sans trancher. Un fil relie chaque point à chaque centre, d’autant plus clair que sa part dans ce groupe est grande. Près d’un centre, un seul fil ; entre deux groupes, le point hésite. Idée venue des ensembles flous, créés en 1965 par Lotfi Zadeh, né à Bakou.",
+  "conditions": "2 100 points tirés au hasard. Parts $u_{ij}$ de $0$ à $1$, de somme $1$ pour chaque point ; clarté d’un fil : $u_{ij}^2$ ; couleur d’un point : mélange des cinq, selon ses parts. Le point le plus partagé a pour plus grande part 0,28. Méthode : J. C. Dunn, 1973 ; équation du jour : Regroupement flou.",
+  "fiche": "",
+  "alt": "Sur fond noir, cinq gerbes rondes de fils lumineux semées de points, violette, mauve, rose, saumon et beige, reliées par des fils plus pâles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "J=\\sum_{i,j}u_{ij}^2\\,\\norme{\\vv x_i-\\vv c_j}^2",
+    "\\frac1{u_{ij}}=\\sum_{k=1}^5\\frac{\\norme{\\vv x_i-\\vv c_j}^2}{\\norme{\\vv x_i-\\vv c_k}^2}",
+    "\\vv c_j=\\frac{\\sum_iu_{ij}^2\\,\\vv x_i}{\\sum_iu_{ij}^2}"
+   ],
+   "texte": "Cinq nuages gaussiens de 420 points, graine 8 ; centres $(-1{,}75\\,;0{,}72)$, $(-0{,}05\\,;1{,}02)$, $(1{,}72\\,;0{,}62)$, $(-0{,}95\\,;-0{,}86)$, $(0{,}95\\,;-0{,}80)$ ; écarts types 0,46 ; 0,40 ; 0,50 ; 0,46 ; 0,50 ; aucun point au-delà de 2,4 écarts types. Parts et centres recalculés tour à tour, jusqu’à ne plus bouger de $10^{-13}$. Cadre de 5,9 de large. Couleur d’un groupe : la place de son centre, du violet, à gauche, au beige, à droite ; les lumières s’ajoutent."
+  }
+ },
+ {
+  "id": "diffraction-dans-le-temps",
+  "theme": "Optique",
+  "titre": "Un obturateur et des atomes",
+  "texte": "Un obturateur retient un faisceau d’atomes, puis s’ouvre d’un coup. La distance va vers la droite, le temps vers le bas. Le front qui avance n’est pas net : derrière lui, des franges ; devant, le noir, pas encore d’atomes. C’est la lumière au bord d’un écran, mais dans le temps. Prédit à Mexico en 1952 par Marcos Moshinsky.",
+  "conditions": "Obturateur : en haut, là d’où partent les franges. Densité $\\abs\\psi^2$ : $1$ dans le faisceau, $1{,}37$ au plus, sur la première frange, $\\frac14$ là où arriveraient des billes. Clarté : densité, puissance 3. Largeur : dix longueurs d’onde des atomes ; durée : le temps d’en parcourir 8,3. Équation du jour : Diffraction dans le temps.",
+  "fiche": "diffraction-bord-ecran",
+  "alt": "Une bande presque blanche descend en courbe du haut vers la droite ; à sa gauche, des franges roses et violettes en éventail, de plus en plus serrées ; à sa droite, du noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{gathered}\\abs{\\psi(x,t)}^2=\\frac12\\,\\abs{\\int_{-\\infty}^{u}\\e^{\\ii\\pi s^2/2}\\,\\dd s}^2\\\\ u=\\sqrt{\\frac{m}{\\pi\\hbar\\,t}}\\,(v\\,t-x)\\end{gathered}"
+   ],
+   "texte": "Unités réduites : $m/(\\pi\\hbar)=1$, $v=1$, donc longueur d’onde $2$ ; $x$ de $-13$ à 7, obturateur en $x=0$ ; $t$ de 0 à 16,7. Intégrales de Fresnel de SciPy ; 1 080 × 900 pixels, moyenne de 3 × 3 valeurs dans chacun. Contrôle : la formule vérifie l’équation de Schrödinger. Couleur : $\\left(\\abs\\psi^2/1{,}3704\\right)^3$, du noir au violet, au rose et au blanc rosé."
+  }
+ },
+ {
+  "id": "lumiere-ramifiee",
+  "theme": "Optique",
+  "titre": "Lumière ramifiée",
+  "texte": "Des rayons partent d’un point, dans une matière dont l’indice varie doucement, au hasard, de 9 %. Ils ne s’étalent pas de façon égale : ils se rassemblent en branches, qui se divisent. Chaque branche naît d’une caustique, là où des rayons voisins se croisent. Vu en 2020 avec un laser, dans un film de savon.",
+  "conditions": "400 000 rayons, suivis sur 29 fois la taille d’une bosse d’indice ; 9 % : écart type de l’indice. Couleur : chemin parcouru, du beige au violet. Clarté renforcée avec la distance, car la lumière s’étale. Expérience : A. Patsyk et al., Nature, 2020 ; avec des électrons : M. A. Topinka et al., Nature, 2001.",
+  "fiche": "optique-caustique",
+  "alt": "Sur fond noir, une fleur de lumière : un cœur beige d’où sortent des branches orangées, puis roses, qui se divisent en voiles violets.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dd^2\\vv r}{\\dd\\sigma^2}=\\grad\\left(\\tfrac12\\,n^2\\right),\\quad\\dd\\sigma=\\frac{\\dd s}n",
+    "n(\\vv r)=1+0{,}09\\,g(\\vv r)"
+   ],
+   "texte": "$s$ : longueur du rayon. $g$ : champ gaussien au hasard, moyenne 0, écart type 1, corrélation $\\e^{-r^2/(2\\ell^2)}$, $\\ell=17$ mailles ; grille périodique 1 024 × 1 024, splines cubiques, graine 5. 700 pas de 0,7 maille, saute-mouton ; contrôle : $\\norme{\\dd\\vv r/\\dd\\sigma}=n$ à $10^{-4}$ près. Cadre : 1 010 mailles. Lumière laissée à chaque pas : comme $\\sigma$, puis constante après 80 % du trajet. Couleur : $\\sigma$."
+  }
+ },
+ {
+  "id": "etoile-de-jacobi",
+  "theme": "Mathématiques",
+  "titre": "L’étoile de Jacobi",
+  "texte": "D’un point caché derrière un ballon ovale partent tous les chemins les plus droits. Sur une sphère, ils se rejoindraient en un seul point, à l’opposé. Ici, chacun croise son voisin ailleurs, et ces croisements dessinent une étoile. Toujours quatre pointes : énoncé de Jacobi, prouvé en 2004 par J. Itoh et K. Kiyohara.",
+  "conditions": "Ellipsoïde de demi-axes $1$ ; $0{,}84$ ; $0{,}69$, vu en transparence. 720 géodésiques, arrêtées sur l’étoile, après un trajet de 2,06 à 3,19. Couleur : longueur parcourue, du violet au clair. Seule exception : quatre points particuliers, les ombilics, d’où tous les chemins se rejoignent.",
+  "fiche": "geodesiques-equations",
+  "alt": "Sur fond noir, un ovale violet fait de lignes très fines ; au milieu, une étoile claire à quatre pointes, aux côtés courbes.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dd^2r_k}{\\dd s^2}=-\\frac{\\sum_jv_j^2/a_j^2}{\\sum_jr_j^2/a_j^4}\\,\\frac{r_k}{a_k^2}",
+    "\\sum_k\\frac{r_k^2}{a_k^2}=1,\\quad v_k=\\frac{\\dd r_k}{\\dd s}"
+   ],
+   "texte": "Départ : $r_k=a_ku_k$, $\\vv u$ de colatitude 1,05 et de longitude 0,75 rad ; vitesse 1, 720 directions régulières. Runge-Kutta 4, 1 500 pas, longueur 3,4. Arrêt d’une ligne : son écart signé à ses voisines s’annule. Contrôle : $\\sum v_k^2/a_k^2\\times\\sum r_k^2/a_k^4$ constant à $10^{-11}$ près. Vue depuis le côté opposé, à 4,6 du centre, champ 24,5° ; fils plus pâles au loin. Couleur : $s$."
+  }
+ },
+ {
+  "id": "toupie-de-kovalevskaia",
+  "theme": "Mathématiques",
+  "titre": "Toupie de Kovalevskaïa",
+  "texte": "Le chemin du centre de gravité d’une toupie pesante, sur une sphère, du bleu sombre au blanc. Il paraît emmêlé, mais des lois exactes le règlent, quel que soit le lancer. Trois sortes de toupies seulement ont cette propriété : celles d’Euler, de Lagrange et de Sofia Kovalevskaïa, prix Bordin 1888.",
+  "conditions": "Moments d’inertie $2$, $2$ et $1$ ; centre de gravité dans le plan des deux grands moments. Lancée à la vitesse $4$ autour de l’axe du petit. Durée 300, unités réduites : poids fois distance au point fixe $=1$.",
+  "fiche": "solide-gyroscope",
+  "alt": "Sur fond noir, une pelote de fils fins sur une sphère invisible, en bandes croisées, du bleu sombre au blanc.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I\\,\\frac{\\dd\\vv\\omega}{\\dd t}+\\vv\\omega\\wedge I\\,\\vv\\omega=\\vv\\gamma\\wedge\\vv e_1",
+    "\\frac{\\dd\\vv\\gamma}{\\dd t}=\\vv\\gamma\\wedge\\vv\\omega",
+    "\\abs{(\\omega_1+\\ii\\omega_2)^2-\\gamma_1-\\ii\\gamma_2}^2=\\text{constante}"
+   ],
+   "texte": "Dans les axes du corps : $I$ de moments 2, 2, 1 ; $\\vv\\gamma$ verticale montante ; $\\vv e_1$ direction du centre de gravité, le point tracé. Départ : $\\vv\\omega=(0{,}1\\,;0{,}1\\,;4)$, $\\vv\\gamma=(0{,}5\\,;0\\,;0{,}866)$. Runge-Kutta 4, 18 000 pas de 1/60. Énergie, moment cinétique vertical et intégrale ci-dessus : constants à $6\\cdot10^{-4}$ près. Œil en $(3{,}2\\,;-5\\,;2{,}6)$, champ 18,6° ; fils plus pâles au loin. Couleur : $t$."
+  }
+ },
+ {
+  "id": "arbre-du-hasard",
+  "theme": "Mathématiques",
+  "titre": "Arbre du hasard",
+  "texte": "Des cases empilées depuis la pointe du bas. Chacune attend ses deux voisines du dessous, puis un délai tiré au sort. Un trait la relie à celle qui l’a retardée : un arbre apparaît, sans dessin préalable. L’instant où une case est prête fluctue comme la racine cubique de la hauteur : Kurt Johansson, 2000.",
+  "conditions": "320 400 cases ; dessinées, celles qui en portent au moins cinq autres. Épaisseur d’une branche : nombre de cases qu’elle porte. Couleur : instant où la case est prête, du jaune pâle au violet. Percolation de dernier passage ; même famille de lois, dite de Kardar, Parisi et Zhang, pour le front d’une tache qui grandit dans un cristal liquide.",
+  "fiche": "",
+  "alt": "Sur fond noir, un éventail ouvert vers le haut, plein de branches comme des éclairs, jaune pâle à la pointe, puis orangées, rouges et violettes.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "G_{i,j}=\\max\\left(G_{i-1,j}\\,;G_{i,j-1}\\right)+w_{i,j}"
+   ],
+   "texte": "$w_{i,j}$ : délais indépendants, loi exponentielle de moyenne 1, graine 3. Cases $i+j<800$, placées en $x=1{,}25\\,(j-i)/800$, $y=(i+j)/800$ ; cadre de 1,215 de large. Trait vers le plus grand des deux $G$. $N$ : cases portées, elle comprise, 6 au moins ; largeur $0{,}26\\,N^{0{,}23}$ pixel, clarté $0{,}13\\,N^{0{,}3}$, 1 au plus. Couleur : $G$ sur son maximum. Contrôle, moyenne de 12 tirages : $G_{n,n}=4n-1{,}77\\,(16n)^{1/3}$ à 0,1 % près, $n=800$."
+  }
+ }
+]

@@ -2,11 +2,12 @@
 """Compute the mathematics pictures of the picture of the day: Images/<id>.webp.
 
 Usage:  python3 -B outils/images/mathematiques.py [--out DIR] [id ...]     compute (every picture by default)
+        python3 -B outils/images/mathematiques.py --large [id ...]         twice the points each way, in Images/grand/, for the pictures in LARGE
         python3 -B outils/images/mathematiques.py --check [id ...]         convergence checks, nothing written
         python3 -B outils/images/mathematiques.py --list
 
-Needs numpy, scipy, Pillow, matplotlib (colour maps only) and a C compiler named cc: the loops that numpy
-cannot vectorise (trajectories, escape times, triangles) are the C text KERNELS, compiled into a temporary folder.
+Needs numpy, scipy, Pillow, matplotlib (one colour map, and contourpy for level lines) and a C compiler named cc: the loops that numpy
+cannot vectorise (trajectories, escape times) are the C text KERNELS, compiled into a temporary folder.
 Every picture is computed from its equation; the captions are in Images/mathematiques.json.
 Colour: lightness carries the information, so every map is monotone in lightness, or cyclic for a phase."""
 # SPDX-License-Identifier: Apache-2.0
@@ -18,6 +19,7 @@ import numpy as np
 from PIL import Image
 from scipy import fft as sfft, integrate, ndimage, special
 import matplotlib
+import style                                                    # light on pure black: palettes, veils, threads
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "Images"
@@ -49,27 +51,25 @@ static double rnd(void) {                       /* xoroshiro128+, 53 bits */
 }
 
 /* Escape time. kind 0: z^2+c, c the pixel; 1: z^2+c, c fixed; 2: burning ship.
-   mu: smooth count, -1 inside; de: distance to the set, in the units of the plane; low: smallest |z| on the way. */
+   mu: smooth count, -1 inside; de: distance to the set, in the units of the plane. */
 void escape(int kind, int w, int h, double x0, double y0, double dx, double dy, double cr, double ci, int nmax,
-            float *mu, float *de, float *low) {
+            float *mu, float *de) {
     for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
         double px = x0 + (i + .5) * dx, py = y0 + (j + .5) * dy;
         double ax = kind == 1 ? cr : px, ay = kind == 1 ? ci : py;
         double x = kind == 1 ? px : 0, y = kind == 1 ? py : 0, ux = kind == 1 ? 1 : 0, uy = 0;
-        double ox = x, oy = y, r2 = 0, m = 1e9; int n = 0, lap = 8, k = 0, inside = 0;
+        double ox = x, oy = y, r2 = 0; int n = 0, lap = 8, k = 0, inside = 0;
         for (; n < nmax; n++) {
             double tx = 2 * (x * ux - y * uy) + (kind == 1 ? 0 : 1), ty = 2 * (x * uy + y * ux);
             ux = tx; uy = ty;
             if (kind == 2) { x = fabs(x); y = fabs(y); }
             double nx = x * x - y * y + ax; y = 2 * x * y + ay; x = nx;
             r2 = x * x + y * y;
-            if (r2 < m) m = r2;
             if (r2 > 1e8) break;
             if (fabs(x - ox) + fabs(y - oy) < 1e-15) { inside = 1; break; }      /* periodic: inside */
             if (++k == lap) { k = 0; lap *= 2; ox = x; oy = y; }
         }
         long q = (long)j * w + i;
-        low[q] = sqrt(m);
         if (inside || n == nmax) { mu[q] = -1; de[q] = 0; continue; }
         double r = sqrt(r2);
         mu[q] = n + 1 - log2(log(r) / log(1e4));
@@ -77,23 +77,42 @@ void escape(int kind, int w, int h, double x0, double y0, double dx, double dy, 
     }
 }
 
-/* Newton iteration on z^3 - 1: basin 0, 1, 2 and smooth number of steps. */
+/* Inside the Mandelbrot set: the period of the cycle that attracts 0, and its multiplier (the derivative along the cycle; 0 at the
+   centre of a component, modulus 1 on its edge). Each time |z| is smaller than ever, the cycle of that length is sought by Newton. */
+void interior(int w, int h, double x0, double y0, double dx, double dy, int nmax, const float *mu, int *period, double *lam) {
+    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
+        long o = (long)j * w + i; period[o] = 0; if (mu[o] >= 0) continue;
+        double a = x0 + (i + .5) * dx, b = y0 + (j + .5) * dy, x = 0, y = 0, low = 1e9;
+        for (int n = 1; n <= nmax && !period[o]; n++) {
+            double t = x * x - y * y + a; y = 2 * x * y + b; x = t;
+            if (x * x + y * y >= low) continue;
+            low = x * x + y * y; double p = x, q = y;
+            for (int m = 0; m < 60; m++) {
+                double u = p, v = q, du = 1, dv = 0;
+                for (int k = 0; k < n; k++) { t = 2 * (u * du - v * dv); dv = 2 * (u * dv + v * du); du = t; t = u * u - v * v + a; v = 2 * u * v + b; u = t; }
+                double r = du - 1, d = r * r + dv * dv, g = u - p, k = v - q, ex = (g * r + k * dv) / d, ey = (k * r - g * dv) / d;
+                p -= ex; q -= ey; if (!(ex * ex + ey * ey < 1e4)) break;
+                if (ex * ex + ey * ey < 1e-24) { if (du * du + dv * dv <= 1) { period[o] = n; lam[2 * o] = du; lam[2 * o + 1] = dv; } break; }
+            }
+        }
+    }
+}
+
+/* Newton iteration on z^3 - 1: basin 0, 1, 2 and number of steps. Near a root the error squares itself, e -> e^2 (1 + O(e)), so
+   n - log2(ln(1 / e)) no longer depends on the step where one stops: a number of steps without steps. */
 void newton(int w, int h, double x0, double y0, double dx, double dy, unsigned char *basin, float *steps) {
     for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
-        double x = x0 + (i + .5) * dx, y = y0 + (j + .5) * dy, last = 9;
-        int n = 0, k = 0; long q = (long)j * w + i;
-        for (; n < 200; n++) {
-            double a = x * x - y * y, b = 2 * x * y, d = 3 * (a * a + b * b);
-            if (d == 0) { x = 1e-9; continue; }
-            double nx = 2 * x / 3 + a / d, ny = 2 * y / 3 - b / d;        /* z - (z^3-1)/(3z^2) = 2z/3 + conj(z^2)/(3|z^2|^2) */
-            x = nx; y = ny;
+        double x = x0 + (i + .5) * dx, y = y0 + (j + .5) * dy; int k = 0; long q = (long)j * w + i;
+        for (int n = 0; n < 200; n++) {
             double best = 9;
             for (int m = 0; m < 3; m++) {
                 double e = hypot(x - cos(2 * PI * m / 3), y - sin(2 * PI * m / 3));
                 if (e < best) { best = e; k = m; }
             }
-            if (best < 1e-3) { steps[q] = n + 1 + (log(1e-3) - log(last)) / (log(best + 1e-300) - log(last)); break; }
-            last = best;
+            if (best < 1e-5) { steps[q] = n - log2(-log(best + 1e-300)); break; }
+            double a = x * x - y * y, b = 2 * x * y, d = 3 * (a * a + b * b);
+            if (d == 0) { x = 1e-9; continue; }
+            x = 2 * x / 3 + a / d; y = 2 * y / 3 - b / d;                 /* z - (z^3-1)/(3z^2) = 2z/3 + conj(z^2)/(3|z^2|^2) */
         }
         basin[q] = k;
     }
@@ -120,7 +139,8 @@ void buddha(int w, int h, double cx, double cy, double scale, long samples, int 
     }
 }
 
-/* Magnetic pendulum above three magnets, RK4. A run ends when the energy falls under the pass between two basins. */
+/* Magnetic pendulum above three magnets, RK4, until the energy falls under `rest`. path: the length travelled, -1 if time runs out.
+   The picture is its own mirror image in the axis of the first magnet: only half of the rows are computed. */
 static double KM, WM, GM, HM;
 static const double MX[3] = {1, -.5, -.5}, MY[3] = {0, .86602540378443864676, -.86602540378443864676};
 static double pot(double x, double y) {
@@ -136,24 +156,26 @@ static void force(double x, double y, double p, double q, double *fx, double *fy
     }
     *fx = a; *fy = b;
 }
-void magnets(double wm, double gm, double km, double hm, double dt, double tmax, double pass, int w, int h,
-             double x0, double y0, double dx, double dy, unsigned char *basin, float *time) {
+void magnets(double wm, double gm, double km, double hm, double dt, double tmax, double rest, int w, int h, double d,
+             unsigned char *basin, float *path) {
     WM = wm; GM = gm; KM = km; HM = hm;
     int steps = tmax / dt;
-    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
-        double x = x0 + (i + .5) * dx, y = y0 + (j + .5) * dy, p = 0, q = 0, a1, b1, a2, b2, a3, b3, a4, b4; int n = 0;
+#pragma omp parallel for schedule(dynamic, 4) num_threads(2)
+    for (int j = 0; j < (h + 1) / 2; j++) for (int i = 0; i < w; i++) {
+        double x = (i + .5 - .5 * w) * d, y = (j + .5 - .5 * h) * d, p = 0, q = 0, l = 0, a1, b1, a2, b2, a3, b3, a4, b4; int n = 0;
         for (; n < steps; n++) {
-            if (!(n & 7) && .5 * (p * p + q * q) + pot(x, y) < pass) break;
+            if (!(n & 7) && .5 * (p * p + q * q) + pot(x, y) < rest) break;
             force(x, y, p, q, &a1, &b1);
             force(x + .5 * dt * p, y + .5 * dt * q, p + .5 * dt * a1, q + .5 * dt * b1, &a2, &b2);
             force(x + .5 * dt * (p + .5 * dt * a1), y + .5 * dt * (q + .5 * dt * b1), p + .5 * dt * a2, q + .5 * dt * b2, &a3, &b3);
             force(x + dt * (p + .5 * dt * a2), y + dt * (q + .5 * dt * b2), p + dt * a3, q + dt * b3, &a4, &b4);
+            l += dt * sqrt(p * p + q * q);
             x += dt * (p + dt * (a1 + a2 + a3) / 6); y += dt * (q + dt * (b1 + b2 + b3) / 6);
             p += dt * (a1 + 2 * a2 + 2 * a3 + a4) / 6; q += dt * (b1 + 2 * b2 + 2 * b3 + b4) / 6;
         }
-        int k = 0; double best = 1e9;
+        int k = 0; double best = 1e9; long o = (long)j * w + i, r = (long)(h - 1 - j) * w + i;
         for (int m = 0; m < 3; m++) { double e = hypot(x - MX[m], y - MY[m]); if (e < best) { best = e; k = m; } }
-        basin[(long)j * w + i] = k; time[(long)j * w + i] = n < steps ? n * dt : -1;
+        basin[r] = k ? 3 - k : 0; basin[o] = k; path[o] = path[r] = n < steps ? l : -1;
     }
 }
 
@@ -167,10 +189,10 @@ static void dp(const double *s, double *f) {
 }
 void flips(int w, int h, double dt, double tmax, float *time) {
     int steps = tmax / dt;
-    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
+#pragma omp parallel for schedule(dynamic, 4) num_threads(2)
+    for (int j = 0; j < (h + 1) / 2; j++) for (int i = 0; i < w; i++) {
         long o = (long)j * w + i;
         double s[4] = {-PI + 2 * PI * (i + .5) / w, PI - 2 * PI * (j + .5) / h, 0, 0}, k1[4], k2[4], k3[4], k4[4], t[4];
-        if (j >= h / 2 && !(h & 1) && !(w & 1)) { time[o] = time[(long)(h - 1 - j) * w + w - 1 - i]; continue; }   /* mirror */
         if (2 * cos(s[0]) + cos(s[1]) > 1) { time[o] = -2; continue; }                      /* not enough energy */
         int n = 0;
         for (; n < steps; n++) {
@@ -182,6 +204,7 @@ void flips(int w, int h, double dt, double tmax, float *time) {
         }
         time[o] = n < steps ? (n + 1) * dt : -1;
     }
+    for (long o = 0, n = (long)w * h; o < n / 2; o++) time[n - 1 - o] = time[o];            /* both angles reversed: the mirror image */
 }
 
 /* Gray-Scott, isotropic nine-point Laplacian, periodic edges, explicit Euler. du, dv in cells squared a step. */
@@ -217,15 +240,16 @@ void grayscott(int w, int h, float *u0, float *v0, float du, float dv, float f, 
 void standard(int w, int h, double K, double p0, int n, float *first, float *second) {
     double *g = malloc(8L * n), sum = 0;
     for (int k = 0; k < n; k++) { double t = (k + .5) / n; sum += g[k] = exp(-1 / (t * (1 - t))); }
-    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
-        double x = (i + .5) / w, p = p0 - (j + .5) / h, m[2] = {0, 0}; long o = (long)j * w + i, q = (long)(h - 1 - j) * w + w - 1 - i;
-        if (2 * j >= h) { first[o] = first[q]; second[o] = second[q]; continue; }              /* (x, p) -> (-x, -p), p0 = 3/2 */
+#pragma omp parallel for schedule(static, 8) num_threads(2)
+    for (int j = 0; j < (h + 1) / 2; j++) for (int i = 0; i < w; i++) {
+        double x = (i + .5) / w, p = p0 - (j + .5) / h, m[2] = {0, 0}; long o = (long)j * w + i;
         for (int r = 0; r < 2; r++) for (int k = 0; k < n; k++) {
             double a = 2 * PI * x; m[r] += g[k] * cos(a);
             p -= K / (2 * PI) * sin(a); x += p; x -= floor(x);
         }
         first[o] = m[0] / sum; second[o] = m[1] / sum;
     }
+    for (long o = 0, n = (long)w * h; o < n / 2; o++) { first[n - 1 - o] = first[o]; second[n - 1 - o] = second[o]; }      /* (x, p) -> (-x, -p), p0 = 3/2 */
     free(g);
 }
 
@@ -299,46 +323,6 @@ void segments(long n, const double *x0, const double *y0, const double *x1, cons
     }
 }
 
-/* Triangles with a depth buffer, orthographic. a: na attributes a vertex; a[lim] > 1 is cut away; near is large z. */
-void raster(long nt, const int *t, const float *v, int na, const float *a, int lim, int w, int h, float *zb, float *out) {
-    for (long s = 0; s < nt; s++) {
-        const float *p = v + 3L * t[3 * s], *q = v + 3L * t[3 * s + 1], *r = v + 3L * t[3 * s + 2];
-        float d = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]);
-        if (!(fabsf(d) > 1e-12f)) continue;
-        int i0 = fmaxf(0, floorf(fminf(p[0], fminf(q[0], r[0])) - .5f)), i1 = fminf(w - 1, ceilf(fmaxf(p[0], fmaxf(q[0], r[0])) - .5f));
-        int j0 = fmaxf(0, floorf(fminf(p[1], fminf(q[1], r[1])) - .5f)), j1 = fminf(h - 1, ceilf(fmaxf(p[1], fmaxf(q[1], r[1])) - .5f));
-        for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
-            float x = i + .5f, y = j + .5f;
-            float b = ((x - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (y - p[1])) / d, c = ((q[0] - p[0]) * (y - p[1]) - (x - p[0]) * (q[1] - p[1])) / d, e = 1 - b - c;
-            if (b < -1e-4f || c < -1e-4f || e < -1e-4f) continue;
-            float z = e * p[2] + b * q[2] + c * r[2]; long o = (long)j * w + i;
-            if (z <= zb[o]) continue;
-            const float *A = a + (long)na * t[3 * s], *B = a + (long)na * t[3 * s + 1], *C = a + (long)na * t[3 * s + 2];
-            if (lim >= 0 && e * A[lim] + b * B[lim] + c * C[lim] > 1) continue;
-            zb[o] = z;
-            for (int k = 0; k < na; k++) out[na * o + k] = e * A[k] + b * B[k] + c * C[k];
-        }
-    }
-}
-
-/* Line integral convolution: the mean of a noise along the streamline through each pixel. */
-void lic(int w, int h, const float *u, const float *v, const float *noise, int reach, float *out) {
-    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
-        double s = 0, g = 0;
-        for (int d = -1; d < 2; d += 2) {
-            double x = i + .5, y = j + .5;
-            for (int k = 0; k < reach; k++) {
-                int a = floor(x), b = floor(y); if (a < 0 || b < 0 || a >= w || b >= h) break;
-                long c = (long)b * w + a; double e = .5 * (1 + cos(PI * k / reach)); s += e * noise[c]; g += e;
-                double m = x + .5 * d * u[c], n = y + .5 * d * v[c]; int p = floor(m), q = floor(n);
-                if (p < 0 || q < 0 || p >= w || q >= h) break;
-                c = (long)q * w + p; x += d * u[c]; y += d * v[c];
-            }
-        }
-        out[(long)j * w + i] = s / g;
-    }
-}
-
 /* Limit set of a two-generator group a, b, A, B, by depth first search on the words (Mumford, Series and Wright, chap. 8).
    gen: the four matrices; fix: three fixed points of cyclic commutators for each last letter. Points in tree order. */
 typedef struct { double r, i; } C;
@@ -375,7 +359,7 @@ def lib():
     if _LIB is None:
         d = Path(tempfile.mkdtemp(prefix="mordicus-images-"))
         (d / "k.c").write_text(KERNELS)
-        subprocess.run(["cc", "-O3", "-shared", "-fPIC", "-o", str(d / "k.so"), str(d / "k.c"), "-lm"], check=True)
+        subprocess.run(["cc", "-O3", "-fopenmp", "-shared", "-fPIC", "-o", str(d / "k.so"), str(d / "k.c"), "-lm"], check=True)
         _LIB = ctypes.CDLL(str(d / "k.so"))
         _LIB.limitset.restype = ctypes.c_long
         for f in (d / "k.c", d / "k.so"):
@@ -402,33 +386,14 @@ def call(name, *args):
 
 
 # ---------------------------------------------------------------- colour and files
-CUSTOM = {   # monotone in lightness
-    "ocean": "#03060f #0a1f3d #12406b #1f6a94 #4c9bb8 #9cc9d6 #f2f7f5",
-    "braise": "#050308 #2a0a1e #6a1423 #b23a1e #e8842a #f8c763 #fff6d8",
-    "ambre": "#07070c #1d1a2b #4a3040 #8a4f3f #c98345 #ecc070 #fff3d0",
-    "froid": "#0a0c12 #0b213b #123e6a #215f98 #4488c0 #86b9e2",
-    "chaud": "#0a0c12 #391a10 #7d3510 #c86a1c #f2b055 #fff3da",
-    "encre": "#04060c #131c33 #2b3a5c #56678a #8f9ab0 #c9c9cc #fbf6ea",
-}
-
-
 def colour(t, name):
     """Map t in [0, 1] to sRGB floats, with linear interpolation between the entries of the map."""
-    if name in CUSTOM:
-        stops = np.array([[int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)] for c in CUSTOM[name].split()])
-    else:
-        stops = matplotlib.colormaps[name](np.linspace(0, 1, 256))[:, :3]
+    stops = matplotlib.colormaps[name](np.linspace(0, 1, 256))[:, :3]
     x = np.clip(np.nan_to_num(np.asarray(t, dtype=np.float32)), 0, 1) * (len(stops) - 1)
     i = np.minimum(x.astype(np.int32), len(stops) - 2)
     f = (x - i)[..., None]
     s = stops.astype(np.float32)
     return s[i] * (1 - f) + s[i + 1] * f
-
-
-def signed(t):
-    """A signed quantity from -1 to 1: lightness gives its size, dark at zero; blue and dimmer under it, amber and brighter above it."""
-    t = np.asarray(t, np.float32)
-    return np.where(t[..., None] < 0, colour(-t, "froid"), colour(t, "chaud"))
 
 
 def shrink(a, k):
@@ -445,13 +410,13 @@ def equalise(v, mask=None, bins=4096):
     return np.interp(v, edges[1:], np.cumsum(hist) / w.size)
 
 
-HEAVY = {"disque-de-poincare": 172_000, "racines-de-polynomes": 165_000,
-         "pendule-magnetique": 160_000, "sommes-de-gauss": 150_000, "papillon-de-lorenz": 160_000}
+HEAVY = {"disque-de-poincare": 172_000, "detail-de-mandelbrot": 174_000, "racines-de-polynomes": 165_000,
+         "pendule-magnetique": 160_000, "sommes-de-gauss": 150_000, "papillon-de-lorenz": 160_000, "fonctions-de-weierstrass": 176_000}
 
 
 def save(name, rgb, out=None):
     """Write the WebP at the best quality under the size limit; under quality 62 the picture is made smaller instead."""
-    img = Image.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8))
+    img = Image.fromarray((style.finish(rgb) * 255 + .5).astype(np.uint8))
     path, limit = (out or OUT) / f"{name}.webp", HEAVY.get(name, 130_000)
     for width in (img.width, 1080, 1000, 900, 800, 720):
         if width > img.width:
@@ -485,69 +450,99 @@ def lines(x, y, w, h, half=.7, value=1.0, peak=False):
 
 # ---------------------------------------------------------------- fractals
 def escape(kind, w, h, cx, cy, width, nmax, c=0j):
-    mu, de, low = (np.zeros((h, w), np.float32) for _ in range(3))
+    mu, de = (np.zeros((h, w), np.float32) for _ in range(2))
     d = width / w
-    call("escape", kind, w, h, cx - width / 2, cy + d * h / 2, d, -d, float(c.real), float(c.imag), nmax, mu, de, low)
-    return mu, de / d, low
+    call("escape", kind, w, h, cx - width / 2, cy + d * h / 2, d, -d, float(c.real), float(c.imag), nmax, mu, de)
+    return mu, de / d
 
 
 @picture("ensemble-de-mandelbrot")
 def mandelbrot():
-    mu, de, low = escape(0, 2400, 1600, -.72, 0., 3.5, 3000)
-    out = mu >= 0                                               # the scale is long enough to keep the outside violet: only the set is black
-    t = np.where(out, 1 - np.clip(np.log1p(de) / np.log(6000), 0, 1), 0)
-    rgb = colour(t ** 1.35, "inferno")
-    rgb[~out] = colour(.08 * np.clip(low[~out], 0, 1), "inferno")
-    return shrink(rgb, 2)
+    """Mandelbrot's set lit from within, black outside: in each component, the multiplier of the cycle, its circles and its rays."""
+    w, h, d = 2400, 1600, 3.5 / 2400
+    mu, de = escape(0, w, h, -.72, 0., 3.5, 3000)
+    period, lam = np.zeros((h, w), np.int32), np.zeros((h, w, 2))
+    call("interior", w, h, -.72 - 1.75, d * h / 2, d, -d, 3000, mu, period, lam)
+    inside, size, turn = mu < 0, np.hypot(lam[..., 0], lam[..., 1]), np.arctan2(lam[..., 1], lam[..., 0]) / 2 / np.pi
+    size[inside & (period == 0)] = 1                            # too close to the edge for its cycle to be found
+    slope = np.hypot(*np.gradient(size)) + 1e-9                 # the multiplier is conformal: this turns lengths in it into pixels
+    net = np.zeros((h, w))
+    for c in np.arange(1, 10) / 10:
+        net = np.maximum(net, .5 * np.exp(-((size - c) / slope / 1.7) ** 2))
+    for q in range(1, 8):                                       # the ray p/q ends where the component of q times the period is attached
+        for p in range(q):
+            if math.gcd(p, q) == 1:
+                away = np.abs((turn - p / q + .5) % 1 - .5) * 2 * np.pi * size / slope
+                net = np.maximum(net, np.exp(-(away / 2) ** 2) * (1 if q < 4 else .7) * np.clip((size - (0 if q < 4 else .3)) * 12, 0, 1))
+    net *= np.clip(.03 / slope - .8, 0, 1)                      # not in the components too small for it
+    light = np.where(inside, .05 + .85 * size ** 4 + 1.4 * net, 1.2 * np.exp(-(de / 1.1) ** 2))
+    rgb = style.glow(np.where(inside, .38 + .56 * (1 - 1 / np.maximum(period, 1)), .93), "aube") * light[..., None]
+    return style.film_response(style.bloom(shrink(rgb.astype(np.float32), 2), .12, 9), 2.4)
 
 
 @picture("detail-de-mandelbrot")
 def seahorses():
-    mu, de, _ = escape(0, 2400, 1600, -.7436438, .1318259, .00012, 20_000)
-    t = 1 - np.clip(np.log1p(de) / np.log(260), 0, 1)
-    return shrink(colour(np.where(mu >= 0, t ** 1.2, 0), "braise"), 2)
+    """One seahorse whole, from the tail to the disc that carries it, in the valley between the two great bodies of Mandelbrot's set:
+    light near the set, from violet to yellow where the escape is slow."""
+    mu, de = escape(0, 2400, 1776, -.7432, .12723, .0142, 10_000)
+    near = np.clip(np.log(90 / np.maximum(de, .1)) / np.log(600), 0, 1)
+    slow = np.clip((np.log(np.maximum(mu, 1) / mu[mu > 0].min()) - 1) / 4, 0, 1)
+    rgb = style.glow(np.where(mu >= 0, near ** 1.9 * (.40 + .66 * slow), 0), "feu")
+    return style.srgb(style.bloom(shrink(rgb, 2), .06, 6))
 
 
 @picture("ensemble-de-julia")
 def julia():
-    mu, de, low = escape(1, 2400, 1500, 0., 0., 3.24, 4000, -.7269 + .1889j)
-    t = equalise(np.log(np.maximum(mu, 1)), mu >= 0)
-    glow = 1 - np.clip(np.log1p(de) / np.log(500), 0, 1)
-    return shrink(colour(np.where(mu >= 0, .25 * t + .75 * glow ** 1.2, 0), "ocean"), 2)
+    """A Julia set as ice blue light: brighter near the set, and brighter still where the points take longer to escape."""
+    mu, de = escape(1, 2400, 1500, 0., 0., 3.24, 4000, -.7269 + .1889j)
+    rank = equalise(np.log(np.maximum(mu, 1)), mu >= 0)
+    near = 1 - np.clip(np.log1p(de) / np.log(500), 0, 1)
+    rgb = style.glow(np.where(mu >= 0, near ** 1.6 * np.minimum(.12 + .92 * rank ** 1.3, 1), 0), "glace")
+    return style.srgb(style.bloom(shrink(rgb, 2), .08, 8))
+
+
+BASINS = (("#000000 #1d0a20 #3c1240 #611c5f #8a2f7c #b35397 #d387b3 #ecbdd2 #fff3f7", 1.2),       # plum, ultramarine, green, and a power for the lightness:
+          ("#000000 #060d2e #0f1f5c #1c3a92 #3560c0 #6390dc #9dbdee #d2e2f9 #f8fbff", .85),      # to a colour-blind eye a slate, a blue and a grey
+          (style.PALETTES["lagon"], .9))                                                         # that never meet, whatever the lightness
 
 
 @picture("bassins-de-newton")
 def newton():
+    """The three basins of Newton's method for z^3 = 1: light on their common edge, black far from it and around each solution."""
     w, h, d = 2400, 1600, 4.2 / 2400
     basin, steps = np.zeros((h, w), np.uint8), np.zeros((h, w), np.float32)
     call("newton", w, h, -2.1, d * h / 2, d, -d, basin, steps)
-    s = np.clip((steps - 1.5) / 11, 0, 1) ** .7
-    # three bands of lightness that never meet: dark blue, orange, pale yellow
-    a, b = np.array([[.02, .12, .33], [.93, .47, .13], [1, .95, .74]]), np.array([[.05, .30, .58], [.55, .22, .10], [.86, .74, .46]])
-    rgb = a[basin] * (1 - s[..., None]) + b[basin] * s[..., None]
-    return shrink(rgb, 2)
+    edge = (basin != np.roll(basin, 1, 0)) | (basin != np.roll(basin, 1, 1)); edge[0] = edge[:, 0] = False
+    far = ndimage.distance_transform_edt(~edge) * d
+    u = np.clip(1 - np.log1p(far / .05) / np.log1p(1.05 / .05), 0, 1)
+    t = (u * u / (u + .08)) ** .55 / (1 + (2. ** -steps / .30) ** .7)
+    rgb = np.zeros((h, w, 3), np.float32)
+    for k, (gradient, power) in enumerate(BASINS):
+        rgb[basin == k] = style.glow(t[basin == k] ** power, gradient)
+    return style.srgb(style.bloom(shrink(rgb, 2), .06, 5))
 
 
 @picture("navire-en-feu")
 def ship():
     w, h = 2400, 1840
-    mu, _, _ = escape(2, w, h, -1.7615, -.0385, .118, 10_000)
+    mu, _ = escape(2, w, h, -1.7615, -.0385, .118, 10_000)
     mu = mu[::-1]
     t = equalise(np.log(np.maximum(mu, 1)), mu >= 0)
-    return shrink(colour(np.where(mu >= 0, .04 + .96 * t ** 1.5, 0), "inferno"), 2)
+    return shrink(style.shade(np.where(mu >= 0, t ** 2.4, 0), "feu"), 2)
 
 
 @picture("buddhabrot")
 def buddhabrot():
-    w = h = 1000
+    """The visits of the escaping orbits of z^2 + c, as a violet mist: the more visits, the lighter."""
+    w = h = 1080
     call("seed", ("u", 11))
     total = np.zeros((h, w), np.float32)
-    for nmin, nmax, samples, weight in ((20, 200, 20_000_000, .5), (200, 4000, 40_000_000, .5)):
+    for nmin, nmax, samples in ((20, 200, 120_000_000), (200, 4000, 240_000_000)):
         hist = np.zeros((h, w), np.uint32)
         call("buddha", w, h, 0., -.35, 2.75 / w, ("l", samples), nmin, nmax, hist)
-        a = ndimage.gaussian_filter(hist.astype(np.float32), .6)
-        total += weight * np.clip(a / np.percentile(a, 99.8), 0, 1) ** .62
-    return colour(total, "encre")
+        a = ndimage.gaussian_filter(hist.astype(np.float32), .5)
+        total += .5 * np.clip(a / np.percentile(a, 99.85), 0, 1) ** .7
+    return style.shade(np.clip((total - .045) / .955, 0, 1) ** .85, "orchidee")
 
 
 @picture("suite-logistique")
@@ -565,7 +560,7 @@ def logistic():
             hist += np.bincount((j * w + col).ravel(), minlength=w * h).reshape(h, w)
     p = ndimage.gaussian_filter(shrink(hist, 2) / 480_000, (.9, .5))
     t = np.clip(np.log1p(p * 9000) / np.log1p(.03 * 9000), 0, 1) ** .8
-    return colour(t, "inferno")
+    return np.pad(style.shade(t, "feu"), ((30, 30), (0, 0), (0, 0)))      # a little black above x = 1 and under x = 0
 
 
 # ---------------------------------------------------------------- dynamical systems
@@ -581,23 +576,20 @@ def lorenz_field(s):
 
 @picture("papillon-de-lorenz")
 def lorenz():
-    w, h, scale = 2200, 1320, 2200 / 60.5                      # both wings whole; heights drawn at three quarters
-    rng = np.random.default_rng(5)
-    s = rng.normal(0, 1, (3, 24)) + np.array([[0], [0], [25.]])
-    dt, turn = .004, np.deg2rad(38)
-    path = []
-    for n in range(17_000):
+    """Sixteen paths of the Lorenz system as threads of ice blue light: white where the motion is slow, dark blue where it is fast."""
+    s = np.random.default_rng(5).normal(0, 1, (3, 16)) + np.array([[0], [0], [25.]])
+    dt, path = .004, []
+    for n in range(12_000):
         s = rk4(lorenz_field, s, dt)
-        if n > 2000:
-            path.append(s[[0, 1, 2]].copy())
-    p = np.array(path)                                          # time, axis, run
-    u = p[:, 0] * np.cos(turn) + p[:, 1] * np.sin(turn)         # turned about the vertical axis
-    speed = np.linalg.norm(np.diff(p, axis=0, append=p[-1:]), axis=1) / dt
-    buf = np.zeros((h, w), np.float32)
-    for k in range(p.shape[2]):
-        buf += lines(w / 2 + (u[:, k] + .35) * scale, h / 2 - (p[:, 2, k] - 24.73) * scale * .75, w, h, .55, 1 / (12 + speed[:, k]))
-    b = shrink(buf, 2)
-    return colour(np.clip(b / np.percentile(b, 99.7), 0, 1) ** .5, "ocean")
+        if n >= 2000:
+            path.append(s)
+    p = np.array(path).transpose(2, 0, 1)                       # run, time, axis
+    speed = np.linalg.norm(lorenz_field(np.moveaxis(p, -1, 0)), axis=0)
+    a, centre = np.deg2rad(38), np.array([-.25, 0, 25.6])
+    c = style.Canvas(style.camera(centre + 95 * np.array([math.sin(a), -math.cos(a), .10]), centre, 38.2, 1200, 850, shift=(.034, -.010)))
+    z = c.cam.see(p)[1]
+    c.threads(p, style.glow(.95 - .68 * np.clip(speed / 230, 0, 1), "glace") * .5, .55, near=z.min(), far=z.max(), least=.35)
+    return c.picture(.95)
 
 
 MAGNET = dict(wm=.5, gm=.2, km=1., hm=.25)
@@ -613,28 +605,33 @@ def magnet_pass(wm, gm, km, hm):
     return min(inner[(inner >= e[:-2]) & (inner >= e[2:])].min(initial=1e9), inner[(inner <= e[:-2]) & (inner <= e[2:])].min(initial=1e9))
 
 
-def magnets(w, h, width, dt, tmax=120., cy=0.):
-    basin, t, d = np.zeros((h, w), np.uint8), np.zeros((h, w), np.float32), width / w
-    call("magnets", MAGNET["wm"], MAGNET["gm"], MAGNET["km"], MAGNET["hm"], dt, tmax, magnet_pass(**MAGNET), w, h,
-         -width / 2, cy - d * h / 2, d, d, basin, t)
-    return basin, t
+def magnets(w, h, width, dt, tmax=120.):
+    """The magnet reached from each point, and the length of the path until 94 % of the energy between a pass and the bottom of a well is lost."""
+    basin, path = np.zeros((h, w), np.uint8), np.zeros((h, w), np.float32)
+    top, low = magnet_pass(**MAGNET), .5 * MAGNET["wm"] - MAGNET["km"] * (1 / MAGNET["hm"] + 2 / math.sqrt(3 + MAGNET["hm"] ** 2))
+    call("magnets", MAGNET["wm"], MAGNET["gm"], MAGNET["km"], MAGNET["hm"], dt, tmax, low + .06 * (top - low), w, h, width / w, basin, path)
+    return basin, path
+
+
+THREE = ("#000000 #160b34 #35186a #5e2d9c #9060c4 #cdaeea", "#000000 #300a2a #7e1a50 #cf3f6e #f3838f #fdcfca", "#000000 #2b1820 #6c4350 #b98088 #eebdbb #fff1ee")   # violet, rose, blush: each lighter than the one before
 
 
 @picture("pendule-magnetique")
 def magnetic():
-    basin, t = magnets(1400, 1000, 7.0, .02)
-    s = np.clip(t / 26, 0, 1)
-    a, b = np.array([[.05, .13, .34], [.92, .50, .16], [1, .96, .80]]), np.array([[.01, .02, .06], [.42, .13, .06], [.72, .62, .42]])
-    return a[basin] * (1 - s[..., None]) + b[basin] * s[..., None]
+    """Which of three magnets catches the ball: one gradient for each, black where the way was long."""
+    basin, path = magnets(2160, 1520, 7.0, .02)
+    v = .84 * np.clip(1 - (np.hypot(path, 20) - 20) / (math.hypot(26.5, 20) - 20), 0, 1) ** .95       # flat above each magnet, 0 for a path of 26.5
+    return shrink(np.select([(basin == m)[..., None] for m in range(3)], [style.shade(v, g) for g in THREE]), 2)
 
 
 @picture("pendule-double")
 def double_pendulum():
-    n = 1000
+    """Time before a rod of the double pendulum passes over the top: black if at once or never, light if late."""
+    n = 2000
     t = np.zeros((n, n), np.float32)
     call("flips", n, n, .02, 120., t)
-    v = np.where(t > 0, 1 - np.clip(np.log(np.maximum(t, 1.5) / 1.5) / np.log(80), 0, 1), 0)
-    return colour(.05 * (t == -1) + (t > 0) * (.08 + .92 * v ** 1.1), "inferno")
+    v = np.where(t > 0, np.log(np.maximum(t, 1.5) / 1.5) / np.log(80), 0)
+    return style.srgb(shrink(style.glow(v, "aube"), 2))
 
 
 def pendulum_flow(q, p, t, n):
@@ -647,82 +644,91 @@ def pendulum_flow(q, p, t, n):
 
 @picture("liouville-pendule")
 def liouville():
-    from PIL import ImageDraw
-    w, h, left, span = 2400, 1264, -3.55, 12.4
-    s = span / w; top = h * s / 2                               # the same scale both ways: a disc is a disc
-    X, Y = np.meshgrid(left + (np.arange(w) + .5) * s, top - (np.arange(h) + .5) * s)
-    e = Y * Y / 2 - np.cos(X)
-    grad = np.hypot(np.sin(X), Y) * s
-    veil = np.zeros_like(e)
-    for c in np.concatenate([np.linspace(-.8, .7, 5), np.arange(1.5, 8, .6)]):
-        veil = np.maximum(veil, .30 * np.clip(1.9 - np.abs(e - c) / grad, 0, 1))
-    veil = np.maximum(veil, .62 * np.clip(3.0 - np.abs(e - 1) / np.maximum(grad, 1e-9), 0, 1))
-    rgb = colour(.10 + .22 * np.clip((e + 1) / 6, 0, 1) + .55 * veil, "ocean")
-    # the edge of one disc of states, carried by the flow, then filled
-    a = np.linspace(0, 2 * np.pi, 12_000, endpoint=False)
-    q0, p0 = -2.3 + .52 * np.cos(a), .92 + .52 * np.sin(a)
+    """A crowd of pendulums in the plane of angle and speed, at six instants, cream to violet, among the lines of constant energy."""
+    left, span, w, h = -3.55, 12.4, 1200, 632                   # the same scale both ways: a disc is a disc
+    centre = left + span / 2
+    c = style.Canvas(style.camera((centre, 0, 9), (centre, 0, 0), 0, w, h, up=(0, 1, 0), wide=span))
+    flat = lambda q, p: np.stack([q, p, 0 * q], -1)
+    faint, a, q = style.glow(.40, "aube") * .8, np.arange(720) * 2 * np.pi / 720, np.linspace(left, left + span, 1500)
+    for e in np.linspace(-.8, .7, 5):                           # to and fro: closed lines, twice across the picture
+        k = math.sqrt((e + 1) / 2)
+        for turn in (0, 2 * np.pi):
+            c.threads(flat(turn + 2 * np.arcsin(k * np.sin(a)), 2 * k * np.cos(a)), faint, .7, True)
+    for e in np.arange(1.5, 8, .6):                             # over the top
+        p = np.sqrt(2 * (e + np.cos(q))); c.threads(np.stack([flat(q, p), flat(q, -p)]), faint, .7)
+    p = 2 * np.cos(q / 2); c.threads(np.stack([flat(q, p), flat(q, -p)]), style.glow(.5, "aube") * .9, 1.)      # between the two, energy 1
+    # one disc of states and its polar net, carried by the flow: the same light on the same area at every instant
+    r, f = np.meshgrid(np.linspace(0, .52, 160), a, indexing="ij")
     for k, t in enumerate((0., 1.35, 2.5, 3.6, 4.8, 6.)):
-        q, p = pendulum_flow(q0, p0, t, int(round(t / .005)))
-        im = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(im).polygon(list(zip((q - left) / s, (top - p) / s)), fill=255)
-        m = np.asarray(im, np.float32)[..., None] / 255
-        rgb = rgb * (1 - m) + colour(np.full((h, w), .98 - .10 * k), "braise") * m
-    return shrink(rgb, 2)
+        g, col = flat(*pendulum_flow(-2.3 + r * np.cos(f), .92 + r * np.sin(f), t, int(round(t / .005)))), style.glow(.95 - .095 * k, "aube")
+        c.veil(g, col, .45, 1.01, (False, True))
+        c.threads(g[[-1]], col, 1., True).threads(g[[40, 80, 120]], col * .5, .6, True).threads(np.moveaxis(g[:, ::60], 0, 1), col * .5, .6)
+    return c.picture(1.7)
+
+
+def sheet(w, h, wide, centre=(0, 0)):
+    """A camera that looks straight down on the plane z = 0: flat curves."""
+    return style.camera((*centre, 1), (*centre, 0), w=w, h=h, up=(0, 1, 0), wide=wide)
 
 
 @picture("van-der-pol")
 def van_der_pol():
-    w, h, mu = 1200, 760, 1.5
-    s = 9.2 / w
-    X, Y = np.meshgrid((np.arange(w) + .5 - w / 2) * s, (h / 2 - np.arange(h) - .5) * s * 1.35)
-    U, V = Y / s, -(mu * (1 - X * X) * Y - X) / (s * 1.35)
-    n = np.hypot(U, V)
-    rng = np.random.default_rng(2)
-    noise = ndimage.gaussian_filter(rng.random((h, w)), .8).astype(np.float32)
-    noise = (noise - noise.mean()) / noise.std()
-    out = np.zeros((h, w), np.float32)
-    call("lic", w, h, (U / n).astype(np.float32), (V / n).astype(np.float32), noise, 34, out)
-    out /= out.std()
+    """Paths of the van der Pol oscillator, brighter as they come near the limit cycle; speeds drawn 1.35 times smaller."""
+    mu, dt, T, wide, flat = 1.5, .01, 16., 9.2, 1.35
     f = lambda q: np.array([q[1], mu * (1 - q[0] ** 2) * q[1] - q[0]])
+    high, a, b = wide / 2 * 760 / 1200 * flat, np.linspace(-wide / 2, wide / 2, 64), 2 * np.pi * np.arange(10) / 10
+    q = np.hstack([np.stack([a, 0 * a + 1.02 * high]), np.stack([a, 0 * a - 1.02 * high]), .06 * np.stack([np.cos(b), np.sin(b)])])      # from above, from below, from the middle
+    path = [q]
+    for _ in range(int(T / dt)):
+        q = rk4(f, q, dt); path.append(q)
     q = np.array([2., 0.])
     for _ in range(20_000):
         q = rk4(f, q, .005)
     loop = [q]
     for _ in range(1500):
         loop.append(rk4(f, loop[-1], .005))
-    lx, ly = np.array(loop).T
-    line = lines(w / 2 + lx / s, h / 2 - ly / (s * 1.35), w, h, 2.6, 1., True)
-    halo = ndimage.gaussian_filter(line, 14)
-    speed = np.clip(np.log1p(np.hypot(Y, mu * (1 - X * X) * Y - X)) / 4.2, 0, 1)
-    rgb = colour(np.clip(.12 + .42 * speed + .085 * out, 0, .75) + .25 * np.clip(halo / halo.max(), 0, 1), "ocean")
-    return rgb * (1 - line[..., None]) + np.array([1, .80, .36]) * line[..., None]
+    from scipy.spatial import cKDTree
+    plane = lambda p: np.stack([p[..., 0], p[..., 1] / flat, 0 * p[..., 0]], -1)
+    p, loop = plane(np.array(path).transpose(2, 0, 1)), plane(np.array(loop))
+    near = np.exp(-cKDTree(loop).query(p)[0] / .8)
+    c = style.Canvas(sheet(1200, 760, wide))
+    c.threads(p, style.glow(.32 + .48 * near, "feu") * ((.20 + .45 * near) * np.exp(-np.arange(p.shape[1]) * dt / 5))[..., None], .85)
+    c.threads(loop, style.glow(.93, "feu") * 1.2, 2.2)
+    return c.picture(1.6, .04, 12)                               # a faint halo: black between the curves
 
 
 @picture("application-standard")
 def standard_map():
-    w, h = 1200, 800
+    """The regular orbits of the standard map as light, the chaotic ones black; the corners, one same point, are in the chaos."""
+    w, h, x0, p0 = 2400, 1600, .5221, 1.3894
     a, b = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
     call("standard", w, h, .971635, 1.5, 1200, a, b)
-    calm = np.abs(a - b) < .001
-    calm = ndimage.uniform_filter(calm.astype(np.float32), 3) > .5
+    calm = ndimage.uniform_filter((np.abs(a - b) < .001).astype(np.float32), 5, mode="wrap") > .5
     lab, _ = ndimage.label(~calm)
-    calm |= np.bincount(lab.ravel())[lab] < 40                  # specks of a few pixels
-    return colour(np.where(calm, .26 + .72 * equalise(b, calm), .03), "inferno")
+    calm |= np.bincount(lab.ravel())[lab] < 160                 # specks of a few pixels
+    rgb = style.glow(np.where(calm, .22 + .74 * equalise(b, calm), 0), "feu")
+    return style.srgb(shrink(np.roll(rgb, (-round((1.5 - p0) * h), -round(x0 * w)), (0, 1)), 2))      # both directions are periodic
 
 
 # ---------------------------------------------------------------- partial differential equations
 @picture("motifs-de-turing")
 def gray_scott():
+    """The substance u of the Gray-Scott model as light on black, spots violet and pink, long ribbons cream."""
     w, h = 600, 400
     rng = np.random.default_rng(4)
     f, k = .055, .062
     u0 = (1 - math.sqrt(1 - 4 * (f + k) ** 2 / f)) / 2           # the uniform mixture: stable without diffusion, unstable with it
     u, v = (a * (1 + .01 * rng.normal(size=(h, w))).astype(np.float32) for a in (np.float32(u0), np.float32((f + k) / u0)))
     call("grayscott", w, h, u, v, ("f", .32), ("f", .16), ("f", f), ("f", k), ("f", 1.), 14_000)
-    z = ndimage.zoom(v, 2, order=3, mode="grid-wrap", grid_mode=True)
-    gy, gx = np.gradient(ndimage.gaussian_filter(z, 1.2))
-    light = np.clip(1 + 7 * (-gx - gy), .55, 1.5)
-    return colour(np.clip(z / .36, 0, 1), "ambre") * light[..., None]
+    on = np.tile(u > .54, (3, 3))                                # the edges are periodic: three times the picture each way, and the middle kept
+    lab, _ = ndimage.label(on)
+    j, i = ndimage.distance_transform_edt(~on, return_distances=False, return_indices=True)
+    area = np.bincount(lab.ravel())[lab[j, i]][h:2 * h, w:2 * w]
+    z = ndimage.zoom(np.pad(u, 8, mode="wrap"), 2, order=3)[16:-16, 16:-16]
+    y, x = np.unravel_index(ndimage.uniform_filter(z, 9, mode="wrap").argmin(), z.shape)
+    tone = np.repeat(np.repeat(.40 + .52 * np.clip(np.log10(area / 60), 0, 1), 2, 0), 2, 1)
+    rgb = style.glow(tone, "aube") * (np.clip((z - .43) / .40, 0, 1.1) ** 2.6)[..., None]
+    return style.srgb(1.25 * np.roll(rgb, (-y, -x), (0, 1)))     # the darkest point to the four corners
 
 
 def wavenumbers(h, w):
@@ -780,8 +786,9 @@ def refine(wh, h, w, k):
 def turbulence_picture():
     h, w = 384, 576
     wh, _ = turbulence(h, w, 5e-4, .004, 7.)
-    z = refine(wh, h, w, 2)
-    return colour(.5 + .5 * np.tanh(z / (1.7 * z.std())), "cividis")
+    z = refine(wh, h, w, 4)
+    t = np.tanh(z / (1.7 * z.std()))
+    return shrink(style.signed(np.sign(t) * np.abs(t) ** 1.1), 2)
 
 
 def street(d, u0=.12, time=59., ahead=8.):
@@ -796,6 +803,7 @@ def street(d, u0=.12, time=59., ahead=8.):
 
 @picture("allee-de-karman")
 def karman_street():
+    """The vorticity behind a cylinder as light: rose one way round, lilac the other, black where nothing turns."""
     d, u0, out = 30., .12, 1200
     u, v, _, cx, cy = street(d, u0, 47.)
     h, w = u.shape
@@ -804,13 +812,14 @@ def karman_street():
     wall = np.hypot(I - cx, J - cy) < d / 2 + 1.6               # differences taken across the wall mean nothing: use the next cell
     j, i = ndimage.distance_transform_edt(wall, return_distances=False, return_indices=True)
     z = ndimage.gaussian_filter(z[j, i], .8)
-    k = out / (15.8 * d)                                        # the part shown: 15.8 d x 8.5 d
-    X, Y = np.meshgrid(cx - 1.15 * d + (np.arange(out) + .5) / k, cy + ((np.arange(int(8.5 * d * k)) + .5) / k - 4.25 * d))
+    k = out / (14 * d)                                          # the part shown: 14 d x 7.5 d
+    X, Y = np.meshgrid(cx - 1.05 * d + (np.arange(out) + .5) / k, cy + ((np.arange(int(7.5 * d * k)) + .5) / k - 3.75 * d))
     z = ndimage.map_coordinates(z, [Y, X], order=3, mode="nearest")
-    t = np.tanh(z / 1.5)
-    rgb = signed(np.sign(t) * np.abs(t) ** .8)
-    disc = np.clip(.5 - (np.hypot(X - cx, Y - cy) - d / 2 - .5) * k, 0, 1)[..., None]
-    return rgb * (1 - disc) + np.array([.93, .93, .95]) * disc
+    t = .95 * z / (np.abs(z) + .6)                              # 20 at the edge of the cylinder, 1.6 in the far wake: both to be seen
+    gap = (np.hypot(X - cx, Y - cy) - d / 2) * k                # pixels to the cylinder: black inside, a thin bright edge
+    rgb = style.linear(style.signed(t)) * np.clip(gap, 0, 1)[..., None]
+    rgb += style.glow(.8, "perle") * np.exp(-(gap / 2.2) ** 2)[..., None]
+    return style.srgb(style.bloom(rgb, .12, 10) * np.where(gap < 0, np.exp(-(gap / 3) ** 2), 1)[..., None])
 
 
 def ginzburg_field(steps, dt):
@@ -840,7 +849,7 @@ def ginzburg_landau():
         for c in (slice(0, w // 2), slice(-w // 2 + 1, None)):
             big[r, c] = f[r, c]
     z = (sfft.ifft2(big) * 9)[80:880, 120:1320]
-    return colour(.5 + .5 * z.real / 1.02, "inferno")
+    return style.shade(.97 * np.clip(.5 + .5 * z.real / 1.02, 0, 1) ** 2.6, "lagon")
 
 
 def kdv(n, dt, t, frames):
@@ -870,7 +879,7 @@ def solitons():
     f = sfft.rfft(u, axis=1)
     z = sfft.irfft(f, 1200, axis=1) * 1200 / 384
     z = np.roll(z[:800], 370, axis=1)                           # the right edge joins the left one: turned to show the first bump whole
-    return colour(np.clip((z + 1.05) / 3.6, 0, 1), "magma")
+    return style.shade(np.clip((z + .85) / 3.4, 0, 1), "aube")
 
 
 def packet(n, dt, t, frames, k0=1.35, v0=1., width=2.2, sigma=9., half=130., start=-48.):
@@ -893,13 +902,13 @@ def packet(n, dt, t, frames, k0=1.35, v0=1., width=2.2, sigma=9., half=130., sta
 @picture("paquet-d-ondes-et-barriere")
 def tunnel():
     x, psi = packet(4096, .02, 76., 760)
-    keep = np.abs(x) < 62
+    keep = np.abs(x) < 90
     rho = np.abs(psi[:760, keep]) ** 2
     rho = ndimage.zoom(rho[::-1], (1, 1200 / keep.sum()), order=3)
-    rgb = colour((np.clip(rho, 0, None) / rho.max() * 1.15) ** .55, "inferno")
-    xs = np.linspace(-62, 62, rgb.shape[1])
-    wall = np.clip((1.1 - np.abs(xs)) * 9 + .5, 0, 1)[None, :, None]
-    return rgb * (1 - .30 * wall) + .30 * wall * np.array([.62, .74, .86])
+    rgb = style.shade((np.clip(rho, 0, None) / rho.max() * 1.15) ** .55, "feu")
+    xs = np.linspace(-90, 90, rgb.shape[1])
+    wall = np.clip((1.1 - np.abs(xs)) * 6.7 + .5, 0, 1)[None, :, None]
+    return rgb * (1 - .25 * wall) + .25 * wall * style.shade(.8, "perle")
 
 
 # ---------------------------------------------------------------- vibrations and orbitals
@@ -926,23 +935,21 @@ def chladni_modes():
 
 @picture("figures-de-chladni")
 def chladni():
+    """The sand of six vibrating plates as lines of light on black, cream at the middle of a plate, copper at its corners."""
     _, modes = chladni_modes()
-    P = np.polynomial.legendre.legvander((np.arange(720) + .5) / 360 - 1, 25)
-    tile = 2 * 392
-    rgb = np.zeros((2 * tile, 3 * tile, 3), np.float32) + np.array([.02, .02, .03], np.float32)
+    x = (np.arange(720) + .5) / 360 - 1
+    P = np.polynomial.legendre.legvander(x, 25)
+    tile, tone = 2 * 392, style.glow(1 - .52 * np.hypot(x, x[:, None]) / math.sqrt(2), "cuivre")
+    rgb = np.zeros((2 * tile, 3 * tile, 3), np.float32)
     for q, c in enumerate(modes):
         z = P @ c @ P.T
-        z = z / np.sqrt(np.mean(z ** 2))
-        gy, gx = np.gradient(z)
-        sand = 1 / (1 + (z / .16) ** 4)
-        plate = colour(.10 + .16 * np.clip(np.abs(z) / 2.5, 0, 1), "ocean")
-        t = plate * (1 - sand[..., None]) + colour(np.full(z.shape, .93), "ambre") * sand[..., None]
+        sand = 1 / (1 + (z / np.sqrt(np.mean(z ** 2)) / .15) ** 4)
         j, i = divmod(q, 3)
-        rgb[j * tile + 32:j * tile + 752, i * tile + 32:i * tile + 752] = t
-    return shrink(rgb, 2)
+        rgb[j * tile + 32:j * tile + 752, i * tile + 32:i * tile + 752] = tone * np.clip(sand - .02, 0, 1)[..., None]
+    return style.srgb(1.15 * shrink(rgb, 2))
 
 
-ORBITALS = (2, 1, 0, 11), (3, 2, 0, 21), (3, 1, 0, 21), (4, 2, 1, 36), (4, 3, 0, 34), (4, 1, 0, 38)       # n, l, m, half width in Bohr radii
+ORBITALS = (2, 1, 0, 14), (3, 2, 0, 26), (3, 1, 0, 26), (4, 2, 1, 42), (4, 3, 0, 42), (4, 1, 0, 42)       # n, l, m, half width in Bohr radii: one for each n, wide enough for black at the edges
 
 
 @picture("orbitales-de-l-hydrogene")
@@ -955,7 +962,7 @@ def hydrogen():
         rho = density(n, l, m, X, Z)
         t = shrink(np.sqrt(rho / rho.max()), 2)
         j, i = divmod(q, 3)
-        rgb[j * tile:(j + 1) * tile, i * tile:(i + 1) * tile] = colour(np.clip(1.25 * t, 0, 1) ** .8, "inferno")
+        rgb[j * tile:(j + 1) * tile, i * tile:(i + 1) * tile] = style.shade(np.clip((t - .03) / .97, 0, 1) ** .8, "feu")
     return rgb
 
 
@@ -1006,35 +1013,34 @@ def stadium_field(k, coef, trig, w, h, view):
 
 @picture("billard-en-stade")
 def stadium():
+    """The size of a wave shut in a stadium, as light: black where it is zero, yellow along the closed path of a ball."""
     w, h, view = 2400, 1300, 4.16
     k = 46.80
     for _ in range(3):                                          # the mode along the closed orbit in the shape of a rhombus
         modes, trig, _ = stadium_modes(k)
         k, coef = modes[0]
     z, edge = stadium_field(k, coef, trig, w, h, view)
-    inside = np.clip(edge + .5, 0, 1)
-    z = z / np.sqrt(np.mean(z[edge > 0] ** 2))
-    rgb = signed(np.clip(z / 2.7, -1, 1)) * inside[..., None]
-    rim = np.clip(3.2 - np.abs(edge), 0, 1)[..., None]
-    return shrink(rgb * (1 - rim) + np.array([.80, .80, .84]) * rim, 2)
+    z = np.abs(z) / np.sqrt(np.mean(z[edge > 0] ** 2))
+    rgb = style.glow(np.clip(z / 3.3, 0, 1), "feu") * np.clip(edge + .5, 0, 1)[..., None]
+    rgb += style.glow(.6, "aube") * .8 * np.exp(-(edge / 2) ** 2)[..., None]
+    return style.srgb(1.15 * style.bloom(shrink(rgb.astype(np.float32), 2), .10, 8))
 
 
 # ---------------------------------------------------------------- complex functions
-def portrait(f, step=1., turn=0., start=0.):
-    """Phase as a cyclic map (twilight), modulus as steps of light: each step multiplies |f| by e^step."""
-    phase = (np.angle(f) / (2 * np.pi) + turn) % 1.
-    mod = np.log(np.maximum(np.abs(f), 1e-300)) / step + start
-    saw = mod - np.floor(mod)
-    return colour(phase, "twilight") * (.62 + .46 * saw)[..., None]
-
-
 @picture("zeros-et-poles")
 def zeros_and_poles():
-    w, h, view = 3600, 2400, 6.6
-    d = view / w
-    z = (np.arange(w) + .5 - w / 2) * d + 1j * ((h / 2 - np.arange(h) - .5) * d)[:, None]
-    f = (z - 1.55) * (z + .2 - .95j) ** 2 / ((z + 1.75 - .35j) * (z - .25 + 1.05j) ** 3)
-    return shrink(portrait(f), 3)
+    """Lines of equal argument of a rational function: twelve leave each zero and end on a pole, two and three times more when the order is 2 and 3."""
+    w, h, view, k, n = 1200 * style.SCALE, 800 * style.SCALE, 6.6, 2, 12
+    roots = (1.55, 1), (-.2 + .95j, 2), (-1.75 + .35j, -1), (.25 - 1.05j, -3)                  # place, order; negative: a pole
+    d = view / w / k
+    z = (np.arange(w * k) + .5 - w * k / 2) * d + 1j * ((h * k / 2 - np.arange(h * k) - .5) * d)[:, None]
+    f, slope = 1, 0
+    for a, m in roots:
+        f = f * (z - a) ** float(m); slope = slope + m / (z - a)                                # slope: f' / f
+    turn = np.angle(f) * n / (2 * np.pi)
+    far = np.abs(turn - np.round(turn)) * 2 * np.pi / n / np.abs(slope) / d / (k * style.SCALE)    # pixels of the picture from the nearest line
+    c = style.glow(.40 + .52 / (1 + np.abs(f) ** (-1 / 1.6)), "aurore") * np.exp(-(far / .95) ** 2)[..., None]
+    return style.film_response(style.bloom(shrink(c, k), .1, 9 * style.SCALE), 1.6)
 
 
 def zeta(s, n=64, m=12):
@@ -1064,14 +1070,16 @@ def zeta_picture():
     # the imaginary part runs to the right, the real part runs up: the critical line is horizontal, one third from the top
     s = ((h / 3 - np.arange(h) - .5) * d + .5)[:, None] + 1j * (t0 + (np.arange(w) + .5) * d)
     f = np.vstack([zeta(q) for q in np.array_split(s, 10)])
-    rgb = portrait(f, 1., .5, .5)
+    mod = np.log(np.abs(f)) + .5
+    rgb = style.signed(np.angle(f) / np.pi) * (.55 + .45 * (mod - np.floor(mod)))[..., None]     # argument 0: black; a half turn: white
     y = np.abs(np.arange(h) + .5 - h / 3)
-    line = (.75 * np.clip(2.2 - y, 0, 1))[:, None, None] * ((np.arange(w) // 14) % 2)[None, :, None]
-    return shrink(rgb * (1 - line) + line, 2)
+    line = (.6 * np.clip(2.2 - y, 0, 1))[:, None, None] * ((np.arange(w) // 14) % 2)[None, :, None]
+    return shrink(rgb * (1 - line) + line * style.shade(.85, "perle"), 2)
 
 
 @picture("inversion-d-un-damier")
 def inversion():
+    """A chessboard seen through 1/z: every other square is light, lighter as it lies farther on the board, hence nearer the middle here."""
     w, h, k = 1200, 800, 4
     d = 3.0 / w / k
     total = np.zeros((h, w), np.float32)
@@ -1079,16 +1087,13 @@ def inversion():
     for j in range(h):                                          # one row of pixels at a time, k lines each
         y = (h * k / 2 - np.arange(j * k, j * k + k) - .5)[:, None] * d
         q = x * x + y * y
-        u, v = x / q, -y / q                                    # 1/z
-        c = (np.floor(u * 2) + np.floor(v * 2)) % 2
-        # where a square is smaller than a pixel, its mean grey
-        c = np.where(d * k * 2 / q > .8, .5, c)
-        total[j] = c.reshape(k, w, k).mean(axis=(0, 2))
+        c = (np.floor(2 * x / q) + np.floor(-2 * y / q)) % 2    # 1/z = (x - iy) / q
+        size = q / 2 / d / k                                    # the side of a square, in pixels: under three, slowly to the mean light
+        total[j] = (.5 + (c - .5) * np.clip((size - 1) / 2, 0, 1)).reshape(k, w, k).mean(axis=(0, 2))
     r = np.hypot((np.arange(w) + .5 - w / 2) * d * k, ((h / 2 - np.arange(h) - .5) * d * k)[:, None])
-    light = .35 + .65 * np.clip(r / .75, 0, 1) ** .7
-    a, b = colour(np.full((h, w), .22), "ocean"), colour(np.full((h, w), .84), "ambre")
-    t = total[..., None]
-    return (a * (1 - t) + b * t) * (.55 + .45 * light)[..., None]
+    t = np.clip(np.log(1.75 / r) / np.log(1.75 / .02), 0, 1)    # 0 in the corners
+    rgb = style.glow(t ** .72, "aube") * (total * (1 + 1.2 * t ** 2))[..., None]
+    return style.film_response(style.bloom(rgb, .07, 9), 1.7)
 
 
 def grandma(ta, tb, sign=-1):
@@ -1126,15 +1131,18 @@ def limit_set(ta, tb, eps, depth, room=6_000_000, sign=-1):
 
 @picture("ensemble-limite-de-klein")
 def klein():
+    """The limit line of a group of two generators as a thread of light, from violet to cream and back in the order of its points."""
     w, h = 2400, 1300
     z = limit_set(1.91 + .05j, 1.91 + .05j, .0015, 80, sign=1)[0]
     z = z[np.isfinite(z)] * 1j                                  # a quarter turn, to lie along the picture
-    s = w / 4.42
-    gap = np.abs(np.diff(z, prepend=z[0])) > .05                # the points come in the order of the curve: join them
+    s, order = w / 4.42, np.zeros((h, w))
     x, y = w / 2 + z.real * s, h / 2 - z.imag * s
-    x[gap] = np.nan
-    d = ndimage.distance_transform_edt(lines(x, y, w, h, .5, 1., True) < .5)
-    return shrink(colour((1 - np.clip(np.log1p(d) / np.log(260), 0, 1)) ** 1.25, "inferno"), 2)
+    order[y.astype(int), x.astype(int)] = np.arange(1, len(z) + 1) / len(z)
+    j, i = ndimage.distance_transform_edt(order == 0, return_distances=False, return_indices=True)     # the order of the nearest point
+    x[np.abs(np.diff(z, prepend=z[0])) > .05] = np.nan          # the points come in the order of the line: join them
+    tone = .69 - .25 * np.cos(2 * np.pi * (order[j, i] + .12))
+    rgb = style.glow(tone, "aube") * lines(x, y, w, h, .75, 1., True)[..., None]
+    return style.film_response(style.bloom(shrink(rgb.astype(np.float32), 2), .55, 7), 2.2)
 
 
 @picture("racines-de-polynomes")
@@ -1154,109 +1162,50 @@ def littlewood():
             hist += np.bincount(j[ok] * w + i[ok], minlength=w * h)
     a = ndimage.gaussian_filter(hist.reshape(h, w), 1.5)
     a = shrink(a, 2)
-    return colour(np.clip(np.log1p(a * 6) / np.log1p(6 * np.percentile(a, 99.8)), 0, 1) ** 1.1, "inferno")
+    return style.shade(np.clip(np.log1p(a * 6) / np.log1p(6 * np.percentile(a, 99.8)), 0, 1) ** 1.1, "feu")
 
 
-# ---------------------------------------------------------------- surfaces, light and shade
-def mesh(P, tone, clip=None, cyclic=False):
-    """A grid of points (nu, nv, 3) as vertices, unit normals, attributes and triangles; clip > 1 is cut away."""
-    P = np.asarray(P, np.float64)
-    g = lambda a, ax: (np.roll(a, -1, ax) - np.roll(a, 1, ax)) if cyclic else np.gradient(a, axis=ax)
-    n = np.cross(g(P, 0), g(P, 1))
-    n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-300)
-    a, b = P.shape[:2]
-    clip = np.zeros((a, b)) if clip is None else clip
-    i = np.arange(a * b).reshape(a, b)
-    if cyclic:
-        i = np.pad(i, ((0, 1), (0, 1)), mode="wrap")
-    q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 3)
-    return P.reshape(-1, 3), n.reshape(-1, 3), np.broadcast_to(tone, (a, b)).reshape(-1), clip.reshape(-1), q
-
-
-def join(parts):
-    off, out = 0, [[], [], [], [], []]
-    for p in parts:
-        for k in range(4):
-            out[k].append(p[k])
-        out[4].append(p[4] + off); off += len(p[0])
-    return [np.concatenate(o) for o in out]
-
-
-def frame(direction, up=(0, 0, 1)):
-    """Rows: right, up, towards the viewer."""
-    z = np.asarray(direction, float); z /= np.linalg.norm(z)
-    up = up if abs(np.dot(up, z)) < .999 else (0, 1, 0)
-    x = np.cross(up, z); x /= np.linalg.norm(x)
-    return np.array([x, np.cross(z, x), z])
-
-
-def render(scene, w, h, view, width, centre=(0, 0, 0), sun=(-.5, .75, .9), cmap="ambre", ground=(.03, .035, .06), sky=150, seed=1, gloss=.35, paint=None):
-    """Orthographic picture: one sun with its shadow, a uniform sky seen through many shadow maps, a small highlight."""
-    P, N, tone, clip, tri = scene
-    tri = tri[~(clip[tri] > 1).all(1)]
-    R = frame(view)
-    p = (P - np.asarray(centre)) @ R.T
-    n = N @ R.T
-    k = 2 * w / width
-    W, H = 2 * w, 2 * h
-    v = np.stack([W / 2 + p[:, 0] * k, H / 2 - p[:, 1] * k, p[:, 2] * k], 1).astype(np.float32)
-    att = np.column_stack([n, p, tone, clip]).astype(np.float32)
-    tri = np.ascontiguousarray(tri.astype(np.int32))
-    zb, out = np.full((H, W), -1e30, np.float32), np.zeros((H, W, 8), np.float32)
-    call("raster", ("l", len(tri)), tri, v, 8, att, 7, W, H, zb, out)
-    seen = zb > -1e29
-    nn, pp, tt = out[seen][:, :3], out[seen][:, 3:6], out[seen][:, 6]
-    nn = nn / np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
-    nn = np.where(nn[:, 2:] < 0, -nn, nn)                       # both faces are lit
-    size, reach = 700, 1.02 * np.linalg.norm(p[clip <= 1], axis=1).max()
-    small = np.column_stack([clip]).astype(np.float32)
-
-    def lit(d, pp, nn):
-        L = frame(d, (0, 1, 0) if abs(d[1]) < .95 else (1, 0, 0)).astype(np.float32)
-        q = p @ L.T; s = size / 2 / reach
-        vs = np.stack([size / 2 + q[:, 0] * s, size / 2 - q[:, 1] * s, q[:, 2] * s], 1).astype(np.float32)
-        z, o = np.full((size, size), -1e30, np.float32), np.zeros((size, size, 1), np.float32)
-        call("raster", ("l", len(tri)), tri, vs, 1, small, 0, size, size, z, o)
-        e = (pp + nn * np.float32(2.2 / s)) @ L.T               # start a little above the surface
-        i = np.clip((size / 2 + e[:, 0] * s).astype(np.int32), 0, size - 1); j = np.clip((size / 2 - e[:, 1] * s).astype(np.int32), 0, size - 1)
-        return (e[:, 2] * s + .8 >= z[j, i]).astype(np.float32)
-    rng = np.random.default_rng(seed)
-    sun = np.asarray(sun, float) / np.linalg.norm(sun)
-    nn, pp = nn.astype(np.float32), pp.astype(np.float32)
-    direct = np.zeros(len(nn), np.float32)
-    for _ in range(48):                                         # a sun of finite size: soft edges
-        d = sun + rng.normal(0, .035, 3); d /= np.linalg.norm(d)
-        direct += lit(d, pp, nn) * np.clip(nn @ d.astype(np.float32), 0, None) / 48
-    # the sky varies slowly: one point in four, then a light blur that ignores the background
-    few = seen & (np.add.outer(np.arange(H) % 2, np.arange(W) % 2) == 0)
-    pick = few[seen]
-    pf, nf, dim = pp[pick], nn[pick], np.zeros(int(pick.sum()), np.float32)
-    g = (1 + 5 ** .5) / 2
-    for m in range(sky):                                        # even directions on the sphere
-        z = 1 - (2 * m + 1) / sky; a = 2 * np.pi * m / g
-        d = np.array([math.sqrt(1 - z * z) * math.cos(a), z, math.sqrt(1 - z * z) * math.sin(a)])
-        c = np.clip(nf @ d.astype(np.float32), 0, None) * np.float32(.65 + .35 * z)
-        if c.any():
-            dim += c * lit(d, pf, nf)
-    A, M = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
-    half_seen = seen[::2, ::2]
-    A[half_seen] = dim / (sky / 4 * .8); M[half_seen] = 1
-    A = ndimage.gaussian_filter(A, 1.5) / np.maximum(ndimage.gaussian_filter(M, 1.5), 1e-3)
-    ambient = np.repeat(np.repeat(A, 2, 0), 2, 1)[seen]
-    half = sun + np.array([0, 0, 1.]); half /= np.linalg.norm(half)
-    shine = np.clip(nn @ half, 0, None) ** 60 * (direct > .3)
-    if paint:                                                   # lines drawn point by point, not carried by the mesh
-        tt = paint((pp @ R) + np.asarray(centre), tt)
-    c = colour(tt, cmap)
-    lin = (c ** 2.2) * (.95 * direct + .55 * ambient)[:, None] + gloss * shine[:, None] * .35
-    rgb = np.zeros((H, W, 3), np.float32) + np.asarray(ground, np.float32) ** 2.2
-    rgb[seen] = lin
-    return np.clip(shrink(rgb, 2), 0, 1) ** (1 / 2.2)
+# ---------------------------------------------------------------- surfaces, as films of light
+def trim(q, n, c, tri, v):
+    """The part of a triangulated film where v < 1, cut along v = 1; and that edge, as pairs of points with their colours."""
+    inn = v[tri] < 1; k = inn.sum(1); Q, N, C, T, off, edge = [q], [n], [c], [tri[k == 3]], len(q), []
+    for one in (1, 2):                                          # vertices inside
+        t, i = tri[k == one], inn[k == one]
+        first = np.argmax(i if one == 1 else ~i, 1)             # the vertex alone on its side
+        t = np.stack([np.take_along_axis(t, ((first + j) % 3)[:, None], 1)[:, 0] for j in range(3)], 1)
+        s = [((1 - v[t[:, 0]]) / (v[t[:, j]] - v[t[:, 0]]))[:, None] for j in (1, 2)]
+        for X, x in ((Q, q), (N, n), (C, c)):
+            X += [x[t[:, 0]] + s[j] * (x[t[:, j + 1]] - x[t[:, 0]]) for j in (0, 1)]
+        a = off + np.arange(len(t)); b = a + len(t); off += 2 * len(t)
+        T += [np.stack([t[:, 0], a, b], 1)] if one == 1 else [np.stack([a, t[:, 1], t[:, 2]], 1), np.stack([a, t[:, 2], b], 1)]
+        edge.append((np.stack(Q[-2:], 1), np.stack(C[-2:], 1)))
+    return [np.concatenate(x) for x in (Q, N, C, T)], [np.concatenate(x) for x in zip(*edge)]
 
 
 @picture("surface-de-costa")
 def costa():
-    return render(costa_mesh(560), 1200, 960, (.62, -.70, .42), 9.9, sun=(-.45, .62, 1.0))
+    """The Costa surface as a film of light, violet below, light orange above, with its level lines."""
+    import contourpy
+    n, radius = 900, 3.1
+    a = np.arange(n) / n
+    f = a - np.sin(4 * np.pi * a) / (4 * np.pi) * .96           # finer near the three holes of the torus, where the surface goes to infinity
+    U, V = np.meshgrid(f + 1e-4, f + 1.3e-4, indexing="ij")
+    P = np.clip(np.nan_to_num(costa_point(U + 1j * V)), -40, 40)
+    hue = lambda z: style.glow(.58 + .28 * np.tanh(z / 1.1), "aube")
+    g = lambda ax: np.roll(P, -1, ax) - np.roll(P, 1, ax)
+    N = np.cross(g(0), g(1)); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-300
+    i = np.pad(np.arange(n * n).reshape(n, n), ((0, 1), (0, 1)), mode="wrap")
+    tri = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 3)
+    film, (rim, tone) = trim(*(x.reshape(-1, 3) for x in (P, N, hue(P[..., 2]))), tri, np.hypot(P[..., 0], P[..., 1]).ravel() / radius)
+    eye = np.array([.62, -.70, .42]); eye /= np.linalg.norm(eye)
+    c = style.Canvas(style.camera(16 * eye - [0, 0, .44], (0, 0, -.44), 28.7, 1080, 1080))
+    c.film(*film, .16, 7.); c.threads(rim, tone, 1.)
+    level = contourpy.contour_generator(f + 1.3e-4, f + 1e-4, P[..., 2])
+    for z in np.arange(-15, 16) * .16:
+        for l in level.lines(z):
+            q = costa_point(l[:, 1] + 1j * l[:, 0]); q[np.hypot(q[:, 0], q[:, 1]) > radius] = np.nan
+            c.threads(q, hue(z) * .28, .55)
+    return c.picture(1.6)
 
 
 def weierstrass(z, terms=9):
@@ -1290,63 +1239,41 @@ def costa_point(z):
     return np.stack([x, y, h], -1)
 
 
-def costa_mesh(n, radius=3.1):
-    # finer near the three holes of the torus, where the surface goes to infinity
-    a = np.linspace(0, 1, n)
-    f = a - np.sin(4 * np.pi * a) / (4 * np.pi) * .96
-    U, V = np.meshgrid(f + 1e-4, f + 1.3e-4, indexing="ij")
-    P = costa_point(U + 1j * V)
-    r = np.hypot(P[..., 0], P[..., 1])
-    P = np.nan_to_num(np.clip(P, -40, 40))
-    return mesh(P, .80 + .14 * np.tanh(P[..., 2] / 1.1), np.minimum(r / radius, 9))
-
-
-def tube(curve, radius, tone, sides=14):
-    """A tube round a closed curve (n, 3)."""
-    t = np.roll(curve, -1, 0) - np.roll(curve, 1, 0); t /= np.linalg.norm(t, axis=1, keepdims=True)
-    c = curve - curve.mean(0)
-    n = c - (c * t).sum(1, keepdims=True) * t
-    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
-    b = np.cross(t, n)
-    a = np.linspace(0, 2 * np.pi, sides, endpoint=False)
-    P = curve[:, None] + radius * (np.cos(a)[None, :, None] * n[:, None] + np.sin(a)[None, :, None] * b[:, None])
-    return mesh(P, tone, cyclic=True)
-
-
 @picture("surface-de-riemann")
 def square_root():
-    r = np.linspace(.0, 1.05, 260) ** .8
-    a = np.linspace(0, 2 * np.pi, 900)
-    R, A = np.meshgrid(r, a)
-    w = np.sqrt(R) * np.exp(1j * A)                             # w runs once round the disc, z = w^2 twice
-    z = w * w
-    P = np.stack([z.real, z.imag, .95 * w.real], -1)
-    tone = .86 + .10 * w.imag
-
-    def lines_of_z(q, tone):                                    # circles |z| = 0.2, 0.4... and rays every 30 degrees
-        r, a = np.hypot(q[:, 0], q[:, 1]), np.arctan2(q[:, 1], q[:, 0]) / (np.pi / 6)
-        d = np.minimum(np.abs((a + .5) % 1 - .5) * np.pi / 6 * r, np.abs((r * 5 + .5) % 1 - .5) / 5)
-        return tone + (.36 - tone) * np.clip((.0052 - d) / .0012 + .5, 0, 1)
-    return render(mesh(P, tone, R), 1200, 960, (-.70, -.60, .48), 2.95, centre=(0, 0, .13), sun=(-.6, .75, .8), paint=lines_of_z)
+    """The two sheets of the square root as one film of light, violet below, pale pink above; circles and rays of the plane drawn on it."""
+    at = lambda r, a: np.stack([r * np.cos(2 * a), r * np.sin(2 * a), .95 * np.sqrt(r) * np.cos(a)], -1)    # w = sqrt(r) e^(ia), z = w^2
+    hue = lambda q: style.glow(.65 + .29 * q[..., 2] / .95, "orchidee")
+    eye = np.array([-.70, -.60, .48]); eye /= np.linalg.norm(eye)
+    c = style.Canvas(style.camera(7 * eye, (0, 0, 0), 21.8, 1080, 940, shift=(.012, .031)))
+    q = at(*np.meshgrid(np.linspace(0, 1, 260) ** 1.6, 2 * np.pi * np.arange(1200) / 1200, indexing="ij"))
+    c.veil(q, hue(q), .2, 7, (False, True))
+    for k in range(1, 6):
+        q = at(.2 * k, np.linspace(0, 2 * np.pi, 1601)); c.threads(q, hue(q) * (.9 if k == 5 else .4), 1.1 if k == 5 else .7)
+    for k in range(24):
+        q = at(np.linspace(0, 1, 300) ** 2, k * np.pi / 12); c.threads(q, hue(q) * .4, .7)
+    return c.picture(1.6)
 
 
 @picture("mode-d-un-tambour")
 def drum():
+    """Sixty circles of a vibrating skin as threads of light: rose above the plane of rest, lilac under it, dim near it."""
     m, n = 3, 2
-    j = special.jn_zeros(m, n)[-1]
-    R, A = np.meshgrid(np.linspace(0, 1, 420), np.linspace(0, 2 * np.pi, 1000))
-    z = special.jv(m, j * R) * np.cos(m * (A - .35))
-    P = np.stack([R * np.cos(A), R * np.sin(A), .62 * z], -1)
-    tone = .5 + .5 * z / np.abs(z).max()
-    a = np.linspace(0, 2 * np.pi, 700, endpoint=False)
-    hoop = tube(np.stack([1.012 * np.cos(a), 1.012 * np.sin(a), 0 * a], 1), .016, .97)
-    return render(join([mesh(P, .10 + .85 * tone), hoop]), 1200, 760, (.35, -.80, .72), 2.30, sun=(-.75, .7, .6), cmap="ocean", gloss=.18)
+    r, a = np.meshgrid(np.arange(1, 61) / 60, np.arange(900) * 2 * np.pi / 900, indexing="ij")
+    z = special.jv(m, special.jn_zeros(m, n)[-1] * r) * np.cos(m * (a - .35)); z /= np.abs(z).max()
+    p = np.stack([r * np.cos(a), r * np.sin(a), .30 * z], -1)
+    c = style.Canvas(style.camera((0, -3.6, 3.2), (0, 0, -.03), 28.5, 1080, 760))
+    colour = style.linear(style.signed(.9 * z + .1 * np.sign(z))) * .9 + style.linear("#1a1626")
+    for k in range(60):
+        c.threads(p[k], colour[k], .8 if k < 59 else 1.1, True, 3.7, 5.8, .4)
+    return c.picture(1.7)
 
 
 # ---------------------------------------------------------------- plane geometry
 @picture("disque-de-poincare")
 def poincare():
-    n, k = 1080, 3
+    """The hyperbolic plane tiled with equal triangles, one in two lit; the farther from the middle, the lighter: the rim is at infinity."""
+    n, k = 1080, 2
     N = n * k
     x = (np.arange(N) + .5 - N / 2) / (N / 2 * .985)
     p, q = 3, 7                                                 # triangle of angles pi/2, pi/3, pi/7; the angle pi/7 at the centre
@@ -1354,29 +1281,29 @@ def poincare():
     # third side: circle orthogonal to the unit circle, centre c on the real axis, radius r
     c = math.cos(b) / math.sqrt(math.cos(b) ** 2 - math.sin(a) ** 2); r = math.sqrt(c * c - 1)
     rgb = np.zeros((n, n, 3), np.float32)
-    for band in range(0, N, 360):
-        z = x[None, :] + 1j * x[::-1][band:band + 360][:, None]
-        rad = np.abs(z)
-        w = np.where(rad < 1, z, 0)
+    for band in range(0, N, 240):
+        z = x[None, :] + 1j * x[::-1][band:band + 240][:, None]
+        rad = np.minimum(np.abs(z), 1 - 1e-9)
+        w = np.where(np.abs(z) < 1, z, 0)
         flips = np.zeros(z.shape, np.int32)
         for _ in range(40):
-            t = np.round(np.angle(w) / (2 * a))                 # rotations: even; then the mirror of the real axis
-            w = w * np.exp(-2j * a * t)
+            w = w * np.exp(-2j * a * np.round(np.angle(w) / (2 * a)))      # rotations: even; then the mirror of the real axis
             m = w.imag < 0; w = np.where(m, w.conj(), w); flips += m
             e = w - c
             m = np.abs(e) < r
             if not m.any():
                 break
             w = np.where(m, c + r * r / np.where(m, e.conj(), 1), w); flips += m
-        t = np.round(np.angle(w) / (2 * a)); w = w * np.exp(-2j * a * t)
-        m = w.imag < 0; w = np.where(m, w.conj(), w); flips += m
-        lit = 1 - np.abs(w) / .62
-        tone = np.where(flips % 2 == 0, .80 + .20 * lit, .20 + .16 * lit)
-        size = (1 - rad ** 2) * N / 2                           # pixels in one unit of hyperbolic length, halved
-        tone = np.where(size < 6, .50 + (tone - .50) * np.clip(size / 6, 0, 1), tone)
-        c3 = colour(tone, "ambre") * (rad < 1)[..., None] + np.array([.028, .03, .045]) * (rad >= 1)[..., None]
-        rgb[band // k:band // k + 360 // k] = shrink(c3.astype(np.float32), k)
-    return rgb
+        # distance to the nearest side, in points of the grid: the folding keeps hyperbolic lengths
+        side = np.minimum(np.minimum(np.abs(w.imag), np.abs(np.abs(w - c) - r)), np.abs((w * np.exp(-1j * a)).imag))
+        side *= (1 - rad ** 2) / (1 - np.abs(w) ** 2) * N / 2
+        sharp = np.clip((1 - rad ** 2) * N / 10, 0, 1)          # to the mean light where a triangle is under a few points wide
+        lit = .5 + (np.where(flips % 2, 0., 1.) - .5) * sharp
+        light = lit * (.20 + .5 * (1 - np.abs(w) / .62)) + .7 * (np.exp(-(side / 1.6) ** 2) * sharp + .2 * (1 - sharp))
+        far = 2 * np.arctanh(rad)
+        row = style.glow(.30 + .62 * (1 - np.exp(-far / 2.4)), "lagon") * (light * (np.abs(z) < 1))[..., None]
+        rgb[band // k:band // k + 240 // k] = shrink(row.astype(np.float32), k)
+    return style.film_response(style.bloom(rgb, .08, 8), 2.)
 
 
 def apollonian(limit):
@@ -1398,25 +1325,20 @@ def apollonian(limit):
 
 @picture("baderne-d-apollonius")
 def apollonius():
+    """Apollonius' packing as bubbles of light: brighter where the wall of a bubble is seen edge on; the smaller, the lighter."""
     n, k = 1080, 3
-    from PIL import ImageDraw
     N = n * k
     R = N / 2 * .985
-    im = Image.new("RGB", (N, N), (7, 8, 12))
-    dr = ImageDraw.Draw(im)
-    discs = apollonian(R / 1.1)                                 # down to about one pixel of the drawing
-    # every bend is an integer, and modulo 24 only eight remainders occur: one shade each
-    shade = dict(zip((2, 3, 6, 11, 14, 15, 18, 23), (.34, .52, .70, .88, .43, .97, .61, .79)))
-    for bend, z in discs:
-        rr, x, y = R / abs(bend), N / 2 + z.real * R, N / 2 - z.imag * R
-        t = .05 if bend < 0 else shade[round(bend) % 24]
-        rings = 1 if rr < 15 or bend < 0 else min(60, int(rr / 6))
-        for m in range(rings):                                  # lighter towards the top left, only to set the discs apart
-            f, u = 1 - m / rings, m / rings
-            c = colour(np.array([t]), "ambre")[0] * (.80 + .32 * u)
-            a, b, q = x - .28 * rr * u, y - .28 * rr * u, rr * f
-            dr.ellipse((a - q, b - q, a + q, b + q), fill=tuple(int(255 * min(v, 1)) for v in c))
-    return shrink(np.asarray(im, np.float32) / 255, k)
+    light = np.zeros((N, N, 3), np.float32)
+    for bend, z in apollonian(R / 1.1)[1:]:                     # down to about one point of the drawing
+        rr, x, y = R / bend, N / 2 + z.real * R, N / 2 - z.imag * R
+        i, j = int(x - rr) - 2, int(y - rr) - 2; e = int(2 * rr) + 6
+        J, I = np.ogrid[j:j + e, i:i + e]
+        q = np.hypot(I + .5 - x, J + .5 - y)
+        wall = np.minimum(1 / np.sqrt(np.maximum(1 - (q / rr) ** 2, 1e-4)), 9)      # thickness crossed by the line of sight
+        tone = min(1, .42 + .54 * (math.log(bend / 2) / math.log(200)) ** .7)
+        light[j:j + e, i:i + e] += style.glow(tone, "aurore").astype(np.float32) * ((.02 + .24 * (wall - 1)) * np.clip(rr - q + .5, 0, 1))[..., None].astype(np.float32)
+    return style.film_response(style.bloom(shrink(light, k), .16, 10), 3.)
 
 
 # ---------------------------------------------------------------- numbers
@@ -1434,31 +1356,27 @@ def gauss_prime_grid(a, b):
 
 @picture("nombres-premiers-de-gauss")
 def gaussian_primes():
-    cell, a, b, k = 12, 50, 33, 3
-    prime = gauss_prime_grid(a, b)
-    N = np.arange(-a, a + 1) ** 2 + np.arange(-b, b + 1)[:, None] ** 2
-    w, h = 1200, 792
-    px = (np.arange(w * k) + .5) / k / cell - w / cell / 2; py = h / cell / 2 - (np.arange(h * k) + .5) / k / cell
-    i, j = np.round(px).astype(int), np.round(py).astype(int)
-    r = np.hypot((px - i)[None], (py - j)[:, None])
-    on = prime[np.ix_(j + b, i + a)]
-    norm = np.sqrt(N[np.ix_(j + b, i + a)])
-    disc = np.clip((.47 - r) * cell * k + .5, 0, 1) * on
-    rgb = colour(.98 - .55 * np.clip(norm / 60, 0, 1), "inferno") * disc[..., None] + colour(np.full(r.shape, .06), "ocean") * (1 - disc[..., None])
-    return shrink(rgb, k)
+    """The Gaussian primes nearer than 46 to 0, as points of light: cream near 0, violet far away."""
+    a, k, w = 46, 3, 1080 * style.SCALE
+    x = ((np.arange(w * k) + .5) / k / w - .5) * (2 * a + 2); i = np.clip(np.round(x).astype(int), -a, a)
+    far = np.hypot(i[None], i[:, None])
+    on = gauss_prime_grid(a, a)[np.ix_(i + a, i + a)] & (far <= a)
+    spot = np.exp(-(((x - i) ** 2)[None] + ((x - i) ** 2)[:, None]) / .3 ** 2) * on
+    c = shrink(style.glow(1 - .72 * far / a, "aurore").astype(np.float32) * spot[..., None].astype(np.float32) * 1.6, k)
+    return style.film_response(style.bloom(c, .05, 7 * style.SCALE), 1.5)      # a faint halo: black between the points
 
 
 @picture("sommes-de-gauss")
 def curlicue():
-    w, h, N = 2400, 1600, 10_000
+    """Ten thousand steps joined by a thread of light: violet at the start, cream at the end."""
+    N = 10_000
     n = np.arange(N, dtype=np.longdouble)
     z = np.exp(1j * np.pi * ((np.sqrt(np.longdouble(2)) * n * n) % 2).astype(float))
     z = np.concatenate([[0], np.cumsum(z)])
-    c = (z.real.max() + z.real.min()) / 2 + .5j * (z.imag.max() + z.imag.min())
-    s = min(w * .96 / np.ptp(z.real), h * .96 / np.ptp(z.imag))
-    b = shrink(lines(w / 2 + (z - c).real * s, h / 2 - (z - c).imag * s, w, h, 1.0, 1.), 2)
-    glow = ndimage.gaussian_filter(b, 9)
-    return colour(np.clip(b / 2.1, 0, 1) ** .6 + .30 * np.clip(glow / np.percentile(glow, 99.5), 0, 1), "inferno")
+    z = z - (z.real.max() + z.real.min()) / 2 - .5j * (z.imag.max() + z.imag.min())
+    c = style.Canvas(sheet(1200, 800, max(np.ptp(z.real), np.ptp(z.imag) * 1.5) / .95))
+    c.threads(np.stack([z.real, z.imag, 0 * z.real], -1), style.glow(.3 + .62 * np.arange(N + 1) / N, "aube") * .55, .75)
+    return c.picture(1.5, .06, 7)
 
 
 # ---------------------------------------------------------------- chance
@@ -1485,21 +1403,18 @@ def brownian():
 
 @picture("fonctions-de-weierstrass")
 def weierstrass_curves():
+    """Seventeen Weierstrass sums as lines of light, violet and smooth at the back, cream and rough in front; each hides those behind it."""
     from PIL import ImageDraw
-    w, h, k = 1200, 780, 2
-    im = Image.new("RGB", (w * k, h * k), (6, 7, 12)); dr = ImageDraw.Draw(im)
+    w, h, k, rows = 1200, 780, 2, 17
+    im = Image.new("RGB", (w * k, h * k)); dr = ImageDraw.Draw(im)
     x = np.linspace(-1, 1, 24_000)                              # four samples a period of the last term
-    rows = 15
     for r in range(rows):
-        a = .20 + .50 * r / (rows - 1)                          # smooth at the back, rough in front
+        s = r / (rows - 1); a = .20 + .50 * s
         y = sum(a ** n * np.cos(3. ** n * np.pi * x) for n in range(0, 9)) * (1 - a)
-        base = h * k * (.30 + .60 * r / (rows - 1))
-        p = list(zip((x + 1) / 2 * w * k, base - 330 * y * (.60 + .40 * r / rows)))
-        t = .46 + .52 * r / (rows - 1)
-        c = colour(np.array([t, .10]), "ambre")
-        dr.polygon(p + [(w * k, h * k), (0, h * k)], fill=tuple(int(255 * v) for v in c[1]))
-        dr.line(p, fill=tuple(int(255 * v) for v in c[0]), width=5, joint="curve")
-    return shrink(np.asarray(im, np.float32) / 255, k)
+        p = list(zip((x + 1) / 2 * w * k, h * k * (.17 + .67 * s) - 238 * y))
+        dr.polygon(p + [(w * k, h * k), (0, h * k)], fill=(0, 0, 0))
+        dr.line(p, fill=tuple(int(255 * v) for v in style.shade(.40 + .54 * s, "aurore")), width=5, joint="curve")
+    return style.srgb(1.25 * shrink(style.linear(np.asarray(im, np.float32) / 255), k))
 
 
 # ---------------------------------------------------------------- convergence and checks against known values
@@ -1508,12 +1423,17 @@ def _():
     a, b = (escape(0, 600, 400, -.72, 0., 3.3, n)[0] for n in (3000, 30_000))
     d = (3.3 / 600) ** 2
     print(f"  area {np.sum(b < 0) * d:.4f} (published 1.5066); points that change side from 3000 to 30000 steps: {np.mean((a < 0) != (b < 0)):.1e}")
+    X, Y = np.meshgrid(-.72 + (np.arange(600) + .5 - 300) * 3.3 / 600, (200 - np.arange(400) - .5) * 3.3 / 600)
+    c, n, lam = X + 1j * Y, np.zeros((400, 600), np.int32), np.zeros((400, 600, 2))
+    call("interior", 600, 400, -.72 - 1.65, 1.1, 3.3 / 600, -3.3 / 600, 3000, a, n, lam)
+    z = lam[..., 0] + 1j * lam[..., 1]; heart, disc = (n == 1), (n == 2) & (np.abs(c + 1) < .25)
+    print(f"  multipliers against 1 - sqrt(1 - 4c) in the heart and 4(c + 1) in the disc: largest gap {max(np.abs(z - 1 + np.sqrt(1 - 4 * c))[heart].max(), np.abs(z - 4 * (c + 1))[disc].max()):.0e}; no cycle found: {np.mean(n[a < 0] == 0):.1%} of the points inside")
 
 
 @check("detail-de-mandelbrot")
 def _():
-    a, b = (escape(0, 600, 400, -.7436438, .1318259, .00012, n)[0] for n in (20_000, 200_000))
-    print(f"  points that change side from 20000 to 200000 steps: {np.mean((a < 0) != (b < 0)):.1e}")
+    a, b = (escape(0, 600, 444, -.7432, .12723, .0142, n)[0] for n in (10_000, 100_000))
+    print(f"  points that change side from 10000 to 100000 steps: {np.mean((a < 0) != (b < 0)):.1e}")
 
 
 @check("suite-logistique")
@@ -1544,7 +1464,7 @@ def _():
 def _():
     b = [magnets(280, 200, 7., dt) for dt in (.02, .01, .005)]
     print(f"  points that change magnet: dt .02 to .01 {np.mean(b[0][0] != b[1][0]):.2%}, .01 to .005 {np.mean(b[1][0] != b[2][0]):.2%}; not settled {np.mean(b[0][1] < 0):.2%}")
-    print(f"  pass between two magnets: energy {magnet_pass(**MAGNET):.4f}; at a magnet {.5 * MAGNET['wm'] - 1 / MAGNET['hm'] - 2 / math.sqrt(3 + MAGNET['hm'] ** 2):.4f}")
+    print(f"  length of the path, median change from .02 to .01 {np.median(np.abs(b[0][1] - b[1][1])):.1e}; pass between two magnets: energy {magnet_pass(**MAGNET):.4f}; at a magnet {.5 * MAGNET['wm'] - 1 / MAGNET['hm'] - 2 / math.sqrt(3 + MAGNET['hm'] ** 2):.4f}")
 
 
 @check("pendule-double")
@@ -1755,20 +1675,23 @@ def _():
     print(f"  terms left out after the ninth: at most a^9 = {.70 ** 9:.3f} of the first at a = .70; their waves, 1/{3 ** 9} of the width, are under a tenth of a pixel")
 
 
+LARGE = ["liouville-pendule", "mode-d-un-tambour", "papillon-de-lorenz", "van-der-pol", "surface-de-costa", "surface-de-riemann", "nombres-premiers-de-gauss", "sommes-de-gauss", "zeros-et-poles"]
+
+
 def main(args):
     if "--list" in args:
         print("\n".join(PICTURES)); return
     out = OUT
     if "--out" in args:
         i = args.index("--out"); out = Path(args[i + 1]); del args[i:i + 2]
-    checking = "--check" in args
-    names = [a for a in args if a != "--check"] or list(CHECKS if checking else PICTURES)
+    checking, large = "--check" in args, "--large" in args
+    names = [a for a in args if a not in ("--check", "--large")] or list(CHECKS if checking else LARGE if large else PICTURES)
     for name in names:
         t = time.time()
         if checking:
             print(name); CHECKS[name]()
         else:
-            print(f"{name}: {save(name, PICTURES[name](), out)}", end="")
+            print(f"{name}: {style.large(name, PICTURES[name]) if large else save(name, PICTURES[name](), out)}", end="")
         print(f"  [{time.time() - t:.0f} s]", flush=True)
 
 

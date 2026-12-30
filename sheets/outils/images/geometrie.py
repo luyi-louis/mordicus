@@ -2,14 +2,14 @@
 """Compute the geometry pictures of the picture of the day: Images/<id>.webp.
 
 Usage:  python3 -B outils/images/geometrie.py [--out DIR] [--fast] [id ...]   compute (every picture by default)
+        python3 -B outils/images/geometrie.py --large [id ...]                twice the points each way, in Images/grand/
         python3 -B outils/images/geometrie.py --check [id ...]                checks of the mathematics, nothing written
         python3 -B outils/images/geometrie.py --list
 
-Needs numpy, scipy, Pillow, matplotlib (colour maps only) and a C compiler named cc with OpenMP.
-Surfaces are path traced by the C text KERNELS, compiled into a temporary folder: triangles in a bounding volume
-hierarchy, polynomial surfaces by the sign changes along the ray, fractals by an estimate of the distance.
-The captions are in Images/geometrie.json. Colour: lightness carries the information, the two sides of a surface
-differ first by their lightness; colour maps are monotone in lightness, or cyclic for an angle."""
+Needs numpy, scipy, Pillow and a C compiler named cc with OpenMP.
+Thin surfaces and curves are drawn as light by style.py; solids are path traced by the C text KERNELS, compiled into a temporary
+folder: triangles in a bounding volume hierarchy, polynomial surfaces by the sign changes along the ray, fractals by an estimate of
+the distance. The captions are in Images/geometrie.json. Pure black ground; one gradient a picture, lightness carries the information."""
 # SPDX-License-Identifier: Apache-2.0
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "2")
@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.optimize import brentq
-import matplotlib
+import style
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "Images"
@@ -74,8 +74,8 @@ static void draw2(Q *q, float *a, float *b) {
     *b = (owen(r, mix32(s ^ 0x63d83595u)) >> 8) * (1.f / 16777216.f);
 }
 
-/* ---- the scene: one mesh, one implicit surface, one floor, lights */
-static long NT; static const int *T; static const float *P, *N, *C0, *C1; static const unsigned char *M; static float CLIP;
+/* ---- the scene: one mesh, one implicit surface, lights */
+static long NT; static const int *T; static const float *P, *N, *C0, *C1;
 typedef struct { float lo[3], hi[3]; int a, n; } Node;               /* n > 0: leaf of n triangles from a; else children a, a+1 */
 static Node *B; static int NB, *ID;
 static float *CEN, *TB, *TRI;                                        /* TRI: corner and two edges of each triangle, in the order of the leaves */
@@ -132,9 +132,9 @@ static void build(int node, int depth) {
     B[node].a = l; B[node].n = 0;
     build(l, depth + 1); build(l + 1, depth + 1);
 }
-void mesh(long nt, const int *t, const float *p, const float *nn, const float *c0, const float *c1, const unsigned char *m, float clip) {
+void mesh(long nt, const int *t, const float *p, const float *nn, const float *c0, const float *c1) {
     if (B) { free(B); free(ID); free(TRI); B = 0; ID = 0; TRI = 0; }
-    NT = nt; T = t; P = p; N = nn; C0 = c0; C1 = c1; M = m; CLIP = clip;
+    NT = nt; T = t; P = p; N = nn; C0 = c0; C1 = c1;
     if (!nt) return;
     B = malloc(sizeof(Node) * 2 * nt); ID = malloc(4 * nt); CEN = malloc(12 * nt); TB = malloc(24 * nt);
     for (long i = 0; i < nt; i++) {
@@ -153,18 +153,13 @@ void mesh(long nt, const int *t, const float *p, const float *nn, const float *c
     }
 }
 
-typedef struct { float t; V n, s, c; int mat; } Hit;                   /* n: geometric normal, s: shading normal, both facing the ray */
+typedef struct { float t; V n, s, c; } Hit;                   /* n: geometric normal, s: shading normal, both facing the ray */
 
-/* ---- implicit surfaces. FK: 0 none, 1 gyroid, 2 Barth sextic, 3 cubic of the P^4 forms, 4 Milnor fibre of z^2 + w^3;
+/* ---- implicit surfaces. FK: 0 none, 1 gyroid, 2 Barth sextic, 3 cubic of the P^4 forms;
    from 10 on, distance estimates: 10 quaternion Julia set, 11 Mandelbulb, 12 Menger sponge. */
-static int FK, FN, FBOX, FMAT; static double FP[32]; static float FR, FEPS; static const float *LUT0, *LUT1;
-void implicit(int kind, int steps, int box, int mat, float radius, float eps, const double *p, const float *lut0, const float *lut1) {
-    FK = kind; FN = steps; FBOX = box; FMAT = mat; FR = radius; FEPS = eps; memcpy(FP, p, sizeof FP); LUT0 = lut0; LUT1 = lut1;
-}
-static void milnor(const double *q, double *re, double *im) {           /* e^(-i a) (z^2 + w^3) on the unit 3-sphere, times (1 + r^2)^3; w = 2 (x + i y), z = 2 z + i (r^2 - 1) over 1 + r^2 */
-    double r2 = q[0] * q[0] + q[1] * q[1] + q[2] * q[2], x = 2 * q[0], y = 2 * q[1], u = 2 * q[2], v = r2 - 1;
-    double a = (u * u - v * v) * (1 + r2) + x * (x * x - 3 * y * y), b = 2 * u * v * (1 + r2) + y * (3 * x * x - y * y), c = cos(FP[0]), s = sin(FP[0]);
-    *re = c * a + s * b; *im = c * b - s * a;
+static int FK, FN; static double FP[32]; static float FR, FEPS; static const float *LUT0, *LUT1;
+void implicit(int kind, int steps, float radius, float eps, const double *p, const float *lut0, const float *lut1) {
+    FK = kind; FN = steps; FR = radius; FEPS = eps; memcpy(FP, p, sizeof FP); LUT0 = lut0; LUT1 = lut1;
 }
 static double field(const double *q) {
     double x = q[0], y = q[1], z = q[2];
@@ -174,11 +169,6 @@ static double field(const double *q) {
         return 4 * (g * X - Y) * (g * Y - Z) * (g * Z - X) - (1 + 2 * 1.6180339887498948) * s * s;
     }
     if (FK == 3) { double s = 0; for (int k = 0; k < 5; k++) { double f = FP[4 * k] * x + FP[4 * k + 1] * y + FP[4 * k + 2] * z + FP[4 * k + 3]; s += f * f * f; } return s; }
-    if (FK == 4) { double re, im; milnor(q, &re, &im); return im; }
-    return 1;
-}
-static int allowed(const double *q) {
-    if (FK == 4) { double re, im; milnor(q, &re, &im); return re > 0; }
     return 1;
 }
 static float TRAP;
@@ -227,15 +217,7 @@ static double distance(const double *q) {
     }
     return 1e9;
 }
-static int span(V o, V d, float *a, float *b) {                         /* entry and exit of the ball or cube of half size FR */
-    if (FBOX) {
-        float t0 = -1e30f, t1 = 1e30f, *oo = &o.x, *dd = &d.x;
-        for (int k = 0; k < 3; k++) {
-            float i = 1 / (fabsf(dd[k]) < 1e-12f ? 1e-12f : dd[k]), u = (-FR - oo[k]) * i, v = (FR - oo[k]) * i;
-            if (u > v) { float t = u; u = v; v = t; } if (u > t0) t0 = u; if (v < t1) t1 = v;
-        }
-        *a = t0; *b = t1; return t1 > fmaxf(t0, 0);
-    }
+static int span(V o, V d, float *a, float *b) {                         /* entry and exit of the ball of radius FR */
     float h = dot(o, d), c = dot(o, o) - FR * FR, q = h * h - c; if (q <= 0) return 0;
     q = sqrtf(q); *a = -h - q; *b = -h + q; return *b > 0;
 }
@@ -263,7 +245,7 @@ static int hit_implicit(V o, V d, float tmax, Hit *h, int shadow) {
             if (g[0] || g[1] || g[2]) break;
         }
         h->t = t; V nn = unit(v3(g[0], g[1], g[2])); if (dot(nn, d) > 0) nn = mul(nn, -1);
-        h->n = h->s = nn; h->mat = FMAT; h->c = trap > 1.5f ? lut(LUT1, 0) : lut(LUT0, trap); return 1;
+        h->n = h->s = nn; h->c = trap > 1.5f ? lut(LUT1, 0) : lut(LUT0, trap); return 1;
     }
     double f0, f1, half = .5 * (b - a), mid = .5 * (a + b), k7[7]; int poly = FK >= 2;
     if (poly) {                                                         /* on the ray, a polynomial of degree 6 at most: found from 7 values */
@@ -283,13 +265,13 @@ static int hit_implicit(V o, V d, float tmax, Hit *h, int shadow) {
                 if ((fm < 0) == (fl < 0)) { lo = m; fl = fm; } else { hi = m; fh = fm; }
             }
             t = mid + half * .5 * (lo + hi); AT(t);
-            if (t > 2e-5 && t <= b && allowed(q)) {
+            if (t > 2e-5 && t <= b) {
                 if (shadow) return 1;
                 double e = 1e-5 * FR, m[3];
                 for (int k = 0; k < 3; k++) { memcpy(m, q, sizeof m); m[k] += e; g[k] = field(m); m[k] -= 2 * e; g[k] -= field(m); }
                 V nn = unit(v3(g[0], g[1], g[2])); int front = dot(nn, d) < 0; if (!front) nn = mul(nn, -1);
-                h->t = t; h->n = h->s = nn; h->mat = FMAT;
-                float r = sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]) / (FBOX ? 1.7320508f * FR : FR);
+                h->t = t; h->n = h->s = nn;
+                float r = sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]) / FR;
                 h->c = lut(front ? LUT0 : LUT1, r); return 1;
             }
         }
@@ -311,8 +293,7 @@ static int hit_mesh(V o, V d, float tmin, float tmax, Hit *h, int any) {
                 float inv = 1 / det; V s = sub(o, a); float u = dot(s, p) * inv; if (u < 0 || u > 1) continue;
                 V r = cross(s, e1); float v = dot(d, r) * inv; if (v < 0 || u + v > 1) continue;
                 float w = dot(e2, r) * inv; if (w <= tmin || w >= t) continue;
-                if (CLIP > 0) { V x = add(o, mul(d, w)); if (dot(x, x) > CLIP * CLIP) continue; }
-                if (any && M[ID[i]] != 2) return 1;
+                if (any) return 1;
                 t = w; best = ID[i]; bu = u; bv = v;
             }
             continue;
@@ -338,19 +319,18 @@ static int hit_mesh(V o, V d, float tmin, float tmax, Hit *h, int any) {
     int front = dot(g, d) < 0; const float *c = front ? C0 : C1;
     if (!front) { g = mul(g, -1); s = mul(s, -1); }
     if (dot(s, d) > -.02f) s = unit(sub(s, mul(d, dot(s, d) + .02f)));
-    h->t = t; h->n = g; h->s = s; h->mat = M[best];
+    h->t = t; h->n = g; h->s = s;
     h->c = add(add(mul(L3(c + 3 * q[0]), w), mul(L3(c + 3 * q[1]), bu)), mul(L3(c + 3 * q[2]), bv));
     return 1;
 }
 
-/* ---- light: a sky, soft lamps far away (cones) or near (balls), a floor of height FZ */
-static struct { int kind; V p, e; float r; } LA[6]; static int NL;
-static V SKY0, SKY1, FLOOR, BG0, BG1; static float FZ, FADE0, FADE1, ROUGH, BGX, BGY, BGR, F0; static int HASF, BOUNCES;
-void light(int n, const float *l, const float *sky, const float *flo, const float *bg, const float *mat, int bounces) {
+/* ---- light: a sky, soft lamps far away */
+static struct { V p, e; float r; } LA[6]; static int NL;
+static V SKY0, SKY1; static float ROUGH, F0; static int BOUNCES;
+void light(int n, const float *l, const float *sky, const float *mat, int bounces) {
     NL = n;
-    for (int i = 0; i < n; i++) { const float *q = l + 8 * i; LA[i].kind = q[0]; LA[i].p = q[0] < .5f ? unit(L3(q + 1)) : L3(q + 1); LA[i].r = q[4]; LA[i].e = L3(q + 5); }
-    SKY0 = L3(sky); SKY1 = L3(sky + 3); HASF = flo[0] > .5f; FZ = flo[1]; FADE0 = flo[2]; FADE1 = flo[3]; FLOOR = L3(flo + 4);
-    BG0 = L3(bg); BG1 = L3(bg + 3); BGX = bg[6]; BGY = bg[7]; BGR = bg[8]; ROUGH = mat[0]; F0 = mat[1]; BOUNCES = bounces;
+    for (int i = 0; i < n; i++) { const float *q = l + 7 * i; LA[i].p = unit(L3(q)); LA[i].r = q[3]; LA[i].e = L3(q + 4); }
+    SKY0 = L3(sky); SKY1 = L3(sky + 3); ROUGH = mat[0]; F0 = mat[1]; BOUNCES = bounces;
 }
 static V sky(V d) { float u = .5f + .5f * d.z; return add(mul(SKY0, 1 - u), mul(SKY1, u)); }
 static void frame(V n, V *a, V *b) {
@@ -361,41 +341,15 @@ static int nearest(V o, V d, float tmin, float tmax, Hit *h) {
     int r = 0; h->t = tmax;
     if (hit_mesh(o, d, tmin, tmax, h, 0)) r = 1;
     Hit g; if (hit_implicit(o, d, h->t, &g, 0)) { *h = g; r = 1; }
-    if (HASF && fabsf(d.z) > 1e-9f) {
-        float t = (FZ - o.z) / d.z;
-        if (t > tmin && t < h->t) { h->t = t; h->n = h->s = v3(0, 0, d.z < 0 ? 1 : -1); h->c = FLOOR; h->mat = 4; r = 1; }
-    }
     return r;
 }
-static V through(V o, V d, float tmax) {                                /* what a lamp keeps on its way: glass absorbs, the rest stops */
-    V k = v3(1, 1, 1); float t = 1e-4f; Hit h;
-    if (hit_implicit(o, d, tmax, &h, 1)) return v3(0, 0, 0);
-    if (HASF && (FZ - o.z) * d.z > 0 && (FZ - o.z) / d.z > 1e-4f && (FZ - o.z) / d.z < tmax) return v3(0, 0, 0);
-    for (int i = 0; i < 24; i++) {
-        h.mat = 0;
-        if (!hit_mesh(o, d, t, tmax, &h, 1)) return k;
-        if (h.mat != 2) return v3(0, 0, 0);
-        float c = fabsf(dot(h.s, d)), f = .04f + .96f * powf(1 - c, 5); f = 2 * f / (1 + f);
-        k = mul(k, 1 - f); c = 1 / fmaxf(c, .15f); k = had(k, v3(powf(h.c.x, c), powf(h.c.y, c), powf(h.c.z, c))); t = h.t + 1e-4f;
-    }
-    return k;
+static int hidden(V o, V d) {                                          /* what stands between a point and a lamp */
+    Hit h; return hit_implicit(o, d, 1e9f, &h, 1) || hit_mesh(o, d, 1e-4f, 1e9f, &h, 1);
 }
-static V lamp(int i, V p, V *d, float *dist, float a, float b) {        /* a direction towards the lamp; returns radiance times solid angle / pi */
-    if (LA[i].kind == 0) {
-        float c = cosf(LA[i].r), z = 1 - a * (1 - c), s = sqrtf(fmaxf(0, 1 - z * z)), f = 2 * PI * b; V x, y; frame(LA[i].p, &x, &y);
-        *d = add(mul(LA[i].p, z), add(mul(x, s * cosf(f)), mul(y, s * sinf(f)))); *dist = 1e9f;
-        return mul(LA[i].e, 2 * (1 - c));
-    }
-    float z = 1 - 2 * a, s = sqrtf(fmaxf(0, 1 - z * z)), f = 2 * PI * b;
-    V q = sub(add(LA[i].p, mul(v3(s * cosf(f), s * sinf(f), z), LA[i].r)), p); float l = sqrtf(dot(q, q)); *d = mul(q, 1 / l); *dist = l;
-    return mul(LA[i].e, 1 / (l * l));
-}
-static V seen_lamps(V d) {
-    V e = v3(0, 0, 0);
-    for (int i = 0; i < NL; i++) if (LA[i].kind == 0) {
-        float c = dot(d, LA[i].p), lim = cosf(LA[i].r); if (c > lim) e = add(e, mul(LA[i].e, fminf(1, (c - lim) / (1 - lim) * 6)));
-    }
-    return e;
+static V lamp(int i, V *d, float a, float b) {                         /* a direction towards the lamp; returns radiance times solid angle / pi */
+    float c = cosf(LA[i].r), z = 1 - a * (1 - c), s = sqrtf(fmaxf(0, 1 - z * z)), f = 2 * PI * b; V x, y; frame(LA[i].p, &x, &y);
+    *d = add(mul(LA[i].p, z), add(mul(x, s * cosf(f)), mul(y, s * sinf(f))));
+    return mul(LA[i].e, 2 * (1 - c));
 }
 static float ggx(V n, V v, V l, float al, float *fr) {                  /* microfacets of Trowbridge and Reitz: brdf times cosine, without Fresnel */
     V h = unit(add(v, l)); float nl = dot(n, l), nv = fmaxf(dot(n, v), 1e-3f), nh = dot(n, h), a2 = al * al;
@@ -405,77 +359,62 @@ static float ggx(V n, V v, V l, float al, float *fr) {                  /* micro
     *fr = powf(1 - fmaxf(0, dot(h, v)), 5);
     return D * .5f / (gl + gv) * nl;
 }
-/* First: what the filter needs. The light of the first matt surface is kept apart from the rest (gloss, glass, ground). */
+/* First: what the filter needs. The light of the first matt surface is kept apart from the gloss. */
 typedef struct { V alb, n, diff; float t; int hit; } First;
-static V trace(V o, V d, Q *q, V back, First *fi) {
-    V thr = v3(1, 1, 1), L = v3(0, 0, 0); int clear = 1, bounce = 0; float a, b; fi->hit = 0; fi->t = 0; fi->diff = fi->n = fi->alb = L;
+static V trace(V o, V d, Q *q, First *fi) {
+    V thr = v3(1, 1, 1), L = v3(0, 0, 0); int bounce = 0; float a, b; fi->hit = 0; fi->t = 0; fi->diff = fi->n = fi->alb = L;
     V before = L;
     for (int k = 0; k < 40; k++) {
         Hit h; int got = nearest(o, d, k ? 1e-4f : 0, 1e9f, &h);
-        if (got && h.mat == 4 && clear) {                               /* the floor melts into the ground far away */
-            V x = add(o, mul(d, h.t)); float r = sqrtf(x.x * x.x + x.y * x.y), f = clampf((r - FADE0) / (FADE1 - FADE0 + 1e-9f), 0, 1);
-            f = f * f * (3 - 2 * f);
-            if (f > 0) { L = add(L, mul(had(thr, back), f)); thr = mul(thr, 1 - f); if (f >= 1) return L; }
-        }
-        if (!got) { L = add(L, had(thr, clear ? back : sky(d))); break; }
+        if (!got) { if (k) L = add(L, had(thr, sky(d))); break; }
         V x = add(o, mul(d, h.t)); float c = -dot(h.s, d); if (c < 0) c = 0;
         if (!fi->hit) { fi->hit = 1; fi->n = h.s; fi->t = h.t; }
-        if (h.mat == 2) {                                               /* thin glass: a mirror image of the lamps and of the sky, the rest goes through */
-            float f = .04f + .96f * powf(1 - c, 5); f = 2 * f / (1 + f);
-            V r = add(d, mul(h.s, 2 * c)); L = add(L, mul(had(thr, add(sky(r), seen_lamps(r))), f));
-            float s = 1 / fmaxf(c, .12f); thr = mul(had(thr, v3(powf(h.c.x, s), powf(h.c.y, s), powf(h.c.z, s))), 1 - f);
-            o = add(x, mul(d, 1e-4f)); continue;
-        }
-        float g = 1 - c, f = h.mat == 4 ? 0 : F0 + (1 - F0) * g * g * g * g * g, al = ROUGH * ROUGH;
+        float g = 1 - c, f = F0 + (1 - F0) * g * g * g * g * g, al = ROUGH * ROUGH;
         V at = add(x, mul(h.n, fmaxf(1e-4f, FK >= 10 ? 5 * FEPS : 0)));
         if (FK >= 10) for (int r = 0; r < 12; r++) {                     /* where the bound is far below the distance, step off until it clears the
                                                                             tolerance of the shadow rays: otherwise the surface shades itself */
             double p[3] = {at.x, at.y, at.z}; if (distance(p) > 3 * FEPS) break;
             at = add(at, mul(h.n, 3 * FEPS));
         }
-        int first = bounce == 0 && clear, all = bounce == 0; float w = 1; int from = 0, to = NL;
+        int all = bounce == 0; float w = 1; int from = 0, to = NL;
         if (!all && NL > 1) { draw2(q, &a, &b); from = (int)(a * NL); if (from >= NL) from = NL - 1; to = from + 1; w = NL; }
-        V base = h.mat == 1 ? v3(0, 0, 0) : mul(had(thr, h.c), 1 - f), dl = v3(0, 0, 0);
+        V base = mul(had(thr, h.c), 1 - f), dl = v3(0, 0, 0);
         for (int i = from; i < to; i++) {
-            V ld; float dist, fr = 0; draw2(q, &a, &b); V e = lamp(i, at, &ld, &dist, a, b); float cs = dot(ld, h.s);
-            if (cs <= 0 || dot(ld, h.n) <= 0) continue;
-            V t = mul(had(e, through(at, ld, dist)), w); dl = add(dl, mul(t, cs));
-            if (h.mat == 4 || !all) continue;
+            V ld; float fr = 0; draw2(q, &a, &b); V e = lamp(i, &ld, a, b); float cs = dot(ld, h.s);
+            if (cs <= 0 || dot(ld, h.n) <= 0 || hidden(at, ld)) continue;
+            V t = mul(e, w); dl = add(dl, mul(t, cs));
+            if (!all) continue;
             float s = ggx(h.s, mul(d, -1), ld, al, &fr) * PI;
-            V F = h.mat == 1 ? add(mul(h.c, 1 - fr), v3(fr, fr, fr)) : mul(v3(1, 1, 1), F0 + (1 - F0) * fr);
-            L = add(L, had(had(thr, t), mul(F, s)));
+            L = add(L, mul(had(thr, t), (F0 + (1 - F0) * fr) * s));
         }
-        if (first) { fi->alb = base; before = L; }
+        if (all) { fi->alb = base; before = L; }
         L = add(L, had(base, dl));
         o = at; bounce++;
         draw2(q, &a, &b);
-        float pick = h.mat == 1 ? 1 : h.mat == 4 ? 0 : clampf(f, .2f, .9f);   /* the mirror image is drawn more often than it weighs */
-        if (a < pick || h.mat == 1) {                                      /* the mirror image of the scene; the lamps are counted above */
-            if (first) fi->diff = sub(L, before);
+        float pick = clampf(f, .2f, .9f);   /* the mirror image is drawn more often than it weighs */
+        if (a < pick) {                                      /* the mirror image of the scene; the lamps are counted above */
+            if (all) fi->diff = sub(L, before);
             if (bounce > BOUNCES) return L;
             V r = unit(add(d, mul(h.s, 2 * c))), u, v; frame(r, &u, &v); draw2(q, &a, &b);
             float ct = powf(1 - a, 1 / (2 / (al * al + 1e-9f) + 1)), s = sqrtf(fmaxf(0, 1 - ct * ct));
             d = unit(add(mul(r, ct), add(mul(u, s * cosf(2 * PI * b)), mul(v, s * sinf(2 * PI * b)))));
             if (dot(d, h.n) <= 0) return L;
-            if (h.mat != 1) thr = mul(thr, f / pick);
-            if (h.mat == 1) { float s5 = powf(1 - c, 5); thr = had(thr, add(mul(h.c, 1 - s5), v3(s5, s5, s5))); }
-            clear = 0; continue;
+            thr = mul(thr, f / pick); continue;
         }
-        if (first) fi->hit = 2;
+        if (all) fi->hit = 2;
         thr = mul(base, 1 / (1 - pick));
         if (bounce > BOUNCES) break;
         V u, v; frame(h.s, &u, &v); draw2(q, &a, &b); float s = sqrtf(a);
         d = unit(add(mul(h.s, sqrtf(fmaxf(0, 1 - a))), add(mul(u, s * cosf(2 * PI * b)), mul(v, s * sinf(2 * PI * b)))));
-        clear = 0;
         if (dot(d, h.n) <= 0) break;
     }
     if (fi->hit == 2) fi->diff = sub(L, before);
     return L;
 }
-/* cam: eye, right, up, forward (right and up carry half the field), lens radius, focus distance.
+/* cam: eye, right, up, forward (right and up carry half the field).
    out: 16 floats a pixel: matt light, rest, matt colour, normal, depth, variance of the two lights, cover */
 void render(int w, int h, int spp, const float *cam, float *out) {
-    V e = L3(cam), rx = L3(cam + 3), uy = L3(cam + 6), fw = L3(cam + 9); float lens = cam[12], focus = cam[13];
+    V e = L3(cam), rx = L3(cam + 3), uy = L3(cam + 6), fw = L3(cam + 9);
 #pragma omp parallel for schedule(dynamic, 4)
     for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
         double s[13] = {0}, m1 = 0, m2 = 0, r1 = 0, r2 = 0; int hits = 0;
@@ -483,13 +422,8 @@ void render(int w, int h, int spp, const float *cam, float *out) {
             Q q = {mix32(j * 73856093u ^ mix32(i * 19349663u + 77u)), k, 0}; float a, b; draw2(&q, &a, &b);
             a = a < .5f ? sqrtf(2 * a) - 1 : 1 - sqrtf(2 - 2 * a); b = b < .5f ? sqrtf(2 * b) - 1 : 1 - sqrtf(2 - 2 * b);   /* tent filter */
             float x = 2 * (i + .5f + a) / w - 1, y = 1 - 2 * (j + .5f + b) / h;
-            V d = unit(add(fw, add(mul(rx, x), mul(uy, y)))), o = e;
-            if (lens > 0) {
-                draw2(&q, &a, &b); float r = lens * sqrtf(a); V p = add(e, mul(d, focus / dot(d, fw)));
-                o = add(e, add(mul(unit(rx), r * cosf(2 * PI * b)), mul(unit(uy), r * sinf(2 * PI * b)))); d = unit(sub(p, o));
-            }
-            float ar = (float)w / h, g = clampf(hypotf((x - BGX) * ar, y - BGY) / BGR, 0, 1); g = g * g * (3 - 2 * g);
-            First f; V L = trace(o, d, &q, add(mul(BG0, 1 - g), mul(BG1, g)), &f), D = f.diff, R = sub(L, f.diff);
+            V d = unit(add(fw, add(mul(rx, x), mul(uy, y))));
+            First f; V L = trace(e, d, &q, &f), D = f.diff, R = sub(L, f.diff);
             float big = fmaxf(R.x, fmaxf(R.y, R.z)); if (big > 6) R = mul(R, 6 / big);
             big = fmaxf(D.x, fmaxf(D.y, D.z)); if (big > 6) D = mul(D, 6 / big);
             float all = D.x + D.y + D.z + R.x + R.y + R.z; if (!(all == all)) continue;
@@ -534,10 +468,39 @@ void smooth(int w, int h, const float *g, float *im, float *var, int rounds, flo
     }
     free(a); free(b);
 }
+/* A polynomial surface as a luminous film: along each ray, every layer adds gain times the thickness crossed, 1 / cos of the angle of sight up to
+   edge. Colour: the table l at the place w . (x, y, z, distance to the centre, 1). One ray a point of out, 3 floats each. */
+void layers(int w, int h, const float *cam, const float *l, const float *p, float gain, float edge, float *out) {
+    V e = L3(cam), rx = L3(cam + 3), uy = L3(cam + 6), fw = L3(cam + 9);
+#pragma omp parallel for schedule(dynamic, 4)
+    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
+        V d = unit(add(fw, add(mul(rx, 2 * (i + .5f) / w - 1), mul(uy, 1 - 2 * (j + .5f) / h)))), o = e; Hit r; float *q = out + 3 * ((long)j * w + i);
+        for (int k = 0; k < 9 && hit_implicit(o, d, 1e9f, &r, 0); k++) {
+            V x = add(o, mul(d, r.t)); float c = fabsf(dot(r.n, d)), a = gain * fminf(1 / fmaxf(c, 1e-6f), edge);
+            V m = lut(l, p[0] * x.x + p[1] * x.y + p[2] * x.z + p[3] * sqrtf(dot(x, x)) + p[4]); q[0] += a * m.x; q[1] += a * m.y; q[2] += a * m.z; o = add(x, mul(d, 2e-4f));
+        }
+    }
+}
 double probe(int kind, const double *p, const double *q) { double s[32]; int k = FK; memcpy(s, FP, sizeof s); FK = kind; memcpy(FP, p, sizeof FP);
     double r = kind >= 10 ? distance(q) : field(q); FK = k; memcpy(FP, s, sizeof s); return r; }
 
 /* ---- plane curves: segments added to a picture, smooth edges */
+/* The nearest triangle at every pixel centre: its depth z and, if col is given, its colour. q: x, y in pixels, depth. */
+void skin(long n, const int *t, const float *q, const float *col, int w, int h, float *z, float *im) {
+#pragma omp parallel for schedule(static) num_threads(2)
+    for (int half = 0; half < 2; half++) for (long k = 0; k < n; k++) {
+        const int *v = t + 3 * k; const float *a = q + 3 * v[0], *b = q + 3 * v[1], *c = q + 3 * v[2];
+        float s = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]); if (!(fabsf(s) > 1e-9f)) continue;
+        int i0 = fmaxf(0, ceilf(fminf(a[0], fminf(b[0], c[0])) - .5f)), i1 = fminf(w - 1, floorf(fmaxf(a[0], fmaxf(b[0], c[0])) - .5f));
+        int j0 = fmaxf(half ? h / 2 : 0, ceilf(fminf(a[1], fminf(b[1], c[1])) - .5f)), j1 = fminf((half ? h : h / 2) - 1, floorf(fmaxf(a[1], fmaxf(b[1], c[1])) - .5f));
+        for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
+            float x = i + .5f - a[0], y = j + .5f - a[1], u = (x * (c[1] - a[1]) - (c[0] - a[0]) * y) / s, r = ((b[0] - a[0]) * y - x * (b[1] - a[1])) / s, o = 1 - u - r;
+            if (u < -1e-4f || r < -1e-4f || o < -1e-4f) continue;
+            long m = (long)j * w + i; float d = 1 / (o / a[2] + u / b[2] + r / c[2]); if (d >= z[m]) continue;
+            z[m] = d; if (col) for (int e = 0; e < 3; e++) im[3 * m + e] = o * col[3 * v[0] + e] + u * col[3 * v[1] + e] + r * col[3 * v[2] + e];
+        }
+    }
+}
 void segments(long n, const double *x0, const double *y0, const double *x1, const double *y1, const float *val, double hw, int w, int h, float *im) {
     for (long s = 0; s < n; s++) {
         double ax = x0[s], ay = y0[s], bx = x1[s], by = y1[s], dx = bx - ax, dy = by - ay, l = sqrt(dx * dx + dy * dy) + 1e-12, r = hw + 1;
@@ -587,6 +550,8 @@ def call(name, *args):
             conv.append({"l": ctypes.c_long, "d": ctypes.c_double}[a[0]](a[1]))
         elif isinstance(a, (float, np.floating)):
             conv.append(ctypes.c_float(a))
+        elif a is None:
+            conv.append(None)
         else:
             conv.append(ctypes.c_int(int(a)))
     return getattr(lib(), name)(*conv)
@@ -594,37 +559,18 @@ def call(name, *args):
 
 # ---------------------------------------------------------------- colour and files
 CUSTOM = {   # monotone in lightness
-    "ocean": "#03060f #0a1f3d #12406b #1f6a94 #4c9bb8 #9cc9d6 #f2f7f5",
-    "braise": "#050308 #2a0a1e #6a1423 #b23a1e #e8842a #f8c763 #fff6d8",
+    "ocean": "#000000 #0a1f3d #12406b #1f6a94 #4c9bb8 #9cc9d6 #f2f7f5",
+    "braise": "#000000 #2a0a1e #6a1423 #b23a1e #e8842a #f8c763 #fff6d8",
     "or": "#120a12 #3a1a22 #7a3524 #b9682c #e2a04a #f6d58c #fff8e2",
-    "prune": "#0a0612 #281338 #56225c #94386b #cf6466 #f0a878 #fdebc8",
 }
 
 
-def linear(c):
-    """sRGB, '#rrggbb' or floats, to linear light."""
-    if isinstance(c, str):
-        c = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    c = np.asarray(c, np.float64)
-    return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
-
-
-def srgb(x):
-    x = np.clip(x, 0, 1)
-    return np.where(x <= .0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - .055)
+linear, srgb = style.linear, style.srgb
 
 
 def colour(t, name):
-    """Map t in [0, 1] to sRGB floats: a map of matplotlib, one of CUSTOM, or a text of '#rrggbb' stops."""
-    if name in CUSTOM or name.startswith("#"):
-        stops = np.array([[int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)] for c in CUSTOM.get(name, name).split()])
-    else:
-        stops = matplotlib.colormaps[name](np.linspace(0, 1, 256))[:, :3]
-    x = np.clip(np.nan_to_num(np.asarray(t, dtype=np.float32)), 0, 1) * (len(stops) - 1)
-    i = np.minimum(x.astype(np.int32), len(stops) - 2)
-    f = (x - i)[..., None]
-    s = stops.astype(np.float32)
-    return s[i] * (1 - f) + s[i + 1] * f
+    """[0, 1] to sRGB floats, by one of CUSTOM or a text of '#rrggbb' stops."""
+    return style.shade(t, CUSTOM.get(name, name))
 
 
 def tone(x, exposure=1.):
@@ -640,53 +586,8 @@ def shrink(a, k):
     return a.reshape(h // k, k, w // k, k, *a.shape[2:]).mean(axis=(1, 3))
 
 
-def save(name, rgb, limit=125_000, out=None):
-    """Write the WebP at the best quality under the size limit; under quality 62 the picture is made smaller instead."""
-    img = Image.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8))
-    path = (out or OUT) / f"{name}.webp"
-    for width in (img.width, 1080, 1000, 900, 800, 720):
-        if width > img.width:
-            continue
-        im = img if width == img.width else img.resize((width, round(img.height * width / img.width)), Image.LANCZOS)
-        lo, hi, best = 62, 92, None
-        while lo <= hi:
-            q = (lo + hi) // 2
-            b = io.BytesIO()
-            im.save(b, "WEBP", quality=q, method=6)
-            if b.tell() <= limit:
-                best, lo = (q, b.getvalue()), q + 1
-            else:
-                hi = q - 1
-        if best:
-            path.write_bytes(best[1])
-            return f"{im.width} x {im.height}, quality {best[0]}, {len(best[1]) / 1000:.0f} kB"
-    raise SystemExit(f"{name}: too heavy at every width")
-
-
-# ---------------------------------------------------------------- meshes: (points, normals, front colour, back colour, triangles, material)
-MATT, METAL, GLASS = 0, 1, 2
-
-
-def sheet(p, c, back=None, mat=MATT, loop=(False, False), flip=False):
-    """A surface from its grid of points p[i, j]; loop: which direction closes on itself. c: linear colour, one or a grid."""
-    p = np.asarray(p, float)
-    def slope(axis):
-        q = np.moveaxis(p, axis, 0)
-        d = np.empty_like(q)
-        d[1:-1] = q[2:] - q[:-2]
-        if loop[axis]:
-            d[0], d[-1] = q[1] - q[-1], q[0] - q[-2]
-        else:
-            d[0], d[-1] = -3 * q[0] + 4 * q[1] - q[2], 3 * q[-1] - 4 * q[-2] + q[-3]
-        return np.moveaxis(d, 0, axis)
-    n = np.cross(slope(0), slope(1))
-    n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-300
-    if flip:
-        n = -n
-    return grid(p, n, c, back, mat, loop)
-
-
-def grid(p, n, c, back=None, mat=MATT, loop=(False, False)):
+# ---------------------------------------------------------------- meshes: (points, normals, front colour, back colour, triangles)
+def grid(p, n, c, back=None, loop=(False, False)):
     nu, nv = p.shape[:2]
     i, j = np.meshgrid(np.arange(nu if loop[0] else nu - 1), np.arange(nv if loop[1] else nv - 1), indexing="ij")
     a, b = i * nv + j, (i + 1) % nu * nv + j
@@ -694,11 +595,11 @@ def grid(p, n, c, back=None, mat=MATT, loop=(False, False)):
     t = np.stack([a, b, e, a, e, d], -1).reshape(-1, 3)
     c = np.broadcast_to(np.asarray(c, float), p.shape).reshape(-1, 3)
     back = c if back is None else np.broadcast_to(np.asarray(back, float), p.shape).reshape(-1, 3)
-    return p.reshape(-1, 3), n.reshape(-1, 3), c, back, t, np.full(len(t), mat, np.uint8)
+    return p.reshape(-1, 3), n.reshape(-1, 3), c, back, t
 
 
-def tube(x, r, c, closed=True, sides=24, mat=MATT, caps=True):
-    """A tube of radius r (one or one a point) round the polyline x, the frame carried without spin."""
+def tube(x, r, c, closed=True, sides=24, caps=True, twist=0):
+    """A tube of radius r (one or one a point) round the polyline x, the frame carried without spin, then turned `twist` times."""
     x = np.asarray(x, float)
     n = len(x)
     d = np.roll(x, -1, 0) - np.roll(x, 1, 0)
@@ -716,25 +617,25 @@ def tube(x, r, c, closed=True, sides=24, mat=MATT, caps=True):
     if closed:
         a = u[-1] - d[0] * (u[-1] @ d[0])
         turn = -np.arctan2(a @ v[0], a @ u[0]) * np.arange(n) / n
-    f = np.arange(sides) * 2 * np.pi / sides + turn[:, None]
+    f = np.arange(sides) * 2 * np.pi / sides + (turn + 2 * np.pi * twist * np.arange(n) / n)[:, None]
     nn = np.cos(f)[..., None] * u[:, None] + np.sin(f)[..., None] * v[:, None]
     r = np.broadcast_to(np.asarray(r, float), (n,))
     c = np.broadcast_to(np.asarray(c, float), (n, 3))
-    m = [grid(x[:, None] + r[:, None, None] * nn, nn, c[:, None], None, mat, (closed, True))]
+    m = [grid(x[:, None] + r[:, None, None] * nn, nn, c[:, None], None, (closed, True))]
     if not closed and caps:
-        m += [ball(x[0], r[0], c[0], mat=mat), ball(x[-1], r[-1], c[-1], mat=mat)]
+        m += [ball(x[0], r[0], c[0]), ball(x[-1], r[-1], c[-1])]
     return join(*m)
 
 
-def ball(o, r, c, n=24, mat=MATT):
+def ball(o, r, c, n=24):
     a, b = np.meshgrid(np.linspace(0, np.pi, n), np.arange(2 * n) * np.pi / n, indexing="ij")
     q = np.stack([np.sin(a) * np.cos(b), np.sin(a) * np.sin(b), np.cos(a)], -1)
-    return grid(np.asarray(o) + r * q, q, c, None, mat, (False, True))
+    return grid(np.asarray(o) + r * q, q, c, None, (False, True))
 
 
 def join(*parts):
     base = np.cumsum([0] + [len(m[0]) for m in parts])
-    return tuple(np.concatenate([m[k] + (base[i] if k == 4 else 0) for i, m in enumerate(parts)]) for k in range(6))
+    return tuple(np.concatenate([m[k] + (base[i] if k == 4 else 0) for i, m in enumerate(parts)]) for k in range(5))
 
 
 # ---------------------------------------------------------------- the studio
@@ -744,93 +645,92 @@ WARM, COOL = (1., .93, .82), (.75, .87, 1.)
 def lamp(direction, radius, power, tint=(1, 1, 1)):
     """A far soft lamp: power is the light it gives to a white sheet that faces it."""
     e = np.asarray(tint, float) * power / (2 * (1 - math.cos(radius)))
-    return [0, *direction, radius, *e]
+    return [*direction, radius, *e]
 
 
-def bulb(point, radius, power, tint=(1, 1, 1)):
-    return [1, *point, radius, *(np.asarray(tint, float) * power)]
-
-
-def shot(w, h, eye, look, field, mesh=None, solid=None, lamps=None, sky=((.10, .10, .12), (.42, .46, .55)), ground=("#22344f", "#070b14"),
-         centre=(0, 0, 1.5), floor=None, rough=.3, gloss=.04, bounces=2, spp=20, clean=4., up=(0, 0, 1), lens=0., focus=None, clip=0., exposure=1., shift=(0, 0)):
-    """One picture, sRGB floats. field: width of view in degrees. floor: (height, colour, fade from, fade to).
-    ground: colours of the background at centre and far from it; centre: x, y in half heights, radius."""
+def shot(w, h, eye, look, field, mesh=None, solid=None, lamps=None, sky=((.10, .10, .12), (.42, .46, .55)), rough=.3, gloss=.04, bounces=2, spp=20, clean=4., raw=False):
+    """One picture on black, sRGB floats, or, raw, the numbers of each pixel (see render) and the matt light without its noise. field: width of view in degrees."""
     if FAST:
         w, h, spp = w // 3, h // 3, max(spp // 2, 8)
     if mesh is None:
-        mesh = (np.zeros((1, 3)),) * 4 + (np.zeros((0, 3)), np.zeros(0))
-    KEEP["mesh"] = [np.ascontiguousarray(a, t) for a, t in zip(mesh, (np.float32,) * 4 + (np.int32, np.uint8))]
-    p, n, c, b, t, m = KEEP["mesh"]
-    call("mesh", ("l", len(t)), t, p, n, c, b, m, float(clip))
-    s = dict(kind=0, steps=0, box=0, mat=MATT, radius=1., eps=1e-3, p=(), lut=("#ffffff #ffffff", "#ffffff #ffffff")) | (solid or {})
+        mesh = (np.zeros((1, 3)),) * 4 + (np.zeros((0, 3)),)
+    KEEP["mesh"] = [np.ascontiguousarray(a, t) for a, t in zip(mesh, (np.float32,) * 4 + (np.int32,))]
+    p, n, c, b, t = KEEP["mesh"]
+    call("mesh", ("l", len(t)), t, p, n, c, b)
+    s = dict(kind=0, steps=0, radius=1., eps=1e-3, p=(), lut=("#ffffff #ffffff", "#ffffff #ffffff")) | (solid or {})
     KEEP["solid"] = [np.ascontiguousarray(np.concatenate([s["p"], np.zeros(32 - len(s["p"]))]), np.float64),
-                     *(np.ascontiguousarray(linear(colour(np.linspace(0, 1, 256), l)), np.float32) for l in s["lut"])]
-    call("implicit", s["kind"], s["steps"], s["box"], s["mat"], float(s["radius"]), float(s["eps"]), *KEEP["solid"])
+                     *(np.ascontiguousarray(l if isinstance(l, np.ndarray) else linear(colour(np.linspace(0, 1, 256), l)), np.float32) for l in s["lut"])]
+    call("implicit", s["kind"], s["steps"], float(s["radius"]), float(s["eps"]), *KEEP["solid"])
     lamps = lamps or [lamp((-.5, -.6, .9), .22, 2.6, WARM), lamp((.9, -.3, .25), .35, .7, COOL)]
     f32 = lambda *a: np.ascontiguousarray(np.hstack([np.ravel(q) for q in a]), np.float32)
-    fl = (1, floor[0], floor[2], floor[3], *linear(floor[1])) if floor else (0,) * 7
-    back = [linear(g) for g in ground]
-    call("light", len(lamps), f32(*lamps), f32(*sky), f32(fl), f32(*(untone(g) / exposure for g in back), centre), f32(rough, gloss), bounces)
-    eye, look, up = (np.asarray(a, float) for a in (eye, look, up))
-    fw = look - eye; dist = np.linalg.norm(fw); fw /= dist
-    rx = np.cross(fw, up); rx /= np.linalg.norm(rx)
+    call("light", len(lamps), f32(*lamps), f32(*sky), f32(rough, gloss), bounces)
+    eye, look = np.asarray(eye, float), np.asarray(look, float); fw = look - eye; fw /= np.linalg.norm(fw)
+    rx = np.cross(fw, (0, 0, 1)); rx /= np.linalg.norm(rx)
     uy = np.cross(rx, fw); k = math.tan(math.radians(field / 2))
-    fw = fw - rx * k * shift[0] - uy * k * h / w * shift[1]
     g = np.zeros((h, w, 16), np.float32)
-    call("render", w, h, spp, f32(eye, rx * k, uy * k * h / w, fw, lens, focus or dist), g)
+    call("render", w, h, spp, f32(eye, rx * k, uy * k * h / w, fw), g)
     matt = np.ascontiguousarray(g[..., :3] / np.maximum(g[..., 6:9], 1e-4)); rest = g[..., 3:6].copy()
+    if raw:
+        call("smooth", g.shape[1], g.shape[0], g, matt, g[..., 13].copy(), 5, float(clean))
+        return g, matt
     if clean:                                                                          # a finer filter leaves a grain in the shadows
         call("smooth", w, h, g, matt, g[..., 13].copy(), 5, float(clean))
         call("smooth", w, h, g, rest, g[..., 14].copy(), 3, 1.5)
     dither = np.random.default_rng(1).triangular(-1, 0, 1, (h, w, 1)) / 255                # no rings in the dark gradients
-    return tone(matt * np.maximum(g[..., 6:9], 1e-4) + rest, exposure) + dither
+    return tone(matt * np.maximum(g[..., 6:9], 1e-4) + rest) + dither
 
 
-def untone(y):
-    """Inverse of the curve of tone(), so that the background keeps its colour."""
-    y = np.asarray(y, float)
-    a, b, c = 2.43 * y - 2.51, .59 * y - .03, .14 * y
-    return (-b - np.sqrt(np.maximum(b * b - 4 * a * c, 0))) / (2 * a)
+# ---------------------------------------------------------------- light on black: surfaces as films, curves as threads
+def framed(eye, look, w, h, x, fill=.95, up=(0, 0, 1)):
+    """The camera at eye, towards look, moved and zoomed so that the points x are centred and fill the picture."""
+    c = style.camera(eye, look, 40, w, h, up); q = c.see(np.reshape(x, (-1, 3)))[0]; lo, hi = q.min(0), q.max(0); k = fill * min(c.w / (hi - lo)[0], c.h / (hi - lo)[1])
+    c.s *= k; c.shift = tuple(-k * ((lo + hi) / 2 - [c.w / 2, c.h / 2]) / [c.w, c.h])
+    return c
 
 
-# ---------------------------------------------------------------- surfaces
-def rounded(a, b, n=16):
-    """Outline of a rectangle 2a x 2b with round ends: points and normals, invariant under a half turn."""
-    f = np.linspace(-np.pi / 2, np.pi / 2, n)
-    s = np.linspace(-(a - b), a - b, 40)
-    x = np.concatenate([a - b + b * np.cos(f), s[::-1], -(a - b) - b * np.cos(f), s])
-    y = np.concatenate([b * np.sin(f), 0 * s + b, -b * np.sin(f), 0 * s - b])
-    nx = np.concatenate([np.cos(f), 0 * s, -np.cos(f), 0 * s])
-    ny = np.concatenate([np.sin(f), 0 * s + 1, -np.sin(f), 0 * s - 1])
-    return x, y, nx, ny
+def nearest(canvas, mesh, light=None):
+    """What an opaque mesh hides on a style.Canvas: a function of points, 1 in front of it, 0 behind. light: one a point of the mesh, to draw it too."""
+    h, w = canvas.light.shape[:2]; q, z = canvas.cam.see(mesh[0]); depth = np.full((h, w), 1e9, np.float32)
+    call("skin", ("l", len(mesh[4])), np.ascontiguousarray(mesh[4], np.int32), style.f32(np.concatenate([q * canvas.k, z[:, None]], 1)), None if light is None else style.f32(light), w, h, depth, canvas.light)
+    def seen(x, slack=.09):
+        q, z = canvas.cam.see(x); i, j = (np.clip(q[..., a] * canvas.k, 0, m - 1).astype(int) for a, m in ((0, w), (1, h)))
+        return np.clip(2 - 2 * (z - depth[j, i]) / slack, 0, 1)
+    return seen
 
 
-def mobius_points(u):
-    """A segment turns by half a turn while its middle goes round a circle: points, normals, side of the band."""
-    x, y, nx, ny = rounded(.46, .028)
-    er = np.stack([np.cos(u), np.sin(u), 0 * u], -1); ez = np.array([0, 0, 1.])
-    a = np.cos(u / 2)[..., None] * er + np.sin(u / 2)[..., None] * ez                     # across the band
-    b = -np.sin(u / 2)[..., None] * er + np.cos(u / 2)[..., None] * ez                    # through the band
-    return er + x[:, None] * a + y[:, None] * b, nx[:, None] * a + ny[:, None] * b, y
+def wound(x, r, n, twist, closed=True):
+    """n threads wound on the tube of radius r round the curve x: points [thread, i]."""
+    return tube(x, r, 0., closed, n, caps=False, twist=twist)[0].reshape(len(x), n, 3).swapaxes(0, 1)
+
+
+def mobius_points(u, v):
+    """A segment turns by half a turn while its middle goes round a circle."""
+    er = np.stack([np.cos(u), np.sin(u), 0 * u], -1)
+    return er + np.asarray(v)[..., None] * (np.cos(u / 2)[..., None] * er + np.sin(u / 2)[..., None] * np.array([0, 0, 1.]))
 
 
 @picture("ruban-de-mobius")
 def mobius():
-    u = np.linspace(0, 2 * np.pi, 721)[:, None]
-    p, n, y = mobius_points(u)
-    phase = ((u + np.where(y >= 0, 0, 2 * np.pi)) / (4 * np.pi) + .35) % 1                 # one lap of colour for two laps of band
-    c = linear(colour(phase, "#f6ead0 #e2a04a #a9482a #4a1a22 #a9482a #e2a04a #f6ead0"))
-    return shot(1080, 720, (-2.4, -3.8, 2.6), (.02, 0, -.09), 38, grid(p, n, c), floor=(-.62, "#33506e", 1.5, 6.5), ground=("#33506e", "#0b1524"))
+    """A film with 21 lines along the band, two by two the same curve but for the middle one; the colour is the distance to the axis."""
+    u, v = np.linspace(0, 2 * np.pi, 1201)[:, None], np.linspace(-.46, .46, 161)
+    q = mobius_points(u, v); far = .5 + .5 * np.cos(u / 2) * v / .46
+    c = style.Canvas(framed((-2.4, -3.8, 2.6), (.02, 0, -.09), 1080, 720, q, .92), 2)
+    c.veil(q, style.glow(.26 + .5 * far, "feu"), .17, 9)
+    for k in range(0, 161, 8):
+        c.threads(q[:, k], style.glow(.3 + .55 * far[:, k], "feu")[None] * (1.2 if k in (0, 160) else .55), 1.6 if k in (0, 160) else .9)
+    return c.picture(1.5, .1)
 
 
 @picture("bouteille-de-klein")
 def klein():
-    """Franzoni, 2012: a tube of varying radius round a loop with a cusp; it closes inside out."""
+    """Franzoni, 2012: a tube of varying radius round a loop with a cusp; it closes inside out. A film, with 38 of its circles."""
     t = np.pi * (1 - np.cos(np.linspace(0, np.pi, 1201)))[1:-1, None]                      # finer at the two ends
-    f = np.arange(180) * 2 * np.pi / 180
-    p = klein_points(t, f)
-    return shot(1080, 900, (2.0, -6.0, 2.4), (.0, 0, .98), 28, sheet(p, linear("#9fd0e0"), mat=GLASS, loop=(False, True)),
-                lamps=[lamp((-.7, -.5, .6), .5, 2.2), lamp((.9, .5, .3), .5, 1.4, COOL)], ground=("#1b5a66", "#04141a"), floor=(-.01, "#1b5a66", 1.5, 5))
+    q = klein_points(t, np.arange(360) * 2 * np.pi / 360); col = np.broadcast_to(style.glow(.34 + .3 * np.sin(t / 2) ** 2, "lagon"), q.shape)
+    c = style.Canvas(framed((2., -6., 2.4), (0, 0, 1), 1080, 900, q, .92, (.9, 0, .5)), 2)
+    c.veil(q, col, .15, 12, (False, True), 1.1)
+    for a in np.linspace(.2, 2 * np.pi - .2, 38):
+        k = np.argmin(np.abs(t - a)); c.threads(q[k], col[k] * .45, .8, True)
+    return c.picture(1.7, .1)
 
 
 def klein_points(t, f, a=20., b=11., c=5., d=.5):
@@ -855,24 +755,28 @@ def calabi(k1, k2, n=5, nx=61, nt=61, xi=1., alpha=np.pi / 4):
 
 @picture("tranche-de-calabi-yau")
 def calabi_yau():
-    parts = []
-    for k1, k2 in itertools.product(range(5), repeat=2):
-        z1, z2, p = calabi(k1, k2)
-        c = linear(colour((.17 + .75 * ((k1 + k2) % 5) / 4) * np.ones(p.shape[:2]), "magma"))
-        parts.append(sheet(p, c))
-        for q in (p[0], p[-1], p[:, 0], p[:, -1]):
-            parts.append(tube(q, .008, linear("#f7e6c0"), closed=False, sides=10))
-    return shot(1080, 900, (2.6, -5.2, 2.6), (0, 0, 0), 36, join(*parts), rough=.25, ground=('#3a2048', '#0d0714'))
+    """25 films, lighter by k1 + k2 modulo 5 and towards the eye, with their edges and one line each way."""
+    part = {k: calabi(*k, nx=121, nt=121)[2] for k in itertools.product(range(5), repeat=2)}
+    c = style.Canvas(framed((2.6, -5.2, 2.6), (0, 0, 0), 1080, 960, list(part.values())), 2)
+    for k, q in part.items():
+        t = .26 * (sum(k) % 5) / 4 + .2 * np.clip(.5 - (c.cam.see(q)[1] - c.cam.d) / 2.8, 0, 1); col = style.glow(.26 + t, "orchidee")
+        c.veil(q, col, (.1 + .14 * t).ravel(), 12, power=1.15)
+        for e in (q[0], q[-1], q[:, 0], q[:, -1]):
+            c.threads(e, style.glow(.72, "orchidee") * .42, .8)
+        c.threads(np.stack([q[60], q[:, 60]]), np.stack([col[60], col[:, 60]]) * .45, .6)
+    return c.picture(1.6, .1)
 
 
 @picture("surface-de-boy")
 def boy():
-    parts, half = [], 1 - math.acos(.35) / np.pi                                           # cut into rings, to see inside
-    for k in range(1, 20, 2):                                                               # the last one, up to r = 1, closes on itself: a Moebius band
-        r, f = np.meshgrid(np.linspace((k - half) / 19, min((k + half) / 19, 1), 48), np.arange(1200) * 2 * np.pi / 1200, indexing="ij")
-        p = (boy_points(r * np.exp(1j * f)) + [0, 0, .8]) * [1, -1, -1]
-        parts.append(sheet(p, linear(colour(1 - .75 * r, "or")), loop=(False, True)))
-    return shot(1080, 900, (3.7, -2.1, 3.0), (0, 0, -.13), 39, join(*parts), ground=("#1d4a55", "#06141a"), spp=40)
+    """A film, light at the centre of the disc and dark at its rim, with 25 circles of the disc."""
+    r, f = np.meshgrid(np.linspace(0, 1, 501), np.arange(1400) * 2 * np.pi / 1400, indexing="ij")
+    q = (boy_points(r * np.exp(1j * f)) + [0, 0, .8]) * [1, -1, -1]; col = style.glow(.8 - .5 * r, "aurore")
+    c = style.Canvas(framed((3.7, -2.1, 3.0), (0, 0, -.13), 1080, 960, q, .91), 2)
+    c.veil(q, col, .19, 9, (False, True))
+    for k in range(20, 501, 20):
+        c.threads(q[k], col[k] * .55, .8, True)
+    return c.picture(1.5, .1)
 
 
 def boy_points(w):
@@ -883,16 +787,48 @@ def boy_points(w):
     return g / np.sum(g * g, -1, keepdims=True)
 
 
+# matt solids on black: the light is traced once on a grey solid, then the gradient is laid on it
+def chalk(t, side=1.):
+    """Colours read back by matt(): one grey in red, a value from 0 to 1 in green, another in blue."""
+    return .6 * np.stack(np.broadcast_arrays(1., np.asarray(t, float), side), -1)
+
+
+class matt:
+    """Pictures h x w of a matt grey solid: light received, mark and side (the values of chalk), n (normal), p (point seen),
+    face (cosine of the angle of sight), cover (0 outside the solid, 1 inside)."""
+    def __init__(self, w, h, eye, look, field, mesh=None, solid=None, lamps=None, fill=.08, spp=16, **more):
+        k, d, eye, look = 2, np.linspace(0, 1, 256), np.asarray(eye, float), np.asarray(look, float)       # k: four points a pixel, one for the double size
+        g, l = shot(w * k, h * k, eye, look, field, mesh, dict(lut=(chalk(d), chalk(d, 0))) | solid if solid else None, lamps, ((fill * .2,) * 3, (fill,) * 3),
+                    rough=1., gloss=0., spp=spp // k ** 2, raw=True, **more)
+        c = style.camera(eye, look, field, g.shape[1] / style.SCALE, g.shape[0] / style.SCALE); x, y = np.meshgrid(np.arange(g.shape[1]) + .5 - g.shape[1] / 2, g.shape[0] / 2 - .5 - np.arange(g.shape[0]))
+        v = c.f + (x[..., None] * c.r + y[..., None] * c.u) / c.s; v /= np.linalg.norm(v, axis=-1, keepdims=True); a = np.maximum(g[..., 6], 1e-6)
+        self.light, self.mark, self.side, self.cover = l[..., 0], g[..., 7] / a, g[..., 8] / a, g[..., 15]
+        self.n = g[..., 9:12] / np.maximum(np.linalg.norm(g[..., 9:12], axis=-1, keepdims=True), 1e-6); self.p = eye + v * g[..., 12:13]; self.face = np.abs(np.sum(self.n * v, -1))
+
+    def paint(self, u, name, halo=.1, wide=8.):
+        """u in [0, 1]: the place in the gradient, black at 0."""
+        c = style.srgb(style.bloom(shrink(style.glow(u, name) * self.cover[..., None], 2 // style.SCALE), halo, wide * style.SCALE))
+        return style.finish(c + np.random.default_rng(1).triangular(-1, 0, 1, c.shape[:2])[..., None] / 255)
+
+
+def implicit_film(canvas, solid, name, place, gain, edge=8.):
+    """The luminous film of a polynomial surface added to a style.Canvas; place: weights of x, y, z, the distance to the centre and 1 in the gradient."""
+    c = canvas.cam; k = c.w / 2 / c.s; f32 = lambda *a: style.f32(np.hstack([np.ravel(q) for q in a]))
+    KEEP["solid"] = [np.ascontiguousarray(np.concatenate([solid.get("p", ()), np.zeros(32 - len(solid.get("p", ())))]), np.float64), style.f32(style.glow(np.linspace(0, 1, 256), name))]
+    call("implicit", solid["kind"], solid["steps"], float(solid["radius"]), 1e-3, *KEEP["solid"], KEEP["solid"][1])
+    call("layers", canvas.light.shape[1], canvas.light.shape[0], f32(c.eye, c.r * k, c.u * k * c.h / c.w, c.f - c.r * c.w * c.shift[0] / c.s + c.u * c.h * c.shift[1] / c.s), KEEP["solid"][1], f32(place), float(gain), float(edge), canvas.light)
+
+
 @picture("gyroide")
 def gyroid():
-    return shot(1080, 760, (12, -17, 12), (0, 0, 0), 34, solid=dict(kind=1, steps=130, box=1, radius=2 * np.pi, p=(0.,),
-                lut=("#e9c98a #f7e7c4", "#12305c #1c4a86")))
+    m = matt(1080, 960, (12, -17, 12), (0, 0, 0), 34.5, solid=dict(kind=1, steps=500, radius=2 * np.pi, p=(0.,)), lamps=[lamp((-.8, -.35, .75), .25, 1.)], spp=32)
+    return m.paint((np.where(m.side > .5, .55, .35) + .4 * m.mark) * np.minimum(m.light, 1) ** .5 + .4 * (1 - m.face) ** 3, "lagon")
 
 
 @picture("sextique-de-barth")
 def barth():
-    return shot(1080, 900, (4.4, -4.8, 3.2), (0, 0, 0), 33, solid=dict(kind=2, steps=300, radius=math.sqrt(3) - 1e-4,
-                lut=("#f6d58c #e2a04a #b9682c", "#7a2f22 #a9482a #dd8440 #f8dca0")))
+    m = matt(1080, 900, (4.4, -4.8, 3.2), (0, 0, 0), 33, solid=dict(kind=2, steps=300, radius=math.sqrt(3) - 1e-4), lamps=[lamp((-.6, -.55, .75), .25, 1.)], spp=32)
+    return m.paint((.25 + .75 * m.mark ** 1.5) * np.minimum(m.light, 1) ** .5, "aurore")
 
 
 def clebsch_forms(p=1., q=0., r=.6, s=1., alpha=1.):
@@ -930,10 +866,12 @@ def clebsch(form=clebsch_forms(), radius=2.9, eye=(-7.8, -6.7, 3.4)):
         k = -(a @ b); h = radius ** 2 - np.sum((a + k * b) ** 2)
         if h > 0:
             e = math.sqrt(h) * .999
-            rods.append(tube(np.array([a + (k + t) * b for t in np.linspace(-e, e, 60)]), .028, linear("#1b2f55"), closed=False, sides=12))
+            rods.append(a + (k + np.linspace(-e, e, 100))[:, None] * b)
     assert len(rods) == 27
-    return shot(1080, 900, eye, (0, 0, -.12), 36.5, join(*rods), solid=dict(kind=3, steps=200, radius=radius, p=form.ravel(),
-                lut=("#f2d9a8 #e0a95c", "#d98a4a #b9682c")), ground=('#1d5058', '#06151a'), spp=48)
+    c = style.Canvas(style.camera(eye, (0, 0, -.12), 36.5, 1080, 900, shift=(.05, 0)), 3)
+    implicit_film(c, dict(kind=3, steps=200, radius=radius, p=form.ravel()), "glace", (0, 0, .11, 0, .44), .2)
+    c.threads(np.array(rods), style.glow(.95, "glace"), 1.4)
+    return c.picture(1.4)
 
 
 def affine(form, u, v):
@@ -948,39 +886,43 @@ def affine(form, u, v):
 
 @picture("mandelbulb")
 def mandelbulb():
-    return shot(1080, 900, (1.6, -3.0, 1.3), (0, 0, 0), 45, solid=dict(kind=11, steps=900, radius=1.21, eps=5e-4,
-                p=(8, 0, 0, 0, 0, 1.15, -.32), lut=("#3a1a22 #7a3524 #c9763a #f0c37c #fff3d6",) * 2), bounces=1, spp=16, exposure=.85, ground=('#5a2620', '#150707'))
+    m = matt(1080, 900, (1.6, -3.0, 1.3), (0, 0, 0), 42, solid=dict(kind=11, steps=900, radius=1.21, eps=5e-4, p=(8, 0, 0, 0, 0, 1.15, -.32)), bounces=1,
+             lamps=[lamp((-.75, -.35, .75), .25, 1.3)])
+    return m.paint((.3 + .7 * m.mark) * np.minimum(m.light, 1) ** .5, "feu")
 
 
 @picture("julia-quaternions")
 def quaternion_julia():
-    return shot(1080, 760, (.6, -4.3, 1.4), (.03, 0, -.03), 37, solid=dict(kind=10, steps=3000, radius=1.7, eps=2.5e-4,
-                p=(-.2, .6, .2, .2, 0., 2.2, -.55), lut=("#0a1730 #1b4577 #4c84ad #c3d8e4",) * 2), exposure=.85, ground=('#6a4020', '#1a0d06'))
+    m = matt(1080, 760, (.6, -4.3, 1.4), (.03, 0, 0), 37.5, solid=dict(kind=10, steps=3000, radius=1.7, eps=2.5e-4, p=(-.2, .6, .2, .2, 0., 2.2, -.55)),
+             lamps=[lamp((-.7, -.3, .8), .25, 1.)])
+    return m.paint((.3 + .7 * m.mark) * np.minimum(m.light, 1) ** .5, "orchidee")
 
 
 @picture("eponge-de-menger")
 def menger():
     n = np.ones(3) / math.sqrt(3)
-    return shot(1080, 900, (2.6, 3.4, 3.0), (-.05, -.05, -.02), 37.5, solid=dict(kind=12, steps=300, radius=1.74, eps=4e-4,
-                p=(4, *n, 0.), lut=("#12305c #1c4a86 #2f6fa8 #6ea3cb", "#f6d58c #f6d58c")),
-                lamps=[lamp((.3, .9, .9), .2, 2.6, WARM), lamp((.9, -.1, .3), .3, 1., COOL)], ground=('#6e3322', '#1a0b08'))
+    m = matt(1080, 900, (2.6, 3.4, 3.0), (-.05, -.05, 0), 38, solid=dict(kind=12, steps=300, radius=1.74, eps=4e-4, p=(4, *n, 0.)),
+             lamps=[lamp((.3, .9, .9), .2, 1.)], spp=32)
+    r = np.linalg.norm(m.p, axis=-1)
+    return m.paint(np.where(m.side < .5, 1 - .3 * r, .25 + .4 * m.mark) * np.minimum(m.light, 1) ** .5, "aube")
 
 
 def hopf_rings():
-    """Circles z / w = constant of the unit 3-sphere, in stereographic projection, on three tori; with a tint."""
-    t = np.linspace(0, 2 * np.pi, 300, endpoint=False)
-    for eta, n, tint, lap in ((.62, 30, .95, .62), (.92, 40, .62, .80), (1.22, 44, .32, 1.)):
+    """Circles z / w = constant of the unit 3-sphere, in stereographic projection, on three tori; with their place on the lap, 0 to 1."""
+    t = np.linspace(0, 2 * np.pi, 400, endpoint=False)
+    for eta, n, lap in ((.62, 40, .62), (.92, 56, .80), (1.22, 66, 1.)):
         for k in range(n):
             x = 2 * np.pi * lap * k / n
             a, b, c, d = math.cos(eta) * np.cos(t + x), math.cos(eta) * np.sin(t + x), math.sin(eta) * np.cos(t), math.sin(eta) * np.sin(t)
-            yield np.stack([c, d, b], 1) / (1 - a)[:, None], tint
+            yield np.stack([c, d, b], 1) / (1 - a)[:, None], k / n
 
 
 @picture("fibration-de-hopf")
 def hopf():
-    """Tubes of one thickness on the 3-sphere: the projection stretches them as (1 + r^2) / 2, so that no two touch."""
-    parts = [tube(r, .013 * (1 + np.sum(r * r, 1)) / 2, linear(colour(tint, "or")), sides=16) for r, tint in hopf_rings()]
-    return shot(1080, 760, (4.5, -7, 5.5), (-.05, 0, -.32), 45, join(*parts), ground=("#40224c", "#0e0714"), spp=40)
+    """162 threads; the tint goes from violet to cream and back along each torus."""
+    q, k = map(np.array, zip(*hopf_rings())); c = style.Canvas(framed((4.5, -7, 5.5), (-.05, 0, -.32), 1080, 760, q), 3)
+    c.threads(q, np.broadcast_to(style.glow(.36 + .5 * np.sin(np.pi * k) ** 2, "aurore")[:, None], q.shape) * 1.1, .85, True, 6.5, 13, .16)
+    return c.picture(1.4, .1)
 
 
 def torus_knot(p, q, n, big=2., small=.8, shift=0.):
@@ -991,9 +933,11 @@ def torus_knot(p, q, n, big=2., small=.8, shift=0.):
 
 @picture("noeud-torique")
 def knot():
-    x = torus_knot(3, 8, 3000)
-    c = linear(colour(np.arange(3000) / 3000, "#101c3c #2c6aa6 #f4ebd8 #d97f33 #561c1e #101c3c"))
-    return shot(1080, 760, (2.4, -6.6, 6.6), (.1, -.12, 0), 47, tube(x, .235, c, sides=40), ground=('#4d6078', '#141b27'), spp=48)
+    """40 threads wound on the tube, nine turns; what the tube hides keeps 6 % of its light. Seen along the axis, or a strand that points at the eye looks cut."""
+    n = 3600; x = torus_knot(3, 8, n); y = wound(x, .235, 40, 9); c = style.Canvas(framed((0, 0, 9.3), (0, 0, 0), 1080, 960, y, .93, (0, 1, 0)), 3)
+    seen = nearest(c, tube(x, .235, 0., sides=48)); col = style.glow(.32 + .5 * np.sin(np.pi * np.arange(n) / n) ** 2, "aube")
+    c.threads(y, col * (.07 + 1.08 * seen(y))[..., None], .85, True, 8.2, 10.8, .3)
+    return c.picture(1.4, .1)
 
 
 def borromean_rings():
@@ -1002,9 +946,13 @@ def borromean_rings():
 
 
 @picture("anneaux-borromeens")
-def borromean():
-    rings = zip(borromean_rings(), ("#f5e3bd", "#dd7a35", "#1f4f86"))
-    return shot(1080, 900, (3.8, -5.0, 3.9), (0, 0, 0), 34, join(*(tube(x, .18, linear(c), sides=48) for x, c in rings)), ground=("#2c5f68", "#08191d"), spp=64)
+def borromean(tones=(("aurore", .82), ("aurore", .56), ("aurore", .37))):
+    """30 threads wound on each ring, six turns; three tones of one gradient, far apart in lightness."""
+    x = borromean_rings(); y = [wound(r, .2, 30, 6) for r in x]; c = style.Canvas(framed((3.8, -5., 3.9), (0, 0, 0), 1080, 900, y, .93), 3)
+    seen = nearest(c, join(*(tube(r, .2, 0., sides=48) for r in x)))
+    for q, (name, t) in zip(y, tones):
+        c.threads(q, style.glow(t, name) * (.08 + 1.22 * seen(q))[..., None], .95, True, 5.4, 9, .3)
+    return c.picture(1.4, .1)
 
 
 def trefoil_link(n=1500):
@@ -1014,49 +962,82 @@ def trefoil_link(n=1500):
     return np.stack([w.real, w.imag, z.real], 1) / (1 - z.imag)[:, None]
 
 
+def milnor_fibre(far=3.6, nx=241, nt=161):
+    """z^2 + w^3 real and positive on the unit 3-sphere, in six patches: z = cosh q, w = (-i sinh q)^(2/3) times roots of unity, brought to the sphere by
+    (m^3/2 z, m w)."""
+    s, u = np.linspace(-1, 1, nx), np.linspace(0, 1, nt); u = u ** 1.5 / (u ** 1.5 + (1 - u) ** 1.5)       # close-set where z or w vanishes
+    x, t = np.meshgrid(far * np.sign(s) * np.abs(s) ** 1.5, np.pi / 2 * u, indexing="ij"); q = x + 1j * t; v = -1j * np.sinh(q)
+    for i, j in itertools.product(range(2), range(3)):
+        z, w = (-1) ** i * np.cosh(q), np.exp(2j * np.pi * j / 3) * np.abs(v) ** (2 / 3) * np.exp(2j / 3 * np.angle(v)); a, b = np.abs(z) ** 2, np.abs(w) ** 2
+        m = 1 / np.maximum(np.cbrt(a), np.sqrt(b))
+        for _k in range(40):                                                                   # Newton: a m^3 + b m^2 = 1, from above
+            m = m - (a * m ** 3 + b * m * m - 1) / (3 * a * m * m + 2 * b * m)
+        yield z * m ** 1.5, w * m
+
+
 @picture("surface-de-seifert")
 def seifert():
-    return shot(1080, 900, (3.0, -7.0, 3.9), (0, 0, -.05), 34.5, tube(trefoil_link(), .07, linear("#f7ead0"), sides=32), solid=dict(kind=4, steps=260, radius=5.,
-                p=(0.,), lut=("#f0b45c #d98236", "#1c4a86 #12305c")), lamps=[lamp((-.5, -.6, .9), .22, 2.4, WARM), lamp((.9, -.5, -.1), .4, 1.3, COOL)], spp=40)
+    """A film, rose on one side and lilac on the other, eleven lines on each patch, and the knot that bounds it."""
+    knot = trefoil_link(3000); c = style.Canvas(framed((3., -7., 3.9), (0, 0, -.05), 1080, 760, knot, .93), 2)
+    for z, w in milnor_fibre():
+        p = np.stack([w.real, w.imag, z.real], -1) / (1 - z.imag)[..., None]; n = np.cross(np.gradient(p, axis=0), np.gradient(p, axis=1))
+        t = .3 + .12 * np.linalg.norm(p, axis=-1); lilac, rose = (style.glow(t, g) for g in style.SIGNED["rose-lilas"])
+        c.veil(p, np.where((np.sum(n * c.cam.rays(p), -1) > 0)[..., None], rose, lilac), .32, 7)
+        c.threads(p[20:240:20], style.glow(.6, "orchidee") * .3, .7)
+    c.threads(knot, style.glow(.86, "orchidee") * 1.2, 2., True)
+    return c.picture(1.7, .13)
 
 
 @picture("coquille-spirale")
 def shell():
-    k = math.log(3.0) / (2 * np.pi)
-    f, s = np.meshgrid(np.linspace(-14 * np.pi, 0, 1800), np.arange(140) * 2 * np.pi / 140, indexing="ij")
+    k, n = math.log(3.0) / (2 * np.pi), 24                                                 # 28 ribs a turn, n rows of points a rib
+    f, s = np.meshgrid(np.linspace(-14 * np.pi, 0, 196 * n + 1), np.arange(400) * 2 * np.pi / 400, indexing="ij")
     g = np.exp(k * f)
     rib = 1 + .02 * np.cos(28 * f)
     r, z = 1.15 + np.cos(s) * rib, -2.2 + 1.1 * np.sin(s) * rib
     p = np.stack([g * r * np.cos(f), g * r * np.sin(f), g * z], -1)
-    c = linear(colour(.55 + .4 * np.cos(9 * s + 0 * f), "or"))
-    return shot(1080, 760, (3.4, 7.6, 1.6), (.15, 0, -1.66), 32.5, sheet(p, c, linear("#fbe9d2"), loop=(False, True)),
-                lamps=[lamp((.95, .25, .95), .22, 2.3, WARM), lamp((-.6, .8, .2), .35, .6, COOL)], ground=('#23606e', '#07181d'), spp=40)
+    c = style.Canvas(style.camera((3.4, 7.6, 1.6), (.15, 0, -1.66), 27, 1080, 900, shift=(.077, 0)), 3)
+    age = np.clip(.9 + .62 * f / (6 * np.pi), .15, 1)
+    c.veil(p, style.glow(.52 * age, "aube"), .16, 9, (False, True))
+    c.threads(p[::n], style.glow(age[::n], "aube") * .7, np.clip(1.5 * g[::n, 0] ** .4, .35, 1.5)[:, None], True, 6.5, 10, .25)
+    c.threads(p[-1], style.glow(.97, "aube"), 2.2, True)
+    return c.picture(1.5)
+
+
+def loxodromes(a, tau):
+    """Inside one of the twelve bands of the sphere: longitude a, tangent of the half colatitude from the pole of contact."""
+    return np.abs((a - 1.1 * np.log(tau) + np.pi / 12) % (np.pi / 6) - np.pi / 12) < .13
 
 
 @picture("ombre-stereographique")
 def stereographic():
-    psi = np.linspace(-3.6, 2.2, 260)[:, None]
-    parts = []
-    for k in range(12):
-        lam = 2 * np.pi * k / 12 + 1.1 * psi + np.linspace(-.13, .13, 9)
-        q = np.stack([np.cos(lam) / np.cosh(psi), np.sin(lam) / np.cosh(psi), np.tanh(psi) + 1 + 0 * lam], -1)
-        parts.append(sheet(q, linear("#f3e2c0")))
-    return shot(1080, 760, (2.4, -6.4, 4.4), (0, 0, .75), 42, join(*parts), floor=(-.002, "#d98a4a", 9, 16), ground=("#2a1a1c", "#120a10"),
-                lamps=[bulb((0, 0, 2.), .012, 9., WARM)], sky=((.03, .03, .04), (.10, .12, .17)), bounces=2, spp=48)
+    """Each ray of sight is followed: outside of a band (black, but for its rim), inside of a band, then the table, lit where the light finds a gap."""
+    f = np.linspace(0, 2 * np.pi, 200); disc = np.stack([3.9 * np.cos(f), 3.9 * np.sin(f), 0 * f], 1)
+    c = style.Canvas(framed((2., -6., 5.6), (0, 0, .3), 1080, 800, np.concatenate([disc, [[0, 0, 2.2]]]), .97), 3); m, k = c.cam, c.k; h, w = c.light.shape[:2]
+    tone = lambda e: style.glow(np.clip((np.cbrt(e) - .45) / .55, 0, 1) ** .8, "feu")                   # e: light received, 1 where the sphere touches the table
+    for j in range(0, h, 180):
+        y, x = np.mgrid[j:min(j + 180, h), 0:w] + .5
+        d = m.f * m.s + (x / k - m.w * (.5 + m.shift[0]))[..., None] * m.r - (y / k - m.h * (.5 + m.shift[1]))[..., None] * m.u; d /= np.linalg.norm(d, axis=-1, keepdims=True)
+        o = m.eye - [0, 0, 1]; b = d @ o; e = b * b - (o @ o - 1); free, out = np.ones(b.shape, bool), np.zeros(d.shape)
+        for side in (-1, 1):
+            q = o + (-b + side * np.sqrt(np.maximum(e, 0)))[..., None] * d; high = np.clip(q[..., 2], -1 + 1e-12, 1 - 1e-12)
+            on = free & (e > 0) & loxodromes(np.arctan2(q[..., 1], q[..., 0]), np.sqrt((1 + high) / (1 - high))); free &= ~on
+            out[on] = tone(.6 / np.linalg.norm(q[on] - [0, 0, 1], axis=-1)) if side > 0 else style.glow(.25 * (1 - np.abs(np.sum(q * d, -1)[on])) ** 4, "feu")
+        q = m.eye - m.eye[2] / np.minimum(d[..., 2:], -1e-9) * d; r = np.hypot(q[..., 0], q[..., 1])
+        lit = free & (d[..., 2] < 0) & ~loxodromes(np.arctan2(q[..., 1], q[..., 0]), r / 2); out[lit] = tone((1 + r[lit] ** 2 / 4) ** -1.5); c.light[j:j + 180] = out
+    return c.picture(2., .08)
 
 
 @picture("hyperboloide-de-droites")
 def hyperboloid():
-    n, half, parts = 40, 1.25, []
-    for sign, tint in ((1, "#f5e3bd"), (-1, "#b04a1c")):
-        for k in range(n):
-            a, b = 2 * np.pi * k / n - sign * np.pi / 3, 2 * np.pi * k / n + sign * np.pi / 3
-            u = np.linspace(0, 1, 40)[:, None]
-            parts.append(tube((1 - u) * [math.cos(a), math.sin(a), -half] + u * [math.cos(b), math.sin(b), half], .013, linear(tint), closed=False, sides=12))
-    t = np.linspace(0, 2 * np.pi, 300, endpoint=False)
-    for z in (-half, half):
-        parts.append(tube(np.stack([np.cos(t), np.sin(t), 0 * t + z], 1), .035, linear("#f7ead0")))
-    return shot(1080, 900, (2.2, -5.2, 2.2), (0, 0, -.11), 37, join(*parts), ground=('#52233a', '#14080f'), spp=32)
+    """Two families of 60 straight threads, light at the waist and dark at the ends."""
+    u = np.linspace(0, 1, 200)[:, None]; a = np.arange(60)[:, None] * np.pi / 30; rods = []
+    for sign in (1, -1):
+        e, f = a - sign * np.pi / 3, a + sign * np.pi / 3
+        rods.append((1 - u) * np.stack([np.cos(e), np.sin(e), 0 * a - 1.25], -1) + u * np.stack([np.cos(f), np.sin(f), 0 * a + 1.25], -1))
+    rods = np.concatenate(rods); c = style.Canvas(framed((2.2, -5.2, 2.2), (0, 0, -.09), 1080, 1000, rods), 3)
+    c.threads(rods, style.glow(.84 - .54 * np.abs(2 * u[:, 0] - 1), "feu"), 1.1, False, 4.8, 7.2, .3)
+    return c.picture(1.35, .11)
 
 
 @picture("phyllotaxie")
@@ -1065,7 +1046,7 @@ def phyllotaxis():
     k = np.arange(1, n + 1); r = np.sqrt(k / n); f = k * np.pi * (3 - math.sqrt(5))
     for a, b, i in zip(r, f, k):
         parts.append(ball((a * math.cos(b), a * math.sin(b), .42 * (1 - a * a) ** 1.0), .9 / math.sqrt(n) * (.75 + .4 * a), linear(colour(.98 - .72 * a, "or")), n=14))
-    return shot(1080, 760, (0, -1.9, 2.7), (0, -.16, .1), 47.5, join(*parts), ground=('#2f2858', '#0a0819'), spp=32)
+    return shot(1080 * style.SCALE, 760 * style.SCALE, (0, -1.9, 2.7), (0, -.2, .04), 45, join(*parts), rough=.6, gloss=0., spp=24 // style.SCALE)
 
 
 def hilbert3(order):
@@ -1093,7 +1074,7 @@ def hilbert3(order):
     return np.array(out, float)
 
 
-def smooth_corners(p, r=.36, n=7):
+def smooth_corners(p, r=.42, n=13):
     """Quarter turns of radius r in place of the right angles of a lattice path."""
     out = [p[:1]]
     f = np.linspace(0, np.pi / 2, n)[:, None]
@@ -1105,10 +1086,13 @@ def smooth_corners(p, r=.36, n=7):
 
 @picture("courbe-de-hilbert")
 def hilbert():
-    x = smooth_corners(hilbert3(3)) - 3.5
-    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(x, axis=0), axis=1))])
-    c = linear(colour(.10 + .85 * s / s[-1], "#1a2a5c #2c6aa6 #d98236 #f6d58c #fff6e0"))
-    return shot(1080, 900, (11, -15, 10.5), (0, 0, -.75), 37, tube(x, .27, c, closed=False, sides=20), ground=('#46546a', '#10151e'), spp=40)
+    """14 threads wound on the tube, the light grows along the curve; what the tube hides is not drawn."""
+    x = smooth_corners(hilbert3(3)) - 3.5; s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(x, axis=0), axis=1))])
+    m = np.linspace(0, s[-1], 6000); x = np.stack([np.interp(m, s, v) for v in x.T], 1)
+    r = .27 * np.sqrt(1 - (1 - np.minimum(np.minimum(m, s[-1] - m) / .27, 1)) ** 2) + 1e-4; y = wound(x, r, 14, 28, False)       # round ends
+    c = style.Canvas(framed((11, -15, 10.5), (0, 0, -.45), 1080, 900, y), 3); seen = nearest(c, tube(x, r, 0., False, 32))
+    c.threads(y, style.glow(.28 + .6 * m / s[-1], "glace") * 1.4 * seen(y, .1)[..., None], .9, False, 15, 26, .1)
+    return c.picture(1.5, .09)
 
 
 # ---------------------------------------------------------------- plane curves
@@ -1125,30 +1109,30 @@ def lines(x, y, w, h, half=.7, value=1.):
 
 @picture("courbes-de-lissajous")
 def lissajous():
-    w, h = 2160, 1440; t = np.linspace(0, 2 * np.pi, 4001)
+    k = style.SCALE; w, h = 2160 * k, 1440 * k; t = np.linspace(0, 2 * np.pi, 4001)
     im = np.zeros((h, w), np.float32)
     for f in np.linspace(.12, .62, 34):
-        im += lines(w / 2 + .47 * w * np.sin(3 * t + f), h / 2 + .47 * h * np.sin(4 * t), w, h, 1., .85)
+        im += lines(w / 2 + .47 * w * np.sin(3 * t + f), h / 2 + .47 * h * np.sin(4 * t), w, h, k, .85)
     return shrink(colour(1 - np.exp(-1.1 * im), "braise"), 2)
 
 
 @picture("harmonographe")
 def harmonograph():
     """x and y: two damped pendulums each, frequencies nearly in the ratio 2 to 3."""
-    w, h = 2160, 1440; t = np.linspace(0, 330, 90001); e = np.exp(-.008 * t)
+    k = style.SCALE; w, h = 2160 * k, 1440 * k; t = np.linspace(0, 330, 90001); e = np.exp(-.008 * t)
     swing = lambda *terms: e * sum(a * np.sin(f * t + q) for a, f, q in terms)
     x = swing((.658, 2., 5.474), (.873, 2.005, 3.416)); y = swing((.990, 3., 5.666), (.622, 3.002, 2.997))
     fit = lambda v: (v - (v.max() + v.min()) / 2) / np.ptp(v)
-    im = lines(w / 2 + .95 * w * fit(x), h / 2 + .95 * h * fit(y), w, h, .95, .8 - .35 * t / 330)
+    im = lines(w / 2 + .95 * w * fit(x), h / 2 + .95 * h * fit(y), w, h, .95 * k, .8 - .35 * t / 330)
     return shrink(colour(1 - np.exp(-1.2 * im), "ocean"), 2)
 
 
 @picture("table-de-multiplication")
 def times_table():
-    w, h, n, k = 2160, 1800, 1000, 7
-    a = 2 * np.pi * np.arange(n) / n; b = k * a; r = .485 * h
+    w, h, n = 2160 * style.SCALE, 1800 * style.SCALE, 1000
+    a = 2 * np.pi * np.arange(n) / n; b = 7 * a; r = .485 * h
     x = np.stack([np.cos(a), np.cos(b), np.full(n, np.nan)], 1).ravel(); y = np.stack([np.sin(a), np.sin(b), np.full(n, np.nan)], 1).ravel()
-    im = lines(w / 2 + r * y, h / 2 - r * x, w, h, .8, .42)
+    im = lines(w / 2 + r * y, h / 2 - r * x, w, h, .8 * style.SCALE, .42)
     return shrink(colour(1 - np.exp(-im), "braise"), 2)
 
 
@@ -1166,8 +1150,8 @@ def gap(a, b):
 
 @check("ruban-de-mobius")
 def _():
-    p, _n, k = mobius_points(np.array([[0.], [2 * np.pi]]))
-    return f"the end is the start turned by half a turn: {np.abs(p[1] - np.roll(p[0], len(k) // 2, 0)).max():.1e}"
+    v = np.linspace(-.46, .46, 9); a, b = mobius_points(np.array([[0.], [2 * np.pi]]), v)
+    return f"the end is the start turned by half a turn: {np.abs(b - a[::-1]).max():.1e}"
 
 
 @check("bouteille-de-klein")
@@ -1288,12 +1272,10 @@ def _():
 
 @check("fibration-de-hopf")
 def _():
-    rings = [r for r, _t in hopf_rings()]; rng = np.random.default_rng(1)
+    rings = [r for r, _k in hopf_rings()]; rng = np.random.default_rng(1)
     link = {round(linking(rings[a], rings[b]), 2) for a, b in (rng.choice(len(rings), 2, replace=False) for _k in range(60))}
-    flat = max(np.linalg.svd(r - r.mean(0))[1][2] for r in rings)
-    thick = lambda r: .013 * (1 + np.sum(r * r, 1)) / 2
-    free = min(np.min(np.linalg.norm(a[::3, None] - b[None, ::3], axis=-1) - thick(a[::3])[:, None] - thick(b[::3])[None]) for a, b in itertools.combinations(rings, 2))
-    return f"{len(rings)} rings, 60 pairs of linking number {link}; off their plane by {flat:.1e}; the tubes are at least {free:.4f} apart"
+    flat = max(np.linalg.svd(r - r.mean(0))[1][2] for r in rings); free = min(gap(a[::3], b[::3]) for a, b in itertools.combinations(rings, 2))
+    return f"{len(rings)} rings, 60 pairs of linking number {link}; off their plane by {flat:.1e}; at least {free:.4f} apart"
 
 
 @check("noeud-torique")
@@ -1306,13 +1288,16 @@ def _():
 @check("anneaux-borromeens")
 def _():
     r = borromean_rings()
-    return "linking " + ", ".join(f"{linking(r[a], r[b]):.3f}, gap {gap(r[a], r[b]):.2f}" for a, b in ((0, 1), (0, 2), (1, 2))) + " for a tube of diameter 0.36"
+    return "linking " + ", ".join(f"{linking(r[a], r[b]):.3f}, gap {gap(r[a], r[b]):.2f}" for a, b in ((0, 1), (0, 2), (1, 2))) + " for a tube of diameter 0.40"
 
 
 @check("surface-de-seifert")
 def _():
-    x = trefoil_link(); p = np.zeros(32); f = lambda a: [lib().probe(4, np.array([a] + [0.] * 31).ctypes.data_as(ctypes.c_void_p), np.ascontiguousarray(q).ctypes.data_as(ctypes.c_void_p)) for q in x]
-    return f"the edge is on z^2 + w^3 = 0: {max(np.abs(f(0.)).max(), np.abs(f(np.pi / 2)).max()):.1e}"
+    part = list(milnor_fibre()); edge = np.array([[z[i, ::k], w[i, ::k]] for z, w in part for i in (0, -1) for k in (1, -1)]); v = [z * z + w ** 3 for z, w in part]
+    rim = np.array([np.stack([z[side, k], w[side, k]]) for z, w in part for k in (0, -1) for side in (slice(120, None), slice(120, None, -1))])
+    shared = {int(np.sum(np.abs(rim - r).max((1, 2)) < 1e-6)) for r in rim}
+    return (f"on the sphere to {max(np.abs(np.abs(z) ** 2 + np.abs(w) ** 2 - 1).max() for z, w in part):.1e}; z^2 + w^3: imaginary part at most {max(np.abs(x.imag).max() for x in v):.1e}, "
+            f"real part at least {min(x.real.min() for x in v):.1e}, at most {np.abs(edge[:, 0] ** 2 + edge[:, 1] ** 3).max():.1e} on the last line before the knot; each inner half edge in {shared} patches")
 
 
 @check("ombre-stereographique")
@@ -1320,7 +1305,8 @@ def _():
     psi = np.linspace(-2, 2, 9); lam = 1.1 * psi
     q = np.stack([np.cos(lam) / np.cosh(psi), np.sin(lam) / np.cosh(psi), np.tanh(psi) + 1], 1)
     s = q[:, :2] * (2 / (2 - q[:, 2]))[:, None]
-    return f"shadow radius against 2 exp(latitude): {np.abs(np.hypot(*s.T) - 2 * np.exp(psi)).max():.1e}; angle to the meridian {math.degrees(math.atan(1.1)):.1f} degrees"
+    on = [bool(loxodromes(np.arctan2(p[1], p[0]), np.hypot(*p) / 2)) for p in s]
+    return f"shadow radius against 2 exp(latitude): {np.abs(np.hypot(*s.T) - 2 * np.exp(psi)).max():.1e}; angle to the meridian {math.degrees(math.atan(1.1)):.1f} degrees; middle of a band in the shadow of a band: {all(on)}"
 
 
 @check("hyperboloide-de-droites")
@@ -1365,9 +1351,8 @@ if __name__ == "__main__":
     if "--list" in args:
         print("\n".join(PICTURES)); sys.exit()
     table = CHECKS if "--check" in args else PICTURES
-    names = [a for a in args if a != "--check"] or list(table)
+    big, names = "--large" in args, [a for a in args if a not in ("--check", "--large")] or list(table)
     for name in names:
         t0 = time.time()
-        r = table[name]()
-        limit = 165_000 if name in ("courbes-de-lissajous", "harmonographe", "table-de-multiplication") else 125_000       # thin lines weigh more
-        print(f"{name}: {r if table is CHECKS else save(name, r, limit, out)}, {time.time() - t0:.0f} s", flush=True)
+        r = table[name]() if table is CHECKS else style.large(name, table[name]) if big else style.save(name, table[name](), 170_000, out)
+        print(f"{name}: {r}, {time.time() - t0:.0f} s", flush=True)

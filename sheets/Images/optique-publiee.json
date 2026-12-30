@@ -68,23 +68,6 @@
   }
  },
  {
-  "id": "petales-de-lumiere",
-  "theme": "Optique",
-  "titre": "Pétales de lumière",
-  "texte": "Neuf figures calculées près d’un anneau qui émet de la lumière. Deux ondes torsadées en sens contraires y interfèrent et dessinent $2\\abs{l}$ pétales : aucun pour $l=0$, puis 2, 4, 6, 8, 10, 20, 30 et 40. L’entier $l$ compte les tours de phase autour de l’axe.",
-  "conditions": "Simulation par différences finies à trois dimensions, anneau de 12 µm de rayon, flux d’énergie vers le haut. De gauche à droite, puis de haut en bas : |l| = 0, 1, 2, 3, 4, 5, 10, 15, 20. Échelle des couleurs non donnée par l’article.",
-  "fiche": "gaussien-laguerre",
-  "alt": "Un anneau puis huit rosaces, rouges et jaunes sur fond sombre, avec de plus en plus de pétales.",
-  "source": {
-   "sorte": "publication",
-   "titre": "Highly-twisted states of light from a high quality factor photonic crystal ring",
-   "credit": "Xiyuan Lu et al., Nature Communications, 2023, figure 3e",
-   "licence": "CC BY 4.0",
-   "lien": "https://doi.org/10.1038/s41467-023-36589-8",
-   "modification": "Neuf vignettes du panneau (e), recadrées, disposées en carré et agrandies, sans leurs numéros"
-  }
- },
- {
   "id": "rides-de-lumiere",
   "theme": "Optique",
   "titre": "Rides de lumière",
@@ -105,17 +88,17 @@
   "id": "etats-lies-dans-le-continu",
   "theme": "Optique",
   "titre": "Résonances qui s’effacent",
-  "texte": "Un guide de lumière touche un anneau qui porte un défaut. En jaune, toute la lumière passe ; en bleu nuit, rien. Les fils noirs marquent des résonances très fines. Là où un fil s’interrompt, flèche blanche, la lumière piégée dans l’anneau ne peut plus en sortir.",
-  "conditions": "Calcul exact, un défaut, couplage v₀ = 0,3. En abscisse, ka de 0 à 3,5 : nombre d’onde fois rayon. En ordonnée, position du défaut, de 0 à 2π. Flèche des auteurs.",
+  "texte": "Un guide de lumière touche un anneau qui porte un défaut. En clair, toute la lumière passe ; en noir, rien. Les fils noirs marquent des résonances très fines. Là où un fil s’interrompt, la lumière piégée dans l’anneau ne peut plus en sortir.",
+  "conditions": "Calcul exact, un défaut, couplage v₀ = 0,3. En abscisse, ka de 0 à 3,5 : nombre d’onde fois rayon. En ordonnée, position du défaut, de 0 à 2π. Clarté : part de la lumière qui passe.",
   "fiche": "cavite-duree-de-vie",
-  "alt": "Bandes verticales ondulées, jaunes et bleu nuit, parcourues par trois fils noirs sinueux et interrompus ; une flèche blanche montre une interruption.",
+  "alt": "Sur fond noir, des bandes verticales ondulées, claires au milieu et violettes au bord ; trois fils noirs, sinueux et interrompus, les parcourent.",
   "source": {
    "sorte": "publication",
    "titre": "Bound states in the continuum in whispering gallery resonators with pointlike impurities",
    "credit": "M. A. Figueroa et al., Scientific Reports, 2024, figure 3",
    "licence": "CC BY 4.0",
    "lien": "https://doi.org/10.1038/s41598-024-79094-8",
-   "modification": "Intérieur du graphique seul, sans axes ni échelle de couleur, agrandi"
+   "modification": "Intérieur du graphique seul, sans axes ni échelle de couleur, agrandi ; flèche blanche effacée, remplacée par l’image symétrique par rapport à θ = π ; couleurs remplacées, du noir au jaune pâle au lieu du bleu nuit au jaune"
   }
  },
  {
@@ -184,23 +167,6 @@
    "licence": "CC BY 4.0",
    "lien": "https://doi.org/10.3390/photonics10030290",
    "modification": "Panneau (b) seul, recadré et agrandi, sans les flèches"
-  }
- },
- {
-  "id": "marche-de-la-polarisation",
-  "theme": "Optique",
-  "titre": "Une polarisation qui dérive",
-  "texte": "Au bout d’une longue fibre, la polarisation de la lumière dérive au hasard. Chaque point de cette sphère, dite de Poincaré, est un état : circulaire aux pôles, rectiligne sur l’équateur. Partie du pôle nord, la polarisation a fait ici 3 000 pas.",
-  "conditions": "Simulation : marche au hasard de même loi dans toutes les directions, sans bruit. Axes s₁, s₂, s₃ : paramètres de Stokes.",
-  "fiche": "polarisation-poincare",
-  "alt": "Une sphère quadrillée sur fond noir, couverte d’un long trajet orange en zigzag, avec trois axes blancs.",
-  "source": {
-   "sorte": "publication",
-   "titre": "Polarization Drift Channel Model for Coherent Fibre-Optic Systems",
-   "credit": "Cristian B. Czegledi et al., Scientific Reports, 2016, figure 2c",
-   "licence": "CC BY 4.0",
-   "lien": "https://doi.org/10.1038/srep21217",
-   "modification": "Panneau (c) seul, recadré, couleurs inversées pour un fond noir"
   }
  }
 ]

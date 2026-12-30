@@ -5,6 +5,7 @@ const fs = require("node:fs"), os = require("node:os"), path = require("node:pat
 const arg = n => { const i = process.argv.indexOf("--" + n); return i < 0 ? null : process.argv[i + 1]; }, shots = arg("shots");
 const bin = arg("browser") ?? ["/usr/bin/chromium", "/snap/bin/chromium", "/usr/bin/google-chrome", "/usr/bin/brave-browser", "/snap/bin/brave"].find(p => fs.existsSync(p));
 if (!bin) { console.error("No Chromium browser found: --browser <path>"); process.exit(2); }
+const lists = fs.readFileSync(path.join(__dirname, "../sheets/outils/images/style.py"), "utf8"), [FULL, COVER] = ["FULL", "COVER"].map(n => lists.match(new RegExp(`^${n} = """([^"]*)"""`, "m"))[1].trim().split(/\s+/)); // subject up to the corners; light from edge to edge
 const sleep = ms => new Promise(ok => setTimeout(ok, ms)), problems = []; let checks = 0; const check = (ok, what) => { checks++; if (!ok) problems.push(what); };
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "mordicus-"));
 const browser = spawn(bin, ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run", "--allow-file-access-from-files",
@@ -58,6 +59,13 @@ const here = () => run("({ id: decodeURIComponent(location.hash.split('/').at(-1
     for (let i = 0; i < own.length; i += 12) { d.innerHTML = own.slice(i, i + 12).map(p => "<div data-of='" + p.id + "'>" + (p.r ? p.r.e.map(t => "<div class='formula'><span>" + maths(t) + "</span></div>").join("") + "<p>" + p.r.t + "</p>" : "") + "</div>").join(""); await MathJax.typesetPromise([d]); d.querySelectorAll("mjx-container>svg").forEach(inEm); d.querySelectorAll(FITTED).forEach(fit);
       for (const n of d.children) { if (!n.firstElementChild) bad.push(n.dataset.of + ": none"); else if (n.querySelector("[data-mml-node=merror]") || /\\\\\\(|\\$/.test(n.textContent)) bad.push(n.dataset.of + ": not drawn"); else if (n.querySelector(".formula>.wide")) bad.push(n.dataset.of + ": too wide"); } }
     d.remove(); return bad; })()`); check(!wide.length, `${wide.length} pictures without proper equations: ${wide.slice(0, 30).join(", ")}`);
+  /* the ground of every picture computed here: black in its darkest part, and in its four corners unless the subject fills the frame (FULL); COVER has no ground */
+  const ground = await run(`(async () => { const bad = [], n = 90, c = new OffscreenCanvas(n, n), x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingEnabled = false; // points taken here and there, not averages
+    for (const p of DAY.bank.filter(p => p.k === "calcul" && !${JSON.stringify(COVER)}.includes(p.id))) { const i = new Image(), e = Math.round(p.w / 100); i.src = "content/pictures/" + p.id + ".webp"; await i.decode();
+      const top = () => { const d = x.getImageData(0, 0, n, n).data, v = []; for (let k = 0; k < d.length; k += 4) v.push(Math.max(d[k], d[k + 1], d[k + 2])); return v.sort((a, b) => a - b); };
+      x.drawImage(i, 0, 0, n, n); const dark = top()[Math.floor(.02 * n * n)], corners = [[0, 0], [p.w - e, 0], [0, p.h - e], [p.w - e, p.h - e]].map(([a, b]) => { x.drawImage(i, a, b, e, e, 0, 0, n, n); return top()[n * n / 2]; });
+      if (dark > 6 || (!${JSON.stringify(FULL)}.includes(p.id) && Math.max(...corners) > 6)) bad.push(p.id + " " + dark + " [" + corners + "]"); }
+    return bad; })()`); check(!ground.length, `${ground.length} pictures not on black: ${ground.join(", ")}`);
   await go("#/day/tapis-de-talbot"); if (await run("!!current.node.querySelector('.again')")) { await tap(".again>summary"); await run("current.node.scrollTop = 1e5"); await sleep(200); await shot("again"); }
   await run("store.set('theme', 'light'); applyTheme()"); await go("#/day/modes-lp-fibre"); await shot("light");
   await call("Emulation.setDeviceMetricsOverride", { width: 1280, height: 860, deviceScaleFactor: 1, mobile: false }); await sleep(400); await settle(); check(await run("(() => { const s = current.node.querySelector('.strip'); return Math.abs(s.scrollLeft / s.clientWidth - DAY.series.findIndex(p => p.id === 'modes-lp-fibre')) < .01; })()"), "a window made wider loses the picture"); await shot("computer");

@@ -5,9 +5,10 @@
     python3 -B outils/images/optique.py tapis-de-talbot    one or several pictures
     python3 -B outils/images/optique.py --check            convergence and conservation of the numerical schemes
     python3 -B outils/images/optique.py --out DIR [id...]  write elsewhere, to try
+    python3 -B outils/images/optique.py --large [id...]    on twice the points each way, in Images/grand/
 
 Colours of light: from the spectrum to sRGB through the CIE 1931 colour-matching functions, white being illuminant D65.
-Other maps: matplotlib palettes of monotonic lightness. Lengths in metres unless the name says otherwise.
+Other maps: palettes of monotonic lightness, of matplotlib or of style.py; grounds are pure black. Lengths in metres unless the name says otherwise.
 Needs numpy, scipy, Pillow, matplotlib. Nothing is read from the network or from a file.
 """
 # SPDX-License-Identifier: Apache-2.0
@@ -23,7 +24,9 @@ import numpy as np
 from scipy import fft as sfft
 from scipy import special as sp
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter
 from PIL import Image
+import style
 
 OUT = Path(__file__).resolve().parents[2] / "Images"
 PICTURES, CHECKS = {}, {}
@@ -112,12 +115,12 @@ def encode(rgb):
 
 
 def mapped(values, palette="inferno", power=1.0, top=None, bottom=0.0):
-    """Palette of monotonic lightness, matplotlib. `top`: value drawn brightest, the maximum by default."""
+    """Palette of monotonic lightness, of style.py, of matplotlib or as a list of '#rrggbb'. `top`: value drawn brightest, the maximum by default."""
     import matplotlib
     v = np.asarray(values, dtype=np.float64)
     top = v.max() if top is None else top
     v = np.clip((v - bottom) / (top - bottom), 0, 1) ** power
-    return (matplotlib.colormaps[palette](v)[..., :3] * 255 + .5).astype(np.uint8)
+    return ((style.shade(v, palette) if palette in style.PALETTES or palette[0] == "#" else matplotlib.colormaps[palette](v)[..., :3]) * 255 + .5).astype(np.uint8)
 
 
 def _oklab(l, a, b):
@@ -359,16 +362,17 @@ def laser(intensity, nm, exposure=1.0, power=1.0):
 
 @picture("deux-etoiles-rayleigh")
 def two_stars(w=1080, h=640):
-    """Two equal incoherent stars seen through a circular aperture, 0.6, 1 and 2 times the Rayleigh separation."""
-    out = []
-    pw = (w - 12) // 3
-    x, y = grid(pw, h, 3.7)                              # unit: first zero of the Airy pattern
+    """Three double stars in the same field of a circular aperture, 0.6, 1 and 2 times the Rayleigh separation: equal incoherent stars, each
+    pair over its own maximum."""
+    x, y = grid(w, h, 11.2)                              # unit: first zero of the Airy pattern
+    total = 0
     def airy(x, y):
         u = 3.8317 * np.hypot(x, y) + 1e-9
         return (2 * sp.j1(u) / u) ** 2
-    for d in (.6, 1.0, 2.0):
-        out.append(mapped(airy(x, y - d / 2) + airy(x, y + d / 2), "inferno", .45))
-    return tiles(out, 3)
+    for d, side in ((.6, -3.74), (1.0, 0), (2.0, 3.74)):
+        pair = airy(x - side, y - d / 2) + airy(x - side, y + d / 2)
+        total = total + pair / pair.max()
+    return mapped(total, "feu", .7)
 
 
 def hexagon(x, y, side):
@@ -474,35 +478,6 @@ def talbot_carpet(w=1080, h=720):
     return mapped(np.abs(f) ** 2, "magma", .5, .8)
 
 
-@picture("filtrage-spatial-grille")
-def spatial_filter(w=1080, h=716):
-    """Abbe-Porter experiment. Top: focal plane of the first lens with its mask. Bottom: image of a wire mesh, without a mask, then
-    through a horizontal slit, a slit at 45 degrees. Periodic object, exact Fourier series."""
-    n, period, wire = 1760, 88, 22
-    pw, ph = 356, 355
-    x, y = np.meshgrid(np.arange(n), np.arange(n))
-    mesh = ((x % period >= wire) & (y % period >= wire)).astype(float)
-    aper = np.exp(-(np.hypot(x - n / 2, y - n / 2) / (.4 * n)) ** 8)
-    spec = np.fft.fftshift(np.fft.fft2(mesh * aper))
-    kx, ky = np.meshgrid(np.arange(n) - n // 2, np.arange(n) - n // 2)
-    tight = 9.0
-    masks = [np.ones((n, n), bool), np.abs(ky) < tight, np.abs(kx - ky) < tight * np.sqrt(2)]
-    top, bottom = [], []
-    half = 88
-    for m in masks:
-        field = np.fft.ifft2(np.fft.ifftshift(spec * m))
-        c = n // 2
-        cut = np.abs(field[c - ph // 2:c - ph // 2 + ph, c - pw // 2:c - pw // 2 + pw]) ** 2
-        bottom.append(mapped(cut, "gray", .9, np.percentile(cut, 99.5)))
-        small = np.abs(spec[c - half:c + half + 1, c - half:c + half + 1])
-        lit = m[c - half:c + half + 1, c - half:c + half + 1]
-        v = np.log10(np.maximum(small / small.max(), 1e-6)) / 3.2 + 1
-        a = mapped(np.where(lit, np.clip(v, .0, 1), 0), "inferno", 1.0, 1.0)
-        a = np.where(lit[..., None], np.maximum(a, 0), 58).astype(np.uint8)
-        top.append(np.asarray(Image.fromarray(a).resize((pw, ph), Image.BICUBIC)))
-    return tiles(top + bottom, 3)
-
-
 # ---------------------------------------------------------------- drops, spheres and rays
 
 def water_index(nm):
@@ -539,14 +514,12 @@ def mie_angles(mu, nmax):
     return pi[1:].T, tau[1:].T
 
 
-def mie_colours(angles, radii, step):
-    """XYZ against the scattering angle (radians), unpolarised sunlight, average over the radii. Each wavelength carries the energy of D65."""
-    lams = white_light(step, 400, 690)
-    nmax = int(max(radii) * 2 * np.pi / 400e-9 * 1.01 + 4.05 * (max(radii) * 2 * np.pi / 400e-9) ** (1 / 3) + 6)
-    pi, tau = mie_angles(np.cos(angles), nmax)
-    out = np.zeros((angles.size, 3))
-    for nm, weight in lams:
-        total = 0
+def mie_spectra(angles, radii, lams):
+    """Irradiance against the scattering angle (radians) and the wavelength (nm), incident light 1, unpolarised, average over the radii."""
+    top = max(radii) * 2 * np.pi / (min(lams) * 1e-9)
+    pi, tau = mie_angles(np.cos(angles), int(top * 1.01 + 4.05 * top ** (1 / 3) + 6))
+    out = np.zeros((angles.size, len(lams)))
+    for j, nm in enumerate(lams):
         for a in radii:
             x = 2 * np.pi * a / (nm * 1e-9)
             an, bn = mie_coefficients(x, float(water_index(nm)))
@@ -555,8 +528,7 @@ def mie_colours(angles, radii, step):
             p, t = pi[:, :an.size], tau[:, :an.size]
             s1 = p @ (c * an).real + t @ (c * bn).real + 1j * (p @ (c * an).imag + t @ (c * bn).imag)
             s2 = t @ (c * an).real + p @ (c * bn).real + 1j * (t @ (c * an).imag + p @ (c * bn).imag)
-            total = total + (np.abs(s1) ** 2 + np.abs(s2) ** 2) / x ** 2
-        out += total[:, None] / len(radii) * weight
+            out[:, j] += (np.abs(s1) ** 2 + np.abs(s2) ** 2) / x ** 2 / len(radii)
     return out
 
 
@@ -568,20 +540,23 @@ def sun_blur(profile, step, radius=np.radians(.2665)):
 
 
 @picture("arc-en-ciel")
-def rainbow(w=1080, h=640):
-    """Both bows, Mie theory: drops 0.4 mm in radius (within 8 %), solar disc included, black background. Camera field 52 x 32 degrees.
-    Lightness: irradiance to the power 1.15."""
+def rainbow(w=1080, h=620):
+    """Both bows, Mie theory: drops 0.4 mm in radius (within 8 %), solar disc included, black sky. Camera field 90 x 60 degrees. What is drawn
+    is the coloured part: in each direction, as much of the white light found inside the bow (25 to 36 degrees) as every wavelength allows is
+    taken away. Lightness: power 1.25."""
     step = np.radians(.03)
-    dev = np.arange(np.radians(24), np.radians(66), step)             # angle from the antisolar point
-    radii = .4e-3 * (1 + .05 * np.linspace(-1.6, 1.6, 9))
-    prof = sun_blur(mie_colours(np.pi - dev, radii, 10), step)
-    x, y = grid(w, h, 2 * np.tan(np.radians(26)))
-    # Camera aimed 43 degrees above the antisolar point.
-    up = np.radians(43)
+    dev = np.arange(np.radians(.5), np.radians(76), step)             # angle from the antisolar point
+    band = white_light(10, 400, 690)
+    prof = sun_blur(mie_spectra(np.pi - dev, .4e-3 * (1 + .05 * np.linspace(-1.6, 1.6, 9)), [b[0] for b in band]), step)
+    white = prof[(dev > np.radians(25)) & (dev < np.radians(36))].mean(0)
+    prof = (prof - white * (prof / white).min(1, keepdims=True)) @ np.array([b[1] for b in band])
+    x, y = grid(w, h, 2)
+    # Camera aimed 34 degrees above the antisolar point.
+    up = np.radians(34)
     n = np.sqrt(1 + x ** 2 + y ** 2)
     ang = np.arccos((np.cos(up) - y * np.sin(up)) / n)
-    xyz = np.stack([np.interp(ang, dev, prof[:, i], left=prof[0, i]) for i in range(3)], -1)
-    return light(xyz, .78 / prof[:, 1].max(), 1.15)
+    xyz = np.stack([np.interp(ang, dev, prof[:, i]) for i in range(3)], -1)
+    return light(xyz, .8 ** .8 / prof[:, 1].max(), 1.25)
 
 
 @check("arc-en-ciel")
@@ -622,7 +597,8 @@ def cylinder_field(r, radius, lam, n):
 
 @picture("cylindre-de-verre")
 def glass_cylinder(w=1080, h=720):
-    """Glass fibre 10 um across, index 1.46, plane wave at 633 nm from the left, exact series. Picture 27 um wide; thin circle: the surface."""
+    """Glass fibre 10 um across, index 1.46, plane wave at 633 nm from the left, exact series. Picture 27 um wide; thin circle: the surface.
+    Drawn: the irradiance above that of the incident wave, black where there is less."""
     lam, radius = 633e-9, 5e-6
     x, y = grid(w, h, 27e-6)
     x = x + 6e-6
@@ -641,8 +617,8 @@ def glass_cylinder(w=1080, h=720):
             t0, t1 = t1, 2 * c * t1 - t0
             t = t1
         field += (v[i0] * (1 - f) + v[i0 + 1] * f) * t
-    v = mapped(np.abs(field) ** 2, "inferno", .5, 14).astype(float)
-    edge = np.clip(1.2 - np.abs(rho - radius) / (x[0, 1] - x[0, 0]), 0, 1)[..., None]
+    v = mapped(np.abs(field) ** 2 - 1, "feu", .6, 12).astype(float)
+    edge = np.clip(1.2 - np.abs(rho - radius) / (27e-6 / 1080), 0, 1)[..., None]
     return (v + edge * 60 * (1 - v / 255)).astype(np.uint8)
 
 
@@ -680,43 +656,36 @@ def splat(px, py, w, h, weight=None):
     return out.reshape(h, w)
 
 
+EMBER = "#000000 #21060f #4d0d25 #86203a #bc3754 #dd513a #f37819 #fca50a #f6d746 #fcffa4"      # "feu" without the blue of its darkest part
+
+
 @picture("caustique-de-la-tasse")
-def cup_caustic(w=1000, h=860, rays=36_000_000, deep=20.0):
-    """Bottom of a cylindrical cup, 40 mm in radius and 20 mm deep, lit by the Sun 45 degrees above the horizon: direct light, shadow of
-    the rim, and light reflected by the wall, up to four times, 80 % each time. Light of the sky: 15 % of the sunlight, uniform. Quasi-random rays, solar disc included."""
-    rad, el = 40.0, np.radians(45)
-    pix = 84.0 / h
-    total = np.zeros((h, w))
-    size = 3_000_000
-    rng = np.random.default_rng(1)
-    g = 1.32471795724474602596
-    for c in range(rays // size):
+def cup_caustic(w=1080, h=1080, rays=36, deep=20.0, straight=.25):
+    """Bottom of a cylindrical cup, 40 mm in radius and 20 mm deep, lit by the Sun 45 degrees above the horizon: light returned by the wall, 80 %
+    each time, and a quarter (`straight`) of the light that comes straight from the Sun, so that the floor stays dark. The window is centred on the
+    lit part. Quasi-random rays, `rays` million (twice as many for the large picture), solar disc included."""
+    rad, pix, rays, cx = 40.0, 83.0 / h, rays * h // 1080, deep / 2
+    total, size = np.zeros((h, w)), 1_000_000
+    g = 1.16730397826141868                              # root of g^5 = g + 1: four coordinates that fill space evenly
+    for c in range(rays):
         n = np.arange(c * size, (c + 1) * size, dtype=np.float64) + .5
-        q = np.sqrt((n / g) % 1) * rad
-        a = 2 * np.pi * ((n / g ** 2) % 1)
-        x, y, z = q * np.cos(a), q * np.sin(a), np.full(size, deep)
-        t, s = 2 * np.pi * rng.random(size), np.radians(.2665) * np.sqrt(rng.random(size))
-        dx, dy, dz = np.cos(el) + s * np.cos(t) * np.sin(el), s * np.sin(t), -np.sin(el) + s * np.cos(t) * np.cos(el)
-        v = np.ones(size)
-        for bounce in range(5):
-            aa, bb, cc = dx * dx + dy * dy, x * dx + y * dy, x * x + y * y - rad * rad
-            wall = (-bb + np.sqrt(np.maximum(bb * bb - aa * cc, 0))) / aa
-            floor = -z / dz
-            down = floor <= wall
-            total += splat(w / 2 + (x + floor * dx)[down] / pix, h / 2 - (y + floor * dy)[down] / pix, w, h, v[down])
-            if bounce == 4 or down.all():
-                break
-            up = ~down
-            x, y, z, dx, dy, dz, wall, v = (u[up] for u in (x, y, z, dx, dy, dz, wall, v))
-            x, y, z = x + wall * dx, y + wall * dy, z + wall * dz
-            nx, ny = x / rad, y / rad
-            p = 2 * (dx * nx + dy * ny)
-            dx, dy, v = dx - p * nx, dy - p * ny, v * .8
+        q, a, s, t = ((n / g ** k) % 1 for k in (1, 2, 3, 4))
+        q, a, s, t = rad * np.sqrt(q), 2 * np.pi * a, np.radians(.2665) * np.sqrt(s), 2 * np.pi * t
+        x, y, r2 = q * np.cos(a), q * np.sin(a), np.sqrt(.5)
+        dx, dy, dz = r2 + s * np.cos(t) * r2, s * np.sin(t), r2 - s * np.cos(t) * r2
+        flat = np.hypot(dx, dy)                          # the shadow of a ray on the floor is a broken line of length deep / tan(elevation)
+        dx, dy, left, v = dx / flat, dy / flat, deep * flat / dz, straight
+        while x.size:
+            b = x * dx + y * dy
+            wall = np.sqrt(np.maximum(b * b - x * x - y * y + rad * rad, 0)) - b
+            end = left <= wall
+            total += v * splat(w / 2 + (x + left * dx - cx)[end] / pix, h / 2 - (y + left * dy)[end] / pix, w, h)
+            x, y, dx, dy, left, wall = (u[~end] for u in (x, y, dx, dy, left, wall))
+            x, y, left = x + wall * dx, y + wall * dy, left - wall
+            p = 2 * (dx * x + dy * y) / rad ** 2
+            dx, dy, v = dx - p * x, dy - p * y, .8 if v == straight else v * .8
     total = (total + total[::-1]) / 2                    # the problem is symmetrical
-    lit = rays * pix ** 2 / (np.pi * rad ** 2)           # direct light alone
-    x, y = grid(w, h, 84.0 * w / h)
-    inside = np.clip((rad - np.hypot(x, y)) / pix + .5, 0, 1)
-    return mapped(total / lit + .15 * inside, "afmhot", .55, 6.0)
+    return mapped(total * np.pi * rad ** 2 / (rays * size * pix ** 2), EMBER, .85, 6.0)
 
 
 def refracted_shift(gx, gy, n, deep):
@@ -853,7 +822,8 @@ def ice_halo(rays, flat, tilt, ratio, seed, low, high, sun, hits=6):
 @picture("halo-solaire")
 def solar_halo(w=1080, h=720, rays=4_500_000):
     """Halo of 22 degrees and its two sun dogs: rays through ice prisms, 95 % of the light on crystals of any orientation, 5 % on flat plates
-    that fall level (tilt 1.2 degrees). Sun 18 degrees high, camera on it, field 68 x 48 degrees, black sky, solar disc at full scale."""
+    that fall level (tilt 1.2 degrees). Sun 18 degrees high, camera on it, field 68 x 48 degrees, black sky, solar disc at full scale.
+    Lightness: irradiance to the power 2.2."""
     half = np.tan(np.radians(34))
     sun = np.radians(18)
     fwd = np.array([-np.cos(sun), 0, np.sin(sun)])       # from the eye to the Sun
@@ -888,7 +858,7 @@ def solar_halo(w=1080, h=720, rays=4_500_000):
     ker = np.fft.rfft2(np.fft.ifftshift(disc / disc.sum()))
     xyz = np.stack([np.fft.irfft2(np.fft.rfft2(xyz[..., i]) * ker, s=(h, w)) for i in range(3)], -1)
     xyz = np.maximum(xyz, 0) / (.75 * ring[:, 1].max())
-    return light(xyz + 6 * disc[..., None] * np.array([.9505, 1, 1.089]), .8, 1.3)
+    return light(xyz + 6 * disc[..., None] * np.array([.9505, 1, 1.089]), .95, 2.2)
 
 
 @check("halo-solaire")
@@ -914,7 +884,7 @@ def pearcey(w=1080, h=720):
     u = np.linspace(-5.2, 5.2, 1601)
     x, y = 3 - 14 * (np.arange(w) + .5) / w, ((h - 1) / 2 - np.arange(h)) / h * 14 * h / w * 2
     f = (np.exp(1j * np.outer(y, u * a) - u ** 4 / 2) * a * (u[1] - u[0])) @ np.exp(1j * np.outer((u * a) ** 2, x) - u[:, None] ** 4 / 2)
-    return mapped(np.abs(f) ** 2, "inferno", .55)
+    return mapped(np.abs(f) ** 2, "aube", 1.25)
 
 
 @check("fronce-de-pearcey")
@@ -928,25 +898,62 @@ def _pearcey_check():
             ("other nodes, far corner", abs(q(u, -11, 9) - q(v, -11, 9)), 1e-6)]
 
 
-@picture("aberrations-etoile")
-def aberrations(w=1080, h=716):
-    """Image of a star through a circular pupil with one aberration at a time, 0.25 wave rms each: defocus, astigmatism, coma, trefoil,
-    spherical, tetrafoil. Zernike polynomials, Fraunhofer diffraction, amplitude shown."""
-    n = 256
+def star_field(wave, ax, ay, n=512):
+    """Field at the angles ax, ay (wavelengths over the pupil diameter) behind a circular pupil whose wave departs by 0.25 wavelength rms along
+    the Zernike polynomial wave(r, t): Fraunhofer diffraction, 1 at the centre without the defect."""
     u = (np.arange(n) - (n - 1) / 2) / (n / 2)
     x, y = np.meshgrid(u, u)
-    r, t = np.hypot(x, y), np.arctan2(y, x)
-    zern = [np.sqrt(3) * (2 * r ** 2 - 1), np.sqrt(6) * r ** 2 * np.cos(2 * t), np.sqrt(8) * (3 * r ** 3 - 2 * r) * np.sin(t),
-            np.sqrt(8) * r ** 3 * np.sin(3 * t), np.sqrt(5) * (6 * r ** 4 - 6 * r ** 2 + 1), np.sqrt(10) * r ** 4 * np.cos(4 * t)]
-    pw, ph = (w - 12) // 3, (h - 6) // 2
-    v = 5.6                                              # half width of a panel, in units of wavelength over pupil diameter
-    ax, ay = np.linspace(-v, v, pw), np.linspace(v, -v, ph) * ph / pw
-    out = []
-    for z in zern:
-        p = (r <= 1) * np.exp(2j * np.pi * .25 * z)
-        f = np.exp(-1j * np.pi * np.outer(ay, u)) @ p @ np.exp(-1j * np.pi * np.outer(u, ax))
-        out.append(mapped(np.abs(f), "inferno", 1.0))
-    return tiles(out, 3)
+    r = np.hypot(x, y)
+    p = np.clip((1 - r) * n / 2 + .5, 0, 1) * np.exp(2j * np.pi * .25 * wave(r, np.arctan2(y, x)))
+    return np.exp(-1j * np.pi * np.outer(ay, u)) @ p @ np.exp(-1j * np.pi * np.outer(u, ax)) * 4 / (np.pi * n * n)
+
+
+def aberrant_star(wave, palette, w, h, power=1.4):
+    """Image of a star with one defect, 15 wavelengths over the pupil diameter wide: modulus of the field to the power `power`."""
+    return mapped(np.abs(star_field(wave, np.linspace(-7.5, 7.5, w), np.linspace(7.5, -7.5, h) * h / w)), palette, power)
+
+
+@check("aberration-defocalisation")
+def _star_check():
+    # Centre of the defocused star: sin(pi W) / (pi W), W = 0.25 x 2 sqrt 3 wavelengths from the centre to the edge of the pupil.
+    f = lambda n: star_field(lambda r, t: np.sqrt(3) * (2 * r ** 2 - 1), np.zeros(1), np.zeros(1), n)[0, 0]
+    return [("field at the centre against its exact value", np.abs(f(512)) - np.sinc(np.sqrt(3) / 2), 1e-3), ("pupil twice finer", np.abs(f(1024)) - np.abs(f(512)), 1e-3)]
+
+
+@picture("aberration-defocalisation")
+def star_defocus(w=1080, h=1080):
+    """Star out of focus: Z = sqrt 3 (2 r^2 - 1), a quarter wave rms."""
+    return aberrant_star(lambda r, t: np.sqrt(3) * (2 * r ** 2 - 1), "feu", w, h)
+
+
+@picture("aberration-astigmatisme")
+def star_astigmatism(w=1080, h=1080):
+    """Star through an astigmatic mirror: Z = sqrt 6 r^2 cos 2t, a quarter wave rms."""
+    return aberrant_star(lambda r, t: np.sqrt(6) * r ** 2 * np.cos(2 * t), "aube", w, h)
+
+
+@picture("aberration-coma")
+def star_coma(w=1080, h=1080):
+    """Star with coma: Z = sqrt 8 (3 r^3 - 2 r) sin t, a quarter wave rms."""
+    return aberrant_star(lambda r, t: np.sqrt(8) * (3 * r ** 3 - 2 * r) * np.sin(t), "glace", w, h)
+
+
+@picture("aberration-trefle")
+def star_trefoil(w=1080, h=1080):
+    """Star through a mirror pinched at three points: Z = sqrt 8 r^3 sin 3t, a quarter wave rms."""
+    return aberrant_star(lambda r, t: np.sqrt(8) * r ** 3 * np.sin(3 * t), "orchidee", w, h)
+
+
+@picture("aberration-spherique")
+def star_spherical(w=1080, h=1080):
+    """Star with spherical aberration: Z = sqrt 5 (6 r^4 - 6 r^2 + 1), a quarter wave rms."""
+    return aberrant_star(lambda r, t: np.sqrt(5) * (6 * r ** 4 - 6 * r ** 2 + 1), "lagon", w, h)
+
+
+@picture("aberration-quatre-feuilles")
+def star_tetrafoil(w=1080, h=1080):
+    """Star through a mirror pinched at four points: Z = sqrt 10 r^4 cos 4t, a quarter wave rms."""
+    return aberrant_star(lambda r, t: np.sqrt(10) * r ** 4 * np.cos(4 * t), "cuivre", w, h, 1.0)
 
 
 # ---------------------------------------------------------------- beams and modes
@@ -1049,17 +1056,25 @@ def gaussian_waist_phase(w=1080, h=600):
     return complex_colours(f / np.abs(f).max(0), 1.0)
 
 
-@picture("tourbillon-optique")
-def optical_vortex(w=1080, h=620):
-    """Beam whose phase turns three times around its axis, added to a tilted plane wave (left) and to a spherical wave (right)."""
-    pw = (w - 6) // 2
-    x, y = grid(pw, h, 4.4)
+def vortex_and(phase, w, h):
+    """Beam whose phase turns three times around its axis, added to a wide beam of phase `phase`(x, r): irradiance. Lengths in beam radii, 5.6 wide."""
+    x, y = grid(w, h, 5.6)
     r, t = np.hypot(x, y), np.arctan2(y, x)
     f = r ** 3 * np.exp(-r ** 2) * np.exp(3j * t)
-    f /= np.abs(f).max()
-    g = np.exp(-(r / 2.4) ** 2) * .9
-    left, right = np.abs(f + g * np.exp(17j * x)) ** 2, np.abs(f + g * np.exp(4.2j * r ** 2)) ** 2
-    return tiles([mapped(left, "magma", .8, 2.6), mapped(right, "magma", .8, 2.6)], 2)
+    f /= 1.5 ** 1.5 * np.exp(-1.5)                       # its maximum, at r^2 = 3/2
+    return mapped(np.abs(f + .9 * np.exp(-(r / 2.4) ** 2 + 1j * phase(x, r))) ** 2, "magma", .8, 2.6)
+
+
+@picture("tourbillon-optique")
+def optical_vortex(w=1080, h=1080):
+    """Beam whose phase turns three times around its axis, added to a spherical wave: a spiral with three arms."""
+    return vortex_and(lambda x, r: 4.2 * r ** 2, w, h)
+
+
+@picture("fourche-de-franges")
+def vortex_fork(w=1080, h=1080):
+    """Beam whose phase turns three times around its axis, added to a tilted plane wave: straight fringes, three more above than below."""
+    return vortex_and(lambda x, r: 17 * x, w, h)
 
 
 def lp_modes(v):
@@ -1085,45 +1100,34 @@ def lp_field(l, u, q, r, t):
     return np.where(r <= 1, core, clad) * np.cos(l * t)
 
 
-@picture("modes-lp-fibre")
-def fibre_modes(w=1080, h=900):
-    """The nine LP modes guided by a step-index fibre of normalised frequency 7.5, irradiance; thin circle: edge of the core."""
+def _fibre_views(colours, w, h):
+    """Nine panels, `colours`(l, field of the cosine family, its radial part, angle) for each guided mode; panels 3.8 core radii wide."""
     modes = lp_modes(7.5)
     assert len(modes) == 9, modes
     pw, ph = (w - 12) // 3, (h - 12) // 3
-    x, y = grid(pw, ph, 3.1)
+    x, y = grid(pw, ph, 3.8)
     r, t = np.hypot(x, y), np.arctan2(y, x)
-    ring = np.clip(1 - np.abs(r - 1) / (x[0, 1] - x[0, 0]) / .8, 0, 1)[..., None]
-    out = []
-    for l, m, u, q in modes:
-        f = np.abs(lp_field(l, u, q, r, t))
-        a = mapped(f / f.max(), "inferno", 1.5)          # irradiance to the power 0.75
-        out.append((a + (np.maximum(a, 120) - a.astype(float)) * ring * .8).astype(np.uint8))
-    return tiles(out, 3)
-
-
-def _fibre_views(colours, w, h):
-    modes = lp_modes(7.5)
-    pw, ph = (w - 12) // 3, (h - 12) // 3
-    x, y = grid(pw, ph, 3.1)
-    r, t = np.hypot(x, y), np.arctan2(y, x)
-    ring = np.clip(1 - np.abs(r - 1) / (x[0, 1] - x[0, 0]) / .8, 0, 1)[..., None]
     out = []
     for l, m, u, q in modes:
         sign = np.sign(sp.jv(l, u))                     # the lobe nearest to the axis, on the right, is positive
-        a = colours(l, sign * lp_field(l, u, q, r, t), sign * lp_field(l, u, q, r, 0 * t), t)
-        out.append((a + (np.maximum(a, 120) - a.astype(float)) * ring * .8).astype(np.uint8))
+        out.append(colours(l, sign * lp_field(l, u, q, r, t), sign * lp_field(l, u, q, r, 0 * t), t))
     return tiles(out, 3)
 
 
+@picture("modes-lp-fibre")
+def fibre_modes(w=1080, h=1080):
+    """The nine LP modes guided by a step-index fibre of normalised frequency 7.5: irradiance to the power 0.75."""
+    return _fibre_views(lambda l, f, radial, t: mapped(np.abs(f), "inferno", 1.5), w, h)
+
+
 @picture("modes-lp-fibre--champ")
-def fibre_modes_field(w=1080, h=900):
+def fibre_modes_field(w=1080, h=1080):
     """The same nine modes, the real field with its sign, cosine family."""
     return _fibre_views(lambda l, f, radial, t: signed(f), w, h)
 
 
 @picture("modes-lp-fibre--phase")
-def fibre_modes_phase(w=1080, h=900):
+def fibre_modes_phase(w=1080, h=1080):
     """The same nine modes, family in exp(i l theta): what a fibre carries when two orientations of a mode travel in quadrature."""
     return _fibre_views(lambda l, f, radial, t: complex_colours(radial * np.exp(1j * l * t)), w, h)
 
@@ -1137,6 +1141,114 @@ def _lp_check():
         a, b = (f(1) - f(1 - 1e-6)) / 1e-6, (f(1 + 1e-6) - f(1)) / 1e-6
         worst = max(worst, abs(a - b) / max(abs(a), 1))
     return [("slope continuous at the edge of the core, worst mode", worst, 1e-3), ("number of LP modes below V = 7.5, 9 expected", len(lp_modes(v)) - 9, 0)]
+
+
+def ring_light(l, z=6.0, radius=12.0, lam=1.55, far=36.0, turns=1440):
+    """Light that a ring sends out: radial dipoles of amplitude cos(l phi), exact field of each one, lengths in um. Upward energy flux at the
+    height z: a cos^2(l phi) + b sin^2(l phi). Returns the distances to the axis, a and b."""
+    k, rho, f = 2 * np.pi / lam, np.linspace(0, far, 2400), np.arange(turns) * 2 * np.pi / turns
+    def field(angle):                                    # radial and azimuthal parts of E and H on the half-line at this angle
+        c, s = np.cos(angle), np.sin(angle)
+        x, y = rho[:, None] * c - radius * np.cos(f), rho[:, None] * s - radius * np.sin(f)
+        d = np.sqrt(x * x + y * y + z * z)
+        px, py, kd = np.cos(l * f) * np.cos(f), np.cos(l * f) * np.sin(f), k * d
+        along, g = (x * px + y * py) / d ** 2 * (-1 - 3j / kd + 3 / kd ** 2), np.exp(1j * kd) / d
+        ex, ey = (g * ((1 + 1j / kd - 1 / kd ** 2) * px + along * x)).sum(1), (g * ((1 + 1j / kd - 1 / kd ** 2) * py + along * y)).sum(1)
+        g = g * (1 + 1j / kd) * z / d
+        hx, hy = -(g * py).sum(1), (g * px).sum(1)
+        return ex * c + ey * s, ey * c - ex * s, hx * c + hy * s, hy * c - hx * s
+    er, _, _, hf = field(0.0)
+    _, ef, hr, _ = field(np.pi / 2 / l)
+    return rho, (er * hf.conj()).real, -(ef * hr.conj()).real
+
+
+def petals(l, w, h):
+    rho, a, b = ring_light(l)
+    x, y = grid(w, h, 46.0)
+    r, t = np.hypot(x, y), np.arctan2(y, x)
+    return mapped(np.interp(r, rho, a) * np.cos(l * t) ** 2 + np.interp(r, rho, b) * np.sin(l * t) ** 2, "orchidee", .75)
+
+
+@picture("petales-de-lumiere")
+def ten_petals(w=1080, h=1080):
+    """Light above a ring 12 um in radius that sends out two twisted waves, l = 5 and -5, 1.55 um: ten petals, 6 um above it, 46 um wide."""
+    return petals(5, w, h)
+
+
+@picture("petales-de-lumiere--l2")
+def four_petals(w=1080, h=1080):
+    """The same ring, l = 2 and -2: four petals."""
+    return petals(2, w, h)
+
+
+@picture("petales-de-lumiere--l10")
+def twenty_petals(w=1080, h=1080):
+    """The same ring, l = 10 and -10: twenty petals."""
+    return petals(10, w, h)
+
+
+@picture("petales-de-lumiere--l20")
+def forty_petals(w=1080, h=1080):
+    """The same ring, l = 20 and -20: forty petals."""
+    return petals(20, w, h)
+
+
+@check("petales-de-lumiere")
+def _petal_check():
+    # Twice the dipoles; then the energy: the flux through two planes, one above the other, is the same.
+    rho, a, b = ring_light(5)
+    _, c, d = ring_light(5, turns=2880)
+    flux = lambda v: ((v[1] + v[2]) * v[0]).sum()
+    near, high = ring_light(5, 3.0, far=400.0), ring_light(5, 6.0, far=400.0)
+    return [("twice the dipoles, relative change", max(np.abs(c / 4 - a).max(), np.abs(d / 4 - b).max()) / a.max(), 1e-9),
+            ("energy flux through the planes at 3 and 6 um, relative difference", flux(near) / flux(high) - 1, 2e-2)]
+
+
+# ---------------------------------------------------------------- polarisation
+
+def polarisation_walk(steps=8000, spread=1.5e-4, seed=5):
+    """State of polarisation on the Poincare sphere, one row per step: each step turns the sphere by 2 |a| around the vector a, three Gaussian
+    components of variance `spread` (Czegledi et al., 2016, equations 9, 13 and 15)."""
+    turn = np.random.default_rng(seed).normal(0, np.sqrt(spread), (steps, 3))
+    out = np.empty((steps + 1, 3))
+    out[0] = p = np.array([0.0, 0.0, 1.0])
+    for k, a in enumerate(turn):
+        t = np.sqrt(a @ a)
+        c = np.cross(a / t, p)
+        p = p + np.sin(2 * t) * c + (1 - np.cos(2 * t)) * np.cross(a / t, c)
+        out[k + 1] = p
+    return out
+
+
+@picture("marche-de-la-polarisation")
+def polarisation_drift(w=1080, h=1080):
+    """Polarisation at the end of a long fibre, drifting at random on the Poincare sphere from the north pole: 8 000 steps, colour: time."""
+    p = polarisation_walk()
+    for _ in range(3):                                   # corners rounded, within a quarter of a step
+        p = np.stack([.75 * p[:-1] + .25 * p[1:], .25 * p[:-1] + .75 * p[1:]], 1).reshape(-1, 3)
+    cam = style.camera((3.2, 2.2, 1.7), (0, 0, 0), 33, w, h)
+    c, d, fine = style.Canvas(cam), cam.d, w / 1080
+    f = np.linspace(0, 2 * np.pi, 721)
+    net = [np.stack([np.sin(f) * np.cos(a), np.sin(f) * np.sin(a), np.cos(f)], -1) for a in np.arange(9) * np.pi / 9]
+    net += [np.stack([np.sin(a) * np.cos(f), np.sin(a) * np.sin(f), 0 * f + np.cos(a)], -1) for a in np.arange(1, 9) * np.pi / 9]
+    c.threads(np.array(net), style.glow(.32, "feu") * .22, 1.0 * fine, near=d - 1, far=d + 1, least=.25)
+    q, z = cam.see(p)                                    # the walk: Gaussian points .3 apart on the canvas, no joints
+    q, r = q * c.k, 1.2 * fine * c.k / 2 ** .5
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
+    t = np.arange(0, s[-1], .3)
+    x, y, z, age = (np.interp(t, s, v) for v in (*q.T, z, np.linspace(.22, .98, len(p))))
+    light = style.glow(age, "feu") * style.fade(z, d - .9, d + .6, .1)[:, None] * .3 * (2 * np.pi) ** .5 * r
+    for i in range(3):
+        c.light[..., i] += gaussian_filter(splat(x, y, c.k * w, c.k * h, light[:, i]), r)
+    return (style.finish(c.picture(1.6, .1, 9 * fine)) * 255 + .5).astype(np.uint8)
+
+
+@check("marche-de-la-polarisation")
+def _walk_check():
+    p = polarisation_walk()
+    # Mean over many walks of the third coordinate: each step multiplies it by <1 - (1 - cos 2t)(1 - n^2)>, near exp(-4 spread).
+    end = np.mean([polarisation_walk(400, 1e-3, k)[-1, 2] for k in range(400)])
+    return [("distance to the sphere", np.abs(np.linalg.norm(p, axis=1) - 1).max(), 1e-10), ("mean drift after 400 steps against exp(-4 k s^2)", end - np.exp(-1.6), .08)]
 
 
 # ---------------------------------------------------------------- guided optics
@@ -1393,7 +1505,7 @@ def photonic_crystal(w=1080, h=711, freq=.38):
     big = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize((w, int(round(w * a.shape[0] / a.shape[1]))), Image.BICUBIC))
     v = mapped(big(f.real) ** 2, "inferno", .55).astype(float)
     rods = (big(eps) - 1) / (3.4 ** 2 - 1)
-    return np.clip(v + np.clip(rods, 0, 1)[..., None] * np.array([52, 62, 74]) * (1 - v / 255), 0, 255).astype(np.uint8)
+    return np.clip(v + np.clip(rods, 0, 1)[..., None] * np.array([64, 61, 63]) * (1 - v / 255), 0, 255).astype(np.uint8)
 
 
 def holey_mode(n=300, cell=.2, pitch=9.0, hole=4.4, lam=1.03, rings=3, silica=1.450):
@@ -1423,7 +1535,7 @@ def holey_fibre(w=1080, h=810):
     i = big(f) ** 2
     v = mapped(np.log10(np.maximum(i / i.max(), 1e-9)), "inferno", 1.0, 0, -5.6).astype(float)
     e = big(air)
-    edge = np.exp(-((e - .5) / .3) ** 2)[..., None]
+    edge = np.clip((np.exp(-((e - .5) / .3) ** 2) - .07) / .93, 0, 1)[..., None]
     return np.clip(v + edge * 130 * (1 - v / 255), 0, 255).astype(np.uint8)
 
 
@@ -1458,7 +1570,7 @@ def third_soliton(w=1080, h=720):
     t = (np.arange(2048) - 1024) * 24 / 2048
     a = np.abs(schroedinger(3 / np.cosh(t), t, -1, np.pi / 2, 40, 361)) ** 2
     a = a[:, np.abs(t) < 2.6].T
-    return mapped(frame(a, w, h), "inferno", .42)
+    return mapped(frame(a, w, h), "orchidee", .75)
 
 
 @check("soliton-ordre-trois")
@@ -1485,15 +1597,17 @@ def soliton_collision(w=1080, h=720):
 @picture("choc-optique")
 def dispersive_shock(w=1080, h=720):
     """Normal dispersion: a strong pulse on a weak continuous background steepens, then breaks into a fan of ripples.
-    Amplitude sent in 1 + 3 exp(-T^2/9), normalised equation, distance 5 to the right, time upwards over 44."""
+    Amplitude sent in 1 + 3 exp(-T^2/9), normalised equation, distance 5 to the right, time upwards over 44. Drawn: the power above that of the
+    background, black where there is less."""
     t = (np.arange(4096) - 2048) * 90 / 4096
     a = np.abs(schroedinger(1 + 3.0 * np.exp(-(t / 3.0) ** 2), t, 1, 5.0, 12, 541)) ** 2
-    return mapped(frame(a[:, np.abs(t) < 22].T, w, h), "inferno", .5)
+    return mapped(frame(a[:, np.abs(t) < 22].T, w, h) - 1, "feu", .5)
 
 
 @picture("instabilite-de-modulation")
 def modulation_instability(w=1080, h=720, seed=3):
-    """Continuous wave with 0.001 % of noise in power, anomalous dispersion: 0 to 24 nonlinear lengths to the right, time upwards over 60 units."""
+    """Continuous wave with 0.001 % of noise in power, anomalous dispersion: 0 to 24 nonlinear lengths to the right, time upwards over 60 units.
+    Drawn: the power above that of the wave sent in, black where there is less."""
     rng = np.random.default_rng(seed)
     n, m = 1024, 200
     t = np.arange(n) * 60 / n
@@ -1503,7 +1617,7 @@ def modulation_instability(w=1080, h=720, seed=3):
     noise = np.fft.ifft(noise)
     a = 1 + noise * np.sqrt(1e-5 / (np.abs(noise) ** 2).mean())
     a = np.abs(schroedinger(a, t, -1, 24.0, 16, 541)) ** 2
-    return mapped(frame(a.T, w, h), "inferno", .6)
+    return mapped(frame(a.T, w, h) - 1, "glace", .45)
 
 
 @check("instabilite-de-modulation")
@@ -1649,13 +1763,14 @@ def twin_photon_cones(w=1080, h=720):
 
 @picture("anneaux-fabry-perot-sodium")
 def fabry_perot_rings(w=1080, h=720):
-    """Yellow doublet of sodium (589.00 and 589.59 nm, intensities 2 to 1) through an etalon: mirrors 1.10 mm apart, R = 0.9, 4.4 degrees."""
-    x, y = grid(w, h, np.radians(4.4))
+    """Yellow doublet of sodium (589.00 and 589.59 nm, intensities 2 to 1) through an etalon: mirrors 1.10 mm apart, R = 0.9, 5.6 degrees.
+    Irradiance to the power 1.5."""
+    x, y = grid(w, h, np.radians(5.6))
     c = np.cos(np.hypot(x, y))
     i = 0
     for lam, a in ((588.995e-9, 1.0), (589.592e-9, .5)):
-        i = i + a / (1 + 4 * .9 / .1 ** 2 * np.sin(2 * np.pi * 1.1025e-3 * c / lam) ** 2)
-    return laser(i, 589.2, .95, .75)
+        i = i + a / (1 + 4 * .9 / .1 ** 2 * np.sin(2 * np.pi * 1.10245e-3 * c / lam) ** 2)
+    return laser(i, 589.2, .95, 1.5)
 
 
 @picture("diagramme-de-l-oeil")
@@ -1680,18 +1795,14 @@ def eye_diagram(w=1080, h=720, symbols=5200, seed=2):
 
 
 @picture("constellation-16-etats")
-def constellation(w=1080, h=900, symbols=900_000, seed=4):
-    """Sixteen-state signal received with amplifier noise (signal to noise 21 dB) and a laser phase wandering by 3.2 degrees rms:
-    number of symbols per pixel, logarithmic scale."""
+def constellation(w=1080, h=900, symbols=4_000_000, seed=4):
+    """16-QAM signal received with amplifier noise alone, signal to noise 20 dB: number of symbols per pixel, logarithmic scale."""
     rng = np.random.default_rng(seed)
     a = rng.integers(0, 4, symbols) * 2 - 3 + 1j * (rng.integers(0, 4, symbols) * 2 - 3)
-    sig = np.sqrt(10 * 10 ** (-21 / 10) / 2)
-    a = a * np.exp(1j * np.radians(3.2) * rng.normal(size=symbols)) + sig * (rng.normal(size=symbols) + 1j * rng.normal(size=symbols))
-    pix = 8.6 / h
-    d = splat(w / 2 + a.real / pix, h / 2 - a.imag / pix, w, h)
-    from scipy.ndimage import gaussian_filter
-    d = gaussian_filter(d, 2.0)
-    return mapped(np.log10(1 + d * 6), "inferno", 1.0)
+    a = a + np.sqrt(10 * 10 ** (-20 / 10) / 2) * (rng.normal(size=symbols) + 1j * rng.normal(size=symbols))
+    fine = h / 900                                       # points per point of the published picture
+    d = gaussian_filter(splat(w / 2 + a.real * h / 8.6, h / 2 - a.imag * h / 8.6, w, h), 2 * fine) * fine ** 2
+    return mapped(np.log10(1 + d * 2), "orchidee")
 
 
 @check("tapis-de-talbot")
@@ -1770,8 +1881,8 @@ def _shock_check():
 # ---------------------------------------------------------------- run
 
 def save(name, a, folder, most=125_000, hard=180_000):
-    """WebP, at the best quality that stays under `most` bytes, and never above `hard`."""
-    im = Image.fromarray(a)
+    """WebP, at the best quality that stays under `most` bytes, and never above `hard`. The darkest values are brought to pure black."""
+    im = Image.fromarray((style.finish(a / 255) * 255 + .5).astype(np.uint8))
     for q in (92, 88, 84, 80, 76, 72, 68, 64, 60, 55, 50, 45, 40):
         buf = io.BytesIO()
         im.save(buf, "WEBP", quality=q, method=6)
@@ -1783,9 +1894,12 @@ def save(name, a, folder, most=125_000, hard=180_000):
 
 
 def main():
+    import inspect
     import resource
     args = sys.argv[1:]
-    folder = OUT
+    folder, large = OUT, "--large" in args
+    if large:
+        args.remove("--large")
     if "--out" in args:
         i = args.index("--out")
         folder = Path(args[i + 1])
@@ -1805,8 +1919,9 @@ def main():
         sys.exit(bool(bad))
     for name in args or PICTURES:
         t = time.time()
-        a = PICTURES[name]()
-        q, size = save(name, a, folder)
+        size = {k: 2 * v.default for k, v in inspect.signature(PICTURES[name]).parameters.items() if k in "wh"} if large else {}
+        a = PICTURES[name](**size)
+        q, size = save(name, a, folder / "grand", 400_000, 430_000) if large else save(name, a, folder)
         print(f"{name} : {a.shape[1]} x {a.shape[0]}, {size / 1000:.0f} kB, quality {q}, {time.time() - t:.0f} s, "
               f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB", flush=True)
 

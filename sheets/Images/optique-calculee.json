@@ -166,9 +166,9 @@
   "theme": "Optique",
   "titre": "Deux étoiles ou une seule ?",
   "texte": "Deux étoiles égales dans un télescope parfait. À gauche, trop proches : une seule tache. Au milieu, la limite de Rayleigh, $\\Delta\\theta=1{,}22\\,\\frac{\\lambda_0}{D}$ : un léger creux. À droite, deux fois plus loin : séparées. Doubler le diamètre $D$ divise la limite par deux.",
-  "conditions": "Écarts de 0,6, 1 et 2 fois la limite de Rayleigh, ouverture ronde, une seule longueur d'onde. Éclairement à la puissance 0,45, chaque vignette rapportée à son maximum.",
+  "conditions": "Trois étoiles doubles dans le même champ, écartées de 0,6, 1 et 2 fois la limite de Rayleigh. Ouverture ronde, une seule longueur d’onde. Éclairement à la puissance 0,7, chaque couple rapporté à son maximum.",
   "fiche": "diffraction-rayleigh",
-  "alt": "Trois vignettes : une tache allongée, une tache en huit, deux taches entourées d'anneaux.",
+  "alt": "Sur fond noir, trois étoiles doubles : une tache allongée, une tache en huit, deux taches entourées d’anneaux.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -180,7 +180,7 @@
    "equations": [
     "\\begin{aligned}I&=\\left(\\frac{2J_1(u_+)}{u_+}\\right)^{\\!2}+\\left(\\frac{2J_1(u_-)}{u_-}\\right)^{\\!2}\\\\ u_\\pm&=j_1\\sqrt{x^2+\\left(y\\pm\\tfrac d2\\right)^2}\\end{aligned}"
    ],
-   "texte": "Unité : la limite de Rayleigh, $1{,}22\\,\\frac{\\lambda_0}D$. $j_1=3{,}8317$ : premier zéro de la fonction de Bessel $J_1$. Écart $d=0{,}6$, puis 1, puis 2, compté verticalement. Trois vignettes de 356 × 640 points, 3,7 × 6,65 unités. Palette inferno, $I^{0{,}45}$, chaque vignette sur son maximum."
+   "texte": "Unité : la limite de Rayleigh, $1{,}22\\,\\frac{\\lambda_0}D$. $j_1=3{,}8317$ : premier zéro de la fonction de Bessel $J_1$. Écart $d=0{,}6$, puis 1, puis 2, compté verticalement. Trois couples à 3,74 unités l’un de l’autre, chacun divisé par son maximum, puis ajoutés. Fenêtre 11,2 × 6,64 unités, 1080 × 640 points. Palette « feu », $I^{0{,}7}$."
   }
  },
  {
@@ -233,7 +233,7 @@
   "id": "ouverture-carree",
   "theme": "Optique",
   "titre": "Derrière un trou carré",
-  "texte": "Lumière laser à 10 cm d'un trou carré. Le bord de l'ombre n'est pas net : chaque côté fait ses franges, plus serrées vers l'intérieur, et les deux directions se croisent comme un tissu écossais. Beaucoup plus loin, il ne resterait qu'une croix.",
+  "texte": "Lumière laser à 10 cm d’un trou carré. Le bord de l’ombre n’est pas net : chaque côté fait ses franges, plus serrées vers l’intérieur, et les deux directions se croisent comme un tissu écossais. Beaucoup plus loin, il ne resterait qu’une croix.",
   "conditions": "Côté 2 mm, 633 nm, nombre de Fresnel 15,8 sur le demi-côté, image de 2,9 mm de large. Éclairement à la puissance 0,75.",
   "fiche": "diffraction-integrale-fresnel",
   "alt": "Carré lumineux quadrillé de franges fines, plus clair aux quatre coins.",
@@ -249,7 +249,7 @@
     "I(x,y)=\\abs{f(x)}^2\\,\\abs{f(y)}^2",
     "\\begin{aligned}f(x)&=\\frac{1}{1+\\ii}\\int_{w_-}^{w_+}\\e^{\\ii\\pi t^2/2}\\,\\dd t\\\\ w_\\pm&=\\left(x\\pm\\frac a2\\right)\\sqrt{\\frac{2}{\\lambda z}}\\end{aligned}"
    ],
-   "texte": "Côté $a=2$ mm, écran à $z=0{,}1$ m, $\\lambda=633$ nm ; onde incidente plane, d'amplitude 1. $\\int_0^w=C(w)+\\ii\\,S(w)$, intégrales de Fresnel (scipy.special.fresnel rend $S$, puis $C$). Fenêtre 2,9 × 2,4 mm, 1080 × 900 points. Palette inferno, $I^{0{,}75}$, saturée à $I=2{,}3$."
+   "texte": "Côté $a=2$ mm, écran à $z=0{,}1$ m, $\\lambda=633$ nm ; onde incidente plane, d’amplitude 1. $\\int_0^w=C(w)+\\ii\\,S(w)$, intégrales de Fresnel (scipy.special.fresnel rend $S$, puis $C$). Fenêtre 2,9 × 2,4 mm, 1080 × 900 points. Palette inferno, $I^{0{,}75}$, saturée à $I=2{,}3$."
   }
  },
  {
@@ -299,35 +299,13 @@
   }
  },
  {
-  "id": "filtrage-spatial-grille",
-  "theme": "Optique",
-  "titre": "Effacer la moitié d'une grille",
-  "texte": "En bas à gauche, l'image d'une grille ; au-dessus, son spectre au foyer d'une lentille. Une fente horizontale posée sur le spectre ne laisse que les fils verticaux. Une fente oblique fait naître des lignes à 45° que la grille ne contient pas.",
-  "conditions": "Expérience d'Abbe et Porter, montage 4f, fils d'un quart de pas. En haut, amplitude en échelle logarithmique, masque en gris ; en bas, éclairement à la puissance 0,9.",
-  "fiche": "fourier-filtres",
-  "alt": "Six vignettes : trois spectres de points clairs, puis une grille, des barres verticales et des barres obliques.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "\\begin{aligned}I&=\\abs{\\mathcal F^{-1}\\big[M\\cdot\\mathcal F[o]\\big]}^2\\\\ o&=t(x)\\,t(y)\\,\\e^{-\\left(\\frac{r}{0{,}4N}\\right)^8}\\end{aligned}"
-   ],
-   "texte": "$N=1760$ points de côté ; $t=0$ sur 22 points, le fil, puis 1 sur 66 ; $r$ : distance au centre ; $\\mathcal F$ : transformée de Fourier, un ordre tous les 20 points. $M=1$ partout, puis sur $\\abs{k_y}<9$, puis sur $\\abs{k_x-k_y}<9\\sqrt2$. En haut : $\\log_{10}\\abs{\\mathcal F[o]}$, 3,2 décades, inferno, $\\pm88$ points. En bas : $I^{0{,}9}$ en gris, blanc au centile 99,5, 356 × 355 points au centre."
-  }
- },
- {
   "id": "arc-en-ciel",
   "theme": "Optique",
   "titre": "Les deux arcs-en-ciel",
-  "texte": "Soleil dans le dos, chaque goutte renvoie surtout la lumière à 42° de l'ombre de la tête : c'est l'arc principal, rouge dehors. Deux réflexions dans la goutte font le second, vers 51°, couleurs inversées. Entre les deux, le ciel est plus sombre.",
-  "conditions": "Gouttes de rayon 0,4 mm à 8 % près, diffusion de Mie, disque du Soleil compris, ciel noir, champ de 52°. Couleurs calculées du spectre ; clarté : éclairement à la puissance 1,15.",
+  "texte": "Soleil dans le dos, chaque goutte renvoie surtout la lumière à 42° de l’ombre de la tête : c’est l’arc principal, rouge dehors. Deux réflexions dans la goutte font le second, vers 51°, couleurs inversées. Entre les deux, presque rien ne revient : c’est la bande sombre d’Alexandre.",
+  "conditions": "Gouttes de rayon 0,4 mm à 8 % près, diffusion de Mie, disque du Soleil compris, ciel noir, champ de 90°. Seule la part colorée est dessinée : la lumière blanche, présente partout sous l’arc, est retranchée. Couleurs calculées du spectre ; clarté à la puissance 1,25.",
   "fiche": "refraction-snell-descartes",
-  "alt": "Arc vif au milieu, second arc pâle au-dessus, bande sombre entre les deux.",
+  "alt": "Sur fond noir, un arc vif et, au-dessus, un second arc plus pâle aux couleurs inversées.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -339,17 +317,18 @@
    "equations": [
     "\\begin{aligned}I_\\lambda&=\\frac{\\abs{S_1}^2+\\abs{S_2}^2}{x^2},\\quad x=\\frac{2\\pi a}{\\lambda}\\\\ S_1&=\\sum_{n\\ge1}\\tfrac{2n+1}{n(n+1)}\\,(a_n\\pi_n+b_n\\tau_n)\\\\ S_2&=\\sum_{n\\ge1}\\tfrac{2n+1}{n(n+1)}\\,(a_n\\tau_n+b_n\\pi_n)\\end{aligned}",
     "\\begin{aligned}g(p)&=\\frac{p\\,\\psi_n(x)-\\psi_{n-1}(x)}{p\\,\\xi_n(x)-\\xi_{n-1}(x)}\\\\ a_n&=g\\!\\left(\\frac{D_n}m+\\frac nx\\right)\\\\ b_n&=g\\!\\left(mD_n+\\frac nx\\right)\\end{aligned}",
-    "\\begin{aligned}\\psi_n&=x\\,j_n(x),\\quad\\xi_n=x\\,h_n^{(1)}(x)\\\\ D_n&=\\frac{\\psi_n'(mx)}{\\psi_n(mx)}\\\\ \\pi_n&=\\frac{P_n^1(\\cos\\theta)}{\\sin\\theta},\\quad\\tau_n=\\frac{\\dd P_n^1(\\cos\\theta)}{\\dd\\theta}\\end{aligned}"
+    "\\begin{aligned}\\psi_n&=x\\,j_n(x),\\quad\\xi_n=x\\,h_n^{(1)}(x)\\\\ D_n&=\\frac{\\psi_n'(mx)}{\\psi_n(mx)}\\\\ \\pi_n&=\\frac{P_n^1(\\cos\\theta)}{\\sin\\theta},\\quad\\tau_n=\\frac{\\dd P_n^1(\\cos\\theta)}{\\dd\\theta}\\end{aligned}",
+    "\\begin{aligned}I'_\\lambda&=I_\\lambda-c\\,B_\\lambda\\\\ c&=\\min_\\lambda\\frac{I_\\lambda}{B_\\lambda}\\end{aligned}"
    ],
-   "texte": "Neuf rayons $a$ de 0,368 à 0,432 mm, moyennés ; $n\\le x+4x^{1/3}+3$. Eau : $m=1{,}344$ à 400 nm, 1,331 à 690. $j_n$, $h_n^{(1)}$ : Bessel et Hankel sphériques ; $P_n^1$ : Legendre ; $D_n$ par récurrence descendante. $180^\\circ-\\theta$ : angle à l'ombre de la tête, 24 à 66°, lissé sur le Soleil (0,27°). D65, CIE 1931, 400 à 690 nm, pas 10. Visée 43° au-dessus de l'ombre, champ 52°. Maximum à 0,78, puis puissance 1,15."
+   "texte": "Neuf rayons $a$ de 0,368 à 0,432 mm, moyennés ; $n\\le x+4x^{1/3}+3$. Eau : $m=1{,}344$ à 400 nm, 1,331 à 690. $j_n$, $h_n^{(1)}$ : Bessel et Hankel sphériques ; $P_n^1$ : Legendre ; $D_n$ : récurrence descendante. $180^\\circ-\\theta$ : angle à l’ombre de la tête, pas 0,03°, lissé sur le Soleil (0,27°). $B$ : moyenne de $I$ entre 25 et 36°. D65, CIE 1931, 400 à 690 nm, pas 10. Visée 34° au-dessus de l’ombre, champ 90 × 60°. Puissance 1,25, maximum à 0,8."
   }
  },
  {
   "id": "cylindre-de-verre",
   "theme": "Optique",
   "titre": "Une fibre vue en bout",
-  "texte": "Une onde plane venue de la gauche traverse une fibre de verre de 10 µm, vue en bout. La fibre fait lentille : la lumière se resserre juste derrière elle, sur $0{,}4\\ \\mu\\mathrm m$, dix-huit fois plus intense qu'à l'entrée. Dehors, les ondes se croisent et font des franges.",
-  "conditions": "Indice 1,46, 633 nm, champ électrique parallèle à la fibre, solution exacte en série, image de 27 µm de large. Éclairement à la puissance 0,5, saturé au-delà de 14 fois l'onde incidente.",
+  "texte": "Une onde plane venue de la gauche traverse une fibre de verre de 10 µm, vue en bout. La fibre fait lentille : la lumière se resserre juste derrière elle, sur $0{,}4\\ \\mu\\mathrm m$, dix-huit fois plus intense qu’à l’entrée. Dehors, les ondes se croisent et font des franges.",
+  "conditions": "Indice 1,46, 633 nm, champ électrique parallèle à la fibre, solution exacte en série, image de 27 µm de large. Dessiné : ce que l’éclairement a de plus que l’onde incidente, à la puissance 0,6, saturé à 12 ; noir : autant ou moins. Cercle fin : bord de la fibre.",
   "fiche": "optique-caustique",
   "alt": "Cercle strié de franges fines, avec un jet de lumière vif à sa droite.",
   "source": {
@@ -364,17 +343,17 @@
     "\\begin{aligned}E&=\\sum_{m\\ge0}\\epsilon_m\\,\\ii^m\\,R_m(r)\\cos m\\theta\\\\ R_m&=\\begin{cases}J_m(kr)+b_mH_m(kr)&r>a\\\\ c_m\\,J_m(nkr)&r\\le a\\end{cases}\\end{aligned}",
     "\\begin{aligned}b_m&=\\frac{nJ_m'(y)J_m(x)-J_m(y)J_m'(x)}{J_m(y)H_m'(x)-nJ_m'(y)H_m(x)}\\\\ c_m&=\\frac{J_m(x)+b_mH_m(x)}{J_m(y)}\\end{aligned}"
    ],
-   "texte": "Champ parallèle à la fibre, de rayon $a=5$ µm, $n=1{,}46$, $\\lambda=633$ nm, $k=\\frac{2\\pi}\\lambda$, $x=ka=49{,}6$, $y=nx$ ; $m$ de 0 à 70 ; $\\epsilon_0=1$, les autres 2 ; $H_m=H_m^{(1)}$, fonction de Hankel ; $\\theta=0$ : sens de l'onde. Fenêtre 27 × 18 µm, 1080 × 720 points, axe de la fibre 6 µm à gauche du centre. Palette inferno, $\\abs E^2$ à la puissance 0,5, saturée à 14."
+   "texte": "Champ parallèle à la fibre, de rayon $a=5$ µm, $n=1{,}46$, $\\lambda=633$ nm, $k=\\frac{2\\pi}\\lambda$, $x=ka=49{,}6$, $y=nx$ ; $m$ de 0 à 70 ; $\\epsilon_0=1$, les autres 2 ; $H_m=H_m^{(1)}$, fonction de Hankel ; $\\theta=0$ : sens de l’onde. Fenêtre 27 × 18 µm, 1080 × 720 points, axe de la fibre 6 µm à gauche du centre. Palette « feu », $\\abs E^2-1$, coupé à 0, à la puissance 0,6, saturé à 12."
   }
  },
  {
   "id": "caustique-de-la-tasse",
   "theme": "Optique",
   "titre": "La courbe au fond de la tasse",
-  "texte": "Le Soleil entre dans une tasse par la gauche ; le bord fait l'ombre, la paroi d'en face réfléchit. Les rayons réfléchis restent tangents à une même courbe, la caustique : c'est là que la lumière s'accumule. Sa pointe est à mi-chemin du centre et du bord.",
-  "conditions": "Tasse vue de dessus : rayon 40 mm, profondeur 20 mm, Soleil à 45°, paroi qui réfléchit 80 %, lumière du ciel ajoutée à 15 %. 36 millions de rayons. Éclairement à la puissance 0,55, fausses couleurs.",
+  "texte": "Le Soleil entre par la gauche dans une tasse ; la paroi d’en face renvoie sa lumière vers le fond. Les rayons renvoyés restent tangents à une même courbe, la caustique : la lumière s’y accumule. Ses deux arcs se rejoignent en une pointe, à mi-chemin du centre et du bord.",
+  "conditions": "Fond de la tasse vu de dessus : rayon 40 mm, profondeur 20 mm, Soleil à 45°, paroi qui réfléchit 80 %. Lumière directe réduite au quart, pour que la courbe ressorte ; à gauche, l’ombre du bord. 36 millions de rayons. Éclairement à la puissance 0,85, saturé à 6 fois celui du Soleil seul ; fausses couleurs.",
   "fiche": "optique-caustique",
-  "alt": "Disque orangé, croissant d'ombre à gauche, courbe blanche à deux arcs qui se rejoignent en pointe à droite.",
+  "alt": "Sur fond noir, une courbe jaune vif à deux arcs, qui se rejoignent en pointe ; à sa droite, un croissant rouge sombre ; à sa gauche, le fond de la tasse, presque noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -385,9 +364,9 @@
   "refaire": {
    "equations": [
     "\\begin{aligned}\\vv r&=\\vv r_0+t\\,\\vv d\\\\ \\vv d\\,'&=\\vv d-2\\,(\\vv d\\cdot\\vv n)\\,\\vv n,\\quad\\vv n=\\frac{(x,y,0)}{R}\\end{aligned}",
-    "I=0{,}15+\\frac1{N_0}\\sum_{\\text{rayons}}0{,}8^{\\,j}"
+    "I=\\frac1{N_0}\\sum_{\\text{rayons}}p_j,\\quad p_0=\\tfrac14,\\quad p_j=0{,}8^{\\,j}"
    ],
-   "texte": "$R=40$ mm, profondeur 20 mm. 36 millions de rayons, positions $\\vv r_0$ quasi aléatoires, uniformes sur l'ouverture ; $\\vv d=(1,0,-1)/\\sqrt2$, à 0,27° près au hasard, disque du Soleil. Réflexion sur la paroi $x^2+y^2=R^2$ jusqu'au fond ; $j$ : nombre de réflexions, 4 au plus. $N_0$ : rayons par point sans paroi. Fenêtre 97,7 × 84 mm, 1000 × 860 points. Palette afmhot, $I^{0{,}55}$, saturée à 6."
+   "texte": "$R=40$ mm, profondeur 20 mm. 36 millions de rayons, positions $\\vv r_0$ quasi aléatoires, uniformes sur l’ouverture ; $\\vv d=(1,0,-1)/\\sqrt2$, à 0,27° près, disque du Soleil. Réflexion sur la paroi $x^2+y^2=R^2$ jusqu’au fond ; $j$ : nombre de réflexions. $N_0$ : rayons par point sans paroi. Fenêtre 83 × 83 mm, centrée 10 mm à droite de l’axe, 1080 × 1080 points, moyenne avec l’image symétrique. Du noir au jaune pâle, par le rouge et l’orangé : $I^{0{,}85}$, saturé à 6."
   }
  },
  {
@@ -418,10 +397,10 @@
   "id": "halo-solaire",
   "theme": "Optique",
   "titre": "Halo de 22 degrés",
-  "texte": "Le Soleil, petit disque au centre, derrière un voile de cristaux de glace. Chaque cristal hexagonal agit comme un prisme de 60°. Aucun ne dévie de moins de 22° : la lumière s'accumule à cet angle, le rouge en dedans. Les cristaux posés à plat font les deux taches latérales.",
-  "conditions": "Prismes d'indice 1,31, 95 % au hasard, 5 % à plat à 1,2° près ; Soleil à 18° de haut, champ de 68°, ciel noir. Couleurs calculées du spectre ; clarté : éclairement à la puissance 1,3.",
+  "texte": "Le Soleil, petit disque au centre, derrière un voile de cristaux de glace. Chaque cristal hexagonal agit comme un prisme de 60°. Aucun ne dévie de moins de 22° : la lumière s’accumule à cet angle, le rouge en dedans. Les cristaux posés à plat font les deux taches latérales.",
+  "conditions": "Prismes d’indice 1,31, 95 % au hasard, 5 % à plat à 1,2° près ; Soleil à 18° de haut, champ de 68°, ciel noir. Couleurs calculées du spectre ; clarté : éclairement à la puissance 2,2.",
   "fiche": "prisme-deviation-minimale",
-  "alt": "Grand anneau clair bordé d'orange autour d'un petit point blanc, avec une tache vive de chaque côté.",
+  "alt": "Grand anneau clair au bord intérieur doré, autour d’un petit point blanc sur fond noir, avec une tache vive de chaque côté.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -434,17 +413,17 @@
     "\\begin{aligned}\\vv d\\,'&=\\mu\\,\\vv d+(\\mu\\cos i-\\cos r)\\,\\vv N\\\\ \\cos r&=\\sqrt{1-\\mu^2\\sin^2i},\\quad\\mu=\\frac{n_1}{n_2}\\end{aligned}",
     "\\begin{aligned}\\rho&=\\frac{r_s^2+r_p^2}2\\\\ r_s&=\\frac{n_1\\cos i-n_2\\cos r}{n_1\\cos i+n_2\\cos r}\\\\ r_p&=\\frac{n_2\\cos i-n_1\\cos r}{n_2\\cos i+n_1\\cos r}\\end{aligned}"
    ],
-   "texte": "De $n_1$ vers $n_2$ ; $\\vv N$ : normale, contre le rayon. Prismes hexagonaux de côté 1 : hauteur 1,6, au hasard, 95 % de la lumière ; 0,3, à plat à 1,2° près, 5 %. Soleil à 18° de haut. 4,5 millions de rayons par sorte, 6 faces au plus, poids $1-\\rho$ à la traversée, $\\rho$ au rebond. Glace : 1,319 à 400 nm, 1,307 à 700. Lissé sur le Soleil. Champ 68 × 48°. D65, CIE 1931 ; anneau à 0,8 au plus, puis puissance 1,3."
+   "texte": "De $n_1$ vers $n_2$ ; $\\vv N$ : normale, contre le rayon. Prismes hexagonaux de côté 1 : hauteur 1,6, au hasard, 95 % de la lumière ; 0,3, à plat à 1,2° près, 5 %. Soleil à 18° de haut. 4,5 millions de rayons par sorte, 6 faces au plus, poids $1-\\rho$ à la traversée, $\\rho$ au rebond. Glace : 1,319 à 400 nm, 1,307 à 700. Lissé sur le Soleil. Champ 68 × 48°. D65, CIE 1931 ; anneau à 0,95 au plus, puis puissance 2,2."
   }
  },
  {
   "id": "fronce-de-pearcey",
   "theme": "Optique",
-  "titre": "La pointe d'une caustique",
-  "texte": "Là où deux caustiques se rejoignent en pointe, les rayons prédisent un éclairement infini. L'onde le garde fini : elle se resserre, puis se divise en ce réseau de taches. Le même dessin apparaît au fond d'une tasse et derrière un verre d'eau, à l'échelle près.",
-  "conditions": "Intégrale de Pearcey $\\int\\e^{\\ii(t^4+xt^2+yt)}\\,\\dd t$, $x$ de 3 à −11 vers la droite, $y$ de −9,3 à 9,3. Module carré à la puissance 0,55.",
+  "titre": "La pointe d’une caustique",
+  "texte": "Là où deux caustiques se rejoignent en pointe, les rayons prédisent un éclairement infini. L’onde le garde fini : elle se resserre, puis se divise en ce réseau de taches. Le même dessin apparaît au fond d’une tasse et derrière un verre d’eau, à l’échelle près.",
+  "conditions": "Intégrale de Pearcey $\\int\\e^{\\ii(t^4+xt^2+yt)}\\,\\dd t$, $x$ de 3 à −11 vers la droite, $y$ de −9,3 à 9,3. Module carré à la puissance 1,25.",
   "fiche": "optique-caustique",
-  "alt": "Tache allongée très claire qui s'ouvre vers la droite en réseau de taches ovales.",
+  "alt": "Tache allongée très claire qui s’ouvre vers la droite en réseau de taches ovales.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -457,71 +436,25 @@
     "P(x,y)=\\int_{-\\infty}^{+\\infty}\\e^{\\ii\\,(t^4+x\\,t^2+y\\,t)}\\,\\dd t",
     "\\begin{aligned}t&=u\\,\\e^{\\ii\\pi/8}\\\\ P&=\\e^{\\ii\\pi/8}\\int_{-5{,}2}^{5{,}2}\\e^{-u^4+\\ii\\,(x\\,t^2+y\\,t)}\\,\\dd u\\end{aligned}"
    ],
-   "texte": "Chemin tourné de $\\frac\\pi8$ dans le plan complexe : $\\e^{\\ii t^4}$ devient $\\e^{-u^4}$, l'intégrale converge vite. 1601 valeurs de $u$, somme simple. $x$ de 3 à −11 vers la droite, $y$ de −9,3 à 9,3 vers le haut, 1080 × 720 points. Contrôle : $\\abs{P(0,0)}=\\frac12\\,\\Gamma(\\frac14)=1{,}813$. Palette inferno, $\\abs P^2$ à la puissance 0,55."
-  }
- },
- {
-  "id": "aberrations-etoile",
-  "theme": "Optique",
-  "titre": "Six défauts d'un miroir",
-  "texte": "La même étoile vue avec six défauts différents, tous d'un quart de longueur d'onde en moyenne quadratique. En haut : mise au point, astigmatisme, coma. En bas : trèfle, aberration sphérique, trèfle à quatre feuilles. La forme de la tache dit quel réglage reprendre.",
-  "conditions": "Pupille ronde, polynômes de Zernike, écart-type de l'onde $\\frac{\\lambda_0}{4}$, diffraction à l'infini. Module du champ, chaque vignette rapportée à son maximum.",
-  "fiche": "optique-aberrations",
-  "alt": "Six taches : anneau, croix, comète, triangle, cercles concentriques, réseau de points.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
-    "\\begin{aligned}Z_1&=\\sqrt3\\,(2\\rho^2-1)\\\\ Z_2&=\\sqrt6\\,\\rho^2\\cos2\\theta\\\\ Z_3&=\\sqrt8\\,(3\\rho^3-2\\rho)\\sin\\theta\\\\ Z_4&=\\sqrt8\\,\\rho^3\\sin3\\theta\\\\ Z_5&=\\sqrt5\\,(6\\rho^4-6\\rho^2+1)\\\\ Z_6&=\\sqrt{10}\\,\\rho^4\\cos4\\theta\\end{aligned}"
-   ],
-   "texte": "$\\sigma=0{,}25$ : écart-type de l'onde, en longueurs d'onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −5,6 à 5,6. $Z_1$ à $Z_3$ en haut, $Z_4$ à $Z_6$ en bas. Pupille de 256 × 256 points, somme de Fourier directe, vignettes de 356 × 355 points. Palette inferno, $\\abs E$, échelle linéaire, chaque vignette sur son maximum."
+   "texte": "Chemin tourné de $\\frac\\pi8$ dans le plan complexe : $\\e^{\\ii t^4}$ devient $\\e^{-u^4}$, l’intégrale converge vite. 1601 valeurs de $u$, somme simple. $x$ de 3 à −11 vers la droite, $y$ de −9,3 à 9,3 vers le haut, 1080 × 720 points. Contrôle : $\\abs{P(0,0)}=\\frac12\\,\\Gamma(\\frac14)=1{,}813$. Palette « aube », $\\abs P^2$ à la puissance 1,25."
   }
  },
  {
   "id": "faisceau-gaussien-col",
   "theme": "Optique",
-  "titre": "Le col d'un faisceau",
-  "texte": "Un faisceau laser qui converge puis diverge, figé à un instant. Au col, les fronts d'onde sont plans ; plus loin, ils se courbent, et leur rayon tend vers la distance au col. Plus le col est fin, plus le faisceau s'ouvre, $\\theta=\\frac{\\lambda}{\\pi w_0}$.",
-  "conditions": "Rayon au col 1,2 longueur d'onde, 45 longueurs d'onde de large. Carré du champ, chaque verticale rapportée à son maximum, à la puissance 0,7.",
-  "fiche": "gaussien-courbure",
-  "alt": "Faisceau horizontal en sablier, strié de fronts d'onde plans au centre et courbes aux extrémités.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
+  "titre": "Le col d’un faisceau",
   "vue": "Carré du champ",
   "vues": [
    {
     "nom": "Phase",
     "fichier": "faisceau-gaussien-col--phase",
-    "conditions": "Même faisceau, champ complexe : un cycle de couleurs par longueur d'onde. Chaque colonne rapportée à son maximum."
+    "conditions": "Même faisceau, champ complexe : un cycle de couleurs par longueur d’onde. Chaque colonne rapportée à son maximum."
    }
   ],
-  "refaire": {
-   "equations": [
-    "\\begin{aligned}E&=\\int_{-\\pi/2}^{\\pi/2}A(\\theta)\\,\\e^{2\\ii\\pi\\,(x\\sin\\theta+z\\cos\\theta)}\\,\\dd\\theta\\\\ A&=\\e^{-(\\pi w_0\\sin\\theta)^2}\\end{aligned}",
-    "I(x,z)=\\frac{(\\operatorname{Re}E)^2}{\\max_x\\abs E^2}"
-   ],
-   "texte": "Longueurs en longueurs d'onde ; $w_0=1{,}2$ ; col au centre. Somme d'ondes planes, sans l'approximation des petits angles : quadrature de Gauss-Legendre, 1600 nœuds. $z$ sur 45 vers la droite, $x$ sur 25 en hauteur, 1080 × 600 points. Palette inferno, $I^{0{,}7}$."
-  }
- },
- {
-  "id": "modes-hermite-gauss",
-  "theme": "Optique",
-  "titre": "Les modes d'une cavité laser",
-  "texte": "Un laser ne fait pas que des taches rondes. Ces douze profils se réfléchissent entre deux miroirs sans changer de forme : modes de Hermite-Gauss. Le premier indice compte les lignes noires verticales, de 0 à 3 ; le second, les horizontales, de 0 à 2.",
-  "conditions": "Même rayon $w$ pour tous. Module du champ, chaque vignette rapportée à son maximum.",
-  "fiche": "gaussien-hermite",
-  "alt": "Douze motifs de taches rangées en lignes et en colonnes, d'une seule tache à douze.",
+  "texte": "Un faisceau laser qui converge puis diverge, figé à un instant. Au col, les fronts d’onde sont plans ; plus loin, ils se courbent, et leur rayon tend vers la distance au col. Plus le col est fin, plus le faisceau s’ouvre, $\\theta=\\frac{\\lambda}{\\pi w_0}$.",
+  "conditions": "Rayon au col 1,2 longueur d’onde, 45 longueurs d’onde de large. Carré du champ, chaque verticale rapportée à son maximum, à la puissance 0,7.",
+  "fiche": "gaussien-courbure",
+  "alt": "Faisceau horizontal en sablier, strié de fronts d’onde plans au centre et courbes aux extrémités.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -529,6 +462,18 @@
    "lien": "",
    "modification": ""
   },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E&=\\int_{-\\pi/2}^{\\pi/2}A(\\theta)\\,\\e^{2\\ii\\pi\\,(x\\sin\\theta+z\\cos\\theta)}\\,\\dd\\theta\\\\ A&=\\e^{-(\\pi w_0\\sin\\theta)^2}\\end{aligned}",
+    "I(x,z)=\\frac{(\\operatorname{Re}E)^2}{\\max_x\\abs E^2}"
+   ],
+   "texte": "Longueurs en longueurs d’onde ; $w_0=1{,}2$ ; col au centre. Somme d’ondes planes, sans l’approximation des petits angles : quadrature de Gauss-Legendre, 1600 nœuds. $z$ sur 45 vers la droite, $x$ sur 25 en hauteur, 1080 × 600 points. Palette inferno, $I^{0{,}7}$."
+  }
+ },
+ {
+  "id": "modes-hermite-gauss",
+  "theme": "Optique",
+  "titre": "Les modes d’une cavité laser",
   "vue": "Module",
   "vues": [
    {
@@ -539,22 +484,46 @@
    {
     "nom": "Phase",
     "fichier": "modes-hermite-gauss--phase",
-    "conditions": "À trois distances de Rayleigh du col, à l'échelle du faisceau : $\\varphi=-\\frac{z}{z_R}\\frac{r^2}{w^2}$, comptée depuis l'axe. Les anneaux de couleur sont des fronts d'onde courbés ; d'un lobe à l'autre, la phase saute de $\\pi$."
+    "conditions": "À trois distances de Rayleigh du col, à l’échelle du faisceau : $\\varphi=-\\frac{z}{z_R}\\frac{r^2}{w^2}$, comptée depuis l’axe. Les anneaux de couleur sont des fronts d’onde courbés ; d’un lobe à l’autre, la phase saute de $\\pi$."
    }
   ],
+  "texte": "Un laser ne fait pas que des taches rondes. Ces douze profils se réfléchissent entre deux miroirs sans changer de forme : modes de Hermite-Gauss. Le premier indice compte les lignes noires verticales, de 0 à 3 ; le second, les horizontales, de 0 à 2.",
+  "conditions": "Même rayon $w$ pour tous. Module du champ, chaque vignette rapportée à son maximum.",
+  "fiche": "gaussien-hermite",
+  "alt": "Douze motifs de taches rangées en lignes et en colonnes, d’une seule tache à douze.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
   "refaire": {
    "equations": [
     "u_{nm}=H_n\\!\\left(\\frac{\\sqrt2\\,x}{w}\\right)H_m\\!\\left(\\frac{\\sqrt2\\,y}{w}\\right)\\e^{-(x^2+y^2)/w^2}",
     "\\varphi=-\\frac{k\\,r^2}{2R(z)}=-\\frac{z}{z_R}\\,\\frac{r^2}{w(z)^2}"
    ],
-   "texte": "$n=0$ à 3 vers la droite, $m=0$ à 2 vers le haut ; case large de $5{,}6\\,w$, 265 × 234 points. $H_n$ : polynômes d'Hermite. Module : $\\abs u$ sur son maximum, palette « inferno ». Champ : $u$ au col. Phase : $u\\,\\e^{\\ii\\varphi}$ en $z=3\\,z_R$, phase de Gouy laissée de côté. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
+   "texte": "$n=0$ à 3 vers la droite, $m=0$ à 2 vers le haut ; case large de $5{,}6\\,w$, 265 × 234 points. $H_n$ : polynômes d’Hermite. Module : $\\abs u$ sur son maximum, palette « inferno ». Champ : $u$ au col. Phase : $u\\,\\e^{\\ii\\varphi}$ en $z=3\\,z_R$, phase de Gouy laissée de côté. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
   }
  },
  {
   "id": "modes-laguerre-gauss",
   "theme": "Optique",
   "titre": "Modes de Laguerre-Gauss",
-  "texte": "Les modes d'une cavité laser à symétrie ronde. Vers la droite, le champ change de signe 0, 2, 4 puis 8 fois en un tour ; vers le haut, on ajoute un cercle noir, puis deux. Tout faisceau s'écrit comme une somme de tels motifs.",
+  "vue": "Module",
+  "vues": [
+   {
+    "nom": "Champ",
+    "fichier": "modes-laguerre-gauss--champ",
+    "conditions": "Même famille en $\\cos\\ell\\theta$, au col. Le signe change d’un pétale à l’autre et à chaque cercle noir. Luminosité : module à la puissance 0,8."
+   },
+   {
+    "nom": "Phase",
+    "fichier": "modes-laguerre-gauss--phase",
+    "conditions": "Famille en $\\e^{\\ii\\ell\\theta}$ : plus de pétales, des anneaux. La phase fait $\\ell$ tours autour de l’axe : 0, 1, 2 puis 4 fois le cycle des couleurs. Au centre, la phase n’existe pas et la lumière s’annule."
+   }
+  ],
+  "texte": "Les modes d’une cavité laser à symétrie ronde. Vers la droite, le champ change de signe 0, 2, 4 puis 8 fois en un tour ; vers le haut, on ajoute un cercle noir, puis deux. Tout faisceau s’écrit comme une somme de tels motifs.",
   "conditions": "Indices $\\ell=0,1,2,4$ et $p=0,1,2$, famille en $\\cos\\ell\\theta$, même rayon $w$. Module du champ, chaque vignette rapportée à son maximum.",
   "fiche": "gaussien-laguerre",
   "alt": "Douze motifs en pétales et en anneaux, de plus en plus découpés vers la droite et vers le haut.",
@@ -565,19 +534,6 @@
    "lien": "",
    "modification": ""
   },
-  "vue": "Module",
-  "vues": [
-   {
-    "nom": "Champ",
-    "fichier": "modes-laguerre-gauss--champ",
-    "conditions": "Même famille en $\\cos\\ell\\theta$, au col. Le signe change d'un pétale à l'autre et à chaque cercle noir. Luminosité : module à la puissance 0,8."
-   },
-   {
-    "nom": "Phase",
-    "fichier": "modes-laguerre-gauss--phase",
-    "conditions": "Famille en $\\e^{\\ii\\ell\\theta}$ : plus de pétales, des anneaux. La phase fait $\\ell$ tours autour de l'axe : 0, 1, 2 puis 4 fois le cycle des couleurs. Au centre, la phase n'existe pas et la lumière s'annule."
-   }
-  ],
   "refaire": {
    "equations": [
     "u_{p\\ell}=\\left(\\frac{\\sqrt2\\,r}{w}\\right)^{\\!\\ell}L_p^{\\ell}\\!\\left(\\frac{2r^2}{w^2}\\right)\\e^{-r^2/w^2}\\,g(\\theta)",
@@ -590,10 +546,10 @@
   "id": "tourbillon-optique",
   "theme": "Optique",
   "titre": "Tourbillon de lumière",
-  "texte": "Un faisceau dont la phase fait trois tours autour de l'axe : son centre est noir. On la révèle en ajoutant une autre onde. Avec une onde plane inclinée, à gauche, trois franges de plus en haut qu'en bas. Avec une onde sphérique, à droite, une spirale à trois bras.",
-  "conditions": "Mode de Laguerre-Gauss $\\ell=3$, $p=0$. Éclairement à la puissance 0,8.",
+  "texte": "Un faisceau dont la phase fait trois tours autour de l’axe : son centre est noir quand il est seul. Ajoutée à une onde sphérique, la phase se voit : une spirale à trois bras, un par tour. Le nombre de bras se lit d’un coup d’œil, leur sens donne celui de la torsion.",
+  "conditions": "Mode de Laguerre-Gauss $\\ell=3$, $p=0$, et onde sphérique plus large. Éclairement à la puissance 0,8.",
   "fiche": "gaussien-laguerre",
-  "alt": "À gauche, franges verticales en fourche ; à droite, spirale claire à trois bras.",
+  "alt": "Spirale claire à trois bras.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -604,19 +560,32 @@
   "refaire": {
    "equations": [
     "\\begin{aligned}E&=\\frac{r^3\\,\\e^{-r^2}\\,\\e^{3\\ii\\theta}}{\\max(r^3\\,\\e^{-r^2})}\\\\ g&=0{,}9\\;\\e^{-(r/2{,}4)^2}\\end{aligned}",
-    "\\begin{aligned}I_{\\text{gauche}}&=\\abs{E+g\\,\\e^{17\\,\\ii x}}^2\\\\ I_{\\text{droite}}&=\\abs{E+g\\,\\e^{4{,}2\\,\\ii r^2}}^2\\end{aligned}"
+    "I=\\abs{E+g\\,\\e^{4{,}2\\,\\ii r^2}}^2"
    ],
-   "texte": "Longueurs rapportées au rayon $w$ du faisceau ; $r,\\theta$ : coordonnées polaires de $(x,y)$. Deux vignettes de 537 × 620 points, 4,4 × 5,1. Palette magma, $I^{0{,}8}$, saturée à $I=2{,}6$."
+   "texte": "Longueurs rapportées au rayon $w$ du faisceau ; $r,\\theta$ : coordonnées polaires de $(x,y)$. Image de 5,6 × 5,6, 1080 × 1080 points. Palette magma, $I^{0{,}8}$, saturée à $I=2{,}6$."
   }
  },
  {
   "id": "modes-lp-fibre",
   "theme": "Optique",
-  "titre": "Les neuf modes d'une fibre",
-  "texte": "La lumière ne remplit pas une fibre n'importe comment : elle y prend l'une de ces formes, les modes. Leur nombre dépend de $V=\\frac{2\\pi a}{\\lambda_0}\\,\\mathrm{ON}$. Ici neuf ; au-dessous de 2,405, un seul, comme dans les fibres des télécoms.",
-  "conditions": "Fibre à saut d'indice, $V=7{,}5$, modes LP rangés par constante de propagation décroissante. Éclairement à la puissance 0,75, chaque vignette rapportée à son maximum ; cercle fin : bord du cœur.",
+  "titre": "Les neuf modes d’une fibre",
+  "vue": "Éclairement",
+  "vues": [
+   {
+    "nom": "Champ",
+    "fichier": "modes-lp-fibre--champ",
+    "conditions": "Mêmes modes, famille en $\\cos\\ell\\theta$. Le lobe le plus proche de l’axe, à droite, est pris positif. Luminosité : module à la puissance 0,8."
+   },
+   {
+    "nom": "Phase",
+    "fichier": "modes-lp-fibre--phase",
+    "conditions": "Mêmes modes, famille en $\\e^{\\ii\\ell\\theta}$ : les deux orientations d’un mode en quadrature. Pour $\\ell=0$, la phase ne vaut que 0 ou $\\pi$."
+   }
+  ],
+  "texte": "La lumière ne remplit pas une fibre n’importe comment : elle y prend l’une de ces formes, les modes. Leur nombre dépend de $V=\\frac{2\\pi a}{\\lambda_0}\\,\\mathrm{ON}$. Ici neuf ; au-dessous de 2,405, un seul, comme dans les fibres des télécoms.",
+  "conditions": "Fibre à saut d’indice, $V=7{,}5$, modes LP rangés par constante de propagation décroissante. Éclairement à la puissance 0,75, chaque vignette rapportée à son maximum.",
   "fiche": "fibre-modes-lp",
-  "alt": "Neuf motifs dans des cercles : une tache, des lobes, des anneaux.",
+  "alt": "Neuf motifs sur fond noir : une tache, des lobes, des anneaux.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -624,25 +593,12 @@
    "lien": "",
    "modification": ""
   },
-  "vue": "Éclairement",
-  "vues": [
-   {
-    "nom": "Champ",
-    "fichier": "modes-lp-fibre--champ",
-    "conditions": "Mêmes modes, famille en $\\cos\\ell\\theta$. Le lobe le plus proche de l'axe, à droite, est pris positif. Luminosité : module à la puissance 0,8."
-   },
-   {
-    "nom": "Phase",
-    "fichier": "modes-lp-fibre--phase",
-    "conditions": "Mêmes modes, famille en $\\e^{\\ii\\ell\\theta}$ : les deux orientations d'un mode en quadrature. Pour $\\ell=0$, la phase ne vaut que 0 ou $\\pi$."
-   }
-  ],
   "refaire": {
    "equations": [
     "u=\\begin{cases}J_\\ell(Ur/a)\\,g(\\theta)&r<a\\\\[2pt] \\dfrac{J_\\ell(U)}{K_\\ell(W)}\\,K_\\ell(Wr/a)\\,g(\\theta)&r>a\\end{cases}",
     "\\frac{U\\,J_{\\ell+1}(U)}{J_\\ell(U)}=\\frac{W\\,K_{\\ell+1}(W)}{K_\\ell(W)},\\quad U^2+W^2=V^2"
    ],
-   "texte": "$V=7{,}5$ : neuf solutions $U$, rangées de la plus petite à la plus grande. $J$, $K$ : fonctions de Bessel. Case large de $3{,}1\\,a$, 356 × 296 points. Éclairement : $u^2$ à la puissance 0,75, palette « inferno ». Éclairement et champ : $g=\\cos\\ell\\theta$ ; phase : $g=\\e^{\\ii\\ell\\theta}$. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
+   "texte": "$V=7{,}5$ : neuf solutions $U$, rangées de la plus petite à la plus grande. $J$, $K$ : fonctions de Bessel. Case large de $3{,}8\\,a$, 356 × 356 points. Éclairement : $u^2$ à la puissance 0,75, palette « inferno ». Éclairement et champ : $g=\\cos\\ell\\theta$ ; phase : $g=\\e^{\\ii\\ell\\theta}$. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
   }
  },
  {
@@ -673,10 +629,10 @@
   "id": "diffraction-discrete",
   "theme": "Optique",
   "titre": "Une vague dans un réseau de guides",
-  "texte": "Quarante et un guides parallèles ; la lumière entre dans celui du milieu seulement. De voisin en voisin, elle s'étale, mais pas comme dans l'air : le plus fort est aux bords, pas au centre. Dans le guide $n$, l'éclairement suit $J_n(2\\kappa z)^2$.",
-  "conditions": "Guides de 5 µm au pas de 11 µm, écart d'indice 0,0015, 1 µm. Longueur 15 mm, 37 guides montrés. Éclairement à la puissance 0,5, saturé au départ.",
+  "texte": "Quarante et un guides parallèles ; la lumière entre dans celui du milieu seulement. De voisin en voisin, elle s’étale, mais pas comme dans l’air : le plus fort est aux bords, pas au centre. Dans le guide $n$, l’éclairement suit $J_n(2\\kappa z)^2$.",
+  "conditions": "Guides de 5 µm au pas de 11 µm, écart d’indice 0,0015, 1 µm. Longueur 15 mm, 37 guides montrés. Éclairement à la puissance 0,5, saturé au départ.",
   "fiche": "onl-ondes-couplees",
-  "alt": "Éventail de lignes claires qui s'ouvre depuis la gauche, plus vif sur ses deux bords.",
+  "alt": "Éventail de lignes claires qui s’ouvre depuis la gauche, plus vif sur ses deux bords.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -696,7 +652,7 @@
   "id": "oscillations-de-bloch-lumiere",
   "theme": "Optique",
   "titre": "Oscillations de Bloch",
-  "texte": "Des guides de verre parallèles, dont l'indice monte un peu de l'un au suivant. Le faisceau devrait dévier toujours du même côté : il fait demi-tour, et oscille. Un électron dans un cristal soumis à un champ électrique ferait de même, si aucun choc ne l'arrêtait.",
+  "texte": "Des guides de verre parallèles, dont l’indice monte un peu de l’un au suivant. Le faisceau devrait dévier toujours du même côté : il fait demi-tour, et oscille. Un électron dans un cristal soumis à un champ électrique ferait de même, si aucun choc ne l’arrêtait.",
   "conditions": "41 guides au pas de 11 µm, indice croissant vers le haut de $3{,}6\\cdot10^{-5}$ par guide, 1 µm. Longueur 85 mm, période 28 mm. Éclairement à la puissance 0,6.",
   "fiche": "solide-oscillations-bloch",
   "alt": "Ruban de lignes claires qui ondule trois fois de gauche à droite.",
@@ -713,17 +669,17 @@
     "\\begin{aligned}\\Delta n&=\\delta\\sum_{n=-20}^{20}g(x-np)+\\eta\\,\\frac xp\\\\ g(u)&=\\tfrac12\\left[\\th\\frac{u+\\frac c2}{s}-\\th\\frac{u-\\frac c2}{s}\\right]\\end{aligned}",
     "E(x,0)=\\sum_n\\e^{-\\left(\\frac{n+6}3\\right)^2}\\,E_0(x-np)"
    ],
-   "texte": "$\\lambda_0=1$ µm, $k_0=\\frac{2\\pi}{\\lambda_0}$, $n_0=1{,}45$, $\\delta=0{,}0015$, $\\eta=3{,}6\\cdot10^{-5}$, $c=5$ µm, $s=0{,}5$ µm, $p=11$ µm. $E_0$ : mode fondamental d'un guide seul, par différences finies. Pas fractionnés de Fourier : 1024 points sur 517 µm, bords absorbants, 34 560 pas sur 85 mm. Contrôle : période $\\frac{\\lambda_0}\\eta=27{,}8$ mm. Palette inferno, $\\abs E^2$ à la puissance 0,6, 363 µm de haut."
+   "texte": "$\\lambda_0=1$ µm, $k_0=\\frac{2\\pi}{\\lambda_0}$, $n_0=1{,}45$, $\\delta=0{,}0015$, $\\eta=3{,}6\\cdot10^{-5}$, $c=5$ µm, $s=0{,}5$ µm, $p=11$ µm. $E_0$ : mode fondamental d’un guide seul, par différences finies. Pas fractionnés de Fourier : 1024 points sur 517 µm, bords absorbants, 34 560 pas sur 85 mm. Contrôle : période $\\frac{\\lambda_0}\\eta=27{,}8$ mm. Palette inferno, $\\abs E^2$ à la puissance 0,6, 363 µm de haut."
   }
  },
  {
   "id": "double-prisme-tunnel",
   "theme": "Optique",
-  "titre": "Passer là où c'est interdit",
-  "texte": "Un faisceau dans le verre arrive sur une lame d'air à 45° : réflexion totale. Mais l'air n'a qu'un tiers de longueur d'onde d'épaisseur, et un second verre l'attend : 38 % de la lumière traverse. Même loi que l'effet tunnel : plus épais, l'exponentielle éteint tout.",
-  "conditions": "Indice 1,5, lame d'air de $0{,}32\\,\\lambda_0$, champ électrique perpendiculaire à l'image, 36 longueurs d'onde de large. Carré du champ à un instant, à la puissance 0,62.",
+  "titre": "Passer là où c’est interdit",
+  "texte": "Un faisceau dans le verre arrive sur une lame d’air à 45° : réflexion totale. Mais l’air n’a qu’un tiers de longueur d’onde d’épaisseur, et un second verre l’attend : 38 % de la lumière traverse. Même loi que l’effet tunnel : plus épais, l’exponentielle éteint tout.",
+  "conditions": "Indice 1,5, lame d’air de $0{,}32\\,\\lambda_0$, champ électrique perpendiculaire à l’image, 36 longueurs d’onde de large. Carré du champ à un instant, à la puissance 0,62.",
   "fiche": "onde-em-reflexion-frustree",
-  "alt": "Faisceau strié venu d'en bas à gauche, qui se partage en un faisceau réfléchi et un faisceau transmis.",
+  "alt": "Faisceau strié venu d’en bas à gauche, qui se partage en un faisceau réfléchi et un faisceau transmis.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -737,15 +693,15 @@
     "\\begin{aligned}\\rho&=\\frac{r\\,(1-q^2)}{1-r^2q^2},\\quad\\tau=\\frac{(1-r^2)\\,q}{1-r^2q^2}\\\\ g&=\\frac{1+r}{1-r^2q^2}\\\\ r&=\\frac{k_z-k_g}{k_z+k_g},\\quad q=\\e^{\\ii k_ge}\\end{aligned}",
     "\\begin{aligned}k_z&=\\sqrt{n^2k_0^2-k_x^2},\\quad k_g=\\sqrt{k_0^2-k_x^2}\\\\ a&=\\e^{-\\frac{w^2(k_x-k_z)^2}8}\\left(1+\\frac{k_x}{k_z}\\right)\\end{aligned}"
    ],
-   "texte": "Longueurs en $\\lambda_0$ : $k_0=2\\pi$, $e=0{,}32$, $w=3{,}2$ ; $n=1{,}5$. $k_g$ imaginaire : onde évanescente. Lame d'air : $0<y<e$. $k_x$ à $\\pm1{,}56$ de $nk_0\\sin45^\\circ$, Gauss-Legendre, 1200 nœuds. Fenêtre 36 × 24, 1080 × 720 points. Palette inferno, $(\\operatorname{Re}E)^2$ à la puissance 0,62, saturée à 62 % du maximum de $\\abs E^2$."
+   "texte": "Longueurs en $\\lambda_0$ : $k_0=2\\pi$, $e=0{,}32$, $w=3{,}2$ ; $n=1{,}5$. $k_g$ imaginaire : onde évanescente. Lame d’air : $0<y<e$. $k_x$ à $\\pm1{,}56$ de $nk_0\\sin45^\\circ$, Gauss-Legendre, 1200 nœuds. Fenêtre 36 × 24, 1080 × 720 points. Palette inferno, $(\\operatorname{Re}E)^2$ à la puissance 0,62, saturée à 62 % du maximum de $\\abs E^2$."
   }
  },
  {
   "id": "anneau-resonant",
   "theme": "Optique",
   "titre": "Anneau résonant",
-  "texte": "La lumière entre en bas à gauche. À la bonne longueur d'onde, un tour de l'anneau fait un nombre entier de longueurs d'onde : elle s'y accumule, puis ressort par le guide du haut. Presque rien ne continue tout droit. C'est un filtre, large de 9 µm.",
-  "conditions": "Guides d'indice 2 dans l'air, larges de 0,46 µm, anneau de rayon 4,2 µm, vers 1,53 µm, équation de Helmholtz à deux dimensions. Éclairement à la puissance 0,5.",
+  "texte": "La lumière entre en bas à gauche. À la bonne longueur d’onde, un tour de l’anneau fait un nombre entier de longueurs d’onde : elle s’y accumule, puis ressort par le guide du haut. Presque rien ne continue tout droit. C’est un filtre, large de 9 µm.",
+  "conditions": "Guides d’indice 2 dans l’air, larges de 0,46 µm, anneau de rayon 4,2 µm, vers 1,53 µm, équation de Helmholtz à deux dimensions. Éclairement à la puissance 0,5.",
   "fiche": "cavite-frequences",
   "alt": "Anneau très lumineux entre deux guides horizontaux éclairés seulement à gauche.",
   "source": {
@@ -760,15 +716,15 @@
     "\\frac{\\dpar^2E}{\\dpar x^2}+\\frac{\\dpar^2E}{\\dpar y^2}+\\frac{4\\pi^2}{\\lambda_0^2}\\,n^2\\,E=s",
     "n=\\begin{cases}2&\\abs{\\sqrt{x^2+y^2}-R}<\\frac c2\\\\ 2&\\abs{\\abs y-y_g}<\\frac c2\\\\ 1&\\text{ailleurs}\\end{cases}"
    ],
-   "texte": "$E$ perpendiculaire à l'image ; $\\lambda_0=1{,}5265$ µm ; $R=4{,}2$ µm, $c=0{,}46$ µm, $y_g=4{,}86$ µm, soit un écart de 0,2 µm. $s$ : profil du mode du guide du bas, sur une colonne, près du bord gauche. Différences finies à 5 points, maille 0,036 µm, 517 × 356 points, 16 mailles absorbantes au bord, système creux résolu directement. Fenêtre 18,6 × 12,8 µm. Palette inferno, $\\abs E^2$ à la puissance 0,5."
+   "texte": "$E$ perpendiculaire à l’image ; $\\lambda_0=1{,}5265$ µm ; $R=4{,}2$ µm, $c=0{,}46$ µm, $y_g=4{,}86$ µm, soit un écart de 0,2 µm. $s$ : profil du mode du guide du bas, sur une colonne, près du bord gauche. Différences finies à 5 points, maille 0,036 µm, 517 × 356 points, 16 mailles absorbantes au bord, système creux résolu directement. Fenêtre 18,6 × 12,8 µm. Palette inferno, $\\abs E^2$ à la puissance 0,5."
   }
  },
  {
   "id": "cristal-photonique",
   "theme": "Optique",
   "titre": "Tourner à angle droit",
-  "texte": "Des piliers régulièrement espacés réfléchissent toute une bande de longueurs d'onde : la lumière n'entre pas. Une rangée ôtée devient un couloir, qui peut tourner à angle droit : 97 % de la lumière passe le virage. Dans une fibre, un tel coude la perdrait.",
-  "conditions": "Piliers d'indice 3,4 et de rayon $0{,}18\\,a$, réseau carré de pas $a=0{,}38\\,\\lambda_0$, champ parallèle aux piliers, calcul à deux dimensions. Carré du champ à un instant, à la puissance 0,55.",
+  "texte": "Des piliers régulièrement espacés réfléchissent toute une bande de longueurs d’onde : la lumière n’entre pas. Une rangée ôtée devient un couloir, qui peut tourner à angle droit : 97 % de la lumière passe le virage. Dans une fibre, un tel coude la perdrait.",
+  "conditions": "Piliers d’indice 3,4 et de rayon $0{,}18\\,a$, réseau carré de pas $a=0{,}38\\,\\lambda_0$, champ parallèle aux piliers, calcul à deux dimensions. Carré du champ à un instant, à la puissance 0,55.",
   "fiche": "onde-em-bragg",
   "alt": "Taches lumineuses alignées qui suivent un couloir horizontal puis vertical entre des points gris.",
   "source": {
@@ -783,7 +739,7 @@
     "\\frac{\\dpar^2E}{\\dpar x^2}+\\frac{\\dpar^2E}{\\dpar y^2}+\\frac{4\\pi^2}{\\lambda_0^2}\\,n^2\\,E=s",
     "n=\\begin{cases}3{,}4&r<0{,}18\\,a\\\\ 1&\\text{ailleurs}\\end{cases}"
    ],
-   "texte": "$a=0{,}38\\,\\lambda_0$ ; $E$ parallèle aux piliers. $r$ : distance à l'axe du pilier, un par maille, 23 × 15 mailles ; ôtés : rangée 12 depuis le haut, colonnes 1 à 16, et colonne 16, rangées 1 à 12. $s=\\cos\\frac{\\pi y}a$ à $1{,}5\\,a$ du bord gauche, $y$ compté du milieu du couloir. Différences finies, 22 points par $a$, bord absorbant d'une maille, rogné. Palette inferno, $(\\operatorname{Re}E)^2$ à la puissance 0,55."
+   "texte": "$a=0{,}38\\,\\lambda_0$ ; $E$ parallèle aux piliers. $r$ : distance à l’axe du pilier, un par maille, 23 × 15 mailles ; ôtés : rangée 12 depuis le haut, colonnes 1 à 16, et colonne 16, rangées 1 à 12. $s=\\cos\\frac{\\pi y}a$ à $1{,}5\\,a$ du bord gauche, $y$ compté du milieu du couloir. Différences finies, 22 points par $a$, bord absorbant d’une maille, rogné. Palette inferno, $(\\operatorname{Re}E)^2$ à la puissance 0,55."
   }
  },
  {
@@ -812,9 +768,9 @@
  {
   "id": "soliton-ordre-trois",
   "theme": "Optique",
-  "titre": "Soliton d'ordre trois",
-  "texte": "Une impulsion neuf fois plus puissante qu'un soliton, le long d'une fibre. L'effet Kerr la comprime en un pic, elle se coupe en deux, se recomprime, et retrouve sa forme de départ. Sur une période $z_0=\\frac\\pi2\\,L_D$, exactement.",
-  "conditions": "Équation de Schrödinger non linéaire, entrée $3/\\ch(T/T_0)$. Une période vers la droite, temps de $-2{,}6\\,T_0$ à $2{,}6\\,T_0$. Puissance à l'exposant 0,42.",
+  "titre": "Soliton d’ordre trois",
+  "texte": "Une impulsion neuf fois plus puissante qu’un soliton, le long d’une fibre. L’effet Kerr la comprime en un pic, elle se coupe en deux, se recomprime, et retrouve sa forme de départ. Sur une période $z_0=\\frac\\pi2\\,L_D$, exactement.",
+  "conditions": "Équation de Schrödinger non linéaire, entrée $3/\\ch(T/T_0)$. Une période vers la droite, temps de $-2{,}6\\,T_0$ à $2{,}6\\,T_0$. Puissance à l’exposant 0,75.",
   "fiche": "nls-soliton-ordre",
   "alt": "Motif symétrique : deux pics très clairs, et entre eux deux bandes claires séparées.",
   "source": {
@@ -829,15 +785,15 @@
     "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}+\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
     "A(0,\\tau)=\\frac{3}{\\ch\\tau}"
    ],
-   "texte": "$\\xi=\\frac z{L_D}$, $\\tau=\\frac T{T_0}$ ; $L_D$ : longueur de dispersion, $T_0$ : durée à l'entrée. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 2048 instants sur 24, 14 400 pas de $\\xi=0$ à $\\frac\\pi2$. Contrôle : l'entrée est retrouvée au bout. $\\xi$ vers la droite, $\\tau$ de −2,6 à 2,6 en hauteur, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,42."
+   "texte": "$\\xi=\\frac z{L_D}$, $\\tau=\\frac T{T_0}$ ; $L_D$ : longueur de dispersion, $T_0$ : durée à l’entrée. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 2048 instants sur 24, 14 400 pas de $\\xi=0$ à $\\frac\\pi2$. Contrôle : l’entrée est retrouvée au bout. $\\xi$ vers la droite, $\\tau$ de −2,6 à 2,6 en hauteur, 1080 × 720 points. Palette « orchidée », $\\abs A^2$ à la puissance 0,75."
   }
  },
  {
   "id": "collision-de-solitons",
   "theme": "Optique",
   "titre": "Trois solitons se croisent",
-  "texte": "Trois impulsions de vitesses différentes dans une même fibre, distance vers la droite. Au croisement elles interfèrent. Puis chacune ressort avec sa forme et sa vitesse, seulement décalée : c'est ce qui définit un soliton, et une onde ordinaire ne le fait pas.",
-  "conditions": "Équation de Schrödinger non linéaire, amplitudes 1,5, 1,1 et 0,8. Douze longueurs de dispersion vers la droite, 30 durées $T_0$ en hauteur. Puissance à l'exposant 0,5.",
+  "texte": "Trois impulsions de vitesses différentes dans une même fibre, distance vers la droite. Au croisement elles interfèrent. Puis chacune ressort avec sa forme et sa vitesse, seulement décalée : c’est ce qui définit un soliton, et une onde ordinaire ne le fait pas.",
+  "conditions": "Équation de Schrödinger non linéaire, amplitudes 1,5, 1,1 et 0,8. Douze longueurs de dispersion vers la droite, 30 durées $T_0$ en hauteur. Puissance à l’exposant 0,5.",
   "fiche": "nls-soliton",
   "alt": "Trois traînées lumineuses qui se croisent au centre et repartent.",
   "source": {
@@ -859,10 +815,10 @@
   "id": "choc-optique",
   "theme": "Optique",
   "titre": "Déferlement",
-  "texte": "Une impulsion forte sur un fond continu, en dispersion normale. L'effet Kerr et la dispersion poussent les flancs vers l'extérieur ; ils se raidissent comme une vague, mais au lieu de se briser, ils se découpent en ondulations. Le même choc existe dans l'eau et les atomes froids.",
-  "conditions": "Équation de Schrödinger non linéaire, dispersion normale, entrée $1+3\\,\\e^{-T^2/9}$. Distance de 0 à 5 vers la droite, temps sur 44, unités réduites. Puissance à l'exposant 0,5.",
+  "texte": "Une impulsion forte sur un fond continu, en dispersion normale. L’effet Kerr et la dispersion poussent les flancs vers l’extérieur ; ils se raidissent comme une vague, mais au lieu de se briser, ils se découpent en ondulations. Le même choc existe dans l’eau et les atomes froids.",
+  "conditions": "Équation de Schrödinger non linéaire, dispersion normale, entrée $1+3\\,\\e^{-T^2/9}$. Distance de 0 à 5 vers la droite, temps sur 44, unités réduites. Dessiné : ce que la puissance a de plus que le fond, à l’exposant 0,5 ; noir : autant ou moins.",
   "fiche": "nls-automodulation",
-  "alt": "Tache claire à gauche qui s'ouvre en éventail bordé de fines stries.",
+  "alt": "Tache claire à gauche qui s’ouvre en éventail bordé de fines stries.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -875,17 +831,17 @@
     "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}-\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
     "A(0,\\tau)=1+3\\,\\e^{-\\tau^2/9}"
    ],
-   "texte": "Unités réduites, signe moins : dispersion normale. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 4096 instants sur 90, 6480 pas de $\\xi=0$ à 5. $\\xi$ vers la droite, $\\tau$ de −22 à 22 en hauteur, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,5."
+   "texte": "Unités réduites, signe moins : dispersion normale. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 4096 instants sur 90, 6480 pas de $\\xi=0$ à 5. $\\xi$ vers la droite, $\\tau$ de −22 à 22 en hauteur, 1080 × 720 points. Palette « feu », $\\abs A^2-1$, coupé à 0, à la puissance 0,5."
   }
  },
  {
   "id": "instabilite-de-modulation",
   "theme": "Optique",
   "titre": "Une onde continue se brise",
-  "texte": "À gauche, une lumière constante, avec un bruit cent mille fois plus faible. En dispersion anormale, l'effet Kerr amplifie ce bruit : vers huit longueurs non linéaires, l'onde se casse en impulsions, jusqu'à dix fois plus puissantes que l'entrée.",
-  "conditions": "Équation de Schrödinger non linéaire. Distance de 0 à 24 $L_{NL}$ vers la droite, temps en hauteur. Puissance à l'exposant 0,6.",
+  "texte": "À gauche, une lumière constante, en noir, avec un bruit cent mille fois plus faible. En dispersion anormale, l’effet Kerr amplifie ce bruit : vers huit longueurs non linéaires, l’onde se casse en impulsions, jusqu’à dix fois plus puissantes que l’entrée.",
+  "conditions": "Équation de Schrödinger non linéaire. Distance de 0 à 24 $L_{NL}$ vers la droite, temps en hauteur. Dessiné : ce que la puissance a de plus que l’onde d’entrée, à l’exposant 0,45 ; noir : autant ou moins.",
   "fiche": "nls-instabilite",
-  "alt": "Fond violet uniforme à gauche, puis lignes brillantes irrégulières.",
+  "alt": "Fond noir à gauche, puis lignes brillantes irrégulières.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -898,17 +854,17 @@
     "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}+\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
     "A(0,\\tau)=1+b(\\tau),\\quad\\langle\\abs b^2\\rangle=10^{-5}"
    ],
-   "texte": "$\\xi=\\frac z{L_{NL}}$, $L_{NL}$ : longueur non linéaire ; $b$ : bruit gaussien complexe, tiré sur les 199 premières fréquences de chaque signe, sauf zéro. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 1024 instants sur 60, périodique, 8640 pas de $\\xi=0$ à 24. $\\xi$ vers la droite, $\\tau$ sur 60 en hauteur, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,6."
+   "texte": "$\\xi=\\frac z{L_{NL}}$, $L_{NL}$ : longueur non linéaire ; $b$ : bruit gaussien complexe, tiré sur les 199 premières fréquences de chaque signe, sauf zéro. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 1024 instants sur 60, périodique, 8640 pas de $\\xi=0$ à 24. $\\xi$ vers la droite, $\\tau$ sur 60 en hauteur, 1080 × 720 points. Palette « glace », $\\abs A^2-1$, coupé à 0, à la puissance 0,45."
   }
  },
  {
   "id": "supercontinuum",
   "theme": "Optique",
-  "titre": "Naissance d'une lumière blanche",
-  "texte": "Une impulsion infrarouge de 50 fs entre, en haut, dans une fibre à trous. En moins d'un centimètre elle éclate en solitons et en ondes dispersives ; au bout de 15 cm, en bas, elle couvre plus d'une octave, du bleu-vert à l'infrarouge. C'est ainsi qu'on fait un laser blanc.",
-  "conditions": "835 nm, 10 kW, équation généralisée, paramètres publiés par Dudley, Genty et Coen (2006). Longueur d'onde de 440 à 1300 nm vers la droite, distance de 0 à 15 cm vers le bas, 42 dB.",
+  "titre": "Naissance d’une lumière blanche",
+  "texte": "Une impulsion infrarouge de 50 fs entre, en haut, dans une fibre à trous. En moins d’un centimètre elle éclate en solitons et en ondes dispersives ; au bout de 15 cm, en bas, elle couvre plus d’une octave, du bleu-vert à l’infrarouge. C’est ainsi qu’on fait un laser blanc.",
+  "conditions": "835 nm, 10 kW, équation généralisée, paramètres publiés par Dudley, Genty et Coen (2006). Longueur d’onde de 440 à 1300 nm vers la droite, distance de 0 à 15 cm vers le bas, 42 dB.",
   "fiche": "nls-generalisee",
-  "alt": "Spectre étroit en haut, qui s'élargit brusquement en nombreuses bandes verticales.",
+  "alt": "Spectre étroit en haut, qui s’élargit brusquement en nombreuses bandes verticales.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -928,8 +884,8 @@
   "id": "spectrogramme-supercontinuum",
   "theme": "Optique",
   "titre": "Quand arrive chaque couleur",
-  "texte": "Une impulsion de 50 fs, élargie par une fibre à trous : instant d'arrivée vers la droite, longueur d'onde vers le bas. L'infrarouge et le bleu-vert arrivent les derniers, d'où ce V couché. En bas à droite, un soliton parti vers le rouge ; tout en haut, au même instant, le bleu-vert qu'il a piégé.",
-  "conditions": "835 nm, 10 kW, 15 cm de fibre, équation généralisée, paramètres publiés par Dudley, Genty et Coen (2006). Fenêtre glissante de 60 fs. Retard de −0,6 à 4,6 ps vers la droite, longueur d'onde de 440 nm en haut à 1300 nm en bas, 45 dB.",
+  "texte": "Une impulsion de 50 fs, élargie par une fibre à trous : instant d’arrivée vers la droite, longueur d’onde vers le bas. L’infrarouge et le bleu-vert arrivent les derniers, d’où ce V couché. En bas à droite, un soliton parti vers le rouge ; tout en haut, au même instant, le bleu-vert qu’il a piégé.",
+  "conditions": "835 nm, 10 kW, 15 cm de fibre, équation généralisée, paramètres publiés par Dudley, Genty et Coen (2006). Fenêtre glissante de 60 fs. Retard de −0,6 à 4,6 ps vers la droite, longueur d’onde de 440 nm en haut à 1300 nm en bas, 45 dB.",
   "fiche": "nls-soliton-raman",
   "alt": "Courbe claire en V couché sur fond noir, avec une tache vive isolée en bas à droite.",
   "source": {
@@ -976,10 +932,10 @@
   "id": "anneaux-fabry-perot-sodium",
   "theme": "Optique",
   "titre": "Le doublet du sodium",
-  "texte": "La lumière jaune d'une lampe au sodium après deux miroirs parallèles. Seuls passent les angles où $2e\\cos\\theta=p\\,\\lambda_0$, d'où ces anneaux fins. Ils vont par deux : le jaune du sodium est fait de deux raies, à 589,0 et 589,6 nm.",
-  "conditions": "Miroirs distants de 1,1025 mm, réflexion 90 %, champ de 4,4°. Raies à 588,995 et 589,592 nm, dans le rapport 2. Éclairement à la puissance 0,75, saturé vers le blanc.",
+  "texte": "La lumière jaune d’une lampe au sodium après deux miroirs parallèles. Seuls passent les angles où $2e\\cos\\theta=p\\,\\lambda_0$, d’où ces anneaux fins. Ils vont par deux : le jaune du sodium est fait de deux raies, à 589,0 et 589,6 nm.",
+  "conditions": "Miroirs distants de 1,10245 mm, réflexion 90 %, champ de 5,6°. Raies à 588,995 et 589,592 nm, dans le rapport 2. Éclairement à la puissance 1,5, saturé vers le blanc.",
   "fiche": "fabry-perot-anneaux",
-  "alt": "Anneaux orangés très fins, groupés par deux, l'un clair et l'autre plus faible.",
+  "alt": "Anneaux orangés très fins sur fond noir, groupés par deux, l’un clair et l’autre plus faible.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -991,14 +947,14 @@
    "equations": [
     "I=\\sum_{j=1}^2\\frac{a_j}{1+\\frac{4R}{(1-R)^2}\\,\\sin^2\\frac{2\\pi e\\cos\\theta}{\\lambda_j}}"
    ],
-   "texte": "$a_1=1$ à 588,995 nm, $a_2=0{,}5$ à 589,592 nm ; $R=0{,}9$ ; $e=1{,}1025$ mm, air. $\\theta$ : angle à la normale, nul au centre de l'image. Fenêtre 4,4 × 2,9°, 1080 × 720 points. Couleur : celle de 589,2 nm, CIE 1931 vers sRVB ; $I$ × 0,95, à la puissance 0,75."
+   "texte": "$a_1=1$ à 588,995 nm, $a_2=0{,}5$ à 589,592 nm ; $R=0{,}9$ ; $e=1{,}10245$ mm, air. $\\theta$ : angle à la normale, nul au centre de l’image. Fenêtre 5,6 × 3,7°, 1080 × 720 points. Couleur : celle de 589,2 nm, CIE 1931 vers sRVB ; $I$ × 0,95, à la puissance 1,5."
   }
  },
  {
   "id": "diagramme-de-l-oeil",
   "theme": "Optique",
-  "titre": "Diagramme de l'œil",
-  "texte": "Des milliers de morceaux d'un signal de télécoms, superposés. Quatre niveaux, donc deux bits à la fois. Là où les trois yeux s'ouvrent, au milieu, on peut lire le niveau sans erreur ; bruit et gigue les ferment. L'ingénieur juge une liaison à leur ouverture.",
+  "titre": "Diagramme de l’œil",
+  "texte": "Des milliers de morceaux d’un signal de télécoms, superposés. Quatre niveaux, donc deux bits à la fois. Là où les trois yeux s’ouvrent, au milieu, on peut lire le niveau sans erreur ; bruit et gigue les ferment. L’ingénieur juge une liaison à leur ouverture.",
   "conditions": "5200 symboles, impulsions en cosinus surélevé de retombée 0,35, bruit de 2,2 % et gigue de 1,5 % en écart-type. Deux durées de symbole vers la droite. Densité à la puissance 0,55.",
   "fiche": "elec-modulations-numeriques",
   "alt": "Entrelacs de courbes claires qui laissent au centre trois ouvertures sombres superposées.",
@@ -1020,11 +976,11 @@
  {
   "id": "constellation-16-etats",
   "theme": "Optique",
-  "titre": "Seize états de lumière",
-  "texte": "Chaque point est un symbole reçu au bout d'une fibre : amplitude, distance au centre ; phase, angle. Seize taches, donc quatre bits d'un coup. Le bruit des amplificateurs les arrondit ; la phase du laser, qui flotte, étire celles du bord en arc de cercle.",
-  "conditions": "900 000 symboles, rapport signal sur bruit 21 dB, phase de 3,2° en écart-type. Nombre de symboles par point, échelle logarithmique.",
+  "titre": "16-QAM : seize états de lumière",
+  "texte": "Chaque tache réunit des symboles reçus au bout d’une fibre : l’amplitude est la distance au centre, la phase est l’angle. Seize taches, donc quatre bits par symbole. Le bruit des amplificateurs les étale en ronds, tous pareils ; si deux ronds se touchent, le récepteur se trompe.",
+  "conditions": "Modulation 16-QAM, 4 millions de symboles, rapport signal sur bruit 20 dB, bruit gaussien seul, sans bruit de phase. Nombre de symboles par point, échelle logarithmique.",
   "fiche": "elec-modulations-numeriques",
-  "alt": "Seize taches claires en carré, rondes au centre, étirées aux coins.",
+  "alt": "Seize taches rondes et claires, rangées en carré sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -1034,10 +990,236 @@
   },
   "refaire": {
    "equations": [
-    "\\begin{aligned}r&=a\\,\\e^{\\ii\\varphi}+b\\\\ a&=m+\\ii\\,n,\\quad m,n\\in\\{\\pm1,\\pm3\\}\\end{aligned}",
-    "\\frac{\\langle\\abs a^2\\rangle}{\\langle\\abs b^2\\rangle}=10^{2{,}1}"
+    "\\begin{aligned}r&=a+b\\\\ a&=m+\\ii\\,n,\\quad m,n\\in\\{\\pm1,\\pm3\\}\\end{aligned}",
+    "\\frac{\\langle\\abs a^2\\rangle}{\\langle\\abs b^2\\rangle}=10^2"
    ],
-   "texte": "900 000 symboles équiprobables. $\\varphi$ : phase gaussienne, écart-type 3,2° ; $b$ : bruit gaussien complexe, écart-type 0,2 sur chaque axe. Comptés sur 1080 × 900 points, partie réelle de −5,2 à 5,2, imaginaire de −4,3 à 4,3, puis lissés par une gaussienne de 2 points. Palette inferno, $\\log_{10}(1+6N)$, $N$ symboles par point."
+   "texte": "4 millions de symboles équiprobables. $b$ : bruit gaussien complexe, écart-type 0,22 sur chaque axe. Comptés sur 1080 × 900 points, partie réelle de −5,2 à 5,2, imaginaire de −4,3 à 4,3, puis lissés par une gaussienne de 2 points. Palette « orchidée », $\\log_{10}(1+2N)$, $N$ symboles par point."
+  }
+ },
+ {
+  "id": "aberration-defocalisation",
+  "theme": "Optique",
+  "titre": "Une étoile hors foyer",
+  "texte": "Un télescope parfait, mais mal mis au point : l’étoile devient un anneau. Les ondes venues du centre et du bord du miroir n’arrivent plus en phase ; ici elles s’annulent presque au milieu, 44 fois moins éclairé qu’au foyer. Pour un télescope ouvert à F/10, il suffit de 0,4 mm d’écart.",
+  "conditions": "Pupille ronde, un seul polynôme de Zernike, écart-type de l’onde $\\frac{\\lambda_0}{4}$, diffraction à l’infini. Champ de $15\\,\\frac{\\lambda_0}D$. Module du champ à la puissance 1,4.",
+  "fiche": "optique-aberrations",
+  "alt": "Anneau clair à centre sombre, entouré d’anneaux de plus en plus faibles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "Z=\\sqrt3\\,(2\\rho^2-1)"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l’onde, en longueurs d’onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon, $\\rho,\\theta$ ses coordonnées polaires ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −7,5 à 7,5. Pupille de 512 × 512 points, bord adouci sur un point, somme de Fourier directe, 1080 × 1080 points. Palette « feu », $\\abs E^{1{,}4}$, rapporté à son maximum."
+  }
+ },
+ {
+  "id": "aberration-astigmatisme",
+  "theme": "Optique",
+  "titre": "L’astigmatisme d’un miroir",
+  "texte": "Un miroir un peu plus courbé dans un sens que dans l’autre a deux foyers, l’un derrière l’autre. L’étoile y devient un trait, puis un trait perpendiculaire. Entre les deux, à mi-chemin, une croix : c’est elle qu’on voit ici. L’œil astigmate a le même défaut.",
+  "conditions": "Pupille ronde, un seul polynôme de Zernike, écart-type de l’onde $\\frac{\\lambda_0}{4}$, diffraction à l’infini. Champ de $15\\,\\frac{\\lambda_0}D$. Module du champ à la puissance 1,4.",
+  "fiche": "optique-aberrations",
+  "alt": "Tache claire en losange, prolongée par quatre branches en croix.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "Z=\\sqrt6\\,\\rho^2\\cos2\\theta"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l’onde, en longueurs d’onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon, $\\rho,\\theta$ ses coordonnées polaires ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −7,5 à 7,5. Pupille de 512 × 512 points, bord adouci sur un point, somme de Fourier directe, 1080 × 1080 points. Palette « aube », $\\abs E^{1{,}4}$, rapporté à son maximum."
+  }
+ },
+ {
+  "id": "aberration-coma",
+  "theme": "Optique",
+  "titre": "La coma",
+  "texte": "Loin du centre du champ d’un télescope, ou quand ses miroirs sont mal alignés, chaque étoile prend une queue, comme une comète. Chaque couronne du miroir forme un cercle de lumière décalé, d’autant plus grand et plus loin qu’elle est près du bord. Le défaut est ici si faible que la diffraction en fait des arcs.",
+  "conditions": "Pupille ronde, un seul polynôme de Zernike, écart-type de l’onde $\\frac{\\lambda_0}{4}$, diffraction à l’infini. Champ de $15\\,\\frac{\\lambda_0}D$. Module du champ à la puissance 1,4.",
+  "fiche": "optique-aberrations",
+  "alt": "Sur fond noir, une goutte blanche, surmontée d’arcs bleus de plus en plus larges et faibles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "Z=\\sqrt8\\,(3\\rho^3-2\\rho)\\sin\\theta"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l’onde, en longueurs d’onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon, $\\rho,\\theta$ ses coordonnées polaires ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −7,5 à 7,5. Pupille de 512 × 512 points, bord adouci sur un point, somme de Fourier directe, 1080 × 1080 points. Palette « glace », $\\abs E^{1{,}4}$, rapporté à son maximum."
+  }
+ },
+ {
+  "id": "aberration-trefle",
+  "theme": "Optique",
+  "titre": "Un miroir pincé en trois points",
+  "texte": "Un miroir trop serré par ses trois attaches se déforme en trèfle : trois bosses, trois creux. L’étoile devient un triangle à trois branches. On le corrige sans toucher au verre : on desserre les attaches. Le défaut ne vaut ici qu’un quart de longueur d’onde.",
+  "conditions": "Pupille ronde, un seul polynôme de Zernike, écart-type de l’onde $\\frac{\\lambda_0}{4}$, diffraction à l’infini. Champ de $15\\,\\frac{\\lambda_0}D$. Module du champ à la puissance 1,4.",
+  "fiche": "optique-aberrations",
+  "alt": "Triangle clair au centre, prolongé par trois éventails de franges.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "Z=\\sqrt8\\,\\rho^3\\sin3\\theta"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l’onde, en longueurs d’onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon, $\\rho,\\theta$ ses coordonnées polaires ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −7,5 à 7,5. Pupille de 512 × 512 points, bord adouci sur un point, somme de Fourier directe, 1080 × 1080 points. Palette « orchidée », $\\abs E^{1{,}4}$, rapporté à son maximum."
+  }
+ },
+ {
+  "id": "aberration-spherique",
+  "theme": "Optique",
+  "titre": "L’aberration sphérique",
+  "texte": "Un miroir en portion de sphère ne concentre pas au même endroit les rayons du bord et ceux du centre : une partie de la lumière reste en anneaux. C’était le défaut du télescope spatial Hubble en 1990 : bord du miroir trop plat de 2,2 µm, corrigé en 1993 par d’autres miroirs.",
+  "conditions": "Pupille ronde, un seul polynôme de Zernike, écart-type de l’onde $\\frac{\\lambda_0}{4}$, diffraction à l’infini. Champ de $15\\,\\frac{\\lambda_0}D$. Module du champ à la puissance 1,4.",
+  "fiche": "optique-aberrations",
+  "alt": "Point clair entouré d’anneaux réguliers.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "Z=\\sqrt5\\,(6\\rho^4-6\\rho^2+1)"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l’onde, en longueurs d’onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon, $\\rho,\\theta$ ses coordonnées polaires ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −7,5 à 7,5. Pupille de 512 × 512 points, bord adouci sur un point, somme de Fourier directe, 1080 × 1080 points. Palette « lagon », $\\abs E^{1{,}4}$, rapporté à son maximum."
+  }
+ },
+ {
+  "id": "aberration-quatre-feuilles",
+  "theme": "Optique",
+  "titre": "Un miroir pincé en quatre points",
+  "texte": "Quatre bosses et quatre creux au bord du miroir : l’étoile garde un point central, entouré d’un réseau de taches. La première couronne en compte huit, et non quatre : échanger bosses et creux, un huitième de tour, donne la même image.",
+  "conditions": "Pupille ronde, un seul polynôme de Zernike, écart-type de l’onde $\\frac{\\lambda_0}{4}$, diffraction à l’infini. Champ de $15\\,\\frac{\\lambda_0}D$. Module du champ.",
+  "fiche": "optique-aberrations",
+  "alt": "Point clair au centre d’un réseau de taches rondes, de plus en plus faibles.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "Z=\\sqrt{10}\\,\\rho^4\\cos4\\theta"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l’onde, en longueurs d’onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon, $\\rho,\\theta$ ses coordonnées polaires ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −7,5 à 7,5. Pupille de 512 × 512 points, bord adouci sur un point, somme de Fourier directe, 1080 × 1080 points. Palette « cuivre », $\\abs E$, rapporté à son maximum."
+  }
+ },
+ {
+  "id": "fourche-de-franges",
+  "theme": "Optique",
+  "titre": "Une fourche dans les franges",
+  "texte": "Deux ondes planes qui se croisent font des franges droites. Que l’une soit torsadée, sa phase faisant trois tours autour de l’axe, et trois franges de plus partent du centre vers le haut. Compter les dents de la fourche donne le nombre de tours.",
+  "conditions": "Mode de Laguerre-Gauss $\\ell=3$, $p=0$, et onde plane inclinée, de profil gaussien plus large. Éclairement à la puissance 0,8.",
+  "fiche": "gaussien-laguerre",
+  "alt": "Franges presque verticales, plus nombreuses en haut qu’en bas, qui se séparent en fourche au centre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E&=\\frac{r^3\\,\\e^{-r^2}\\,\\e^{3\\ii\\theta}}{\\max(r^3\\,\\e^{-r^2})}\\\\ g&=0{,}9\\;\\e^{-(r/2{,}4)^2}\\end{aligned}",
+    "I=\\abs{E+g\\,\\e^{17\\,\\ii x}}^2"
+   ],
+   "texte": "Longueurs rapportées au rayon $w$ du faisceau ; $r,\\theta$ : coordonnées polaires de $(x,y)$. Image de 5,6 × 5,6, 1080 × 1080 points. Palette magma, $I^{0{,}8}$, saturée à $I=2{,}6$."
+  }
+ },
+ {
+  "id": "marche-de-la-polarisation",
+  "theme": "Optique",
+  "titre": "Une polarisation qui dérive",
+  "texte": "Au bout d’une longue fibre, la polarisation de la lumière dérive au hasard. Chaque point de cette sphère, dite de Poincaré, est un état : circulaire aux pôles, rectiligne sur l’équateur. Partie du pôle nord, elle a fait ici 8 000 pas ; du violet au jaune, le temps passe.",
+  "conditions": "Marche au hasard de même loi dans toutes les directions, sans bruit de mesure. Modèle de Czegledi et al., « Polarization Drift Channel Model for Coherent Fibre-Optic Systems », Scientific Reports, 2016. Méridiens et parallèles tous les 20°.",
+  "fiche": "polarisation-poincare",
+  "alt": "Sphère quadrillée sur fond noir, couverte d’un long trajet en zigzag, violet au départ, jaune à la fin.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\vv s_{k+1}&=\\vv s_k+\\sin2\\varphi\\;\\vv n\\wedge\\vv s_k\\\\ &\\quad+(1-\\cos2\\varphi)\\;\\vv n\\wedge(\\vv n\\wedge\\vv s_k)\\end{aligned}",
+    "\\vv a=\\varphi\\,\\vv n,\\quad a_i\\sim\\mathcal N(0,\\sigma^2)"
+   ],
+   "texte": "$\\vv s=(s_1,s_2,s_3)$ : paramètres de Stokes, norme 1 ; départ $(0,0,1)$. À chaque pas, trois tirages gaussiens $a_i$, $\\sigma^2=1{,}5\\cdot10^{-4}$ : $\\varphi$ est la norme de $\\vv a$, $\\vv n$ sa direction. 8 000 pas, soit la dérive de 2 000 pas de l’article, où $\\sigma^2=6\\cdot10^{-4}$. Trajet dessiné avec ses angles arrondis, moitié cachée atténuée. Vue depuis $(3{,}2\\,;\\,2{,}2\\,;\\,1{,}7)$, en perspective. Palette « feu », selon le temps."
+  }
+ },
+ {
+  "id": "petales-de-lumiere",
+  "theme": "Optique",
+  "titre": "Pétales de lumière",
+  "vue": "10 pétales",
+  "vues": [
+   {
+    "nom": "4 pétales",
+    "fichier": "petales-de-lumiere--l2",
+    "conditions": "Même anneau, $l=\\pm2$ : 4 pétales."
+   },
+   {
+    "nom": "20 pétales",
+    "fichier": "petales-de-lumiere--l10",
+    "conditions": "Même anneau, $l=\\pm10$ : 20 pétales."
+   },
+   {
+    "nom": "40 pétales",
+    "fichier": "petales-de-lumiere--l20",
+    "conditions": "Même anneau, $l=\\pm20$ : 40 pétales."
+   }
+  ],
+  "texte": "Un anneau de 24 µm de large envoie vers le haut deux ondes torsadées en sens contraires. Elles interfèrent et dessinent $2\\abs l$ pétales. L’entier $l$ compte les tours de phase autour de l’axe : cinq ici, donc dix pétales. Une puce peut ainsi choisir la torsion de la lumière.",
+  "conditions": "Lumière à 6 µm au-dessus de l’anneau, $\\lambda_0=1{,}55$ µm, image de 46 µm. Flux d’énergie vers le haut, à la puissance 0,75. Calcul simplifié, des dipôles sur un cercle, d’après l’anneau de Xiyuan Lu et al., Nature Communications, 2023.",
+  "fiche": "gaussien-laguerre",
+  "alt": "Rosace de dix pétales roses et violets striés de franges, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\vv E&=\\sum_j\\frac{\\e^{\\ii kd}}d\\,\\Big[\\Big(1+\\frac\\ii{kd}-\\frac1{k^2d^2}\\Big)\\vv p_j\\\\ &\\quad-\\Big(1+\\frac{3\\ii}{kd}-\\frac3{k^2d^2}\\Big)(\\vv p_j\\cdot\\vv u)\\,\\vv u\\Big]\\end{aligned}",
+    "\\vv H=\\sum_j\\frac{\\e^{\\ii kd}}d\\,\\Big(1+\\frac\\ii{kd}\\Big)\\,\\vv u\\wedge\\vv p_j",
+    "\\begin{aligned}\\vv p_j&=\\cos(l\\varphi_j)\\,(\\cos\\varphi_j,\\sin\\varphi_j,0)\\\\ S_z&=\\Re(\\vv E\\wedge\\vv H^*)_z\\end{aligned}"
+   ],
+   "texte": "1440 dipôles radiaux, angles $\\varphi_j$ réguliers, sur un cercle de rayon 12 µm. $\\vv u$, $d$ : direction et distance du dipôle au point ; $k=\\frac{2\\pi}{\\lambda_0}$, $\\lambda_0=1{,}55$ µm, dans l’air. Plan à 6 µm au-dessus. $S_z=A(r)\\cos^2l\\theta+B(r)\\sin^2l\\theta$ : $A$ et $B$ calculés sur deux demi-droites, 2400 points jusqu’à 36 µm. 1080 × 1080 points. Palette « orchidée », $S_z^{0{,}75}$, chaque vue sur son maximum."
   }
  }
 ]

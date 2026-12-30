@@ -3,10 +3,10 @@
   "id": "ensemble-de-mandelbrot",
   "theme": "Mathématiques",
   "titre": "Ensemble de Mandelbrot",
-  "texte": "En noir, les nombres complexes $c$ pour lesquels la suite $z_{n+1}=z_n^2+c$, partie de 0, reste bornée. Dans le grand cœur, elle se stabilise sur une valeur ; dans le disque à sa gauche, elle finit par osciller entre deux. Au bord, un écart infime change tout.",
-  "conditions": "Centre $-0{,}72$, largeur 3,5 ; 3 000 itérations. Couleur : distance au bord, échelle logarithmique, plus clair quand on s’approche.",
+  "texte": "En couleur, les nombres complexes $c$ pour lesquels la suite $z_{n+1}=z_n^2+c$, partie de 0, reste bornée. Dans le grand cœur, elle se stabilise sur une valeur ; dans le disque à sa gauche, elle finit par osciller entre deux. Les rayons du cœur mènent aux disques : celui à un tiers de tour, aux cycles de trois.",
+  "conditions": "Centre $-0{,}72$, largeur 3,5 ; 3 000 itérations. Teinte : longueur du cycle, de 1, violet, aux grandes valeurs, crème. Clarté : plus forte vers le bord. Traits : module et argument de la dérivée le long du cycle. Noir : la suite s’échappe.",
   "fiche": "complexe-suite-limite",
-  "alt": "Une forme noire en cœur, prolongée à gauche par un disque puis une aiguille, bordée de filaments jaunes sur fond violet.",
+  "alt": "Une forme violette en cœur, quadrillée de cercles et de rayons, prolongée à gauche par un disque rose et une aiguille, bordée d’une dentelle crème sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -17,20 +17,21 @@
   "refaire": {
    "equations": [
     "z_{n+1}=z_n^2+c,\\quad z_0=0",
+    "\\begin{aligned}\\lambda&=\\prod_{k=1}^p2\\,z_k\\\\ z_{k+p}&=z_k\\end{aligned}",
     "z'_{n+1}=2\\,z_n\\,z'_n+1,\\quad z'_0=0",
     "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}"
    ],
-   "texte": "Un $c$ par point, 2 400 × 1 600 points, réduits de moitié ; centre $-0{,}72$, largeur $3{,}5$. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 3 000 itérations. $z'_n$ : dérivée par rapport à $c$ ; elle donne $d$, distance estimée à l’ensemble, à exprimer en points. Clarté $t^{1{,}35}$, avec $t=1-\\frac{\\ln(1+d)}{\\ln6000}$ borné à $[0\\,;1]$ ; palette inferno."
+   "texte": "Un $c$ par point, 2 400 × 1 600 points, réduits de moitié ; centre $-0{,}72$, largeur $3{,}5$. Dehors si $\\abs{z_n}>10^4$ avant 3 000 itérations : noir, sauf un trait crème où $d$ est inférieur à 1 point environ. Dedans : cycle limite, de période $p$, par la méthode de Newton. Teinte $0{,}38+0{,}56\\,(1-\\frac1p)$, clarté $0{,}05+0{,}85\\abs\\lambda^4$. Traits : $\\abs\\lambda$ de $0{,}1$ à $0{,}9$ ; $\\arg\\lambda=\\frac{2\\pi k}q$, $q\\leq7$. Palette : noir, violet, rose, crème."
   }
  },
  {
   "id": "detail-de-mandelbrot",
   "theme": "Mathématiques",
   "titre": "Vallée des hippocampes",
-  "texte": "Un morceau du bord de l’ensemble de Mandelbrot, grossi près de 30 000 fois. Au centre, la tache noire est une copie en miniature de l’ensemble entier : il y en a une infinité. La règle, elle, tient en une ligne : $z_{n+1}=z_n^2+c$.",
-  "conditions": "Centre $-0{,}7436438+0{,}1318259\\,\\ii$, largeur $1{,}2\\cdot10^{-4}$ ; 20 000 itérations. Couleur : distance à l’ensemble, échelle logarithmique.",
+  "texte": "Un hippocampe entier, au bord de l’ensemble de Mandelbrot, grossi près de 250 fois. Sa queue, en haut, s’enroule sans fin ; partout, des hippocampes plus petits. Il tient au grand disque noir, où la suite $z_{n+1}=z_n^2+c$ finit par tourner entre 25 valeurs : autant que de bras à la grande spirale.",
+  "conditions": "Centre $-0{,}7432+0{,}12723\\,\\ii$, largeur $0{,}0142$ ; 10 000 itérations. Clarté : distance à l’ensemble, échelle logarithmique, et lenteur de la fuite, du violet au jaune. Noir : l’ensemble lui-même, et ce qui en est loin.",
   "fiche": "suite-recurrente",
-  "alt": "Des spirales crème, garnies de volutes plus petites, partent d’une minuscule tache noire au centre d’un fond sombre.",
+  "alt": "Un hippocampe violet et orangé, à la queue en spirale, garni de volutes plus petites, tient à un grand disque noir cerné de jaune, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -42,9 +43,10 @@
    "equations": [
     "z_{n+1}=z_n^2+c,\\quad z_0=0",
     "z'_{n+1}=2\\,z_n\\,z'_n+1,\\quad z'_0=0",
-    "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}"
+    "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}",
+    "\\nu=n-\\log_2\\frac{\\ln\\abs{z_n}}{\\ln10^4}"
    ],
-   "texte": "Un $c$ par point, 2 400 × 1 600 points, réduits de moitié ; centre $-0{,}7436438+0{,}1318259\\,\\ii$, largeur $1{,}2\\cdot10^{-4}$. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 20 000 itérations. $d$ : distance estimée à l’ensemble, à exprimer en points. Clarté $t^{1{,}2}$, avec $t=1-\\frac{\\ln(1+d)}{\\ln260}$ borné à $[0\\,;1]$ ; palette du noir au rouge, à l’orange, puis au crème."
+   "texte": "Un $c$ par point, 2 400 × 1 776 points, réduits de moitié ; centre $-0{,}7432+0{,}12723\\,\\ii$, largeur $0{,}0142$. Arrêt au premier $\\abs{z_n}>10^4$ ; noir si rien après 10 000 itérations. $d$ : distance estimée à l’ensemble, en points. Clarté $t^{1{,}9}\\,(0{,}40+0{,}66\\,s)$ ; $t=\\frac{\\ln(90/d)}{\\ln600}$, $s=\\frac14\\big(\\ln\\frac{\\nu}{\\nu_{\\min}}-1\\big)$, bornés à $[0\\,;1]$. Palette : noir, violet, orange, jaune pâle."
   }
  },
  {
@@ -52,9 +54,9 @@
   "theme": "Mathématiques",
   "titre": "Ensemble de Julia",
   "texte": "La suite $z_{n+1}=z_n^2+c$, pour un seul $c$. Clair : tout près des départs d’où elle ne s’échappe jamais, une poussière de points séparés. Le cœur de la grande spirale de gauche est un point fixe répulsif, $z=z^2+c$ : tout s’en éloigne en tournant.",
-  "conditions": "$c=-0{,}7269+0{,}1889\\,\\ii$, largeur 3,24 ; 4 000 itérations. Couleur : surtout la distance à l’ensemble, échelle logarithmique.",
+  "conditions": "$c=-0{,}7269+0{,}1889\\,\\ii$, largeur 3,24 ; 4 000 itérations. Clarté : distance à l’ensemble, échelle logarithmique, et durée avant la fuite.",
   "fiche": "suite-point-fixe-attractif",
-  "alt": "Une dentelle blanche en forme de nuage allongé, faite de spirales de toutes tailles, luit sur un fond bleu nuit.",
+  "alt": "Une dentelle bleu glace et blanche en forme de nuage allongé, faite de spirales de toutes tailles, luit sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -68,17 +70,17 @@
     "z'_{n+1}=2\\,z_n\\,z'_n,\\quad z'_0=1",
     "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}"
    ],
-   "texte": "$z_0$ : le point de l’image ; $c=-0{,}7269+0{,}1889\\,\\ii$. 2 400 × 1 500 points, largeur $3{,}24$, centre 0. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 4 000 itérations. Clarté : $\\frac34\\,t^{1{,}2}+\\frac14\\,s$ ; $t=1-\\frac{\\ln(1+d)}{\\ln500}$ borné à $[0\\,;1]$, $d$ en points ; $s$ : rang du temps d’échappement parmi tous les points, de 0 à 1. Palette du noir au bleu, puis au blanc."
+   "texte": "$z_0$ : le point de l’image ; $c=-0{,}7269+0{,}1889\\,\\ii$. 2 400 × 1 500 points, réduits de moitié ; largeur $3{,}24$, centre 0. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 4 000 itérations. Clarté : $t^{1{,}6}\\,(0{,}12+0{,}92\\,s^{1{,}3})$ ; $t=1-\\frac{\\ln(1+d)}{\\ln500}$ borné à $[0\\,;1]$, $d$ en points ; $s$ : rang du temps de fuite parmi tous les points, de 0 à 1. Palette du noir au bleu, puis au blanc."
   }
  },
  {
   "id": "bassins-de-newton",
   "theme": "Mathématiques",
   "titre": "Trois réponses, une frontière",
-  "texte": "On résout $z^3=1$ par la méthode de Newton. Chaque point est un départ, sa couleur la solution atteinte. Au bord d’une couleur, on trouve toujours les deux autres : là, un écart infime sur le départ change la réponse.",
-  "conditions": "$z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}$, largeur 4,2. Nuance : nombre de pas, de 1 au voisinage des solutions à plus de 11 aux frontières.",
+  "texte": "On résout $z^3=1$ par la méthode de Newton. Chaque point est un départ, sa couleur la solution atteinte : prune, bleu ou vert. Au bord d’une couleur, on trouve toujours les deux autres : là, un écart infime sur le départ change la réponse.",
+  "conditions": "$z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}$, largeur 4,2. Clarté : elle monte près de la frontière et avec le nombre de pas ; noir autour des trois solutions.",
   "fiche": "derivation-newton",
-  "alt": "Trois régions, bleue, orange et crème, séparées par des chapelets de gouttes où les trois couleurs alternent.",
+  "alt": "Trois régions, prune, bleue et verte, noires au loin, séparées par des chapelets de gouttes lumineuses où les trois couleurs alternent.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -89,9 +91,10 @@
   "refaire": {
    "equations": [
     "z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}",
-    "z_n\\to\\e^{2\\ii\\pi k/3},\\quad k=0,\\ 1\\text{ ou }2"
+    "z_n\\to\\e^{2\\ii\\pi k/3},\\quad k=0,\\ 1\\text{ ou }2",
+    "\\nu=n-\\log_2\\ln\\frac1{e_n}"
    ],
-   "texte": "Un départ $z_0$ par point : 2 400 × 1 600 points, largeur $4{,}2$, centre 0. Arrêt à moins de $10^{-3}$ d’une racine, 200 pas au plus. Couleur : $k$ ; 0 bleu foncé, 1 orange, 2 jaune pâle. Nuance : nombre de pas $n$, rendu continu en interpolant le logarithme de l’écart à la racine ; mélange de deux teintes en $\\left(\\frac{n-0{,}5}{11}\\right)^{0{,}7}$, fraction bornée à $[0\\,;1]$."
+   "texte": "Un départ $z_0$ par point : 2 400 × 1 600 points, réduits de moitié, largeur $4{,}2$, centre 0. Arrêt au pas $n$ où l’écart $e_n$ à une racine passe sous $10^{-5}$ ; $\\nu$ : nombre de pas rendu continu. $D$ : distance au bassin voisin. $u=1-\\frac{\\ln(1+D/0{,}05)}{\\ln22}$, 0 au moins. Clarté : $\\big(\\frac{u^2}{u+0{,}08}\\big)^{0{,}55}\\big/\\big(1+(2^{-\\nu}/0{,}3)^{0{,}7}\\big)$. Elle est élevée à la puissance 1,2 pour $k=0$, en prune ; 0,85 pour 1, en bleu ; 0,9 pour 2, en vert. Tout va du noir au blanc."
   }
  },
  {
@@ -99,9 +102,9 @@
   "theme": "Mathématiques",
   "titre": "Le navire en feu",
   "texte": "Presque la règle de Mandelbrot, mais on prend la valeur absolue des deux parties de $z$ avant d’élever au carré. Les bourgeons ronds deviennent coque, mâts et voiles. Michael Michelitsch et Otto Rössler ont publié cette figure en 1992.",
-  "conditions": "$z_{n+1}=(\\abs{\\operatorname{Re}z_n}+\\ii\\,\\abs{\\operatorname{Im}z_n})^2+c$. Centre $-1{,}7615-0{,}0385\\,\\ii$, largeur 0,118, partie imaginaire vers le bas, 10 000 itérations. Couleurs réparties à surfaces égales.",
+  "conditions": "$z_{n+1}=(\\abs{\\operatorname{Re}z_n}+\\ii\\,\\abs{\\operatorname{Im}z_n})^2+c$. Centre $-1{,}7615-0{,}0385\\,\\ii$, largeur 0,118, partie imaginaire vers le bas, 10 000 itérations. Plus clair : fuite plus lente ; noir, la coque : jamais.",
   "fiche": "",
-  "alt": "Un bateau à coque noire et hautes mâtures orange semble flotter sur une mer violette.",
+  "alt": "Un bateau à coque noire et hautes mâtures orange semble flotter sur une mer violette, sous un ciel noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -114,7 +117,7 @@
     "\\begin{aligned}x_{n+1}&=x_n^2-y_n^2+a\\\\ y_{n+1}&=2\\,\\abs{x_n\\,y_n}+b\\end{aligned}",
     "\\mu=n-\\log_2\\frac{\\ln\\abs{z_n}}{\\ln10^4}"
    ],
-   "texte": "$z=x+\\ii y$, $c=a+\\ii b$, $z_0=0$. Un $c$ par point : 2 400 × 1 840 points, centre $-1{,}7615-0{,}0385\\,\\ii$, largeur $0{,}118$, $b$ vers le bas. $n$ : premier indice où $\\abs{z_n}>10^4$ ; $\\mu$ le rend continu. Noir si rien après 10 000 itérations. Couleur : rang $t$ de $\\mu$ parmi les points échappés, de 0 à 1 ; clarté $0{,}04+0{,}96\\,t^{1{,}5}$, palette inferno."
+   "texte": "$z=x+\\ii y$, $c=a+\\ii b$, $z_0=0$. Un $c$ par point : 2 400 × 1 840 points, moyennés 2 × 2, centre $-1{,}7615-0{,}0385\\,\\ii$, largeur $0{,}118$, $b$ vers le bas. $n$ : premier indice où $\\abs{z_n}>10^4$ ; $\\mu$ le rend continu. Noir si rien après 10 000 itérations. Couleur : rang $t$ de $\\mu$ parmi les points échappés, de 0 à 1 ; clarté $t^{2{,}4}$, palette « inferno » : noir pur, violet, orange, jaune pâle."
   }
  },
  {
@@ -122,9 +125,9 @@
   "theme": "Mathématiques",
   "titre": "Buddhabrot",
   "texte": "L’ensemble de Mandelbrot vu autrement. On ne garde que les suites $z_{n+1}=z_n^2+c$ qui finissent par s’échapper, et on compte leurs passages en chaque point : plus il y en a, plus c’est clair. Melinda Green a trouvé cette silhouette en 1993.",
-  "conditions": "60 millions de $c$ tirés au hasard. Moyenne de deux comptages : suites échappées en 20 à 200 pas, puis en 200 à 4 000. Axe réel vertical. Clarté : nombre de passages à la puissance 0,62.",
+  "conditions": "360 millions de $c$ tirés au hasard. Moyenne de deux comptages : suites échappées en 20 à 200 pas, puis en 200 à 4 000. Axe réel vertical. Clarté : nombre de passages à la puissance 0,7.",
   "fiche": "complexe-suite-limite",
-  "alt": "Une silhouette assise, symétrique, faite d’une brume bleutée, avec un petit disque au-dessus de la tête.",
+  "alt": "Une silhouette assise, symétrique, faite d’une brume violette et rose sur fond noir, avec un petit anneau au-dessus de la tête.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -137,7 +140,7 @@
     "z_{n+1}=z_n^2+c,\\quad z_0=0",
     "H(P)=\\card\\{(c,n):z_n(c)\\in P\\}"
    ],
-   "texte": "$c$ au hasard dans $[-2\\,;0{,}6]\\times[0\\,;1{,}3]$, complété par symétrie. Seules comptent les suites échappées, $\\abs{z_n}>4$. 20 millions de $c$ pour 20 à 200 pas, 40 millions pour 200 à 4 000. $P$ : une des 1 000 × 1 000 cases, largeur $2{,}75$, centre $-0{,}35$, $\\operatorname{Re}z$ vers le bas. Chaque $H$, divisé par son 99,8e centile, à la puissance $0{,}62$ ; moyenne des deux. Palette du bleu nuit au crème."
+   "texte": "$c$ au hasard dans $[-2\\,;0{,}6]\\times[0\\,;1{,}3]$, complété par symétrie. Seules comptent les suites échappées, $\\abs{z_n}>4$. 120 millions de $c$ pour 20 à 200 pas, 240 millions pour 200 à 4 000. $P$ : une des 1 080 × 1 080 cases, largeur $2{,}75$, centre $-0{,}35$, $\\operatorname{Re}z$ vers le bas. Chaque $H$, divisé par son 99,85e centile, à la puissance $0{,}7$ ; $m$, moyenne des deux ; clarté $\\big(\\frac{m-0{,}045}{0{,}955}\\big)^{0{,}85}$. Palette : noir, violet, rose, blanc."
   }
  },
  {
@@ -147,7 +150,7 @@
   "texte": "De gauche à droite, on augmente $r$ dans $x_{n+1}=r\\,x_n(1-x_n)$. En hauteur, les valeurs où la suite revient sans cesse : deux, puis quatre, puis huit, puis une infinité. Dans la large bande noire, à droite, elle n’en prend plus que trois.",
   "conditions": "$r$ de 3,4 à 4, $x$ de 0 à 1 vers le haut. 1 000 pas écartés, 2 000 gardés, 60 départs. Couleur : fréquence de passage, échelle logarithmique. Bande de période 3 à partir de $1+\\sqrt8\\approx3{,}83$.",
   "fiche": "nonlineaire-suite-logistique",
-  "alt": "Deux lignes claires se dédoublent plusieurs fois vers la droite et se fondent en un voile violet coupé de bandes noires.",
+  "alt": "Deux lignes claires se dédoublent plusieurs fois vers la droite et se fondent en un voile violet coupé de bandes noires, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -160,7 +163,7 @@
     "x_{n+1}=r\\,x_n\\,(1-x_n)",
     "t=\\left(\\frac{\\ln(1+1125\\,f)}{\\ln271}\\right)^{0{,}8}"
    ],
-   "texte": "$r$ de $3{,}4$ à 4 en 2 400 colonnes, $x$ de 0 à 1 en 1 600 cases, le tout réduit de moitié. Par colonne : 60 départs au hasard dans $[0\\,;1]$, 3 000 pas, les 1 000 premiers écartés. $f$ : part des passages de la colonne tombés dans le pixel, après réduction et léger flou. Clarté $t$, bornée à 1 ; palette inferno."
+   "texte": "$r$ de $3{,}4$ à 4 en 2 400 colonnes, $x$ de 0 à 1 en 1 600 cases, le tout réduit de moitié ; 30 pixels noirs ajoutés en haut et en bas. Par colonne : 60 départs au hasard dans $[0\\,;1]$, 3 000 pas, les 1 000 premiers écartés. $f$ : part des passages de la colonne tombés dans le pixel, après réduction et léger flou. Clarté $t$, bornée à 1 ; palette « inferno » : noir pur, violet, orange, jaune pâle."
   }
  },
  {
@@ -168,9 +171,9 @@
   "theme": "Mathématiques",
   "titre": "Papillon de Lorenz",
   "texte": "Trois nombres décrivent un air chauffé par le bas ; leur trajet dessine deux ailes, sans jamais repasser au même point. Deux départs voisins s’écartent d’un facteur 10 toutes les 2,5 unités de temps : la prévision a une limite. Edward Lorenz, 1963.",
-  "conditions": "$\\sigma=10$, $r=28$, $b=\\frac83$. 24 trajets de 60 unités de temps, vue tournée de 38° autour de la verticale, hauteurs réduites d’un quart. Plus clair où le mouvement est lent, échelle en racine carrée.",
+  "conditions": "$\\sigma=10$, $r=28$, $b=\\frac83$. 16 trajets de 40 unités de temps, en perspective ; les plus lointains, plus sombres. Presque blanc : mouvement lent ; bleu foncé : rapide.",
   "fiche": "nonlineaire-lorenz",
-  "alt": "Des centaines de boucles bleues tournent autour de deux trous noirs et dessinent un papillon.",
+  "alt": "Des centaines de boucles tournent autour de deux trous noirs et dessinent un papillon, presque blanc au centre, bleu sombre au bord.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -180,10 +183,9 @@
   },
   "refaire": {
    "equations": [
-    "\\begin{aligned}\\dot x&=\\sigma\\,(y-x)\\\\ \\dot y&=x\\,(r-z)-y\\\\ \\dot z&=x\\,y-b\\,z\\end{aligned}",
-    "X=x\\cos\\alpha+y\\sin\\alpha,\\quad Y=\\tfrac34\\,z"
+    "\\begin{aligned}\\dot x&=\\sigma\\,(y-x)\\\\ \\dot y&=x\\,(r-z)-y\\\\ \\dot z&=x\\,y-b\\,z\\end{aligned}"
    ],
-   "texte": "$\\sigma=10$, $r=28$, $b=\\frac83$. 24 départs gaussiens autour de $(0\\,;0\\,;25)$, écart-type 1. Runge-Kutta d’ordre 4, pas $0{,}004$ ; 8 unités de temps écartées, 60 tracées. Image : $X$ en largeur, sur $60{,}5$, $Y$ en hauteur, $\\alpha=38^\\circ$. Chaque trait ajoute $\\frac1{12+v}$, $v$ vitesse du point ; clarté : racine carrée de la somme, rapportée à son 99,7e centile. Palette du noir au bleu, puis au blanc."
+   "texte": "$\\sigma=10$, $r=28$, $b=\\frac83$. 16 départs gaussiens autour de $(0\\,;0\\,;25)$, écart-type 1. Runge-Kutta d’ordre 4, pas $0{,}004$ ; 8 unités de temps écartées, 40 tracées. Perspective : œil en $(58\\,;-75\\,;35)$, regard vers $(-0{,}25\\,;0\\,;25{,}6)$, champ de $38^\\circ$. Traits fins dont la lumière s’ajoute, jusqu’à trois fois plus faible au loin. Teinte : $0{,}95-0{,}68\\,\\frac v{230}$, $v$ vitesse, bornée à 230 ; palette du noir au bleu, puis au blanc."
   }
  },
  {
@@ -191,9 +193,9 @@
   "theme": "Mathématiques",
   "titre": "Un pendule et trois aimants",
   "texte": "Une bille de fer pend au-dessus de trois aimants. On la lâche ; elle hésite, puis s’arrête près de l’un d’eux. Chaque point de l’image est un départ, sa couleur l’aimant final. Loin du centre, les couleurs se mêlent : en pratique, on ne peut plus prévoir.",
-  "conditions": "Rappel $\\omega_0^2=0{,}5$, frottement 0,2, aimants à distance 1 de l’axe, bille 0,25 plus haut. Modèle : chaque aimant attire en $1/d^2$. Largeur 7. Plus sombre : capture plus tardive.",
+  "conditions": "Rappel $\\omega_0^2=0{,}5$, frottement 0,2, aimants à distance 1 de l’axe, bille 0,25 plus haut. Modèle : chaque aimant attire en $1/d^2$. Largeur 7. Plus sombre : chemin plus long avant l’arrêt.",
   "fiche": "equadiff-stabilite-lineaire",
-  "alt": "Trois grandes taches, crème, bleue et orange, se touchent au centre, entourées de volutes emmêlées des mêmes couleurs.",
+  "alt": "Trois pétales, violet, rose et rose pâle, se touchent au centre ; des volutes emmêlées des mêmes couleurs se perdent dans le noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -207,17 +209,17 @@
     "d_m^2=(x_m-x)^2+(y_m-y)^2+h^2",
     "E=\\frac{\\dot x^2+\\dot y^2}2+\\frac{\\omega_0^2\\,(x^2+y^2)}2-\\sum_{m=1}^3\\frac k{d_m}"
    ],
-   "texte": "Même équation pour $y$. $\\omega_0^2=0{,}5$, $\\gamma=0{,}2$, $k=1$, $h=0{,}25$ ; aimants $(x_m,y_m)$ en $(1\\,;0)$ et $\\left(-\\frac12\\,;\\pm\\frac{\\sqrt3}2\\right)$. Un départ sans vitesse par pixel, 1 400 × 1 000, largeur 7. Runge-Kutta d’ordre 4, pas $0{,}02$. Fin quand $E<-2{,}912$, col entre deux aimants : la bille ne change plus d’aimant. Couleur : l’aimant le plus proche, assombrie avec l’instant de fin, de 0 à 26."
+   "texte": "Même équation pour $y$. $\\omega_0^2=0{,}5$, $\\gamma=0{,}2$, $k=1$, $h=0{,}25$ ; aimants en $(1\\,;0)$ et $\\left(-\\frac12\\,;\\pm\\frac{\\sqrt3}2\\right)$. Un départ sans vitesse par point, 2 160 × 1 520, moyennés 2 × 2 ; largeur 7. Runge-Kutta d’ordre 4, pas $0{,}02$, jusqu’à $E<-4{,}774$ (fond du puits : $-4{,}893$ ; col : $-2{,}912$). Trois palettes, une par aimant. Clarté : $0{,}84\\left(1-\\frac{\\sqrt{L^2+400}-20}{13{,}2}\\right)^{0{,}95}$, $L$ chemin parcouru ; noir dès $L=26{,}5$."
   }
  },
  {
   "id": "pendule-double",
   "theme": "Mathématiques",
   "titre": "Pendule double : quand bascule-t-il ?",
-  "texte": "Deux tiges articulées, lâchées sans vitesse. En largeur, l’angle de la première ; en hauteur, celui de la seconde. Clair : une tige passe vite par-dessus son axe ; sombre : tard. Au centre, en noir, l’énergie ne suffit pas.",
-  "conditions": "Masses et tiges égales, sans frottement, angles de −180° à 180°. Temps de 1,5 à 120 $\\sqrt{\\ell/g}$, échelle logarithmique. Impossible si $2\\cos\\theta_1+\\cos\\theta_2>1$ ; presque noir aussi : rien avant 120.",
+  "texte": "Deux tiges articulées, lâchées sans vitesse. En largeur, l’angle de la première ; en hauteur, celui de la seconde. Plus c’est clair, plus il faut attendre pour qu’une tige passe par-dessus son axe ; au bord, en noir, c’est presque immédiat. Au centre, en noir aussi, l’énergie ne suffit pas.",
+  "conditions": "Masses et tiges égales, sans frottement, angles de −180° à 180°. Temps de 1,5 (noir) à 120 $\\sqrt{\\ell/g}$ (clair), échelle logarithmique. Noir aussi : impossible, si $2\\cos\\theta_1+\\cos\\theta_2>1$, ou rien avant 120.",
   "fiche": "analytique-pendule-double",
-  "alt": "Une grande lentille noire au centre d’un carré, entourée de plumes orange et violettes de plus en plus fines.",
+  "alt": "Une grande lentille noire au centre d’un carré ; autour, des plumes violettes et roses se bordent de filaments orangés de plus en plus fins.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -231,17 +233,17 @@
     "\\begin{aligned}(2-c^2)\\,\\ddot\\theta_2=\\ &2c\\sin\\theta_1-2\\sin\\theta_2\\\\&+s\\,(2\\,\\dot\\theta_1^2+c\\,\\dot\\theta_2^2)\\end{aligned}",
     "c=\\cos(\\theta_1-\\theta_2),\\quad s=\\sin(\\theta_1-\\theta_2)"
    ],
-   "texte": "Tiges et masses égales, angles depuis la verticale basse, temps en $\\sqrt{\\ell/g}$. Un départ sans vitesse par pixel, 1 000 × 1 000 : $\\theta_1$ en largeur, $\\theta_2$ vers le haut, de $-\\pi$ à $\\pi$. Runge-Kutta d’ordre 4, pas $0{,}02$, jusqu’à 120. $T$ : instant où $\\abs{\\theta_1}$ ou $\\abs{\\theta_2}$ dépasse $\\pi$ ; sinon, noir. Clarté $0{,}08+0{,}92\\,t^{1{,}1}$, $t=1-\\frac{\\ln(T/1{,}5)}{\\ln80}$ ; palette inferno."
+   "texte": "Tiges et masses égales, angles depuis la verticale basse, temps en $\\sqrt{\\ell/g}$. Un départ sans vitesse par point, 2 000 × 2 000, moyennés 2 × 2 : $\\theta_1$ en largeur, $\\theta_2$ vers le haut, de $-\\pi$ à $\\pi$. Runge-Kutta d’ordre 4, pas $0{,}02$, jusqu’à 120. $T$ : instant où $\\abs{\\theta_1}$ ou $\\abs{\\theta_2}$ dépasse $\\pi$ ; sinon, noir. Clarté : $\\frac{\\ln(T/1{,}5)}{\\ln80}$ ; palette du noir au violet, au rose, à l’orangé, puis au crème (proche de magma)."
   }
  },
  {
   "id": "liouville-pendule",
   "theme": "Mathématiques",
   "titre": "Le théorème de Liouville",
-  "texte": "Une foule de pendules identiques, lâchés presque de la même façon : le disque crème. Du crème au rouge, le même groupe à cinq instants suivants. Il s’étire et se tord, mais son aire ne change pas. Joseph Liouville, 1838.",
+  "texte": "Une foule de pendules identiques, lâchés presque de la même façon : le disque crème. Du crème au violet, le même groupe à cinq instants suivants. Il s’étire et se tord, mais son aire ne change pas. Joseph Liouville, 1838.",
   "conditions": "$\\ddot\\theta=-\\sin\\theta$. En largeur, l’angle, sur 12,4 rad ; en hauteur, la vitesse angulaire, ±3,27, même échelle. Instants 0 ; 1,35 ; 2,5 ; 3,6 ; 4,8 ; 6, en $\\sqrt{\\ell/g}$. Aire 0,849.",
   "fiche": "trajectoire-volume",
-  "alt": "Un disque crème se déforme de gauche à droite en virgule, puis en long ruban rouge, sur des lignes bleues ondulées.",
+  "alt": "Un disque crème quadrillé se déforme de gauche à droite en virgule, puis en long ruban rose et violet, parmi des lignes violettes ondulées sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -255,17 +257,17 @@
     "\\begin{aligned}p&\\leftarrow p-\\tfrac\\tau2\\sin\\theta\\\\ \\theta&\\leftarrow\\theta+\\tau\\,p\\\\ p&\\leftarrow p-\\tfrac\\tau2\\sin\\theta\\end{aligned}",
     "E=\\frac{p^2}2-\\cos\\theta"
    ],
-   "texte": "Départ : disque de rayon $0{,}52$, centre $\\theta=-2{,}3$, $p=0{,}92$. Son bord, 12 000 points, suit le mouvement ; on remplit l’intérieur. Schéma de Verlet, qui conserve les aires, pas $\\tau=0{,}005$ ; instants 0 ; 1,35 ; 2,5 ; 3,6 ; 4,8 ; 6. Fenêtre : $\\theta$ de $-3{,}55$ à $8{,}85$, $p$ entre $\\pm3{,}27$. Traits du fond : $E$ constante ; le plus épais, $E=1$, sépare balancement et rotation."
+   "texte": "Départ : disque de rayon $0{,}52$, centre $\\theta=-2{,}3$, $p=0{,}92$ ; grille polaire de 160 × 720 points, qui suit le mouvement. Traits : 4 cercles et 12 rayons. Schéma de Verlet, qui conserve les aires, pas $\\tau=0{,}005$ ; instants 0 ; 1,35 ; 2,5 ; 3,6 ; 4,8 ; 6. Fenêtre : $\\theta$ de $-3{,}55$ à $8{,}85$, $p$ entre $\\pm3{,}27$. Lignes du fond : $E$ constante ; la plus claire, $E=1$, sépare balancement et rotation. Palette : crème, orangé, rose, violet, avec le temps."
   }
  },
  {
   "id": "van-der-pol",
   "theme": "Mathématiques",
   "titre": "Un cycle limite",
-  "texte": "Un oscillateur qui s’entretient seul : position en largeur, vitesse en hauteur. D’où qu’il parte, sauf du repos, il finit sur la boucle jaune : même amplitude, même période. Trop faible, il reçoit de l’énergie ; trop fort, il en perd.",
-  "conditions": "$\\ddot x-1{,}5\\,(1-x^2)\\,\\dot x+x=0$ ; $x$ entre ±4,6, $\\dot x$ entre ±3,9. Cycle : période 7,10, amplitude 2,02. Traits bleus : le sens du mouvement, plus clairs où il est rapide.",
+  "texte": "Un oscillateur qui s’entretient seul : position en largeur, vitesse en hauteur. D’où qu’il parte, sauf du repos, il finit sur la boucle claire : même amplitude, même période. Trop faible, il reçoit de l’énergie ; trop fort, il en perd.",
+  "conditions": "$\\ddot x-1{,}5\\,(1-x^2)\\,\\dot x+x=0$ ; $x$ entre ±4,6, $\\dot x$ entre ±3,9. Cycle : période 7,10, amplitude 2,02. Traits fins : 138 trajets, plus clairs près du cycle, plus sombres avec le temps.",
   "fiche": "nonlineaire-van-der-pol",
-  "alt": "Une boucle jaune en losange arrondi, au milieu d’un pelage bleu qui s’enroule vers elle de l’intérieur et de l’extérieur.",
+  "alt": "Une boucle jaune lumineuse en losange arrondi, sur fond noir ; des traits violets et orangés s’enroulent vers elle, du dedans et du dehors.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -277,7 +279,7 @@
    "equations": [
     "\\begin{aligned}\\dot x&=v\\\\ \\dot v&=\\mu\\,(1-x^2)\\,v-x\\end{aligned}"
    ],
-   "texte": "$\\mu=1{,}5$. Fenêtre : $x$ entre $\\pm4{,}6$, $v$ entre $\\pm3{,}93$, 1 200 × 760 pixels. Boucle : départ $(2\\,;0)$, Runge-Kutta d’ordre 4, pas $0{,}005$, 100 unités de temps écartées, 7,5 tracées. Fond : bruit aléatoire moyenné le long du champ $(\\dot x,\\dot v)$, sur $\\pm34$ pixels. Clarté du fond : $0{,}12+\\frac1{10}\\ln(1+V)$, $V=\\sqrt{\\dot x^2+\\dot v^2}$, plus ce bruit, d’écart-type $0{,}085$ ; du noir au bleu."
+   "texte": "$\\mu=1{,}5$. Fenêtre : $x$ entre $\\pm4{,}6$, $v$ entre $\\pm3{,}93$, 1 200 × 760 pixels. 64 départs au-dessus de l’image, 64 au-dessous, 10 à $0{,}06$ du repos ; Runge-Kutta d’ordre 4, pas $0{,}01$, 16 unités de temps. Boucle : départ $(2\\,;0)$, 100 unités écartées, 7,5 tracées, teinte $0{,}93$. Traits : proximité $q=\\e^{-d/0{,}8}$, $d$ distance au cycle sur l’image ; teinte $0{,}32+0{,}48\\,q$, palette « inferno », lumière $(0{,}20+0{,}45\\,q)\\,\\e^{-t/5}$. Halo ajouté."
   }
  },
  {
@@ -287,7 +289,7 @@
   "texte": "Un volant tourne librement et reçoit à intervalles réguliers un coup, toujours de même direction. En couleur, les départs au mouvement régulier ; en noir, les chaotiques. C’est pour cette force de coup que cède la dernière barrière qui enfermait le chaos.",
   "conditions": "$p'=p-\\frac{K}{2\\pi}\\sin2\\pi x$, $x'=x+p'$, $K=0{,}971635$ (John Greene, 1979). $x$ en largeur, $p$ en hauteur, une période chacun. Couleur : moyenne de $\\cos2\\pi x$, à surfaces égales ; noir si elle change de plus de 0,001 entre 1 200 coups et les 1 200 suivants.",
   "fiche": "trajectoire-section-poincare",
-  "alt": "De grandes îles jaunes et orange, entourées d’îlots violets, dans une mer noire aux rives déchiquetées.",
+  "alt": "Une grande île jaune et orange, entourée de rubans violets et rouges et d’îlots, dans une mer noire aux rives déchiquetées.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -301,7 +303,7 @@
     "M=\\frac{\\sum g_n\\cos2\\pi x_n}{\\sum g_n}",
     "g_n=\\e^{-\\frac1{t(1-t)}},\\quad t=\\frac{n+\\frac12}N"
    ],
-   "texte": "$K=0{,}971635$. Un départ par pixel, 1 200 × 800 : $x$ de 0 à 1, modulo 1 ; $p$ de $0{,}5$ à $1{,}5$, vers le haut. $M$ : moyenne pondérée sur $N=1\\,200$ coups, puis sur les 1 200 suivants. Écart sous $0{,}001$ : départ régulier ; sinon, noir. Couleur : rang de la seconde moyenne parmi les départs réguliers, palette inferno. Taches noires de moins de 40 pixels effacées."
+   "texte": "$K=0{,}971635$. Un départ par point, 2 400 × 1 600 points, réduits de moitié : $x$ de $0{,}5221$ à $1{,}5221$, $p$ de $0{,}3894$ à $1{,}3894$, vers le haut. $M$ : moyenne pondérée sur $N=1\\,200$ coups, puis sur les 1 200 suivants. Écart sous $0{,}001$ : départ régulier, après vote des 25 points voisins ; sinon, noir. Couleur : rang de la seconde moyenne parmi les départs réguliers. Taches noires de moins de 160 points effacées. Palette : violet, rouge, orange, jaune."
   }
  },
  {
@@ -309,9 +311,9 @@
   "theme": "Mathématiques",
   "titre": "Motifs de Turing",
   "texte": "Deux substances réagissent et diffusent, l’une deux fois plus vite que l’autre. Partout le même mélange, à 1 % près : il se défait seul en taches et en rubans d’écart régulier. Alan Turing a proposé ce mécanisme en 1952, des taches d’un pelage aux tentacules d’une hydre.",
-  "conditions": "Modèle de Gray-Scott, apport 0,055, retrait 0,062, diffusions 0,32 et 0,16 ; grille de 600 × 400 mailles, 14 000 pas, écart de 17 mailles environ. Sans diffusion, le mélange resterait uniforme. Relief ajouté.",
+  "conditions": "Modèle de Gray-Scott, apport 0,055, retrait 0,062, diffusions 0,32 et 0,16 ; grille de 600 × 400 mailles, 14 000 pas, écart de 17 mailles environ. Sans diffusion, le mélange resterait uniforme. Clarté : première substance. Teinte : aire de la tache, plus claire quand elle est grande.",
   "fiche": "edp-turing",
-  "alt": "Un filet crème percé de taches noires, rondes ou allongées en rubans, comme un pelage de félin.",
+  "alt": "Des taches rondes violettes et roses et de longs rubans crème ondulés, régulièrement espacés sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -325,17 +327,17 @@
     "\\frac{\\dpar v}{\\dpar t}=D_v\\,\\lap v+u\\,v^2-(F+k)\\,v",
     "\\begin{aligned}u_0&=\\frac{1-\\sqrt{1-4\\,(F+k)^2/F}}2\\\\ v_0&=\\frac{F+k}{u_0}\\end{aligned}"
    ],
-   "texte": "$F=0{,}055$, $k=0{,}062$, $D_u=0{,}32$, $D_v=0{,}16$, en mailles² par unité de temps. Départ : $u_0=0{,}467$, $v_0=0{,}251$ partout, plus un bruit gaussien de 1 %, indépendant d’une maille à l’autre. 600 × 400 mailles, bords périodiques, laplacien à neuf points, Euler explicite, pas 1, 14 000 pas. Couleur : $v$ de 0 à $0{,}36$, du noir à l’ambre, puis au crème ; relief : pente de $v$ éclairée de côté."
+   "texte": "$F=0{,}055$, $k=0{,}062$, $D_u=0{,}32$, $D_v=0{,}16$, en mailles² par unité de temps. Départ : $u_0=0{,}467$, $v_0=0{,}251$, plus un bruit gaussien de 1 %, indépendant d’une maille à l’autre. 600 × 400 mailles, bords périodiques, laplacien à neuf points, Euler explicite, pas 1, 14 000 pas. Clarté : $\\big(\\frac{u-0{,}43}{0{,}40}\\big)^{2{,}6}$. Teinte : logarithme de l’aire où $u>0{,}54$, de 60 à 600 mailles ; palette du violet au rose, puis au crème."
   }
  },
  {
   "id": "turbulence-a-deux-dimensions",
   "theme": "Mathématiques",
   "titre": "Turbulence à deux dimensions",
-  "texte": "Un fluide qui ne bouge que dans un plan. Jaune et bleu foncé : deux sens de rotation. Les tourbillons de même sens s’enroulent et fusionnent : les gros grossissent, à l’inverse de la turbulence ordinaire, où ils se brisent en petits.",
-  "conditions": "Tourbillon, saturé en $\\th$. Boîte $3\\pi\\times2\\pi$ périodique, vitesse efficace 1 au départ, viscosité $5\\cdot10^{-4}$, instant 7. Jaune : sens des aiguilles d’une montre.",
+  "texte": "Un fluide qui ne bouge que dans un plan. Rose et bleu : deux sens de rotation ; noir : pas de rotation. Les tourbillons de même sens s’enroulent et fusionnent : les gros grossissent, à l’inverse de la turbulence ordinaire, où ils se brisent en petits.",
+  "conditions": "Tourbillon, saturé en $\\th$. Boîte $3\\pi\\times2\\pi$ périodique, vitesse efficace 1 au départ, viscosité $5\\cdot10^{-4}$, instant 7. Rose : sens des aiguilles d’une montre. Plus clair : rotation plus rapide.",
   "fiche": "fluides-tourbillon",
-  "alt": "Des tourbillons jaunes et bleu foncé, étirés en filaments, s’enroulent les uns autour des autres sur fond gris.",
+  "alt": "Des tourbillons roses et bleus au cœur presque blanc, étirés en filaments, s’enroulent les uns autour des autres, séparés par du noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -349,17 +351,17 @@
     "\\lap\\psi=-\\omega,\\quad u=\\frac{\\dpar\\psi}{\\dpar y},\\quad v=-\\frac{\\dpar\\psi}{\\dpar x}",
     "\\hat\\omega_0\\propto\\frac{g\\,k^3}{1+(k/5)^6}\\,\\e^{-(k/14)^4}"
    ],
-   "texte": "$\\omega$ tourbillon, $(u,v)$ vitesse, $\\psi$ fonction de courant, $k$ nombre d’onde ; $\\nu=5\\cdot10^{-4}$. Boîte $3\\pi\\times2\\pi$ périodique, 576 × 384 points, $y$ vers le bas. Départ : $\\hat\\omega_0$, $g$ gaussien complexe, vitesse efficace 1. Fourier, troncature aux deux tiers, Runge-Kutta d’ordre 4, pas $0{,}004$, jusqu’à $t=7$. Couleur : $\\th\\frac\\omega{1{,}7\\,\\sigma}$, $\\sigma$ écart-type ; palette cividis."
+   "texte": "$\\omega$ tourbillon, $(u,v)$ vitesse, $\\psi$ fonction de courant, $k$ nombre d’onde ; $\\nu=5\\cdot10^{-4}$. Boîte $3\\pi\\times2\\pi$ périodique, 576 × 384 points, $y$ vers le bas. Départ : $\\hat\\omega_0$, $g$ gaussien complexe, vitesse efficace 1. Fourier, troncature aux deux tiers, Runge-Kutta d’ordre 4, pas $0{,}004$, jusqu’à $t=7$. Image : $s=\\th\\frac\\omega{1{,}7\\,\\sigma}$, $\\sigma$ écart-type ; noir à 0, clarté $\\abs s^{1{,}1}$, vers le rose si $s>0$, vers le bleu si $s<0$."
   }
  },
  {
   "id": "allee-de-karman",
   "theme": "Mathématiques",
   "titre": "Allée de Kármán",
-  "texte": "Un courant venu de la gauche contourne un cylindre et lâche des tourbillons, tantôt en haut, tantôt en bas. Orange et bleu : sens de rotation opposés. À chaque lâcher, le cylindre est poussé de côté : c’est ce qui fait chanter un câble dans le vent.",
-  "conditions": "$Re=180$, écoulement plan, tourbillon saturé en $\\th$. Fréquence calculée : $0{,}19\\,v/D$ ; haut et bas périodiques, soit un cylindre tous les 10,4 diamètres.",
+  "texte": "Un courant venu de la gauche contourne un cylindre et lâche des tourbillons, tantôt en haut, tantôt en bas. Rose et bleu lilas : sens de rotation opposés. À chaque lâcher, le cylindre est poussé de côté : c’est ce qui fait chanter un câble dans le vent.",
+  "conditions": "$Re=180$, écoulement plan. Clarté : vitesse de rotation du fluide, échelle comprimée. Fréquence calculée : $0{,}19\\,v/D$ ; haut et bas périodiques, soit un cylindre tous les 10,4 diamètres.",
   "fiche": "fluides-reynolds",
-  "alt": "Derrière un disque blanc, une file de tourbillons orange et bleus alternés s’éloigne vers la droite sur fond noir.",
+  "alt": "Derrière un disque noir cerné de blanc, une file de tourbillons, roses et bleu lilas à tour de rôle, s’éloigne vers la droite sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -373,17 +375,17 @@
     "\\begin{aligned}\\frac{f_i^{\\mathrm{eq}}}{w_i\\,\\rho}=1&+3\\,\\vv e_i\\cdot\\vv u\\\\&+\\tfrac92\\,(\\vv e_i\\cdot\\vv u)^2-\\tfrac32\\,u^2\\end{aligned}",
     "\\begin{aligned}\\rho&=\\sum_if_i,\\quad\\rho\\,\\vv u=\\sum_if_i\\,\\vv e_i\\\\ w_i&=\\tfrac49,\\ \\tfrac19\\text{ ou }\\tfrac1{36}\\\\ \\zeta&=\\frac{\\dpar u_y}{\\dpar x}-\\frac{\\dpar u_x}{\\dpar y}\\end{aligned}"
    ],
-   "texte": "Navier-Stokes par Boltzmann sur réseau (D2Q9) : neuf vitesses $\\vv e_i$, $f_i$ la densité à chacune. Diamètre $D=30$ mailles, $u_0=0{,}12$, $\\nu=u_0D/180$. Boîte $27{,}5\\,D\\times10{,}4\\,D$ ; disque à $8\\,D$ de l’entrée, paroi à rebond ; $u_0$ imposée à gauche, haut et bas périodiques ; petite poussée au départ. Instant $47\\,D/u_0$, vue $15{,}8\\,D\\times8{,}5\\,D$. Couleur : $\\th\\frac{\\zeta D}{1{,}5\\,u_0}$, noir à 0."
+   "texte": "Navier-Stokes par Boltzmann sur réseau (D2Q9) : neuf vitesses $\\vv e_i$, $f_i$ la densité à chacune. Diamètre $D=30$ mailles, $u_0=0{,}12$, $\\nu=u_0D/180$. Boîte $27{,}5\\,D\\times10{,}4\\,D$ ; disque à $8\\,D$ de l’entrée, paroi à rebond ; $u_0$ imposée à gauche, haut et bas périodiques ; petite poussée au départ. Instant $47\\,D/u_0$, vue $14\\,D\\times7{,}5\\,D$. Clarté : $\\frac{0{,}95\\,\\abs s}{\\abs s+0{,}6}$, $s=\\frac{\\zeta D}{u_0}$, noir à 0 ; deux palettes, une par signe."
   }
  },
  {
   "id": "spirales-de-ginzburg-landau",
   "theme": "Mathématiques",
   "titre": "Spirales de Ginzburg-Landau",
-  "texte": "Un milieu où chaque point oscille et entraîne ses voisins. Parti du désordre, il s’organise seul en spirales qui tournent sur place. On en voit de semblables dans certaines réactions chimiques et, lors de troubles du rythme, dans le muscle du cœur.",
-  "conditions": "$\\frac{\\partial A}{\\partial t}=A+\\lap A-(1+1{,}35\\,\\ii)\\,\\abs A^2A$, partie réelle de $A$, instant 200, champ de 275 × 183 unités de longueur.",
+  "texte": "Un milieu où chaque point oscille et entraîne ses voisins. Parti du désordre, il s’organise seul en spirales qui tournent sur place. On en voit de semblables dans certaines réactions chimiques et, lors de troubles du rythme, dans le muscle du cœur. L’équation porte les noms de Vitali Ginzburg et de Lev Landau, né à Bakou.",
+  "conditions": "$\\frac{\\partial A}{\\partial t}=A+\\lap A-(1+1{,}35\\,\\ii)\\,\\abs A^2A$, partie réelle de $A$, la plus négative en noir, instant 200, champ de 275 × 183 unités de longueur.",
   "fiche": "edp-ginzburg-landau",
-  "alt": "Des dizaines de spirales jaunes et noires, collées les unes aux autres, remplissent l’image.",
+  "alt": "Des dizaines de spirales vert d’eau, collées les unes aux autres, comme des rubans de lumière sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -397,7 +399,7 @@
     "\\hat A\\leftarrow\\e^{(1-k^2)\\,\\tau}\\,\\hat A",
     "A\\leftarrow A\\,q^{-\\frac{1+\\ii\\beta}2},\\quad q=1+2\\,\\tau\\,\\abs A^2"
    ],
-   "texte": "$\\beta=1{,}35$. Domaine périodique $330\\times220$, 480 × 320 points ; l’image en montre $275\\times183$. Départ : bruit gaussien complexe, filtré par $\\e^{-40k^2}$, valeur efficace $0{,}0044$. Pas fractionnés, $\\tau=0{,}025$ : demi-pas de réaction, pas linéaire en Fourier, demi-pas de réaction ; chacun est exact. 8 000 pas, soit $t=200$. Couleur : $\\operatorname{Re}A$ entre $\\pm1{,}02$, palette inferno."
+   "texte": "$\\beta=1{,}35$. Domaine périodique $330\\times220$, 480 × 320 points ; l’image en montre $275\\times183$. Départ : bruit gaussien complexe, filtré par $\\e^{-40k^2}$, valeur efficace $0{,}0044$. Pas fractionnés, $\\tau=0{,}025$ : demi-pas de réaction, pas linéaire en Fourier, demi-pas de réaction ; chacun est exact. 8 000 pas, soit $t=200$. Clarté : $0{,}97\\,p^{2{,}6}$, $p=\\frac12+\\frac{\\operatorname{Re}A}{2{,}04}$, borné à 1 ; palette du noir au vert d’eau, puis au blanc."
   }
  },
  {
@@ -407,7 +409,7 @@
   "texte": "En bas, une seule bosse lisse sur l’eau. Le temps monte : elle se brise en vagues solitaires, les plus hautes étant les plus rapides. Elles se croisent et repartent intactes, juste décalées. Ce calcul de 1965 leur a donné leur nom : solitons.",
   "conditions": "$\\frac{\\partial u}{\\partial t}+u\\,\\frac{\\partial u}{\\partial x}+0{,}022^2\\,\\frac{\\partial^3u}{\\partial x^3}=0$, $u(x,0)=\\cos\\pi x$. En largeur, une période, 2, le bord droit rejoignant le gauche ; en hauteur, $t$ de 0 à 3,2. Calcul de Zabusky et Kruskal.",
   "fiche": "edp-kdv",
-  "alt": "D’une zone rose en bas montent des traits jaunes et orange qui se croisent en gardant leur éclat, sur fond violet sombre.",
+  "alt": "D’une zone rose en bas montent des traits crème et orangés qui se croisent en gardant leur éclat, sur fond noir et violet.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -420,7 +422,7 @@
     "\\frac{\\dpar u}{\\dpar t}+u\\,\\frac{\\dpar u}{\\dpar x}+\\delta^2\\,\\frac{\\dpar^3u}{\\dpar x^3}=0",
     "\\frac{\\dd\\hat u}{\\dd t}=\\ii\\,\\delta^2k^3\\,\\hat u-\\frac{\\ii k}2\\,\\widehat{u^2}"
    ],
-   "texte": "$\\delta=0{,}022$, $u(x,0)=\\cos\\pi x$, période 2. 384 points ; Fourier, dispersion exacte, troncature aux deux tiers, Runge-Kutta d’ordre 4, pas $10^{-4}$, jusqu’à $t=3{,}2$. 800 instants empilés du bas vers le haut ; $x$ de $-0{,}62$ à $1{,}38$. Couleur : $u$ de $-1{,}05$ à $2{,}55$, échelle linéaire, palette magma."
+   "texte": "$\\delta=0{,}022$, $u(x,0)=\\cos\\pi x$, période 2. 384 points ; Fourier, dispersion exacte, troncature aux deux tiers, Runge-Kutta d’ordre 4, pas $10^{-4}$, jusqu’à $t=3{,}2$. 800 instants empilés du bas vers le haut ; $x$ de $-0{,}62$ à $1{,}38$. Clarté : $u$ de $-0{,}85$, noir, à $2{,}55$, crème, échelle linéaire, bornée ; palette proche de magma, partant du noir pur."
   }
  },
  {
@@ -428,9 +430,9 @@
   "theme": "Mathématiques",
   "titre": "Effet tunnel",
   "texte": "Une particule arrive de la gauche, en bas, sur une barrière plus haute que son énergie moyenne. Une bille de cette énergie rebondirait. Ici, 23 % de l’onde ressort de l’autre côté ; le reste repart et interfère avec ce qui arrive : les franges.",
-  "conditions": "$\\hbar=m=1$ ; barrière de hauteur 1, largeur 2,2 ; énergie moyenne 0,91 ; 12 % de l’onde est au-dessus de 1 et fournit 18 % du passage. $x$ entre ±62, temps vers le haut, de 0 à 76. Clarté : densité à la puissance 0,55.",
+  "conditions": "$\\hbar=m=1$ ; barrière de hauteur 1, largeur 2,2 ; énergie moyenne 0,91 ; 12 % de l’onde est au-dessus de 1 et fournit 18 % du passage. $x$ entre ±90, temps vers le haut, de 0 à 76. Clarté : densité à la puissance 0,55.",
   "fiche": "quantique-tunnel",
-  "alt": "Une bande orange monte vers un mur gris vertical, s’y raye de franges claires, repart à gauche et passe, plus pâle, à droite.",
+  "alt": "Une bande orange monte vers un mur gris vertical, s’y raye de franges claires, repart à gauche et passe, violette, à droite, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -444,7 +446,7 @@
     "\\psi(x,0)\\propto\\e^{-\\frac{(x-x_0)^2}{4\\sigma^2}+\\ii k_0x}",
     "\\begin{aligned}\\psi&\\leftarrow\\e^{-\\ii V\\tau/2}\\,\\psi\\\\ \\hat\\psi&\\leftarrow\\e^{-\\ii k^2\\tau/2}\\,\\hat\\psi\\\\ \\psi&\\leftarrow\\e^{-\\ii V\\tau/2}\\,\\psi\\end{aligned}"
    ],
-   "texte": "$\\hbar=m=1$ ; $V=1$ si $\\abs x<1{,}1$, 0 ailleurs. $x_0=-48$, $\\sigma=9$, $k_0=1{,}35$. 4 096 points sur $[-130\\,;130]$, périodique ; pas fractionnés en Fourier, $\\tau=0{,}02$, jusqu’à $t=76$ ; 760 instants empilés du bas vers le haut. Montré : $\\abs x<62$. Clarté : $\\left(1{,}15\\,\\rho\\right)^{0{,}55}$, $\\rho$ densité $\\abs\\psi^2$ rapportée à son maximum ; palette inferno."
+   "texte": "$\\hbar=m=1$ ; $V=1$ si $\\abs x<1{,}1$, 0 ailleurs. $x_0=-48$, $\\sigma=9$, $k_0=1{,}35$. 4 096 points sur $[-130\\,;130]$, périodique ; pas fractionnés en Fourier, $\\tau=0{,}02$, jusqu’à $t=76$ ; 760 instants empilés du bas vers le haut. Montré : $\\abs x<90$. Clarté : $\\left(1{,}15\\,\\rho\\right)^{0{,}55}$, $\\rho$ densité $\\abs\\psi^2$ rapportée à son maximum ; palette « inferno » : noir pur, violet, orange, jaune pâle."
   }
  },
  {
@@ -454,7 +456,7 @@
   "texte": "Du sable sur une plaque carrée qui vibre : il quitte les zones agitées et se range sur les lignes immobiles. À chaque note, son dessin. Ernst Chladni a publié ces figures en 1787 ; elles servent encore à régler la table des violons.",
   "conditions": "Plaque mince à bords libres, coefficient de Poisson 0,225, excitée au centre. Six modes : $\\omega\\,a^2\\sqrt{\\rho h/D}$ = 286,0 ; 346,5 ; 556,0 ; 664,9 ; 891,1 ; 1 063,4 ; côté $a$, épaisseur $h$, rigidité $D$.",
   "fiche": "oscillateurs-modes-propres",
-  "alt": "Six carrés bleu nuit portent des lignes de sable claires : quadrillages, losanges, cercles et étoiles.",
+  "alt": "Sur fond noir, six plaques carrées portent des lignes de sable lumineuses, crème au centre, cuivrées aux coins : quadrillages, losanges, cercles et étoiles.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -468,7 +470,7 @@
     "w=\\sum_{i,j<26}c_{ij}\\,P_i(x)\\,P_j(y)",
     "\\begin{aligned}U=\\iint&(\\lap w)^2-2\\,(1-\\nu)\\\\&\\times(w_{xx}\\,w_{yy}-w_{xy}^2)\\ \\dd x\\,\\dd y\\end{aligned}"
    ],
-   "texte": "$\\rho$ masse volumique, $\\nu=0{,}225$ ; $x$, $y$ de $-1$ à 1 ; $P_i$ polynômes de Legendre. Ritz : $U$ stationnaire à $\\iint w^2$ fixée, soit $Kc=\\lambda Mc$, 676 inconnues ; bords libres d’office. $\\omega a^2\\sqrt{\\rho h/D}=4\\sqrt\\lambda$. Modes gardés : pairs en $x$ et en $y$, inchangés si on les échange. Sable où $\\abs w<0{,}16$ fois sa valeur efficace ; ailleurs, bleu plus clair quand $\\abs w$ croît."
+   "texte": "$\\rho$ masse volumique, $\\nu=0{,}225$ ; $x$, $y$ de $-1$ à 1 ; $P_i$ polynômes de Legendre. Ritz : $U$ stationnaire à $\\iint w^2$ fixée, soit $Kc=\\lambda Mc$, 676 inconnues ; bords libres d’office. $\\omega a^2\\sqrt{\\rho h/D}=4\\sqrt\\lambda$. Modes gardés : pairs en $x$ et en $y$, inchangés si on les échange. Sable : $1/\\big(1+(w/0{,}15)^4\\big)$, $w$ de valeur efficace 1 ; ailleurs, noir. Teinte : distance au centre de la plaque, du crème au cuivre."
   }
  },
  {
@@ -476,9 +478,9 @@
   "theme": "Mathématiques",
   "titre": "L’électron de l’hydrogène",
   "texte": "Où trouver l’électron d’un atome d’hydrogène ? Souvent là où c’est clair, jamais sur les lignes noires. Six états, coupés par un plan passant par le noyau. L’énergie ne dépend que d’un entier, $n$ = 2, 3 ou 4 ici : $E_n=-13{,}6/n^2$ eV.",
-  "conditions": "$(n,\\ell,m)$ : (2,1,0), (3,2,0), (3,1,0), puis (4,2,1), (4,3,0), (4,1,0). Demi-largeurs : 11, 21, 21, 36, 34 et 38 rayons de Bohr. Clarté : densité à la puissance 0,4, propre à chaque case, saturée au-delà de 64 % du maximum.",
+  "conditions": "$(n,\\ell,m)$ : (2,1,0), (3,2,0), (3,1,0), puis (4,2,1), (4,3,0), (4,1,0). Demi-largeur d’une case : 14, 26 et 42 rayons de Bohr pour $n$ = 2, 3 et 4. Clarté : racine carrée de la densité, noire sous 3 % du maximum de la case.",
   "fiche": "atome-orbitales",
-  "alt": "Six cases où des lobes jaunes et violets, séparés par des lignes et des cercles noirs, entourent un point central.",
+  "alt": "Sur fond noir, six figures faites de lobes jaunes et violets, que séparent des lignes et des cercles noirs, autour d’un point central.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -491,17 +493,17 @@
     "\\psi\\propto\\e^{-\\frac s2}\\,s^\\ell\\,L_{n-\\ell-1}^{2\\ell+1}(s)\\,P_\\ell^m(\\cos\\theta)",
     "s=\\frac{2\\,r}{n\\,a_0}"
    ],
-   "texte": "$L$ : polynôme de Laguerre généralisé ; $P_\\ell^m$ : fonction de Legendre associée ; $a_0$ : rayon de Bohr, $52{,}9\\ \\mathrm{pm}$. Coupe par l’axe $z$ vertical ; $r$ depuis le noyau, $\\theta$ depuis cet axe. $(n,\\ell,m)$ et demi-largeur en $a_0$ : (2,1,0) 11 ; (3,2,0) 21 ; (3,1,0) 21 ; (4,2,1) 36 ; (4,3,0) 34 ; (4,1,0) 38. Clarté : $\\left(1{,}25\\,\\abs\\psi/\\abs\\psi_{\\max}\\right)^{0{,}8}$, bornée à 1 ; palette inferno."
+   "texte": "$L$ : polynôme de Laguerre généralisé ; $P_\\ell^m$ : fonction de Legendre associée ; $a_0$ : rayon de Bohr, $52{,}9\\ \\mathrm{pm}$. Coupe par l’axe $z$ vertical ; $r$ depuis le noyau, $\\theta$ depuis cet axe. $(n,\\ell,m)$ : (2,1,0), (3,2,0), (3,1,0), (4,2,1), (4,3,0), (4,1,0) ; demi-largeur : $14\\,a_0$, $26\\,a_0$ et $42\\,a_0$ pour $n$ = 2, 3 et 4. Clarté : $\\left(\\frac{t-0{,}03}{0{,}97}\\right)^{0{,}8}$, avec $t=\\abs\\psi/\\abs\\psi_{\\max}$, noir si $t<0{,}03$ ; palette « inferno » : noir pur, violet, orange, jaune pâle."
   }
  },
  {
   "id": "billard-en-stade",
   "theme": "Mathématiques",
   "titre": "Cicatrices dans un stade",
-  "texte": "Une onde enfermée dans un stade. Une bille y rebondirait de façon chaotique ; l’onde, elle, se renforce le long d’un losange, un trajet qui se referme après quatre rebonds. Orange et bleu : signes opposés. Eric Heller a nommé ces traces « cicatrices » en 1984.",
+  "texte": "Une onde enfermée dans un stade. Une bille y rebondirait de façon chaotique ; l’onde, elle, se renforce le long d’un losange, un trajet qui se referme après quatre rebonds. Noir : l’onde est nulle ; jaune : elle est la plus forte. Eric Heller a nommé ces traces « cicatrices » en 1984.",
   "conditions": "$\\lap u+k^2u=0$, $u=0$ au bord ; demi-cercles de rayon $R$, côtés droits $2R$. $kR=46{,}808$, soit une longueur d’onde de $0{,}134\\,R$ ; environ le 1 200e mode. Le long du losange, l’intensité vaut 1,9 fois la moyenne.",
   "fiche": "separation-modes-propres",
-  "alt": "Un stade rempli de petites taches orange et bleues, plus vives le long d’un grand losange qui touche les quatre bords.",
+  "alt": "Un stade rempli de petites taches violettes et orangées, jaunes le long d’un grand losange qui touche les quatre bords, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -515,17 +517,17 @@
     "\\begin{aligned}u=\\sum_{n=0}^{64}c_n&\\sin(kx\\cos\\alpha_n)\\\\\\times&\\sin(ky\\sin\\alpha_n)\\end{aligned}",
     "\\frac{\\dd F}{\\dd k}\\,c=\\mu\\,F\\,c,\\quad k\\leftarrow k-\\frac2\\mu"
    ],
-   "texte": "$R=1$, origine au centre, $\\alpha_n=\\frac{(n+1/2)\\,\\pi}{130}$. $F$ : matrice de $\\oint\\frac{u^2}{\\vv r\\cdot\\vv n}\\,\\dd\\ell$ sur le bord d’un quart de stade, $\\vv n$ normale, 174 points de Gauss ; valeurs propres sous $10^{-14}$ du maximum écartées. De $k=46{,}80$, le plus grand $\\abs\\mu$ mène à $46{,}808$ (Vergini et Saraceno). Largeur $4{,}16$. Couleur : $\\frac u{2{,}7}$, $u$ de valeur efficace 1 ; noir à zéro."
+   "texte": "$R=1$, origine au centre, $\\alpha_n=\\frac{(n+1/2)\\,\\pi}{130}$. $F$ : matrice de $\\oint\\frac{u^2}{\\vv r\\cdot\\vv n}\\,\\dd\\ell$ sur le bord d’un quart de stade, $\\vv n$ normale, 174 points de Gauss ; valeurs propres sous $10^{-14}$ du maximum écartées. De $k=46{,}80$, le plus grand $\\abs\\mu$ mène à $46{,}808$ (Vergini et Saraceno). Largeur $4{,}16$. Clarté : $\\frac{\\abs u}{3{,}3}$, $u$ de valeur efficace 1. Palette : noir, violet, orange, jaune."
   }
  },
  {
   "id": "zeros-et-poles",
   "theme": "Mathématiques",
   "titre": "Zéros et pôles",
-  "texte": "La couleur donne l’argument de $f(z)$. Autour d’un zéro, elle fait autant de tours que l’ordre du zéro ; autour d’un pôle aussi, mais en sens inverse. Ici, en haut un zéro double, en bas un pôle triple. Le long d’une boucle, le nombre de tours donne les zéros moins les pôles.",
-  "conditions": "$f(z)=\\frac{(z-1{,}55)(z+0{,}2-0{,}95\\,\\ii)^2}{(z+1{,}75-0{,}35\\,\\ii)(z-0{,}25+1{,}05\\,\\ii)^3}$, largeur 6,6. Chaque marche de clarté multiplie $\\abs f$ par $\\e$.",
+  "texte": "Le long de chaque trait, $f(z)$ garde le même argument. Douze traits partent d’un zéro simple, 24 d’un zéro double, 36 arrivent au pôle triple : les compter donne l’ordre. Ils ne se croisent qu’en ces points. C’est aussi le dessin des lignes de champ de fils chargés.",
+  "conditions": "$f(z)=\\frac{(z-1{,}55)(z+0{,}2-0{,}95\\,\\ii)^2}{(z+1{,}75-0{,}35\\,\\ii)(z-0{,}25+1{,}05\\,\\ii)^3}$, largeur 6,6. Un trait tous les 30° d’argument. Violet : $\\abs f$ petit, près des zéros ; crème : $\\abs f$ grand, près des pôles.",
   "fiche": "holomorphe-argument",
-  "alt": "Quatre centres d’anneaux serrés dans un paysage de bandes blanches, bleues, violettes et rouille qui tournent autour d’eux.",
+  "alt": "Sur fond noir, des traits de lumière partent de deux étoiles violettes, se courbent et rejoignent deux étoiles crème.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -536,9 +538,9 @@
   "refaire": {
    "equations": [
     "f(z)=\\frac{(z-a)\\,(z-b)^2}{(z-c)\\,(z-d)^3}",
-    "L=0{,}62+0{,}46\\,\\big\\{\\ln\\abs{f(z)}\\big\\}"
+    "\\delta=\\frac{\\abs{\\arg f-\\varphi_k}}{\\abs{f'/f}},\\quad\\varphi_k=\\frac{k\\,\\pi}6"
    ],
-   "texte": "$a=1{,}55$, $b=-0{,}2+0{,}95\\,\\ii$, $c=-1{,}75+0{,}35\\,\\ii$, $d=0{,}25-1{,}05\\,\\ii$. 3 600 × 2 400 points, moyennés par blocs de 3 × 3 ; largeur $6{,}6$, centre 0. Teinte : $\\arg f$, palette cyclique twilight, un tour de palette par tour d’argument, multipliée par $L$. $\\{x\\}=x-\\lfloor x\\rfloor$, partie fractionnaire : une marche chaque fois que $\\abs f$ est multiplié par $\\e$."
+   "texte": "$a=1{,}55$, $b=-0{,}2+0{,}95\\,\\ii$, $c=-1{,}75+0{,}35\\,\\ii$, $d=0{,}25-1{,}05\\,\\ii$. 2 400 × 1 600 points, moyennés 2 × 2 ; largeur $6{,}6$, centre 0. $\\delta$ : distance au trait le plus proche, $\\varphi_k$ ; $\\frac{f'}f=\\frac1{z-a}+\\frac2{z-b}-\\frac1{z-c}-\\frac3{z-d}$. Lumière : $\\e^{-(\\delta/0{,}95)^2}$, $\\delta$ en pixels. Teinte : $0{,}40+\\frac{0{,}52}{1+\\abs f^{-0{,}625}}$, palette du noir au violet, au rose, puis au crème. Halo ajouté."
   }
  },
  {
@@ -546,9 +548,9 @@
   "theme": "Mathématiques",
   "titre": "Zéros de la fonction zêta",
   "texte": "Chaque petit tourbillon de couleurs est un zéro de $\\zeta$. Tous sont sur la ligne pointillée, $\\operatorname{Re}s=\\frac12$. Riemann a supposé en 1859 qu’il en va ainsi de tous les zéros non réels. Personne ne l’a démontré ; la répartition des nombres premiers en dépend.",
-  "conditions": "$\\operatorname{Im}s$ de 11 à 35 en largeur, $\\operatorname{Re}s$ vers le haut. Zéros à 14,13 ; 21,02 ; 25,01 ; 30,42 ; 32,94. Couleur : argument de $\\zeta(s)$ ; chaque marche de clarté multiplie $\\abs\\zeta$ par $\\e$.",
+  "conditions": "$\\operatorname{Im}s$ de 11 à 35 en largeur, $\\operatorname{Re}s$ vers le haut. Zéros à 14,13 ; 21,02 ; 25,01 ; 30,42 ; 32,94. Argument de $\\zeta(s)$ : noir, 0 ; rose, positif ; bleu, négatif ; blanc, un demi-tour. Chaque marche multiplie $\\abs\\zeta$ par $\\e$. En haut, $\\zeta$ tend vers 1 : noir.",
   "fiche": "serie-fonctions-zeta",
-  "alt": "Cinq petits tourbillons alignés sur une ligne pointillée ; dessous, de larges bandes blanches, bleues et violettes en éventail.",
+  "alt": "Cinq petits tourbillons alignés sur une ligne pointillée, sous un ciel noir ; dessous, de larges bandes blanches bordées de rose et de bleu.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -561,17 +563,17 @@
     "\\begin{aligned}\\zeta(s)\\approx&\\sum_{n=1}^{N-1}\\frac1{n^s}+\\frac{N^{1-s}}{s-1}+\\frac{N^{-s}}2\\\\&+\\sum_{m=1}^{12}\\frac{B_{2m}}{(2m)!}\\,\\frac{s\\cdots(s+2m-2)}{N^{s+2m-1}}\\end{aligned}",
     "\\begin{aligned}\\zeta(s)=\\ &2^s\\,\\pi^{s-1}\\sin\\frac{\\pi s}2\\\\&\\times\\Gamma(1-s)\\,\\zeta(1-s)\\end{aligned}"
    ],
-   "texte": "$N=64$ ; $B_{2m}$ : nombres de Bernoulli. Euler-Maclaurin si $\\operatorname{Re}s\\geq\\frac12$ ; la seconde formule y ramène le reste. 2 400 × 1 500 points : $\\operatorname{Im}s$ de 11 à 35 en largeur, $\\operatorname{Re}s$ de $-9{,}5$ à $5{,}5$ vers le haut. Teinte : $\\arg\\zeta$ plus un demi-tour, palette cyclique twilight, multipliée par $0{,}62+0{,}46\\,p$, $p$ partie fractionnaire de $\\ln\\abs\\zeta+\\frac12$."
+   "texte": "$N=64$ ; $B_{2m}$ : nombres de Bernoulli. Euler-Maclaurin si $\\operatorname{Re}s\\geq\\frac12$ ; la seconde formule y ramène le reste. 2 400 × 1 500 points, moyennés 2 × 2 : $\\operatorname{Im}s$ de 11 à 35 en largeur, $\\operatorname{Re}s$ de $-9{,}5$ à $5{,}5$ vers le haut. $a=\\frac{\\arg\\zeta}\\pi$, de $-1$ à 1 : noir à 0, clarté $\\abs a$, vers le rose si $a>0$, vers le bleu si $a<0$. Multipliée par $0{,}55+0{,}45\\,p$, $p$ partie fractionnaire de $\\ln\\abs\\zeta+\\frac12$."
   }
  },
  {
   "id": "inversion-d-un-damier",
   "theme": "Mathématiques",
   "titre": "Un damier par inversion",
-  "texte": "Un damier infini, vu à travers $z\\mapsto\\frac1z$. Ses droites deviennent des cercles passant par le centre, sauf les deux qui passaient déjà par 0. Les coins restent à angle droit. Les cases les plus lointaines s’entassent au milieu, de plus en plus petites.",
-  "conditions": "Cases de côté $\\frac12$, image de largeur 3. Au centre, gris moyen là où une case est plus petite qu’un pixel.",
+  "texte": "Un damier infini, vu à travers $z\\mapsto\\frac1z$. Ses droites deviennent des cercles passant par le centre, sauf les deux qui passaient déjà par 0. Les coins restent à angle droit. Les cases les plus lointaines, ici les plus claires, s’entassent au milieu, de plus en plus petites.",
+  "conditions": "Cases de côté $\\frac12$, image de largeur 3. Une case sur deux est noire. Au centre, teinte moyenne là où une case est plus petite qu’un pixel.",
   "fiche": "complexe-inversion-image",
-  "alt": "Un damier bleu nuit et ocre courbé en pétales, dont les cases rapetissent vers le centre de l’image.",
+  "alt": "Un damier noir et violet courbé en pétales, dont les cases rapetissent et s’éclairent vers le centre, rose puis crème.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -584,17 +586,17 @@
     "u+\\ii\\,v=\\frac1z",
     "c=\\big(\\lfloor2u\\rfloor+\\lfloor2v\\rfloor\\big)\\bmod2"
    ],
-   "texte": "1 200 × 800 pixels, 16 points par pixel, largeur 3, centre 0. $c=0$ : bleu foncé ; $c=1$ : ambre clair. Une case a pour image une case de côté $\\frac{\\abs z^2}2$ environ ; sous $1{,}25$ pixel, soit $\\abs z<0{,}079$, prendre $c=\\frac12$. Le tout assombri vers le centre : facteur $0{,}71$ en 0, 1 à partir de $\\abs z=0{,}75$."
+   "texte": "1 200 × 800 pixels, 16 points par pixel, largeur 3, centre 0. $c=0$ : noir ; $c=1$ : lumière. Une case a pour image une case de côté $a=\\frac{\\abs z^2}2$ environ ; de 3 pixels à 1, $c$ passe peu à peu à $\\frac12$. Teinte $t^{0{,}72}$, $t=\\frac{\\ln(1{,}75/\\abs z)}{\\ln87{,}5}$, borné à $[0\\,;1]$ ; lumière multipliée par $1+1{,}2\\,t^2$. Palette : noir, violet, rose, crème."
   }
  },
  {
   "id": "ensemble-limite-de-klein",
   "theme": "Mathématiques",
   "titre": "La ligne limite de Klein",
-  "texte": "Deux homographies du plan et leurs inverses, composées dans tous les ordres : les images d’un point s’accumulent sur cette ligne. Chaque volute en porte de plus petites, sans fin. Felix Klein étudiait ces groupes dans les années 1880 ; il a fallu l’ordinateur pour en voir le détail.",
-  "conditions": "Matrices de traces $1{,}91+0{,}05\\,\\ii$ toutes deux, commutateur de trace $-2$ ; 1,6 million de points, reliés dans l’ordre de la ligne. Couleur : distance à la ligne, échelle logarithmique.",
+  "texte": "Deux homographies du plan et leurs inverses, composées dans tous les ordres : les images d’un point s’accumulent sur cette ligne. Chaque volute en porte de plus petites, sans fin. La couleur suit le trajet, du violet au crème, puis retour. Felix Klein étudiait ces groupes dans les années 1880.",
+  "conditions": "Matrices de traces $1{,}91+0{,}05\\,\\ii$ toutes deux, commutateur de trace $-2$ ; 1,6 million de points, reliés dans l’ordre de la ligne. Teinte : rang du point le long de la ligne.",
   "fiche": "holomorphe-homographie",
-  "alt": "Une ligne dorée très découpée, garnie de crosses et de spirales, dessine de grandes boucles sur fond violet et noir.",
+  "alt": "Une ligne lumineuse très découpée, garnie de crosses et de spirales, passe du violet au rose, puis au crème, en grandes boucles sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -608,7 +610,7 @@
     "g=\\frac12\\begin{pmatrix}q&\\frac{q-2}{z_0}\\\\ (q+2)\\,z_0&q\\end{pmatrix}",
     "b=\\frac12\\begin{pmatrix}t-2\\ii&t\\\\ t&t+2\\ii\\end{pmatrix},\\quad a=g\\,b^{-1}"
    ],
-   "texte": "$t=1{,}91+0{,}05\\,\\ii$, trace de $a$ et $b$. Action : $z\\mapsto\\frac{\\alpha z+\\beta}{\\gamma z+\\delta}$. Mots en $a$, $b$, $a^{-1}$, $b^{-1}$, en profondeur, appliqués aux points fixes du commutateur ; arrêt sous $0{,}0015$ entre images voisines, 80 lettres au plus. Quart de tour, largeur $4{,}42$. Clarté : $(1-\\frac{\\ln(1+d)}{\\ln260})^{1{,}25}$, $d\\leq259$ distance à la ligne, en 2 400e de largeur ; palette inferno."
+   "texte": "$t=1{,}91+0{,}05\\,\\ii$, trace de $a$ et $b$. Action : $z\\mapsto\\frac{\\alpha z+\\beta}{\\gamma z+\\delta}$. Mots en $a$, $b$, $a^{-1}$, $b^{-1}$, en profondeur, appliqués aux points fixes du commutateur ; arrêt sous $0{,}0015$ entre images voisines, 80 lettres au plus. Quart de tour, largeur $4{,}42$, 2 400 × 1 300 points, réduits de moitié. Teinte $0{,}69-0{,}25\\cos2\\pi(s+0{,}12)$, $s$ rang du point, de 0 à 1. Trait fin et son halo ; palette : violet, rose, crème."
   }
  },
  {
@@ -631,17 +633,17 @@
     "z^{18}+\\sum_{k=0}^{17}\\varepsilon_k\\,z^k=0,\\quad\\varepsilon_k=\\pm1",
     "t=\\frac{\\ln(1+6\\,N)}{\\ln(1+6\\,N_{\\max})}"
    ],
-   "texte": "$2^{18}=262\\,144$ choix de signes. Racines : valeurs propres de la matrice compagnon ; $\\varepsilon_{17}=1$ suffit, $z\\mapsto-z$ donne les autres. Comptées sur 2 400 × 1 500 cases, centre $0{,}78+0{,}62\\,\\ii$, largeur $1{,}5$ ; flou gaussien de 1,5 case, puis réduction de moitié. $N$ : racines par case ; $N_{\\max}$ : son 99,8e centile. Clarté $t^{1{,}1}$, bornée à 1 ; palette inferno."
+   "texte": "$2^{18}=262\\,144$ choix de signes. Racines : valeurs propres de la matrice compagnon ; $\\varepsilon_{17}=1$ suffit, $z\\mapsto-z$ donne les autres. Comptées sur 2 400 × 1 500 cases, centre $0{,}78+0{,}62\\,\\ii$, largeur $1{,}5$ ; flou gaussien de 1,5 case, puis réduction de moitié. $N$ : racines par case ; $N_{\\max}$ : son 99,8e centile. Clarté $t^{1{,}1}$, bornée à 1 ; palette « inferno » : noir pur, violet, orange, jaune pâle."
   }
  },
  {
   "id": "surface-de-costa",
   "theme": "Mathématiques",
   "titre": "Surface de Costa",
-  "texte": "Elle se courbe partout comme un film de savon : autant dans un sens que dans l’autre. Des tunnels relient ses trois nappes, qui s’étendent sans fin et ne se recoupent jamais. Celso Costa a trouvé ses équations en 1982.",
-  "conditions": "Représentation de Weierstrass sur un tore privé de trois points ; surface coupée à 3,1 unités de l’axe.",
+  "texte": "Elle se courbe partout comme un film de savon : autant dans un sens que dans l’autre. Des tunnels relient ses trois nappes, qui s’étendent sans fin et ne se recoupent jamais. Le Brésilien Celso Costa a trouvé ses équations en 1982.",
+  "conditions": "Représentation de Weierstrass sur un tore privé de trois points ; surface coupée à 3,1 unités de l’axe. Dessinée comme un voile : plus claire vue par la tranche. Couleur : hauteur. Courbes de niveau tous les 0,16.",
   "fiche": "surfaces-minimales",
-  "alt": "Trois nappes superposées, crème, ocre et orange, reliées par des tunnels aux bords lisses, sur fond noir.",
+  "alt": "Trois nappes translucides superposées, violette, rose et orangé clair, reliées par des tunnels aux bords lumineux, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -655,7 +657,7 @@
     "\\begin{aligned}y=\\tfrac12\\operatorname{Re}\\Big[&-\\ii\\,\\zeta(w)+\\pi v+\\tfrac{\\pi^2}{4e_1}\\\\&-\\tfrac{\\ii\\pi}{2e_1}\\big(\\zeta(w-\\tfrac12)-\\zeta(w-\\tfrac\\ii2)\\big)\\Big]\\end{aligned}",
     "h=\\frac{\\sqrt{2\\pi}}4\\,\\ln\\abs{\\frac{\\wp(w)-e_1}{\\wp(w)+e_1}}"
    ],
-   "texte": "$w=u+\\ii v$ dans le carré unité, 560 × 560 points, resserrés près de 0, $\\frac12$ et $\\frac\\ii2$, où la surface part à l’infini. $\\wp$, $\\zeta$ : fonctions de Weierstrass de périodes 1 et $\\ii$, par leurs séries en $\\e^{-2\\pi}$ ; $e_1=\\wp\\left(\\frac12\\right)=6{,}875186$. Coupée à $\\sqrt{x^2+y^2}=3{,}1$, vue depuis la direction $(0{,}62\\,;-0{,}70\\,;0{,}42)$. Soleil, ombre, ciel uniforme ; teinte selon $h$."
+   "texte": "$w=u+\\ii v$ dans le carré unité, 900 × 900 points, resserrés près de 0, $\\frac12$ et $\\frac\\ii2$. $\\wp$, $\\zeta$ : fonctions de Weierstrass de périodes 1 et $\\ii$, par leurs séries en $\\e^{-2\\pi}$ ; $e_1=6{,}875186$. Coupée à $\\sqrt{x^2+y^2}=3{,}1$, œil à 16 unités, direction $(0{,}62\\,;-0{,}70\\,;0{,}42)$. Chaque nappe ajoute une lumière en $\\frac1{\\cos i}$, bornée à 7, $i$ angle entre la normale et le regard. Teinte : $0{,}58+0{,}28\\,\\th\\frac h{1{,}1}$, du violet au rose, puis à l’orangé clair."
   }
  },
  {
@@ -663,9 +665,9 @@
   "theme": "Mathématiques",
   "titre": "Les deux étages de la racine carrée",
   "texte": "Au-dessus de chaque nombre $z\\neq0$, deux points : ses deux racines carrées. Un tour autour de 0, et l’on a changé d’étage ; deux tours, et l’on est revenu au départ. La ligne où les nappes semblent se couper n’existe que dans le dessin.",
-  "conditions": "Hauteur : $0{,}95\\operatorname{Re}\\sqrt z$. Rayons tous les 30°, cercles tous les 0,2 en $\\abs z$, bord à 1,05.",
+  "conditions": "Hauteur : $0{,}95\\operatorname{Re}\\sqrt z$ ; couleur : la même hauteur. Rayons tous les 30°, cercles tous les 0,2 en $\\abs z$, bord à 1. Dessinée comme un voile : plus claire vue par la tranche.",
   "fiche": "holomorphe-puissances",
-  "alt": "Une nappe jaune quadrillée tourne sur elle-même comme une rampe et passe à travers sa propre moitié basse.",
+  "alt": "Une nappe translucide, violette en bas, rose pâle en haut, quadrillée de fils clairs, tourne comme une rampe et traverse sa propre moitié basse.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -678,17 +680,17 @@
     "w=\\sqrt r\\,\\e^{\\ii a},\\quad z=w^2=r\\,\\e^{2\\ii a}",
     "\\begin{pmatrix}X\\\\Y\\\\Z\\end{pmatrix}=\\begin{pmatrix}\\operatorname{Re}z\\\\ \\operatorname{Im}z\\\\0{,}95\\,\\operatorname{Re}w\\end{pmatrix}"
    ],
-   "texte": "$a$ de 0 à $2\\pi$ : $w$ fait un tour, $z$ deux ; un seul maillage, 260 × 900, couvre les deux étages. Surface coupée à $r=1$. Traits : $\\arg z$ multiple de 30°, $\\abs z$ multiple de $0{,}2$. Vue parallèle depuis la direction $(-0{,}70\\,;-0{,}60\\,;0{,}48)$, largeur $2{,}95$. Un soleil, son ombre, un ciel uniforme ; teinte de l’ambre au crème quand $\\operatorname{Im}w$ croît."
+   "texte": "$a$ de 0 à $2\\pi$ : $w$ fait un tour, $z$ deux ; un seul maillage, 260 × 1 200, couvre les deux étages, $r$ de 0 à 1. Fils : $\\arg z$ multiple de 30°, $\\abs z$ multiple de $0{,}2$. Perspective : œil à 7 unités, direction $(-0{,}70\\,;-0{,}60\\,;0{,}48)$, champ de $21{,}8^\\circ$. Chaque nappe ajoute une lumière en $\\frac1{\\cos i}$, bornée à 7, $i$ angle entre la normale et le regard. Teinte : $0{,}65+0{,}29\\operatorname{Re}w$, palette du noir au violet, au rose, puis au blanc."
   }
  },
  {
   "id": "mode-d-un-tambour",
   "theme": "Mathématiques",
   "titre": "La peau d’un tambour",
-  "texte": "Une peau de tambour, figée au plus fort de sa déformation. Trois diamètres et un cercle restent immobiles. Ce mode vibre 4,06 fois plus vite que le plus grave : les rapports ne sont pas entiers, d’où un son sans hauteur nette.",
+  "texte": "Une peau de tambour, figée au plus fort de sa déformation : rose au-dessus du repos, bleu lilas en dessous. Trois diamètres et un cercle restent immobiles. Ce mode vibre 4,06 fois plus vite que le plus grave : les rapports ne sont pas entiers, d’où un son sans hauteur nette.",
   "conditions": "$J_3(9{,}761\\,r)\\cos3\\theta$, rayon 1, hauteur exagérée. Le mode le plus grave correspond au premier zéro de $J_0$, 2,405.",
   "fiche": "bessel-zeros",
-  "alt": "Une membrane bleue ronde, tendue dans un cercle blanc, porte des bosses claires et des creux sombres alternés.",
+  "alt": "Soixante cercles lumineux, déformés en bosses roses et en creux bleu lilas alternés, dessinent une peau ronde sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -701,17 +703,17 @@
     "z=J_3(j\\,r)\\,\\cos3(\\theta-\\theta_0)",
     "J_3(j)=0,\\quad j=9{,}761"
    ],
-   "texte": "$j$ : deuxième zéro positif de $J_3$, donc $z=0$ au bord $r=1$. $\\theta_0=0{,}35\\ \\mathrm{rad}$ : simple orientation. Maillage : 420 rayons × 1 000 angles, hauteur tracée $0{,}62\\,z$. Vue parallèle depuis la direction $(0{,}35\\,;-0{,}80\\,;0{,}72)$, largeur $2{,}30$ ; un soleil, son ombre, un ciel uniforme. Teinte : $z$, du creux presque noir à la crête blanche, en passant par le bleu."
+   "texte": "$j$ : deuxième zéro positif de $J_3$, donc $z=0$ au bord $r=1$. $\\theta_0=0{,}35\\ \\mathrm{rad}$ : simple orientation. $z$ ramené entre $-1$ et 1, hauteur tracée $0{,}30\\,z$. 60 cercles, $r$ de $\\frac1{60}$ à 1, 900 points chacun ; œil en $(0\\,;-3{,}6\\,;3{,}2)$, champ de $28{,}5$°. Lumière additionnée, plus faible au loin, léger halo. Teinte : signe de $z$, du noir au rose ou au bleu lilas, puis au blanc."
   }
  },
  {
   "id": "disque-de-poincare",
   "theme": "Mathématiques",
   "titre": "Disque de Poincaré",
-  "texte": "Tous ces triangles ont la même taille : c’est la carte qui les rétrécit vers le bord, situé à l’infini. Dans cette géométrie, la somme des angles d’un triangle est inférieure à 180° : ici 90°, 60° et 25,7°. Elle a inspiré plusieurs gravures à M. C. Escher.",
-  "conditions": "Pavage du plan hyperbolique de courbure $-1$ par des triangles d’angles $\\frac\\pi2$, $\\frac\\pi3$, $\\frac\\pi7$, d’aire $\\frac\\pi{42}$ chacun. Au bord, teinte moyenne là où ils sont plus petits qu’un pixel ou deux.",
+  "texte": "Tous ces triangles, éclairés ou noirs, ont la même taille : c’est la carte qui les rétrécit vers le bord, situé à l’infini. Dans cette géométrie, la somme des angles d’un triangle est inférieure à 180° : ici 90°, 60° et 25,7°. Elle a inspiré plusieurs gravures à M. C. Escher.",
+  "conditions": "Pavage du plan hyperbolique de courbure $-1$ par des triangles d’angles $\\frac\\pi2$, $\\frac\\pi3$, $\\frac\\pi7$, d’aire $\\frac\\pi{42}$ chacun. Clarté : distance au centre. Au bord, teinte moyenne là où ils sont plus petits qu’un pixel ou deux.",
   "fiche": "surface-courbure-constante",
-  "alt": "Un disque pavé de triangles crème et violet sombre, groupés en étoiles, de plus en plus petits vers le bord.",
+  "alt": "Un disque pavé de triangles vert bleuté et noirs, groupés en étoiles, de plus en plus petits et clairs vers le bord, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -722,9 +724,10 @@
   "refaire": {
    "equations": [
     "\\begin{aligned}z&\\mapsto z\\,\\e^{-2\\ii\\pi k/7}\\\\ z&\\mapsto\\bar z\\\\ z&\\mapsto c+\\frac{r^2}{\\bar z-c}\\end{aligned}",
-    "c=\\frac{\\cos\\frac\\pi3}{\\sqrt{\\cos^2\\frac\\pi3-\\sin^2\\frac\\pi7}},\\quad r=\\sqrt{c^2-1}"
+    "c=\\frac{\\cos\\frac\\pi3}{\\sqrt{\\cos^2\\frac\\pi3-\\sin^2\\frac\\pi7}},\\quad r=\\sqrt{c^2-1}",
+    "\\delta=2\\operatorname{artanh}\\abs z"
    ],
-   "texte": "$c=2{,}012$, $r=1{,}746$. Chaque point du disque unité est replié dans le triangle au centre : tourner, $k$ entier, pour ramener $\\arg z$ entre $\\pm\\frac\\pi7$ ; conjuguer si $\\operatorname{Im}z<0$ ; inverser si $\\abs{z-c}<r$ ; recommencer tant qu’on inverse, 40 fois au plus. Couleur : claire si conjugaisons et inversions sont en nombre pair, sombre sinon. 1 080 × 1 080 pixels, 9 points par pixel."
+   "texte": "$c=2{,}012$, $r=1{,}746$. Chaque point du disque unité est replié dans le triangle au centre : tourner, $k$ entier, pour ramener $\\arg z$ entre $\\pm\\frac\\pi7$ ; conjuguer si $\\operatorname{Im}z<0$ ; inverser si $\\abs{z-c}<r$ ; recommencer tant qu’on inverse, 40 fois au plus. Lumière si conjugaisons et inversions sont en nombre pair ; trait fin sur les côtés. Teinte $0{,}30+0{,}62\\,(1-\\e^{-\\delta/2{,}4})$, du vert sombre au blanc. 1 080 × 1 080 pixels, 4 points par pixel."
   }
  },
  {
@@ -732,9 +735,9 @@
   "theme": "Mathématiques",
   "titre": "Baderne d’Apollonius",
   "texte": "Dans chaque vide entre trois cercles tangents, on loge le cercle qui les touche tous les trois, et on recommence. Si le grand cercle a pour rayon 1, tous les autres ont pour rayon l’inverse d’un entier : $\\frac12$, $\\frac13$, $\\frac16$, $\\frac1{11}$…",
-  "conditions": "Descartes, 1643 : $(a+b+c+d)^2=2\\,(a^2+b^2+c^2+d^2)$ pour les inverses des rayons, $-1$, 2, 2 et 3 au départ. Une teinte par reste de l’entier modulo 24 ; il n’y en a que huit.",
+  "conditions": "Descartes, 1643 : $(a+b+c+d)^2=2\\,(a^2+b^2+c^2+d^2)$ pour les inverses des rayons, $-1$, 2, 2 et 3 au départ. Teinte : l’entier, échelle logarithmique ; plus le cercle est petit, plus il est clair.",
   "fiche": "plan-deux-cercles",
-  "alt": "Un grand cercle rempli de disques tangents, violets, bruns, orange et crème, de plus en plus petits dans les vides.",
+  "alt": "Un grand cercle rempli de bulles tangentes au bord lumineux, violettes pour les grandes, roses puis crème pour les petites, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -747,7 +750,7 @@
     "b'=2\\,(b_1+b_2+b_3)-b_4",
     "b'z'=2\\,(b_1z_1+b_2z_2+b_3z_3)-b_4z_4"
    ],
-   "texte": "$b$ : inverse du rayon, $-1$ pour le grand cercle, qui contient les autres ; $z$ : centre. Départ : $b=-1$ en 0, $b=2$ en $\\pm\\frac12$, $b=3$ en $\\pm\\frac{2\\ii}3$. Dans quatre cercles tangents deux à deux, remplacer le quatrième par $b'$, l’autre cercle tangent aux trois premiers ; recommencer avec chacun, tant que $b'<1\\,451$ : 5 357 cercles. Teinte : $b$ modulo 24, qui vaut 2, 3, 6, 11, 14, 15, 18 ou 23."
+   "texte": "$b$ : inverse du rayon, $-1$ pour le grand cercle ; $z$ : centre. Départ : $b=-1$ en 0, $b=2$ en $\\pm\\frac12$, $b=3$ en $\\pm\\frac{2\\ii}3$. Dans quatre cercles tangents deux à deux, remplacer le quatrième par $b'$, l’autre cercle tangent aux trois premiers ; recommencer tant que $b'<1\\,451$ : 5 357 cercles. Teinte $0{,}42+0{,}54\\big(\\frac{\\ln(b/2)}{\\ln200}\\big)^{0{,}7}$ ; clarté $0{,}24\\,e-0{,}22$, $e=(1-\\rho^2)^{-1/2}$ borné à 9, $\\rho$ distance au centre sur rayon."
   }
  },
  {
@@ -755,9 +758,9 @@
   "theme": "Mathématiques",
   "titre": "Nombres premiers de Gauss",
   "texte": "Un point pour chaque nombre premier parmi les $a+\\ii\\,b$, $a$ et $b$ entiers : ceux qui ne sont pas un produit de deux plus petits. 3 en est un ; 5 non : $5=(2+\\ii)(2-\\ii)$. Peut-on partir à l’infini en sautant de point en point, à pas bornés ? Personne ne le sait.",
-  "conditions": "$\\abs a\\leq50$, $\\abs b\\leq33$. Comme 1 chez les entiers, $\\pm1$ et $\\pm\\ii$ ne comptent pas. Couleur : distance à 0, plus claire près du centre.",
+  "conditions": "$\\abs{a+\\ii\\,b}\\leq46$. Comme 1 chez les entiers, $\\pm1$ et $\\pm\\ii$ ne comptent pas. Couleur : distance à 0, crème près du centre, violette au bord. Halo ajouté.",
   "fiche": "arithmetique-deux-carres",
-  "alt": "Une constellation de points à huit symétries, jaunes au centre, rouges vers les bords, sur fond bleu nuit.",
+  "alt": "Une rosace de points de lumière à huit symétries, crème au centre, roses puis violets vers le bord, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -770,7 +773,7 @@
     "ab\\neq0:\\ a^2+b^2\\text{ premier}",
     "ab=0:\\ \\abs{a+b}\\text{ premier},\\ \\equiv3\\ [4]"
    ],
-   "texte": "Règle pour que $a+\\ii\\,b$ soit premier. $\\abs a\\leq50$, $\\abs b\\leq33$ ; crible d’Ératosthène jusqu’à $50^2+33^2=3\\,589$. Un disque de rayon $0{,}47$ par nombre premier, 12 pixels par unité, soit 1 200 × 792. Clarté : $0{,}98-0{,}55\\,\\frac{\\abs{a+\\ii b}}{60}$, palette inferno ; fond bleu nuit."
+   "texte": "Règle pour que $a+\\ii\\,b$ soit premier. $\\abs{a+\\ii b}\\leq46$ ; crible d’Ératosthène jusqu’à $2\\times46^2=4\\,232$. Image de 1 080 × 1 080 pixels, 94 unités de côté, calculée 3 fois plus finement. Chaque nombre premier : une tache $\\e^{-(r/0{,}3)^2}$, $r$ distance au point. Teinte : $1-0{,}72\\,\\frac{\\abs{a+\\ii b}}{46}$, sur une palette du noir au violet, au rose, puis au crème. Halo : la même image, floutée. Le cumul de lumière $c$ devient $1-\\e^{-1{,}5\\,c}$."
   }
  },
  {
@@ -778,9 +781,9 @@
   "theme": "Mathématiques",
   "titre": "Dix mille pas sans hasard",
   "texte": "Dix mille pas de même longueur ; le $n$-ième part dans la direction d’angle $\\pi\\sqrt2\\,n^2$. Rien n’est tiré au sort. La direction tourne de plus en plus vite, comme sur une clothoïde, mais par sauts : le tracé se replie en motifs qui se répètent en plus grand.",
-  "conditions": "Sommes $\\sum_{n<N}\\e^{\\ii\\pi\\sqrt2\\,n^2}$ pour $N$ de 0 à 10 000, reliées par des segments. Halo ajouté.",
+  "conditions": "Sommes $\\sum_{n<N}\\e^{\\ii\\pi\\sqrt2\\,n^2}$ pour $N$ de 0 à 10 000, reliées par des segments. Couleur : ordre des pas, du violet, au départ, au crème, à l’arrivée. Halo ajouté.",
   "fiche": "galerie-clothoide",
-  "alt": "Une ligne brisée orange forme des amas anguleux hérissés de pointes, reliés par des ponts étroits, sur fond noir.",
+  "alt": "Une ligne brisée forme des amas anguleux hérissés de pointes, reliés par des ponts étroits ; elle passe du violet au rose, puis au crème.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -793,7 +796,7 @@
     "z_N=\\sum_{n=0}^{N-1}\\e^{\\ii\\pi\\sqrt2\\,n^2}",
     "z_{N+1}=z_N+\\e^{\\ii\\pi\\sqrt2\\,N^2}"
    ],
-   "texte": "$z_0=0$, $N$ jusqu’à 10 000 ; les points $z_N$ reliés dans l’ordre. $\\sqrt2\\,n^2$ est réduit modulo 2 avant l’exponentielle. Cadre ajusté au tracé entier, 1 200 × 800 pixels, traits larges d’un pixel environ. Clarté : épaisseur de trait cumulée par pixel, saturée à $2{,}1$, à la puissance $0{,}6$ ; plus un halo, le même tracé flouté sur 9 pixels. Palette inferno."
+   "texte": "$z_0=0$, $N$ jusqu’à 10 000 ; les points $z_N$ reliés dans l’ordre. $\\sqrt2\\,n^2$ est réduit modulo 2 avant l’exponentielle. Cadre ajusté au tracé entier, 1 200 × 800 pixels ; traits larges d’un pixel et demi environ, dont la lumière s’ajoute. Teinte : $0{,}3+0{,}62\\,\\frac N{10\\,000}$, palette du noir au violet, au rose, à l’orangé, puis au crème (proche de magma). Halo : le même tracé, flouté."
   }
  },
  {
@@ -816,17 +819,17 @@
     "\\begin{aligned}x_{n+1}&=x_n+g_n\\\\ y_{n+1}&=y_n+g'_n\\end{aligned}",
     "\\langle r_n^2\\rangle=2\\,n"
    ],
-   "texte": "$g_n$, $g'_n$ : tirages gaussiens indépendants, moyenne 0, écart-type 1 ; $r_n$ : distance au départ, pris en 0 ; $n$ jusqu’à 3 millions. Points comptés sur 2 400 × 1 600 cases, cadre ajusté au trajet entier, puis réduction de moitié. Teinte : instant moyen des passages, palette inferno de $0{,}30$ au départ à 1 à la fin. Clarté : $\\ln(1+3N)$, saturée, $N$ passages par case. Graine numpy : 35."
+   "texte": "$g_n$, $g'_n$ : tirages gaussiens indépendants, moyenne 0, écart-type 1 ; $r_n$ : distance au départ, pris en 0 ; $n$ jusqu’à 3 millions. Points comptés sur 2 400 × 1 600 cases, cadre ajusté au trajet entier, sa plus grande étendue en largeur, puis réduction de moitié. Teinte : instant moyen des passages, palette inferno de $0{,}30$ au départ à 1 à la fin. Clarté : $\\ln(1+3N)$, saturée, $N$ passages par case. Graine numpy : 35."
   }
  },
  {
   "id": "fonctions-de-weierstrass",
   "theme": "Mathématiques",
   "titre": "Dérivable nulle part",
-  "texte": "Des vagues de plus en plus serrées, additionnées : $\\sum a^n\\cos(3^n\\pi x)$. En haut, la courbe a partout une pente. À partir de la cinquième, $a\\geq\\frac13$ : la somme reste continue, mais n’a de pente en aucun point. Karl Weierstrass, 1872.",
+  "texte": "Des vagues de plus en plus serrées, additionnées : $\\sum a^n\\cos(3^n\\pi x)$. En haut, la courbe a partout une pente. À partir de la sixième, $a\\geq\\frac13$ : la somme reste continue, mais n’a de pente en aucun point. Karl Weierstrass, 1872.",
   "conditions": "$a$ de 0,20 en haut à 0,70 en bas, $x$ de $-1$ à 1, neuf termes tracés, hauteurs ajustées d’une courbe à l’autre. Seuil $a\\geq\\frac13$ : Hardy, 1916.",
   "fiche": "fonctions-weierstrass-monstre",
-  "alt": "Quinze profils de montagnes superposés, lisses et bruns en haut, hérissés et crème en bas.",
+  "alt": "Dix-sept profils de montagnes superposés sur fond noir, lisses et violets en haut, hérissés, roses puis crème en bas.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -837,9 +840,9 @@
   "refaire": {
    "equations": [
     "W_j(x)=\\sum_{n=0}^8a_j^n\\,\\cos(3^n\\pi x)",
-    "a_j=0{,}20+0{,}50\\,\\frac j{14}"
+    "a_j=0{,}20+0{,}50\\,\\frac j{16}"
    ],
-   "texte": "Quinze courbes, $j$ de 0 en haut à 14 en bas ; $x$ de $-1$ à 1, 24 000 points, soit 3,7 par période du dernier terme. Hauteur tracée : $(1-a_j)\\left(0{,}6+0{,}4\\,\\frac j{15}\\right)W_j$. Courbes décalées vers le bas à intervalle régulier ; sous chacune, un aplat sombre cache les précédentes. Teinte du brun, en haut, au crème, en bas."
+   "texte": "Dix-sept courbes, $j$ de 0 en haut à 16 en bas ; $x$ de $-1$ à 1, 24 000 points, soit 3,7 par période du dernier terme. Hauteur tracée : $(1-a_j)\\,W_j$. Courbes décalées vers le bas à intervalle régulier ; sous chacune, un aplat noir cache les précédentes. Teinte : $j$, du violet, en haut, au rose, puis au crème, en bas."
   }
  }
 ]

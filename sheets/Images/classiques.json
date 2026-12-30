@@ -3,10 +3,10 @@
   "id": "cerfs-volants-de-penrose",
   "theme": "Mathématiques",
   "titre": "Cerfs-volants et fléchettes de Penrose",
-  "texte": "Deux tuiles couvrent le plan ; aucune translation ne redonne le pavage. Ici, une rotation de 72° autour du centre le redonne. Chaque tuile est faite de deux triangles isocèles identiques, aux côtés dans le rapport $\\varphi\\approx1{,}618$, le nombre d'or. Il faut aussi $\\varphi$ cerfs-volants pour une fléchette.",
-  "conditions": "Cinq cerfs-volants autour d'un point, subdivisés sept fois. Long côté sur petit côté : $\\varphi=\\frac{1+\\sqrt5}{2}$. Règle d'assemblage vérifiée à chaque sommet. Carreaux biseautés, éclairage calculé.",
+  "texte": "Deux tuiles couvrent le plan ; aucune translation ne redonne le pavage. Ici, une rotation de 72° autour du centre le redonne. Chaque tuile est faite de deux triangles isocèles identiques, aux côtés dans le rapport $\\varphi\\approx1{,}618$, le nombre d’or. Il faut aussi $\\varphi$ cerfs-volants pour une fléchette.",
+  "conditions": "Cinq cerfs-volants autour d’un point, subdivisés sept fois ; tuiles à moins de 12,6 petits côtés du centre. Long côté sur petit côté : $\\varphi=\\frac{1+\\sqrt5}{2}$. Règle d’assemblage vérifiée à chaque sommet. Couleur : distance au centre ; fléchettes plus sombres.",
   "fiche": "",
-  "alt": "Carrelage de tuiles bleues et dorées, en étoiles et en décagones qui ne se répètent jamais régulièrement.",
+  "alt": "Disque de tuiles en étoiles et en décagones : une étoile orangée au centre, entourée de jaune, puis d’orangé, de rose et de violet vers le bord, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -20,17 +20,17 @@
     "\\begin{aligned}P&=T+\\tfrac{S-T}{\\varphi^2},\\quad Q=T+\\tfrac{H-T}\\varphi\\\\ R&=D+\\tfrac{W-D}\\varphi\\end{aligned}",
     "\\begin{pmatrix}c'\\\\f'\\end{pmatrix}=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\begin{pmatrix}c\\\\f\\end{pmatrix}"
    ],
-   "texte": "$\\varphi$ : nombre d’or. $TSH$ : demi-cerf-volant (queue, côté, tête), $TS=TH=\\varphi$, $SH=1$. $DWN^*$ : demi-fléchette (pointe, aile, creux), $DW=\\varphi$, $WN=DN=1$. Départ : 10 demi-cerfs-volants, $T$ au centre. Sept fois : découper, agrandir de $\\varphi$ ; $c$, $f$ : nombres de demi-tuiles. Bleu : cerfs-volants ; doré : fléchettes ; nuance : orientation. Vue inclinée, large d’environ 21 ; lancer de chemins."
+   "texte": "$\\varphi$ : nombre d’or. $TSH$ : demi-cerf-volant (queue, côté, tête), $TS=TH=\\varphi$, $SH=1$. $DWN^*$ : demi-fléchette (pointe, aile, creux), $DW=\\varphi$, $WN=DN=1$. Départ : 10 demi-cerfs-volants, $T$ au centre. Sept fois : découper, agrandir de $\\varphi$ ; $c$, $f$ : nombres de demi-tuiles. Tuiles rognées de 0,035 sur chaque bord. Palette « feu » selon la distance au centre : jaune pâle, orangé, violet ; fléchettes plus loin dans la palette."
   }
  },
  {
   "id": "toit-de-wieringa",
   "theme": "Mathématiques",
   "titre": "Le toit caché dans un pavage de Penrose",
-  "texte": "Vu d'en haut, ce toit plissé est un pavage de Penrose à deux losanges, un large et un étroit. Dans l'espace, tous les losanges sont égaux : leurs diagonales ont pour rapport $\\varphi$, le nombre d'or. Les sommets n'occupent que quatre hauteurs. C'est le toit de Wieringa.",
-  "conditions": "Dix triangles autour d'un point, subdivisés huit fois. Deux étages voisins sont séparés d'un demi-côté vu d'en haut. En orange, les losanges qui paraissent étroits d'en haut.",
+  "texte": "Vu d’en haut, ce toit plissé est un pavage de Penrose à deux losanges, un large et un étroit. Dans l’espace, tous les losanges sont égaux : leurs diagonales ont pour rapport $\\varphi$, le nombre d’or. Les sommets n’occupent que quatre hauteurs. C’est le toit de Wieringa.",
+  "conditions": "Dix triangles autour d’un point, subdivisés huit fois. Deux étages voisins sont séparés d’un demi-côté vu d’en haut. Plus clair : plus haut, et mieux éclairé.",
   "fiche": "",
-  "alt": "Relief plissé de losanges bleus et orange, tous de même forme, bordés d'un fil doré.",
+  "alt": "Relief plissé de losanges verts, tous de même forme, bordés de traits clairs, qui se perd dans le noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -44,17 +44,17 @@
     "\\begin{aligned}P&=A+\\tfrac{B-A}\\varphi\\\\ U&=B+\\tfrac{A-B}\\varphi,\\quad V=B+\\tfrac{C-B}\\varphi\\end{aligned}",
     "\\begin{aligned}z&=u\\sum_{j=0}^4n_j\\,\\e^{2\\ii\\pi j/5}\\\\ h&=\\tfrac12\\sum_{j=0}^4n_j\\end{aligned}"
    ],
-   "texte": "$\\varphi$ : nombre d’or. $ABC$ : demi-losange étroit, 36° en $A$ ; $ABC^*$ : large, 108° en $A$ ; $BC$ : diagonale commune. Départ : 10 triangles $ABC$, $A$ au centre, un sur deux en miroir ; 8 étapes ; côté ramené à 1. $z$ : sommet vu d’en haut, en complexe ; $u$ : direction d’un côté ; $n_j$ entiers, comptés de côté en côté ; $h$ : hauteur. Orange : étroits ; bleu : larges, clairs en haut. Lancer de chemins."
+   "texte": "$\\varphi$ : nombre d’or. $ABC$ : demi-losange étroit, 36° en $A$ ; $ABC^*$ : large, 108° en $A$ ; $BC$ : diagonale commune. Départ : 10 triangles $ABC$, $A$ au centre, un sur deux en miroir ; 8 étapes ; côté ramené à 1. $z$ : sommet vu d’en haut, en complexe ; $u$ : direction d’un côté ; $n_j$ entiers, comptés de côté en côté ; $h$ : hauteur. Palette du noir au blanc par le vert, prise à $c\\sqrt E$ ; $c=0{,}4+0{,}4\\,h$, $0{,}6+0{,}5\\,h$ sur les arêtes ; $E$ : lumière reçue, solide mat ; éteinte de 5,6 à 13,6 du centre."
   }
  },
  {
   "id": "arcs-de-conway",
   "theme": "Mathématiques",
   "titre": "Les arcs de Conway",
-  "texte": "Deux arcs de cercle sur chaque tuile d'un pavage de Penrose, qui coupent ses côtés selon le nombre d'or. Les tuiles bien assemblées raccordent les arcs. Toute courbe qui se ferme a la symétrie du pentagone : une rotation de 72° la redonne.",
-  "conditions": "Cerfs-volants et fléchettes, sept subdivisions. Petit côté 1, long côté $\\varphi$ ; rayons 1 et $1/\\varphi^2$ sur le cerf-volant. Symétrie contrôlée sur les 1 774 courbes fermées d'un pavage de huit subdivisions.",
+  "texte": "Deux arcs de cercle sur chaque tuile d’un pavage de Penrose, qui coupent ses côtés selon le nombre d’or. Les tuiles bien assemblées raccordent les arcs. Toute courbe qui se ferme a la symétrie du pentagone : une rotation de 72° la redonne.",
+  "conditions": "Cerfs-volants et fléchettes, huit subdivisions. Petit côté 1, long côté $\\varphi$ ; rayons 1 et $1/\\varphi^2$ sur le cerf-volant. Symétrie contrôlée sur les 1 774 courbes fermées. Couleur : nombre d’arcs de la courbe, du crème (cinq arcs) au violet (les plus longues).",
   "fiche": "",
-  "alt": "Anneaux et rosaces dorés entrelacés de courbes bleues, sur un carrelage sombre.",
+  "alt": "Anneaux crème, rosaces pêche et roses, longues courbes violettes, entrelacés sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -68,17 +68,17 @@
     "\\begin{aligned}P&=T+\\tfrac{S-T}{\\varphi^2},\\quad Q=T+\\tfrac{H-T}\\varphi\\\\ R&=D+\\tfrac{W-D}\\varphi\\end{aligned}",
     "r_T=1,\\;r_D=\\frac1\\varphi,\\;r_H=\\frac1{\\varphi^2},\\;r_N=\\frac1\\varphi"
    ],
-   "texte": "$\\varphi$ : nombre d’or. $TSH$ : demi-cerf-volant, $TS=TH=\\varphi$, $SH=1$ ; $DWN^*$ : demi-fléchette, $DW=\\varphi$, $WN=DN=1$. Départ : 10 demi-cerfs-volants, $T$ au centre. Sept fois : découper, agrandir de $\\varphi$. Arcs dorés de centres $T$ et $D$, bleus de centres $H$ et $N$, de rayons $r$ ; ouverts, sur la tuile entière, de 72°, 72°, 144°, 216°. Côté : 22,4. Clarté : distance à l’arc le plus proche, avec halo."
+   "texte": "$\\varphi$ : nombre d’or. $TSH$ : demi-cerf-volant, $TS=TH=\\varphi$, $SH=1$ ; $DWN^*$ : demi-fléchette, $DW=\\varphi$, $WN=DN=1$. Départ : 10 demi-cerfs-volants, $T$ au centre. Huit fois : découper, agrandir de $\\varphi$. Arcs de centres $T$, $D$ (larges), $H$, $N$ (fins), de rayons $r$ ; ouverts, sur la tuile entière, de 72°, 72°, 144°, 216°. Image de côté 25,4, centrée à 1,3 à gauche de $T$. Palette « aurore » : $\\ln$ du nombre d’arcs de la courbe, de 5 (crème) à 2 000 ou plus (violet)."
   }
  },
  {
   "id": "diffraction-quasicristal",
   "theme": "Mathématiques",
-  "titre": "Diffraction d'un quasi-cristal",
-  "texte": "Figure de diffraction d'un pavage de Penrose : des taches nettes comme celles d'un cristal, mais dix fois répétées autour du centre. Aucun réseau périodique ne le permet. Dan Shechtman a vu cette symétrie en 1982 dans un alliage d'aluminium et de manganèse : Nobel de chimie 2011.",
-  "conditions": "Carré du module de la transformée de Fourier des sommets d'un pavage à losanges, fenêtre gaussienne d'écart type 50 côtés. Intensité à la puissance 0,3 ; taches sous $4\\cdot10^{-5}$ du centre effacées ; halo ajouté, plus large pour les taches fortes.",
+  "titre": "Diffraction d’un quasi-cristal",
+  "texte": "Figure de diffraction d’un pavage de Penrose : des taches nettes comme celles d’un cristal, mais dix fois répétées autour du centre. Aucun réseau périodique ne le permet. Dan Shechtman a vu cette symétrie en 1982 dans un alliage d’aluminium et de manganèse : Nobel de chimie 2011.",
+  "conditions": "Carré du module de la transformée de Fourier des sommets d’un pavage à losanges, fenêtre gaussienne d’écart type 50 côtés. Intensité à la puissance 0,3 ; taches sous $4\\cdot10^{-5}$ du centre effacées ; halo ajouté, plus large pour les taches fortes.",
   "fiche": "solide-laue",
-  "alt": "Taches blanches et bleues sur fond noir, disposées en étoiles à dix branches autour d'une tache centrale.",
+  "alt": "Taches blanches et bleues sur fond noir, disposées en étoiles à dix branches autour d’une tache centrale.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -92,17 +92,17 @@
     "\\begin{aligned}ABC&\\to CPB,\\;PCA^*\\\\ ABC^*&\\to VUA,\\;VCA^*,\\;UVB^*\\end{aligned}",
     "\\begin{aligned}P&=A+\\tfrac{B-A}\\varphi\\\\ U&=B+\\tfrac{A-B}\\varphi,\\quad V=B+\\tfrac{C-B}\\varphi\\end{aligned}"
    ],
-   "texte": "$\\vv r_j$ : sommets de losanges de côté 1, à moins de 200 du centre ; $w=50$ ; $\\varphi$ : nombre d’or. Pavage : 10 triangles $ABC$ (36° en $A$), $A$ au centre, un sur deux en miroir ; 12 découpages ; $^*$ : 108° en $A$. FFT de 4 096 × 4 096 points, pas $\\frac18$ ; sommets étalés en gaussiennes, corrigés ensuite. Fenêtre : $\\pm13{,}25$ rad par côté. Clarté : $I^{0{,}3}$, nulle sous $4\\cdot10^{-5}$, plus un halo."
+   "texte": "$\\vv r_j$ : sommets de losanges de côté 1, à moins de 200 du centre ; $w=50$ ; $\\varphi$ : nombre d’or. Pavage : 10 triangles $ABC$ (36° en $A$), $A$ au centre, un sur deux en miroir ; 12 découpages ; $^*$ : 108° en $A$. FFT de 4 096 × 4 096 points, pas $\\frac18$ ; sommets étalés en gaussiennes, corrigés ensuite. Fenêtre : $\\pm13{,}25$ rad par côté. Clarté : $I^{0{,}3}$, nulle sous $4\\cdot10^{-5}$, plus un halo ; palette « glace »."
   }
  },
  {
   "id": "triangle-de-sierpinski",
   "theme": "Mathématiques",
   "titre": "Sierpinski dans le triangle de Pascal",
-  "texte": "Triangle de Pascal, 128 lignes. En clair, les coefficients impairs : ils dessinent le triangle de Sierpinski, de dimension $\\ln3/\\ln2\\approx1{,}58$. Plus une case est foncée, plus $\\binom nk$ contient de facteurs 2 : autant que de retenues en ajoutant $k$ et $n-k$ en base deux.",
-  "conditions": "$0\\leq k\\leq n\\leq127$ : 2 187 coefficients impairs sur 8 256. Teintes : exposant de 2, de 0 (clair) à 6 (foncé).",
+  "texte": "En blanc, les coefficients impairs du triangle de Pascal, sur 128 lignes : ils dessinent le triangle de Sierpinski, de dimension $\\ln3/\\ln2\\approx1{,}58$. Dans les trous, $\\binom nk$ est pair : ajouter $k$ et $n-k$ en base deux donne au moins une retenue.",
+  "conditions": "$0\\leq k\\leq n\\leq127$ : 2 187 coefficients impairs sur 8 256, une petite colonne blanche pour chacun. Vue de biais, en surplomb.",
   "fiche": "denombrement-triangle-pascal",
-  "alt": "Grand triangle de pastilles bleues où les pastilles claires forment des triangles emboîtés.",
+  "alt": "Triangle blanc en relief, percé de triangles noirs de plus en plus petits, vu de biais sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -115,17 +115,17 @@
     "v_2\\binom nk=s(k)+s(n-k)-s(n)",
     "s\\Big(\\sum_ib_i\\,2^i\\Big)=\\sum_ib_i,\\quad b_i\\in\\{0,1\\}"
    ],
-   "texte": "$v_2$ : exposant de 2 ; $s$ : somme des chiffres en base deux, en Python bin(n).count('1'). Case $(n\\,;k)$, $0\\leq k\\leq n\\leq127$ : disque de rayon 0,46 centré à $k-\\frac n2$ en largeur, $\\frac{\\sqrt3}2\\,n$ vers le bas. Image calculée trois fois plus fine, puis moyennée. Couleur : $v_2$, crème pour 0 (impair), puis bleus de plus en plus foncés jusqu’à 6."
+   "texte": "$v_2$ : exposant de 2, nul si $\\binom nk$ est impair ; $s$ : somme des chiffres en base deux. Case impaire : prisme blanc et mat, de hauteur 0,022, sur un triangle équilatéral de côté $\\frac1{128}$, pointe en $x=\\frac{k-n/2}{128}$, $y=\\frac1{\\sqrt3}-\\frac{\\sqrt3\\,n}{256}$. Le tout tourné de $-22^\\circ$ autour de $z$. Œil en $(0\\,;-1{,}8\\,;1{,}75)$, visée $(-0{,}07\\,;0\\,;0)$, largeur vue : 0,45 fois la distance. Lumière venue de $(-0{,}9\\,;0{,}8\\,;1{,}1)$, plus un peu de partout ; lancer de chemins, 200 par pixel."
   }
  },
  {
   "id": "tetraedre-de-sierpinski",
   "theme": "Mathématiques",
   "titre": "Tétraèdre de Sierpinski",
-  "texte": "Un tétraèdre remplacé par quatre copies deux fois plus petites, une à chaque sommet, puis on recommence. À chaque étape le volume est divisé par 2 et l'aire totale ne change pas. Dimension : $\\ln4/\\ln2=2$, celle d'une surface.",
-  "conditions": "Six étapes, 4 096 petits tétraèdres. Éclairage calculé par lancer de rayons.",
+  "texte": "Un tétraèdre remplacé par quatre copies deux fois plus petites, une à chaque sommet, puis on recommence. À chaque étape le volume est divisé par 2 et l’aire totale ne change pas. Dimension : $\\ln4/\\ln2=2$, celle d’une surface.",
+  "conditions": "Six étapes, 4 096 petits tétraèdres. Éclairage calculé par lancer de rayons. Couleur : la hauteur.",
   "fiche": "",
-  "alt": "Pyramide ajourée orange et ivoire, percée de triangles de plus en plus petits, posée sur un sol bleu nuit.",
+  "alt": "Pyramide ajourée, violette en bas, orangée puis jaune en haut, percée de triangles de plus en plus petits, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -138,17 +138,17 @@
     "T_{k+1}=\\bigcup_{i=1}^4\\tfrac12\\left(\\vv v_i+T_k\\right)",
     "\\begin{aligned}\\vv v_1&=(0\\,;0\\,;0),\\quad\\vv v_2=(1\\,;0\\,;0)\\\\ \\vv v_3&=\\left(\\tfrac12\\,;\\tfrac{\\sqrt3}2\\,;0\\right)\\\\ \\vv v_4&=\\left(\\tfrac12\\,;\\tfrac{\\sqrt3}6\\,;\\sqrt{\\tfrac23}\\right)\\end{aligned}"
    ],
-   "texte": "$T_0$ : tétraèdre régulier de sommets $\\vv v_i$, d’arête 1. Six étapes : $4^6$ tétraèdres d’arête $\\frac1{64}$, quatre triangles chacun. Axe vertical ramené en $x=y=0$, objet tourné de $-14^\\circ$. Œil en $(0\\,;-3{,}3\\,;1{,}35)$, visée $(0\\,;0\\,;0{,}335)$, largeur vue : 0,378 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur : hauteur, du rouge brique à l’ivoire."
+   "texte": "$T_0$ : tétraèdre régulier de sommets $\\vv v_i$, d’arête 1. Six étapes : $4^6$ tétraèdres d’arête $\\frac1{64}$, quatre triangles chacun. Axe vertical ramené en $x=y=0$, objet tourné de $-10^\\circ$. Œil en $(0\\,;-3{,}3\\,;0{,}8)$, visée $(0\\,;0\\,;0{,}385)$, largeur vue : 0,355 fois la distance. Palette du noir au jaune par le violet, le rouge et l’orangé, prise à $(0{,}42+0{,}58\\,t)\\sqrt E$ ; $t$ : hauteur, de 0 à 1 ; $E$ : lumière reçue, solide mat éclairé d’un côté, 48 chemins par pixel."
   }
  },
  {
   "id": "cardioide-de-revolution",
   "theme": "Mathématiques",
   "titre": "Cinq cardioïdes en pelures",
-  "texte": "Cinq cardioïdes emboîtées, tournées autour de leur axe, puis ouvertes. Toutes ont leur point de rebroussement au même endroit, au creux du haut. Cette forme décrit un micro cardioïde : sensible devant, sourd juste derrière lui, dans la direction du creux.",
-  "conditions": "$r=k\\,(1-\\cos\\theta)$, $\\theta$ compté depuis la verticale, $k=0{,}2$ ; $0{,}4$ ; $0{,}6$ ; $0{,}8$ ; $1$. Secteur de 124° retiré. Volume entier : $\\frac{8\\pi}{3}k^3$.",
+  "texte": "Cinq cardioïdes emboîtées, tournées d’un demi-tour autour de leur axe : on voit au travers, et la coupe brille. Toutes ont leur pointe au même endroit, au creux du haut. Cette forme décrit un micro cardioïde : sensible devant, sourd juste derrière lui, dans la direction du creux.",
+  "conditions": "$r=k\\,(1-\\cos\\theta)$, $\\theta$ compté depuis la verticale, $k=0{,}2$ ; $0{,}4$ ; $0{,}6$ ; $0{,}8$ ; $1$. Volume du tour entier : $\\frac{8\\pi}{3}k^3$.",
   "fiche": "surface-revolution",
-  "alt": "Coques rouges, orange et jaunes emboîtées en forme de pomme, ouvertes sur le devant.",
+  "alt": "Cinq coques transparentes emboîtées, en forme de pomme, du rose pâle au centre au violet dehors, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -161,17 +161,17 @@
     "r=k\\,(1-\\cos\\theta)",
     "\\begin{aligned}x&=r\\sin\\theta\\cos\\phi\\\\ y&=r\\sin\\theta\\sin\\phi\\\\ z&=r\\cos\\theta\\end{aligned}"
    ],
-   "texte": "$k=0{,}2$ ; $0{,}4$ ; $0{,}6$ ; $0{,}8$ ; 1. $\\theta$ de 0 à $\\pi$, 121 valeurs ; $\\phi$ de $-28^\\circ$ à $208^\\circ$, 181 valeurs : le secteur ôté, de 124°, fait face à l’œil. Œil en $(0\\,;-9{,}4\\,;4{,}2)$, visée $(0\\,;0\\,;-0{,}94)$, largeur vue : 0,325 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol en $z=-2{,}02$. Couleur : une par coque, du jaune pâle (petite) au rouge (grande)."
+   "texte": "$k=0{,}2$ ; $0{,}4$ ; $0{,}6$ ; $0{,}8$ ; 1. $\\theta$ et $\\phi$ de 0 à $\\pi$, 361 valeurs chacun. Voile de lumière : lumières additionnées, chacune en $1/\\abs{\\cos\\alpha}$, $\\alpha$ entre regard et normale, 7 au plus ; bord de coupe et un méridien tous les 7,5° en traits. Œil en $(0\\,;-9\\,;2{,}7)$, visée $(0\\,;0\\,;-0{,}79)$, champ de 17°. Couleur : $k$, palette « orchidée », du rose pâle (petite) au violet (grande)."
   }
  },
  {
   "id": "limacons-de-pascal",
   "theme": "Mathématiques",
   "titre": "Du cercle à la cardioïde",
-  "texte": "Limaçons $r=b+\\cos\\theta$, empilés de $b=0$, un cercle, en haut, à $b=2{,}4$ en bas. Tant que $b<1$, la courbe a une boucle intérieure. À $b=1$, la boucle se réduit à une pointe : la cardioïde, en jaune. Puis un creux, et plus rien au-delà de $b=2$. Nommés d'après Étienne Pascal, père de Blaise.",
-  "conditions": "25 courbes, $b$ de 0 à 2,4 par pas de 0,1. La hauteur ne sert qu'à les séparer.",
+  "texte": "Limaçons $r=b+\\cos\\theta$, empilés de $b=0$, un cercle, en haut, à $b=2{,}4$ en bas. Tant que $b<1$, la courbe a une boucle intérieure. À $b=1$, la boucle se réduit à une pointe : la cardioïde, en blanc vif. Puis un creux, et plus rien au-delà de $b=2$. Nommés d’après Étienne Pascal, père de Blaise.",
+  "conditions": "49 courbes, $b$ de 0 à 2,4 par pas de 0,05. La hauteur ne sert qu’à les séparer.",
   "fiche": "galerie-cardioide",
-  "alt": "Colline de courbes fermées bleues et blanches empilées, dont une jaune, en forme de cœur.",
+  "alt": "Colline de courbes fermées empilées, blanches en haut, vert d’eau sombre en bas ; l’une, plus vive, en forme de cœur, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -184,17 +184,17 @@
     "r=b+\\cos\\theta",
     "\\begin{aligned}x&=r\\cos\\theta,\\quad y=r\\sin\\theta\\\\ z&=1{,}35\\,(2{,}4-b)\\end{aligned}"
    ],
-   "texte": "$b=0$ ; 0,1 ; … ; 2,4. $\\theta$ de 0 à $2\\pi$, 361 points ; $r$ négatif permis : c’est la boucle. Fils ronds de rayon 0,024, ou 0,055 pour $b=1$. Œil en $(-6{,}5\\,;-11{,}5\\,;11)$, visée $(0{,}35\\,;0\\,;0{,}95)$, largeur vue : 0,385 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur : $b$, du blanc en haut au bleu en bas ; jaune pour $b=1$."
+   "texte": "$b=0$ ; 0,05 ; … ; 2,4. $\\theta$ de 0 à $2\\pi$, 721 points ; $r$ négatif permis : c’est la boucle. Traits de lumière qui s’additionnent ; celui de $b=1$ est 2,4 fois plus large, effilé à la pointe. Œil en $(-6{,}5\\,;-11{,}5\\,;11)$, visée $(0{,}62\\,;-0{,}16\\,;1{,}22)$, champ de 21°. Couleur : $b$, palette « lagon », du blanc (haut) au vert sombre (bas)."
   }
  },
  {
   "id": "triangle-de-penrose",
   "theme": "Mathématiques",
   "titre": "Triangle de Penrose, vu dans un miroir",
-  "texte": "Trois poutres à angle droit paraissent se refermer ; le miroir montre l'objet, ouvert. Chaque coin est possible, l'ensemble ne l'est pas : d'une poutre à la suivante on avance toujours vers l'œil, donc on ne revient pas au départ.",
-  "conditions": "Objet réel calculé, projection parallèle le long de la diagonale $(1\\,;1\\,;1)$ d'un cube : elle superpose les deux bouts. Le dernier bout est entaillé dans l'axe de visée.",
+  "texte": "Trois poutres à angle droit paraissent se refermer ; le miroir montre l’objet, ouvert. Chaque coin est possible, l’ensemble ne l’est pas : d’une poutre à la suivante on avance toujours vers l’œil, donc on ne revient pas au départ.",
+  "conditions": "Objet réel calculé, projection parallèle le long de la diagonale $(1\\,;1\\,;1)$ d’un cube : elle superpose les deux bouts. Le dernier bout est entaillé dans l’axe de visée.",
   "fiche": "espace-projections-et-symetries",
-  "alt": "Triangle impossible fait de trois poutres, à côté d'un miroir où les poutres ne se touchent plus.",
+  "alt": "Triangle impossible fait de trois poutres, aux faces indigo, roses et crème, devant le bord d’un miroir au cadre lumineux. Dans le miroir, l’objet est ouvert : ses deux bouts sont loin l’un de l’autre. Fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -208,17 +208,17 @@
     "(x\\,;y\\,;z)\\equiv(x+t\\,;y+t\\,;z+t)",
     "\\begin{aligned}&[0\\,;6]\\times[0\\,;1]\\times[0\\,;1]\\\\&[5\\,;6]\\times[1\\,;6]\\times[0\\,;1]\\\\&[5\\,;6]\\times[5\\,;6]\\times[1\\,;6]\\end{aligned}"
    ],
-   "texte": "Trois poutres de section 1. Points vus au même endroit : $\\equiv$ ; le cube final $[5\\,;6]^3$ se superpose au premier, $[0\\,;1]^3$. À ôter, car devant la première poutre : dans ce cube, les points où $x$ est la plus grande coordonnée ; pour $1\\leq z\\leq5$, ceux où $x>y$ et $z>y-1$. Miroir : plan contenant la verticale de l’image, normale à 58° de l’axe de visée. Lancer de chemins, 48 par pixel."
+   "texte": "Trois poutres de section 1. Points vus au même endroit : $\\equiv$ ; le cube final $[5\\,;6]^3$ se superpose au premier, $[0\\,;1]^3$. À ôter, car devant la première poutre : dans ce cube, les points où $x$ est la plus grande coordonnée ; pour $1\\leq z\\leq5$, ceux où $x>y$ et $z>y-1$. Miroir : plan contenant la verticale de l’image, normale à 58° de l’axe de visée, reflet à 79 %. Palette du noir au crème par l’indigo, le violet et le rose : 0,36, 0,62, 0,88 pour les faces normales à $x$, $y$, $z$, plus $0{,}04\\,(Y-X)$."
   }
  },
  {
   "id": "escalier-de-penrose",
   "theme": "Mathématiques",
   "titre": "Escalier de Penrose",
-  "texte": "Quatorze marches : les pions montent toujours, et reviennent au départ. Chaque marche est plus haute que la précédente, ce qu'aucune boucle ne permet. Le bâtiment calculé est ouvert au fond : la quinzième marche serait plus haute et plus proche de l'œil, juste devant la première.",
+  "texte": "Quatorze marches : les perles montent toujours, et reviennent au départ. Chaque marche est plus haute que la précédente, ce qu’aucune boucle ne permet. Le bâtiment calculé est ouvert au fond : la quinzième marche serait plus haute et plus proche de l’œil, juste devant la première.",
   "conditions": "Côtés de 5, 4, 3 et 2 marches, chacune haute de $\\frac17$ de sa largeur. Projection parallèle le long de la diagonale $(1\\,;1\\,;1)$. Dessin publié par Lionel et Roger Penrose en 1958.",
   "fiche": "",
-  "alt": "Tour orange coiffée d'un escalier clair qui tourne sans fin, avec des pions bleus.",
+  "alt": "Tour violette qui se perd dans le noir, coiffée d’un escalier orangé qui tourne sans fin, avec six perles de lumière.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -232,17 +232,17 @@
     "\\left(\\vv p_{14}\\,;z_{14}\\right)=(2\\,;2\\,;2)\\parallel(1\\,;1\\,;1)",
     "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}"
    ],
-   "texte": "$\\vv p_0=\\vv 0$ ; $\\vv d_k$ : 5 fois $+x$, 4 fois $+y$, 3 fois $-x$, 2 fois $-y$. Marche $k$, de 0 à 13 : pavé posé sur le carré unité de coin $\\vv p_k$, de $z=-3{,}4$ à $z_k$. Une quinzième se verrait sur la première, décalée le long de l’axe de visée ; elle n’est pas construite. Image $(X\\,;Y)$, largeur 8,3. Pions sur les marches $k=0$, 2, 5, 7, 9, 11. Lancer de chemins, 48 par pixel, deux lampes."
+   "texte": "$\\vv p_0=\\vv 0$ ; $\\vv d_k$ : 5 fois $+x$, 4 fois $+y$, 3 fois $-x$, 2 fois $-y$. Marche $k$, de 0 à 13 : pavé posé sur le carré unité de coin $\\vv p_k$, de $z=-6$ à $z_k$. Une quinzième se verrait sur la première, décalée le long de l’axe de visée ; elle n’est pas construite. Image $(X\\,;Y)$, largeur 7,6. Palette du noir au crème par le violet, le rose et l’orangé : de 0,54 à 0,94 sur chaque marche, dans le sens de la montée ; sur un mur, $p\\,(Y+5{,}15)$, $p=0{,}21$ côté $x$, $0{,}14$ côté $y$. Perles : $k=0$, 2, 5, 7, 9, 11."
   }
  },
  {
   "id": "cube-impossible",
   "theme": "Mathématiques",
   "titre": "Cube impossible",
-  "texte": "À gauche, une barre de la face arrière passe devant la face avant ; à droite, une autre passe derrière. Or, dans un cube, la face avant est tout entière plus proche de l'œil. Chaque croisement se comprend seul, les deux ensemble se contredisent.",
-  "conditions": "Objet réel calculé : la barre avant du haut est sciée dans l'axe de visée, juste là où l'on voit le montant arrière. Projection parallèle, douze barres d'épaisseur 0,15 côté.",
+  "texte": "À gauche, un montant sombre de la face arrière passe devant la face avant, claire ; à droite, une barre arrière passe derrière. Or, dans un cube, la face avant est tout entière plus proche de l’œil. Chaque croisement se comprend seul, les deux ensemble se contredisent.",
+  "conditions": "Objet réel calculé : la barre avant du haut est sciée dans l’axe de visée, juste là où l’on voit le montant arrière. Projection parallèle, douze barres d’épaisseur 0,15 côté. Plus clair : plus près de l’œil.",
   "fiche": "",
-  "alt": "Cube fait de barres, blanches devant et orange derrière, dont un montant arrière passe devant une barre avant.",
+  "alt": "Cube bleu fait de barres, claires devant et sombres derrière, dont un montant arrière passe devant une barre avant, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -256,17 +256,17 @@
     "\\vv d=(1\\,;0{,}47\\,;0{,}40)",
     "c_1<\\vv n\\cdot\\vv p<c_2,\\quad\\vv n=\\frac{\\vv d\\wedge\\vv e_z}{\\norme{\\vv d\\wedge\\vv e_z}}"
    ],
-   "texte": "Premières lignes : douze barres d’épaisseur 0,15 et huit coins. $\\vv d$ : de l’objet vers l’œil, projection parallèle. Fente : points $\\vv p$ ôtés à la barre avant du haut ($x$ et $z$ de 0,35 à 0,5) ; $c_1=0{,}104$ et $c_2=0{,}304$, bords du montant arrière gauche ($x$ et $y$ de $-0{,}5$ à $-0{,}35$). Largeur vue : 1,95. Couleur : crème devant, orange derrière et sur les côtés. Lancer de chemins, 48 par pixel."
+   "texte": "Premières lignes : douze barres d’épaisseur 0,15 et huit coins. $\\vv d$ : de l’objet vers l’œil, projection parallèle, largeur vue 1,75. Fente : points $\\vv p$ ôtés à la barre avant du haut ($x$ et $z$ de 0,35 à 0,5) ; $c_1=0{,}104$ et $c_2=0{,}304$, bords du montant arrière gauche ($x$ et $y$ de $-0{,}5$ à $-0{,}35$). Palette du noir au blanc par le bleu, prise à $c\\left(0{,}62+0{,}38\\,\\frac{\\vv p\\cdot\\vv d}{0{,}935}\\right)$ ; $c=0{,}95$ dessus, $0{,}72$ devant, $0{,}45$ sur le côté. Aucune ombre."
   }
  },
  {
   "id": "collision-de-protons",
   "theme": "Mathématiques",
   "titre": "Collision de protons, simulée",
-  "texte": "Simulation simplifiée, pas une mesure du CERN. Les faisceaux arrivent perpendiculairement à l'image. Le champ magnétique courbe les particules chargées : rayon $r=\\frac{p_T}{0{,}3\\,B}$, en m, GeV/c et T. Les moins énergiques s'enroulent, deux jets filent en jaune, deux muons traversent tout.",
-  "conditions": "Tirage au sort : 280 hadrons, de charge $\\pm e$, de huit collisions simultanées. $p_T$ : quantité de mouvement perpendiculaire au faisceau, du violet (faible) au jaune. $B=4$ T, détecteur de traces de 1,2 m de rayon, perte de 30 MeV par mètre ; un boson Z donne les deux muons, de $p_T$ 185 et 11 GeV/c. Barres : énergie reçue par les calorimètres, échelle logarithmique ; ils ne couvrent que les directions à plus de 28° du faisceau.",
+  "texte": "Simulation simplifiée, pas une mesure du CERN. Les faisceaux arrivent perpendiculairement à l’image. Le champ magnétique courbe les particules chargées : rayon $r=\\frac{p_T}{0{,}3\\,B}$, en m, GeV/c et T. Les moins énergiques s’enroulent, deux jets filent en orangé, deux muons, en blanc, traversent tout.",
+  "conditions": "Tirage au sort : 280 hadrons, de charge $\\pm e$, de huit collisions simultanées. $p_T$ : quantité de mouvement perpendiculaire au faisceau, du violet (faible) à l’orangé clair. $B=4$ T, détecteur de traces de 1,2 m de rayon, où les traits s’éteignent ; perte de 30 MeV par mètre ; un boson Z donne les deux muons, de $p_T$ 185 et 11 GeV/c.",
   "fiche": "particule-chargee-cyclotron",
-  "alt": "Gerbe de trajectoires violettes et jaunes dans un disque, entourée de barres bleues et orange et traversée par un trait blanc.",
+  "alt": "Gerbe de trajectoires violettes, roses et orangées parties d’un même point, traversée par un trait blanc, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -279,17 +279,17 @@
     "\\begin{aligned}\\frac{\\dd\\phi}{\\dd s}&=-\\frac{0{,}3\\,q\\,B}{p_T},\\quad\\frac{\\dd p_T}{\\dd s}=-0{,}03\\\\ \\frac{\\dd x}{\\dd s}&=\\cos\\phi,\\quad\\frac{\\dd y}{\\dd s}=\\sin\\phi\\\\ \\frac{\\dd z}{\\dd s}&=\\sh\\eta=\\frac{p_z}{p_T}\\end{aligned}",
     "f(p_T)\\propto\\frac{p_T}{(1+p_T/p_0)^7}"
    ],
-   "texte": "Mètres, GeV, GeV/c ; $z$ : faisceau, $s$ : chemin vu de face ; $B=4$ T, $q=\\pm1$. Départ au centre, pas de 6 mm ; arrêt à 1,2 m, à $\\abs z=2{,}8$ ou à $p_T=0{,}04$ (muons : 4 m). $f$ : hadrons mous, $p_0=1{,}1$ ; $\\phi$ et $\\abs\\eta<2{,}5$ uniformes. Jets : 182 et 96, à 208° et 318°, parts $w$ selon $(1-w)^3/w$. Largeur : 4,8. Couleur : $\\ln p_T$, violet à 0,25, jaune dès 6. Barres : 72 secteurs, $\\ln(1+E/1{,}5)$."
+   "texte": "Mètres, GeV, GeV/c ; $z$ : faisceau, $s$ : chemin vu de face ; $B=4$ T, $q=\\pm1$. Départ au centre, pas de 6 mm ; arrêt à 1,2 m, à $\\abs z=2{,}8$ ou à $p_T=0{,}04$ (muons : 4 m). $f$ : hadrons mous, $p_0=1{,}1$ ; $\\phi$ et $\\abs\\eta<2{,}5$ uniformes. Jets : 182 et 96, à 208° et 318°, parts $w$ selon $(1-w)^3/w$. Largeur : 2,5 ; traits éteints peu à peu de 0,6 à 1,2 m. Palette « aube » : $\\ln p_T$, violet à 0,25, orangé clair dès 6."
   }
  },
  {
   "id": "collision-vue-de-biais",
   "theme": "Mathématiques",
   "titre": "La même collision, de biais",
-  "texte": "Simulation simplifiée, pas une mesure du CERN. Le champ magnétique, parallèle au faisceau, ne change pas la vitesse le long de l'axe : une particule chargée peu énergique s'enroule en hélice et sort par un bout du cylindre. Les blocs marquent les cellules des calorimètres qui ont reçu de l'énergie.",
-  "conditions": "Même tirage que la vue de face : $B=4$ T parallèle au faisceau, $-1{,}9$ T au-delà de 3 m de l'axe, cylindre de 1,2 m de rayon et 5,6 m de long. Blocs bleus : premier calorimètre, qui arrête les photons ; orange : second, qui arrête les hadrons ; longueur logarithmique, cellules de plus de 2,5 GeV, à plus de 28° du faisceau.",
+  "texte": "Simulation simplifiée, pas une mesure du CERN. Le champ magnétique, parallèle au faisceau, ne change pas la vitesse le long de l’axe : une particule chargée peu énergique s’enroule en hélice et sort par un bout du détecteur. Les plus rapides filent presque droit.",
+  "conditions": "Même tirage que la vue de face : $B=4$ T parallèle au faisceau, détecteur de traces de 1,2 m de rayon et 5,6 m de long, non dessiné. Couleur : $p_T$, quantité de mouvement perpendiculaire au faisceau, du violet (faible) à l’orangé clair ; en blanc, les deux muons.",
   "fiche": "particule-chargee-cyclotron",
-  "alt": "Cylindre en fil de fer rempli de spirales violettes et de traits jaunes, entouré de blocs bleus et orange.",
+  "alt": "Hélices violettes et roses et traits orangés partis d’un même point, vus de biais, traversés par un trait blanc, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -300,20 +300,19 @@
   "refaire": {
    "equations": [
     "\\begin{aligned}\\frac{\\dd\\phi}{\\dd s}&=-\\frac{0{,}3\\,q\\,B}{p_T},\\quad\\frac{\\dd z}{\\dd s}=\\sh\\eta=\\frac{p_z}{p_T}\\\\ \\frac{\\dd x}{\\dd s}&=\\cos\\phi,\\quad\\frac{\\dd y}{\\dd s}=\\sin\\phi\\end{aligned}",
-    "X=\\frac{\\vv m\\cdot\\vv e_X}{0{,}92\\,\\vv m\\cdot\\vv n},\\quad\\vv m=\\vv p-\\vv o",
-    "L=L_0\\,\\frac{\\ln(1+E/1{,}5)}{\\ln101}"
+    "X=\\frac{\\vv m\\cdot\\vv e_X}{2\\tan(23^\\circ)\\,\\vv m\\cdot\\vv n},\\quad\\vv m=\\vv p-\\vv o"
    ],
-   "texte": "Mètres, GeV/c ; $z$ : faisceau, $s$ : chemin vu de face ; $B=4$ T ($-1{,}9$ au-delà de 3 m), $q=\\pm1$ ; $p_T$ : $-0{,}03$ par mètre. Arrêt à 1,2 m de l’axe ou à $\\abs z=2{,}8$ (muons : 7 m). Œil $\\vv o=(3{,}6\\,;2{,}5\\,;5)$, visée $\\vv n$ vers $(0{,}12\\,;-0{,}12\\,;0{,}1)$ ; $\\vv e_X$ : horizontale, largeur 1. Blocs : $E$ en GeV, 5° en $\\phi$, 0,087 en $\\eta$ ; $L_0=0{,}45$ (bleu), 1,05 (orange). Traces : $\\ln p_T$."
+   "texte": "Mètres, GeV/c ; $z$ : faisceau, $s$ : chemin vu de face ; $B=4$ T, $q=\\pm1$ ; $p_T$ : $-0{,}03$ par mètre. Arrêt à 1,2 m de l’axe ou à $\\abs z=2{,}8$ (muons : 4 m). Œil $\\vv o=(5{,}2\\,;2{,}4\\,;4{,}6)$, visée $\\vv n$ vers $(-0{,}05\\,;-0{,}12\\,;0{,}3)$ ; $\\vv e_X$ : horizontale, largeur 1. Traits éteints peu à peu de 0,6 à 1,2 m de l’axe. Palette « aube » : $\\ln p_T$, violet à 0,25, orangé clair dès 6."
   }
  },
  {
   "id": "attracteur-de-thomas",
   "theme": "Mathématiques",
   "titre": "Attracteur de Thomas",
-  "texte": "Une seule trajectoire, regardée le long de l'axe $x=y=z$ : échanger $x$, $y$ et $z$ en rond redonne l'équation. Le frottement $b$ la retient, le sinus la relance. Deux départs voisins s'écartent d'un facteur 10 toutes les 47 unités de temps : c'est le chaos.",
+  "texte": "Une seule trajectoire, regardée le long de l’axe $x=y=z$ : échanger $x$, $y$ et $z$ en rond redonne l’équation. Le frottement $b$ la retient, le sinus la relance. Deux départs voisins s’écartent d’un facteur 10 toutes les 47 unités de temps : c’est le chaos.",
   "conditions": "$x'=\\sin y-b\\,x$, $y'=\\sin z-b\\,y$, $z'=\\sin x-b\\,z$, $b=0{,}185$. Exposant de Lyapounov calculé : 0,05. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
   "fiche": "nonlineaire-exposant-lyapounov",
-  "alt": "Fleur à six pétales de filaments violets et bleus autour d'un cœur orange en spirale.",
+  "alt": "Fleur à six pétales de filaments violets et roses autour d’un cœur jaune orangé en spirale, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -326,17 +325,17 @@
     "\\begin{aligned}\\dot x&=\\sin y-b\\,x\\\\ \\dot y&=\\sin z-b\\,y\\\\ \\dot z&=\\sin x-b\\,z\\end{aligned}",
     "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}"
    ],
-   "texte": "$b=0{,}185$. Départ $(0{,}1\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,05 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue le long de $(1\\,;1\\,;1)$, cadre ajusté, 2 160 × 2 160 cases moyennées par 4. Clarté : $\\ln(1+160\\,a)$, $a$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse $\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}$, orange si lente, bleue si rapide."
+   "texte": "$b=0{,}185$. Départ $(0{,}1\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,05 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue le long de $(1\\,;1\\,;1)$, cadre ajusté, 2 160 × 2 160 cases moyennées par 4. Clarté : $\\ln(1+400\\,a)$, $a$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse $\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}$, palette « feu » si lente, « orchidée » si rapide."
   }
  },
  {
   "id": "attracteur-de-halvorsen",
   "theme": "Mathématiques",
   "titre": "Attracteur de Halvorsen",
-  "texte": "Une seule trajectoire, vue le long de l'axe $x=y=z$, d'où la symétrie d'ordre 3. Les volumes se contractent, mais l'écart entre deux départs voisins décuple toutes les 3,4 unités de temps. Étiré puis replié sans fin, le trajet reste borné et ne se répète pas.",
+  "texte": "Une seule trajectoire, vue le long de l’axe $x=y=z$, d’où la symétrie d’ordre 3. Les volumes se contractent, mais l’écart entre deux départs voisins décuple toutes les 3,4 unités de temps. Étiré puis replié sans fin, le trajet reste borné et ne se répète pas.",
   "conditions": "$x'=-a\\,x-4y-4z-y^2$, puis les deux équations obtenues en permutant $x\\to y\\to z\\to x$ ; $a=1{,}4$. Exposant de Lyapounov calculé : 0,68. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
   "fiche": "trajectoire-volume",
-  "alt": "Trois boucles torsadées bleues et rouges, disposées en triangle autour d'un vide.",
+  "alt": "Trois boucles torsadées violettes et orangées, disposées en triangle autour d’un vide, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -349,17 +348,17 @@
     "\\begin{aligned}\\dot x&=-a\\,x-4y-4z-y^2\\\\ \\dot y&=-a\\,y-4z-4x-z^2\\\\ \\dot z&=-a\\,z-4x-4y-x^2\\end{aligned}",
     "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}"
    ],
-   "texte": "$a=1{,}4$. Départ $(-5\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,004 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue le long de $(1\\,;1\\,;1)$, cadre ajusté, 2 160 × 2 000 cases moyennées par 4. Clarté : $\\ln(1+60\\,\\tau)$, $\\tau$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse $\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}$, bleue si lente, rouge puis orange si rapide."
+   "texte": "$a=1{,}4$. Départ $(-5\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,004 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue le long de $(1\\,;1\\,;1)$, cadre ajusté, 2 160 × 2 000 cases moyennées par 4. Clarté : $\\ln(1+60\\,\\tau)$, $\\tau$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse $\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}$, palette « aube » si lente, « feu » si rapide."
   }
  },
  {
   "id": "attracteur-d-aizawa",
   "theme": "Mathématiques",
-  "titre": "Attracteur dit d'Aizawa",
-  "texte": "La trajectoire monte en vrille dans l'axe, ressort au sommet, redescend en spirale le long d'une sphère, puis recommence, jamais au même endroit. Deux départs voisins s'écartent d'un facteur 10 toutes les 24 unités de temps.",
-  "conditions": "$x'=(z-b)x-d\\,y$, $y'=d\\,x+(z-b)y$, $z'=c+a\\,z-\\frac{z^3}{3}-(x^2+y^2)(1+e\\,z)+f\\,z\\,x^3$ ; $a=0{,}95$, $b=0{,}7$, $c=0{,}6$, $d=3{,}5$, $e=0{,}25$, $f=0{,}1$. Exposant de Lyapounov calculé : 0,095. Équations de William Langford, 1984 ; le nom d'Aizawa leur est resté. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
+  "titre": "Attracteur dit d’Aizawa",
+  "texte": "La trajectoire monte en vrille dans l’axe, ressort au sommet, redescend en spirale le long d’une sphère, puis recommence, jamais au même endroit. Deux départs voisins s’écartent d’un facteur 10 toutes les 24 unités de temps.",
+  "conditions": "$x'=(z-b)x-d\\,y$, $y'=d\\,x+(z-b)y$, $z'=c+a\\,z-\\frac{z^3}{3}-(x^2+y^2)(1+e\\,z)+f\\,z\\,x^3$ ; $a=0{,}95$, $b=0{,}7$, $c=0{,}6$, $d=3{,}5$, $e=0{,}25$, $f=0{,}1$. Exposant de Lyapounov calculé : 0,095. Équations de William Langford, 1984 ; le nom d’Aizawa leur est resté. Clarté : temps passé, échelle logarithmique ; couleur : vitesse.",
   "fiche": "nonlineaire-exposant-lyapounov",
-  "alt": "Sphère de filaments rouges et violets traversée par une colonne bleue en vrille.",
+  "alt": "Sphère de filaments violets et roses traversée par une colonne bleue en vrille, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -372,17 +371,17 @@
     "\\begin{aligned}\\dot x&=(z-b)\\,x-d\\,y\\\\ \\dot y&=d\\,x+(z-b)\\,y\\\\ \\dot z&=c+a\\,z-\\tfrac13z^3+f\\,z\\,x^3\\\\&\\quad-(x^2+y^2)(1+e\\,z)\\end{aligned}",
     "\\begin{aligned}X&=0{,}866\\,x+0{,}5\\,y\\\\ Y&=-0{,}155\\,x+0{,}268\\,y+0{,}951\\,z\\end{aligned}"
    ],
-   "texte": "$a=0{,}95$, $b=0{,}7$, $c=0{,}6$, $d=3{,}5$, $e=0{,}25$, $f=0{,}1$. Départ $(0{,}1\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,008 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue de 18° au-dessus de l’horizon ; 2 160 × 2 000 cases moyennées par 4. Clarté : $\\ln(1+60\\,\\tau)$, $\\tau$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse, bleue si lente, rouge puis orange si rapide."
+   "texte": "$a=0{,}95$, $b=0{,}7$, $c=0{,}6$, $d=3{,}5$, $e=0{,}25$, $f=0{,}1$. Départ $(0{,}1\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,008 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue de 18° au-dessus de l’horizon ; 2 160 × 2 000 cases moyennées par 4. Clarté : $\\ln(1+60\\,\\tau)$, $\\tau$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse, palette « glace » si lente, « orchidée » si rapide."
   }
  },
  {
   "id": "attracteur-de-de-jong",
   "theme": "Mathématiques",
   "titre": "Attracteur de Peter de Jong",
-  "texte": "Un point saute dans le plan, toujours par la même formule. Après 250 millions de sauts, les endroits les plus visités brillent. Presque tous les départs donnent la même figure. Mais deux points voisins s'écartent d'un facteur 10 en cinq sauts environ.",
+  "texte": "Un point saute dans le plan, toujours par la même formule. Après 250 millions de sauts, les endroits les plus visités brillent. Presque tous les départs donnent la même figure. Mais deux points voisins s’écartent d’un facteur 10 en cinq sauts environ.",
   "conditions": "$x\\to\\sin(a\\,y)-\\cos(b\\,x)$, $y\\to\\sin(c\\,x)-\\cos(d\\,y)$ ; $a=1{,}4$, $b=-2{,}3$, $c=2{,}4$, $d=-2{,}1$. Exposant de Lyapounov calculé : 0,49 par saut. Clarté : visites, échelle logarithmique ; couleur : longueur du saut.",
   "fiche": "nonlineaire-exposant-lyapounov",
-  "alt": "Voiles lumineux orange, violets et bleus, plissés en forme de cœur.",
+  "alt": "Voiles lumineux bleus et vert d’eau, plissés en forme de cœur, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -394,7 +393,7 @@
    "equations": [
     "\\begin{aligned}x_{n+1}&=\\sin(a\\,y_n)-\\cos(b\\,x_n)\\\\ y_{n+1}&=\\sin(c\\,x_n)-\\cos(d\\,y_n)\\end{aligned}"
    ],
-   "texte": "$a=1{,}4$, $b=-2{,}3$, $c=2{,}4$, $d=-2{,}1$. Départ $(0{,}1\\,;0{,}1)$, 200 sauts jetés, 250 millions gardés. Fenêtre : $x$ et $y$ de $-2{,}06$ à 2,06 ; 2 160 × 2 160 cases, moyennées par 4. Clarté : $\\ln(1+30\\,v)$, $v$ : visites de la case, 1 au centile 99,6. Couleur : longueur moyenne du saut qui y arrive, bleu à 0,6, orange à 3."
+   "texte": "$a=1{,}4$, $b=-2{,}3$, $c=2{,}4$, $d=-2{,}1$. Départ $(0{,}1\\,;0{,}1)$, 200 sauts jetés, 250 millions gardés. Fenêtre : $x$ et $y$ de $-2{,}06$ à 2,06 ; 2 160 × 2 160 cases, moyennées par 4. Clarté : $\\ln(1+30\\,v)$, $v$ : visites de la case, 1 au centile 99,6. Couleur : longueur moyenne du saut qui y arrive, palette « glace » à 0,6, « lagon » à 3."
   }
  },
  {
@@ -402,9 +401,9 @@
   "theme": "Mathématiques",
   "titre": "Une selle faite de droites",
   "texte": "Des fils tendus, tous droits, et pourtant une surface courbe : le paraboloïde hyperbolique $z=k\\,xy$. Deux droites passent par chaque point, une de chaque famille. Des toits minces en béton ont cette forme, car on les coffre avec des planches droites.",
-  "conditions": "$z=0{,}95\\,xy$ sur le carré $\\abs x\\leq1$, $\\abs y\\leq1$ ; 31 fils par famille. Courbure de Gauss négative partout.",
+  "conditions": "$z=0{,}8\\,xy$ sur le carré $\\abs x\\leq1$, $\\abs y\\leq1$ ; 33 fils par famille. Courbure de Gauss négative partout. Couleur : hauteur.",
   "fiche": "surface-reglee",
-  "alt": "Filet de fils bleus et dorés tendu entre quatre barres blanches, en forme de selle.",
+  "alt": "Filet de fils droits en forme de selle, violet en bas, rose puis pêche aux deux pointes du haut, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -417,17 +416,17 @@
     "z=h\\,x\\,y",
     "\\begin{aligned}(u\\,;-1\\,;-hu)&\\to(u\\,;1\\,;hu)\\\\(-1\\,;u\\,;-hu)&\\to(1\\,;u\\,;hu)\\end{aligned}"
    ],
-   "texte": "$h=0{,}95$. $u$ : 31 valeurs régulières de $-1$ à 1 ; pour chacune, deux fils droits, un doré ($x=u$), un bleu ($y=u$), de rayon 0,0085. Cadre : quatre barres droites entre les coins $x=\\pm1$, $y=\\pm1$. Œil en $(0{,}9\\,;-6{,}6\\,;3{,}3)$, visée $(-0{,}05\\,;0\\,;-0{,}1)$, largeur vue : 0,55 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol."
+   "texte": "$h=0{,}8$. $u$ : 33 valeurs régulières de $-1$ à 1 ; pour chacune, deux traits droits, $x=u$ et $y=u$, plus larges sur les quatre bords. Voile de lumière : lumières additionnées, chacune en $1/\\abs{\\cos\\alpha}$, $\\alpha$ entre regard et normale, 6 au plus ; $121\\times121$ points. Œil en $(3{,}6\\,;-5{,}4\\,;1{,}7)$, visée $(-0{,}05\\,;-0{,}03\\,;-0{,}25)$, champ de 27°. Couleur : $z$, palette « aurore », du violet (bas) au pêche (haut)."
   }
  },
  {
   "id": "conoide-de-plucker",
   "theme": "Mathématiques",
   "titre": "Conoïde de Plücker",
-  "texte": "Un fil horizontal tourne autour d'un axe vertical ; à chaque tour, il monte et descend deux fois. La surface qu'il balaie est réglée, mais on ne peut pas la mettre à plat sans l'étirer. En mécanique, elle porte les axes de toutes les combinaisons de deux torseurs.",
-  "conditions": "$z=0{,}62\\,\\sin2\\theta$, soit $z\\,(x^2+y^2)=1{,}24\\,xy$ ; 120 fils de longueur 2.",
+  "texte": "Un fil horizontal tourne autour d’un axe vertical ; à chaque tour, il monte et descend deux fois. La surface qu’il balaie est réglée, mais on ne peut pas la mettre à plat sans l’étirer. En mécanique, elle porte les axes de toutes les combinaisons de deux torseurs.",
+  "conditions": "$z=0{,}62\\,\\sin2\\theta$, soit $z\\,(x^2+y^2)=1{,}24\\,xy$ ; 90 fils de longueur 2. Couleur : hauteur.",
   "fiche": "surface-reglee",
-  "alt": "Éventail de fils bleus et dorés qui ondule autour d'une tige verticale, bordé d'un fil d'acier.",
+  "alt": "Nappe de fils droits qui ondule autour d’un axe vertical, violette en bas, rose puis pêche en haut, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -439,17 +438,17 @@
    "equations": [
     "\\begin{aligned}x&=s\\cos\\theta,\\quad y=s\\sin\\theta\\\\ z&=h\\sin2\\theta\\end{aligned}"
    ],
-   "texte": "$h=0{,}62$. $\\theta=\\frac{k\\pi}{120}$, $k=0$ à 119 ; pour chaque $\\theta$, un fil droit, $s$ de $-1$ à 1, de rayon 0,0085. Bord : $s=1$, $\\theta$ de 0 à $2\\pi$ ; axe : tige verticale. Œil en $(-1{,}2\\,;-6{,}4\\,;3{,}4)$, visée $(0\\,;0\\,;0{,}02)$, largeur vue : 0,385 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur : hauteur, du bleu (bas) au doré, au crème (haut)."
+   "texte": "$h=0{,}62$. $\\theta$ de 0 à $2\\pi$, 720 valeurs ; $s$ de 0 à 1, 60 valeurs ; un trait tous les 2°, un autre sur le bord $s=1$. Voile de lumière : lumières additionnées, chacune en $1/\\abs{\\cos\\alpha}$, $\\alpha$ entre regard et normale, 6 au plus. Œil en $(-1{,}2\\,;-6{,}4\\,;3{,}4)$, visée $(0{,}02\\,;0\\,;0)$, champ de 19,4°. Couleur : $z$, palette « aube », du violet (bas) au pêche (haut)."
   }
  },
  {
   "id": "tangentes-d-une-helice",
   "theme": "Mathématiques",
-  "titre": "Les tangentes d'une hélice",
-  "texte": "En chaque point d'une hélice, un fil suit la tangente. Ces 200 droites forment une surface développable : elle se déroule à plat sans s'étirer, car le plan tangent reste le même le long de chaque fil. C'est la forme du flanc d'une dent d'engrenage hélicoïdal.",
-  "conditions": "Hélice de rayon 0,55, de pas 1,04, sur 2,1 tours ; fils de longueur 1,75, d'un seul côté. Courbure de Gauss nulle.",
+  "titre": "Les tangentes d’une hélice",
+  "texte": "En chaque point d’une hélice, un fil suit la tangente. Ces 201 droites forment une surface développable : elle se déroule à plat sans s’étirer, car le plan tangent reste le même le long de chaque fil. C’est la forme du flanc d’une dent d’engrenage hélicoïdal.",
+  "conditions": "Hélice de rayon 0,55, de pas 1,04, sur 2,1 tours ; fils de longueur 1,75, d’un seul côté. Courbure de Gauss nulle. Couleur : place sur l’hélice.",
   "fiche": "surface-reglee",
-  "alt": "Deux tours d'un escalier en colimaçon fait de fils bleus et orange tangents à une hélice dorée.",
+  "alt": "Deux tours d’un escalier en colimaçon fait de fils tangents à une hélice, bleu sombre en bas, bleu pâle en haut, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -462,7 +461,7 @@
     "\\vv a(t)=(R\\cos t\\,;R\\sin t\\,;p\\,t)",
     "\\vv m(t,s)=\\vv a(t)+s\\,\\frac{\\vv a\\,'(t)}{\\norme{\\vv a\\,'(t)}}"
    ],
-   "texte": "$R=0{,}55$, $p=0{,}165$ (pas $2\\pi p$). $t$ de $-2{,}1\\,\\pi$ à $2{,}1\\,\\pi$, 200 valeurs ; pour chacune, un fil droit, $s$ de 0 à 1,75, de rayon 0,0085. Hélice ($s=0$) et bord ($s=1{,}75$) plus épais. Œil en $(0\\,;-8{,}2\\,;5{,}2)$, visée $(0\\,;0\\,;0{,}3)$, largeur vue : 0,50 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur au bout du fil : $t$, du bleu (bas) à l’orange (haut)."
+   "texte": "$R=0{,}55$, $p=0{,}165$ (pas $2\\pi p$). $t$ de $-2{,}1\\,\\pi$ à $2{,}1\\,\\pi$, 1 401 valeurs, un fil droit toutes les 7 ; $s$ de 0 à 1,75, 50 valeurs. Hélice ($s=0$) et bord ($s=1{,}75$) plus larges. Voile de lumière : lumières additionnées, chacune en $1/\\abs{\\cos\\alpha}$, $\\alpha$ entre regard et normale, 6 au plus. Œil en $(0\\,;-8{,}2\\,;5{,}2)$, visée $(0\\,;0\\,;0{,}52)$, champ de 25,5°. Couleur : $t$, palette « glace », du bleu sombre (bas) au bleu pâle (haut)."
   }
  }
 ]
