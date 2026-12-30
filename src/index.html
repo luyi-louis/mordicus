@@ -11,25 +11,32 @@
 <script src="boot.js"></script>
 </head>
 <body>
+<header id="mast">
+  <button id="fold" class="tool" aria-label="Table des matières" title="Ctrl B" aria-controls="side" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+  <a class="brand" href="#/">Mordicus</a>
+  <nav id="tabs" aria-label="Onglets">
+    <a href="#/" data-tab="sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg>Formulaire</a>
+    <a href="#/favourites" data-tab="favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></svg>Favoris</a>
+    <a href="#/learn/*" data-tab="contest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5L1.5 9.5 12 14.5l10.5-5zM6 11.7v5c3.5 2.7 8.5 2.7 12 0v-5M22.5 9.5v6"/></svg>Concours</a>
+    <a href="#/analysis" data-tab="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17h17M8 17v-4M12.5 17V7.5M17 17v-7"/></svg>Analyse</a>
+    <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>Paramètres</a>
+  </nav>
+  <div class="global"><input type="search" id="find" placeholder="Chercher une formule, un mot" aria-label="Chercher une fiche" title="Ctrl K" autocomplete="off" autocapitalize="off" spellcheck="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4.5 4.5"/></svg></div>
+  <button id="light" class="tool" aria-label="Thème clair ou sombre" title="Thème clair ou sombre"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v2.2M10 15.8V18M2 10h2.2M15.8 10H18M4.3 4.3l1.6 1.6M14.1 14.1l1.6 1.6M4.3 15.7l1.6-1.6M14.1 5.9l1.6-1.6"/></svg></button>
+  <div class="scale" role="group" aria-label="Taille du texte"><button data-scale="-1" aria-label="Plus petit" title="Ctrl −">−</button><button data-scale="0" title="Ctrl 0"></button><button data-scale="1" aria-label="Plus grand" title="Ctrl +">+</button></div>
+</header>
 <header id="bar">
   <button id="back" aria-label="Retour" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <nav id="trail" aria-label="Où l’on est"></nav>
   <h1 id="title"></h1>
-  <input type="search" id="find" placeholder="Chercher une formule, un mot" aria-label="Chercher une fiche" title="Ctrl K" autocomplete="off" autocapitalize="off" spellcheck="false">
   <button id="hide" aria-label="Réviser : masquer les formules" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20L20 4"/></svg></button>
   <button id="search" aria-label="Chercher"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
 </header>
-<aside id="side" aria-label="Table des matières"><div id="levels"></div><nav id="contents"></nav></aside>
+<aside id="side" aria-label="Table des matières"><div id="levels"></div><nav id="contents"></nav><a id="tune" href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>Paramètres</a></aside>
 <main id="views"></main>
-<nav id="tabs" aria-label="Onglets">
-  <a href="#/" data-tab="sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg>Formulaire</a>
-  <a href="#/favourites" data-tab="favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></svg>Favoris</a>
-  <a href="#/learn/*" data-tab="contest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5L1.5 9.5 12 14.5l10.5-5zM6 11.7v5c3.5 2.7 8.5 2.7 12 0v-5M22.5 9.5v6"/></svg>Concours</a>
-  <a href="#/analysis" data-tab="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17h17M8 17v-4M12.5 17V7.5M17 17v-7"/></svg>Analyse</a>
-  <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>Paramètres</a>
-</nav>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Agrandissement" hidden><div id="zoomed"></div><button id="close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="album" hidden><button id="before" aria-label="Graphe précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><p id="which" role="status"></p><button id="choose">Choisir ce graphe</button></div><button id="after" aria-label="Graphe suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <script src="content/content.js"></script>
+<script src="say.js"></script>
 <script src="history.js"></script>
 <script src="day.js"></script>
 <script src="side.js"></script>

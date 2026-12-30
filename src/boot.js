@@ -5,6 +5,8 @@ const store = {
   get(key, fallback) { try { return JSON.parse(localStorage.getItem("formulaire." + key)) ?? fallback; } catch { return fallback; } },
   set(key, value) { try { localStorage.setItem("formulaire." + key, JSON.stringify(value)); } catch { /* private window: the choice lasts until the page closes */ } },
 };
+/* Another language than French, once there is one to choose: its words are read before the rest of the page (say.js). */
+{ const chosen = store.get("language", "fr"); if (chosen !== "fr" && /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(chosen)) document.write(`<script src="content/language-${chosen}.js"></` + "script>"); }
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 function applyTheme() {
   const choice = store.get("theme", "auto"), dark = choice === "dark" || (choice === "auto" && systemDark.matches);
