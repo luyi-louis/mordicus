@@ -1,0 +1,191 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (direction du 28 décembre 2026 : optimisation, générale et pour les télécommunications). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Calcul scientifique}{Optimisation}
+
+\Rubrique{Suivre la pente}
+
+\begin{fiche}{opt-vitesse}{Gradient : combien de pas}
+  \nature{formule}
+  \texte{Écart au minimum, $f(x_k)-f(x^*)$, après $k$ pas :}
+  \colonnes{Fonction, pas $\eta$}{Écart au plus}{}
+  \ligne{Convexe, $\eta=\frac1L$}{}{\frac{L\,\lVert x_0-x^*\rVert^2}{2\,k}}{}
+  \ligne{Convexe, $\eta=\frac1L$, élan de Nesterov}{}{\frac{2\,L\,\lVert x_0-x^*\rVert^2}{(k+1)^2}}{}
+  \ligne{Fortement convexe, $\eta=\frac1L$}{}{\left(1-\frac{m}{L}\right)^{k}\left(f(x_0)-f(x^*)\right)}{}
+  \avec{$L$ et $m$ : plus grande et plus petite courbure, valeurs propres extrêmes de la hessienne sur tout le domaine ; $k\geq1$.}
+  \voir{ml-descente, variables-convexe, opt-conditionnement}
+  \motscles{convergence, Nesterov, momentum, élan, nombre d'itérations}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{opt-conditionnement}{Vallée étroite : ce que coûte le conditionnement}
+  \nature{formule}
+  \formule{\kappa=\frac{L}{m}}
+  \colonnes{Fonction quadratique}{Facteur par pas, au pire}{Pas pour $\times\frac1{10}$, $\kappa=100$}
+  \ligne{Gradient, $\eta=\frac2{L+m}$}{}{\frac{\kappa-1}{\kappa+1}}{115}
+  \ligne{Gradient conjugué}{}{\frac{\sqrt\kappa-1}{\sqrt\kappa+1}}{15}
+  \texte{Gradient conjugué : facteur moyen, à la longue ; après $k$ pas, l'écart est au plus $2\left(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\right)^k$ fois celui du départ, en norme de l'énergie. En calcul exact, il finit en $n$ pas au plus.}
+  \avec{$L$, $m$ : courbures extrêmes ; $\eta$ : pas ; $n$ : nombre de variables.}
+  \dessin{Informatique/opt_vitesse}
+  \voir{num-conditionnement, opt-vitesse, num-matrice-creuse}
+  \motscles{kappa, préconditionnement, zigzag, gradient conjugué}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-newton}{Newton et quasi-Newton : utiliser la courbure}
+  \nature{formule}
+  \formule{x_{k+1}=x_k-H_f(x_k)^{-1}\,\grad f(x_k)}
+  \colonnes{Méthode}{Calcul par pas, puis mémoire}{}
+  \ligne{Gradient}{}{n\qquad n}{}
+  \ligne{L-BFGS, $q$ derniers pas}{}{q\,n\qquad q\,n}{}
+  \ligne{BFGS}{}{n^2\qquad n^2}{}
+  \ligne{Newton}{}{\frac{n^3}3\qquad n^2}{}
+  \texte{Près du minimum, Newton double le nombre de chiffres justes à chaque pas. Loin, il peut monter ou viser un col : ajouter $\lambda I_n$ à la hessienne jusqu'à la rendre définie positive, puis raccourcir le pas.}
+  \condition{$H_f$ définie positive au minimum, $f$ de classe $\mathcal C^2$, hessienne lipschitzienne.}
+  \avec{$n$ variables ; coûts à un facteur près, hors calcul de $f$ et de ses dérivées.}
+  \voir{num-newton, opt-bfgs, opt-recherche-lineaire}
+  \motscles{hessienne, second ordre, BFGS, convergence quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-bfgs}{Mise à jour de BFGS}
+  \nature{formule}
+  \niveau{M}
+  \texte{$B_k$ approche l'inverse de la hessienne, à partir des seuls gradients :}
+  \formule{B_{k+1}=\left(I_n-\rho\,s\,{}^t y\right)B_k\left(I_n-\rho\,y\,{}^t s\right)+\rho\,s\,{}^t s}
+  \formule{\rho=\frac1{{}^t y\,s}}
+  \texte{Elle vérifie $B_{k+1}\,y=s$ et reste définie positive tant que ${}^t y\,s>0$.}
+  \avec{$s=x_{k+1}-x_k$, $y=\grad f(x_{k+1})-\grad f(x_k)$, colonnes.}
+  \voir{opt-newton}
+  \motscles{quasi-Newton, Broyden, sécante, hessienne inverse}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-recherche-lineaire}{Choisir le pas : règle d'Armijo}
+  \nature{méthode}
+  \texte{Partir de $\eta=1$ le long d'une direction $d$ qui descend ; diviser $\eta$ par deux tant que la baisse est trop faible :}
+  \formule{f(x+\eta\,d)>f(x)+c\,\eta\,\grad f(x)\cdot d}
+  \texte{$c=10^{-4}$ d'ordinaire. Sans cette garde, Newton et BFGS peuvent diverger.}
+  \condition{$\grad f(x)\cdot d<0$.}
+  \voir{opt-newton, num-newton-echecs}
+  \motscles{recherche linéaire, line search, backtracking, Wolfe}
+  \ajout
+\end{fiche}
+
+\Rubrique{Avec des contraintes}
+
+\begin{fiche}[cote]{opt-lineaire}{Programme linéaire et son dual}
+  \nature{formule}
+  \colonnes{}{Primal, puis dual}{}
+  \ligne{Chercher}{}{\max\ {}^t c\,x\qquad\min\ {}^t b\,y}{}
+  \ligne{Sous}{}{A\,x\leq b\qquad{}^t\!A\,y\geq c}{}
+  \ligne{Et}{}{x\geq0\qquad y\geq0}{}
+  \texte{S'il existe un optimum, un sommet du domaine en est un, et les deux valeurs sont égales. $y_i$ : ce que rapporterait une unité de plus de la ressource $b_i$, pour une petite variation.}
+  \texte{Dessin : maximiser $3x+2y$ sous $x+3y\leq6$ et $x\leq3$ ; optimum $11$ en $(3\,;1)$. Dual : $6\times\frac23+3\times\frac73=11$.}
+  \avec{inégalités entre vecteurs : composante par composante.}
+  \dessin{Informatique/opt_lineaire}
+  \voir{opt-kkt}
+  \motscles{simplexe, dualité, prix dual, polyèdre, recherche opérationnelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-kkt}{Conditions de Karush, Kuhn et Tucker}
+  \nature{théorème}
+  \texte{Minimum de $f$ sous $g_i(x)\leq0$ et $h_j(x)=0$. En un minimum $x^*$, il existe des $\lambda_i$ et des $\nu_j$ tels que}
+  \colonnes{Condition}{Écriture}{}
+  \ligne{Équilibre des pentes}{}{\grad f+\sum_i\lambda_i\,\grad g_i+\sum_j\nu_j\,\grad h_j=\vv0}{}
+  \ligne{Signe}{}{\lambda_i\geq0}{}
+  \ligne{Une contrainte qui ne touche pas ne compte pas}{}{\lambda_i\,g_i(x^*)=0}{}
+  \ligne{Point permis}{}{g_i(x^*)\leq0\,,\ h_j(x^*)=0}{}
+  \texte{Problème convexe ($f$ et $g_i$ convexes, $h_j$ affines) : ces conditions suffisent.}
+  \condition{fonctions $\mathcal C^1$ ; gradients des $h_j$ et des $g_i$ qui touchent, $g_i(x^*)=0$, indépendants en $x^*$.}
+  \voir{variables-extremum-lie, opt-remplissage}
+  \motscles{KKT, inégalité, multiplicateur, complémentarité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-penalisation}{Remplacer une contrainte par une pénalité}
+  \nature{méthode}
+  \colonnes{Contrainte $g(x)\leq0$}{À minimiser}{Remarque}
+  \ligne{Pénalité}{}{f(x)+\frac{r}{2}\,\max(0,g(x))^2}{$r\to+\infty$ ; la contrainte est un peu dépassée}
+  \ligne{Barrière}{}{f(x)-t\,\ln(-g(x))}{$t\to0^+$ ; on reste à l'intérieur}
+  \texte{Avancer par étapes, en repartant du résultat précédent : d'emblée, $r$ énorme donne une vallée trop étroite.}
+  \texte{Contrainte simple, comme $x\geq0$ : faire un pas de gradient, puis projeter.}
+  \voir{opt-kkt, projection-convexe, opt-conditionnement}
+  \motscles{point intérieur, lagrangien augmenté, gradient projeté, barrière logarithmique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Télécommunications}
+
+\begin{fiche}[cote]{opt-remplissage}{Partager une puissance entre des canaux}
+  \nature{formule}
+  \niveau{M}
+  \formule{P_i=\max(0\,,\mu-N_i)}
+  \formule{\sum_iP_i=P}
+  \texte{Capacité obtenue, en bits par usage des canaux :}
+  \formule{C=\sum_i\log_2\left(1+\frac{P_i}{N_i}\right)}
+  \texte{On verse la puissance comme de l'eau, jusqu'au niveau $\mu$ : les canaux trop bruyants restent à sec. Dessin : $4\ \mathrm{mW}$ pour des bruits de $1$, $2$ et $4\ \mathrm{mW}$ ; $C=2{,}61$ bits, contre $2{,}37$ à parts égales.}
+  \condition{canaux gaussiens complexes, indépendants, bruits connus de l'émetteur.}
+  \avec{$N_i$ bruit du canal $i$, ramené à l'entrée ; $\mu$ se règle pour que la somme fasse $P$.}
+  \dessin{Informatique/opt_remplissage}
+  \voir{opt-kkt}
+  \motscles{water-filling, remplissage par les eaux, capacité, Shannon, OFDM}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-lms}{Égaliseur adaptatif : Wiener et LMS}
+  \nature{formule}
+  \niveau{M}
+  \colonnes{Filtre $w$, signal reçu $x$, voulu $d$}{Formule}{}
+  \ligne{Sortie, erreur}{}{y={}^t\overline w\,x\,,\ e=d-y}{}
+  \ligne{Meilleur filtre, Wiener}{}{w=R^{-1}\,p}{}
+  \ligne{Un pas de LMS}{}{w\leftarrow w+\mu\,x\,\overline e}{}
+  \ligne{Condition sur $\mu$}{}{0<\mu<\frac{2}{\mathrm{tr}\,R}}{}
+  \texte{LMS suit le gradient d'un seul échantillon à la fois. $\mu$ grand : suit vite, reste bruité. $\mu$ petit : l'inverse.}
+  \texte{Sous cette condition, la moyenne de $w$ converge. Pour que l'erreur reste bornée aussi, prendre moins : $\mu<\frac{2}{3\,\mathrm{tr}\,R}$ suffit pour un signal gaussien.}
+  \avec{$R$ : moyenne de $x\,{}^t\overline x$ ; $p$ : moyenne de $x\,\overline d$ ; $\mathrm{tr}\,R$ : nombre de coefficients fois puissance reçue.}
+  \voir{ml-descente, opt-vitesse}
+  \motscles{égalisation, filtre adaptatif, Widrow, moindres carrés moyens, CMA}
+  \ajout
+\end{fiche}
+
+\Rubrique{Choisir}
+
+\begin{fiche}{opt-choisir}{Quelle méthode d'optimisation}
+  \nature{méthode}
+  \colonnes{Situation}{Essayer}{}
+  \ligne{Tout est linéaire}{}{\text{simplexe, point intérieur}}{}
+  \ligne{Somme de carrés, modèle non linéaire}{}{\text{Levenberg-Marquardt}}{}
+  \ligne{Lisse, moins de mille variables}{}{\text{BFGS}}{}
+  \ligne{Lisse, beaucoup de variables}{}{\text{L-BFGS, gradient conjugué}}{}
+  \ligne{Coût moyen sur des millions d'exemples}{}{\text{gradient stochastique}}{}
+  \ligne{Sans dérivée, peu de variables}{}{\text{Nelder-Mead}}{}
+  \ligne{Beaucoup de creux}{}{\text{plusieurs départs, recuit}}{}
+  \texte{D'abord mettre les variables à la même échelle, et vérifier le gradient par différences finies.}
+  \voir{opt-moindres-carres, systeme-moindres-carres, opt-recuit, num-differences-finies}
+  \motscles{algorithme, comparaison, solveur, choix}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-moindres-carres}{Ajuster une loi : Levenberg-Marquardt}
+  \nature{méthode}
+  \texte{Minimiser $\sum_i r_i(\theta)^2$, où $r_i$ est l'écart entre mesure et modèle. À chaque pas, résoudre}
+  \formule{\left({}^t\!J\,J+\lambda\,D\right)\delta=-\,{}^t\!J\,r}
+  \texte{Le pas améliore : le garder, diviser $\lambda$ par dix. Sinon : le refuser, multiplier $\lambda$ par dix.}
+  \texte{$\lambda=0$ : Gauss-Newton, rapide près du but. $\lambda$ grand : petit pas de gradient, chaque variable à son échelle.}
+  \avec{$J_{ij}=\frac{\dpar r_i}{\dpar\theta_j}$ ; $D$ : diagonale de ${}^t\!J\,J$ ; $\delta$ : correction de $\theta$.}
+  \voir{opt-choisir, num-interpoler}
+  \motscles{ajustement, régression non linéaire, Gauss-Newton, fit}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{opt-recuit}{Recuit simulé : accepter de remonter}
+  \nature{méthode}
+  \texte{Proposer un déplacement au hasard. S'il fait baisser le coût, l'accepter ; sinon, l'accepter avec la probabilité}
+  \formule{\exp\left(-\frac{\Delta f}{T}\right)}
+  \texte{Baisser $T$ lentement. Au début on sort des creux, à la fin on n'en sort plus. Bon résultat souvent, optimum jamais garanti en temps fini.}
+  \avec{$\Delta f>0$ hausse du coût ; $T$ « température », dans l'unité du coût.}
+  \voir{opt-choisir}
+  \motscles{Metropolis, minimum local, optimisation globale, voyageur de commerce}
+  \ajout
+\end{fiche}

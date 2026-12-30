@@ -1,0 +1,177 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; écrit et calculé par sandbox/2026-12-30_write-optimisation-cryptography-exercises.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Cryptographie}{Cryptographie}{L1, L2, L3, Master}{$\oplus$ : ou exclusif, bit à bit.}
+
+% ---------- niveau 1
+\begin{exercice}{crypto-force-brute}{1}{phrase}
+  \enonce{Une clé passe de $56$ à $57$ bits. La durée pour essayer toutes les clés :}
+  \juste{double.}
+  \faux{augmente d'un cinquante-sixième.}{Le nombre de clés est $2^b$, pas $b$.}
+  \faux{est multipliée par dix.}{Ce serait un chiffre décimal de plus, pas un bit.}
+  \faux{est élevée au carré.}{Il faudrait doubler le nombre de bits.}
+\end{exercice}
+\begin{exercice}{crypto-entropie}{1}{trou}
+  \enonce{Un code de quatre chiffres, tirés au sort. Sa force, en bits :}
+  \formule{b\approx\trou}
+  \juste{13}
+  \faux{4}{Un chiffre décimal vaut $\log_210\approx3{,}3$ bits, pas un.}
+  \faux{40}{$4\times10$ : il faut $4\times\log_2 10$.}
+  \faux{10\,000}{C'est le nombre de codes ; la force en est le logarithme.}
+\end{exercice}
+\begin{exercice}{crypto-hachage}{1}{sens}
+  \enonce{Un site bien fait ne garde pas votre mot de passe, mais son empreinte et un sel. Comment le vérifie-t-il ?}
+  \juste{Il refait l'empreinte de ce que vous tapez, avec le sel, et compare.}
+  \faux{Il déchiffre l'empreinte, et compare.}{Une empreinte ne se déchiffre pas : il n'y a pas de clé.}
+  \faux{Il cherche un mot de passe de même empreinte.}{C'est ce que fait le voleur du fichier.}
+  \faux{Il ne vérifie que la longueur.}{Une empreinte ne dit rien de la longueur.}
+\end{exercice}
+\begin{exercice}{crypto-mots-de-passe}{1}{sens}
+  \enonce{À quoi sert le sel, tiré au sort pour chaque personne ?}
+  \juste{Deux mots de passe égaux n'ont plus la même empreinte.}
+  \faux{À rendre l'empreinte illisible tant qu'il reste secret.}{Il est gardé à côté de l'empreinte ; il n'est pas secret.}
+  \faux{À ralentir chaque essai.}{C'est le rôle de la fonction lente, Argon2id ou scrypt.}
+  \faux{À corriger un mot de passe trop court.}{Face à une seule personne, le nombre d'essais reste le même.}
+\end{exercice}
+\begin{exercice}{crypto-regles}{1}{phrase}
+  \enonce{Dans un bon système de chiffrement, ce dont la sécurité dépend, et qui doit rester caché, c'est :}
+  \juste{la clé, et elle seule}
+  \faux{la méthode}{Elle finit toujours par se savoir ; les bonnes sont publiées, et attaquées depuis des années.}
+  \faux{la clé et la méthode}{Un système qui a besoin des deux tombe avec la méthode.}
+  \faux{la longueur de la clé}{Elle est écrite dans la norme.}
+\end{exercice}
+\begin{exercice}{crypto-diffie-hellman}{1}{sens}
+  \enonce{Diffie-Hellman : $p$ et $g$ convenus, exposants $a$ et $b$, $A\equiv g^a\ [p]$, $B\equiv g^b\ [p]$, clé commune $K$. Quelqu'un écoute toute la ligne. Que voit-il passer ?}
+  \juste{$p$, $g$, $A$ et $B$.}
+  \faux{$a$ et $b$.}{Ils ne quittent jamais leur propriétaire.}
+  \faux{$K$, le secret commun.}{Chacun le calcule de son côté ; il ne circule pas.}
+  \faux{Rien : tout est chiffré.}{Tout passe en clair ; c'est l'intérêt de la méthode.}
+\end{exercice}
+\begin{exercice}{crypto-signature}{1}{phrase}
+  \enonce{Alice signe un message pour Bob. Elle emploie :}
+  \juste{sa clé secrète à elle}
+  \faux{sa clé publique à elle}{Tout le monde l'a : tout le monde pourrait signer à sa place.}
+  \faux{la clé publique de Bob}{Elle sert à chiffrer pour Bob, pas à signer.}
+  \faux{la clé secrète de Bob}{Bob est seul à l'avoir.}
+\end{exercice}
+\begin{exercice}{crypto-masque}{1}{trou}
+  \enonce{Masque jetable, sur quatre bits.}
+  \formule{0110\oplus0011=\trou}
+  \juste{0101}
+  \faux{1001}{C'est l'addition avec retenue.}
+  \faux{0010}{C'est « et » : un seulement si les deux valent un.}
+  \faux{0111}{C'est « ou » ; ici, $1\oplus1=0$.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{crypto-anniversaires}{2}{ordre}
+  \enonce{Empreintes de $64$ bits. Nombre de messages à essayer pour en trouver deux de même empreinte, une fois sur deux.}
+  \juste{5\cdot10^{9}}
+  \faux{2\cdot10^{19}}{C'est $2^{64}$ : imiter une empreinte donnée, pas en trouver deux égales.}
+  \faux{7\cdot10^{4}}{C'est $2^{16}$ : la racine prise deux fois.}
+  \faux{64}{C'est le nombre de bits.}
+  \memo{$1{,}18\sqrt{2^{64}}=1{,}18\times2^{32}\approx5\cdot10^{9}$.}
+\end{exercice}
+\begin{exercice}{crypto-tailles}{2}{phrase}
+  \enonce{Contre un ordinateur classique, une clé RSA de $3072$ bits vaut une clé de courbe elliptique de :}
+  \juste{$256$ bits}
+  \faux{$3072$ bits}{Un module RSA se factorise bien plus vite que l'on ne remonte sur une courbe bien choisie.}
+  \faux{$1536$ bits}{La correspondance n'est pas un rapport fixe.}
+  \faux{$128$ bits}{C'est la sécurité obtenue, et la clé AES équivalente.}
+\end{exercice}
+\begin{exercice}{crypto-diffie-hellman}{2}{trou}
+  \enonce{Diffie-Hellman avec $p=11$ et $g=2$. Alice tire $a=3$, Bob tire $b=4$. Le secret commun :}
+  \formule{K=\trou}
+  \juste{4}
+  \faux{7}{C'est $A\,B\equiv g^{a+b}$ : tout espion sait le calculer.}
+  \faux{8}{C'est $A=g^a$, envoyé en clair.}
+  \faux{5}{C'est $B\equiv g^b$, envoyé en clair.}
+\end{exercice}
+\begin{exercice}{crypto-logarithme-discret}{2}{trou}
+  \enonce{Modulo $7$, le nombre $3$ engendre tous les entiers non nuls. Logarithme discret de $6$, en base $3$ :}
+  \formule{3^{x}\equiv6\ [7]\ ,\quad x=\trou}
+  \juste{3}
+  \faux{2}{$6=3\times2$ : c'est une division. $3^2\equiv2$.}
+  \faux{4}{$3^4\equiv4$.}
+  \faux{6}{$3^6\equiv1$ : c'est l'ordre de $3$.}
+\end{exercice}
+\begin{exercice}{crypto-courbe}{2}{sens}
+  \enonce{Courbe elliptique, $P=(x\,;y)$ et $Q=(x\,;-y)$, avec $y\neq0$. Que vaut $P+Q$ ?}
+  \juste{Le point à l'infini, le neutre.}
+  \faux{L'origine, $(0\,;0)$.}{Elle n'est même pas sur la courbe dès que $b\neq0$.}
+  \faux{Le point $(x\,;0)$, au milieu.}{Le milieu de la corde n'est pas sur la courbe.}
+  \faux{Le point $(2x\,;0)$.}{On n'additionne pas les coordonnées.}
+\end{exercice}
+\begin{exercice}{crypto-courbe}{2}{erreur}
+  \enonce{Courbe $y^2=x^3+a\,x+b$. Abscisse de $P+Q$, avec $\ell$ la pente de la droite $(PQ)$.}
+  \juste{x=\ell^2-x_P-x_Q}
+  \faux{x=\ell^2+x_P+x_Q}{Les trois abscisses de la droite ont pour somme $\ell^2$.}
+  \faux{x=\ell-x_P-x_Q}{C'est le carré de la pente qui vient, en remplaçant $y$ dans l'équation.}
+  \faux{x=\frac{x_P+x_Q}2}{C'est le milieu de la corde.}
+\end{exercice}
+\begin{exercice}{crypto-quantique}{2}{phrase}
+  \enonce{Face à un grand ordinateur quantique et à l'algorithme de Grover, une clé AES de $256$ bits garderait une sécurité de :}
+  \juste{$128$ bits}
+  \faux{$256$ bits}{Grover prend la racine du nombre d'essais.}
+  \faux{zéro : elle tombe comme RSA}{C'est Shor qui fait tomber RSA ; il ne dit rien d'AES.}
+  \faux{$16$ bits}{On divise les bits par deux ; on n'en prend pas la racine.}
+\end{exercice}
+\begin{exercice}{crypto-hachage}{2}{sens}
+  \enonce{Un site publie un fichier et son empreinte SHA-256, sur la même page. Un pirate prend le contrôle du site. L'empreinte protège-t-elle encore ?}
+  \juste{Non : il change le fichier et l'empreinte.}
+  \faux{Oui : on ne connaît pas de collision de SHA-256.}{Il n'en a pas besoin : il recalcule l'empreinte de son fichier.}
+  \faux{Oui, si le fichier est assez gros.}{La taille n'y change rien.}
+  \faux{Non : il retrouve le fichier à partir de l'empreinte.}{On ne remonte pas d'une empreinte ; et il a déjà le fichier.}
+\end{exercice}
+\begin{exercice}{crypto-masque}{2}{erreur}
+  \enonce{Le même masque $K$ a servi deux fois : $C_1=M_1\oplus K$ et $C_2=M_2\oplus K$. Ce qu'un espion obtient :}
+  \juste{C_1\oplus C_2=M_1\oplus M_2}
+  \faux{C_1\oplus C_2=K}{$K\oplus K=0$ : c'est justement la clé qui disparaît.}
+  \faux{C_1\oplus C_2=0}{Vrai seulement si les deux messages sont égaux.}
+  \faux{C_1\oplus C_2=M_1\oplus M_2\oplus K}{$K$ figure deux fois, et s'annule.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{crypto-courbe-finie}{3}{trou}
+  \enonce{Courbe elliptique modulo $p=101$. Le plus grand nombre de points que permet le théorème de Hasse, celui de l'infini compris :}
+  \formule{N_{\max}=\trou}
+  \juste{122}
+  \faux{102}{C'est $p+1$, le milieu de l'intervalle.}
+  \faux{203}{Deux ordonnées pour chaque abscisse, et l'infini ; mais un nombre sur deux n'a pas de racine carrée modulo $p$.}
+  \faux{82}{C'est le plus petit nombre permis.}
+\end{exercice}
+\begin{exercice}{crypto-courbe-finie}{3}{sens}
+  \enonce{Une courbe elliptique modulo $17$ a $19$ points, celui de l'infini compris. Que tire-t-on de ce que $19$ est premier ?}
+  \juste{Tout point autre que l'infini engendre tous les autres.}
+  \faux{Aucun point n'en engendre d'autre.}{L'ordre d'un point divise $19$ : c'est $1$ ou $19$.}
+  \faux{Retrouver $k$ à partir de $kG$ y est difficile.}{Dix-neuf essais suffisent : c'est la taille qui protège.}
+  \faux{$19$ est le plus grand nombre de points possible.}{Le théorème de Hasse en permet jusqu'à $26$.}
+\end{exercice}
+\begin{exercice}{crypto-reseau}{3}{sens}
+  \enonce{Deux bases du même réseau, l'une courte, l'autre très allongée. Qu'ont-elles forcément en commun ?}
+  \juste{Le volume du parallélépipède qu'elles forment.}
+  \faux{La longueur de leurs vecteurs.}{Ajouter un vecteur à l'autre l'allonge sans changer le réseau.}
+  \faux{Les angles entre leurs vecteurs.}{Une base longue est presque aplatie.}
+  \faux{Un vecteur : le plus court du réseau.}{Une base allongée peut ne pas le contenir : c'est ce qui le cache.}
+\end{exercice}
+\begin{exercice}{crypto-lwe}{3}{sens}
+  \enonce{Clé publique $A$ et $b\equiv A\,s+e\ [q]$. À quoi sert le petit bruit $e$ ?}
+  \juste{Sans lui, le pivot de Gauss donnerait $s$.}
+  \faux{À cacher $A$.}{$A$ est publique.}
+  \faux{À corriger les erreurs de transmission.}{Il en ajoute ; le déchiffrement doit s'en accommoder.}
+  \faux{À rendre le déchiffrement plus fiable.}{Trop grand, il le fait échouer.}
+\end{exercice}
+\begin{exercice}{crypto-lwe}{3}{trou}
+  \enonce{Chiffrement par LWE, $q=3329$, chiffré $(c_1,c_2)$, clé secrète $s$. Le bit envoyé est $m=1$. Au déchiffrement, modulo $q$, on trouve un nombre proche de :}
+  \formule{c_2-{}^t c_1\,s\approx\trou}
+  \juste{1664}
+  \faux{0}{C'est $m=0$.}
+  \faux{832}{C'est $\frac q4$ : la frontière entre les deux réponses.}
+  \faux{1}{Le bruit le noierait : le bit est porté à $\left\lfloor\frac q2\right\rfloor$.}
+\end{exercice}
+\begin{exercice}{crypto-signature}{3}{sens}
+  \enonce{RSA sans empreinte ni complément : $s_1$ signe $h_1$ et $s_2$ signe $h_2$, avec la même clé. Que signe $s_1\,s_2$ ?}
+  \juste{$h_1\,h_2$ : une signature fabriquée sans la clé.}
+  \faux{$h_1+h_2$.}{L'élévation à la puissance $d$ suit les produits, pas les sommes.}
+  \faux{Rien de valable.}{$(s_1s_2)^e\equiv h_1h_2$ : la vérification l'accepte.}
+  \faux{$h_1$ suivi de $h_2$.}{Mettre bout à bout n'est pas multiplier.}
+\end{exercice}

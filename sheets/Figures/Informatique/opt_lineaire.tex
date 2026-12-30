@@ -1,0 +1,40 @@
+% Programme linéaire à deux variables : domaine permis, lignes de niveau, optimum à un sommet
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-optimisation-cryptography.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[very thin, gray!35] (0.000,0) -- (0.000,4.017) (0.260,0) -- (0.260,4.017) (0.520,0) -- (0.520,4.017) (0.780,0) -- (0.780,4.017) (1.040,0) -- (1.040,4.017) (1.300,0) -- (1.300,4.017) (1.560,0) -- (1.560,4.017) (1.820,0) -- (1.820,4.017) (2.080,0) -- (2.080,4.017) (2.340,0) -- (2.340,4.017) (2.600,0) -- (2.600,4.017) (2.860,0) -- (2.860,4.017) (3.120,0) -- (3.120,4.017) (3.380,0) -- (3.380,4.017) (3.640,0) -- (3.640,4.017) (3.900,0) -- (3.900,4.017) (4.160,0) -- (4.160,4.017) (4.420,0) -- (4.420,4.017) (4.680,0) -- (4.680,4.017) (4.940,0) -- (4.940,4.017) (5.200,0) -- (5.200,4.017) (5.460,0) -- (5.460,4.017) (5.720,0) -- (5.720,4.017) (5.980,0) -- (5.980,4.017) (6.240,0) -- (6.240,4.017) (6.500,0) -- (6.500,4.017) (0,0.000) -- (6.500,0.000) (0,0.268) -- (6.500,0.268) (0,0.536) -- (6.500,0.536) (0,0.803) -- (6.500,0.803) (0,1.071) -- (6.500,1.071) (0,1.339) -- (6.500,1.339) (0,1.607) -- (6.500,1.607) (0,1.875) -- (6.500,1.875) (0,2.143) -- (6.500,2.143) (0,2.410) -- (6.500,2.410) (0,2.678) -- (6.500,2.678) (0,2.946) -- (6.500,2.946) (0,3.214) -- (6.500,3.214) (0,3.482) -- (6.500,3.482) (0,3.749) -- (6.500,3.749) (0,4.017) -- (6.500,4.017);
+  \draw[thin, gray!80] (0.000,0) -- (0.000,4.017) (1.300,0) -- (1.300,4.017) (2.600,0) -- (2.600,4.017) (3.900,0) -- (3.900,4.017) (5.200,0) -- (5.200,4.017) (6.500,0) -- (6.500,4.017) (0,0.000) -- (6.500,0.000) (0,1.339) -- (6.500,1.339) (0,2.678) -- (6.500,2.678) (0,4.017) -- (6.500,4.017);
+  \node[below, font=\footnotesize] at (0.000,0) {$0$};
+  \node[below, font=\footnotesize] at (1.300,0) {$1$};
+  \node[below, font=\footnotesize] at (2.600,0) {$2$};
+  \node[below, font=\footnotesize] at (3.900,0) {$3$};
+  \node[below, font=\footnotesize] at (5.200,0) {$4$};
+  \node[below, font=\footnotesize] at (6.500,0) {$5$};
+  \node[left, font=\footnotesize] at (0,0.000) {$0$};
+  \node[left, font=\footnotesize] at (0,1.339) {$1$};
+  \node[left, font=\footnotesize] at (0,2.678) {$2$};
+  \node[left, font=\footnotesize] at (0,4.017) {$3$};
+  \node[font=\small] at (3.250,-0.85) {$x$};
+  \node[font=\small, rotate=90] at (-1.0,2.009) {$y$};
+  \fill[dzUn, opacity=.16] (0.000,0.000) -- (3.900,0.000) -- (3.900,1.339) -- (0.000,2.678) -- cycle;
+  \begin{scope}\clip (0,0) rectangle (6.5,4.017);
+    \draw[thick, dzUn] (3.900,0.000) -- (3.900,4.017);
+  \end{scope}
+  \begin{scope}\clip (0,0) rectangle (6.5,4.017);
+    \draw[thick, dzUn] (0.000,2.678) -- (6.500,0.446);
+  \end{scope}
+  \begin{scope}\clip (0,0) rectangle (6.5,4.017);
+    \draw[thick, dzDeux, dash pattern=on 5pt off 2.6pt] (1.300,0.000) -- (-1.300,4.017);
+  \end{scope}
+  \begin{scope}\clip (0,0) rectangle (6.5,4.017);
+    \draw[thick, dzDeux, dash pattern=on 5pt off 2.6pt] (3.033,0.000) -- (0.433,4.017);
+  \end{scope}
+  \begin{scope}\clip (0,0) rectangle (6.5,4.017);
+    \draw[thick, dzDeux, dash pattern=on 5pt off 2.6pt] (4.767,0.000) -- (2.167,4.017);
+  \end{scope}
+  \fill (3.900,1.339) circle (2.4pt);
+  \node[font=\footnotesize, fill=white, inner sep=1.5pt, anchor=west] at (4.056,1.714) {optimum $(3\,;1)$};
+  \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (0.546,0.402) {permis};
+  \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (4.875,3.482) {$3x+2y$ constant};
+  \draw[thick] (0,0) rectangle (6.5,4.017);
+\end{tikzpicture}

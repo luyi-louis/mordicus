@@ -1,0 +1,45 @@
+% Les 18 points finis de y^2 = x^3 + 2x + 2 modulo 17, et G, 2G, 3G
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-optimisation-cryptography.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[very thin, gray!35] (0.000,0) -- (0.000,4.017) (0.361,0) -- (0.361,4.017) (0.722,0) -- (0.722,4.017) (1.083,0) -- (1.083,4.017) (1.444,0) -- (1.444,4.017) (1.806,0) -- (1.806,4.017) (2.167,0) -- (2.167,4.017) (2.528,0) -- (2.528,4.017) (2.889,0) -- (2.889,4.017) (3.250,0) -- (3.250,4.017) (3.611,0) -- (3.611,4.017) (3.972,0) -- (3.972,4.017) (4.333,0) -- (4.333,4.017) (4.694,0) -- (4.694,4.017) (5.056,0) -- (5.056,4.017) (5.417,0) -- (5.417,4.017) (5.778,0) -- (5.778,4.017) (6.139,0) -- (6.139,4.017) (6.500,0) -- (6.500,4.017) (0,0.000) -- (6.500,0.000) (0,0.223) -- (6.500,0.223) (0,0.446) -- (6.500,0.446) (0,0.670) -- (6.500,0.670) (0,0.893) -- (6.500,0.893) (0,1.116) -- (6.500,1.116) (0,1.339) -- (6.500,1.339) (0,1.562) -- (6.500,1.562) (0,1.785) -- (6.500,1.785) (0,2.009) -- (6.500,2.009) (0,2.232) -- (6.500,2.232) (0,2.455) -- (6.500,2.455) (0,2.678) -- (6.500,2.678) (0,2.901) -- (6.500,2.901) (0,3.125) -- (6.500,3.125) (0,3.348) -- (6.500,3.348) (0,3.571) -- (6.500,3.571) (0,3.794) -- (6.500,3.794) (0,4.017) -- (6.500,4.017);
+  \draw[thin, gray!80] (0.000,0) -- (0.000,4.017) (0.722,0) -- (0.722,4.017) (1.444,0) -- (1.444,4.017) (2.167,0) -- (2.167,4.017) (2.889,0) -- (2.889,4.017) (3.611,0) -- (3.611,4.017) (4.333,0) -- (4.333,4.017) (5.056,0) -- (5.056,4.017) (5.778,0) -- (5.778,4.017) (6.500,0) -- (6.500,4.017) (0,0.000) -- (6.500,0.000) (0,1.339) -- (6.500,1.339) (0,2.678) -- (6.500,2.678) (0,4.017) -- (6.500,4.017);
+  \node[below, font=\footnotesize] at (0.000,0) {$0$};
+  \node[below, font=\footnotesize] at (0.722,0) {$2$};
+  \node[below, font=\footnotesize] at (1.444,0) {$4$};
+  \node[below, font=\footnotesize] at (2.167,0) {$6$};
+  \node[below, font=\footnotesize] at (2.889,0) {$8$};
+  \node[below, font=\footnotesize] at (3.611,0) {$10$};
+  \node[below, font=\footnotesize] at (4.333,0) {$12$};
+  \node[below, font=\footnotesize] at (5.056,0) {$14$};
+  \node[below, font=\footnotesize] at (5.778,0) {$16$};
+  \node[below, font=\footnotesize] at (6.500,0) {$18$};
+  \node[left, font=\footnotesize] at (0,0.000) {$0$};
+  \node[left, font=\footnotesize] at (0,1.339) {$6$};
+  \node[left, font=\footnotesize] at (0,2.678) {$12$};
+  \node[left, font=\footnotesize] at (0,4.017) {$18$};
+  \node[font=\small] at (3.250,-0.85) {$x$ modulo $17$};
+  \node[font=\small, rotate=90] at (-1.0,2.009) {$y$ modulo $17$};
+  \fill[dzUn] (0.000,1.339) circle (2pt);
+  \fill[dzUn] (0.000,2.455) circle (2pt);
+  \fill[dzUn] (1.083,0.223) circle (2pt);
+  \fill[dzUn] (1.083,3.571) circle (2pt);
+  \fill[dzUn] (1.806,0.223) circle (2pt);
+  \fill[dzUn] (1.806,3.571) circle (2pt);
+  \fill[dzUn] (2.167,0.670) circle (2pt);
+  \fill[dzUn] (2.167,3.125) circle (2pt);
+  \fill[dzUn] (2.528,1.339) circle (2pt);
+  \fill[dzUn] (2.528,2.455) circle (2pt);
+  \fill[dzUn] (3.250,0.223) circle (2pt);
+  \fill[dzUn] (3.250,3.571) circle (2pt);
+  \fill[dzUn] (3.611,1.339) circle (2pt);
+  \fill[dzUn] (3.611,2.455) circle (2pt);
+  \fill[dzUn] (4.694,1.562) circle (2pt);
+  \fill[dzUn] (4.694,2.232) circle (2pt);
+  \fill[dzUn] (5.778,0.893) circle (2pt);
+  \fill[dzUn] (5.778,2.901) circle (2pt);
+  \draw[thick, dzDeux] (1.806,0.223) circle (3.6pt); \node[left, font=\footnotesize, fill=white, inner sep=1.2pt, outer sep=4pt] at (1.806,0.223) {$G$};
+  \draw[thick, dzDeux] (2.167,0.670) circle (3.6pt); \node[above right, font=\footnotesize, fill=white, inner sep=1.2pt, outer sep=4pt] at (2.167,0.670) {$2G$};
+  \draw[thick, dzDeux] (3.611,1.339) circle (3.6pt); \node[above right, font=\footnotesize, fill=white, inner sep=1.2pt, outer sep=4pt] at (3.611,1.339) {$3G$};
+  \draw[thick] (0,0) rectangle (6.5,4.017);
+\end{tikzpicture}

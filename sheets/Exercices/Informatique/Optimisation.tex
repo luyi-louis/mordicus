@@ -1,0 +1,162 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; écrit et calculé par sandbox/2026-12-30_write-optimisation-cryptography-exercises.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Optimisation}{Optimisation}{L3, Master}{$L$ et $m$ : plus grande et plus petite courbure.}
+
+% ---------- niveau 1
+\begin{exercice}{opt-vitesse}{1}{phrase}
+  \enonce{$f(x)=\frac L2\,x^2$, départ $x_0\neq0$, descente de gradient avec un pas $\eta=\frac3L$. Que fait $x_k$ ?}
+  \juste{Il s'éloigne : sa distance à $0$ double à chaque pas.}
+  \faux{Il converge, plus vite qu'avec $\eta=\frac1L$.}{$x_{k+1}=(1-\eta L)\,x_k=-2\,x_k$.}
+  \faux{Il atteint le minimum en un pas.}{C'est $\eta=\frac1L$, sur cette fonction-là.}
+  \faux{Il oscille entre deux points, sans fin.}{C'est la limite, $\eta=\frac2L$.}
+\end{exercice}
+\begin{exercice}{opt-newton}{1}{erreur}
+  \enonce{Méthode de Newton pour chercher le minimum de $f$, à une variable.}
+  \juste{x_{k+1}=x_k-\frac{f'(x_k)}{f''(x_k)}}
+  \faux{x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}}{Celle-ci cherche un zéro de $f$, pas son minimum.}
+  \faux{x_{k+1}=x_k-\frac{f''(x_k)}{f'(x_k)}}{Homogénéité : ce quotient est l'inverse d'une longueur.}
+  \faux{x_{k+1}=x_k+\frac{f'(x_k)}{f''(x_k)}}{Avec $f=x^2$, on passe de $x$ à $2x$ : on s'éloigne.}
+\end{exercice}
+\begin{exercice}{opt-newton}{1}{sens}
+  \enonce{Un seul pas de Newton, sans rien raccourcir, sur une fonction quadratique de plusieurs variables, hessienne définie positive, courbures différentes. Où arrive-t-on ?}
+  \juste{Au minimum, exactement.}
+  \faux{Au point le plus bas le long de la pente.}{C'est la descente de gradient à pas optimal.}
+  \faux{À mi-chemin du minimum.}{Le modèle quadratique de Newton est ici la fonction elle-même.}
+  \faux{Plus ou moins près, selon le conditionnement.}{C'est le gradient qui en souffre ; Newton n'y est pas sensible.}
+\end{exercice}
+\begin{exercice}{opt-lineaire}{1}{sens}
+  \enonce{Un programme linéaire à deux variables a un seul optimum. Où se trouve-t-il ?}
+  \juste{À un sommet du domaine permis.}
+  \faux{Au centre du domaine permis.}{On peut toujours avancer dans le sens du coût, jusqu'à un bord.}
+  \faux{Au milieu d'un côté.}{Tout le côté serait alors optimal : l'optimum ne serait pas seul.}
+  \faux{Là où le gradient du coût s'annule.}{Ce gradient est constant ; nul, tout point serait optimal.}
+\end{exercice}
+\begin{exercice}{opt-kkt}{1}{phrase}
+  \enonce{Minimum de $f$ sous la contrainte $g(x)\leq0$. Au minimum trouvé, $g(x^*)=-2$. Que vaut le multiplicateur de cette contrainte ?}
+  \juste{Zéro : elle ne touche pas.}
+  \faux{$-2$, la valeur de la contrainte.}{Un multiplicateur mesure une pente, pas une marge ; et il n'est jamais négatif ici.}
+  \faux{$2$, la marge qui reste.}{Le produit $\lambda\,g(x^*)$ doit être nul : ici il vaudrait $-4$.}
+  \faux{On ne peut pas savoir.}{$\lambda\,g(x^*)=0$ et $g(x^*)\neq0$ suffisent.}
+\end{exercice}
+\begin{exercice}{opt-recuit}{1}{sens}
+  \enonce{Recuit simulé. Pourquoi accepter parfois un déplacement qui augmente le coût ?}
+  \juste{Pour sortir d'un creux qui n'est pas le plus bas.}
+  \faux{Pour descendre plus vite dans le creux le plus proche.}{Pour cela, n'accepter que les baisses.}
+  \faux{Pour passer par tous les points une fois.}{C'est l'essai exhaustif : le recuit sert à l'éviter.}
+  \faux{Pour compenser les erreurs d'arrondi.}{Elles n'y sont pour rien : la hausse acceptée est de l'ordre de la température.}
+\end{exercice}
+\begin{exercice}{opt-choisir}{1}{phrase}
+  \enonce{Ajuster $A\,\e^{-t/\tau}$ à trente points de mesure, par moindres carrés, en partant de valeurs voisines. La méthode faite pour cela ?}
+  \juste{Levenberg-Marquardt.}
+  \faux{Le simplexe de la programmation linéaire.}{La somme des carrés n'est linéaire ni en $A$ ni en $\tau$.}
+  \faux{Le gradient stochastique.}{Fait pour des millions d'exemples ; trente se calculent d'un coup.}
+  \faux{Le recuit simulé.}{Des milliers d'essais pour un creux où la dérivée mène en quelques pas.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{opt-conditionnement}{2}{trou}
+  \enonce{Fonction quadratique, $L=3\,m$, pas $\eta=\frac{2}{L+m}$, départ le plus défavorable. À chaque pas de gradient, la distance au minimum est multipliée par :}
+  \formule{\frac{\lVert x_{k+1}-x^*\rVert}{\lVert x_k-x^*\rVert}=\trou}
+  \juste{\frac12}
+  \faux{\frac13}{C'est $\frac mL$ ; le facteur est $\frac{L-m}{L+m}$.}
+  \faux{\frac23}{C'est $1-\frac mL$, avec le pas $\frac1L$.}
+  \faux{\frac{\sqrt3-1}{\sqrt3+1}}{C'est la borne du gradient conjugué.}
+\end{exercice}
+\begin{exercice}{opt-conditionnement}{2}{ordre}
+  \enonce{Fonction quadratique, $\frac Lm=10^4$, descente de gradient au meilleur pas fixe, départ défavorable. Nombre de pas pour diviser par dix la distance au minimum.}
+  \juste{10^4}
+  \faux{10^2}{C'est le gradient conjugué : la racine du conditionnement.}
+  \faux{10^8}{Le nombre de pas suit le conditionnement, pas son carré.}
+  \faux{1}{C'est Newton, sur une fonction quadratique.}
+  \memo{$\frac{\ln10}2\times10^4\approx11\,500$ pas ; $150$ au plus pour le gradient conjugué.}
+\end{exercice}
+\begin{exercice}{opt-vitesse}{2}{phrase}
+  \enonce{Fonction convexe et lisse, gradient avec l'élan de Nesterov. On fait dix fois plus de pas. La borne sur $f(x_k)-f(x^*)$ est divisée par :}
+  \juste{cent, environ}
+  \faux{dix, environ}{C'est le gradient sans élan : sa borne suit $\frac1k$.}
+  \faux{mille, environ}{Il faudrait une borne en $\frac1{k^3}$ ; elle suit $\frac1{k^2}$.}
+  \faux{trois, environ}{Ce serait $\frac1{\sqrt k}$, la vitesse du gradient stochastique.}
+\end{exercice}
+\begin{exercice}{opt-lineaire}{2}{trou}
+  \enonce{Programme linéaire : $x\geq0$, $y\geq0$, $x\leq3$, $x+3y\leq6$.}
+  \formule{\max(3x+2y)=\trou}
+  \juste{11}
+  \faux{9}{C'est le sommet $(3\,;0)$ ; $(3\,;1)$ est permis aussi.}
+  \faux{4}{C'est le sommet $(0\,;2)$.}
+  \faux{13}{C'est le point $(3\,;2)$, où $x+3y=9$ : interdit.}
+\end{exercice}
+\begin{exercice}{opt-kkt}{2}{erreur}
+  \enonce{Minimum de $f$ sous des contraintes $g_i(x)\leq0$, gradients des contraintes actives indépendants. Au minimum :}
+  \juste{\grad f+\sum_i\lambda_i\,\grad g_i=\vv0\,,\ \lambda_i\geq0}
+  \faux{\grad f-\sum_i\lambda_i\,\grad g_i=\vv0\,,\ \lambda_i\geq0}{Ce signe va avec des contraintes $g_i(x)\geq0$.}
+  \faux{\grad f+\sum_i\lambda_i\,\grad g_i=\vv0\,,\ \lambda_i\leq0}{On pourrait alors descendre en rentrant dans le domaine.}
+  \faux{\grad f=\vv0}{Vrai si aucune contrainte ne touche ; pas en général.}
+\end{exercice}
+\begin{exercice}{opt-penalisation}{2}{trou}
+  \enonce{Contrainte $x\leq1$, remplacée par une pénalité. On minimise $(x-3)^2+\frac r2\,\max(0\,,x-1)^2$ avec $r=8$. Le minimum est en :}
+  \formule{x=\trou}
+  \juste{1{,}4}
+  \faux{1}{C'est la limite $r\to+\infty$ : à $r$ fini, la contrainte est un peu dépassée.}
+  \faux{3}{C'est $r=0$ : la contrainte est oubliée.}
+  \faux{2}{C'est $r=2$.}
+\end{exercice}
+\begin{exercice}{opt-moindres-carres}{2}{sens}
+  \enonce{Levenberg-Marquardt : on rend $\lambda$ très grand. À quoi ressemble le pas suivant ?}
+  \juste{Court, et vers le bas de la pente.}
+  \faux{À celui de Gauss-Newton.}{C'est l'autre bout : $\lambda=0$.}
+  \faux{Long, pour explorer plus loin.}{$\lambda$ est au dénominateur : grand, il raccourcit.}
+  \faux{À un pas tiré au sort.}{Rien n'est aléatoire dans cette méthode.}
+\end{exercice}
+\begin{exercice}{opt-remplissage}{2}{trou}
+  \enonce{Deux canaux gaussiens, de bruits $1$ et $3\ \mathrm{mW}$, à partager entre eux $4\ \mathrm{mW}$ pour une capacité maximale. Le plus bruyant reçoit :}
+  \formule{P_2=\trou}
+  \juste{1\ \mathrm{mW}}
+  \faux{2\ \mathrm{mW}}{Partage égal : les niveaux seraient $3$ et $5\ \mathrm{mW}$, pas à la même hauteur.}
+  \faux{3\ \mathrm{mW}}{C'est la part de l'autre, le moins bruyant.}
+  \faux{0}{Il reste à sec seulement si la puissance totale ne dépasse pas $2\ \mathrm{mW}$.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{opt-remplissage}{3}{sens}
+  \enonce{Canaux gaussiens de bruits tous différents, connus de l'émetteur. La puissance totale est très faible. Comment la partager ?}
+  \juste{Tout dans le canal le moins bruyant.}
+  \faux{À parts égales.}{C'est la limite inverse : beaucoup de puissance.}
+  \faux{En proportion du bruit de chacun.}{L'eau va dans les creux : le plus bruyant est le dernier servi.}
+  \faux{Tout dans le plus bruyant, pour le relever.}{Le même milliwatt y apporte le moins de bits.}
+\end{exercice}
+\begin{exercice}{opt-lms}{3}{erreur}
+  \enonce{Un pas de LMS, signaux complexes : filtre $w$, signal reçu $x$, voulu $d$, sortie $y={}^t\overline w\,x$, erreur $e=d-y$, pas $\mu>0$.}
+  \juste{w\leftarrow w+\mu\,x\,\overline e}
+  \faux{w\leftarrow w-\mu\,x\,\overline e}{Avec $e=d-y$, ce signe fait grandir l'erreur.}
+  \faux{w\leftarrow w+\mu\,\overline x\,e}{C'est le conjugué du bon pas : juste pour des signaux réels seulement.}
+  \faux{w\leftarrow w+\mu\,x}{Sans l'erreur, le filtre ne s'arrête jamais.}
+\end{exercice}
+\begin{exercice}{opt-bfgs}{3}{trou}
+  \enonce{BFGS : $B_{k+1}$ approche l'inverse de la hessienne ; $s=x_{k+1}-x_k$ ; $y$ est la variation du gradient pendant ce pas. Condition imposée :}
+  \formule{B_{k+1}\,y=\trou}
+  \juste{s}
+  \faux{y}{La hessienne serait l'identité dans cette direction.}
+  \faux{-s}{La courbure mesurée serait négative : le pas suivant monterait.}
+  \faux{\frac{s}{{}^t y\,s}}{Essai à une variable : $B=\frac sy$, donc $B\,y=s$.}
+\end{exercice}
+\begin{exercice}{opt-conditionnement}{3}{phrase}
+  \enonce{Fonction quadratique de cinquante variables, hessienne définie positive, calcul sans arrondi. Dans le pire des cas, le gradient conjugué trouve le minimum exact en :}
+  \juste{cinquante pas}
+  \faux{un seul pas}{C'est Newton, qui résout tout le système à chaque pas.}
+  \faux{$2500$ pas}{Une direction nouvelle par pas : cinquante épuisent l'espace.}
+  \faux{un nombre infini de pas}{C'est le gradient simple, qui approche sans arriver.}
+\end{exercice}
+\begin{exercice}{opt-newton}{3}{sens}
+  \enonce{$f(x,y)=x^2-y^2+y^4$. Newton sans garde, départ $(0{,}1\,;0{,}1)$. Vers quoi va-t-il ?}
+  \juste{L'origine, qui est un col.}
+  \faux{Un des deux minimums, $\left(0\,;\pm\frac1{\sqrt2}\right)$.}{Une descente de gradient irait ; Newton cherche un point où le gradient s'annule, col compris.}
+  \faux{L'infini : $f$ n'a pas de minimum.}{$y^4$ l'emporte : elle en a deux.}
+  \faux{L'origine, qui est un maximum.}{Selon $x$, l'origine est un creux.}
+\end{exercice}
+\begin{exercice}{opt-lineaire}{3}{sens}
+  \enonce{On maximise un gain en euros. À l'optimum, la contrainte « heures de machine, $40$ au plus » a pour variable duale $y=2$. Que dit ce $2$ ?}
+  \juste{Une heure de plus rapporterait $2$ euros, pour une petite variation.}
+  \faux{Deux heures de machine restent libres.}{S'il en restait, $y$ serait nul.}
+  \faux{La limite peut être dépassée de deux heures.}{$y$ est en euros par heure, pas en heures.}
+  \faux{Deux heures de plus doubleraient le gain.}{Elles rapporteraient $4$ euros.}
+\end{exercice}

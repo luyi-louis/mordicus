@@ -1,0 +1,222 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (direction du 28 décembre 2026 : sécurité, arithmétique, courbes elliptiques, réseaux euclidiens). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Algorithmes et données}{Cryptographie}
+
+\Rubrique{Ce que vaut une clé}
+
+\begin{fiche}{crypto-tailles}{Tailles de clés équivalentes}
+  \nature{formule}
+  \formule{\begin{array}{c|ccc}\text{Sécurité (bits)}&\text{AES}&\text{RSA}&\text{Courbe}\\ \hline 112&-&2048&224\\ 128&128&3072&256\\ 192&192&7680&384\\ 256&256&15360&512\end{array}}
+  \texte{$b$ bits de sécurité : la meilleure attaque connue demande environ $2^b$ opérations. La clé RSA grossit vite, parce qu'on sait factoriser bien mieux qu'en essayant tout.}
+  \condition{ordinateur classique ; recommandations du NIST.}
+  \voir{crypto-force-brute, crypto-quantique, technique-arithmetique-rsa}
+  \motscles{longueur de clé, niveau de sécurité, NIST}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-force-brute}{Essayer toutes les clés}
+  \nature{formule}
+  \niveau{L1}
+  \texte{Une clé de $b$ bits : $2^b$ essais au plus, la moitié en moyenne. À mille milliards d'essais par seconde, tous les essais prennent}
+  \colonnes{Clé}{Durée}{}
+  \ligne{$56$ bits (DES)}{}{20\ \mathrm h}{}
+  \ligne{$80$ bits}{}{38\,000\ \text{ans}}{}
+  \ligne{$128$ bits}{}{10^{19}\ \text{ans}}{}
+  \texte{Un bit de plus double la durée.}
+  \voir{crypto-tailles, algo-ordres}
+  \motscles{force brute, recherche exhaustive, DES, AES}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-anniversaires}{Collisions : paradoxe des anniversaires}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$k$ tirages parmi $N$ valeurs équiprobables ; probabilité que deux soient égales :}
+  \formule{1-\prod_{i=1}^{k-1}\left(1-\frac iN\right)\approx1-\e^{-\frac{k^2}{2N}}}
+  \formule{k_{50\,\%}\approx1{,}18\,\sqrt N}
+  \texte{$23$ personnes : une chance sur deux d'un anniversaire commun. Empreinte de $b$ bits : une collision en $2^{b/2}$ essais environ ; pour $128$ bits de sécurité, il en faut $256$.}
+  \condition{approximation pour $k\ll N$.}
+  \voir{crypto-hachage, probabilite-modeles}
+  \motscles{collision, hachage, birthday, SHA-256}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-entropie}{Force d'un mot de passe tiré au sort}
+  \nature{formule}
+  \niveau{L1}
+  \formule{b=n\,\log_2A}
+  \colonnes{Tirage}{Bits}{}
+  \ligne{$8$ lettres minuscules}{}{38}{}
+  \ligne{$12$ signes du clavier, $A=94$}{}{79}{}
+  \ligne{$6$ mots d'une liste de $7776$}{}{78}{}
+  \texte{Vrai pour un tirage au sort seulement : un mot choisi par un humain vaut beaucoup moins.}
+  \avec{$n$ signes, ou mots ; $A$ nombre de choix pour chacun.}
+  \voir{crypto-force-brute, crypto-mots-de-passe}
+  \motscles{mot de passe, phrase de passe, entropie, diceware}
+  \ajout
+\end{fiche}
+
+\Rubrique{Clé publique}
+
+\begin{fiche}{crypto-diffie-hellman}{Se donner un secret en public : Diffie-Hellman}
+  \nature{formule}
+  \niveau{L2}
+  \texte{$p$ premier et $g$ sont publics. Alice tire $a$, Bob tire $b$, en secret.}
+  \colonnes{}{Alice, puis Bob}{}
+  \ligne{Envoie}{}{A\equiv g^{a}\ [p]\qquad B\equiv g^{b}\ [p]}{}
+  \ligne{Calcule}{}{K\equiv B^{a}\ [p]\qquad K\equiv A^{b}\ [p]}{}
+  \texte{Même $K\equiv g^{ab}$. Exemple : $p=23$, $g=5$, $a=6$, $b=15$ ; $A=8$, $B=19$, $K=2$.}
+  \texte{Seul, l'échange ne dit pas avec qui l'on parle : un intermédiaire peut faire un échange de chaque côté. Il faut signer $A$ et $B$.}
+  \voir{crypto-logarithme-discret, crypto-signature, arithmetique-ordre}
+  \motscles{échange de clés, homme du milieu, secret partagé, TLS}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-signature}{Signer avec RSA}
+  \nature{formule}
+  \niveau{L2}
+  \colonnes{Étape}{Calcul}{}
+  \ligne{Signer, clé secrète $d$}{}{s\equiv h^{\,d}\ [n]}{}
+  \ligne{Vérifier, clé publique $e$}{}{s^{\,e}\equiv h\ [n]}{}
+  \texte{$h$ : empreinte du message, complétée selon une norme. Sur le message brut, on fabrique de fausses signatures : $s_1s_2$ signe $h_1h_2$.}
+  \avec{$n$, $e$, $d$ : clés RSA.}
+  \voir{technique-arithmetique-rsa, crypto-hachage}
+  \motscles{signature numérique, authentification, empreinte, PSS}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-logarithme-discret}{Logarithme discret}
+  \nature{définition}
+  \texte{Dans un groupe engendré par $g$, d'ordre $N$ : le logarithme discret de $y$ est l'entier $x$ de $[\![0,N-1]\!]$ tel que}
+  \formule{g^{\,x}=y}
+  \texte{Calculer $g^x$ : environ $\log_2N$ carrés. Retrouver $x$ : $\sqrt N$ opérations environ, si $N$ est premier et le groupe sans structure utile. Tout tient à cet écart.}
+  \texte{Modulo $p$, on sait faire bien mieux que $\sqrt N$ : d'où des clés plus longues que sur une courbe.}
+  \voir{crypto-diffie-hellman, crypto-courbe-finie, technique-arithmetique-grande-puissance}
+  \motscles{Pollard, pas de bébé, sens unique, exponentiation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Courbes elliptiques}
+
+\begin{fiche}[cote]{crypto-courbe}{Additionner deux points d'une courbe}
+  \nature{formule}
+  \formule{y^2=x^3+a\,x+b}
+  \colonnes{$P+Q$}{Formule}{}
+  \ligne{Pente, $P\neq\pm Q$}{}{\ell=\frac{y_Q-y_P}{x_Q-x_P}}{}
+  \ligne{Pente, $P=Q$, $y_P\neq0$}{}{\ell=\frac{3\,x_P^2+a}{2\,y_P}}{}
+  \ligne{Abscisse}{}{x=\ell^2-x_P-x_Q}{}
+  \ligne{Ordonnée}{}{y=\ell\,(x_P-x)-y_P}{}
+  \texte{La corde recoupe la courbe en $R$ ; $P+Q$ est son symétrique par rapport à l'axe des abscisses. L'opposé de $(x,y)$ est $(x,-y)$ ; le neutre est un point ajouté à l'infini.}
+  \condition{$4\,a^3+27\,b^2\neq0$ : ni pointe, ni croisement.}
+  \dessin{Informatique/crypto_courbe}
+  \voir{crypto-courbe-finie}
+  \motscles{loi de groupe, corde, tangente, Weierstrass}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{crypto-courbe-finie}{La même courbe modulo $p$}
+  \nature{formule}
+  \texte{Mêmes formules, la division devenant un produit par l'inverse modulo $p$. Nombre de points, celui de l'infini compris, théorème de Hasse :}
+  \formule{\left|N-(p+1)\right|\leq2\,\sqrt p}
+  \texte{Exemple : $y^2=x^3+2x+2$ modulo $17$ a $19$ points. $G=(5,1)$ les engendre tous : $2G=(6,3)$, $3G=(10,6)$.}
+  \texte{Clé secrète : un entier $k$. Clé publique : le point $kG$. Retrouver $k$ est un logarithme discret.}
+  \condition{$p>3$ premier.}
+  \dessin{Informatique/crypto_points}
+  \voir{crypto-courbe, crypto-logarithme-discret, arithmetique-inverse}
+  \motscles{corps fini, ECDH, ECDSA, Hasse, Curve25519}
+  \ajout
+\end{fiche}
+
+\Rubrique{Réseaux euclidiens}
+
+\begin{fiche}[cote]{crypto-reseau}{Réseau, bonne et mauvaise base}
+  \nature{définition}
+  \niveau{M}
+  \texte{Réseau engendré par des vecteurs indépendants $\vv{b_1},\dots,\vv{b_n}$ de $\R^n$, $n\geq2$ : leurs combinaisons à coefficients entiers.}
+  \formule{\mathcal L=\left\{\sum_{i=1}^{n}k_i\,\vv{b_i}\ ,\ k_i\in\Z\right\}}
+  \texte{Une infinité de bases, toutes de même volume $\left|\det(\vv{b_1},\dots,\vv{b_n})\right|$. Trouver le plus court vecteur non nul : facile à deux dimensions, hors de portée à plusieurs centaines quand la base donnée est longue. Dessin : $\vv{b_1},\vv{b_2}$, base courte ; $\vv{c_1},\vv{c_2}$, base longue du même réseau.}
+  \dessin{Informatique/crypto_reseau}
+  \voir{crypto-lwe, cristal-structures}
+  \motscles{lattice, vecteur le plus court, SVP, LLL, réduction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-lwe}{Apprendre avec erreurs (LWE)}
+  \nature{définition}
+  \niveau{M}
+  \formule{b\equiv A\,s+e\ [q]}
+  \texte{$A$ et $b$ sont publics, $s$ est secret, $e$ est un petit bruit. Sans $e$, le pivot de Gauss donne $s$ ; avec lui, chaque combinaison de lignes fait grossir l'erreur.}
+  \texte{Chiffrer un bit $m$, avec $r$ un vecteur de $0$ et de $1$ tirés au sort :}
+  \formule{c_1={}^t\!A\,r}
+  \formule{c_2={}^t b\,r+m\left\lfloor\frac q2\right\rfloor}
+  \texte{Déchiffrer : $c_2-{}^t c_1\,s$, modulo $q$, est proche de $0$ ou de $q$ si $m=0$, de $\frac q2$ si $m=1$.}
+  \condition{erreur totale : $\left|{}^t e\,r\right|<\frac q4$.}
+  \voir{crypto-reseau, crypto-quantique}
+  \motscles{learning with errors, Regev, Kyber, ML-KEM, post-quantique}
+  \ajout
+\end{fiche}
+
+\Rubrique{Usages}
+
+\begin{fiche}{crypto-quantique}{Ce qu'un ordinateur quantique casserait}
+  \nature{propriété}
+  \niveau{M}
+  \colonnes{Système}{Algorithme}{Effet}
+  \ligne{RSA, Diffie-Hellman, courbes}{}{\text{Shor}}{cassés, temps polynomial}
+  \ligne{AES, remonter d'une empreinte}{}{\text{Grover}}{$2^b$ essais deviennent $2^{b/2}$}
+  \ligne{LWE, réseaux}{}{\text{aucun connu}}{normes du NIST depuis 2024}
+  \texte{Aucune machine n'en est là. Mais un message copié aujourd'hui pourra être lu plus tard.}
+  \voir{crypto-tailles, crypto-lwe}
+  \motscles{Shor, Grover, post-quantique, ML-KEM}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-hachage}{Fonction de hachage}
+  \nature{définition}
+  \niveau{L1}
+  \texte{Une empreinte de taille fixe pour un message de taille quelconque, telle qu'on ne sache pas, en pratique :}
+  \texte{\textbf{remonter} de l'empreinte à un message ;}
+  \texte{\textbf{imiter} : trouver un autre message de même empreinte qu'un message donné ;}
+  \texte{\textbf{heurter} : trouver deux messages différents, au choix, de même empreinte.}
+  \texte{SHA-256 : $256$ bits. MD5 et SHA-1 : collisions fabriquées, à ne plus employer pour signer.}
+  \texte{Une empreinte seule n'authentifie rien : n'importe qui peut la recalculer. Avec une clé secrète : HMAC.}
+  \voir{crypto-anniversaires, crypto-signature}
+  \motscles{empreinte, SHA-256, préimage, collision, intégrité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-masque}{Masque jetable : le secret parfait}
+  \nature{théorème}
+  \niveau{L2}
+  \formule{C=M\oplus K}
+  \texte{$K$ tirée au sort, uniforme, aussi longue que le message et employée une seule fois : le message chiffré n'apprend rien sur $M$. Théorème de Shannon : aucun secret parfait avec moins de clés que de messages possibles.}
+  \texte{Même clé deux fois : $C_1\oplus C_2=M_1\oplus M_2$, la clé a disparu.}
+  \avec{$\oplus$ : addition bit à bit, sans retenue.}
+  \voir{crypto-regles}
+  \motscles{one-time pad, Vernam, Shannon, ou exclusif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-mots-de-passe}{Garder des mots de passe}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{\textbf{Jamais en clair}, ni chiffrés : une empreinte suffit pour vérifier.}
+  \texte{\textbf{Un sel} tiré au sort par personne, gardé à côté : deux mots de passe égaux n'ont plus la même empreinte, une table faite d'avance ne sert plus.}
+  \texte{\textbf{Une fonction lente}, et gourmande en mémoire : Argon2id, scrypt. SHA-256 est trop rapide : $10^{10}$ essais par seconde épuisent $8$ lettres minuscules en vingt secondes.}
+  \voir{crypto-entropie, crypto-hachage}
+  \motscles{sel, Argon2, bcrypt, PBKDF2, base de données}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{crypto-regles}{Les fautes qui cassent un bon système}
+  \nature{méthode}
+  \niveau{L1}
+  \texte{\textbf{Inventer son chiffrement.} Prendre une bibliothèque connue, à jour.}
+  \texte{\textbf{Chiffrer sans authentifier.} Un message chiffré se modifie sans se lire : AES-GCM, ChaCha20-Poly1305.}
+  \texte{\textbf{Réemployer un nonce}, nombre à usage unique : un par message, jamais deux fois avec la même clé.}
+  \texte{\textbf{Tirer au sort avec le générateur ordinaire.} Celui des simulations se devine ; demander celui du système.}
+  \texte{\textbf{Écrire la clé dans le code.} Elle reste dans l'historique du dépôt.}
+  \voir{crypto-masque, crypto-hachage}
+  \motscles{nonce, aléa, authentification, clé secrète, Kerckhoffs}
+  \ajout
+\end{fiche}
