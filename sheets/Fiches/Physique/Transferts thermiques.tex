@@ -17,7 +17,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-equation-chaleur}{Équation de la chaleur}
+\begin{fiche}[cote]{transfert-equation-chaleur}{Équation de la chaleur}
   \nature{formule}
   \colonnes{Forme}{Équation}{}
   \ligne{Bilan local}{}{\rho\,c\,\frac{\dpar T}{\dpar t}+\dive\vv j_Q=p_v}{}
@@ -33,7 +33,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-equation-chaleur-symetries}{Équation de la chaleur selon la symétrie}
+\begin{fiche}[cote]{transfert-equation-chaleur-symetries}{Équation de la chaleur selon la symétrie}
   \nature{formule}
   \colonnes{Géométrie}{Équation, avec source}{Régime permanent sans source}
   \ligne{Plane}{}{\rho c\,\frac{\dpar T}{\dpar t}=\lambda\,\frac{\dpar^2T}{\dpar x^2}+p_v}{$T=A\,x+B$}
@@ -45,7 +45,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-resistances}{Résistances thermiques}
+\begin{fiche}[cote]{transfert-resistances}{Résistances thermiques}
   \nature{formule}
   \formule{T_1-T_2=R_{\text{th}}\,\Phi}
   \colonnes{Élément}{Résistance}{Conditions}
@@ -63,7 +63,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-source-volumique}{Température au cœur d'un corps qui chauffe}
+\begin{fiche}[cote]{transfert-source-volumique}{Température au cœur d'un corps qui chauffe}
   \nature{formule}
   \colonnes{Corps}{Température}{Écart au centre}
   \ligne{Plaque d'épaisseur $e$}{}{T(x)=T_s+\frac{p_v}{2\lambda}\left(\frac{e^2}{4}-x^2\right)}{$\dfrac{p_v\,e^2}{8\lambda}$}
@@ -76,7 +76,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-rc}{Modèle RC : une pièce, deux corps}
+\begin{fiche}[cote]{transfert-rc}{Modèle RC : une pièce, deux corps}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Bilan}{}{C\,\frac{\dd T}{\dd t}=P-\frac{T-T_e}{R}}{}
@@ -171,7 +171,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-onde-thermique}{Onde thermique, cave et gel du sol}
+\begin{fiche}[cote]{transfert-onde-thermique}{Onde thermique, cave et gel du sol}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Température}{}{T(x,t)=T_m+T_a\,\e^{-x/\delta}\cos\left(\omega t-\frac{x}{\delta}\right)}{}
@@ -184,7 +184,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-ailette}{Ailette de refroidissement}
+\begin{fiche}[cote]{transfert-ailette}{Ailette de refroidissement}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Équation}{}{\frac{\dd^2T}{\dd x^2}=\frac{T-T_0}{\ell^2}}{}
@@ -235,7 +235,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-nombres}{Nombres sans dimension du transfert}
+\begin{fiche}[cote]{transfert-nombres}{Nombres sans dimension du transfert}
   \nature{formule}
   \colonnes{Nombre}{Expression}{Compare}
   \ligne{Biot}{}{\mathrm{Bi}=\frac{h\,L}{\lambda}}{résistance interne du solide et résistance de surface}
@@ -292,7 +292,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-convection-naturelle}{Convection naturelle et seuil de Bénard}
+\begin{fiche}[cote]{transfert-convection-naturelle}{Convection naturelle et seuil de Bénard}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{}
@@ -309,7 +309,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transfert-fluide-mouvement}{Chaleur portée par un fluide en mouvement}
+\begin{fiche}[cote]{transfert-fluide-mouvement}{Chaleur portée par un fluide en mouvement}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Densité de flux}{}{\vv j=-\lambda\,\grad T+\rho\,c\,T\,\vv v}{}
@@ -366,7 +366,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rayonnement-planck-formes}{Loi de Planck selon la variable}
+\begin{fiche}[cote]{rayonnement-planck-formes}{Loi de Planck selon la variable}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{Maximum}
@@ -413,7 +413,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rayonnement-lambert}{Loi de Lambert, luminance}
+\begin{fiche}[cote]{rayonnement-lambert}{Loi de Lambert, luminance}
   \nature{loi}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{}
@@ -443,7 +443,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rayonnement-grandeurs}{Grandeurs du rayonnement}
+\begin{fiche}[cote]{rayonnement-grandeurs}{Grandeurs du rayonnement}
   \nature{définition}
   \colonnes{Grandeur}{Définition}{Unité, et unité pour l'œil}
   \ligne{Flux}{}{\Phi=\frac{\delta Q}{\dd t}}{$\mathrm W$ ; lumen, lm}
@@ -474,7 +474,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rayonnement-echanges}{Échanges par rayonnement}
+\begin{fiche}[cote]{rayonnement-echanges}{Échanges par rayonnement}
   \nature{formule}
   \colonnes{Situation}{Flux net perdu par le corps 1}{}
   \ligne{Petit corps dans une enceinte à $T_2$}{}{\varphi=\varepsilon_1\,\sigma\,(T_1^4-T_2^4)}{}
@@ -488,7 +488,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rayonnement-facteurs-forme}{Facteurs de forme}
+\begin{fiche}[cote]{rayonnement-facteurs-forme}{Facteurs de forme}
   \nature{formule}
   \niveau{L3}
   \colonnes{Cas}{Expression}{}
@@ -544,7 +544,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rayonnement-serre}{Effet de serre à une vitre}
+\begin{fiche}[cote]{rayonnement-serre}{Effet de serre à une vitre}
   \nature{formule}
   \colonnes{Température}{Expression}{}
   \ligne{Vitre}{}{T_v=\left(\frac{\varphi_0}{\sigma}\right)^{1/4}}{}
@@ -609,7 +609,7 @@
 
 \Rubrique{Diffusion de particules}
 
-\begin{fiche}{diffusion-fick}{Loi de Fick}
+\begin{fiche}[cote]{diffusion-fick}{Loi de Fick}
   \nature{loi}
   \colonnes{Relation}{Expression}{}
   \ligne{Loi de Fick}{}{\vv j_n=-D\,\grad n}{}
@@ -623,7 +623,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diffusion-regime-permanent}{Diffusion en régime permanent}
+\begin{fiche}[cote]{diffusion-regime-permanent}{Diffusion en régime permanent}
   \nature{formule}
   \colonnes{Situation}{Flux}{Densité, conditions}
   \ligne{Tube entre deux réservoirs}{}{\Phi_n=\frac{D\,S}{L}\,(n_1-n_2)}{$n$ affine}
@@ -659,7 +659,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diffusion-marche-au-hasard}{Marche au hasard}
+\begin{fiche}[cote]{diffusion-marche-au-hasard}{Marche au hasard}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Le long d'un axe}{}{\E(X^2)=2\,D\,t}{}
@@ -676,7 +676,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diffusion-derive}{Dérive et diffusion, relation d'Einstein}
+\begin{fiche}[cote]{diffusion-derive}{Dérive et diffusion, relation d'Einstein}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{}
@@ -693,7 +693,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diffusion-disparition}{Diffuser et disparaître : longueur de diffusion}
+\begin{fiche}[cote]{diffusion-disparition}{Diffuser et disparaître : longueur de diffusion}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Équation}{}{\frac{\dpar n}{\dpar t}=D\,\lap n-\frac n\tau}{}
@@ -710,7 +710,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diffusion-taille-critique}{Taille critique d'un milieu multiplicateur}
+\begin{fiche}[cote]{diffusion-taille-critique}{Taille critique d'un milieu multiplicateur}
   \nature{formule}
   \niveau{L3}
   \colonnes{Milieu}{Taille critique}{Densité}
@@ -726,7 +726,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diffusion-coefficients}{Coefficients de diffusion}
+\begin{fiche}[cote]{diffusion-coefficients}{Coefficients de diffusion}
   \nature{formule}
   \colonnes{Milieu}{$D$, en $\mathrm{m^2\cdot s^{-1}}$}{Durée pour $1$ mm}
   \ligne{Vapeur d'eau dans l'air}{}{2{,}6\cdot10^{-5}}{$0{,}04$ s}

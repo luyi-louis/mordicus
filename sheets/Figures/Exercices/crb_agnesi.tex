@@ -1,0 +1,10 @@
+% Courbe à reconnaître : Courbe d'Agnesi
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[very thin, gray!80] (0.000,0.714) -- (3.400,0.714);
+  \draw[very thin, gray!80] (1.700,0.000) -- (1.700,2.101);
+  \draw[very thick, dzUn] plot coordinates {(0.238,0.795) (0.443,0.819) (0.619,0.847) (0.776,0.882) (0.923,0.926) (1.040,0.972) (1.157,1.029) (1.539,1.258) (1.617,1.288) (1.695,1.299) (1.773,1.290) (1.861,1.258) (2.243,1.029) (2.360,0.972) (2.487,0.922) (2.624,0.882) (2.781,0.847) (2.957,0.819) (3.162,0.795)};
+  \draw[thin] (0.000,0.000) rectangle (3.400,2.101);
+\end{tikzpicture}

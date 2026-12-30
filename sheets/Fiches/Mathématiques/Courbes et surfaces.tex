@@ -44,7 +44,7 @@
 
 \Rubrique{Courbes de l'espace : trièdre, courbure, torsion}
 
-\begin{fiche}{gauche-courbure-torsion}{Trièdre, courbure, torsion}
+\begin{fiche}[cote]{gauche-courbure-torsion}{Trièdre, courbure, torsion}
   \nature{formule}
   \colonnes{Quantité}{Paramètre $t$ quelconque}{}
   \ligne{Tangente}{}{\vv T=\frac{\vv{M'}}{\norme{\vv{M'}}}}{}
@@ -74,7 +74,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gauche-plans}{Plans osculateur, normal, rectifiant}
+\begin{fiche}[cote]{gauche-plans}{Plans osculateur, normal, rectifiant}
   \nature{formule}
   \colonnes{Plan en $M$}{Équation, point courant $P$}{Contient}
   \ligne{Osculateur}{}{\det(\vv{MP},\vv{M'},\vv{M''})=0}{$\vv T$ et $\vv N$}
@@ -140,7 +140,7 @@
 
 \Rubrique{Courbes paramétrées, polaires, implicites}
 
-\begin{fiche}{parametree-tangente}{Tangente, normale, concavité}
+\begin{fiche}[cote]{parametree-tangente}{Tangente, normale, concavité}
   \nature{formule}
   \colonnes{Quantité}{Formule}{}
   \ligne{Pente}{}{\frac{\dd y}{\dd x}=\frac{y'}{x'}}{}
@@ -263,7 +263,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{parametree-points}{Points réguliers, stationnaires, biréguliers, doubles}
+\begin{fiche}[cote]{parametree-points}{Points réguliers, stationnaires, biréguliers, doubles}
   \nature{définition}
   \colonnes{Point $M(t)$}{Condition}{}
   \ligne{Régulier}{}{\vv{M'}(t)\neq\vv0}{}
@@ -292,7 +292,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{courbure-coniques}{Rayon de courbure des coniques}
+\begin{fiche}[cote]{courbure-coniques}{Rayon de courbure des coniques}
   \nature{formule}
   \colonnes{Conique}{Rayon de courbure $R$}{Aux sommets}
   \ligne{Ellipse}{\begin{array}{l}\text{Ellipse}\\ x=a\cos t\\ y=b\sin t\end{array}}{\frac{(a^2\sin^2t+b^2\cos^2t)^{3/2}}{a\,b}}{$\frac{b^2}{a}$ et $\frac{a^2}{b}$}
@@ -366,7 +366,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{courbe-parallele}{Courbes parallèles}
+\begin{fiche}[cote]{courbe-parallele}{Courbes parallèles}
   \nature{formule}
   \niveau{L3}
   \texte{À distance constante $d$, portée sur la normale : $P=M+d\,\vv N$.}
@@ -425,7 +425,29 @@
 
 \Rubrique{Courbes planes célèbres}
 
-\begin{fiche}{galerie-cycloide}{Cycloïde}
+\begin{fiche}[large]{courbe-reconnaitre}{Courbes planes à reconnaître}
+  \nature{formule}
+  \colonnes{Courbe}{Équation, à l'échelle près}{Ce qui la trahit}
+  \ligne{Lemniscate de Bernoulli}{}{\rho^2=\cos2\theta}{un huit couché, deux tangentes à angle droit au centre}
+  \ligne{Cardioïde}{}{\rho=1+\cos\theta}{un seul rebroussement ; avec une boucle, un limaçon}
+  \ligne{Astroïde}{}{x=\cos^3t,\quad y=\sin^3t}{quatre pointes ; trois, deltoïde ; deux, bombée, néphroïde}
+  \ligne{Cycloïde}{}{x=t-\sin t,\quad y=1-\cos t}{des arches, qui se touchent en pointe}
+  \ligne{Rosace}{}{\rho=\cos(n\,\theta)}{$n$ pétales si $n$ est impair, $2n$ s'il est pair}
+  \ligne{Spirale d'Archimède}{}{\rho=\theta}{spires à égale distance}
+  \ligne{Spirale logarithmique}{}{\rho=\e^{m\theta}}{chaque spire, la même, agrandie}
+  \ligne{Courbe de Lissajous}{}{x=\sin(p\,t),\quad y=\sin(q\,t+\varphi)}{tient dans un rectangle : $q$ contacts en haut, $p$ sur le côté ($p$ et $q$ premiers entre eux, courbe non repliée)}
+  \ligne{Folium de Descartes}{}{x^3+y^3=3\,x\,y}{une boucle, symétrie par rapport à $y=x$, asymptote oblique}
+  \ligne{Strophoïde}{}{y^2=x^2\,\frac{1-x}{1+x}}{une boucle, symétrie par rapport à $(Ox)$, asymptote verticale}
+  \ligne{Chaînette}{}{y=\ch x}{ressemble à une parabole, mais monte plus vite}
+  \ligne{Tractrice}{}{x=t-\th t,\quad y=\frac{1}{\ch t}}{une pointe en haut, l'axe pour asymptote}
+  \texte{Une équation inconnue : chercher les symétries, les points sur les axes, les branches infinies, puis les points doubles.}
+  \dessin{Mathématiques/planche_courbes}
+  \voir{galerie-lemniscate, galerie-epicycloides, galerie-spirales, galerie-cubiques, galerie-lissajous, plan-courbes-usuelles}
+  \motscles{reconnaître une courbe, planche, Lissajous, lemniscate, folium, rosace}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{galerie-cycloide}{Cycloïde}
   \nature{formule}
   \colonnes{Grandeur}{Formule}{}
   \ligne{Équations}{}{\begin{aligned}x&=R\,(t-\sin t)\\ y&=R\,(1-\cos t)\end{aligned}}{}
@@ -455,7 +477,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{galerie-astroide}{Astroïde}
+\begin{fiche}[cote]{galerie-astroide}{Astroïde}
   \nature{formule}
   \colonnes{Grandeur}{Formule}{}
   \ligne{Équations}{}{x=a\cos^3t,\quad y=a\sin^3t}{}
@@ -470,7 +492,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{galerie-cardioide}{Cardioïde et limaçons de Pascal}
+\begin{fiche}[cote]{galerie-cardioide}{Cardioïde et limaçons de Pascal}
   \nature{formule}
   \colonnes{Grandeur}{Cardioïde $\rho=a\,(1+\cos\theta)$}{}
   \ligne{Arc depuis $\theta=0$}{}{s=4\,a\sin\frac{\theta}{2}}{}
@@ -485,7 +507,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{galerie-lemniscate}{Lemniscate de Bernoulli, ovales de Cassini}
+\begin{fiche}[cote]{galerie-lemniscate}{Lemniscate de Bernoulli, ovales de Cassini}
   \nature{formule}
   \texte{Points dont le produit des distances aux foyers $F(c\,;0)$ et $F'(-c\,;0)$ est constant :}
   \formule{MF\cdot MF'=b^2}
@@ -519,7 +541,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{galerie-chainette}{Chaînette}
+\begin{fiche}[cote]{galerie-chainette}{Chaînette}
   \nature{formule}
   \colonnes{Grandeur}{Formule}{}
   \ligne{Équation}{}{y=a\ch\frac xa}{}
@@ -535,7 +557,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{galerie-tractrice}{Tractrice}
+\begin{fiche}[cote]{galerie-tractrice}{Tractrice}
   \nature{formule}
   \texte{Trajectoire d'un objet tiré par une corde de longueur $a$, dont l'autre bout avance sur $(Ox)$.}
   \colonnes{Grandeur}{Formule}{}
@@ -550,7 +572,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{galerie-clothoide}{Clothoïde, spirale de Cornu}
+\begin{fiche}[cote]{galerie-clothoide}{Clothoïde, spirale de Cornu}
   \nature{formule}
   \texte{Courbure proportionnelle au chemin parcouru : volant tourné à vitesse constante.}
   \colonnes{Grandeur}{Formule}{}
@@ -628,7 +650,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gauche-helice-conique}{Hélice conique}
+\begin{fiche}[cote]{gauche-helice-conique}{Hélice conique}
   \nature{formule}
   \texte{Sur un cône, spirale logarithmique vue du dessus :}
   \formule{\rho=a\,\e^{m\theta},\quad z=c\,\rho}
@@ -644,7 +666,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gauche-cubique}{Cubique gauche}
+\begin{fiche}[cote]{gauche-cubique}{Cubique gauche}
   \nature{formule}
   \colonnes{Grandeur}{Formule}{}
   \ligne{Équations}{}{x=t,\quad y=t^2,\quad z=t^3}{}
@@ -658,7 +680,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gauche-viviani}{Fenêtre de Viviani}
+\begin{fiche}[cote]{gauche-viviani}{Fenêtre de Viviani}
   \nature{formule}
   \texte{Sphère de rayon $R$, percée par un cylindre de diamètre $R$ passant par le centre :}
   \formule{x^2+y^2+z^2=R^2,\quad x^2+y^2=R\,x}
@@ -688,7 +710,7 @@
 
 \Rubrique{Surfaces}
 
-\begin{fiche}{nappe-plan-tangent}{Nappe paramétrée : plan tangent et normale}
+\begin{fiche}[cote]{nappe-plan-tangent}{Nappe paramétrée : plan tangent et normale}
   \nature{formule}
   \texte{Point $M(u,v)$ d'une surface à deux paramètres.}
   \colonnes{Grandeur en $M$}{Formule}{}
@@ -716,7 +738,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{surface-revolution}{Surface de révolution}
+\begin{fiche}[cote]{surface-revolution}{Surface de révolution}
   \nature{formule}
   \texte{Méridien $r=r(u)$, $z=z(u)$, tourné autour de $(Oz)$ :}
   \colonnes{Grandeur}{Formule}{}
@@ -731,7 +753,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{surface-tore}{Tore}
+\begin{fiche}[cote]{surface-tore}{Tore}
   \nature{formule}
   \colonnes{Grandeur}{Formule}{}
   \ligne{Nappe}{}{\begin{aligned}x&=(R+r\cos u)\cos v\\ y&=(R+r\cos u)\sin v\\ z&=r\sin u\end{aligned}}{}
@@ -781,6 +803,28 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}[large]{surface-reconnaitre}{Surfaces à reconnaître}
+  \nature{formule}
+  \colonnes{Surface}{Équation, à l'échelle de chaque axe près}{Ce qui la trahit}
+  \ligne{Ellipsoïde}{}{x^2+y^2+z^2=1}{trois carrés de même signe : bornée}
+  \ligne{Hyperboloïde à une nappe}{}{x^2+y^2-z^2=1}{un seul signe moins : d'un seul tenant, avec un col}
+  \ligne{Hyperboloïde à deux nappes}{}{x^2+y^2-z^2=-1}{le même premier membre, mais négatif : deux morceaux}
+  \ligne{Cône}{}{x^2+y^2-z^2=0}{entre les deux : tout se rejoint au sommet}
+  \ligne{Paraboloïde elliptique}{}{z=x^2+y^2}{un bol}
+  \ligne{Paraboloïde hyperbolique}{}{z=x^2-y^2}{une selle, faite de droites}
+  \ligne{Cylindre}{}{x^2+y^2=1}{une coordonnée manque : la courbe glisse le long d'elle}
+  \ligne{Tore}{}{\left(\sqrt{x^2+y^2}-R\right)^2+z^2=r^2}{$x$ et $y$ n'entrent que par $\sqrt{x^2+y^2}$ : révolution d'un cercle}
+  \ligne{Caténoïde}{}{\sqrt{x^2+y^2}=\ch z}{une chaînette qui tourne ; un film de savon entre deux anneaux}
+  \ligne{Hélicoïde}{}{x\sin z=y\cos z}{un escalier en colimaçon}
+  \ligne{Pseudosphère}{}{\rho=\frac{1}{\ch t},\quad z=t-\th t}{une tractrice qui tourne ; courbure de Gauss $-1$}
+  \ligne{Ruban de Möbius}{}{\text{un ruban, un demi-tour}}{une seule face, un seul bord}
+  \texte{Une équation inconnue : couper par les plans $x=0$, $y=0$, $z=\text{constante}$, et nommer les courbes obtenues. Si $x$ et $y$ n'entrent que par $x^2+y^2$, la surface tourne autour de $(Oz)$.}
+  \dessin{Mathématiques/planche_surfaces}
+  \voir{quadriques-nappes, quadrique-nature, surface-tore, surfaces-minimales, surface-courbure-constante, surface-revolution}
+  \motscles{reconnaître une surface, quadrique, tore, selle de cheval, Möbius, planche}
+  \ajout
+\end{fiche}
+
 \begin{fiche}[large]{quadriques-nappes}{Quadriques : formes et nappes paramétrées}
   \nature{formule}
   \colonnes{Quadrique}{Nappe $(x\,;y\,;z)$}{Domaine}
@@ -800,7 +844,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{quadrique-nature}{Nature d'une quadrique par les valeurs propres}
+\begin{fiche}[cote]{quadrique-nature}{Nature d'une quadrique par les valeurs propres}
   \nature{propriété}
   \texte{Réduire la matrice symétrique $A$ des termes du second degré, puis placer l'origine au centre :}
   \formule{\lambda_1\,X^2+\lambda_2\,Y^2+\lambda_3\,Z^2=k}
@@ -851,7 +895,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{courbure-gauss-moyenne}{Courbures principales, de Gauss, moyenne}
+\begin{fiche}[cote]{courbure-gauss-moyenne}{Courbures principales, de Gauss, moyenne}
   \nature{formule}
   \niveau{L3}
   \colonnes{Courbure}{Formule}{}
@@ -996,7 +1040,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{orthodromie-loxodromie}{Orthodromie et loxodromie}
+\begin{fiche}[cote]{orthodromie-loxodromie}{Orthodromie et loxodromie}
   \nature{formule}
   \niveau{L3}
   \texte{\textbf{Orthodromie} : le plus court chemin, arc de grand cercle. \textbf{Loxodromie} : cap constant $\beta$, compté depuis le nord.}
@@ -1044,7 +1088,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gauss-bonnet}{Formule de Gauss-Bonnet}
+\begin{fiche}[cote]{gauss-bonnet}{Formule de Gauss-Bonnet}
   \nature{théorème}
   \niveau{L3}
   \colonnes{Surface}{Formule}{}
@@ -1061,7 +1105,7 @@
 
 \Rubrique{Techniques de calcul}
 
-\begin{fiche}{gauche-technique-helice}{Calculer trièdre, courbure, torsion}
+\begin{fiche}[cote]{gauche-technique-helice}{Calculer trièdre, courbure, torsion}
   \nature{méthode}
   \texte{Dériver trois fois, puis un produit vectoriel, un déterminant : jamais besoin de $s$. Hélice $(a\cos t\,;a\sin t\,;b\,t)$, $a>0$, $v=\sqrt{a^2+b^2}$ :}
   \colonnes{Étape}{Calcul}{}
@@ -1076,7 +1120,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gauche-technique-carre-parfait}{Trièdre quand la vitesse est un carré parfait}
+\begin{fiche}[cote]{gauche-technique-carre-parfait}{Trièdre quand la vitesse est un carré parfait}
   \nature{méthode}
   \texte{Chercher un carré sous la racine : tout devient rationnel. Courbe $\left(t\,;t^2\,;\frac23\,t^3\right)$ :}
   \colonnes{Étape}{Résultat}{}
@@ -1224,7 +1268,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{courbures-technique}{Calculer les courbures d'une surface}
+\begin{fiche}[cote]{courbures-technique}{Calculer les courbures d'une surface}
   \nature{méthode}
   \niveau{L3}
   \texte{Dérivées premières, normale, dérivées secondes ; puis $E$, $F$, $G$, $e$, $f$, $g$. Hélicoïde $(u\cos v\,;u\sin v\,;b\,v)$, avec $w=\sqrt{u^2+b^2}$ :}
@@ -1242,7 +1286,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{quadrique-technique-dedoublement}{Plan tangent à une quadrique}
+\begin{fiche}[cote]{quadrique-technique-dedoublement}{Plan tangent à une quadrique}
   \nature{méthode}
   \texte{Dédoubler l'équation au point $M_0$ de la surface :}
   \colonnes{Terme}{Devient}{}

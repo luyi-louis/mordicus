@@ -1,0 +1,205 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Calcul scientifique}{Schémas de simulation}
+
+\Rubrique{Avancer dans le temps}
+
+\begin{fiche}{sim-euler}{Euler explicite, Euler implicite, trapèzes}
+  \nature{formule}
+  \texte{Pour $y'=f(t,y)$, de $y_n$ à $y_{n+1}$ :}
+  \colonnes{Schéma}{Récurrence}{Ordre, stabilité sur $y'=-\lambda y$}
+  \ligne{Euler explicite}{}{y_{n+1}=y_n+h\,f(t_n,y_n)}{$1$ ; stable si $h\leq\frac2\lambda$}
+  \ligne{Euler implicite}{}{y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1})}{$1$ ; toujours stable}
+  \ligne{Trapèzes, Crank-Nicolson}{}{y_{n+1}=y_n+\frac h2\left(f(t_n,y_n)+f(t_{n+1},y_{n+1})\right)}{$2$ ; toujours stable}
+  \texte{Explicite : on calcule. Implicite : on résout une équation à chaque pas, ce qui permet un pas bien plus grand.}
+  \avec{$h$ pas de temps ; $\lambda>0$.}
+  \dessin{Informatique/sim_euler}
+  \voir{sim-facteur, sim-runge-kutta, sim-raide, edp-schemas}
+  \motscles{Euler, explicite, implicite, trapèzes, pas de temps, équation différentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{sim-facteur}{Facteur d'amplification}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Sur $y'=\mu\,y$, un pas multiplie par $g(z)$, avec $z=\mu h$ ; la vraie solution, par $\e^z$.}
+  \colonnes{Schéma}{Facteur}{Stable : $\abs g\leq1$}
+  \ligne{Euler explicite}{}{g=1+z}{disque de centre $-1$, de rayon $1$}
+  \ligne{Euler implicite}{}{g=\frac{1}{1-z}}{partout, sauf un disque de centre $1$}
+  \ligne{Crank-Nicolson}{}{g=\frac{1+z/2}{1-z/2}}{tout le demi-plan $\operatorname{Re}z\leq0$}
+  \ligne{Runge-Kutta 4}{}{g=\sum_{k=0}^{4}\frac{z^k}{k!}}{$-2{,}79\leq z\leq0$ sur l'axe réel ; $\abs z\leq2{,}83$ sur l'axe imaginaire}
+  \texte{Oscillateur, $z=\ii\omega h$ : Euler explicite gagne de l'énergie à chaque pas, Euler implicite en perd, Crank-Nicolson la garde ($\abs g=1$).}
+  \dessin{Informatique/sim_stabilite}
+  \voir{sim-euler, sim-raide, sim-energie}
+  \motscles{domaine de stabilité, A-stable, amplification, von Neumann}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-runge-kutta}{Runge-Kutta d'ordre 4}
+  \nature{formule}
+  \formule{y_{n+1}=y_n+\frac h6\,(k_1+2k_2+2k_3+k_4)}
+  \formule{k_1=f(t_n,y_n)\qquad k_2=f\left(t_n+\tfrac h2,\,y_n+\tfrac h2k_1\right)}
+  \formule{k_3=f\left(t_n+\tfrac h2,\,y_n+\tfrac h2k_2\right)\qquad k_4=f(t_n+h,\,y_n+h\,k_3)}
+  \texte{Erreur globale en $h^4$ : pas divisé par deux, erreur divisée par seize. Quatre évaluations de $f$ par pas. Pour $y'=f(t)$, c'est Simpson.}
+  \condition{$f$ de classe $\mathcal C^4$ ; explicite, donc à éviter pour un problème raide.}
+  \voir{sim-euler, sim-pas-adaptatif, integrale-methodes-numeriques}
+  \motscles{RK4, Runge-Kutta, ordre 4, équation différentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-theta}{Le $\theta$-schéma, de l'explicite à l'implicite}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\frac{u^{n+1}-u^n}{\Delta t}=\theta\,L\,u^{n+1}+(1-\theta)\,L\,u^n}
+  \colonnes{$\theta$}{Nom}{Pour la chaleur}
+  \ligne{zéro}{0}{\text{explicite}}{stable si $D\,\Delta t\leq\frac12\,\Delta x^2$}
+  \ligne{un demi}{\tfrac12}{\text{Crank-Nicolson}}{toujours stable ; ordre $2$ en temps}
+  \ligne{un}{1}{\text{implicite}}{toujours stable ; ordre $1$ en temps, amortit bien les détails}
+  \texte{Crank-Nicolson, pas trop grand : les détails les plus fins ont $g\to-1$. Ils changent de signe à chaque pas sans s'éteindre. Remède : commencer par quelques pas implicites.}
+  \avec{$L$ opérateur en espace, par exemple $D\,\frac{\delta^2}{\Delta x^2}$.}
+  \voir{edp-schemas, sim-facteur, sim-euler}
+  \motscles{Crank-Nicolson, thêta-schéma, oscillations, diffusion, semi-implicite}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-energie}{Saute-mouton, Verlet : garder l'énergie}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Vitesses calculées entre les positions :}
+  \formule{v_{n+\frac12}=v_{n-\frac12}+h\,a(x_n)\qquad x_{n+1}=x_n+h\,v_{n+\frac12}}
+  \texte{Ordre $2$, une seule force par pas, réversible dans le temps. L'énergie calculée oscille sans dériver : orbites, molécules, ressorts sur des millions de pas. Avec Runge-Kutta 4, plus précis à court terme, elle dérive lentement.}
+  \condition{force qui ne dépend que des positions ; pas constant ; $\omega\,h<2$.}
+  \dessin{Informatique/sim_energie}
+  \voir{sim-facteur, sim-runge-kutta, num-verifier}
+  \motscles{Verlet, leapfrog, symplectique, conservation de l'énergie, dynamique moléculaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-pas-fractionnes}{Pas fractionnés}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\e^{h(A+B)}=\e^{\frac h2A}\,\e^{hB}\,\e^{\frac h2A}+O(h^3)}
+  \texte{Chaque effet dans le domaine où il est simple : la dispersion ou la diffusion en fréquence, la non-linéarité en temps, l'aller et retour par FFT. Forme symétrique : ordre $2$ ; forme $\e^{hA}\e^{hB}$ : ordre $1$.}
+  \condition{l'erreur vient de $AB\neq BA$ ; s'ils commutent, le découpage est exact.}
+  \voir{fourier-discrete, reduction-exponentielle, sim-spectral}
+  \motscles{split-step, Strang, Schrödinger non linéaire, découpage, opérateurs}
+  \ajout
+\end{fiche}
+
+\Rubrique{Avancer dans l'espace}
+
+\begin{fiche}[large]{sim-cfl}{Condition de Courant}
+  \nature{formule}
+  \niveau{L3}
+  \formule{C=\frac{c\,\Delta t}{\Delta x}\leq1}
+  \texte{En un pas, le schéma explicite ne lit que les voisins. Si l'onde va plus loin que la maille, l'information vraie est hors de portée : aucun réglage ne peut le rattraper.}
+  \texte{Prix : mailles deux fois plus fines, pas deux fois plus courts. À trois dimensions, $2^4=16$ fois plus de calcul. Pour la diffusion, $\Delta t\propto\Delta x^2$ : $2^5=32$ fois.}
+  \avec{$c$ vitesse la plus grande du problème ; à $d$ dimensions, onde et saute-mouton : $C\leq\frac{1}{\sqrt d}$.}
+  \dessin{Informatique/sim_cfl}
+  \voir{edp-schemas, sim-diffusion-numerique, sim-facteur}
+  \motscles{CFL, Courant, Friedrichs, Lewy, pas de temps, maille}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-diffusion-numerique}{Diffusion et dispersion numériques}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Le transport décentré amont résout en réalité :}
+  \formule{\frac{\dpar u}{\dpar t}+c\,\frac{\dpar u}{\dpar x}=D_{\text{num}}\,\frac{\dpar^2u}{\dpar x^2}\qquad D_{\text{num}}=\frac{c\,\Delta x}{2}\,(1-C)}
+  \texte{Un front raide s'étale : c'est le schéma, pas la physique. Un schéma d'ordre $2$ étale moins, mais fait des ondulations autour du front. Aucun schéma linéaire d'ordre supérieur à $1$ n'évite les deux (Godounov).}
+  \avec{$C=\frac{c\,\Delta t}{\Delta x}$, entre $0$ et $1$.}
+  \dessin{Informatique/sim_transport}
+  \voir{sim-cfl, edp-schemas}
+  \motscles{diffusion numérique, dispersion numérique, décentré, Lax-Wendroff, Godounov, limiteur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-points-par-longueur}{Combien de points par longueur d'onde}
+  \nature{formule}
+  \niveau{L3}
+  \texte{Dérivée centrée d'une onde de nombre d'onde $k$ : le schéma voit}
+  \formule{k_{\text{num}}=\frac{\sin(k\,\Delta x)}{\Delta x}\approx k\left(1-\frac{(k\,\Delta x)^2}{6}\right)}
+  \texte{Dix points par longueur d'onde : $6{,}5\ \%$ d'erreur sur la vitesse. Vingt : $1{,}6\ \%$. L'erreur de phase s'ajoute à chaque longueur d'onde parcourue. Deux points : l'onde ne bouge plus.}
+  \voir{sim-spectral, num-differences-finies, elec-shannon}
+  \motscles{échantillonnage spatial, dispersion numérique, maille, longueur d'onde}
+  \ajout
+\end{fiche}
+
+\Rubrique{Choisir et préparer}
+
+\begin{fiche}{sim-raide}{Problème raide}
+  \nature{définition}
+  \niveau{L3}
+  \texte{Des temps très différents cohabitent : l'un, très court, s'éteint vite ; l'autre, long, est celui qui intéresse. Un schéma explicite doit garder le pas du plus court, même longtemps après sa disparition.}
+  \texte{Signe : un solveur explicite avance à pas minuscules sur une courbe toute lisse. Remède : un schéma implicite.}
+  \texte{Exemples : réactions chimiques, circuits, diffusion sur un maillage fin.}
+  \voir{sim-euler, sim-facteur, sim-pas-adaptatif}
+  \motscles{raide, stiff, implicite, BDF, échelles de temps}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-pas-adaptatif}{Pas adaptatif}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Calculer chaque pas deux fois, aux ordres $p$ et $p+1$ : l'écart $e$ estime l'erreur. Au-dessus de la tolérance : recommencer plus petit. En dessous : allonger.}
+  \formule{h_{\text{nouveau}}=0{,}9\,h\left(\frac{\text{tolérance}}{e}\right)^{\frac{1}{p+1}}}
+  \texte{La tolérance porte sur chaque pas, pas sur le résultat final. Une tolérance relative seule est sans effet quand la solution passe par zéro : en donner aussi une absolue.}
+  \voir{sim-runge-kutta, sim-raide}
+  \motscles{RK45, Dormand-Prince, tolérance, contrôle d'erreur, ode45}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-choisir-schema}{Quel schéma pour quelle équation}
+  \nature{méthode}
+  \niveau{L3}
+  \colonnes{Équation}{Premier choix}{Raison}
+  \ligne{Lisse, sans temps courts}{}{\text{Runge-Kutta adaptatif}}{explicite, simple, précis}
+  \ligne{Raide}{}{\text{implicite}}{le pas suit la solution, pas la stabilité}
+  \ligne{Orbites, molécules}{}{\text{saute-mouton}}{l'énergie ne dérive pas}
+  \ligne{Chaleur, diffusion}{}{\text{Crank-Nicolson}}{pas de temps libre de la maille}
+  \ligne{Ondes}{}{\text{saute-mouton}}{$C\leq1$ coûte peu : il faut suivre l'onde de toute façon}
+  \ligne{Équilibre (Laplace, Poisson)}{}{\text{système creux}}{pas de temps : une seule résolution}
+  \ligne{Chocs, fronts}{}{\text{volumes finis}}{conserve la masse, l'énergie}
+  \voir{edp-classification, edp-schemas, sim-methodes-espace}
+  \motscles{choix de schéma, solveur, diffusion, ondes, raideur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-methodes-espace}{Différences, volumes, éléments finis, spectral}
+  \nature{méthode}
+  \niveau{L3}
+  \colonnes{Méthode}{Idée}{Force}
+  \ligne{Différences finies}{}{\text{remplacer les dérivées}}{grille régulière ; la plus simple}
+  \ligne{Volumes finis}{}{\text{faire le bilan des flux}}{conserve exactement ; chocs, fluides}
+  \ligne{Éléments finis}{}{\text{forme intégrale, petits morceaux}}{géométries quelconques ; mécanique, champs}
+  \ligne{Spectrale}{}{\text{somme de fonctions globales}}{solutions lisses, domaines simples : très précise}
+  \voir{sim-choisir-schema, sim-spectral, num-matrice-creuse}
+  \motscles{éléments finis, FEM, volumes finis, FDTD, maillage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-spectral}{Méthode spectrale}
+  \nature{méthode}
+  \niveau{L3}
+  \texte{Passer en Fourier, multiplier par $\ii k$ au lieu de dériver, revenir. Pour une fonction lisse et périodique, l'erreur décroît plus vite que toute puissance de $\frac1N$.}
+  \texte{Le produit de deux fonctions crée des fréquences doubles, qui se replient : vider le tiers supérieur du spectre avant de multiplier.}
+  \texte{Le domaine est périodique, qu'on le veuille ou non : ce qui sort à droite rentre à gauche. Prévoir de la marge, ou une couche absorbante.}
+  \voir{fourier-discrete, sim-pas-fractionnes, sim-conditions-limites}
+  \motscles{FFT, pseudo-spectral, repliement, règle des deux tiers, périodique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-conditions-limites}{Conditions aux limites}
+  \nature{méthode}
+  \niveau{L3}
+  \colonnes{Nom}{Ce qui est imposé}{Exemple}
+  \ligne{Dirichlet}{}{u}{température, tension, corde attachée}
+  \ligne{Neumann}{}{\frac{\dpar u}{\dpar n}}{flux ; zéro pour un mur isolant}
+  \ligne{Robin}{}{a\,u+b\,\frac{\dpar u}{\dpar n}}{échange avec l'air}
+  \ligne{Périodique}{}{u(0)=u(L),\ u'(0)=u'(L)}{cristal, anneau}
+  \ligne{Absorbante}{}{\text{l'onde sort}}{espace libre ; sinon elle rebondit au bord du calcul}
+  \texte{Une condition d'ordre $1$ au bord ramène souvent tout le calcul à l'ordre $1$.}
+  \voir{edp-conditions, sim-spectral}
+  \motscles{Dirichlet, Neumann, Robin, couche absorbante, PML, bord}
+  \ajout
+\end{fiche}

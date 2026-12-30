@@ -1,0 +1,307 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Fonctions, suites et séries}{Fonctions d'une variable}{L1, L2}{}
+
+% ---------- niveau 1 : le cours
+\begin{exercice}{derivee-usuelles}{1}{erreur}
+  \enonce{Dérivée de $\tan x$, là où elle existe.}
+  \juste{1+\tan^2x}
+  \faux{1-\tan^2x}{C'est la forme de la tangente hyperbolique, $\operatorname{th}'=1-\operatorname{th}^2$. La tangente, elle, a partout une pente d'au moins $1$.}
+  \faux{-\frac{1}{\cos^2x}}{La tangente croît sur chaque intervalle : sa dérivée est positive.}
+  \faux{\frac{1}{\sin^2x}}{Au signe près, c'est celle de $\frac{1}{\tan x}$.}
+  \indice{Mathématiques/fonction_arctangente}
+\end{exercice}
+\begin{exercice}{derivee-usuelles}{1}{trou}
+  \enonce{Dérivée de $\arctan$.}
+  \formule{\arctan'(x)=\frac{1}{\trou}}
+  \juste{1+x^2}
+  \faux{1-x^2}{C'est la dérivée de $\operatorname{argth}$, sur $]{-1}\,;1[$.}
+  \faux{\sqrt{1-x^2}}{C'est celle de $\arcsin$.}
+  \faux{\sqrt{1+x^2}}{C'est celle de $\operatorname{argsh}$.}
+  \indice{Mathématiques/fonction_arctangente}
+\end{exercice}
+\begin{exercice}{derivation-composee}{1}{erreur}
+  \enonce{Dérivée de $x\mapsto\ln(u(x))$, avec $u$ dérivable et strictement positive.}
+  \juste{\frac{u'(x)}{u(x)}}
+  \faux{\frac{1}{u(x)}}{Il manque la dérivée de l'intérieur. Avec $u=2x$, on aurait $\frac{1}{2x}$ au lieu de $\frac1x$.}
+  \faux{\frac{1}{u'(x)}}{La dérivée du logarithme se prend en $u(x)$, pas en $u'(x)$.}
+  \faux{\frac{u(x)}{u'(x)}}{Fraction renversée : avec $u=\e^{2x}$, on doit trouver $2$, pas $\frac12$.}
+\end{exercice}
+\begin{exercice}{derivation-operations}{1}{erreur}
+  \enonce{Dérivée d'un quotient $\frac uv$, avec $v\neq0$.}
+  \juste{\frac{u'v-u\,v'}{v^2}}
+  \faux{\frac{u\,v'-u'v}{v^2}}{Signe contraire : avec $u=x$ et $v=1$, on trouverait $-1$.}
+  \faux{\frac{u'}{v'}}{Avec $u=x^2$ et $v=x$, on trouverait $2x$ au lieu de $1$.}
+  \faux{\frac{u'v-u\,v'}{v}}{Le carré manque : avec $u=1$ et $v=x$, on trouverait $-\frac1x$ au lieu de $-\frac{1}{x^2}$.}
+\end{exercice}
+\begin{exercice}{derivation-reciproque}{1}{trou}
+  \enonce{$f$ bijective et dérivable, $f'(x)\neq0$, $y=f(x)$.}
+  \formule{(f^{-1})'(y)=\frac{1}{\trou}}
+  \juste{f'\bigl(f^{-1}(y)\bigr)}
+  \faux{f'(y)}{La dérivée se prend au point de départ $x=f^{-1}(y)$, pas à l'arrivée.}
+  \faux{f(y)}{Aucune dérivée : ce serait l'inverse de $f$, pas la pente de sa réciproque.}
+  \faux{\bigl(f'(y)\bigr)^2}{Ni le bon point, ni la bonne puissance : les pentes de deux courbes symétriques sont inverses.}
+  \indice{Mathématiques/fonction_reciproque_graphe}
+\end{exercice}
+\begin{exercice}{limite-croissances-comparees}{1}{erreur}
+  \enonce{Limite, avec $\alpha>0$.}
+  \juste{\lim_{x\to0^+}x^\alpha\ln x=0}
+  \faux{\lim_{x\to0^+}x^\alpha\ln x=-\infty}{La puissance l'emporte sur le logarithme : avec $\alpha=1$ et $x=10^{-6}$, il reste $-1{,}4\cdot10^{-5}$.}
+  \faux{\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=+\infty}{À l'infini aussi, toute puissance positive l'emporte sur le logarithme.}
+  \faux{\lim_{x\to+\infty}\frac{\e^x}{x^\alpha}=0}{L'exponentielle l'emporte sur toute puissance : la limite est $+\infty$.}
+  \indice{Mathématiques/croissances_comparees}
+\end{exercice}
+\begin{exercice}{dl-usuels}{1}{erreur}
+  \enonce{Développement limité en $0$.}
+  \juste{\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)}
+  \faux{\cos x=1+\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)}{C'est $\ch x$ : le cosinus, lui, est au plus égal à $1$.}
+  \faux{\cos x=1-\frac{x^2}{2}+\frac{x^4}{4}+o(x^4)}{Le dénominateur est $4!=24$, pas $4$.}
+  \faux{\cos x=x-\frac{x^3}{6}+o(x^4)}{C'est le sinus : impair, nul en $0$.}
+\end{exercice}
+\begin{exercice}{dl-usuels}{1}{trou}
+  \enonce{Développement limité en $0$.}
+  \formule{\ln(1+x)=x-\trou+\frac{x^3}{3}+o(x^3)}
+  \juste{\frac{x^2}{2}}
+  \faux{\frac{x^2}{6}}{Il ferait de $\ln(1+x)$ une fonction presque droite : en intégrant $1-x+x^2$, on divise par $2$.}
+  \faux{x^2}{C'est le terme de $\frac{x}{1+x}$ ; en intégrant $-x$, on trouve $-\frac{x^2}{2}$.}
+  \faux{\frac{x^2}{3}}{Le terme de degré $n$ se divise par $n$.}
+\end{exercice}
+\begin{exercice}{integrale-par-parties}{1}{erreur}
+  \enonce{Intégration par parties, $u$ et $v$ de classe $\mathcal C^1$ sur $[a\,;b]$.}
+  \juste{\int_a^bu'v=\bigl[u\,v\bigr]_a^b-\int_a^bu\,v'}
+  \faux{\int_a^bu'v=\bigl[u\,v\bigr]_a^b+\int_a^bu\,v'}{Elle vient de $(uv)'=u'v+uv'$ : le second terme passe de l'autre côté avec un signe moins.}
+  \faux{\int_a^bu'v=\bigl[u'v\bigr]_a^b-\int_a^bu\,v'}{Le crochet contient $u\,v$, la primitive de $u'v+uv'$.}
+  \faux{\int_a^bu'v=\bigl[u\,v\bigr]_a^b-\int_a^bu'v'}{Dans la dernière intégrale, $u$ n'est plus dérivée.}
+\end{exercice}
+\begin{exercice}{integrale-riemann}{1}{erreur}
+  \enonce{Intégrales de Riemann, $\alpha$ réel.}
+  \juste{\int_1^{+\infty}\frac{\dd x}{x^\alpha}\ \text{converge}\iff\alpha>1}
+  \faux{\int_1^{+\infty}\frac{\dd x}{x^\alpha}\ \text{converge}\iff\alpha\geq1}{Pour $\alpha=1$, la primitive est $\ln x$ : elle diverge.}
+  \faux{\int_1^{+\infty}\frac{\dd x}{x^\alpha}\ \text{converge}\iff\alpha<1}{C'est la condition en $0$, sur $]0\,;1]$.}
+  \faux{\int_1^{+\infty}\frac{\dd x}{x^\alpha}\ \text{converge}\iff\alpha>0}{Tendre vers $0$ ne suffit pas : $\frac{1}{\sqrt x}$ a pour primitive $2\sqrt x$.}
+\end{exercice}
+\begin{exercice}{suite-usuelles}{1}{erreur}
+  \enonce{Somme des termes d'une suite géométrique, $q\neq1$.}
+  \juste{\sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1-q}}
+  \faux{\sum_{k=0}^{n}q^k=\frac{1-q^{n}}{1-q}}{De $0$ à $n$, il y a $n+1$ termes : avec $n=0$, on trouverait $0$ au lieu de $1$.}
+  \faux{\sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1+q}}{Avec $n=0$, on trouverait $\frac{1-q}{1+q}$ au lieu de $1$.}
+  \faux{\sum_{k=0}^{n}q^k=\frac{1}{1-q}}{C'est la somme infinie, quand $\abs q<1$.}
+\end{exercice}
+\begin{exercice}{serie-reference}{1}{erreur}
+  \enonce{Séries de Riemann.}
+  \juste{\sum_{n\geq1}\frac{1}{n^\alpha}\ \text{converge}\iff\alpha>1}
+  \faux{\sum_{n\geq1}\frac{1}{n^\alpha}\ \text{converge}\iff\alpha\geq1}{La série harmonique, $\alpha=1$, diverge comme $\ln n$.}
+  \faux{\sum_{n\geq1}\frac{1}{n^\alpha}\ \text{converge}\iff\alpha>0}{Un terme qui tend vers $0$ ne suffit pas : $\sum\frac{1}{\sqrt n}$ dépasse $\sqrt n$.}
+  \faux{\sum_{n\geq1}\frac{1}{n^\alpha}\ \text{converge}\iff\alpha\geq2}{Trop sévère : $\alpha=1{,}5$ suffit, la somme vaut environ $2{,}61$.}
+\end{exercice}
+\begin{exercice}{complexe-module-argument}{1}{mot}
+  \enonce{Comment nomme-t-on l'angle $\theta$, à $2\pi$ près, dans $z=r\,\e^{\ii\theta}$, $r>0$ ?}
+  \juste{L'argument}
+  \faux{Le module}{C'est $r$, la distance à l'origine.}
+  \faux{L'affixe}{C'est le nombre $z$ lui-même, vu depuis le point qu'il repère.}
+  \faux{La phase propre}{Le mot n'existe pas ici. En physique, on dit simplement « la phase ».}
+  \indice{Mathématiques/nombre_complexe_formes}
+\end{exercice}
+\begin{exercice}{complexe-exponentielle}{1}{erreur}
+  \enonce{Formule d'Euler, $\theta$ réel.}
+  \juste{\sin\theta=\frac{\e^{\ii\theta}-\e^{-\ii\theta}}{2\ii}}
+  \faux{\sin\theta=\frac{\e^{\ii\theta}-\e^{-\ii\theta}}{2}}{La différence vaut $2\ii\sin\theta$ : sans le $\ii$, le résultat est imaginaire.}
+  \faux{\sin\theta=\frac{\e^{\ii\theta}+\e^{-\ii\theta}}{2}}{C'est le cosinus, pair.}
+  \faux{\sin\theta=\frac{\e^{\theta}-\e^{-\theta}}{2}}{C'est $\operatorname{sh}\theta$.}
+\end{exercice}
+\begin{exercice}{suite-monotone-bornee}{1}{phrase}
+  \enonce{Quelle phrase est exacte, pour une suite réelle ?}
+  \juste{Une suite croissante et majorée converge.}
+  \faux{Une suite bornée converge.}{$(-1)^n$ est bornée et ne converge pas. Il faut aussi qu'elle soit monotone.}
+  \faux{Une suite croissante et majorée converge vers son majorant.}{Elle converge vers le plus petit des majorants : $1-\frac1n$ est majorée par $7$, et tend vers $1$.}
+  \faux{Une suite qui converge est monotone à partir d'un certain rang.}{$\frac{(-1)^n}{n}$ tend vers $0$ en changeant de sens à chaque terme.}
+\end{exercice}
+
+% ---------- niveau 2 : le même cours, avec ses pièges
+\begin{exercice}{reciproque-somme-arctangentes}{2}{erreur}
+  \enonce{Somme de deux arctangentes, $x\neq0$ réel.}
+  \juste{\arctan x+\arctan\frac1x=\frac\pi2\,\operatorname{sgn}(x)}
+  \faux{\arctan x+\arctan\frac1x=\frac\pi2}{Pour $x=-1$, la somme vaut $-\frac\pi2$ : les deux termes ont le signe de $x$.}
+  \faux{\arctan x+\arctan\frac1x=\frac\pi4\,\operatorname{sgn}(x)}{Pour $x=1$, chaque terme vaut déjà $\frac\pi4$.}
+  \faux{\arctan x+\arctan\frac1x=0}{C'est $\arctan x+\arctan(-x)$.}
+  \indice{Mathématiques/fonction_arctangente}
+\end{exercice}
+\begin{exercice}{reciproque-hors-intervalle}{2}{trou}
+  \enonce{Hors de l'intervalle principal, pour $x\in\left[\frac\pi2\,;\frac{3\pi}2\right]$.}
+  \formule{\arcsin(\sin x)=\trou}
+  \juste{\pi-x}
+  \faux{x}{Vrai seulement sur $\left[-\frac\pi2\,;\frac\pi2\right]$ : l'arcsinus ne rend jamais plus que $\frac\pi2$.}
+  \faux{x-\pi}{Le sinus de $x-\pi$ est $-\sin x$.}
+  \faux{x-2\pi}{Même sinus que $x$, mais hors de $\left[-\frac\pi2\,;\frac\pi2\right]$ : en $x=\pi$, on aurait $-\pi$.}
+\end{exercice}
+\begin{exercice}{hyperbolique-identites}{2}{erreur}
+  \enonce{Trigonométrie hyperbolique, $x$ réel.}
+  \juste{\operatorname{ch}(2x)=1+2\operatorname{sh}^2x}
+  \faux{\operatorname{ch}(2x)=1-2\operatorname{sh}^2x}{C'est le signe du cosinus circulaire : $\cos2x=1-2\sin^2x$. Ici, $\operatorname{ch}\geq1$.}
+  \faux{\operatorname{ch}(2x)=2\operatorname{ch}^2x+1}{En $x=0$, on trouverait $3$ : c'est $2\operatorname{ch}^2x-1$.}
+  \faux{\operatorname{ch}(2x)=\operatorname{ch}^2x-\operatorname{sh}^2x}{Cette différence vaut $1$ ; c'est la somme qui donne $\operatorname{ch}(2x)$.}
+  \indice{Mathématiques/fonction_ch_sh}
+\end{exercice}
+\begin{exercice}{dl-usuels}{2}{erreur}
+  \enonce{Développement limité en $0$.}
+  \juste{\sqrt{1+x}=1+\frac x2-\frac{x^2}{8}+o(x^2)}
+  \faux{\sqrt{1+x}=1+\frac x2+\frac{x^2}{8}+o(x^2)}{La racine est concave : elle passe sous sa tangente $1+\frac x2$.}
+  \faux{\sqrt{1+x}=1+\frac x2-\frac{x^2}{4}+o(x^2)}{Élever au carré : $2\cdot\bigl(-\frac{x^2}4\bigr)+\frac{x^2}4$ ne donne pas $0$.}
+  \faux{\sqrt{1+x}=1+\frac x2-\frac{x^2}{2}+o(x^2)}{$\frac12\bigl(\frac12-1\bigr)=-\frac14$, à diviser encore par $2!$.}
+  \faux[2]{\sqrt{1+x}=1+x+\frac{x^2}{8}+o(x^2)}{Pente $1$ au lieu de $\frac12$, et mauvais signe de courbure.}
+\end{exercice}
+\begin{exercice}{dl-usuels}{2}{trou}
+  \enonce{Développement limité en $0$.}
+  \formule{\tan x=x+\trou+o(x^3)}
+  \juste{\frac{x^3}{3}}
+  \faux{-\frac{x^3}{3}}{C'est celui de $\operatorname{th}$ et de $\arctan$ : la tangente, elle, passe au-dessus de $x$ pour $x>0$.}
+  \faux{\frac{x^3}{6}}{C'est celui de $\operatorname{sh}$ et de $\arcsin$.}
+  \faux{\frac{x^3}{2}}{Dériver : $1+\tan^2x=1+x^2+\dots$, donc $\frac{x^3}{3}$.}
+  \indice{Mathématiques/fonction_arctangente}
+\end{exercice}
+\begin{exercice}{limite-hospital}{2}{phrase}
+  \enonce{$f$ et $g$ dérivables, nulles en $a$, avec $g'\neq0$ autour de $a$. Quelle phrase est exacte ?}
+  \juste{Si $\frac{f'}{g'}$ a une limite en $a$, alors $\frac fg$ a la même.}
+  \faux{Si $\frac fg$ a une limite en $a$, alors $\frac{f'}{g'}$ a la même.}{Réciproque fausse : $x^2\sin\frac1x$ divisé par $x$ tend vers $0$, mais le quotient des dérivées oscille.}
+  \faux{Si $\frac{f'}{g'}$ n'a pas de limite, $\frac fg$ n'en a pas.}{Même contre-exemple : $x^2\sin\frac1x$ et $x$, en $0$.}
+  \faux{La dérivée de $\frac fg$ tend vers la même limite que $\frac{f'}{g'}$.}{On dérive en haut et en bas séparément, sans jamais dériver le quotient.}
+\end{exercice}
+\begin{exercice}{technique-un-puissance-infini}{2}{erreur}
+  \enonce{Limite, $a$ réel.}
+  \juste{\lim_{n\to+\infty}\left(1+\frac an\right)^n=\e^a}
+  \faux{\lim_{n\to+\infty}\left(1+\frac an\right)^n=1}{La base tend vers $1$, mais l'exposant vers l'infini : forme indéterminée. Avec $a=1$ et $n=1$, on part déjà de $2$, et la suite croît.}
+  \faux{\lim_{n\to+\infty}\left(1+\frac an\right)^n=1+a}{C'est le terme $n=1$.}
+  \faux{\lim_{n\to+\infty}\left(1+\frac an\right)^n=\e^{1/a}}{Le logarithme vaut $n\ln\bigl(1+\frac an\bigr)\to a$.}
+\end{exercice}
+\begin{exercice}{suite-equivalentes-proprietes}{2}{phrase}
+  \enonce{$u_n\sim v_n$, toutes deux tendant vers $+\infty$. Quelle phrase est exacte ?}
+  \juste{$\ln u_n\sim\ln v_n$.}
+  \faux{$\e^{u_n}\sim\e^{v_n}$.}{Avec $u_n=n+1$ et $v_n=n$, le quotient vaut $\e$. Il faut $u_n-v_n\to0$.}
+  \faux{$u_n-v_n\to0$.}{$n^2+n$ et $n^2$ sont équivalentes, et leur différence tend vers $+\infty$.}
+  \faux{$u_n+w_n\sim v_n+w_n$ pour toute suite $w_n$.}{Avec $u_n=n+1$, $v_n=n$ et $w_n=-n$ : à gauche $1$, à droite $0$.}
+\end{exercice}
+\begin{exercice}{suite-stirling}{2}{erreur}
+  \enonce{Formule de Stirling.}
+  \juste{n!\sim\sqrt{2\pi n}\left(\frac n\e\right)^n}
+  \faux{n!\sim\sqrt{2\pi n}\;n^n\,\e^{n}}{Le signe de l'exposant est faux : $n!<n^n$ dès $n=2$.}
+  \faux{n!\sim\sqrt{\pi n}\left(\frac n\e\right)^n}{Il manque $\sqrt2$ : pour $n=10$, on trouverait $2{,}54$ millions au lieu de $3{,}63$.}
+  \faux{n!\sim\left(\frac n\e\right)^n}{Bon pour $\ln n!\sim n\ln n$, mais le quotient des deux membres tend vers $+\infty$, comme $\sqrt{2\pi n}$.}
+\end{exercice}
+\begin{exercice}{suite-recurrente-signe}{2}{phrase}
+  \enonce{$u_{n+1}=f(u_n)$, avec $f$ croissante sur un intervalle stable. Quelle phrase est exacte ?}
+  \juste{La suite est monotone ; son sens dépend du signe de $u_1-u_0$.}
+  \faux{La suite est croissante, puisque $f$ l'est.}{Avec $f(x)=\frac x2$ et $u_0=1$, la suite décroît.}
+  \faux{Les termes de rang pair croissent, ceux de rang impair décroissent.}{Avec $f$ croissante, la suite va toujours dans le même sens. Deux sens contraires, l'un ou l'autre en montant : c'est $f$ décroissante.}
+  \faux{La suite converge.}{Avec $f(x)=2x$ et $u_0=1$, elle tend vers $+\infty$. Il faut encore qu'elle soit bornée.}
+\end{exercice}
+\begin{exercice}{serie-alembert}{2}{phrase}
+  \enonce{$u_n>0$ et $\frac{u_{n+1}}{u_n}\to1$. Que dit la règle de d'Alembert ?}
+  \juste{Rien : la série peut converger ou diverger.}
+  \faux{La série converge.}{$\sum\frac1n$ : le quotient tend vers $1$, et la série diverge.}
+  \faux{La série diverge.}{$\sum\frac{1}{n^2}$ : le quotient tend vers $1$, et la série converge.}
+  \faux{La suite $u_n$ tend vers une limite non nulle.}{Avec $u_n=\frac1n$, le quotient tend vers $1$ et $u_n$ vers $0$.}
+\end{exercice}
+\begin{exercice}{serie-alternees-critere}{2}{erreur}
+  \enonce{$a_n$ décroît vers $0$, $S=\sum_{k\geq0}(-1)^ka_k$, $S_n$ somme partielle jusqu'au rang $n$.}
+  \juste{\abs{S-S_n}\leq a_{n+1}}
+  \faux{\abs{S-S_n}\leq a_{n+2}}{Un cran de trop : avec $a_k=2^{-k}$, l'écart vaut $\frac23\,a_{n+1}$, plus que $a_{n+2}$.}
+  \faux{\abs{S-S_n}\geq a_{n+1}}{À l'envers : l'écart est au plus égal au premier terme négligé.}
+  \faux{\abs{S-S_n}=a_{n+1}}{Les termes suivants compensent en partie : avec $a_k=2^{-k}$, l'écart vaut $\frac23\,a_{n+1}$.}
+  \indice{Mathématiques/fonctions_alternee}
+\end{exercice}
+\begin{exercice}{serie-entiere-calcul-rayon}{2}{trou}
+  \enonce{Rayon de convergence $R$, si $\abs{\frac{a_{n+1}}{a_n}}\to\ell>0$.}
+  \formule{R=\trou}
+  \juste{\frac1\ell}
+  \faux{\ell}{À l'envers : avec $a_n=2^n$, $\ell=2$, la série de $(2x)^n$ converge pour $\abs x<\frac12$.}
+  \faux{\sqrt\ell}{Avec $a_n=2^n$, on trouverait $1{,}41$ au lieu de $0{,}5$.}
+  \faux{\frac{1}{\ell^2}}{Avec $a_n=2^n$, on trouverait $\frac14$, alors que $\sum(2x)^n$ converge jusqu'à $\frac12$.}
+\end{exercice}
+\begin{exercice}{primitive-usuelles}{2}{erreur}
+  \enonce{Primitive, avec $a>0$, à une constante près.}
+  \juste{\int\frac{\dd x}{x^2+a^2}=\frac1a\arctan\frac xa}
+  \faux{\int\frac{\dd x}{x^2+a^2}=\arctan\frac xa}{En dérivant, on trouve $\frac{a}{x^2+a^2}$ : il manque $\frac1a$.}
+  \faux{\int\frac{\dd x}{x^2+a^2}=\frac1a\arctan(a\,x)}{L'argument doit être sans dimension : $\frac xa$, si $x$ et $a$ sont des longueurs.}
+  \faux{\int\frac{\dd x}{x^2+a^2}=\frac{1}{2a}\ln\abs{\frac{x-a}{x+a}}}{C'est la primitive de $\frac{1}{x^2-a^2}$.}
+\end{exercice}
+\begin{exercice}{integrale-bornes-variables}{2}{trou}
+  \enonce{$f$ continue, $v$ dérivable.}
+  \formule{\frac{\dd}{\dd x}\int_a^{v(x)}f(t)\,\dd t=\trou}
+  \juste{v'(x)\,f\bigl(v(x)\bigr)}
+  \faux{f\bigl(v(x)\bigr)}{Il manque $v'(x)$ : avec $f=1$, $a=0$ et $v=x^2$, la dérivée de $x^2$ est $2x$.}
+  \faux{f\bigl(v(x)\bigr)-f(a)}{La borne fixe ne donne rien.}
+  \faux{v'(x)\,f'\bigl(v(x)\bigr)}{Dériver une intégrale redonne $f$, pas $f'$.}
+\end{exercice}
+\begin{exercice}{variables-gradient-sens}{2}{sens}
+  \enonce{Au point $M$, le gradient de l'altitude $f(x,y)$ n'est pas nul. Dans quelle direction pointe-t-il ?}
+  \juste{Celle de la plus forte montée, perpendiculaire à la ligne de niveau.}
+  \faux{Celle du sommet le plus proche.}{Il ne connaît que la pente au point $M$. Sur une crête courbe, la plus forte montée ne vise pas le sommet.}
+  \faux{Le long de la ligne de niveau.}{Le long de cette ligne, $f$ ne change pas : le gradient lui est perpendiculaire.}
+  \faux{Celle de la plus forte descente.}{C'est l'opposé du gradient, celle que suit l'eau.}
+\end{exercice}
+\begin{exercice}{variables-extremum-hessienne}{2}{phrase}
+  \enonce{En un point critique, la hessienne de $f(x,y)$ a un déterminant strictement négatif. Quelle phrase est exacte ?}
+  \juste{C'est un col : ni maximum, ni minimum.}
+  \faux{C'est un maximum.}{Il faudrait un déterminant positif et une trace négative.}
+  \faux{On ne peut pas conclure.}{Cela arrive quand le déterminant est nul.}
+  \faux{C'est un minimum.}{Le déterminant est le produit des deux courbures principales : négatif, elles sont de signes contraires.}
+\end{exercice}
+
+% ---------- niveau 3 : expert
+\begin{exercice}{taylor-lagrange}{3}{erreur}
+  \enonce{$f$ de classe $\mathcal C^{n+1}$ sur $[a\,;b]$, $M=\sup\abs{f^{(n+1)}}$, $T_n$ son développement de Taylor d'ordre $n$ en $a$.}
+  \juste{\abs{f(b)-T_n(b)}\leq M\,\frac{(b-a)^{n+1}}{(n+1)!}}
+  \faux{\abs{f(b)-T_n(b)}\leq M\,\frac{(b-a)^{n}}{n!}}{Trop petit dès que $b-a>n+1$ : avec $n=0$ et $f(x)=x$ sur $[0\,;2]$, on aurait $2\leq1$.}
+  \faux{\abs{f(b)-T_n(b)}\leq M\,\frac{(b-a)^{n+1}}{(n+2)!}}{Trop petit : avec $n=0$ et $f(x)=x$ sur $[0\,;1]$, on aurait $1\leq\frac12$.}
+  \faux{\abs{f(b)-T_n(b)}\geq M\,\frac{(b-a)^{n+1}}{(n+1)!}}{C'est un majorant de l'erreur, pas un minorant.}
+\end{exercice}
+\begin{exercice}{integrale-gauss}{3}{erreur}
+  \enonce{Intégrale de Gauss, $a>0$.}
+  \juste{\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x=\frac{1}{2a}\sqrt{\frac\pi a}}
+  \faux{\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x=\frac{1}{2}\sqrt{\frac\pi a}}{Si $x$ est une longueur, $a$ est l'inverse d'un carré, et l'intégrale un cube : $a^{-3/2}$.}
+  \faux{\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x=-\frac{1}{2a}\sqrt{\frac\pi a}}{La fonction intégrée est positive.}
+  \faux{\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x=\frac1a\sqrt{\frac\pi a}}{Dériver $\sqrt{\frac\pi a}$ par rapport à $a$ donne le facteur $\frac{1}{2a}$.}
+\end{exercice}
+\begin{exercice}{serie-equivalents-sommes}{3}{trou}
+  \enonce{Somme harmonique, $\gamma$ constante d'Euler.}
+  \formule{\sum_{k=1}^{n}\frac1k=\ln n+\gamma+\trou+o\left(\frac1n\right)}
+  \juste{\frac{1}{2n}}
+  \faux{\frac1n}{Pour $n=1$, la somme vaut $1$ : $0{,}577+1$ est trop, $0{,}577+0{,}5$ est déjà proche.}
+  \faux{-\frac{1}{2n}}{Pour $n=1$, on trouverait $0{,}08$ au lieu de $1$.}
+  \faux{\frac{1}{n^2}}{Ce terme est lui-même un $o\bigl(\frac1n\bigr)$ : il manque celui d'avant.}
+\end{exercice}
+\begin{exercice}{comparaison-pieges}{3}{phrase}
+  \enonce{Quelle phrase est exacte, quand $x\to0$ ?}
+  \juste{$\sin x-x\sim-\frac{x^3}{6}$.}
+  \faux{$\sin x-x\sim0$, puisque $\sin x\sim x$.}{On ne soustrait pas des équivalents, et rien n'est équivalent à $0$, sinon la fonction nulle.}
+  \faux{$\sin x-x=o(x^3)$.}{Le quotient par $x^3$ tend vers $-\frac16$, pas vers $0$.}
+  \faux{$\sin x-x\sim\frac{x^3}{6}$.}{Pour $x>0$, le sinus est sous sa tangente : la différence est négative.}
+\end{exercice}
+\begin{exercice}{suite-recurrente-accroissements-finis}{3}{phrase}
+  \enonce{$u_{n+1}=f(u_n)$, $\ell$ point fixe de $f$, de classe $\mathcal C^1$, avec $f'(\ell)=-0{,}5$. Que fait la suite si $u_0$ est assez près de $\ell$ ?}
+  \juste{Elle converge vers $\ell$ en passant d'un côté à l'autre, l'écart divisé par deux environ à chaque pas.}
+  \faux{Elle converge vers $\ell$ d'un seul côté, l'écart divisé par deux environ à chaque pas.}{Le signe de $f'(\ell)$ est celui du rapport de deux écarts successifs : négatif, elle change de côté.}
+  \faux{Elle s'éloigne de $\ell$, puisque $f$ décroît.}{Seul compte $\abs{f'(\ell)}$ : en dessous de $1$, le point fixe attire.}
+  \faux{Elle double son nombre de décimales exactes à chaque pas.}{C'est le cas quand $f'(\ell)=0$, comme dans la méthode de Newton.}
+\end{exercice}
+\begin{exercice}{serie-entiere-disque}{3}{phrase}
+  \enonce{La série entière de $\frac{1}{1+x^2}$ en $0$ ne converge que pour $\abs x<1$, alors que la fonction est lisse sur $\R$. Pourquoi ?}
+  \juste{Parce que la fonction a deux pôles, en $\pm\ii$, à distance $1$ de l'origine.}
+  \faux{Parce que la fonction n'est pas dérivable en $\pm1$.}{Elle est de classe $\mathcal C^\infty$ sur $\R$ tout entier.}
+  \faux{Parce que la fonction tend vers $0$ à l'infini.}{La gaussienne aussi, et sa série converge partout.}
+  \faux{Parce que la fonction est paire.}{Le cosinus est pair, et son rayon est infini.}
+\end{exercice}
+\begin{exercice}{serie-double}{3}{phrase}
+  \enonce{Une série converge, mais pas absolument. Que peut-il arriver si l'on change l'ordre de ses termes, tous réels ?}
+  \juste{La somme peut devenir n'importe quel réel, ou l'infini.}
+  \faux{Rien : l'addition est commutative.}{Vrai pour un nombre fini de termes, ou si la série converge absolument.}
+  \faux{La somme peut seulement changer de signe.}{Riemann : on atteint tout réel, en puisant à volonté dans les termes positifs et négatifs.}
+  \faux{La série diverge toujours.}{Certains ordres gardent la somme, d'autres la changent.}
+\end{exercice}
+\begin{exercice}{variables-exemple-lagrange}{3}{sens}
+  \enonce{$f$ est maximale sur la courbe $g(x,y)=0$ au point $M$, où $\nabla g\neq0$. Que sait-on des gradients en $M$ ?}
+  \juste{Ils sont colinéaires.}
+  \faux{Ils sont orthogonaux.}{Alors $f$ varierait en suivant la courbe, et $M$ ne serait pas un maximum.}
+  \faux{Celui de $f$ est nul.}{Ce serait un maximum sans contrainte. Ici, $f$ peut croître, mais seulement en quittant la courbe.}
+  \faux{Ils sont égaux.}{Même direction, mais longueurs quelconques : leur rapport est le multiplicateur.}
+\end{exercice}

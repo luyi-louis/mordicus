@@ -1,0 +1,211 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Calcul numérique}{Schémas de simulation}{L1, L2}{$h$ : pas de discrétisation ; double précision : seize chiffres significatifs.}
+
+% ---------- niveau 1
+\begin{exercice}{num-rectangles}{1}{phrase}
+  \enonce{On calcule une intégrale par la méthode des trapèzes, puis on divise le pas par $10$. La fonction est lisse. Que devient l'erreur ?}
+  \juste{Elle est divisée par $100$.}
+  \faux{Elle est divisée par $10$.}{Ce serait l'ordre $1$ : les rectangles à gauche.}
+  \faux{Elle est divisée par $10^4$.}{Ce serait l'ordre $4$ : Simpson.}
+  \faux{Elle ne change pas.}{Elle suit $h^2$, tant que l'arrondi ne domine pas.}
+  \indice{Informatique/num_rectangles}
+\end{exercice}
+\begin{exercice}{num-differences-finies}{1}{erreur}
+  \enonce{Dérivée par différence centrée.}
+  \juste{f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}}
+  \faux{f'(x)\approx\frac{f(x+h)-f(x-h)}{h}}{Les deux points sont distants de $2h$ : on trouverait le double.}
+  \faux{f'(x)\approx\frac{f(x+h)+f(x-h)}{2h}}{C'est une moyenne divisée par $h$ : elle explose quand $h\to0$.}
+  \faux{f'(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2}}{C'est la dérivée seconde.}
+  \indice{Informatique/num_differences}
+\end{exercice}
+\begin{exercice}{sim-euler}{1}{erreur}
+  \enonce{Euler explicite, pour $y'=f(t,y)$.}
+  \juste{y_{n+1}=y_n+h\,f(t_n,y_n)}
+  \faux{y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1})}{C'est Euler implicite : l'inconnue est des deux côtés.}
+  \faux{y_{n+1}=h\,f(t_n,y_n)}{La valeur précédente a disparu : avec $f=0$, $y$ doit rester constante.}
+  \faux{y_{n+1}=y_n+f(t_n,y_n)}{Homogénéité : il manque la durée $h$.}
+  \indice{Informatique/sim_euler}
+\end{exercice}
+\begin{exercice}{num-flottants}{1}{sens}
+  \enonce{Dans presque tous les langages, $0{,}1+0{,}2$ n'est pas égal à $0{,}3$. Pourquoi ?}
+  \juste{$0{,}1$ n'a pas d'écriture finie en base deux : il est arrondi.}
+  \faux{Le processeur se trompe dans l'addition.}{Il rend le nombre machine le plus proche de la somme exacte : c'est la norme.}
+  \faux{L'écran n'affiche pas assez de chiffres.}{La différence est dans le nombre lui-même, vers $5\cdot10^{-17}$.}
+  \faux{L'addition n'est pas commutative.}{Elle l'est ; c'est l'associativité qui est perdue.}
+  \indice{Informatique/num_flottants}
+\end{exercice}
+\begin{exercice}{num-flottants}{1}{ordre}
+  \enonce{Précision relative d'un nombre en double précision.}
+  \juste{10^{-16}}
+  \faux{10^{-7}}{C'est la simple précision, sur $32$ bits.}
+  \faux{10^{-308}}{C'est le plus petit nombre positif normal, pas la finesse entre deux voisins.}
+  \faux{10^{-64}}{$64$ est le nombre de bits.}
+  \memo{$52$ bits après la virgule : $2^{-52}\approx2{,}2\cdot10^{-16}$, soit seize chiffres.}
+\end{exercice}
+\begin{exercice}{num-arrondi}{1}{ecriture}
+  \enonce{Tester si deux nombres calculés, $a$ et $b$, d'ordre de grandeur $1$, sont égaux.}
+  \juste{\abs{a-b}<10^{-9}}
+  \faux{a=b}{Deux calculs qui devraient donner le même résultat diffèrent souvent au seizième chiffre.}
+  \faux{a-b<10^{-9}}{Sans valeur absolue, $a=0$ et $b=5$ passeraient pour égaux.}
+  \faux{\abs{a-b}<10^{-20}}{Deux nombres voisins de $1$, distincts, diffèrent d'au moins $10^{-16}$ : cela revient à $a=b$.}
+\end{exercice}
+\begin{exercice}{num-hadamard}{1}{phrase}
+  \enonce{Selon Hadamard, un problème est bien posé s'il a une solution, si elle est unique, et si…}
+  \juste{… elle dépend continûment des données.}
+  \faux{… elle se calcule par une formule.}{La plupart des problèmes bien posés n'en ont pas.}
+  \faux{… elle est bornée.}{$y'=1$, $y(0)=a$ : la solution $y=a+t$ dépend continûment de $a$, et n'est pas bornée sur $[0\,;+\infty[$.}
+  \faux{… elle est dérivable.}{La régularité est une autre question.}
+\end{exercice}
+\begin{exercice}{num-secante}{1}{sens}
+  \enonce{Quel est l'avantage de la méthode de la sécante sur celle de Newton ?}
+  \juste{Elle n'a pas besoin de la dérivée.}
+  \faux{Elle converge toujours.}{Pas plus que Newton : c'est la dichotomie qui converge toujours, si la fonction change de signe.}
+  \faux{Elle a un ordre plus élevé.}{Son ordre est $1{,}618$, contre $2$.}
+  \faux{Elle n'a pas besoin de point de départ.}{Il lui en faut deux.}
+\end{exercice}
+\begin{exercice}{sim-points-par-longueur}{1}{sens}
+  \enonce{On simule une onde avec une maille plus grande que sa longueur d'onde. Que voit-on ?}
+  \juste{Une onde fausse : la maille ne peut pas la représenter.}
+  \faux{La bonne onde, un peu moins précise.}{Il faut plus de deux points par longueur d'onde pour la voir, dix ou vingt pour la voir bien.}
+  \faux{Rien du tout.}{On voit quelque chose, et c'est le danger : une longueur d'onde fantôme, repliée.}
+  \faux{La bonne onde, plus lente à calculer.}{Une grande maille calcule plus vite, et faux.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{num-pas-optimal}{2}{phrase}
+  \enonce{On calcule une dérivée par différence finie en diminuant sans cesse le pas. Que fait l'erreur ?}
+  \juste{Elle diminue, passe par un minimum, puis remonte.}
+  \faux{Elle diminue sans fin.}{Quand $h$ devient très petit, on soustrait deux nombres presque égaux : l'arrondi, divisé par $h$, domine.}
+  \faux{Elle augmente sans fin.}{Au début, l'erreur de la formule diminue avec $h$.}
+  \faux{Elle ne dépend pas du pas.}{Les deux erreurs en dépendent, en sens contraire.}
+\end{exercice}
+\begin{exercice}{num-annulation}{2}{ecriture}
+  \enonce{Calculer $\sqrt{x+1}-\sqrt x$ pour $x=10^{15}$ sans perdre de chiffres.}
+  \juste{\frac{1}{\sqrt{x+1}+\sqrt x}}
+  \faux{\sqrt{x+1}-\sqrt x}{On soustrait deux nombres égaux jusqu'au quinzième chiffre : la machine rend $1{,}86\cdot10^{-8}$ au lieu de $1{,}58\cdot10^{-8}$.}
+  \faux{\sqrt{(x+1)-x}}{Elle vaut $1$ : la différence des racines n'est pas la racine de la différence.}
+  \faux{\frac{1}{2\sqrt{x+1}+2\sqrt x}}{La quantité conjuguée donne $1$ au numérateur, sans facteur $2$ en bas : on trouverait la moitié.}
+\end{exercice}
+\begin{exercice}{num-conditionnement}{2}{sens}
+  \enonce{Une matrice a un conditionnement de $10^{10}$. On résout $Ax=b$ en double précision. Que peut-on espérer ?}
+  \juste{Environ six chiffres justes.}
+  \faux{Environ seize chiffres justes.}{Le conditionnement en mange dix.}
+  \faux{Environ dix chiffres justes.}{Il en perd dix ; il en reste $16-10$.}
+  \faux{Aucun chiffre juste.}{Il faudrait un conditionnement de $10^{16}$.}
+\end{exercice}
+\begin{exercice}{num-moindres-carres-conditionnement}{2}{phrase}
+  \enonce{Pour des moindres carrés, pourquoi préférer QR aux équations normales ${}^{t}\!A\,A\,x={}^{t}\!A\,b$ ?}
+  \juste{Former ${}^{t}\!A\,A$ élève le conditionnement au carré.}
+  \faux{QR fait moins d'opérations.}{Il en fait environ deux fois plus quand il y a beaucoup de mesures.}
+  \faux{Les équations normales donnent une autre solution.}{La même, en calcul exact, si les colonnes sont libres.}
+  \faux{${}^{t}\!A\,A$ n'est jamais inversible.}{Elle l'est dès que les colonnes de $A$ sont libres.}
+\end{exercice}
+\begin{exercice}{num-lax}{2}{phrase}
+  \enonce{Schéma linéaire, problème bien posé. Que dit le théorème de Lax ?}
+  \juste{Un schéma consistant converge si et seulement s'il est stable.}
+  \faux{Un schéma consistant converge toujours.}{L'avance centrée d'un transport par Euler explicite est consistante, et explose.}
+  \faux{Un schéma stable converge toujours.}{$u^{n+1}=u^n$ est stable, et ne résout rien : il lui manque la consistance.}
+  \faux{Un schéma stable est consistant.}{Même exemple : rester immobile est stable.}
+\end{exercice}
+\begin{exercice}{sim-euler}{2}{trou}
+  \enonce{Euler explicite sur $y'=-\lambda y$, $\lambda>0$. Plus grand pas pour lequel la solution ne grandit pas.}
+  \formule{h_{\max}=\trou}
+  \juste{\frac2\lambda}
+  \faux{\frac1\lambda}{Au-delà de $\frac1\lambda$, la solution change de signe à chaque pas, mais ne grandit pas encore.}
+  \faux{\frac\lambda2}{Homogénéité : $\lambda$ est l'inverse d'une durée.}
+  \faux{\text{aucune limite}}{C'est le cas d'Euler implicite, dont le facteur est $\frac{1}{1+\lambda h}$.}
+  \indice{Informatique/sim_stabilite}
+\end{exercice}
+\begin{exercice}{sim-theta}{2}{phrase}
+  \enonce{Quelle phrase est exacte, à propos du schéma de Crank-Nicolson ?}
+  \juste{Il est implicite, d'ordre $2$ en temps, et stable pour tout pas sur la diffusion.}
+  \faux{Il est explicite et d'ordre $2$.}{Il prend la moyenne des deux instants : un système à résoudre à chaque pas.}
+  \faux{Il est implicite et d'ordre $1$.}{C'est Euler implicite. La moyenne annule le terme suivant de l'erreur.}
+  \faux{Il éteint vite les défauts de maille à maille, même à grand pas.}{Leur facteur tend vers $-1$ : ils oscillent longtemps. C'est Euler implicite qui les éteint.}
+\end{exercice}
+\begin{exercice}{sim-cfl}{2}{trou}
+  \enonce{Onde de célérité $c$, schéma explicite saute-mouton à une dimension, maille $\Delta x$. Plus grand pas de temps stable.}
+  \formule{\Delta t_{\max}=\trou}
+  \juste{\frac{\Delta x}{c}}
+  \faux{\frac{\Delta x^2}{2c}}{La forme en $\Delta x^2$ appartient à la diffusion, avec un coefficient en $\mathrm{m^2\,s^{-1}}$.}
+  \faux{\frac{c}{\Delta x}}{Homogénéité : c'est une fréquence.}
+  \faux{c\,\Delta x}{Homogénéité : des mètres carrés par seconde.}
+  \indice{Informatique/sim_cfl}
+\end{exercice}
+\begin{exercice}{sim-cfl}{2}{sens}
+  \enonce{Diffusion, schéma explicite à une dimension, au pas de temps le plus grand permis. On divise la maille par $2$. Par combien le calcul est-il plus long, jusqu'au même instant ?}
+  \juste{$8$ : deux fois plus de mailles, quatre fois plus de pas.}
+  \faux{$2$ : deux fois plus de mailles.}{Le pas de temps doit suivre $\Delta x^2$.}
+  \faux{$4$ : deux fois plus de mailles, deux fois plus de pas.}{C'est vrai pour une onde, où $\Delta t$ suit $\Delta x$.}
+  \faux{$16$.}{Ce serait le cas à deux dimensions.}
+\end{exercice}
+\begin{exercice}{sim-energie}{2}{sens}
+  \enonce{On simule une planète par Euler explicite. Que fait-elle, au bout de nombreux tours ?}
+  \juste{Elle s'éloigne en spirale : l'énergie augmente à chaque pas.}
+  \faux{Elle suit la bonne orbite, un peu décalée.}{Le défaut n'est pas borné : il s'accumule toujours dans le même sens.}
+  \faux{Elle tombe sur l'étoile.}{C'est Euler implicite, qui perd de l'énergie.}
+  \faux{Elle s'arrête.}{Rien ne freine, ni dans les équations ni dans le schéma.}
+\end{exercice}
+\begin{exercice}{num-cout-systemes}{2}{trou}
+  \enonce{Élimination de Gauss sur un système plein de $n$ équations. Nombre d'opérations.}
+  \formule{N\approx\frac23\,\trou}
+  \juste{n^3}
+  \faux{n^2}{C'est le coût de la remontée, une fois la matrice triangulaire.}
+  \faux{n!}{C'est l'ordre des formules de Cramer développées brutalement : hors de portée dès $n=30$.}
+  \faux{n\log n}{C'est celui d'une transformée de Fourier rapide.}
+\end{exercice}
+\begin{exercice}{num-choisir-racine}{2}{phrase}
+  \enonce{Quelle méthode trouve à coup sûr une racine d'une fonction continue qui change de signe sur $[a\,;b]$ ?}
+  \juste{La dichotomie.}
+  \faux{Newton.}{Il peut partir au loin, tourner en rond, ou buter sur une tangente horizontale.}
+  \faux{La sécante.}{Rapide, mais elle peut sortir de l'intervalle.}
+  \faux{Le point fixe.}{Il ne converge que si la pente est plus petite que $1$ en valeur absolue.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{num-mal-poses}{3}{phrase}
+  \enonce{Lequel de ces problèmes est mal posé ?}
+  \juste{Retrouver la température d'hier d'après celle d'aujourd'hui, par l'équation de la chaleur.}
+  \faux{Prévoir la température de demain d'après celle d'aujourd'hui, par la même équation.}{La diffusion efface les détails : une petite erreur diminue.}
+  \faux{Prévoir la trajectoire d'un pendule simple d'après son départ.}{Sa solution existe, est unique et varie continûment avec le départ.}
+  \faux{Trouver le potentiel entre deux conducteurs dont on connaît le potentiel.}{C'est le problème de Dirichlet : bien posé.}
+\end{exercice}
+\begin{exercice}{sim-raide}{3}{sens}
+  \enonce{Un système a deux durées, une microseconde et une heure. On veut suivre l'heure. Pourquoi un schéma explicite est-il un mauvais choix ?}
+  \juste{Sa stabilité impose un pas d'une microseconde, même quand le phénomène rapide est éteint.}
+  \faux{Il n'est pas assez précis.}{Un ordre élevé n'y change rien : c'est la stabilité qui bloque.}
+  \faux{Il ne sait pas traiter deux équations à la fois.}{Il le fait très bien.}
+  \faux{Il demande de résoudre un système à chaque pas.}{C'est l'implicite, et c'est ici un bon marché.}
+\end{exercice}
+\begin{exercice}{sim-diffusion-numerique}{3}{sens}
+  \enonce{On transporte un créneau avec le schéma décentré d'ordre $1$, à $\frac{c\,\Delta t}{\Delta x}=0{,}5$. Il arrive arrondi. D'où vient ce flou ?}
+  \juste{L'erreur du schéma se comporte comme une diffusion.}
+  \faux{L'équation de transport étale les profils.}{Elle les déplace sans les déformer.}
+  \faux{Les arrondis de la machine s'accumulent.}{Ils sont au seizième chiffre ; le flou se voit à l'œil.}
+  \faux{Le schéma est instable.}{Instable, il ferait grandir des oscillations. Ici, il est stable, et trop sage.}
+  \indice{Informatique/sim_transport}
+\end{exercice}
+\begin{exercice}{num-ordre}{3}{trou}
+  \enonce{Erreur mesurée : $8\cdot10^{-3}$ avec le pas $h$, $5\cdot10^{-4}$ avec $\frac h2$. Ordre observé.}
+  \formule{p\approx\trou}
+  \juste{4}
+  \faux{2}{L'erreur serait divisée par $4$, pas par $16$.}
+  \faux{16}{C'est le rapport des erreurs ; l'ordre est son logarithme en base deux.}
+  \faux{3}{L'erreur serait divisée par $8$.}
+  \indice{Informatique/num_ordre}
+\end{exercice}
+\begin{exercice}{num-richardson}{3}{erreur}
+  \enonce{Extrapolation de Richardson, méthode d'ordre $2$, résultats $A(h)$ et $A(\frac h2)$.}
+  \juste{A\approx\frac{4\,A(h/2)-A(h)}{3}}
+  \faux{A\approx\frac{A(h/2)+A(h)}{2}}{Les deux erreurs ont le même signe : la moyenne est moins bonne que $A(h/2)$ seul.}
+  \faux{A\approx2\,A(h/2)-A(h)}{C'est la combinaison pour l'ordre $1$.}
+  \faux{A\approx\frac{4\,A(h)-A(h/2)}{3}}{Le poids le plus fort va au meilleur des deux, $A(h/2)$.}
+\end{exercice}
+\begin{exercice}{num-verifier}{3}{phrase}
+  \enonce{Une simulation donne un beau résultat. Quelle est la première preuve à demander ?}
+  \juste{Que le résultat ne change plus quand on raffine le maillage et le pas.}
+  \faux{Qu'elle ait tourné sans message d'erreur.}{Un calcul faux se termine très bien.}
+  \faux{Que la figure ait l'air physique.}{La diffusion numérique donne de très belles figures.}
+  \faux{Qu'elle soit écrite dans un langage rapide.}{La vitesse ne dit rien de la justesse.}
+\end{exercice}

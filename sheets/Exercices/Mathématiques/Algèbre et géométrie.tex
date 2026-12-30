@@ -1,0 +1,288 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Algèbre et géométrie}{Systèmes et matrices}{L1, L2}{}
+
+% ---------- niveau 1 : le cours
+\begin{exercice}{matrice-inverse-ordre-2}{1}{erreur}
+  \enonce{Inverse d'une matrice, avec $ad-bc\neq0$.}
+  \juste{\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}}
+  \faux{\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}a&-b\\ -c&d\end{pmatrix}}{Les deux termes de la diagonale doivent s'échanger : essayer avec $a=1$, $d=2$, $b=c=0$.}
+  \faux{\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&b\\ c&a\end{pmatrix}}{Les deux autres termes changent de signe : sinon, le produit n'est pas l'identité.}
+  \faux{\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=(ad-bc)\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}}{On divise par le déterminant : l'inverse de $2I$ est $\frac12I$.}
+\end{exercice}
+\begin{exercice}{matrice-regles-transposee}{1}{trou}
+  \enonce{Transposée d'un produit de matrices.}
+  \formule{{}^{t}(AB)=\trou}
+  \juste{{}^{t}\!B\,{}^{t}\!A}
+  \faux{{}^{t}\!A\,{}^{t}\!B}{L'ordre s'inverse. Avec $A$ de taille $2\times3$ et $B$ de taille $3\times4$, ce produit n'existe même pas.}
+  \faux{B\,A}{Les matrices elles-mêmes se transposent.}
+  \faux{{}^{t}(BA)}{Ce serait ${}^{t}\!A\,{}^{t}\!B$ : l'ordre reste celui de départ.}
+\end{exercice}
+\begin{exercice}{matrice-regles-inverse}{1}{ecriture}
+  \enonce{$A$ et $B$ carrées, inversibles, de même taille.}
+  \juste{(AB)^{-1}=B^{-1}A^{-1}}
+  \faux{(AB)^{-1}=A^{-1}B^{-1}}{On défait d'abord le dernier geste : chaussettes puis chaussures, chaussures puis chaussettes.}
+  \faux{(A+B)^{-1}=A^{-1}+B^{-1}}{Avec $A=B=I$ : $\frac12I$ à gauche, $2I$ à droite.}
+  \faux{(2A)^{-1}=2A^{-1}}{C'est $\frac12A^{-1}$.}
+\end{exercice}
+\begin{exercice}{determinant-regles}{1}{ecriture}
+  \enonce{$A$ et $B$ carrées de taille $n$, $\lambda$ un nombre.}
+  \juste{\det(\lambda A)=\lambda^n\det A}
+  \faux{\det(\lambda A)=\lambda\det A}{Chaque colonne est multipliée par $\lambda$, et il y en a $n$ : doubler un cube multiplie son volume par $8$.}
+  \faux{\det(A+B)=\det A+\det B}{Avec $A=B=I$ : $2^n$ à gauche, $2$ à droite.}
+  \faux{\det(\lambda A)=n\,\lambda\det A}{Avec $A=I$ et $n=2$, $\det(3I)=9$, pas $6$.}
+\end{exercice}
+\begin{exercice}{matrice-regles-produit-pieges}{1}{phrase}
+  \enonce{$A$ et $B$ sont deux matrices carrées. Quelle phrase est exacte ?}
+  \juste{$AB=0$ est possible sans que $A$ ni $B$ soit nulle.}
+  \faux{$AB=0$ entraîne $A=0$ ou $B=0$.}{Contre-exemple : projeter sur un axe, puis sur l'axe perpendiculaire.}
+  \faux{$AB=BA$ dès que $A$ et $B$ sont inversibles.}{Deux rotations de l'espace d'axes différents sont inversibles et ne commutent pas en général.}
+  \faux{$(A+B)^2=A^2+2AB+B^2$.}{C'est $A^2+AB+BA+B^2$ : il faut que $A$ et $B$ commutent.}
+\end{exercice}
+\begin{exercice}{systeme-nombre-de-solutions}{1}{phrase}
+  \enonce{Un système linéaire à coefficients réels, sans autre précision. Combien peut-il avoir de solutions ?}
+  \juste{Aucune, une seule, ou une infinité.}
+  \faux{Toujours une au moins.}{$x+y=1$ et $x+y=2$ : aucune.}
+  \faux{Autant que d'inconnues.}{Si deux solutions existent, toute la droite qui les joint en est faite.}
+  \faux{Deux au plus, comme une équation du second degré.}{Deux solutions en donnent aussitôt une infinité.}
+\end{exercice}
+\begin{exercice}{polynome-racines-coefficients}{1}{trou}
+  \enonce{$x_1$ et $x_2$ racines de $a\,x^2+b\,x+c$, $a\neq0$.}
+  \formule{x_1+x_2=\trou}
+  \juste{-\frac ba}
+  \faux{\frac ba}{Développer $a(x-x_1)(x-x_2)$ : le coefficient de $x$ est $-a(x_1+x_2)$.}
+  \faux{\frac ca}{C'est le produit des racines.}
+  \faux{-\frac{b}{2a}}{C'est leur milieu, l'abscisse du sommet.}
+  \indice{Mathématiques/polynome_somme_produit}
+\end{exercice}
+\begin{exercice}{polynome-multiplicite-derivees}{1}{phrase}
+  \enonce{$P$ est un polynôme non constant. À quoi reconnaît-on que $a$ est racine double exactement ?}
+  \juste{$P(a)=P'(a)=0$ et $P''(a)\neq0$.}
+  \faux{$P(a)=0$ et $P'(a)\neq0$.}{C'est une racine simple : la courbe traverse l'axe avec une pente.}
+  \faux{$P'(a)=0$ et $P''(a)\neq0$.}{C'est un extremum ; rien ne dit que $P(a)=0$.}
+  \faux{$P(a)=P'(a)=P''(a)=0$.}{La racine est alors au moins triple.}
+  \indice{Mathématiques/polynome_multiplicite}
+\end{exercice}
+\begin{exercice}{polynome-alembert-gauss}{1}{phrase}
+  \enonce{Quelle phrase est exacte, pour un polynôme de degré $n\geq1$ ?}
+  \juste{Il a exactement $n$ racines complexes, comptées avec leur multiplicité.}
+  \faux{Il a exactement $n$ racines réelles, comptées avec leur multiplicité.}{$X^2+1$ n'en a aucune.}
+  \faux{Il a $n$ racines complexes distinctes.}{$(X-1)^3$ n'en a qu'une, triple.}
+  \faux{Il a toujours une racine réelle.}{Vrai si $n$ est impair et les coefficients réels ; $X^2+1$ n'en a pas.}
+\end{exercice}
+\begin{exercice}{theoreme-du-rang}{1}{erreur}
+  \enonce{$f:E\to F$ linéaire, $E$ de dimension finie.}
+  \juste{\dim E=\dim\Ker f+\rg f}
+  \faux{\dim F=\dim\Ker f+\rg f}{Le noyau vit dans $E$, l'espace de départ. Avec $f=0$, le noyau est $E$ tout entier.}
+  \faux{\dim E=\dim\Ker f-\rg f}{Avec $f$ l'identité, on trouverait une dimension négative.}
+  \faux{\rg f=\dim E+\dim\Ker f}{Le rang ne dépasse jamais $\dim E$.}
+  \indice{Mathématiques/lineaire_noyau_image}
+\end{exercice}
+\begin{exercice}{application-lineaire-injective}{1}{phrase}
+  \enonce{$f$ est linéaire. Quand est-elle injective ?}
+  \juste{Quand son noyau ne contient que le vecteur nul.}
+  \faux{Quand son noyau est vide.}{Il ne l'est jamais : $f(0)=0$.}
+  \faux{Quand son image est l'espace d'arrivée.}{C'est la surjectivité.}
+  \faux{Quand elle n'est pas nulle.}{Une projection n'est pas nulle, et elle écrase tout un sous-espace.}
+\end{exercice}
+\begin{exercice}{reduction-valeur-propre}{1}{sens}
+  \enonce{$u$ est un vecteur propre de $f$ pour la valeur propre $-2$. Que fait $f$ à $u$ ?}
+  \juste{Elle le retourne et double sa longueur, sans quitter sa droite.}
+  \faux{Elle le fait tourner d'un angle droit.}{Un vecteur propre reste sur sa droite.}
+  \faux{Elle le divise par deux.}{La valeur propre est le facteur lui-même : $-2$.}
+  \faux{Elle l'annule.}{Ce serait la valeur propre $0$.}
+  \indice{Mathématiques/reduction_vecteur_propre}
+\end{exercice}
+\begin{exercice}{trigo-addition}{1}{erreur}
+  \enonce{Formule d'addition.}
+  \juste{\cos(a+b)=\cos a\cos b-\sin a\sin b}
+  \faux{\cos(a+b)=\cos a\cos b+\sin a\sin b}{C'est $\cos(a-b)$ : avec $a=b$, on trouverait $1$.}
+  \faux{\cos(a+b)=\sin a\cos b+\cos a\sin b}{C'est $\sin(a+b)$ : en $a=b=0$, il est nul.}
+  \faux{\cos(a+b)=\cos a+\cos b}{En $a=b=0$, on trouverait $2$.}
+\end{exercice}
+\begin{exercice}{plan-triangle-quelconque}{1}{erreur}
+  \enonce{Al-Kashi, dans un triangle de côtés $a$, $b$, $c$ ; $\hat A$ est l'angle opposé au côté $a$.}
+  \juste{a^2=b^2+c^2-2\,b\,c\cos\hat A}
+  \faux{a^2=b^2+c^2+2\,b\,c\cos\hat A}{Triangle aplati, $\hat A=0$ : on trouverait $a=b+c$ au lieu de $\abs{b-c}$.}
+  \faux{a^2=b^2+c^2-2\,b\,c\sin\hat A}{À angle droit, on doit retrouver Pythagore : c'est le cosinus qui s'annule.}
+  \faux{a^2=b^2+c^2-b\,c\cos\hat A}{Triangle aplati : $(b-c)^2$ demande un facteur $2$.}
+  \indice{Mathématiques/plan_triangle}
+\end{exercice}
+\begin{exercice}{espace-regles-produit-vectoriel}{1}{phrase}
+  \enonce{Quelle phrase est exacte, pour deux vecteurs de l'espace ?}
+  \juste{Leur produit vectoriel est nul si et seulement s'ils sont colinéaires.}
+  \faux{Leur produit vectoriel est nul si et seulement s'ils sont orthogonaux.}{C'est le produit scalaire qui s'annule alors ; le produit vectoriel, lui, est maximal.}
+  \faux{Leur produit vectoriel ne dépend pas de l'ordre.}{L'ordre inverse donne le vecteur opposé.}
+  \faux{Leur produit vectoriel est dans leur plan.}{Il est perpendiculaire aux deux.}
+  \indice{Mathématiques/espace_produit_vectoriel}
+\end{exercice}
+
+% ---------- niveau 2 : avec ses pièges
+\begin{exercice}{fraction-coefficients}{2}{trou}
+  \enonce{Pôle simple $a$ de $F=\frac PQ$ ; coefficient de $\frac{1}{X-a}$.}
+  \formule{\lambda=\frac{P(a)}{\trou}}
+  \juste{Q'(a)}
+  \faux{Q(a)}{$a$ est un pôle : $Q(a)=0$.}
+  \faux{P'(a)}{Avec $\frac{1}{X^2-1}$ en $a=1$, $P'(1)=0$, et le coefficient vaut $\frac12$.}
+  \faux{Q''(a)}{Avec $\frac{1}{X-a}$ lui-même, $Q''=0$, et le coefficient vaut $1$.}
+\end{exercice}
+\begin{exercice}{fraction-elements-simples}{2}{erreur}
+  \enonce{Décomposition en éléments simples.}
+  \juste{\frac{1}{X^2-1}=\frac12\left(\frac{1}{X-1}-\frac{1}{X+1}\right)}
+  \faux{\frac{1}{X^2-1}=\frac{1}{X-1}-\frac{1}{X+1}}{La différence vaut $\frac{2}{X^2-1}$ : il manque $\frac12$.}
+  \faux{\frac{1}{X^2-1}=\frac12\left(\frac{1}{X-1}+\frac{1}{X+1}\right)}{Cette somme vaut $\frac{X}{X^2-1}$ : impaire, alors que la fraction est paire.}
+  \faux{\frac{1}{X^2-1}=\frac12\left(\frac{1}{X+1}-\frac{1}{X-1}\right)}{En $X=0$, on trouve $1$ au lieu de $-1$.}
+\end{exercice}
+\begin{exercice}{technique-polynome-reste-puissance}{2}{trou}
+  \enonce{Reste de la division de $X^{100}$ par $X^2-1$.}
+  \formule{X^{100}=(X^2-1)\,Q+\trou}
+  \juste{1}
+  \faux{X}{En $X=-1$, $X^{100}$ vaut $1$, pas $-1$. C'est le reste de $X^{101}$.}
+  \faux{0}{$X=1$ annule $X^2-1$, mais pas $X^{100}$.}
+  \faux{X^{98}}{Le reste est de degré strictement inférieur à $2$.}
+\end{exercice}
+\begin{exercice}{dimension-relations}{2}{erreur}
+  \enonce{$F$ et $G$ sous-espaces d'un espace de dimension finie.}
+  \juste{\dim(F+G)=\dim F+\dim G-\dim(F\cap G)}
+  \faux{\dim(F+G)=\dim F+\dim G}{Vrai seulement si $F\cap G=\{0\}$. Deux plans de l'espace : $2+2-1=3$.}
+  \faux{\dim(F+G)=\dim F+\dim G+\dim(F\cap G)}{La partie commune est comptée deux fois : on la retire.}
+  \faux{\dim(F+G)=\max(\dim F,\dim G)}{Deux droites distinctes engendrent un plan.}
+  \indice{Mathématiques/lineaire_grassmann}
+\end{exercice}
+\begin{exercice}{changement-de-base}{2}{ecriture}
+  \enonce{$P$ matrice de passage de la base $\mathcal B$ à la base $\mathcal B'$ ; $X$ et $X'$ coordonnées d'un même vecteur, $A$ et $A'$ matrices d'un même endomorphisme.}
+  \juste{X=P\,X'}
+  \faux{X'=P\,X}{Les colonnes de $P$ sont les nouveaux vecteurs dans l'ancienne base : $P$ rend donc les anciennes coordonnées.}
+  \faux{X'={}^{t}\!P\,X}{Vrai seulement si $P$ est orthogonale, entre deux bases orthonormées.}
+  \faux{A'=P\,A\,P^{-1}}{C'est $A'=P^{-1}AP$ : partir de $X'$, passer à $X$, agir, revenir.}
+\end{exercice}
+\begin{exercice}{projecteur-caracterisation}{2}{phrase}
+  \enonce{$p$ est linéaire et vérifie $p\circ p=p$. Quelle phrase est exacte ?}
+  \juste{Ses valeurs propres ne peuvent être que $0$ et $1$.}
+  \faux{Ses valeurs propres ne peuvent être que $-1$ et $1$.}{C'est le cas d'une symétrie : $s\circ s=\id$.}
+  \faux{C'est une projection orthogonale.}{Pas forcément : on peut projeter en biais. Il faut en plus un noyau orthogonal à l'image.}
+  \faux{Elle est inversible.}{Seule l'identité l'est : sinon, elle écrase son noyau.}
+  \indice{Mathématiques/lineaire_projecteur}
+\end{exercice}
+\begin{exercice}{reduction-trace-determinant}{2}{trou}
+  \enonce{$A$ matrice réelle $2\times2$, de trace $5$ et de déterminant $6$. Ses valeurs propres.}
+  \formule{\Sp A=\trou}
+  \juste{\{2,\,3\}}
+  \faux{\{1,\,6\}}{Produit $6$, mais somme $7$.}
+  \faux{\{1,\,4\}}{Somme $5$, mais produit $4$.}
+  \faux{\{-2,\,-3\}}{Produit $6$, mais somme $-5$.}
+  \indice{Mathématiques/reduction_trace_determinant}
+\end{exercice}
+\begin{exercice}{reduction-diagonalisable-critere}{2}{phrase}
+  \enonce{$A$ est une matrice $n\times n$ qui a $n$ valeurs propres distinctes. Quelle phrase est exacte ?}
+  \juste{Elle est diagonalisable.}
+  \faux{Elle est inversible.}{$0$ peut être l'une d'elles.}
+  \faux{Elle est symétrique.}{Une matrice triangulaire à diagonale distincte convient, sans être symétrique.}
+  \faux{Et la réciproque est vraie : diagonalisable entraîne $n$ valeurs propres distinctes.}{L'identité est diagonale, avec une seule valeur propre.}
+\end{exercice}
+\begin{exercice}{reduction-symetrique-reelle}{2}{phrase}
+  \enonce{$S$ est une matrice symétrique réelle. Quelle phrase est exacte ?}
+  \juste{Elle se diagonalise dans une base orthonormée, avec des valeurs propres réelles.}
+  \faux{Ses valeurs propres sont positives.}{$-I$ est symétrique. Positives : seulement si la forme quadratique l'est.}
+  \faux{Ses valeurs propres ont pour module $1$.}{C'est le cas des matrices orthogonales.}
+  \faux{Ses valeurs propres sont toutes distinctes.}{L'identité est symétrique.}
+  \indice{Mathématiques/euclidien_axes_propres}
+\end{exercice}
+\begin{exercice}{projection-orthogonale}{2}{ecriture}
+  \enonce{$F$ de base orthonormée $(e_1,\dots,e_p)$, $p_F$ projection orthogonale sur $F$.}
+  \juste{\norme x^2=\norme{p_F(x)}^2+\norme{x-p_F(x)}^2}
+  \faux{\norme x=\norme{p_F(x)}+\norme{x-p_F(x)}}{Pythagore porte sur les carrés : $5\neq3+4$.}
+  \faux{\norme{p_F(x)}\geq\norme x}{Une ombre orthogonale n'est jamais plus longue que l'objet.}
+  \faux{p_F(x)=\sum_{i=1}^{p}\ps{x}{e_i}}{Il manque les vecteurs : la projection est $\sum\ps{x}{e_i}\,e_i$.}
+  \indice{Mathématiques/lineaire_projection_orthogonale}
+\end{exercice}
+\begin{exercice}{matrice-orthogonale-proprietes}{2}{phrase}
+  \enonce{$M$ est une matrice orthogonale réelle. Quelle phrase est exacte ?}
+  \juste{Elle conserve les longueurs, et $M^{-1}={}^{t}\!M$.}
+  \faux{Son déterminant vaut $1$.}{$1$ ou $-1$ : une réflexion a pour déterminant $-1$.}
+  \faux{C'est une rotation.}{Ou une réflexion, ou le produit des deux.}
+  \faux{Il suffit pour cela que $\det M=\pm1$.}{Un cisaillement a pour déterminant $1$ et déforme les longueurs.}
+\end{exercice}
+\begin{exercice}{trigo-puissances-linearisees}{2}{erreur}
+  \enonce{Linéarisation, $x$ réel.}
+  \juste{\sin^2x=\frac{1-\cos2x}{2}}
+  \faux{\sin^2x=\frac{1+\cos2x}{2}}{C'est $\cos^2x$ : en $x=0$, on trouverait $1$.}
+  \faux{\sin^2x=1-\cos2x}{En $x=\frac\pi2$, on trouverait $2$.}
+  \faux{\sin^2x=\frac{1-\sin2x}{2}}{En $x=0$, on trouverait $\frac12$.}
+\end{exercice}
+\begin{exercice}{trigo-amplitude-et-phase}{2}{trou}
+  \enonce{Amplitude d'une somme, $a$ et $b$ réels non nuls.}
+  \formule{a\cos x+b\sin x=\trou\;\cos(x-\varphi)}
+  \juste{\sqrt{a^2+b^2}}
+  \faux{a+b}{Les deux ondes sont en quadrature : elles n'atteignent pas leur maximum ensemble.}
+  \faux{a^2+b^2}{Homogénéité : l'amplitude a l'unité de $a$, pas de $a^2$.}
+  \faux{\sqrt{\abs{a^2-b^2}}}{Avec $a=b=1$, l'amplitude serait nulle.}
+\end{exercice}
+\begin{exercice}{espace-distance-point-plan}{2}{erreur}
+  \enonce{Distance du point $M_0(x_0,y_0,z_0)$ au plan $a\,x+b\,y+c\,z+d=0$.}
+  \juste{\frac{\abs{a\,x_0+b\,y_0+c\,z_0+d}}{\sqrt{a^2+b^2+c^2}}}
+  \faux{\frac{a\,x_0+b\,y_0+c\,z_0+d}{\sqrt{a^2+b^2+c^2}}}{Une distance est positive : sans valeur absolue, c'est une distance signée.}
+  \faux{\abs{a\,x_0+b\,y_0+c\,z_0+d}}{Multiplier l'équation du plan par $2$ doublerait la distance.}
+  \faux{\frac{\abs{a\,x_0+b\,y_0+c\,z_0}}{\sqrt{a^2+b^2+c^2}}}{Sans $d$, c'est la distance au plan parallèle qui passe par l'origine.}
+  \indice{Mathématiques/espace_distance_plan}
+\end{exercice}
+\begin{exercice}{plan-conique-foyer-directrice}{2}{mot}
+  \enonce{Quelle conique a une excentricité $e=1$ ?}
+  \juste{La parabole}
+  \faux{Le cercle}{Son excentricité est nulle.}
+  \faux{L'ellipse}{$0<e<1$.}
+  \faux{L'hyperbole}{$e>1$.}
+\end{exercice}
+
+% ---------- niveau 3 : expert
+\begin{exercice}{reduction-cayley-hamilton}{3}{erreur}
+  \enonce{Cayley-Hamilton, $A$ matrice $2\times2$.}
+  \juste{A^2-\tr(A)\,A+\det(A)\,I=0}
+  \faux{A^2+\tr(A)\,A+\det(A)\,I=0}{Avec $A=I$ : $1+2+1\neq0$.}
+  \faux{A^2-\det(A)\,A+\tr(A)\,I=0}{Trace et déterminant sont échangés : avec $A=2I$, $4-8+4=0$ tombe juste par hasard ; avec $A=I$, $1-1+2\neq0$.}
+  \faux{A^2-\tr(A)\,A-\det(A)\,I=0}{Avec $A=I$ : $1-2-1\neq0$.}
+\end{exercice}
+\begin{exercice}{reduction-exponentielle}{3}{trou}
+  \enonce{Exponentielle d'une matrice carrée.}
+  \formule{\det\left(\e^A\right)=\trou}
+  \juste{\e^{\tr A}}
+  \faux{\e^{\det A}}{Avec $A=I$ en taille $2$ : $\e^2$, et non $\e$.}
+  \faux{\det(A)\,\e}{Avec $A=0$, $\e^A=I$ a pour déterminant $1$, pas $0$.}
+  \faux{\tr\left(\e^A\right)}{Avec $A=0$ en taille $2$ : $1$, et non $2$.}
+\end{exercice}
+\begin{exercice}{reduction-exponentielle}{3}{phrase}
+  \enonce{$A$ et $B$ sont deux matrices carrées quelconques. Quelle phrase est exacte ?}
+  \juste{$\e^{A}$ est toujours inversible, d'inverse $\e^{-A}$.}
+  \faux{$\e^{A+B}=\e^A\,\e^B$ toujours.}{Il faut en général que $A$ et $B$ commutent. C'est ce défaut qui donne l'erreur des pas fractionnés.}
+  \faux{$\e^{A}$ s'obtient en prenant l'exponentielle de chaque coefficient.}{Vrai seulement pour une matrice diagonale, et sur sa diagonale.}
+  \faux{$\e^{A}$ n'est définie que si $A$ est diagonalisable.}{La série converge toujours.}
+\end{exercice}
+\begin{exercice}{factorisation-valeurs-singulieres}{3}{sens}
+  \enonce{$A$, carrée et inversible, a pour valeurs singulières $\sigma_1\geq\dots\geq\sigma_n$. Que devient la sphère unité par $A$ ?}
+  \juste{Un ellipsoïde, dont les demi-axes ont pour longueurs les $\sigma_i$.}
+  \faux{Une sphère de rayon $\sigma_1$.}{Toutes les directions ne sont pas étirées de la même façon : $\sigma_1$ n'est que le plus grand demi-axe.}
+  \faux{Un ellipsoïde, dont les demi-axes ont pour longueurs les valeurs propres de $A$.}{Vrai, en valeur absolue, pour une matrice symétrique ; une rotation, elle, peut n'avoir aucune valeur propre réelle.}
+  \faux{Un ellipsoïde, dont les demi-axes ont pour longueurs les $\sigma_i^2$.}{Les $\sigma_i^2$ sont les valeurs propres de ${}^{t}\!A\,A$, pas les longueurs.}
+\end{exercice}
+\begin{exercice}{determinant-vandermonde}{3}{phrase}
+  \enonce{Matrice de Vandermonde construite sur $x_1,\dots,x_n$. Quand est-elle inversible ?}
+  \juste{Quand les $x_i$ sont deux à deux distincts.}
+  \faux{Quand aucun $x_i$ n'est nul.}{Avec $0$ et $1$, le déterminant vaut $1$.}
+  \faux{Quand la somme des $x_i$ n'est pas nulle.}{Avec $-1$ et $1$, le déterminant vaut $2$.}
+  \faux{Toujours.}{Deux $x_i$ égaux font deux lignes égales.}
+\end{exercice}
+\begin{exercice}{matrice-ata}{3}{phrase}
+  \enonce{$A$ est une matrice réelle $n\times p$ quelconque. Que sait-on de ${}^{t}\!A\,A$ ?}
+  \juste{Elle est symétrique, et ses valeurs propres sont positives ou nulles.}
+  \faux{Elle est toujours inversible.}{Seulement si les colonnes de $A$ sont libres.}
+  \faux{Elle est égale à $A\,{}^{t}\!A$.}{Les tailles diffèrent déjà : $p\times p$ et $n\times n$.}
+  \faux{Son rang est le carré de celui de $A$.}{Même rang que $A$. C'est le conditionnement qui s'élève au carré.}
+\end{exercice}
+\begin{exercice}{rotation-composition}{3}{phrase}
+  \enonce{Deux rotations de l'espace, d'axes différents passant par l'origine, l'une après l'autre. Quelle phrase est exacte ?}
+  \juste{C'est encore une rotation, mais l'ordre change en général le résultat.}
+  \faux{C'est une rotation dont l'angle est la somme des deux.}{Vrai seulement autour du même axe.}
+  \faux{C'est en général une rotation suivie d'une translation.}{L'origine reste fixe : pas de translation.}
+  \faux{L'ordre ne compte pas, comme dans le plan.}{Tourner un livre d'un quart de tour autour de deux axes, dans les deux ordres : deux positions.}
+  \indice{Mathématiques/euclidien_rotations_non_commutent}
+\end{exercice}

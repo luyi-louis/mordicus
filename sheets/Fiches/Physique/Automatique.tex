@@ -2,7 +2,7 @@
 
 \Rubrique{Boucle fermée et schéma-blocs}
 
-\begin{fiche}{auto-boucle-fermee}{Boucle fermée, formule de Black}
+\begin{fiche}[cote]{auto-boucle-fermee}{Boucle fermée, formule de Black}
   \nature{formule}
   \colonnes{Transfert}{Expression}{Ce qu'on veut}
   \ligne{Boucle ouverte}{}{H_{BO}=C\,G\,B}{grand gain aux basses fréquences}
@@ -70,7 +70,7 @@
 
 \Rubrique{Réponses du premier et du second ordre}
 
-\begin{fiche}{auto-premier-ordre}{Premier ordre : échelon et rampe}
+\begin{fiche}[cote]{auto-premier-ordre}{Premier ordre : échelon et rampe}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Fonction de transfert}{}{H(p)=\frac{K}{1+\tau p}}{pôle $-\frac1\tau$}
@@ -87,7 +87,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-second-ordre}{Second ordre : réponse à un échelon}
+\begin{fiche}[cote]{auto-second-ordre}{Second ordre : réponse à un échelon}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Condition}
   \ligne{Fonction de transfert}{}{H(p)=\frac{K}{1+\dfrac{2\xi}{\omega_0}\,p+\dfrac{p^2}{\omega_0^2}}}{}
@@ -186,7 +186,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-identifier}{Trouver un modèle sur un essai}
+\begin{fiche}[cote]{auto-identifier}{Trouver un modèle sur un essai}
   \nature{méthode}
   \texte{Appliquer un échelon $\Delta e$ autour du point de fonctionnement. Le gain d'abord : $K=\frac{\Delta s}{\Delta e}$, en régime établi. Puis, selon l'allure :}
   \colonnes{Allure}{À calculer}{À mesurer}
@@ -204,7 +204,7 @@
 
 \Rubrique{Stabilité}
 
-\begin{fiche}{auto-marges}{Marges de stabilité}
+\begin{fiche}[cote]{auto-marges}{Marges de stabilité}
   \nature{formule}
   \colonnes{Marge}{Expression}{Valeur visée}
   \ligne{De phase}{}{M_\varphi=180^\circ+\arg H_{BO}(\jj\omega_{0\mathrm{dB}})}{$45^\circ$ à $60^\circ$}
@@ -390,7 +390,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-revers}{Critère du revers}
+\begin{fiche}[cote]{auto-revers}{Critère du revers}
   \nature{théorème}
   \texte{La boucle fermée est stable si, en parcourant le lieu de $H_{BO}(\jj\omega)$ dans le sens des $\omega$ croissants, on laisse le point $-1$ :}
   \colonnes{Lieu}{Point critique}{Côté}
@@ -493,7 +493,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-rapidite}{Rapidité et bande passante}
+\begin{fiche}[cote]{auto-rapidite}{Rapidité et bande passante}
   \nature{formule}
   \colonnes{Lien}{Relation}{Domaine}
   \ligne{Temps de réponse}{}{t_{5\%}\approx\frac{3}{\omega_{0\mathrm{dB}}}}{le $3$ va de $1{,}9$ à $4{,}2$ pour $\xi\geq0{,}5$}
@@ -507,7 +507,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-sensibilite}{Fonctions de sensibilité}
+\begin{fiche}[cote]{auto-sensibilite}{Fonctions de sensibilité}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{Remarque}
@@ -547,7 +547,7 @@
 
 \Rubrique{Correcteurs}
 
-\begin{fiche}{auto-correcteurs}{Correcteurs P, PI, PD, PID}
+\begin{fiche}[cote]{auto-correcteurs}{Correcteurs P, PI, PD, PID}
   \nature{formule}
   \colonnes{Correcteur}{$C(p)$}{Effet}
   \ligne{P}{}{K_p}{réduit l'erreur, sans l'annuler en classe $0$}
@@ -565,7 +565,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-avance-phase}{Correcteur à avance de phase}
+\begin{fiche}[cote]{auto-avance-phase}{Correcteur à avance de phase}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Fonction de transfert}{}{C(p)=K_c\,\frac{1+a\,T\,p}{1+T\,p}}{$a>1$}
@@ -840,7 +840,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-kalman}{Filtre de Kalman}
+\begin{fiche}[cote]{auto-kalman}{Filtre de Kalman}
   \nature{formule}
   \niveau{M}
   \texte{L'observateur dont le gain est recalculé à chaque mesure, selon les bruits :}
@@ -931,7 +931,7 @@
 
 \Rubrique{Systèmes échantillonnés}
 
-\begin{fiche}{auto-bloqueur}{Procédé vu du calculateur}
+\begin{fiche}[cote]{auto-bloqueur}{Procédé vu du calculateur}
   \nature{formule}
   \niveau{L3}
   \texte{La commande est maintenue entre deux instants $nT_e$ (bloqueur d'ordre zéro) :}
@@ -951,7 +951,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{auto-boucle-numerique}{Boucle numérique}
+\begin{fiche}[cote]{auto-boucle-numerique}{Boucle numérique}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{Remarque}

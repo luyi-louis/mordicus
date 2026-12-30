@@ -1,0 +1,17 @@
+% Condition de Courant : ce que lit le schéma, d'où vient l'onde
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-computing-sheets.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[black!45] (-1.90,0.00) circle (1.3pt); \fill[black!45] (-1.90,0.80) circle (1.3pt); \fill[black!45] (-1.90,1.60) circle (1.3pt); \fill[black!45] (-0.95,0.00) circle (1.3pt); \fill[black!45] (-0.95,0.80) circle (1.3pt); \fill[black!45] (-0.95,1.60) circle (1.3pt); \fill[black!45] (0.00,0.00) circle (1.3pt); \fill[black!45] (0.00,0.80) circle (1.3pt); \fill[black!45] (0.00,1.60) circle (1.3pt); \fill[black!45] (0.95,0.00) circle (1.3pt); \fill[black!45] (0.95,0.80) circle (1.3pt); \fill[black!45] (0.95,1.60) circle (1.3pt); \fill[black!45] (1.90,0.00) circle (1.3pt); \fill[black!45] (1.90,0.80) circle (1.3pt); \fill[black!45] (1.90,1.60) circle (1.3pt);
+  \fill[dzMatiere, opacity=.6] (0.0,1.6) -- (-1.900,0) -- (1.900,0) -- cycle;
+  \fill[dzUn] (-1.90,0.00) circle (2.4pt); \fill[dzUn] (-0.95,0.00) circle (2.4pt); \fill[dzUn] (0.00,0.00) circle (2.4pt); \fill[dzUn] (0.95,0.00) circle (2.4pt); \fill[dzUn] (1.90,0.00) circle (2.4pt); \fill[dzUn] (-0.95,0.80) circle (2.4pt); \fill[dzUn] (0.00,0.80) circle (2.4pt); \fill[dzUn] (0.95,0.80) circle (2.4pt); \fill[dzUn] (0.00,1.60) circle (2.4pt);
+  \draw[very thick, dzDeux, dash pattern=on 5pt off 2.6pt] (0.0,1.6) -- (-1.140,0.000) (0.0,1.6) -- (1.140,0.000);
+  \node[font=\small\bfseries] at (0.0,2.25) {\strut $C=0{,}6$ : stable};
+  \fill[black!45] (4.10,0.00) circle (1.3pt); \fill[black!45] (4.10,0.80) circle (1.3pt); \fill[black!45] (4.10,1.60) circle (1.3pt); \fill[black!45] (5.05,0.00) circle (1.3pt); \fill[black!45] (5.05,0.80) circle (1.3pt); \fill[black!45] (5.05,1.60) circle (1.3pt); \fill[black!45] (6.00,0.00) circle (1.3pt); \fill[black!45] (6.00,0.80) circle (1.3pt); \fill[black!45] (6.00,1.60) circle (1.3pt); \fill[black!45] (6.95,0.00) circle (1.3pt); \fill[black!45] (6.95,0.80) circle (1.3pt); \fill[black!45] (6.95,1.60) circle (1.3pt); \fill[black!45] (7.90,0.00) circle (1.3pt); \fill[black!45] (7.90,0.80) circle (1.3pt); \fill[black!45] (7.90,1.60) circle (1.3pt);
+  \fill[dzMatiere, opacity=.6] (6.0,1.6) -- (4.100,0) -- (7.900,0) -- cycle;
+  \fill[dzUn] (4.10,0.00) circle (2.4pt); \fill[dzUn] (5.05,0.00) circle (2.4pt); \fill[dzUn] (6.00,0.00) circle (2.4pt); \fill[dzUn] (6.95,0.00) circle (2.4pt); \fill[dzUn] (7.90,0.00) circle (2.4pt); \fill[dzUn] (5.05,0.80) circle (2.4pt); \fill[dzUn] (6.00,0.80) circle (2.4pt); \fill[dzUn] (6.95,0.80) circle (2.4pt); \fill[dzUn] (6.00,1.60) circle (2.4pt);
+  \draw[very thick, dzDeux, dash pattern=on 5pt off 2.6pt] (6.0,1.6) -- (3.578,0.325) (6.0,1.6) -- (8.422,0.325);
+  \node[font=\small\bfseries] at (6.0,2.25) {\strut $C=1{,}6$ : instable};
+  \draw[axe] (-3.0,-.35) -- (-2.2,-.35) node[right] {$x$}; \draw[axe] (-3.0,-.35) -- (-3.0,.45) node[left] {$t$};
+  \fill[dzUn] (.2,-.75) circle (2.4pt); \node[right, font=\footnotesize] at (.3,-.75) {\strut points lus par le schéma}; \draw[very thick, dzDeux, dash pattern=on 5pt off 2.6pt] (4.6,-.75) -- (5.3,-.75); \node[right, font=\footnotesize] at (5.35,-.75) {\strut d'où vient l'onde};
+\end{tikzpicture}

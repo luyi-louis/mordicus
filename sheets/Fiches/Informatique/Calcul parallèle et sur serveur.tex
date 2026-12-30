@@ -1,0 +1,158 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Calcul scientifique}{Calcul parallèle et sur serveur}
+
+\Rubrique{Ce que l'on peut gagner}
+
+\begin{fiche}{par-amdahl}{Loi d'Amdahl}
+  \nature{loi}
+  \formule{S(N)=\frac{1}{(1-p)+\dfrac pN}\qquad S(N)<\frac{1}{1-p}}
+  \texte{La partie qui ne se partage pas fixe le plafond. $5\,\%$ de séquentiel : jamais plus de vingt fois plus vite, même avec un million de cœurs.}
+  \condition{taille du problème fixée.}
+  \avec{$S$ accélération, $p$ part du temps qui se partage, $N$ nombre de cœurs.}
+  \dessin{Informatique/par_amdahl}
+  \voir{par-gustafson, par-efficacite, arch-optimiser}
+  \motscles{Amdahl, accélération, speed-up, partie séquentielle, scalabilité forte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{par-gustafson}{Loi de Gustafson}
+  \nature{loi}
+  \formule{S(N)=(1-p)+p\,N}
+  \texte{Avec plus de cœurs, on ne calcule pas plus vite : on calcule plus gros, dans le même temps. La partie séquentielle, elle, ne grossit pas.}
+  \condition{temps de calcul fixé, taille du problème qui croît avec $N$.}
+  \avec{$p$ part du temps qui se partage, mesurée sur la machine parallèle.}
+  \voir{par-amdahl, par-efficacite}
+  \motscles{Gustafson, scalabilité faible, weak scaling}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{par-efficacite}{Accélération et efficacité}
+  \nature{formule}
+  \formule{S(N)=\frac{T_1}{T_N}\qquad E(N)=\frac{S(N)}{N}}
+  \texte{$T_1$ : le meilleur programme à un cœur, pas le programme parallèle lancé sur un seul. $E>1$ arrive : des morceaux plus petits tiennent dans le cache.}
+  \texte{Temps facturé : $N\,T_N$ heures de cœur. Deux fois plus de cœurs pour $1{,}2$ fois plus vite coûte $1{,}7$ fois plus.}
+  \voir{par-amdahl, serv-ordonnanceur}
+  \motscles{efficacité parallèle, heures cœur, speed-up}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{par-communication}{Le prix des échanges}
+  \nature{formule}
+  \niveau{M}
+  \formule{t=\alpha+\frac{L}{B}}
+  \texte{Un seul gros message vaut mieux que mille petits. Domaine découpé en cubes : le calcul croît comme le volume, les échanges comme la surface.}
+  \formule{\frac{\text{échanges}}{\text{calcul}}\propto\frac1a}
+  \texte{D'où : de gros morceaux, et des formes compactes.}
+  \avec{$\alpha$ latence, de l'ordre de $1\ \mu\mathrm s$ entre deux machines d'un centre de calcul ; $L$ taille du message, $B$ débit ; $a$ côté d'un cube.}
+  \voir{par-memoires, par-amdahl}
+  \motscles{latence, bande passante, halo, décomposition de domaine, MPI}
+  \ajout
+\end{fiche}
+
+\Rubrique{Partager le travail}
+
+\begin{fiche}{par-memoires}{Mémoire partagée, mémoire distribuée}
+  \nature{définition}
+  \colonnes{Modèle}{Où sont les données}{Outil, limite}
+  \ligne{Partagée}{}{\text{une seule mémoire}}{OpenMP, fils ; une seule machine}
+  \ligne{Distribuée}{}{\text{chacun la sienne}}{MPI, messages ; des milliers de machines}
+  \ligne{Les deux}{}{\text{fils dans chaque machine}}{messages entre elles ; les grands calculs}
+  \ligne{Carte graphique}{}{\text{sa propre mémoire}}{CUDA ; il faut y copier les données}
+  \voir{par-gpu, sys-processus, par-communication}
+  \motscles{OpenMP, MPI, thread, nœud, cluster}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{par-course}{Situation de compétition, interblocage}
+  \nature{définition}
+  \texte{\textbf{Compétition} : deux fils lisent $5$, ajoutent $1$, écrivent $6$ ; il fallait $7$. Le résultat dépend de l'ordre d'arrivée : juste presque toujours, faux parfois.}
+  \texte{\textbf{Interblocage} : chacun tient ce que l'autre attend. Remède : prendre les verrous toujours dans le même ordre.}
+  \texte{\textbf{Mieux} : ne rien partager. Chaque fil calcule sa somme, on réunit à la fin.}
+  \voir{sys-processus, lang-rust, par-somme}
+  \motscles{race condition, verrou, mutex, deadlock, atomique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{par-somme}{Une somme parallèle change les derniers chiffres}
+  \nature{propriété}
+  \texte{L'addition en virgule flottante n'est pas associative. Découpée autrement, ou dans un ordre qui varie, la même somme donne un autre arrondi : ce n'est pas une faute.}
+  \texte{Si l'écart dépasse largement $n\,\varepsilon$ fois la somme des valeurs absolues, chercher une vraie faute.}
+  \avec{$n$ termes, $\varepsilon$ précision du format.}
+  \voir{num-arrondi, arch-reproductible, par-course}
+  \motscles{réduction, reproductibilité, non déterministe, arrondi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{par-gpu}{Processeur ou carte graphique}
+  \nature{définition}
+  \colonnes{Matériel}{Points forts}{Points faibles}
+  \ligne{Processeur (CPU)}{}{\text{quelques cœurs rapides}}{débit de mémoire limité}
+  \ligne{Carte graphique (GPU)}{}{\text{des milliers d'unités simples}}{toutes font la même chose ; mémoire petite ; copie coûteuse}
+  \texte{Gagnent beaucoup : algèbre linéaire dense, FFT, images, grilles régulières. Gagnent peu : code plein de tests, petits tableaux, allers et retours fréquents.}
+  \texte{Une carte de jeu calcule bien plus lentement en double précision qu'en simple.}
+  \voir{sys-puissance, par-memoires, num-flottants}
+  \motscles{GPU, CUDA, carte graphique, simple précision, parallélisme de données}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{par-decouper}{Comment découper un calcul}
+  \nature{méthode}
+  \colonnes{Découpage}{Exemple}{Difficulté}
+  \ligne{Cas indépendants}{}{\text{cent valeurs d'un paramètre}}{aucune : à faire en premier, toujours}
+  \ligne{Domaine}{}{\text{une grille en blocs}}{échanger les bords à chaque pas}
+  \ligne{Tâches}{}{\text{des étapes qui se suivent}}{la plus lente fixe le rythme}
+  \texte{Morceaux de durée inégale : une file où chacun prend le suivant, plutôt qu'un partage fixé d'avance.}
+  \dessin{Informatique/par_domaine}
+  \voir{par-amdahl, serv-ordonnanceur, sim-cfl}
+  \motscles{équilibrage de charge, décomposition, étude paramétrique, tâches}
+  \ajout
+\end{fiche}
+
+\Rubrique{Calculer sur un serveur}
+
+\begin{fiche}{serv-ordonnanceur}{Centre de calcul : soumettre, attendre, récupérer}
+  \nature{méthode}
+  \texte{On se connecte à une machine d'accueil : on y prépare, on n'y calcule pas. On décrit le travail : cœurs, mémoire, durée. L'ordonnanceur (Slurm, par exemple) le lance quand la place se libère.}
+  \texte{Durée demandée trop courte : travail tué. Trop longue : attente plus longue. D'abord un petit cas, pour mesurer ; ensuite une marge de $20$ à $50\,\%$.}
+  \texte{Cent cas d'un même calcul : un seul travail numéroté de $1$ à $100$, pas cent soumissions.}
+  \voir{serv-reprise, par-efficacite, par-decouper}
+  \motscles{Slurm, cluster, file d'attente, supercalculateur, job, ssh}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serv-reprise}{Points de reprise}
+  \nature{méthode}
+  \niveau{M}
+  \texte{Un calcul long écrit son état à intervalles réguliers, et sait repartir de là. Écrire dans un fichier provisoire, puis le renommer : une coupure au mauvais moment laisse l'ancien intact.}
+  \formule{\tau\approx\sqrt{2\,\delta\,M}}
+  \texte{Exemple : $\delta=1$ min, une panne tous les $10$ jours ($M=14\,400$ min) : toutes les trois heures environ.}
+  \avec{$\tau$ intervalle qui perd le moins de temps (Young), $\delta$ durée d'une écriture, $M\gg\delta$ temps moyen entre deux pannes.}
+  \voir{serv-ordonnanceur, arch-reproductible}
+  \motscles{checkpoint, sauvegarde, panne, Young, reprise}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serv-distance}{Où calculer : ici, au centre de calcul, chez un hébergeur}
+  \nature{méthode}
+  \colonnes{Lieu}{Pour}{Contre}
+  \ligne{Son ordinateur}{}{\text{mise au point, petits cas}}{mémoire, chaleur}
+  \ligne{Centre de calcul}{}{\text{gros calculs, réseau rapide}}{file d'attente, règles communes}
+  \ligne{Hébergeur (cloud)}{}{\text{tout de suite, à la demande}}{payé à l'heure, même oublié allumé}
+  \texte{Déplacer les données prend du temps : $1\ \mathrm{To}$ à $100\ \mathrm{Mbit/s}$, vingt-deux heures. Calculer là où elles sont, ne rapporter que le résultat. Données confidentielles : savoir d'abord où elles ont le droit d'aller.}
+  \voir{sys-octets, serv-ordonnanceur, serv-conteneur}
+  \motscles{cloud, serveur, transfert, coût, données}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serv-conteneur}{Machine virtuelle, conteneur}
+  \nature{définition}
+  \colonnes{Façon}{Ce que l'on emporte}{Poids}
+  \ligne{Environnement de paquets}{}{\text{les bibliothèques}}{léger ; dépend du système d'accueil}
+  \ligne{Conteneur}{}{\text{le système, sans son noyau}}{des centaines de Mo ; démarre en une seconde}
+  \ligne{Machine virtuelle}{}{\text{un ordinateur entier}}{des Go ; démarre en une minute ; mieux isolée}
+  \texte{But : que le calcul tourne au serveur comme il tourne ici.}
+  \voir{arch-reproductible, serv-distance}
+  \motscles{Docker, Singularity, conteneur, virtualisation, environnement}
+  \ajout
+\end{fiche}

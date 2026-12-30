@@ -1,0 +1,155 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Calcul scientifique}{Intégrer, dériver, résoudre}
+
+\Rubrique{Intégrer}
+
+\begin{fiche}[cote]{num-rectangles}{Rectangles à gauche, à droite, au milieu}
+  \nature{formule}
+  \colonnes{Méthode}{Valeur approchée}{Erreur}
+  \ligne{À gauche}{}{h\sum_{k=0}^{n-1}f(x_k)}{en $h$ : ordre $1$}
+  \ligne{À droite}{}{h\sum_{k=1}^{n}f(x_k)}{en $h$ : ordre $1$}
+  \ligne{Au milieu}{}{h\sum_{k=0}^{n-1}f\left(\frac{x_k+x_{k+1}}{2}\right)}{en $h^2$ : ordre $2$}
+  \ligne{Trapèzes}{}{\text{moyenne de gauche et droite}}{en $h^2$, deux fois plus grande que le milieu, de signe contraire}
+  \texte{$f$ croissante : la gauche est trop petite, la droite trop grande. Le milieu gagne un ordre pour le même prix.}
+  \avec{$h=\frac{b-a}{n}$, $x_k=a+k\,h$.}
+  \dessin{Informatique/num_rectangles}
+  \voir{integrale-methodes-numeriques, integrale-somme-riemann, num-integration-choix}
+  \motscles{méthode des rectangles, somme de Riemann, quadrature, point milieu, trapèze}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-richardson}{Extrapolation de Richardson}
+  \nature{formule}
+  \formule{A\approx\frac{2^{p}\,A_{h/2}-A_{h}}{2^{p}-1}}
+  \texte{Deux calculs, avec le pas $h$ puis $\frac h2$ : la combinaison efface le premier terme de l'erreur. Trapèzes, $p=2$ :}
+  \formule{\frac{4\,T_{h/2}-T_h}{3}=\text{Simpson}}
+  \texte{La différence $A_{h/2}-A_h$ donne aussi une estimation de l'erreur, gratuite. Répété : méthode de Romberg.}
+  \condition{erreur de la forme $C\,h^p$, donc $f$ assez régulière.}
+  \avec{$p$ ordre de la méthode.}
+  \voir{integrale-methodes-numeriques, num-ordre}
+  \motscles{Romberg, extrapolation, estimation d'erreur, accélération}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-monte-carlo}{Intégrer par tirage au sort : Monte-Carlo}
+  \nature{formule}
+  \formule{\int_{V}f\,\dd V\approx V\,\frac1N\sum_{i=1}^{N}f(X_i)\qquad\text{erreur}\approx\frac{V\,\sigma_f}{\sqrt N}}
+  \texte{Un chiffre de plus coûte cent fois plus de tirages. Mais l'erreur ne dépend pas de la dimension $d$ ; une grille de trapèzes, elle, donne $N^{-2/d}$ : au-delà de $d=4$, le hasard l'emporte.}
+  \avec{$X_i$ points tirés uniformément dans $V$ ; $\sigma_f$ écart-type de $f$ sur $V$.}
+  \voir{loi-grands-nombres, theoreme-central-limite, technique-variable-simulation}
+  \motscles{Monte-Carlo, tirage aléatoire, grande dimension, estimation, hasard}
+  \ajout
+\end{fiche}
+
+\Rubrique{Dériver}
+
+\begin{fiche}{num-differences-finies}{Dériver par différences finies}
+  \nature{formule}
+  \colonnes{Dérivée}{Approximation}{Ordre}
+  \ligne{Première, avancée}{}{f'(x)\approx\frac{f(x+h)-f(x)}{h}}{$1$ ; écart $\approx\frac h2\,f''$}
+  \ligne{Première, centrée}{}{f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}}{$2$ ; écart $\approx\frac{h^2}{6}\,f'''$}
+  \ligne{Seconde, centrée}{}{f''(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2}}{$2$ ; écart $\approx\frac{h^2}{12}\,f^{(4)}$}
+  \ligne{Première, au bord}{}{f'(x)\approx\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}}{$2$, avec des points d'un seul côté}
+  \dessin{Informatique/num_differences}
+  \voir{dl-usuels, taylor-lagrange, num-pas-optimal, edp-schemas}
+  \motscles{différences finies, dérivée numérique, centrée, décentrée, stencil}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{num-pas-optimal}{Un pas trop petit est aussi mauvais}
+  \nature{formule}
+  \formule{E(h)\approx\underbrace{C\,h^{p}}_{\text{troncature}}+\underbrace{\frac{\varepsilon\,\abs f}{h}}_{\text{arrondi}}}
+  \colonnes{Dérivée première}{Meilleur pas, puis erreur}{}
+  \ligne{Avancée}{}{h\sim\sqrt\varepsilon\approx10^{-8}\qquad10^{-8}}{}
+  \ligne{Centrée}{}{h\sim\varepsilon^{1/3}\approx10^{-5}\qquad10^{-11}}{}
+  \texte{En dessous, on soustrait deux nombres presque égaux. Avec des mesures, $\varepsilon$ est le bruit, bien plus grand : lisser avant de dériver.}
+  \condition{double précision ; $f$ et ses dérivées de l'ordre de $1$.}
+  \dessin{Informatique/num_pas_optimal}
+  \voir{num-differences-finies, num-annulation, num-ordre}
+  \motscles{pas optimal, erreur d'arrondi, troncature, dérivation numérique, bruit}
+  \ajout
+\end{fiche}
+
+\Rubrique{Résoudre}
+
+\begin{fiche}{num-secante}{Méthode de la sécante}
+  \nature{formule}
+  \formule{x_{n+1}=x_n-f(x_n)\,\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}}
+  \texte{Newton sans dérivée : la tangente devient la corde des deux derniers points. Ordre $\frac{1+\sqrt5}{2}\approx1{,}62$ : une seule évaluation de $f$ par pas.}
+  \condition{$f(\alpha)=0$, $f'(\alpha)\neq0$, départs assez près de $\alpha$.}
+  \voir{derivation-newton, continuite-dichotomie, num-choisir-racine}
+  \motscles{sécante, racine d'une fonction, nombre d'or, sans dérivée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-cout-systemes}{Résoudre $AX=B$ : ce que cela coûte}
+  \nature{formule}
+  \colonnes{Méthode}{Opérations}{Quand}
+  \ligne{Pivot de Gauss, LU}{}{\frac23\,n^3}{cas général ; ensuite $2n^2$ par second membre}
+  \ligne{Cholesky}{}{\frac13\,n^3}{$A$ symétrique définie positive}
+  \ligne{QR}{}{2mn^2-\frac23\,n^3}{moindres carrés, $A$ de taille $m\times n$}
+  \ligne{Tridiagonale (Thomas)}{}{8\,n}{un système par pas, schémas implicites à une dimension}
+  \ligne{Gradient conjugué}{}{\sim\sqrt\kappa\ \text{itérations}}{$A$ creuse, symétrique définie positive}
+  \texte{On ne calcule jamais $A^{-1}$ pour résoudre un système : trois fois plus cher, et moins précis. Formules de Cramer : seulement pour $n\leq3$.}
+  \avec{$n$ inconnues ; additions et multiplications comptées ensemble.}
+  \voir{systeme-pivot-de-gauss, factorisation-tableau, num-conditionnement, num-matrice-creuse}
+  \motscles{LU, Cholesky, Thomas, gradient conjugué, coût, système linéaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Choisir}
+
+\begin{fiche}{num-integration-choix}{Quelle méthode d'intégration}
+  \nature{méthode}
+  \colonnes{Situation}{Méthode}{Pourquoi}
+  \ligne{Points de mesure imposés}{}{\text{trapèzes}}{ni pas ni positions à choisir}
+  \ligne{Fonction lisse, segment}{}{\text{Gauss}}{l'erreur s'effondre avec $n$}
+  \ligne{Fonction périodique, une période}{}{\text{trapèzes}}{les erreurs des bords se compensent : imbattable}
+  \ligne{Un pic étroit}{}{\text{pas adaptatif}}{les points vont là où $f$ varie}
+  \ligne{Discontinuité connue}{}{\text{couper là}}{sinon, tout ordre élevé retombe à $1$}
+  \ligne{Beaucoup de dimensions}{}{\text{Monte-Carlo}}{l'erreur ne dépend pas de la dimension}
+  \voir{num-rectangles, quadrature-gauss, num-monte-carlo, integrale-methodes-numeriques}
+  \motscles{quadrature, intégration numérique, Simpson, Gauss, adaptatif}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-choisir-racine}{Trouver un zéro : quelle méthode}
+  \nature{méthode}
+  \colonnes{Méthode}{À chaque pas}{Prix et risque}
+  \ligne{Dichotomie}{}{\text{un bit de plus}}{sûre dès que $f$ change de signe, lente}
+  \ligne{Newton}{}{\text{deux fois plus de chiffres}}{demande $f'$ ; peut partir au loin}
+  \ligne{Sécante}{}{1{,}6\ \text{fois plus de chiffres}}{sans $f'$ ; peut partir au loin}
+  \ligne{Brent}{}{\text{l'une ou l'autre}}{encadre, et accélère dès qu'il le peut : le choix par défaut}
+  \texte{Racine double : $f$ ne change pas de signe, la dichotomie échoue, et Newton ne gagne plus qu'un bit par pas.}
+  \voir{continuite-dichotomie, derivation-newton, num-secante}
+  \motscles{zéro de fonction, racine, Brent, convergence quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-matrice-creuse}{Matrices creuses}
+  \nature{méthode}
+  \texte{Un maillage relie chaque point à ses seuls voisins : presque tous les coefficients sont nuls. Ne garder que les autres.}
+  \colonnes{Un million d'inconnues}{Mémoire en double précision}{}
+  \ligne{Matrice pleine}{}{10^{12}\times8\ \text{octets}=8\ \mathrm{To}}{}
+  \ligne{Cinq coefficients par ligne}{}{5\cdot10^6\times12\ \text{octets}=60\ \mathrm{Mo}}{}
+  \texte{L'inverse et les facteurs $L$, $U$ d'une matrice creuse sont en général bien plus remplis : d'où les méthodes itératives, qui n'ont besoin que du produit $AX$.}
+  \avec{12 octets : la valeur, 8, et son numéro de colonne, 4.}
+  \voir{num-cout-systemes, edp-schemas}
+  \motscles{sparse, creux, mémoire, itératif, remplissage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-interpoler}{Interpoler ou ajuster}
+  \nature{méthode}
+  \texte{Interpoler : passer par tous les points. Ajuster : passer au plus près. Avec du bruit, interpoler dessine le bruit.}
+  \colonnes{Outil}{Ce qu'il fait}{Piège}
+  \ligne{Segments}{}{\text{continu, sans surprise}}{pente discontinue}
+  \ligne{Splines cubiques}{}{\text{courbure continue}}{peut dépasser les données près d'un saut}
+  \ligne{Un seul polynôme}{}{\text{degré }n-1}{oscille aux bords si les points sont équidistants (Runge)}
+  \ligne{Moindres carrés}{}{\text{peu de paramètres}}{ne passe par aucun point}
+  \texte{Hors de l'intervalle des points, aucune de ces méthodes ne sait rien.}
+  \voir{tchebychev-points, polynome-interpolation-ecart, systeme-moindres-carres}
+  \motscles{interpolation, spline, ajustement, extrapolation, Runge}
+  \ajout
+\end{fiche}

@@ -1,0 +1,325 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Physique}{Électronique}{Électrocinétique}{L1, L2}{Convention récepteur ; signaux complexes en $\e^{+\jj\omega t}$ ; amplificateurs idéaux, sauf mention contraire.}
+
+% ---------- niveau 1 : le cours
+\begin{exercice}{elec-dipoles}{1}{erreur}
+  \enonce{Condensateur, convention récepteur.}
+  \juste{i=C\,\frac{\dd u}{\dd t}}
+  \faux{u=C\,\frac{\dd i}{\dd t}}{Tension et courant sont échangés : c'est la forme de la loi d'une bobine.}
+  \faux{i=-C\,\frac{\dd u}{\dd t}}{Ce signe est celui de la convention générateur.}
+  \faux{i=\frac uC}{Une tension constante ne fait passer aucun courant dans un condensateur chargé.}
+\end{exercice}
+\begin{exercice}{elec-continuite}{1}{phrase}
+  \enonce{On ferme un interrupteur. Quelle grandeur ne peut pas sauter ?}
+  \juste{La tension aux bornes d'un condensateur.}
+  \faux{Le courant dans un condensateur.}{Il saute sans difficulté : c'est la dérivée de la tension.}
+  \faux{La tension aux bornes d'une bobine.}{Elle saute ; c'est le courant qui la traverse qui est continu.}
+  \faux{La tension aux bornes d'une résistance.}{Elle suit le courant, et peut sauter avec lui.}
+\end{exercice}
+\begin{exercice}{elec-technique-limites}{1}{phrase}
+  \enonce{À très haute fréquence, par quoi remplace-t-on condensateur et bobine idéaux ?}
+  \juste{Le condensateur par un fil, la bobine par un circuit ouvert.}
+  \faux{Le condensateur par un circuit ouvert, la bobine par un fil.}{C'est le contraire : basse fréquence.}
+  \faux{Les deux par un fil.}{$\abs{\underline Z_L}=L\omega$ grandit avec la fréquence.}
+  \faux{Les deux par un circuit ouvert.}{$\abs{\underline Z_C}=\frac{1}{C\omega}$ diminue avec la fréquence.}
+\end{exercice}
+\begin{exercice}{elec-pont-tension}{1}{trou}
+  \enonce{Deux résistances $R_1$ et $R_2$ en série sous la tension $E$, sortie à vide aux bornes de $R_2$.}
+  \formule{u_2=E\;\trou}
+  \juste{\frac{R_2}{R_1+R_2}}
+  \faux{\frac{R_1}{R_1+R_2}}{C'est la tension aux bornes de $R_1$. Avec $R_2=0$, on doit trouver $0$.}
+  \faux{\frac{R_2}{R_1}}{Avec $R_2>R_1$, la sortie dépasserait $E$.}
+  \faux{\frac{R_1\,R_2}{R_1+R_2}}{C'est une résistance, pas un rapport.}
+  \indice{Physique/elec_pont_tension}
+\end{exercice}
+\begin{exercice}{elec-pont-courant}{1}{trou}
+  \enonce{Courant $i$ partagé entre $R_1$ et $R_2$ en parallèle ; $i_1$ traverse $R_1$.}
+  \formule{i_1=i\;\trou}
+  \juste{\frac{R_2}{R_1+R_2}}
+  \faux{\frac{R_1}{R_1+R_2}}{Le courant préfère la plus petite résistance : si $R_1\to0$, tout passe par elle.}
+  \faux{\frac{R_1}{R_2}}{Avec $R_1>R_2$, la branche recevrait plus que le total.}
+  \faux{\frac{R_1+R_2}{R_2}}{Plus grand que $1$ : la branche recevrait plus que le total.}
+  \indice{Physique/elec_pont_courant}
+\end{exercice}
+\begin{exercice}{elec-premier-ordre}{1}{trou}
+  \enonce{Circuit fait d'une bobine et d'une résistance en série. Sa constante de temps.}
+  \formule{\tau=\trou}
+  \juste{\frac LR}
+  \faux{R\,L}{Homogénéité : un ohm fois un henry n'est pas une seconde.}
+  \faux{\frac RL}{C'est son inverse, une pulsation.}
+  \faux{\sqrt{L\,R}}{La racine vient avec $LC$, où l'énergie passe d'un élément à l'autre.}
+\end{exercice}
+\begin{exercice}{elec-premier-ordre}{1}{sens}
+  \enonce{Un condensateur se charge à travers une résistance. Au bout de $\tau$, où en est-il ?}
+  \juste{À $63\,\%$ de sa tension finale.}
+  \faux{À $50\,\%$.}{C'est au bout de $\tau\ln2$, soit $0{,}69\,\tau$.}
+  \faux{À $37\,\%$.}{C'est ce qui lui manque encore.}
+  \faux{Il est chargé.}{Il faut $3\tau$ pour $95\,\%$, $4{,}6\,\tau$ pour $99\,\%$.}
+  \indice{Physique/elec_charge_rc}
+\end{exercice}
+\begin{exercice}{elec-valeurs-signaux}{1}{trou}
+  \enonce{Tension sinusoïdale du réseau, $230\ \mathrm V$ efficaces. Sa valeur de crête.}
+  \formule{V_m\approx\trou}
+  \juste{325\ \mathrm V}
+  \faux{230\ \mathrm V}{C'est la valeur efficace, celle qui chauffe autant qu'une tension continue.}
+  \faux{163\ \mathrm V}{On a divisé par $\sqrt2$ au lieu de multiplier.}
+  \faux{460\ \mathrm V}{Le facteur est $\sqrt2$, pas $2$.}
+  \indice{Physique/elec_valeurs_signaux}
+\end{exercice}
+\begin{exercice}{elec-filtres-ordre-1}{1}{phrase}
+  \enonce{Circuit RC série, sortie aux bornes du condensateur. Quel filtre est-ce ?}
+  \juste{Un passe-bas.}
+  \faux{Un passe-haut.}{C'est le cas quand la sortie est prise sur la résistance.}
+  \faux{Un passe-bande.}{Il faut deux éléments qui stockent, ou deux cellules.}
+  \faux{Un coupe-bande.}{En haute fréquence, le condensateur est un fil : la sortie est nulle, et y reste.}
+\end{exercice}
+\begin{exercice}{elec-decibels}{1}{trou}
+  \enonce{Un amplificateur multiplie l'amplitude d'une tension par $100$. Son gain.}
+  \formule{G=\trou}
+  \juste{40\ \mathrm{dB}}
+  \faux{20\ \mathrm{dB}}{C'est pour une amplitude multipliée par $10$, ou une puissance par $100$.}
+  \faux{100\ \mathrm{dB}}{Le gain est logarithmique : $20\log100$.}
+  \faux{2\ \mathrm{dB}}{C'est le logarithme seul : il manque le facteur $20$.}
+\end{exercice}
+\begin{exercice}{elec-ali-regimes}{1}{phrase}
+  \enonce{Amplificateur opérationnel idéal. Quand peut-on écrire $V_+=V_-$ ?}
+  \juste{Quand il fonctionne en régime linéaire.}
+  \faux{Toujours, puisqu'il est idéal.}{En saturation, $V_+\neq V_-$ : c'est même ce qui décide du signe de la sortie.}
+  \faux{Quand la sortie est reliée à l'entrée $+$ seulement.}{C'est le montage qui le fait saturer : un comparateur à hystérésis.}
+  \faux{Quand il est en saturation.}{La sortie est alors bloquée à $\pm V_{\mathrm{sat}}$, et les entrées peuvent différer.}
+  \indice{Physique/elec_ali_caracteristique}
+\end{exercice}
+\begin{exercice}{elec-ali-inverseur}{1}{erreur}
+  \enonce{Amplificateur inverseur, $R_1$ à l'entrée, $R_2$ en contre-réaction.}
+  \juste{V_s=-\frac{R_2}{R_1}\,V_e}
+  \faux{V_s=\left(1+\frac{R_2}{R_1}\right)V_e}{C'est l'amplificateur non inverseur.}
+  \faux{V_s=-\frac{R_1}{R_2}\,V_e}{Une contre-réaction nulle, $R_2=0$, doit donner une sortie nulle.}
+  \faux{V_s=-\left(1+\frac{R_2}{R_1}\right)V_e}{L'entrée $-$ est à $0$ : le même courant traverse $R_1$ et $R_2$, et rien n'ajoute $1$.}
+  \indice{Physique/elec_ali_inverseur}
+\end{exercice}
+\begin{exercice}{elec-shannon}{1}{phrase}
+  \enonce{On numérise un son dont on veut garder les fréquences jusqu'à $20\ \mathrm{kHz}$. Que faut-il ?}
+  \juste{Plus de $40\,000$ échantillons par seconde, et un filtre avant l'échantillonneur.}
+  \faux{Plus de $20\,000$ échantillons par seconde.}{Il en faut plus de deux par période de la fréquence la plus haute.}
+  \faux{Plus de $40\,000$ échantillons par seconde, et un filtre numérique après.}{Trop tard : ce qui s'est replié ne se distingue plus du signal.}
+  \faux{Davantage de bits par échantillon.}{Ils règlent la finesse en tension, pas en temps.}
+  \indice{Physique/elec_repliement}
+\end{exercice}
+\begin{exercice}{diode-types}{1}{phrase}
+  \enonce{Quel est le rôle d'une diode ordinaire ?}
+  \juste{Laisser passer le courant dans un seul sens.}
+  \faux{Amplifier un courant.}{C'est le rôle d'un transistor.}
+  \faux{Fixer une tension, en inverse.}{C'est celui d'une diode Zener.}
+  \faux{Stocker de l'énergie.}{C'est celui d'un condensateur ou d'une bobine.}
+  \indice{Physique/conv_diode_reelle}
+\end{exercice}
+\begin{exercice}{elec-adaptation}{1}{sens}
+  \enonce{On règle la charge pour recevoir la plus grande puissance d'un générateur réel de résistance interne $r$. Que devient le reste ?}
+  \juste{Le générateur en dissipe autant que la charge : le rendement est de $50\,\%$.}
+  \faux{Rien ne se perd : le rendement est de $100\,\%$.}{Il faudrait une charge infiniment grande, qui ne recevrait plus rien.}
+  \faux{Le générateur dissipe presque tout.}{Ce serait le cas d'un court-circuit, $R\ll r$.}
+  \faux{Rien : le générateur ne chauffe pas.}{Il est parcouru par le même courant, à travers $r=R$.}
+\end{exercice}
+
+% ---------- niveau 2 : avec ses pièges
+\begin{exercice}{elec-impedances}{2}{phrase}
+  \enonce{Aux bornes d'une bobine idéale, en régime sinusoïdal. Quelle phrase est exacte ?}
+  \juste{La tension est en avance d'un quart de période sur le courant.}
+  \faux{La tension est en retard d'un quart de période sur le courant.}{C'est le condensateur.}
+  \faux{Tension et courant sont en phase.}{C'est la résistance.}
+  \faux{Tension et courant sont en opposition.}{Il faudrait un déphasage de $\pi$ ; une dérivée en donne $\frac\pi2$.}
+  \indice{Physique/elec_impedances}
+\end{exercice}
+\begin{exercice}{elec-thevenin-norton}{2}{trou}
+  \enonce{Source $E$, pont $R_1$ puis $R_2$, sortie sur $R_2$. Résistance de son modèle de Thévenin, vue de la sortie.}
+  \formule{R_{\text{Th}}=\trou}
+  \juste{\frac{R_1R_2}{R_1+R_2}}
+  \faux{R_1+R_2}{Source éteinte, elle devient un fil : $R_1$ et $R_2$ se retrouvent en parallèle.}
+  \faux{R_2}{Il reste aussi le chemin par $R_1$ et la source éteinte.}
+  \faux{\frac{R_2}{R_1+R_2}}{C'est le rapport des tensions : sans unité, ce n'est pas une résistance.}
+  \indice{Physique/elec_thevenin_norton}
+\end{exercice}
+\begin{exercice}{elec-facteur-qualite}{2}{erreur}
+  \enonce{Facteur de qualité d'un circuit RLC série.}
+  \juste{Q=\frac1R\sqrt{\frac LC}}
+  \faux{Q=R\,\sqrt{\frac CL}}{C'est le circuit parallèle. En série, une grande résistance amortit : $Q$ diminue.}
+  \faux{Q=\frac1R\sqrt{\frac CL}}{Homogénéité : $\sqrt{L/C}$ est en ohms, $\sqrt{C/L}$ en siemens.}
+  \faux{Q=\frac{1}{R\,\sqrt{L\,C}}}{Homogénéité : $\sqrt{LC}$ est une durée.}
+\end{exercice}
+\begin{exercice}{elec-decrement}{2}{sens}
+  \enonce{Un circuit RLC peu amorti a un facteur de qualité $Q=20$. Que voit-on à l'oscilloscope après un échelon ?}
+  \juste{Une vingtaine d'oscillations avant l'extinction.}
+  \faux{Une seule oscillation.}{Ce serait $Q$ voisin de $1$.}
+  \faux{Aucune oscillation.}{Il faudrait $Q\leq\frac12$.}
+  \faux{Des oscillations qui grandissent.}{Il n'y a que des éléments passifs : l'énergie ne peut que diminuer.}
+  \indice{Physique/elec_decrement}
+\end{exercice}
+\begin{exercice}{elec-resonance-tension}{2}{phrase}
+  \enonce{Circuit RLC série, tension de sortie sur le condensateur. Quand y a-t-il résonance ?}
+  \juste{Seulement si $Q>\frac{1}{\sqrt2}$, un peu en dessous de $\omega_0$.}
+  \faux{Toujours, à $\omega_0$.}{C'est la résonance en intensité.}
+  \faux{Seulement si $Q>\frac12$, à $\omega_0$.}{$\frac12$ sépare les régimes qui oscillent des autres, après un échelon ; ici, c'est $\frac{1}{\sqrt2}$.}
+  \faux{Seulement si $Q>\frac{1}{\sqrt2}$, un peu au-dessus de $\omega_0$.}{Au-dessus, c'est pour la sortie sur la bobine.}
+  \indice{Physique/elec_resonances}
+\end{exercice}
+\begin{exercice}{elec-bode-ordre-1}{2}{phrase}
+  \enonce{Un passe-bas du premier ordre, une décade au-dessus de sa coupure. Que valent gain et phase ?}
+  \juste{Environ $-20\ \mathrm{dB}$ et $-84$°.}
+  \faux{Environ $-3\ \mathrm{dB}$ et $-45$°.}{C'est à la coupure même.}
+  \faux{Environ $-40\ \mathrm{dB}$ et $-180$°.}{C'est un filtre du deuxième ordre.}
+  \faux{Environ $-10\ \mathrm{dB}$ et $-84$°.}{$20\log\frac{1}{10}$, et non $10\log$ : c'est un rapport d'amplitudes.}
+\end{exercice}
+\begin{exercice}{elec-filtrer-periodique}{2}{sens}
+  \enonce{Un créneau de moyenne non nulle traverse un passe-bas dont la coupure est cent fois plus basse que sa fréquence. Que reste-t-il en sortie ?}
+  \juste{Sa valeur moyenne, avec une petite ondulation triangulaire.}
+  \faux{Un créneau plus petit.}{Il faudrait diviser toutes les harmoniques par le même nombre.}
+  \faux{Une sinusoïde à la fréquence du créneau.}{Il faudrait un passe-bande accordé sur le fondamental.}
+  \faux{Rien.}{La composante continue passe : c'est un passe-bas.}
+  \indice{Physique/elec_filtrage_creneau}
+\end{exercice}
+\begin{exercice}{elec-ali-gain-bande}{2}{trou}
+  \enonce{Produit gain-bande de $1\ \mathrm{MHz}$, amplificateur non inverseur de gain $100$. Sa bande passante.}
+  \formule{f_c=\trou}
+  \juste{10\ \mathrm{kHz}}
+  \faux{1\ \mathrm{MHz}}{C'est la bande d'un suiveur, de gain $1$.}
+  \faux{100\ \mathrm{MHz}}{On a multiplié au lieu de diviser.}
+  \faux{100\ \mathrm{kHz}}{Le gain est $100$, soit $40\ \mathrm{dB}$ : c'est bien par $100$ qu'il faut diviser, pas par $10$.}
+  \indice{Physique/elec_ali_gain_bande}
+\end{exercice}
+\begin{exercice}{elec-ali-slew-rate}{2}{sens}
+  \enonce{À forte amplitude et haute fréquence, la sinusoïde de sortie d'un amplificateur devient un triangle. Pourquoi ?}
+  \juste{Sa sortie ne peut pas varier plus vite qu'une certaine pente.}
+  \faux{Sa sortie atteint la tension d'alimentation.}{Les sommets seraient aplatis, pas pointus.}
+  \faux{Il filtre les harmoniques.}{Une sinusoïde n'en a pas ; un filtre linéaire la laisserait sinusoïdale.}
+  \faux{Son entrée absorbe trop de courant.}{L'entrée d'un amplificateur opérationnel n'absorbe presque rien.}
+  \indice{Physique/elec_slew_rate}
+\end{exercice}
+\begin{exercice}{elec-ali-integrateur}{2}{sens}
+  \enonce{Un montage intégrateur idéal, entrée reliée à la masse, finit pourtant par saturer. Pourquoi ?}
+  \juste{L'amplificateur a un petit décalage continu, et il s'intègre sans fin.}
+  \faux{Le condensateur fuit.}{Une fuite le déchargerait : elle freinerait la dérive.}
+  \faux{Le bruit s'amplifie à haute fréquence.}{L'intégrateur l'atténue au contraire ; c'est le dérivateur qui l'amplifie.}
+  \faux{La contre-réaction est positive.}{Elle passe par l'entrée $-$ : elle est négative.}
+  \indice{Physique/elec_ali_integrateur}
+\end{exercice}
+\begin{exercice}{elec-comparateur}{2}{sens}
+  \enonce{Un comparateur simple bascule plusieurs fois quand un signal lent et bruité passe le seuil. Quel remède ?}
+  \juste{Lui donner deux seuils, un pour monter, un pour descendre.}
+  \faux{Prendre un amplificateur plus rapide.}{Il suivrait encore mieux le bruit.}
+  \faux{Ajouter une contre-réaction sur l'entrée $-$.}{Il deviendrait un amplificateur linéaire.}
+  \faux{Augmenter la tension d'alimentation.}{Les basculements seraient plus grands, pas moins nombreux.}
+\end{exercice}
+\begin{exercice}{elec-wien}{2}{trou}
+  \enonce{Oscillateur à pont de Wien. Gain que doit avoir son amplificateur pour entretenir l'oscillation.}
+  \formule{A=\trou}
+  \juste{3}
+  \faux{1}{Le filtre divise par $3$ à sa fréquence centrale : l'amplificateur doit le compenser.}
+  \faux{2}{C'est le rapport $\frac{R_2}{R_1}$ ; le gain est $1+\frac{R_2}{R_1}$.}
+  \faux{\frac13}{C'est le rapport du filtre, pas celui de l'amplificateur.}
+  \indice{Physique/elec_wien}
+\end{exercice}
+\begin{exercice}{elec-relever-facteur-puissance}{2}{sens}
+  \enonce{Un atelier plein de moteurs a un mauvais facteur de puissance. Pourquoi lui ajouter des condensateurs en parallèle ?}
+  \juste{Le courant dans la ligne diminue, à puissance utile égale.}
+  \faux{Les moteurs consomment moins de puissance active.}{Ils font le même travail : leur puissance ne change pas.}
+  \faux{Les moteurs tournent plus vite.}{Leur vitesse suit la fréquence du réseau, que les condensateurs ne changent pas.}
+  \faux{Les condensateurs fournissent de la puissance active.}{Un condensateur idéal n'en consomme ni n'en fournit : il échange de la puissance réactive avec les moteurs.}
+  \indice{Physique/elec_facteur_puissance}
+\end{exercice}
+\begin{exercice}{diode-led}{2}{trou}
+  \enonce{LED rouge ($2\ \mathrm V$, $20\ \mathrm{mA}$) sous $5\ \mathrm V$. Résistance à mettre en série.}
+  \formule{R=\trou}
+  \juste{150\ \Omega}
+  \faux{250\ \Omega}{On a oublié les $2\ \mathrm V$ de la diode.}
+  \faux{100\ \Omega}{C'est $\frac{2\ \mathrm V}{20\ \mathrm{mA}}$ : la tension de la diode, pas celle de la résistance.}
+  \faux{0{,}15\ \Omega}{$20\ \mathrm{mA}$ valent $0{,}020\ \mathrm A$.}
+  \indice{Physique/diode_led}
+\end{exercice}
+\begin{exercice}{conv-hacheurs}{2}{erreur}
+  \enonce{Hacheur parallèle (survolteur) idéal, conduction continue, rapport cyclique $\alpha$.}
+  \juste{U_c=\frac{e}{1-\alpha}}
+  \faux{U_c=\alpha\,e}{C'est le hacheur série, qui abaisse.}
+  \faux{U_c=(1-\alpha)\,e}{Plus petit que $e$ : il n'élèverait rien.}
+  \faux{U_c=\frac{e}{\alpha}}{Interrupteur jamais fermé, $\alpha=0$ : la sortie doit valoir $e$.}
+  \indice{Physique/conv_hacheur_parallele}
+\end{exercice}
+\begin{exercice}{conv-diviseur}{2}{sens}
+  \enonce{Pour alimenter sous $3\ \mathrm V$ avec une pile de $12\ \mathrm V$, pourquoi hacher la tension au lieu d'ajouter une résistance ?}
+  \juste{Un interrupteur idéal ne dissipe rien : ouvert, pas de courant ; fermé, pas de tension.}
+  \faux{La tension hachée est plus lisse.}{Elle l'est moins : il faut ensuite la filtrer.}
+  \faux{Une résistance ne peut pas abaisser une tension continue.}{Elle le peut, mais avec un rendement de $25\,\%$.}
+  \faux{Le hachage augmente l'énergie de la pile.}{Rien ne crée d'énergie : il évite seulement d'en perdre.}
+  \indice{Physique/conv_hachage}
+\end{exercice}
+\begin{exercice}{transistor-mos}{2}{phrase}
+  \enonce{Transistor MOS à canal N, en régime saturé. De quoi dépend surtout le courant de drain ?}
+  \juste{De la tension entre grille et source.}
+  \faux{Du courant de grille.}{La grille est isolée : aucun courant continu n'y entre. C'est le transistor bipolaire qui a un courant de base.}
+  \faux{De la tension entre drain et source.}{Elle ne compte guère en saturation ; c'est dans le régime ohmique qu'elle fixe le courant.}
+  \faux{De rien : il est constant.}{Il l'est quand on change la charge, pas quand on change la grille.}
+  \indice{Physique/transistor_mos}
+\end{exercice}
+
+% ---------- niveau 3 : expert
+\begin{exercice}{elec-technique-deux-rc}{3}{phrase}
+  \enonce{Deux cellules RC passe-bas identiques branchées l'une derrière l'autre, sans rien entre elles. Quelle phrase est exacte ?}
+  \juste{La seconde charge la première : la fonction de transfert n'est pas le produit des deux.}
+  \faux{La fonction de transfert est le produit des deux.}{Il faudrait un suiveur entre elles, ou une seconde cellule d'impédance bien plus grande.}
+  \faux{Ensemble, elles peuvent entrer en résonance.}{Sans bobine ni amplificateur, $Q\leq\frac12$ ; ici, $Q=\frac13$.}
+  \faux{La coupure à $-3\ \mathrm{dB}$ reste celle d'une seule cellule.}{Elle baisse : à $\frac{1}{RC}$, l'atténuation est déjà de $9{,}5\ \mathrm{dB}$.}
+  \indice{Physique/elec_rc_cascade}
+\end{exercice}
+\begin{exercice}{elec-stabilite}{3}{phrase}
+  \enonce{Quelle équation libre décrit un système stable ?}
+  \juste{$2\,\ddot s+3\,\dot s+5\,s=0$.}
+  \faux{$2\,\ddot s-3\,\dot s+5\,s=0$.}{Un frottement négatif : l'oscillation grandit.}
+  \faux{$2\,\ddot s+3\,\dot s-5\,s=0$.}{Une racine réelle positive, $s=\e^{t}$.}
+  \faux{$2\,\ddot s+5\,s=0$.}{Elle oscille sans s'éteindre : la limite de la stabilité.}
+\end{exercice}
+\begin{exercice}{elec-barkhausen}{3}{phrase}
+  \enonce{Dans un oscillateur, la condition de Barkhausen porte sur module et phase. Lequel fixe la fréquence ?}
+  \juste{La phase : elle doit être nulle sur un tour de boucle.}
+  \faux{Le module : il doit valoir un.}{Il fixe le gain à donner ; il pourrait être tenu à d'autres fréquences.}
+  \faux{La tension de saturation de l'amplificateur.}{Elle fixe l'amplitude, à peu près.}
+  \faux{Le gain statique de l'amplificateur.}{Il permet le démarrage, sans choisir la fréquence.}
+  \indice{Physique/elec_oscillateur_boucle}
+\end{exercice}
+\begin{exercice}{elec-bruit-quantification}{3}{trou}
+  \enonce{Sinusoïde de pleine échelle, convertisseur idéal. Rapport signal sur bruit gagné par bit ajouté.}
+  \formule{\Delta(\mathrm{RSB})\approx\trou}
+  \juste{6\ \mathrm{dB}}
+  \faux{3\ \mathrm{dB}}{C'est un facteur $2$ en puissance ; un bit divise le pas par $2$, donc le bruit par $4$ en puissance.}
+  \faux{20\ \mathrm{dB}}{C'est un facteur $10$ en amplitude : un chiffre décimal, pas binaire.}
+  \faux{1{,}76\ \mathrm{dB}}{C'est la constante de la formule $6{,}02\,n+1{,}76$.}
+  \indice{Physique/elec_quantification}
+\end{exercice}
+\begin{exercice}{filtre-comparaison}{3}{phrase}
+  \enonce{Quel filtre choisir pour déformer le moins possible une impulsion ?}
+  \juste{Bessel : toutes les fréquences y prennent à peu près le même retard.}
+  \faux{Tchebychev : sa coupure est raide.}{Raide, il fait osciller la sortie après chaque front.}
+  \faux{Butterworth : sa bande passante est la plus plate.}{Plate en gain, mais son retard varie près de la coupure : un dépassement apparaît.}
+  \faux{Cauer : il a le plus petit ordre.}{La coupure la plus raide, et le retard le plus inégal.}
+  \indice{Physique/filtre_retard_groupe}
+\end{exercice}
+\begin{exercice}{conv-regles-sources}{3}{sens}
+  \enonce{On coupe d'un coup le courant dans la bobine d'un relais, et le transistor grille. Pourquoi ?}
+  \juste{La bobine impose que le courant continue : la tension monte jusqu'à claquer le transistor.}
+  \faux{La bobine se décharge en court-circuit.}{Il n'y a pas de court-circuit : c'est l'ouverture qui est dangereuse.}
+  \faux{Le courant double à l'ouverture.}{Le courant d'une bobine ne saute pas : il reste le même un instant.}
+  \faux{Le transistor chauffe parce qu'il est resté fermé.}{Fermé, il dissipe peu. Une diode de roue libre offre un chemin au courant.}
+\end{exercice}
+\begin{exercice}{elec-detection-synchrone}{3}{sens}
+  \enonce{Comment une détection synchrone retrouve-t-elle un signal noyé dans un bruit cent fois plus fort ?}
+  \juste{Elle le module, le multiplie par la même référence, puis ne garde que la moyenne.}
+  \faux{Elle amplifie le signal plus que le bruit.}{Un amplificateur ne les distingue pas s'ils occupent la même bande.}
+  \faux{Elle coupe toutes les fréquences au-dessus du signal.}{Il resterait le bruit des basses fréquences, le plus fort de tous. La modulation en fait sortir le signal.}
+  \faux{Elle soustrait le bruit, mesuré à part.}{Le bruit de demain n'est pas celui d'hier : on ne le soustrait pas.}
+\end{exercice}
+\begin{exercice}{transistor-gain-bande}{3}{phrase}
+  \enonce{Étage à source commune, charge capacitive. On augmente sa résistance de charge pour gagner en gain. Que devient la bande ?}
+  \juste{Elle diminue d'autant : le produit gain-bande ne change pas.}
+  \faux{Elle augmente aussi.}{La constante de temps de sortie grandit avec la résistance.}
+  \faux{Elle ne change pas.}{Le pôle de sortie est en $\frac{1}{2\pi R\,C_L}$ : il descend avec $R$.}
+  \faux{Elle diminue comme le carré du gain.}{Gain et constante de temps sont tous deux proportionnels à $R$, pas à $R^2$.}
+\end{exercice}

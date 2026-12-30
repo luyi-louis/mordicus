@@ -14,7 +14,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solaire-caracteristique}{Caractéristique d'une cellule}
+\begin{fiche}[cote]{solaire-caracteristique}{Caractéristique d'une cellule}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Courant fourni}{}{I=I_{ph}-I_0\left(\e^{\frac{V}{n\,V_T}}-1\right)}{}
@@ -77,7 +77,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solaire-association}{Associer des cellules, effet d'une ombre}
+\begin{fiche}[cote]{solaire-association}{Associer des cellules, effet d'une ombre}
   \nature{propriété}
   \colonnes{Association}{Tension, courant}{Condition}
   \ligne{$N_s$ en série}{}{V=N_s\,V_1,\quad I=I_1}{même éclairement}
@@ -90,7 +90,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solaire-mppt}{Suivre la puissance maximale}
+\begin{fiche}[cote]{solaire-mppt}{Suivre la puissance maximale}
   \nature{méthode}
   \texte{Un hacheur entre le panneau et la charge change la résistance vue par le panneau. On règle $\alpha$ pour rester au sommet de $P(V)$.}
   \colonnes{Hacheur}{Résistance vue à l'entrée}{Plage}
@@ -132,7 +132,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{eolienne-weibull}{Statistique du vent, loi de Weibull}
+\begin{fiche}[cote]{eolienne-weibull}{Statistique du vent, loi de Weibull}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{}
@@ -172,7 +172,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{eolienne-courbe}{Courbe de puissance}
+\begin{fiche}[cote]{eolienne-courbe}{Courbe de puissance}
   \nature{propriété}
   \colonnes{Vent}{Puissance}{Conduite}
   \ligne{Moins de $3\ \mathrm{m\cdot s^{-1}}$}{}{0}{arrêtée}
@@ -186,7 +186,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{turbine-choix}{Choisir une turbine hydraulique}
+\begin{fiche}[cote]{turbine-choix}{Choisir une turbine hydraulique}
   \nature{propriété}
   \colonnes{Turbine}{Hauteur de chute}{Principe ; rendement}
   \ligne{Pelton}{}{100\ \text{à}\ 1800\ \mathrm m}{jet sur des augets, à l'air libre ; $90\ \%$}
@@ -234,7 +234,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{accu-association}{Associer des accumulateurs}
+\begin{fiche}[cote]{accu-association}{Associer des accumulateurs}
   \nature{formule}
   \colonnes{Grandeur}{$n$ en série, $m$ en parallèle}{$13\mathrm S\,4\mathrm P$, $3$ Ah, $3{,}6$ V}
   \ligne{Tension}{}{U=n\,U_1}{$46{,}8$ V}
@@ -319,7 +319,7 @@
 
 \Rubrique{Pile à combustible, hydrogène}
 
-\begin{fiche}{combustible-principe}{Pile à combustible}
+\begin{fiche}[cote]{combustible-principe}{Pile à combustible}
   \nature{formule}
   \colonnes{Électrode, bilan}{Réaction}{}
   \ligne{Anode, $-$}{}{\mathrm{H_2\to2\,H^++2\,e^-}}{}
@@ -380,7 +380,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{thermoelectricite-peltier}{Effet Peltier, module réfrigérant}
+\begin{fiche}[cote]{thermoelectricite-peltier}{Effet Peltier, module réfrigérant}
   \nature{formule}
   \texte{Un courant qui traverse la jonction de deux matériaux y prend ou y rend de la chaleur : $\mathcal P=(\Pi_A-\Pi_B)\,I$, avec $\Pi=S\,T$. Dans un module :}
   \colonnes{Grandeur}{Expression}{Exemple}
@@ -439,7 +439,7 @@
 
 \Rubrique{Rendements et stockage}
 
-\begin{fiche}{energie-centrales}{Centrales thermiques face à Carnot}
+\begin{fiche}[cote]{energie-centrales}{Centrales thermiques face à Carnot}
   \nature{formule}
   \formule{\eta_{ex}=\frac{\eta}{1-\frac{T_f}{T_c}}}
   \colonnes{Centrale}{Rendement ; limite de Carnot}{Part de la limite}
@@ -483,7 +483,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stockage-densites}{Stocker l'énergie}
+\begin{fiche}[cote]{stockage-densites}{Stocker l'énergie}
   \nature{formule}
   \colonnes{Stockage}{Énergie par kilogramme}{Exemple}
   \ligne{Eau en hauteur}{}{g\,H}{$100$ m : $0{,}27\ \mathrm{W\cdot h}$}

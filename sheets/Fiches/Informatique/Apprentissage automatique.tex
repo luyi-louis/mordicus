@@ -1,0 +1,207 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Apprentissage automatique}{Apprentissage automatique}
+
+\Rubrique{Prédire un nombre, prédire une classe}
+
+\begin{fiche}{ml-regression}{Régression linéaire à plusieurs variables}
+  \nature{formule}
+  \formule{\hat y=w_0+\sum_{j=1}^{d}w_j\,x_j\qquad J(w)=\frac1n\sum_{i=1}^{n}(\hat y_i-y_i)^2}
+  \texte{Le minimum est une projection : moindres carrés, un seul système à résoudre. « Linéaire » porte sur les poids : $x$, $x^2$ et $\sin x$ peuvent être trois variables.}
+  \avec{$d$ variables, $n$ exemples, $w$ poids, $J$ coût ; écart-type des résidus : $\sqrt J$ si $n\gg d$.}
+  \voir{systeme-moindres-carres, ml-regularisation, ml-descente}
+  \motscles{régression, moindres carrés, modèle linéaire, prédiction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-logistique}{Régression logistique}
+  \nature{formule}
+  \formule{P(y=1\mid x)=\sigma(w_0+w\cdot x)\qquad\sigma(z)=\frac{1}{1+\e^{-z}}}
+  \formule{J(w)=-\frac1n\sum_{i=1}^{n}\bigl(y_i\ln p_i+(1-y_i)\ln(1-p_i)\bigr)}
+  \texte{Malgré son nom, elle classe : la sortie est une probabilité, la frontière un plan. Un poids positif de $0{,}7$ double à peu près la cote quand $x_j$ gagne une unité ($\e^{0{,}7}\approx2$).}
+  \avec{$y_i\in\{0,1\}$, $p_i$ probabilité prédite ; $J$ est convexe : pas de faux minimum. Classes parfaitement séparables : les poids partent à l'infini, d'où une pénalité.}
+  \voir{ml-regression, ml-metriques, ml-descente}
+  \motscles{logistique, sigmoïde, classification, entropie croisée, probabilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-bayes}{Classer avec le théorème de Bayes}
+  \nature{formule}
+  \formule{P(C\mid x)\propto P(C)\prod_{j=1}^{d}P(x_j\mid C)}
+  \texte{Choisir la classe $C$ qui rend ce produit maximal. Peu d'exemples suffisent ; les probabilités obtenues sont trop tranchées, mais l'ordre des classes reste souvent bon. En pratique, additionner des logarithmes : le produit tomberait à zéro en machine.}
+  \condition{variables supposées indépendantes dans chaque classe, d'où « naïf ».}
+  \voir{ml-logistique, num-flottants}
+  \motscles{Bayes naïf, classification, indépendance, filtre à courrier}
+  \ajout
+\end{fiche}
+
+\Rubrique{Régler les paramètres}
+
+\begin{fiche}[large]{ml-descente}{Descente de gradient}
+  \nature{formule}
+  \formule{w_{k+1}=w_k-\eta\,\nabla J(w_k)}
+  \texte{$\eta$ trop petit : on avance à peine. Trop grand : on saute par-dessus le minimum, et le coût monte. Pour une fonction quadratique de plus grande courbure $L$, il faut $\eta<\frac2L$.}
+  \texte{Variables d'échelles très différentes : une vallée étroite, une descente en zigzag. Remède : les normaliser.}
+  \texte{Stochastique : le gradient d'un petit lot d'exemples, tiré au sort, au lieu de tous.}
+  \avec{$\eta$ pas, ou taux d'apprentissage ; courbure : valeurs propres de la hessienne.}
+  \dessin{Informatique/ml_descente}
+  \voir{ml-normaliser, num-conditionnement, sim-euler}
+  \motscles{gradient, taux d'apprentissage, minimum, stochastique, SGD}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-regularisation}{Pénaliser les grands poids : ridge, lasso}
+  \nature{formule}
+  \colonnes{Nom}{À minimiser}{Effet}
+  \ligne{Ridge, norme deux}{}{J(w)+\lambda\sum_{j}w_j^2}{la norme des poids diminue ; en général, aucun ne s'annule}
+  \ligne{Lasso, norme un}{}{J(w)+\lambda\sum_{j}\abs{w_j}}{des poids deviennent nuls : choisit les variables}
+  \texte{$\lambda$ se choisit par validation, jamais sur les données d'apprentissage : là, $\lambda=0$ gagne toujours.}
+  \condition{variables normalisées d'abord ; $w_0$ n'est pas pénalisé.}
+  \voir{num-regularisation, ml-validation, ml-biais-variance}
+  \motscles{ridge, lasso, L1, L2, pénalisation, parcimonie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-normaliser}{Mettre les variables à la même échelle}
+  \nature{formule}
+  \formule{x_j'=\frac{x_j-\mu_j}{\sigma_j}}
+  \texte{Indispensable dès qu'il y a des distances, une pénalité ou une descente de gradient. Inutile pour les arbres, qui comparent une variable à la fois.}
+  \avec{$\mu_j$ moyenne et $\sigma_j$ écart-type, calculés sur les seules données d'apprentissage, puis appliqués tels quels aux autres.}
+  \voir{ml-fuite, ml-descente, num-adimensionner}
+  \motscles{standardisation, centrer réduire, échelle, normalisation}
+  \ajout
+\end{fiche}
+
+\Rubrique{Juger un modèle}
+
+\begin{fiche}{ml-biais-variance}{Biais et variance}
+  \nature{formule}
+  \formule{\text{erreur quadratique moyenne}=\text{biais}^2+\text{variance}+\sigma^2}
+  \texte{Modèle trop simple : biais, il se trompe partout de la même façon. Trop souple : variance, il apprend le bruit par cœur, et change avec les exemples. $\sigma^2$, le bruit, ne se retire pas.}
+  \texte{Signes : erreurs d'apprentissage et de validation toutes deux grandes, trop simple ; petite et grande, trop souple.}
+  \dessin{Informatique/ml_biais}
+  \voir{ml-validation, ml-regularisation, num-interpoler}
+  \motscles{surapprentissage, sous-apprentissage, overfitting, compromis}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-metriques}{Exactitude, précision, rappel}
+  \nature{formule}
+  \colonnes{Mesure}{Formule}{Question}
+  \ligne{Exactitude}{}{\frac{VP+VN}{VP+VN+FP+FN}}{combien de réponses justes ?}
+  \ligne{Précision}{}{\frac{VP}{VP+FP}}{une alerte est-elle fondée ?}
+  \ligne{Rappel}{}{\frac{VP}{VP+FN}}{combien de cas ont été vus ?}
+  \ligne{F1}{}{\frac{2\,P\,R}{P+R}}{les deux à la fois}
+  \texte{Une panne sur mille : répondre « jamais de panne » est exact à $99{,}9\,\%$, et ne sert à rien. Baisser le seuil d'alerte augmente le rappel, au prix de fausses alertes.}
+  \avec{$V$, $F$ : vrai, faux ; $P$, $N$ : positif, négatif, d'après le modèle ; dans $F_1$, $P$ précision et $R$ rappel.}
+  \voir{ml-validation, ml-logistique}
+  \motscles{matrice de confusion, F1, sensibilité, faux positif, classes déséquilibrées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-validation}{Apprentissage, validation, essai}
+  \nature{méthode}
+  \colonnes{Part}{Sert à}{Souvent}
+  \ligne{Apprentissage}{}{\text{régler les poids}}{$70\,\%$}
+  \ligne{Validation}{}{\text{choisir le modèle, }\lambda}{$15\,\%$}
+  \ligne{Essai}{}{\text{le chiffre que l'on annonce}}{$15\,\%$, ouvert une seule fois}
+  \texte{Peu de données : validation croisée. $k$ paquets ; chacun sert de validation à son tour, les autres d'apprentissage ; moyenne et écart-type des $k$ résultats.}
+  \texte{Un écart plus petit que cet écart-type ne départage pas deux modèles.}
+  \voir{ml-fuite, ml-biais-variance}
+  \motscles{validation croisée, jeu de test, k-fold, généralisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-fuite}{Fuite de données}
+  \nature{méthode}
+  \texte{Un résultat trop beau vient presque toujours d'une information qui n'existera pas le jour venu.}
+  \texte{\textbf{Formes courantes} : normaliser avant de séparer ; deux mesures du même objet, une de chaque côté ; tirer au sort des dates, et prédire hier avec demain ; une variable qui contient la réponse.}
+  \texte{\textbf{Remède} : séparer d'abord, par objet ou par date, et tout apprendre sur la part d'apprentissage, la normalisation comprise.}
+  \voir{ml-validation, ml-normaliser}
+  \motscles{data leakage, fuite, contamination, séries temporelles}
+  \ajout
+\end{fiche}
+
+\Rubrique{Autres méthodes}
+
+\begin{fiche}{ml-acp}{Analyse en composantes principales}
+  \nature{formule}
+  \formule{C=\frac1n\sum_{i=1}^{n}(x_i-\bar x)\,{}^{t}(x_i-\bar x)\qquad C\,u_k=\lambda_k\,u_k}
+  \formule{\text{part de variance gardée}=\frac{\lambda_1+\dots+\lambda_q}{\lambda_1+\dots+\lambda_d}}
+  \texte{Les axes $u_k$ sont orthogonaux ; le premier suit la direction où les données s'étalent le plus. En garder deux ou trois : voir, débruiter, comprimer.}
+  \texte{Sans réponse à prédire : la direction la plus étalée n'est pas forcément la plus utile.}
+  \avec{$\lambda_1\geq\lambda_2\geq\dots\geq0$ valeurs propres de la covariance $C$.}
+  \dessin{Informatique/ml_acp}
+  \voir{factorisation-valeurs-singulieres, ml-normaliser, ml-kmoyennes}
+  \motscles{ACP, PCA, covariance, réduction de dimension, valeurs propres}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-kmoyennes}{Regrouper : les k-moyennes}
+  \nature{formule}
+  \formule{\min\ \sum_{k=1}^{K}\ \sum_{i\in G_k}\norme{x_i-\mu_k}^2}
+  \texte{Placer $K$ centres au hasard ; donner chaque point au plus proche ; mettre chaque centre à la moyenne de son groupe ; recommencer. La somme baisse à chaque tour, vers un minimum local : relancer plusieurs fois.}
+  \texte{Cherche des groupes ronds et de même taille ; en trouve $K$ même s'il n'y en a aucun.}
+  \avec{$\mu_k$ moyenne du groupe $G_k$ ; $K$ choisi d'avance.}
+  \dessin{Informatique/ml_kmoyennes}
+  \voir{ml-acp, ml-normaliser, ml-voisins}
+  \motscles{k-means, regroupement, clustering, non supervisé, centroïde}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-dimension}{Trop de variables : fléau de la dimension}
+  \nature{formule}
+  \texte{Part d'un cube qui se trouve à moins de $5\,\%$ de son bord :}
+  \formule{1-0{,}9^{d}\qquad d=3:\ 27\ \%\qquad d=50:\ 99{,}5\ \%}
+  \texte{En grande dimension, tous les points sont loin les uns des autres, et presque à la même distance : « le plus proche voisin » perd son sens. Il faut $10^d$ points pour en garder dix par axe.}
+  \avec{$d$ nombre de variables ; $5\,\%$ du côté, sur chaque bord.}
+  \voir{ml-voisins, ml-acp, num-monte-carlo}
+  \motscles{malédiction de la dimension, grande dimension, distance, voisinage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-voisins}{Les k plus proches voisins}
+  \nature{méthode}
+  \texte{Chercher les $k$ exemples les plus proches ; rendre leur moyenne, ou la classe la plus fréquente. Rien à apprendre, tout à garder : la prédiction est lente.}
+  \texte{$k=1$ : épouse le bruit. $k$ grand : lisse tout. Dépend entièrement de la distance choisie, donc des échelles.}
+  \voir{ml-normaliser, ml-dimension, ml-biais-variance}
+  \motscles{k-NN, voisins, distance, classification}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-arbres}{Arbres de décision, forêts}
+  \nature{méthode}
+  \texte{\textbf{Arbre} : une suite de questions « $x_j>s$ ? », choisies pour séparer au mieux. Se lit, se dessine ; seul, il apprend le bruit.}
+  \texte{\textbf{Forêt} : des centaines d'arbres, chacun sur un tirage des exemples et des variables ; on moyenne. La variance baisse, le biais non.}
+  \texte{\textbf{Boosting} : des petits arbres l'un après l'autre, chacun corrige les erreurs des précédents. Souvent le meilleur choix sur des données en tableau.}
+  \texte{Aucun ne sait prolonger : hors des valeurs vues, la prédiction reste constante.}
+  \voir{ml-biais-variance, ml-validation, ml-choisir}
+  \motscles{random forest, arbre, boosting, bagging, gradient boosting}
+  \ajout
+\end{fiche}
+
+\Rubrique{Cadre}
+
+\begin{fiche}{ml-definition}{Intelligence artificielle, apprentissage : les mots}
+  \nature{définition}
+  \colonnes{Mot}{Sens}{Exemple}
+  \ligne{Intelligence artificielle}{}{\text{faire faire ce qui demande du jugement}}{jouer aux échecs, avec ou sans apprentissage}
+  \ligne{Apprentissage automatique}{}{\text{régler un modèle sur des exemples}}{reconnaître une écriture}
+  \ligne{Supervisé}{}{\text{la réponse est donnée}}{régression, classification}
+  \ligne{Non supervisé}{}{\text{aucune réponse}}{regrouper, réduire la dimension}
+  \ligne{Par renforcement}{}{\text{une récompense, plus tard}}{un robot, un jeu}
+  \texte{Un modèle apprend des corrélations, pas des causes. Il répond toujours, même loin de ce qu'il a vu.}
+  \voir{ml-validation, ml-choisir}
+  \motscles{IA, machine learning, supervisé, renforcement, vocabulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-choisir}{Par où commencer}
+  \nature{méthode}
+  \texte{\textbf{1.} Une référence bête : la moyenne, la classe la plus fréquente, la valeur d'hier. \textbf{2.} Un modèle linéaire. \textbf{3.} Une forêt ou un boosting. \textbf{4.} Plus compliqué seulement si le gain dépasse l'écart-type de la validation.}
+  \texte{Une loi physique connue bat un modèle appris : il ne reste qu'à en ajuster les paramètres. Ou bien n'apprendre que l'écart entre la loi et la mesure.}
+  \texte{Plus de données justes vaut souvent mieux qu'un meilleur modèle.}
+  \voir{ml-definition, ml-arbres, ml-regression}
+  \motscles{choix de modèle, référence, baseline, méthode}
+  \ajout
+\end{fiche}

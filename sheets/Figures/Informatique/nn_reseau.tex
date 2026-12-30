@@ -1,0 +1,29 @@
+% Réseau dense : un neurone et ses trois poids en couleur
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-computing-sheets.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, black!45] (0.00,1.00) -- (2.50,1.50); \draw[thin, black!45] (0.00,1.00) -- (2.50,0.50); \draw[thin, black!45] (0.00,1.00) -- (2.50,-0.50); \draw[thin, black!45] (0.00,1.00) -- (2.50,-1.50); \draw[thin, black!45] (0.00,-0.00) -- (2.50,1.50); \draw[thin, black!45] (0.00,-0.00) -- (2.50,0.50); \draw[thin, black!45] (0.00,-0.00) -- (2.50,-0.50); \draw[thin, black!45] (0.00,-0.00) -- (2.50,-1.50); \draw[thin, black!45] (0.00,-1.00) -- (2.50,1.50); \draw[thin, black!45] (0.00,-1.00) -- (2.50,0.50); \draw[thin, black!45] (0.00,-1.00) -- (2.50,-0.50); \draw[thin, black!45] (0.00,-1.00) -- (2.50,-1.50); \draw[thin, black!45] (2.50,1.50) -- (5.00,1.50); \draw[thin, black!45] (2.50,1.50) -- (5.00,0.50); \draw[thin, black!45] (2.50,1.50) -- (5.00,-0.50); \draw[thin, black!45] (2.50,1.50) -- (5.00,-1.50); \draw[thin, black!45] (2.50,0.50) -- (5.00,1.50); \draw[thin, black!45] (2.50,0.50) -- (5.00,0.50); \draw[thin, black!45] (2.50,0.50) -- (5.00,-0.50); \draw[thin, black!45] (2.50,0.50) -- (5.00,-1.50); \draw[thin, black!45] (2.50,-0.50) -- (5.00,1.50); \draw[thin, black!45] (2.50,-0.50) -- (5.00,0.50); \draw[thin, black!45] (2.50,-0.50) -- (5.00,-0.50); \draw[thin, black!45] (2.50,-0.50) -- (5.00,-1.50); \draw[thin, black!45] (2.50,-1.50) -- (5.00,1.50); \draw[thin, black!45] (2.50,-1.50) -- (5.00,0.50); \draw[thin, black!45] (2.50,-1.50) -- (5.00,-0.50); \draw[thin, black!45] (2.50,-1.50) -- (5.00,-1.50); \draw[thin, black!45] (5.00,1.50) -- (7.50,0.50); \draw[thin, black!45] (5.00,1.50) -- (7.50,-0.50); \draw[thin, black!45] (5.00,0.50) -- (7.50,0.50); \draw[thin, black!45] (5.00,0.50) -- (7.50,-0.50); \draw[thin, black!45] (5.00,-0.50) -- (7.50,0.50); \draw[thin, black!45] (5.00,-0.50) -- (7.50,-0.50); \draw[thin, black!45] (5.00,-1.50) -- (7.50,0.50); \draw[thin, black!45] (5.00,-1.50) -- (7.50,-0.50);
+  \draw[very thick, dzDeux] (0.00,1.00) -- (2.50,0.50); \draw[very thick, dzDeux] (0.00,-0.00) -- (2.50,0.50); \draw[very thick, dzDeux] (0.00,-1.00) -- (2.50,0.50);
+  \draw[thick, fill=dzMatiere] (0.00,1.00) circle (2.6mm);
+  \draw[thick, fill=dzMatiere] (0.00,-0.00) circle (2.6mm);
+  \draw[thick, fill=dzMatiere] (0.00,-1.00) circle (2.6mm);
+  \draw[thick, fill=white] (2.50,1.50) circle (2.6mm);
+  \draw[thick, fill=dzDeux!35] (2.50,0.50) circle (2.6mm);
+  \draw[thick, fill=white] (2.50,-0.50) circle (2.6mm);
+  \draw[thick, fill=white] (2.50,-1.50) circle (2.6mm);
+  \draw[thick, fill=white] (5.00,1.50) circle (2.6mm);
+  \draw[thick, fill=white] (5.00,0.50) circle (2.6mm);
+  \draw[thick, fill=white] (5.00,-0.50) circle (2.6mm);
+  \draw[thick, fill=white] (5.00,-1.50) circle (2.6mm);
+  \draw[thick, fill=dzMatiere] (7.50,0.50) circle (2.6mm);
+  \draw[thick, fill=dzMatiere] (7.50,-0.50) circle (2.6mm);
+  \node[left=3mm] at (0.0,1.0) {$x_1$};
+  \node[left=3mm] at (0.0,-0.0) {$x_2$};
+  \node[left=3mm] at (0.0,-1.0) {$x_3$};
+  \node[right=3mm] at (7.5,0.5) {$\hat y_1$};
+  \node[right=3mm] at (7.5,-0.5) {$\hat y_2$};
+  \node[font=\footnotesize] at (0.0,-2.25) {\strut entrée};
+  \node[font=\footnotesize] at (2.5,-2.25) {\strut couche $1$};
+  \node[font=\footnotesize] at (5.0,-2.25) {\strut couche $2$};
+  \node[font=\footnotesize] at (7.5,-2.25) {\strut sortie};
+\end{tikzpicture}

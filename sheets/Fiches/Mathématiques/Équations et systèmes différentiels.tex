@@ -213,6 +213,7 @@
 
 \begin{fiche}{equadiff-laplace-exemple}{Résoudre une équation par Laplace}
   \nature{méthode}
+  \niveau{L3}
   \texte{Transformer l'équation, conditions initiales comprises ; isoler $Y(p)$ ; décomposer en éléments simples ; revenir par la table. Exemple, $\tau\,y'+y=1$ et $y(0)=0$ :}
   \formule{(\tau p+1)\,Y=\frac1p\implies Y=\frac{1}{p\,(1+\tau p)}=\frac1p-\frac{\tau}{1+\tau p}\implies y=1-\e^{-t/\tau}}
   \motscles{calcul opérationnel, éléments simples, original}
@@ -221,6 +222,7 @@
 
 \begin{fiche}{equadiff-laplace}{Transformation de Laplace}
   \nature{définition}
+  \niveau{L3}
   \formule{F(p)=\mathcal{L}[f](p)=\int_0^{+\infty}f(t)\,\e^{-pt}\,\dd t}
   \condition{$f$ nulle pour $t<0$, continue par morceaux, à croissance au plus exponentielle ; $\operatorname{Re}(p)$ assez grand.}
   \texte{Linéaire. $f$ s'appelle l'original, $F$ l'image.}

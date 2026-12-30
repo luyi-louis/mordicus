@@ -4,7 +4,7 @@
 
 \Rubrique{Contraintes et déformations}
 
-\begin{fiche}{rdm-sollicitations}{Sollicitations simples}
+\begin{fiche}[cote]{rdm-sollicitations}{Sollicitations simples}
   \nature{formule}
   \niveau{L2}
   \colonnes{Sollicitation}{Contrainte}{Déformation}
@@ -87,7 +87,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-assemblages}{Boulon, rivet, clavette, poinçonnage}
+\begin{fiche}[cote]{rdm-assemblages}{Boulon, rivet, clavette, poinçonnage}
   \nature{formule}
   \colonnes{Vérification}{Contrainte moyenne}{Remarque}
   \ligne{Boulon ou rivet cisaillé}{}{\tau=\frac{F}{n\,m\,S}}{$n$ boulons, $m$ sections cisaillées par boulon}
@@ -116,7 +116,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-reservoir}{Enveloppe mince sous pression}
+\begin{fiche}[cote]{rdm-reservoir}{Enveloppe mince sous pression}
   \nature{formule}
   \colonnes{Enveloppe}{Contrainte}{Remarque}
   \ligne{Tube, sens circonférentiel}{}{\sigma_\theta=\frac{p\,R}{e}}{ouvre le tube en long}
@@ -133,7 +133,7 @@
 
 \Rubrique{Flexion et torsion}
 
-\begin{fiche}{rdm-flexion}{Contrainte de flexion}
+\begin{fiche}[cote]{rdm-flexion}{Contrainte de flexion}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Contrainte}{}{\sigma(y)=-\frac{M_f}{I}\,y}{nulle sur la fibre moyenne}
@@ -174,7 +174,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-torsion}{Torsion d'un arbre circulaire}
+\begin{fiche}[cote]{rdm-torsion}{Torsion d'un arbre circulaire}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Contrainte}{}{\tau(r)=\frac{M_t}{I_0}\,r}{nulle au centre}
@@ -188,7 +188,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-torsion-minces}{Torsion des sections non circulaires}
+\begin{fiche}[cote]{rdm-torsion-minces}{Torsion des sections non circulaires}
   \nature{formule}
   \colonnes{Section}{Contrainte maximale}{Moment de torsion $J$}
   \ligne{Tube mince fermé, Bredt}{}{\tau=\frac{M_t}{2\,A\,e}}{$J=\dfrac{4\,A^2}{\oint\frac{\dd s}{e}}$}
@@ -217,7 +217,7 @@
 
 \Rubrique{Moments quadratiques}
 
-\begin{fiche}{rdm-moments-usuels}{Moments quadratiques usuels}
+\begin{fiche}[cote]{rdm-moments-usuels}{Moments quadratiques usuels}
   \nature{formule}
   \niveau{L2}
   \colonnes{Section}{Moment quadratique $I_{Gz}$}{Module $I/v$}
@@ -291,7 +291,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-equilibre-local}{Équilibre d'une tranche de poutre}
+\begin{fiche}[cote]{rdm-equilibre-local}{Équilibre d'une tranche de poutre}
   \nature{formule}
   \formule{\frac{\dd T}{\dd x}=-q(x)\qquad\frac{\dd M_f}{\dd x}=-T}
   \formule{\frac{\dd^2M_f}{\dd x^2}=q}
@@ -322,7 +322,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-appuis}{Appuis d'une poutre plane}
+\begin{fiche}[cote]{rdm-appuis}{Appuis d'une poutre plane}
   \nature{définition}
   \niveau{L2}
   \colonnes{Appui}{Actions transmises}{Conditions sur la déformée}
@@ -377,7 +377,7 @@
   \motscles{déplacement, rotation d'une section, rigidité, torseur, Navier-Bernoulli}
 \end{fiche}
 
-\begin{fiche}{rdm-raideurs}{Raideurs usuelles}
+\begin{fiche}[cote]{rdm-raideurs}{Raideurs usuelles}
   \nature{formule}
   \niveau{L2}
   \colonnes{Élément}{Raideur}{Déplacement}
@@ -396,7 +396,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-vibrations}{Fréquences propres de flexion}
+\begin{fiche}[cote]{rdm-vibrations}{Fréquences propres de flexion}
   \nature{formule}
   \formule{f_n=\frac{(\beta_nL)^2}{2\pi\,L^2}\,\sqrt{\frac{E\,I}{\rho\,S}}}
   \colonnes{Poutre}{$\beta_nL$}{Équation}
@@ -497,7 +497,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-fatigue}{Fatigue}
+\begin{fiche}[cote]{rdm-fatigue}{Fatigue}
   \nature{formule}
   \colonnes{Loi}{Expression}{Usage}
   \ligne{Basquin}{}{\sigma_a=\sigma_f'\,(2N)^b}{$b\simeq-0{,}1$ ; droite en échelles logarithmiques}
@@ -512,7 +512,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-durete}{Dureté}
+\begin{fiche}[cote]{rdm-durete}{Dureté}
   \nature{formule}
   \colonnes{Essai}{Dureté}{Pénétrateur}
   \ligne{Vickers}{}{HV=0{,}189\,\frac{F}{d^2}}{pyramide de diamant, $136^\circ$}
@@ -527,7 +527,7 @@
 
 \Rubrique{Flambement}
 
-\begin{fiche}{rdm-flambement}{Charge critique d'Euler}
+\begin{fiche}[cote]{rdm-flambement}{Charge critique d'Euler}
   \nature{formule}
   \formule{F_c=\frac{\pi^2\,E\,I_{min}}{L_f^2}}
   \colonnes{Liaisons aux bouts}{Longueur de flambement}{$F_c$, en $\pi^2EI/L^2$}
@@ -543,7 +543,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-elancement}{Élancement}
+\begin{fiche}[cote]{rdm-elancement}{Élancement}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Élancement}{}{\lambda=\frac{L_f}{i}}{$i=\sqrt{\dfrac{I_{min}}{S}}$ rayon de giration}
@@ -559,7 +559,7 @@
 
 \Rubrique{Énergie de déformation}
 
-\begin{fiche}{rdm-energie}{Énergie élastique d'une poutre}
+\begin{fiche}[cote]{rdm-energie}{Énergie élastique d'une poutre}
   \nature{formule}
   \colonnes{Sollicitation}{Énergie}{Par unité de volume}
   \ligne{Traction}{}{W=\int_0^L\frac{N^2}{2\,E\,S}\,\dd x}{$\dfrac{\sigma^2}{2E}$}
@@ -637,7 +637,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-cable}{Câble chargé}
+\begin{fiche}[cote]{rdm-cable}{Câble chargé}
   \nature{formule}
   \texte{Charge uniforme selon l'horizontale (pont suspendu, câble tendu) : parabole.}
   \colonnes{Grandeur}{Expression}{Remarque}
@@ -652,7 +652,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{rdm-plaque}{Plaque circulaire sous pression}
+\begin{fiche}[cote]{rdm-plaque}{Plaque circulaire sous pression}
   \nature{formule}
   \formule{D=\frac{E\,h^3}{12\,(1-\nu^2)}\qquad D\,\lap\lap w=p}
   \colonnes{Bord}{Flèche au centre}{Contrainte maximale}

@@ -28,7 +28,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-microcanonique}{Température, pression, potentiel chimique tirés de $S$}
+\begin{fiche}[cote]{stat-microcanonique}{Température, pression, potentiel chimique tirés de $S$}
   \nature{formule}
   \colonnes{Grandeur}{Dérivée de $S(E,V,N)$}{Égale si l'on échange}
   \ligne{Température}{}{\frac1T=\left(\frac{\dpar S}{\dpar E}\right)_{V,N}}{l'énergie}
@@ -77,7 +77,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-fluctuations}{Fluctuations autour de la moyenne}
+\begin{fiche}[cote]{stat-fluctuations}{Fluctuations autour de la moyenne}
   \nature{formule}
   \colonnes{Grandeur}{Variance}{Exemple}
   \ligne{Énergie, $T$ imposée}{}{\Var(E)=k_{\mathrm B}T^2\,C_V}{gaz monoatomique : $\dfrac{\sigma_E}{\E(E)}=\sqrt{\dfrac{2}{3N}}$}
@@ -164,7 +164,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-molecules}{Rotation et vibration d'une molécule}
+\begin{fiche}[cote]{stat-molecules}{Rotation et vibration d'une molécule}
   \nature{formule}
   \colonnes{Mouvement}{Fonction de partition}{Limite classique}
   \ligne{Rotation}{}{z_{\mathrm{rot}}=\sum_{J=0}^{\infty}(2J+1)\,\e^{-J(J+1)\,\Theta_r/T}}{à chaud : $\dfrac{T}{\sigma\,\Theta_r}$, $C=N\,k_{\mathrm B}$}
@@ -180,7 +180,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-densite-etats}{Densité d'états}
+\begin{fiche}[cote]{stat-densite-etats}{Densité d'états}
   \nature{formule}
   \formule{\dd N_{\text{états}}=g_s\,\frac{\dd^3r\,\dd^3p}{h^3}=g(E)\,\dd E}
   \colonnes{Milieu}{$g(E)$}{Relation $E(k)$}
@@ -210,7 +210,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-viriel}{Second coefficient du viriel}
+\begin{fiche}[cote]{stat-viriel}{Second coefficient du viriel}
   \nature{formule}
   \niveau{M}
   \formule{B_2(T)=2\pi\,\mathcal N_A\int_0^{+\infty}\left(1-\e^{-V(r)/k_{\mathrm B}T}\right)r^2\,\dd r}
@@ -226,7 +226,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-transport}{Équation de Boltzmann, temps de relaxation}
+\begin{fiche}[cote]{stat-transport}{Équation de Boltzmann, temps de relaxation}
   \nature{formule}
   \niveau{M}
   \formule{\frac{\dpar\mathcal N}{\dpar t}+\vv v\cdot\vv\nabla_{\vv r}\,\mathcal N+\vv F\cdot\vv\nabla_{\vv p}\,\mathcal N=-\frac{\mathcal N-\mathcal N_0}{\tau}}
@@ -246,7 +246,7 @@
 
 \Rubrique{Fermions et bosons}
 
-\begin{fiche}{stat-occupation}{Nombre moyen de particules dans un état}
+\begin{fiche}[cote]{stat-occupation}{Nombre moyen de particules dans un état}
   \nature{loi}
   \colonnes{Statistique}{Nombre moyen dans l'état $i$}{Particules}
   \ligne{Fermi-Dirac}{}{\E(N_i)=\frac{1}{\e^{\beta(E_i-\mu)}+1}}{fermions ; de $0$ à $1$}
@@ -263,7 +263,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-fermi-dirac}{Forme de l'occupation de Fermi}
+\begin{fiche}[cote]{stat-fermi-dirac}{Forme de l'occupation de Fermi}
   \nature{formule}
   \formule{n_F(E)=\frac{1}{\exp\left(\frac{E-\mu}{k_{\mathrm B}T}\right)+1}}
   \colonnes{Repère}{Valeur}{}
@@ -279,7 +279,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-gaz-fermi}{Gaz de Fermi à zéro kelvin}
+\begin{fiche}[cote]{stat-gaz-fermi}{Gaz de Fermi à zéro kelvin}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Cuivre}
   \ligne{Vecteur d'onde de Fermi}{}{k_F=\left(3\pi^2\,n\right)^{1/3}}{$1{,}36\cdot10^{10}\ \mathrm{m^{-1}}$}
@@ -297,7 +297,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-fermi-remplissage}{Gaz de Fermi : remplir les états}
+\begin{fiche}[cote]{stat-fermi-remplissage}{Gaz de Fermi : remplir les états}
   \nature{formule}
   \formule{N=\int_0^{+\infty}g(E)\,n_F(E)\,\dd E\qquad U=\int_0^{+\infty}E\,g(E)\,n_F(E)\,\dd E}
   \texte{$N$ est donné : la première intégrale fixe $\mu$, la seconde donne alors l'énergie. Chauffer fait passer des électrons d'un peu sous $E_F$ à un peu au-dessus ; l'aire sous la courbe ne change pas.}
@@ -377,7 +377,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-gaz-bose-grandeurs}{Gaz de Bose sous la température critique}
+\begin{fiche}[cote]{stat-gaz-bose-grandeurs}{Gaz de Bose sous la température critique}
   \nature{formule}
   \colonnes{Grandeur}{Expression, $T<T_c$}{}
   \ligne{Énergie}{}{U=0{,}770\,N\,k_{\mathrm B}T\left(\frac{T}{T_c}\right)^{3/2}}{}
@@ -422,7 +422,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-debye}{Modèle de Debye}
+\begin{fiche}[cote]{stat-debye}{Modèle de Debye}
   \nature{formule}
   \formule{C_V=9\,N\,k_{\mathrm B}\left(\frac{T}{\theta_D}\right)^3\int_0^{\theta_D/T}\frac{x^4\,\e^x}{(\e^x-1)^2}\,\dd x}
   \colonnes{Grandeur}{Expression}{}
@@ -451,7 +451,7 @@
 
 \Rubrique{Magnétisme et transitions de phase}
 
-\begin{fiche}{stat-paramagnetisme}{Paramagnétisme, loi de Curie}
+\begin{fiche}[cote]{stat-paramagnetisme}{Paramagnétisme, loi de Curie}
   \nature{loi}
   \colonnes{Moments}{Aimantation}{Limite}
   \ligne{Spin $\frac12$}{}{M=n\,\mu\,\th\frac{\mu B}{k_{\mathrm B}T}}{champ faible : $n\,\mu\,\dfrac{\mu B}{k_{\mathrm B}T}$}
@@ -484,7 +484,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-ising}{Modèle d'Ising}
+\begin{fiche}[cote]{stat-ising}{Modèle d'Ising}
   \nature{formule}
   \niveau{M}
   \formule{E=-J\sum_{\langle i,j\rangle}s_i\,s_j-\mu B\sum_{i=1}^{N}s_i\qquad s_i=\pm1}
@@ -531,7 +531,7 @@
 
 \Rubrique{Techniques de calcul}
 
-\begin{fiche}{stat-technique-choix}{Classique ou quantique ?}
+\begin{fiche}[cote]{stat-technique-choix}{Classique ou quantique ?}
   \nature{méthode}
   \texte{Comparer $\lambda$, la taille de l'onde d'une particule, à $d=n^{-1/3}$, la distance entre deux particules.}
   \formule{n\,\lambda^3\ll1:\ \text{Boltzmann}\qquad n\,\lambda^3\geq1:\ \text{Fermi ou Bose}}
@@ -563,7 +563,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-technique-compter-etats}{Compter les états dans l'espace des $k$}
+\begin{fiche}[cote]{stat-technique-compter-etats}{Compter les états dans l'espace des $k$}
   \nature{méthode}
   \texte{1. Conditions périodiques sur $L$ : un état tous les $\frac{2\pi}{L}$ dans chaque direction. 2. Nombre d'états dans la boule de rayon $k$. 3. Remplacer $k$ par $E$, dériver.}
   \colonnes{Dimension}{États de norme inférieure à $k$}{}
@@ -590,7 +590,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{stat-technique-caoutchouc}{Force d'origine entropique : le caoutchouc}
+\begin{fiche}[cote]{stat-technique-caoutchouc}{Force d'origine entropique : le caoutchouc}
   \nature{méthode}
   \texte{1. Compter les configurations d'une chaîne de $N$ maillons de longueur $a$, dont les bouts sont écartés de $\ell$. 2. $S=k_{\mathrm B}\ln\Omega$. 3. $F=-T\,\frac{\dpar S}{\dpar\ell}$, puisque l'énergie ne change pas.}
   \colonnes{Chaîne}{Force}{}

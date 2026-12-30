@@ -60,7 +60,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solide-points-symetrie}{Zone du cubique à faces centrées}
+\begin{fiche}[cote]{solide-points-symetrie}{Zone du cubique à faces centrées}
   \nature{définition}
   \colonnes{Point}{Coordonnées, en $\frac{2\pi}{a}$}{Place}
   \ligne{$\Gamma$}{}{(0,\,0,\,0)}{centre}
@@ -91,7 +91,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solide-conduction-phonons}{Chaleur portée par les vibrations}
+\begin{fiche}[cote]{solide-conduction-phonons}{Chaleur portée par les vibrations}
   \nature{formule}
   \niveau{M}
   \formule{\lambda=\frac13\,C_v\,c_s\,\ell}
@@ -134,7 +134,7 @@
 
 \Rubrique{Électrons dans un cristal}
 
-\begin{fiche}{solide-masse-effective}{Vitesse, masse effective}
+\begin{fiche}[cote]{solide-masse-effective}{Vitesse, masse effective}
   \nature{formule}
   \colonnes{Grandeur}{Relation}{À une dimension}
   \ligne{Vitesse}{}{\vv v=\frac1\hbar\,\vv\nabla_{\vv k}\,E}{$v=\dfrac1\hbar\,\dfrac{\dd E}{\dd k}$}
@@ -162,7 +162,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solide-liaisons-fortes}{Liaisons fortes}
+\begin{fiche}[cote]{solide-liaisons-fortes}{Liaisons fortes}
   \nature{formule}
   \formule{E(\vv k)=E_0-t\sum_{\vv\delta}\e^{\ii\vv k\cdot\vv\delta}}
   \colonnes{Réseau}{$E(\vv k)-E_0$}{Bande}
@@ -235,7 +235,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solide-remplissage}{Métal, semi-conducteur, isolant}
+\begin{fiche}[cote]{solide-remplissage}{Métal, semi-conducteur, isolant}
   \nature{propriété}
   \texte{Une bande pleine ne conduit pas : à chaque électron de vitesse $\vv v$ en répond un de vitesse $-\vv v$. Seule compte la dernière bande occupée, à $0$ K.}
   \colonnes{Solide}{Bande interdite}{Dernière bande}
@@ -253,7 +253,7 @@
 
 \Rubrique{Métaux}
 
-\begin{fiche}{solide-transport-metal}{Résistivité d'un métal}
+\begin{fiche}[cote]{solide-transport-metal}{Résistivité d'un métal}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Cuivre, $20\ ^\circ\mathrm C$}
   \ligne{Conductivité}{}{\gamma=\frac{n\,e^2\,\tau}{m^*}}{$6\cdot10^7\ \mathrm{S\cdot m^{-1}}$, $\tau=25$ fs}
@@ -294,7 +294,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-porteurs}{Densités d'électrons et de trous}
+\begin{fiche}[cote]{semi-porteurs}{Densités d'électrons et de trous}
   \nature{formule}
   \colonnes{Porteurs}{Densité}{Silicium, $300$ K}
   \ligne{Électrons, bande de conduction}{}{n=N_c\,\exp\left(-\frac{E_c-E_F}{k_{\mathrm B}T}\right)}{$N_c=2{,}9\cdot10^{19}\ \mathrm{cm^{-3}}$}
@@ -309,7 +309,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-action-de-masse}{Loi d'action de masse}
+\begin{fiche}[cote]{semi-action-de-masse}{Loi d'action de masse}
   \nature{loi}
   \formule{n\,p=n_i^2\qquad n_i=\sqrt{N_c\,N_v}\;\e^{-E_g/2k_{\mathrm B}T}}
   \colonnes{À $300$ K}{$n_i$}{}
@@ -352,7 +352,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-niveau-fermi}{Position du niveau de Fermi}
+\begin{fiche}[cote]{semi-niveau-fermi}{Position du niveau de Fermi}
   \nature{formule}
   \colonnes{Semi-conducteur}{Niveau de Fermi}{Silicium, $10^{16}\ \mathrm{cm^{-3}}$}
   \ligne{Type N}{}{E_F-E_i=k_{\mathrm B}T\,\ln\frac{N_d}{n_i}}{$0{,}36$ eV}
@@ -368,7 +368,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-regimes}{Gel, épuisement, régime intrinsèque}
+\begin{fiche}[cote]{semi-regimes}{Gel, épuisement, régime intrinsèque}
   \nature{formule}
   \colonnes{Régime}{Électrons libres, type N}{Silicium, $10^{16}\ \mathrm{cm^{-3}}$}
   \ligne{Gel, $k_{\mathrm B}T\ll E_d$}{}{n\simeq\sqrt{\frac{N_d\,N_c}{2}}\;\e^{-E_d/2k_{\mathrm B}T}}{sous $100$ K}
@@ -407,7 +407,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-trou}{Trou}
+\begin{fiche}[cote]{semi-trou}{Trou}
   \nature{définition}
   \texte{Une bande presque pleine se décrit par ses places vides. L'électron absent en $\vv k_0$ laisse un trou :}
   \colonnes{Grandeur}{Trou}{}
@@ -426,7 +426,7 @@
 
 \Rubrique{Courants, lumière, recombinaison}
 
-\begin{fiche}{semi-courants}{Courants d'électrons et de trous}
+\begin{fiche}[cote]{semi-courants}{Courants d'électrons et de trous}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Silicium, $300$ K}
   \ligne{Électrons}{}{\vv j_n=e\,n\,\mu_n\,\vv{\mathcal E}+e\,D_n\,\grad n}{$D_n=36\ \mathrm{cm^2\cdot s^{-1}}$}
@@ -458,7 +458,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-recombinaison}{Trois voies de recombinaison}
+\begin{fiche}[cote]{semi-recombinaison}{Trois voies de recombinaison}
   \nature{formule}
   \niveau{M}
   \formule{R=A\,n+B\,n^2+C\,n^3\qquad\eta=\frac{B\,n^2}{A\,n+B\,n^2+C\,n^3}}
@@ -476,7 +476,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-absorption}{Absorption près de la bande interdite}
+\begin{fiche}[cote]{semi-absorption}{Absorption près de la bande interdite}
   \nature{formule}
   \colonnes{Bande interdite}{Absorption, $h\nu>E_g$}{Où se lit $E_g$}
   \ligne{Directe}{}{\alpha\propto\sqrt{h\nu-E_g}}{$\alpha^2$ est une droite}
@@ -505,7 +505,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-hall-quantique}{Niveaux de Landau, effet Hall quantique}
+\begin{fiche}[cote]{semi-hall-quantique}{Niveaux de Landau, effet Hall quantique}
   \nature{formule}
   \niveau{M}
   \colonnes{Grandeur}{Expression}{Valeur}
@@ -539,7 +539,7 @@
 
 \Rubrique{Jonctions}
 
-\begin{fiche}{semi-jonction-bandes}{Bandes d'une jonction PN}
+\begin{fiche}[cote]{semi-jonction-bandes}{Bandes d'une jonction PN}
   \nature{formule}
   \colonnes{Tension}{Barrière vue par les électrons}{Quasi-niveaux}
   \ligne{Équilibre}{}{e\,V_b}{$E_F$ unique, horizontal}
@@ -554,7 +554,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-jonction-courant}{Courant d'une jonction PN}
+\begin{fiche}[cote]{semi-jonction-courant}{Courant d'une jonction PN}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Silicium}
   \ligne{Minoritaires au bord}{}{n(-x_p)=\frac{n_i^2}{N_a}\,\e^{eu/k_{\mathrm B}T}}{$2{,}5\cdot10^{12}\ \mathrm{cm^{-3}}$ à $0{,}5$ V}
@@ -584,7 +584,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-heterojonction}{Hétérojonction}
+\begin{fiche}[cote]{semi-heterojonction}{Hétérojonction}
   \nature{formule}
   \formule{\Delta E_c=\chi_2-\chi_1\qquad\Delta E_c+\Delta E_v=E_{g1}-E_{g2}}
   \colonnes{Alignement}{Bandes}{Exemple}
@@ -600,7 +600,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{semi-mos}{Structure métal, oxyde, semi-conducteur}
+\begin{fiche}[cote]{semi-mos}{Structure métal, oxyde, semi-conducteur}
   \nature{formule}
   \niveau{M}
   \colonnes{Grandeur}{Substrat P}{$10^{17}\ \mathrm{cm^{-3}}$, oxyde de $10$ nm}
@@ -647,7 +647,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{solide-josephson}{Effet Josephson}
+\begin{fiche}[cote]{solide-josephson}{Effet Josephson}
   \nature{loi}
   \niveau{M}
   \formule{I=I_c\,\sin\varphi\qquad\frac{\dd\varphi}{\dd t}=\frac{2\,e\,U}{\hbar}}

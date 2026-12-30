@@ -1,0 +1,211 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Analyse complexe}{Analyse complexe}{L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{holomorphe-cauchy-riemann}{1}{erreur}
+  \enonce{Conditions de Cauchy-Riemann, $f=P+\ii\,Q$ holomorphe.}
+  \juste{\frac{\dpar P}{\dpar x}=\frac{\dpar Q}{\dpar y}\quad\text{et}\quad\frac{\dpar P}{\dpar y}=-\frac{\dpar Q}{\dpar x}}
+  \faux{\frac{\dpar P}{\dpar x}=-\frac{\dpar Q}{\dpar y}\quad\text{et}\quad\frac{\dpar P}{\dpar y}=\frac{\dpar Q}{\dpar x}}{Signes échangés : c'est ce que vérifie $\overline z$. Essayer avec $f(z)=z$.}
+  \faux{\frac{\dpar P}{\dpar x}=\frac{\dpar Q}{\dpar x}\quad\text{et}\quad\frac{\dpar P}{\dpar y}=\frac{\dpar Q}{\dpar y}}{Avec $f(z)=z$ : $P=x$, $Q=y$, on aurait $1=0$.}
+  \faux{\frac{\dpar P}{\dpar x}=\frac{\dpar Q}{\dpar y}\quad\text{et}\quad\frac{\dpar P}{\dpar y}=\frac{\dpar Q}{\dpar x}}{Avec $f(z)=z^2$ : $P=x^2-y^2$, $Q=2xy$ ; $-2y$ n'est pas $2y$.}
+  \indice{Mathématiques/complexe_cauchy_riemann}
+\end{exercice}
+\begin{exercice}{holomorphe-definition}{1}{phrase}
+  \enonce{Laquelle de ces fonctions est holomorphe sur $\C$ ?}
+  \juste{$z\mapsto\e^{z}$.}
+  \faux{$z\mapsto\overline z$.}{Le taux d'accroissement dépend de la direction : $1$ le long de $x$, $-1$ le long de $y$.}
+  \faux{$z\mapsto\abs z^2$.}{Dérivable en $0$ seulement.}
+  \faux{$z\mapsto\operatorname{Re}z$.}{Une fonction réelle holomorphe sur $\C$ est constante.}
+\end{exercice}
+\begin{exercice}{cauchy-theoreme}{1}{trou}
+  \enonce{$f$ holomorphe sur un disque ouvert qui contient la courbe fermée $\gamma$.}
+  \formule{\oint_\gamma f(z)\,\dd z=\trou}
+  \juste{0}
+  \faux{2\ii\pi}{C'est l'intégrale de $\frac1z$ autour de $0$, qui n'est pas holomorphe en $0$.}
+  \faux{2\ii\pi f(0)}{Ce serait l'intégrale de $\frac{f(z)}{z}$, avec $0$ à l'intérieur.}
+  \faux{f(1)-f(0)}{Le chemin est fermé : départ et arrivée se confondent.}
+  \indice{Mathématiques/cauchy_deformation}
+\end{exercice}
+\begin{exercice}{cauchy-puissances}{1}{trou}
+  \enonce{Cercle de centre $a$, sens direct, un tour.}
+  \formule{\oint\frac{\dd z}{z-a}=\trou}
+  \juste{2\ii\pi}
+  \faux{0}{Vrai pour toutes les autres puissances entières de $z-a$. Ici, le logarithme gagne $2\ii\pi$ par tour.}
+  \faux{2\pi}{$\dd z=\ii r\,\e^{\ii\theta}\,\dd\theta$ : il reste un $\ii$.}
+  \faux{2\ii\pi r}{Le rayon s'élimine : $\frac{\ii r\,\e^{\ii\theta}}{r\,\e^{\ii\theta}}=\ii$.}
+  \indice{Mathématiques/cauchy_indice}
+\end{exercice}
+\begin{exercice}{cauchy-formule}{1}{erreur}
+  \enonce{Formule de Cauchy, $a$ à l'intérieur de $\gamma$, sens direct, $f$ holomorphe.}
+  \juste{f(a)=\frac{1}{2\ii\pi}\oint_\gamma\frac{f(z)}{z-a}\,\dd z}
+  \faux{f(a)=\frac{1}{2\pi}\oint_\gamma\frac{f(z)}{z-a}\,\dd z}{Avec $f=1$, on trouverait $\ii$.}
+  \faux{f(a)=\frac{1}{2\ii\pi}\oint_\gamma f(z)\,(z-a)\,\dd z}{La fonction à intégrer serait holomorphe : l'intégrale serait nulle.}
+  \faux{f(a)=\frac{1}{2\ii\pi}\oint_\gamma\frac{f(z)}{(z-a)^2}\,\dd z}{C'est $f'(a)$.}
+  \indice{Mathématiques/cauchy_formule}
+\end{exercice}
+\begin{exercice}{residus-theoreme}{1}{phrase}
+  \enonce{Dans le théorème des résidus, quels pôles comptent ?}
+  \juste{Ceux que la courbe entoure.}
+  \faux{Tous les pôles de la fonction.}{Ceux du dehors ne comptent pas : l'intégrale de $\frac{1}{z-3}$ sur le cercle unité est nulle.}
+  \faux{Ceux qui sont sur la courbe.}{Là, l'intégrale n'est plus définie : il faut les contourner.}
+  \faux{Ceux de partie imaginaire positive.}{Seulement quand la courbe est l'axe réel fermé par un grand arc au-dessus.}
+  \indice{Mathématiques/residus_theoreme}
+\end{exercice}
+\begin{exercice}{residus-calcul}{1}{trou}
+  \enonce{Résidu en un pôle simple $a$.}
+  \formule{\operatorname{Res}(f,a)=\lim_{z\to a}\trou}
+  \juste{(z-a)\,f(z)}
+  \faux{\frac{f(z)}{z-a}}{Cela aggrave la divergence au lieu de l'effacer.}
+  \faux{f(z)-f(a)}{$f(a)$ n'existe pas : $a$ est un pôle.}
+  \faux{(z-a)^2f(z)}{Pour un pôle simple, cette limite est $0$.}
+\end{exercice}
+\begin{exercice}{singularites-nature}{1}{mot}
+  \enonce{Comment nomme-t-on un point isolé $a$ près duquel $\abs{f(z)}\to+\infty$ ?}
+  \juste{Un pôle}
+  \faux{Un zéro}{C'est là que $f$ s'annule ; un zéro de $f$ est un pôle de $\frac1f$.}
+  \faux{Une singularité essentielle}{Près d'elle, $f$ n'a aucune limite : elle passe partout, ou presque.}
+  \faux{Un col}{C'est un point où $f'$ s'annule.}
+\end{exercice}
+\begin{exercice}{holomorphe-liouville}{1}{phrase}
+  \enonce{$f$ est holomorphe sur $\C$ tout entier et bornée. Que peut-on en dire ?}
+  \juste{Elle est constante.}
+  \faux{C'est un polynôme de degré quelconque.}{Un polynôme non constant n'est pas borné.}
+  \faux{Elle ne s'annule jamais.}{La fonction nulle convient. C'est la contraposée qui sert : un polynôme sans racine aurait un inverse borné.}
+  \faux{Rien : le sinus est borné et n'est pas constant.}{Sur l'axe imaginaire, $\abs{\sin(\ii y)}=\operatorname{sh}\abs y$ n'est pas borné.}
+  \indice{Mathématiques/complexe_sinus_relief}
+\end{exercice}
+\begin{exercice}{holomorphe-usuelles}{1}{erreur}
+  \enonce{$z=x+\ii y$, $x$ et $y$ réels.}
+  \juste{\abs{\e^z}=\e^x}
+  \faux{\abs{\e^z}=\e^{\abs z}}{Sur l'axe imaginaire, $\abs{\e^{\ii y}}=1$.}
+  \faux{\abs{\e^z}=1}{Vrai seulement si $x=0$.}
+  \faux{\abs{\e^z}=\e^y}{$y$ donne l'argument, $x$ le module.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{residus-calcul}{2}{trou}
+  \enonce{Résidu en $\ii$.}
+  \formule{\operatorname{Res}\left(\frac{1}{1+z^2},\,\ii\right)=\trou}
+  \juste{\frac{1}{2\ii}}
+  \faux{-\frac{1}{2\ii}}{C'est le résidu en $-\ii$.}
+  \faux{\frac12}{Il manque $\frac1\ii$ : dériver $1+z^2$ donne $2z$, qui vaut $2\ii$.}
+  \faux{\pi}{C'est l'intégrale de $\frac{1}{1+x^2}$ sur $\R$ : $2\ii\pi$ fois ce résidu.}
+\end{exercice}
+\begin{exercice}{residus-integrales}{2}{erreur}
+  \enonce{Valeur, par les résidus.}
+  \juste{\int_{-\infty}^{+\infty}\frac{\cos x}{1+x^2}\,\dd x=\frac\pi\e}
+  \faux{\int_{-\infty}^{+\infty}\frac{\cos x}{1+x^2}\,\dd x=\pi}{C'est la valeur sans le cosinus : osciller ne peut que diminuer.}
+  \faux{\int_{-\infty}^{+\infty}\frac{\cos x}{1+x^2}\,\dd x=\pi\,\e}{Plus grand que $\pi$, alors que $\cos x\leq1$. $\e^{\ii z}$ en $z=\ii$ vaut $\e^{-1}$.}
+  \faux{\int_{-\infty}^{+\infty}\frac{\cos x}{1+x^2}\,\dd x=\frac{2\ii\pi}{\e}}{La fonction est réelle, l'intégrale aussi.}
+  \indice{Mathématiques/residus_contours_axe}
+\end{exercice}
+\begin{exercice}{residus-arcs}{2}{sens}
+  \enonce{Pour $\int R(x)\,\e^{\ii kx}\dd x$ avec $k>0$, pourquoi fermer le contour vers le haut ?}
+  \juste{Parce que $\abs{\e^{\ii kz}}=\e^{-ky}$ s'éteint quand $y\to+\infty$.}
+  \faux{Parce que les pôles sont en haut.}{Il peut y en avoir des deux côtés : c'est l'arc qui décide, pas les pôles.}
+  \faux{Parce que le sens direct l'impose.}{On peut fermer en bas, en changeant de signe, si $k<0$.}
+  \faux{Parce que $R$ tend vers $0$ plus vite en haut.}{Une fraction rationnelle décroît de la même façon dans toutes les directions.}
+\end{exercice}
+\begin{exercice}{singularites-nature}{2}{phrase}
+  \enonce{De quelle nature est la singularité de $\frac{\sin z}{z}$ en $0$ ?}
+  \juste{Elle est apparente : on pose $f(0)=1$, et la fonction devient holomorphe.}
+  \faux{C'est un pôle simple.}{Le zéro du sinus efface celui du dénominateur : la limite est finie.}
+  \faux{Elle est essentielle.}{C'est le cas de $\e^{1/z}$, dont la série de Laurent a une infinité de puissances négatives.}
+  \faux{C'est un point de branchement.}{Un tour autour de $0$ redonne la même valeur. $\sqrt z$, non.}
+\end{exercice}
+\begin{exercice}{laurent-usuels}{2}{trou}
+  \enonce{Résidu en une singularité essentielle.}
+  \formule{\operatorname{Res}\left(\e^{1/z},\,0\right)=\trou}
+  \juste{1}
+  \faux{0}{Le développement $1+\frac1z+\frac{1}{2z^2}+\dots$ contient $\frac1z$.}
+  \faux{\e}{C'est la valeur en $z=1$.}
+  \faux{\frac12}{C'est le coefficient de $\frac{1}{z^2}$.}
+\end{exercice}
+\begin{exercice}{laurent-serie}{2}{phrase}
+  \enonce{Développement de $\frac{1}{z(z-1)}$ en puissances de $z$. Quelle phrase est exacte ?}
+  \juste{Il y en a deux : un pour $0<\abs z<1$, un autre pour $\abs z>1$.}
+  \faux{Il n'y en a qu'un, valable partout.}{Chaque couronne sans singularité a le sien.}
+  \faux{Il n'en existe pas : $0$ est un pôle.}{C'est justement l'intérêt de la série de Laurent, avec ses puissances négatives.}
+  \faux{Il converge pour $\abs z<2$.}{La singularité en $1$ arrête le premier.}
+  \indice{Mathématiques/laurent_couronne}
+\end{exercice}
+\begin{exercice}{holomorphe-logarithme}{2}{phrase}
+  \enonce{Pourquoi le logarithme complexe a-t-il besoin d'une coupure ?}
+  \juste{Parce qu'un tour autour de $0$ lui ajoute $2\ii\pi$.}
+  \faux{Parce qu'il n'est pas défini sur les réels négatifs.}{Il l'est : $\operatorname{Ln}(-1)=\ii\pi$. Et la coupure pourrait passer ailleurs.}
+  \faux{Parce que son module tend vers l'infini en $0$.}{$\frac1z$ aussi, sans avoir besoin de coupure.}
+  \faux{Parce que sa dérivée n'existe pas.}{Elle existe hors de la coupure, et vaut $\frac1z$.}
+\end{exercice}
+\begin{exercice}{holomorphe-maximum}{2}{phrase}
+  \enonce{$f$ est holomorphe et non constante dans un disque ouvert, continue jusqu'au bord. Où $\abs f$ est-il maximal ?}
+  \juste{Sur le bord seulement.}
+  \faux{Au centre.}{La valeur au centre est la moyenne sur un cercle : elle ne peut pas dépasser toutes les autres.}
+  \faux{N'importe où dans le disque.}{Un maximum intérieur rendrait $f$ constante.}
+  \faux{Là où $f'$ s'annule.}{Ce sont des cols de $\abs f$, ou des zéros, jamais des sommets.}
+\end{exercice}
+\begin{exercice}{holomorphe-conforme}{2}{phrase}
+  \enonce{Que conserve une transformation holomorphe, là où sa dérivée n'est pas nulle ?}
+  \juste{Les angles entre les courbes.}
+  \faux{Les aires.}{Elles sont multipliées par $\abs{f'}^2$, qui change d'un point à l'autre.}
+  \faux{Les longueurs.}{Elles sont multipliées par $\abs{f'}$.}
+  \faux{Les droites.}{$z\mapsto z^2$ change une grille en deux familles de paraboles.}
+  \indice{Mathématiques/complexe_transformations}
+\end{exercice}
+\begin{exercice}{holomorphe-harmonique}{2}{phrase}
+  \enonce{$f=P+\ii Q$ est holomorphe. Quelle phrase est exacte ?}
+  \juste{$P$ vérifie l'équation de Laplace, et ses lignes de niveau coupent celles de $Q$ à angle droit, là où $f'\neq0$.}
+  \faux{$P$ et $Q$ vérifient l'équation des ondes.}{C'est $\lap P=0$ : pas de temps, pas de propagation.}
+  \faux{Les lignes de niveau de $P$ et de $Q$ sont parallèles.}{Potentiel et lignes de champ se coupent à angle droit : Cauchy-Riemann.}
+  \faux{$P$ et $Q$ sont quelconques, pourvu qu'elles soient dérivables.}{L'une détermine l'autre, à une constante près.}
+  \indice{Mathématiques/complexe_harmoniques}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{residus-calcul}{3}{erreur}
+  \enonce{Résidu en un pôle double $a$.}
+  \juste{\operatorname{Res}(f,a)=\lim_{z\to a}\frac{\dd}{\dd z}\left[(z-a)^2f(z)\right]}
+  \faux{\operatorname{Res}(f,a)=\lim_{z\to a}(z-a)^2f(z)}{C'est le coefficient de $\frac{1}{(z-a)^2}$, pas celui de $\frac{1}{z-a}$.}
+  \faux{\operatorname{Res}(f,a)=\lim_{z\to a}\frac12\,\frac{\dd}{\dd z}\left[(z-a)^2f(z)\right]}{Le facteur est $\frac{1}{(m-1)!}$, soit $1$ pour $m=2$.}
+  \faux{\operatorname{Res}(f,a)=\lim_{z\to a}(z-a)^2f'(z)}{On dérive le produit, pas $f$ seule : cette limite est infinie si le pôle est double.}
+\end{exercice}
+\begin{exercice}{integrale-valeur-principale}{3}{trou}
+  \enonce{Intégrale de Dirichlet : le contour contourne le pôle réel $0$ de $\frac{\e^{\ii z}}{z}$ par un petit demi-cercle.}
+  \formule{\int_{-\infty}^{+\infty}\frac{\sin x}{x}\,\dd x=\trou}
+  \juste{\pi}
+  \faux{2\pi}{Un pôle sur le chemin ne compte que pour moitié : un demi-tour.}
+  \faux{\frac\pi2}{C'est l'intégrale de $0$ à $+\infty$.}
+  \faux{0}{Le lobe central a pour aire $3{,}7$ ; les suivants, alternés et de plus en plus petits, ne l'effacent pas.}
+\end{exercice}
+\begin{exercice}{residus-sommes}{3}{sens}
+  \enonce{Pour calculer $\sum_{n\in\Z}f(n)$ par les résidus, on intègre $\pi\cot(\pi z)\,f(z)$. Pourquoi cette fonction ?}
+  \juste{Elle a en chaque entier un pôle simple, de résidu $f(n)$.}
+  \faux{Elle s'annule en chaque entier.}{C'est $\sin\pi z$, au dénominateur, qui s'annule.}
+  \faux{Elle est bornée sur $\C$.}{Elle a une infinité de pôles. Elle est bornée sur de grands carrés qui passent entre eux.}
+  \faux{Son intégrale sur $\R$ donne la somme.}{Le contour est un grand carré ; l'axe réel passe par tous les pôles.}
+  \indice{Mathématiques/residus_sommes}
+\end{exercice}
+\begin{exercice}{holomorphe-prolongement}{3}{phrase}
+  \enonce{Deux fonctions holomorphes sur un ouvert connexe $U$ sont égales sur un petit segment de $U$. Que peut-on dire ?}
+  \juste{Elles sont égales dans tout $U$.}
+  \faux{Elles sont égales sur ce segment seulement.}{Vrai pour des fonctions $\mathcal C^\infty$ réelles. Holomorphe, on est fixé tout entier par un petit morceau.}
+  \faux{Elles diffèrent d'une constante.}{Cette constante serait nulle, puisqu'elles coïncident quelque part.}
+  \faux{Elles ont les mêmes zéros, mais peuvent différer ailleurs.}{Leur différence a des zéros qui s'accumulent : elle est nulle.}
+  \indice{Mathématiques/complexe_prolongement}
+\end{exercice}
+\begin{exercice}{holomorphe-argument}{3}{phrase}
+  \enonce{On suit $f(z)$ quand $z$ fait un tour sur $\gamma$, sens direct, $f$ holomorphe, non nulle sur $\gamma$. Combien de tours fait $f(z)$ autour de $0$ ?}
+  \juste{Autant que $f$ a de zéros à l'intérieur, comptés avec leur multiplicité.}
+  \faux{Toujours un seul.}{$z^3$ en fait trois autour de l'origine.}
+  \faux{Autant que $f'$ a de zéros à l'intérieur.}{$z^2+4$ n'a pas de zéro dans le disque unité : aucun tour, alors que $2z$ s'y annule.}
+  \faux{Aucun : la courbe est fermée.}{Elle se referme, mais peut entourer l'origine en chemin. C'est la base du critère de Nyquist.}
+\end{exercice}
+\begin{exercice}{holomorphe-col}{3}{trou}
+  \enonce{Méthode du col, $\lambda\to+\infty$, un seul col réel $x_0$, maximum de $g$, $g''(x_0)<0$ ; $f$ continue, $f(x_0)\neq0$.}
+  \formule{\int f(x)\,\e^{\lambda g(x)}\,\dd x\sim f(x_0)\,\e^{\lambda g(x_0)}\,\trou}
+  \juste{\sqrt{\frac{2\pi}{\lambda\,\abs{g''(x_0)}}}}
+  \faux{\sqrt{2\pi\,\lambda\,\abs{g''(x_0)}}}{Plus $\lambda$ est grand, plus le pic est étroit : la largeur est en $\frac{1}{\sqrt\lambda}$.}
+  \faux{\frac{2\pi}{\lambda\,\abs{g''(x_0)}}}{C'est le carré de la largeur : la gaussienne donne une racine.}
+  \faux{\sqrt{\frac{2\pi}{\lambda\,\abs{g'(x_0)}}}}{$g'(x_0)=0$ au col : c'est la courbure qui compte.}
+  \indice{Mathématiques/complexe_col}
+\end{exercice}

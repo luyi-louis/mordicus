@@ -1,0 +1,149 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Apprentissage automatique}{Apprentissage automatique}{L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{ml-definition}{1}{phrase}
+  \enonce{Prévoir le prix d'une maison d'après d'anciennes ventes, prix compris. De quel apprentissage s'agit-il ?}
+  \juste{Supervisé, une régression : on prédit un nombre, d'après des réponses connues.}
+  \faux{Supervisé, une classification.}{Il faudrait prédire une étiquette : maison ou appartement.}
+  \faux{Non supervisé.}{Les prix des anciennes ventes sont donnés : ce sont les réponses.}
+  \faux{Par renforcement.}{Il n'y a ni action, ni récompense.}
+\end{exercice}
+\begin{exercice}{ml-validation}{1}{sens}
+  \enonce{Pourquoi garder une partie des données à l'écart pendant l'apprentissage ?}
+  \juste{Pour juger le modèle sur des cas qu'il n'a jamais vus.}
+  \faux{Pour aller plus vite.}{On y gagne un peu de temps, mais ce n'est pas la raison.}
+  \faux{Pour corriger le modèle avec elles à la fin.}{Elles serviraient alors à apprendre, et ne jugeraient plus rien.}
+  \faux{Parce que trop de données nuisent à l'apprentissage.}{Plus il y en a de bonnes, mieux c'est.}
+\end{exercice}
+\begin{exercice}{ml-biais-variance}{1}{phrase}
+  \enonce{Un modèle fait $1\,\%$ d'erreurs sur ses données d'apprentissage et $30\,\%$ sur des données neuves. Que lui arrive-t-il ?}
+  \juste{Il a appris les données par cœur : surapprentissage.}
+  \faux{Il est trop simple.}{Trop simple, il se tromperait déjà sur les données d'apprentissage.}
+  \faux{Il n'a pas assez appris.}{$1\,\%$ d'erreurs : il a au contraire trop bien collé.}
+  \faux{Rien : un tel écart est normal.}{Un petit écart est normal, pas un facteur trente.}
+  \indice{Informatique/ml_biais}
+\end{exercice}
+\begin{exercice}{ml-regression}{1}{erreur}
+  \enonce{Moindres carrés, $X$ de colonnes libres, $y$ les mesures.}
+  \juste{\hat w=\left({}^{t}\!X\,X\right)^{-1}\,{}^{t}\!X\,y}
+  \faux{\hat w=X^{-1}\,y}{$X$ n'est pas carrée dès qu'il y a plus de mesures que de paramètres.}
+  \faux{\hat w=\left(X\,{}^{t}\!X\right)^{-1}\,X\,y}{Les tailles ne conviennent pas : $X\,{}^{t}\!X$ a la taille du nombre de mesures.}
+  \faux{\hat w={}^{t}\!X\,y}{Vrai seulement si les colonnes de $X$ sont orthonormées.}
+\end{exercice}
+\begin{exercice}{ml-kmoyennes}{1}{phrase}
+  \enonce{Que fait la méthode des k-moyennes à chaque tour ?}
+  \juste{Elle range chaque point avec le centre le plus proche, puis replace chaque centre à la moyenne de ses points.}
+  \faux{Elle compte les groupes, puis les réunit deux à deux.}{C'est une classification ascendante. Ici, le nombre de groupes est donné d'avance.}
+  \faux{Elle demande leur étiquette aux $k$ voisins.}{C'est la méthode des plus proches voisins, supervisée.}
+  \faux{Elle trace la droite qui sépare le mieux les groupes.}{C'est un classifieur linéaire, qui a besoin d'étiquettes.}
+  \indice{Informatique/ml_kmoyennes}
+\end{exercice}
+\begin{exercice}{ml-voisins}{1}{sens}
+  \enonce{Dans la méthode des $k$ plus proches voisins, que se passe-t-il avec $k=1$ ?}
+  \juste{Le modèle suit chaque point, erreurs de mesure comprises.}
+  \faux{Le modèle est trop lisse.}{C'est le cas d'un $k$ très grand : tout le monde vote, et la majorité l'emporte partout.}
+  \faux{Le modèle ne peut rien prédire.}{Il répond toujours : la réponse du voisin le plus proche.}
+  \faux{Le modèle est le meilleur possible.}{Parfait sur les données d'apprentissage, il est souvent mauvais ailleurs.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{ml-metriques}{2}{sens}
+  \enonce{Une panne touche une pièce sur mille. Un modèle répond toujours « pas de panne », et se vante de $99{,}9\,\%$ de réussite. Qu'en penser ?}
+  \juste{Il ne sert à rien : il ne trouve aucune panne.}
+  \faux{Il est excellent.}{Il ne rend service que s'il trouve les pannes : son rappel est nul.}
+  \faux{Il faut plus de données.}{Le modèle est inutile par construction, quel que soit leur nombre.}
+  \faux{Sa précision et son rappel valent aussi $99{,}9\,\%$.}{Il ne signale rien : rappel nul, précision non définie.}
+\end{exercice}
+\begin{exercice}{ml-metriques}{2}{phrase}
+  \enonce{Dépistage d'une maladie grave : on veut ne manquer presque aucun malade. Quelle mesure faut-il pousser en priorité ?}
+  \juste{Le rappel : la part des malades retrouvés.}
+  \faux{La précision : la part de vrais malades parmi les alertes.}{Elle évite les fausses alertes, au prix de malades manqués.}
+  \faux{Le taux de réussite global.}{Avec une maladie rare, dire « sain » à tous le rend excellent.}
+  \faux{L'erreur quadratique.}{Elle mesure un écart entre des nombres, pas un classement.}
+\end{exercice}
+\begin{exercice}{ml-descente}{2}{sens}
+  \enonce{Dans une descente de gradient, la perte grandit à chaque pas. Quelle est la première chose à essayer ?}
+  \juste{Diminuer le pas.}
+  \faux{Augmenter le pas.}{Il saute déjà par-dessus le creux, de plus en plus loin.}
+  \faux{Faire plus d'itérations.}{Elle continuerait de grandir.}
+  \faux{Ajouter des données.}{Le défaut est dans le réglage, pas dans les données.}
+  \indice{Informatique/ml_descente}
+\end{exercice}
+\begin{exercice}{ml-descente}{2}{trou}
+  \enonce{Un pas de descente de gradient, pas $\eta>0$, perte $J$.}
+  \formule{w_{n+1}=w_n\;\trou}
+  \juste{-\,\eta\,\nabla J(w_n)}
+  \faux{+\,\eta\,\nabla J(w_n)}{Le gradient montre la montée : on irait vers le sommet.}
+  \faux{-\,\frac{\nabla J(w_n)}{\eta}}{Un petit pas donnerait un grand saut.}
+  \faux{-\,\eta\,J(w_n)}{La valeur de la perte ne dit pas dans quelle direction aller.}
+  \indice{Informatique/ml_descente}
+\end{exercice}
+\begin{exercice}{ml-regularisation}{2}{phrase}
+  \enonce{On ajoute à la perte la somme des valeurs absolues des coefficients (lasso). Quel est l'effet propre à cette pénalité ?}
+  \juste{Elle met à zéro les coefficients peu utiles.}
+  \faux{Elle rétrécit tous les coefficients sans en annuler.}{C'est la pénalité en carrés, dite ridge.}
+  \faux{Elle augmente les coefficients.}{Toute pénalité les tire vers zéro.}
+  \faux{Elle rend le modèle plus fidèle aux données d'apprentissage.}{Elle l'en éloigne un peu, pour mieux prévoir ailleurs.}
+\end{exercice}
+\begin{exercice}{ml-normaliser}{2}{sens}
+  \enonce{Deux colonnes : une longueur en millimètres (des milliers), une masse en tonnes (des millièmes). Que risque une méthode fondée sur des distances ?}
+  \juste{La longueur décide de tout ; la masse ne compte plus.}
+  \faux{La masse décide de tout.}{Un écart de quelques millièmes disparaît devant un écart de plusieurs centaines.}
+  \faux{Rien : une distance n'a pas d'unité.}{Elle ajoute ici des millimètres carrés et des tonnes carrées : il faut d'abord centrer et réduire.}
+  \faux{Un dépassement de capacité.}{Ces nombres sont minuscules devant les limites de la machine.}
+\end{exercice}
+\begin{exercice}{ml-acp}{2}{phrase}
+  \enonce{Que cherche l'analyse en composantes principales ?}
+  \juste{Les directions où les données varient le plus.}
+  \faux{Les groupes que forment les données.}{C'est l'affaire des k-moyennes.}
+  \faux{Les colonnes les plus utiles pour prédire une réponse.}{Elle ne connaît pas de réponse : elle est non supervisée.}
+  \faux{Les données aberrantes.}{Elle y est sensible, mais ne les cherche pas.}
+  \indice{Informatique/ml_acp}
+\end{exercice}
+\begin{exercice}{ml-logistique}{2}{trou}
+  \enonce{Régression logistique, score $s=w\cdot x+b$. Probabilité d'être dans la classe $1$.}
+  \formule{p=\trou}
+  \juste{\frac{1}{1+\e^{-s}}}
+  \faux{\frac{1}{1+\e^{s}}}{C'est la probabilité de la classe $0$ : elle diminue quand le score monte.}
+  \faux{\e^{-s}}{Elle dépasse $1$ pour un score négatif.}
+  \faux{s}{Un score n'est pas borné ; une probabilité reste entre $0$ et $1$.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{ml-fuite}{3}{sens}
+  \enonce{Un modèle annonce $90\,\%$ de réussite à l'essai, puis ne fait pas mieux que le hasard en service. Sur dix mille colonnes, on avait gardé les vingt les plus liées à la réponse, en regardant toutes les données, avant de mettre l'essai à part. Où est la faute ?}
+  \juste{L'essai avait déjà servi : ses réponses ont choisi les colonnes.}
+  \faux{Il ne fallait pas choisir de colonnes.}{On peut choisir, mais d'après les données d'apprentissage seules.}
+  \faux{Il fallait un modèle plus complexe.}{Un modèle plus complexe profiterait encore mieux de la fuite.}
+  \faux{Il fallait plus de données d'essai.}{Prises de la même façon, elles auraient servi, elles aussi, à choisir les colonnes.}
+\end{exercice}
+\begin{exercice}{ml-bayes}{3}{phrase}
+  \enonce{Quelle hypothèse fait le classifieur bayésien naïf ?}
+  \juste{Dans chaque classe, les caractéristiques sont indépendantes entre elles.}
+  \faux{Les classes ont toutes la même probabilité.}{Leurs fréquences entrent au contraire dans le calcul.}
+  \faux{Les caractéristiques sont indépendantes de la classe.}{Elles n'apprendraient alors rien sur elle.}
+  \faux{Les données suivent toutes une loi normale.}{C'est une version parmi d'autres ; l'hypothèse naïve est l'indépendance.}
+\end{exercice}
+\begin{exercice}{ml-dimension}{3}{phrase}
+  \enonce{Mille points tirés au hasard dans un cube à cent dimensions. Quelle phrase est exacte ?}
+  \juste{Ils sont presque tous à la même distance les uns des autres.}
+  \faux{Ils se serrent près du centre.}{Presque tout le volume est près des faces.}
+  \faux{Ils remplissent bien le cube.}{Il en faudrait un nombre astronomique : deux par côté feraient déjà $2^{100}$.}
+  \faux{Chacun a de nombreux voisins très proches.}{Le plus proche est à $3{,}3$ côtés du cube, le plus éloigné à $4{,}8$ : aucun voisin n'est vraiment proche, et les méthodes à voisins s'essoufflent.}
+\end{exercice}
+\begin{exercice}{ml-arbres}{3}{sens}
+  \enonce{Pourquoi une forêt de cent arbres prédit-elle mieux qu'un seul grand arbre ?}
+  \juste{Chaque arbre se trompe à sa façon, et la moyenne efface une partie des erreurs.}
+  \faux{Chaque arbre est meilleur que l'arbre seul.}{Chacun est même un peu moins bon : il ne voit qu'une partie des données.}
+  \faux{Elle a appris cent fois plus de données.}{Les mêmes, tirées au sort plusieurs fois.}
+  \faux{Elle est plus facile à lire.}{C'est le contraire : un arbre se lit, cent arbres non.}
+\end{exercice}
+\begin{exercice}{ml-validation}{3}{phrase}
+  \enonce{On essaie deux cents réglages et l'on garde celui qui réussit le mieux sur les données d'essai. Que vaut ce score ?}
+  \juste{Il est trop beau : le meilleur de deux cents doit une part au hasard.}
+  \faux{Il est juste : les données d'essai n'ont pas servi à l'apprentissage.}{Elles ont servi à choisir : il faut un troisième lot, regardé une seule fois.}
+  \faux{Il est trop sévère.}{Le choix du maximum ne peut que l'embellir.}
+  \faux{Il ne veut rien dire, quel que soit le nombre de données.}{Avec beaucoup de données d'essai, l'embellissement devient petit.}
+\end{exercice}

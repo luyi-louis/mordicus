@@ -1,0 +1,235 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Probabilités et arithmétique}{Probabilités discrètes}{L1, L2}{}
+
+% ---------- niveau 1 : le cours
+\begin{exercice}{denombrement-coefficient-binomial}{1}{erreur}
+  \enonce{Nombre de façons de choisir $k$ objets parmi $n$, sans ordre.}
+  \juste{\binom nk=\frac{n!}{k!\,(n-k)!}}
+  \faux{\binom nk=\frac{n!}{(n-k)!}}{C'est le nombre d'arrangements : l'ordre y compte.}
+  \faux{\binom nk=\frac{n!}{k!}}{Avec $k=n$, on trouve $1$, mais avec $k=0$, $n!$ au lieu de $1$.}
+  \faux{\binom nk=n^k}{C'est le nombre de tirages avec remise et avec ordre.}
+  \indice{Mathématiques/denombrement_tirages}
+\end{exercice}
+\begin{exercice}{denombrement-binomial-regles}{1}{trou}
+  \enonce{Triangle de Pascal, $1\leq k\leq n$.}
+  \formule{\binom{n+1}{k}=\binom nk+\trou}
+  \juste{\binom{n}{k-1}}
+  \faux{\binom{n}{k+1}}{Avec $n=1$ et $k=1$ : $2=1+1$ demande $\binom10$, pas $\binom12$.}
+  \faux{\binom{n-1}{k}}{Les deux termes sont sur la même ligne, celle d'au-dessus.}
+  \faux{\binom{n-1}{k-1}}{Celle-là donne $\binom nk$, avec $\binom{n-1}{k}$.}
+  \indice{Mathématiques/denombrement_pascal}
+\end{exercice}
+\begin{exercice}{denombrement-binomial-sommes}{1}{trou}
+  \enonce{Somme d'une ligne du triangle de Pascal.}
+  \formule{\sum_{k=0}^{n}\binom nk=\trou}
+  \juste{2^n}
+  \faux{n!}{C'est le nombre d'ordres possibles. Avec $n=3$ : $8$, pas $6$.}
+  \faux{n^2}{Avec $n=3$ : $1+3+3+1=8$, pas $9$.}
+  \faux{2n}{Avec $n=3$ : $8$, pas $6$.}
+\end{exercice}
+\begin{exercice}{probabilite-regles}{1}{erreur}
+  \enonce{$A$ et $B$ deux événements quelconques.}
+  \juste{\Pro(A\cup B)=\Pro(A)+\Pro(B)-\Pro(A\cap B)}
+  \faux{\Pro(A\cup B)=\Pro(A)+\Pro(B)}{Vrai s'ils sont incompatibles. Avec $A=B$, on doublerait la probabilité.}
+  \faux{\Pro(A\cup B)=\Pro(A)\,\Pro(B)}{C'est $\Pro(A\cap B)$, et seulement s'ils sont indépendants.}
+  \faux{\Pro(A\cup B)=\Pro(A)+\Pro(B)+\Pro(A\cap B)}{La partie commune est déjà comptée deux fois : on la retire.}
+\end{exercice}
+\begin{exercice}{probabilite-conditionnelle}{1}{erreur}
+  \enonce{Probabilité de $A$ sachant $B$, avec $\Pro(B)>0$.}
+  \juste{\Pro(A\mid B)=\frac{\Pro(A\cap B)}{\Pro(B)}}
+  \faux{\Pro(A\mid B)=\frac{\Pro(A\cap B)}{\Pro(A)}}{C'est $\Pro(B\mid A)$ : on divise par la probabilité de ce que l'on sait.}
+  \faux{\Pro(A\mid B)=\Pro(A)\,\Pro(B)}{Avec $A=B$, on doit trouver $1$, pas $\Pro(B)^2$.}
+  \faux{\Pro(A\mid B)=\frac{\Pro(A)}{\Pro(B)}}{Avec $A$ certain, on trouverait plus de $1$.}
+  \indice{Mathématiques/probabilite_conditionnelle}
+\end{exercice}
+\begin{exercice}{probabilite-independance-incompatibilite}{1}{phrase}
+  \enonce{$A$ et $B$ ont chacun une probabilité non nulle. Quelle phrase est exacte ?}
+  \juste{S'ils sont incompatibles, ils ne sont pas indépendants.}
+  \faux{S'ils sont incompatibles, ils sont indépendants.}{Savoir que l'un a eu lieu exclut l'autre : c'est le contraire de l'indépendance.}
+  \faux{S'ils sont indépendants, ils sont incompatibles.}{$\Pro(A\cap B)=\Pro(A)\,\Pro(B)$ n'est pas nul.}
+  \faux{Les deux mots veulent dire la même chose.}{Deux dés : « six au premier » et « six au second » sont indépendants et compatibles.}
+\end{exercice}
+\begin{exercice}{loi-discretes-moments}{1}{erreur}
+  \enonce{Loi binomiale de paramètres $n$ et $p$.}
+  \juste{\Var(X)=n\,p\,(1-p)}
+  \faux{\Var(X)=n\,p}{C'est l'espérance ; et si $p=1$, il n'y a plus de hasard.}
+  \faux{\Var(X)=\sqrt{n\,p\,(1-p)}}{C'est l'écart-type.}
+  \faux{\Var(X)=n^2\,p\,(1-p)}{Les $n$ épreuves sont indépendantes : les variances s'ajoutent, elles ne se multiplient pas.}
+\end{exercice}
+\begin{exercice}{esperance-variance-regles}{1}{erreur}
+  \enonce{$X$ variable aléatoire, $a$ et $b$ constantes.}
+  \juste{\Var(a\,X+b)=a^2\,\Var(X)}
+  \faux{\Var(a\,X+b)=a\,\Var(X)+b}{C'est la règle de l'espérance. Décaler ne change pas la dispersion.}
+  \faux{\Var(a\,X+b)=a^2\,\Var(X)+b}{Un décalage ne disperse rien : $b$ disparaît.}
+  \faux{\Var(a\,X+b)=a\,\Var(X)}{Avec $a=-1$, la variance serait négative.}
+\end{exercice}
+\begin{exercice}{arithmetique-fermat}{1}{erreur}
+  \enonce{Petit théorème de Fermat : $p$ premier, $a$ non divisible par $p$.}
+  \juste{a^{p-1}\equiv1\ [p]}
+  \faux{a^{p}\equiv1\ [p]}{C'est $a^p\equiv a$ : avec $p=3$ et $a=2$, $8\equiv2$.}
+  \faux{a^{p-1}\equiv0\ [p]}{Alors $p$ diviserait $a$.}
+  \faux{a^{p-1}\equiv-1\ [p]}{Avec $p=3$ et $a=2$ : $4\equiv1$.}
+\end{exercice}
+\begin{exercice}{arithmetique-bezout}{1}{phrase}
+  \enonce{$a$ et $b$ entiers non nuls. À quoi reconnaît-on qu'ils sont premiers entre eux ?}
+  \juste{Il existe deux entiers $u$ et $v$ tels que $a\,u+b\,v=1$.}
+  \faux{L'un des deux est premier.}{$3$ et $6$ : $3$ est premier, leur pgcd vaut $3$. Et $8$ et $9$ conviennent, sans qu'aucun soit premier.}
+  \faux{Leur ppcm vaut $1$.}{C'est leur pgcd qui vaut $1$ ; leur ppcm est alors $\abs{a\,b}$.}
+  \faux{L'un ne divise pas l'autre.}{$4$ et $6$ : aucun ne divise l'autre, et leur pgcd vaut $2$.}
+\end{exercice}
+\begin{exercice}{logique-quantificateurs}{1}{ecriture}
+  \enonce{Contraire de « pour tout $x$, il existe $y$ tel que $P(x,y)$ ».}
+  \juste{\exists\,x,\ \forall\,y,\ \text{non }P(x,y)}
+  \faux{\forall\,x,\ \exists\,y,\ \text{non }P(x,y)}{Les quantificateurs doivent s'échanger, pas seulement $P$.}
+  \faux{\exists\,x,\ \forall\,y,\ P(x,y)}{La propriété doit être niée aussi.}
+  \faux{\forall\,y,\ \exists\,x,\ \text{non }P(x,y)}{L'ordre des lettres ne change pas : $x$ d'abord, puis $y$.}
+\end{exercice}
+\begin{exercice}{logique-necessaire-suffisant}{1}{phrase}
+  \enonce{Quelle phrase est la contraposée de « si $f$ est dérivable, alors $f$ est continue » ?}
+  \juste{Si $f$ n'est pas continue, alors $f$ n'est pas dérivable.}
+  \faux{Si $f$ est continue, alors $f$ est dérivable.}{C'est la réciproque, et elle est fausse : la valeur absolue.}
+  \faux{Si $f$ n'est pas dérivable, alors $f$ n'est pas continue.}{C'est la réciproque de la contraposée, fausse elle aussi.}
+  \faux{$f$ est dérivable et n'est pas continue.}{C'est la négation de la phrase, pas sa contraposée.}
+  \indice{Mathématiques/logique_implication}
+\end{exercice}
+
+% ---------- niveau 2 : avec ses pièges
+\begin{exercice}{probabilite-bayes}{2}{sens}
+  \enonce{Une maladie touche une personne sur mille. Le test repère tous les malades, et se trompe pour $5\,\%$ des bien portants. Le test est positif : quelle chance d'être malade ?}
+  \juste{Environ $2\,\%$.}
+  \faux{$95\,\%$.}{C'est la chance qu'un bien portant ait un test négatif : l'autre sens de la conditionnelle.}
+  \faux{$100\,\%$.}{Tous les malades sont positifs, mais tous les positifs ne sont pas malades.}
+  \faux{$50\,\%$.}{Sur mille personnes : un malade et cinquante faux positifs.}
+  \indice{Mathématiques/probabilite_test}
+\end{exercice}
+\begin{exercice}{probabilite-totales}{2}{erreur}
+  \enonce{Probabilités totales, $(B_i)$ système complet d'événements de probabilités non nulles.}
+  \juste{\Pro(A)=\sum_i\Pro(A\mid B_i)\,\Pro(B_i)}
+  \faux{\Pro(A)=\sum_i\Pro(A\mid B_i)}{Avec $A$ certain, on trouverait le nombre de cas au lieu de $1$ : il faut pondérer.}
+  \faux{\Pro(A)=\sum_i\Pro(B_i\mid A)\,\Pro(B_i)}{Les conditionnelles sont dans l'autre sens.}
+  \faux{\Pro(A)=\prod_i\Pro(A\mid B_i)\,\Pro(B_i)}{Les cas s'excluent : les probabilités s'ajoutent.}
+  \indice{Mathématiques/probabilite_totales}
+\end{exercice}
+\begin{exercice}{technique-probabilite-contraire}{2}{trou}
+  \enonce{Plus petit nombre $n$ de personnes à réunir pour que deux d'entre elles aient, plus d'une fois sur deux, le même anniversaire.}
+  \formule{n=\trou}
+  \juste{23}
+  \faux{183}{C'est la moitié de $365$. Il suffit que deux dates coïncident, n'importe lesquelles : avec $23$ personnes, il y a déjà $253$ paires.}
+  \faux{366}{C'est le nombre qui donne la certitude, avec $365$ jours.}
+  \faux{2}{La chance serait de $\frac{1}{365}$.}
+  \memo{$1-\prod_{k=0}^{22}\left(1-\frac{k}{365}\right)\approx0{,}507$ : ce sont les $253$ paires qui comptent, pas les personnes.}
+\end{exercice}
+\begin{exercice}{covariance-independance}{2}{phrase}
+  \enonce{$X$ et $Y$ ont une covariance nulle. Quelle phrase est exacte ?}
+  \juste{$\Var(X+Y)=\Var(X)+\Var(Y)$.}
+  \faux{$X$ et $Y$ sont indépendantes.}{$X$ uniforme sur $\{-1,0,1\}$ et $Y=X^2$ : covariance nulle, et $Y$ se déduit de $X$.}
+  \faux{$X$ et $Y$ ont la même loi.}{La covariance ne dit rien des lois séparées.}
+  \faux{$\E(XY)=0$.}{$\E(XY)=\E(X)\,\E(Y)$, nul seulement si l'une des moyennes l'est.}
+  \indice{Mathématiques/correlation_nuages}
+\end{exercice}
+\begin{exercice}{loi-exponentielle-sans-memoire}{2}{sens}
+  \enonce{La durée d'attente d'un atome avant sa désintégration suit une loi exponentielle. Il a déjà attendu une heure. Combien attendra-t-il encore, en moyenne ?}
+  \juste{Autant que s'il venait d'être créé.}
+  \faux{Moins : il est « en retard ».}{Un atome ne vieillit pas : la loi exponentielle n'a pas de mémoire.}
+  \faux{Plus : il a prouvé sa solidité.}{Ce serait vrai de composants dont les mauvais lâchent les premiers, pas ici.}
+  \faux{Une heure de moins que la moyenne.}{La durée totale moyenne, sachant l'heure passée, est la moyenne plus une heure.}
+  \indice{Mathématiques/loi_sans_memoire}
+\end{exercice}
+\begin{exercice}{loi-normale-probabilites}{2}{trou}
+  \enonce{Loi normale : part des valeurs à plus de deux écarts-types de la moyenne, des deux côtés.}
+  \formule{\Pro\bigl(\abs{X-m}>2\sigma\bigr)\approx\trou}
+  \juste{4{,}6\,\%}
+  \faux{32\,\%}{C'est au-delà d'un seul écart-type.}
+  \faux{0{,}27\,\%}{C'est au-delà de trois.}
+  \faux{95\,\%}{C'est la part qui reste à l'intérieur.}
+  \memo{$68{,}3\,\%$ à moins d'un écart-type, $95{,}4\,\%$ à moins de deux, $99{,}7\,\%$ à moins de trois.}
+\end{exercice}
+\begin{exercice}{loi-grands-nombres}{2}{trou}
+  \enonce{Moyenne de $n$ mesures indépendantes, chacune d'écart-type $\sigma$.}
+  \formule{\sigma(\bar X)=\trou}
+  \juste{\frac{\sigma}{\sqrt n}}
+  \faux{\frac\sigma n}{Ce sont les variances qui s'ajoutent : $\Var(\bar X)=\frac{n\sigma^2}{n^2}$.}
+  \faux{\sigma}{C'est la dispersion d'une seule mesure : moyenner ne servirait à rien.}
+  \faux{\sigma\,\sqrt n}{C'est celle de la somme, pas de la moyenne.}
+\end{exercice}
+\begin{exercice}{loi-evenements-rares}{2}{trou}
+  \enonce{Loi de Poisson de paramètre $\lambda$, $k$ entier.}
+  \formule{\Pro(X=k)=\e^{-\lambda}\,\frac{\trou}{k!}}
+  \juste{\lambda^k}
+  \faux{k^\lambda}{Base et exposant échangés : la somme sur $k$ doit donner $\e^{\lambda}$.}
+  \faux{\lambda}{La somme sur $k$ vaudrait $\lambda\,\e\,\e^{-\lambda}$ au lieu de $1$.}
+  \faux{\lambda^{-k}}{La somme sur $k$ vaudrait $\e^{1/\lambda-\lambda}$ au lieu de $1$.}
+  \indice{Mathématiques/loi_discretes}
+\end{exercice}
+\begin{exercice}{arithmetique-congruences-regles}{2}{phrase}
+  \enonce{$a\equiv b\ [n]$. Quelle phrase est toujours exacte ?}
+  \juste{$a^k\equiv b^k\ [n]$ pour tout entier $k\geq1$.}
+  \faux{Si $a=c\,a'$ et $b=c\,b'$, alors $a'\equiv b'\ [n]$.}{$6\equiv2\ [4]$, mais $3\not\equiv1\ [4]$. On ne divise que par un nombre premier avec $n$.}
+  \faux{$k^a\equiv k^b\ [n]$ pour tout entier $k\geq1$.}{$4\equiv1\ [3]$, mais $2^4=16\equiv1$ et $2^1=2$.}
+  \faux{$a$ et $b$ ont la même parité.}{$5\equiv2\ [3]$.}
+\end{exercice}
+\begin{exercice}{technique-arithmetique-grande-puissance}{2}{trou}
+  \enonce{Dernier chiffre de $7^{2026}$.}
+  \formule{7^{2026}\equiv\trou\ [10]}
+  \juste{9}
+  \faux{7}{Les puissances de $7$ finissent par $7$, $9$, $3$, $1$, puis recommencent : $2026=4\times506+2$.}
+  \faux{1}{C'est le reste pour un exposant multiple de $4$.}
+  \faux{3}{C'est le troisième du cycle ; $2026$ a pour reste $2$ modulo $4$.}
+\end{exercice}
+\begin{exercice}{relation-equivalence}{2}{phrase}
+  \enonce{Une relation d'équivalence sur un ensemble. Que font ses classes ?}
+  \juste{Elles le découpent en parties disjointes, sans rien oublier.}
+  \faux{Elles rangent ses éléments du plus petit au plus grand.}{C'est l'affaire d'une relation d'ordre : antisymétrique, et non symétrique.}
+  \faux{Elles ont toutes le même nombre d'éléments.}{Ranger les mots par leur longueur : les classes sont inégales.}
+  \faux{Elles peuvent se recouvrir en partie.}{Deux classes sont égales ou disjointes : c'est la transitivité.}
+\end{exercice}
+
+% ---------- niveau 3 : expert
+\begin{exercice}{inegalites-probabilites}{3}{erreur}
+  \enonce{Bienaymé-Tchebychev, $\varepsilon>0$, $X$ de moyenne $m$ et d'écart-type $\sigma$.}
+  \juste{\Pro\bigl(\abs{X-m}\geq\varepsilon\bigr)\leq\frac{\sigma^2}{\varepsilon^2}}
+  \faux{\Pro\bigl(\abs{X-m}\geq\varepsilon\bigr)\geq\frac{\sigma^2}{\varepsilon^2}}{Pour $\varepsilon<\sigma$, on aurait une probabilité supérieure à $1$ : c'est un majorant.}
+  \faux{\Pro\bigl(\abs{X-m}\geq\varepsilon\bigr)\leq\frac{\sigma^2}{\varepsilon}}{Homogénéité : une probabilité n'a pas d'unité, or $\frac{\sigma^2}{\varepsilon}$ a celle de $X$.}
+  \faux{\Pro\bigl(\abs{X-m}\leq\varepsilon\bigr)\leq\frac{\sigma^2}{\varepsilon^2}}{Pour $\varepsilon$ grand, le membre de gauche tend vers $1$ et celui de droite vers $0$.}
+\end{exercice}
+\begin{exercice}{theoreme-central-limite}{3}{phrase}
+  \enonce{$X_1,\dots,X_n$ indépendantes, de même loi, de variance finie. Quelle phrase est exacte, pour $n$ grand ?}
+  \juste{Leur moyenne suit à peu près une loi normale, quelle que soit la loi de départ.}
+  \faux{Chacune d'elles suit à peu près une loi normale.}{Mille lancers de dé restent uniformes un par un : c'est leur moyenne qui devient normale.}
+  \faux{Leur moyenne suit une loi normale, même si la variance est infinie.}{Des lois de Cauchy ont pour moyenne une loi de Cauchy, aussi large qu'une seule.}
+  \faux{L'écart de leur moyenne à la vraie valeur est au plus $\frac{\sigma}{\sqrt n}$.}{C'est l'écart typique : il est dépassé une fois sur trois.}
+  \indice{Mathématiques/central_limite}
+\end{exercice}
+\begin{exercice}{statistique-p-valeur}{3}{phrase}
+  \enonce{Un test donne une p-valeur de $0{,}03$. Que veut dire ce nombre ?}
+  \juste{Si l'hypothèse de départ est vraie, un résultat au moins aussi extrême arrive trois fois sur cent.}
+  \faux{L'hypothèse de départ a trois chances sur cent d'être vraie.}{C'est la conditionnelle dans l'autre sens ; il faudrait Bayes et une probabilité de départ.}
+  \faux{L'effet mesuré est grand.}{Avec assez de mesures, un effet minuscule donne une p-valeur aussi petite que l'on veut.}
+  \faux{Refaite, l'expérience donnera le même résultat $97$ fois sur $100$.}{La p-valeur ne parle pas de la répétition.}
+\end{exercice}
+\begin{exercice}{technique-variable-collectionneur}{3}{trou}
+  \enonce{Nombre $N$ de paquets à acheter pour avoir les $100$ images d'une collection, une par paquet, tirées au hasard. Sa moyenne.}
+  \formule{\E(N)\approx\trou}
+  \juste{520}
+  \faux{100}{Il faudrait ne jamais tomber deux fois sur la même.}
+  \faux{200}{Après $200$ paquets, il manque encore $100\,\e^{-2}\approx14$ images.}
+  \faux{10\,000}{La dernière image demande $100$ paquets en moyenne, les autres moins : au total $n\ln n$, pas $n^2$.}
+  \memo{$n\left(1+\frac12+\dots+\frac1n\right)=100\times5{,}19\approx519$.}
+\end{exercice}
+\begin{exercice}{technique-arithmetique-rsa}{3}{phrase}
+  \enonce{Sur quoi repose la sûreté du chiffrement RSA ?}
+  \juste{Multiplier deux grands nombres premiers est facile, retrouver ces nombres d'après leur produit ne l'est pas.}
+  \faux{On ne sait pas reconnaître un grand nombre premier.}{On le sait très bien, et vite : c'est ainsi que l'on fabrique les clés.}
+  \faux{La clé publique est tenue secrète.}{Elle est donnée à tous. Ce sont les facteurs qui restent secrets.}
+  \faux{On ne sait pas calculer les grandes puissances modulo $n$.}{L'exponentiation rapide en demande quelques milliers d'opérations : le destinataire s'en sert.}
+  \indice{Mathématiques/arithmetique_rsa}
+\end{exercice}
+\begin{exercice}{ensemble-cantor}{3}{phrase}
+  \enonce{Quelle phrase est exacte ?}
+  \juste{Il y a autant de fractions que d'entiers, mais davantage de réels.}
+  \faux{Il y a davantage de fractions que d'entiers.}{On peut les numéroter toutes, en parcourant un tableau en diagonale.}
+  \faux{Tous les ensembles infinis ont la même taille.}{La diagonale de Cantor fabrique un réel absent de toute liste.}
+  \faux{Il y a davantage de réels dans $\R$ que dans $[0\,;1]$.}{Il existe une bijection entre les deux.}
+  \indice{Mathématiques/ensemble_cantor}
+\end{exercice}

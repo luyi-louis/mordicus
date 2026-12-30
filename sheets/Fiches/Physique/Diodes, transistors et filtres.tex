@@ -23,7 +23,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diode-led}{Diode électroluminescente}
+\begin{fiche}[cote]{diode-led}{Diode électroluminescente}
   \nature{formule}
   \texte{Un photon par paire électron-trou recombinée ; la résistance série fixe le courant :}
   \formule{\lambda\,[\text{nm}]\approx\frac{1240}{E_g\,[\text{eV}]}}
@@ -129,7 +129,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{diode-jonction-pn}{Jonction PN à l'équilibre}
+\begin{fiche}[cote]{diode-jonction-pn}{Jonction PN à l'équilibre}
   \nature{formule}
   \niveau{L3}
   \texte{Les porteurs diffusent, laissent des ions fixes, et le champ de ces ions arrête la diffusion.}
@@ -210,7 +210,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transistor-bipolaire}{Transistor bipolaire}
+\begin{fiche}[cote]{transistor-bipolaire}{Transistor bipolaire}
   \nature{formule}
   \colonnes{Régime}{Loi}{Quand}
   \ligne{Bloqué}{}{i_B=i_C=i_E=0}{$v_{BE}<0{,}5$ V}
@@ -273,7 +273,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transistor-montages}{Émetteur, collecteur, base communs}
+\begin{fiche}[cote]{transistor-montages}{Émetteur, collecteur, base communs}
   \nature{formule}
   \colonnes{Montage}{Gain en tension}{Impédances d'entrée, de sortie}
   \ligne{Émetteur commun}{}{-g_m\,R_C}{$r_\pi$ ; $R_C$. Amplifie}
@@ -324,7 +324,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transistor-distorsion}{Distorsion harmonique d'un étage}
+\begin{fiche}[cote]{transistor-distorsion}{Distorsion harmonique d'un étage}
   \nature{formule}
   \niveau{L3}
   \formule{v_s=\sum_{k\geq1}a_k\,v_e^k\qquad v_e=\hat v\cos(\omega t)}
@@ -344,7 +344,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transistor-contre-reaction}{Ce que change une contre-réaction}
+\begin{fiche}[cote]{transistor-contre-reaction}{Ce que change une contre-réaction}
   \nature{formule}
   \niveau{L3}
   \texte{Une part $r$ de la tension de sortie est retranchée à l'entrée. Tout se règle sur $1+r\,A$ :}
@@ -465,7 +465,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{transistor-classes}{Classes d'amplification}
+\begin{fiche}[cote]{transistor-classes}{Classes d'amplification}
   \nature{formule}
   \niveau{L3}
   \formule{\eta_{\max}=\frac{2\theta-\sin2\theta}{4\,(\sin\theta-\theta\cos\theta)}}
@@ -613,7 +613,7 @@
 
 \Rubrique{Mettre en cascade}
 
-\begin{fiche}{cascade-effet-de-charge}{Effet de charge entre étages}
+\begin{fiche}[cote]{cascade-effet-de-charge}{Effet de charge entre étages}
   \nature{formule}
   \texte{Chaque étage charge le précédent : un pont diviseur à chaque raccord.}
   \formule{\underline A=\frac{Z_{e,1}}{Z_g+Z_{e,1}}\,\prod_{k=1}^{n}A_k\,\frac{Z_{e,k+1}}{Z_{s,k}+Z_{e,k+1}}}
@@ -645,7 +645,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{quadripole-matrices}{Quadripôle : quatre matrices}
+\begin{fiche}[cote]{quadripole-matrices}{Quadripôle : quatre matrices}
   \nature{formule}
   \niveau{L3}
   \colonnes{Matrice}{Définition}{Se mesure ; sert à}
@@ -662,7 +662,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{quadripole-associations}{Associer des quadripôles}
+\begin{fiche}[cote]{quadripole-associations}{Associer des quadripôles}
   \nature{formule}
   \niveau{L3}
   \formule{T=T_1\,T_2\cdots T_n}
@@ -679,7 +679,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{quadripole-usuels}{Matrices de chaîne usuelles}
+\begin{fiche}[cote]{quadripole-usuels}{Matrices de chaîne usuelles}
   \nature{formule}
   \niveau{L3}
   \colonnes{Quadripôle}{Matrice de chaîne}{}
@@ -743,7 +743,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{quadripole-parametres-s}{Paramètres S}
+\begin{fiche}[cote]{quadripole-parametres-s}{Paramètres S}
   \nature{formule}
   \niveau{L3}
   \formule{\begin{pmatrix}b_1\\ b_2\end{pmatrix}=\begin{pmatrix}S_{11}&S_{12}\\ S_{21}&S_{22}\end{pmatrix}\begin{pmatrix}a_1\\ a_2\end{pmatrix}}
@@ -761,7 +761,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{cascade-attenuateur}{Atténuateur adapté}
+\begin{fiche}[cote]{cascade-attenuateur}{Atténuateur adapté}
   \nature{formule}
   \formule{k=10^{A_{\mathrm{dB}}/20}}
   \colonnes{Cellule}{En série}{En dérivation}
@@ -776,7 +776,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{bruit-sources}{Bruits électroniques}
+\begin{fiche}[cote]{bruit-sources}{Bruits électroniques}
   \nature{formule}
   \niveau{L3}
   \colonnes{Bruit}{Valeur efficace, ou puissance}{Exemple}
@@ -793,7 +793,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{bruit-facteur}{Facteur de bruit}
+\begin{fiche}[cote]{bruit-facteur}{Facteur de bruit}
   \nature{formule}
   \niveau{L3}
   \formule{F=\frac{\mathrm{RSB}_{\text{entrée}}}{\mathrm{RSB}_{\text{sortie}}}=1+\frac{T_e}{T_0}\qquad F_{\mathrm{dB}}=10\log F}
@@ -856,7 +856,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{filtre-comparaison}{Choisir une famille : raideur ou forme}
+\begin{fiche}[cote]{filtre-comparaison}{Choisir une famille : raideur ou forme}
   \nature{formule}
   \niveau{L3}
   \colonnes{Ordre $4$, même coupure}{Gain à $2\,\omega_c$, et dépassement sur un échelon}{Temps de réponse à $5\,\%$}
@@ -987,7 +987,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{filtre-ordre}{Ordre nécessaire pour un gabarit}
+\begin{fiche}[cote]{filtre-ordre}{Ordre nécessaire pour un gabarit}
   \nature{formule}
   \niveau{L3}
   \formule{D=\sqrt{\frac{10^{A_a/10}-1}{10^{A_p/10}-1}}\qquad k=\frac{\omega_a}{\omega_p}}
@@ -1004,7 +1004,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{filtre-transposition}{Du passe-bas aux autres filtres}
+\begin{fiche}[cote]{filtre-transposition}{Du passe-bas aux autres filtres}
   \nature{formule}
   \niveau{L3}
   \texte{Un seul calcul, le prototype de coupure $1$ ; puis on remplace $p$ :}
@@ -1021,7 +1021,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{filtre-retard-groupe}{Retard de groupe, retard de phase}
+\begin{fiche}[cote]{filtre-retard-groupe}{Retard de groupe, retard de phase}
   \nature{formule}
   \niveau{L3}
   \formule{\tau_g=-\frac{\dd\varphi}{\dd\omega}\qquad\tau_\varphi=-\frac{\varphi}{\omega}}
@@ -1095,7 +1095,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{filtre-echelle-lc}{Filtre passif en échelle LC}
+\begin{fiche}[cote]{filtre-echelle-lc}{Filtre passif en échelle LC}
   \nature{formule}
   \niveau{L3}
   \texte{Butterworth entre deux résistances égales $R$ :}
@@ -1149,7 +1149,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{filtre-commute-integrateur}{Intégrateur à capacité commutée}
+\begin{fiche}[cote]{filtre-commute-integrateur}{Intégrateur à capacité commutée}
   \nature{formule}
   \niveau{L3}
   \colonnes{Horloges}{Fonction de transfert}{Signe, retard}

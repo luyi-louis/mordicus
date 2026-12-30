@@ -1,0 +1,12 @@
+% Rendre 6 avec des pièces de 1, 3 et 4
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-computing-sheets.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=dzMatiere] (0.640,0) circle (0.64) node {$4$};
+  \draw[thick, fill=dzMatiere] (1.800,0) circle (0.37) node {$1$};
+  \draw[thick, fill=dzMatiere] (2.690,0) circle (0.37) node {$1$};
+  \node[font=\footnotesize] at (1.60,-1.05) {\strut glouton : trois pièces};
+  \draw[thick, fill=dzUn!25] (5.950,0) circle (0.55) node {$3$};
+  \draw[thick, fill=dzUn!25] (7.200,0) circle (0.55) node {$3$};
+  \node[font=\footnotesize] at (7.00,-1.05) {\strut le mieux : deux pièces};
+\end{tikzpicture}

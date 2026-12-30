@@ -1,0 +1,205 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Algorithmes, machine et langages}{Algorithmes et complexité}{L1, L2}{$n$ : taille des données ; $\log$ : logarithme en base deux.}
+
+% ---------- niveau 1
+\begin{exercice}{algo-grand-o}{1}{phrase}
+  \enonce{Un algorithme en $O(n^2)$ met $1\ \mathrm s$ pour mille éléments. Combien pour dix mille ?}
+  \juste{Environ $100\ \mathrm s$.}
+  \faux{Environ $10\ \mathrm s$.}{Ce serait en $O(n)$.}
+  \faux{Environ $13\ \mathrm s$.}{Ce serait en $O(n\log n)$.}
+  \faux{Environ $1\,000\ \mathrm s$.}{Ce serait en $O(n^3)$.}
+\end{exercice}
+\begin{exercice}{algo-recherche}{1}{trou}
+  \enonce{Chercher un nom dans un annuaire trié d'un million de noms, par dichotomie. Nombre de comparaisons, au plus.}
+  \formule{N\approx\trou}
+  \juste{20}
+  \faux{1\,000}{C'est $\sqrt n$. Chaque comparaison élimine la moitié de ce qui reste.}
+  \faux{500\,000}{C'est la moyenne d'une recherche un par un.}
+  \faux{6}{C'est $\log_{10}n$ ; on coupe en deux, pas en dix.}
+\end{exercice}
+\begin{exercice}{algo-tris}{1}{phrase}
+  \enonce{Quel tri garde un coût en $n\log n$, même dans le pire des cas ?}
+  \juste{Le tri fusion.}
+  \faux{Le tri rapide.}{$n\log n$ en moyenne, $n^2$ si le pivot tombe toujours mal.}
+  \faux{Le tri par insertion.}{$n^2$ en général ; il n'est bon que sur des données presque triées ou très courtes.}
+  \faux{Le tri à bulles.}{$n^2$.}
+  \indice{Informatique/algo_diviser}
+\end{exercice}
+\begin{exercice}{algo-structures}{1}{phrase}
+  \enonce{On veut savoir très souvent si un mot figure dans une grande liste. Quelle structure choisir ?}
+  \juste{Une table de hachage : le temps ne dépend presque pas de la taille.}
+  \faux{Un tableau dans le désordre.}{Il faut le parcourir : $O(n)$ à chaque question.}
+  \faux{Une pile.}{On n'y voit que le dernier arrivé.}
+  \faux{Une liste chaînée.}{Elle se parcourt depuis le début : $O(n)$.}
+\end{exercice}
+\begin{exercice}{algo-recursivite}{1}{phrase}
+  \enonce{Qu'est-ce qui est indispensable à une fonction récursive ?}
+  \juste{Un cas simple qui s'arrête sans se rappeler.}
+  \faux{Une boucle.}{La récursivité la remplace.}
+  \faux{Deux appels à elle-même, au moins.}{La factorielle n'en fait qu'un.}
+  \faux{Une variable globale.}{Elle ne ferait que compliquer : tout passe par les arguments.}
+\end{exercice}
+\begin{exercice}{sys-memoire}{1}{phrase}
+  \enonce{Range ces mémoires de la plus rapide à la plus lente.}
+  \juste{Registre, cache, mémoire vive, disque.}
+  \faux{Cache, registre, mémoire vive, disque.}{Le registre est dans le cœur même : un seul cycle.}
+  \faux{Mémoire vive, cache, registre, disque.}{L'ordre inverse, au disque près : la mémoire vive est cent fois plus lente que le premier cache.}
+  \faux{Registre, mémoire vive, cache, disque.}{Le cache existe justement pour éviter d'attendre la mémoire vive.}
+\end{exercice}
+\begin{exercice}{sys-octets}{1}{trou}
+  \enonce{Place d'une matrice de $10\,000\times10\,000$ nombres en double précision.}
+  \formule{V=\trou}
+  \juste{800\ \mathrm{Mo}}
+  \faux{100\ \mathrm{Mo}}{Ce serait un octet par nombre ; un double en prend huit.}
+  \faux{6{,}4\ \mathrm{Go}}{On a compté $64$ octets par nombre ; ce sont $64$ bits.}
+  \faux{80\ \mathrm{ko}}{C'est une seule ligne.}
+\end{exercice}
+\begin{exercice}{lang-choisir}{1}{phrase}
+  \enonce{On veut enchaîner des programmes, renommer des fichiers et lancer des calculs la nuit. Quel langage est fait pour cela ?}
+  \juste{Bash.}
+  \faux{HTML.}{Il décrit le contenu d'une page ; il n'exécute rien.}
+  \faux{L'assembleur.}{Il parle au processeur, une instruction à la fois.}
+  \faux{MATLAB.}{Il est fait pour les matrices et les courbes.}
+\end{exercice}
+\begin{exercice}{lang-html}{1}{phrase}
+  \enonce{Dans une page web, qui fait quoi ?}
+  \juste{HTML donne le contenu, CSS l'aspect, JavaScript le comportement.}
+  \faux{HTML donne l'aspect, CSS le contenu, JavaScript le comportement.}{Une feuille CSS ne contient pas de texte à lire : elle dit comment le montrer.}
+  \faux{HTML donne le comportement, JavaScript le contenu, CSS l'aspect.}{HTML ne calcule rien : c'est un langage de balises.}
+  \faux{HTML fait tout ; les deux autres sont d'anciens langages.}{Les trois servent dans presque toute page d'aujourd'hui.}
+\end{exercice}
+\begin{exercice}{arch-versions}{1}{phrase}
+  \enonce{À quoi sert un outil comme git ?}
+  \juste{À garder l'histoire d'un code, et à fusionner le travail de plusieurs personnes.}
+  \faux{À vérifier que le code est juste.}{C'est le rôle des essais.}
+  \faux{À exécuter le code plus vite.}{C'est celui du compilateur.}
+  \faux{À sauvegarder de gros fichiers de mesures.}{Il garde toutes les versions : le dépôt gonfle sans fin.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{algo-sommes-boucles}{2}{trou}
+  \enonce{Pour $i$ de $1$ à $n$, pour $j$ de $1$ à $i$ : une opération. Nombre total.}
+  \formule{N=\trou}
+  \juste{\frac{n(n+1)}{2}}
+  \faux{n^2}{La boucle interne ne va que jusqu'à $i$ : environ la moitié. L'ordre, lui, est bien $n^2$.}
+  \faux{2n}{Ce serait deux boucles l'une après l'autre.}
+  \faux{n\log n}{Il faudrait que la boucle interne avance en doublant.}
+\end{exercice}
+\begin{exercice}{algo-maitre}{2}{trou}
+  \enonce{Couper en deux moitiés, traiter chacune, recoller en un temps proportionnel à $n$.}
+  \formule{T(n)=2\,T\left(\tfrac n2\right)+n\ \Longrightarrow\ T(n)=\Theta(\trou)}
+  \juste{n\log n}
+  \faux{n}{Chaque étage coûte $n$, et il y a $\log n$ étages.}
+  \faux{n^2}{Ce serait $4\,T(\frac n2)$, au lieu de deux.}
+  \faux{\log n}{C'est la dichotomie : une seule moitié à traiter, et rien à recoller.}
+\end{exercice}
+\begin{exercice}{algo-programmation-dynamique}{2}{sens}
+  \enonce{La suite de Fibonacci, calculée par récursivité directe, devient interminable vers $n=50$. Pourquoi ?}
+  \juste{Les mêmes termes sont recalculés des milliards de fois.}
+  \faux{Les nombres deviennent trop grands.}{$F_{50}\approx1{,}26\cdot10^{10}$ : cela tient dans un entier de $64$ bits.}
+  \faux{La récursivité est toujours lente.}{Garder chaque résultat suffit : $n$ calculs, toujours récursifs.}
+  \faux{La pile déborde.}{Elle n'a que cinquante appels de haut.}
+\end{exercice}
+\begin{exercice}{algo-glouton}{2}{phrase}
+  \enonce{Un algorithme glouton rend la monnaie en prenant toujours la plus grosse pièce possible. Quelle phrase est exacte ?}
+  \juste{Il donne le moins de pièces avec nos euros, mais pas avec tous les jeux de pièces.}
+  \faux{Il donne toujours le moins de pièces.}{Pièces de $1$, $3$ et $4$, à rendre $6$ : il donne $4+1+1$, au lieu de $3+3$.}
+  \faux{Il ne donne jamais le moins de pièces.}{Avec $1$, $2$, $5$, $10$…, il y arrive toujours.}
+  \faux{Il essaie toutes les combinaisons.}{Il ne revient jamais sur un choix : c'est ce qui le rend rapide, et parfois faux.}
+  \indice{Informatique/algo_monnaie}
+\end{exercice}
+\begin{exercice}{algo-graphes}{2}{phrase}
+  \enonce{Quel algorithme trouve le plus court chemin dans un réseau routier dont les longueurs sont toutes positives ?}
+  \juste{Dijkstra.}
+  \faux{Un parcours en largeur.}{Il compte les étapes, pas les kilomètres : juste si toutes les routes ont la même longueur.}
+  \faux{Un parcours en profondeur.}{Il trouve un chemin, sans souci de sa longueur.}
+  \faux{Un tri fusion.}{Il range ; il ne parcourt pas un réseau.}
+\end{exercice}
+\begin{exercice}{sys-localite}{2}{sens}
+  \enonce{En C, une grande matrice est rangée ligne par ligne. Pourquoi la parcourir par colonnes peut-il être dix fois plus lent ?}
+  \juste{Chaque élément demande une nouvelle ligne de cache : la mémoire vive freine tout.}
+  \faux{Il y a plus d'opérations.}{Exactement autant : seul l'ordre change.}
+  \faux{Le compilateur refuse d'optimiser les colonnes.}{Il peut parfois échanger les boucles ; quand il ne le fait pas, c'est la mémoire qui coûte.}
+  \faux{Le disque est sollicité.}{Seulement si la matrice ne tient pas en mémoire vive.}
+  \indice{Informatique/sys_localite}
+\end{exercice}
+\begin{exercice}{sys-compiler}{2}{phrase}
+  \enonce{Quelle différence entre un langage compilé et un langage interprété ?}
+  \juste{Le premier est traduit en instructions du processeur avant de tourner, le second pendant.}
+  \faux{Le premier est toujours juste, le second non.}{Un programme compilé faux tourne très bien, et donne un résultat faux.}
+  \faux{Le premier n'a pas de fonctions.}{C en est plein.}
+  \faux{Le second ne peut pas faire de calcul rapide.}{Python confie les siens à des bibliothèques compilées.}
+\end{exercice}
+\begin{exercice}{lang-memoire}{2}{phrase}
+  \enonce{Qui libère la mémoire devenue inutile ?}
+  \juste{Le programmeur en C, un ramasse-miettes en Python et en Go, les règles de propriété en Rust.}
+  \faux{Un ramasse-miettes en C, le programmeur en Python.}{C'est l'inverse : en C, chaque malloc attend son free.}
+  \faux{Le système, à chaque fois que la mémoire est pleine.}{Il reprend tout à la fin du programme ; avant, il ne sait pas ce qui est inutile.}
+  \faux{Le programmeur, dans tous les langages.}{La plupart des langages récents l'en déchargent.}
+\end{exercice}
+\begin{exercice}{lang-python}{2}{sens}
+  \enonce{Une boucle Python sur dix millions de nombres est très lente. Quel est le premier remède ?}
+  \juste{Écrire le calcul sur des tableaux entiers, avec NumPy.}
+  \faux{Ajouter des fils d'exécution.}{Dans l'interpréteur habituel, un seul exécute du Python à la fois.}
+  \faux{Raccourcir les noms des variables.}{Cela ne change rien au temps de calcul.}
+  \faux{Prendre un ordinateur deux fois plus rapide.}{On y gagne deux ; NumPy fait gagner dix à cent.}
+\end{exercice}
+\begin{exercice}{lang-matlab}{2}{phrase}
+  \enonce{En MATLAB, comment obtenir le carré de chaque élément d'une matrice carrée $A$ ?}
+  \juste{A.*A}
+  \faux{A*A}{C'est le produit de deux matrices, lignes par colonnes.}
+  \faux{A.*2}{C'est le double de chaque élément.}
+  \faux{A'*A}{C'est encore un produit de matrices : la transposée de $A$ par $A$.}
+\end{exercice}
+\begin{exercice}{arch-separation}{2}{sens}
+  \enonce{Pourquoi séparer, dans un programme de calcul, la lecture des fichiers, le calcul et le tracé des courbes ?}
+  \juste{Pour changer ou essayer chacun sans toucher aux autres.}
+  \faux{Pour que le programme aille plus vite.}{Ce n'est pas le but, et le temps change peu.}
+  \faux{Pour avoir moins de lignes.}{Il y en a souvent un peu plus.}
+  \faux{Parce que les langages l'imposent.}{Aucun ne l'impose : tout mettre dans un seul fichier marche, jusqu'au jour où il faut le changer.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{algo-np}{3}{phrase}
+  \enonce{Que veut dire qu'un problème est dans NP ?}
+  \juste{Une solution proposée se vérifie vite.}
+  \faux{Il est impossible à résoudre.}{Il se résout toujours, au pire en essayant tout.}
+  \faux{Il ne se résout pas en temps polynomial.}{NP ne veut pas dire « non polynomial » : tous les problèmes faciles sont dans NP.}
+  \faux{On a démontré qu'il demande un temps exponentiel.}{Personne ne l'a démontré : c'est la question ouverte $\mathrm P=\mathrm{NP}$.}
+\end{exercice}
+\begin{exercice}{sys-puissance}{3}{sens}
+  \enonce{Un processeur annonce $100$ milliards d'opérations par seconde. Pourquoi un vrai calcul en fait-il souvent dix fois moins ?}
+  \juste{Il passe son temps à attendre les nombres qui viennent de la mémoire.}
+  \faux{L'annonce compte des opérations sur des entiers.}{Elle compte des opérations flottantes, sur des données déjà à portée du cœur.}
+  \faux{Le système d'exploitation en prend neuf dixièmes.}{Il en prend d'ordinaire un ou deux pour cent.}
+  \faux{Le compilateur ajoute des opérations inutiles.}{Il en retire plutôt.}
+\end{exercice}
+\begin{exercice}{arch-reproductible}{3}{phrase}
+  \enonce{Que faut-il garder pour refaire, dans un an, une figure calculée aujourd'hui ?}
+  \juste{Le code, sa version, les réglages, les données, les versions des bibliothèques et la graine du hasard.}
+  \faux{La figure en haute résolution.}{On pourra la regarder, pas la refaire.}
+  \faux{Le code seulement.}{Avec d'autres réglages ou une autre bibliothèque, il donnera autre chose.}
+  \faux{Les données seulement.}{Il faut aussi savoir ce qu'on leur a fait.}
+\end{exercice}
+\begin{exercice}{arch-optimiser}{3}{phrase}
+  \enonce{Un programme est trop lent. Par quoi commencer ?}
+  \juste{Mesurer où passe le temps.}
+  \faux{Le réécrire en C.}{Un mauvais algorithme reste mauvais en C ; et l'on réécrirait surtout ce qui ne coûte rien.}
+  \faux{Le paralléliser.}{Seize cœurs gagnent au plus seize ; un meilleur algorithme, parfois mille.}
+  \faux{Optimiser la fonction la plus longue à lire.}{Le nombre de lignes ne dit rien du temps : une seule ligne peut tout prendre.}
+\end{exercice}
+\begin{exercice}{lang-rust}{3}{phrase}
+  \enonce{Que garantit le compilateur de Rust, que celui de C ne garantit pas ?}
+  \juste{Qu'aucune référence ne vise une mémoire déjà libérée, hors des blocs unsafe.}
+  \faux{Que le programme donne le bon résultat.}{Aucun compilateur ne sait ce que l'on voulait.}
+  \faux{Que le programme ne s'arrête jamais sur une erreur.}{Lire hors d'un tableau l'arrête, proprement.}
+  \faux{Que le programme est plus rapide qu'en C.}{Les deux se valent : même traduction en instructions.}
+\end{exercice}
+\begin{exercice}{arch-code-ia}{3}{phrase}
+  \enonce{Une IA a écrit une fonction de calcul. Quel contrôle vaut le mieux ?}
+  \juste{Un essai sur un cas dont on connaît le résultat par ailleurs.}
+  \faux{Lui demander si elle est sûre.}{Elle répond avec la même assurance, juste ou faux.}
+  \faux{Vérifier que le code s'exécute sans erreur.}{Un signe faux ne fait planter aucun programme.}
+  \faux{Lui faire écrire l'essai, et regarder s'il passe.}{L'essai peut porter la même erreur que le code : il faut une référence indépendante.}
+\end{exercice}

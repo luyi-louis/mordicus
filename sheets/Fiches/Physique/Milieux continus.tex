@@ -33,7 +33,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-mohr}{Cercle de Mohr}
+\begin{fiche}[cote]{milieux-mohr}{Cercle de Mohr}
   \nature{formule}
   \texte{Quand la facette tourne de $\theta$, le point $(\sigma_n\,;\tau)$ parcourt un cercle, d'un angle $2\theta$.}
   \colonnes{Grandeur}{Expression}{}
@@ -75,7 +75,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-invariants}{Invariants}
+\begin{fiche}[cote]{milieux-invariants}{Invariants}
   \nature{formule}
   \colonnes{Invariant}{Expression}{En contraintes principales}
   \ligne{$I_1$}{}{\tr\sigma}{$\sigma_1+\sigma_2+\sigma_3$}
@@ -132,7 +132,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-gradient}{Gradient de la transformation}
+\begin{fiche}[cote]{milieux-gradient}{Gradient de la transformation}
   \nature{formule}
   \niveau{M}
   \texte{Point matériel $\vv X$ au départ, en $\vv x(\vv X,t)=\vv X+\vv u$ à l'instant $t$.}
@@ -162,7 +162,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-grandes-deformations}{Grandes déformations}
+\begin{fiche}[cote]{milieux-grandes-deformations}{Grandes déformations}
   \nature{formule}
   \niveau{M}
   \colonnes{Tenseur}{Définition}{Traction, élongation $\lambda$}
@@ -180,7 +180,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-coordonnees}{Déformations en cylindriques}
+\begin{fiche}[cote]{milieux-coordonnees}{Déformations en cylindriques}
   \nature{formule}
   \colonnes{Composante}{Coordonnées $(r,\theta,z)$}{}
   \ligne{$\varepsilon_{rr}$}{}{\frac{\dpar u_r}{\dpar r}}{}
@@ -196,7 +196,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-coordonnees-spheriques}{Déformations en sphériques}
+\begin{fiche}[cote]{milieux-coordonnees-spheriques}{Déformations en sphériques}
   \nature{formule}
   \colonnes{Composante}{Coordonnées $(r,\theta,\varphi)$}{}
   \ligne{$\varepsilon_{rr}$}{}{\frac{\dpar u_r}{\dpar r}}{}
@@ -254,7 +254,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-equilibre-coordonnees}{Équilibre en cylindriques}
+\begin{fiche}[cote]{milieux-equilibre-coordonnees}{Équilibre en cylindriques}
   \nature{formule}
   \colonnes{Direction}{Coordonnées $(r,\theta,z)$}{}
   \ligne{Selon $r$}{}{\frac{\dpar\sigma_{rr}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{r\theta}}{\dpar\theta}+\frac{\dpar\sigma_{rz}}{\dpar z}+\frac{\sigma_{rr}-\sigma_{\theta\theta}}{r}+f_r=0}{}
@@ -267,7 +267,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-equilibre-spheriques}{Équilibre en sphériques}
+\begin{fiche}[cote]{milieux-equilibre-spheriques}{Équilibre en sphériques}
   \nature{formule}
   \colonnes{Direction}{Coordonnées $(r,\theta,\varphi)$}{}
   \ligne{Selon $r$}{}{\begin{aligned}&\frac{\dpar\sigma_{rr}}{\dpar r}+\frac1r\,\frac{\dpar\sigma_{r\theta}}{\dpar\theta}+\frac{1}{r\sin\theta}\,\frac{\dpar\sigma_{r\varphi}}{\dpar\varphi}\\&+\frac{2\sigma_{rr}-\sigma_{\theta\theta}-\sigma_{\varphi\varphi}}{r}+\frac{\sigma_{r\theta}}{r\tan\theta}+f_r=0\end{aligned}}{}
@@ -329,7 +329,7 @@
 
 \Rubrique{Élasticité linéaire}
 
-\begin{fiche}{milieux-hooke}{Loi de Hooke}
+\begin{fiche}[cote]{milieux-hooke}{Loi de Hooke}
   \nature{loi}
   \colonnes{Écriture}{Loi}{}
   \ligne{Contraintes}{}{\sigma=\lambda\,(\tr\varepsilon)\,I+2\,\mu\,\varepsilon}{}
@@ -362,7 +362,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-plan}{Contraintes planes, déformations planes}
+\begin{fiche}[cote]{milieux-plan}{Contraintes planes, déformations planes}
   \nature{formule}
   \colonnes{Grandeur}{Contraintes planes, tôle mince}{Déformations planes, ouvrage long}
   \ligne{Hypothèse}{}{\sigma_{zz}=0}{$\varepsilon_{zz}=0$}
@@ -389,7 +389,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-ondes}{Ondes de volume et de surface}
+\begin{fiche}[cote]{milieux-ondes}{Ondes de volume et de surface}
   \nature{formule}
   \colonnes{Onde}{Célérité}{Mouvement de la matière}
   \ligne{$P$, compression}{}{c_P=\sqrt{\frac{\lambda+2\mu}{\rho}}}{dans la direction de propagation}
@@ -407,7 +407,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-energie}{Énergie élastique}
+\begin{fiche}[cote]{milieux-energie}{Énergie élastique}
   \nature{formule}
   \colonnes{Écriture}{Énergie par unité de volume}{}
   \ligne{Générale}{}{w=\frac12\,\sigma:\varepsilon=\frac12\sum_{i,j}\sigma_{ij}\,\varepsilon_{ij}}{}
@@ -451,7 +451,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-tube-epais}{Tube et sphère épais, Lamé}
+\begin{fiche}[cote]{milieux-tube-epais}{Tube et sphère épais, Lamé}
   \nature{formule}
   \texte{Rayons $a$ et $b$, pression intérieure $p$, aucune à l'extérieur.}
   \colonnes{Contrainte}{Expression}{À la paroi intérieure}
@@ -483,7 +483,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-airy}{Fonction d'Airy}
+\begin{fiche}[cote]{milieux-airy}{Fonction d'Airy}
   \nature{formule}
   \niveau{M}
   \texte{Problème plan sans force de volume : l'équilibre est assuré d'office par}
@@ -544,7 +544,7 @@
 
 \Rubrique{Limite élastique et rupture}
 
-\begin{fiche}{milieux-von-mises}{Critère de von Mises}
+\begin{fiche}[cote]{milieux-von-mises}{Critère de von Mises}
   \nature{loi}
   \texte{Le métal se plastifie quand l'énergie de changement de forme atteint celle de l'essai de traction : $\sigma_{VM}=R_e$.}
   \colonnes{État}{Contrainte équivalente}{}
@@ -560,7 +560,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-tresca}{Critère de Tresca}
+\begin{fiche}[cote]{milieux-tresca}{Critère de Tresca}
   \nature{loi}
   \texte{La plastification commence quand la cission maximale atteint celle de l'essai de traction.}
   \colonnes{État}{Condition pour rester élastique}{}
@@ -632,7 +632,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-viscoelastique}{Maxwell, Kelvin-Voigt, Zener}
+\begin{fiche}[cote]{milieux-viscoelastique}{Maxwell, Kelvin-Voigt, Zener}
   \nature{loi}
   \colonnes{Modèle}{Équation}{Montage}
   \ligne{Maxwell}{}{\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\sigma}{\eta}}{en série : un liquide}
@@ -646,7 +646,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-visco-reponses}{Relaxation et fluage}
+\begin{fiche}[cote]{milieux-visco-reponses}{Relaxation et fluage}
   \nature{formule}
   \colonnes{Modèle}{Relaxation, $\varepsilon_0$ imposée}{Fluage, $\sigma_0$ imposée}
   \ligne{Maxwell}{}{\sigma=E\,\varepsilon_0\,\e^{-t/\tau}}{$\varepsilon=\dfrac{\sigma_0}{E}\left(1+\dfrac t\tau\right)$}
@@ -675,7 +675,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{milieux-module-complexe}{Module complexe, amortissement}
+\begin{fiche}[cote]{milieux-module-complexe}{Module complexe, amortissement}
   \nature{formule}
   \formule{E^*(\omega)=\frac{\underline\sigma}{\underline\varepsilon}=E'+\ii\,E''\qquad\tan\delta=\frac{E''}{E'}}
   \colonnes{Modèle}{$E'$, conservation}{$E''$, perte}

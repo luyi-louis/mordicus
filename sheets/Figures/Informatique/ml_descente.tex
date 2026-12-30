@@ -1,0 +1,23 @@
+% Descente de gradient sur deux fonctions quadratiques ; lignes de niveau du coût
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-computing-sheets.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, black!55] (0.0,0) ellipse (0.473 and 0.136);
+  \draw[thin, black!55] (0.0,0) ellipse (0.997 and 0.288);
+  \draw[thin, black!55] (0.0,0) ellipse (1.575 and 0.455);
+  \draw[thin, black!55] (0.0,0) ellipse (2.205 and 0.637);
+  \draw[thin, black!55] (0.0,0) ellipse (2.730 and 0.788);
+  \draw[thick, dzUn] plot coordinates {(-2.415,0.651) (-2.041,-0.560) (-1.724,0.481) (-1.457,-0.414) (-1.231,0.356) (-1.040,-0.306) (-0.879,0.263) (-0.743,-0.227) (-0.628,0.195) (-0.530,-0.168) (-0.448,0.144) (-0.379,-0.124) (-0.320,0.107) (-0.270,-0.092) (-0.229,0.079)};
+  \fill[dzUn] (-2.415,0.651) circle (1.5pt); \fill[dzUn] (-2.041,-0.560) circle (1.5pt); \fill[dzUn] (-1.724,0.481) circle (1.5pt); \fill[dzUn] (-1.457,-0.414) circle (1.5pt); \fill[dzUn] (-1.231,0.356) circle (1.5pt); \fill[dzUn] (-1.040,-0.306) circle (1.5pt); \fill[dzUn] (-0.879,0.263) circle (1.5pt); \fill[dzUn] (-0.743,-0.227) circle (1.5pt); \fill[dzUn] (-0.628,0.195) circle (1.5pt); \fill[dzUn] (-0.530,-0.168) circle (1.5pt); \fill[dzUn] (-0.448,0.144) circle (1.5pt); \fill[dzUn] (-0.379,-0.124) circle (1.5pt); \fill[dzUn] (-0.320,0.107) circle (1.5pt); \fill[dzUn] (-0.270,-0.092) circle (1.5pt); \fill[dzUn] (-0.229,0.079) circle (1.5pt);
+  \node[font=\large] at (0.0,0) {$\ast$}; \node[font=\small\bfseries] at (0.0,2.75) {\strut Échelles différentes};
+  \draw[axe] (-2.9,-2.6) -- (-2.1,-2.6) node[right] {$w_1$}; \draw[axe] (-2.9,-2.6) -- (-2.9,-1.8) node[left] {$w_2$};
+  \draw[thin, black!55] (6.6,0) ellipse (0.473 and 0.423);
+  \draw[thin, black!55] (6.6,0) ellipse (0.997 and 0.892);
+  \draw[thin, black!55] (6.6,0) ellipse (1.575 and 1.409);
+  \draw[thin, black!55] (6.6,0) ellipse (2.205 and 1.972);
+  \draw[thin, black!55] (6.6,0) ellipse (2.730 and 2.442);
+  \draw[thick, dzUn] plot coordinates {(4.185,1.312) (5.682,0.295) (6.251,0.066) (6.467,0.015) (6.550,0.003) (6.581,0.001) (6.593,0.000)};
+  \fill[dzUn] (4.185,1.312) circle (1.5pt); \fill[dzUn] (5.682,0.295) circle (1.5pt); \fill[dzUn] (6.251,0.066) circle (1.5pt); \fill[dzUn] (6.467,0.015) circle (1.5pt); \fill[dzUn] (6.550,0.003) circle (1.5pt); \fill[dzUn] (6.581,0.001) circle (1.5pt); \fill[dzUn] (6.593,0.000) circle (1.5pt);
+  \node[font=\large] at (6.6,0) {$\ast$}; \node[font=\small\bfseries] at (6.6,2.75) {\strut Variables normalisées};
+  \draw[axe] (3.7,-2.6) -- (4.5,-2.6) node[right] {$w_1$}; \draw[axe] (3.7,-2.6) -- (3.7,-1.8) node[left] {$w_2$};
+\end{tikzpicture}

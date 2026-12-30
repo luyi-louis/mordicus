@@ -1,7 +1,7 @@
 % Trois formules de quadrature sur un pas h : point milieu, trapèze, parabole de Simpson ; f(x) = 0,5 + 2,4 sin(0,95 x)^2 exp(-0,25 x)
 % Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
-\begin{tikzpicture}[dessin]
+\begin{tikzpicture}[dessin, y=0.789cm]
   \pgfmathdeclarefunction*{fnum}{1}{\pgfmathparse{0.5+2.4*sin(deg(0.95*(#1)))^2*exp(-0.25*(#1))}}
   \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{2.9}\pgfmathsetmacro{\m}{(\a+\b)/2}\pgfmathsetmacro{\fa}{fnum(\a)}\pgfmathsetmacro{\fb}{fnum(\b)}\pgfmathsetmacro{\fm}{fnum(\m)}
   \foreach \dx/\nom in {0/{point milieu}, 4.6/trapèzes, 9.2/{Simpson}} {\begin{scope}[shift={(\dx,0)}]

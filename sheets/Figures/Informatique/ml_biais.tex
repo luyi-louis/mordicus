@@ -1,0 +1,27 @@
+% Polynômes ajustés à 20 points bruités, 400 tirages
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-computing-sheets.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[very thin, gray!35] (0.000,0) -- (0.000,4.0) (0.542,0) -- (0.542,4.0) (1.083,0) -- (1.083,4.0) (1.625,0) -- (1.625,4.0) (2.167,0) -- (2.167,4.0) (2.708,0) -- (2.708,4.0) (3.250,0) -- (3.250,4.0) (3.792,0) -- (3.792,4.0) (4.333,0) -- (4.333,4.0) (4.875,0) -- (4.875,4.0) (5.417,0) -- (5.417,4.0) (5.958,0) -- (5.958,4.0) (6.500,0) -- (6.500,4.0) (0,0.000) -- (6.5,0.000) (0,0.267) -- (6.5,0.267) (0,0.533) -- (6.5,0.533) (0,0.800) -- (6.5,0.800) (0,1.067) -- (6.5,1.067) (0,1.333) -- (6.5,1.333) (0,1.600) -- (6.5,1.600) (0,1.867) -- (6.5,1.867) (0,2.133) -- (6.5,2.133) (0,2.400) -- (6.5,2.400) (0,2.667) -- (6.5,2.667) (0,2.933) -- (6.5,2.933) (0,3.200) -- (6.5,3.200) (0,3.467) -- (6.5,3.467) (0,3.733) -- (6.5,3.733) (0,4.000) -- (6.5,4.000);
+  \draw[thin, gray!80] (0.000,0) -- (0.000,4.0) (1.083,0) -- (1.083,4.0) (2.167,0) -- (2.167,4.0) (3.250,0) -- (3.250,4.0) (4.333,0) -- (4.333,4.0) (5.417,0) -- (5.417,4.0) (6.500,0) -- (6.500,4.0) (0,0.000) -- (6.5,0.000) (0,1.333) -- (6.5,1.333) (0,2.667) -- (6.5,2.667) (0,4.000) -- (6.5,4.000);
+  \node[below, font=\footnotesize] at (0.000,0) {$0$}; \node[below, font=\footnotesize] at (1.083,0) {$2$}; \node[below, font=\footnotesize] at (2.167,0) {$4$}; \node[below, font=\footnotesize] at (3.250,0) {$6$}; \node[below, font=\footnotesize] at (4.333,0) {$8$}; \node[below, font=\footnotesize] at (5.417,0) {$10$}; \node[below, font=\footnotesize] at (6.500,0) {$12$};
+  \node[left, font=\footnotesize] at (0,0.000) {$0$}; \node[left, font=\footnotesize] at (0,1.333) {$0{,}5$}; \node[left, font=\footnotesize] at (0,2.667) {$1$}; \node[left, font=\footnotesize] at (0,4.000) {$1{,}5$};
+  \node[font=\small] at (3.250,-0.85) {Degré du polynôme};
+  \node[font=\small, rotate=90] at (-1.0,2.000) {Erreur};
+  \begin{scope}\clip (0,0) rectangle (6.5,4.0);
+    \draw[thin, dzDeux, dash pattern=on 1.4pt off 1.8pt] plot coordinates {(0.000,0.800) (6.500,0.800)};
+  \end{scope}
+  \begin{scope}\clip (0,0) rectangle (6.5,4.0);
+    \draw[very thick, black, solid] plot coordinates {(0.000,2.156) (0.542,1.381) (1.083,1.361) (1.625,0.875) (2.167,0.893) (2.708,0.915) (3.250,0.940) (3.792,0.971) (4.333,1.025) (4.875,1.111) (5.417,1.226) (5.958,1.573) (6.500,2.407)};
+  \end{scope}
+  \fill[black] (0.000,2.156) circle (1.5pt); \fill[black] (0.542,1.381) circle (1.5pt); \fill[black] (1.083,1.361) circle (1.5pt); \fill[black] (1.625,0.875) circle (1.5pt); \fill[black] (2.167,0.893) circle (1.5pt); \fill[black] (2.708,0.915) circle (1.5pt); \fill[black] (3.250,0.940) circle (1.5pt); \fill[black] (3.792,0.971) circle (1.5pt); \fill[black] (4.333,1.025) circle (1.5pt); \fill[black] (4.875,1.111) circle (1.5pt); \fill[black] (5.417,1.226) circle (1.5pt); \fill[black] (5.958,1.573) circle (1.5pt); \fill[black] (6.500,2.407) circle (1.5pt);
+  \begin{scope}\clip (0,0) rectangle (6.5,4.0);
+    \draw[very thick, dzUn, dash pattern=on 5pt off 2.6pt] plot coordinates {(0.000,2.000) (0.542,1.339) (1.083,1.279) (1.625,0.729) (2.167,0.702) (2.708,0.664) (3.250,0.635) (3.792,0.610) (4.333,0.583) (4.875,0.558) (5.417,0.530) (5.958,0.498) (6.500,0.467)};
+  \end{scope}
+  \fill[dzUn] (0.000,2.000) circle (1.5pt); \fill[dzUn] (0.542,1.339) circle (1.5pt); \fill[dzUn] (1.083,1.279) circle (1.5pt); \fill[dzUn] (1.625,0.729) circle (1.5pt); \fill[dzUn] (2.167,0.702) circle (1.5pt); \fill[dzUn] (2.708,0.664) circle (1.5pt); \fill[dzUn] (3.250,0.635) circle (1.5pt); \fill[dzUn] (3.792,0.610) circle (1.5pt); \fill[dzUn] (4.333,0.583) circle (1.5pt); \fill[dzUn] (4.875,0.558) circle (1.5pt); \fill[dzUn] (5.417,0.530) circle (1.5pt); \fill[dzUn] (5.958,0.498) circle (1.5pt); \fill[dzUn] (6.500,0.467) circle (1.5pt);
+  \fill[white, fill opacity=.85] (1.900,3.880) rectangle (5.100,2.620); \draw[very thin, gray!80] (1.900,3.880) rectangle (5.100,2.620);
+  \draw[very thick, black, solid] (2.000,3.670) -- (2.700,3.670); \node[right, font=\footnotesize] at (2.720,3.670) {\strut Validation};
+  \draw[very thick, dzUn, dash pattern=on 5pt off 2.6pt] (2.000,3.250) -- (2.700,3.250); \node[right, font=\footnotesize] at (2.720,3.250) {\strut Apprentissage};
+  \draw[very thick, dzDeux, dash pattern=on 1.4pt off 1.8pt] (2.000,2.830) -- (2.700,2.830); \node[right, font=\footnotesize] at (2.720,2.830) {\strut Bruit};
+  \draw[thick] (0,0) rectangle (6.5,4.0);
+\end{tikzpicture}

@@ -282,7 +282,7 @@
 
 \Rubrique{Legendre et harmoniques sphériques}
 
-\begin{fiche}{legendre-premiers}{Polynômes de Legendre}
+\begin{fiche}[cote]{legendre-premiers}{Polynômes de Legendre}
   \nature{formule}
   \formule{P_n(x)=\frac{1}{2^n}\sum_{k=0}^{\lfloor n/2\rfloor}(-1)^k\binom nk\binom{2n-2k}{n}\,x^{n-2k}}
   \colonnes{Degré}{$P_n(x)$}{$P_n(\cos\theta)$}
@@ -329,7 +329,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{harmoniques-spheriques}{Harmoniques sphériques}
+\begin{fiche}[cote]{harmoniques-spheriques}{Harmoniques sphériques}
   \nature{formule}
   \formule{Y_\ell^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2\ell+1}{4\pi}\,\frac{(\ell-m)!}{(\ell+m)!}}\;P_\ell^m(\cos\theta)\,\e^{\ii m\varphi}\qquad(m\geq0)}
   \formule{Y_\ell^{-m}=(-1)^m\,\overline{Y_\ell^m}}
@@ -476,7 +476,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{tchebychev-filtre}{Filtre passe-bas de Tchebychev}
+\begin{fiche}[cote]{tchebychev-filtre}{Filtre passe-bas de Tchebychev}
   \nature{formule}
   \formule{\abs{H(\jj\omega)}=\frac{1}{\sqrt{1+\varepsilon^2\,T_n^2\!\left(\dfrac{\omega}{\omega_c}\right)}}}
   \colonnes{Grandeur}{Expression}{}
@@ -507,7 +507,7 @@
 
 \Rubrique{Hermite}
 
-\begin{fiche}{hermite-premiers}{Polynômes d'Hermite}
+\begin{fiche}[cote]{hermite-premiers}{Polynômes d'Hermite}
   \nature{formule}
   \formule{H_n(x)=n!\sum_{k=0}^{\lfloor n/2\rfloor}\frac{(-1)^k}{k!\,(n-2k)!}\,(2x)^{n-2k}}
   \colonnes{Degré}{Physiciens $H_n(x)$}{Probabilistes $He_n(x)$}
@@ -571,7 +571,7 @@
 
 \Rubrique{Laguerre}
 
-\begin{fiche}{laguerre-premiers}{Polynômes de Laguerre et de Laguerre associés}
+\begin{fiche}[cote]{laguerre-premiers}{Polynômes de Laguerre et de Laguerre associés}
   \nature{formule}
   \formule{L_n^{(\alpha)}(x)=\sum_{k=0}^{n}(-1)^k\binom{n+\alpha}{n-k}\,\frac{x^k}{k!}\qquad L_n=L_n^{(0)}=\sum_{k=0}^{n}\binom nk\frac{(-x)^k}{k!}}
   \colonnes{Polynôme}{Expression}{}
@@ -629,7 +629,7 @@
 
 \Rubrique{Zernike}
 
-\begin{fiche}{zernike-definition}{Polynômes de Zernike}
+\begin{fiche}[cote]{zernike-definition}{Polynômes de Zernike}
   \nature{formule}
   \colonnes{Grandeur}{Formule}{}
   \ligne{Polynôme}{}{Z_n^m(\rho,\theta)=\begin{cases}R_n^m(\rho)\cos m\theta&(m\geq0)\\ R_n^{\abs m}(\rho)\sin\abs m\theta&(m<0)\end{cases}}{}
@@ -940,7 +940,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{sinus-cardinal}{Sinus cardinal}
+\begin{fiche}[cote]{sinus-cardinal}{Sinus cardinal}
   \nature{formule}
   \niveau{L2}
   \colonnes{Écriture}{Formule}{}
@@ -989,7 +989,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{airy-fonctions}{Fonctions d'Airy $\operatorname{Ai}$ et $\operatorname{Bi}$}
+\begin{fiche}[cote]{airy-fonctions}{Fonctions d'Airy $\operatorname{Ai}$ et $\operatorname{Bi}$}
   \nature{formule}
   \texte{Solutions de $y''=x\,y$ : oscillent d'un côté, exponentielles de l'autre.}
   \colonnes{Grandeur}{Formule}{}
@@ -1010,7 +1010,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{elliptiques-completes}{Intégrales elliptiques complètes}
+\begin{fiche}[cote]{elliptiques-completes}{Intégrales elliptiques complètes}
   \nature{formule}
   \formule{K(k)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2u}}=\frac\pi2\sum_{n=0}^{+\infty}\left[\frac{(2n)!}{4^n\,(n!)^2}\right]^2k^{2n}}
   \formule{E(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2u}\;\dd u=\frac\pi2\sum_{n=0}^{+\infty}\left[\frac{(2n)!}{4^n\,(n!)^2}\right]^2\frac{k^{2n}}{1-2n}}
@@ -1046,7 +1046,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{gamma-prolongement}{Fonction gamma : prolongement, duplication, digamma}
+\begin{fiche}[cote]{gamma-prolongement}{Fonction gamma : prolongement, duplication, digamma}
   \nature{formule}
   \colonnes{Relation}{Formule}{}
   \ligne{Vers les réels négatifs}{}{\Gamma(x)=\frac{\Gamma(x+n+1)}{x\,(x+1)\cdots(x+n)}}{}

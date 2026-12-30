@@ -1,0 +1,142 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Apprentissage automatique}{Réseaux de neurones}
+
+\Rubrique{Calculer}
+
+\begin{fiche}{nn-neurone}{Neurone, couche, réseau}
+  \nature{formule}
+  \formule{a_i=\varphi\Bigl(\sum_{j=1}^{m}w_{ij}\,x_j+b_i\Bigr)}
+  \formule{x^{(\ell+1)}=\varphi\bigl(W^{(\ell)}\,x^{(\ell)}+b^{(\ell)}\bigr)}
+  \texte{Une somme pondérée, puis une fonction non linéaire. Sans elle, mille couches n'en feraient qu'une : un produit de matrices est une matrice.}
+  \texte{Une couche de $m$ entrées et $n$ sorties : $(m+1)\,n$ paramètres.}
+  \avec{$W$ poids, $b$ biais, $\varphi$ activation, appliquée terme à terme.}
+  \dessin{Informatique/nn_reseau}
+  \voir{nn-activation, nn-retropropagation, ml-logistique}
+  \motscles{réseau de neurones, perceptron, couche dense, poids, biais}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{nn-activation}{Fonctions d'activation}
+  \nature{formule}
+  \colonnes{Nom}{Fonction}{Dérivée, usage}
+  \ligne{ReLU}{}{\max(0,z)}{$1$ si $z>0$, $0$ si $z<0$ ; le choix courant}
+  \ligne{Sigmoïde}{}{\frac{1}{1+\e^{-z}}}{au plus $\frac14$ ; sortie d'une probabilité}
+  \ligne{Tangente hyperbolique}{}{\operatorname{th}z}{au plus $1$, en zéro ; centrée}
+  \ligne{Softmax}{}{\frac{\e^{z_i}}{\sum_{k}\e^{z_k}}}{sortie : une classe parmi plusieurs}
+  \ligne{GELU}{}{z\,\Phi(z)}{ReLU adoucie ; transformeurs}
+  \avec{$\Phi$ fonction de répartition de la loi normale centrée réduite.}
+  \dessin{Informatique/nn_activations}
+  \voir{nn-neurone, nn-gradient-evanescent, ml-logistique}
+  \motscles{ReLU, sigmoïde, softmax, tanh, GELU, activation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-retropropagation}{Rétropropagation}
+  \nature{formule}
+  \texte{$z^{(\ell)}=W^{(\ell)}x^{(\ell)}+b^{(\ell)}$ ; écart $\delta^{(\ell)}=\frac{\dpar J}{\dpar z^{(\ell)}}$, de la dernière couche vers la première :}
+  \formule{\delta_i^{(\ell)}=\varphi'\bigl(z_i^{(\ell)}\bigr)\sum_{k}w_{ki}^{(\ell+1)}\,\delta_k^{(\ell+1)}}
+  \formule{\frac{\dpar J}{\dpar W^{(\ell)}}=\delta^{(\ell)}\,{}^{t}x^{(\ell)}\qquad\frac{\dpar J}{\dpar b^{(\ell)}}=\delta^{(\ell)}}
+  \texte{La règle de la chaîne, lue à l'envers : tous les gradients pour deux à trois fois le prix d'un calcul direct, au lieu d'un calcul par paramètre. Prix : garder en mémoire toutes les valeurs intermédiaires.}
+  \avec{$J$ coût pour un exemple ; $w_{ki}$ poids de l'entrée $i$ vers le neurone $k$.}
+  \voir{nn-neurone, ml-descente, nn-gradient-evanescent}
+  \motscles{backpropagation, règle de la chaîne, dérivation automatique, gradient}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[large]{nn-convolution}{Couche de convolution}
+  \nature{formule}
+  \formule{y_{i,j}=\varphi\Bigl(\sum_{a=0}^{k-1}\sum_{b=0}^{k-1}w_{a,b}\,x_{i+a,\,j+b}+b_0\Bigr)}
+  \formule{\text{taille de sortie}=\Bigl\lfloor\frac{n+2p-k}{s}\Bigr\rfloor+1}
+  \texte{Le même petit filtre partout dans l'image : peu de poids, et un motif reconnu où qu'il soit. Paramètres : $(k^2c+1)\,c'$, quelle que soit la taille de l'image.}
+  \avec{$n$ côté de l'image, $k$ du filtre, $p$ marge ajoutée, $s$ pas ; $c$ et $c'$ canaux d'entrée et de sortie.}
+  \dessin{Informatique/nn_convolution}
+  \voir{fourier-convolution, nn-neurone}
+  \motscles{CNN, convolution, filtre, image, stride, padding}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-attention}{Attention}
+  \nature{formule}
+  \formule{\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\Bigl(\frac{Q\,{}^{t}K}{\sqrt{d_k}}\Bigr)V}
+  \texte{Chaque élément pose une question ($Q$), la compare aux étiquettes ($K$) de tous les autres, et reçoit la moyenne de leurs contenus ($V$), pondérée par la ressemblance.}
+  \texte{Coût : $n^2$ pour une suite de $n$ éléments. $\sqrt{d_k}$ garde des écarts de l'ordre de $1$ ; sans elle, softmax choisit un seul élément et son gradient s'annule.}
+  \avec{softmax prise ligne par ligne ; $d_k$ dimension des questions et des étiquettes.}
+  \voir{nn-activation, nn-langage}
+  \motscles{transformeur, transformer, attention, requête, clé, valeur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Entraîner}
+
+\begin{fiche}{nn-adam}{Gradient stochastique, inertie, Adam}
+  \nature{formule}
+  \colonnes{Méthode}{Mise à jour}{Idée}
+  \ligne{Stochastique}{}{w\leftarrow w-\eta\,g}{$g$ : gradient d'un lot}
+  \ligne{Avec inertie}{}{v\leftarrow\beta v+g\qquad w\leftarrow w-\eta\,v}{garde l'élan, amortit les zigzags}
+  \ligne{Adam}{}{w\leftarrow w-\eta\,\frac{\hat m}{\sqrt{\hat v}+\epsilon}}{un pas propre à chaque poids}
+  \texte{Une époque : tous les exemples vus une fois. Le bruit du gradient décroît comme $\frac{1}{\sqrt B}$ avec la taille $B$ du lot.}
+  \avec{$\hat m$, $\hat v$ moyennes glissantes corrigées de $g$ et de $g^2$ ; habituel : $\beta_1=0{,}9$, $\beta_2=0{,}999$, $\eta=10^{-3}$.}
+  \voir{ml-descente, nn-retropropagation}
+  \motscles{SGD, momentum, Adam, lot, batch, époque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-gradient-evanescent}{Gradient qui s'éteint, gradient qui explose}
+  \nature{propriété}
+  \texte{Le gradient traverse les couches en se multipliant. Facteur $\frac14$ (sigmoïde), dix couches : $10^{-6}$. Facteur $2$ : $10^3$.}
+  \colonnes{Remède}{Ce qu'il fait}{}
+  \ligne{ReLU}{}{\text{dérivée égale à }1}{}
+  \ligne{Initialisation (He)}{}{\operatorname{Var}(w)=\frac2m}{}
+  \ligne{Connexion résiduelle}{}{x\mapsto x+F(x)}{}
+  \ligne{Normalisation}{}{\text{moyenne }0\text{, variance }1\text{ par couche}}{}
+  \ligne{Écrêtage}{}{\text{borner }\norme g}{}
+  \avec{$m$ nombre d'entrées du neurone.}
+  \voir{nn-activation, nn-retropropagation}
+  \motscles{vanishing gradient, ResNet, batch norm, initialisation, He}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-surapprentissage}{Éviter l'apprentissage par cœur}
+  \nature{méthode}
+  \texte{\textbf{Arrêt anticipé} : s'arrêter quand l'erreur de validation remonte. \textbf{Plus de données}, ou les mêmes, tournées, bruitées, recadrées. \textbf{Dropout} : éteindre des neurones au hasard pendant l'apprentissage, jamais ensuite. \textbf{Décroissance des poids} : une pénalité ridge.}
+  \texte{Partir d'un réseau déjà entraîné sur une tâche voisine et n'en régler que la fin : souvent le plus efficace quand on a peu d'exemples.}
+  \voir{ml-biais-variance, ml-regularisation, ml-validation}
+  \motscles{dropout, early stopping, augmentation, transfert, fine-tuning}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ce que l'on peut en attendre}
+
+\begin{fiche}{nn-approximation}{Théorème d'approximation universelle}
+  \nature{théorème}
+  \texte{Une seule couche cachée, assez large, approche d'aussi près que l'on veut toute fonction continue sur un compact.}
+  \texte{Le théorème dit que de bons poids existent. Il ne dit ni combien de neurones, ni que l'apprentissage les trouvera, ni rien hors du compact.}
+  \condition{activation continue et non polynomiale.}
+  \voir{nn-neurone, num-interpoler}
+  \motscles{Cybenko, Hornik, universel, approximation, compact}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-langage}{Modèle de langage}
+  \nature{définition}
+  \texte{Un réseau qui, d'après le texte qui précède, donne une probabilité à chaque morceau de mot (jeton) suivant ; on en tire un, on recommence.}
+  \formule{P(j_1,\dots,j_n)=\prod_{i=1}^{n}P(j_i\mid j_1,\dots,j_{i-1})}
+  \texte{Température $T$ : softmax de $\frac zT$. Vers $0$, toujours le jeton le plus probable ; grande, plus de variété et plus de fautes.}
+  \texte{Entraîné à être vraisemblable, pas vrai : il peut inventer une référence avec aplomb. Lui faire citer, et vérifier.}
+  \voir{nn-attention, nn-activation, arch-code-ia}
+  \motscles{LLM, jeton, token, température, hallucination, GPT}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-physique}{Réseaux et équations de la physique}
+  \nature{méthode}
+  \colonnes{Usage}{Ce que l'on apprend}{Attention}
+  \ligne{Substitut de simulation}{}{\text{paramètres}\mapsto\text{résultat}}{seulement dans le domaine simulé}
+  \ligne{Réseau informé par l'équation}{}{u_\theta(x,t)}{coût : mesures, plus résidu de l'équation}
+  \ligne{Correction}{}{\text{mesure}-\text{modèle}}{garde la physique connue}
+  \texte{Pour une équation classique dans une géométrie simple, un bon schéma reste plus rapide et plus sûr. L'intérêt : problèmes inverses, ou milliers de simulations à remplacer.}
+  \voir{sim-choisir-schema, num-regularisation, ml-choisir}
+  \motscles{PINN, modèle de substitution, surrogate, problème inverse}
+  \ajout
+\end{fiche}

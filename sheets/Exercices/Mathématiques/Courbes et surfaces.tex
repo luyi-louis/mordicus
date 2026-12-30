@@ -1,0 +1,199 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; dessins : sandbox/2026-12-30_draw-curves-to-recognise.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Courbes et surfaces}{Courbes et surfaces}{L2}{Équations écrites à l'échelle près.}
+
+% ---------- niveau 1
+\begin{exercice}{galerie-lemniscate}{1}{nom}
+  \enonce{Quelle est cette courbe ?}
+  \dessin{crb_lemniscate}
+  \juste{Une lemniscate de Bernoulli}
+  \faux{Un folium de Descartes}{Il n'a qu'une boucle, et deux branches qui filent à l'infini.}
+  \faux{Une courbe de Lissajous de rapport $1:2$}{Elle touche deux fois le haut de son rectangle, et elle est presque aussi haute que large ; celle-ci s'aplatit.}
+  \faux{Une cardioïde}{Elle a la forme d'un cœur, avec une pointe.}
+\end{exercice}
+\begin{exercice}{galerie-cardioide}{1}{nom}
+  \enonce{Quelle est cette courbe ?}
+  \dessin{crb_cardioide}
+  \juste{Une cardioïde}
+  \faux{Une néphroïde}{Elle a deux rebroussements, face à face.}
+  \faux{Un limaçon à boucle}{Il se recoupe et forme une petite boucle ; ici, une simple pointe.}
+  \faux{Un cercle}{Il n'a pas de pointe.}
+\end{exercice}
+\begin{exercice}{galerie-astroide}{1}{nom}
+  \enonce{Quelle est cette courbe ?}
+  \dessin{crb_astroide}
+  \juste{Une astroïde}
+  \faux{Une deltoïde}{Elle n'a que trois pointes.}
+  \faux{Une rosace à quatre pétales}{Ses quatre pétales se croisent au centre ; ici, la courbe n'y passe pas.}
+  \faux{Un losange}{Ses côtés seraient droits.}
+\end{exercice}
+\begin{exercice}{galerie-cycloide}{1}{sens}
+  \enonce{Un point d'une roue qui roule sans glisser trace cette courbe. Que se passe-t-il aux pointes ?}
+  \dessin{crb_cycloide}
+  \juste{Le point touche le sol, et sa vitesse est nulle.}
+  \faux{Le point touche le sol, et sa vitesse est maximale.}{Elle est maximale en haut de l'arche : le double de celle du centre.}
+  \faux{Le point est en haut de la roue.}{Les pointes sont sur le sol.}
+  \faux{La roue glisse.}{Sans glissement, le point de contact est immobile un instant.}
+\end{exercice}
+\begin{exercice}{galerie-spirales}{1}{nom}
+  \enonce{Quelle est cette spirale ?}
+  \dessin{crb_archimede}
+  \juste{Celle d'Archimède, $\rho=\theta$}
+  \faux{La logarithmique, $\rho=\e^{m\theta}$}{L'écart entre ses spires grandit sans cesse ; ici, il est constant.}
+  \faux{L'hyperbolique, $\rho=\frac1\theta$}{Elle s'enroule sans fin près du centre et file vers une asymptote.}
+  \faux{Celle de Fermat, $\rho=\sqrt\theta$}{Ses spires se resserrent vers l'extérieur.}
+\end{exercice}
+\begin{exercice}{surface-tore}{1}{nom}
+  \enonce{Quelle est cette surface ?}
+  \dessin{srf_tore}
+  \juste{Un tore}
+  \faux{Un ellipsoïde}{Il n'a pas de trou.}
+  \faux{Un ruban de Möbius}{Il a un bord ; le tore n'en a pas.}
+  \faux{Un hyperboloïde à une nappe}{Il file à l'infini en haut et en bas ; le tore est borné.}
+\end{exercice}
+\begin{exercice}{quadriques-nappes}{1}{nom}
+  \enonce{Quelle est cette surface ?}
+  \dessin{srf_selle}
+  \juste{Un paraboloïde hyperbolique}
+  \faux{Un paraboloïde elliptique}{C'est un bol : il monte dans toutes les directions.}
+  \faux{Un hyperboloïde à une nappe}{Il fait le tour d'un axe ; ici, une selle : elle monte dans un sens et descend dans l'autre.}
+  \faux{Un hélicoïde}{Il tourne autour d'un axe, comme un escalier.}
+\end{exercice}
+\begin{exercice}{quadriques-nappes}{1}{dessin}
+  \enonce{Quelle surface a pour équation $z=x^2+y^2$ ?}
+  \juste{srf_paraboloide}
+  \faux{srf_cone}{C'est $z^2=x^2+y^2$ : deux nappes, qui se rejoignent en une pointe.}
+  \faux{srf_selle}{C'est $z=x^2-y^2$.}
+  \faux{srf_cylindre}{C'est $x^2+y^2=1$ : $z$ n'y paraît pas.}
+\end{exercice}
+\begin{exercice}{galerie-lissajous}{1}{sens}
+  \enonce{Deux tensions sinusoïdales de même fréquence, sur un oscilloscope en mode XY. Que dit la forme obtenue ?}
+  \dessin{crb_lissajous11}
+  \juste{Leur déphasage.}
+  \faux{Leur fréquence.}{La figure ne porte pas d'échelle de temps : elle est la même à $50\ \mathrm{Hz}$ et à $5\ \mathrm{kHz}$.}
+  \faux{Leur valeur moyenne.}{Elle déplace la figure, sans changer sa forme.}
+  \faux{La puissance qu'elles transportent.}{Il faudrait une tension et un courant, et leur produit.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{galerie-cardioide}{2}{dessin}
+  \enonce{Quelle courbe a pour équation polaire $\rho=1+2\cos\theta$ ?}
+  \juste{crb_limacon}
+  \faux{crb_cardioide}{C'est $\rho=1+\cos\theta$ : $\rho$ s'annule sans changer de signe, donc pas de boucle.}
+  \faux{crb_rosace3}{C'est $\rho=\cos3\theta$.}
+  \faux{crb_lemniscate}{C'est $\rho^2=\cos2\theta$.}
+\end{exercice}
+\begin{exercice}{galerie-rosaces}{2}{dessin}
+  \enonce{Quelle courbe a pour équation polaire $\rho=\cos2\theta$ ?}
+  \juste{crb_rosace4}
+  \faux{crb_lemniscate}{C'est $\rho^2=\cos2\theta$ : là où le cosinus est négatif, pas de point.}
+  \faux{crb_lissajous12}{Une courbe de Lissajous ne passe qu'en deux branches par le centre ; ici, quatre pétales.}
+  \faux{crb_rosace3}{C'est $\rho=\cos3\theta$ : $n$ impair donne $n$ pétales, $n$ pair en donne $2n$.}
+\end{exercice}
+\begin{exercice}{galerie-lissajous}{2}{dessin}
+  \enonce{Quelle courbe est décrite par $x=\sin2t$, $y=\sin3t$ ?}
+  \juste{crb_lissajous23}
+  \faux{crb_lissajous12}{C'est $x=\sin t$, $y=\sin2t$ : deux contacts en haut, un sur le côté.}
+  \faux{crb_lissajous11}{C'est une seule fréquence : une ellipse.}
+  \faux{crb_astroide}{C'est $x=\cos^3t$, $y=\sin^3t$.}
+\end{exercice}
+\begin{exercice}{galerie-epicycloides}{2}{nom}
+  \enonce{Quelle est cette courbe, qu'on voit aussi au fond d'une tasse éclairée de loin ?}
+  \dessin{crb_nephroide}
+  \juste{Une néphroïde}
+  \faux{Une cardioïde}{Une seule pointe ; on la voit quand la lampe est sur le bord de la tasse.}
+  \faux{Un ovale de Cassini}{Il est lisse : il n'a pas de pointe.}
+  \faux{Une lemniscate}{Elle se croise au centre.}
+\end{exercice}
+\begin{exercice}{galerie-cubiques}{2}{nom}
+  \enonce{Quelle est cette courbe, symétrique par rapport à la droite $y=x$ ?}
+  \dessin{crb_folium}
+  \juste{Le folium de Descartes, $x^3+y^3=3\,x\,y$}
+  \faux{La strophoïde droite}{Elle est symétrique par rapport à $(Ox)$, avec une asymptote verticale.}
+  \faux{La cissoïde de Dioclès}{Elle n'a pas de boucle, mais une pointe à l'origine.}
+  \faux{Un limaçon à boucle}{Il est borné ; ici, deux branches filent à l'infini.}
+\end{exercice}
+\begin{exercice}{galerie-spirales}{2}{sens}
+  \enonce{Qu'est-ce qui ne change pas le long de cette spirale ?}
+  \dessin{crb_logarithmique}
+  \juste{L'angle entre le rayon et la tangente.}
+  \faux{L'écart entre deux spires.}{C'est le cas de la spirale d'Archimède ; ici, il est multiplié par le même nombre à chaque tour.}
+  \faux{La courbure.}{Elle diminue comme $\frac1\rho$ ; constante, on aurait un cercle.}
+  \faux{La distance au centre.}{Ce serait un cercle.}
+\end{exercice}
+\begin{exercice}{galerie-chainette}{2}{phrase}
+  \enonce{Quelle courbe dessine un câble pesant, homogène, tenu par ses deux bouts ?}
+  \juste{Une chaînette, $y=\ch x$ à l'échelle près.}
+  \faux{Une parabole.}{Presque, s'il est peu creusé. C'est exact quand la charge est répartie selon l'horizontale : le tablier d'un pont suspendu.}
+  \faux{Un arc de cercle.}{Sa courbure serait constante ; celle du câble est plus forte en bas.}
+  \faux{Une cycloïde.}{Elle fait aller le plus vite une bille d'un point à un autre.}
+\end{exercice}
+\begin{exercice}{quadriques-nappes}{2}{dessin}
+  \enonce{Quelle surface a pour équation $x^2+y^2-z^2=1$ ?}
+  \juste{srf_hyperboloide1}
+  \faux{srf_hyperboloide2}{C'est $x^2+y^2-z^2=-1$ : en $z=0$, aucun point.}
+  \faux{srf_cone}{C'est $x^2+y^2-z^2=0$ : en $z=0$, un seul point.}
+  \faux{srf_ellipsoide}{Ses trois carrés ont le même signe : il est borné.}
+\end{exercice}
+\begin{exercice}{surface-reconnaitre}{2}{dessin}
+  \enonce{Quelle surface a pour équation $\left(\sqrt{x^2+y^2}-2\right)^2+z^2=1$ ?}
+  \juste{srf_tore}
+  \faux{srf_ellipsoide}{Il contient des points de l'axe $(Oz)$ ; ici, $\sqrt{x^2+y^2}=0$ donnerait $4+z^2=1$.}
+  \faux{srf_cylindre}{Il file à l'infini ; ici, $\abs z\leq1$.}
+  \faux{srf_hyperboloide1}{Il file à l'infini ; ici, $\abs z\leq1$.}
+\end{exercice}
+\begin{exercice}{surface-revolution}{2}{phrase}
+  \enonce{À quoi reconnaît-on, sur son équation, une surface de révolution d'axe $(Oz)$ ?}
+  \juste{$x$ et $y$ n'y entrent que par $x^2+y^2$.}
+  \faux{$z$ n'y paraît pas.}{C'est un cylindre de génératrices parallèles à $(Oz)$, de base quelconque.}
+  \faux{$x$ et $y$ y jouent le même rôle.}{$z=x\,y$ aussi est symétrique en $x$ et $y$ : c'est une selle, pas une surface de révolution.}
+  \faux{Elle ne contient que des carrés.}{L'ellipsoïde à trois demi-axes différents n'est pas de révolution.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{galerie-clothoide}{3}{nom}
+  \enonce{Cette courbe raccorde les lignes droites aux virages, sur les routes et les voies ferrées. Laquelle est-ce ?}
+  \dessin{crb_clothoide}
+  \juste{Une clothoïde}
+  \faux{Une spirale d'Archimède}{Elle ne part pas en ligne droite, et ne s'enroule que d'un côté.}
+  \faux{Une tractrice}{Elle suit un objet tiré par une corde, et garde une pointe.}
+  \faux{Une lemniscate}{Elle est fermée ; ici, les deux bouts s'enroulent sans fin.}
+\end{exercice}
+\begin{exercice}{galerie-tractrice}{3}{sens}
+  \enonce{Un objet au bout d'une corde de longueur $a$, qu'on tire le long d'une droite, trace cette courbe. Quelle propriété en découle ?}
+  \dessin{crb_tractrice}
+  \juste{Entre la courbe et la droite, la tangente mesure toujours $a$.}
+  \faux{La courbe rejoint la droite au bout d'un temps fini.}{Elle s'en approche sans l'atteindre : la droite est une asymptote.}
+  \faux{La normale mesure toujours $a$.}{La corde tire dans le sens du mouvement : c'est la tangente.}
+  \faux{La courbure est constante.}{Elle est infinie à la pointe et s'éteint au loin.}
+\end{exercice}
+\begin{exercice}{surfaces-minimales}{3}{nom}
+  \enonce{Un film de savon tendu entre deux anneaux prend cette forme. Laquelle est-ce ?}
+  \dessin{srf_catenoide}
+  \juste{Une caténoïde}
+  \faux{Un hyperboloïde à une nappe}{Il lui ressemble, mais son profil est une hyperbole ; celui du film est une chaînette.}
+  \faux{Un cylindre}{Son aire est plus grande : le film se creuse.}
+  \faux{Une pseudosphère}{Elle a une arête vive au milieu.}
+\end{exercice}
+\begin{exercice}{surface-courbure-constante}{3}{nom}
+  \enonce{Cette surface a partout la même courbure de Gauss, négative. Laquelle est-ce ?}
+  \dessin{srf_pseudosphere}
+  \juste{La pseudosphère}
+  \faux{L'hyperboloïde à une nappe}{Sa courbure est négative, mais elle s'éteint au loin.}
+  \faux{La caténoïde}{C'est sa courbure moyenne qui est constante, et nulle.}
+  \faux{Le paraboloïde hyperbolique}{Sa courbure est la plus forte au centre de la selle.}
+\end{exercice}
+\begin{exercice}{surface-technique-droites}{3}{phrase}
+  \enonce{Laquelle de ces surfaces courbes est entièrement faite de droites ?}
+  \juste{L'hyperboloïde à une nappe : deux droites par chaque point.}
+  \faux{L'ellipsoïde.}{Il est borné : aucune droite n'y tient.}
+  \faux{Le paraboloïde elliptique.}{Sa courbure est positive partout : une droite sur la surface l'obligerait à être négative ou nulle.}
+  \faux{Le tore.}{Il est borné, lui aussi : on y trace des cercles, jamais une droite entière.}
+\end{exercice}
+\begin{exercice}{surface-reconnaitre}{3}{dessin}
+  \enonce{Laquelle de ces surfaces n'a qu'une seule face ?}
+  \juste{srf_mobius}
+  \faux{srf_helicoide}{Un dessus et un dessous, comme un escalier.}
+  \faux{srf_tore}{Un dedans et un dehors.}
+  \faux{srf_cylindre}{Un dedans et un dehors.}
+\end{exercice}

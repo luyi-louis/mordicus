@@ -1,0 +1,129 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Machine et langages}{Machine et système}
+
+\Rubrique{Temps et tailles}
+
+\begin{fiche}[cote]{sys-memoire}{Hiérarchie de la mémoire}
+  \nature{formule}
+  \colonnes{Où est la donnée}{Temps d'accès, puis taille}{À l'échelle humaine}
+  \ligne{Registre}{}{0{,}3\ \mathrm{ns}\qquad1\ \mathrm{ko}}{une seconde}
+  \ligne{Cache L1}{}{1\ \mathrm{ns}\qquad50\ \mathrm{ko}}{quelques secondes}
+  \ligne{Cache L2}{}{4\ \mathrm{ns}\qquad1\ \mathrm{Mo}}{quinze secondes}
+  \ligne{Cache L3}{}{20\ \mathrm{ns}\qquad30\ \mathrm{Mo}}{une minute}
+  \ligne{Mémoire vive}{}{100\ \mathrm{ns}\qquad16\ \mathrm{Go}}{cinq minutes}
+  \ligne{Disque SSD}{}{100\ \mu\mathrm s\qquad1\ \mathrm{To}}{quatre jours}
+  \ligne{Disque à plateaux}{}{10\ \mathrm{ms}\qquad10\ \mathrm{To}}{un an}
+  \ligne{Réseau, aller et retour lointain}{}{100\ \mathrm{ms}}{dix ans}
+  \texte{Un accès à la mémoire vive coûte des centaines d'additions. Un programme de calcul passe souvent plus de temps à attendre ses données qu'à calculer.}
+  \avec{ordres de grandeur d'un ordinateur de bureau.}
+  \dessin{Informatique/sys_memoire}
+  \voir{sys-localite, sys-debordement, algo-structures}
+  \motscles{cache, RAM, latence, SSD, registre, temps d'accès}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-octets}{Bits, octets, débits}
+  \nature{formule}
+  \colonnes{Quantité}{Valeur}{Piège}
+  \ligne{Octet}{}{1\ \text{octet}=8\ \text{bits}}{$100\ \mathrm{Mbit/s}=12{,}5\ \mathrm{Mo/s}$}
+  \ligne{Kilo, méga, giga}{}{10^3,\ 10^6,\ 10^9\ \text{octets}}{ce que vend le fabricant de disques}
+  \ligne{Kibi, mébi, gibi}{}{2^{10},\ 2^{20},\ 2^{30}\ \text{octets}}{$1\ \mathrm{Gio}=1{,}074\ \mathrm{Go}$}
+  \ligne{Un nombre en double précision}{}{8\ \text{octets}}{un complexe : $16$}
+  \ligne{Matrice de côté dix mille}{}{10^8\times8=0{,}8\ \mathrm{Go}}{doubler son côté : quatre fois plus}
+  \voir{num-flottants, unites-prefixes, sys-memoire}
+  \motscles{octet, bit, Go, Gio, débit, taille mémoire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-puissance}{Puissance de calcul d'un processeur}
+  \nature{formule}
+  \niveau{L2}
+  \formule{P_{\max}=\text{cœurs}\times\text{fréquence}\times\text{opérations par cycle}}
+  \texte{Exemple : $8$ cœurs, $3\ \mathrm{GHz}$, $16$ opérations par cycle, soit $384$ milliards d'opérations par seconde.}
+  \texte{Ce maximum n'est approché que par des calculs denses, comme le produit de matrices. Dès que les données viennent de la mémoire, c'est son débit qui limite :}
+  \formule{P\leq\min\bigl(P_{\max},\ I\times B\bigr)}
+  \avec{$I$ opérations faites par octet lu, $B$ débit de la mémoire en octets par seconde.}
+  \voir{sys-memoire, par-gpu, sys-vectoriel}
+  \motscles{flops, GHz, cœurs, roofline, débit mémoire, vectoriel}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ce que fait le processeur}
+
+\begin{fiche}{sys-localite}{Localité : lire la mémoire dans l'ordre}
+  \nature{propriété}
+  \niveau{L2}
+  \texte{La mémoire se lit par lignes de $64$ octets : huit nombres d'un coup. Parcourir les cases dans l'ordre : sept accès sur huit sont gratuits. Sauter de ligne en ligne : tous se paient.}
+  \texte{Une matrice est rangée par lignes en C et avec NumPy, par colonnes en Fortran et en MATLAB. La boucle intérieure doit suivre ce rangement ; à l'envers, le même calcul peut prendre dix fois plus de temps.}
+  \dessin{Informatique/sys_localite}
+  \voir{sys-memoire, algo-structures, lang-matlab}
+  \motscles{cache, ligne de cache, row-major, column-major, ordre des boucles}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-vectoriel}{Une instruction, plusieurs nombres}
+  \nature{définition}
+  \niveau{L2}
+  \texte{Un registre vectoriel contient deux, quatre ou huit nombres en double précision ; une seule instruction les additionne tous. Le compilateur s'en sert si la boucle est simple : pas de test, pas de dépendance d'un tour à l'autre.}
+  \texte{« Vectoriser » en Python ou en MATLAB veut dire autre chose : confier la boucle entière à une bibliothèque compilée. Celle-ci, à son tour, utilise ces instructions.}
+  \voir{sys-puissance, lang-python, lang-matlab}
+  \motscles{SIMD, AVX, vectorisation, boucle, instruction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-compiler}{Compiler, interpréter, compiler à la volée}
+  \nature{définition}
+  \colonnes{Façon}{Quand la traduction a lieu}{Conséquence}
+  \ligne{Compilé}{}{\text{avant l'exécution}}{rapide ; un fichier par type de machine : C, C++, Rust, Go}
+  \ligne{Interprété}{}{\text{à chaque instruction}}{souple, essai immédiat, boucles lentes : Python, bash}
+  \ligne{À la volée}{}{\text{pendant l'exécution}}{les parties souvent répétées sont compilées : JavaScript, MATLAB}
+  \texte{C'est une propriété de l'outil, plus que du langage : Python a aussi des compilateurs.}
+  \voir{lang-choisir, lang-python}
+  \motscles{compilateur, interpréteur, JIT, bytecode, exécutable}
+  \ajout
+\end{fiche}
+
+\Rubrique{Système d'exploitation, le nécessaire}
+
+\begin{fiche}{sys-systeme}{Ce que fait le système d'exploitation}
+  \nature{définition}
+  \texte{\textbf{1.} Partager le processeur entre les programmes. \textbf{2.} Donner à chacun sa mémoire, à l'abri des autres. \textbf{3.} Présenter les disques comme des fichiers. \textbf{4.} Parler aux appareils par des pilotes.}
+  \texte{Un programme ne touche jamais au matériel lui-même : il demande au noyau, par un appel système. Un appel coûte bien plus qu'une addition : écrire un fichier par gros blocs, pas nombre par nombre.}
+  \voir{sys-processus, sys-debordement}
+  \motscles{noyau, kernel, Linux, appel système, pilote}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-processus}{Processus et fil d'exécution}
+  \nature{définition}
+  \colonnes{Mot}{Mémoire}{Usage}
+  \ligne{Processus}{}{\text{la sienne seule}}{isolé : s'il tombe, les autres continuent ; échanger coûte}
+  \ligne{Fil d'exécution (thread)}{}{\text{partagée}}{échange immédiat ; deux écritures au même endroit se gênent}
+  \texte{Plus de fils que de cœurs : ils se relaient, le calcul n'avance pas plus vite. Attendre un disque ou un réseau ne prend pas le processeur : là, beaucoup de fils se justifient.}
+  \voir{par-course, par-memoires, sys-systeme}
+  \motscles{thread, processus, cœur, ordonnanceur, concurrence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-debordement}{Quand la mémoire vive est pleine}
+  \nature{propriété}
+  \texte{Le système déplace sur le disque les pages les moins utilisées. Mille fois plus lent : la machine semble figée. Si cela ne suffit pas, il arrête un programme, sans prévenir.}
+  \texte{Avant de lancer : nombre de valeurs $\times8$ octets, puis deux ou trois fois plus pour les copies intermédiaires. Au-delà de la mémoire, traiter par morceaux.}
+  \voir{sys-memoire, sys-octets, num-matrice-creuse}
+  \motscles{swap, échange, mémoire saturée, OOM, pagination}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sys-formats}{Garder des résultats : quel format}
+  \nature{méthode}
+  \colonnes{Format}{Force}{Faiblesse}
+  \ligne{Texte (CSV, JSON)}{}{\text{lisible partout, longtemps}}{gros, lent ; chiffres perdus si l'on arrondit}
+  \ligne{Binaire brut}{}{\text{petit, rapide}}{illisible sans sa description}
+  \ligne{Binaire décrit (HDF5, NetCDF)}{}{\text{tableaux, unités et notes}}{demande une bibliothèque}
+  \ligne{Base de données}{}{\text{chercher, relier, écrire à plusieurs}}{peu faite pour les grands tableaux de calcul}
+  \texte{Un double écrit en texte demande $17$ chiffres significatifs pour revenir identique. Toujours garder les paramètres avec les résultats.}
+  \voir{num-flottants, arch-reproductible}
+  \motscles{CSV, HDF5, JSON, binaire, fichier de données}
+  \ajout
+\end{fiche}

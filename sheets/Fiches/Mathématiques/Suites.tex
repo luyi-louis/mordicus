@@ -4,13 +4,14 @@
 
 \Rubrique{Suites et sommes usuelles}
 
-\begin{fiche}{suite-usuelles}{Suites usuelles}
+\begin{fiche}[large]{suite-usuelles}{Suites usuelles}
   \nature{formule}
   \colonnes{Récurrence}{Terme général}{Nom, condition}
   \ligne{Suite arithmétique}{u_{n+1}=u_n+r}{u_n=u_0+n\,r=u_p+(n-p)\,r}{Arithmétique, raison $r$}
   \ligne{Suite géométrique}{u_{n+1}=q\,u_n}{u_n=u_0\,q^n=u_p\,q^{n-p}}{Géométrique, raison $q$ ; $n\geq p$ si $q=0$}
   \ligne{Suite arithmético-géométrique}{u_{n+1}=a\,u_n+b}{u_n=\ell+a^n\,(u_0-\ell)\quad\text{avec }\ell=\frac{b}{1-a}}{Arithmético-géométrique, $a\neq1$ ; si $a=1$, arithmétique de raison $b$}
   \texte{Raisons et termes réels ou complexes. Pour la troisième, $\ell$ est le point fixe, $\ell=a\,\ell+b$, et $(u_n-\ell)$ est géométrique de raison $a$.}
+  \dessin{Mathématiques/suites_usuelles}
   \motscles{arithmétique, géométrique, raison, récurrence affine}
 \end{fiche}
 
@@ -55,7 +56,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}[large]{suite-fibonacci}{Suite de Fibonacci, nombre d'or}
+\begin{fiche}[cote]{suite-fibonacci}{Suite de Fibonacci, nombre d'or}
   \nature{formule}
   \colonnes{Nom}{Suite $F_n$}{}
   \ligne{Récurrence}{}{F_{n+2}=F_{n+1}+F_n}{}

@@ -1,0 +1,170 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Calcul scientifique}{Erreurs et problèmes bien posés}
+
+\Rubrique{Nombres en machine}
+
+\begin{fiche}[cote]{num-flottants}{Nombres à virgule flottante}
+  \nature{formule}
+  \formule{x=\pm\,m\times2^{e}\qquad1\leq m<2}
+  \colonnes{Format}{Chiffres décimaux, puis plus grand nombre}{Précision relative}
+  \ligne{Simple, 32 bits}{}{7\qquad3{,}4\cdot10^{38}}{$\varepsilon=2^{-23}\approx1{,}2\cdot10^{-7}$}
+  \ligne{Double, 64 bits}{}{16\qquad1{,}8\cdot10^{308}}{$\varepsilon=2^{-52}\approx2{,}2\cdot10^{-16}$}
+  \ligne{Demi, 16 bits}{}{3\qquad6{,}5\cdot10^{4}}{$\varepsilon=2^{-10}\approx9{,}8\cdot10^{-4}$}
+  \texte{L'écart entre deux nombres voisins est relatif : serré près de zéro, large loin de lui. En double, au-delà de $2^{53}\approx9\cdot10^{15}$, les entiers ne sont plus tous représentés.}
+  \avec{$m$ mantisse, $e$ exposant ; $\varepsilon$ écart entre $1$ et le nombre suivant ; l'arrondi au plus proche fait une erreur relative d'au plus $\frac\varepsilon2$.}
+  \dessin{Informatique/num_flottants}
+  \voir{arithmetique-entiers-machine, num-arrondi, num-annulation}
+  \motscles{float, double, simple précision, IEEE 754, mantisse, epsilon machine}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-arrondi}{Une opération, une erreur d'arrondi}
+  \nature{formule}
+  \formule{\text{résultat}=(a\ast b)\,(1+\delta)\qquad\abs\delta\leq\frac\varepsilon2}
+  \texte{Conséquences : $0{,}1+0{,}2\neq0{,}3$ en binaire ; l'addition n'est plus associative ; on ne teste jamais l'égalité, mais}
+  \formule{\abs{a-b}\leq\text{tolérance}}
+  \texte{Additionner $n$ nombres l'un après l'autre : l'erreur croît au pire comme $n\,\varepsilon$, souvent comme $\sqrt n\,\varepsilon$. Ajouter les petits d'abord, ou par paires.}
+  \avec{$\ast$ : l'une des quatre opérations ; $\varepsilon$ précision du format.}
+  \voir{num-flottants, num-annulation}
+  \motscles{arrondi, égalité de flottants, somme de Kahan, 0.1 + 0.2, tolérance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-annulation}{Soustraire deux nombres proches}
+  \nature{formule}
+  \formule{\frac{\delta(a-b)}{\abs{a-b}}\leq\varepsilon\;\frac{\abs a+\abs b}{\abs{a-b}}}
+  \texte{Les premiers chiffres se détruisent, il ne reste que les faux. Remède : transformer la formule avant de calculer.}
+  \colonnes{À éviter}{À écrire}{Quand}
+  \ligne{racine}{\sqrt{x+1}-\sqrt x}{\frac{1}{\sqrt{x+1}+\sqrt x}}{$x$ grand}
+  \ligne{cosinus}{1-\cos x}{2\sin^2\frac x2}{$x$ petit}
+  \ligne{second degré}{x_1=\frac{-b+\sqrt\Delta}{2a}}{x_1=\frac{2c}{-b-\sqrt\Delta}}{$b>0$, $4ac\ll b^2$}
+  \ligne{variance}{\overline{x^2}-\bar x^{\,2}}{\overline{(x-\bar x)^2}}{écart-type petit devant la moyenne}
+  \voir{num-arrondi, num-conditionnement, variance-koenig-huygens}
+  \motscles{annulation catastrophique, perte de chiffres, cancellation, soustraction}
+  \ajout
+\end{fiche}
+
+\Rubrique{Sensibilité aux données}
+
+\begin{fiche}{num-conditionnement}{Conditionnement d'un problème, d'une matrice}
+  \nature{formule}
+  \formule{\frac{\norme{\delta x}}{\norme x}\leq\kappa(A)\;\frac{\norme{\delta b}}{\norme b}}
+  \formule{\kappa(A)=\norme A\,\norme{A^{-1}}=\frac{\sigma_{\max}}{\sigma_{\min}}\geq1}
+  \texte{De l'erreur sur les données à l'erreur sur le résultat, quelle que soit la méthode. $\kappa=10^k$ : on perd à peu près $k$ chiffres. Matrice orthogonale : $\kappa=1$, rien ne se perd.}
+  \texte{Une petite valeur de $\det A$ ne dit rien : $\det(10^{-3}I_n)=10^{-3n}$, et pourtant $\kappa=1$.}
+  \condition{$AX=B$, $A$ inversible ; deuxième égalité pour la norme euclidienne.}
+  \avec{$\sigma$ valeurs singulières de $A$.}
+  \voir{factorisation-valeurs-singulieres, num-hadamard, num-stabilite-algorithme}
+  \motscles{conditionnement, sensibilité, nombre de condition, matrice mal conditionnée, Hilbert}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-moindres-carres-conditionnement}{Moindres carrés : pourquoi éviter les équations normales}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\kappa({}^{t}\!A\,A)=\kappa(A)^2}
+  \texte{Former ${}^{t}\!A\,A$ double le nombre de chiffres perdus. La factorisation $QR$, ou les valeurs singulières, travaillent sur $A$ elle-même.}
+  \voir{systeme-moindres-carres, factorisation-qr, num-conditionnement}
+  \motscles{équations normales, QR, ajustement, conditionnement au carré}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-regularisation}{Régulariser un problème inverse}
+  \nature{formule}
+  \niveau{L3}
+  \formule{\min_{X}\ \norme{AX-B}^2+\lambda\,\norme X^2}
+  \formule{X_\lambda=\bigl({}^{t}\!A\,A+\lambda\,I\bigr)^{-1}\,{}^{t}\!A\,B}
+  \texte{Un problème instable reçoit une information de plus : la solution est petite, ou lisse. $\lambda$ trop petit : le bruit revient. Trop grand : la solution s'écrase vers zéro.}
+  \condition{$\lambda>0$.}
+  \voir{num-hadamard, num-mal-poses, ml-regularisation}
+  \motscles{Tikhonov, ridge, problème inverse, défloutage, lissage}
+  \ajout
+\end{fiche}
+
+\Rubrique{Problème bien posé}
+
+\begin{fiche}[large]{num-hadamard}{Problème bien posé au sens de Hadamard}
+  \nature{définition}
+  \texte{\textbf{1.} Une solution existe. \textbf{2.} Elle est unique. \textbf{3.} Elle dépend continûment des données : un petit écart sur les données donne un petit écart sur la solution.}
+  \texte{La troisième condition est celle que l'on oublie. Sans elle, toute erreur de mesure ou d'arrondi suffit à ruiner le résultat : aucun schéma n'y peut rien.}
+  \texte{« Continûment » suppose une norme, et un temps fini. Un système chaotique est bien posé : l'écart y croît vite, mais à un instant donné il tend vers zéro avec l'écart de départ.}
+  \texte{Dessin : chaleur à rebours, $D\,\Delta t=0{,}006\,L^2$. Aujourd'hui, un écart de $0{,}4\,\%$, invisible ; hier, la moitié du signal.}
+  \dessin{Informatique/num_chaleur_rebours}
+  \voir{num-mal-poses, num-conditionnement, num-lax, edp-conditions}
+  \motscles{Hadamard, bien posé, mal posé, existence, unicité, continuité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-mal-poses}{Problèmes mal posés à reconnaître}
+  \nature{propriété}
+  \niveau{L3}
+  \colonnes{Problème}{Condition qui manque}{Pourquoi}
+  \ligne{Chaleur à rebours}{}{\text{continuité}}{retrouver la température d'hier amplifie chaque détail comme $\e^{+Dk^2t}$}
+  \ligne{Laplace, valeur et pente sur un seul bord}{}{\text{continuité}}{un détail de nombre d'onde $k$ croît comme $\ch(ky)$}
+  \ligne{Dériver un signal bruité}{}{\text{continuité}}{un bruit petit, mais rapide, a une grande dérivée}
+  \ligne{Défloutage d'une image}{}{\text{continuité}}{diviser par une transformée presque nulle}
+  \ligne{Laplace, pente imposée partout}{}{\text{unicité}}{une constante s'ajoute ; il faut aussi un flux total nul}
+  \ligne{Répartition des masses, d'après la pesanteur au dehors}{}{\text{unicité}}{une boule pleine et une coquille de même masse attirent pareil}
+  \voir{num-hadamard, num-regularisation, edp-conditions}
+  \motscles{problème inverse, chaleur rétrograde, Cauchy, instable, déconvolution}
+  \ajout
+\end{fiche}
+
+\Rubrique{Consistance, stabilité, convergence}
+
+\begin{fiche}{num-stabilite-algorithme}{Trois sources d'erreur à ne pas confondre}
+  \nature{définition}
+  \colonnes{Mot}{Ce qui est en cause}{Remède}
+  \ligne{Conditionnement}{}{\text{le problème}}{le poser autrement, régulariser}
+  \ligne{Stabilité}{}{\text{l'algorithme}}{en changer : il amplifie les arrondis ou les écarts}
+  \ligne{Troncature}{}{\text{le pas}}{pas plus petit, ordre plus élevé}
+  \texte{Un algorithme stable sur un problème mal conditionné donne un mauvais résultat ; un algorithme instable en donne un sur un bon problème.}
+  \voir{num-conditionnement, num-arrondi, num-ordre}
+  \motscles{stabilité numérique, erreur de troncature, erreur de méthode, erreur d'arrondi}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-lax}{Théorème de Lax}
+  \nature{théorème}
+  \niveau{L3}
+  \texte{Pour un problème linéaire bien posé et un schéma consistant :}
+  \formule{\text{stable}\iff\text{convergent}}
+  \texte{Consistant : le schéma redonne l'équation quand les pas tendent vers zéro. Stable : les écarts restent bornés. Convergent : la solution calculée tend vers la vraie.}
+  \texte{On prouve les deux premiers, faciles ; on obtient le troisième, qui compte.}
+  \voir{num-hadamard, edp-schemas, num-ordre}
+  \motscles{Lax-Richtmyer, consistance, stabilité, convergence, théorème d'équivalence}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-ordre}{Ordre d'une méthode, et comment le mesurer}
+  \nature{méthode}
+  \formule{\text{erreur}\approx C\,h^{p}\qquad p=\frac{\ln(E_1/E_2)}{\ln(h_1/h_2)}}
+  \texte{Diviser le pas par deux divise l'erreur par $2^p$. Tracer l'erreur en fonction du pas, deux axes logarithmiques : une droite de pente $p$, puis un plancher, les arrondis.}
+  \texte{Sans solution exacte, trois pas suffisent :}
+  \formule{p\approx\log_2\frac{\abs{u_{h}-u_{h/2}}}{\abs{u_{h/2}-u_{h/4}}}}
+  \dessin{Informatique/num_ordre}
+  \voir{num-pas-optimal, num-richardson, num-verifier}
+  \motscles{ordre de convergence, pente log-log, erreur de troncature, précision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-verifier}{Croire un calcul : les contrôles}
+  \nature{méthode}
+  \texte{\textbf{1.} Un cas dont on connaît la solution exacte. \textbf{2.} Le pas divisé par deux : le résultat bouge-t-il ? L'ordre est-il le bon ? \textbf{3.} Ce qui doit se conserver : énergie, masse, norme. \textbf{4.} Les cas limites : amplitude nulle, symétrie. \textbf{5.} Une deuxième méthode, indépendante.}
+  \texte{Vérifier : l'équation est-elle bien résolue ? Valider : est-ce la bonne équation ? Seule l'expérience répond à la seconde question.}
+  \voir{num-ordre, arch-tests}
+  \motscles{vérification, validation, conservation, solution exacte, test numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-adimensionner}{Adimensionner avant de calculer}
+  \nature{méthode}
+  \texte{Diviser chaque grandeur par une valeur typique : les nombres restent proches de $1$, loin des limites du format, et les paramètres se regroupent.}
+  \formule{m\,x''+c\,x'+k\,x=0\ \longrightarrow\ \frac{\dd^2x}{\dd s^2}+\frac1Q\,\frac{\dd x}{\dd s}+x=0\qquad s=\omega_0\,t}
+  \texte{Trois paramètres deviennent un seul : une courbe par valeur de $Q$, au lieu d'une par triplet.}
+  \avec{$\omega_0=\sqrt{k/m}$, $Q=\frac{\sqrt{km}}{c}$.}
+  \voir{technique-edp-adimensionner, num-flottants}
+  \motscles{sans dimension, mise à l'échelle, paramètre réduit, unités naturelles}
+  \ajout
+\end{fiche}

@@ -1,0 +1,197 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Séries de fonctions et polynômes orthogonaux}{Suites et séries de fonctions}{L2, L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{serie-fonctions-convergence-uniforme}{1}{ecriture}
+  \enonce{Convergence uniforme de $f_n$ vers $f$ sur $I$.}
+  \juste{\sup_{x\in I}\abs{f_n(x)-f(x)}\underset{n\to+\infty}{\longrightarrow}0}
+  \faux{\forall x\in I,\ \abs{f_n(x)-f(x)}\underset{n\to+\infty}{\longrightarrow}0}{C'est la convergence simple : chaque point à son rythme.}
+  \faux{\inf_{x\in I}\abs{f_n(x)-f(x)}\underset{n\to+\infty}{\longrightarrow}0}{Il suffirait que les courbes se croisent en un point.}
+  \faux{\sup_{x\in I}\abs{f_n(x)}\underset{n\to+\infty}{\longrightarrow}\sup_{x\in I}\abs{f(x)}}{$\sin(x+n)$ et $\sin x$ ont le même maximum sur $\R$, sans se rapprocher.}
+  \indice{Mathématiques/fonctions_convergence_uniforme}
+\end{exercice}
+\begin{exercice}{fonctions-suite-exemples}{1}{phrase}
+  \enonce{$f_n(x)=x^n$ sur $[0\,;1]$. Quelle phrase est exacte ?}
+  \juste{Elle converge simplement, vers une fonction qui n'est pas continue.}
+  \faux{Elle converge uniformément vers $0$.}{En $x=1$, $f_n$ vaut toujours $1$.}
+  \faux{Elle ne converge pas en $x=1$.}{Elle y vaut $1$ pour tout $n$ : elle converge vers $1$.}
+  \faux{Elle converge uniformément sur $[0\,;1[$.}{Le supremum de $x^n$ y vaut $1$ pour tout $n$. Sur $[0\,;a]$ avec $a<1$, oui.}
+\end{exercice}
+\begin{exercice}{serie-fonctions-continuite}{1}{phrase}
+  \enonce{Les $f_n$ sont continues sur $I$ et convergent vers $f$. Que faut-il de plus pour que $f$ soit continue à coup sûr ?}
+  \juste{Que la convergence soit uniforme sur tout segment de $I$.}
+  \faux{Rien : une limite de fonctions continues est continue.}{$x^n$ sur $[0\,;1]$ : la limite saute en $1$.}
+  \faux{Que les $f_n$ soient dérivables.}{$x^n$ l'est, et sa limite saute.}
+  \faux{Que les $f_n$ soient bornées.}{$x^n$ est bornée par $1$ sur $[0\,;1]$, et sa limite saute.}
+  \indice{Mathématiques/fonctions_convergence_simple}
+\end{exercice}
+\begin{exercice}{serie-fonctions-convergence-normale}{1}{trou}
+  \enonce{Convergence normale de $\sum u_n$ sur $I$ : la série numérique suivante converge.}
+  \formule{\sum_{n}\trou}
+  \juste{\sup_{x\in I}\abs{u_n(x)}}
+  \faux{\abs{u_n(x)}}{C'est la convergence absolue en chaque point.}
+  \faux{\sup_{x\in I}u_n(x)}{Sans valeur absolue, des termes très négatifs passeraient inaperçus.}
+  \faux{\int_I\abs{u_n(x)}\,\dd x}{C'est une condition pour échanger somme et intégrale. Avec $u_n=x^{n^2}$ sur $[0\,;1]$, cette série converge, et pourtant chaque supremum vaut $1$.}
+\end{exercice}
+\begin{exercice}{serie-fonctions-liens}{1}{phrase}
+  \enonce{Pour une série de fonctions réelles, quelle implication est vraie ?}
+  \juste{Normale entraîne uniforme.}
+  \faux{Uniforme entraîne normale.}{$\sum\frac{(-1)^n}{n}$, fonctions constantes : uniforme, et pas normale.}
+  \faux{Simple entraîne uniforme.}{$\sum x^n(1-x)$ sur $[0\,;1]$ converge simplement vers une fonction qui saute.}
+  \faux{Uniforme entraîne absolue.}{Même exemple : $\sum\frac{(-1)^n}{n}$.}
+\end{exercice}
+\begin{exercice}{polynomes-orthogonaux-poids}{1}{phrase}
+  \enonce{Quels polynômes sont orthogonaux pour le poids $1$ sur $[-1\,;1]$ ?}
+  \juste{Ceux de Legendre.}
+  \faux{Ceux de Tchebychev.}{Leur poids est $\frac{1}{\sqrt{1-x^2}}$ pour les $T_n$, $\sqrt{1-x^2}$ pour les $U_n$.}
+  \faux{Ceux de Hermite.}{Ils vivent sur $\R$ tout entier, avec le poids $\e^{-x^2}$.}
+  \faux{Ceux de Laguerre.}{Ils vivent sur $[0\,;+\infty[$, avec le poids $\e^{-x}$.}
+\end{exercice}
+\begin{exercice}{tchebychev-relations}{1}{trou}
+  \enonce{Polynômes de Tchebychev de première espèce.}
+  \formule{T_n(\cos\theta)=\trou}
+  \juste{\cos(n\theta)}
+  \faux{\cos^n\theta}{C'est le monôme $x^n$. $T_2=2x^2-1$, pas $x^2$.}
+  \faux{\sin(n\theta)}{Le sinus de $n\theta$ n'est pas un polynôme en $\cos\theta$ ; divisé par $\sin\theta$, il donne $U_{n-1}$.}
+  \faux{n\cos\theta}{De degré $1$ en $\cos\theta$, quel que soit $n$.}
+\end{exercice}
+\begin{exercice}{technique-fonctions-serie-geometrique}{1}{erreur}
+  \enonce{Somme, pour $\abs x<1$.}
+  \juste{\sum_{n=1}^{+\infty}n\,x^{n-1}=\frac{1}{(1-x)^2}}
+  \faux{\sum_{n=1}^{+\infty}n\,x^{n-1}=\frac{1}{1-x}}{C'est $\sum x^n$ ; il faut la dériver.}
+  \faux{\sum_{n=1}^{+\infty}n\,x^{n-1}=\frac{x}{(1-x)^2}}{C'est $\sum n\,x^n$. En $x=0$, on doit trouver $1$.}
+  \faux{\sum_{n=1}^{+\infty}n\,x^{n-1}=-\frac{1}{(1-x)^2}}{Pour $x>0$, tous les termes sont positifs : la dérivée de $1-x$ apporte un second signe moins.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{serie-fonctions-derivation}{2}{phrase}
+  \enonce{$f_n$ de classe $\mathcal C^1$, $f_n\to f$ uniformément sur $\R$. Que sait-on des dérivées ?}
+  \juste{Rien, sans hypothèse de plus : la convergence uniforme des $f_n'$ suffirait.}
+  \faux{$f_n'\to f'$ uniformément.}{$\frac{\sin nx}{n}\to0$ uniformément, et ses dérivées $\cos nx$ n'ont pas de limite.}
+  \faux{$f$ est dérivable.}{$\sqrt{x^2+\frac1{n^2}}\to\abs x$ uniformément, et $\abs x$ a un angle.}
+  \faux{$f_n'\to f'$, au moins en chaque point.}{Même contre-exemple : $\cos nx$ ne converge pas en $x=1$.}
+  \indice{Mathématiques/fonctions_racine_limite}
+\end{exercice}
+\begin{exercice}{serie-fonctions-convergence-dominee}{2}{phrase}
+  \enonce{$f_n\to0$ en chaque point de $[0\,;+\infty[$. Que peut-on dire de $\int_0^{+\infty}f_n$ ?}
+  \juste{Rien sans autre hypothèse : la masse peut s'échapper.}
+  \faux{Elle tend vers $0$.}{Une bosse d'aire $1$ qui glisse vers l'infini : la limite simple est nulle, l'intégrale vaut $1$.}
+  \faux{Elle tend vers $0$ si les $f_n$ sont bornées par $1$.}{La bosse qui glisse est bornée, elle aussi. Il faut une même fonction intégrable au-dessus de toutes.}
+  \faux{Elle tend vers $0$ si chaque $f_n$ est intégrable.}{La bosse qui glisse est intégrable, elle aussi.}
+  \indice{Mathématiques/fonctions_bosse_glissante}
+\end{exercice}
+\begin{exercice}{serie-fonctions-zeta}{2}{trou}
+  \enonce{Intégrale et série : échange permis, tout est positif.}
+  \formule{\int_0^{+\infty}\frac{t}{\e^t-1}\,\dd t=\trou}
+  \juste{\sum_{n=1}^{+\infty}\frac{1}{n^2}}
+  \faux{\sum_{n=1}^{+\infty}\frac{1}{n}}{Chaque terme est $\int_0^{+\infty}t\,\e^{-nt}\,\dd t=\frac{1}{n^2}$ ; et l'intégrale converge.}
+  \faux{\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}}{n^2}}{Les signes alternent pour $\frac{t}{\e^t+1}$.}
+  \faux{\sum_{n=0}^{+\infty}\frac{1}{n!}}{C'est $\e$. Ici, développer $\frac{\e^{-t}}{1-\e^{-t}}$ en série géométrique.}
+\end{exercice}
+\begin{exercice}{fonctions-stone-weierstrass}{2}{phrase}
+  \enonce{Quelle phrase est exacte ?}
+  \juste{Toute fonction continue sur un segment est limite uniforme de polynômes.}
+  \faux{Toute fonction continue sur $\R$ est limite uniforme de polynômes.}{Sur $\R$, une limite uniforme de polynômes est un polynôme.}
+  \faux{Toute fonction continue sur un segment est la somme de sa série de Taylor.}{Elle n'est même pas toujours dérivable.}
+  \faux{Augmenter le nombre de points d'interpolation équidistants suffit pour approcher toute fonction continue.}{Runge : l'écart peut croître sans fin près des bords.}
+  \indice{Mathématiques/fonctions_bernstein}
+\end{exercice}
+\begin{exercice}{polynomes-orthogonaux-recurrences}{2}{trou}
+  \enonce{Récurrence des polynômes de Tchebychev.}
+  \formule{T_{n+1}=\trou-T_{n-1}}
+  \juste{2x\,T_n}
+  \faux{x\,T_n}{$T_2=2x\cdot x-1$ : avec $x\cdot x-1$, on aurait $T_2(1)=0$ au lieu de $1$.}
+  \faux{2n\,T_n}{Le facteur $n$ appartient à Hermite, et devant $H_{n-1}$.}
+  \faux{2\,T_n}{Le degré n'augmenterait pas.}
+\end{exercice}
+\begin{exercice}{polynomes-orthogonaux-zeros}{2}{phrase}
+  \enonce{$P_n$ est le polynôme orthogonal de degré $n$ pour un poids strictement positif sur $]a\,;b[$. Que sait-on de ses racines ?}
+  \juste{Elles sont réelles, distinctes, et toutes dans $]a\,;b[$.}
+  \faux{Elles sont régulièrement espacées.}{Elles se serrent près des bords d'un segment : c'est ce qui bat Runge.}
+  \faux{Certaines peuvent être complexes.}{Alors $P_n$ changerait de signe moins de $n$ fois dans l'intervalle, et ne serait pas orthogonal aux degrés inférieurs.}
+  \faux{Elles sont communes à $P_n$ et $P_{n+1}$.}{Elles s'intercalent, sans jamais coïncider.}
+\end{exercice}
+\begin{exercice}{ortho-decomposition}{2}{erreur}
+  \enonce{$f=\sum c_n\,\varphi_n$ sur une famille orthogonale, $h_n=\int\varphi_n^2\,w\,\dd x$.}
+  \juste{c_n=\frac{1}{h_n}\int f\,\varphi_n\,w\,\dd x}
+  \faux{c_n=\int f\,\varphi_n\,w\,\dd x}{Vrai si la famille est normée. Avec $f=\varphi_n$, on trouverait $h_n$ au lieu de $1$.}
+  \faux{c_n=\frac{1}{h_n}\int f\,\varphi_n\,\dd x}{Sans le poids, les autres termes ne s'annulent plus.}
+  \faux{c_n=\frac{1}{h_n^2}\int f\,\varphi_n\,w\,\dd x}{$h_n$ est déjà le carré de la norme. Avec $f=\varphi_n$, on trouverait $\frac{1}{h_n}$.}
+  \indice{Mathématiques/ortho_sommes_partielles}
+\end{exercice}
+\begin{exercice}{legendre-integrales}{2}{trou}
+  \enonce{$P_n$ polynôme de Legendre, $n\geq1$, et $Q$ un polynôme de degré strictement inférieur à $n$.}
+  \formule{\int_{-1}^{1}Q(x)\,P_n(x)\,\dd x=\trou}
+  \juste{0}
+  \faux{\frac{2}{2n+1}}{C'est $\int P_n^2$.}
+  \faux{Q(1)}{$P_n(1)=1$, mais une intégrale n'est pas une valeur au bord.}
+  \faux{\int_{-1}^{1}Q(x)\,\dd x}{Ce serait le cas pour $P_0=1$ seulement.}
+  \indice{Mathématiques/legendre_courbes}
+\end{exercice}
+\begin{exercice}{hermite-conventions}{2}{phrase}
+  \enonce{Un livre donne $H_2(x)=x^2-1$. De quels polynômes de Hermite parle-t-il ?}
+  \juste{De ceux des probabilistes, de poids $\e^{-x^2/2}$.}
+  \faux{De ceux des physiciens, de poids $\e^{-x^2}$.}{Chez eux, $H_2=4x^2-2$.}
+  \faux{De ceux de Legendre.}{$P_2=\frac{3x^2-1}{2}$.}
+  \faux{De ceux de Tchebychev.}{$T_2=2x^2-1$.}
+\end{exercice}
+\begin{exercice}{tchebychev-points}{2}{sens}
+  \enonce{On fait passer un polynôme par $20$ points équidistants d'une courbe lisse, et il oscille follement près des bords. Quel est le meilleur remède, à nombre de points égal ?}
+  \juste{Serrer les points près des bords.}
+  \faux{Serrer les points au centre.}{C'est au bord que l'écart explose : on l'aggraverait.}
+  \faux{Calculer avec plus de chiffres.}{Le défaut est dans la méthode, pas dans les arrondis.}
+  \faux{Ajouter des points équidistants.}{L'oscillation grandit avec leur nombre.}
+  \indice{Mathématiques/polynome_interpolation}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{fonctions-noyaux}{3}{phrase}
+  \enonce{Pourquoi la moyenne de Fejér des sommes de Fourier converge-t-elle mieux que les sommes elles-mêmes ?}
+  \juste{Son noyau est positif : la moyenne ne peut pas dépasser les bornes du signal.}
+  \faux{Elle utilise davantage d'harmoniques.}{Les mêmes, mais pondérées de moins en moins.}
+  \faux{Son noyau est plus étroit.}{Il est au contraire un peu plus large : le front est moins raide.}
+  \faux{Ses coefficients sont ceux de Fourier, sans changement.}{Le terme de rang $n$ est multiplié par $1-\frac{n}{N}$.}
+  \indice{Mathématiques/fonctions_fejer}
+\end{exercice}
+\begin{exercice}{fonctions-weierstrass-monstre}{3}{phrase}
+  \enonce{$\sum a^n\cos(b^n\pi x)$, avec $0<a<1$ et $a\,b\geq1$. Qu'a cette somme de remarquable ?}
+  \juste{Elle est continue partout et dérivable nulle part.}
+  \faux{Elle est discontinue partout.}{La convergence est normale, $\abs{u_n}\leq a^n$ : la somme est continue.}
+  \faux{Elle est dérivable, sauf aux entiers.}{Aucun point n'échappe : chaque agrandissement montre de nouvelles dents.}
+  \faux{Elle diverge en certains points.}{La série géométrique $\sum a^n$ la majore partout.}
+  \indice{Mathématiques/fonctions_weierstrass_monstre}
+\end{exercice}
+\begin{exercice}{tchebychev-ecart-minimal}{3}{phrase}
+  \enonce{Parmi les polynômes de degré $n$ de coefficient dominant $1$, lequel a le plus petit maximum de $\abs P$ sur $[-1\,;1]$ ?}
+  \juste{$\frac{T_n}{2^{n-1}}$, de Tchebychev.}
+  \faux{$x^n$.}{Son maximum vaut $1$ ; celui de l'autre, $2^{1-n}$.}
+  \faux{Celui de Legendre, ramené au coefficient dominant $1$.}{Il rend minimale l'intégrale de $P^2$, pas le maximum.}
+  \faux{Celui dont les racines sont équidistantes.}{Il est petit au centre et grand aux bords : c'est Runge.}
+\end{exercice}
+\begin{exercice}{quadrature-gauss}{3}{trou}
+  \enonce{Quadrature de Gauss à $n$ points : plus haut degré pour lequel elle est exacte, quel que soit le polynôme.}
+  \formule{\text{degré maximal}=\trou}
+  \juste{2n-1}
+  \faux{n-1}{C'est ce que garantissent $n$ points quelconques. Gauss choisit aussi leur place : $n$ réglages de plus.}
+  \faux{n}{Avec un seul point, au milieu, on intègre déjà exactement le degré $1$ ; avec deux, le degré $3$.}
+  \faux{2n}{Le polynôme $\prod(x-x_i)^2$ est de degré $2n$, positif, et la formule donne $0$.}
+  \indice{Mathématiques/quadrature_noeuds}
+\end{exercice}
+\begin{exercice}{bessel-usages}{3}{sens}
+  \enonce{On frappe au centre une membrane ronde tendue. Pourquoi ses harmoniques ne sonnent-elles pas juste, comme celles d'une corde ?}
+  \juste{Les zéros des fonctions de Bessel ne sont pas multiples les uns des autres.}
+  \faux{La membrane est plus lourde qu'une corde.}{La masse change la hauteur du son, pas le rapport entre les fréquences.}
+  \faux{L'air freine la membrane.}{Il l'amortit et décale un peu les fréquences ; même dans le vide, elles ne seraient pas multiples.}
+  \faux{Une membrane ne vibre que sur un seul mode.}{Elle en a une infinité.}
+  \indice{Mathématiques/separation_membrane}
+\end{exercice}
+\begin{exercice}{gamma-prolongement}{3}{trou}
+  \enonce{Fonction gamma.}
+  \formule{\Gamma\left(\tfrac12\right)=\trou}
+  \juste{\sqrt\pi}
+  \faux{\frac{\sqrt\pi}{2}}{C'est $\Gamma\bigl(\frac32\bigr)=\frac12\,\Gamma\bigl(\frac12\bigr)$.}
+  \faux{\pi}{C'est son carré : poser $t=x^2$ et reconnaître l'intégrale de Gauss.}
+  \faux{\frac12}{$\Gamma(x)$ n'est pas $x$ ; entre $\Gamma(1)=1$ et $0$, elle grandit.}
+  \indice{Mathématiques/speciale_gamma}
+\end{exercice}

@@ -1,9 +1,10 @@
 % Tangente en M0, limite des sécantes (M0 M) ; f(x) = 0,3 x^2 + 0,4, x0 = 1
 % Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
-\begin{tikzpicture}[dessin]
+\begin{tikzpicture}[dessin, x=1.225cm, y=0.843cm]
   \pgfmathsetmacro{\xo}{1}\pgfmathsetmacro{\yo}{0.3*\xo*\xo+0.4}\pgfmathsetmacro{\p}{0.6*\xo}
-  \draw[axe] (-0.3,0) -- (4,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.5) node[left] {$y$};
+  \useasboundingbox (-1cm,-0.75cm) rectangle (5.4cm,3.25cm);
+  \draw[axe] (-0.3cm,0) -- (4.9cm,0) node[below] {$x$}; \draw[axe] (0,-0.25cm) -- (0,2.95cm) node[left] {$y$};
   \draw[aide] (\xo,0) -- (\xo,\yo) -- (0,\yo) (2.7,0) -- (2.7,{0.3*2.7*2.7+0.4}) -- (0,{0.3*2.7*2.7+0.4});
   \foreach \x in {2.7,1.9} {\pgfmathsetmacro{\m}{0.3*(\xo+\x)}\draw[thin, dzDeux] ({\xo-0.55},{\yo-0.55*\m}) -- ({\x+0.25},{\yo+(\x+0.25-\xo)*\m}); \node[point] at (\x,{0.3*\x*\x+0.4}) {};}
   \draw[rayon] plot[domain=0:3.05, samples=50] (\x,{0.3*\x*\x+0.4}) node[above] {$f$};

@@ -1,0 +1,122 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Réseaux de neurones}{Réseaux de neurones}{Master}{}
+
+% ---------- niveau 1
+\begin{exercice}{nn-neurone}{1}{trou}
+  \enonce{Sortie d'un neurone : entrées $x$, poids $w$, biais $b$, activation $\varphi$.}
+  \formule{y=\trou}
+  \juste{\varphi\left(\sum_iw_i\,x_i+b\right)}
+  \faux{\sum_iw_i\,\varphi(x_i)+b}{L'activation vient après la somme, pas avant.}
+  \faux{\varphi\left(\sum_iw_i\,x_i\right)+b}{Le biais décale le seuil : il est dans l'activation.}
+  \faux{\varphi\left(\prod_iw_i\,x_i\right)+b}{Une seule entrée nulle éteindrait le neurone : c'est une somme pondérée.}
+  \indice{Informatique/nn_reseau}
+\end{exercice}
+\begin{exercice}{nn-activation}{1}{sens}
+  \enonce{Que deviendrait un réseau de dix couches sans aucune fonction d'activation ?}
+  \juste{Une seule transformation affine : les dix couches n'en vaudraient qu'une.}
+  \faux{Un réseau dix fois plus puissant.}{Un produit de matrices est encore une matrice.}
+  \faux{Un réseau incapable de tourner.}{Il tournerait très bien, comme une régression linéaire.}
+  \faux{Un réseau plus lent.}{Il serait un peu plus rapide ; ce n'est pas là qu'il perd.}
+  \indice{Informatique/nn_activations}
+\end{exercice}
+\begin{exercice}{nn-retropropagation}{1}{phrase}
+  \enonce{Que calcule la rétropropagation ?}
+  \juste{La dérivée de la perte par rapport à chaque poids.}
+  \faux{Les nouveaux poids.}{C'est l'affaire de l'optimiseur, qui se sert ensuite de ces dérivées.}
+  \faux{L'entrée qui a produit la sortie.}{Elle remonte des dérivées, pas des données.}
+  \faux{L'erreur sur les données d'essai.}{Elle ne travaille que sur les données d'apprentissage.}
+\end{exercice}
+\begin{exercice}{nn-convolution}{1}{trou}
+  \enonce{Couche de convolution : $16$ filtres $3\times3$ sur une image en trois couleurs, avec un biais par filtre. Nombre de paramètres.}
+  \formule{N=\trou}
+  \juste{448}
+  \faux{144}{On a oublié les trois couleurs et les biais : $16\times9$.}
+  \faux{432}{Il manque les $16$ biais.}
+  \faux{160}{On a compté les biais, mais une seule couleur.}
+  \indice{Informatique/nn_convolution}
+\end{exercice}
+\begin{exercice}{nn-langage}{1}{phrase}
+  \enonce{Que fait un modèle de langage, à chaque étape ?}
+  \juste{Il donne une probabilité à chaque suite possible, puis en tire une.}
+  \faux{Il cherche la réponse dans une base de textes.}{Il ne garde pas ses textes : il en garde des poids. La recherche s'y ajoute à part.}
+  \faux{Il vérifie que la phrase est vraie.}{Il la juge probable, pas vraie.}
+  \faux{Il apprend de la conversation en changeant ses poids.}{Ses poids sont figés ; seul le texte sous ses yeux s'allonge.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{nn-retropropagation}{2}{sens}
+  \enonce{Un réseau a un million de poids. Combien coûte le calcul de toutes les dérivées, comparé à un calcul de la sortie ?}
+  \juste{Quelques fois plus, seulement.}
+  \faux{Un million de fois plus.}{C'est le prix des différences finies, un poids à la fois. Remonter la chaîne réutilise tout.}
+  \faux{Un billion de fois plus.}{Ce serait celui des dérivées secondes, une par une.}
+  \faux{Rien : les dérivées sont connues d'avance.}{Elles dépendent des données et des poids du moment.}
+\end{exercice}
+\begin{exercice}{nn-gradient-evanescent}{2}{trou}
+  \enonce{La dérivée d'une sigmoïde vaut au plus $\frac14$. Plus grand facteur dû aux activations, à travers $10$ couches.}
+  \formule{\left(\tfrac14\right)^{10}\approx\trou}
+  \juste{10^{-6}}
+  \faux{2{,}5}{On a multiplié $\frac14$ par $10$ : les dérivées se multiplient entre elles.}
+  \faux{10^{-3}}{C'est pour cinq couches.}
+  \faux{0{,}025}{On a divisé $\frac14$ par $10$.}
+  \indice{Informatique/nn_activations}
+\end{exercice}
+\begin{exercice}{nn-attention}{2}{trou}
+  \enonce{Attention : requêtes $Q$, clés $K$ de dimension $d$, valeurs $V$.}
+  \formule{\text{softmax}\left(\frac{Q\,{}^{t}\!K}{\trou}\right)V}
+  \juste{\sqrt d}
+  \faux{d}{Le produit de deux vecteurs réduits a un écart-type de $\sqrt d$ : c'est lui qu'il faut ramener à $1$.}
+  \faux{d^2}{Les scores deviendraient presque égaux : l'attention regarderait tout de la même façon.}
+  \faux{\norme V}{Les valeurs n'entrent pas dans le calcul des scores.}
+\end{exercice}
+\begin{exercice}{nn-attention}{2}{sens}
+  \enonce{On double la longueur du texte donné à une couche d'attention ordinaire. Par combien son calcul est-il multiplié ?}
+  \juste{Environ $4$ : chaque élément regarde tous les autres.}
+  \faux{Environ $2$.}{Ce serait le cas d'une convolution, qui ne regarde que des voisins.}
+  \faux{Environ $8$.}{C'est le cube ; il n'y a que des paires.}
+  \faux{$1$ : le texte est lu d'un seul coup.}{Il est lu en parallèle, mais le nombre de paires quadruple.}
+\end{exercice}
+\begin{exercice}{nn-surapprentissage}{2}{phrase}
+  \enonce{Pendant l'entraînement, la perte de validation remonte alors que celle d'apprentissage descend encore. Que faire ?}
+  \juste{S'arrêter, et reprendre les poids du minimum de validation.}
+  \faux{Continuer : la perte d'apprentissage descend.}{Elle descend parce que le réseau apprend le bruit.}
+  \faux{Agrandir le réseau.}{Il apprendrait par cœur encore plus vite, en général.}
+  \faux{Entraîner aussi sur les données de validation.}{Plus rien ne dirait alors quand s'arrêter.}
+\end{exercice}
+\begin{exercice}{nn-adam}{2}{phrase}
+  \enonce{Qu'apporte Adam, par rapport à une descente de gradient ordinaire ?}
+  \juste{Un pas adapté à chaque poids, d'après ses gradients récents.}
+  \faux{Le calcul des dérivées secondes.}{Il ne se sert que des gradients et de leurs carrés.}
+  \faux{La certitude d'atteindre le minimum global.}{Aucune méthode locale ne la donne.}
+  \faux{Une perte qui descend à chaque pas.}{Les paquets de données tirés au sort la font osciller.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{nn-approximation}{3}{phrase}
+  \enonce{Que dit le théorème d'approximation universelle ?}
+  \juste{Une couche cachée assez large approche toute fonction continue sur un compact, si l'activation n'est pas un polynôme.}
+  \faux{L'entraînement trouve toujours cette approximation.}{Il dit qu'elle existe, pas comment la trouver.}
+  \faux{Dix neurones suffisent.}{Il ne donne aucun nombre, et il peut être énorme.}
+  \faux{Le réseau est juste aussi en dehors des données.}{L'approximation vaut sur le compact ; au-delà, rien n'est garanti.}
+\end{exercice}
+\begin{exercice}{nn-physique}{3}{sens}
+  \enonce{On entraîne un réseau en ajoutant à sa perte l'écart à une équation de la physique. Qu'y gagne-t-on ?}
+  \juste{Il faut moins de mesures, et la solution respecte à peu près l'équation.}
+  \faux{La solution respecte exactement l'équation.}{Elle ne fait que réduire l'écart : c'est une pénalité, pas une contrainte.}
+  \faux{Il est toujours plus rapide qu'un schéma classique.}{Sur un problème direct ordinaire, il est le plus souvent bien plus lent.}
+  \faux{Il n'a plus besoin de conditions aux limites.}{Sans elles, l'équation a une infinité de solutions.}
+\end{exercice}
+\begin{exercice}{nn-gradient-evanescent}{3}{sens}
+  \enonce{Pourquoi ajouter l'entrée d'un bloc à sa sortie, $y=x+F(x)$, permet-il d'entraîner des réseaux très profonds ?}
+  \juste{La dérivée contient un terme égal à l'identité : elle ne s'éteint plus de couche en couche.}
+  \faux{Le réseau a moins de paramètres.}{Autant : l'addition n'en coûte pas, et n'en retire pas.}
+  \faux{Chaque bloc devient linéaire.}{$F$ garde ses activations.}
+  \faux{Les couches s'entraînent séparément.}{Elles s'entraînent ensemble, par la même remontée.}
+\end{exercice}
+\begin{exercice}{nn-langage}{3}{phrase}
+  \enonce{Un modèle de langage donne une référence d'article qui n'existe pas. Quelle explication est la bonne ?}
+  \juste{Il produit des suites probables : une référence plausible lui suffit.}
+  \faux{Il ment.}{Il faudrait qu'il connaisse la vérité et la cache.}
+  \faux{Son texte d'apprentissage contenait cette fausse référence.}{Il l'a le plus souvent composée de morceaux vrais.}
+  \faux{Il est mal entraîné : un bon modèle n'en donne jamais.}{Moins souvent, mais jamais zéro : toute référence se vérifie.}
+\end{exercice}

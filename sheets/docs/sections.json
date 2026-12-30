@@ -31,6 +31,12 @@
   "Conception",
   "Procédés de fabrication"
  ],
+ "Informatique": [
+  "Calcul scientifique",
+  "Algorithmes et données",
+  "Machine et langages",
+  "Apprentissage automatique"
+ ],
  "Divers": [
   "Laboratoire",
   "Outils et constantes"

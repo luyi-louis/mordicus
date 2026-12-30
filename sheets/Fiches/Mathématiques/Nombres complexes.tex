@@ -20,7 +20,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-operations}{Somme, produit, quotient, puissance}
+\begin{fiche}[cote]{complexe-operations}{Somme, produit, quotient, puissance}
   \nature{formule}
   \colonnes{Opération}{Forme algébrique}{Forme exponentielle}
   \ligne{Somme}{z+z'}{(x+x')+\ii\,(y+y')}{repasser en algébrique}
@@ -35,7 +35,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-conjugue}{Conjugué}
+\begin{fiche}[cote]{complexe-conjugue}{Conjugué}
   \nature{formule}
   \colonnes{Nom}{Formule}{}
   \ligne{Conjugué}{}{\overline z=x-\ii\,y=\rho\,\e^{-\ii\theta}}{}
@@ -80,7 +80,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-argument}{Règles de l'argument}
+\begin{fiche}[cote]{complexe-argument}{Règles de l'argument}
   \nature{formule}
   \colonnes{Nombre}{Argument, modulo $2\pi$}{}
   \ligne{Produit}{}{\arg\Bigl(\prod_{k=1}^{n}z_k\Bigr)=\sum_{k=1}^{n}\arg z_k}{}
@@ -109,7 +109,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-puissances-de-i}{Puissances de $\ii$}
+\begin{fiche}[cote]{complexe-puissances-de-i}{Puissances de $\ii$}
   \nature{formule}
   \colonnes{Nom}{Formule}{}
   \ligne{Carré}{}{\ii^2=-1}{}
@@ -125,7 +125,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-valeurs-usuelles}{Formes exponentielles à connaître}
+\begin{fiche}[cote]{complexe-valeurs-usuelles}{Formes exponentielles à connaître}
   \nature{formule}
   \colonnes{Nombre}{Forme exponentielle}{}
   \ligne{Moins un}{-1}{\e^{\ii\pi}}{}
@@ -143,7 +143,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-inegalite-triangulaire}{Module d'une somme : bornes et cas d'égalité}
+\begin{fiche}[cote]{complexe-inegalite-triangulaire}{Module d'une somme : bornes et cas d'égalité}
   \nature{théorème}
   \colonnes{Nom}{Inégalité}{}
   \ligne{Somme de $n$ nombres}{}{\Bigl\lvert\sum_{k=1}^{n}z_k\Bigr\rvert\leq\sum_{k=1}^{n}\abs{z_k}}{}
@@ -158,7 +158,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-caracterisations}{Réel, imaginaire pur, de module 1}
+\begin{fiche}[cote]{complexe-caracterisations}{Réel, imaginaire pur, de module 1}
   \nature{propriété}
   \colonnes{Nombre}{Avec le conjugué}{Avec l'argument, $z\neq0$}
   \ligne{Réel}{z\in\R}{\overline z=z}{$\arg z=0$ modulo $\pi$}
@@ -174,7 +174,7 @@
 
 \Rubrique{Exponentielle et puissances}
 
-\begin{fiche}{complexe-exponentielle}{Exponentielle d'un complexe}
+\begin{fiche}[cote]{complexe-exponentielle}{Exponentielle d'un complexe}
   \nature{formule}
   \colonnes{Nom}{Formule}{}
   \ligne{Série}{}{\e^z=\sum_{n=0}^{+\infty}\frac{z^n}{n!}}{}
@@ -192,7 +192,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-equation-exponentielle}{Résoudre $\e^z=a$}
+\begin{fiche}[cote]{complexe-equation-exponentielle}{Résoudre $\e^z=a$}
   \nature{formule}
   \colonnes{Équation}{Solutions, $k\in\Z$}{}
   \ligne{Cas général}{\e^z=a}{z=\ln\abs{a}+\ii\,(\arg a+2k\pi)}{}
@@ -208,7 +208,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-petits-pas}{$\e^{\ii\theta}$ par petits pas}
+\begin{fiche}[cote]{complexe-petits-pas}{$\e^{\ii\theta}$ par petits pas}
   \nature{formule}
   \colonnes{Quantité}{Formule}{}
   \ligne{Exponentielle}{}{\e^{\ii\theta}=\lim_{n\to+\infty}\left(1+\frac{\ii\,\theta}{n}\right)^{\!n}}{}
@@ -249,7 +249,7 @@
 
 \Rubrique{Racines}
 
-\begin{fiche}{complexe-racines-carrees}{Racines carrées d'un complexe}
+\begin{fiche}[cote]{complexe-racines-carrees}{Racines carrées d'un complexe}
   \nature{formule}
   \texte{$z^2=a$, avec $a=\alpha+\ii\,\beta\neq0$ et $z=x+\ii\,y$.}
   \colonnes{Voie}{Formule}{}
@@ -265,7 +265,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-racines-unite-sommes}{Racines de l'unité : sommes, produit, racines primitives}
+\begin{fiche}[cote]{complexe-racines-unite-sommes}{Racines de l'unité : sommes, produit, racines primitives}
   \nature{formule}
   \texte{Avec $\omega=\e^{2\ii\pi/n}$, les $n$ racines de $z^n=1$ sont $1,\omega,\omega^2,\dots,\omega^{n-1}$.}
   \colonnes{Nom}{Formule}{Condition}
@@ -298,7 +298,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-distances-polygone}{Distances aux sommets d'un polygone régulier}
+\begin{fiche}[cote]{complexe-distances-polygone}{Distances aux sommets d'un polygone régulier}
   \nature{formule}
   \texte{Du point $M(z)$ aux $n$ racines de l'unité $\omega^k$, sommets du polygone :}
   \colonnes{Quantité}{Formule}{}
@@ -315,7 +315,7 @@
 
 \Rubrique{Second degré}
 
-\begin{fiche}{complexe-second-degre}{Second degré, coefficients complexes}
+\begin{fiche}[cote]{complexe-second-degre}{Second degré, coefficients complexes}
   \nature{formule}
   \texte{Équation $a\,z^2+b\,z+c=0$, avec $a\neq0$.}
   \colonnes{Nom}{Formule}{}
@@ -332,7 +332,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-racines-sur-la-parabole}{Racines lues sur la parabole}
+\begin{fiche}[cote]{complexe-racines-sur-la-parabole}{Racines lues sur la parabole}
   \nature{formule}
   \texte{Trinôme à coefficients réels, de sommet $S(x_S\,;y_S)$ :}
   \formule{a\,z^2+b\,z+c=a\,(z-x_S)^2+y_S}
@@ -362,7 +362,7 @@
 
 \Rubrique{Géométrie}
 
-\begin{fiche}{complexe-milieu-parallelogramme}{Milieu, centre de gravité, parallélogramme}
+\begin{fiche}[cote]{complexe-milieu-parallelogramme}{Milieu, centre de gravité, parallélogramme}
   \nature{formule}
   \colonnes{Figure}{Avec les affixes}{}
   \ligne{Barycentre}{}{g=\frac{\sum_{k=1}^{n}m_k\,z_k}{\sum_{k=1}^{n}m_k}}{}
@@ -422,7 +422,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-sommets-par-rotation}{Placer un sommet par rotation}
+\begin{fiche}[cote]{complexe-sommets-par-rotation}{Placer un sommet par rotation}
   \nature{formule}
   \colonnes{Figure de sens direct}{Affixes}{}
   \ligne{$ABC$ équilatéral}{}{c=a+\e^{\ii\pi/3}\,(b-a)}{}
@@ -437,7 +437,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-projete}{Projeté et symétrique sur une droite}
+\begin{fiche}[cote]{complexe-projete}{Projeté et symétrique sur une droite}
   \nature{formule}
   \texte{Avec $q=\frac{m-a}{b-a}$, pour le point $M$ et la droite $(AB)$ :}
   \colonnes{Grandeur}{Formule}{}
@@ -452,7 +452,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-droite-et-cercle}{Équation d'une droite, d'un cercle, avec $z$ et $\overline z$}
+\begin{fiche}[cote]{complexe-droite-et-cercle}{Équation d'une droite, d'un cercle, avec $z$ et $\overline z$}
   \nature{formule}
   \colonnes{Objet}{Équation}{Précision}
   \ligne{Droite de vecteur normal $u$}{}{\overline u\,z+u\,\overline z=c}{$c$ réel ; distance à $O$ : $\dfrac{\abs{c}}{2\,\abs{u}}$}
@@ -465,7 +465,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-cercle-ou-droite}{Droite ou cercle : forme commune, cercle circonscrit}
+\begin{fiche}[cote]{complexe-cercle-ou-droite}{Droite ou cercle : forme commune, cercle circonscrit}
   \nature{formule}
   \formule{\alpha\,z\,\overline z+\overline\beta\,z+\beta\,\overline z+\gamma=0}
   \condition{$\alpha$ et $\gamma$ réels, $\abs{\beta}^2>\alpha\gamma$. $\alpha=0$ : une droite. $\alpha\neq0$ : un cercle.}
@@ -480,7 +480,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-similitude-deux-points}{Similitude directe qui envoie $A$ sur $A'$ et $B$ sur $B'$}
+\begin{fiche}[cote]{complexe-similitude-deux-points}{Similitude directe qui envoie $A$ sur $A'$ et $B$ sur $B'$}
   \nature{formule}
   \texte{Une seule convient, $z'=a\,z+b$ :}
   \colonnes{Élément}{Formule}{}
@@ -496,7 +496,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-similitudes-composees}{Composer, inverser, répéter une similitude directe}
+\begin{fiche}[cote]{complexe-similitudes-composees}{Composer, inverser, répéter une similitude directe}
   \nature{formule}
   \texte{Avec $s:z\mapsto a\,z+b$ et $s':z\mapsto a'\,z+b'$ :}
   \colonnes{Application}{Formule}{Rapport et angle}
@@ -527,7 +527,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-inversion-image}{Image d'une droite ou d'un cercle par $z\mapsto1/z$}
+\begin{fiche}[cote]{complexe-inversion-image}{Image d'une droite ou d'un cercle par $z\mapsto1/z$}
   \nature{formule}
   \niveau{L2}
   \formule{\begin{array}{c|cc}\text{Départ}&\text{passe par }0&\text{ne passe pas par }0\\ \hline
@@ -556,7 +556,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-similitude-proprietes}{Ce qu'une similitude conserve}
+\begin{fiche}[cote]{complexe-similitude-proprietes}{Ce qu'une similitude conserve}
   \nature{propriété}
   \colonnes{Grandeur}{Effet d'une similitude de rapport $k$}{}
   \ligne{Distances}{}{A'B'=k\,AB}{}
@@ -810,7 +810,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{complexe-matrice}{Complexe et matrice de rotation}
+\begin{fiche}[cote]{complexe-matrice}{Complexe et matrice de rotation}
   \nature{propriété}
   \colonnes{Nombre}{Matrice}{}
   \ligne{$z=x+\ii\,y$}{}{M(z)=\begin{pmatrix}x&-y\\ y&x\end{pmatrix}}{}

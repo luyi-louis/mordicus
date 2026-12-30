@@ -1,0 +1,216 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Mathématiques}{Fourier et Laplace}{Transformées de Fourier et de Laplace}{L2, L3}{Fourier : $\hat f(\omega)=\int f(t)\,\e^{-\ii\omega t}\,\dd t$. Laplace : $F(p)=\int_0^{+\infty}f(t)\,\e^{-pt}\,\dd t$.}
+
+% ---------- niveau 1 : le cours
+\begin{exercice}{serie-fourier-coefficients}{1}{phrase}
+  \enonce{$f$ est périodique, réelle et impaire. Que contient sa série de Fourier ?}
+  \juste{Des sinus seulement.}
+  \faux{Des cosinus seulement.}{C'est le cas d'une fonction paire.}
+  \faux{Une valeur moyenne et des sinus.}{La moyenne d'une fonction impaire sur une période est nulle.}
+  \faux{Des harmoniques impaires seulement.}{Cela vient d'une autre symétrie, $f(t+\frac T2)=-f(t)$. La dent de scie est impaire et contient toutes les harmoniques.}
+\end{exercice}
+\begin{exercice}{serie-fourier-complexe}{1}{trou}
+  \enonce{Coefficient de Fourier complexe d'un signal de période $T$, $\omega=\frac{2\pi}{T}$.}
+  \formule{c_n=\frac1T\int_0^Tf(t)\,\trou\,\dd t}
+  \juste{\e^{-\ii n\omega t}}
+  \faux{\e^{\ii n\omega t}}{C'est le terme de la somme qui reconstruit $f$ ; pour isoler $c_n$, on multiplie par son conjugué.}
+  \faux{\cos(n\omega t)}{Il ne donne que la partie paire : $\frac{a_n}{2}$.}
+  \faux{\e^{-n\omega t}}{Sans $\ii$, plus d'oscillation : c'est une exponentielle amortie.}
+\end{exercice}
+\begin{exercice}{serie-fourier-signaux}{1}{phrase}
+  \enonce{Un signal carré symétrique, de moyenne nulle. Quelles harmoniques contient-il ?}
+  \juste{Les impaires seulement, d'amplitude en $\frac1n$.}
+  \faux{Toutes, d'amplitude en $\frac1n$.}{C'est la dent de scie. Le créneau change de signe quand on avance d'une demi-période : pas d'harmonique paire.}
+  \faux{Les impaires seulement, d'amplitude en $\frac1{n^2}$.}{C'est le triangle, continu : ses harmoniques s'éteignent plus vite.}
+  \faux{Le fondamental seulement.}{Ce serait une sinusoïde.}
+  \indice{Mathématiques/fourier_signaux}
+\end{exercice}
+\begin{exercice}{fourier-regles}{1}{erreur}
+  \enonce{Transformée de Fourier de la dérivée, $f$ et $f'$ intégrables.}
+  \juste{\widehat{f'}(\omega)=\ii\omega\,\hat f(\omega)}
+  \faux{\widehat{f'}(\omega)=\frac{\hat f(\omega)}{\ii\omega}}{C'est la règle de la primitive.}
+  \faux{\widehat{f'}(\omega)=-\ii\omega\,\hat f(\omega)}{Avec $\e^{-\ii\omega t}$ dans l'intégrale, une intégration par parties sort $+\ii\omega$.}
+  \faux{\widehat{f'}(\omega)=\frac{\dd\hat f}{\dd\omega}}{Dériver en fréquence, c'est multiplier par $-\ii t$ en temps.}
+\end{exercice}
+\begin{exercice}{fourier-regles}{1}{sens}
+  \enonce{On retarde un signal. Qu'est-ce qui change dans sa transformée de Fourier ?}
+  \juste{La phase seulement, d'autant plus que la fréquence est haute.}
+  \faux{Le module seulement.}{Le même son, plus tard, contient les mêmes fréquences avec les mêmes forces.}
+  \faux{Tout le spectre se décale.}{C'est l'effet d'une multiplication par $\e^{\ii\omega_0t}$, une modulation.}
+  \faux{Rien.}{Le module, non ; la phase, si : c'est elle qui porte les dates.}
+\end{exercice}
+\begin{exercice}{fourier-convolution}{1}{erreur}
+  \enonce{Transformée d'un produit de convolution.}
+  \juste{\widehat{f*g}=\hat f\;\hat g}
+  \faux{\widehat{f*g}=\hat f*\hat g}{La convolution devient un produit : c'est tout l'intérêt.}
+  \faux{\widehat{f*g}=\frac{1}{2\pi}\,\hat f*\hat g}{C'est la transformée du produit ordinaire $f\,g$.}
+  \faux{\widehat{f*g}=\hat f+\hat g}{C'est la transformée de la somme $f+g$.}
+\end{exercice}
+\begin{exercice}{fourier-duree-largeur}{1}{sens}
+  \enonce{On raccourcit une impulsion sans changer sa forme. Que devient son spectre ?}
+  \juste{Il s'élargit d'autant.}
+  \faux{Il se rétrécit d'autant.}{Un signal bref ne laisse pas le temps de mesurer sa fréquence : elle est mal définie.}
+  \faux{Il garde sa largeur et se décale.}{Le décaler, c'est moduler, pas raccourcir.}
+  \faux{Il ne change pas : la forme est la même.}{La forme du spectre reste la même, mais son échelle est l'inverse de celle du temps.}
+\end{exercice}
+\begin{exercice}{fourier-parseval}{1}{erreur}
+  \enonce{Égalité de Parseval-Plancherel, en pulsation.}
+  \juste{\int_{-\infty}^{+\infty}\abs{f(t)}^2\,\dd t=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\abs{\hat f(\omega)}^2\,\dd\omega}
+  \faux{\int_{-\infty}^{+\infty}\abs{f(t)}^2\,\dd t=\int_{-\infty}^{+\infty}\abs{\hat f(\omega)}^2\,\dd\omega}{Vrai en fréquence $\nu$. En pulsation, $\dd\omega=2\pi\,\dd\nu$.}
+  \faux{\int_{-\infty}^{+\infty}f(t)\,\dd t=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat f(\omega)\,\dd\omega}{Le membre de droite est $f(0)$, celui de gauche $\hat f(0)$.}
+  \faux{\int_{-\infty}^{+\infty}\abs{f(t)}^2\,\dd t=2\pi\int_{-\infty}^{+\infty}\abs{\hat f(\omega)}^2\,\dd\omega}{Le facteur est à l'envers : essayer avec une gaussienne.}
+\end{exercice}
+\begin{exercice}{laplace-regles-suite}{1}{trou}
+  \enonce{Transformée de Laplace d'une dérivée, $f$ nulle avant $0$.}
+  \formule{\mathcal L[f'](p)=p\,F(p)-\trou}
+  \juste{f(0^+)}
+  \faux{f'(0^+)}{Elle n'apparaît qu'à la dérivée seconde.}
+  \faux{p\,f(0^+)}{C'est le terme de la dérivée seconde. Ici, avec $f=1$ : $p\cdot\frac1p-1=0$.}
+  \faux{F(0)}{C'est l'aire de $f$. Le crochet de l'intégration par parties se prend en $t=0$, pas en $p=0$.}
+\end{exercice}
+\begin{exercice}{laplace-reponses}{1}{trou}
+  \enonce{Transformée de Laplace de $t\mapsto\e^{-at}$, $a>0$.}
+  \formule{F(p)=\trou}
+  \juste{\frac{1}{p+a}}
+  \faux{\frac{1}{p-a}}{C'est celle de $\e^{at}$, qui explose : son pôle est à droite.}
+  \faux{\frac{a}{p+a}}{En $p=0$, on doit trouver l'aire, $\frac1a$, et non $1$.}
+  \faux{\e^{-ap}}{C'est la transformée d'une impulsion retardée de $a$.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{serie-fourier-decroissance}{2}{phrase}
+  \enonce{$f$ est égale partout à la somme de sa série de Fourier, dont les coefficients décroissent comme $\frac{1}{n^2}$. Que peut-on en déduire ?}
+  \juste{$f$ est continue : la série converge normalement.}
+  \faux{$f$ a des sauts.}{Un saut donne du $\frac1n$ : la série de $\frac1{n^2}$ converge normalement vers une fonction continue.}
+  \faux{$f$ est dérivable partout.}{Le triangle a des coefficients en $\frac{1}{n^2}$ et des angles.}
+  \faux{$f$ est de classe $\mathcal C^\infty$.}{Il faudrait une décroissance plus rapide que toute puissance.}
+\end{exercice}
+\begin{exercice}{serie-fourier-gibbs}{2}{sens}
+  \enonce{On ajoute de plus en plus d'harmoniques à la série de Fourier d'un créneau. Que devient le dépassement près du saut ?}
+  \juste{Il se resserre contre le saut, mais garde sa hauteur : $9\,\%$ du saut.}
+  \faux{Il s'annule peu à peu.}{Sa largeur tend vers $0$, pas sa hauteur : la convergence n'est pas uniforme.}
+  \faux{Il grandit sans limite.}{Son maximum tend vers $1{,}18$ fois le palier.}
+  \faux{Il s'étale sur toute la période.}{Loin du saut, la convergence se fait bien.}
+\end{exercice}
+\begin{exercice}{fourier-table-bornes}{2}{trou}
+  \enonce{Porte de largeur $T$ et de hauteur $1$. Première fréquence où sa transformée s'annule.}
+  \formule{\nu=\trou}
+  \juste{\frac1T}
+  \faux{\frac{1}{2T}}{La porte y contient une demi-période de sinusoïde : son intégrale n'est pas nulle.}
+  \faux{\frac{2\pi}{T}}{C'est la pulsation correspondante.}
+  \faux{T}{Homogénéité : une fréquence est l'inverse d'une durée.}
+\end{exercice}
+\begin{exercice}{fourier-table-decroissantes}{2}{erreur}
+  \enonce{Transformée de Fourier d'une gaussienne, $\sigma>0$.}
+  \juste{\e^{-\frac{t^2}{2\sigma^2}}\ \longmapsto\ \sigma\sqrt{2\pi}\;\e^{-\frac{\sigma^2\omega^2}{2}}}
+  \faux{\e^{-\frac{t^2}{2\sigma^2}}\ \longmapsto\ \sigma\sqrt{2\pi}\;\e^{-\frac{\omega^2}{2\sigma^2}}}{$\sigma\omega$ doit être sans dimension : $\sigma$ est une durée. Large en temps, étroite en fréquence.}
+  \faux{\e^{-\frac{t^2}{2\sigma^2}}\ \longmapsto\ \e^{-\frac{\sigma^2\omega^2}{2}}}{En $\omega=0$, on doit trouver l'aire de la gaussienne, $\sigma\sqrt{2\pi}$.}
+  \faux{\e^{-\frac{t^2}{2\sigma^2}}\ \longmapsto\ \frac{2\sigma}{1+\sigma^2\omega^2}}{C'est la lorentzienne, transformée de $\e^{-\abs t/\sigma}$.}
+\end{exercice}
+\begin{exercice}{fourier-table-decroissantes}{2}{sens}
+  \enonce{Un niveau atomique se vide de façon exponentielle. Quelle forme a la raie qu'il émet ?}
+  \juste{Une lorentzienne, d'autant plus large que le niveau se vide vite.}
+  \faux{Une gaussienne.}{Elle vient d'un grand nombre d'effets indépendants, comme les vitesses des atomes d'un gaz.}
+  \faux{Un sinus cardinal.}{C'est le spectre d'une émission coupée net.}
+  \faux{Une raie infiniment fine.}{Il faudrait une émission qui dure toujours.}
+\end{exercice}
+\begin{exercice}{echantillonnage-spectre}{2}{phrase}
+  \enonce{On échantillonne un signal à la fréquence $f_e$. Que devient son spectre ?}
+  \juste{Il se répète tous les $f_e$.}
+  \faux{Il est coupé à $f_e$.}{Rien n'est coupé : c'est le filtre placé avant qui doit couper, à $\frac{f_e}{2}$.}
+  \faux{Il est coupé à $\frac{f_e}{2}$.}{Ce qui dépasse ne disparaît pas : il se replie dans la bande utile.}
+  \faux{Il ne change pas si $f_e$ est assez grande.}{Les copies existent toujours ; elles sont seulement assez loin pour être filtrées.}
+\end{exercice}
+\begin{exercice}{technique-fourier-lire-fft}{2}{trou}
+  \enonce{FFT d'un enregistrement de $0{,}5\ \mathrm s$, échantillonné à $20\ \mathrm{kHz}$. Écart entre deux points du spectre.}
+  \formule{\delta\nu=\trou}
+  \juste{2\ \mathrm{Hz}}
+  \faux{10\ \mathrm{kHz}}{C'est la plus haute fréquence visible, $\frac{f_e}{2}$.}
+  \faux{0{,}5\ \mathrm{Hz}}{L'écart est l'inverse de la durée : $\frac{1}{0{,}5}$.}
+  \faux{20\ \mathrm{kHz}}{C'est $f_e$. Le pas est $\frac{f_e}{N}$, avec $N=10\,000$ points.}
+\end{exercice}
+\begin{exercice}{technique-fourier-lire-fft}{2}{phrase}
+  \enonce{On complète un enregistrement par des zéros avant de calculer sa FFT. Qu'y gagne-t-on ?}
+  \juste{Une courbe mieux dessinée, avec la même résolution.}
+  \faux{Une meilleure résolution.}{Elle reste l'inverse de la durée mesurée : des zéros n'apportent aucune information.}
+  \faux{Moins de repliement.}{Il dépend de la fréquence d'échantillonnage, pas de la durée.}
+  \faux{Moins de bruit.}{Le bruit est le même ; on n'a rien mesuré de plus.}
+  \indice{Mathématiques/fourier_discrete_fuite}
+\end{exercice}
+\begin{exercice}{laplace-valeur-finale}{2}{phrase}
+  \enonce{$F(p)=\frac{\omega}{p^2+\omega^2}$. Le théorème de la valeur finale donne $p\,F(p)\to0$. Que fait $f(t)$ à l'infini ?}
+  \juste{Elle oscille toujours, et n'a pas de limite : le théorème ne s'applique pas.}
+  \faux{Elle tend vers $0$.}{C'est un sinus. Deux pôles sur l'axe imaginaire interdisent le théorème.}
+  \faux{Elle tend vers $\omega$.}{Même le calcul interdit donne $0$, pas $\omega$.}
+  \faux{Elle tend vers l'infini.}{Il faudrait un pôle à droite, ou un pôle double sur l'axe.}
+  \indice{Mathématiques/laplace_poles}
+\end{exercice}
+\begin{exercice}{laplace-poles}{2}{sens}
+  \enonce{Un système a deux pôles, en $-0{,}1\pm5\ii$ (en $\mathrm{s^{-1}}$). Comment répond-il à un choc ?}
+  \juste{Il oscille près d'une minute, en s'éteignant lentement.}
+  \faux{Il revient à zéro sans osciller.}{La partie imaginaire, $5$, est la pulsation d'une oscillation.}
+  \faux{Il oscille de plus en plus fort.}{Il faudrait une partie réelle positive.}
+  \faux{Il s'éteint en une fraction de seconde.}{La durée typique est l'inverse de la partie réelle : $10\ \mathrm s$, puis cinq fois plus pour s'éteindre.}
+  \indice{Mathématiques/laplace_poles}
+\end{exercice}
+\begin{exercice}{laplace-elements-simples}{2}{erreur}
+  \enonce{Original de $F(p)=\frac{1}{p(p+1)}$, pour $t>0$.}
+  \juste{f(t)=1-\e^{-t}}
+  \faux{f(t)=\e^{-t}}{Son pôle en $0$ a été oublié : à l'infini, $f$ tend vers $1$.}
+  \faux{f(t)=1+\e^{-t}}{En éléments simples, $\frac1p-\frac{1}{p+1}$ : signe moins, et $f(0)=0$.}
+  \faux{f(t)=t\,\e^{-t}}{C'est l'original de $\frac{1}{(p+1)^2}$.}
+\end{exercice}
+\begin{exercice}{dirac-regles}{2}{erreur}
+  \enonce{Impulsion de Dirac, $a$ réel non nul.}
+  \juste{\delta(a\,t)=\frac{1}{\abs a}\,\delta(t)}
+  \faux{\delta(a\,t)=\delta(t)}{Son aire doit être $1$ dans la variable $a\,t$ : dans la variable $t$, elle est $\frac{1}{\abs a}$.}
+  \faux{\delta(a\,t)=a\,\delta(t)}{Resserrer une impulsion sans la rehausser diminue son aire.}
+  \faux{\delta(a\,t)=\frac1a\,\delta(t)}{Avec $a<0$, l'aire serait négative : $\delta$ est paire.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{fourier-incertitude}{3}{erreur}
+  \enonce{Écarts-types en temps et en pulsation, pondérés par l'énergie.}
+  \juste{\sigma_t\,\sigma_\omega\geq\frac12}
+  \faux{\sigma_t\,\sigma_\omega\leq\frac12}{C'est un minimum : on peut toujours faire un signal long et à large spectre, il suffit de faire dériver sa fréquence.}
+  \faux{\sigma_t\,\sigma_\omega=\frac12}{L'égalité est réservée aux gaussiennes sans dérive de fréquence.}
+  \faux{\sigma_t\,\sigma_\omega\geq2\pi}{La gaussienne descend jusqu'à $\frac12$.}
+\end{exercice}
+\begin{exercice}{dirac-peigne}{3}{phrase}
+  \enonce{Quel est l'effet, sur le spectre, d'une répétition périodique d'un même motif en temps ?}
+  \juste{Le spectre du motif est échantillonné : il n'en reste que des raies.}
+  \faux{Le spectre du motif est répété périodiquement.}{C'est l'effet d'un échantillonnage en temps : l'autre sens de la dualité.}
+  \faux{Le spectre du motif est élargi.}{L'enveloppe des raies garde la largeur du spectre d'un seul motif.}
+  \faux{Seul le fondamental reste.}{Toutes les harmoniques que le motif contenait restent.}
+  \indice{Mathématiques/fourier_motif}
+\end{exercice}
+\begin{exercice}{fourier-aires}{3}{trou}
+  \enonce{Aire d'une fonction, lue sur sa transformée.}
+  \formule{\int_{-\infty}^{+\infty}f(t)\,\dd t=\trou}
+  \juste{\hat f(0)}
+  \faux{\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat f(\omega)\,\dd\omega}{C'est $f(0)$ : la même règle, dans l'autre sens.}
+  \faux{\abs{\hat f(0)}^2}{Ce serait le carré de l'aire.}
+  \faux{\hat f'(0)}{La dérivée donne le moment d'ordre un : $-\ii\int t\,f(t)\,\dd t$.}
+\end{exercice}
+\begin{exercice}{laplace-inverse}{3}{phrase}
+  \enonce{Pour retrouver $f(t)$ par l'intégrale de Bromwich, où passe la droite verticale d'intégration ?}
+  \juste{À droite de tous les pôles.}
+  \faux{À gauche de tous les pôles.}{On trouverait $f=0$ pour $t>0$ : aucun pôle ne serait entouré en fermant à gauche.}
+  \faux{Sur l'axe imaginaire, toujours.}{Seulement si tous les pôles sont à gauche : c'est alors une transformée de Fourier.}
+  \faux{Entre les pôles, peu importe où.}{Chaque pôle franchi change le résultat de son résidu.}
+\end{exercice}
+\begin{exercice}{z-stabilite}{3}{phrase}
+  \enonce{Où doivent être les pôles d'un filtre numérique causal pour qu'il soit stable ?}
+  \juste{À l'intérieur du cercle unité.}
+  \faux{Dans le demi-plan de gauche.}{C'est la règle de Laplace. $z=\e^{pT_e}$ envoie ce demi-plan dans le disque unité.}
+  \faux{À l'extérieur du cercle unité.}{La réponse $z_k^n$ croîtrait sans fin.}
+  \faux{Sur le cercle unité.}{La réponse à un choc ne s'éteint pas : c'est un oscillateur, ou un intégrateur.}
+\end{exercice}
+\begin{exercice}{fourier-coupe-projection}{3}{sens}
+  \enonce{Un scanner enregistre l'ombre d'un objet plan sous un angle donné. Que donne la transformée de Fourier de cette ombre ?}
+  \juste{Une coupe de la transformée à deux dimensions de l'objet, sous le même angle.}
+  \faux{La transformée à deux dimensions tout entière.}{Une ombre est une fonction d'une seule variable : il en faut beaucoup, sous tous les angles.}
+  \faux{Une coupe de l'objet lui-même.}{Une coupe de l'objet n'est pas une ombre. C'est la transformée qui est coupée.}
+  \faux{Le contour de l'objet.}{L'ombre additionne tout ce que le rayon traverse, contour et intérieur.}
+\end{exercice}

@@ -144,7 +144,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{limite-croissances-comparees}{Croissances comparées}
+\begin{fiche}[cote]{limite-croissances-comparees}{Croissances comparées}
   \nature{formule}
   \colonnes{Fonction}{Limite}{Quand}
   \ligne{Exponentielle et puissance}{\frac{\e^{\beta x}}{x^\alpha}}{+\infty}{$x\to+\infty$}
@@ -353,10 +353,11 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}[large]{reciproque-hors-intervalle}{Hors de l'intervalle principal}
+\begin{fiche}{reciproque-hors-intervalle}{Hors de l'intervalle principal}
   \nature{formule}
-  \formule{\arcsin(\sin x)=\pi-x\ \text{ sur }\left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]\qquad\arccos(\cos x)=\begin{cases}\abs{x}&\text{sur }[-\pi\,;\pi]\\2\pi-x&\text{sur }[\pi\,;2\pi]\end{cases}}
-  \formule{\arctan(\tan x)=x-k\,\pi\ \text{ sur }\left]k\,\pi-\frac{\pi}{2}\,;k\,\pi+\frac{\pi}{2}\right[\quad(k\in\Z)}
+  \formule{\arcsin(\sin x)=\pi-x\ \text{ sur }\left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]}
+  \formule{\arccos(\cos x)=\begin{cases}\abs{x}&\text{sur }[-\pi\,;\pi]\\2\pi-x&\text{sur }[\pi\,;2\pi]\end{cases}}
+  \formule{\begin{gathered}\arctan(\tan x)=x-k\,\pi\\ \text{sur }\left]k\,\pi-\frac{\pi}{2}\,;k\,\pi+\frac{\pi}{2}\right[,\quad k\in\Z\end{gathered}}
   \dessin{Mathématiques/fonction_repliement}
   \motscles{arcsin de sin, arccos de cos, repliement, modulo}
   \ajout
@@ -442,7 +443,7 @@
   \motscles{complexe, cos de ix, sin de ix}
 \end{fiche}
 
-\begin{fiche}{hyperbolique-reciproques}{Réciproques : $\operatorname{argsh}$, $\operatorname{argch}$, $\operatorname{argth}$}
+\begin{fiche}[cote]{hyperbolique-reciproques}{Réciproques : $\operatorname{argsh}$, $\operatorname{argch}$, $\operatorname{argth}$}
   \nature{formule}
   \colonnes{Fonction}{Expression}{Pour}
   \ligne{Argument sinus hyperbolique}{\operatorname{argsh}x}{\ln\!\left(x+\sqrt{x^2+1}\right)}{$x\in\R$}
@@ -610,13 +611,13 @@
   \motscles{asymptote oblique, asymptote horizontale, asymptote verticale}
 \end{fiche}
 
-\begin{fiche}{courbe-branche-parabolique}{Branche parabolique}
+\begin{fiche}[cote]{courbe-branche-parabolique}{Branche parabolique}
   \nature{définition}
   \colonnes{Quand $x\to\pm\infty$}{Direction}{Exemples en $+\infty$}
   \ligne{Direction des abscisses}{\frac{f(x)}{x}\to0}{(Ox)}{$\sqrt{x}$, $\ln x$}
   \ligne{Direction des ordonnées}{\frac{f(x)}{x}\to\pm\infty}{(Oy)}{$x^2$, $\e^x$}
-  \ligne{Direction oblique}{\frac{f(x)}{x}\to a\neq0}{y=a\,x\quad\text{si de plus }f(x)-a\,x\to\pm\infty}{$x+\sqrt{x}$}
-  \condition{$\abs{f(x)}\to+\infty$.}
+  \ligne{Direction oblique}{\frac{f(x)}{x}\to a}{y=a\,x}{$x+\sqrt{x}$}
+  \condition{$\abs{f(x)}\to+\infty$ ; troisième ligne : $a\neq0$ et $f(x)-a\,x\to\pm\infty$.}
   \dessin{Mathématiques/fonction_branches_infinies}
   \motscles{direction parabolique, direction asymptotique, branche infinie}
 \end{fiche}

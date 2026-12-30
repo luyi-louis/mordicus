@@ -1,0 +1,226 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Machine et langages}{Langages et architecture du code}
+
+\Rubrique{À quoi sert chaque langage}
+
+\begin{fiche}{lang-choisir}{Quel langage pour quel travail}
+  \nature{méthode}
+  \colonnes{Travail}{Choix habituel}{Raison}
+  \ligne{Enchaîner des programmes}{}{\text{bash}}{fait pour cela, présent partout}
+  \ligne{Explorer, tracer, analyser}{}{\text{Python, MATLAB}}{essai immédiat, bibliothèques}
+  \ligne{Le cœur d'une simulation}{}{\text{C++, C, Fortran}}{proche de la machine}
+  \ligne{Microcontrôleur, pilote}{}{\text{C, Rust}}{mémoire comptée, pas de surprise de durée}
+  \ligne{Page, interface}{}{\text{HTML, CSS, JavaScript}}{compris de tous les navigateurs}
+  \ligne{Service sur un serveur}{}{\text{Go, Rust, Python}}{beaucoup d'échanges à la fois}
+  \texte{La bibliothèque qui existe déjà compte souvent plus que le langage. Plusieurs langages dans un même projet : normal, chacun à sa place, reliés par une interface étroite.}
+  \voir{lang-python, lang-c, lang-bash, sys-compiler}
+  \motscles{langage de programmation, choix, comparaison, usage}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-bash}{Bash : la colle entre les programmes}
+  \nature{définition}
+  \texte{\textbf{Idée} : de petits programmes, chacun sait faire une chose ; la sortie de l'un est l'entrée du suivant. Bash les lance, les relie, range les fichiers.}
+  \texte{\textbf{Pour} : installer, automatiser, lancer cent calculs. \textbf{Limite} : tout y est du texte ; ni nombres à virgule, ni structures. Une erreur au milieu n'arrête pas la suite, sauf si on le demande.}
+  \texte{\textbf{Au-delà d'une centaine de lignes}, passer à Python.}
+  \voir{lang-choisir, serv-ordonnanceur}
+  \motscles{shell, script, tube, pipe, ligne de commande, automatisation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-assembleur}{Assembleur : le langage de la machine}
+  \nature{définition}
+  \texte{\textbf{Idée} : une ligne, une instruction du processeur ; charger, additionner, comparer, sauter. Ni type, ni boucle, ni fonction toute faite.}
+  \texte{\textbf{Pour} : démarrer une machine, quelques routines de chiffrement ou de calcul vectoriel. \textbf{Limite} : un code par famille de processeurs ; le compilateur fait presque toujours aussi bien.}
+  \texte{On le lit plus qu'on ne l'écrit : pour voir ce que le compilateur a vraiment produit.}
+  \voir{sys-compiler, sys-vectoriel, lang-c}
+  \motscles{assembleur, langage machine, x86, ARM, RISC-V, instruction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-c}{C : la mémoire à la main}
+  \nature{définition}
+  \texte{\textbf{Idée} : à peine au-dessus de la machine, mais le même texte se compile partout. Le programmeur demande la mémoire et la rend.}
+  \texte{\textbf{Pour} : noyaux, pilotes, microcontrôleurs, bibliothèques. Presque tous les langages savent appeler du C : c'est leur langue commune.}
+  \texte{\textbf{Limite} : rien n'empêche de lire hors d'un tableau ou d'utiliser une mémoire déjà rendue. Le programme continue avec des valeurs fausses : la première source de failles.}
+  \voir{lang-memoire, lang-cpp, lang-rust}
+  \motscles{langage C, pointeur, malloc, bas niveau, portable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-cpp}{C++ : abstraire sans payer}
+  \nature{définition}
+  \texte{\textbf{Idée} : le C, plus des objets et des modèles génériques, sans coût à l'exécution pour ce que l'on n'utilise pas. Une ressource est rendue quand l'objet qui la tient disparaît.}
+  \texte{\textbf{Pour} : simulation, jeux, traitement d'images, moteurs de calcul derrière Python. \textbf{Limite} : immense, plusieurs façons de tout faire ; choisir un sous-ensemble et s'y tenir.}
+  \voir{lang-c, lang-memoire, lang-rust}
+  \motscles{C++, classe, template, RAII, objet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-python}{Python : le chef d'orchestre du calcul}
+  \nature{définition}
+  \texte{\textbf{Idée} : écrire peu, essayer tout de suite, et confier le calcul à des bibliothèques en C, C++ ou Fortran.}
+  \texte{\textbf{Pour} : analyse de données, apprentissage automatique, automatisation, prototype. \textbf{Limite} : une boucle nombre par nombre est des dizaines de fois plus lente qu'en C. Remède : opérations sur des tableaux entiers.}
+  \texte{Les types ne sont vérifiés qu'à l'exécution : une faute dans une branche rare dort longtemps. D'où les essais.}
+  \voir{sys-vectoriel, lang-typage, lang-matlab, arch-tests}
+  \motscles{Python, NumPy, SciPy, script, bibliothèque}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-matlab}{MATLAB : tout est matrice}
+  \nature{définition}
+  \texte{\textbf{Idée} : la matrice est l'objet de base ; une ligne de code ressemble à une ligne de calcul. Algèbre linéaire, tracés et aide réunis dans un seul outil.}
+  \texte{\textbf{Pour} : traitement du signal, automatique (Simulink), mesures, enseignement. \textbf{Limite} : payant, boîtes à outils comprises ; peu fait pour un grand logiciel. Octave, gratuit, lit une bonne part du même code.}
+  \texte{\textbf{À savoir en passant à Python} : les indices commencent à $1$ et non à $0$ ; $*$ est le produit de matrices et non terme à terme ; les matrices sont rangées par colonnes.}
+  \voir{lang-python, sys-localite, fourier-discrete}
+  \motscles{MATLAB, Octave, Simulink, matrice, calcul numérique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-html}{HTML et CSS : décrire, pas calculer}
+  \nature{définition}
+  \texte{\textbf{Idée} : HTML dit ce qu'est chaque élément (titre, paragraphe, tableau, image) ; CSS dit son aspect. Ni calcul, ni décision : ce ne sont pas des langages de programmation au sens habituel.}
+  \texte{\textbf{Règle} : le contenu dans l'un, l'aspect dans l'autre. Bien séparés, la même page sert au téléphone, à l'imprimante et au lecteur d'écran.}
+  \voir{lang-js, arch-separation}
+  \motscles{HTML, CSS, balise, page web, sémantique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-js}{JavaScript : réagir à des événements}
+  \nature{définition}
+  \texte{\textbf{Idée} : le programme attend un clic, une réponse, un minuteur, et réagit. Un seul fil : une fonction trop longue fige toute la page. Attendre le réseau, lui, ne la fige pas.}
+  \texte{\textbf{Pour} : toute interface dans un navigateur ; aussi des serveurs. \textbf{Limite} : conversions implicites, $1$ et « 1 » s'additionnent en « 11 » ; TypeScript y ajoute des types.}
+  \voir{lang-html, sys-processus, lang-typage}
+  \motscles{JavaScript, asynchrone, événement, navigateur, TypeScript}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-rust}{Rust : la mémoire prouvée à la compilation}
+  \nature{définition}
+  \texte{\textbf{Idée} : chaque donnée a un seul propriétaire. On la prête à plusieurs lecteurs, ou à un seul écrivain, jamais aux deux. Le compilateur refuse le reste.}
+  \texte{\textbf{Pour} : système, sécurité, calcul parallèle, avec la vitesse du C. \textbf{Limite} : apprentissage plus long, compilation plus lente ; le programme qui passe a déjà évité toute une famille de fautes.}
+  \voir{lang-memoire, par-course, lang-c}
+  \motscles{Rust, propriétaire, ownership, emprunt, sûreté mémoire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-go}{Go : des services simples, beaucoup à la fois}
+  \nature{définition}
+  \texte{\textbf{Idée} : peu de mots, une seule façon de présenter le code, et des milliers de tâches légères qui s'échangent des messages.}
+  \texte{\textbf{Pour} : serveurs, outils de réseau, conteneurs ; un seul fichier à copier. \textbf{Limite} : un ramasse-miettes, donc de courtes pauses ; peu de bibliothèques de calcul.}
+  \voir{par-course, lang-memoire, serv-conteneur}
+  \motscles{Go, golang, goroutine, serveur, canal}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ce qui distingue les langages}
+
+\begin{fiche}{lang-typage}{Typage statique, typage dynamique}
+  \nature{définition}
+  \colonnes{Typage}{Quand la faute se voit}{Langages}
+  \ligne{Statique}{}{\text{à la compilation}}{C, C++, Rust, Go}
+  \ligne{Dynamique}{}{\text{à l'exécution}}{Python, JavaScript, bash, MATLAB}
+  \texte{Ne pas confondre avec fort ou faible : Python est dynamique et fort, il refuse d'ajouter un texte à un nombre ; C est statique, mais convertit sans rien dire.}
+  \texte{Aucun type courant ne connaît les unités : les écrire dans le nom de la variable.}
+  \voir{lang-python, arch-tests}
+  \motscles{type, statique, dynamique, fort, faible, unités}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-memoire}{Qui rend la mémoire}
+  \nature{définition}
+  \colonnes{Façon}{Qui s'en charge}{Prix}
+  \ligne{À la main (C)}{}{\text{le programmeur}}{oublis, double restitution}
+  \ligne{Liée à la portée (C++)}{}{\text{la fin du bloc}}{discipline à tenir}
+  \ligne{Ramasse-miettes (Go, JavaScript)}{}{\text{un programme à côté}}{mémoire en plus, pauses}
+  \ligne{Comptage (Python)}{}{\text{le dernier utilisateur}}{un compteur par objet ; cycles à part}
+  \ligne{Propriétaire (Rust)}{}{\text{le compilateur}}{règles strictes à l'écriture}
+  \voir{lang-c, lang-rust, sys-debordement}
+  \motscles{garbage collector, fuite de mémoire, malloc, RAII, comptage de références}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{lang-paradigmes}{Façons d'organiser un programme}
+  \nature{définition}
+  \colonnes{Façon}{On décrit}{Convient à}
+  \ligne{Impérative}{}{\text{des étapes, dans l'ordre}}{un algorithme}
+  \ligne{Objet}{}{\text{des choses et leurs actions}}{une interface, un appareil}
+  \ligne{Fonctionnelle}{}{\text{des transformations sans effet de bord}}{un traitement de données, du parallèle}
+  \ligne{Déclarative}{}{\text{le résultat voulu}}{une page, une requête, un calcul de tableur}
+  \texte{La plupart des langages en permettent plusieurs. Une fonction sans effet de bord, et qui ne lit que ses arguments, donne toujours la même sortie pour la même entrée : la plus facile à essayer.}
+  \voir{arch-separation, lang-html}
+  \motscles{paradigme, objet, fonctionnel, impératif, déclaratif, SQL}
+  \ajout
+\end{fiche}
+
+\Rubrique{Architecture}
+
+\begin{fiche}{arch-separation}{Séparer ce qui change pour des raisons différentes}
+  \nature{méthode}
+  \texte{\textbf{Calcul} : reçoit des nombres, rend des nombres ; ne lit aucun fichier, n'affiche rien. \textbf{Données} : lire, contrôler, ranger. \textbf{Interface} : montrer, demander.}
+  \texte{Le calcul ainsi isolé s'essaie seul, se réutilise, change de langage sans toucher au reste. Signe d'un mauvais découpage : une petite demande oblige à ouvrir dix fichiers.}
+  \texte{Cohésion forte dans un module, couplage faible entre modules.}
+  \voir{arch-interface, arch-tests, lang-paradigmes}
+  \motscles{module, cohésion, couplage, découpage, architecture logicielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arch-interface}{Interface : ce que l'on promet}
+  \nature{définition}
+  \texte{Ce qu'un module reçoit, ce qu'il rend, avec quelles unités, et ce qu'il fait en cas d'erreur. L'intérieur peut changer ; la promesse, non.}
+  \texte{Une bonne interface est étroite : peu de fonctions, peu de paramètres, des noms qui disent les unités. Une erreur se signale tout de suite, là où elle naît, jamais par une valeur fausse mais plausible.}
+  \voir{arch-separation, lang-typage}
+  \motscles{API, contrat, encapsulation, précondition, module}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arch-tests}{Essais automatiques}
+  \nature{méthode}
+  \colonnes{Essai}{Vérifie}{Combien}
+  \ligne{Unitaire}{}{\text{une fonction seule}}{beaucoup, en quelques secondes}
+  \ligne{D'intégration}{}{\text{plusieurs modules ensemble}}{moins}
+  \ligne{De bout en bout}{}{\text{le programme entier}}{quelques-uns, lents}
+  \ligne{De non-régression}{}{\text{une faute déjà corrigée}}{un par faute}
+  \texte{Un essai prouve la présence d'une faute, jamais son absence. Il compare à une valeur obtenue autrement : solution exacte, loi de conservation, autre programme ; pas à la sortie du code lui-même.}
+  \voir{num-verifier, arch-versions}
+  \motscles{test unitaire, régression, intégration, couverture}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arch-versions}{Garder l'histoire du code}
+  \nature{méthode}
+  \texte{Un gestionnaire de versions garde chaque état, qui l'a changé, et pourquoi. Un enregistrement : un seul changement, complet, qui passe les essais ; un message qui dit la raison.}
+  \texte{Une branche permet d'essayer sans rien casser. Trouver quand une faute est entrée : dichotomie entre un état bon et un état mauvais ; mille versions, dix essais.}
+  \texte{Ni mots de passe, ni gros résultats : ce qui est entré dans l'histoire y reste.}
+  \voir{algo-recherche, arch-tests, arch-reproductible}
+  \motscles{git, commit, branche, bisect, historique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arch-reproductible}{Un résultat que l'on sait refaire}
+  \nature{méthode}
+  \texte{Garder ensemble : la version du code, les versions des bibliothèques, les paramètres, les données d'entrée, la graine du hasard. Une seule commande refait la figure.}
+  \texte{Même ainsi, les derniers chiffres peuvent changer d'une machine à l'autre, ou avec le nombre de cœurs : l'ordre des additions n'est plus le même. Comparer avec une tolérance.}
+  \voir{num-arrondi, arch-versions, sys-formats}
+  \motscles{reproductibilité, graine aléatoire, dépendances, environnement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arch-optimiser}{Rendre un programme plus rapide}
+  \nature{méthode}
+  \texte{\textbf{1.} Juste d'abord. \textbf{2.} Mesurer : quelques lignes prennent presque tout le temps, rarement celles que l'on croit. \textbf{3.} Changer d'algorithme : $n^2$ en $n\log n$. \textbf{4.} Lire la mémoire dans l'ordre, éviter les copies. \textbf{5.} Compiler, vectoriser ces lignes-là. \textbf{6.} Paralléliser, en dernier.}
+  \texte{Rendre dix fois plus rapide une partie qui prend $10\,\%$ du temps ne gagne que $9\,\%$.}
+  \voir{par-amdahl, algo-grand-o, sys-localite}
+  \motscles{optimisation, profilage, profiler, goulot d'étranglement, performance}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{arch-code-ia}{Faire écrire le code par une IA}
+  \nature{méthode}
+  \texte{La syntaxe n'est plus l'effort. Restent à l'humain : dire le problème et ses cas limites, choisir le découpage, les algorithmes et les unités, fixer comment on saura que c'est juste.}
+  \texte{Un code qui paraît propre peut être faux. Demander les essais avant le code, les relire de plus près que lui, et vérifier sur un cas dont on connaît la réponse. Petits pas, chacun enregistré.}
+  \voir{arch-tests, num-verifier, arch-separation}
+  \motscles{assistant de code, IA générative, relecture, spécification}
+  \ajout
+\end{fiche}

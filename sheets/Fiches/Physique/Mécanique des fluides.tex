@@ -4,7 +4,7 @@
 
 \Rubrique{Statique}
 
-\begin{fiche}{fluides-statique}{Loi fondamentale de la statique}
+\begin{fiche}[cote]{fluides-statique}{Loi fondamentale de la statique}
   \nature{loi}
   \niveau{L1}
   \formule{\sum\vv{f_v}-\grad p=\vv 0}
@@ -21,7 +21,7 @@
   \motscles{hydrostatique, pression, profondeur, atmosphère isotherme, équation fondamentale}
 \end{fiche}
 
-\begin{fiche}{fluides-forces}{Force de pression, poids}
+\begin{fiche}[cote]{fluides-forces}{Force de pression, poids}
   \nature{formule}
   \niveau{L1}
   \colonnes{Force}{Expression}{}
@@ -144,7 +144,7 @@
 
 \Rubrique{Tension superficielle et capillarité}
 
-\begin{fiche}{fluides-tension-superficielle}{Tension superficielle}
+\begin{fiche}[cote]{fluides-tension-superficielle}{Tension superficielle}
   \nature{formule}
   \colonnes{Relation}{Expression}{}
   \ligne{Énergie d'une surface}{}{E=\gamma\,S}{}
@@ -225,7 +225,7 @@
 
 \Rubrique{Cinématique}
 
-\begin{fiche}{fluides-debits}{Débits}
+\begin{fiche}[cote]{fluides-debits}{Débits}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Conservé si}
   \ligne{Densité de flux de masse}{}{\vv{j_m}=\rho\,\vv v}{}
@@ -239,7 +239,7 @@
   \motscles{débit massique, débit volumique, vitesse débitante, conservation du débit}
 \end{fiche}
 
-\begin{fiche}{fluides-derivee-particulaire}{Dérivée et accélération particulaires}
+\begin{fiche}[cote]{fluides-derivee-particulaire}{Dérivée et accélération particulaires}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Dérivée particulaire}{}{\frac{\mathrm D}{\mathrm Dt}=\frac{\dpar}{\dpar t}+\vv v\cdot\grad}{}
@@ -262,7 +262,7 @@
   \motscles{conservation de la masse, divergence, bilan de matière}
 \end{fiche}
 
-\begin{fiche}{fluides-tourbillon}{Vecteur tourbillon, circulation}
+\begin{fiche}[cote]{fluides-tourbillon}{Vecteur tourbillon, circulation}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Vecteur tourbillon}{}{\vv\Omega=\tfrac12\,\rot\vv v}{}
@@ -304,7 +304,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-fonction-de-courant}{Fonction de courant}
+\begin{fiche}[cote]{fluides-fonction-de-courant}{Fonction de courant}
   \nature{formule}
   \texte{Écoulement plan et incompressible, même avec tourbillon :}
   \colonnes{Grandeur}{Expression}{}
@@ -323,7 +323,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-ecoulements-potentiels}{Écoulements potentiels plans}
+\begin{fiche}[cote]{fluides-ecoulements-potentiels}{Écoulements potentiels plans}
   \nature{formule}
   \colonnes{Écoulement}{Potentiel $\phi$}{Fonction de courant $\psi$}
   \ligne{Uniforme}{}{U\,x}{$U\,y$}
@@ -372,7 +372,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-potentiel-complexe}{Potentiel complexe}
+\begin{fiche}[cote]{fluides-potentiel-complexe}{Potentiel complexe}
   \nature{formule}
   \niveau{L3}
   \texte{Plan, incompressible, irrotationnel : $f(z)=\phi+\ii\,\psi$ est dérivable, avec $z=x+\ii\,y$.}
@@ -393,7 +393,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-deformation}{Mouvement local, déformation}
+\begin{fiche}[cote]{fluides-deformation}{Mouvement local, déformation}
   \nature{formule}
   \niveau{L3}
   \texte{Au voisinage de $M$, le fluide translate, tourne et se déforme :}
@@ -608,7 +608,7 @@
 
 \Rubrique{Fluide visqueux}
 
-\begin{fiche}{fluides-viscosite}{Forces de viscosité}
+\begin{fiche}[cote]{fluides-viscosite}{Forces de viscosité}
   \nature{loi}
   \texte{Fluide newtonien, $\vv v=v(y)\,\vv{u_x}$.}
   \colonnes{Grandeur}{Expression}{Condition}
@@ -633,7 +633,7 @@
   \motscles{fluide newtonien, condition d'adhérence, paroi}
 \end{fiche}
 
-\begin{fiche}{fluides-navier-stokes-termes}{Ce que vaut chaque terme}
+\begin{fiche}[cote]{fluides-navier-stokes-termes}{Ce que vaut chaque terme}
   \nature{formule}
   \texte{Navier-Stokes par unité de volume, en $\mathrm{N\cdot m^{-3}}$ ; vitesse typique $U$, taille $L$, durée $T$ :}
   \colonnes{Terme}{Expression et ordre de grandeur}{Ce qu'il mesure}
@@ -650,7 +650,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-reynolds}{Nombre de Reynolds}
+\begin{fiche}[cote]{fluides-reynolds}{Nombre de Reynolds}
   \nature{formule}
   \formule{Re=\frac{\rho\,v\,L}{\eta}=\frac{v\,L}{\nu}}
   \texte{Rapport du terme convectif au terme visqueux.}
@@ -667,7 +667,7 @@
   \motscles{laminaire, turbulent, similitude, transition, maquette}
 \end{fiche}
 
-\begin{fiche}{fluides-poiseuille}{Écoulements visqueux classiques}
+\begin{fiche}[cote]{fluides-poiseuille}{Écoulements visqueux classiques}
   \nature{formule}
   \colonnes{Écoulement}{Profil de vitesse}{Débit}
   \ligne{Poiseuille, tube}{}{v=\frac{\Delta p}{4\,\eta\,L}\,(R^2-r^2)}{$D_v=\dfrac{\pi\,R^4\,\Delta p}{8\,\eta\,L}$, $v_{max}=2\,v_d$}
@@ -714,7 +714,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-plaque-mobile}{Plaque lancée, plaque oscillante}
+\begin{fiche}[cote]{fluides-plaque-mobile}{Plaque lancée, plaque oscillante}
   \nature{formule}
   \niveau{L3}
   \texte{La plaque met en mouvement le fluide au-dessus d'elle : la vitesse diffuse.}
@@ -731,7 +731,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-turbulence}{Turbulence}
+\begin{fiche}[cote]{fluides-turbulence}{Turbulence}
   \nature{formule}
   \niveau{L3}
   \texte{Au-delà d'un $Re$ critique, la vitesse fluctue : $\vv v=\langle\vv v\rangle+\vv{v'}$. Le mélange aplatit le profil et augmente le frottement.}
@@ -747,7 +747,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-loi-de-paroi}{Vitesse turbulente près d'une paroi}
+\begin{fiche}[cote]{fluides-loi-de-paroi}{Vitesse turbulente près d'une paroi}
   \nature{formule}
   \niveau{L3}
   \texte{La vitesse moyenne ne dépend que de la distance à la paroi, comptée en $\frac{\nu}{u_*}$.}
@@ -795,7 +795,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-darcy-poreux}{Milieu poreux, loi de Darcy}
+\begin{fiche}[cote]{fluides-darcy-poreux}{Milieu poreux, loi de Darcy}
   \nature{loi}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{Condition}
@@ -841,7 +841,7 @@
 
 \Rubrique{Traînée et portance}
 
-\begin{fiche}{fluides-trainee}{Traînée et portance}
+\begin{fiche}[cote]{fluides-trainee}{Traînée et portance}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Condition}
   \ligne{Traînée}{}{F_x=\tfrac12\,\rho\,S\,C_x\,v^2}{}
@@ -874,7 +874,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-aile}{Portance d'une aile}
+\begin{fiche}[cote]{fluides-aile}{Portance d'une aile}
   \nature{formule}
   \niveau{L3}
   \texte{L'aile dévie l'air vers le bas ; plus rapide au-dessus, l'air y est moins comprimé. L'écoulement quitte le bord de fuite sans le contourner (Kutta), ce qui fixe la circulation.}
@@ -947,7 +947,7 @@
   \motscles{pompe, turbine, charge, Bernoulli généralisé, puissance utile}
 \end{fiche}
 
-\begin{fiche}{fluides-pertes-de-charge}{Pertes de charge}
+\begin{fiche}[cote]{fluides-pertes-de-charge}{Pertes de charge}
   \nature{formule}
   \colonnes{Perte}{Expression}{Condition}
   \ligne{Définition}{}{\Delta P_\eta=\frac{\mathcal P_{vis}}{D_v}}{en Pa, positive}
@@ -978,7 +978,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-machines}{Pompe, turbine, éolienne}
+\begin{fiche}[cote]{fluides-machines}{Pompe, turbine, éolienne}
   \nature{formule}
   \colonnes{Machine}{Puissance}{}
   \ligne{Pompe, hauteur manométrique $H$}{}{\mathcal P_{\text{reçue}}=\frac{\rho\,g\,H\,D_v}{\eta_p}}{}
@@ -1027,7 +1027,7 @@
 
 \Rubrique{Bilans}
 
-\begin{fiche}{fluides-bilan-quantite-mouvement}{Bilan de quantité de mouvement}
+\begin{fiche}[cote]{fluides-bilan-quantite-mouvement}{Bilan de quantité de mouvement}
   \nature{formule}
   \texte{Théorème d'Euler, une entrée et une sortie, régime stationnaire :}
   \formule{D_m\,(\vv{v_s}-\vv{v_e})=\sum\vv F_{ext}}
@@ -1133,7 +1133,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-choc-droit}{Choc droit}
+\begin{fiche}[cote]{fluides-choc-droit}{Choc droit}
   \nature{formule}
   \niveau{L3}
   \texte{Masse, quantité de mouvement, énergie conservées de part et d'autre, dans le repère du choc ; entropie créée.}
@@ -1167,7 +1167,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-regimes-mach}{Régimes selon le nombre de Mach}
+\begin{fiche}[cote]{fluides-regimes-mach}{Régimes selon le nombre de Mach}
   \nature{formule}
   \niveau{L2}
   \colonnes{Régime}{Ma}{Ce qui se passe}
@@ -1186,7 +1186,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-profil-mach}{Portance et traînée d'un profil mince selon Mach}
+\begin{fiche}[cote]{fluides-profil-mach}{Portance et traînée d'un profil mince selon Mach}
   \nature{formule}
   \niveau{L3}
   \colonnes{Coefficient}{Subsonique, Prandtl-Glauert}{Supersonique, Ackeret}
@@ -1203,7 +1203,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-choc-entropie}{Entropie créée par un choc}
+\begin{fiche}[cote]{fluides-choc-entropie}{Entropie créée par un choc}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{}
@@ -1269,7 +1269,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fluides-choc-mobile}{Choc qui avance, souffle d'une explosion}
+\begin{fiche}[cote]{fluides-choc-mobile}{Choc qui avance, souffle d'une explosion}
   \nature{formule}
   \niveau{L3}
   \texte{Surpression $\Delta p$ derrière un front qui avance dans l'air au repos, $p_1$, $c_1$ :}
@@ -1305,7 +1305,7 @@
 
 \Rubrique{Canaux à surface libre}
 
-\begin{fiche}{fluides-canal}{Régimes d'un canal, hauteur critique}
+\begin{fiche}[cote]{fluides-canal}{Régimes d'un canal, hauteur critique}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{Condition}
@@ -1338,7 +1338,7 @@
 
 \Rubrique{Son dans un fluide}
 
-\begin{fiche}{son-equation}{Équation des ondes sonores}
+\begin{fiche}[cote]{son-equation}{Équation des ondes sonores}
   \nature{loi}
   \texte{Petites perturbations autour du repos : surpression $p$, vitesse $\vv v$. Équations linéarisées :}
   \colonnes{Équation}{Expression}{}
@@ -1356,7 +1356,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-celerite}{Célérité du son}
+\begin{fiche}[cote]{son-celerite}{Célérité du son}
   \nature{formule}
   \colonnes{Milieu}{Célérité}{Valeur}
   \ligne{Gaz parfait}{}{c=\sqrt{\frac{\gamma\,R\,T}{M}}}{air à $20\ ^\circ\mathrm C$ : $343\ \mathrm{m\cdot s^{-1}}$}
@@ -1371,7 +1371,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-impedance}{Impédance acoustique}
+\begin{fiche}[cote]{son-impedance}{Impédance acoustique}
   \nature{formule}
   \texte{Onde plane progressive : surpression et vitesse en phase, même forme.}
   \colonnes{Grandeur}{Expression}{}
@@ -1387,7 +1387,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-intensite}{Énergie et intensité du son}
+\begin{fiche}[cote]{son-intensite}{Énergie et intensité du son}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Unité}
   \ligne{Vecteur densité de courant}{}{\vv\Pi=p\,\vv v}{$\mathrm{W\cdot m^{-2}}$}
@@ -1420,7 +1420,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-onde-spherique}{Onde sonore sphérique}
+\begin{fiche}[cote]{son-onde-spherique}{Onde sonore sphérique}
   \nature{formule}
   \texte{Source petite, qui rayonne partout de la même façon :}
   \colonnes{Grandeur}{Expression}{}
@@ -1436,7 +1436,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-reflexion}{Réflexion et transmission du son}
+\begin{fiche}[cote]{son-reflexion}{Réflexion et transmission du son}
   \nature{formule}
   \texte{Incidence normale, du milieu $1$ vers le milieu $2$. À l'interface : $p$ et $v$ continues.}
   \colonnes{Coefficient}{Expression}{Air vers eau}
@@ -1453,7 +1453,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-doppler}{Effet Doppler}
+\begin{fiche}[cote]{son-doppler}{Effet Doppler}
   \nature{formule}
   \niveau{L1}
   \texte{Source et observateur sur une même droite, vitesses comptées positives de la source vers l'observateur.}
@@ -1494,7 +1494,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{son-helmholtz}{Résonateur de Helmholtz}
+\begin{fiche}[cote]{son-helmholtz}{Résonateur de Helmholtz}
   \nature{formule}
   \texte{L'air du col est une masse, l'air de la bouteille un ressort :}
   \colonnes{Grandeur}{Expression}{}
@@ -1524,7 +1524,7 @@
 
 \Rubrique{Ondes de surface et instabilités}
 
-\begin{fiche}{vague-dispersion}{Vagues, relation de dispersion}
+\begin{fiche}[cote]{vague-dispersion}{Vagues, relation de dispersion}
   \nature{formule}
   \niveau{L3}
   \formule{\omega^2=\left(g\,k+\frac{\gamma\,k^3}{\rho}\right)\th(k\,h)}
@@ -1559,7 +1559,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{vague-peu-profonde}{Tsunami, énergie des vagues}
+\begin{fiche}[cote]{vague-peu-profonde}{Tsunami, énergie des vagues}
   \nature{formule}
   \niveau{L3}
   \colonnes{Grandeur}{Expression}{Exemple}

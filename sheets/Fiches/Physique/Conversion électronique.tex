@@ -37,7 +37,7 @@
   \motscles{buck, dévolteur, diode de roue libre, transistor, abaisseur}
 \end{fiche}
 
-\begin{fiche}{conv-hacheur-parallele}{Hacheur parallèle (survolteur)}
+\begin{fiche}[cote]{conv-hacheur-parallele}{Hacheur parallèle (survolteur)}
   \nature{formule}
   \texte{Transistor et diode échangent leurs places par rapport au hacheur série : le transistor est en parallèle avec la source de courant $i$.}
   \colonnes{Grandeur}{$0<t<\alpha T$}{$\alpha T<t<T$}
@@ -54,7 +54,7 @@
   \motscles{boost, survolteur, élévateur, freinage par récupération}
 \end{fiche}
 
-\begin{fiche}{conv-serie-bobine}{Hacheur série entre deux sources de tension}
+\begin{fiche}[cote]{conv-serie-bobine}{Hacheur série entre deux sources de tension}
   \nature{formule}
   \texte{La bobine $L$ en série avec la charge en fait une source de courant.}
   \colonnes{Grandeur}{Expression}{}
@@ -69,7 +69,7 @@
   \motscles{buck, modification de la charge, filtre LC, ondulation de tension}
 \end{fiche}
 
-\begin{fiche}{conv-parallele-bobine}{Hacheur parallèle entre deux sources de tension}
+\begin{fiche}[cote]{conv-parallele-bobine}{Hacheur parallèle entre deux sources de tension}
   \nature{formule}
   \texte{La bobine $L$ en série avec la source en fait une source de courant.}
   \colonnes{Grandeur}{Expression}{}
@@ -84,7 +84,7 @@
   \motscles{boost, modification de la source, élévateur de tension}
 \end{fiche}
 
-\begin{fiche}{conv-hacheur-inductif}{Hacheur à stockage inductif}
+\begin{fiche}[cote]{conv-hacheur-inductif}{Hacheur à stockage inductif}
   \nature{formule}
   \colonnes{Grandeur}{$0<t<\alpha T$}{$\alpha T<t<T$}
   \ligne{Interrupteurs}{}{K_1\ \text{fermé},\ K_2\ \text{ouvert}}{$K_1$ ouvert, $K_2$ fermé}
@@ -98,7 +98,7 @@
   \motscles{buck-boost, stockage d'énergie, accumulation, inverseur de polarité}
 \end{fiche}
 
-\begin{fiche}{conv-ondulation}{Ondulation du courant}
+\begin{fiche}[cote]{conv-ondulation}{Ondulation du courant}
   \nature{formule}
   \texte{À tension constante sur chaque phase, le courant est formé de segments.}
   \colonnes{Grandeur}{Expression}{}
@@ -185,7 +185,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{conv-pertes}{Pertes d'un interrupteur réel}
+\begin{fiche}[cote]{conv-pertes}{Pertes d'un interrupteur réel}
   \nature{formule}
   \colonnes{Pertes}{Puissance}{}
   \ligne{Conduction, diode ou IGBT}{}{P_{\text{cond}}=V_0\,\langle i\rangle+r\,I_{\mathrm{eff}}^2}{}
@@ -232,7 +232,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{conv-filtrage-capacitif}{Lissage par un condensateur}
+\begin{fiche}[cote]{conv-filtrage-capacitif}{Lissage par un condensateur}
   \nature{formule}
   \texte{Condensateur en parallèle sur la charge :}
   \colonnes{Redressement}{Ondulation}{Tension inverse d'une diode}
@@ -248,7 +248,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{conv-redresseur-commande}{Pont à thyristors, gradateur}
+\begin{fiche}[cote]{conv-redresseur-commande}{Pont à thyristors, gradateur}
   \nature{formule}
   \colonnes{Montage monophasé}{Tension de sortie}{}
   \ligne{Pont, charge résistive}{}{\langle u\rangle=\frac{V_m}{\pi}(1+\cos\psi)}{}
@@ -288,7 +288,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{conv-onduleur}{Onduleur en pont : pleine onde, commande décalée}
+\begin{fiche}[cote]{conv-onduleur}{Onduleur en pont : pleine onde, commande décalée}
   \nature{formule}
   \texte{Pleine onde, $u=\pm E$ :}
   \formule{u(t)=\sum_{k=0}^{\infty}\frac{4E}{(2k+1)\,\pi}\sin\big((2k+1)\,\omega t\big)}
@@ -320,7 +320,7 @@
 
 \Rubrique{Interrupteurs}
 
-\begin{fiche}{conv-diode-reelle}{Diode réelle}
+\begin{fiche}[cote]{conv-diode-reelle}{Diode réelle}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Valeur}
   \ligne{Loi de Shockley}{}{i=I_s\left(\exp\left(\frac{u}{m\,V_T}\right)-1\right)}{$+60$ mV par décade de $i$}

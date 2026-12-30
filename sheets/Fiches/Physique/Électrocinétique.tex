@@ -2,7 +2,7 @@
 
 \Rubrique{Dipôles, impédances, puissances}
 
-\begin{fiche}{elec-dipoles}{Résistance, condensateur, bobine}
+\begin{fiche}[cote]{elec-dipoles}{Résistance, condensateur, bobine}
   \nature{formule}
   \colonnes{Dipôle}{Relation entre $u$ et $i$}{Puissance ou énergie}
   \ligne{Résistance, loi d'Ohm}{R}{u=R\,i}{$P=R\,i^2=\frac{u^2}{R}$, dissipée par effet Joule}
@@ -15,7 +15,7 @@
   \motscles{loi d'Ohm, effet Joule, capacité, inductance, énergie stockée}
 \end{fiche}
 
-\begin{fiche}{elec-impedances}{Impédances complexes}
+\begin{fiche}[cote]{elec-impedances}{Impédances complexes}
   \nature{formule}
   \colonnes{Dipôle}{Impédance}{Basse, puis haute fréquence}
   \ligne{Résistance}{R}{\underline{Z}_R=R\qquad\arg\underline{Z}_R=0}{Inchangée}
@@ -29,7 +29,7 @@
   \motscles{impédance, admittance, capacité, inductance, comportement asymptotique}
 \end{fiche}
 
-\begin{fiche}{elec-associations}{Association en série, en parallèle}
+\begin{fiche}[cote]{elec-associations}{Association en série, en parallèle}
   \nature{formule}
   \colonnes{Dipôles}{En série}{En parallèle}
   \ligne{Résistances}{R_k}{R_{\mathrm{eq}}=\sum_{k=1}^{n}R_k}{$\frac{1}{R_{\mathrm{eq}}}=\sum_{k=1}^{n}\frac{1}{R_k}$}
@@ -68,7 +68,7 @@
   \motscles{puissance instantanée, puissance moyenne, cos phi, watt, énergie}
 \end{fiche}
 
-\begin{fiche}{elec-puissances-active-reactive}{Puissances active, réactive, apparente}
+\begin{fiche}[cote]{elec-puissances-active-reactive}{Puissances active, réactive, apparente}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{Unité}
   \ligne{Puissance active}{}{P=U\,I\cos\varphi}{W}
@@ -206,7 +206,7 @@
   \motscles{générateur réel, force électromotrice, résistance interne, équivalence}
 \end{fiche}
 
-\begin{fiche}{elec-adaptation}{Puissance maximale fournie à une charge}
+\begin{fiche}[cote]{elec-adaptation}{Puissance maximale fournie à une charge}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Puissance reçue, continu}{}{P=\frac{R\,e^2}{(R+r)^2}}{}
@@ -443,7 +443,7 @@
 
 \Rubrique{Filtres}
 
-\begin{fiche}{elec-filtres-ordre-1}{Filtres du premier ordre}
+\begin{fiche}[cote]{elec-filtres-ordre-1}{Filtres du premier ordre}
   \nature{formule}
   \colonnes{Filtre}{Fonction de transfert}{Réalisation, $H_0=1$}
   \ligne{Passe-bas du premier ordre}{}{\underline{H}=\frac{H_0}{1+\jj x}}{RC, sortie sur $C$ : $\omega_c=\frac{1}{RC}$. RL, sortie sur $R$ : $\omega_c=\frac{R}{L}$}
@@ -498,7 +498,7 @@
   \motscles{fréquence de coupure, moins 3 dB, Butterworth, bande passante}
 \end{fiche}
 
-\begin{fiche}{elec-bande-passante}{Bande passante et sélectivité}
+\begin{fiche}[cote]{elec-bande-passante}{Bande passante et sélectivité}
   \nature{formule}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Bande passante}{}{\Delta f=f_2-f_1}{}
@@ -544,7 +544,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{elec-bode-asymptotes}{Asymptotes et phases limites}
+\begin{fiche}[cote]{elec-bode-asymptotes}{Asymptotes et phases limites}
   \nature{formule}
   \colonnes{Filtre}{Gain pour $x\ll1$, puis $x\gg1$}{Phase, de $x\to0$ à $x\to\infty$}
   \ligne{Passe-bas du premier ordre}{}{0\ \text{puis}\ {-20}\log x}{$0$° à $-90$°}
@@ -659,7 +659,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{elec-modulations-numeriques}{Modulations numériques}
+\begin{fiche}[cote]{elec-modulations-numeriques}{Modulations numériques}
   \nature{formule}
   \niveau{L3}
   \formule{D=\frac{\log_2M}{T_s}\qquad B=\frac{1+\alpha}{T_s}}
@@ -1190,7 +1190,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{elec-resistance-negative}{Montage à résistance négative}
+\begin{fiche}[cote]{elec-resistance-negative}{Montage à résistance négative}
   \nature{formule}
   \colonnes{Régime}{Relation}{Quand}
   \ligne{Linéaire, entrée non inverseuse}{}{V_+=\frac{R_0}{R_1+R_0}\,V_s}{$\abs{i}<I_{\max}$}
@@ -1230,7 +1230,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{elec-colpitts}{Oscillateurs de Colpitts et de Hartley}
+\begin{fiche}[cote]{elec-colpitts}{Oscillateurs de Colpitts et de Hartley}
   \nature{formule}
   \niveau{L3}
   \texte{Un transistor, un circuit LC à prise intermédiaire :}

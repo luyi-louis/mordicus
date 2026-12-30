@@ -1,0 +1,133 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Format : docs/consignes-exercices.md ; valeurs : sandbox/2026-12-30_check-new-quizzes.py
+% SPDX-License-Identifier: Apache-2.0
+\Exercices{Informatique}{Calcul parallèle et serveurs}{Calcul parallèle et sur serveur}{L3}{}
+
+% ---------- niveau 1
+\begin{exercice}{par-amdahl}{1}{trou}
+  \enonce{Un programme dont $95\,\%$ se partagent entre les cœurs. Accélération possible, même avec une infinité de cœurs.}
+  \formule{S_{\max}=\trou}
+  \juste{20}
+  \faux{95}{C'est la part parallèle, en pour cent ; la limite est $\frac{1}{1-0{,}95}$.}
+  \faux{\infty}{Les $5\,\%$ qui restent prennent toujours le même temps.}
+  \faux{5}{C'est la part séquentielle, en pour cent.}
+\end{exercice}
+\begin{exercice}{par-efficacite}{1}{trou}
+  \enonce{Avec $8$ cœurs, le calcul va $6$ fois plus vite. Son efficacité.}
+  \formule{E=\trou}
+  \juste{75\,\%}
+  \faux{133\,\%}{C'est $\frac86$ : le rapport est à l'envers.}
+  \faux{48\,\%}{On a multiplié au lieu de diviser.}
+  \faux{60\,\%}{C'est $\frac{6}{10}$ ; il y a $8$ cœurs.}
+\end{exercice}
+\begin{exercice}{par-memoires}{1}{phrase}
+  \enonce{Quelle différence entre OpenMP et MPI ?}
+  \juste{OpenMP partage une même mémoire, MPI envoie des messages entre des mémoires séparées.}
+  \faux{OpenMP est pour les cartes graphiques, MPI pour les processeurs.}{MPI relie des machines ; ce qui tourne dans chacune est une autre question.}
+  \faux{OpenMP envoie des messages, MPI partage la mémoire.}{C'est l'inverse : MPI veut dire « interface de passage de messages ».}
+  \faux{OpenMP sert entre plusieurs machines, MPI dans une seule.}{OpenMP ne sort pas d'une machine.}
+\end{exercice}
+\begin{exercice}{par-course}{1}{sens}
+  \enonce{Deux fils ajoutent chacun mille fois $1$ au même compteur, sans précaution. Il finit à $1\,437$. Pourquoi ?}
+  \juste{Chacun lit, ajoute et réécrit : des ajouts de l'un effacent ceux de l'autre.}
+  \faux{Un fil a été plus lent que l'autre.}{La vitesse n'est pas en cause : il manque des ajouts.}
+  \faux{Le compteur a débordé.}{Deux mille tient largement dans un entier de $16$ ou de $32$ bits.}
+  \faux{L'addition a été arrondie.}{Les entiers s'ajoutent sans arrondi.}
+\end{exercice}
+\begin{exercice}{par-decouper}{1}{sens}
+  \enonce{On partage une grande grille de simulation entre plusieurs machines. Que doivent-elles s'échanger à chaque pas ?}
+  \juste{Les bords de leurs morceaux.}
+  \faux{Toute la grille.}{Chaque maille n'a besoin que de ses voisines : ce serait un trafic énorme pour rien.}
+  \faux{Rien.}{La maille du bord a une voisine chez l'autre.}
+  \faux{Le résultat final seulement.}{Les bords seraient faux dès le deuxième pas.}
+\end{exercice}
+\begin{exercice}{serv-ordonnanceur}{1}{phrase}
+  \enonce{Sur un calculateur partagé, comment lance-t-on un calcul ?}
+  \juste{On décrit ses besoins dans un script, et un ordonnanceur le met en file.}
+  \faux{On le lance directement sur la machine où l'on se connecte.}{C'est la machine d'accueil, commune à tous : on y prépare, on n'y calcule pas.}
+  \faux{On attend que la machine soit vide.}{L'ordonnanceur s'en charge, jour et nuit.}
+  \faux{On demande le plus de cœurs et de temps possible.}{Un travail trop gourmand attend plus longtemps en file.}
+\end{exercice}
+
+% ---------- niveau 2
+\begin{exercice}{par-amdahl}{2}{trou}
+  \enonce{Loi d'Amdahl : part parallèle $p$, $N$ cœurs.}
+  \formule{S=\frac{1}{\trou}}
+  \juste{(1-p)+\frac pN}
+  \faux{p+\frac{1-p}{N}}{Les rôles sont échangés : avec $p=1$, tout se partage, et l'on doit trouver $N$.}
+  \faux{\frac{(1-p)+p}{N}}{C'est $\frac1N$ : la part séquentielle serait partagée aussi.}
+  \faux{(1-p)+p\,N}{Plus de cœurs rendraient le calcul plus lent.}
+  \indice{Informatique/par_amdahl}
+\end{exercice}
+\begin{exercice}{par-gustafson}{2}{sens}
+  \enonce{Amdahl est pessimiste ; Gustafson répond qu'on utilise rarement mille cœurs pour refaire le même calcul. Pour quoi faire, alors ?}
+  \juste{Un calcul plus gros, dans le même temps.}
+  \faux{Le même calcul, mille fois plus vite.}{C'est ce qu'Amdahl dit impossible dès qu'une part ne se partage pas.}
+  \faux{Le même calcul, avec moins d'énergie.}{Plus de cœurs n'en économisent pas d'eux-mêmes.}
+  \faux{Un calcul sans partie séquentielle.}{Elle reste, mais pèse de moins en moins quand le problème grandit.}
+\end{exercice}
+\begin{exercice}{par-communication}{2}{phrase}
+  \enonce{Temps d'envoi d'un message : une attente fixe, puis un temps par octet. Quelle phrase est exacte ?}
+  \juste{Mieux vaut un gros message que mille petits.}
+  \faux{Mieux vaut mille petits messages qu'un gros.}{On paierait mille fois l'attente.}
+  \faux{Seul compte le nombre total d'octets.}{Vrai pour de très gros messages seulement.}
+  \faux{Seule compte l'attente.}{Vrai pour de très petits messages seulement.}
+\end{exercice}
+\begin{exercice}{par-somme}{2}{sens}
+  \enonce{La même somme d'un million de nombres, sur $4$ puis sur $8$ cœurs, diffère au quinzième chiffre. Que faut-il en penser ?}
+  \juste{C'est normal : l'ordre des additions a changé, donc les arrondis aussi.}
+  \faux{Le programme a un défaut de concurrence.}{Il donnerait des écarts bien plus grands, et changeants d'un lancement à l'autre.}
+  \faux{Un des cœurs calcule mal.}{Chacun suit la même norme d'arrondi.}
+  \faux{Il faut plus de cœurs pour une valeur exacte.}{Le nombre de cœurs change l'arrondi, sans le supprimer.}
+\end{exercice}
+\begin{exercice}{par-gpu}{2}{phrase}
+  \enonce{Pour quel calcul une carte graphique est-elle un bon choix ?}
+  \juste{La même opération sur des millions de nombres.}
+  \faux{Un programme plein de décisions, chacune différente.}{Ses milliers d'unités avancent au même pas : un if par élément les fait attendre.}
+  \faux{Un petit calcul, répété avec un aller-retour vers la mémoire centrale à chaque fois.}{Le transfert coûterait plus que le calcul.}
+  \faux{Un calcul où chaque étape attend le résultat de la précédente.}{Rien à faire en même temps : un seul cœur rapide va mieux.}
+\end{exercice}
+\begin{exercice}{serv-reprise}{2}{sens}
+  \enonce{Un calcul de trois jours tourne sur un serveur. Quelle précaution compte le plus ?}
+  \juste{Écrire l'état du calcul à intervalles réguliers, pour repartir de là.}
+  \faux{Rester connecté pendant les trois jours.}{C'est à éviter : le calcul doit survivre à la connexion.}
+  \faux{Demander trois jours et dix minutes.}{Une panne au troisième jour ferait tout perdre.}
+  \faux{Lancer deux fois le même calcul.}{Une coupure les arrêterait tous les deux.}
+\end{exercice}
+\begin{exercice}{serv-distance}{2}{phrase}
+  \enonce{Pour se connecter à un serveur sans mot de passe, on utilise une paire de clés. Laquelle va sur le serveur ?}
+  \juste{La clé publique ; la clé privée ne quitte jamais votre poste.}
+  \faux{La clé privée ; la clé publique reste sur votre poste.}{Qui a la clé privée se fait passer pour vous.}
+  \faux{Les deux.}{Même danger : la clé privée ne se copie pas.}
+  \faux{Aucune : le serveur la devine.}{Il doit connaître la clé publique d'avance pour vous reconnaître.}
+\end{exercice}
+
+% ---------- niveau 3
+\begin{exercice}{par-amdahl}{3}{trou}
+  \enonce{Sur $16$ cœurs, un programme ne va que $4$ fois plus vite. Sa part séquentielle, d'après Amdahl.}
+  \formule{1-p=\trou}
+  \juste{20\,\%}
+  \faux{25\,\%}{C'est l'efficacité, $\frac{4}{16}$. Avec $25\,\%$ de séquentiel, on ferait $3{,}4$.}
+  \faux{6\,\%}{Avec $6\,\%$, on ferait $8{,}4$.}
+  \faux{75\,\%}{Avec $75\,\%$ de séquentiel, on ne ferait que $1{,}3$.}
+\end{exercice}
+\begin{exercice}{par-decouper}{3}{sens}
+  \enonce{Un cube de mailles est partagé entre $64$ machines. Pourquoi préférer $64$ petits cubes à $64$ tranches ?}
+  \juste{Leurs surfaces en contact sont plus petites : moins de données à échanger.}
+  \faux{Ils contiennent moins de mailles.}{Autant : le volume est le même.}
+  \faux{Chacun a moins de voisins.}{Il en a davantage, jusqu'à six par les faces, contre deux.}
+  \faux{Les tranches ne permettent pas de calculer les bords.}{Elles le permettent ; elles ont seulement de plus grandes faces.}
+\end{exercice}
+\begin{exercice}{par-memoires}{3}{sens}
+  \enonce{Deux fils écrivent dans deux variables différentes, voisines en mémoire, et se ralentissent l'un l'autre. Pourquoi ?}
+  \juste{Elles sont dans la même ligne de cache, que les cœurs se reprennent sans cesse.}
+  \faux{Ils attendent un verrou.}{Il n'y en a pas : les variables sont différentes.}
+  \faux{La mémoire vive ne sert qu'un cœur à la fois.}{Elle en sert plusieurs ; et ces variables sont dans le cache.}
+  \faux{Le système les fait tourner sur le même cœur.}{Il les répartit ; sur le même cœur, ce faux partage disparaîtrait.}
+\end{exercice}
+\begin{exercice}{serv-conteneur}{3}{phrase}
+  \enonce{Que garde un conteneur, pour refaire un calcul ailleurs ?}
+  \juste{Le programme et ses bibliothèques, dans leurs versions exactes.}
+  \faux{Le processeur.}{Une instruction absente du nouveau processeur arrête le programme.}
+  \faux{Le noyau du système d'exploitation.}{Il emprunte celui de la machine : c'est ce qui le distingue d'une machine virtuelle.}
+  \faux{Les données, toujours.}{On les monte à part ; dans l'image, elles l'alourdissent et se figent.}
+\end{exercice}

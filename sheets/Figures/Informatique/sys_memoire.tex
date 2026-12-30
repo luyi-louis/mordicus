@@ -1,0 +1,16 @@
+% Plus près du processeur : plus rapide et plus petit
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-computing-sheets.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=white] (-1.35,0.00) -- (1.35,0.00) -- (1.90,-0.72) -- (-1.90,-0.72) -- cycle; \node[font=\small] at (0,-0.36) {Registres};
+  \node[left, font=\footnotesize] at (-4.4,-0.36) {$0{,}3$ ns}; \node[right, font=\footnotesize] at (4.4,-0.36) {$1$ ko};
+  \draw[thick, fill=dzMatiere] (-1.90,-0.72) -- (1.90,-0.72) -- (2.45,-1.44) -- (-2.45,-1.44) -- cycle; \node[font=\small] at (0,-1.08) {Cache L1, L2};
+  \node[left, font=\footnotesize] at (-4.4,-1.08) {$1$ à $4$ ns}; \node[right, font=\footnotesize] at (4.4,-1.08) {$1$ Mo};
+  \draw[thick, fill=white] (-2.45,-1.44) -- (2.45,-1.44) -- (3.00,-2.16) -- (-3.00,-2.16) -- cycle; \node[font=\small] at (0,-1.80) {Cache L3};
+  \node[left, font=\footnotesize] at (-4.4,-1.80) {$20$ ns}; \node[right, font=\footnotesize] at (4.4,-1.80) {$30$ Mo};
+  \draw[thick, fill=dzMatiere] (-3.00,-2.16) -- (3.00,-2.16) -- (3.55,-2.88) -- (-3.55,-2.88) -- cycle; \node[font=\small] at (0,-2.52) {Mémoire vive};
+  \node[left, font=\footnotesize] at (-4.4,-2.52) {$100$ ns}; \node[right, font=\footnotesize] at (4.4,-2.52) {$16$ Go};
+  \draw[thick, fill=white] (-3.55,-2.88) -- (3.55,-2.88) -- (4.10,-3.60) -- (-4.10,-3.60) -- cycle; \node[font=\small] at (0,-3.24) {Disque SSD};
+  \node[left, font=\footnotesize] at (-4.4,-3.24) {$100\ \mu$s}; \node[right, font=\footnotesize] at (4.4,-3.24) {$1$ To};
+  \node[left, font=\footnotesize\bfseries] at (-4.4,.3) {accès}; \node[right, font=\footnotesize\bfseries] at (4.4,.3) {taille};
+\end{tikzpicture}

@@ -1,0 +1,157 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (section Informatique orientée calcul). Règles : docs/consignes-formulaires.md
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Algorithmes et données}{Algorithmes et complexité}
+
+\Rubrique{Compter les opérations}
+
+\begin{fiche}{algo-ordres}{Temps de calcul selon la complexité}
+  \nature{formule}
+  \texte{À un milliard d'opérations par seconde :}
+  \formule{\begin{array}{c|ccc}&n=10^3&n=10^6&n=10^9\\ \hline \log_2n&10\ \mathrm{ns}&20\ \mathrm{ns}&30\ \mathrm{ns}\\ n&1\ \mu\mathrm s&1\ \mathrm{ms}&1\ \mathrm s\\ n\log_2n&10\ \mu\mathrm s&20\ \mathrm{ms}&30\ \mathrm s\\ n^2&1\ \mathrm{ms}&17\ \mathrm{min}&32\ \text{ans}\\ n^3&1\ \mathrm s&32\ \text{ans}&3\cdot10^{10}\ \text{ans}\end{array}}
+  \texte{$2^n$ : $n=30$, une seconde ; $n=60$, trente-six ans. Un ordinateur mille fois plus rapide ne gagne que dix éléments.}
+  \dessin{Informatique/algo_croissances}
+  \voir{algo-grand-o, num-cout-systemes}
+  \motscles{temps de calcul, ordre de grandeur, quadratique, cubique, exponentiel}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{algo-maitre}{Diviser pour régner}
+  \nature{formule}
+  \niveau{L2}
+  \formule{T(n)=a\,T\left(\frac nb\right)+O(n^{d})}
+  \colonnes{Cas}{Coût}{Exemple}
+  \ligne{Le découpage domine}{a<b^d}{O(n^d)}{}
+  \ligne{Équilibre}{a=b^d}{O(n^d\log n)}{tri fusion, FFT : $a=b=2$, $d=1$}
+  \ligne{Les morceaux dominent}{a>b^d}{O(n^{\log_ba})}{Karatsuba : $a=3$, $b=2$, $n^{1{,}58}$}
+  \avec{$a$ sous-problèmes, chacun $b$ fois plus petit ; $n^d$ : couper et recoller.}
+  \dessin{Informatique/algo_diviser}
+  \voir{algo-tris, fourier-discrete, algo-recursivite}
+  \motscles{théorème maître, récurrence, Karatsuba, Strassen, tri fusion}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-sommes-boucles}{Compter les tours de boucle}
+  \nature{formule}
+  \colonnes{Boucles}{Nombre de tours}{Ordre}
+  \ligne{Deux boucles de 1 à n}{}{n^2}{$O(n^2)$}
+  \ligne{La seconde s'arrête à la première}{}{\sum_{i=1}^{n}i=\frac{n(n+1)}{2}}{$O(n^2)$, moitié moins}
+  \ligne{On divise par deux à chaque tour}{}{\lfloor\log_2n\rfloor+1}{$O(\log n)$}
+  \ligne{Pas de i dans une boucle sur i}{}{\sum_{i=1}^{n}\frac ni\approx n\ln n}{$O(n\log n)$ : collectionneur ; sur les seuls $i$ premiers, le crible : $n\ln\ln n$}
+  \voir{algo-grand-o, suite-sommes, serie-equivalents-sommes}
+  \motscles{boucle imbriquée, comptage, somme, itérations}
+  \ajout
+\end{fiche}
+
+\Rubrique{Trier, chercher, ranger}
+
+\begin{fiche}{algo-tris}{Tris}
+  \nature{formule}
+  \colonnes{Tri}{Moyen, puis pire}{Mémoire, remarque}
+  \ligne{Insertion}{}{n^2\qquad n^2}{sur place ; $n$ si déjà presque trié}
+  \ligne{Fusion}{}{n\log n\qquad n\log n}{$n$ de plus ; stable}
+  \ligne{Rapide}{}{n\log n\qquad n^2}{sur place ; pire cas évité en tirant le pivot au sort}
+  \ligne{Par tas}{}{n\log n\qquad n\log n}{sur place ; pas stable}
+  \ligne{Par comptage}{}{n+k\qquad n+k}{entiers de $0$ à $k$ seulement}
+  \texte{Par comparaisons, aucun tri ne fait mieux que $\log_2(n!)\approx n\log_2n$. Stable : deux éléments égaux gardent leur ordre.}
+  \voir{algo-maitre, suite-stirling, algo-recherche}
+  \motscles{tri fusion, tri rapide, quicksort, tri par insertion, tas, stable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-structures}{Structures de données}
+  \nature{formule}
+  \colonnes{Structure}{Accès, puis recherche}{Ajout, usage}
+  \ligne{Tableau}{}{O(1)\qquad O(n)}{à la fin : $O(1)$ en moyenne ; calcul}
+  \ligne{Tableau trié}{}{O(1)\qquad O(\log n)}{$O(n)$ : tout décaler}
+  \ligne{Liste chaînée}{}{O(n)\qquad O(n)}{$O(1)$ là où l'on est}
+  \ligne{Table de hachage}{}{-\qquad O(1)}{$O(1)$ en moyenne ; pas d'ordre}
+  \ligne{Arbre équilibré}{}{O(\log n)\qquad O(\log n)}{$O(\log n)$ ; garde l'ordre}
+  \ligne{Tas}{}{\text{le plus petit : }O(1)}{$O(\log n)$ ; file de priorité}
+  \texte{Pour calculer, le tableau gagne presque toujours : ses cases se suivent en mémoire.}
+  \voir{sys-memoire, algo-recherche, algo-graphes}
+  \motscles{tableau, liste, dictionnaire, hachage, arbre binaire, tas, pile, file}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-recherche}{Recherche dichotomique}
+  \nature{formule}
+  \formule{\text{au plus }\lfloor\log_2n\rfloor+1\text{ comparaisons}}
+  \texte{Comparer au milieu, garder la bonne moitié. Un million d'éléments : vingt comparaisons.}
+  \condition{données triées. Trier coûte $n\log n$ : rentable dès que l'on cherche plus de $\log n$ fois, environ.}
+  \voir{continuite-dichotomie, algo-structures, algo-tris}
+  \motscles{dichotomie, binary search, logarithme, annuaire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Ordre et vocabulaire}
+
+\begin{fiche}{algo-grand-o}{Complexité, notation $O$}
+  \nature{définition}
+  \formule{T(n)=O(f(n))\iff\exists\,C,\,n_0,\ \forall n\geq n_0,\ T(n)\leq C\,f(n)}
+  \texte{Un majorant, à une constante près, pour $n$ grand : $O(n^2)$ dit comment le temps croît, pas combien il vaut. $\Theta$ : majorant et minorant du même ordre.}
+  \texte{Préciser le cas : le pire, le moyen, ou le meilleur. Pour $n$ petit, la constante l'emporte : un tri par insertion bat un tri fusion sur vingt éléments.}
+  \condition{$T$ positive.}
+  \voir{algo-ordres, comparaison-definition}
+  \motscles{grand O, Landau, complexité asymptotique, pire cas, thêta}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-np}{P, NP, NP-complet}
+  \nature{définition}
+  \niveau{L3}
+  \texte{\textbf{P} : résolu en un temps polynomial. \textbf{NP} : une réponse proposée se vérifie en un temps polynomial. \textbf{NP-complet} : dans NP, et au moins aussi difficile que tous les autres.}
+  \texte{NP ne veut pas dire « non polynomial » : tout problème de P est dans NP. Savoir si P et NP sont égaux est une question ouverte.}
+  \texte{Exemples NP-complets : existe-t-il une tournée plus courte que $L$, un sac à dos d'au moins telle valeur, un coloriage d'un graphe avec trois couleurs ? En pratique : approcher, ou viser les cas particuliers.}
+  \voir{algo-ordres, algo-glouton}
+  \motscles{P = NP, voyageur de commerce, sac à dos, réduction, difficile}
+  \ajout
+\end{fiche}
+
+\Rubrique{Façons de faire}
+
+\begin{fiche}{algo-recursivite}{Récursivité}
+  \nature{méthode}
+  \texte{Une fonction qui s'appelle sur un cas plus petit, et un cas de base où elle s'arrête. Chaque appel en attente prend de la place dans la pile : trop profond, le programme s'arrête.}
+  \texte{Piège : recalculer. Fibonacci, tel qu'on l'écrit, demande un nombre d'appels qui croît comme $\varphi^n$, $\varphi\approx1{,}62$ ; en gardant les résultats, $n$.}
+  \voir{algo-programmation-dynamique, algo-maitre, suite-fibonacci}
+  \motscles{récursif, pile d'appels, cas de base, mémoïsation, Fibonacci}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-programmation-dynamique}{Programmation dynamique}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Deux conditions : la meilleure solution contient les meilleures solutions de ses parties, et ces parties reviennent souvent. Les ranger dans un tableau, de la plus petite à la plus grande.}
+  \texte{Sac à dos, $m_i(c)$ meilleure valeur avec les $i$ premiers objets et une capacité $c$ :}
+  \formule{m_i(c)=\max\bigl(m_{i-1}(c),\ v_i+m_{i-1}(c-p_i)\bigr)}
+  \avec{$v_i$ valeur et $p_i\leq c$ poids de l'objet $i$. Coût : $n\times$ capacité.}
+  \voir{algo-recursivite, algo-glouton}
+  \motscles{Bellman, sous-problèmes, sac à dos, plus court chemin, tableau}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-glouton}{Algorithme glouton}
+  \nature{méthode}
+  \niveau{L2}
+  \texte{Prendre à chaque étape ce qui paraît le mieux, sans revenir en arrière. Rapide ; juste seulement si on l'a prouvé.}
+  \texte{Rendre la monnaie en pièces $1$, $2$, $5$, $10$ : juste. En pièces $1$, $3$, $4$, pour $6$ : le glouton donne $4+1+1$, il fallait $3+3$.}
+  \dessin{Informatique/algo_monnaie}
+  \voir{algo-programmation-dynamique, algo-graphes}
+  \motscles{greedy, heuristique, rendu de monnaie, optimum local, Huffman}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{algo-graphes}{Parcourir un graphe}
+  \nature{méthode}
+  \niveau{L2}
+  \colonnes{Algorithme}{Coût}{Ce qu'il donne}
+  \ligne{En largeur (file)}{}{O(s+a)}{le moins d'arêtes possible}
+  \ligne{En profondeur (pile)}{}{O(s+a)}{cycles, composantes, ordre des tâches}
+  \ligne{Dijkstra (tas)}{}{O\bigl((s+a)\log s\bigr)}{plus court chemin, longueurs positives}
+  \ligne{Bellman-Ford}{}{O(s\,a)}{longueurs négatives permises ; détecte un cycle négatif}
+  \ligne{Kruskal}{}{O(a\log a)}{arbre couvrant le moins long}
+  \avec{$s$ sommets, $a$ arêtes.}
+  \voir{algo-structures, algo-glouton}
+  \motscles{Dijkstra, BFS, DFS, plus court chemin, arbre couvrant}
+  \ajout
+\end{fiche}

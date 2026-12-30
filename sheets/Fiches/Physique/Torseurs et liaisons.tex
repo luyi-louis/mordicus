@@ -4,7 +4,7 @@
 
 \Rubrique{Calcul sur les torseurs}
 
-\begin{fiche}{torseur-colonnes}{Torseur en colonnes}
+\begin{fiche}[cote]{torseur-colonnes}{Torseur en colonnes}
   \nature{formule}
   \formule{[\mathcal T]=\begin{bmatrix}X&L\\ Y&M\\ Z&N\end{bmatrix}_{(A\,;x,y,z)}}
   \texte{À gauche la résultante $\vv R$, à droite le moment en $A$, $\vv{\mathcal M_A}$, dans la base écrite en indice.}
@@ -32,7 +32,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{torseur-quatre}{Les quatre torseurs de la mécanique}
+\begin{fiche}[cote]{torseur-quatre}{Les quatre torseurs de la mécanique}
   \nature{formule}
   \colonnes{Torseur}{Résultante}{Moment en $A$}
   \ligne{Actions mécaniques}{}{\vv R=\sum_i\vv{F_i}}{$\vv{\mathcal M_A}=\sum_i\vv{AP_i}\wedge\vv{F_i}$}
@@ -47,7 +47,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{torseur-axe-central}{Axe central et pas}
+\begin{fiche}[cote]{torseur-axe-central}{Axe central et pas}
   \nature{formule}
   \texte{L'axe central est la droite où le moment est parallèle à $\vv R$ ; il y est aussi le plus petit.}
   \colonnes{Grandeur}{Expression}{Remarque}
@@ -62,7 +62,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{torseur-actions-usuelles}{Torseurs des actions usuelles}
+\begin{fiche}[cote]{torseur-actions-usuelles}{Torseurs des actions usuelles}
   \nature{formule}
   \colonnes{Action}{Résultante}{Moment nul en}
   \ligne{Poids}{}{m\,\vv g}{$G$}
@@ -120,7 +120,7 @@
 
 \Rubrique{Liaisons usuelles}
 
-\begin{fiche}{liaison-usuelles}{Liaisons usuelles, vue d'ensemble}
+\begin{fiche}[cote]{liaison-usuelles}{Liaisons usuelles, vue d'ensemble}
   \nature{formule}
   \colonnes{Liaison du solide 2 avec le solide 1}{Libertés}{Inconnues d'action}
   \ligne{Encastrement}{}{0}{6 : $X,Y,Z,L,M,N$}
@@ -142,7 +142,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{liaison-une-liberte}{Torseurs : pivot, glissière, hélicoïdale}
+\begin{fiche}[cote]{liaison-une-liberte}{Torseurs : pivot, glissière, hélicoïdale}
   \nature{formule}
   \colonnes{Liaison}{Cinématique $[\mathcal V_{2/1}]$}{Actions $[\mathcal T_{1\to2}]$}
   \ligne{Encastrement}{}{\begin{bmatrix}0&0\\0&0\\0&0\end{bmatrix}}{$\begin{bmatrix}X&L\\ Y&M\\ Z&N\end{bmatrix}$}
@@ -157,7 +157,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{liaison-deux-trois}{Torseurs : pivot glissant, rotule, appui plan}
+\begin{fiche}[cote]{liaison-deux-trois}{Torseurs : pivot glissant, rotule, appui plan}
   \nature{formule}
   \colonnes{Liaison}{Cinématique $[\mathcal V_{2/1}]$}{Actions $[\mathcal T_{1\to2}]$}
   \ligne{Pivot glissant, axe $x$}{}{\begin{bmatrix}\omega_x&v_x\\0&0\\0&0\end{bmatrix}}{$\begin{bmatrix}0&0\\ Y&M\\ Z&N\end{bmatrix}$}
@@ -172,7 +172,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{liaison-quatre-cinq}{Torseurs : linéaires et ponctuelle}
+\begin{fiche}[cote]{liaison-quatre-cinq}{Torseurs : linéaires et ponctuelle}
   \nature{formule}
   \colonnes{Liaison}{Cinématique $[\mathcal V_{2/1}]$}{Actions $[\mathcal T_{1\to2}]$}
   \ligne{Linéaire annulaire, axe $x$}{}{\begin{bmatrix}\omega_x&v_x\\ \omega_y&0\\ \omega_z&0\end{bmatrix}}{$\begin{bmatrix}0&0\\ Y&0\\ Z&0\end{bmatrix}$}
@@ -186,7 +186,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{liaison-serie-parallele}{Liaisons en série, en parallèle}
+\begin{fiche}[cote]{liaison-serie-parallele}{Liaisons en série, en parallèle}
   \nature{formule}
   \colonnes{Liaison équivalente}{En série}{En parallèle}
   \ligne{Cinématique}{}{[\mathcal V]=\sum_i[\mathcal V_i]}{$[\mathcal V]=[\mathcal V_1]=[\mathcal V_2]=\cdots$}
@@ -202,7 +202,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{liaison-hyperstatisme}{Mobilité et hyperstatisme}
+\begin{fiche}[cote]{liaison-hyperstatisme}{Mobilité et hyperstatisme}
   \nature{formule}
   \colonnes{Grandeur}{Par la cinématique}{Par la statique}
   \ligne{Équations}{}{6\,\gamma,\quad\gamma=\ell-s+1}{$6\,(s-1)$}
@@ -218,7 +218,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{liaison-cas-types}{Isostatique ou hyperstatique, cas types}
+\begin{fiche}[cote]{liaison-cas-types}{Isostatique ou hyperstatique, cas types}
   \nature{formule}
   \colonnes{Montage}{Mobilité, hyperstatisme}{Calcul}
   \ligne{Tabouret à trois pieds}{}{m=3\quad h=0}{$3-6+3$}
@@ -280,7 +280,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{mecanisme-train-epicycloidal}{Train épicycloïdal, formule de Willis}
+\begin{fiche}[cote]{mecanisme-train-epicycloidal}{Train épicycloïdal, formule de Willis}
   \nature{formule}
   \texte{Vu du porte-satellites, c'est un train ordinaire :}
   \formule{\frac{\omega_3-\omega_{ps}}{\omega_1-\omega_{ps}}=-\frac{Z_1}{Z_3}}
