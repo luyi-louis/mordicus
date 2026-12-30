@@ -4,27 +4,38 @@ package fr.labtools.formulaire
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ContentValues
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.print.PageRange
 import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
 import android.print.PrintManager
+import android.provider.MediaStore
 import android.view.View
 import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.view.WindowManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
 import java.io.ByteArrayInputStream
+import java.io.File
 import java.io.IOException
+import kotlin.concurrent.thread
 
 private const val ORIGIN = "https://formulaire.invalid/"
 
@@ -33,6 +44,7 @@ open class MainActivity : Activity() {
     private lateinit var page: WebView
     private lateinit var frame: FrameLayout
     private var paper = Color.WHITE
+    private var shownWide: Boolean? = null
 
     @SuppressLint("SetJavaScriptEnabled") // Only the packaged page runs, without any bridge to the native side.
     override fun onCreate(state: Bundle?) {
@@ -69,7 +81,47 @@ open class MainActivity : Activity() {
 
     /** The page tells its theme through its title. */
     protected open inner class Bars : WebChromeClient() {
-        override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) paintBars(title.endsWith("dark")) }
+        override fun onReceivedTitle(view: WebView, title: String) { if ('|' in title) { paintBars(title.endsWith("dark")); alone(if ("|wide|" in title) true else if ("|tall|" in title) false else null) } }
+    }
+
+    /** A picture alone on the screen: no bars, and the phone turned on its side for a wide one, whatever its lock says. Null: back to the page. */
+    private fun alone(wide: Boolean?) {
+        if (wide == shownWide) return
+        shownWide = wide
+        requestedOrientation = if (wide == true) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        if (Build.VERSION.SDK_INT >= 30) window.insetsController?.run {
+            systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (wide != null) hide(WindowInsets.Type.systemBars()) else show(WindowInsets.Type.systemBars())
+        }
+        if (Build.VERSION.SDK_INT >= 28) window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = if (wide != null) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT }
+        if (wide != null) { frame.setBackgroundColor(Color.BLACK); page.setBackgroundColor(Color.BLACK) }
+    }
+
+    /** One of the packaged pictures, whole, into the phone's own (Pictures/Mordicus), in PNG so that every other application reads it. Before Android 10 that folder asks for a permission: the application's own folder instead. */
+    private fun keep(name: String) {
+        if (!PICTURE.matches(name)) return
+        thread {
+            val said = try { val picture = BitmapFactory.decodeStream(assets.open("content/pictures/$name.webp")) ?: throw IOException(name); keep(picture, "mordicus-${name.substringAfterLast('/')}.png") } catch (_: IOException) { null } catch (_: IllegalStateException) { null } catch (_: SecurityException) { null }
+            runOnUiThread { Toast.makeText(this, if (said == null) "Image non enregistrée" else "Enregistrée : $said", Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    private fun keep(picture: Bitmap, name: String): String {
+        if (Build.VERSION.SDK_INT < 29) {
+            val file = File(getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: throw IOException("no folder"), name)
+            file.outputStream().use { if (!picture.compress(Bitmap.CompressFormat.PNG, 100, it)) throw IOException(name) }
+            return file.path
+        }
+        val row = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Mordicus"); put(MediaStore.Images.Media.IS_PENDING, 1)
+        }
+        val at = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, row) ?: throw IOException("refused")
+        try {
+            contentResolver.openOutputStream(at).use { if (it == null || !picture.compress(Bitmap.CompressFormat.PNG, 100, it)) throw IOException(name) }
+            contentResolver.update(at, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+        } catch (e: IOException) { contentResolver.delete(at, null, null); throw e } // half a picture is not left behind
+        return "Images/Mordicus"
     }
 
     override fun onSaveInstanceState(state: Bundle) { super.onSaveInstanceState(state); page.saveState(state) }
@@ -117,6 +169,7 @@ open class MainActivity : Activity() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url.toString()
             if (url == ORIGIN + "print") { if (request.hasGesture()) print(); return true }
+            if (url.startsWith(ORIGIN + "save/")) { if (request.hasGesture()) keep(url.removePrefix(ORIGIN + "save/").removeSuffix(".png")); return true }
             if (url.startsWith(ORIGIN)) return false
             if ((url == PROJECT || url in BOOKS || url in OTHERS || SOURCES.any(url::startsWith)) && request.hasGesture()) try {
                 startActivity(Intent(Intent.ACTION_VIEW, request.url))
@@ -128,8 +181,9 @@ open class MainActivity : Activity() {
     private companion object {
         const val PROJECT = "https://github.com/luyi-louis/mordicus"
         val BOOKS = setOf("Mordicus.pdf", "Confessions-d-un-taupin.pdf").map { "$PROJECT/releases/latest/download/$it" } // GitHub leads them to the latest version: every release carries both files under these names
-        val OTHERS = setOf("lab-in-pocket", "conduite-agentique", "fibre-simulators", "literature-search", "observatoire", "tikz-drawing-bank").map { "https://github.com/luyi-louis/$it" } // the list of the settings, OTHERS in app.js
+        val OTHERS = setOf("lab-in-pocket", "conduite-agentique", "fibre-simulators", "literature-search", "observatoire", "art-in-pocket", "tikz-drawing-bank").map { "https://github.com/luyi-louis/$it" } // the list of the settings, OTHERS in app.js
         val SOURCES = listOf("https://doi.org/", "https://creativecommons.org/") // the pictures of the day: the publication, the licence
+        val PICTURE = Regex("(grand/)?[a-z0-9-]{1,80}")
         val TYPES = mapOf("html" to "text/html", "js" to "text/javascript", "css" to "text/css", "woff2" to "font/woff2", "webp" to "image/webp")
     }
 }
