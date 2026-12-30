@@ -1,0 +1,15 @@
+% Deux axes où projeter deux classes : la composante principale suit l'étalement, l'analyse discriminante sépare les classes ; nuages fabriqués
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=8.1, ymin=0, ymax=5, xtick={0,2,4,6,8}, ytick={0,1,2,3,4,5}, minor x tick num=3, minor y tick num=1, xlabel={Variable $x_1$}, ylabel={Variable $x_2$}]
+    \addplot[only marks, mark=o, mark size=1.7pt, black] coordinates {(2.52,1.28) (5.18,2.56) (2.33,1.37) (4.73,1.81) (2.33,1.82) (4.94,2.12) (6.04,2.33) (3.84,1.99) (7.18,3.2) (2.88,1.96) (4.14,1.95) (3.56,1.81) (4.42,1.85) (5.4,2.38) (2.2,1.37) (2.16,1.29) (3.05,1.53) (8.12,3.45) (4.89,2.75) (3.72,1.61) (3.93,1.79) (4.01,2.32) (4.61,2.46) (6.28,2.95) (4.86,2.26)};
+    \addplot[only marks, mark=square*, mark size=1.7pt, dzUn] coordinates {(5.12,3.97) (5.23,3.84) (5.65,3.72) (4.08,3.66) (5.02,3.55) (6.01,4.21) (4.75,3.44) (4.38,3.41) (4.16,3.62) (2.68,3.02) (4.92,3.13) (5.35,3.45) (5.06,3.48) (4.32,3.19) (6.18,4.25) (3.37,2.41) (4.42,3.15) (4.96,4.11) (7.25,3.88) (4.31,3.19) (4.05,3.69) (3.9,3.18)};
+    \draw[->, very thick, dzDeux] (axis cs:0.6,1.4) -- (axis cs:7.2,3.83); \node[font=\footnotesize, fill=white, inner sep=1pt, anchor=north west] at (axis cs:0.15,1.05) {composante 1};
+    \draw[->, very thick, dzTrois] (axis cs:4.5,0.6) -- (axis cs:3.1,4.6); \node[font=\footnotesize, fill=white, inner sep=1pt, anchor=east] at (axis cs:2.95,4.5) {discriminante};
+  \end{axis}
+\end{tikzpicture}

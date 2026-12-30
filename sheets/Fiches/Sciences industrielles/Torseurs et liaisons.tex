@@ -1,6 +1,6 @@
 % Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
-\Formulaire{Physique}{Mécanique}{Torseurs et liaisons}
+\Formulaire{Sciences industrielles}{Mécanismes}{Torseurs et liaisons}
 
 \Rubrique{Calcul sur les torseurs}
 
@@ -49,6 +49,7 @@
 
 \begin{fiche}[cote]{torseur-axe-central}{Axe central et pas}
   \nature{formule}
+  \niveau{L2}
   \texte{L'axe central est la droite où le moment est parallèle à $\vv R$ ; il y est aussi le plus petit.}
   \colonnes{Grandeur}{Expression}{Remarque}
   \ligne{Où est l'axe}{}{\vv{AH}=\frac{\vv R\wedge\vv{\mathcal M_A}}{R^2}}{$H$ projeté de $A$ sur l'axe}
@@ -82,6 +83,7 @@
 
 \begin{fiche}{torseur-composition}{Composition des torseurs cinématiques}
   \nature{formule}
+  \niveau{L2}
   \formule{[\mathcal V_{n/0}]=\sum_{i=1}^{n}[\mathcal V_{i/i-1}]}
   \texte{Trois solides : $[\mathcal V_{2/0}]=[\mathcal V_{2/1}]+[\mathcal V_{1/0}]$. Échange : $[\mathcal V_{1/2}]=-[\mathcal V_{2/1}]$. Chaîne fermée : la somme est nulle.}
   \texte{Bras à deux pivots, $\theta_2$ compté depuis le premier bras :}
@@ -95,6 +97,7 @@
 
 \begin{fiche}{torseur-invariants}{Invariants d'un torseur}
   \nature{propriété}
+  \niveau{L2}
   \texte{Ne dépendent pas du point $A$ :}
   \colonnes{Invariant}{Expression}{Vitesses d'un solide}
   \ligne{Résultante}{}{\vv R}{$\vv\omega$}
@@ -109,6 +112,7 @@
 
 \begin{fiche}[large]{torseur-nature}{Nature d'un torseur}
   \nature{propriété}
+  \niveau{L2}
   \texte{Deux tests, en un seul point :}
   \formule{\begin{array}{c|c|l|l}\vv R&\vv R\cdot\vv{\mathcal M_A}&\text{Nature}&\text{Exemples}\\ \hline \text{nulle}&0&\text{nul, si }\vv{\mathcal M_A}=\vv 0&\text{équilibre}\\ \text{nulle}&0&\text{couple, si }\vv{\mathcal M_A}\neq\vv 0&\text{moteur ; translation}\\ \text{non nulle}&0&\text{glisseur}&\text{poids ; rotation}\\ \text{non nulle}&\neq0&\text{quelconque}&\text{perceuse ; vissage}\end{array}}
   \texte{Tout torseur est la somme d'un glisseur d'axe passant par $A$, de résultante $\vv R$, et d'un couple $\vv{\mathcal M_A}$ : on déplace une force à condition d'ajouter un couple. Forces coplanaires : un glisseur ou un couple, jamais plus.}
@@ -118,7 +122,24 @@
   \ajout
 \end{fiche}
 
-\Rubrique{Liaisons usuelles}
+\Rubrique{Contacts et liaisons usuelles}
+
+\begin{fiche}{liaison-contacts}{Du contact à la liaison}
+  \nature{formule}
+  \colonnes{Surfaces}{Contact, puis liaison}{Forces transmises}
+  \ligne{Sphère sur plan}{}{\text{un point}\qquad\text{ponctuelle}}{$1$}
+  \ligne{Cylindre sur plan}{}{\text{un segment}\qquad\text{linéaire rectiligne}}{$2$}
+  \ligne{Sphère dans cylindre}{}{\text{un cercle}\qquad\text{linéaire annulaire}}{$2$}
+  \ligne{Plan sur plan}{}{\text{un plan}\qquad\text{appui plan}}{$3$}
+  \ligne{Sphère dans sphère}{}{\text{une sphère}\qquad\text{rotule}}{$3$}
+  \ligne{Cylindre dans cylindre}{}{\text{un cylindre}\qquad\text{pivot glissant}}{$4$}
+  \texte{Une liaison se reconnaît à la forme du contact, pas au nom de la pièce. Un cylindre court dans un alésage, longueur sous la moitié du diamètre à peu près, laisse basculer : linéaire annulaire. Long, au-delà d'une fois et demie : pivot glissant.}
+  \texte{Un pivot se construit avec deux contacts : un cylindre long et un arrêt, ou deux roulements.}
+  \dessin{SI/contacts}
+  \voir{liaison-usuelles, liaison-serie-parallele}
+  \motscles{contact ponctuel, linéique, surfacique, portée courte, portée longue}
+  \ajout
+\end{fiche}
 
 \begin{fiche}{liaison-usuelles}{Liaisons usuelles, vue d'ensemble}
   \nature{formule}
@@ -188,6 +209,7 @@
 
 \begin{fiche}[cote]{liaison-serie-parallele}{Liaisons en série, en parallèle}
   \nature{formule}
+  \niveau{L2}
   \colonnes{Liaison équivalente}{En série}{En parallèle}
   \ligne{Cinématique}{}{[\mathcal V]=\sum_i[\mathcal V_i]}{$[\mathcal V]=[\mathcal V_1]=[\mathcal V_2]=\cdots$}
   \ligne{Actions}{}{[\mathcal T]=[\mathcal T_1]=[\mathcal T_2]=\cdots}{$[\mathcal T]=\sum_i[\mathcal T_i]$}
@@ -204,6 +226,7 @@
 
 \begin{fiche}[cote]{liaison-hyperstatisme}{Mobilité et hyperstatisme}
   \nature{formule}
+  \niveau{L2}
   \colonnes{Grandeur}{Par la cinématique}{Par la statique}
   \ligne{Équations}{}{6\,\gamma,\quad\gamma=\ell-s+1}{$6\,(s-1)$}
   \ligne{Inconnues}{}{I_c=\sum_{i=1}^{\ell}c_i}{$I_s=\sum_{i=1}^{\ell}n_i$}
@@ -220,6 +243,7 @@
 
 \begin{fiche}[cote]{liaison-cas-types}{Isostatique ou hyperstatique, cas types}
   \nature{formule}
+  \niveau{L2}
   \colonnes{Montage}{Mobilité, hyperstatisme}{Calcul}
   \ligne{Tabouret à trois pieds}{}{m=3\quad h=0}{$3-6+3$}
   \ligne{Table à quatre pieds}{}{m=3\quad h=1}{$4-6+3$ : elle boite}
@@ -254,6 +278,7 @@
 
 \begin{fiche}{mecanisme-bielle-manivelle}{Bielle et manivelle}
   \nature{formule}
+  \niveau{L2}
   \colonnes{Grandeur}{Expression}{}
   \ligne{Position}{}{x=R\cos\theta+\sqrt{L^2-R^2\sin^2\theta}}{}
   \ligne{Vitesse}{}{\dot x=-R\,\omega\sin\theta\left(1+\frac{\lambda\cos\theta}{\sqrt{1-\lambda^2\sin^2\theta}}\right)}{}
@@ -269,6 +294,7 @@
 
 \begin{fiche}{mecanisme-cardan}{Joint de cardan}
   \nature{formule}
+  \niveau{L2}
   \formule{\tan\theta_2=\cos\alpha\,\tan\theta_1}
   \formule{\frac{\omega_2}{\omega_1}=\frac{\cos\alpha}{1-\sin^2\alpha\,\sin^2\theta_1}}
   \texte{Même vitesse en moyenne, mais elle oscille deux fois par tour, entre $\cos\alpha$ et $\frac1{\cos\alpha}$ : de $-13$ à $+15\,\%$ à $30$°.}
@@ -282,6 +308,7 @@
 
 \begin{fiche}[cote]{mecanisme-train-epicycloidal}{Train épicycloïdal, formule de Willis}
   \nature{formule}
+  \niveau{L2}
   \texte{Vu du porte-satellites, c'est un train ordinaire :}
   \formule{\frac{\omega_3-\omega_{ps}}{\omega_1-\omega_{ps}}=-\frac{Z_1}{Z_3}}
   \colonnes{Pièce fixe}{Rapport}{Exemple, 24 et 48 dents}
@@ -309,6 +336,16 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{liaison-schema}{Tracer un schéma cinématique}
+  \nature{méthode}
+  \texte{\textbf{1.} Classes : regrouper les pièces sans mouvement relatif, une couleur par classe. Ressorts, joints et billes ne comptent pas. \textbf{2.} Graphe : un cercle par classe, un arc par liaison, avec son nom, son axe ou sa normale.}
+  \texte{\textbf{3.} Placer les axes et les centres, à leur vraie position relative. \textbf{4.} Poser les symboles, chacun dans les deux couleurs qu'il relie. \textbf{5.} Joindre les symboles d'une même classe par des traits de sa couleur. \textbf{6.} Marquer le bâti, l'entrée, la sortie.}
+  \texte{Un schéma \textbf{minimal} garde une liaison par couple de classes : il dit les mouvements. Un schéma \textbf{d'architecture} garde chaque roulement, chaque appui : c'est lui qu'il faut pour les efforts et l'hyperstatisme.}
+  \voir{liaison-contacts, liaison-usuelles, liaison-hyperstatisme, dessin-lire}
+  \motscles{graphe des liaisons, classe d'équivalence cinématique, schéma d'architecture, bâti}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{liaison-technique-statique}{Résoudre un problème de statique}
   \nature{méthode}
   \texte{1. Tracer le graphe des liaisons. 2. Isoler d'abord les pièces à deux forces : elles donnent une direction. 3. Isoler la pièce qui porte la charge ; écrire le moment là où se croisent deux inconnues.}
@@ -325,6 +362,7 @@
 
 \begin{fiche}{liaison-technique-fermeture}{Loi entrée-sortie par fermeture}
   \nature{méthode}
+  \niveau{L2}
   \texte{\textbf{Géométrie} : écrire que la boucle se referme, projeter, éliminer l'angle qu'on ne veut pas. Bielle et manivelle, $\vv{OA}+\vv{AB}+\vv{BO}=\vv 0$ :}
   \formule{\begin{cases}R\cos\theta+L\cos\beta=x\\ R\sin\theta-L\sin\beta=0\end{cases}}
   \formule{(x-R\cos\theta)^2+R^2\sin^2\theta=L^2}

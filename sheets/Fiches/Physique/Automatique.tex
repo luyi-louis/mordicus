@@ -81,7 +81,8 @@
   \ligne{Impulsion d'aire A}{}{s(t)=\frac{K\,A}{\tau}\,\e^{-t/\tau}}{}
   \condition{repos avant $t=0$, $\tau>0$.}
   \avec{$K$ gain statique ; $\tau$ constante de temps, en s.}
-  \dessin{Physique/auto_premier_ordre}
+  \dessin{Physique/auto_premier_ordre_1}
+  \dessin{Physique/auto_premier_ordre_2}
   \voir{elec-premier-ordre, elec-bode-ordre-1, laplace-table-fractions}
   \motscles{constante de temps, temps de réponse, trainage, réponse indicielle}
   \ajout
@@ -101,7 +102,8 @@
   \ligne{Amortissement mesuré}{}{\xi=\frac{-\ln D_1}{\sqrt{\pi^2+\ln^2D_1}}}{}
   \texte{$\omega_0$ règle la durée, $\xi$ la forme. Expression de $s(t)$ : table de Laplace.}
   \avec{$K$ gain statique ; $\xi=\frac{1}{2Q}$ amortissement, noté aussi $m$ ou $z$ ; $\omega_0$ pulsation propre, en $\mathrm{rad\cdot s^{-1}}$. Dessin : $\xi=0{,}3$ à gauche.}
-  \dessin{Physique/auto_second_ordre}
+  \dessin{Physique/auto_second_ordre_1}
+  \dessin{Physique/auto_second_ordre_2}
   \voir{laplace-table-fractions, elec-lien-si, elec-echelon-rlc, auto-temps-reponse}
   \motscles{dépassement, amortissement, pseudo-période, temps de montée, réponse indicielle}
   \ajout
@@ -126,7 +128,8 @@
   \end{array}}
   \texte{La courbe exacte avance par sauts : chaque fois qu'une oscillation rentre dans la bande. Écart de $\frac3\xi$ : de $-4$ à $+33\ \%$, le pire vers $\xi=0{,}43$ ; de $6\,\xi$ : $9\ \%$ au plus.}
   \avec{résonance : maximum du gain rapporté au gain statique ; $M_\varphi$ : marge de phase de la boucle $\frac{\omega_0^2}{p\,(p+2\xi\omega_0)}$ qui donne ce second ordre.}
-  \dessin{Physique/auto_abaque_5}
+  \dessin{Physique/auto_abaque_5_1}
+  \dessin{Physique/auto_abaque_5_2}
   \voir{auto-second-ordre, auto-marge-amortissement}
   \motscles{abaque, rapidité, dépassement, réglage optimal, surtension}
   \ajout
@@ -559,7 +562,8 @@
   \formule{u(t)=K_p\left[\varepsilon(t)+\frac{1}{T_i}\int_0^t\varepsilon(t')\,\dd t'+T_d\,\frac{\dd\varepsilon}{\dd t}\right]}
   \texte{Proportionnel : le présent. Intégral : le passé. Dérivé : la tendance. Dériver la mesure plutôt que l'écart évite un pic de commande à chaque échelon de consigne. La forme série n'existe que si $T_i\geq4\,T_d$ : deux zéros réels.}
   \avec{$T_i$, $T_d$ en s ; $N$ filtre la dérivée. Dessin : $K_p=1$, $N=10$ ; PD : $T_d=T_i$ ; PID : $T_d=\frac{T_i}{4}$.}
-  \dessin{Physique/auto_correcteurs}
+  \dessin{Physique/auto_correcteurs_1}
+  \dessin{Physique/auto_correcteurs_2}
   \voir{auto-ziegler-nichols, auto-reglages-modele, auto-pid-numerique, auto-compromis}
   \motscles{régulateur, proportionnel intégral dérivé, action intégrale, action dérivée, bande proportionnelle}
   \ajout
@@ -1097,7 +1101,8 @@
   \formule{X=\frac{4\,M}{\pi}\,\abs{H(2\,\jj)}=1{,}27}
   \texte{La simulation donne $1{,}33$ et une période de $3{,}24$ s, au lieu de $3{,}14$. Une hystérésis abaisse le lieu critique : oscillation plus lente et plus ample. Pour $h=0{,}3$, la simulation donne $1{,}94$ et $3{,}93$ s.}
   \condition{$H$ passe-bas, qui arrête les harmoniques ; organe symétrique, sans composante continue.}
-  \dessin{Physique/auto_cycle_limite}
+  \dessin{Physique/auto_cycle_limite_1}
+  \dessin{Physique/auto_cycle_limite_2}
   \voir{auto-gains-equivalents, auto-revers, elec-barkhausen, nonlineaire-van-der-pol}
   \motscles{cycle limite, pompage, lieu critique, fonction descriptive, auto-oscillation}
   \ajout

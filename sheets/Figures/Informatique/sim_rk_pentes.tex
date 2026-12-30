@@ -1,0 +1,17 @@
+% Un pas de Runge-Kutta 4 : quatre pentes, au départ, deux fois au milieu, à l'arrivée ; en trait fin, la solution exacte
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=-0.3, xmax=2, ymin=0.4, ymax=3.2, xtick={0,0.8,1.6}, xticklabels={$t_n$,$t_n+\frac h2$,$t_n+h$}, ytick={1,2,3}, minor x tick num=3, minor y tick num=4, xlabel={Temps}, ylabel={Solution $y$}]
+    \addplot[thin, black] coordinates {(0,0.8) (0.08,0.8987) (0.16,1.001) (0.24,1.106) (0.32,1.213) (0.4,1.319) (0.48,1.423) (0.56,1.526) (0.64,1.624) (0.72,1.718) (0.8,1.807) (0.88,1.89) (0.96,1.967) (1.04,2.039) (1.12,2.104) (1.2,2.165) (1.28,2.22) (1.36,2.272) (1.44,2.32) (1.52,2.366) (1.6,2.411) (1.68,2.455) (1.76,2.5) (1.84,2.546)};
+    \draw[very thick, dzUn] (axis cs:-0.220,0.535) -- (axis cs:0.220,1.065); \fill[dzUn] (axis cs:0.000,0.800) circle (1.8pt); \node[font=\footnotesize, dzUn, anchor=north west] at (axis cs:0.030,0.750) {$k_1$};
+    \draw[very thick, dzDeux] (axis cs:0.580,1.528) -- (axis cs:1.020,1.999); \fill[dzDeux] (axis cs:0.800,1.763) circle (1.8pt); \node[font=\footnotesize, dzDeux, anchor=south east] at (axis cs:0.770,1.863) {$k_2$};
+    \draw[very thick, dzTrois] (axis cs:0.580,1.424) -- (axis cs:1.020,1.888); \fill[dzTrois] (axis cs:0.800,1.656) circle (1.8pt); \node[font=\footnotesize, dzTrois, anchor=north west] at (axis cs:0.840,1.606) {$k_3$};
+    \draw[very thick, dzQuatre] (axis cs:1.380,2.367) -- (axis cs:1.820,2.603); \fill[dzQuatre] (axis cs:1.600,2.485) circle (1.8pt); \node[font=\footnotesize, dzQuatre, anchor=south east] at (axis cs:1.550,2.585) {$k_4$};
+    \addplot[only marks, mark=o, mark size=3pt, thick, black] coordinates {(1.6,2.3963)};
+  \end{axis}
+\end{tikzpicture}

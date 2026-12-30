@@ -1,0 +1,9 @@
+% Mal : fond gris, axes sans nom ni unité, points reliés, zéro loin, légende sur la courbe, relief ; mesures fabriquées
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-graph-method.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[scale only axis, width=5.2cm, height=3.21cm, xmin=-20, xmax=100, ymin=-50, ymax=150, xtick={-20,17,54,91}, ytick={-50,0,50,100,150}, axis background/.style={fill=black!14}, grid=major, major grid style={black!60, line width=0.9pt}, tick label style={font=\tiny}, title={\small Résultats}, title style={yshift=-2mm}]
+    \addplot[line width=2.6pt, dzDeux, mark=*, mark size=2.6pt] coordinates {(0,80.14) (1.5,71.62) (3,59.84) (5,53.6) (7,44.62) (10,36.8) (13,34.66) (17,27.4) (21,24.28) (26,23.42) (32,22.79)};
+    \node[draw, line width=1.4pt, fill=white, font=\scriptsize, anchor=west] at (axis cs:4,58) {Série1};
+  \end{axis}
+\end{tikzpicture}

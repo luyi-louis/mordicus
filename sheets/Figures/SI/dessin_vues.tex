@@ -1,0 +1,12 @@
+% Trois vues d'une équerre percée, méthode du premier dièdre : dessus en dessous, gauche à droite ; symbole de la méthode
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{fort/.style={line width=1.3pt}, cache/.style={line width=0.45pt, dash pattern=on 3.5pt off 1.8pt}, axemixte/.style={line width=0.45pt, dash pattern=on 9pt off 1.8pt on 1.8pt off 1.8pt}}
+  \draw[aide] (0,-0.9) -- (0,0) (3,-0.9) -- (3,0) (3,0) -- (4.4,0) (0.9,2.4) -- (4.4,2.4);
+  \draw[fort] (0,0) -- (3,0) -- (3,0.8) -- (0.9,0.8) -- (0.9,2.4) -- (0,2.4) -- cycle; \draw[cache] (1.7,0) -- (1.7,0.8) (2.2,0) -- (2.2,0.8); \draw[axemixte] (1.95,-0.25) -- (1.95,1.05);
+  \draw[fort] (0,-2.5) rectangle (3,-0.9); \draw[fort] (0.9,-2.5) -- (0.9,-0.9) (1.95,-1.7) circle (0.25); \draw[axemixte] (1.5,-1.7) -- (2.4,-1.7) (1.95,-2.15) -- (1.95,-1.25);
+  \draw[fort] (4.4,0) rectangle (6,2.4); \draw[cache] (4.4,0.8) -- (6,0.8) (4.95,0) -- (4.95,0.8) (5.45,0) -- (5.45,0.8); \draw[axemixte] (5.2,-0.25) -- (5.2,1.05);
+  \node[font=\small] at (1.95,1.6) {face}; \node[font=\small, right] at (0,-2.8) {vue de dessus}; \node[font=\small] at (5.2,2.7) {vue de gauche};
+  \begin{scope}[shift={(4.3,-1.9)}] \draw[fort] (0,-0.2) -- (0,0.2) -- (0.8,0.4) -- (0.8,-0.4) -- cycle; \draw[fort] (1.5,0) circle (0.4) circle (0.2); \draw[axemixte] (-0.2,0) -- (2.05,0) (1.5,-0.55) -- (1.5,0.55); \end{scope}
+\end{tikzpicture}

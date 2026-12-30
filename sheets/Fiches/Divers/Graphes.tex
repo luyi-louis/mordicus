@@ -17,6 +17,40 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{graphe-faire}{À faire, à ne pas faire}
+  \nature{méthode}
+  \colonnes{Point}{À faire}{À ne pas faire}
+  \ligne{Axes}{}{\text{grandeur, unité entre crochets}}{« temps », « Série1 », « a.u. » sans dire lequel}
+  \ligne{Bornes}{}{\text{les mesures remplissent le cadre}}{une courbe tassée dans un coin}
+  \ligne{Graduations}{}{\text{rondes, cinq ou six}}{$17$, $54$, $91$}
+  \ligne{Mesures}{}{\text{des points et leurs barres}}{une ligne brisée de l'un à l'autre}
+  \ligne{Fond}{}{\text{blanc}}{gris, dégradé, relief, ombre}
+  \ligne{Cadre}{}{\text{un rectangle, même taille partout}}{un carré minuscule, un graphe étiré}
+  \ligne{Titre}{}{\text{les deux grandeurs et le cas}}{la conclusion : elle va dans le texte}
+  \dessin{Divers/graphe_mal}
+  \dessin{Divers/graphe_bien}
+  \texte{Mêmes mesures sur les deux dessins, fabriquées.}
+  \voir{graphe-tracer, graphe-fautes, graphe-beau}
+  \motscles{bonnes pratiques, erreurs, avant après, exemple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-choisir}{Quel graphe pour quelle question}
+  \nature{méthode}
+  \colonnes{Question}{Graphe}{Attention}
+  \ligne{Comment $y$ dépend-il de $x$ ?}{}{\text{courbe, points}}{ce que l'on règle en abscisse}
+  \ligne{Comment les valeurs se répartissent-elles ?}{}{\text{histogramme}}{la largeur des classes change l'allure}
+  \ligne{Lequel est le plus grand ?}{}{\text{barres, rangées par taille}}{elles partent de zéro}
+  \ligne{Ces deux grandeurs sont-elles liées ?}{}{\text{nuage de points}}{une corrélation n'est pas une cause}
+  \ligne{Et si $z$ dépend de $x$ et de $y$ ?}{}{\text{carte, ou coupes}}{la surface en relief cache la moitié des valeurs}
+  \ligne{Quelle part du total ?}{}{\text{barres}}{l'œil compare mal les parts d'un camembert}
+  \ligne{Dans quelle direction ?}{}{\text{diagramme polaire}}{antennes, lampes, rugosité}
+  \ligne{Trois nombres à comparer ?}{}{\text{un tableau}}{un graphe n'apporte rien}
+  \voir{graphe-histogramme, graphe-carte, graphe-tracer}
+  \motscles{type de graphique, histogramme, barres, camembert, nuage, carte}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{graphe-axes}{Axes, unités, graduations}
   \nature{méthode}
   \colonnes{Élément}{Règle}{Détail}
@@ -89,7 +123,84 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{graphe-superposer}{Superposer sans mélanger}
+  \nature{méthode}
+  \texte{\textbf{Quatre courbes au plus} qui se croisent. Au-delà : plusieurs petits graphes, mêmes axes, mêmes bornes. Ou toutes en gris, sauf celle dont on parle.}
+  \texte{\textbf{Décaler} vers le haut des spectres semblables : l'œil suit alors un pic de l'un à l'autre. L'écrire sur l'axe, « décalée », et retirer les nombres qui n'ont plus de sens.}
+  \texte{\textbf{Normaliser} pour comparer des formes : par le maximum, ou par l'aire. Dire lequel, car on perd qui est le plus fort.}
+  \texte{\textbf{Le nom au bout de la courbe} vaut mieux qu'une légende. \textbf{L'ordre de la légende} est celui des courbes, de haut en bas. \textbf{Un paramètre qui varie} (température) : des teintes qui se suivent, ou des tiretés, avec sa valeur et son unité.}
+  \dessin{Divers/graphe_decalees}
+  \voir{graphe-plusieurs, graphe-daltonisme}
+  \motscles{plusieurs courbes, décalage, normaliser, petits multiples, légende}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-axes-multiples}{Deux axes verticaux : quand, et comment}
+  \nature{méthode}
+  \colonnes{Cas}{Deux axes ?}{Comment}
+  \ligne{Une grandeur, deux unités}{}{\text{oui}}{dBm et mW, $^\circ$C et K : une seule courbe}
+  \ligne{Deux abscisses liées}{}{\text{oui, la seconde en haut}}{longueur d'onde en bas, fréquence en haut}
+  \ligne{Deux enregistrements dans le temps}{}{\text{à la rigueur}}{chaque axe, son nom et ses nombres de la couleur de sa courbe}
+  \ligne{Deux grandeurs sans rapport}{}{\text{non}}{deux graphes l'un sous l'autre, même abscisse}
+  \texte{Avec deux échelles libres, on fait se croiser les courbes où l'on veut : le croisement ne veut rien dire, et le lecteur ne voit que lui.}
+  \texte{Quadrillage : celui de l'axe de gauche seulement. Deux quadrillages décalés ne se lisent plus.}
+  \dessin{Divers/graphe_deux_unites}
+  \avec{Dessin : $1\ \mathrm{mW}$ injecté, $0{,}2\ \mathrm{dB\cdot km^{-1}}$ ; la droite se lit en dBm, la puissance en mW.}
+  \voir{graphe-plusieurs, elec-decibels}
+  \motscles{axe secondaire, double échelle, dBm, axe du haut, deux ordonnées}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-daltonisme}{Des couleurs que tout le monde distingue}
+  \nature{méthode}
+  \texte{Un homme sur douze et une femme sur deux cents distinguent mal le rouge du vert. Dans un jury de six hommes, il y en a au moins un deux fois sur cinq.}
+  \colonnes{Couleur}{Code}{Usage}
+  \ligne{Noir}{}{\text{\#000000}}{la courbe principale}
+  \ligne{Bleu}{}{\text{\#0072B2}}{la deuxième}
+  \ligne{Vermillon}{}{\text{\#D55E00}}{la troisième}
+  \ligne{Vert bleuté}{}{\text{\#009E73}}{la quatrième}
+  \ligne{Orange, bleu ciel}{}{\text{\#E69F00, \#56B4E9}}{des aplats}
+  \ligne{Pourpre, jaune}{}{\text{\#CC79A7, \#F0E442}}{jaune : jamais un trait sur du blanc}
+  \texte{\textbf{La couleur ne suffit jamais} : ajouter un tireté ou un marqueur. \textbf{L'essai} : imprimer en gris. Si l'on s'y retrouve encore, tout le monde s'y retrouvera.}
+  \avec{Palette d'Okabe et Ito, $2008$. Dessin : en bas, les mêmes couleurs sans cônes sensibles au vert, calculées d'après Machado et coll., $2009$.}
+  \dessin{Divers/graphe_palette}
+  \voir{graphe-plusieurs, graphe-carte}
+  \motscles{daltonien, palette, Okabe Ito, accessibilité, rouge vert, code couleur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-carte}{Cartes de couleurs}
+  \nature{méthode}
+  \colonnes{Donnée}{Carte}{Exemple}
+  \ligne{Du plus petit au plus grand}{}{\text{séquentielle}}{viridis, gris : la clarté monte sans détour}
+  \ligne{De part et d'autre de zéro}{}{\text{divergente}}{bleu, blanc, rouge, le blanc sur le zéro}
+  \ligne{Un angle, une phase}{}{\text{cyclique}}{la fin rejoint le début}
+  \ligne{Des catégories}{}{\text{couleurs séparées}}{huit au plus}
+  \texte{\textbf{Jamais l'arc-en-ciel} : sa clarté monte puis redescend. Il dessine des bords là où il n'y en a pas, et deux valeurs très différentes ont le même gris une fois imprimées.}
+  \texte{Toujours une barre de couleurs, avec la grandeur et l'unité. Mêmes bornes sur toutes les cartes que l'on compare.}
+  \dessin{Divers/graphe_clarte}
+  \avec{$L^*$ clarté perçue, de $0$, noir, à $100$, blanc.}
+  \voir{graphe-daltonisme, graphe-choisir}
+  \motscles{colormap, viridis, jet, arc-en-ciel, échelle de couleurs, carte de chaleur}
+  \ajout
+\end{fiche}
+
 \Rubrique{Faire parler les mesures}
+
+\begin{fiche}{graphe-histogramme}{Histogramme : combien de classes}
+  \nature{méthode}
+  \colonnes{Règle}{Largeur ou nombre}{Pour}
+  \ligne{Sturges}{}{k=1+\log_2n}{peu de mesures, allure en cloche}
+  \ligne{Scott}{}{h=3{,}5\,\frac{\sigma}{n^{1/3}}}{allure en cloche}
+  \ligne{Freedman et Diaconis}{}{h=2\,\frac{Q_3-Q_1}{n^{1/3}}}{valeurs aberrantes, allure quelconque}
+  \ligne{Hauteur attendue}{}{N_k\approx n\,h\,p_X(x_k)}{pour tracer une loi par-dessus}
+  \texte{Trop peu de classes cachent un double sommet, trop de classes montrent le bruit. En essayer deux ; si l'allure change, le dire. Une classe de $N$ mesures fluctue de $\sqrt N$ : un creux plus petit que cela n'est pas un creux.}
+  \avec{$n$ mesures, $\sigma$ écart-type, $Q_1$ et $Q_3$ quartiles, $p_X$ densité au centre $x_k$ de la classe. Dessin : $n=200$, $\sigma=1{,}2\ \mathrm{ms}$, $h=0{,}5\ \mathrm{ms}$, mesures fabriquées.}
+  \dessin{Divers/graphe_histogramme}
+  \voir{graphe-choisir, mesure-moyenner}
+  \motscles{classes, bins, Sturges, Scott, Freedman-Diaconis, distribution}
+  \ajout
+\end{fiche}
 
 \begin{fiche}[cote]{graphe-echelles}{Choisir ses échelles}
   \nature{méthode}
@@ -166,5 +277,34 @@
   \ligne{Axes échangés}{}{\text{$y$ en fonction de $x$}}{La pente est inversée.}
   \voir{graphe-tracer}
   \motscles{erreurs, faute, points perdus, contrôle, relire}
+  \ajout
+\end{fiche}
+
+\Rubrique{Rendre un beau graphe}
+
+\begin{fiche}{graphe-exporter}{Taille, texte, format}
+  \nature{méthode}
+  \colonnes{Réglage}{Valeur}{Pourquoi}
+  \ligne{Largeur, une colonne}{}{8{,}5\ \mathrm{cm}}{page entière : $17\ \mathrm{cm}$}
+  \ligne{Rapport largeur sur hauteur}{}{\frac{1+\sqrt5}{2}\approx1{,}62}{du cadre ; le même pour tous les graphes}
+  \ligne{Texte, à la taille finale}{}{\geq8\text{ points}}{celui de la légende du document}
+  \ligne{Traits}{}{0{,}8\text{ à }1{,}5\text{ point}}{quadrillage : la moitié, et gris}
+  \ligne{Pixels d'une image}{}{\frac{\text{largeur en cm}}{2{,}54}\times\text{résolution}}{$8{,}5\ \mathrm{cm}$ à $300$ points par pouce : $1004$ pixels}
+  \texte{\textbf{Dessiner à la taille finale}, dès le début : un graphe réduit de moitié a un texte illisible. \textbf{Courbes} : PDF ou SVG, nets à toute échelle. \textbf{Photos, cartes très denses} : PNG. Jamais JPEG pour un graphe : il salit les traits. Jamais une capture d'écran.}
+  \texte{Garder le programme et les données qui ont fait la figure, avec elle.}
+  \voir{graphe-beau, code-dossiers}
+  \motscles{résolution, dpi, vectoriel, PDF, SVG, PNG, taille de police}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{graphe-beau}{Pourquoi un graphe doit être beau}
+  \nature{méthode}
+  \texte{Un rapport se feuillette : on regarde les figures avant de lire, et souvent on ne lit qu'elles. Un graphe soigné dit que la mesure l'a été aussi. Il se lit en cinq secondes, sans revenir au texte ; et l'on s'en souvient.}
+  \texte{\textbf{Beau ne veut pas dire décoré.} C'est la même idée que l'élégance d'une démonstration : rien à ajouter, rien à enlever.}
+  \texte{\textbf{1. Enlever} : tout trait dont l'absence ne se remarque pas. \textbf{2. Hiérarchiser} : les données en noir et en épais, les axes plus fins, le quadrillage à peine visible. \textbf{3. Aligner} : mêmes cadres, mêmes marges, mêmes graduations d'une figure à l'autre. \textbf{4. Laisser de l'air} : une marge entre la courbe et le cadre. \textbf{5. Une police}, celle du document.}
+  \texte{\textbf{6. Recommencer} : le premier jet sert à comprendre, le cinquième à montrer. \textbf{7. Demander} à quelqu'un ce qu'il y voit, sans rien lui dire.}
+  \dessin{Divers/graphe_anatomie}
+  \voir{graphe-faire, graphe-exporter, graphe-daltonisme}
+  \motscles{esthétique, soin, sobriété, Tufte, mise en page, élégance}
   \ajout
 \end{fiche}

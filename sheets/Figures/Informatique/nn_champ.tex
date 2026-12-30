@@ -1,0 +1,48 @@
+% Champ réceptif de trois convolutions de côté 3 : une case du haut dépend de trois, cinq, puis sept cases
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=white] (0.00,3.3) rectangle (0.70,3.8);
+  \draw[thick, fill=white] (0.70,3.3) rectangle (1.40,3.8);
+  \draw[thick, fill=white] (1.40,3.3) rectangle (2.10,3.8);
+  \draw[thick, fill=white] (2.10,3.3) rectangle (2.80,3.8);
+  \draw[thick, fill=dzTrois!45] (2.80,3.3) rectangle (3.50,3.8);
+  \draw[thick, fill=white] (3.50,3.3) rectangle (4.20,3.8);
+  \draw[thick, fill=white] (4.20,3.3) rectangle (4.90,3.8);
+  \draw[thick, fill=white] (4.90,3.3) rectangle (5.60,3.8);
+  \draw[thick, fill=white] (5.60,3.3) rectangle (6.30,3.8);
+  \draw[thick, fill=white] (0.00,2.2) rectangle (0.70,2.7);
+  \draw[thick, fill=white] (0.70,2.2) rectangle (1.40,2.7);
+  \draw[thick, fill=white] (1.40,2.2) rectangle (2.10,2.7);
+  \draw[thick, fill=dzDeux!40] (2.10,2.2) rectangle (2.80,2.7);
+  \draw[thick, fill=dzDeux!40] (2.80,2.2) rectangle (3.50,2.7);
+  \draw[thick, fill=dzDeux!40] (3.50,2.2) rectangle (4.20,2.7);
+  \draw[thick, fill=white] (4.20,2.2) rectangle (4.90,2.7);
+  \draw[thick, fill=white] (4.90,2.2) rectangle (5.60,2.7);
+  \draw[thick, fill=white] (5.60,2.2) rectangle (6.30,2.7);
+  \draw[thick, fill=white] (0.00,1.1) rectangle (0.70,1.6);
+  \draw[thick, fill=white] (0.70,1.1) rectangle (1.40,1.6);
+  \draw[thick, fill=dzUn!22] (1.40,1.1) rectangle (2.10,1.6);
+  \draw[thick, fill=dzUn!22] (2.10,1.1) rectangle (2.80,1.6);
+  \draw[thick, fill=dzUn!22] (2.80,1.1) rectangle (3.50,1.6);
+  \draw[thick, fill=dzUn!22] (3.50,1.1) rectangle (4.20,1.6);
+  \draw[thick, fill=dzUn!22] (4.20,1.1) rectangle (4.90,1.6);
+  \draw[thick, fill=white] (4.90,1.1) rectangle (5.60,1.6);
+  \draw[thick, fill=white] (5.60,1.1) rectangle (6.30,1.6);
+  \draw[thick, fill=white] (0.00,0) rectangle (0.70,0.5);
+  \draw[thick, fill=dzMatiere] (0.70,0) rectangle (1.40,0.5);
+  \draw[thick, fill=dzMatiere] (1.40,0) rectangle (2.10,0.5);
+  \draw[thick, fill=dzMatiere] (2.10,0) rectangle (2.80,0.5);
+  \draw[thick, fill=dzMatiere] (2.80,0) rectangle (3.50,0.5);
+  \draw[thick, fill=dzMatiere] (3.50,0) rectangle (4.20,0.5);
+  \draw[thick, fill=dzMatiere] (4.20,0) rectangle (4.90,0.5);
+  \draw[thick, fill=dzMatiere] (4.90,0) rectangle (5.60,0.5);
+  \draw[thick, fill=white] (5.60,0) rectangle (6.30,0.5);
+  \draw[aide] (2.80,3.3000000000000003) -- (2.10,2.7) (3.50,3.3000000000000003) -- (4.20,2.7);
+  \draw[aide] (2.10,2.2) -- (1.40,1.6) (4.20,2.2) -- (4.90,1.6);
+  \draw[aide] (1.40,1.1) -- (0.70,0.5) (4.90,1.1) -- (5.60,0.5);
+  \node[right, font=\footnotesize] at (6.45,3.55) {$1$ case};
+  \node[right, font=\footnotesize] at (6.45,2.45) {$3$};
+  \node[right, font=\footnotesize] at (6.45,1.35) {$5$};
+  \node[right, font=\footnotesize] at (6.45,0.25) {$7$ cases de l'image};
+\end{tikzpicture}

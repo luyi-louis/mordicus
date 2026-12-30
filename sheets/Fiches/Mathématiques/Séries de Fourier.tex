@@ -1,0 +1,226 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Champs : Settings/Fiches.tex
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Séries de Fourier}
+
+\Rubrique{Coefficients}
+
+\begin{fiche}{serie-fourier-coefficients}{Coefficients de Fourier réels}
+  \nature{formule}
+  \formule{S(f)(t)=a_0+\sum_{n=1}^{+\infty}\left(a_n\cos(n\omega t)+b_n\sin(n\omega t)\right)}
+  \formule{a_0=\frac1T\int_0^T f(t)\,\dd t\qquad a_n=\frac2T\int_0^T f(t)\cos(n\omega t)\,\dd t\qquad b_n=\frac2T\int_0^T f(t)\sin(n\omega t)\,\dd t}
+  \condition{$f$ $T$-périodique, continue par morceaux ; $n\geq1$ pour $a_n$ et $b_n$. L'intégrale peut se prendre sur toute période.}
+  \avec{$\omega=\frac{2\pi}{T}$ pulsation du fondamental ; $a_0$ valeur moyenne. Certains cours notent $\frac{a_0}{2}$ cette moyenne.}
+  \motscles{Fourier, harmoniques, fondamental, valeur moyenne}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-complexe}{Coefficients de Fourier complexes}
+  \nature{formule}
+  \formule{S(f)(t)=\sum_{n=-\infty}^{+\infty}c_n\,\e^{\ii n\omega t}\qquad c_n=\frac1T\int_0^T f(t)\,\e^{-\ii n\omega t}\,\dd t}
+  \formule{c_0=a_0\qquad c_n=\frac{a_n-\ii\,b_n}{2}\qquad c_{-n}=\frac{a_n+\ii\,b_n}{2}\qquad a_n=c_n+c_{-n}\qquad b_n=\ii\,(c_n-c_{-n})}
+  \condition{$n\geq1$ dans les relations de la seconde ligne.}
+  \texte{$f$ réelle : $c_{-n}=\overline{c_n}$. L'harmonique $n$ a pour amplitude $\sqrt{a_n^2+b_n^2}=2\,\abs{c_n}$.}
+  \motscles{Fourier, forme exponentielle, amplitude, spectre}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-symetries}{Symétries et coefficients de Fourier}
+  \nature{formule}
+  \colonnes{Symétrie}{Coefficients}{}
+  \ligne{Fonction paire}{f\text{ paire}}{b_n=0\qquad a_0=\frac2T\int_0^{T/2}f(t)\,\dd t\qquad a_n=\frac4T\int_0^{T/2}f(t)\cos(n\omega t)\,\dd t}{}
+  \ligne{Fonction impaire}{f\text{ impaire}}{a_0=a_n=0\qquad b_n=\frac4T\int_0^{T/2}f(t)\sin(n\omega t)\,\dd t}{}
+  \ligne{Symétrie de glissement, harmoniques impaires}{f\left(t+\tfrac T2\right)=-f(t)}{a_0=0,\quad a_n=b_n=0\ \text{ pour }n\text{ pair}}{}
+  \ligne{Période moitié, harmoniques paires}{f\left(t+\tfrac T2\right)=f(t)}{a_n=b_n=0\ \text{ pour }n\text{ impair}}{}
+  \motscles{Fourier, parité, paire, impaire, glissement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-operations}{Opérations et coefficients de Fourier}
+  \nature{formule}
+  \colonnes{Fonction}{Coefficient complexe}{Condition}
+  \ligne{Dérivée}{f'(t)}{\ii\,n\,\omega\;c_n(f)}{$f$ continue, $\mathcal{C}^1$ par morceaux}
+  \ligne{Retard}{f(t-\tau)}{\e^{-\ii n\omega\tau}\;c_n(f)}{}
+  \ligne{Renversement du temps}{f(-t)}{c_{-n}(f)}{}
+  \ligne{Conjugué}{\overline{f(t)}}{\overline{c_{-n}(f)}}{}
+  \ligne{Modulation, décalage en fréquence}{\e^{\ii p\omega t}\,f(t)}{c_{n-p}(f)}{$p\in\Z$}
+  \ligne{Convolution périodique}{\frac1T\int_0^T f(s)\,g(t-s)\,\dd s}{c_n(f)\;c_n(g)}{$f$, $g$ de période $T$}
+  \ligne{Produit}{f(t)\,g(t)}{\sum_{k=-\infty}^{+\infty}c_k(f)\;c_{n-k}(g)}{}
+  \motscles{Fourier, dérivée, retard, convolution, modulation}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-decroissance}{Décroissance des coefficients de Fourier}
+  \nature{propriété}
+  \formule{c_n\to0\quad(\abs{n}\to+\infty)\qquad f\text{ de classe }\mathcal{C}^k\implies c_n=\ordre{\frac{1}{n^k}}}
+  \condition{$f$ $T$-périodique ; continue par morceaux pour la première.}
+  \texte{Plus $f$ est régulière, plus vite ses harmoniques s'éteignent.}
+  \motscles{Fourier, Riemann-Lebesgue, régularité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Séries et sommes à connaître}
+
+\begin{fiche}{serie-fourier-signaux}{Séries de Fourier de signaux usuels}
+  \nature{formule}
+  \colonnes{Signal}{Série de Fourier}{Sur une période}
+  \ligne{Créneau, signal carré}{\text{Créneau}}{\frac{4E}{\pi}\sum_{p=0}^{+\infty}\frac{\sin\left((2p+1)\omega t\right)}{2p+1}}{$E$ sur $]0\,;\frac T2[$, $-E$ sur $]\frac T2\,;T[$}
+  \ligne{Triangle}{\text{Triangle}}{\frac{8E}{\pi^2}\sum_{p=0}^{+\infty}\frac{\cos\left((2p+1)\omega t\right)}{(2p+1)^2}}{Pair, de $E$ en $0$ à $-E$ en $\frac T2$}
+  \ligne{Dent de scie}{\text{Dent de scie}}{\frac{2E}{\pi}\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\sin(n\omega t)}{n}}{$\frac{2E\,t}{T}$ sur $]{-}\frac T2\,;\frac T2[$}
+  \ligne{Impulsions, rapport cyclique}{\text{Impulsions}}{\alpha\,E+\frac{2E}{\pi}\sum_{n=1}^{+\infty}\frac{\sin(n\pi\alpha)}{n}\cos(n\omega t)}{$E$ si $\abs{t}<\frac{\alpha T}{2}$, $0$ ailleurs ; $0<\alpha<1$}
+  \moitie
+  \ligne{Redressement double alternance}{E\,\abs{\sin\omega t}}{\frac{2E}{\pi}-\frac{4E}{\pi}\sum_{n=1}^{+\infty}\frac{\cos(2n\omega t)}{4n^2-1}}{Sa période est $\frac T2$}
+  \ligne{Redressement simple alternance}{E\,\max(\sin\omega t,0)}{\frac{E}{\pi}+\frac E2\sin\omega t-\frac{2E}{\pi}\sum_{n=1}^{+\infty}\frac{\cos(2n\omega t)}{4n^2-1}}{}
+  \ligne{Peigne de Dirac}{\text{Peigne de Dirac}}{\frac1T+\frac2T\sum_{n=1}^{+\infty}\cos(n\omega t)}{$\sum_{k}\delta(t-kT)$ ; au sens des distributions}
+  \texte{Discontinuité : coefficients en $\frac1n$. Fonction continue à pente discontinue : en $\frac{1}{n^2}$.}
+  \texte{En tirets, la somme des trois premières harmoniques non nulles.}
+  \dessin{Mathématiques/fourier_signal_1}
+  \dessin{Mathématiques/fourier_signal_2}
+  \dessin{Mathématiques/fourier_signal_3}
+  \dessin{Mathématiques/fourier_signal_4}
+  \dessin{Mathématiques/fourier_signal_5}
+  \dessin{Mathématiques/fourier_signal_6}
+  \motscles{Fourier, carré, créneau, triangle, dent de scie, redressement}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{fonctions-sommes-trigonometriques}{Sommes de sinus et de cosinus}
+  \nature{formule}
+  \colonnes{Série}{Somme}{Valable pour}
+  \ligne{Sinus sur n}{\sum_{n=1}^{+\infty}\frac{\sin nx}{n}}{\frac{\pi-x}{2}}{$0<x<2\pi$}
+  \ligne{Cosinus sur n}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n}}{-\ln\left(2\sin\frac x2\right)}{$0<x<2\pi$}
+  \ligne{Cosinus sur n carré}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n^2}}{\frac{\pi^2}{6}-\frac{\pi x}{2}+\frac{x^2}{4}}{$0\leq x\leq2\pi$}
+  \ligne{Sinus sur n cube}{\sum_{n=1}^{+\infty}\frac{\sin nx}{n^3}}{\frac{\pi^2x}{6}-\frac{\pi x^2}{4}+\frac{x^3}{12}}{$0\leq x\leq2\pi$}
+  \texte{Période $2\pi$. Sommes en $\frac1n$ : tirées de $\ln(1-z)$, $z=\e^{\ii x}$ ; les autres, en intégrant.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_sommes_trigo}
+  \voir{fonctions-sommes-trigonometriques-suite, serie-fourier-signaux, technique-serie-passage-complexe}
+  \motscles{série trigonométrique, polynômes de Bernoulli, logarithme, Fourier, somme exacte}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-sommes-trigonometriques-suite}{Sommes trigonométriques alternées, amorties}
+  \nature{formule}
+  \colonnes{Série}{Somme}{Valable pour}
+  \ligne{Sinus alternés}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\sin nx}{n}}{\frac x2}{$\abs x<\pi$}
+  \ligne{Cosinus alternés}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\cos nx}{n}}{\ln\left(2\cos\frac x2\right)}{$\abs x<\pi$}
+  \ligne{Cosinus amortis}{\sum_{n=1}^{+\infty}\frac{r^n\cos nx}{n}}{-\frac12\ln\left(1-2r\cos x+r^2\right)}{$0\leq r<1$}
+  \ligne{Cosinus sur n carré plus a carré}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n^2+a^2}}{\frac{\pi}{2a}\,\frac{\ch\left(a(\pi-x)\right)}{\sh(a\pi)}-\frac{1}{2a^2}}{$0\leq x\leq2\pi$, $a>0$}
+  \texte{Dessin : la troisième, lisse dès que $r<1$ ; $r=1$ redonne le logarithme, infini en $0$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_cosinus_amortis}
+  \voir{fonctions-sommes-trigonometriques, residus-sommes}
+  \motscles{série alternée, amortissement, noyau de Poisson, dent de scie, Fourier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-noyaux}{Noyaux de Dirichlet, de Fejér, de Poisson}
+  \nature{formule}
+  \colonnes{Noyau}{Expression}{Donne}
+  \ligne{Dirichlet}{D_N=\sum_{n=-N}^{N}\e^{\ii nx}}{\frac{\sin\left(\left(N+\frac12\right)x\right)}{\sin\frac x2}}{Donne la somme partielle $S_N$}
+  \ligne{Fejér}{K_N=\frac1N\sum_{k=0}^{N-1}D_k}{\frac1N\left(\frac{\sin\frac{Nx}{2}}{\sin\frac x2}\right)^{2}}{Donne la moyenne $\sigma_N$ de $S_0,\dots,S_{N-1}$}
+  \ligne{Poisson}{P_r=\sum_{n=-\infty}^{+\infty}r^{\abs n}\,\e^{\ii nx}}{\frac{1-r^2}{1-2r\cos x+r^2}}{Donne $\sum c_n\,r^{\abs n}\,\e^{\ii nx}$}
+  \texte{Tous de moyenne $1$. $K_N$ et $P_r$ sont positifs et se concentrent en $0$ ; $D_N$ change de signe.}
+  \condition{$0\leq r<1$, $N\geq1$.}
+  \voir{fonctions-noyaux-moyenne, reseau-eclairement}
+  \motscles{somme partielle, réseau, Fabry-Perot, somme géométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-noyaux-moyenne}{Série de Fourier tronquée, une moyenne glissante}
+  \nature{formule}
+  \formule{S_N(x)=\sum_{n=-N}^{N}c_n\,\e^{\ii nx}=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x-s)\,D_N(s)\,\dd s}
+  \texte{De même, $K_N$ donne les moyennes de Fejér, $P_r$ la série amortie $\sum c_n\,r^{\abs n}\,\e^{\ii nx}$. Ces deux noyaux sont positifs : la moyenne reste entre le minimum et le maximum de $f$. $D_N$ change de signe : $S_N$ peut en sortir, c'est le \textbf{phénomène de Gibbs}. Et}
+  \formule{\frac{1}{2\pi}\int_{-\pi}^{\pi}\abs{D_N(s)}\,\dd s\underset{N\to+\infty}{\sim}\frac{4}{\pi^2}\ln N}
+  \texte{n'est pas bornée : la série de Fourier d'une fonction seulement continue peut diverger en un point.}
+  \condition{$f$ de période $2\pi$, continue par morceaux.}
+  \dessin{Mathématiques/fonctions_noyaux}
+  \voir{fonctions-noyaux, fonctions-fejer, serie-fourier-gibbs}
+  \motscles{convolution, constante de Lebesgue, Gibbs, Dirichlet, Fejér, Poisson}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{technique-serie-fourier-zeta}{Somme de $\frac{1}{n^2}$ et de $\frac{1}{n^4}$ par Fourier}
+  \nature{méthode}
+  \texte{Développer une fonction simple, puis prendre une valeur de $t$ bien choisie (Dirichlet) ou la puissance moyenne (Parseval). Avec $f(t)=t^2$ sur $[-\pi\,;\pi]$, de période $2\pi$ :}
+  \formule{t^2=\frac{\pi^2}{3}+4\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2}\cos nt}
+  \formule{t=\pi\implies \sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}\qquad\text{Parseval : }\frac{\pi^4}{5}=\frac{\pi^4}{9}+8\sum_{n=1}^{+\infty}\frac{1}{n^4}\implies \sum_{n=1}^{+\infty}\frac{1}{n^4}=\frac{\pi^4}{90}}
+  \voir{serie-fourier-dirichlet, serie-fourier-parseval}
+  \motscles{Fourier, zêta, Parseval, pi carré sur 6}
+  \ajout
+\end{fiche}
+
+\Rubrique{Développements et produits d'Euler}
+
+\begin{fiche}[cote]{fonctions-euler}{Développements d'Euler}
+  \nature{formule}
+  \colonnes{Fonction}{Développement}{}
+  \ligne{Cotangente}{\pi\cotan(\pi x)}{\frac1x+\sum_{n=1}^{+\infty}\frac{2x}{x^2-n^2}}{}
+  \ligne{Inverse du sinus}{\frac{\pi}{\sin(\pi x)}}{\frac1x+\sum_{n=1}^{+\infty}(-1)^n\,\frac{2x}{x^2-n^2}}{}
+  \ligne{Inverse du carré du sinus}{\frac{\pi^2}{\sin^2(\pi x)}}{\sum_{n=-\infty}^{+\infty}\frac{1}{(x-n)^2}}{}
+  \ligne{Tangente}{\pi\tan(\pi x)}{\sum_{n=0}^{+\infty}\frac{8x}{(2n+1)^2-4x^2}}{}
+  \ligne{Cotangente hyperbolique}{\pi\coth(\pi x)}{\frac1x+\sum_{n=1}^{+\infty}\frac{2x}{x^2+n^2}}{}
+  \condition{$x$ réel ou complexe, aucun dénominateur nul.}
+  \texte{Chaque terme ajouté crée les pôles $\pm n$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_cotangente}
+  \voir{residus-sommes, fonctions-produits-infinis}
+  \motscles{cotangente, éléments simples, pôles, Mittag-Leffler}
+  \ajout
+\end{fiche}
+
+\begin{fiche}[cote]{fonctions-produits-infinis}{Produits infinis d'Euler et de Wallis}
+  \nature{formule}
+  \colonnes{Fonction}{Produit}{}
+  \ligne{Produit du sinus}{\sin(\pi x)}{\pi x\prod_{n=1}^{+\infty}\left(1-\frac{x^2}{n^2}\right)}{}
+  \ligne{Produit du cosinus}{\cos(\pi x)}{\prod_{n=0}^{+\infty}\left(1-\frac{4x^2}{(2n+1)^2}\right)}{}
+  \ligne{Produit du sinus hyperbolique}{\sh(\pi x)}{\pi x\prod_{n=1}^{+\infty}\left(1+\frac{x^2}{n^2}\right)}{}
+  \ligne{Produit de Wallis}{\frac\pi2}{\prod_{n=1}^{+\infty}\frac{4n^2}{4n^2-1}}{}
+  \condition{$x$ réel ou complexe.}
+  \texte{Un facteur par zéro de la fonction, comme pour un polynôme. Wallis : le premier, en $x=\frac12$.}
+  \dessin[.4\linewidth]{Mathématiques/fonctions_produit_sinus}
+  \voir{fonctions-euler, fonctions-sommes-trigonometriques}
+  \motscles{Wallis, produit eulérien, factorisation du sinus, zéros}
+  \ajout
+\end{fiche}
+
+\Rubrique{Convergence}
+
+\begin{fiche}{serie-fourier-dirichlet}{Théorème de Dirichlet}
+  \nature{théorème}
+  \texte{La série de Fourier converge en tout $t$, vers la moyenne des limites à gauche et à droite :}
+  \formule{S(f)(t)=\frac{f(t^-)+f(t^+)}{2}}
+  \condition{$f$ $T$-périodique, $\mathcal{C}^1$ par morceaux.}
+  \texte{Donc $S(f)(t)=f(t)$ partout où $f$ est continue. Si $f$ est continue sur $\R$, la convergence est normale.}
+  \motscles{Fourier, convergence, discontinuité, demi-somme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-parseval}{Égalité de Parseval}
+  \nature{théorème}
+  \formule{\frac1T\int_0^T\abs{f(t)}^2\,\dd t=\sum_{n=-\infty}^{+\infty}\abs{c_n}^2=a_0^2+\frac12\sum_{n=1}^{+\infty}\left(a_n^2+b_n^2\right)}
+  \condition{$f$ $T$-périodique, continue par morceaux ; réelle pour la dernière forme.}
+  \texte{La puissance moyenne est la somme de celles des harmoniques. Le carré de la valeur efficace est le membre de gauche.}
+  \motscles{Fourier, puissance, valeur efficace, énergie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{fonctions-fejer}{Théorème de Fejér}
+  \nature{théorème}
+  \texte{Les moyennes des sommes partielles de Fourier convergent mieux que les sommes elles-mêmes :}
+  \formule{\sigma_N=\frac1N\sum_{k=0}^{N-1}S_k}
+  \formule{\sigma_N=\sum_{n=-N+1}^{N-1}\left(1-\frac{\abs n}{N}\right)c_n\,\e^{\ii nx}}
+  \texte{$f$ \textbf{continue} et périodique : $\sigma_N\to f$ uniformément. La série de Fourier, elle, peut diverger en certains points.}
+  \texte{Saut : $\sigma_N\to\frac{f(x^-)+f(x^+)}{2}$, et $\sigma_N$ reste entre le minimum et le maximum de $f$. Plus de phénomène de Gibbs, mais un front plus mou.}
+  \avec{$S_k=\sum_{n=-k}^{k}c_n\,\e^{\ii nx}$ ; $c_n$ coefficients de Fourier complexes de $f$, de période $2\pi$.}
+  \dessin{Mathématiques/fonctions_fejer}
+  \voir{fonctions-noyaux-moyenne, serie-fourier-dirichlet, serie-fourier-gibbs}
+  \motscles{moyenne de Cesàro, sommes de Fourier, Weierstrass trigonométrique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fourier-gibbs}{Phénomène de Gibbs}
+  \nature{propriété}
+  \texte{Près d'une discontinuité, la somme partielle $S_N$ dépasse le signal. Le pic se resserre quand $N$ augmente, mais sa hauteur ne tend pas vers $0$. Pour un créneau entre $-E$ et $E$ :}
+  \formule{\max S_N\to\frac{2E}{\pi}\int_0^\pi\frac{\sin u}{u}\,\dd u\approx1{,}179\,E}
+  \texte{Soit un dépassement de $9\,\%$ du saut, à chaque discontinuité. La convergence n'y est donc pas uniforme.}
+  \dessin{Mathématiques/fourier_gibbs}
+  \motscles{Fourier, dépassement, discontinuité, somme partielle}
+  \ajout
+\end{fiche}

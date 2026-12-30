@@ -1,0 +1,10 @@
+% La pile d'appels de la factorielle de 4 : on empile jusqu'au cas de base, puis on dépile en multipliant
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=dzMatiere] (0,0.00) rectangle (3.5,0.55); \node[font=\footnotesize] at (1.75,0.27) {$4\,!=4\times3\,!$ attend};
+  \draw[thick, fill=dzMatiere] (0,0.62) rectangle (3.5,1.17); \node[font=\footnotesize] at (1.75,0.89) {$3\,!=3\times2\,!$ attend};
+  \draw[thick, fill=dzMatiere] (0,1.24) rectangle (3.5,1.79); \node[font=\footnotesize] at (1.75,1.51) {$2\,!=2\times1\,!$ attend};
+  \draw[thick, fill=dzUn!22] (0,1.86) rectangle (3.5,2.41); \node[font=\footnotesize] at (1.75,2.13) {$1\,!=1$, cas de base};
+  \draw[axe, thick] (-0.4,0.1) -- (-0.4,2.35) node[midway, left, font=\footnotesize, align=right] {appels}; \draw[axe, thick, dzDeux] (3.9,2.1) -- (3.9,0.1); \foreach \y/\v in {1.51/2, 0.89/6, 0.27/24} { \node[right, font=\footnotesize, dzDeux!80!black] at (4,\y) {rend $\v$}; } \node[right, font=\footnotesize, dzDeux!80!black] at (4,2.13) {rend $1$};
+\end{tikzpicture}

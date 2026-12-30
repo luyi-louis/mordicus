@@ -73,6 +73,22 @@
 
 \Rubrique{Résoudre}
 
+\begin{fiche}{num-newton}{Méthode de Newton}
+  \nature{formule}
+  \colonnes{Cas}{Itération}{Remarque}
+  \ligne{Une équation}{}{x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}}{ordre $2$ : les chiffres justes doublent}
+  \ligne{Racine de multiplicité $m$}{}{x_{n+1}=x_n-m\,\frac{f(x_n)}{f'(x_n)}}{sans le $m$ : ordre $1$, facteur $\frac{m-1}{m}$}
+  \ligne{Système}{}{J_F(X_n)\,\Delta=-F(X_n)}{$X_{n+1}=X_n+\Delta$ ; on résout, on n'inverse pas}
+  \ligne{Minimum}{}{H_g(X_n)\,\Delta=-\nabla g(X_n)}{Newton sur le gradient}
+  \ligne{Amortie}{}{x_{n+1}=x_n-t\,\frac{f(x_n)}{f'(x_n)}}{$t=1$, puis $\frac12$, $\frac14$… tant que $\abs f$ ne baisse pas}
+  \texte{Racine de $2$ depuis $1$ : $1{,}5$ ; $1{,}4167$ ; $1{,}414216$ ; $1{,}414213562375$. Onze décimales justes en quatre pas.}
+  \avec{$J_F$ matrice jacobienne, $H_g$ matrice hessienne.}
+  \dessin{Informatique/num_newton_ordre}
+  \voir{derivation-newton, num-newton-echecs, num-secante}
+  \motscles{Newton-Raphson, système non linéaire, jacobienne, convergence quadratique, optimisation}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{num-secante}{Méthode de la sécante}
   \nature{formule}
   \formule{x_{n+1}=x_n-f(x_n)\,\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}}
@@ -124,6 +140,17 @@
   \texte{Racine double : $f$ ne change pas de signe, la dichotomie échoue, et Newton ne gagne plus qu'un bit par pas.}
   \voir{continuite-dichotomie, derivation-newton, num-secante}
   \motscles{zéro de fonction, racine, Brent, convergence quadratique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{num-newton-echecs}{Quand Newton échoue}
+  \nature{méthode}
+  \texte{\textbf{Il tourne en rond} : $f(x)=x^3-2x+2$, départ en $0$ : $0$, $1$, $0$, $1$… \textbf{Il part au loin} : tangente presque horizontale, $f'(x_n)\approx0$. \textbf{Il s'éloigne} : $\sqrt[3]{x}$, chaque pas double la distance. \textbf{Il trouve une autre racine} que celle cherchée.}
+  \texte{\textbf{Remèdes} : tracer $f$ avant ; partir d'un encadrement, et revenir à la dichotomie dès qu'il en sort ; amortir ; fixer un nombre maximal d'itérations, et dire qu'il est atteint.}
+  \texte{\textbf{Quand s'arrêter} : sur l'écart $\abs{x_{n+1}-x_n}$ \emph{et} sur $\abs{f(x_n)}$. L'un sans l'autre trompe, si la courbe est très plate ou très raide.}
+  \dessin{Informatique/num_newton_cycle}
+  \voir{num-newton, num-choisir-racine, continuite-dichotomie}
+  \motscles{divergence, cycle, critère d'arrêt, encadrement, amortissement}
   \ajout
 \end{fiche}
 

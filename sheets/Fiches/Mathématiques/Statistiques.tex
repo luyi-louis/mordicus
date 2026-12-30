@@ -177,58 +177,6 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{statistique-fisher}{Information de Fisher, borne de Cramér-Rao}
-  \nature{formule}
-  \niveau{L3}
-  \texte{Aucun estimateur sans biais de $\theta$, tiré de $n$ observations indépendantes, ne fait mieux que}
-  \formule{\Var(T)\geq\frac{1}{n\,I(\theta)}}
-  \formule{I(\theta)=\E\left(\left(\frac{\dpar\ln p_\theta(X)}{\dpar\theta}\right)^2\right)=-\E\left(\frac{\dpar^2\ln p_\theta(X)}{\dpar\theta^2}\right)}
-  \colonnes{Loi, paramètre}{$I(\theta)$}{}
-  \ligne{Normale, $\mu$}{}{\frac{1}{\sigma^2}}{}
-  \ligne{Bernoulli, $p$}{}{\frac{1}{p\,(1-p)}}{}
-  \ligne{Poisson, $\lambda$}{}{\frac1\lambda}{}
-  \ligne{Exponentielle, $\lambda$}{}{\frac{1}{\lambda^2}}{}
-  \texte{Pour les trois premières, $\overline X_n$ atteint la borne. Pour $n$ grand, le maximum de vraisemblance l'atteint : $\widehat\theta$ suit à peu près $\mathcal N\left(\theta,\frac{1}{n\,I(\theta)}\right)$.}
-  \condition{loi régulière en $\theta$, dont le support ne dépend pas de $\theta$ : exclut $\mathcal U([0,\theta])$.}
-  \voir{statistique-maximum-vraisemblance, statistique-estimateurs-usuels}
-  \motscles{efficace, score, limite de précision, variance minimale}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-bayes}{Estimer par la formule de Bayes}
-  \nature{formule}
-  \niveau{L3}
-  \texte{Le paramètre est lui-même une variable $\Theta$, de loi donnée avant la mesure ; les observations la mettent à jour :}
-  \formule{p_{\Theta\mid X=x}(\theta)=\frac{L(\theta)\,p_\Theta(\theta)}{\displaystyle\int L(t)\,p_\Theta(t)\,\dd t}}
-  \colonnes{Avant, et observation}{Après}{Espérance}
-  \ligne{$\text{B}(\alpha,\beta)$ ; $k$ succès sur $n$}{}{\text{B}(\alpha+k,\ \beta+n-k)}{$\dfrac{\alpha+k}{\alpha+\beta+n}$}
-  \ligne{$\Gamma(\alpha,\beta)$ ; $N$ coups pendant $t$}{}{\Gamma(\alpha+N,\ \beta+t)}{$\dfrac{\alpha+N}{\beta+t}$}
-  \ligne{$\mathcal N(\mu_0,\sigma_0^2)$ ; mesure $x\pm u$}{}{\text{normale},\ \frac{1}{\sigma^2}=\frac{1}{\sigma_0^2}+\frac{1}{u^2}}{$\sigma^2\left(\dfrac{\mu_0}{\sigma_0^2}+\dfrac{x}{u^2}\right)$}
-  \texte{Aucun succès sur $10$, loi uniforme avant ($\alpha=\beta=1$) : espérance $\frac{1}{12}$, et $p\leq0{,}24$ à $95\,\%$. La fréquence observée, $0$, serait trompeuse.}
-  \texte{Beaucoup de données : la loi de départ ne compte plus.}
-  \avec{$L(\theta)$ vraisemblance des observations.}
-  \voir{probabilite-bayes, statistique-combiner, loi-densite-usuelles}
-  \motscles{a priori, a posteriori, loi conjuguée, intervalle de crédibilité, bayésien}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-echantillon-normal}{Échantillon d'une loi normale}
-  \nature{théorème}
-  \niveau{L3}
-  \texte{$X_1,\dots,X_n$ indépendantes, de loi $\mathcal N(\mu,\sigma^2)$ : $\overline X_n$ et $S_n^2$ sont indépendantes, et}
-  \formule{\overline X_n\hookrightarrow\mathcal N\left(\mu,\frac{\sigma^2}{n}\right)}
-  \formule{\frac{(n-1)\,S_n^2}{\sigma^2}\hookrightarrow\chi^2(n-1)}
-  \texte{L'écart type mesuré est lui-même incertain, à $\frac{1}{\sqrt{2(n-1)}}$ près en valeur relative :}
-  \colonnes{Mesures}{Incertitude relative sur $s$}{}
-  \ligne{$n=5$}{}{35\,\%}{}
-  \ligne{$n=10$}{}{24\,\%}{}
-  \ligne{$n=50$}{}{10\,\%}{}
-  \texte{D'où un ou deux chiffres pour une incertitude, jamais quatre.}
-  \voir{loi-stabilite, mesure-ecrire, statistique-khi-deux-quantiles}
-  \motscles{Cochran, Fisher, degrés de liberté, chiffres significatifs, écart type de l'écart type}
-  \ajout
-\end{fiche}
-
 \begin{fiche}{statistique-estimateur}{Échantillon, estimateur, estimation}
   \nature{définition}
   \texte{\textbf{Échantillon} : $n$ variables $X_1,\dots,X_n$ indépendantes et de même loi ; les valeurs obtenues sont $x_1,\dots,x_n$.}
@@ -303,102 +251,6 @@
   \ajout
 \end{fiche}
 
-\Rubrique{Tester une hypothèse}
-
-\begin{fiche}[large]{statistique-tests-usuels}{Tests usuels : la quantité à calculer}
-  \nature{formule}
-  \texte{Sous l'hypothèse testée $H_0$, elle suit à peu près la loi de droite.}
-  \colonnes{Question}{Quantité}{Loi sous $H_0$}
-  \ligne{Moyenne égale à $\mu_0$ ?}{}{z=\frac{\overline x-\mu_0}{s/\sqrt n}}{$\mathcal N(0,1)$, $n\geq30$}
-  \ligne{Deux moyennes égales ?}{}{z=\frac{\overline x-\overline y}{\sqrt{s_x^2/n+s_y^2/m}}}{$\mathcal N(0,1)$, $n$, $m\geq30$}
-  \ligne{Même objet, avant et après ?}{}{\text{première ligne, sur les différences }x_i-y_i}{bien plus sensible}
-  \ligne{Proportion égale à $p_0$ ?}{}{z=\frac{\widehat p-p_0}{\sqrt{p_0\,(1-p_0)/n}}}{$\mathcal N(0,1)$, $np_0$ et $n(1-p_0)\geq5$}
-  \ligne{Deux proportions égales ?}{}{z=\frac{\widehat p_1-\widehat p_2}{\sqrt{\widehat p\,(1-\widehat p)\left(\frac1n+\frac1m\right)}}}{$\mathcal N(0,1)$ ; $\widehat p$ sur l'ensemble}
-  \ligne{Effectifs conformes à une loi ?}{}{\chi^2=\sum_{k=1}^{c}\frac{(n_k-n\,p_k)^2}{n\,p_k}}{$\chi^2(c-1-q)$, $q$ paramètres estimés}
-  \ligne{Deux caractères indépendants ?}{}{\chi^2=\sum_{i=1}^{l}\sum_{j=1}^{c}\frac{(n_{ij}-e_{ij})^2}{e_{ij}},\quad e_{ij}=\frac{n_{i\cdot}\,n_{\cdot j}}{n}}{$\chi^2\big((l-1)(c-1)\big)$}
-  \texte{Deux côtés : $H_0$ rejetée à $5\,\%$ si $\abs z>1{,}96$ ; un seul côté : si $z>1{,}645$. Khi-deux : effectifs attendus d'au moins $5$.}
-  \avec{$n_{i\cdot}$ et $n_{\cdot j}$ totaux de la ligne $i$ et de la colonne $j$.}
-  \voir{statistique-test-demarche, statistique-khi-deux-quantiles, mesure-comparer}
-  \motscles{test z, khi-deux, ajustement, tableau de contingence, comparaison, appariés}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-khi-deux-quantiles}{Loi du khi-deux : seuils}
-  \nature{formule}
-  \texte{Valeur dépassée une fois sur vingt, une fois sur cent, selon le nombre $\nu$ de degrés de liberté :}
-  \formule{\begin{array}{c|cc}\nu&5\,\%&1\,\%\\ \hline
-    1&3{,}84&6{,}63\\ 2&5{,}99&9{,}21\\ 3&7{,}81&11{,}34\\ 4&9{,}49&13{,}28\\ 5&11{,}07&15{,}09\\ 7&14{,}07&18{,}48\\ 10&18{,}31&23{,}21\\ 20&31{,}41&37{,}57\\ 30&43{,}77&50{,}89\end{array}}
-  \texte{Espérance $\nu$, écart type $\sqrt{2\nu}$ : le khi-deux réduit $\chi^2/\nu$ vaut $1\pm\sqrt{2/\nu}$. Pour $\nu=1$, $3{,}84=1{,}96^2$.}
-  \voir{loi-densite-usuelles, statistique-tests-usuels, graphe-ajuster}
-  \motscles{table, quantile, degrés de liberté, seuil critique, khi-deux réduit}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-taille-echantillon}{Combien de mesures pour voir un écart}
-  \nature{formule}
-  \niveau{L3}
-  \texte{Voir un écart $\delta$ sur une moyenne, au risque $\alpha$ (deux côtés) et avec la puissance $1-\beta$ :}
-  \formule{n\geq\left(\frac{(z_{1-\alpha/2}+z_{1-\beta})\,\sigma}{\delta}\right)^2}
-  \texte{Réglage courant, $5\,\%$ et $80\,\%$ : $1{,}96+0{,}84$, donc $n\geq7{,}85\,(\sigma/\delta)^2$. Un écart de $\sigma/2$ demande $32$ mesures ; dix fois plus petit, cent fois plus.}
-  \texte{Comparer deux groupes : le double, dans chaque groupe.}
-  \avec{$z_p$ quantile de $\mathcal N(0,1)$ : $\Phi(z_p)=p$ ; $\sigma$ écart type d'une mesure.}
-  \voir{statistique-test-risques, technique-variable-sondage}
-  \motscles{puissance, plan d'expérience, effectif, taille d'effet}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-neyman-pearson}{Lemme de Neyman-Pearson}
-  \nature{théorème}
-  \niveau{L3}
-  \texte{Entre deux lois entièrement connues, $H_0$ et $H_1$, le test le plus puissant au risque $\alpha$ rejette $H_0$ quand le rapport des vraisemblances est grand :}
-  \formule{\frac{L_1(x_1,\dots,x_n)}{L_0(x_1,\dots,x_n)}>c}
-  \texte{Le seuil $c$ se règle sur $\alpha$. Deux lois normales de même écart type, $\mu_1>\mu_0$ : cela revient à $\overline x>\text{seuil}$. C'est le récepteur optimal d'une détection : radar, bit reçu.}
-  \texte{Modèles emboîtés, $H_0$ vraie, $n$ grand : $2\,\ln\frac{L_1^{\max}}{L_0^{\max}}$ suit à peu près $\chi^2(q)$, $q$ paramètres de plus (Wilks).}
-  \voir{statistique-maximum-vraisemblance, statistique-test-risques}
-  \motscles{rapport de vraisemblance, puissance, détection, Wilks, courbe ROC}
-  \ajout
-\end{fiche}
-
-\begin{fiche}[large]{statistique-test-risques}{Hypothèse, risques, puissance}
-  \nature{définition}
-  \texte{\textbf{$H_0$} : l'hypothèse testée, en général \og pas d'effet\fg{}. \textbf{$H_1$} : l'autre.}
-  \formule{\begin{array}{c|cc}&\text{on garde }H_0&\text{on rejette }H_0\\ \hline
-    H_0\text{ vraie}&1-\alpha&\alpha\text{, première espèce}\\
-    H_1\text{ vraie}&\beta\text{, seconde espèce}&1-\beta\text{, puissance}\end{array}}
-  \texte{$\alpha$ : fausse alarme. $\beta$ : effet manqué. À $n$ fixé, baisser l'un monte l'autre ; mesurer plus baisse les deux.}
-  \texte{\textbf{p-valeur} : probabilité, si $H_0$ est vraie, d'un résultat au moins aussi extrême que celui obtenu. On rejette si elle est $\leq\alpha$.}
-  \dessin{Mathématiques/statistique_test_risques}
-  \texte{Dessin : un seul côté, $\alpha=0{,}05$, seuil $1{,}645$ ; effet de $2{,}5$ écarts types, $\beta=0{,}20$.}
-  \voir{statistique-tests-usuels, statistique-p-valeur}
-  \motscles{hypothèse nulle, faux positif, faux négatif, seuil, significatif}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-p-valeur}{Ce qu'une p-valeur ne dit pas}
-  \nature{propriété}
-  \colonnes{On lit}{La vérité}{}
-  \ligne{\og $H_0$ a $3\,\%$ de chances d'être vraie\fg{}}{}{\text{non : }\Pro_{H_0}(\text{résultat}),\ \text{pas }\Pro_{\text{résultat}}(H_0)}{}
-  \ligne{\og Non significatif : pas d'effet\fg{}}{}{\text{non : pas vu, avec ce }n}{}
-  \ligne{\og Très significatif : grand effet\fg{}}{}{\text{non : un effet infime se voit si }n\text{ est grand}}{}
-  \ligne{\og Un test sur vingt est positif\fg{}}{}{20\text{ tests sans effet : }1-0{,}95^{20}=64\,\%}{}
-  \texte{Donner la grandeur de l'effet et son intervalle, pas seulement la p-valeur. Pour $m$ tests, comparer chacune à $\alpha/m$ (Bonferroni).}
-  \voir{statistique-test-risques, technique-probabilite-test}
-  \motscles{significativité, tests multiples, Bonferroni, erreur d'interprétation}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{statistique-test-demarche}{Mener un test}
-  \nature{méthode}
-  \texte{\textbf{1.} Écrire $H_0$, puis $H_1$, d'un ou de deux côtés, avant de voir les données. \textbf{2.} Choisir $\alpha$. \textbf{3.} Calculer la quantité du test. \textbf{4.} La comparer au seuil. \textbf{5.} Conclure par une phrase, avec l'écart et son incertitude.}
-  \texte{Pièce : $60$ piles sur $100$, $H_0$ : $p=0{,}5$.}
-  \formule{z=\frac{0{,}60-0{,}50}{\sqrt{0{,}5\cdot0{,}5/100}}=2{,}0}
-  \texte{$\abs z>1{,}96$ : rejet de justesse, p-valeur $0{,}046$. Le calcul exact, binomial, donne $0{,}057$ : si près du seuil, ne rien affirmer.}
-  \texte{Dé lancé $60$ fois, effectifs $8$ ; $12$ ; $9$ ; $11$ ; $6$ ; $14$ : $\chi^2=4{,}2$, sous $11{,}07$ pour $5$ degrés de liberté. Rien contre ce dé.}
-  \voir{statistique-tests-usuels, statistique-test-risques}
-  \motscles{rédaction, seuil, conclure, pièce, dé, unilatéral, bilatéral}
-  \ajout
-\end{fiche}
-
 \Rubrique{Techniques}
 
 \begin{fiche}{technique-variable-sondage}{Taille d'un échantillon}
@@ -448,15 +300,3 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{statistique-bootstrap}{Incertitude sans formule : rééchantillonner}
-  \nature{méthode}
-  \niveau{L3}
-  \texte{Pour une médiane, un rapport, un paramètre ajusté : \textbf{1.} tirer $n$ valeurs parmi les $n$ mesures, avec remise ; \textbf{2.} refaire le calcul ; \textbf{3.} recommencer $B$ fois. L'écart type des $B$ résultats est l'incertitude-type ; leurs quantiles à $2{,}5\,\%$ et $97{,}5\,\%$, un intervalle à $95\,\%$.}
-  \formule{u(\widehat\theta)\approx\sqrt{\frac{1}{B-1}\sum_{b=1}^{B}\left(\widehat\theta_b-\overline{\theta}\right)^2}}
-  \texte{$B=1000$ suffit pour l'écart type. Chaque tirage oublie environ $37\,\%$ des mesures : $\left(1-\frac1n\right)^n\to\e^{-1}$.}
-  \condition{mesures indépendantes, $n$ d'au moins vingt. Échoue pour un maximum ou un minimum.}
-  \avec{$\widehat\theta_b$ résultat du tirage $b$, $\overline\theta$ leur moyenne.}
-  \voir{technique-variable-simulation, estimation-intervalle}
-  \motscles{bootstrap, Monte-Carlo, tirage avec remise, simulation}
-  \ajout
-\end{fiche}

@@ -18,7 +18,9 @@
   \ligne{Loi de Poisson}{\begin{aligned}&\text{Poisson}\\&\mathcal{P}(\lambda)\end{aligned}}{\e^{-\lambda}\,\frac{\lambda^k}{k!}}{$k\in\N$. Événements rares : appels, photons, désintégrations}
   \texte{$X\hookrightarrow\mathcal{B}(n,p)$ se lit \og$X$ suit la loi binomiale de paramètres $n$ et $p$\fg{}. $\mathcal{B}(p)=\mathcal{B}(1,p)$. $\mathcal{P}$ désigne la loi de Pascal avec deux paramètres, de Poisson avec un seul. Certains auteurs comptent les échecs avant le premier succès : leur loi géométrique est celle de $X-1$.}
   \avec{$n\in\N^*$, $p\in\,]0,1[$, $q=1-p$, $\lambda>0$, $r\in\N^*$, $a\leq b$ entiers.}
-  \dessin{Mathématiques/loi_discretes}
+  \dessin{Mathématiques/loi_discretes_1}
+  \dessin{Mathématiques/loi_discretes_2}
+  \dessin{Mathématiques/loi_discretes_3}
   \voir{loi-discretes-moments, denombrement-coefficient-binomial, probabilite-modeles}
   \motscles{binomiale, Poisson, géométrique, Bernoulli, uniforme, hypergéométrique}
 \end{fiche}
@@ -242,7 +244,10 @@
   \nature{propriété}
   \formule{\abs{\rho(X,Y)}=1\iff Y=aX+b\text{ presque sûrement, avec }a\neq0}
   \texte{$a$ est alors du signe de $\rho$. $\rho=0$ : aucun lien \emph{linéaire}, mais un autre lien reste possible (à droite). Corrélation n'est pas cause.}
-  \dessin{Mathématiques/correlation_nuages}
+  \dessin{Mathématiques/correlation_nuages_1}
+  \dessin{Mathématiques/correlation_nuages_2}
+  \dessin{Mathématiques/correlation_nuages_3}
+  \dessin{Mathématiques/correlation_nuages_4}
   \voir{covariance-correlation, covariance-independance}
   \motscles{nuage de points, dépendance linéaire, corrélation et causalité}
   \ajout
@@ -332,7 +337,8 @@
   \ligne{Variable à densité}{\Pro(X\leq x)}{\int_{-\infty}^{x}p_X(t)\,\dd t}{$p_X=F_X'$ là où $p_X$ est continue}
   \ligne{Maximum de n variables indépendantes}{\Pro(\max X_i\leq x)}{\prod_{i=1}^{n}F_{X_i}(x)}{$X_1,\dots,X_n$ indépendantes ; $F_X(x)^n$ si même loi}
   \ligne{Minimum de n variables indépendantes}{\Pro(\min X_i\leq x)}{1-\prod_{i=1}^{n}\left(1-F_{X_i}(x)\right)}{Indépendantes}
-  \dessin{Mathématiques/repartition_escalier}
+  \dessin{Mathématiques/repartition_escalier_1}
+  \dessin{Mathématiques/repartition_escalier_2}
   \voir{repartition-definition, technique-variable-maximum}
   \motscles{fonction de répartition et loi, saut, maximum, minimum}
 \end{fiche}
@@ -371,7 +377,9 @@
   \ligne{Loi log-normale}{\text{Log-normale}}{\frac{1}{x\,\sigma\sqrt{2\pi}}\,\e^{-\frac{(\ln x-\mu)^2}{2\sigma^2}}\quad(x>0)}{$\e^{\mu+\sigma^2/2}$ ; $\left(\e^{\sigma^2}-1\right)\e^{2\mu+\sigma^2}$. $\ln X\hookrightarrow\mathcal{N}(\mu,\sigma^2)$}
   \texte{Densité nulle en dehors du domaine écrit.}
   \avec{$a<b$ ; $\lambda,\sigma,\alpha,\beta>0$, et $a>0$ pour Cauchy ; $n\in\N^*$ degrés de liberté. $\lambda$ s'exprime dans l'inverse de l'unité de $X$.}
-  \dessin{Mathématiques/loi_densites}
+  \dessin{Mathématiques/loi_densites_1}
+  \dessin{Mathématiques/loi_densites_2}
+  \dessin{Mathématiques/loi_densites_3}
   \voir{integrale-gauss, integrale-gamma, loi-normale-probabilites}
   \motscles{densité de probabilité, gaussienne, exponentielle, khi-deux, Student, lorentzienne}
   \ajout
@@ -466,7 +474,8 @@
   \texte{Vers une loi à densité, corriger la continuité : l'entier $k$ occupe $\left[k-\frac12,k+\frac12\right]$.}
   \formule{\Pro(a\leq X\leq b)\approx\Phi\left(\frac{b+\frac12-\mu}{\sigma}\right)-\Phi\left(\frac{a-\frac12-\mu}{\sigma}\right)}
   \texte{Ces seuils sont des usages, différents d'un livre à l'autre.}
-  \dessin{Mathématiques/loi_approximation}
+  \dessin{Mathématiques/loi_approximation_1}
+  \dessin{Mathématiques/loi_approximation_2}
   \voir{loi-evenements-rares, theoreme-central-limite}
   \motscles{approximation, correction de continuité, Moivre-Laplace, événements rares}
   \ajout

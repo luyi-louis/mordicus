@@ -4,6 +4,34 @@
 
 \Rubrique{Calculer}
 
+\begin{fiche}{nn-perceptron}{Perceptron}
+  \nature{formule}
+  \colonnes{Étape}{Formule}{Détail}
+  \ligne{Répondre}{}{\hat y=\operatorname{sgn}(w\cdot x+b)}{$\pm1$ : de quel côté du plan}
+  \ligne{Se corriger}{}{w\leftarrow w+\eta\,y\,x\qquad b\leftarrow b+\eta\,y}{seulement si $\hat y\neq y$}
+  \ligne{Nombre de corrections}{}{\leq\left(\frac{r}{\gamma}\right)^2}{classes séparables, départ de $w=0$, $b$ compté comme un poids}
+  \texte{Un neurone, un seuil, et une règle : à chaque faute, tourner le plan vers l'exemple raté. Classes séparables : il finit toujours par trouver un plan. Non séparables : il tourne sans fin.}
+  \avec{$y=\pm1$ ; $r$ plus grande norme d'un exemple, $\gamma$ distance du plus proche exemple au meilleur plan ; $\eta>0$ pas.}
+  \dessin{Informatique/nn_perceptron}
+  \voir{nn-xor, nn-neurone, ml-svm}
+  \motscles{Rosenblatt, neurone formel, seuil, règle d'apprentissage, Novikoff}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-xor}{Le ou exclusif : pourquoi il faut des couches}
+  \nature{formule}
+  \colonnes{Neurone}{Il répond $1$ si}{Rôle}
+  \ligne{Caché, premier}{}{x_1+x_2>0{,}5}{« ou »}
+  \ligne{Caché, second}{}{x_1+x_2>1{,}5}{« et »}
+  \ligne{Sortie}{}{h_1-h_2>0{,}5}{« ou, mais pas et »}
+  \texte{Aucune droite ne met $(0,1)$ et $(1,0)$ d'un côté, $(0,0)$ et $(1,1)$ de l'autre. Deux droites, puis une décision sur leurs réponses : une couche cachée suffit.}
+  \texte{La règle du perceptron ne sait pas corriger la couche cachée. Il a fallu un seuil lissé, donc dérivable, et la rétropropagation.}
+  \dessin{Informatique/nn_xor}
+  \voir{nn-perceptron, nn-retropropagation, nn-activation}
+  \motscles{XOR, couche cachée, séparable, Minsky, Papert, perceptron multicouche}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{nn-neurone}{Neurone, couche, réseau}
   \nature{formule}
   \formule{a_i=\varphi\Bigl(\sum_{j=1}^{m}w_{ij}\,x_j+b_i\Bigr)}
@@ -56,6 +84,39 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{nn-couches}{Le rôle de chaque couche d'un réseau convolutif}
+  \nature{formule}
+  \colonnes{Couche}{Ce qu'elle fait}{Paramètres}
+  \ligne{Convolution}{}{\text{cherche un motif partout}}{$(k^2c+1)\,c'$}
+  \ligne{Activation}{}{\text{garde ce qui dépasse le seuil}}{aucun}
+  \ligne{Normalisation}{}{\text{remet chaque canal à la même échelle}}{$2c$}
+  \ligne{Réduction (pooling)}{}{\text{résume $2\times2$ cases en une}}{aucun}
+  \ligne{Moyenne globale}{}{\text{« le motif est-il là ? », sans dire où}}{aucun}
+  \ligne{Dense}{}{\text{combine les motifs, décide}}{$(c+1)\,K$}
+  \ligne{Softmax}{}{\text{change les notes en probabilités}}{aucun}
+  \texte{Les premières couches voient des bords et des couleurs, les suivantes des textures, les dernières des objets. L'image rétrécit, les canaux se multiplient : on échange du « où » contre du « quoi ».}
+  \avec{$k$ côté du filtre, $c$ et $c'$ canaux d'entrée et de sortie, $K$ classes.}
+  \dessin{Informatique/nn_couches}
+  \voir{nn-convolution, nn-champ, nn-neurone}
+  \motscles{CNN, pooling, couche dense, normalisation par lot, softmax, architecture}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-champ}{Champ réceptif : ce que voit un neurone}
+  \nature{formule}
+  \formule{r_\ell=r_{\ell-1}+(k_\ell-1)\prod_{i=1}^{\ell-1}s_i\qquad r_0=1}
+  \colonnes{Empilement}{Champ}{Poids, $c$ canaux}
+  \ligne{Trois filtres $3\times3$}{}{7\times7}{$27\,c^2$}
+  \ligne{Un filtre $7\times7$}{}{7\times7}{$49\,c^2$}
+  \ligne{$3\times3$, réduction par 2, $3\times3$}{}{8\times8}{$18\,c^2$}
+  \texte{Un objet plus grand que le champ réceptif n'est jamais vu en entier. Petits filtres empilés : même vue, moins de poids, plus de seuils entre eux.}
+  \avec{$k_\ell$ côté du filtre, $s_i$ pas de la couche $i$ ; réduction : $k=s=2$. Poids sans les biais.}
+  \dessin{Informatique/nn_champ}
+  \voir{nn-couches, nn-convolution}
+  \motscles{receptive field, empilement, stride, VGG}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{nn-attention}{Attention}
   \nature{formule}
   \formule{\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\Bigl(\frac{Q\,{}^{t}K}{\sqrt{d_k}}\Bigr)V}
@@ -68,6 +129,18 @@
 \end{fiche}
 
 \Rubrique{Entraîner}
+
+\begin{fiche}{nn-dropout}{Extinction au hasard d'une partie d'une couche}
+  \nature{formule}
+  \formule{\tilde a_i=\frac{m_i}{1-p}\,a_i\qquad\Pro(m_i=0)=p}
+  \texte{À chaque lot, une part $p$ des neurones est éteinte, tirée au sort. Aucun ne peut compter sur un voisin précis : chacun apprend quelque chose d'utile seul. Diviser par $1-p$ garde la même moyenne. En service, tous répondent, sans facteur.}
+  \texte{Tout se passe comme si l'on entraînait une foule de réseaux qui partagent leurs poids, pour en faire la moyenne : un bootstrap à bas prix.}
+  \avec{$a_i$ sortie du neurone ; $p\approx0{,}5$ en couche dense, $0{,}1$ à $0{,}2$ ailleurs ; $m_i\in\{0,1\}$.}
+  \dessin{Informatique/nn_dropout}
+  \voir{nn-surapprentissage, ml-bootstrap}
+  \motscles{dropout, activation partielle, régularisation, masque}
+  \ajout
+\end{fiche}
 
 \begin{fiche}{nn-adam}{Gradient stochastique, inertie, Adam}
   \nature{formule}
@@ -103,6 +176,29 @@
   \texte{Partir d'un réseau déjà entraîné sur une tâche voisine et n'en régler que la fin : souvent le plus efficace quand on a peu d'exemples.}
   \voir{ml-biais-variance, ml-regularisation, ml-validation}
   \motscles{dropout, early stopping, augmentation, transfert, fine-tuning}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-gel}{Geler, puis dégeler les couches}
+  \nature{méthode}
+  \texte{Partir d'un réseau appris sur une grande tâche voisine. \textbf{1.} Tout geler, sauf une tête neuve : quelques époques. \textbf{2.} Dégeler les dernières couches, avec un pas dix fois plus petit. \textbf{3.} Dégeler le reste si la validation s'améliore encore.}
+  \texte{Une tête non apprise envoie de grands gradients au hasard ; sans le gel, ils abîmeraient des couches déjà bonnes. Les premières couches, bords et textures, servent à toutes les images : souvent, on n'y touche pas.}
+  \dessin{Informatique/nn_gel}
+  \voir{nn-surapprentissage, nn-couches, nn-boucle}
+  \motscles{transfert, fine-tuning, dégel progressif, tête, pré-entraîné}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{nn-boucle}{La boucle d'apprentissage}
+  \nature{méthode}
+  \texte{Pour chaque lot : \textbf{1.} calculer les réponses ; \textbf{2.} calculer le coût ; \textbf{3.} remonter les gradients ; \textbf{4.} avancer d'un pas ; \textbf{5.} remettre les gradients à zéro. Une époque : tous les exemples vus une fois.}
+  \formule{\text{pas par époque}=\left\lceil\frac{n}{B}\right\rceil}
+  \texte{\textbf{Avant de lancer} : le réseau doit pouvoir apprendre par cœur dix exemples. S'il n'y arrive pas, il y a une faute dans le code. Coût de départ attendu pour $K$ classes : $\ln K$.}
+  \texte{\textbf{Lire les courbes} : apprentissage qui ne baisse pas, pas trop petit ou faute ; qui saute, pas trop grand ; validation qui remonte, s'arrêter là.}
+  \avec{$n$ exemples, $B$ taille du lot.}
+  \dessin{Informatique/nn_apprentissage}
+  \voir{nn-adam, nn-retropropagation, ml-validation}
+  \motscles{époque, lot, batch, arrêt anticipé, courbe d'apprentissage}
   \ajout
 \end{fiche}
 

@@ -26,12 +26,14 @@
   \ligne{Porte, rectangle}{\Pi_T(t)}{T\,\operatorname{sinc}\frac{\omega T}{2}}{En $\nu$ : $T\,\operatorname{sinc}(\pi\nu T)$}
   \ligne{Triangle}{\Lambda_T(t)}{T\,\operatorname{sinc}^2\frac{\omega T}{2}}{En $\nu$ : $T\,\operatorname{sinc}^2(\pi\nu T)$}
   \ligne{Arche de cosinus}{\cos\left(\frac{\pi t}{T}\right)\Pi_T(t)}{\frac{2\pi T\,\cos(\omega T/2)}{\pi^2-\omega^2T^2}}{En $\nu$ : $\dfrac{2T}{\pi}\,\dfrac{\cos(\pi\nu T)}{1-4\,\nu^2T^2}$}
+  \moitie
   \ligne{Cosinus carré, fenêtre de Hann}{\cos^2\left(\frac{\pi t}{T}\right)\Pi_T(t)}{\frac T2\,\frac{\operatorname{sinc}(\omega T/2)}{1-\left(\frac{\omega T}{2\pi}\right)^2}}{En $\nu$ : $\dfrac T2\,\dfrac{\operatorname{sinc}(\pi\nu T)}{1-\nu^2T^2}$}
   \ligne{Sinus cardinal}{\operatorname{sinc}(at)}{\frac\pi a\,\Pi_{2a}(\omega)}{En $\nu$ : $\dfrac\pi a\,\Pi_{a/\pi}(\nu)$}
   \ligne{Sinus cardinal au carré}{\operatorname{sinc}^2(at)}{\frac\pi a\,\Lambda_{2a}(\omega)}{En $\nu$ : $\dfrac\pi a\,\Lambda_{a/\pi}(\nu)$}
   \avec{$\operatorname{sinc}x=\frac{\sin x}{x}$, et $1$ en $0$ ; MATLAB et NumPy notent ainsi $\frac{\sin\pi x}{\pi x}$. Porte de largeur $T$ : $\Pi_T(t)=1$ si $\abs{t}<\frac T2$, $0$ ailleurs. Triangle de base $2T$ : $\Lambda_T(t)=1-\frac{\abs{t}}{T}$ si $\abs{t}<T$, $0$ ailleurs. $T,a>0$.}
   \texte{Premier zéro de la transformée de la porte : $\nu=\frac1T$. Une porte courte a un spectre large.}
-  \dessin[.62\linewidth]{Mathématiques/transformee_bornes}
+  \dessin{Mathématiques/transformee_bornes_1}
+  \dessin{Mathématiques/transformee_bornes_2}
   \voir{fourier-regles, fourier-fenetres, diffraction-fente}
   \motscles{porte, rectangle, fenêtre, sinc, triangle, table}
   \ajout
@@ -45,14 +47,16 @@
   \ligne{Exponentielle bilatérale}{\e^{-a\abs{t}}}{\frac{2a}{a^2+\omega^2}}{En $\nu$ : $\dfrac{2a}{a^2+4\pi^2\nu^2}$}
   \ligne{Lorentzienne}{\frac{1}{t^2+a^2}}{\frac\pi a\;\e^{-a\abs{\omega}}}{En $\nu$ : $\dfrac\pi a\;\e^{-2\pi a\abs{\nu}}$}
   \ligne{Exponentielle causale}{\e^{-at}\,u(t)}{\frac{1}{a+\ii\omega}}{En $\nu$ : $\dfrac{1}{a+2\ii\pi\nu}$}
+  \moitie
   \ligne{Puissance et exponentielle causale}{t^n\,\e^{-at}\,u(t)}{\frac{n!}{(a+\ii\omega)^{n+1}}}{$n\in\N$}
   \ligne{Cosinus amorti causal}{\e^{-at}\cos(\omega_0t)\,u(t)}{\frac{a+\ii\omega}{(a+\ii\omega)^2+\omega_0^2}}{Deux raies en $\pm\omega_0$, de largeur $2a$ à mi-hauteur de $\abs{\hat f}^2$, si $a\ll\omega_0$}
   \ligne{Sécante hyperbolique}{\frac{1}{\ch(at)}}{\frac{\pi}{a\,\ch\frac{\pi\omega}{2a}}}{En $\nu$ : $\dfrac{\pi}{a\,\ch\frac{\pi^2\nu}{a}}$}
   \ligne{Sécante hyperbolique au carré}{\frac{1}{\ch^2(at)}}{\frac{\pi\,\omega}{a^2\,\sh\frac{\pi\omega}{2a}}}{En $\nu$ : $\dfrac{2\pi^2\nu}{a^2\,\sh\frac{\pi^2\nu}{a}}$}
   \condition{$a>0$, $\sigma>0$. La première ligne vaut encore pour $a$ complexe, $\operatorname{Re}a>0$ (impulsion à dérive de fréquence), avec la racine de partie réelle positive.}
   \avec{$u$ échelon unité : $u(t)=1$ si $t>0$, $0$ si $t<0$.}
-  \texte{La gaussienne est sa propre transformée, à l'échelle près : écart type $\sigma$ en temps, $\frac1\sigma$ en pulsation. À droite sur le dessin, $\abs{\hat f}$ rapporté à son maximum.}
-  \dessin[.62\linewidth]{Mathématiques/transformee_decroissantes}
+  \texte{La gaussienne est sa propre transformée, à l'échelle près : écart type $\sigma$ en temps, $\frac1\sigma$ en pulsation. Sur les dessins, $\abs{\hat f}$ est rapporté à son maximum.}
+  \dessin{Mathématiques/transformee_decroissantes_1}
+  \dessin{Mathématiques/transformee_decroissantes_2}
   \voir{fourier-duree-largeur, technique-fourier-gaussienne, source-largeur-de-raie}
   \motscles{gaussienne, exponentielle, lorentzienne, sécante hyperbolique, table}
   \ajout
@@ -68,13 +72,15 @@
   \ligne{Exponentielle complexe}{\e^{\ii\omega_0t}}{2\pi\,\delta(\omega-\omega_0)}{En $\nu$ : $\delta(\nu-\nu_0)$}
   \ligne{Cosinus}{\cos(\omega_0t)}{\pi\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right]}{En $\nu$ : $\frac12\left[\delta(\nu-\nu_0)+\delta(\nu+\nu_0)\right]$}
   \ligne{Sinus}{\sin(\omega_0t)}{\frac{\pi}{\ii}\left[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)\right]}{En $\nu$ : $\frac{1}{2\ii}\left[\delta(\nu-\nu_0)-\delta(\nu+\nu_0)\right]$}
+  \moitie
   \ligne{Échelon unité, Heaviside}{u(t)}{\pi\,\delta(\omega)+\operatorname{vp}\frac{1}{\ii\omega}}{En $\nu$ : $\frac12\,\delta(\nu)+\operatorname{vp}\frac{1}{2\ii\pi\nu}$}
   \ligne{Signe}{\operatorname{sgn}(t)}{\operatorname{vp}\frac{2}{\ii\omega}}{En $\nu$ : $\operatorname{vp}\frac{1}{\ii\pi\nu}$}
   \ligne{Inverse, valeur principale}{\operatorname{vp}\frac1t}{-\ii\pi\,\operatorname{sgn}(\omega)}{En $\nu$ : $-\ii\pi\,\operatorname{sgn}(\nu)$}
   \ligne{Peigne de Dirac}{\sum_{n=-\infty}^{+\infty}\delta(t-nT)}{\frac{2\pi}{T}\sum_{n=-\infty}^{+\infty}\delta\left(\omega-\frac{2\pi n}{T}\right)}{En $\nu$ : $\dfrac1T\displaystyle\sum_{n=-\infty}^{+\infty}\delta\left(\nu-\frac nT\right)$}
   \avec{$\operatorname{vp}$ valeur principale ; $\nu_0=\frac{\omega_0}{2\pi}$ ; $\delta(\omega)=\frac{1}{2\pi}\,\delta(\nu)$, d'où les $2\pi$.}
   \texte{Le peigne de période $T$ devient un peigne de période $\frac1T$ en fréquence. Sur le dessin : partie réelle en bleu, imaginaire en tirets orange ; une flèche est un Dirac, sa hauteur en est l'aire dans la variable réduite de l'axe.}
-  \dessin[.62\linewidth]{Mathématiques/transformee_distributions}
+  \dessin{Mathématiques/transformee_distributions_1}
+  \dessin{Mathématiques/transformee_distributions_2}
   \voir{dirac-definition, dirac-peigne, integrale-valeur-principale}
   \motscles{Dirac, Heaviside, signe, sinusoïde, raie, table}
   \ajout
@@ -181,7 +187,8 @@
   \ligne{Deux gaussiennes}{}{\sigma^2=\sigma_1^2+\sigma_2^2}{Écarts types}
   \ligne{Deux lorentziennes}{}{a=a_1+a_2}{Demi-largeurs}
   \texte{Retourner $g$, la faire glisser de $t$, mesurer l'aire du produit. La durée du résultat est la somme des durées.}
-  \dessin[.62\linewidth]{Mathématiques/convolution_portes}
+  \dessin{Mathématiques/convolution_portes_1}
+  \dessin{Mathématiques/convolution_portes_2}
   \voir{fourier-regles, laplace-reponses, integrale-parametre}
   \motscles{convoluer, réponse impulsionnelle, glissement, étalement, lissage}
   \ajout
@@ -286,7 +293,7 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fourier-serie-transformee}{De la série à la transformée de Fourier}
+\begin{fiche}[dessous]{fourier-serie-transformee}{De la série à la transformée de Fourier}
   \nature{formule}
   \niveau{L3}
   \texte{Un motif $f_0$ répété à la période $T$ :}
@@ -294,7 +301,9 @@
   \texte{Les raies échantillonnent la transformée du motif, tous les $\frac1T$. Quand $T$ grandit, elles se resserrent : la série devient intégrale.}
   \formule{\hat f(\omega)=2\pi\sum_{n=-\infty}^{+\infty}c_n\,\delta\left(\omega-\frac{2\pi n}{T}\right)}
   \avec{ci-contre, motif : porte de largeur $\tau$ ; tirets : $\operatorname{sinc}(\pi\nu\tau)$.}
-  \dessin{Mathématiques/serie_vers_transformee}
+  \dessin{Mathématiques/serie_vers_transformee_1}
+  \dessin{Mathématiques/serie_vers_transformee_2}
+  \dessin{Mathématiques/serie_vers_transformee_3}
   \voir{serie-fourier-complexe, dirac-peigne}
   \motscles{spectre de raies, enveloppe, périodiser, spectre continu}
   \ajout
@@ -427,7 +436,8 @@
   \ligne{Convolution circulaire}{}{\sum_{m=0}^{N-1}x_m\,y_{n-m}\ \text{ donne }\ X_k\,Y_k}{Indices modulo $N$}
   \texte{La FFT est un algorithme, pas une autre transformée : $N\log_2N$ opérations au lieu de $N^2$. Pour $N=2^{20}$, cinquante mille fois moins.}
   \avec{$x_n=f(nT_e)$, $f_e=\frac{1}{T_e}$. Normalisation de NumPy et MATLAB.}
-  \dessin[.6\linewidth]{Mathématiques/fourier_discrete_fuite}
+  \dessin{Mathématiques/fourier_discrete_fuite_1}
+  \dessin{Mathématiques/fourier_discrete_fuite_2}
   \voir{elec-numerisation, technique-fourier-lire-fft, fourier-fenetres}
   \motscles{TFD, DFT, FFT, fftshift, raie, fuite spectrale}
   \ajout
@@ -436,12 +446,12 @@
 \begin{fiche}{fourier-fenetres}{Fenêtres d'observation}
   \nature{formule}
   \niveau{L3}
-  \colonnes{Fenêtre}{$w(t)$, pour $\abs{t}<\frac T2$}{Lobe principal, plus haut lobe secondaire}
-  \ligne{Rectangulaire}{\text{Rectangle}}{1}{Lobe de $2/T$, pieds à $-13\ \mathrm{dB}$}
-  \ligne{Triangulaire, Bartlett}{\text{Triangle}}{1-\frac{2\,\abs{t}}{T}}{Lobe de $4/T$, pieds à $-27\ \mathrm{dB}$}
-  \ligne{Hann}{\text{Hann}}{\cos^2\left(\frac{\pi t}{T}\right)}{Lobe de $4/T$, pieds à $-31\ \mathrm{dB}$}
-  \ligne{Hamming}{\text{Hamming}}{0{,}54+0{,}46\cos\left(\frac{2\pi t}{T}\right)}{Lobe de $4/T$, pieds à $-43\ \mathrm{dB}$}
-  \ligne{Blackman}{\text{Blackman}}{0{,}42+0{,}5\cos\left(\frac{2\pi t}{T}\right)+0{,}08\cos\left(\frac{4\pi t}{T}\right)}{Lobe de $6/T$, pieds à $-58\ \mathrm{dB}$}
+  \colonnes{Fenêtre}{$w(t)$, pour $\abs{t}<\frac T2$}{Lobe, pieds}
+  \ligne{Rectangulaire}{\text{Rectangle}}{1}{$2/T$, $-13\ \mathrm{dB}$}
+  \ligne{Triangulaire, Bartlett}{\text{Triangle}}{1-\frac{2\,\abs{t}}{T}}{$4/T$, $-27\ \mathrm{dB}$}
+  \ligne{Hann}{\text{Hann}}{\cos^2\left(\frac{\pi t}{T}\right)}{$4/T$, $-31\ \mathrm{dB}$}
+  \ligne{Hamming}{\text{Hamming}}{0{,}54+0{,}46\cos\left(\frac{2\pi t}{T}\right)}{$4/T$, $-43\ \mathrm{dB}$}
+  \ligne{Blackman}{\text{Blackman}}{0{,}42+0{,}5\cos\left(\frac{2\pi t}{T}\right)+0{,}08\cos\left(\frac{4\pi t}{T}\right)}{$6/T$, $-58\ \mathrm{dB}$}
   \texte{Observer pendant $T$ multiplie le signal par $w$ : chaque raie prend la forme de $\tilde w$. Fenêtre douce : raies plus larges, pieds plus bas. Rectangle pour séparer deux raies voisines de même force, Hann ou Blackman pour voir une raie faible près d'une forte.}
   \avec{lobe principal : largeur en fréquence entre ses deux premiers zéros ; $T$ durée d'observation.}
   \dessin[.55\linewidth]{Mathématiques/fourier_fenetres}
@@ -634,7 +644,9 @@
   \ligne{Différence d'exponentielles sur t}{\frac{\e^{-at}-\e^{-bt}}{t}}{\ln\frac{p+b}{p+a}}{$p>-a$ et $p>-b$}
   \condition{$p>0$ réel, puis prolongement à $\operatorname{Re}p>0$ avec la racine de partie réelle positive.}
   \avec{$\operatorname{erfc}$ fonction d'erreur complémentaire, $J_0$ fonction de Bessel. Sur le dessin, les trois lignes de diffusion : à la paroi l'échelon ou l'impulsion, plus loin un signal retardé et étalé.}
-  \dessin[.7\linewidth]{Mathématiques/laplace_diffusion}
+  \dessin{Mathématiques/laplace_diffusion_1}
+  \dessin{Mathématiques/laplace_diffusion_2}
+  \dessin{Mathématiques/laplace_diffusion_3}
   \voir{equadiff-laplace-table, integrale-gamma-valeurs, integrale-fonction-erreur}
   \motscles{racine de p, erfc, diffusion, gamma, Bessel}
   \ajout

@@ -35,6 +35,19 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{sim-rk-idee}{Runge-Kutta : l'idée}
+  \nature{formule}
+  \formule{y_{n+1}=y_n+h\sum_{i=1}^{s}b_i\,k_i\qquad k_i=f\Bigl(t_n+c_i\,h,\ y_n+h\sum_{j=1}^{s}a_{ij}\,k_j\Bigr)}
+  \texte{Avancer avec \textbf{une moyenne de pentes}, prises à plusieurs endroits du pas, au lieu de la seule pente de départ. $s$ étages, donc $s$ appels de $f$.}
+  \texte{Toute la méthode tient dans un tableau, dit de Butcher ; à droite, celui de l'ordre $4$ classique :}
+  \formule{\begin{array}{c|c}c&A\\ \hline &{}^{t}b\end{array}\qquad\qquad\begin{array}{c|cccc}0&&&&\\ \tfrac12&\tfrac12&&&\\ \tfrac12&0&\tfrac12&&\\ 1&0&0&1&\\ \hline &\tfrac16&\tfrac13&\tfrac13&\tfrac16\end{array}}
+  \condition{$\sum_ib_i=1$ et $c_i=\sum_ja_{ij}$. $A$ strictement triangulaire inférieure : explicite, chaque pente ne dépend que des précédentes.}
+  \dessin{Informatique/sim_rk_pentes}
+  \voir{sim-runge-kutta, sim-rk-familles, sim-euler}
+  \motscles{Runge-Kutta, étages, tableau de Butcher, pentes, moyenne}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{sim-runge-kutta}{Runge-Kutta d'ordre 4}
   \nature{formule}
   \formule{y_{n+1}=y_n+\frac h6\,(k_1+2k_2+2k_3+k_4)}
@@ -44,6 +57,24 @@
   \condition{$f$ de classe $\mathcal C^4$ ; explicite, donc à éviter pour un problème raide.}
   \voir{sim-euler, sim-pas-adaptatif, integrale-methodes-numeriques}
   \motscles{RK4, Runge-Kutta, ordre 4, équation différentielle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-rk-familles}{Runge-Kutta : les variantes}
+  \nature{formule}
+  \colonnes{Méthode}{Un pas}{Ordre, appels, limite $\abs\lambda h$}
+  \ligne{Euler}{}{y+h\,k_1}{$1$ ; $1$ ; $2$}
+  \ligne{Point milieu}{}{y+h\,f\left(t+\tfrac h2,\,y+\tfrac h2k_1\right)}{$2$ ; $2$ ; $2$}
+  \ligne{Heun}{}{y+\tfrac h2\,\bigl(k_1+f(t+h,\,y+h\,k_1)\bigr)}{$2$ ; $2$ ; $2$}
+  \ligne{Kutta, ordre 3}{}{y+\tfrac h6\,(k_1+4k_2+k_3)}{$3$ ; $3$ ; $2{,}51$ ; $k_3$ pris en $y-h\,k_1+2h\,k_2$}
+  \ligne{Classique}{}{y+\tfrac h6\,(k_1+2k_2+2k_3+k_4)}{$4$ ; $4$ ; $2{,}79$}
+  \ligne{Trois huitièmes}{}{y+\tfrac h8\,(k_1+3k_2+3k_3+k_4)}{$4$ ; $4$ ; $2{,}79$}
+  \ligne{Dormand-Prince}{}{\text{ordre }5,\text{ et }4\text{ pour l'erreur}}{$7$ étages, $6$ appels par pas ; pas adaptatif}
+  \texte{Ordre $p$ : pas divisé par $2$, erreur divisée par $2^p$. Jusqu'à l'ordre $4$, autant d'appels que l'ordre ; au-delà, plus : $6$ pour l'ordre $5$, $7$ pour $6$, $9$ pour $7$, $11$ pour $8$. D'où le succès de l'ordre $4$.}
+  \avec{$k_1=f(t,y)$ ; limite de stabilité pour $y'=\lambda\,y$, $\lambda<0$.}
+  \dessin{Informatique/sim_rk_ordres}
+  \voir{sim-rk-idee, sim-pas-adaptatif, sim-facteur}
+  \motscles{Heun, point milieu, RK2, RK3, RK4, RK45, Butcher, stabilité}
   \ajout
 \end{fiche}
 
@@ -146,6 +177,16 @@
   \texte{La tolérance porte sur chaque pas, pas sur le résultat final. Une tolérance relative seule est sans effet quand la solution passe par zéro : en donner aussi une absolue.}
   \voir{sim-runge-kutta, sim-raide}
   \motscles{RK45, Dormand-Prince, tolérance, contrôle d'erreur, ode45}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{sim-rk-choisir}{Se servir de Runge-Kutta sans se tromper}
+  \nature{méthode}
+  \texte{\textbf{1.} Ordre $n$ : se ramener à un système d'ordre $1$. Pour $x''=g(t,x,x')$, $y=(x,x')$ et $f=(x',g)$. \textbf{2.} Adimensionner. \textbf{3.} Commencer par un pas adaptatif d'ordre $5$ ; tolérances relative \emph{et} absolue.}
+  \texte{\textbf{4.} Vérifier : refaire avec un pas moitié ; à l'ordre $4$, l'écart doit être divisé par seize. Sinon, une faute, ou une solution pas assez lisse.}
+  \texte{\textbf{À éviter} : problème raide (le pas s'effondre : prendre un schéma implicite) ; très longue trajectoire à énergie conservée (l'énergie dérive : saute-mouton) ; force qui saute à un instant connu (s'arrêter dessus, repartir).}
+  \voir{sim-rk-familles, sim-raide, sim-energie, num-ordre}
+  \motscles{solveur, ode45, tolérance, système d'ordre 1, vérification}
   \ajout
 \end{fiche}
 

@@ -1,0 +1,34 @@
+% Arbre des appels de Fibonacci, écrit sans mémoire : F5 demande quinze appels, F3 est refait deux fois, F2 trois fois
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick] (2.99,-1.00) -- (4.54,-2.00);
+  \draw[thick] (1.64,-2.00) -- (2.45,-3.00);
+  \draw[thick] (1.64,-2.00) -- (0.93,-3.00);
+  \draw[thick] (2.99,-1.00) -- (1.64,-2.00);
+  \draw[thick] (0.00,0.00) -- (2.99,-1.00);
+  \draw[thick] (-1.05,-2.00) -- (-0.24,-3.00);
+  \draw[thick] (-1.05,-2.00) -- (-1.75,-3.00);
+  \draw[thick] (-2.60,-1.00) -- (-1.05,-2.00);
+  \draw[thick] (-3.95,-2.00) -- (-3.14,-3.00);
+  \draw[thick] (-4.66,-3.00) -- (-4.23,-4.00);
+  \draw[thick] (-4.66,-3.00) -- (-5.02,-4.00);
+  \draw[thick] (-3.95,-2.00) -- (-4.66,-3.00);
+  \draw[thick] (-2.60,-1.00) -- (-3.95,-2.00);
+  \draw[thick] (0.00,0.00) -- (-2.60,-1.00);
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (0.00,0.00) {$F_5$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-2.60,-1.00) {$F_4$};
+  \node[draw, thick, circle, fill=dzUn!22, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-3.95,-2.00) {$F_3$};
+  \node[draw, thick, circle, fill=dzDeux!40, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-4.66,-3.00) {$F_2$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-5.02,-4.00) {$F_1$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-4.23,-4.00) {$F_0$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-3.14,-3.00) {$F_1$};
+  \node[draw, thick, circle, fill=dzDeux!40, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-1.05,-2.00) {$F_2$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-1.75,-3.00) {$F_1$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (-0.24,-3.00) {$F_0$};
+  \node[draw, thick, circle, fill=dzUn!22, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (2.99,-1.00) {$F_3$};
+  \node[draw, thick, circle, fill=dzDeux!40, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (1.64,-2.00) {$F_2$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (0.93,-3.00) {$F_1$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (2.45,-3.00) {$F_0$};
+  \node[draw, thick, circle, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize] at (4.54,-2.00) {$F_1$};
+\end{tikzpicture}

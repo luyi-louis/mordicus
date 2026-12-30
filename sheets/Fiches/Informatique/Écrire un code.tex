@@ -1,0 +1,111 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Machine et langages}{Écrire un code}
+
+\Rubrique{Un programme, de haut en bas}
+
+\begin{fiche}{code-squelette}{Le squelette d'un programme}
+  \nature{méthode}
+  \texte{Toujours le même ordre : \textbf{en-tête}, \textbf{bibliothèques}, \textbf{paramètres}, \textbf{fonctions}, \textbf{programme}. On sait où chercher sans lire.}
+  \texte{Une section par bloc, un titre en commentaire, une ligne vide entre deux. Plus de $300$ lignes : couper en fichiers. Plus de $50$ lignes : couper la fonction.}
+  \texte{Le programme principal se lit comme une table des matières : quatre ou cinq appels, aux noms clairs.}
+  \dessin{Informatique/code_squelette}
+  \voir{code-entete, code-parametres, code-fonction, arch-separation}
+  \motscles{structure, sections, organisation, main, script}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{code-entete}{L'en-tête}
+  \nature{méthode}
+  \colonnes{Ligne}{Exemple}{Sert à}
+  \ligne{But}{}{\text{« Ajuste le seuil d'un laser »}}{savoir si c'est le bon fichier}
+  \ligne{Auteur, date, version}{}{\text{$\ell$ouis, 30 décembre 2026, 1.2.0}}{à qui demander, laquelle a servi}
+  \ligne{Entrées, sorties}{}{\text{lit mesures.csv, écrit seuil.pdf}}{lancer sans lire le code}
+  \ligne{Usage}{}{\text{la commande, mot pour mot}}{la refaire dans un an}
+  \ligne{Licence}{}{\text{Apache 2.0, ou « usage interne »}}{savoir si l'on peut s'en servir}
+  \ligne{Source}{}{\text{l'article, l'équation 12}}{retrouver d'où vient la formule}
+  \texte{Cinq lignes suffisent. L'historique des changements n'y va pas : le gestionnaire de versions le garde mieux.}
+  \voir{code-squelette, arch-versions, arch-reproductible}
+  \motscles{header, commentaire d'en-tête, docstring, licence, version}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{code-parametres}{Les paramètres, à un seul endroit}
+  \nature{méthode}
+  \texte{\textbf{Aucun nombre magique} dans le calcul. $1{,}55$ au milieu d'une formule ne dit rien ; « longueur d'onde, en micromètres » dit tout, et se change une fois.}
+  \texte{\textbf{L'unité dans le nom ou à côté} : « duree\_s », « puissance\_mW ». Une sonde martienne s'est perdue en $1999$ parce que l'un parlait en newtons, l'autre en livres.}
+  \texte{\textbf{Trois familles} : constantes de la nature, jamais changées ; réglages du calcul (pas, tolérance) ; cas étudié. Les deux dernières vont mieux dans un petit fichier à part, enregistré avec les résultats.}
+  \voir{code-portee, unites-prefixes, arch-reproductible}
+  \motscles{constante, nombre magique, configuration, unités, réglages}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{code-portee}{Variables globales, variables locales}
+  \nature{définition}
+  \colonnes{Variable}{Visible}{Usage}
+  \ligne{Locale}{}{\text{dans sa fonction, le temps d'un appel}}{tout, par défaut}
+  \ligne{Argument}{}{\text{ce que l'appelant donne}}{ce dont la fonction a besoin}
+  \ligne{Globale}{}{\text{partout, tout le temps}}{constantes jamais modifiées}
+  \texte{Une globale que l'on modifie rend chaque fonction dépendante de toutes les autres : même appel, réponse différente selon ce qui a tourné avant. \textbf{Tout ce qui entre passe par les arguments, tout ce qui sort par le résultat.}}
+  \texte{Piège : donner un tableau, c'est souvent donner l'original, pas une copie. La fonction qui le modifie change celui de l'appelant.}
+  \dessin{Informatique/code_portee}
+  \voir{code-fonction, code-parametres, lang-memoire}
+  \motscles{portée, scope, global, local, argument, effet de bord}
+  \ajout
+\end{fiche}
+
+\Rubrique{Écrire pour être relu}
+
+\begin{fiche}{code-fonction}{Une bonne fonction}
+  \nature{méthode}
+  \texte{\textbf{Une tâche}, dite par un verbe : « lire\_mesures », « ajuster\_seuil ». S'il faut « et » pour la décrire, en faire deux. \textbf{Peu d'arguments}, quatre au plus ; au-delà, les réunir.}
+  \texte{\textbf{Elle dit ce qu'elle attend} : unités, forme des tableaux, cas refusés. Elle vérifie à l'entrée, et s'arrête avec un message clair plutôt que de rendre un nombre faux.}
+  \texte{\textbf{Même entrée, même sortie} : ni fichier lu en cachette, ni affichage au milieu du calcul. Elle s'essaie alors en une ligne.}
+  \texte{\textbf{Copié-collé trois fois} : c'est une fonction qui manque.}
+  \voir{code-portee, arch-tests, arch-interface}
+  \motscles{fonction pure, argument, responsabilité unique, documentation, duplication}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{code-noms}{Noms et commentaires}
+  \nature{méthode}
+  \texte{\textbf{Un nom dit ce que c'est}, pas son type : « temperature\_C », pas « tab2 ». Court pour ce qui vit deux lignes ($i$, $x$), long pour ce qui vit partout. Une seule langue, une seule casse.}
+  \texte{\textbf{Un commentaire dit pourquoi}, jamais quoi. « On ajoute un à $i$ » : inutile. « Le premier point est faussé par l'allumage » : précieux.}
+  \texte{\textbf{Un commentaire faux est pire que rien} : le corriger avec le code. Du code mis en commentaire se supprime ; le gestionnaire de versions s'en souvient.}
+  \voir{code-entete, arch-versions}
+  \motscles{nommage, conventions, commentaire, lisibilité, style}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{code-dossiers}{Ranger un projet}
+  \nature{méthode}
+  \texte{\textbf{Données brutes} : jamais modifiées, en lecture seule. \textbf{Résultats} : jamais touchés à la main, on doit pouvoir les effacer et tout refaire. \textbf{Code} et \textbf{essais} : suivis par le gestionnaire de versions.}
+  \texte{Un fichier LISEZMOI : à quoi sert le projet, comment l'installer, la commande qui refait tout.}
+  \texte{Noms de fichiers sans espace ni accent, dates en année, mois, jour : ils se rangent seuls. Jamais « final\_v2\_bon ».}
+  \dessin{Informatique/code_dossiers}
+  \voir{arch-reproductible, arch-versions, sys-formats}
+  \motscles{arborescence, README, données brutes, organisation}
+  \ajout
+\end{fiche}
+
+\Rubrique{S'appuyer sur les autres}
+
+\begin{fiche}{code-bibliotheques}{Bibliothèques}
+  \nature{méthode}
+  \texte{\textbf{Ne pas réécrire} ce qui existe et qui est essayé depuis des décennies : algèbre linéaire, transformée de Fourier, intégration. L'écrire une fois pour comprendre, puis s'en servir.}
+  \texte{\textbf{Avant d'en ajouter une} : est-elle entretenue ? sa licence convient-elle ? faut-il elle entière pour dix lignes ? Chaque dépendance est une panne possible, et une porte d'entrée : vérifier l'orthographe exacte du nom avant d'installer.}
+  \texte{\textbf{Noter les versions} exactes. Importer avec un nom court et visible, jamais tout en vrac : deux bibliothèques peuvent porter la même fonction. \textbf{Un environnement par projet}.}
+  \voir{arch-reproductible, lang-python, serv-conteneur}
+  \motscles{import, dépendance, paquet, environnement virtuel, licence, version}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{code-erreurs}{Lire un message d'erreur}
+  \nature{méthode}
+  \texte{\textbf{1.} Commencer par la fin : le nom de l'erreur et sa phrase. \textbf{2.} Remonter jusqu'à la première ligne qui est \emph{à soi}, pas à une bibliothèque. \textbf{3.} Regarder les valeurs à cet endroit : forme, unité, type, vide ou non.}
+  \texte{\textbf{4.} Réduire : le plus petit exemple qui échoue encore. En le cherchant, on trouve la faute une fois sur deux. \textbf{5.} Corriger la cause, pas le symptôme, puis garder l'exemple comme essai.}
+  \texte{\textbf{Pire qu'une erreur : pas d'erreur}, et un résultat faux. D'où les contrôles : signe, ordre de grandeur, cas connu.}
+  \voir{num-verifier, arch-tests, code-fonction}
+  \motscles{débogage, traceback, exception, exemple minimal, bug}
+  \ajout
+\end{fiche}

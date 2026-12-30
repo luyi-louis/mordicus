@@ -7,7 +7,7 @@
     \draw[aide] (z) -- ($(z)+(w)$) -- (w); \draw[vecteur, dzUn] (0,0) -- (z) node[right] {$z$}; \draw[vecteur, dzDeux] (0,0) -- (w) node[above] {$z'$}; \draw[vecteur, dzTrois] (0,0) -- ($(z)+(w)$) node[right] {$z+z'$};
     \node at (1.8,-0.75) {somme};
   \end{scope}
-  \begin{scope}[shift={(6.4,0)}]
+  \begin{scope}[shift={(0.2,-4.9)}]
     \pgfmathsetmacro{\u}{1.7}\pgfmathsetmacro{\r}{1.4}\pgfmathsetmacro{\a}{18}\pgfmathsetmacro{\s}{1.25}\pgfmathsetmacro{\b}{42}
     \draw[draw=none, fill=dzDeux!18] (0,0) -- (\u,0) -- (\b:\u*\s) -- cycle; \draw[draw=none, fill=dzUn, fill opacity=0.13] (0,0) -- (\a:\u*\r) -- (\a+\b:\u*\r*\s) -- cycle;
     \draw[axe] (-0.3,0) -- (3.6,0); \draw[axe] (0,-0.3) -- (0,2.9); \draw[thick, dzDeux] (\u,0) -- (\b:\u*\s); \draw[thick, dzUn] (\a:\u*\r) -- (\a+\b:\u*\r*\s);

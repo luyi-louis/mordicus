@@ -166,107 +166,6 @@
   \motscles{disque ouvert, intervalle ouvert, domaine}
 \end{fiche}
 
-\Rubrique{Séries de Fourier}
-
-\begin{fiche}{serie-fourier-coefficients}{Coefficients de Fourier réels}
-  \nature{formule}
-  \formule{S(f)(t)=a_0+\sum_{n=1}^{+\infty}\left(a_n\cos(n\omega t)+b_n\sin(n\omega t)\right)}
-  \formule{a_0=\frac1T\int_0^T f(t)\,\dd t\qquad a_n=\frac2T\int_0^T f(t)\cos(n\omega t)\,\dd t\qquad b_n=\frac2T\int_0^T f(t)\sin(n\omega t)\,\dd t}
-  \condition{$f$ $T$-périodique, continue par morceaux ; $n\geq1$ pour $a_n$ et $b_n$. L'intégrale peut se prendre sur toute période.}
-  \avec{$\omega=\frac{2\pi}{T}$ pulsation du fondamental ; $a_0$ valeur moyenne. Certains cours notent $\frac{a_0}{2}$ cette moyenne.}
-  \motscles{Fourier, harmoniques, fondamental, valeur moyenne}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-complexe}{Coefficients de Fourier complexes}
-  \nature{formule}
-  \formule{S(f)(t)=\sum_{n=-\infty}^{+\infty}c_n\,\e^{\ii n\omega t}\qquad c_n=\frac1T\int_0^T f(t)\,\e^{-\ii n\omega t}\,\dd t}
-  \formule{c_0=a_0\qquad c_n=\frac{a_n-\ii\,b_n}{2}\qquad c_{-n}=\frac{a_n+\ii\,b_n}{2}\qquad a_n=c_n+c_{-n}\qquad b_n=\ii\,(c_n-c_{-n})}
-  \condition{$n\geq1$ dans les relations de la seconde ligne.}
-  \texte{$f$ réelle : $c_{-n}=\overline{c_n}$. L'harmonique $n$ a pour amplitude $\sqrt{a_n^2+b_n^2}=2\,\abs{c_n}$.}
-  \motscles{Fourier, forme exponentielle, amplitude, spectre}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-symetries}{Symétries et coefficients de Fourier}
-  \nature{formule}
-  \colonnes{Symétrie}{Coefficients}{}
-  \ligne{Fonction paire}{f\text{ paire}}{b_n=0\qquad a_0=\frac2T\int_0^{T/2}f(t)\,\dd t\qquad a_n=\frac4T\int_0^{T/2}f(t)\cos(n\omega t)\,\dd t}{}
-  \ligne{Fonction impaire}{f\text{ impaire}}{a_0=a_n=0\qquad b_n=\frac4T\int_0^{T/2}f(t)\sin(n\omega t)\,\dd t}{}
-  \ligne{Symétrie de glissement, harmoniques impaires}{f\left(t+\tfrac T2\right)=-f(t)}{a_0=0,\quad a_n=b_n=0\ \text{ pour }n\text{ pair}}{}
-  \ligne{Période moitié, harmoniques paires}{f\left(t+\tfrac T2\right)=f(t)}{a_n=b_n=0\ \text{ pour }n\text{ impair}}{}
-  \motscles{Fourier, parité, paire, impaire, glissement}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-signaux}{Séries de Fourier de signaux usuels}
-  \nature{formule}
-  \colonnes{Signal}{Série de Fourier}{Sur une période}
-  \ligne{Créneau, signal carré}{\text{Créneau}}{\frac{4E}{\pi}\sum_{p=0}^{+\infty}\frac{\sin\left((2p+1)\omega t\right)}{2p+1}}{$E$ sur $]0\,;\frac T2[$, $-E$ sur $]\frac T2\,;T[$}
-  \ligne{Triangle}{\text{Triangle}}{\frac{8E}{\pi^2}\sum_{p=0}^{+\infty}\frac{\cos\left((2p+1)\omega t\right)}{(2p+1)^2}}{Pair, de $E$ en $0$ à $-E$ en $\frac T2$}
-  \ligne{Dent de scie}{\text{Dent de scie}}{\frac{2E}{\pi}\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\sin(n\omega t)}{n}}{$\frac{2E\,t}{T}$ sur $]{-}\frac T2\,;\frac T2[$}
-  \ligne{Impulsions, rapport cyclique}{\text{Impulsions}}{\alpha\,E+\frac{2E}{\pi}\sum_{n=1}^{+\infty}\frac{\sin(n\pi\alpha)}{n}\cos(n\omega t)}{$E$ si $\abs{t}<\frac{\alpha T}{2}$, $0$ ailleurs ; $0<\alpha<1$}
-  \ligne{Redressement double alternance}{E\,\abs{\sin\omega t}}{\frac{2E}{\pi}-\frac{4E}{\pi}\sum_{n=1}^{+\infty}\frac{\cos(2n\omega t)}{4n^2-1}}{Sa période est $\frac T2$}
-  \ligne{Redressement simple alternance}{E\,\max(\sin\omega t,0)}{\frac{E}{\pi}+\frac E2\sin\omega t-\frac{2E}{\pi}\sum_{n=1}^{+\infty}\frac{\cos(2n\omega t)}{4n^2-1}}{}
-  \texte{Discontinuité : coefficients en $\frac1n$. Fonction continue à pente discontinue : en $\frac{1}{n^2}$.}
-  \texte{Sur le dessin : créneau, triangle, dent de scie ; en tirets, la somme des trois premières harmoniques non nulles.}
-  \dessin[.45\linewidth]{Mathématiques/fourier_signaux}
-  \motscles{Fourier, carré, créneau, triangle, dent de scie, redressement}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-operations}{Opérations et coefficients de Fourier}
-  \nature{formule}
-  \colonnes{Fonction}{Coefficient complexe}{Condition}
-  \ligne{Dérivée}{f'(t)}{\ii\,n\,\omega\;c_n(f)}{$f$ continue, $\mathcal{C}^1$ par morceaux}
-  \ligne{Retard}{f(t-\tau)}{\e^{-\ii n\omega\tau}\;c_n(f)}{}
-  \ligne{Renversement du temps}{f(-t)}{c_{-n}(f)}{}
-  \ligne{Conjugué}{\overline{f(t)}}{\overline{c_{-n}(f)}}{}
-  \ligne{Modulation, décalage en fréquence}{\e^{\ii p\omega t}\,f(t)}{c_{n-p}(f)}{$p\in\Z$}
-  \ligne{Convolution périodique}{\frac1T\int_0^T f(s)\,g(t-s)\,\dd s}{c_n(f)\;c_n(g)}{$f$, $g$ de période $T$}
-  \ligne{Produit}{f(t)\,g(t)}{\sum_{k=-\infty}^{+\infty}c_k(f)\;c_{n-k}(g)}{}
-  \motscles{Fourier, dérivée, retard, convolution, modulation}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-dirichlet}{Théorème de Dirichlet}
-  \nature{théorème}
-  \texte{La série de Fourier converge en tout $t$, vers la moyenne des limites à gauche et à droite :}
-  \formule{S(f)(t)=\frac{f(t^-)+f(t^+)}{2}}
-  \condition{$f$ $T$-périodique, $\mathcal{C}^1$ par morceaux.}
-  \texte{Donc $S(f)(t)=f(t)$ partout où $f$ est continue. Si $f$ est continue sur $\R$, la convergence est normale.}
-  \motscles{Fourier, convergence, discontinuité, demi-somme}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-parseval}{Égalité de Parseval}
-  \nature{théorème}
-  \formule{\frac1T\int_0^T\abs{f(t)}^2\,\dd t=\sum_{n=-\infty}^{+\infty}\abs{c_n}^2=a_0^2+\frac12\sum_{n=1}^{+\infty}\left(a_n^2+b_n^2\right)}
-  \condition{$f$ $T$-périodique, continue par morceaux ; réelle pour la dernière forme.}
-  \texte{La puissance moyenne est la somme de celles des harmoniques. Le carré de la valeur efficace est le membre de gauche.}
-  \motscles{Fourier, puissance, valeur efficace, énergie}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-decroissance}{Décroissance des coefficients de Fourier}
-  \nature{propriété}
-  \formule{c_n\to0\quad(\abs{n}\to+\infty)\qquad f\text{ de classe }\mathcal{C}^k\implies c_n=\ordre{\frac{1}{n^k}}}
-  \condition{$f$ $T$-périodique ; continue par morceaux pour la première.}
-  \texte{Plus $f$ est régulière, plus vite ses harmoniques s'éteignent.}
-  \motscles{Fourier, Riemann-Lebesgue, régularité}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fourier-gibbs}{Phénomène de Gibbs}
-  \nature{propriété}
-  \texte{Près d'une discontinuité, la somme partielle $S_N$ dépasse le signal. Le pic se resserre quand $N$ augmente, mais sa hauteur ne tend pas vers $0$. Pour un créneau entre $-E$ et $E$ :}
-  \formule{\max S_N\to\frac{2E}{\pi}\int_0^\pi\frac{\sin u}{u}\,\dd u\approx1{,}179\,E}
-  \texte{Soit un dépassement de $9\,\%$ du saut, à chaque discontinuité. La convergence n'y est donc pas uniforme.}
-  \dessin{Mathématiques/fourier_gibbs}
-  \motscles{Fourier, dépassement, discontinuité, somme partielle}
-  \ajout
-\end{fiche}
-
 \Rubrique{Convergence d'une série numérique}
 
 \begin{fiche}{serie-comparaison}{Comparaison de séries à termes positifs}
@@ -541,6 +440,7 @@
 
 \begin{fiche}{serie-entiere-integrale-cauchy}{Coefficients d'une série entière par une intégrale}
   \nature{propriété}
+  \niveau{L3}
   \formule{a_n\,r^n=\frac{1}{2\pi}\int_0^{2\pi}f(r\,\e^{\ii\theta})\,\e^{-\ii n\theta}\,\dd\theta\qquad\sum_{n=0}^{+\infty}\abs{a_n}^2\,r^{2n}=\frac{1}{2\pi}\int_0^{2\pi}\abs{f(r\,\e^{\ii\theta})}^2\,\dd\theta}
   \condition{$0<r<R$.}
   \texte{Ce sont les coefficients de Fourier de $\theta\mapsto f(r\,\e^{\ii\theta})$ et l'égalité de Parseval.}
@@ -562,117 +462,6 @@
   \texte{\textbf{Équation différentielle} : trouver celle que vérifie $f$, y reporter $\sum a_n\,x^n$, en tirer une récurrence sur $a_n$, calculer $R$, puis conclure par l'unicité de la solution qui a les mêmes conditions en $0$.}
   \voir{dse-usuels, dse-unicite}
   \motscles{démarche, éléments simples, récurrence sur les coefficients}
-  \ajout
-\end{fiche}
-
-\Rubrique{Suites et séries de fonctions}
-
-\begin{fiche}{serie-fonctions-continuite}{Continuité d'une limite uniforme}
-  \nature{théorème}
-  \texte{Une limite uniforme de fonctions continues est continue. Pour une série :}
-  \formule{u_n\text{ continues},\ \sum u_n\text{ converge uniformément}\implies \sum_{n=0}^{+\infty}u_n\text{ continue}}
-  \texte{La continuité est locale : il suffit que la convergence soit uniforme sur tout segment de $I$.}
-  \motscles{convergence uniforme, transfert de continuité, sur tout segment}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-double-limite}{Théorème de la double limite}
-  \nature{théorème}
-  \formule{\lim_{x\to a}\sum_{n=0}^{+\infty}u_n(x)=\sum_{n=0}^{+\infty}\lim_{x\to a}u_n(x)}
-  \condition{$\sum u_n$ converge uniformément sur $I$, chaque $u_n$ a une limite finie en $a$ ; $a$ est un point ou une borne de $I$, infinie au besoin.}
-  \texte{Ici, la convergence sur tout segment ne suffit pas : elle doit être uniforme jusqu'à $a$.}
-  \motscles{interversion de limites, limite en l'infini}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-derivation}{Dérivation terme à terme, séries de fonctions}
-  \nature{théorème}
-  \formule{\left(\sum_{n=0}^{+\infty}u_n\right)'=\sum_{n=0}^{+\infty}u_n'}
-  \condition{$u_n$ de classe $\mathcal{C}^1$ sur $I$, $\sum u_n$ converge simplement sur $I$, $\sum u_n'$ converge uniformément sur tout segment de $I$.}
-  \texte{La somme est alors de classe $\mathcal{C}^1$. Classe $\mathcal{C}^p$ : convergence simple de $\sum u_n^{(k)}$ pour $k<p$, uniforme sur tout segment pour $\sum u_n^{(p)}$.}
-  \motscles{classe C1, dérivée d'une somme}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-integration-segment}{Intégration terme à terme sur un segment}
-  \nature{théorème}
-  \formule{\int_a^b\sum_{n=0}^{+\infty}u_n(t)\,\dd t=\sum_{n=0}^{+\infty}\int_a^b u_n(t)\,\dd t}
-  \condition{$u_n$ continues sur le segment $[a\,;b]$, $\sum u_n$ converge uniformément sur $[a\,;b]$.}
-  \texte{De même, si $f_n\to f$ uniformément sur $[a\,;b]$, $\int_a^b f_n\to\int_a^b f$.}
-  \motscles{interversion série et intégrale, convergence uniforme}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-integration-intervalle}{Intégration terme à terme sur un intervalle}
-  \nature{théorème}
-  \formule{\int_I\sum_{n=0}^{+\infty}u_n(t)\,\dd t=\sum_{n=0}^{+\infty}\int_I u_n(t)\,\dd t}
-  \condition{$u_n$ continues par morceaux et intégrables sur $I$, $\sum u_n$ converge simplement vers une fonction continue par morceaux, et $\sum\int_I\abs{u_n}$ converge.}
-  \texte{Exemple : $\int_0^{+\infty}\frac{t}{\e^t-1}\,\dd t=\sum_{n=1}^{+\infty}\int_0^{+\infty}t\,\e^{-nt}\,\dd t=\sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$.}
-  \motscles{interversion série et intégrale, intégrale impropre, Fubini}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-convergence-dominee}{Théorème de convergence dominée}
-  \nature{théorème}
-  \formule{\lim_{n\to+\infty}\int_I f_n(t)\,\dd t=\int_I\lim_{n\to+\infty}f_n(t)\,\dd t}
-  \condition{$f_n$ et leur limite simple continues par morceaux sur $I$, et $\abs{f_n(t)}\leq\varphi(t)$ pour tout $n$ et tout $t$, avec $\varphi$ intégrable sur $I$ et indépendante de $n$.}
-  \texte{Sans domination, c'est faux : $f_n(t)=n^2\,t\,\e^{-nt}$ tend vers $0$ sur $[0\,;+\infty[$, mais son intégrale vaut $1$ pour tout $n$.}
-  \motscles{domination, Lebesgue, interversion limite et intégrale}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-weierstrass}{Approximation par des polynômes (Weierstrass)}
-  \nature{théorème}
-  \texte{Toute fonction continue sur un segment est limite uniforme de polynômes. Sur $[0\,;1]$, les polynômes de Bernstein conviennent :}
-  \formule{B_n(f)(x)=\sum_{k=0}^{n}\binom nk\,f\!\left(\frac kn\right)x^k\,(1-x)^{n-k}}
-  \motscles{Bernstein, densité, approximation uniforme}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-liens}{Lien entre les convergences}
-  \nature{propriété}
-  \formule{\text{normale}\implies \begin{cases}\text{uniforme}\\ \text{absolue en tout }x\end{cases}\implies \text{simple}}
-  \texte{Aucune réciproque n'est vraie. Méthode : chercher d'abord la convergence normale, sur $I$ ou sur tout segment de $I$ ; sinon majorer le reste, par exemple par le critère des séries alternées.}
-  \motscles{normale, uniforme, absolue, simple}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-zeta}{Fonction zêta de Riemann}
-  \nature{propriété}
-  \formule{\zeta(x)=\sum_{n=1}^{+\infty}\frac{1}{n^x}\qquad\zeta^{(p)}(x)=\sum_{n=1}^{+\infty}\frac{(-\ln n)^p}{n^x}\qquad(x>1)}
-  \texte{De classe $\mathcal{C}^\infty$ sur $]1\,;+\infty[$, décroissante, convexe. Limites et valeurs :}
-  \formule{\zeta(x)\underset{x\to1^+}{\sim}\frac{1}{x-1}\qquad\lim_{x\to+\infty}\zeta(x)=1\qquad\zeta(2)=\frac{\pi^2}{6}\qquad\zeta(3)\approx1{,}2021\qquad\zeta(4)=\frac{\pi^4}{90}}
-  \motscles{série de Riemann, zêta}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-convergence-simple}{Convergence simple}
-  \nature{définition}
-  \texte{$(f_n)$ converge simplement vers $f$ sur $I$ si, pour chaque $x$ fixé,}
-  \formule{f_n(x)\underset{n\to+\infty}{\longrightarrow}f(x)}
-  \texte{Une série $\sum u_n$ converge simplement si $\sum u_n(x)$ converge pour chaque $x\in I$.}
-  \texte{Elle ne garde pas la continuité : sur $[0\,;1]$, $x^n$ tend vers $0$ si $x<1$, et vers $1$ en $x=1$.}
-  \dessin{Mathématiques/fonctions_convergence_simple}
-  \motscles{limite simple, point par point, suite de fonctions}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-convergence-uniforme}{Convergence uniforme}
-  \nature{définition}
-  \texte{$(f_n)$ converge uniformément vers $f$ sur $I$ si}
-  \formule{\sup_{x\in I}\abs{f_n(x)-f(x)}\underset{n\to+\infty}{\longrightarrow}0}
-  \texte{À partir d'un certain rang, tout le graphe de $f_n$ est dans une bande de demi-largeur $\varepsilon$ autour de celui de $f$.}
-  \texte{Série : $\sum u_n$ converge uniformément si ses sommes partielles le font, soit $\sup_I\abs{R_n}\to0$.}
-  \dessin{Mathématiques/fonctions_convergence_uniforme}
-  \motscles{norme infinie, borne supérieure, suite de fonctions}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{serie-fonctions-convergence-normale}{Convergence normale}
-  \nature{définition}
-  \formule{\sum\sup_{x\in I}\abs{u_n(x)}\text{ converge}}
-  \texte{En pratique : trouver $\alpha_n$ indépendant de $x$, avec $\abs{u_n(x)}\leq\alpha_n$ sur $I$ et $\sum\alpha_n$ convergente.}
-  \motscles{norme infinie, majoration, série de fonctions}
   \ajout
 \end{fiche}
 
@@ -792,16 +581,6 @@
   \formule{(1-x^2)\,y''-x\,y'=2\implies (n+1)(n+2)\,a_{n+2}=n^2\,a_n\quad(n\geq1),\quad a_2=1}
   \formule{(\arcsin x)^2=\sum_{n=1}^{+\infty}\frac{2^{2n-1}\,(n!)^2}{n^2\,(2n)!}\,x^{2n}\qquad R=1}
   \motscles{équation différentielle, récurrence sur les coefficients, arcsinus}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{technique-serie-fourier-zeta}{Somme de $\frac{1}{n^2}$ et de $\frac{1}{n^4}$ par Fourier}
-  \nature{méthode}
-  \texte{Développer une fonction simple, puis prendre une valeur de $t$ bien choisie (Dirichlet) ou la puissance moyenne (Parseval). Avec $f(t)=t^2$ sur $[-\pi\,;\pi]$, de période $2\pi$ :}
-  \formule{t^2=\frac{\pi^2}{3}+4\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2}\cos nt}
-  \formule{t=\pi\implies \sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}\qquad\text{Parseval : }\frac{\pi^4}{5}=\frac{\pi^4}{9}+8\sum_{n=1}^{+\infty}\frac{1}{n^4}\implies \sum_{n=1}^{+\infty}\frac{1}{n^4}=\frac{\pi^4}{90}}
-  \voir{serie-fourier-dirichlet, serie-fourier-parseval}
-  \motscles{Fourier, zêta, Parseval, pi carré sur 6}
   \ajout
 \end{fiche}
 

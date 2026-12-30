@@ -1,0 +1,13 @@
+% Graphe 1 sur 4 : Nuages de points centrés réduits de coefficient de corrélation 0,95, -0,70, 0, et un lien parabolique de corrélation nulle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    at={(0.0cm,0cm)}, width=2.7cm, height=1.67cm, xmin=-3, xmax=3, ymin=-3, ymax=3, xtick distance=2, ytick distance=2, minor x tick num=3, minor y tick num=3, title={$\rho=0{,}95$}, title style={font=\small, yshift=-2mm}, xlabel={$x$}, ylabel={$y$}]
+    \addplot[only marks, mark=*, mark size=0.9pt, dzUn] coordinates {(0.04276,0.0576) (1.24,0.8534) (0.894,0.7607) (0.8739,1.312) (1.892,1.726) (-1.321,-1.372) (-0.6625,-0.301) (-1.452,-1.339) (-0.07202,0.0909) (1.186,1.184) (0.02557,-0.149) (0.6145,-0.1469) (-2.123,-1.99) (0.2178,0.3273) (-0.981,-1.015) (2.07,1.89) (1.059,1.195) (1.13,0.7549) (-0.01527,0.3498) (0.7476,1.137) (0.7988,1.003) (-0.3412,0.04654) (-0.5152,-0.1263) (-0.08001,0.6306) (-0.6381,-0.5324) (-0.6254,-0.5819) (-0.2718,-0.0786) (-0.7779,-1.013) (0.9221,0.243) (-1.765,-1.857) (0.9872,0.933) (-0.661,-0.4576) (-0.5704,-1.041) (-1.486,-1.946) (-0.1135,-0.2445) (-0.2312,-0.3039)};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,129 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Sciences industrielles}{Dessin technique}{Dessin technique}
+
+\Rubrique{Tracer}
+
+\begin{fiche}{dessin-traits}{Types de traits}
+  \nature{formule}
+  \colonnes{Trait}{Ce qu'il montre}{Largeur usuelle}
+  \ligne{Continu fort}{}{\text{arêtes et contours vus}}{$0{,}7$ mm}
+  \ligne{Continu fin}{}{\text{cotes, attaches, hachures, fonds de filets}}{$0{,}35$ mm au plus}
+  \ligne{Interrompu fin}{}{\text{arêtes et contours cachés}}{fin}
+  \ligne{Mixte fin}{}{\text{axes, plans de symétrie, trajectoires}}{fin}
+  \ligne{Mixte fin à deux tirets}{}{\text{pièce voisine, autre position}}{fin}
+  \ligne{Fin à main levée, ou zigzag}{}{\text{limite d'une vue interrompue}}{fin}
+  \ligne{Mixte fin, bouts forts}{}{\text{plan de coupe}}{fort aux bouts et aux changements de direction}
+  \texte{Un trait fort est au moins deux fois plus large qu'un trait fin. Deux traits se superposent : le fort l'emporte, puis l'interrompu, puis le mixte.}
+  \dessin{SI/dessin_traits}
+  \voir{dessin-coupes, dessin-cotation, dessin-filetage}
+  \motscles{trait fort, trait fin, interrompu, mixte, arête cachée, axe, ISO 128}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-echelles}{Formats et échelles}
+  \nature{formule}
+  \colonnes{Format}{Dimensions en millimètres}{}
+  \ligne{A0}{}{841\times1189}{}
+  \ligne{A1}{}{594\times841}{}
+  \ligne{A2}{}{420\times594}{}
+  \ligne{A3}{}{297\times420}{}
+  \ligne{A4}{}{210\times297}{}
+  \texte{A0 couvre $1\ \mathrm{m^2}$, de rapport $\sqrt2$ ; chaque format est la moitié du précédent, et garde ce rapport.}
+  \texte{Échelle : taille sur le papier, rapportée à la taille réelle. $1:1$ grandeur nature, $1:2$ réduction, $5:1$ agrandissement. Les cotes écrites sont toujours celles de la pièce.}
+  \texte{Cartouche : titre, échelle, symbole de projection, auteur, date, numéro. Sur un dessin d'ensemble, une nomenclature : repère, nombre, désignation, matière.}
+  \voir{dessin-vues}
+  \motscles{A4, A3, A0, cartouche, nomenclature, échelle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-tolerances-geometriques}{Tolérances géométriques}
+  \nature{formule}
+  \colonnes{Famille}{Ce que l'on limite}{Référence}
+  \ligne{Forme}{}{\text{rectitude, planéité, circularité, cylindricité}}{sans}
+  \ligne{Orientation}{}{\text{parallélisme, perpendicularité, inclinaison}}{avec}
+  \ligne{Position}{}{\text{localisation, coaxialité, symétrie}}{avec}
+  \ligne{Battement}{}{\text{simple, ou total}}{avec : un axe}
+  \texte{Le cadre se lit de gauche à droite : le symbole, la largeur de la zone en millimètres, la surface de référence. $\varnothing$ devant le nombre : la zone est un cylindre.}
+  \texte{La surface réelle doit tenir entière dans la zone. La cote dit la taille, le cadre dit la forme et la place.}
+  \dessin{SI/symboles_geometriques}
+  \voir{dessin-cotation}
+  \motscles{planéité, perpendicularité, coaxialité, battement, GPS, cadre de tolérance}
+  \ajout
+\end{fiche}
+
+\Rubrique{Représenter une pièce}
+
+\begin{fiche}{dessin-vues}{Projections : où se place chaque vue}
+  \nature{méthode}
+  \texte{\textbf{Premier dièdre}, l'usage en Europe : on projette la pièce derrière elle. La vue de dessus se place en dessous, la vue de gauche à droite.}
+  \texte{\textbf{Choisir la face} : celle qui montre le mieux la pièce, avec le moins d'arêtes cachées. \textbf{Combien de vues} : le moins possible. Une pièce de révolution tient en une vue, avec le signe $\varnothing$.}
+  \texte{\textbf{Correspondance} : un même point est à la même abscisse sur la face et le dessus, à la même hauteur sur la face et la gauche.}
+  \texte{Aux États-Unis, troisième dièdre : la vue de dessus est au-dessus. Le symbole du cartouche, un tronc de cône et deux cercles, dit lequel.}
+  \dessin{SI/dessin_vues}
+  \voir{dessin-traits, dessin-coupes}
+  \motscles{vue de face, vue de dessus, vue de gauche, premier dièdre, projection orthogonale}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-coupes}{Coupes et sections}
+  \nature{méthode}
+  \texte{On scie la pièce en pensée, on retire la moitié gênante, on hachure ce que la scie a touché. \textbf{Coupe} : la matière coupée et ce que l'on voit derrière. \textbf{Section} : la matière coupée seule.}
+  \texte{\textbf{Jamais coupés en long} : arbres, vis, écrous, clavettes, goupilles, billes, bras et nervures. Leur coupe n'apprendrait rien et tromperait sur leur forme.}
+  \texte{\textbf{Demi-coupe} : pièce symétrique, une moitié en coupe et l'autre en vue, séparées par l'axe. \textbf{Plans parallèles} : la coupe change de plan pour passer par plusieurs trous. \textbf{Coupe locale} : limitée par un trait fin à main levée.}
+  \texte{En coupe, ne garder les arêtes cachées que si elles sont indispensables.}
+  \dessin{SI/dessin_coupe}
+  \voir{dessin-hachures, dessin-traits}
+  \motscles{coupe, section, demi-coupe, nervure, plan de coupe, A-A}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-hachures}{Hachures}
+  \nature{méthode}
+  \texte{\textbf{Règles} : trait fin, à $45^\circ$ des lignes principales, espacement régulier. Une même pièce garde le même motif sur toutes les vues. Deux pièces qui se touchent : inclinaisons ou espacements différents. Une hachure ne traverse jamais un trait fort et ne s'arrête jamais sur un trait interrompu.}
+  \colonnes{Matière}{Motif}{Où}
+  \ligne{Tous métaux, acier, fonte}{}{\text{traits simples}}{toute pièce, sur un dessin de définition}
+  \ligne{Alliages légers}{}{\text{traits doubles}}{dessin d'ensemble}
+  \ligne{Cuivre et alliages}{}{\text{un continu, un interrompu}}{dessin d'ensemble}
+  \ligne{Matières plastiques}{}{\text{deux réseaux croisés}}{dessin d'ensemble}
+  \ligne{Pièce très mince, joint}{}{\text{noircie}}{tôle, joint plat}
+  \texte{Le motif aide à lire, il ne remplace pas la matière écrite dans la nomenclature.}
+  \dessin{SI/dessin_hachures}
+  \voir{dessin-coupes}
+  \motscles{hachures, bronze, aluminium, plastique, motif, matière coupée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-filetage}{Dessiner un filetage}
+  \nature{méthode}
+  \texte{On ne dessine pas l'hélice. \textbf{Règle unique} : le côté que l'on toucherait, en trait fort ; le fond du filet, en trait fin.}
+  \texte{\textbf{Vis} : diamètre nominal en fort, fond en fin. \textbf{Trou taraudé} : c'est l'inverse, le trou percé en fort, le diamètre nominal en fin ; les hachures vont jusqu'au trait fort.}
+  \texte{\textbf{En bout} : le fond est un cercle fin de trois quarts de tour. \textbf{Assemblés} : la vis cache le trou, on garde les traits de la vis.}
+  \texte{Cote : M8, ou M8$\times$1 pour un pas fin ; pour un trou, la longueur taraudée et la profondeur percée.}
+  \dessin{SI/dessin_filetage}
+  \voir{dessin-traits}
+  \motscles{vis, taraudage, trou borgne, M8, pas fin, trois quarts de cercle}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-cotation}{Coter une pièce}
+  \nature{méthode}
+  \texte{\textbf{Une cote, une seule fois}, sur la vue où la forme se comprend le mieux. En millimètres, sans écrire l'unité.}
+  \texte{\textbf{Lignes} de cote et d'attache en trait fin ; elles ne se croisent pas : les petites cotes près de la pièce, la plus grande dehors. Jamais une cote sur une arête cachée.}
+  \texte{\textbf{Chaîne fermée interdite} : si la longueur totale est donnée, l'un des morceaux ne l'est pas, ou il est entre parenthèses, pour information. Sinon, les tolérances se contredisent.}
+  \texte{\textbf{Fonctionnelle} : on cote directement ce qui fait marcher le mécanisme, et on tolérance seulement cela. $\varnothing$ devant un diamètre, R devant un rayon, sphère écrite.}
+  \dessin{SI/dessin_cotation}
+  \voir{dessin-tolerances-geometriques}
+  \motscles{cote, ligne d'attache, diamètre, cotation fonctionnelle, chaîne de cotes}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{dessin-lire}{Lire un dessin d'ensemble}
+  \nature{méthode}
+  \texte{\textbf{1.} Le cartouche et la nomenclature : à quoi sert le mécanisme, combien de pièces, quelles matières. \textbf{2.} L'entrée et la sortie du mouvement. \textbf{3.} Les axes : chaque trait mixte est un guidage ou une symétrie.}
+  \texte{\textbf{4.} Colorier : une couleur par ensemble de pièces sans mouvement relatif, en partant du bâti. Une même pièce a les mêmes hachures partout. \textbf{5.} Entre deux couleurs : quels contacts, donc quelle liaison ?}
+  \texte{\textbf{6.} Tracer le graphe des liaisons, puis le schéma cinématique. Le dessin est lu quand on sait dire ce qui se passe si l'on tourne l'entrée.}
+  \voir{liaison-contacts, liaison-schema, dessin-hachures}
+  \motscles{plan d'ensemble, classes d'équivalence, coloriage, nomenclature}
+  \ajout
+\end{fiche}

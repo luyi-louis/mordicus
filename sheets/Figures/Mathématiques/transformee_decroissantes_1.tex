@@ -1,0 +1,34 @@
+% Moitié 1 : Gaussienne, exponentielles, lorentzienne, cosinus amorti (omega0 = 5 a pour lisibilité), sécantes hyperboliques (gauche), et module de leurs transformées rapporté à son maximum (droite) ; gaussienne : exp(-a^2 t^2)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0.0cm,0.00cm)}, width=3.7cm, height=2.29cm, xmin=-5, xmax=5, ymin=-0.15, ymax=1.3, title={$\mathrm{e}^{-a^2t^2}$, gaussienne}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick, domain=-5:5, samples=81] {exp(-x*x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,0.00cm)}, width=3.7cm, height=2.29cm, xmin=-10, xmax=10, ymin=-0.15, ymax=1.3, title={gaussienne}, xtick={-10,-5,0,5,10}, minor x tick num=4, xticklabels={}, ylabel={$\abs{\hat f}$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-10:10, samples=81] {exp(-x*x/4)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0.0cm,-3.20cm)}, width=3.7cm, height=2.29cm, xmin=-5, xmax=5, ymin=-0.15, ymax=1.3, title={exponentielle bilatérale}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick, domain=-5:5, samples=101] {exp(-abs(x))};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-3.20cm)}, width=3.7cm, height=2.29cm, xmin=-10, xmax=10, ymin=-0.15, ymax=1.3, title={lorentzienne}, xtick={-10,-5,0,5,10}, minor x tick num=4, xticklabels={}, ylabel={$\abs{\hat f}$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-10:10, samples=121] {1/(1+x*x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0.0cm,-6.40cm)}, width=3.7cm, height=2.29cm, xmin=-5, xmax=5, ymin=-0.15, ymax=1.3, title={lorentzienne}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick, domain=-5:5, samples=81] {1/(1+x*x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-6.40cm)}, width=3.7cm, height=2.29cm, xmin=-10, xmax=10, ymin=-0.15, ymax=1.3, title={exponentielle bilatérale}, xtick={-10,-5,0,5,10}, minor x tick num=4, xticklabels={}, ylabel={$\abs{\hat f}$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-10:10, samples=121] {exp(-abs(x))};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0.0cm,-9.60cm)}, width=3.7cm, height=2.29cm, xmin=-5, xmax=5, ymin=-0.15, ymax=1.3, title={exponentielle causale}, xtick={-4,-2,0,2,4}, minor x tick num=3, xlabel={Temps $a\,t$}, ylabel={$f$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick] coordinates {(-5,0)(0,0)(0,1)};
+    \addplot[black, thick, domain=0:5, samples=41] {exp(-x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-9.60cm)}, width=3.7cm, height=2.29cm, xmin=-10, xmax=10, ymin=-0.15, ymax=1.3, title={$1/\sqrt{1+\omega^2/a^2}$}, xtick={-10,-5,0,5,10}, minor x tick num=4, xlabel={Pulsation $\omega/a$}, ylabel={$\abs{\hat f}$}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-10:10, samples=121] {1/sqrt(1+x*x)};
+  \end{axis}
+\end{tikzpicture}

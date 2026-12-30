@@ -1,0 +1,14 @@
+% Variance de la moyenne de B arbres, pour trois corrélations entre arbres : elle baisse, puis bute sur la corrélation
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=1, xmax=1000, ymin=0, ymax=1, xmode=log, log ticks with fixed point, xticklabels={1,10,100,1000}, xtick={1,10,100,1000}, ytick={0,0.2,0.4,0.6,0.8,1}, minor y tick num=1, xlabel={Nombre d'arbres $B$}, ylabel={Variance / $\sigma^2$}, legend pos=north east]
+    \addplot[thick, black, domain=1:1000, samples=60] {0.5+(1-0.5)/x}; \addlegendentry{$\rho=0{,}5$}
+    \addplot[thick, dzUn, dash pattern=on 5pt off 2.6pt, domain=1:1000, samples=60] {0.2+(1-0.2)/x}; \addlegendentry{$\rho=0{,}2$}
+    \addplot[thick, dzDeux, dash pattern=on 1.4pt off 1.8pt, domain=1:1000, samples=60] {0+(1-0)/x}; \addlegendentry{$\rho=0$}
+  \end{axis}
+\end{tikzpicture}

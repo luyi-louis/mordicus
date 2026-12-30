@@ -1,0 +1,13 @@
+% Bien : mêmes mesures ; grandeurs et unités, barres d'incertitude, modèle en trait, bornes réglées sur les données
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-graph-method.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=35, ymin=10, ymax=90, xtick={0,10,20,30}, ytick={20,40,60,80}, minor x tick num=4, minor y tick num=3, xlabel={Temps [min]}, ylabel={Température [$^\circ$C]}, legend pos=north east]
+    \addplot[only marks, mark=*, mark size=1.4pt, black, error bars/.cd, y dir=both, y explicit] coordinates {(0,80.14) +- (0,1.5) (1.5,71.62) +- (0,1.5) (3,59.84) +- (0,1.5) (5,53.6) +- (0,1.5) (7,44.62) +- (0,1.5) (10,36.8) +- (0,1.5) (13,34.66) +- (0,1.5) (17,27.4) +- (0,1.5) (21,24.28) +- (0,1.5) (26,23.42) +- (0,1.5) (32,22.79) +- (0,1.5)}; \addlegendentry{mesures}
+    \addplot[thick, dzUn, domain=0:35, samples=80] {20+60*exp(-x/8)}; \addlegendentry{$20+60\,\mathrm e^{-t/8}$}
+  \end{axis}
+\end{tikzpicture}

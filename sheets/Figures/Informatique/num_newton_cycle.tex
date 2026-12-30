@@ -1,0 +1,14 @@
+% Newton qui tourne en rond : f(x) = x³ − 2x + 2, départ en 0 ; les deux tangentes se renvoient la balle, la racine est à −1,77
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=-2.2, xmax=1.6, ymin=-3, ymax=4, xtick={-2,-1,0,1}, ytick={-2,0,2,4}, minor x tick num=4, minor y tick num=1, xlabel={$x$}, ylabel={$f(x)$}]
+    \draw[thin] (axis cs:-2.2,0) -- (axis cs:1.6,0); \addplot[thick, black, domain=-2.2:1.6, samples=80] {x^3-2*x+2};
+    \draw[thick, dzUn] (axis cs:0,2) -- (axis cs:1,0); \draw[thick, dzDeux] (axis cs:1,1) -- (axis cs:0,0); \draw[thin, dashed] (axis cs:0,0) -- (axis cs:0,2) (axis cs:1,0) -- (axis cs:1,1); \fill[dzUn] (axis cs:0,2) circle (1.8pt); \fill[dzDeux] (axis cs:1,1) circle (1.8pt); \fill[dzTrois] (axis cs:-1.7693,0) circle (2pt);
+    \node[font=\footnotesize, fill=white, inner sep=1pt, anchor=south] at (axis cs:-1.72,0.25) {racine};
+  \end{axis}
+\end{tikzpicture}

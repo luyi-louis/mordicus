@@ -1,0 +1,14 @@
+% impulsions, un quart (noir) et la somme de ses trois premières harmoniques non nulles (tirets), en fonction de t/T
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=4.6cm, height=2.84cm, title style={font=\small, yshift=-1.8mm}, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\small}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=-1, xmax=1, ymin=-0.5, ymax=1.5, ytick={0,1}, xtick={-1,-0.5,0,0.5,1}, xlabel={Temps réduit $t/T$}, minor x tick num=4, minor y tick num=4, title={impulsions, $\alpha=\frac14$},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1}, ylabel={$f/E$}]
+    \addplot[black, thick] coordinates {(-1,1) (-0.875,1) (-0.875,0) (-0.125,0) (-0.125,1) (0.125,1) (0.125,0) (0.875,0) (0.875,1) (1,1)};
+    \addplot[dzDeux, thick, dash pattern=on 2pt off 2pt, domain=-1:1, samples=241] {0.25+2/pi*(sin(45)*cos(360*x)+sin(90)*cos(720*x)/2+sin(135)*cos(1080*x)/3)};
+  \end{axis}
+\end{tikzpicture}

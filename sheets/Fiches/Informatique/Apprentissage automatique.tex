@@ -2,39 +2,6 @@
 % SPDX-License-Identifier: Apache-2.0
 \Formulaire{Informatique}{Apprentissage automatique}{Apprentissage automatique}
 
-\Rubrique{Prédire un nombre, prédire une classe}
-
-\begin{fiche}{ml-regression}{Régression linéaire à plusieurs variables}
-  \nature{formule}
-  \formule{\hat y=w_0+\sum_{j=1}^{d}w_j\,x_j\qquad J(w)=\frac1n\sum_{i=1}^{n}(\hat y_i-y_i)^2}
-  \texte{Le minimum est une projection : moindres carrés, un seul système à résoudre. « Linéaire » porte sur les poids : $x$, $x^2$ et $\sin x$ peuvent être trois variables.}
-  \avec{$d$ variables, $n$ exemples, $w$ poids, $J$ coût ; écart-type des résidus : $\sqrt J$ si $n\gg d$.}
-  \voir{systeme-moindres-carres, ml-regularisation, ml-descente}
-  \motscles{régression, moindres carrés, modèle linéaire, prédiction}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{ml-logistique}{Régression logistique}
-  \nature{formule}
-  \formule{P(y=1\mid x)=\sigma(w_0+w\cdot x)\qquad\sigma(z)=\frac{1}{1+\e^{-z}}}
-  \formule{J(w)=-\frac1n\sum_{i=1}^{n}\bigl(y_i\ln p_i+(1-y_i)\ln(1-p_i)\bigr)}
-  \texte{Malgré son nom, elle classe : la sortie est une probabilité, la frontière un plan. Un poids positif de $0{,}7$ double à peu près la cote quand $x_j$ gagne une unité ($\e^{0{,}7}\approx2$).}
-  \avec{$y_i\in\{0,1\}$, $p_i$ probabilité prédite ; $J$ est convexe : pas de faux minimum. Classes parfaitement séparables : les poids partent à l'infini, d'où une pénalité.}
-  \voir{ml-regression, ml-metriques, ml-descente}
-  \motscles{logistique, sigmoïde, classification, entropie croisée, probabilité}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{ml-bayes}{Classer avec le théorème de Bayes}
-  \nature{formule}
-  \formule{P(C\mid x)\propto P(C)\prod_{j=1}^{d}P(x_j\mid C)}
-  \texte{Choisir la classe $C$ qui rend ce produit maximal. Peu d'exemples suffisent ; les probabilités obtenues sont trop tranchées, mais l'ordre des classes reste souvent bon. En pratique, additionner des logarithmes : le produit tomberait à zéro en machine.}
-  \condition{variables supposées indépendantes dans chaque classe, d'où « naïf ».}
-  \voir{ml-logistique, num-flottants}
-  \motscles{Bayes naïf, classification, indépendance, filtre à courrier}
-  \ajout
-\end{fiche}
-
 \Rubrique{Régler les paramètres}
 
 \begin{fiche}[large]{ml-descente}{Descente de gradient}
@@ -99,6 +66,28 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{ml-roc}{Courbe ROC, aire sous la courbe}
+  \nature{formule}
+  \formule{\text{abscisse}=\frac{FP}{FP+VN}\qquad\text{ordonnée}=\frac{VP}{VP+FN}}
+  \texte{Un point par seuil d'alerte. L'aire est la probabilité qu'un cas positif, tiré au hasard, reçoive une note plus haute qu'un cas négatif : $1$ parfait, $\frac12$ hasard.}
+  \texte{Classe rare : cette courbe flatte, car $VN$ est énorme. Tracer plutôt la précision selon le rappel.}
+  \dessin{Informatique/ml_roc}
+  \voir{ml-metriques, ml-logistique}
+  \motscles{AUC, ROC, seuil, taux de faux positifs, sensibilité}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-bootstrap}{Bootstrap : tirer avec remise}
+  \nature{formule}
+  \formule{\Pro(\text{un exemple n'est pas tiré})=\left(1-\frac1n\right)^n\xrightarrow[n\to+\infty]{}\frac1\e\approx37\ \%}
+  \texte{Un tirage de $n$ exemples parmi $n$, avec remise, en contient $63\ \%$ de différents. Les $37\ \%$ restants servent d'essai gratuit : c'est l'erreur « hors du sac » d'une forêt, sans validation croisée.}
+  \texte{\textbf{Deux usages.} Refaire $B$ fois l'apprentissage et prendre l'écart-type des résultats : l'incertitude du score. Moyenner les $B$ modèles : un modèle plus stable, réseaux de neurones compris.}
+  \condition{exemples indépendants ; des mesures d'une même pièce se tirent ensemble.}
+  \voir{statistique-bootstrap, ml-foret, ml-validation}
+  \motscles{rééchantillonnage, out-of-bag, bagging, ensemble de modèles, avec remise}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{ml-validation}{Apprentissage, validation, essai}
   \nature{méthode}
   \colonnes{Part}{Sert à}{Souvent}
@@ -137,6 +126,20 @@
   \ajout
 \end{fiche}
 
+\begin{fiche}{ml-composantes}{Combien de composantes, et que veulent-elles dire}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Lecture}
+  \ligne{Coordonnée d'un exemple}{}{t_{ik}=(x_i-\bar x)\cdot u_k}{où il tombe sur l'axe $k$}
+  \ligne{Part d'un axe}{}{\frac{\lambda_k}{\sum_{j=1}^{d}\lambda_j}}{garder jusqu'à $90$ ou $95\ \%$ du total}
+  \ligne{Lien d'une variable à un axe}{}{\frac{u_{kj}\,\sqrt{\lambda_k}}{\sigma_j}}{corrélation, de $-1$ à $1$ : donne un sens à l'axe}
+  \ligne{Reconstruire avec $q$ axes}{}{\hat x_i=\bar x+\sum_{k=1}^{q}t_{ik}\,u_k}{erreur moyenne : $\lambda_{q+1}+\dots+\lambda_d$}
+  \texte{Unités différentes : diviser d'abord chaque variable par son écart-type, sinon la plus grande en nombre prend le premier axe. Le signe d'un axe est arbitraire.}
+  \avec{$u_k$ axe, $\lambda_k$ sa variance, $\sigma_j$ écart-type de la variable $j$.}
+  \voir{ml-acp, ml-normaliser}
+  \motscles{PCA, éboulis, cercle des corrélations, variance expliquée, scores}
+  \ajout
+\end{fiche}
+
 \begin{fiche}{ml-kmoyennes}{Regrouper : les k-moyennes}
   \nature{formule}
   \formule{\min\ \sum_{k=1}^{K}\ \sum_{i\in G_k}\norme{x_i-\mu_k}^2}
@@ -160,26 +163,6 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{ml-voisins}{Les k plus proches voisins}
-  \nature{méthode}
-  \texte{Chercher les $k$ exemples les plus proches ; rendre leur moyenne, ou la classe la plus fréquente. Rien à apprendre, tout à garder : la prédiction est lente.}
-  \texte{$k=1$ : épouse le bruit. $k$ grand : lisse tout. Dépend entièrement de la distance choisie, donc des échelles.}
-  \voir{ml-normaliser, ml-dimension, ml-biais-variance}
-  \motscles{k-NN, voisins, distance, classification}
-  \ajout
-\end{fiche}
-
-\begin{fiche}{ml-arbres}{Arbres de décision, forêts}
-  \nature{méthode}
-  \texte{\textbf{Arbre} : une suite de questions « $x_j>s$ ? », choisies pour séparer au mieux. Se lit, se dessine ; seul, il apprend le bruit.}
-  \texte{\textbf{Forêt} : des centaines d'arbres, chacun sur un tirage des exemples et des variables ; on moyenne. La variance baisse, le biais non.}
-  \texte{\textbf{Boosting} : des petits arbres l'un après l'autre, chacun corrige les erreurs des précédents. Souvent le meilleur choix sur des données en tableau.}
-  \texte{Aucun ne sait prolonger : hors des valeurs vues, la prédiction reste constante.}
-  \voir{ml-biais-variance, ml-validation, ml-choisir}
-  \motscles{random forest, arbre, boosting, bagging, gradient boosting}
-  \ajout
-\end{fiche}
-
 \Rubrique{Cadre}
 
 \begin{fiche}{ml-definition}{Intelligence artificielle, apprentissage : les mots}
@@ -193,6 +176,26 @@
   \texte{Un modèle apprend des corrélations, pas des causes. Il répond toujours, même loin de ce qu'il a vu.}
   \voir{ml-validation, ml-choisir}
   \motscles{IA, machine learning, supervisé, renforcement, vocabulaire}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-chaine}{La démarche, de la question au service}
+  \nature{méthode}
+  \texte{\textbf{1.} Écrire la question, et la mesure du succès, avant de toucher aux données. \textbf{2.} Regarder les données : tracer, compter les trous, chercher l'absurde. \textbf{3.} Séparer, et enfermer la part d'essai. \textbf{4.} Une référence bête.}
+  \texte{\textbf{5.} Préparer, en réglant moyennes et échelles sur l'apprentissage seul. \textbf{6.} Un modèle simple, puis un autre ; la validation choisit. \textbf{7.} Lire les erreurs une par une : elles disent quoi corriger, bien mieux qu'un score. \textbf{8.} L'essai, une fois. \textbf{9.} En service, surveiller : les données changent, le modèle non.}
+  \dessin{Informatique/ml_chaine}
+  \voir{ml-choisir, ml-validation, ml-fuite, ml-variables}
+  \motscles{méthodologie, projet, étapes, pipeline, démarche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-variables}{Analyser les variables avant d'apprendre}
+  \nature{méthode}
+  \texte{\textbf{Une par une} : histogramme, unité, valeurs manquantes, valeurs impossibles. Une variable constante ne sert à rien. \textbf{Deux à deux} : nuage de points, carte des corrélations. La corrélation ne voit que les droites : $x$ et $x^2$ peuvent avoir une corrélation nulle.}
+  \texte{\textbf{Toutes ensemble} : composantes principales ; facteur d'inflation pour les variables qui se répètent. \textbf{Avec la réponse} : information mutuelle, ou régression sur chacune.}
+  \texte{\textbf{Après} : mélanger au hasard une seule variable et regarder de combien l'erreur monte. C'est son importance, pour ce modèle. Deux variables jumelles paraissent alors inutiles toutes les deux.}
+  \voir{ml-acp, ml-composantes, ml-lire-regression, covariance-correlation}
+  \motscles{exploration, corrélation, importance par permutation, sélection de variables, information mutuelle}
   \ajout
 \end{fiche}
 

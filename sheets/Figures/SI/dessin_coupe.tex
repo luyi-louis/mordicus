@@ -1,0 +1,10 @@
+% Coupe d'un guidage : bâti et bague hachurés en sens contraires, chacun le même en haut et en bas, arbre et goupille jamais coupés en long
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{fort/.style={line width=1.3pt}, axemixte/.style={line width=0.45pt, dash pattern=on 9pt off 1.8pt on 1.8pt off 1.8pt}}
+  \foreach \b/\h in {0.95/2, -2/-0.95} { \begin{scope} \clip (0.6,\b) rectangle (3.4,\h); \foreach \k in {-3,-2.72,...,4} {\draw[line width=0.45pt] (\k,-2) -- +(4,4);} \end{scope} \draw[fort] (0.6,\b) rectangle (3.4,\h); }
+  \foreach \b/\h in {0.6/0.95, -0.95/-0.6} { \begin{scope} \clip (0.6,\b) rectangle (3.4,\h); \foreach \k in {0,0.28,...,6} {\draw[line width=0.45pt] (\k,-0.95) -- +(-2,2); \draw[line width=0.45pt, dash pattern=on 2.5pt off 1.5pt] (\k+0.14,-0.95) -- +(-2,2);} \end{scope} \draw[fort] (0.6,\b) rectangle (3.4,\h); }
+  \fill[white] (-0.6,-0.6) rectangle (4.6,0.6); \draw[fort] (-0.45,-0.6) -- (-0.6,-0.45) -- (-0.6,0.45) -- (-0.45,0.6) -- (4.45,0.6) -- (4.6,0.45) -- (4.6,-0.45) -- (4.45,-0.6) -- cycle; \draw[fort] (-0.45,-0.6) -- (-0.45,0.6) (4.45,-0.6) -- (4.45,0.6); \draw[axemixte] (-1,0) -- (5,0);
+  \draw[thin] (2.6,1.5) -- (4.1,1.9) node[right, font=\small] {bâti, acier}; \draw[thin] (3.0,0.78) -- (4.1,1.2) node[right, font=\small] {bague, bronze}; \draw[thin] (2.2,0.3) -- (4.1,-1.2) node[right, font=\small] {arbre, non coupé};
+\end{tikzpicture}

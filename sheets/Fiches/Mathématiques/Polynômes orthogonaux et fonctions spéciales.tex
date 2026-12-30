@@ -424,7 +424,8 @@
   \ligne{Degré 5}{5}{16x^5-20x^3+5x}{$32x^5-32x^3+6x$}
   \ligne{Degré 6}{6}{32x^6-48x^4+18x^2-1}{$64x^6-80x^4+24x^2-1$}
   \texte{Sur $[-1\,;1]$, $T_n$ oscille entre $-1$ et $1$, toujours avec la même hauteur ; $U_n$ grandit vers les bords, jusqu'à $n+1$.}
-  \dessin[13cm]{Mathématiques/tchebychev_courbes}
+  \dessin{Mathématiques/tchebychev_courbes_1}
+  \dessin{Mathématiques/tchebychev_courbes_2}
   \voir{trigo-tchebychev, tchebychev-relations, polynomes-orthogonaux-poids}
   \motscles{Chebyshev, Tn, Un, première espèce, seconde espèce}
   \ajout
@@ -548,7 +549,8 @@
   \ligne{Étendue}{}{\int_{-\infty}^{+\infty}x^2\,\psi_n^2\,\dd x=n+\tfrac12}{}
   \texte{Base orthonormée des fonctions de carré intégrable sur $\R$. Chacune est sa propre transformée de Fourier, à un facteur près : un mode d'Hermite-Gauss garde sa forme de près comme de loin. À droite, $\psi_{12}$ oscille entre $\pm\sqrt{2n+1}=\pm5$, puis s'éteint.}
   \avec{oscillateur quantique : $x=X\sqrt{m\omega/\hbar}$ ; faisceau : $x=\sqrt2\,X/w$.}
-  \dessin[13cm]{Mathématiques/hermite_fonctions}
+  \dessin{Mathématiques/hermite_fonctions_1}
+  \dessin{Mathématiques/hermite_fonctions_2}
   \voir{quantique-oscillateur, gaussien-hermite, technique-element-matrice-hermite, fourier-table-decroissantes}
   \motscles{oscillateur harmonique, création, annihilation, Hermite-Gauss, vecteur propre de Fourier}
   \ajout
@@ -603,7 +605,8 @@
   \formule{\begin{array}{l|l}\text{Orbitale}&\psi_{n\ell m}=R_{n\ell}(r)\,Y_\ell^m(\theta,\varphi)\\[2pt] \text{Densité de la distance}&p_R(r)=r^2\,R_{n\ell}(r)^2\\[2pt] \text{Distance moyenne}&\E(R)=\dfrac{a_0}{2Z}\,\bigl[3n^2-\ell(\ell+1)\bigr]\end{array}}
   \texte{$L_{n-\ell-1}^{(2\ell+1)}$ a $n-\ell-1$ zéros : autant de sphères où l'électron n'est jamais.}
   \avec{$R$ distance de l'électron au noyau, variable aléatoire, $r$ une valeur possible, $p_R$ sa densité ; $R_{n\ell}$ fonction radiale, avec $\int_0^{+\infty}r^2R_{n\ell}^2\,\dd r=1$ ; $a_0$ rayon de Bohr, noyau supposé fixe.}
-  \dessin[13cm]{Mathématiques/laguerre_hydrogene}
+  \dessin{Mathématiques/laguerre_hydrogene_1}
+  \dessin{Mathématiques/laguerre_hydrogene_2}
   \voir{quantique-orbitale-1s, atome-hydrogenoide, harmoniques-spheriques, laguerre-premiers}
   \motscles{orbitale, densité radiale, 2s, 2p, 3d, hydrogénoïde}
   \ajout
@@ -718,7 +721,8 @@
   \formule{Y_\nu=\frac{J_\nu\cos\nu\pi-J_{-\nu}}{\sin\nu\pi}\qquad K_\nu=\frac\pi2\,\frac{I_{-\nu}-I_\nu}{\sin\nu\pi}}
   \texte{Dessin : à gauche $J_0$ à $J_3$, à droite $Y_0$ à $Y_3$.}
   \avec{$\nu$ réel ; pour $\nu=n$ entier, passer à la limite ; $J_{-n}=(-1)^nJ_n$ et $I_{-n}=I_n$. $Y$ s'écrit aussi $N$ (Neumann).}
-  \dessin[13cm]{Mathématiques/bessel_premiere_seconde}
+  \dessin{Mathématiques/bessel_premiere_seconde_1}
+  \dessin{Mathématiques/bessel_premiere_seconde_2}
   \voir{bessel-series, bessel-modifiees, bessel-spheriques, technique-bessel-reconnaitre}
   \motscles{Bessel, Neumann, cylindrique, J0, J1, Helmholtz}
   \ajout
@@ -815,7 +819,8 @@
   \formule{\frac{R^2}{2}\left(1-\frac{n^2}{j_{n,k}'^{\,2}}\right)J_n(j'_{n,k})^2}
   \texte{Dessin : à droite, la constante $1$, qui n'est pas nulle au bord ; les sommes y dépassent toujours, comme pour Gibbs.}
   \condition{$f$ de carré intégrable avec le poids $r$. Bord libre et $n=0$ : ajouter la constante.}
-  \dessin[13cm]{Mathématiques/bessel_fourier}
+  \dessin{Mathématiques/bessel_fourier_1}
+  \dessin{Mathématiques/bessel_fourier_2}
   \voir{ortho-decomposition, membrane-modes, technique-cylindre-refroidi, bessel-zeros}
   \motscles{disque, développement, modes radiaux, conditions aux limites}
   \ajout
@@ -878,7 +883,8 @@
   \formule{\e^{-\ii\vv k\cdot\vv r}=\sum_{\ell=0}^{+\infty}(2\ell+1)\,(-\ii)^\ell\,j_\ell(kr)\,P_\ell(\cos\gamma)}
   \formule{\int_0^Rj_\ell\!\left(z_{\ell,k}\,\frac rR\right)^2r^2\,\dd r=\frac{R^3}{2}\,j_{\ell+1}(z_{\ell,k})^2}
   \avec{$\gamma$ angle entre $\vv k$ et $\vv r$ ; avec $\e^{+\ii\vv k\cdot\vv r}$, prendre $\ii^\ell$ ; $z_{\ell,k}$ $k$-ième zéro de $j_\ell$. Puits sphérique infini : $E=\frac{\hbar^2z_{\ell,k}^2}{2mR^2}$.}
-  \dessin[13cm]{Mathématiques/bessel_spheriques}
+  \dessin{Mathématiques/bessel_spheriques_1}
+  \dessin{Mathématiques/bessel_spheriques_2}
   \voir{bessel-zeros, harmoniques-spheriques, fourier-3d}
   \motscles{ondes partielles, diffusion, puits sphérique, cavité, demi-entier, Mie}
   \ajout
@@ -894,7 +900,8 @@
   \formule{\begin{array}{c|cccccc}a/\delta&1&1{,}5&2&3&5&10\\ \hline R/R_0&1{,}02&1{,}10&1{,}26&1{,}77&2{,}77&5{,}26\end{array}}
   \texte{En dessous de $a=\delta$, rien à craindre. Au-delà, seule une couronne d'épaisseur $\delta$ conduit : fils divisés (Litz), tubes creux, dépôt d'argent. Dessin : $\abs{\underline j}$ dans la section, blanc comme au bord, noir nul.}
   \avec{$a$ rayon du fil, $\delta=\sqrt{\frac{2}{\mu_0\gamma\omega}}$ ; $\underline j$ densité de courant ; $R_0=\frac{\ell}{\gamma\pi a^2}$ résistance en continu, $\underline Z=R+\jj L_i\omega$ avec la seule inductance interne ; convention $\e^{+\jj\omega t}$. Cuivre : $\delta=9{,}2$ mm à $50$ Hz, $0{,}21$ mm à $100$ kHz.}
-  \dessin[13cm]{Mathématiques/bessel_peau}
+  \dessin{Mathématiques/bessel_peau_1}
+  \dessin{Mathématiques/bessel_peau_2}
   \voir{onde-em-effet-de-peau, bessel-equations}
   \motscles{fil de Litz, résistance alternative, conducteur cylindrique, courant de surface}
   \ajout

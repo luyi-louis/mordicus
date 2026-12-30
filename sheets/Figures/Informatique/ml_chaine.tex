@@ -1,0 +1,9 @@
+% La chaîne d'un apprentissage : la validation renvoie au modèle, l'essai ne sert qu'une fois
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={boite, minimum width=25mm, minimum height=9mm, font=\footnotesize}}
+  \node[b] (q) at (0,0) {question,\\mesure du succès}; \node[b] (d) at (3.2,0) {données,\\regardées}; \node[b] (s) at (6.4,0) {séparer};
+  \node[b] (p) at (6.4,-1.7) {préparer}; \node[b] (m) at (3.2,-1.7) {modèle}; \node[b] (v) at (0,-1.7) {validation}; \node[b, fill=dzUn!12] (e) at (0,-3.4) {essai,\\une seule fois}; \node[b, fill=dzUn!12] (u) at (3.2,-3.4) {en service,\\surveillé};
+  \draw[axe] (q) -- (d); \draw[axe] (d) -- (s); \draw[axe] (s) -- (p); \draw[axe] (p) -- (m); \draw[axe] ([yshift=1.2mm]m.west) -- ([yshift=1.2mm]v.east); \draw[axe, dzDeux, thick] ([yshift=-1.2mm]v.east) -- ([yshift=-1.2mm]m.west); \draw[axe] (v) -- (e); \draw[axe] (e) -- (u);
+\end{tikzpicture}

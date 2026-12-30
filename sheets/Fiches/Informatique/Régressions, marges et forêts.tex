@@ -1,0 +1,208 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Apprentissage automatique}{Régressions, marges et forêts}
+
+\Rubrique{Régressions}
+
+\begin{fiche}{ml-familles-regression}{Quelle régression pour quelle réponse}
+  \nature{formule}
+  \colonnes{Régression}{Modèle}{La réponse est}
+  \ligne{Linéaire simple}{}{\hat y=w_0+w_1\,x}{un nombre, une seule variable}
+  \ligne{Multilinéaire}{}{\hat y=w_0+\sum_{j=1}^{d}w_j\,x_j}{un nombre, $d$ variables}
+  \ligne{Polynomiale}{}{\hat y=\sum_{k=0}^{q}w_k\,x^k}{un nombre ; linéaire en $w$}
+  \ligne{Logistique}{}{\Pro(Y=1)=\frac{1}{1+\e^{-(w_0+w\cdot x)}}}{oui ou non}
+  \ligne{Logistique, $K$ classes}{}{\Pro(Y=k)=\frac{\e^{z_k}}{\sum_{l=1}^{K}\e^{z_l}}}{une classe ; $z_k=w_{k,0}+w_k\cdot x$}
+  \ligne{De Poisson}{}{\E(Y)=\e^{w_0+w\cdot x}}{un comptage}
+  \texte{Même combinaison linéaire partout ; seule change la fonction qui la relie à la réponse. Les deux premières et la troisième se résolvent d'un coup ; les autres, par descente de gradient ou Newton.}
+  \avec{$Y$ réponse, $x$ variables, $w$ poids.}
+  \voir{covariance-regression, ml-regression, ml-logistique}
+  \motscles{régression simple, multiple, polynomiale, softmax, Poisson, modèle linéaire généralisé}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-regression}{Régression linéaire à plusieurs variables}
+  \nature{formule}
+  \formule{\hat y=w_0+\sum_{j=1}^{d}w_j\,x_j\qquad J(w)=\frac1n\sum_{i=1}^{n}(\hat y_i-y_i)^2}
+  \texte{Le minimum est une projection : moindres carrés, un seul système à résoudre. « Linéaire » porte sur les poids : $x$, $x^2$ et $\sin x$ peuvent être trois variables.}
+  \avec{$d$ variables, $n$ exemples, $w$ poids, $J$ coût ; écart-type des résidus : $\sqrt J$ si $n\gg d$.}
+  \voir{systeme-moindres-carres, ml-regularisation, ml-descente}
+  \motscles{régression, moindres carrés, modèle linéaire, prédiction}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-lire-regression}{Lire une régression à plusieurs variables}
+  \nature{formule}
+  \colonnes{Grandeur}{Formule}{Ce qu'elle dit}
+  \ligne{Poids}{}{w=\left({}^{t}XX\right)^{-1}\,{}^{t}X\,y}{effet de $x_j$, les autres fixées}
+  \ligne{Bruit}{}{s^2=\frac{1}{n-d-1}\sum_{i=1}^{n}(y_i-\hat y_i)^2}{variance des résidus}
+  \ligne{Écart-type d'un poids}{}{u(w_j)=s\,\sqrt{\left[\left({}^{t}XX\right)^{-1}\right]_{jj}}}{$\abs{w_j}$ plus petit que deux fois lui : effet non établi}
+  \ligne{Part expliquée}{}{R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}}{monte toujours quand on ajoute une variable}
+  \ligne{Part expliquée, corrigée}{}{1-(1-R^2)\,\frac{n-1}{n-d-1}}{baisse si la variable ne sert à rien}
+  \ligne{Facteur d'inflation}{}{\frac{1}{1-R_j^2}}{au-delà de $10$ : $x_j$ répète les autres}
+  \texte{Deux variables presque égales : leurs poids partent en sens contraires, énormes et sans signification, alors que la prédiction reste bonne.}
+  \avec{$X$ matrice des $n$ exemples, une colonne de $1$ puis $d$ variables ; $R_j^2$ : régression de $x_j$ sur les autres variables.}
+  \voir{ml-regression, ml-regularisation, num-moindres-carres-conditionnement}
+  \motscles{multilinéaire, coefficient, R², colinéarité, VIF, résidus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-logistique}{Régression logistique}
+  \nature{formule}
+  \formule{P(y=1\mid x)=\sigma(w_0+w\cdot x)\qquad\sigma(z)=\frac{1}{1+\e^{-z}}}
+  \formule{J(w)=-\frac1n\sum_{i=1}^{n}\bigl(y_i\ln p_i+(1-y_i)\ln(1-p_i)\bigr)}
+  \texte{Malgré son nom, elle classe : la sortie est une probabilité, la frontière un plan. Un poids positif de $0{,}7$ double à peu près la cote quand $x_j$ gagne une unité ($\e^{0{,}7}\approx2$).}
+  \avec{$y_i\in\{0,1\}$, $p_i$ probabilité prédite ; $J$ est convexe : pas de faux minimum. Classes parfaitement séparables : les poids partent à l'infini, d'où une pénalité.}
+  \dessin{Informatique/ml_sigmoide}
+  \voir{ml-regression, ml-metriques, ml-descente}
+  \motscles{logistique, sigmoïde, classification, entropie croisée, probabilité}
+  \ajout
+\end{fiche}
+
+\Rubrique{Marges et noyaux}
+
+\begin{fiche}{ml-svm}{Machine à vecteurs de support}
+  \nature{formule}
+  \formule{\min_{w,b,\xi}\ \frac12\,\norme{w}^2+C\sum_{i=1}^{n}\xi_i}
+  \condition{$y_i\,(w\cdot x_i+b)\geq1-\xi_i$ et $\xi_i\geq0$ pour tout $i$.}
+  \texte{De toutes les droites qui séparent, celle qui passe le plus au large : la marge vaut $\frac{2}{\norme w}$. Seuls les points au bord, les \textbf{vecteurs de support}, la fixent ; les autres peuvent bouger sans rien changer.}
+  \texte{$C$ petit : marge large, quelques points mal placés tolérés. $C$ grand : peu de fautes, marge étroite, surapprentissage.}
+  \avec{$y_i=\pm1$ classe, $\xi_i$ dépassement toléré ; classe prédite : signe de $w\cdot x+b$. Variables mises à la même échelle.}
+  \dessin{Informatique/ml_svm}
+  \voir{ml-noyaux, ml-normaliser, nn-perceptron}
+  \motscles{SVM, séparateur à vaste marge, support vector machine, Vapnik, marge}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-noyaux}{Astuce du noyau}
+  \nature{formule}
+  \formule{f(x)=\sum_{i=1}^{n}\alpha_i\,y_i\,K(x_i,x)+b\qquad K(x,x')=\Phi(x)\cdot\Phi(x')}
+  \colonnes{Noyau}{$K(x,x')$}{Frontière}
+  \ligne{Linéaire}{}{x\cdot x'}{droite, plan}
+  \ligne{Polynomial}{}{(x\cdot x'+c)^q}{courbe de degré $q$}
+  \ligne{Gaussien}{}{\e^{-\gamma\,\norme{x-x'}^2}}{quelconque ; $\gamma$ grand : apprend par cœur}
+  \texte{Ajouter des variables rend séparable ce qui ne l'était pas. Le noyau donne leur produit scalaire sans jamais les calculer ; pour le gaussien, il y en a une infinité.}
+  \texte{Coût : la matrice des $n^2$ noyaux. Au-delà de quelques dizaines de milliers d'exemples, prendre autre chose.}
+  \avec{$\alpha_i\neq0$ pour les seuls vecteurs de support.}
+  \dessin{Informatique/ml_noyau}
+  \voir{ml-svm, espace-produit-scalaire}
+  \motscles{kernel, RBF, noyau gaussien, espace de redescription}
+  \ajout
+\end{fiche}
+
+\Rubrique{Bayes, voisins, projections}
+
+\begin{fiche}{ml-bayes}{Classer avec le théorème de Bayes}
+  \nature{formule}
+  \formule{P(C\mid x)\propto P(C)\prod_{j=1}^{d}P(x_j\mid C)}
+  \texte{Choisir la classe $C$ qui rend ce produit maximal. Peu d'exemples suffisent ; les probabilités obtenues sont trop tranchées, mais l'ordre des classes reste souvent bon. En pratique, additionner des logarithmes : le produit tomberait à zéro en machine.}
+  \condition{variables supposées indépendantes dans chaque classe, d'où « naïf ».}
+  \voir{ml-logistique, num-flottants}
+  \motscles{Bayes naïf, classification, indépendance, filtre à courrier}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-bayes-naif}{Bayes naïf : une loi par variable}
+  \nature{formule}
+  \colonnes{Variante}{Une variable, sachant la classe $C$}{Pour}
+  \ligne{Gaussienne}{}{\frac{1}{\sigma_{jC}\sqrt{2\pi}}\,\e^{-\frac{(x_j-\mu_{jC})^2}{2\sigma_{jC}^2}}}{des mesures}
+  \ligne{De Bernoulli}{}{q_{jC}^{\,x_j}\,(1-q_{jC})^{1-x_j}}{présent ou absent, $x_j\in\{0,1\}$}
+  \ligne{Multinomiale}{}{q_{jC}^{\,n_j}}{des mots comptés, $n_j$ fois chacun}
+  \ligne{Lissage de Laplace}{}{q_{jC}=\frac{N_{jC}+1}{N_C+d}}{un mot jamais vu n'annule plus tout}
+  \texte{Apprendre, c'est compter : une moyenne et un écart-type, ou une fréquence, par variable et par classe. Un seul passage sur les données.}
+  \texte{Deux variables qui se répètent comptent double : retirer les doublons.}
+  \avec{$N_{jC}$ nombre de mots $j$ dans la classe $C$, $N_C$ de mots en tout, $d$ taille du vocabulaire.}
+  \voir{ml-bayes, ml-variables}
+  \motscles{naive Bayes, gaussien, Bernoulli, multinomial, lissage, courriel indésirable}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-lda}{Analyse discriminante linéaire}
+  \nature{formule}
+  \formule{w\propto S^{-1}\,(\mu_1-\mu_2)\qquad J(w)=\frac{\bigl(w\cdot(\mu_1-\mu_2)\bigr)^2}{{}^{t}w\,S\,w}}
+  \texte{L'axe où les deux classes, projetées, sont le plus loin l'une de l'autre \emph{par rapport à leur étalement}. L'analyse en composantes principales ignore les classes : son premier axe suit l'étalement, et peut les confondre.}
+  \texte{$K$ classes : $K-1$ axes au plus.}
+  \condition{classes gaussiennes de même covariance ; alors la frontière est un plan, et c'est la meilleure.}
+  \avec{$\mu_1$, $\mu_2$ moyennes des classes, $S$ covariance commune, $J$ critère de Fisher.}
+  \dessin{Informatique/ml_lda}
+  \voir{ml-acp, ml-bayes-naif}
+  \motscles{LDA, Fisher, discriminante, projection supervisée}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-voisins}{Les k plus proches voisins}
+  \nature{méthode}
+  \texte{Chercher les $k$ exemples les plus proches ; rendre leur moyenne, ou la classe la plus fréquente. Rien à apprendre, tout à garder : la prédiction est lente.}
+  \texte{$k=1$ : épouse le bruit. $k$ grand : lisse tout. Dépend entièrement de la distance choisie, donc des échelles.}
+  \voir{ml-normaliser, ml-dimension, ml-biais-variance}
+  \motscles{k-NN, voisins, distance, classification}
+  \ajout
+\end{fiche}
+
+\Rubrique{Arbres et forêts}
+
+\begin{fiche}{ml-impurete}{Couper un nœud : impureté et gain}
+  \nature{formule}
+  \colonnes{Mesure}{Formule}{Deux classes égales}
+  \ligne{Indice de Gini}{}{1-\sum_{k=1}^{K}p_k^2}{$\frac12$}
+  \ligne{Entropie}{}{-\sum_{k=1}^{K}p_k\log_2p_k}{$1$ bit}
+  \ligne{Régression}{}{\frac1n\sum_{i=1}^{n}(y_i-\bar y)^2}{la variance dans le nœud}
+  \ligne{Gain d'une coupure}{}{I-\frac{n_g}{n}\,I_g-\frac{n_d}{n}\,I_d}{on garde la question au plus grand gain}
+  \texte{Un nœud pur vaut zéro. Entropie et Gini choisissent presque toujours la même question.}
+  \avec{$p_k$ part de la classe $k$ dans le nœud ; $I$ impureté, $n$ exemples ; $g$, $d$ : à gauche, à droite.}
+  \dessin{Informatique/ml_impurete}
+  \voir{ml-arbres, stat-entropie-maximale}
+  \motscles{Gini, entropie, gain d'information, CART, arbre de décision}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-foret}{Pourquoi une forêt vaut mieux qu'un arbre}
+  \nature{formule}
+  \formule{\Var\Bigl(\frac1B\sum_{b=1}^{B}T_b(x)\Bigr)=\rho\,\sigma^2+\frac{1-\rho}{B}\,\sigma^2}
+  \texte{Ajouter des arbres ne nuit jamais, mais ne descend pas sous $\rho\,\sigma^2$. D'où les deux tirages : des \textbf{exemples} avec remise, et à chaque nœud quelques \textbf{variables} seulement. Des arbres moins semblables, donc $\rho$ plus petit.}
+  \texte{Variables tirées par nœud, au départ : $\sqrt d$ pour classer, $\frac d3$ pour prédire un nombre.}
+  \avec{$T_b$ arbre $b$, de variance $\sigma^2$ ; $\rho$ corrélation entre deux arbres ; $d$ variables.}
+  \dessin{Informatique/ml_foret}
+  \voir{ml-arbres, ml-bootstrap, ml-biais-variance}
+  \motscles{random forest, forêt aléatoire, bagging, corrélation, Breiman}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-boosting}{Boosting : corriger les fautes du précédent}
+  \nature{formule}
+  \colonnes{Méthode}{À l'étape $m$}{Le nouvel arbre apprend}
+  \ligne{Gradient}{}{F_m=F_{m-1}+\nu\,h_m}{$h_m\approx-\frac{\partial L}{\partial F}$ ; pour un écart au carré, les résidus}
+  \ligne{AdaBoost}{}{\alpha_m=\tfrac12\ln\frac{1-\varepsilon_m}{\varepsilon_m}}{les exemples ratés, dont le poids augmente}
+  \texte{Une forêt baisse la variance, avec des arbres profonds et indépendants ; le boosting baisse le biais, avec des arbres courts, l'un après l'autre. Il peut surapprendre : s'arrêter quand la validation remonte.}
+  \avec{$\nu\approx0{,}05$ à $0{,}3$ pas ; $L$ coût ; $\varepsilon_m$ taux de fautes pondéré du modèle $m$, $\alpha_m$ sa voix.}
+  \voir{ml-foret, ml-arbres, ml-descente}
+  \motscles{gradient boosting, AdaBoost, XGBoost, résidus, apprenant faible}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{ml-arbres}{Arbres de décision, forêts}
+  \nature{méthode}
+  \texte{\textbf{Arbre} : une suite de questions « $x_j>s$ ? », choisies pour séparer au mieux. Se lit, se dessine ; seul, il apprend le bruit.}
+  \texte{\textbf{Forêt} : des centaines d'arbres, chacun sur un tirage des exemples et des variables ; on moyenne. La variance baisse, le biais non.}
+  \texte{\textbf{Boosting} : des petits arbres l'un après l'autre, chacun corrige les erreurs des précédents. Souvent le meilleur choix sur des données en tableau.}
+  \texte{Aucun ne sait prolonger : hors des valeurs vues, la prédiction reste constante.}
+  \dessin{Informatique/ml_arbre}
+  \voir{ml-biais-variance, ml-validation, ml-choisir}
+  \motscles{random forest, arbre, boosting, bagging, gradient boosting}
+  \ajout
+\end{fiche}
+
+\Rubrique{Choisir}
+
+\begin{fiche}{ml-comparer-modeles}{Quel modèle pour quelles données}
+  \nature{méthode}
+  \colonnes{Modèle}{Fort quand}{Faible quand}
+  \ligne{Linéaire, logistique}{}{\text{peu d'exemples, effet à expliquer}}{la relation se courbe}
+  \ligne{Bayes naïf}{}{\text{textes, très peu d'exemples}}{les variables se répètent}
+  \ligne{Vecteurs de support}{}{\text{classes nettes, beaucoup de variables}}{plus de quelques dizaines de milliers d'exemples}
+  \ligne{Voisins}{}{\text{peu de variables, frontière tortueuse}}{grande dimension ; lent à répondre}
+  \ligne{Forêt, boosting}{}{\text{tableaux, variables mêlées}}{il faut prolonger hors des valeurs vues}
+  \ligne{Réseau de neurones}{}{\text{images, sons, textes, beaucoup d'exemples}}{peu d'exemples, réponse à justifier}
+  \voir{ml-choisir, ml-validation}
+  \motscles{choix de modèle, comparaison, avantages, inconvénients}
+  \ajout
+\end{fiche}

@@ -1,0 +1,13 @@
+% Représentation d'un filetage et d'un taraudage : sommet en trait fort, fond en trait fin, trois quarts de cercle en bout
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{fort/.style={line width=1.3pt}, axemixte/.style={line width=0.45pt, dash pattern=on 9pt off 1.8pt on 1.8pt off 1.8pt}}
+  \draw[fort] (0,-0.6) -- (2.2,-0.6) -- (2.35,-0.45) -- (2.35,0.45) -- (2.2,0.6) -- (0,0.6) (1.7,-0.6) -- (1.7,-0.6) (0.55,-0.6) -- (0.55,0.6); \draw[line width=0.45pt] (0.55,0.45) -- (2.35,0.45) (0.55,-0.45) -- (2.35,-0.45); \draw[axemixte] (-0.3,0) -- (2.7,0);
+  \draw[fort] (4,0) circle (0.6); \draw[line width=0.45pt] (4,0) ++(80:0.45) arc (80:350:0.45); \draw[axemixte] (3.2,0) -- (4.8,0) (4,-0.8) -- (4,0.8); \node[font=\small] at (2.1,1.05) {vis};
+  \begin{scope}[shift={(0,-2.7)}]
+    \begin{scope} \clip (0,0.45) rectangle (2.4,1.05) (0,-0.45) rectangle (2.4,-1.05); \foreach \k in {-3,-2.7,...,3} {\draw[line width=0.45pt] (\k,-1.05) -- +(2.4,2.4);} \end{scope}
+    \draw[fort] (0,-1.05) rectangle (2.4,1.05) (0,0.45) -- (2.4,0.45) (0,-0.45) -- (2.4,-0.45); \draw[line width=0.45pt] (0,0.6) -- (2.4,0.6) (0,-0.6) -- (2.4,-0.6); \draw[axemixte] (-0.3,0) -- (2.7,0);
+    \draw[fort] (3.2,-0.8) rectangle (4.8,0.8) (4,0) circle (0.45); \draw[line width=0.45pt] (4,0) ++(80:0.6) arc (80:350:0.6); \draw[axemixte] (3,0) -- (5,0) (4,-1) -- (4,1); \node[font=\small] at (2.1,-1.4) {trou taraudé, coupé et en bout};
+  \end{scope}
+\end{tikzpicture}

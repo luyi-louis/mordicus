@@ -1,0 +1,9 @@
+% Les types de traits du dessin technique : fort, le double du fin
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \y/\t/\s in {0/continu fort/{line width=1.4pt}, -0.62/continu fin/{line width=0.5pt}, -1.24/interrompu fin/{line width=0.5pt, dash pattern=on 4.5pt off 2.2pt}, -1.86/mixte fin/{line width=0.5pt, dash pattern=on 15pt off 2.5pt on 2.5pt off 2.5pt}, -2.48/mixte fin à deux tirets/{line width=0.5pt, dash pattern=on 15pt off 2.5pt on 2.5pt off 2.5pt on 2.5pt off 2.5pt}} {
+    \expandafter\draw\expandafter[\s] (0,\y) -- (3.6,\y); \node[right, font=\small] at (3.8,\y) {\t}; }
+  \draw[line width=0.5pt] plot[smooth, samples=40, domain=0:3.6] (\x,{-3.1+0.06*sin(\x*420)+0.03*sin(\x*910)}); \node[right, font=\small] at (3.8,-3.1) {continu fin, à main levée};
+  \draw[line width=0.5pt, dash pattern=on 15pt off 2.5pt on 2.5pt off 2.5pt] (0,-3.72) -- (3.6,-3.72); \draw[line width=1.6pt] (0,-3.72) -- (0.5,-3.72) (3.1,-3.72) -- (3.6,-3.72); \node[right, font=\small] at (3.8,-3.72) {mixte fin, bouts forts};
+\end{tikzpicture}

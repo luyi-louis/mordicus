@@ -1,0 +1,14 @@
+% Courbes d'apprentissage : l'erreur de validation remonte, on garde les poids de son minimum ; allure
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, width=5.2cm, height=3.21cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\footnotesize}, legend cell align=left}}
+  \begin{axis}[graphetechnique, xmin=0, xmax=100, ymin=0, ymax=1, xtick={0,20,40,60,80,100}, ytick={0,0.25,0.5,0.75,1}, minor x tick num=3, minor y tick num=4, xlabel={Époque}, ylabel={Erreur}, legend pos=north east]
+    \addplot[thick, black, domain=0:100, samples=80] {0.9*exp(-x/12)+0.05*exp(-x/90)}; \addlegendentry{apprentissage}
+    \addplot[thick, dzUn, dash pattern=on 5pt off 2.6pt, domain=0:100, samples=80] {0.9*exp(-x/12)+0.15+0.0035*x}; \addlegendentry{validation}
+    \draw[thick, dashed, dzDeux] (axis cs:36.8,0) -- (axis cs:36.8,0.321); \fill[dzDeux] (axis cs:36.8,0.321) circle (2pt); \node[font=\footnotesize, fill=white, inner sep=1.5pt, anchor=west] at (axis cs:40,0.12) {arrêt};
+  \end{axis}
+\end{tikzpicture}

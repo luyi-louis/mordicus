@@ -73,96 +73,118 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}[cote]{fonctions-sommes-trigonometriques}{Sommes de sinus et de cosinus}
-  \nature{formule}
-  \colonnes{Série}{Somme}{Valable pour}
-  \ligne{Sinus sur n}{\sum_{n=1}^{+\infty}\frac{\sin nx}{n}}{\frac{\pi-x}{2}}{$0<x<2\pi$}
-  \ligne{Cosinus sur n}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n}}{-\ln\left(2\sin\frac x2\right)}{$0<x<2\pi$}
-  \ligne{Cosinus sur n carré}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n^2}}{\frac{\pi^2}{6}-\frac{\pi x}{2}+\frac{x^2}{4}}{$0\leq x\leq2\pi$}
-  \ligne{Sinus sur n cube}{\sum_{n=1}^{+\infty}\frac{\sin nx}{n^3}}{\frac{\pi^2x}{6}-\frac{\pi x^2}{4}+\frac{x^3}{12}}{$0\leq x\leq2\pi$}
-  \texte{Période $2\pi$. Sommes en $\frac1n$ : tirées de $\ln(1-z)$, $z=\e^{\ii x}$ ; les autres, en intégrant.}
-  \dessin[.4\linewidth]{Mathématiques/fonctions_sommes_trigo}
-  \voir{fonctions-sommes-trigonometriques-suite, serie-fourier-signaux, technique-serie-passage-complexe}
-  \motscles{série trigonométrique, polynômes de Bernoulli, logarithme, Fourier, somme exacte}
+\Rubrique{Convergence, et échanges de limites}
+
+\begin{fiche}{serie-fonctions-continuite}{Continuité d'une limite uniforme}
+  \nature{théorème}
+  \texte{Une limite uniforme de fonctions continues est continue. Pour une série :}
+  \formule{u_n\text{ continues},\ \sum u_n\text{ converge uniformément}\implies \sum_{n=0}^{+\infty}u_n\text{ continue}}
+  \texte{La continuité est locale : il suffit que la convergence soit uniforme sur tout segment de $I$.}
+  \motscles{convergence uniforme, transfert de continuité, sur tout segment}
   \ajout
 \end{fiche}
 
-\begin{fiche}{fonctions-sommes-trigonometriques-suite}{Sommes trigonométriques alternées, amorties}
-  \nature{formule}
-  \colonnes{Série}{Somme}{Valable pour}
-  \ligne{Sinus alternés}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\sin nx}{n}}{\frac x2}{$\abs x<\pi$}
-  \ligne{Cosinus alternés}{\sum_{n=1}^{+\infty}(-1)^{n-1}\,\frac{\cos nx}{n}}{\ln\left(2\cos\frac x2\right)}{$\abs x<\pi$}
-  \ligne{Cosinus amortis}{\sum_{n=1}^{+\infty}\frac{r^n\cos nx}{n}}{-\frac12\ln\left(1-2r\cos x+r^2\right)}{$0\leq r<1$}
-  \ligne{Cosinus sur n carré plus a carré}{\sum_{n=1}^{+\infty}\frac{\cos nx}{n^2+a^2}}{\frac{\pi}{2a}\,\frac{\ch\left(a(\pi-x)\right)}{\sh(a\pi)}-\frac{1}{2a^2}}{$0\leq x\leq2\pi$, $a>0$}
-  \texte{Dessin : la troisième, lisse dès que $r<1$ ; $r=1$ redonne le logarithme, infini en $0$.}
-  \dessin[.4\linewidth]{Mathématiques/fonctions_cosinus_amortis}
-  \voir{fonctions-sommes-trigonometriques, residus-sommes}
-  \motscles{série alternée, amortissement, noyau de Poisson, dent de scie, Fourier}
+\begin{fiche}{serie-fonctions-double-limite}{Théorème de la double limite}
+  \nature{théorème}
+  \formule{\lim_{x\to a}\sum_{n=0}^{+\infty}u_n(x)=\sum_{n=0}^{+\infty}\lim_{x\to a}u_n(x)}
+  \condition{$\sum u_n$ converge uniformément sur $I$, chaque $u_n$ a une limite finie en $a$ ; $a$ est un point ou une borne de $I$, infinie au besoin.}
+  \texte{Ici, la convergence sur tout segment ne suffit pas : elle doit être uniforme jusqu'à $a$.}
+  \motscles{interversion de limites, limite en l'infini}
   \ajout
 \end{fiche}
 
-\begin{fiche}[cote]{fonctions-euler}{Développements d'Euler}
-  \nature{formule}
-  \niveau{L3}
-  \colonnes{Fonction}{Développement}{}
-  \ligne{Cotangente}{\pi\cotan(\pi x)}{\frac1x+\sum_{n=1}^{+\infty}\frac{2x}{x^2-n^2}}{}
-  \ligne{Inverse du sinus}{\frac{\pi}{\sin(\pi x)}}{\frac1x+\sum_{n=1}^{+\infty}(-1)^n\,\frac{2x}{x^2-n^2}}{}
-  \ligne{Inverse du carré du sinus}{\frac{\pi^2}{\sin^2(\pi x)}}{\sum_{n=-\infty}^{+\infty}\frac{1}{(x-n)^2}}{}
-  \ligne{Tangente}{\pi\tan(\pi x)}{\sum_{n=0}^{+\infty}\frac{8x}{(2n+1)^2-4x^2}}{}
-  \ligne{Cotangente hyperbolique}{\pi\coth(\pi x)}{\frac1x+\sum_{n=1}^{+\infty}\frac{2x}{x^2+n^2}}{}
-  \condition{$x$ réel ou complexe, aucun dénominateur nul.}
-  \texte{Chaque terme ajouté crée les pôles $\pm n$.}
-  \dessin[.4\linewidth]{Mathématiques/fonctions_cotangente}
-  \voir{residus-sommes, fonctions-produits-infinis}
-  \motscles{cotangente, éléments simples, pôles, Mittag-Leffler}
+\begin{fiche}{serie-fonctions-derivation}{Dérivation terme à terme, séries de fonctions}
+  \nature{théorème}
+  \formule{\left(\sum_{n=0}^{+\infty}u_n\right)'=\sum_{n=0}^{+\infty}u_n'}
+  \condition{$u_n$ de classe $\mathcal{C}^1$ sur $I$, $\sum u_n$ converge simplement sur $I$, $\sum u_n'$ converge uniformément sur tout segment de $I$.}
+  \texte{La somme est alors de classe $\mathcal{C}^1$. Classe $\mathcal{C}^p$ : convergence simple de $\sum u_n^{(k)}$ pour $k<p$, uniforme sur tout segment pour $\sum u_n^{(p)}$.}
+  \motscles{classe C1, dérivée d'une somme}
   \ajout
 \end{fiche}
 
-\begin{fiche}[cote]{fonctions-produits-infinis}{Produits infinis d'Euler et de Wallis}
-  \nature{formule}
-  \niveau{L3}
-  \colonnes{Fonction}{Produit}{}
-  \ligne{Produit du sinus}{\sin(\pi x)}{\pi x\prod_{n=1}^{+\infty}\left(1-\frac{x^2}{n^2}\right)}{}
-  \ligne{Produit du cosinus}{\cos(\pi x)}{\prod_{n=0}^{+\infty}\left(1-\frac{4x^2}{(2n+1)^2}\right)}{}
-  \ligne{Produit du sinus hyperbolique}{\sh(\pi x)}{\pi x\prod_{n=1}^{+\infty}\left(1+\frac{x^2}{n^2}\right)}{}
-  \ligne{Produit de Wallis}{\frac\pi2}{\prod_{n=1}^{+\infty}\frac{4n^2}{4n^2-1}}{}
-  \condition{$x$ réel ou complexe.}
-  \texte{Un facteur par zéro de la fonction, comme pour un polynôme. Wallis : le premier, en $x=\frac12$.}
-  \dessin[.4\linewidth]{Mathématiques/fonctions_produit_sinus}
-  \voir{fonctions-euler, fonctions-sommes-trigonometriques}
-  \motscles{Wallis, produit eulérien, factorisation du sinus, zéros}
+\begin{fiche}{serie-fonctions-integration-segment}{Intégration terme à terme sur un segment}
+  \nature{théorème}
+  \formule{\int_a^b\sum_{n=0}^{+\infty}u_n(t)\,\dd t=\sum_{n=0}^{+\infty}\int_a^b u_n(t)\,\dd t}
+  \condition{$u_n$ continues sur le segment $[a\,;b]$, $\sum u_n$ converge uniformément sur $[a\,;b]$.}
+  \texte{De même, si $f_n\to f$ uniformément sur $[a\,;b]$, $\int_a^b f_n\to\int_a^b f$.}
+  \motscles{interversion série et intégrale, convergence uniforme}
   \ajout
 \end{fiche}
 
-\begin{fiche}{fonctions-noyaux}{Noyaux de Dirichlet, de Fejér, de Poisson}
-  \nature{formule}
-  \niveau{L3}
-  \colonnes{Noyau}{Expression}{Donne}
-  \ligne{Dirichlet}{D_N=\sum_{n=-N}^{N}\e^{\ii nx}}{\frac{\sin\left(\left(N+\frac12\right)x\right)}{\sin\frac x2}}{Donne la somme partielle $S_N$}
-  \ligne{Fejér}{K_N=\frac1N\sum_{k=0}^{N-1}D_k}{\frac1N\left(\frac{\sin\frac{Nx}{2}}{\sin\frac x2}\right)^{2}}{Donne la moyenne $\sigma_N$ de $S_0,\dots,S_{N-1}$}
-  \ligne{Poisson}{P_r=\sum_{n=-\infty}^{+\infty}r^{\abs n}\,\e^{\ii nx}}{\frac{1-r^2}{1-2r\cos x+r^2}}{Donne $\sum c_n\,r^{\abs n}\,\e^{\ii nx}$}
-  \texte{Tous de moyenne $1$. $K_N$ et $P_r$ sont positifs et se concentrent en $0$ ; $D_N$ change de signe.}
-  \condition{$0\leq r<1$, $N\geq1$.}
-  \voir{fonctions-noyaux-moyenne, reseau-eclairement}
-  \motscles{somme partielle, réseau, Fabry-Perot, somme géométrique}
+\begin{fiche}{serie-fonctions-integration-intervalle}{Intégration terme à terme sur un intervalle}
+  \nature{théorème}
+  \formule{\int_I\sum_{n=0}^{+\infty}u_n(t)\,\dd t=\sum_{n=0}^{+\infty}\int_I u_n(t)\,\dd t}
+  \condition{$u_n$ continues par morceaux et intégrables sur $I$, $\sum u_n$ converge simplement vers une fonction continue par morceaux, et $\sum\int_I\abs{u_n}$ converge.}
+  \texte{Exemple : $\int_0^{+\infty}\frac{t}{\e^t-1}\,\dd t=\sum_{n=1}^{+\infty}\int_0^{+\infty}t\,\e^{-nt}\,\dd t=\sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$.}
+  \motscles{interversion série et intégrale, intégrale impropre, Fubini}
   \ajout
 \end{fiche}
 
-\begin{fiche}{fonctions-noyaux-moyenne}{Série de Fourier tronquée, une moyenne glissante}
-  \nature{formule}
-  \niveau{L3}
-  \formule{S_N(x)=\sum_{n=-N}^{N}c_n\,\e^{\ii nx}=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x-s)\,D_N(s)\,\dd s}
-  \texte{De même, $K_N$ donne les moyennes de Fejér, $P_r$ la série amortie $\sum c_n\,r^{\abs n}\,\e^{\ii nx}$. Ces deux noyaux sont positifs : la moyenne reste entre le minimum et le maximum de $f$. $D_N$ change de signe : $S_N$ peut en sortir, c'est le \textbf{phénomène de Gibbs}. Et}
-  \formule{\frac{1}{2\pi}\int_{-\pi}^{\pi}\abs{D_N(s)}\,\dd s\underset{N\to+\infty}{\sim}\frac{4}{\pi^2}\ln N}
-  \texte{n'est pas bornée : la série de Fourier d'une fonction seulement continue peut diverger en un point.}
-  \condition{$f$ de période $2\pi$, continue par morceaux.}
-  \dessin{Mathématiques/fonctions_noyaux}
-  \voir{fonctions-noyaux, fonctions-fejer, serie-fourier-gibbs}
-  \motscles{convolution, constante de Lebesgue, Gibbs, Dirichlet, Fejér, Poisson}
+\begin{fiche}{serie-fonctions-convergence-dominee}{Théorème de convergence dominée}
+  \nature{théorème}
+  \formule{\lim_{n\to+\infty}\int_I f_n(t)\,\dd t=\int_I\lim_{n\to+\infty}f_n(t)\,\dd t}
+  \condition{$f_n$ et leur limite simple continues par morceaux sur $I$, et $\abs{f_n(t)}\leq\varphi(t)$ pour tout $n$ et tout $t$, avec $\varphi$ intégrable sur $I$ et indépendante de $n$.}
+  \texte{Sans domination, c'est faux : $f_n(t)=n^2\,t\,\e^{-nt}$ tend vers $0$ sur $[0\,;+\infty[$, mais son intégrale vaut $1$ pour tout $n$.}
+  \motscles{domination, Lebesgue, interversion limite et intégrale}
   \ajout
 \end{fiche}
 
-\Rubrique{Théorèmes de convergence}
+\begin{fiche}{serie-fonctions-weierstrass}{Approximation par des polynômes (Weierstrass)}
+  \nature{théorème}
+  \texte{Toute fonction continue sur un segment est limite uniforme de polynômes. Sur $[0\,;1]$, les polynômes de Bernstein conviennent :}
+  \formule{B_n(f)(x)=\sum_{k=0}^{n}\binom nk\,f\!\left(\frac kn\right)x^k\,(1-x)^{n-k}}
+  \motscles{Bernstein, densité, approximation uniforme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-liens}{Lien entre les convergences}
+  \nature{propriété}
+  \formule{\text{normale}\implies \begin{cases}\text{uniforme}\\ \text{absolue en tout }x\end{cases}\implies \text{simple}}
+  \texte{Aucune réciproque n'est vraie. Méthode : chercher d'abord la convergence normale, sur $I$ ou sur tout segment de $I$ ; sinon majorer le reste, par exemple par le critère des séries alternées.}
+  \motscles{normale, uniforme, absolue, simple}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-zeta}{Fonction zêta de Riemann}
+  \nature{propriété}
+  \formule{\zeta(x)=\sum_{n=1}^{+\infty}\frac{1}{n^x}\qquad\zeta^{(p)}(x)=\sum_{n=1}^{+\infty}\frac{(-\ln n)^p}{n^x}\qquad(x>1)}
+  \texte{De classe $\mathcal{C}^\infty$ sur $]1\,;+\infty[$, décroissante, convexe. Limites et valeurs :}
+  \formule{\zeta(x)\underset{x\to1^+}{\sim}\frac{1}{x-1}\qquad\lim_{x\to+\infty}\zeta(x)=1\qquad\zeta(2)=\frac{\pi^2}{6}\qquad\zeta(3)\approx1{,}2021\qquad\zeta(4)=\frac{\pi^4}{90}}
+  \motscles{série de Riemann, zêta}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-simple}{Convergence simple}
+  \nature{définition}
+  \texte{$(f_n)$ converge simplement vers $f$ sur $I$ si, pour chaque $x$ fixé,}
+  \formule{f_n(x)\underset{n\to+\infty}{\longrightarrow}f(x)}
+  \texte{Une série $\sum u_n$ converge simplement si $\sum u_n(x)$ converge pour chaque $x\in I$.}
+  \texte{Elle ne garde pas la continuité : sur $[0\,;1]$, $x^n$ tend vers $0$ si $x<1$, et vers $1$ en $x=1$.}
+  \dessin{Mathématiques/fonctions_convergence_simple}
+  \motscles{limite simple, point par point, suite de fonctions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-uniforme}{Convergence uniforme}
+  \nature{définition}
+  \texte{$(f_n)$ converge uniformément vers $f$ sur $I$ si}
+  \formule{\sup_{x\in I}\abs{f_n(x)-f(x)}\underset{n\to+\infty}{\longrightarrow}0}
+  \texte{À partir d'un certain rang, tout le graphe de $f_n$ est dans une bande de demi-largeur $\varepsilon$ autour de celui de $f$.}
+  \texte{Série : $\sum u_n$ converge uniformément si ses sommes partielles le font, soit $\sup_I\abs{R_n}\to0$.}
+  \dessin{Mathématiques/fonctions_convergence_uniforme}
+  \motscles{norme infinie, borne supérieure, suite de fonctions}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{serie-fonctions-convergence-normale}{Convergence normale}
+  \nature{définition}
+  \formule{\sum\sup_{x\in I}\abs{u_n(x)}\text{ converge}}
+  \texte{En pratique : trouver $\alpha_n$ indépendant de $x$, avec $\abs{u_n(x)}\leq\alpha_n$ sur $I$ et $\sum\alpha_n$ convergente.}
+  \motscles{norme infinie, majoration, série de fonctions}
+  \ajout
+\end{fiche}
+
+\Rubrique{Autres théorèmes de convergence}
 
 \begin{fiche}{fonctions-suite-derivation}{Dériver une limite de fonctions}
   \nature{théorème}
@@ -191,7 +213,6 @@
 
 \begin{fiche}{fonctions-dini}{Théorèmes de Dini}
   \nature{théorème}
-  \niveau{L3}
   \texte{Sur un \textbf{segment}, la convergence simple devient uniforme si $f_n$ et la limite $f$ sont continues, et si}
   \texte{\textbf{1.} la suite est monotone : $f_n(x)\leq f_{n+1}(x)$ pour tous $n$ et $x$, ou l'inverse ;}
   \texte{\textbf{2.} ou chaque fonction $f_n$ est croissante. Il est alors inutile de supposer les $f_n$ continues.}
@@ -203,7 +224,6 @@
 
 \begin{fiche}{fonctions-cauchy-uniforme}{Critère de Cauchy uniforme}
   \nature{théorème}
-  \niveau{L3}
   \texte{$(f_n)$ converge uniformément sur $I$ si et seulement si}
   \formule{\forall\varepsilon>0,\ \exists N,\ \forall p,q\geq N,\quad\sup_{I}\abs{f_p-f_q}\leq\varepsilon}
   \texte{La limite n'a pas à être connue. Autrement dit, les fonctions continues sur un segment forment un espace \textbf{complet} pour la norme $\sup\abs{f}$ ; il ne l'est pas pour les normes $\int\abs f$ et $\left(\int\abs{f}^2\right)^{1/2}$.}
@@ -213,24 +233,8 @@
   \ajout
 \end{fiche}
 
-\begin{fiche}{fonctions-fejer}{Théorème de Fejér}
-  \nature{théorème}
-  \niveau{L3}
-  \texte{Les moyennes des sommes partielles de Fourier convergent mieux que les sommes elles-mêmes :}
-  \formule{\sigma_N=\frac1N\sum_{k=0}^{N-1}S_k}
-  \formule{\sigma_N=\sum_{n=-N+1}^{N-1}\left(1-\frac{\abs n}{N}\right)c_n\,\e^{\ii nx}}
-  \texte{$f$ \textbf{continue} et périodique : $\sigma_N\to f$ uniformément. La série de Fourier, elle, peut diverger en certains points.}
-  \texte{Saut : $\sigma_N\to\frac{f(x^-)+f(x^+)}{2}$, et $\sigma_N$ reste entre le minimum et le maximum de $f$. Plus de phénomène de Gibbs, mais un front plus mou.}
-  \avec{$S_k=\sum_{n=-k}^{k}c_n\,\e^{\ii nx}$ ; $c_n$ coefficients de Fourier complexes de $f$, de période $2\pi$.}
-  \dessin{Mathématiques/fonctions_fejer}
-  \voir{fonctions-noyaux-moyenne, serie-fourier-dirichlet, serie-fourier-gibbs}
-  \motscles{moyenne de Cesàro, sommes de Fourier, Weierstrass trigonométrique}
-  \ajout
-\end{fiche}
-
 \begin{fiche}{fonctions-stone-weierstrass}{Théorème de Stone-Weierstrass}
   \nature{théorème}
-  \niveau{L3}
   \texte{Sur un compact $K$, toute fonction réelle continue est limite uniforme de fonctions de $\mathcal{A}$, si $\mathcal{A}$ est un ensemble de fonctions continues}
   \texte{\textbf{1.} stable par combinaison linéaire et par produit ;}
   \texte{\textbf{2.} qui contient les constantes ;}
@@ -245,7 +249,6 @@
 
 \begin{fiche}{fonctions-ascoli}{Théorème d'Ascoli}
   \nature{théorème}
-  \niveau{L3}
   \texte{D'une suite de fonctions continues sur un segment, on peut extraire une suite qui converge uniformément si elle est}
   \texte{\textbf{1.} bornée : $\abs{f_n(x)}\leq M$ pour tous $n$ et $x$ ;}
   \texte{\textbf{2.} \textbf{équicontinue} : le même $\eta$ sert à toutes les fonctions,}
@@ -271,7 +274,6 @@
 
 \begin{fiche}{fonctions-weierstrass-monstre}{Continue partout, dérivable nulle part}
   \nature{propriété}
-  \niveau{L3}
   \formule{W(x)=\sum_{n=0}^{+\infty}a^n\cos(b^n\,\pi x)}
   \condition{$0<a<1$ et $ab\geq1$.}
   \texte{La convergence est normale, donc $W$ est continue ; elle n'a de dérivée en aucun point. En agrandir un morceau montre toujours autant de détails. Dimension fractale du graphe, $b$ entier : $2+\frac{\ln a}{\ln b}$ ; ici $a=\frac12$, $b=3$, dimension $1{,}37$.}
@@ -427,7 +429,6 @@
 
 \begin{fiche}{technique-fonctions-laplace}{Méthode de Laplace, et Stirling}
   \nature{méthode}
-  \niveau{L3}
   \texte{$\e^{-n\varphi}$ ne compte que près du minimum de $\varphi$ ; y développer $\varphi$ :}
   \formule{\int_a^b g(t)\,\e^{-n\varphi(t)}\,\dd t\underset{n\to+\infty}{\sim} g(t_0)\,\e^{-n\varphi(t_0)}\sqrt{\frac{2\pi}{n\,\varphi''(t_0)}}}
   \condition{$t_0\in\left]a\,;b\right[$, $\varphi''(t_0)>0$, $g(t_0)\neq0$ ; $\varphi$ ne revient pas près de $\varphi(t_0)$ loin de $t_0$, même à l'infini ; intégrale absolument convergente pour un certain $n$.}

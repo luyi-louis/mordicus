@@ -1,0 +1,22 @@
+% Palette d'Okabe et Ito, vue normale en haut, sans cônes verts en bas ; puis quatre couleurs à ne pas mélanger
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-graph-method.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \definecolor{c000000}{HTML}{000000}\definecolor{v000000}{HTML}{000000}\fill[c000000] (0.00,0) rectangle (1.06,0.6); \fill[v000000] (0.00,-0.68) rectangle (1.06,-0.08); \node[font=\scriptsize] at (0.53,-0.92) {noir};
+  \definecolor{cE69F00}{HTML}{E69F00}\definecolor{vE69F00}{HTML}{CAB411}\fill[cE69F00] (1.12,0) rectangle (2.18,0.6); \fill[vE69F00] (1.12,-0.68) rectangle (2.18,-0.08); \node[font=\scriptsize] at (1.65,-0.92) {orange};
+  \definecolor{c56B4E9}{HTML}{56B4E9}\definecolor{v56B4E9}{HTML}{87A4E8}\fill[c56B4E9] (2.24,0) rectangle (3.30,0.6); \fill[v56B4E9] (2.24,-0.68) rectangle (3.30,-0.08); \node[font=\scriptsize] at (2.77,-0.92) {bleu ciel};
+  \definecolor{c009E73}{HTML}{009E73}\definecolor{v009E73}{HTML}{8A8676}\fill[c009E73] (3.36,0) rectangle (4.42,0.6); \fill[v009E73] (3.36,-0.68) rectangle (4.42,-0.08); \node[font=\scriptsize] at (3.89,-0.92) {vert};
+  \definecolor{cF0E442}{HTML}{F0E442}\definecolor{vF0E442}{HTML}{FCE34E}\fill[cF0E442] (4.48,0) rectangle (5.54,0.6); \fill[vF0E442] (4.48,-0.68) rectangle (5.54,-0.08); \node[font=\scriptsize] at (5.01,-0.92) {jaune};
+  \definecolor{c0072B2}{HTML}{0072B2}\definecolor{v0072B2}{HTML}{3B67B1}\fill[c0072B2] (5.60,0) rectangle (6.66,0.6); \fill[v0072B2] (5.60,-0.68) rectangle (6.66,-0.08); \node[font=\scriptsize] at (6.13,-0.92) {bleu};
+  \definecolor{cD55E00}{HTML}{D55E00}\definecolor{vD55E00}{HTML}{9E8C00}\fill[cD55E00] (6.72,0) rectangle (7.78,0.6); \fill[vD55E00] (6.72,-0.68) rectangle (7.78,-0.08); \node[font=\scriptsize] at (7.25,-0.92) {vermillon};
+  \definecolor{cCC79A7}{HTML}{CC79A7}\definecolor{vCC79A7}{HTML}{9498A5}\fill[cCC79A7] (7.84,0) rectangle (8.90,0.6); \fill[vCC79A7] (7.84,-0.68) rectangle (8.90,-0.08); \node[font=\scriptsize] at (8.37,-0.92) {pourpre};
+  \definecolor{cE00000}{HTML}{E00000}\definecolor{vE00000}{HTML}{8F7E00}\fill[cE00000] (0.00,-2.6) rectangle (1.06,-2.0); \fill[vE00000] (0.00,-3.2800000000000002) rectangle (1.06,-2.68); \node[font=\scriptsize] at (0.53,-3.52) {rouge};
+  \definecolor{c00A000}{HTML}{00A000}\definecolor{v00A000}{HTML}{958521}\fill[c00A000] (1.12,-2.6) rectangle (2.18,-2.0); \fill[v00A000] (1.12,-3.2800000000000002) rectangle (2.18,-2.68); \node[font=\scriptsize] at (1.65,-3.52) {vert};
+  \definecolor{c8B5A2B}{HTML}{8B5A2B}\definecolor{v8B5A2B}{HTML}{75692C}\fill[c8B5A2B] (2.24,-2.6) rectangle (3.30,-2.0); \fill[v8B5A2B] (2.24,-3.2800000000000002) rectangle (3.30,-2.68); \node[font=\scriptsize] at (2.77,-3.52) {brun};
+  \definecolor{c808000}{HTML}{808000}\definecolor{v808000}{HTML}{8D7D13}\fill[c808000] (3.36,-2.6) rectangle (4.42,-2.0); \fill[v808000] (3.36,-3.2800000000000002) rectangle (4.42,-2.68); \node[font=\scriptsize] at (3.89,-3.52) {olive};
+  \node[left, font=\footnotesize] at (-0.1,0.3) {vue normale};
+  \node[left, font=\footnotesize] at (-0.1,-0.38) {daltonien};
+  \node[left, font=\footnotesize] at (-0.1,-2.3) {vue normale};
+  \node[left, font=\footnotesize] at (-0.1,-2.98) {daltonien};
+  \node[right, font=\footnotesize, align=left] at (4.7,-2.65) {rouge, vert, brun, olive :\\presque la même couleur};
+\end{tikzpicture}

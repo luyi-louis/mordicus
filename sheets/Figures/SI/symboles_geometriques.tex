@@ -1,0 +1,8 @@
+% Cadres de tolérance : perpendicularité à la référence A, localisation, battement ; et les symboles
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \y/\t/\v/\r in {0/perpendicularité/{0{,}05}/A, -1.1/coaxialité/{\varnothing0{,}02}/B, -2.2/planéité/{0{,}01}/} {
+    \draw[thick] (0,\y) rectangle (0.8,\y+0.7) (0.8,\y) rectangle (2.4,\y+0.7); \node[font=\small] at (1.6,\y+0.35) {$\v$}; \ifx\r\empty\else \draw[thick] (2.4,\y) rectangle (3.2,\y+0.7); \node[font=\small] at (2.8,\y+0.35) {\r}; \fi \node[right, font=\small] at (3.5,\y+0.35) {\t}; }
+  \draw[thick] (0.2,0.17) -- (0.6,0.17) (0.4,0.17) -- (0.4,0.55); \draw[thick] (0.4,-0.75) circle (0.2) circle (0.1); \draw[thick] (0.12,-2.02) -- (0.52,-2.02) -- (0.68,-1.7) -- (0.28,-1.7) -- cycle;
+\end{tikzpicture}

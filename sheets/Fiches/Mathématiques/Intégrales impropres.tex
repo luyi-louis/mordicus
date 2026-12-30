@@ -1,0 +1,372 @@
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30. Champs : Settings/Fiches.tex
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Mathématiques}{Analyse}{Intégrales impropres}
+
+\Rubrique{Intégrales à connaître}
+
+\begin{fiche}{integrale-gauss}{Intégrales avec une exponentielle}
+  \nature{formule}
+  \colonnes{Intégrale}{Valeur}{}
+  \ligne{Gauss}{\int_{-\infty}^{+\infty}\e^{-ax^2}\,\dd x}{\sqrt{\frac\pi a}}{}
+  \ligne{Gauss avec terme linéaire}{\int_{-\infty}^{+\infty}\e^{-ax^2+bx}\,\dd x}{\sqrt{\frac\pi a}\;\e^{b^2/(4a)}}{}
+  \ligne{Gauss, moment d'ordre 2}{\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x}{\frac{1}{2a}\sqrt{\frac\pi a}}{}
+  \ligne{Gauss, moments pairs}{\int_{-\infty}^{+\infty}x^{2n}\,\e^{-ax^2}\,\dd x}{\frac{(2n)!}{4^n\,n!}\,\frac{\sqrt\pi}{a^{n+1/2}}}{}
+  \ligne{Gauss, moments impairs}{\int_0^{+\infty}x^{2n+1}\,\e^{-ax^2}\,\dd x}{\frac{n!}{2\,a^{n+1}}\qquad\text{pour}\ n=0\ :\ \frac{1}{2a}}{}
+  \ligne{Exponentielle, puissance et exponentielle}{\int_0^{+\infty}t^n\,\e^{-at}\,\dd t}{\frac{n!}{a^{n+1}}\qquad\text{pour}\ n=0\ :\ \frac1a}{}
+  \ligne{Cosinus amorti}{\int_0^{+\infty}\e^{-at}\cos(bt)\,\dd t}{\frac{a}{a^2+b^2}}{}
+  \ligne{Sinus amorti}{\int_0^{+\infty}\e^{-at}\sin(bt)\,\dd t}{\frac{b}{a^2+b^2}}{}
+  \ligne{Bose, corps noir}{\int_0^{+\infty}\frac{t^{s-1}}{\e^t-1}\,\dd t}{\Gamma(s)\,\zeta(s)\qquad s=2\ :\ \frac{\pi^2}{6}\qquad s=4\ :\ \frac{\pi^4}{15}}{}
+  \ligne{Fermi}{\int_0^{+\infty}\frac{t^{s-1}}{\e^t+1}\,\dd t}{\left(1-2^{1-s}\right)\Gamma(s)\,\zeta(s)}{}
+  \condition{$a>0$, $n\in\N$, $s>1$ ; $b\in\R$, ou $b\in\C$ dans la deuxième ligne.}
+  \avec{$\zeta(s)=\sum_{n=1}^{+\infty}\frac{1}{n^s}$ ; $\Gamma$ fonction gamma, $\Gamma(n)=(n-1)!$.}
+  \voir{integrale-gauss-polaires, integrale-deriver-parametre, serie-fonctions-zeta}
+  \motscles{gaussienne, loi normale, Maxwell-Boltzmann, Planck, durée de vie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-valeurs}{Autres intégrales classiques}
+  \nature{formule}
+  \colonnes{Intégrale}{Valeur}{}
+  \ligne{Dirichlet, sinus cardinal}{\int_0^{+\infty}\frac{\sin t}{t}\,\dd t}{\frac\pi2}{}
+  \ligne{Sinus cardinal au carré}{\int_0^{+\infty}\frac{\sin^2t}{t^2}\,\dd t}{\frac\pi2}{}
+  \ligne{Fresnel}{\int_0^{+\infty}\cos(t^2)\,\dd t}{\frac12\sqrt{\frac\pi2}\qquad\text{de même}\ \int_0^{+\infty}\sin(t^2)\,\dd t}{}
+  \ligne{Lorentzienne}{\int_{-\infty}^{+\infty}\frac{\dd t}{t^2+a^2}}{\frac\pi a}{}
+  \ligne{Puissance de lorentzienne}{\int_{-\infty}^{+\infty}\frac{\dd t}{(t^2+a^2)^{n+1}}}{\frac{(2n)!}{4^n\,(n!)^2}\,\frac{\pi}{a^{2n+1}}}{}
+  \ligne{Un sur un plus t puissance alpha}{\int_0^{+\infty}\frac{\dd t}{1+t^\alpha}}{\frac{\pi/\alpha}{\sin(\pi/\alpha)}}{}
+  \ligne{Compléments}{\int_0^{+\infty}\frac{t^{s-1}}{1+t}\,\dd t}{\frac{\pi}{\sin(\pi s)}}{}
+  \ligne{Arcsinus}{\int_{-1}^{1}\frac{\dd t}{\sqrt{1-t^2}}}{\pi}{}
+  \ligne{Demi-disque}{\int_{-1}^{1}\sqrt{1-t^2}\,\dd t}{\frac\pi2}{}
+  \ligne{Puissance et logarithme}{\int_0^1t^\beta\,(\ln t)^n\,\dd t}{\frac{(-1)^n\,n!}{(\beta+1)^{n+1}}}{}
+  \ligne{Logarithme sur un moins t}{\int_0^1\frac{\ln t}{1-t}\,\dd t}{-\frac{\pi^2}{6}}{}
+  \ligne{Logarithme sur un plus t}{\int_0^1\frac{\ln t}{1+t}\,\dd t}{-\frac{\pi^2}{12}}{}
+  \ligne{Euler, logarithme du sinus}{\int_0^{\pi/2}\ln(\sin t)\,\dd t}{-\frac\pi2\ln2\qquad\text{de même avec}\ \ln(\cos t)}{}
+  \condition{$a>0$, $n\in\N$, $\alpha>1$, $0<s<1$, $\beta>-1$.}
+  \motscles{valeurs d'intégrales, diffraction, Euler, logarithme}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-gamma-valeurs}{Fonction gamma : relations et valeurs}
+  \nature{formule}
+  \formule{\Gamma(x+1)=x\,\Gamma(x)\qquad\Gamma(n+1)=n!}
+  \formule{\Gamma\!\left(\tfrac12\right)=\sqrt\pi\qquad\Gamma\!\left(n+\tfrac12\right)=\frac{(2n)!}{4^n\,n!}\sqrt\pi}
+  \formule{\Gamma(x)\,\Gamma(1-x)=\frac{\pi}{\sin(\pi x)}\qquad(0<x<1)}
+  \formule{\Gamma^{(k)}(x)=\int_0^{+\infty}(\ln t)^k\,t^{x-1}\,\e^{-t}\,\dd t}
+  \formule{\Gamma(x+1)\underset{x\to+\infty}{\sim}\sqrt{2\pi x}\left(\frac{x}{\e}\right)^x\qquad\Gamma(x)\underset{x\to0^+}{\sim}\frac1x}
+  \condition{$x>0$, $n\in\N$, $k\in\N$.}
+  \voir{integrale-gamma, integrale-beta}
+  \motscles{Euler, factorielle, demi-entier, Stirling, compléments}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-beta}{Fonction bêta d'Euler}
+  \nature{formule}
+  \formule{B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}\,\dd t=\frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}}
+  \formule{B(p,q)=2\int_0^{\pi/2}(\sin\theta)^{2p-1}(\cos\theta)^{2q-1}\,\dd\theta}
+  \formule{\int_0^1t^m(1-t)^n\,\dd t=\frac{m!\,n!}{(m+n+1)!}}
+  \condition{$p,q>0$ ; $m$ et $n$ entiers naturels.}
+  \motscles{Euler, gamma, loi bêta}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-erreur-serie}{Fonction d'erreur : série, équivalent, valeurs}
+  \nature{formule}
+  \formule{\operatorname{erf}x=\frac{2}{\sqrt\pi}\sum_{n=0}^{+\infty}\frac{(-1)^n\,x^{2n+1}}{n!\,(2n+1)}\qquad1-\operatorname{erf}x\underset{x\to+\infty}{\sim}\frac{\e^{-x^2}}{x\sqrt\pi}}
+  \texte{$\operatorname{erf}1\approx0{,}843$ ; $\operatorname{erf}2\approx0{,}995$. Loi normale, à moins de $k$ écarts types : $\operatorname{erf}(k/\sqrt2)$.}
+  \voir{integrale-fonction-erreur}
+  \motscles{erf, erfc, gaussienne, loi normale}
+  \ajout
+\end{fiche}
+
+\Rubrique{Intégrales de référence pour la convergence}
+
+\begin{fiche}{integrale-riemann}{Convergence : Riemann, Bertrand, logarithme, exponentielle}
+  \nature{formule}
+  \colonnes{Intégrale}{Converge si et seulement si}{Valeur}
+  \ligne{Riemann en 0}{\int_0^1\frac{\dd t}{t^\alpha}}{\alpha<1}{$\frac{1}{1-\alpha}$}
+  \ligne{Riemann en l'infini}{\int_1^{+\infty}\frac{\dd t}{t^\alpha}}{\alpha>1\qquad\text{de }0\text{ à }+\infty\ :\ \text{jamais}}{$\frac{1}{\alpha-1}$}
+  \ligne{Riemann en une borne finie b}{\int_a^b\frac{\dd t}{(b-t)^\alpha}}{\alpha<1}{$\frac{(b-a)^{1-\alpha}}{1-\alpha}$}
+  \ligne{Logarithme en 0}{\int_0^1\ln t\,\dd t}{\text{converge}}{$-1$}
+  \ligne{Exponentielle}{\int_0^{+\infty}\e^{-\alpha t}\,\dd t}{\alpha>0}{$\frac1\alpha$}
+  \ligne{Bertrand en l'infini}{\int_{\e}^{+\infty}\frac{\dd t}{t^\alpha\,(\ln t)^\beta}}{\alpha>1,\ \text{ou}\ \alpha=1\ \text{et}\ \beta>1}{$\frac{1}{\beta-1}$ si $\alpha=1$}
+  \ligne{Bertrand en 0}{\int_0^{1/\e}\frac{\dd t}{t^\alpha\,\abs{\ln t}^\beta}}{\alpha<1,\ \text{ou}\ \alpha=1\ \text{et}\ \beta>1}{$\frac{1}{\beta-1}$ si $\alpha=1$}
+  \dessin{Mathématiques/integrale_puissances}
+  \voir{integrale-generalisee, integrale-nature, integrale-comparaison}
+  \motscles{Riemann, Bertrand, puissance, critère, divergence}
+\end{fiche}
+
+\Rubrique{Intégrales à paramètre}
+
+\begin{fiche}{integrale-parametre-bornes}{Paramètre dans la fonction et dans les bornes}
+  \nature{formule}
+  \formule{\frac{\dd}{\dd x}\int_{u(x)}^{v(x)}f(x,t)\,\dd t=v'(x)\,f(x,v(x))-u'(x)\,f(x,u(x))+\int_{u(x)}^{v(x)}\frac{\dpar f}{\dpar x}(x,t)\,\dd t}
+  \condition{$f$ et $\frac{\dpar f}{\dpar x}$ continues par rapport au couple $(x,t)$, $u$ et $v$ de classe $\mathcal{C}^1$, bornes finies.}
+  \motscles{règle de Leibniz, bornes variables}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-continuite}{Continuité sous l'intégrale}
+  \nature{théorème}
+  \texte{$g:x\mapsto\int_Jf(x,t)\,\dd t$ est définie et continue sur $I$ si :}
+  \texte{\textbf{1.} pour tout $t\in J$, $x\mapsto f(x,t)$ est continue sur $I$ ;}
+  \texte{\textbf{2.} pour tout $x\in I$, $t\mapsto f(x,t)$ est continue par morceaux sur $J$ ;}
+  \texte{\textbf{3.} \textbf{domination} : pour tout segment $K\subset I$, il existe $\varphi_K$ intégrable sur $J$ telle que}
+  \formule{\forall(x,t)\in K\times J,\quad\abs{f(x,t)}\leq\varphi_K(t)}
+  \texte{$\varphi_K$ ne dépend pas de $x$ ; un même majorant $\varphi$ valable sur $I$ entier convient aussi. On échange alors limite et intégrale, $x_0\in I$ :}
+  \formule{\lim_{x\to x_0}\int_J f(x,t)\,\dd t=\int_J f(x_0,t)\,\dd t=\int_J\lim_{x\to x_0}f(x,t)\,\dd t}
+  \voir{serie-fonctions-convergence-dominee}
+  \motscles{domination, interversion, segment}
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-segment}{Continuité, intégration sur un segment}
+  \nature{théorème}
+  \formule{f\ \text{continue sur}\ I\times[a\,;b]\implies x\mapsto\int_a^b f(x,t)\,\dd t\ \text{continue sur}\ I}
+  \texte{La domination est automatique : pour tout segment $[c\,;d]\subset I$, $f$ est continue sur le fermé borné $[c\,;d]\times[a\,;b]$, donc bornée, et une constante est intégrable sur $[a\,;b]$.}
+  \formule{\exists M\geq0,\quad\forall(x,t)\in[c\,;d]\times[a\,;b],\quad\abs{f(x,t)}\leq M}
+  \condition{$f$ continue par rapport au \textbf{couple} $(x,t)$, $I$ intervalle quelconque.}
+  \voir{variables-ferme-borne}
+  \motscles{majoration, borne, fermé borné}
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-derivation}{Dérivation sous l'intégrale}
+  \nature{théorème}
+  \formule{g(x)=\int_Jf(x,t)\,\dd t\implies g'(x)=\int_J\frac{\dpar f}{\dpar x}(x,t)\,\dd t}
+  \texte{$g$ est de classe $\mathcal{C}^1$ sur $I$ si :}
+  \texte{\textbf{1.} pour tout $t\in J$, $x\mapsto f(x,t)$ est de classe $\mathcal{C}^1$ sur $I$ ;}
+  \texte{\textbf{2.} pour tout $x\in I$, $t\mapsto f(x,t)$ est intégrable et $t\mapsto\frac{\dpar f}{\dpar x}(x,t)$ continue par morceaux sur $J$ ;}
+  \texte{\textbf{3.} \textbf{domination de la dérivée} : pour tout segment $K\subset I$, il existe $\varphi_K$ intégrable sur $J$ telle que}
+  \formule{\forall(x,t)\in K\times J,\quad\abs{\frac{\dpar f}{\dpar x}(x,t)}\leq\varphi_K(t)}
+  \texte{La domination porte sur $\frac{\dpar f}{\dpar x}$, pas sur $f$. Elle est automatique si $J$ est un segment et si $\frac{\dpar f}{\dpar x}$ est continue sur $I\times J$.}
+  \voir{integrale-deriver-parametre}
+  \motscles{Leibniz, dériver sous l'intégrale, domination}
+\end{fiche}
+
+\begin{fiche}{integrale-parametre-classe-n}{Classe $\mathcal{C}^n$ sous l'intégrale}
+  \nature{théorème}
+  \formule{g^{(k)}(x)=\int_J\frac{\dpar^kf}{\dpar x^k}(x,t)\,\dd t\qquad0\leq k\leq n}
+  \condition{$x\mapsto f(x,t)$ de classe $\mathcal{C}^n$ sur $I$ ; pour $k<n$, $t\mapsto\frac{\dpar^kf}{\dpar x^k}(x,t)$ intégrable sur $J$ ; pour $k=n$, continue par morceaux et dominée sur tout segment de $I$.}
+  \motscles{dérivées successives, domination, classe infinie}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-parametre}{Intégrale à paramètre}
+  \nature{définition}
+  \formule{g(x)=\int_J f(x,t)\,\dd t\qquad x\in I}
+  \avec{$x$ paramètre, $t$ variable d'intégration, $f:I\times J\to\K$, $I$ et $J$ intervalles.}
+  \motscles{paramètre, fonction définie par une intégrale}
+\end{fiche}
+
+\Rubrique{Techniques de calcul}
+
+\begin{fiche}{integrale-nature}{Nature d'une intégrale généralisée}
+  \nature{méthode}
+  \texte{\textbf{1.} Repérer les bornes à problème, couper s'il y en a deux. \textbf{2.} Fonction de signe constant près de la borne : équivalent, comparaison, ou $t^\alpha f(t)$. \textbf{3.} Sinon : convergence absolue. \textbf{4.} Sinon : intégration par parties, pour gagner une puissance.}
+  \formule{\int_1^{+\infty}\frac{\sin t}{t}\,\dd t=\cos1-\int_1^{+\infty}\frac{\cos t}{t^2}\,\dd t\qquad\abs{\frac{\cos t}{t^2}}\leq\frac{1}{t^2}\ :\ \text{converge}}
+  \voir{integrale-riemann, integrale-equivalents, integrale-regle-puissances}
+  \motscles{convergence, étudier, démarche}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-gauss-polaires}{Intégrale de Gauss par les polaires}
+  \nature{méthode}
+  \texte{Élever au carré, passer à une intégrale double, puis aux coordonnées polaires, où $r$ fournit la dérivée manquante.}
+  \formule{\left(\int_{-\infty}^{+\infty}\e^{-x^2}\,\dd x\right)^{\!2}=\iint_{\R^2}\e^{-x^2-y^2}\,\dd x\,\dd y=\int_0^{2\pi}\dd\theta\int_0^{+\infty}r\,\e^{-r^2}\,\dd r=\pi}
+  \voir{variables-changement-variables, integrale-gauss}
+  \motscles{gaussienne, carré, intégrale double}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-deriver-parametre}{Dériver par rapport à un paramètre}
+  \nature{méthode}
+  \texte{Introduire un paramètre, dériver sous le signe $\int$, et lire de nouvelles intégrales sans les calculer.}
+  \formule{\int_{-\infty}^{+\infty}\e^{-ax^2}\,\dd x=\sqrt{\frac\pi a}\implies\int_{-\infty}^{+\infty}x^2\,\e^{-ax^2}\,\dd x=-\frac{\dd}{\dd a}\sqrt{\frac\pi a}=\frac{1}{2a}\sqrt{\frac\pi a}}
+  \formule{\int_0^{+\infty}\e^{-at}\,\dd t=\frac1a\implies\int_0^{+\infty}t^n\,\e^{-at}\,\dd t=(-1)^n\,\frac{\dd^n}{\dd a^n}\left(\frac1a\right)=\frac{n!}{a^{n+1}}}
+  \texte{Ou le paramètre fait disparaître le dénominateur, $x>0$ :}
+  \formule{g(x)=\int_0^{+\infty}\frac{\sin t}{t}\,\e^{-xt}\,\dd t\implies g'(x)=\frac{-1}{1+x^2}\implies g(x)=\frac\pi2-\arctan x}
+  \voir{integrale-parametre-derivation}
+  \motscles{Feynman, moments, sous le signe intégral}
+  \ajout
+\end{fiche}
+
+\Rubrique{Convergence}
+
+\begin{fiche}{integrale-comparaison}{Comparaison de fonctions positives}
+  \nature{théorème}
+  \formule{\int_I g\ \text{converge}\implies\int_I f\ \text{converge}\quad\text{et}\quad\int_I f\leq\int_I g}
+  \formule{\int_I f\ \text{diverge}\implies\int_I g\ \text{diverge}}
+  \condition{$0\leq f\leq g$ sur $I$, $f$ et $g$ continues par morceaux. Pour la seule nature, l'inégalité près de la borne à problème suffit.}
+  \texte{Fonction positive : l'intégrale converge si et seulement si $x\mapsto\int_a^x f$ est majorée.}
+  \motscles{majoration, minoration, positive, nature}
+\end{fiche}
+
+\begin{fiche}{integrale-equivalents}{Équivalents}
+  \nature{théorème}
+  \formule{f(t)\underset{t\to b^-}{\sim}g(t)\implies\int_a^b f\ \text{et}\ \int_a^b g\ \text{sont de même nature}}
+  \condition{$f$ et $g$ continues par morceaux sur $[a\,;b[$, de signe constant près de $b$.}
+  \texte{Faux sans le signe constant : $\frac{\sin t}{\sqrt t}\underset{t\to+\infty}{\sim}\frac{\sin t}{\sqrt t}+\frac{\sin^2t}{t}$, mais la première converge et la seconde diverge.}
+  \motscles{équivalent, même nature, signe constant}
+\end{fiche}
+
+\begin{fiche}{integrale-absolue-convergence}{Absolue convergence}
+  \nature{théorème}
+  \formule{\int_I\abs{f}\ \text{converge}\implies\int_I f\ \text{converge}\quad\text{et}\quad\abs{\int_I f}\leq\int_I\abs{f}}
+  \condition{$f:I\to\K$ continue par morceaux ; réciproque fausse.}
+  \texte{Fonction de signe constant : converger et converger absolument reviennent au même.}
+  \voir{integrale-fonction-integrable, integrale-semi-convergence}
+  \motscles{absolument convergente, inégalité triangulaire}
+\end{fiche}
+
+\begin{fiche}{integrale-domination}{Lemme de domination}
+  \nature{théorème}
+  \formule{\forall t\in I,\ \abs{f(t)}\leq\varphi(t)\quad\text{et}\quad\varphi\ \text{intégrable sur}\ I\implies f\ \text{intégrable sur}\ I}
+  \condition{$f:I\to\K$ et $\varphi:I\to\R_+$ continues par morceaux.}
+  \motscles{dominée, majorant intégrable}
+\end{fiche}
+
+\begin{fiche}{integrale-petit-o-grand-o}{Comparaison par $o$ et $O$}
+  \nature{théorème}
+  \formule{f\underset{b^-}{=}o(g)\ \text{ou}\ f\underset{b^-}{=}O(g),\quad g\ \text{intégrable}\implies f\ \text{intégrable sur}\ [a\,;b[}
+  \condition{$f$ et $g$ continues par morceaux sur $[a\,;b[$.}
+  \motscles{négligeable, dominée, domination}
+\end{fiche}
+
+\begin{fiche}{integrale-regle-puissances}{Règle $t^\alpha f(t)$}
+  \nature{propriété}
+  \texte{En $+\infty$ :}
+  \formule{t^\alpha f(t)\to0\ \text{avec}\ \alpha>1\implies f\ \text{intégrable en}\ +\infty}
+  \formule{t\,f(t)\to\ell\neq0\ \text{ou}\ \pm\infty\implies\int^{+\infty}f\ \text{diverge}}
+  \texte{En $0$ : mêmes règles, avec $\alpha<1$ dans la première.}
+  \condition{$f$ continue par morceaux.}
+  \voir{integrale-riemann}
+  \motscles{règle de Riemann, puissance, critère}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-divergence-grossiere}{Divergence grossière}
+  \nature{propriété}
+  \formule{f(t)\xrightarrow[t\to+\infty]{}\ell\neq0\ \text{ou}\ \pm\infty\implies\int_a^{+\infty}f(t)\,\dd t\ \text{diverge}}
+  \condition{$f$ continue par morceaux sur $[a\,;+\infty[$.}
+  \texte{Tendre vers $0$ ne suffit pas ($1/t$), et n'est pas nécessaire : $\int_0^{+\infty}\sin(t^2)\,\dd t$ converge sans que $\sin(t^2)$ ait une limite.}
+  \motscles{diverge, limite non nulle, condition nécessaire}
+\end{fiche}
+
+\begin{fiche}{integrale-faussement-impropre}{Intégrale faussement impropre}
+  \nature{propriété}
+  \formule{f(t)\xrightarrow[t\to b^-]{}\ell\in\R\implies\int_a^b f\ \text{converge}\quad\text{et}\quad\int_a^b f=\int_a^b\tilde f}
+  \avec{$\tilde f$ prolongement de $f$ par continuité, $\tilde f(b)=\ell$.}
+  \condition{$f$ continue sur $[a\,;b[$ et $b$ \textbf{fini} ; faux en $+\infty$.}
+  \motscles{prolongement par continuité, borne finie}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-proprietes}{Propriétés conservées}
+  \nature{propriété}
+  \texte{Linéarité, relation de Chasles, positivité et croissance, comme sur un segment, \textbf{dès que toutes les intégrales écrites convergent}.}
+  \formule{f\geq0\ \text{continue et}\ \int_I f=0\implies f=0\ \text{sur}\ I}
+  \texte{Si $\int_I f$ converge et $\int_I g$ diverge, alors $\int_I(f+g)$ diverge. Si les deux divergent, on ne sait pas : ne pas séparer une intégrale convergente en deux divergentes.}
+  \voir{integrale-proprietes}
+  \motscles{linéarité, Chasles, nullité, séparer}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-complexe}{Fonction à valeurs complexes}
+  \nature{propriété}
+  \formule{\int_I f\ \text{converge}\iff\int_I\operatorname{Re}(f)\ \text{et}\ \int_I\operatorname{Im}(f)\ \text{convergent}}
+  \formule{\int_I f=\int_I\operatorname{Re}(f)+\ii\int_I\operatorname{Im}(f)}
+  \motscles{partie réelle, partie imaginaire, complexe}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-changement-variable}{Changement de variable, borne ouverte}
+  \nature{théorème}
+  \formule{\int_a^b f(t)\,\dd t\ \text{et}\ \int_\alpha^\beta f(\varphi(u))\,\varphi'(u)\,\dd u}
+  \texte{sont de même nature, et égales si elles convergent.}
+  \condition{$f$ continue sur $\left]a\,;b\right[$, $\varphi:\left]\alpha\,;\beta\right[\to\left]a\,;b\right[$ bijective, de classe $\mathcal{C}^1$, strictement croissante.}
+  \texte{Si $\varphi$ est strictement décroissante, remplacer $\varphi'$ par $\abs{\varphi'}$.}
+  \motscles{bijection, substitution, même nature}
+\end{fiche}
+
+\begin{fiche}{integrale-generalisee-par-parties}{Intégration par parties, borne ouverte}
+  \nature{théorème}
+  \formule{\int_a^b u'\,v=\lim_{x\to b^-}\Big[u\,v\Big]_a^x-\int_a^b u\,v'}
+  \condition{$u$ et $v$ de classe $\mathcal{C}^1$ sur $[a\,;b[$, et $u\,v$ a une limite finie en $b$ : les deux intégrales sont alors de même nature.}
+  \motscles{IPP, crochet, limite du crochet}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-comparaison-serie}{Comparaison série-intégrale}
+  \nature{théorème}
+  \formule{\int_k^{k+1}f(t)\,\dd t\leq f(k)\leq\int_{k-1}^{k}f(t)\,\dd t}
+  \formule{\sum_{n\geq a}f(n)\ \text{et}\ \int_a^{+\infty}f(t)\,\dd t\ \text{sont de même nature}}
+  \condition{$f$ continue, positive et décroissante sur $[a\,;+\infty[$ ; à gauche $k\geq a$, à droite $k-1\geq a$.}
+  \texte{Encadrement du reste, si la série converge :}
+  \formule{\int_{n+1}^{+\infty}f(t)\,\dd t\leq\sum_{k=n+1}^{+\infty}f(k)\leq\int_n^{+\infty}f(t)\,\dd t}
+  \dessin{Mathématiques/integrale_serie}
+  \motscles{série, décroissante, reste, rectangles}
+\end{fiche}
+
+\begin{fiche}{integrale-relations-comparaison}{Intégrer un équivalent}
+  \nature{théorème}
+  \texte{$g$ positive, $f$ et $g$ continues par morceaux sur $[a\,;b[$, $f\underset{b}{\sim}g$.}
+  \formule{\int_a^b g\ \text{converge}\implies\int_x^b f\underset{x\to b^-}{\sim}\int_x^b g}
+  \formule{\int_a^b g\ \text{diverge}\implies\int_a^x f\underset{x\to b^-}{\sim}\int_a^x g}
+  \texte{Même énoncé avec $f=o(g)$ ou $f=O(g)$. Restes si convergence, intégrales partielles si divergence.}
+  \motscles{équivalent d'une intégrale, reste, intégrale partielle, relations de comparaison}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-carre-integrable}{Fonctions de carré intégrable}
+  \nature{propriété}
+  \formule{\abs f^2\ \text{et}\ \abs g^2\ \text{intégrables sur}\ I\implies f\,g\ \text{intégrable sur}\ I}
+  \formule{\left(\int_I\abs{f\,g}\right)^2\leq\int_I\abs{f}^2\int_I\abs{g}^2}
+  \condition{$f$ et $g$ continues par morceaux sur $I$.}
+  \texte{Sur un intervalle borné, de carré intégrable entraîne intégrable ; faux sur un intervalle non borné : $1/t$ sur $[1\,;+\infty[$.}
+  \motscles{L2, Cauchy-Schwarz, énergie finie}
+  \ajout
+\end{fiche}
+
+\Rubrique{Définitions}
+
+\begin{fiche}{integrale-generalisee}{Intégrale généralisée (ou impropre)}
+  \nature{définition}
+  \formule{\int_a^b f(t)\,\dd t=\lim_{x\to b^-}\int_a^x f(t)\,\dd t}
+  \condition{$f$ continue par morceaux sur $[a\,;b[$, avec $b\in\R$ ou $b=+\infty$.}
+  \texte{Limite finie : l'intégrale \textbf{converge}. Sinon, elle \textbf{diverge}.}
+  \texte{Deux bornes à problème, $f$ continue sur $\left]a\,;b\right[$ : couper en un point $c$ ; il faut que $\int_a^c f$ et $\int_c^b f$ convergent toutes les deux. Un seul $c$ suffit.}
+  \motscles{impropre, convergence, divergence, borne infinie}
+\end{fiche}
+
+\begin{fiche}{integrale-fonction-integrable}{Fonction intégrable}
+  \nature{définition}
+  \formule{f\ \text{intégrable sur}\ I\iff\int_I\abs{f(t)}\,\dd t\ \text{converge}}
+  \texte{On dit aussi que $\int_If$ est absolument convergente.}
+  \condition{$f:I\to\K$ continue par morceaux.}
+  \voir{integrale-absolue-convergence}
+  \motscles{sommable, absolument convergente, L1}
+\end{fiche}
+
+\begin{fiche}{integrale-semi-convergence}{Intégrale semi-convergente}
+  \nature{définition}
+  \texte{$\int_I f$ converge sans converger absolument : $\int_I\abs{f}$ diverge.}
+  \formule{\int_0^{+\infty}\frac{\sin t}{t}\,\dd t=\frac\pi2\qquad\int_0^{+\infty}\abs{\frac{\sin t}{t}}\,\dd t=+\infty}
+  \dessin{Mathématiques/integrale_dirichlet}
+  \voir{integrale-nature}
+  \motscles{semi-convergence, Dirichlet, sinus cardinal, oscillant}
+\end{fiche}
+
+\begin{fiche}{integrale-gamma}{Fonction gamma d'Euler}
+  \nature{définition}
+  \formule{\Gamma(x)=\int_0^{+\infty}t^{x-1}\,\e^{-t}\,\dd t\qquad(x>0)}
+  \texte{Prolonge la factorielle : aux points magenta, $\Gamma(n+1)=n!$. Minimum : $0{,}886$ en $x\approx1{,}462$.}
+  \dessin{Mathématiques/integrale_gamma}
+  \voir{integrale-gamma-valeurs}
+  \motscles{Euler, factorielle, gamma}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{integrale-fonction-erreur}{Fonction d'erreur}
+  \nature{définition}
+  \formule{\operatorname{erf}x=\frac{2}{\sqrt\pi}\int_0^x\e^{-t^2}\,\dd t}
+  \formule{\operatorname{erfc}x=1-\operatorname{erf}x=\frac{2}{\sqrt\pi}\int_x^{+\infty}\e^{-t^2}\,\dd t}
+  \texte{Impaire, croissante, de limites $\pm1$. La primitive de $\e^{-x^2}$ ne s'écrit pas avec les fonctions usuelles.}
+  \dessin{Mathématiques/integrale_erreur}
+  \voir{integrale-erreur-serie}
+  \motscles{erf, erfc, gaussienne, diffusion}
+  \ajout
+\end{fiche}

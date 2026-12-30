@@ -1,0 +1,8 @@
+% Un arbre de décision : deux questions, trois réponses ; exemple inventé
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{q/.style={boite, minimum height=7mm, font=\footnotesize, inner xsep=2.5mm}, f/.style={draw, thick, circle, minimum size=8mm, inner sep=1pt, font=\footnotesize, align=center}}
+  \node[q] (a) at (0,0) {température $>60\ ^\circ$C ?}; \node[f, fill=dzUn!15] (b) at (-1.9,-1.6) {bon}; \node[q] (c) at (1.7,-1.6) {vibration $>4$ mm$\cdot$s$^{-1}$ ?}; \node[f, fill=dzUn!15] (d) at (0.4,-3.2) {bon}; \node[f, fill=dzDeux!30] (e) at (3,-3.2) {panne};
+  \draw[axe] (a) -- (b) node[midway, left=1mm, font=\footnotesize] {non}; \draw[axe] (a) -- (c) node[midway, right=1mm, font=\footnotesize] {oui}; \draw[axe] (c) -- (d) node[midway, left=1mm, font=\footnotesize] {non}; \draw[axe] (c) -- (e) node[midway, right=1mm, font=\footnotesize] {oui};
+\end{tikzpicture}

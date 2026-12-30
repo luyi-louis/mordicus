@@ -23,24 +23,38 @@ def tex(nom, corps, img=True, reglages="", sous=None):
     return f"{nom} : {'ÉCHEC' if e or not n else n[1] + ' pages'} ; débordements {o}" + "".join("\n   " + x.replace("\n", "\n   ") for x in e[:4]), not e and bool(n)
 def un(f):
     f = Path(f).resolve(); n = str(f.relative_to(R).with_suffix("")); return tex(f"{f.parent.name} - {f.stem}", f'\\input{{"{n}"}}' if " " in n else f"\\input{{{n}}}", sous=f"{f.parent.name}/{f.stem}", reglages="\n".join(dessins([f])) + "\n")
+MARGE = 12  # pt autour de chaque dessin compilé : ce qui dépasse de sa boîte n'est plus coupé, et se voit (outils/dessins.py)
+# pour chaque dessin : la boîte du dessin, puis le rectangle qui contient les cadres de ses graphes, et leur nombre
+CADRES = r"""\makeatletter\newwrite\cadres\immediate\openout\cadres=\jobname.cadres
+\newdimen\cadre@g\newdimen\cadre@d\newdimen\cadre@b\newdimen\cadre@h\newcount\cadre@n\newdimen\cadre@pg\newdimen\cadre@pd\newdimen\cadre@pb\newdimen\cadre@ph
+\def\cadre@coin#1{\pgfpointtransformed{\pgfpointanchor{current axis}{#1}}\ifdim\pgf@x<\cadre@g\global\cadre@g=\pgf@x\fi\ifdim\pgf@x>\cadre@d\global\cadre@d=\pgf@x\fi\ifdim\pgf@y<\cadre@b\global\cadre@b=\pgf@y\fi\ifdim\pgf@y>\cadre@h\global\cadre@h=\pgf@y\fi}
+\def\cadre@un{\cadre@coin{south west}\cadre@coin{north east}\global\advance\cadre@n by 1 }
+\AddToHook{env/axis/after}{\cadre@un}\AddToHook{env/semilogxaxis/after}{\cadre@un}\AddToHook{env/semilogyaxis/after}{\cadre@un}\AddToHook{env/loglogaxis/after}{\cadre@un} % après la fin du graphe : avant, son décalage (at=) n'est pas appliqué
+\tikzset{every picture/.append style={execute at end picture={\global\cadre@pg=\pgf@picminx\global\cadre@pd=\pgf@picmaxx\global\cadre@pb=\pgf@picminy\global\cadre@ph=\pgf@picmaxy}}}
+\newcommand{\Mesure}[1]{\global\cadre@g=16000pt\global\cadre@d=-16000pt\global\cadre@b=16000pt\global\cadre@h=-16000pt\global\cadre@n=0 \begin{preview}\input{Figures/#1}\end{preview}\immediate\write\cadres{\the\cadre@pg\space\the\cadre@pd\space\the\cadre@pb\space\the\cadre@ph\space\the\cadre@g\space\the\cadre@d\space\the\cadre@b\space\the\cadre@h\space\the\cadre@n}\clearpage}
+\makeatother
+"""
 CITE = re.compile(r"\\dessin(?:\[[^\]]*\])?\{([^}]*)\}")
 def dessins(fichiers=None):
-    """Compile une fois chaque dessin des fichiers donnés (tous, sans argument), par paquets en parallèle, dans aux/dessins/ ; rend les lignes \\dessinfait. Un dessin n'est refait que si lui ou le style commun a changé (aux/dessins/index.json)."""
+    """Compile une fois chaque dessin des fichiers donnés (tous, sans argument), par paquets en parallèle, dans aux/dessins/ ; rend les lignes \\dessinfait{nom}{fichier}{page}{gauche du cadre}{largeur du cadre, 0 sans graphe}. Un dessin n'est refait que si lui ou le style commun a changé (aux/dessins/index.json)."""
     D = R / "aux/dessins"; D.mkdir(parents=True, exist_ok=True); noms = sorted({n for f in fichiers or (R / "Fiches").rglob("*.tex") for n in CITE.findall(Path(f).read_text(encoding="utf-8"))})
     style = (R / "Settings/Fiches.tex").read_text(encoding="utf-8").split("\\ExplSyntaxOn")[0] + "".join((R / "Settings" / f"{x}.tex").read_text(encoding="utf-8") for x in ("1_Dessins", "Notations"))
-    cles = {n: hashlib.sha256((style + n + (R / "Figures" / f"{n}.tex").read_text(encoding="utf-8")).encode()).hexdigest()[:16] for n in noms}
+    cles = {n: hashlib.sha256((style + CADRES + n + (R / "Figures" / f"{n}.tex").read_text(encoding="utf-8")).encode()).hexdigest()[:16] for n in noms}
     def paquet(p):
         k = hashlib.sha256("".join(cles[n] for n in p).encode()).hexdigest()[:16]; essai = D / f"{k}-essai"
-        essai.with_suffix(".tex").write_text("\\documentclass[10pt]{article}\n\\input{Settings/Fiches}\n\\usepackage[active,tightpage]{preview}\\setlength{\\PreviewBorder}{0pt}\n\\begin{document}\n" + "\n".join(f"\\begin{{preview}}\\input{{Figures/{n}}}\\end{{preview}}\\clearpage" for n in p) + "\n\\end{document}\n", encoding="utf-8")
+        essai.with_suffix(".tex").write_text("\\documentclass[10pt]{article}\n\\input{Settings/Fiches}\n\\usepackage[active,tightpage]{preview}\\setlength{\\PreviewBorder}{" + f"{MARGE}pt" + "}\n" + CADRES + "\\begin{document}\n" + "\n".join(f"\\Mesure{{{n}}}" for n in p) + "\n\\end{document}\n", encoding="utf-8")
         r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-output-directory=aux/dessins", f"aux/dessins/{k}-essai.tex"], cwd=R, capture_output=True, text=True, errors="replace"); m = re.search(r"\((\d+) page", r.stdout.replace("\n", ""))
         if not m or int(m[1]) != len(p) or re.search(r"(?m)^! ", r.stdout): essai.with_suffix(".pdf").unlink(missing_ok=True); print("dessins refusés :", k, p[0], "…", p[-1], m and m[1], len(p)); return {}
-        essai.with_suffix(".pdf").rename(D / f"{k}.pdf"); return {n: [cles[n], f"{k}.pdf", i] for i, n in enumerate(p, 1)}  # sous son nom une fois entier : un arrêt en route ne laisse pas un paquet tronqué
+        M = [[float(x) for x in re.findall(r"-?[\d.]+", l)] for l in essai.with_suffix(".cadres").read_text().splitlines()]; assert len(M) == len(p), k
+        G = [[round(v, 2) for v in (d - g, h - b, cg - g, cd - cg, cb - b, ch - cb)] + [int(n)] if n else [round(d - g, 2), round(h - b, 2), 0, 0, 0, 0, 0] for g, d, b, h, cg, cd, cb, ch, n in M]  # largeur, hauteur ; cadre : gauche, largeur, bas, hauteur ; nombre de graphes
+        essai.with_suffix(".pdf").rename(D / f"{k}.pdf"); return {n: [cles[n], f"{k}.pdf", i, G[i - 1]] for i, n in enumerate(p, 1)}  # sous son nom une fois entier : un arrêt en route ne laisse pas un paquet tronqué
     with (D / "index.lock").open("w") as verrou:
         fcntl.flock(verrou, fcntl.LOCK_EX); f = D / "index.json"; index = json.loads(f.read_text()) if f.exists() else {}; ici = {x.name for x in D.glob("*.pdf")}
         a_faire = [n for n in noms if index.get(n, [0])[0] != cles[n] or index[n][1] not in ici]
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(2) as ex:
             for fait in ex.map(paquet, [a_faire[i:i + 40] for i in range(0, len(a_faire), 40)]): index.update(fait); (D / "index.tmp").write_text(json.dumps(index, ensure_ascii=False)); (D / "index.tmp").rename(f)
-    return [f"\\dessinfait{{{n}}}{{aux/dessins/{index[n][1]}}}{{{index[n][2]}}}" for n in noms if index.get(n, [0])[0] == cles[n]]
+    seul = lambda m: m if m[3] and m[0] - m[2] - m[3] <= .12 * m[3] and m[2] <= .4 * m[3] else [m[0], m[1], 0, 0]  # beaucoup de texte à côté du cadre : le dessin compte pour sa largeur entière, sinon il sort de la page
+    return [f"\\dessinfait{{{n}}}{{aux/dessins/{index[n][1]}}}{{{index[n][2]}}}{{{seul(index[n][3])[2]}}}{{{seul(index[n][3])[3]}}}" for n in noms if index.get(n, [0])[0] == cles[n]]
 def licence():
     """Le texte de ../LICENSE, mot pour mot : ses paragraphes, sans ses fins de ligne."""
     P = re.split(r"\n[ \t]*\n", (R.parent / "LICENSE").read_text(encoding="utf-8").strip("\n")); r = []

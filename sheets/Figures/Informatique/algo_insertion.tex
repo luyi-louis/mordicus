@@ -1,0 +1,35 @@
+% Tri par insertion de 5, 2, 4, 1, 3 : à chaque étape, l'élément suivant est glissé à sa place dans la partie déjà triée, grisée
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=dzMatiere] (0.00,-0.00) rectangle (0.75,0.55); \node[font=\footnotesize] at (0.38,0.28) {$5$};
+  \draw[thick, fill=white] (0.75,-0.00) rectangle (1.50,0.55); \node[font=\footnotesize] at (1.12,0.28) {$2$};
+  \draw[thick, fill=white] (1.50,-0.00) rectangle (2.25,0.55); \node[font=\footnotesize] at (1.88,0.28) {$4$};
+  \draw[thick, fill=white] (2.25,-0.00) rectangle (3.00,0.55); \node[font=\footnotesize] at (2.62,0.28) {$1$};
+  \draw[thick, fill=white] (3.00,-0.00) rectangle (3.75,0.55); \node[font=\footnotesize] at (3.38,0.28) {$3$};
+  \node[right, font=\footnotesize] at (4,0.28) {départ};
+  \draw[thick, fill=dzDeux!45] (0.00,-0.80) rectangle (0.75,-0.25); \node[font=\footnotesize] at (0.38,-0.53) {$2$};
+  \draw[thick, fill=dzMatiere] (0.75,-0.80) rectangle (1.50,-0.25); \node[font=\footnotesize] at (1.12,-0.53) {$5$};
+  \draw[thick, fill=white] (1.50,-0.80) rectangle (2.25,-0.25); \node[font=\footnotesize] at (1.88,-0.53) {$4$};
+  \draw[thick, fill=white] (2.25,-0.80) rectangle (3.00,-0.25); \node[font=\footnotesize] at (2.62,-0.53) {$1$};
+  \draw[thick, fill=white] (3.00,-0.80) rectangle (3.75,-0.25); \node[font=\footnotesize] at (3.38,-0.53) {$3$};
+  \node[right, font=\footnotesize] at (4,-0.53) {2 glisse de 1};
+  \draw[thick, fill=dzMatiere] (0.00,-1.60) rectangle (0.75,-1.05); \node[font=\footnotesize] at (0.38,-1.33) {$2$};
+  \draw[thick, fill=dzDeux!45] (0.75,-1.60) rectangle (1.50,-1.05); \node[font=\footnotesize] at (1.12,-1.33) {$4$};
+  \draw[thick, fill=dzMatiere] (1.50,-1.60) rectangle (2.25,-1.05); \node[font=\footnotesize] at (1.88,-1.33) {$5$};
+  \draw[thick, fill=white] (2.25,-1.60) rectangle (3.00,-1.05); \node[font=\footnotesize] at (2.62,-1.33) {$1$};
+  \draw[thick, fill=white] (3.00,-1.60) rectangle (3.75,-1.05); \node[font=\footnotesize] at (3.38,-1.33) {$3$};
+  \node[right, font=\footnotesize] at (4,-1.33) {4 glisse de 1};
+  \draw[thick, fill=dzDeux!45] (0.00,-2.40) rectangle (0.75,-1.85); \node[font=\footnotesize] at (0.38,-2.13) {$1$};
+  \draw[thick, fill=dzMatiere] (0.75,-2.40) rectangle (1.50,-1.85); \node[font=\footnotesize] at (1.12,-2.13) {$2$};
+  \draw[thick, fill=dzMatiere] (1.50,-2.40) rectangle (2.25,-1.85); \node[font=\footnotesize] at (1.88,-2.13) {$4$};
+  \draw[thick, fill=dzMatiere] (2.25,-2.40) rectangle (3.00,-1.85); \node[font=\footnotesize] at (2.62,-2.13) {$5$};
+  \draw[thick, fill=white] (3.00,-2.40) rectangle (3.75,-1.85); \node[font=\footnotesize] at (3.38,-2.13) {$3$};
+  \node[right, font=\footnotesize] at (4,-2.13) {1 glisse de 3};
+  \draw[thick, fill=dzMatiere] (0.00,-3.20) rectangle (0.75,-2.65); \node[font=\footnotesize] at (0.38,-2.93) {$1$};
+  \draw[thick, fill=dzMatiere] (0.75,-3.20) rectangle (1.50,-2.65); \node[font=\footnotesize] at (1.12,-2.93) {$2$};
+  \draw[thick, fill=dzDeux!45] (1.50,-3.20) rectangle (2.25,-2.65); \node[font=\footnotesize] at (1.88,-2.93) {$3$};
+  \draw[thick, fill=dzMatiere] (2.25,-3.20) rectangle (3.00,-2.65); \node[font=\footnotesize] at (2.62,-2.93) {$4$};
+  \draw[thick, fill=dzMatiere] (3.00,-3.20) rectangle (3.75,-2.65); \node[font=\footnotesize] at (3.38,-2.93) {$5$};
+  \node[right, font=\footnotesize] at (4,-2.93) {3 glisse de 2};
+\end{tikzpicture}

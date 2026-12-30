@@ -6,7 +6,7 @@ Usage : python3 -B outils/extraire.py [--verifier]   (--verifier : contrôle seu
 import json, re, sys, unicodedata
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-CHAMPS = {"texte": 1, "formule": 1, "condition": 1, "avec": 1, "valeur": 4, "dessin": 1, "motscles": 1, "correction": 2, "ajout": 0, "nature": 1, "niveau": 1, "voir": 1, "colonnes": 3, "ligne": 4}
+CHAMPS = {"texte": 1, "formule": 1, "condition": 1, "avec": 1, "valeur": 4, "dessin": 1, "motscles": 1, "correction": 2, "ajout": 0, "nature": 1, "niveau": 1, "voir": 1, "colonnes": 3, "ligne": 4, "moitie": 0}
 NATURES, REGLE = ("formule", "loi", "théorème", "propriété", "définition", "méthode"), "règle du 2026-12-28, relire « Nature de chaque fiche », « Les formules d'abord », « Un tableau » dans docs/consignes-formulaires.md"
 # commandes de LaTeX que le moteur de formules de l’application (MathJax, celui de Lab in Pocket) sait lire ; en ajouter une seulement après l'avoir essayée
 WEB = set("""frac dfrac tfrac sqrt sum prod int iint iiint oint oiint lim sup inf max min sin cos tan arcsin arccos arctan ln log exp det dim gcd binom dbinom
@@ -55,6 +55,7 @@ def fiches(t, f, M):
             k, a = y.end(), []
             for _ in range(CHAMPS[y[1]]): v, k = arg(c, k); a.append(v)
             if y[1] == "motscles": d["motscles"] = [z.strip() for z in a[0].split(",") if z.strip()]
+            elif y[1] == "moitie": pass  # mise en page du livre seulement
             elif y[1] == "ajout": d["ajout"] = True
             elif y[1] == "nature": d["nature"] = a[0]
             elif y[1] == "niveau": d["niveau"] = a[0]

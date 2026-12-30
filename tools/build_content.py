@@ -73,7 +73,7 @@ def grid(t):
     for c in m[1].replace(" ", ""): ruled, n = (ruled + [n], n) if c == "|" else (ruled, n + 1)
     return [ruled, header, [[html.escape(c, quote=False) for c in x] for x in rows]]
 
-TRUE_COLOURS = {"Physique/onde_spectre", "Chimie/elchim_aeration", "Chimie/solution_indicateurs"}  # the colour is the subject: visible spectrum, rust, indicators
+TRUE_COLOURS = {"Physique/onde_spectre", "Chimie/elchim_aeration", "Chimie/solution_indicateurs", "Divers/graphe_palette"}  # the colour is the subject: visible spectrum, rust, indicators, palette seen by a colour-blind eye
 def colour(m, name):
     h = m[0][1:]; h = "".join(c * 2 for c in h) if len(h) == 3 else h; c = tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
     if min(c) >= 253: return "var(--bg)"

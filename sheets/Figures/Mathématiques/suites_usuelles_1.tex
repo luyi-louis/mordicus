@@ -1,0 +1,10 @@
+% Graphe 1 sur 3 : Trois suites sur une ligne : arithmétique, géométrique, arithmético-géométrique (point fixe 4)
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[at={(0.00cm,0cm)}, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both, major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, scale only axis, width=4.6cm, height=2.843cm, xmin=0, xmax=10, xtick distance=2, minor x tick num=1, xlabel={Rang $n$}, legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, ymin=-10, ymax=30, ytick distance=10, minor y tick num=4, ylabel={$u_n$}, legend pos=north west, title={Arithmétique}]
+    \addplot[black, only marks, mark=*, mark size=1.4pt] coordinates {(0,4) (1,5.5) (2,7) (3,8.5) (4,10) (5,11.5) (6,13) (7,14.5) (8,16) (9,17.5) (10,19)}; \addlegendentry{$r=1{,}5$}
+    \addplot[dzUn, only marks, mark=square*, mark size=1.4pt] coordinates {(0,4) (1,3) (2,2) (3,1) (4,0) (5,-1) (6,-2) (7,-3) (8,-4) (9,-5) (10,-6)}; \addlegendentry{$r=-1$}
+  \end{axis}
+\end{tikzpicture}

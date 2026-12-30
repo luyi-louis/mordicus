@@ -1,0 +1,9 @@
+% Quatre façons de ranger : pile, file, liste chaînée, table de hachage
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \k in {0,1,2} { \draw[thick, fill=dzMatiere] (0,\k*0.45) rectangle (1.3,\k*0.45+0.4); } \draw[axe, thick] (0.45,2.1) -- (0.45,1.45); \draw[axe, thick, dzDeux] (0.85,1.45) -- (0.85,2.1); \node[font=\footnotesize] at (0.65,-0.35) {pile};
+  \foreach \k in {0,1,2,3} { \draw[thick, fill=dzMatiere] (3+\k*0.5,0.5) rectangle (3+\k*0.5+0.45,1); } \draw[axe, thick] (2.2,0.75) -- (2.9,0.75); \draw[axe, thick, dzDeux] (5.05,0.75) -- (5.7,0.75); \node[font=\footnotesize] at (4,-0.35) {file};
+  \begin{scope}[shift={(0,-3)}] \foreach \k in {0,1,2} { \draw[thick, fill=dzMatiere] (\k*1.15,0.5) rectangle (\k*1.15+0.7,1); \fill (\k*1.15+0.55,0.75) circle (1.5pt); } \foreach \k in {0,1} { \draw[axe, thick] (\k*1.15+0.55,0.75) -- (\k*1.15+1.15,0.75); } \node[font=\footnotesize] at (1.5,-0.1) {liste chaînée}; \end{scope}
+  \begin{scope}[shift={(4.3,-3)}] \foreach \k in {0,...,3} { \draw[thick] (0.9,\k*0.42) rectangle (1.7,\k*0.42+0.42); } \fill[dzUn!30] (0.93,0.45) rectangle (1.67,0.81); \draw[thick] (0.9,0.42) rectangle (1.7,0.84); \node[font=\footnotesize] (c) at (-0.4,1.2) {clé}; \draw[axe, thick, dzUn] (c) -- (0.85,0.63) node[midway, below left=-1mm, font=\footnotesize] {$h$}; \node[font=\footnotesize] at (1.1,-0.35) {table de hachage}; \end{scope}
+\end{tikzpicture}

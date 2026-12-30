@@ -1,0 +1,33 @@
+% Le même arbre parcouru en largeur, étage par étage, et en profondeur, branche par branche ; les numéros donnent l'ordre
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-learning-and-algorithms.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick] (0.00,0) -- (-1.30,-1);
+  \draw[thick] (0.00,0) -- (1.30,-1);
+  \draw[thick] (-1.30,-1) -- (-1.95,-2);
+  \draw[thick] (-1.30,-1) -- (-0.65,-2);
+  \draw[thick] (1.30,-1) -- (0.65,-2);
+  \draw[thick] (1.30,-1) -- (1.95,-2);
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (0.00,0) {$1$};
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (-1.30,-1) {$2$};
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (1.30,-1) {$3$};
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (-1.95,-2) {$4$};
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (-0.65,-2) {$5$};
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (0.65,-2) {$6$};
+  \node[draw, thick, circle, fill=dzUn!18, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (1.95,-2) {$7$};
+  \node[font=\footnotesize] at (0,-2.75) {en largeur : une file};
+  \draw[thick] (5.20,0) -- (3.90,-1);
+  \draw[thick] (5.20,0) -- (6.50,-1);
+  \draw[thick] (3.90,-1) -- (3.25,-2);
+  \draw[thick] (3.90,-1) -- (4.55,-2);
+  \draw[thick] (6.50,-1) -- (5.85,-2);
+  \draw[thick] (6.50,-1) -- (7.15,-2);
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (5.20,0) {$1$};
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (3.90,-1) {$2$};
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (6.50,-1) {$5$};
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (3.25,-2) {$3$};
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (4.55,-2) {$4$};
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (5.85,-2) {$6$};
+  \node[draw, thick, circle, fill=dzDeux!28, minimum size=6mm, inner sep=0pt, font=\footnotesize] at (7.15,-2) {$7$};
+  \node[font=\footnotesize] at (5.2,-2.75) {en profondeur : une pile};
+\end{tikzpicture}
