@@ -141,8 +141,10 @@ const struck = k => new Set(store.get(k, k === "noNatures" ? ["méthode"] : []))
 const eligible = (l, n) => { const g = struck("noGrades"); return pool(l, n, "mix").filter(x => !g.has(grade(x))); };
 const chosen = n => { const s = struck("noSections"); return LESSONS.filter(l => !s.has(l.n)).map(l => eligible(l, n)).filter(x => x.length); };
 const signature = () => [...LESSONS.map(l => l.n).filter(n => struck("noSections").has(n)), ...[...struck("noGrades")].filter(g => graded.has(g)).sort()].join("+"); // a best score holds for one composition
+/* Drawn at random, but two questions on one sheet, often the same scene with a word changed, only come when every other sheet has had its turn. */
+const apart = a => { const seen = new Map(), turn = x => { const k = seen.get(x.f) ?? 0; seen.set(x.f, k + 1); return k; }; return shuffled(a).map(x => [turn(x), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); };
 function paper(n) { // each section in turn, down to the last question or to twenty
-  const decks = shuffled(chosen(n)).map(shuffled), list = [];
+  const decks = shuffled(chosen(n)).map(d => apart(d).reverse()), list = [];
   while (list.length < 20 && decks.some(d => d.length)) for (const d of decks) if (d.length && list.length < 20) list.push(d.pop());
   return shuffled(list);
 }
@@ -229,12 +231,20 @@ function verdict(q, chosen, line) {
   if (x.m) said.push(`<p>${x.m}</p>`);
   return `<p class="result" data-ok="${!!o.ok}">${o.ok ? (q.helped ? "Juste, un demi-point" : "Juste") : "Faux"}</p>${x.g ? `<button class="drawing gag" aria-label="Agrandir le dessin">${framed(x.g, 2.3)}</button>` : line ? `<p class="remark">${quote(line)}</p>` : ""}${said.join("")}<p class="see"><a href="${link("x", x.f)}">Voir la fiche : ${byId.get(x.f)?.n ?? ""}</a></p><button class="go" data-next>Suivant</button>`;
 }
+/* The meaning of the letters, under a question: only when one of those letters is in it. */
+const letters = t => new Set((t.replace(/\\(?:mathrm|text|operatorname)\{[^}]*\}|\\(?:frac|sqrt|left|right|abs|e|ii|jj|propto|cdot|times|displaystyle|begin|end|quad|qquad|d)(?![a-zA-Z])/g, " ").match(/(?:\\[a-zA-Z]+|[a-zA-Z])(?:_(?:\{[^}]*\}|\\?[a-zA-Z0-9]+))?/g) ?? []).map(l => l.replace(/[{}\s]/g, "")));
+const formulasIn = h => [...h.matchAll(/\\\((.*?)\\\)/gs)].map(m => m[1]).join(" ");
+function reminder(x) {
+  const c = owner.get(x).c; if (!c) return c;
+  const answers = [x.r, ...x.w.map(w => w[0])], own = letters([formulasIn(x.q), x.s ?? "", ...(PICTURED.has(x.t) ? [] : WORDED.has(x.t) ? answers.map(formulasIn) : answers)].join(" "));
+  return [...letters(formulasIn(c))].some(l => own.has(l)) ? c : "";
+}
 function series(view, lesson, n, kind, drill) { // ten questions at most, each exercise once; twenty for a contest, where lesson is null; drill: { first, draw, again }, exercises already chosen
   const mark = lesson ? "" : signature(), key = `${lesson?.n ?? CONTEST}/${n}/${kind}${mark && "/" + mark}`; let list, at, missed, helped, contest, own, sitting, streak = 0; // own: its question, another series may be waiting in another tab; streak: faults on end
   const render = html => { view.innerHTML = html; view.scrollTop = 0; for (const e of view.querySelectorAll("[data-math]")) waiting.add(e); flush(); };
-  const start = from => { contest = !from && !lesson && !drill; list = contest ? paper(n) : from || drill ? shuffled(from ?? drill.first ?? drill.draw()) : shuffled(pool(lesson, n, kind)).slice(0, 10); if (drill) drill.first = null; sitting = PAST.open(contest ? "c" : from || drill ? "r" : "s", n, list.length); at = 0; missed = []; helped = []; next(); };
+  const start = from => { contest = !from && !lesson && !drill; list = contest ? paper(n) : from || drill ? shuffled(from ?? drill.first ?? drill.draw()) : shuffled(apart(pool(lesson, n, kind)).slice(0, 10)); if (drill) drill.first = null; sitting = PAST.open(contest ? "c" : from || drill ? "r" : "s", n, list.length); at = 0; missed = []; helped = []; next(); };
   const next = () => {
-    if (at < list.length) { question = own = ask(list[at]); at++; render(questionPage(question, at, list.length, owner.get(question.x).c)); return; }
+    if (at < list.length) { question = own = ask(list[at]); at++; render(questionPage(question, at, list.length, reminder(question.x))); return; }
     const good = list.length - missed.length - helped.length / 2, best = store.get("best", {}); question = own = null;
     if ((lesson || contest) && (!best[key] || good / list.length >= best[key][0] / best[key][1])) store.set("best", { ...best, [key]: [good, list.length] });
     let prize = "";
@@ -275,6 +285,7 @@ const OTHERS = [ // « Du même auteur »: name, what it is, its public page if 
   ["Fibre Simulators", "La lumière dans les fibres : propagation, amplification, impulsions brèves. Ordinateur, en anglais.", "fibre-simulators"],
   ["Literature Search", "Chercher dans tous ses PDF à la fois. Ordinateur, en anglais.", "literature-search"],
   ["Observatoire", "Cours de l’or, de l’argent, du cuivre et du pétrole, en graphes. Navigateur.", "observatoire"],
+  ["Art in Pocket", "Figures calculées à partir d’équations : fractales, attracteurs, surfaces, pavages. Android et ordinateur, en anglais.", "art-in-pocket"],
   ["TikZ drawing bank", "Plus de 3 000 dessins en LaTeX, à reprendre librement.", "tikz-drawing-bank"]];
 const screens = {
   ""() {
@@ -412,7 +423,11 @@ function show() {
   $("hide").setAttribute("aria-pressed", view.node.classList.contains("hiding"));
   view.screen.shown?.(view.node);
 }
-addEventListener("hashchange", () => { if (!$("zoom").hidden) closeZoom(); show(); });
+addEventListener("hashchange", () => { if (!$("zoom").hidden) { album = null; closeZoom(); } show(); });
+function readdress(to) { // the screen goes on under another address: the next picture, under the finger
+  const was = location.hash.replace(/^#\/?/, ""), now = to.replace(/^#\/?/, ""); if (was === now) return; history.replaceState(history.state, "", to);
+  kept.get(now)?.node.remove(); kept.delete(was); kept.set(now, current); if (visited[tab] === was) visited[tab] = now;
+}
 addEventListener("resize", refit);
 $("back").onclick = () => current.resumed || (history.state === null && history.length < 2) ? location.replace("#/" + ROOT[tab]) : history.back();
 $("tabs").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const to = a.dataset.tab, address = to === tab ? ROOT[to] : visited[to]; if (location.hash.replace(/^#\/?/, "") === address) { current.node.scrollTop = 0; return; } const k = kept.get(address); if (k) k.resumed = address !== ROOT[to]; location.hash = "#/" + address; };
@@ -459,21 +474,22 @@ views.addEventListener("toggle", e => {
 /* Enlarging a drawing or a long formula: two fingers or the wheel, one finger to move; two taps to fill the screen around the finger, two more to see it whole. */
 const zoomed = $("zoomed"), fingers = new Map(); let place = { x: 0, y: 0, k: 1 }, home = place, natural = [1, 1], size = [1, 1], tap = null, opener = null, album = null, decided = null; // album: the graphs of a question, one after the other
 const setPlace = p => { place = p; zoomed.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.k})`; };
-function whole() { // the drawing whole, as large as the screen allows, upright or on its side
-  const W = innerWidth, H = innerHeight - $("album").offsetHeight, [w, h] = natural, k = Math.min((W - 32) / w, (H - (W > H ? 24 : 120)) / h, 4); size = [w * k, h * k];
+function whole() { // the drawing whole, as large as the screen allows, upright or on its side; a photograph up to the edges, its controls over it
+  const photo = !!album?.name, W = innerWidth, H = innerHeight - (photo ? 0 : $("album").offsetHeight), [w, h] = natural, k = photo ? Math.min(W / w, H / h) : Math.min((W - 32) / w, (H - (W > H ? 24 : 120)) / h, 4); size = [w * k, h * k];
   zoomed.firstElementChild.style.cssText = `width:${size[0]}px;height:${size[1]}px;max-height:none`; home = { x: (W - size[0]) / 2, y: (H - size[1]) / 2, k: 1 }; tap = null; setPlace(home);
 }
 function placeCopy(svg) {
-  opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = svg.naturalWidth ? [svg.naturalWidth, svg.naturalHeight] : [r.width, r.height];
-  zoomed.replaceChildren(copy); whole();
+  opener = svg.closest("button"); const copy = svg.cloneNode(true), r = svg.getBoundingClientRect(); natural = svg.matches("img") ? [svg.width, svg.height].every(Boolean) && svg.naturalWidth ? [svg.naturalWidth, svg.naturalHeight] : [svg.getAttribute("width"), svg.getAttribute("height")].map(Number) : [r.width, r.height];
+  if (copy.loading) copy.loading = "eager"; zoomed.replaceChildren(copy); whole();
+  if (copy.dataset.fine) { const fine = new Image(); fine.src = copy.dataset.fine; fine.decode().then(() => { copy.src = fine.src; }, () => {}); } // the finer one takes its place once it is there
 }
-function openZoom(svg) { $("zoom").hidden = false; $("album").hidden = !album; placeCopy(svg); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, ""); }
-function browse(all, at, choose) { album = { all, at, choose }; openZoom(all[at]); leaf(0); }
-function leaf(step) { const { all, choose } = album, at = album.at = (album.at + step + all.length) % all.length; if (step) placeCopy(all[at]); $("which").textContent = `Graphe ${at + 1} sur ${all.length}`; $("choose").hidden = !choose; }
+function openZoom(svg) { $("zoom").hidden = false; $("zoom").classList.toggle("photo", !!album?.name); $("album").hidden = !album; placeCopy(svg); $("close").focus({ preventScroll: true }); history.pushState({ zoom: true }, ""); }
+function browse(all, at, choose, { name, left } = {}) { album = { all, at, choose, name, left }; openZoom(all[at]); leaf(0); if (name) { sayTitle(natural[0] > 1.1 * natural[1] ? "wide" : "tall"); if (location.hostname !== "formulaire.invalid") document.documentElement.requestFullscreen?.().catch(() => {}); } } // name: what each is called, for photographs; left: told where one stopped
+function leaf(step) { const { all, choose } = album, at = album.at = (album.at + step + all.length) % all.length; if (step) placeCopy(all[at]); if (album.name) $("which").innerHTML = album.name(at); else $("which").textContent = `Graphe ${at + 1} sur ${all.length}`; $("choose").hidden = !choose; if (album.name) { waiting.add($("which")); flush(); } }
 $("before").onclick = () => leaf(-1); $("after").onclick = () => leaf(1);
 $("choose").onclick = () => { const { at, choose } = album; decided = () => choose(at); history.back(); }; // answered once the drawing is closed
 addEventListener("resize", () => { if (!$("zoom").hidden) whole(); });
-function closeZoom() { $("zoom").hidden = true; zoomed.replaceChildren(); fingers.clear(); album = null; opener?.focus({ preventScroll: true }); const then = decided; decided = null; then?.(); }
+function closeZoom() { $("zoom").hidden = true; zoomed.replaceChildren(); fingers.clear(); const was = album; album = null; if (was?.name) { sayTitle(); if (document.fullscreenElement) document.exitFullscreen(); } opener?.focus({ preventScroll: true }); const then = decided; decided = null; then?.(); was?.left?.(was.at); }
 addEventListener("popstate", () => { if (!$("zoom").hidden) closeZoom(); });
 $("close").onclick = () => history.back();
 addEventListener("keydown", e => { if ($("zoom").hidden) return; if (e.key === "Escape") history.back(); else if (album && /^Arrow(Left|Right)$/.test(e.key)) leaf(e.key === "ArrowLeft" ? -1 : 1); });
@@ -494,7 +510,10 @@ $("zoom").addEventListener("pointermove", e => {
   else { const span = p => Math.hypot(p[0] - other[0], p[1] - other[1]); setPlace({ ...place, x: place.x + (now[0] - before[0]) / 2, y: place.y + (now[1] - before[1]) / 2 }); scaleAt((now[0] + other[0]) / 2, (now[1] + other[1]) / 2, span(now) / Math.max(1, span(before))); }
   fingers.set(e.pointerId, now);
 });
-for (const t of ["pointerup", "pointercancel"]) $("zoom").addEventListener(t, e => fingers.delete(e.pointerId));
+for (const t of ["pointerup", "pointercancel"]) $("zoom").addEventListener(t, e => {
+  if (!fingers.delete(e.pointerId) || fingers.size || !album || Math.abs(place.k - 1) > .02) return; const x = place.x - home.x, y = place.y - home.y; // whole, slid sideways: the next one
+  if (t === "pointerup" && Math.abs(x) > Math.min(80, innerWidth / 6) && Math.abs(x) > 1.5 * Math.abs(y)) leaf(x < 0 ? 1 : -1); else glide(home);
+});
 $("zoom").addEventListener("wheel", e => scaleAt(e.clientX, e.clientY, Math.exp(-e.deltaY / 400)), { passive: true });
 if (!store.get("met", false) && !location.hash.replace(/^#\/?/, "")) history.replaceState(null, "", "#/start"); // the very first time
 show();

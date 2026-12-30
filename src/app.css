@@ -120,16 +120,29 @@ h2>.count{float:right;font-weight:600;color:inherit}.fault p{margin:8px 0}.fault
 .said>div{flex:1;min-width:0}.said small{display:block;color:var(--muted);font-size:.82rem}.said .formula{margin:4px 0;justify-content:flex-start}
 .curve{display:block;width:100%;max-width:560px;margin:12px auto 4px;font:13px Arial,"Liberation Sans",Helvetica,sans-serif;fill:#333}.curve .tick{fill:#555}.curve .axis{font-weight:700;font-size:14px}.curve polyline{fill:none}
 .erase{display:block;width:100%;min-height:52px;margin:12px 0;padding:0 12px;border:1px solid var(--c5);border-radius:6px;color:var(--c5)}
-a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.view>.go{margin:12px auto}a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
 /* Picture of the day: a strip at the top of the home screen, whole on its own screen, all of them in the gallery */
 .today{display:block;margin:14px auto 4px;border:1px solid var(--accent);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}.today img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;background:#000}
 .today>span{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px}.today b{flex:1;min-width:0;font-weight:600}.today small{display:block;color:var(--muted);font-size:.82rem;font-weight:400}
 .today>span::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--accent);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.seen{display:block;width:calc(100% + 32px);max-width:none;margin:0 -16px 12px;background:#000;cursor:zoom-in}.seen img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+/* One picture under the finger: half of the screen, the next one a slide away */
+.view>.strip{display:flex;width:calc(100% + 32px);max-width:none;height:50vh;margin:0 -16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:#000}.strip::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}button.slide{cursor:zoom-in}.slide img{display:block;width:100%;height:100%;object-fit:contain}
+.slide>.board{flex:1;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.view>.reel{display:flex;align-items:center;gap:4px;margin:0 auto;border-bottom:1px solid var(--border);color:var(--accent)}.reel>i{flex:1}.reel>span{min-width:6.4em;text-align:center;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}.reel button:disabled{color:var(--muted);opacity:.45;cursor:default}
+.reel a{display:grid;place-items:center;width:48px;height:48px;color:inherit}.reel a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.origin{display:inline-block;margin:2px 0 0;padding:1px 10px;border:1px solid var(--accent);border-radius:12px;color:var(--accent);font-size:.82rem}.origin[data-from=publication]{border-style:dashed}
+.tones{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0;color:var(--muted);font-size:.9rem}.tones>i{width:18px;height:18px;border:1px solid var(--muted);border-radius:50%}.tones>i+i,.tones>i~i{margin-left:10px}
+.tones>.wheel{width:34px;height:34px;margin-right:4px;background:conic-gradient(from 90deg,#f39e4c,#ff907b,#fc8cad,#e891dc,#c59efe,#95adff,#57beff,#00cbe8,#00d1bb,#67cd87,#a5c255,#d4b136,#f39e4c)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}.kinds button{min-height:44px;padding:0 12px;border:1px solid var(--accent);border-radius:22px;color:var(--accent);font-size:.9rem}.kinds button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:600}.kinds .count{margin-left:6px;color:inherit}
+.gallery small{display:block;color:var(--muted);font-size:.78rem}.again{margin:18px 0}
+#zoom.photo{background:#000}#zoom.photo #close{color:#fff;background:rgb(0 0 0/.55);border-radius:24px}#zoom.photo #album{padding:0 4px;background:rgb(0 0 0/.55);border:0}#zoom.photo #album>button,#zoom.photo #album p{color:#fff}#zoom.photo mjx-container{color:#fff}
+@media (orientation:landscape) and (max-height:520px){.view>.strip{height:74vh}}
+@media (min-width:900px) and (min-height:600px){.view>.strip{height:58vh}}
 .source{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}.source a{color:var(--accent);display:inline-block;min-height:44px;padding:10px 0}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}.gallery a,.today b{overflow-wrap:anywhere}.gallery a{color:inherit;text-decoration:none;font-size:.85rem;line-height:1.3}.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:4px;background:#000;border:1px solid var(--border);border-radius:4px}
 #zoomed img{display:block}
-.board{--text:#f4f0e5;margin:0;padding:18px 14px;min-height:132px;background:#16352b;color:var(--text)}.board.formula>span{max-width:100%}.seen>.board{padding:36px 10px;min-height:200px;font-size:1.3rem}.seen:has(>.board){cursor:default}
+.board{--text:#f4f0e5;margin:0;padding:18px 14px;min-height:132px;background:#16352b;color:var(--text)}.board.formula>span{max-width:100%}
 @media (orientation:landscape) and (max-height:520px){.today{display:flex}.today img{width:32%;aspect-ratio:12/5}.today .board{width:50%;min-height:0;padding:8px 14px}.today>span{flex:1;min-width:0}}
 /* The copy MathJax writes for screen readers, invisible, may not widen the page. */
 mjx-container>mjx-assistive-mml{width:1px!important}

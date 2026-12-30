@@ -10,7 +10,9 @@ function applyTheme() {
   const choice = store.get("theme", "auto"), dark = choice === "dark" || (choice === "auto" && systemDark.matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.style.fontSize = 16 * store.get("size", 1) + "px";
-  document.title = "Mordicus|" + (dark ? "dark" : "light"); // the Android shell reads it to colour the system bars
+  sayTitle();
 }
+/* The Android shell reads the title: the theme colours the system bars; "wide" or "tall" before it, a picture alone on the screen, hides them, and turns the phone for a wide one. */
+function sayTitle(alone) { document.title = ["Mordicus", alone, document.documentElement.dataset.theme].filter(Boolean).join("|"); }
 applyTheme();
 systemDark.addEventListener("change", applyTheme);
