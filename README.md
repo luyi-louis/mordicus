@@ -63,6 +63,6 @@ Mordicus a été monté avec des agents de code, selon un manuel que j'ai écrit
 
 L'application, les fiches, le livre et les dessins sont sous licence Apache 2.0 ([LICENSE](LICENSE)), ℓouis. MathJax 3.2.2 : Apache 2.0 (`src/vendor/LICENSE-MathJax.txt`). Police Computer Modern Unicode Bright : SIL OFL 1.1 (`src/fonts/OFL.txt`).
 
-Exception : 9 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et sous chaque image dans l'application.
+Exception : 9 images du jour viennent d'articles publiés sous licence Creative Commons Attribution. Elles gardent cette licence ; titre, auteurs, revue, DOI, licence et retouches sont dans [`sheets/Images/optique-publiee.json`](sheets/Images/optique-publiee.json), et, dans l'application, sous « Licences et crédits » des paramètres.
 
 Les écoles citées par le concours le sont pour rire ; aucune n'est liée à ce projet.

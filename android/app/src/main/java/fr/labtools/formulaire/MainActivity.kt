@@ -9,7 +9,9 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
@@ -44,13 +46,17 @@ open class MainActivity : Activity() {
     private lateinit var page: WebView
     private lateinit var frame: FrameLayout
     private var paper = Color.WHITE
+    private var foot = Color.WHITE // under the page: the colour of its tabs, --surface in app.css; paper is --bg
     private var shownWide: Boolean? = null
     private var shownFull = false
 
     @SuppressLint("SetJavaScriptEnabled") // Only the packaged page runs, without any bridge to the native side.
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        frame = FrameLayout(this)
+        frame = object : FrameLayout(this) {
+            private val ink = Paint()
+            override fun dispatchDraw(canvas: Canvas) { ink.color = foot; canvas.drawRect(0f, (height - paddingBottom).toFloat(), width.toFloat(), height.toFloat(), ink); super.dispatchDraw(canvas) }
+        }
         page = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true // favourites, theme and text size
@@ -104,7 +110,7 @@ open class MainActivity : Activity() {
         if (!PICTURE.matches(name)) return
         thread {
             val said = try { val picture = BitmapFactory.decodeStream(assets.open("content/pictures/$name.webp")) ?: throw IOException(name); keep(picture, "mordicus-${name.substringAfterLast('/')}.png") } catch (_: IOException) { null } catch (_: IllegalStateException) { null } catch (_: SecurityException) { null }
-            runOnUiThread { Toast.makeText(this, if (said == null) "Image non enregistrée" else "Enregistrée : $said", Toast.LENGTH_LONG).show() }
+            runOnUiThread { Toast.makeText(this, if (said == null) getString(R.string.not_kept) else getString(R.string.kept, said), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -146,15 +152,16 @@ open class MainActivity : Activity() {
             override fun onWrite(pages: Array<out PageRange>?, to: ParcelFileDescriptor?, stop: CancellationSignal?, done: WriteResultCallback?) = shown.onWrite(pages, to, stop, done)
             override fun onFinish() { shown.onFinish(); page.setBackgroundColor(paper) }
         }
-        getSystemService(PrintManager::class.java)?.print("Questions de cours", white, sheet)
+        getSystemService(PrintManager::class.java)?.print(getString(R.string.course), white, sheet)
     }
 
     private fun paintBars(dark: Boolean) {
         paper = if (shownWide != null) Color.BLACK else Color.parseColor(if (dark) "#121614" else "#f4f0e5") // a picture alone: black at once, never the page's colour first
-        frame.setBackgroundColor(paper); page.setBackgroundColor(paper)
+        foot = if (shownWide != null) Color.BLACK else Color.parseColor(if (dark) "#1a1f1d" else "#fcf7ec")
+        frame.setBackgroundColor(paper); page.setBackgroundColor(paper); frame.invalidate()
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-        if (Build.VERSION.SDK_INT < 35) @Suppress("DEPRECATION") { window.statusBarColor = paper; window.navigationBarColor = paper }
+        if (Build.VERSION.SDK_INT < 35) @Suppress("DEPRECATION") { window.statusBarColor = paper; window.navigationBarColor = foot }
     }
 
     private inner class PackagedPage : WebViewClient() {
