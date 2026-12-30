@@ -21,9 +21,9 @@ const SIDE = {
   place(name, parts, view) {
     if (!SIDE.on) return; SIDE.draw();
     const s = name === "x" ? byId.get(parts[0]) : null, [m, section, f] = s ? [s.m, s.s, s.f] : name === "f" || name === "m" ? parts : name === "s" ? parts : [], here = f ? link("f", m, section, f) : m ? link("m", ...[m, section].filter(Boolean)) : ""; let mine = null;
-    const active = document.activeElement?.closest("#contents a"); $("contents").querySelectorAll(".parts").forEach(n => n.remove()); SIDE.aimed = null; const led = [...$("contents").querySelectorAll("[data-led]")]; // opened by a page and not by the reader: closed when one leaves
+    const active = document.activeElement?.closest("#contents a"); $("contents").querySelectorAll(".parts").forEach(n => n.remove()); SIDE.aimed = null; if (SIDE.stepped !== here) SIDE.stepped = null; const led = [...$("contents").querySelectorAll("[data-led]")]; // opened by a page and not by the reader: closed when one leaves
     for (const a of $("contents").querySelectorAll("a")) { const own = here && a.getAttribute("href") === here; own ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (!own) continue;
-      for (let d = a.closest("details"); d; d = d.parentElement.closest("details")) { if (led.includes(d)) led.splice(led.indexOf(d), 1); else if (!d.open) d.dataset.led = 1; d.open = true; }
+      const twig = a.closest("summary")?.parentElement; for (let d = twig && SIDE.stepped === here ? twig.parentElement.closest("details") : a.closest("details"); d; d = d.parentElement.closest("details")) { if (led.includes(d)) led.splice(led.indexOf(d), 1); else if (!d.open) d.dataset.led = 1; d.open = true; }
       const titles = f ? [...view.node.querySelectorAll(".part>summary>h2")] : []; if (titles.length > 1) { const list = document.createElement("div"); list.className = "parts"; list.innerHTML = titles.map((h, i) => `<a href="${here}" data-part="${i}">${h.innerHTML}</a>`).join(""); a.after(list); list.scrollIntoView({ block: "nearest" }); SIDE.follow(view.node); }
       mine = a; }
     for (const d of led) { d.open = false; delete d.dataset.led; } if (SIDE.to === mine) SIDE.to = null; if (active && !SIDE.to) mine?.focus({ preventScroll: true }); if (!SIDE.to) mine?.scrollIntoView({ block: "nearest" }); // « back » moves the mark in the contents; an arrow pressed meanwhile is already further
@@ -50,29 +50,26 @@ const SIDE = {
     return `<nav class="nearby" aria-label="${say("Chapitres voisins")}">${[[all[at - 1], say("Chapitre précédent")], [all[at + 1], say("Chapitre suivant")]].map(([c, what]) => c ? `<a href="${link("f", ...c)}"><small>${what}</small>${say(c[2])}</a>` : "<span></span>").join("")}</nav>`;
   },
 
-  /* The arrows in the contents. Down and up: every subject, section and chapter in turn, the page following; right: opens, or goes into the parts; left: closes, or goes up one step. A branch opens when one comes to it and closes behind.
+  /* The arrows in the contents. Down and up: within one's own level, subjects among subjects, chapters among chapters, parts among parts, the page following; they stop at both ends. Right: opens, then goes one level down; left: closes, then goes one level up. A branch passed over stays closed.
      What is passed quickly is not drawn: the page follows once the key rests, and takes the place of the last one, so that « back » does not go through them all. */
-  wait: 0, to: null, // the entry the page is about to follow
-  seen: () => [...$("contents").querySelectorAll("a")].filter(a => !a.closest(".parts,details:not([open])>:not(summary)")),
-  open(d) { if (!d.open) { d.open = true; d.dataset.led = 1; delete d.dataset.shut; } },
-  go(a, back) { // back: from below, a branch is entered by its end, as from above by its beginning; one the reader has shut is stepped over
-    if (!a) return; for (let d; (d = a.closest("summary")?.parentElement); ) { if (back && !d.open && !d.dataset.shut) { SIDE.open(d); a = [...d.children].filter(n => !n.matches(".parts")).at(-1); a = a.matches("details") ? a.querySelector("summary>a") : a; } else { SIDE.open(d); break; } }
-    a.focus({ preventScroll: true }); a.scrollIntoView({ block: "nearest" }); clearTimeout(SIDE.wait); SIDE.to = null; const to = a.getAttribute("href"); if (to === location.hash) return;
-    SIDE.to = a; SIDE.wait = setTimeout(() => { if (document.activeElement === a) location.replace(to); else SIDE.to = null; }, 140);
+  wait: 0, to: null, stepped: null, // the entry the page is about to follow; the page reached by an arrow
+  entries: box => [...box.children].filter(n => n.matches("details,a.leaf")).map(n => n.matches("details") ? n.querySelector("summary>a") : n),
+  go(a) {
+    if (!a) return; a.focus({ preventScroll: true }); a.scrollIntoView({ block: "nearest" }); clearTimeout(SIDE.wait); SIDE.to = null; const to = a.getAttribute("href"); if (to === location.hash) return;
+    SIDE.to = a; SIDE.wait = setTimeout(() => { if (document.activeElement === a) { SIDE.stepped = to; location.replace(to); } else SIDE.to = null; }, 140);
   },
   arrows(e) { // true: the key was for the contents
     const a = e.target.closest?.("#contents a") ?? e.target.closest?.("#contents summary")?.querySelector("a"); if (!a || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false;
     const branch = a.closest("summary")?.parentElement, parts = a.closest(".parts"), key = document.documentElement.dir === "rtl" ? { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" }[e.key] ?? e.key : e.key;
     if (parts) { const list = [...parts.children], at = list.indexOf(a), chapter = parts.previousElementSibling; switch (key) {
-      case "ArrowDown": if (list[at + 1]) SIDE.part(list[at + 1]); else { const all = SIDE.seen(); SIDE.go(all[all.indexOf(chapter) + 1]); } return true;
-      case "ArrowUp": if (at) SIDE.part(list[at - 1]); else { chapter.focus(); current.node.scrollTop = 0; } return true;
+      case "ArrowDown": case "ArrowUp": { const to = list[at + (key === "ArrowDown" ? 1 : -1)]; if (to) SIDE.part(to); return true; }
       case "ArrowLeft": chapter.focus(); return true; case "ArrowRight": return true; } }
-    const all = SIDE.seen(), at = all.indexOf(a); switch (key) {
+    const box = (branch ?? a).parentElement, all = SIDE.entries(box), at = all.indexOf(a); switch (key) {
       case "ArrowDown": SIDE.go(all[at + 1]); return true;
-      case "ArrowUp": SIDE.go(all[at - 1], all[at - 1] !== (branch ?? a).parentElement.closest("details")?.querySelector("summary>a")); return true;
-      case "Home": SIDE.go(all[0]); return true; case "End": SIDE.go(all.at(-1), true); return true;
-      case "ArrowRight": if (branch && !branch.open) { branch.open = true; delete branch.dataset.led; delete branch.dataset.shut; } else if (branch) SIDE.go(all[at + 1]); else { const p = a.nextElementSibling; if (p?.matches(".parts")) SIDE.part(p.firstElementChild); } return true;
-      case "ArrowLeft": if (branch?.open) { branch.open = false; delete branch.dataset.led; branch.dataset.shut = 1; } else { const over = (branch ?? a).parentElement.closest("details"); if (over) SIDE.go(over.querySelector("summary>a")); } return true;
+      case "ArrowUp": SIDE.go(all[at - 1]); return true;
+      case "Home": SIDE.go(all[0]); return true; case "End": SIDE.go(all.at(-1)); return true;
+      case "ArrowRight": if (branch && !branch.open) { branch.open = true; delete branch.dataset.led; } else if (branch) SIDE.go(SIDE.entries(branch)[0]); else { const p = a.nextElementSibling; if (p?.matches(".parts")) SIDE.part(p.firstElementChild); } return true;
+      case "ArrowLeft": if (branch?.open) { branch.open = false; delete branch.dataset.led; } else { const over = box.closest("details"); if (over) SIDE.go(over.querySelector("summary>a")); } return true;
       case "PageDown": case "PageUp": case " ": current.node.scrollBy({ top: (key === "PageUp" ? -.85 : .85) * current.node.clientHeight }); return true;
       case "Enter": clearTimeout(SIDE.wait); SIDE.to = null; if (!parts && a.getAttribute("href") !== location.hash) location.replace(a.getAttribute("href")); current.node.focus({ preventScroll: true }); return true;
     }
@@ -92,7 +89,7 @@ const SIDE = {
     SIDE.wide.addEventListener("change", () => { SIDE.drawn = null; renew(); });
     views.addEventListener("scroll", e => { if (SIDE.on && e.target === current?.node) requestAnimationFrame(() => current && SIDE.follow(current.node)); }, { capture: true, passive: true });
     $("side").addEventListener("click", e => {
-      const s = e.target.closest("summary"); if (s) { delete s.parentElement.dataset.led; delete s.parentElement.dataset.shut; } // the reader has taken this branch in hand
+      const s = e.target.closest("summary"); if (s) delete s.parentElement.dataset.led; // the reader has taken this branch in hand
       const lv = e.target.closest("[data-level]"); if (lv) { setLevel(lv.dataset.level); $("levels").querySelector(`[data-level="${level()}"]`)?.focus(); return; }
       const a = e.target.closest("a"); if (!a) return; clearTimeout(SIDE.wait); SIDE.to = null;
       if (a.dataset.part) { e.preventDefault(); const p = current.node.querySelectorAll(".part")[a.dataset.part]; p.open = true; p.scrollIntoView(); a.focus({ preventScroll: true }); return; }
