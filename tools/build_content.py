@@ -7,6 +7,7 @@ Needs latex and dvisvgm. A drawing is redrawn only when its source or the shared
 """
 # SPDX-License-Identifier: Apache-2.0
 import hashlib, html, json, math, re, subprocess, sys, unicodedata
+import picture_programs
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -306,6 +307,7 @@ def main():
     lists = {t: [0 if "e" in x or x["id"] in seen["mots"] else [("grand/" if "q" in x else "") + x["id"], int(x["w"] >= BROAD * x["h"]), seen["entieres"].get(x["id"], 0)] for x in days if x["theme"] == t] for t in ("Optique", "Mathématiques")}  # read by src/boot.js before anything else
     if not check:
         folder = ROOT / "src/content"; folder.mkdir(parents=True, exist_ok=True); (folder / "content.js").write_text(text, encoding="utf-8")
+        (folder / "programs.js").write_text("window.FORMULAIRE_PROGRAMS=" + json.dumps(picture_programs.packed(picture_programs.every(source)), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")  # read when « Refaire cette image » is opened on a computer
         (folder / "opening.js").write_text("window.FORMULAIRE_OPENING=" + json.dumps(lists, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         for old in folder.glob("drawings*.js"): old.unlink()  # written by this tool
         bank = folder / "pictures"; bank.mkdir(exist_ok=True)
