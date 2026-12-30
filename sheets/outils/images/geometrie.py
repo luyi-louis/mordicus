@@ -709,18 +709,6 @@ def mobius_points(u, v):
     return er + np.asarray(v)[..., None] * (np.cos(u / 2)[..., None] * er + np.sin(u / 2)[..., None] * np.array([0, 0, 1.]))
 
 
-@picture("ruban-de-mobius")
-def mobius():
-    """A film with 21 lines along the band, two by two the same curve but for the middle one; the colour is the distance to the axis."""
-    u, v = np.linspace(0, 2 * np.pi, 1201)[:, None], np.linspace(-.46, .46, 161)
-    q = mobius_points(u, v); far = .5 + .5 * np.cos(u / 2) * v / .46
-    c = style.Canvas(framed((-2.4, -3.8, 2.6), (.02, 0, -.09), 1080, 720, q, .92), 2)
-    c.veil(q, style.glow(.26 + .5 * far, "feu"), .17, 9)
-    for k in range(0, 161, 8):
-        c.threads(q[:, k], style.glow(.3 + .55 * far[:, k], "feu")[None] * (1.2 if k in (0, 160) else .55), 1.6 if k in (0, 160) else .9)
-    return c.picture(1.5, .1)
-
-
 @picture("bouteille-de-klein")
 def klein():
     """Franzoni, 2012: a tube of varying radius round a loop with a cusp; it closes inside out. A film, with 38 of its circles."""
@@ -946,13 +934,13 @@ def borromean_rings():
 
 
 @picture("anneaux-borromeens")
-def borromean(tones=(("aurore", .82), ("aurore", .56), ("aurore", .37))):
-    """30 threads wound on each ring, six turns; three tones of one gradient, far apart in lightness."""
-    x = borromean_rings(); y = [wound(r, .2, 30, 6) for r in x]; c = style.Canvas(framed((3.8, -5., 3.9), (0, 0, 0), 1080, 900, y, .93), 3)
-    seen = nearest(c, join(*(tube(r, .2, 0., sides=48) for r in x)))
-    for q, (name, t) in zip(y, tones):
-        c.threads(q, style.glow(t, name) * (.08 + 1.22 * seen(q))[..., None], .95, True, 5.4, 9, .3)
-    return c.picture(1.4, .1)
+def borromean(tones=(("perle", .95), ("orchidee", .68), ("aurore", .36))):
+    """Three matt tubes, a colour each, far apart in lightness: dark where the surface faces the eye, bright towards its edge, dimmer further away."""
+    m = [tube(r, .2, 0., sides=96) for r in borromean_rings()]; t = join(*m); c = style.Canvas(framed((3.8, -5., 3.9), (0, 0, 0), 1080, 900, t[0], .93), 3)
+    face = np.abs(np.sum(t[1] * c.cam.rays(t[0]), -1)); far = c.cam.see(t[0])[1]
+    colour = np.concatenate([np.broadcast_to(style.glow(v, name), k[0].shape) for k, (name, v) in zip(m, tones)])
+    nearest(c, t, colour * ((.06 + .94 * (1 - face) ** 1.8) * style.fade(far, 5.2, 8.6, .4))[:, None])
+    return c.picture(2., .1)
 
 
 def trefoil_link(n=1500):
@@ -1026,27 +1014,6 @@ def stereographic():
         q = m.eye - m.eye[2] / np.minimum(d[..., 2:], -1e-9) * d; r = np.hypot(q[..., 0], q[..., 1])
         lit = free & (d[..., 2] < 0) & ~loxodromes(np.arctan2(q[..., 1], q[..., 0]), r / 2); out[lit] = tone((1 + r[lit] ** 2 / 4) ** -1.5); c.light[j:j + 180] = out
     return c.picture(2., .08)
-
-
-@picture("hyperboloide-de-droites")
-def hyperboloid():
-    """Two families of 60 straight threads, light at the waist and dark at the ends."""
-    u = np.linspace(0, 1, 200)[:, None]; a = np.arange(60)[:, None] * np.pi / 30; rods = []
-    for sign in (1, -1):
-        e, f = a - sign * np.pi / 3, a + sign * np.pi / 3
-        rods.append((1 - u) * np.stack([np.cos(e), np.sin(e), 0 * a - 1.25], -1) + u * np.stack([np.cos(f), np.sin(f), 0 * a + 1.25], -1))
-    rods = np.concatenate(rods); c = style.Canvas(framed((2.2, -5.2, 2.2), (0, 0, -.09), 1080, 1000, rods), 3)
-    c.threads(rods, style.glow(.84 - .54 * np.abs(2 * u[:, 0] - 1), "feu"), 1.1, False, 4.8, 7.2, .3)
-    return c.picture(1.35, .11)
-
-
-@picture("phyllotaxie")
-def phyllotaxis():
-    n = 620; parts = []
-    k = np.arange(1, n + 1); r = np.sqrt(k / n); f = k * np.pi * (3 - math.sqrt(5))
-    for a, b, i in zip(r, f, k):
-        parts.append(ball((a * math.cos(b), a * math.sin(b), .42 * (1 - a * a) ** 1.0), .9 / math.sqrt(n) * (.75 + .4 * a), linear(colour(.98 - .72 * a, "or")), n=14))
-    return shot(1080 * style.SCALE, 760 * style.SCALE, (0, -1.9, 2.7), (0, -.2, .04), 45, join(*parts), rough=.6, gloss=0., spp=24 // style.SCALE)
 
 
 def hilbert3(order):
@@ -1307,12 +1274,6 @@ def _():
     s = q[:, :2] * (2 / (2 - q[:, 2]))[:, None]
     on = [bool(loxodromes(np.arctan2(p[1], p[0]), np.hypot(*p) / 2)) for p in s]
     return f"shadow radius against 2 exp(latitude): {np.abs(np.hypot(*s.T) - 2 * np.exp(psi)).max():.1e}; angle to the meridian {math.degrees(math.atan(1.1)):.1f} degrees; middle of a band in the shadow of a band: {all(on)}"
-
-
-@check("hyperboloide-de-droites")
-def _():
-    a, b = -np.pi / 3, np.pi / 3; u = np.linspace(0, 1, 101)[:, None]; q = (1 - u) * [math.cos(a), math.sin(a), -1.25] + u * [math.cos(b), math.sin(b), 1.25]
-    return f"x^2 + y^2 - 0.75 (z / 1.25)^2 = {np.ptp(q[:, 0] ** 2 + q[:, 1] ** 2 - .75 * (q[:, 2] / 1.25) ** 2):.1e} away from a constant, waist {np.hypot(q[50, 0], q[50, 1]):.3f}"
 
 
 @check("phyllotaxie")

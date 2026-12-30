@@ -17,23 +17,6 @@
   }
  },
  {
-  "id": "equation-snell-descartes",
-  "theme": "Optique",
-  "titre": "Loi de la réfraction",
-  "equation": "n_1\\,\\sin i_1=n_2\\,\\sin i_2",
-  "texte": "Un rayon qui passe de l’air à l’eau se rapproche de la normale, la perpendiculaire à la surface. Le produit $n\\,\\sin i$ garde la même valeur des deux côtés. De l’eau vers l’air, au-delà de 49° environ, aucun angle ne convient : toute la lumière est réfléchie. Le cœur d’une fibre optique guide ainsi la lumière.",
-  "conditions": "$n_1$, $n_2$ indices des deux milieux, sans unité ; $i_1$, $i_2$ angles entre la normale et les rayons incident et réfracté, dans un même plan. Milieux homogènes, transparents, isotropes. Eau : $n=1{,}33$ ; air : $n=1{,}00$.",
-  "fiche": "refraction-snell-descartes",
-  "alt": "n un sinus i un égale n deux sinus i deux.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Ibn Sahl, vers 984 ; Willebrord Snell, 1621 ; René Descartes, 1637",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-huygens-fresnel",
   "theme": "Optique",
   "titre": "Principe de Huygens-Fresnel",
@@ -45,40 +28,6 @@
   "source": {
    "sorte": "equation",
    "credit": "Christiaan Huygens, 1690 ; Augustin Fresnel, 1818",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-reseau",
-  "theme": "Optique",
-  "titre": "Formule des réseaux",
-  "equation": "a\\,(\\sin\\theta_p-\\sin\\theta_0)=p\\,\\lambda_0",
-  "texte": "Un réseau, des milliers de traits parallèles, sépare les couleurs. Deux traits voisins envoient des ondes décalées du chemin $a(\\sin\\theta_p-\\sin\\theta_0)$ ; s’il vaut un nombre entier de longueurs d’onde, elles s’ajoutent. À 500 traits par millimètre, le rouge à 633 nm part à 18°, le bleu à 450 nm à 13°.",
-  "conditions": "$a$ distance entre deux traits, en $\\mathrm m$ ; $\\theta_0$ incidence, $\\theta_p$ direction diffractée, comptés depuis la normale dans le même sens ; $p$ entier, l’ordre ; $\\lambda_0$ longueur d’onde dans le vide. Réseau dans l’air, en transmission, source et écran à l’infini. Exemple : $\\theta_0=0$, $p=1$.",
-  "fiche": "reseau-formule",
-  "alt": "a fois la différence sinus thêta p moins sinus thêta zéro égale p fois lambda zéro.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Joseph von Fraunhofer",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
-  "id": "equation-schrodinger-non-lineaire",
-  "theme": "Optique",
-  "titre": "Schrödinger non linéaire",
-  "equation": "\\frac{\\dpar A}{\\dpar z}=\\ii\\,\\frac{\\beta_2}{2}\\,\\frac{\\dpar^2A}{\\dpar T^2}-\\ii\\,\\gamma\\,\\abs A^2A",
-  "texte": "La vie d’une impulsion de lumière dans une fibre optique. Premier terme, la dispersion : les couleurs n’avancent pas à la même vitesse, l’impulsion s’étale. Second, l’effet Kerr : la lumière change l’indice du verre, donc sa propre phase. Si $\\beta_2<0$, les deux peuvent se compenser : c’est le soliton.",
-  "conditions": "$A$ enveloppe, $\\abs A^2$ puissance, en $\\mathrm W$ ; $z$ distance, en $\\mathrm m$ ; $T$ temps dans le repère de l’impulsion, en $\\mathrm s$ ; $\\beta_2$ dispersion, en $\\mathrm{s^2\\cdot m^{-1}}$ ; $\\gamma$ coefficient non linéaire, en $\\mathrm{W^{-1}\\cdot m^{-1}}$. Pertes négligées, un seul mode, plus de $1\\ \\mathrm{ps}$ environ, loin de $\\beta_2=0$. Champ en $\\e^{\\ii(\\omega_0t-\\beta_0z)}$.",
-  "fiche": "nls-optique",
-  "alt": "La dérivée de A par rapport à z égale i bêta deux sur deux fois la dérivée seconde de A par rapport à T, moins i gamma module de A au carré fois A.",
-  "source": {
-   "sorte": "equation",
-   "credit": "Dans les fibres : Akira Hasegawa et Frederick Tappert, 1973",
    "licence": "",
    "lien": "",
    "modification": ""
@@ -629,23 +578,6 @@
   }
  },
  {
-  "id": "equation-manakov",
-  "theme": "Optique",
-  "titre": "Équation de Manakov",
-  "equation": "\\frac{\\dpar A}{\\dpar z}=-\\ii\\,\\frac{\\beta_2}2\\,\\frac{\\dpar^2A}{\\dpar t^2}+\\ii\\,\\frac89\\,\\gamma\\,\\norme A^2A",
-  "texte": "Dans une longue fibre, la polarisation de la lumière tourne sans cesse, au hasard. En moyenne, l’effet Kerr n’en dépend plus : il reste la puissance totale, et un facteur $\\frac89$. L’équation obtenue se résout exactement, solitons compris : S. V. Manakov l’avait étudiée dès 1974.",
-  "conditions": "$A$ colonne des champs $A_x$, $A_y$ ; $\\norme A^2$ puissance totale, en $\\mathrm W$ ; $z$, en $\\mathrm m$ ; $t$ temps suivant l’impulsion, en $\\mathrm s$ ; $\\beta_2$ dispersion, en $\\mathrm{s^2/m}$ ; $\\gamma$ effet Kerr, en $\\mathrm{W^{-1}m^{-1}}$. Biréfringence changeant vite, au hasard ; ni pertes, ni retard entre polarisations. Champ en $\\e^{\\ii(\\beta_0z-\\omega_0t)}$, signes opposés à la fiche.",
-  "fiche": "nls-optique",
-  "alt": "La dérivée de A par rapport à z égale moins i bêta deux sur deux fois la dérivée seconde de A par rapport au temps, plus i huit neuvièmes gamma norme de A au carré fois A.",
-  "source": {
-   "sorte": "equation",
-   "credit": "S. V. Manakov, 1974 ; dans les fibres : Wai et Menyuk",
-   "licence": "",
-   "lien": "",
-   "modification": ""
-  }
- },
- {
   "id": "equation-klein-gordon",
   "theme": "Mathématiques",
   "titre": "Équation de Klein-Gordon",
@@ -837,7 +769,7 @@
   "theme": "Mathématiques",
   "titre": "Équation de Harper",
   "equation": "\\psi_{n+1}+\\psi_{n-1}+2\\cos(2\\pi n\\alpha+\\nu)\\,\\psi_n=E\\psi_n",
-  "texte": "Un électron saute de case en case dans un cristal, sous un champ magnétique. Les énergies permises forment $q$ bandes si $\\alpha=\\frac pq$, une poussière de points si $\\alpha$ n’est pas une fraction. Tracées pour tous les $\\alpha$, elles dessinent un papillon, le Papillon de Hofstadter (1976) : voir l’image.",
+  "texte": "Un électron saute de case en case dans un cristal, sous un champ magnétique. Les énergies permises forment $q$ bandes si $\\alpha=\\frac pq$, une poussière de points si $\\alpha$ n’est pas une fraction. Tracées pour tous les $\\alpha$, elles dessinent le papillon de Hofstadter (1976).",
   "conditions": "$\\psi_n$ amplitude de l’électron sur la colonne $n$ du réseau carré ; $E$ énergie divisée par l’énergie de saut, entre $-4$ et $4$ ; $\\alpha$ flux magnétique à travers une maille, divisé par $\\frac he$ ; $\\nu$ phase, fixée par l’impulsion le long des colonnes. Tout est sans unité. Une seule bande, électrons sans interaction. Pour $q$ pair, deux bandes se touchent en $E=0$.",
   "fiche": "semi-hall-quantique",
   "alt": "Psi n plus un, plus psi n moins un, plus deux cosinus de deux pi n alpha plus nu, fois psi n, égale E psi n.",

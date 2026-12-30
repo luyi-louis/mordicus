@@ -46,30 +46,6 @@
   }
  },
  {
-  "id": "papillon-de-hofstadter",
-  "theme": "Mathématiques",
-  "titre": "Papillon de Hofstadter",
-  "texte": "Un électron dans un cristal carré, sous champ magnétique : champ vers la droite, énergie vers le haut. En couleur, les énergies interdites, à toutes les échelles : une fractale. Dans chacune, la conductance de Hall est un entier fois $e^2/h$ ; rose et bleu lilas : signes opposés.",
-  "conditions": "Équation de Harper ; flux par maille de 0 à 1 quantum $h/e$, énergie de $-4{,}15$ à $4{,}15$ fois le couplage entre voisins. Clair : bord d’une énergie interdite ; sombre : loin de tout niveau. Entiers de 1 à 9. Noir : énergies permises, entiers plus grands, hors du spectre.",
-  "fiche": "semi-hall-quantique",
-  "alt": "Un papillon géométrique sur fond noir : quatre grandes ailes roses et bleu lilas aux bords lumineux, bordées d’ailes de plus en plus petites.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "\\begin{gathered}\\psi_{j+1}+\\psi_{j-1}+V_j\\,\\psi_j=E\\,\\psi_j\\\\ V_j=2\\cos(2\\pi\\alpha j+\\varphi)\\end{gathered}",
-    "q_0=V_0-E,\\quad q_j=V_j-E-\\frac1{q_{j-1}}",
-    "\\frac1N\\card\\{j\\,:\\,q_j<0\\}=s+t\\,\\alpha"
-   ],
-   "texte": "$\\alpha$ : flux par maille, en $h/e$ ; $E$ de $-4{,}15$ (bas) à 4,15 (haut), couplage 1. $N=4\\,000$ sites, $\\varphi=0{,}3$. $q_j<0$ : un niveau sous $E$ (Sturm). Nombre constant, à 1 près, d’un pixel au suivant : énergie interdite ; $s$ et $t$ entiers, $\\abs t\\leq9$. Rose : $t>0$, bleu lilas : $t<0$ ; clarté $(0{,}94-0{,}05\\,(\\abs t-1))\\,(0{,}24+0{,}76\\,\\e^{-d/0{,}22})$, $d$ : écart en énergie au bord le plus proche. $\\alpha<\\frac12$ : 1 080 × 1 600 points, puis $\\alpha\\to1-\\alpha$, $t\\to-t$."
-  }
- },
- {
   "id": "trou-noir",
   "theme": "Optique",
   "titre": "Trou noir et son disque",

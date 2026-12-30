@@ -1154,17 +1154,6 @@ def check_dejong():
 
 
 # ---------------------------------------------------------------- ruled surfaces: straight threads
-@picture("paraboloide-hyperbolique")
-def saddle():
-    """z = h x y on the square |x|, |y| <= 1: two families of straight threads, coloured by the height, on a luminous film."""
-    h, u, s = .8, np.linspace(-1, 1, 33), np.linspace(-1, 1, 121); z = lambda x, y: np.stack(np.broadcast_arrays(x, y, h * x * y), -1)
-    tint = lambda p: style.glow(.62 + .29 * p[..., 2] / h, "aurore"); c = style.Canvas(style.camera((3.6, -5.4, 1.7), (-.05, -.03, -.25), 27, 1080, 860))
-    p = z(s[:, None], s); c.veil(p, tint(p), .1, 6)
-    for p in (z(u[:, None], s), z(s, u[:, None])):
-        side = np.abs(u) == 1; c.threads(p, tint(p) * np.where(side, 1.1, .6)[:, None, None], np.where(side, 1.9, .8)[:, None])
-    return c.picture(1.8)
-
-
 @picture("conoide-de-plucker")
 def conoid():
     """z = h sin 2t: a horizontal thread turns about the axis while it goes up and down twice a turn; coloured by the height."""

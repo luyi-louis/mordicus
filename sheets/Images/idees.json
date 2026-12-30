@@ -100,52 +100,6 @@
   }
  },
  {
-  "id": "couple-de-tusi",
-  "theme": "Mathématiques",
-  "titre": "Deux cercles font une droite",
-  "texte": "Un cercle roule dans un cercle deux fois plus grand. Un point de son bord va et vient sur une droite ; le point opposé, sur la droite perpendiculaire ; les points entre les deux, sur des ellipses. Ensemble, elles remplissent une étoile, l’astroïde. Nasir al-Din al-Tusi s’en sert au XIIIe siècle pour les planètes.",
-  "conditions": "121 points d’un même diamètre du petit cercle, suivis pendant un tour. Clair : vers l’horizontale ; brun rouge : vers la verticale. Points marqués : le centre du petit cercle, et les deux bouts de ce diamètre, chacun sur sa droite.",
-  "fiche": "galerie-astroide",
-  "alt": "Un grand cercle contient une étoile à quatre pointes faite de fines ellipses, rouge en haut et en bas, claire à gauche et à droite ; un petit cercle clair avec un diamètre marqué est posé dessus.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "\\begin{aligned}z_s&=\\tfrac12\\,\\e^{\\ii\\theta}+\\left(s-\\tfrac12\\right)\\e^{-\\ii\\theta}\\\\&=s\\cos\\theta+\\ii\\,(1-s)\\sin\\theta\\end{aligned}",
-    "\\abs x^{2/3}+\\abs y^{2/3}=1"
-   ],
-   "texte": "Grand cercle : rayon 1 ; petit : $\\frac12$. $s$ : place du point sur le diamètre, de 0 à 1, 121 valeurs ; $\\theta$ : 2 400 points. Petit cercle dessiné à $\\theta=0{,}95$ rad. Cadre de 2,1 de côté. Couleur : $s$, du brun rouge au beige ; les lumières s’ajoutent. L’astroïde n’est pas tracée : c’est l’enveloppe des ellipses, seconde équation."
-  }
- },
- {
-  "id": "collier-de-six-spheres",
-  "theme": "Mathématiques",
-  "titre": "Un collier de six sphères",
-  "texte": "Dans une grande sphère, deux sphères qui se touchent ; autour d’elles, un collier où chacune touche ses voisines. Il se ferme toujours avec six, où qu’on place la première. Une tablette offerte en 1822 au sanctuaire de Samukawa, au Japon, calcule déjà leurs tailles ; Frederick Soddy retrouve le théorème en 1937.",
-  "conditions": "Rayons du collier, la grande sphère valant $1$ : 0,41 ; 0,38 ; 0,30 ; 0,26 ; 0,27 ; 0,34. Au milieu : 0,53 et 0,44 ; elles se touchent, l’une derrière l’autre. Pour deux sphères opposées du collier, la somme $\\frac1r+\\frac1{r'}$ est la même. Auteur de la tablette, perdue mais recopiée dans un livre de 1832 : Irisawa Shintaro Hiroatsu. Sphères vues comme des bulles, plus claires sur les bords.",
-  "fiche": "complexe-inversion-image",
-  "alt": "Sur fond noir, une grande bulle verte ; dedans, six bulles en couronne, du vert sombre au vert presque blanc, autour de deux bulles vertes, l’une derrière l’autre.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "\\vv x\\mapsto\\vv p+\\frac{\\vv x-\\vv p}{\\norme{\\vv x-\\vv p}^2}",
-    "\\frac1{r_1}+\\frac1{r_4}=\\frac1{r_2}+\\frac1{r_5}=\\frac1{r_3}+\\frac1{r_6}"
-   ],
-   "texte": "Départ : sept boules de rayon 1 entre les plans $z=\\pm1$, six autour d’une. L’inversion de centre $\\vv p=(0{,}17\\,;0{,}04\\,;0{,}09)$ garde les contacts : les plans deviennent les deux sphères du milieu, la boule centrale devient la grande. Vue à 17° de l’axe, champ 18,6°. Lumière d’une paroi : $1/\\cos$ de l’angle entre le regard et la normale, 14 au plus, puissance 1,9 ou 2. Couleur du collier : le rayon, du vert sombre, grand, au vert pâle, petit."
-  }
- },
- {
   "id": "carres-latins",
   "theme": "Mathématiques",
   "titre": "Quatre-vingt-une fleurs",

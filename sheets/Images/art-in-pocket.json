@@ -1,0 +1,675 @@
+[
+ {
+  "id": "rose-de-maurer",
+  "theme": "Mathématiques",
+  "titre": "Rose de Maurer",
+  "texte": "Une rose à douze pétales, parcourue par pas de 71° : chaque arrêt est joint au suivant par un segment. Ces 360 segments tissent une seconde fleur, dans les pétales et entre eux. Un degré de plus ou de moins, et le dessin change.",
+  "conditions": "Rose r = sin 6θ, trait clair. 360 segments ; plus leur milieu est loin du centre, plus ils sont clairs. Peter Maurer, 1987.",
+  "fiche": "galerie-rosaces",
+  "alt": "Une fleur à douze pétales étroits, trait crème, remplie de droites rouges et orangées qui se croisent, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "r=\\sin6\\theta",
+    "\\theta_k=k\\times71^\\circ,\\quad k=0,\\dots,360"
+   ],
+   "texte": "Segments $M_kM_{k+1}$, $M_k$ : point de la rose à l’angle $\\theta_k$, $r$ pouvant être négatif. Clarté : $0{,}42+0{,}5\\,m$, $m$ : distance du milieu du segment au centre ; opacité 80 %. Rose : 1441 points, trait près de trois fois plus large. Palette du noir au crème par le violet, le rouge et l’orangé."
+  }
+ },
+ {
+  "id": "hypotrochoides",
+  "theme": "Mathématiques",
+  "titre": "Hypotrochoïdes",
+  "texte": "Un crayon dans un trou d’une petite roue, qui roule sans glisser à l’intérieur d’une grande : un jouet des années 1960. Avec 96 et 35 dents, la courbe se referme après 35 tours et porte 96 lobes.",
+  "conditions": "Rayons 96 et 35. Trois courbes : le crayon est à 9,8, à 18,9, puis à 28 du centre de la petite roue. Plus il en est loin, plus le trait est clair.",
+  "fiche": "galerie-epicycloides",
+  "alt": "Une couronne de fines courbes entrelacées, mauves au milieu, crème aux deux bords, autour d’un disque vide, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x&=(R-r)\\cos t+d\\cos\\tfrac{R-r}r\\,t\\\\ y&=(R-r)\\sin t-d\\sin\\tfrac{R-r}r\\,t\\end{aligned}"
+   ],
+   "texte": "$R=96$, $r=35$ ; $t$ de $0$ à $70\\pi$, 9100 points par courbe ; $d=9{,}8$, $18{,}9$ et $28$. Clarté : $0{,}3$, $0{,}65$ et $1$, opacité 85 %, palette du noir au crème par le violet et le rose."
+  }
+ },
+ {
+  "id": "spirale-d-euler",
+  "theme": "Mathématiques",
+  "titre": "Spirale d’Euler",
+  "texte": "Sa courbure croît comme le chemin parcouru : on roule à vitesse constante en tournant le volant régulièrement. Routes et voies ferrées s’en servent à l’entrée des virages. En optique, c’est la spirale de Cornu, qui donne la lumière derrière un bord droit.",
+  "conditions": "La plus claire est la spirale ; les quinze autres sont des copies, tournées et réduites peu à peu, pour le dessin seul. Leonhard Euler, 1744 ; Alfred Cornu, 1874, pour la lumière.",
+  "fiche": "galerie-clothoide",
+  "alt": "Une courbe en S retourné dont chaque bout s’enroule en spirale, blanche, suivie de copies grises qui s’effacent, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z(s)=\\int_0^s\\e^{\\,\\ii\\pi t^2/2}\\,\\dd t"
+   ],
+   "texte": "$s$ de $-7$ à $7$, pas $\\frac7{6000}$, méthode du point milieu. Copie $j$, de 0 à 15, $u=\\frac j{15}$ : tournée de $0{,}5\\,(1-u)$ radian, réduite à $0{,}82+0{,}18\\,u$ ; clarté, opacité et largeur croissent avec $u$. Palette du noir au blanc par le gris bleu."
+  }
+ },
+ {
+  "id": "cellules-de-voronoi",
+  "theme": "Mathématiques",
+  "titre": "Cellules de Voronoï",
+  "texte": "Des germes au hasard ; à chacun, tous les points plus proches de lui que des autres. Les frontières sont des morceaux de médiatrices. La robe des girafes et la boue qui sèche dessinent des partages voisins ; en météorologie, on attribue ainsi à chaque station sa part de territoire.",
+  "conditions": "140 germes, deux fois ramenés au centre de leur cellule pour les égaliser. Cellules un peu réduites, coins arrondis. Teinte au hasard. Gueorgui Voronoï, 1908 ; égalisation : Stuart Lloyd, 1957.",
+  "fiche": "plan-distance-milieu",
+  "alt": "Un pavage de cellules irrégulières aux coins arrondis, du vert sombre au crème, séparées par des joints noirs.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "V_i=\\left\\{x:\\ \\abs{x-s_i}\\leq\\abs{x-s_j}\\ \\text{ pour tout }j\\right\\}"
+   ],
+   "texte": "Carré de côté 1 ; germes reflétés par les quatre bords. Deux fois : $s_i$ remplacé par le centre de gravité de $V_i$. Dessin : $V_i$ réduite à 88 % autour de ce centre, coins remplacés par des arcs de parabole sur 17,5 % de chaque côté. Clarté au hasard, de $0{,}32$ à $0{,}94$, palette du noir au crème par le vert."
+  }
+ },
+ {
+  "id": "poussiere-limite",
+  "theme": "Mathématiques",
+  "titre": "Poussière d’un ensemble limite",
+  "texte": "Deux gestes : un demi-tour autour du centre ; un tiers de tour qui laisse fixes deux autres points, sur un plan complété d’un point à l’infini. Un seul point, déplacé par l’un et l’autre dans tous les ordres, tombe sur cette poussière. Chaque amas est fait de deux plus petits, tournés.",
+  "conditions": "12 millions de points. Couleur : les derniers gestes faits, donc l’amas où tombe le point. Le groupe de ces gestes est dit kleinéen, nom donné par Henri Poincaré.",
+  "fiche": "holomorphe-homographie",
+  "alt": "Des amas de poussière en forme de feuilles découpées, bleus, turquoise, verts et jaunes, en colonne sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z\\mapsto-z",
+    "\\frac{w-1}{w-q}=\\e^{\\pm2\\ii\\pi/3}\\,\\frac{z-1}{z-q}"
+   ],
+   "texte": "$q=-0{,}362+0{,}35\\,\\ii$. À chaque pas : $z\\mapsto-w$, signe tiré au sort, et $t\\mapsto1-0{,}62\\,t-0{,}38\\,j$, $j=0$ pour $+$, $1$ pour $-$. On marque au hasard $-w$, teinte $t$, ou $w$, teinte $1-t$. Premiers pas écartés. Clarté : $0{,}34+0{,}66$ fois la teinte moyenne du pixel ; palette bleu, turquoise, vert, jaune. Cadre : carré centré, qui coupe les points les plus lointains."
+  }
+ },
+ {
+  "id": "courbe-de-gosper",
+  "theme": "Mathématiques",
+  "titre": "Courbe de Gosper",
+  "texte": "Une seule ligne, qui ne se croise jamais. Chaque trait est remplacé par sept traits, et l’on recommence. À la limite, elle remplit une île au bord fractal, et sept copies de cette île en refont une plus grande.",
+  "conditions": "Quatre étapes : 2 401 traits égaux, tous dirigés selon les côtés d’un triangle équilatéral. Couleur : chemin parcouru, qui va et vient du violet au crème. Bill Gosper, vers 1973.",
+  "fiche": "arc-abscisse-curviligne",
+  "alt": "Une ligne épaisse et anguleuse qui remplit une île à six lobes, par plages violettes, roses et crème, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}A&\\to A-B--B+A++AA+B-\\\\ B&\\to{+A-BB--B-A++A+B}\\end{aligned}"
+   ],
+   "texte": "Départ : $A$ ; quatre remplacements. $A$ et $B$ : un trait de longueur 1 ; $+$, $-$ : tourner de $60^\\circ$, de $-60^\\circ$. Trait large de $0{,}5$. Clarté de $0{,}28$ à $0{,}96$, en triangle, trois allers-retours et demi du début à la fin. Palette du noir au crème par le violet et le rose."
+  }
+ },
+ {
+  "id": "fougere-de-barnsley",
+  "theme": "Mathématiques",
+  "titre": "Fougère de Barnsley",
+  "texte": "Un point saute au hasard, des millions de fois, selon quatre règles : la tige, une fronde à gauche, une à droite, et tout le reste, un peu plus petit. Il dessine toujours la même fougère. Chaque fronde ressemble à la fougère entière.",
+  "conditions": "20 millions de points. Quatre applications affines, tirées avec les probabilités 1, 85, 7 et 7 %. Clarté : nombre de passages, échelle logarithmique ; plus vive dans les frondes de droite. Michael Barnsley, 1988.",
+  "fiche": "application-lineaire-matrice-operations",
+  "alt": "Une fougère verte aux frondes finement découpées, la pointe courbée vers la droite, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}(x,y)&\\mapsto(0,\\ 0{,}16y)\\\\ &\\mapsto(0{,}85x+0{,}04y,\\ -0{,}04x+0{,}85y+1{,}6)\\\\ &\\mapsto(0{,}2x-0{,}26y,\\ 0{,}23x+0{,}22y+1{,}6)\\\\ &\\mapsto(-0{,}15x+0{,}28y,\\ 0{,}26x+0{,}24y+0{,}44)\\end{aligned}"
+   ],
+   "texte": "Probabilités, dans l’ordre : $0{,}01$, $0{,}85$, $0{,}07$, $0{,}07$. Départ : l’origine. Teinte du point : $0{,}35$, inchangée, $0{,}72$, $0{,}95$ selon la règle tirée. Clarté : $\\ln(1+n)$, $n$ : passages par pixel, fois $0{,}35+0{,}65$ teinte moyenne. Palette du noir au crème par le vert."
+  }
+ },
+ {
+  "id": "courbe-du-dragon",
+  "theme": "Mathématiques",
+  "titre": "Courbe du dragon",
+  "texte": "Pliez une bande de papier en deux, douze fois, toujours dans le même sens ; rouvrez chaque pli à angle droit. La ligne se touche aux coins, sans jamais se croiser. Deux dragons, l’un tourné de 90°, font le dragon suivant.",
+  "conditions": "4 096 traits. Coins arrondis, pour suivre la ligne. Couleur : chemin parcouru, du violet sombre au crème. John Heighway, 1966.",
+  "fiche": "",
+  "alt": "Une ligne sinueuse qui forme des îlots accrochés les uns aux autres, violette à droite, puis rouge, orangée et crème à gauche, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "D_{n+1}=D_n\\ \\mathrm D\\ \\overline{D_n}",
+    "\\text{virage }i=2^a(2b+1):\\ \\begin{cases}+90^\\circ&\\text{si }b\\text{ est pair}\\\\-90^\\circ&\\text{si }b\\text{ est impair}\\end{cases}"
+   ],
+   "texte": "$D_n$ : suite des virages après $n$ plis ; $\\overline{D_n}$ : la même, lue à l’envers, chaque virage changé de signe ; $\\mathrm D$ : un virage de $+90^\\circ$. $i$ de 1 à 4095. Chaque coin : arc de parabole entre les milieux des deux traits voisins. Trait large de $0{,}42$. Clarté de $0{,}3$ à $0{,}98$ avec $i$, palette du noir au crème par le violet, le rouge et l’orangé."
+  }
+ },
+ {
+  "id": "flocon-de-koch",
+  "theme": "Mathématiques",
+  "titre": "Flocon de Koch",
+  "texte": "Un bord infini autour d’une aire finie : à chaque étape, la longueur est multipliée par 4/3, mais l’aire ne dépasse jamais 8/5 de celle du triangle de départ. Tourné de 30° et réduit d’un facteur √3, le flocon se loge juste dans lui-même : en voici neuf, emboîtés.",
+  "conditions": "Cinq étapes depuis un triangle équilatéral : 3 072 côtés. Flocons pleins, bleu clair et bleu nuit en alternance, bord blanc. Helge von Koch, 1904, pour la courbe.",
+  "fiche": "technique-fonctions-serie-geometrique",
+  "alt": "Un flocon à six pointes au bord découpé, bleu, qui en contient un autre plus petit, et ainsi de suite jusqu’au centre, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\text{longueur}=3\\left(\\tfrac43\\right)^n",
+    "\\text{aire}\\to\\tfrac85\\,A_0"
+   ],
+   "texte": "Chaque côté devient quatre côtés trois fois plus courts, les deux du milieu en pointe de $60^\\circ$ vers l’extérieur ; $n=5$. Flocon $k$, de 0 à 8 : tourné de $30k$ degrés, multiplié par $3^{-k/2}$. Clarté : $0{,}5+0{,}047\\,k$ si $k$ est pair, $0{,}16+0{,}02\\,k$ sinon. Palette du noir au blanc par le bleu et le turquoise."
+  }
+ },
+ {
+  "id": "arbre-de-pythagore",
+  "theme": "Mathématiques",
+  "titre": "Arbre de Pythagore",
+  "texte": "Sur chaque carré, un triangle rectangle ; sur ses deux petits côtés, deux carrés. D’après le théorème de Pythagore, leurs aires s’ajoutent pour redonner celle du grand : chaque étage a donc la même aire en tout. En haut, les branches se recouvrent.",
+  "conditions": "Treize étages, 8 191 carrés. Un angle du triangle : 40°. Couleur : l’étage, du vert sombre au crème. Albert Bosman, 1942.",
+  "fiche": "",
+  "alt": "Un arbre fait de carrés de plus en plus petits, vert sombre au tronc, crème aux bouts des branches enroulées, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "c^2=(c\\cos40^\\circ)^2+(c\\sin40^\\circ)^2"
+   ],
+   "texte": "Départ : un carré de côté 1. Sur le côté opposé à la base, un triangle rectangle d’hypoténuse $c$ ; à gauche, côté $c\\cos40^\\circ$, à droite $c\\sin40^\\circ$. Douze fois. Clarté : $0{,}3+0{,}055\\,d$, $d$ : étage, de 0 à 12. Contour presque noir. Palette du noir au crème par le vert."
+  }
+ },
+ {
+  "id": "triangle-de-pascal",
+  "theme": "Mathématiques",
+  "titre": "Triangle de Pascal, modulo 7",
+  "texte": "Le triangle de Pascal, chaque nombre remplacé par son reste dans la division par 7. Les multiples de 7 restent noirs : ils dessinent des triangles vides, de plus en plus grands. Avec 2 au lieu de 7, on trouve le triangle de Sierpiński.",
+  "conditions": "112 lignes, une case par nombre. Couleur : le reste, de 1, violet, à 6, crème.",
+  "fiche": "denombrement-triangle-pascal",
+  "alt": "Un grand triangle fait de petits triangles violets, roses et crème, séparés par des triangles noirs, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\binom nk\\equiv\\binom{n-1}{k-1}+\\binom{n-1}k\\pmod7"
+   ],
+   "texte": "$n$ de 0 à 111. Case hexagonale centrée en $\\left(k-\\frac n2\\,;-\\frac{\\sqrt3}2\\,n\\right)$. Reste $v$ : clarté $0{,}25+0{,}12\\,v$ ; rien si $v=0$. Palette du noir au crème par le violet et le rose."
+  }
+ },
+ {
+  "id": "attracteur-de-rossler",
+  "theme": "Mathématiques",
+  "titre": "Attracteur de Rössler",
+  "texte": "Trois équations, un seul produit de deux inconnues : un des systèmes chaotiques les plus simples. Le point tourne à plat, s’écarte du centre, saute, puis retombe : la nappe se replie sur elle-même, comme une pâte. Deux départs voisins finissent par se séparer.",
+  "conditions": "$a=0{,}2$, $b=0{,}2$, $c=5{,}7$, les valeurs d’Otto Rössler, 1976. Durée : 260 unités de temps. Couleur : vitesse du point, du rouge au crème.",
+  "fiche": "nonlineaire-exposant-lyapounov",
+  "alt": "Un anneau de fils rouges couché à plat, d’où monte une boucle orangée et crème, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\dot x&=-y-z\\\\ \\dot y&=x+a\\,y\\\\ \\dot z&=b+z\\,(x-c)\\end{aligned}"
+   ],
+   "texte": "Départ près de $(1\\,;1\\,;0)$. Runge-Kutta 4, pas $0{,}02$ ; 8000 pas écartés, 13000 gardés, un point sur deux. $z$ vers le haut, image en miroir. Fil de rayon $0{,}075$, éclairé. Clarté : $0{,}36+0{,}62\\sqrt{v/v_{\\max}}$, $v$ : vitesse. Palette du noir au crème par le violet, le rouge et l’orangé."
+  }
+ },
+ {
+  "id": "bras-de-galaxie",
+  "theme": "Mathématiques",
+  "titre": "Les bras d’une galaxie",
+  "texte": "Chaque étoile suit son ovale, un peu tourné par rapport au précédent. Là où les ovales se serrent, deux bras apparaissent. Rien ne les attache : les étoiles y entrent et en sortent, comme les voitures dans un bouchon. C’est une onde de densité.",
+  "conditions": "Près de 48 millions d’étoiles. Deux bras, inclinés de 17° sur le cercle ; rayon variant de 11 % de part et d’autre de sa moyenne ; disque penché de 38°. Le cœur rond est ajouté. D’après Bertil Lindblad, vers 1960, et Agris Kalnajs, 1973.",
+  "fiche": "point-orbite-elliptique",
+  "alt": "Une galaxie spirale à deux bras, cœur crème, bras roses et violets qui s’effacent, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}r&=a\\,(1-e\\cos\\psi)\\\\ \\varphi&=\\varphi_0+\\sqrt2\\,e\\sin\\psi\\\\ \\psi&=m\\,(\\varphi_0-\\cotan p\\,\\ln a)\\end{aligned}"
+   ],
+   "texte": "$m=2$, $p=17^\\circ$, $e=0{,}11$. $\\varphi_0$ uniforme ; $a$ réparti pour une densité en $\\e^{-a/0{,}21}$, jusqu’à $1{,}35$. En plus, un point pour neuf étoiles dans une boule centrale. Ordonnée multipliée par $\\cos38^\\circ$, puis tout tourné de $0{,}5$ radian. Clarté : logarithme du nombre par pixel, puissance $1{,}6$, plus faible loin du centre. Palette du noir au crème par le violet et le rose."
+  }
+ },
+ {
+  "id": "chambre-a-bulles",
+  "theme": "Mathématiques",
+  "titre": "Chambre à bulles",
+  "texte": "Une simulation : chaque particule chargée laisse un fil de bulles dans l’hydrogène liquide. Un aimant courbe les trajectoires ; moins la particule a d’élan, plus le cercle est petit. Les électrons perdent leur énergie en route et finissent en spirale.",
+  "conditions": "Champ de 1,6 T, cadre de 1,08 m sur 1 m. Des kaons de 4 GeV/c arrivent de gauche. Deux spirales opposées nées d’un même point : un rayon gamma changé en électron et positon. La chambre : Donald Glaser, 1952.",
+  "fiche": "particule-chargee-cyclotron",
+  "alt": "De longues traces bleues presque droites, traversées de spirales fines turquoise et blanches, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "r=\\frac p{qB}",
+    "-\\frac{\\dd E}{\\dd s}=\\frac\\kappa{\\beta^2},\\qquad\\beta=\\frac{pc}E"
+   ],
+   "texte": "$\\kappa=0{,}29$ MeV/cm ; pas : 3 mm ou $\\frac r{20}$, le plus petit, réduit encore en fin de course. Bulles au hasard, en nombre proportionnel à $\\frac1{\\beta^2}$, plafonné. Électrons arrachés : 4 à 66 MeV ; photons : 25 MeV plus une loi exponentielle de moyenne 60 MeV. Kaon arrêté par un choc : 4 à 8 traces. Clarté : $1{,}04-0{,}15\\log_{10}p$, $p$ en MeV/$c$, au plus 1. Palette du noir au blanc par le bleu et le turquoise."
+  }
+ },
+ {
+  "id": "toile-cosmique",
+  "theme": "Mathématiques",
+  "titre": "Toile cosmique",
+  "texte": "La matière, presque uniforme au début, garde la direction de sa première poussée. Là où les voisins se rattrapent, la densité s’envole : des filaments, puis des nœuds, et des vides entre eux. Les galaxies s’allument le long de ce filet.",
+  "conditions": "Approximation de Iakov Zeldovitch, 1970, ici en deux dimensions : chaque grain va tout droit. 64 millions de grains, poussées au hasard. Clarté : leur nombre par pixel, échelle logarithmique.",
+  "fiche": "variables-jacobienne",
+  "alt": "Un filet de filaments violets, les plus denses orangés, crème aux nœuds, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv x=\\vv q-D\\,\\grad\\Phi(\\vv q)",
+    "\\rho=\\frac{\\bar\\rho}{\\abs{\\det\\left(\\delta_{ij}-D\\,\\partial_i\\partial_j\\Phi\\right)}}"
+   ],
+   "texte": "$D=1{,}2$. $\\Phi$ : somme d’ondes de phases au hasard, jusqu’à 60 par côté du carré périodique, 1,3 fois la hauteur de l’image ; $\\lap\\Phi$ : écart-type 1, spectre en $k^{-1}\\,\\e^{-2k^2/551}$, $k$ : ondes par côté. Grille 512 × 512, périodique, interpolée. Grains presque réguliers, chacun partagé entre quatre pixels. Clarté : logarithme du nombre, puissance $2{,}2$. Palette du noir au crème par le violet, le rouge et l’orangé."
+  }
+ },
+ {
+  "id": "nervures-d-une-feuille",
+  "theme": "Mathématiques",
+  "titre": "Nervures d’une feuille",
+  "texte": "Dans la feuille qui grandit, des points appellent ; chaque nervure avance vers ceux qui l’appellent, et un point atteint se tait. Les nervures maîtresses viennent d’abord, les plus fines en dernier. Celles-ci se rejoignent en boucles : l’eau contourne une blessure.",
+  "conditions": "Modèle d’Adam Runions, Przemyslaw Prusinkiewicz et leurs collègues, 2005. Grosseur : le cube d’un rayon est la somme des cubes de ses branches, loi de Cecil Murray, 1926.",
+  "fiche": "fluides-poiseuille",
+  "alt": "Une feuille à cinq lobes, vert sombre, parcourue de nervures claires de plus en plus fines, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "v'=v+D\\,\\frac{\\vv n}{\\norme{\\vv n}},\\qquad\\vv n=\\sum_{s\\to v}\\frac{\\vv{vs}}{\\norme{\\vv{vs}}}",
+    "r^3=r_1^3+r_2^3"
+   ],
+   "texte": "$D=0{,}006$, feuille de longueur 1. Chaque appel $s$ tire le nœud $v$ le plus proche. D’abord pendant la croissance, appels écartés de $0{,}075$, éteints à moins de $0{,}02$ ; puis écart $d$ de $0{,}06$, multiplié par $0{,}72$ jusqu’à $0{,}012$, appels éteints à moins de $0{,}6\\,d$. Enfin, chaque bout libre rejoint la nervure voisine devant lui. Clarté : logarithme du nombre de bouts servis. Palette du noir au crème par le vert."
+  }
+ },
+ {
+  "id": "chemins-du-blob",
+  "theme": "Mathématiques",
+  "titre": "Les chemins du blob",
+  "texte": "Des milliers de grains : chacun flaire la trace des autres, tourne vers elle, avance et laisse la sienne. Personne ne dessine la carte, et pourtant des veines se forment. C’est un modèle du blob, cellule géante sans cerveau, capable de trouver le plus court chemin d’un labyrinthe.",
+  "conditions": "56 549 grains dans une boîte ronde, après 150 pas. Clarté : trace présente et passée. Jeff Jones, 2010, d’après Physarum polycephalum.",
+  "fiche": "edp-turing",
+  "alt": "Un réseau de veines dorées qui se rejoignent dans un disque, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\theta&\\leftarrow\\theta\\pm\\beta\\ \\text{ vers une trace plus forte}\\\\ T&\\leftarrow0{,}9\\,\\langle T+n\\rangle_{3\\times3}\\end{aligned}"
+   ],
+   "texte": "Grille 600 × 600. Trace $T$ lue à 9 cases : devant, à $+14^\\circ$, à $-14^\\circ$ ; si celle de devant n’est pas la plus forte, tourner de $\\beta=12^\\circ$, d’un côté tiré au sort quand les deux la dépassent. Avancer d’une case, si elle porte moins de 8 grains ; sinon, cap au hasard. $n$ : grains arrivés dans la case. $\\langle\\ \\rangle$ : moyenne des neuf cases. Palette du noir au crème par l’or."
+  }
+ },
+ {
+  "id": "rivieres-d-une-ile",
+  "theme": "Mathématiques",
+  "titre": "Les rivières d’une île",
+  "texte": "Une île se soulève ; la pluie la creuse. Plus il passe d’eau, plus le lit s’enfonce, et plus il attire d’eau. De cette seule boucle naissent les rivières, leurs affluents et les crêtes qui les séparent.",
+  "conditions": "Largeur du trait : racine carrée du débit, mesuré par la surface drainée. Une teinte par bassin, tirée au hasard. Alan Howard, 1994 ; méthode de Jean Braun et Sean Willett, 2013.",
+  "fiche": "",
+  "alt": "Une île sans contour, dessinée par ses seules rivières ramifiées, bleues, turquoise et blanches, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\partial h}{\\partial t}=U-K\\,A^m\\,\\norme{\\grad h}",
+    "\\text{largeur}\\propto\\sqrt A"
+   ],
+   "texte": "Grille de 330 × 330 points décalés au hasard, $U=K=1$, $m=0{,}4$. $A$ : surface drainée en amont. Chaque point coule vers celui de ses huit voisins où la pente est la plus forte, creux comblés. 60 pas implicites, de plus en plus longs, de la mer vers les crêtes. Rivage : cercle déformé par neuf ondes. Tracé dès 6 cases drainées. Palette du noir au blanc par le bleu et le turquoise."
+  }
+ },
+ {
+  "id": "nuages-qui-s-enroulent",
+  "theme": "Mathématiques",
+  "titre": "Des nuages qui s’enroulent",
+  "texte": "Une couche d’air glisse sur une autre. La moindre ride grandit et s’enroule ; puis les deux rouleaux tournent l’un autour de l’autre. C’est l’instabilité de Kelvin et Helmholtz, visible dans les nuages, dans la mer et sur Jupiter.",
+  "conditions": "36 couches, une sur deux dessinée. Couleur : leur hauteur de départ, claires en haut, violettes en bas. Méthode de Robert Krasny, 1986.",
+  "fiche": "fluides-instabilites",
+  "alt": "Des bandes violettes, rouges, orangées et crème, qui s’enroulent en deux spirales au centre, séparées par du noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dd}{\\dd t}(x_j-\\ii y_j)=-\\frac1{2N}\\sum_{k=1}^N\\frac{\\sh Y+\\ii\\sin X}{\\ch Y-\\cos X+\\delta^2}",
+    "X=2\\pi(x_j-x_k),\\quad Y=2\\pi(y_j-y_k)"
+   ],
+   "texte": "$N=240$ tourbillons, $\\delta=0{,}25$ ; temps de $0$ à $3{,}5$, 47 pas, Runge-Kutta 4. Départ : nappe plate, plus deux ondes d’amplitude $0{,}007$, une et deux par largeur. 37 lignes entre couches, à hauteurs régulières de $-0{,}5$ à $0{,}5$, portées par le même écoulement, points ajoutés où elles s’étirent. Clarté : $0{,}2$ en bas, $1$ en haut. Palette du noir au crème par le violet, le rouge et l’orangé."
+  }
+ },
+ {
+  "id": "empreinte-digitale",
+  "theme": "Mathématiques",
+  "titre": "Comment naît une empreinte",
+  "texte": "Les crêtes des doigts se forment avant la naissance. Elles avancent par vagues depuis trois endroits : le milieu de la pulpe, l’ongle et le pli. Leur ordre d’arrivée décide : arche, boucle ou, ici, tourbillon. Le hasard place les fourches et les fins de ligne.",
+  "conditions": "Équation de Jack Swift et Pierre Hohenberg, 1977 ; les trois vagues : James Glover, Denis Headon et leurs collègues, 2023. Plus la crête est arrivée tôt, plus elle est claire.",
+  "fiche": "edp-turing",
+  "alt": "Une empreinte de doigt en tourbillon, crêtes cuivrées, plus claires au centre, en haut et en bas, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\partial_tu=\\varepsilon(x,t)\\,u-(1+\\lap)^2u-u^3+f(x)"
+   ],
+   "texte": "$\\varepsilon=\\frac12$ où une vague est passée, $-\\frac12$ ailleurs ; vagues : $2{,}4$ cases par unité de temps. Une crête et son creux : 7 cases, soit $2\\pi$. $f$, seulement derrière la vague : premières crêtes et un peu de hasard. Grille 256 × 256, 221 pas de $0{,}4$, terme $(1+\\lap)^2u$ implicite, par Fourier. Dessin sur 1024 × 1024 points, par les mêmes ondes. Palette du noir au crème par le cuivre."
+  }
+ },
+ {
+  "id": "lignes-de-champ-electrique",
+  "theme": "Mathématiques",
+  "titre": "Lignes d’un champ électrique",
+  "texte": "Cinq charges dans un plan : deux positives, trois négatives. Les lignes de champ partent des premières et arrivent sur les autres ; les plus sombres viennent de loin. Elles ne se coupent pas : en un point, le champ n’a qu’une direction. Michael Faraday pensait ainsi, sans équation.",
+  "conditions": "28 lignes partent de chaque charge positive, point clair ; les négatives sont des anneaux. Champ à deux dimensions, en $1/r$, celui de fils chargés vus en bout.",
+  "fiche": "electrostatique-champ-potentiel",
+  "alt": "Des courbes fines, beige doré et rouge brique, qui relient cinq points, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv E(\\vv r)=\\sum_jq_j\\,\\frac{\\vv r-\\vv r_j}{\\norme{\\vv r-\\vv r_j}^2}"
+   ],
+   "texte": "$q_j=\\pm1$, positions au hasard, écartées de $0{,}67$ au moins ; cadre haut de $3{,}2$. Départs à $0{,}012$ de chaque charge, angles égaux ; point milieu, pas $0{,}012$, vers l’aval depuis $+$, vers l’amont depuis $-$. Une ligne remontée jusqu’à une charge $+$ n’est pas redessinée. Clarté : $0{,}88$ depuis $+$, $0{,}6$ depuis $-$. Palette du noir au crème par le violet, le rouge et l’orangé."
+  }
+ },
+ {
+  "id": "deux-galaxies-se-croisent",
+  "theme": "Mathématiques",
+  "titre": "Deux galaxies se croisent",
+  "texte": "Deux galaxies se frôlent. Chaque étoile ne sent que l’attraction des deux cœurs, jamais celle des autres étoiles. Cela suffit : les marées étirent des ponts et de longues queues, comme on en voit dans le ciel.",
+  "conditions": "180 000 étoiles. Masses 1 et 0,8 ; second disque penché de 35°. Image prise après le passage au plus près. D’après Alar et Juri Toomre, 1972.",
+  "fiche": "point-marees",
+  "alt": "Deux spirales roses au cœur clair, reliées par un pont d’étoiles, avec de longs bras violets, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ddot{\\vv r}=-\\sum_{i=1,2}\\frac{GM_i\\,(\\vv r-\\vv R_i)}{\\left(\\norme{\\vv r-\\vv R_i}^2+\\varepsilon^2\\right)^{3/2}}"
+   ],
+   "texte": "$GM_1=1$, $GM_2=0{,}8$, $\\varepsilon=0{,}2$. Cœurs sur une parabole, au plus près à $2{,}4$ ; de $t=-7$ à $t=11$, saute-mouton, pas $0{,}02$. Au départ : 108 000 et 72 000 étoiles, disques uniformes de rayons $2{,}5$ et $2{,}24$, vides en deçà de $0{,}35$ et $0{,}32$, orbites circulaires. Clarté : logarithme du nombre par pixel, puissance $0{,}4$ ; premier disque plus clair ; halo ajouté aux cœurs. Palette du noir au crème par le violet et le rose."
+  }
+ },
+ {
+  "id": "modele-d-ising",
+  "theme": "Mathématiques",
+  "titre": "Des aimants qui hésitent",
+  "texte": "Chaque grain est un petit aimant, vers le haut ou vers le bas. Il veut pointer comme ses quatre voisins ; la chaleur l’en détourne. À une température précise, il y a des îles de toutes les tailles : c’est le point critique, où l’aimantation disparaît.",
+  "conditions": "512 × 512 grains, à $2{,}27\\,J/k$, la température critique à un millième près ; $J$ : énergie d’un couple de voisins. Départ au hasard, 900 tours. Clair : vers le haut. Wilhelm Lenz, 1920 ; Ernst Ising, 1925. Température critique : Hendrik Kramers et Gregory Wannier, 1941 ; solution exacte : Lars Onsager, 1944.",
+  "fiche": "stat-ising",
+  "alt": "Des taches blanches et noires de toutes les tailles, aux bords déchiquetés, semées de points.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E=-J\\sum_{\\langle ij\\rangle}s_is_j",
+    "P(s_i\\to-s_i)=\\min\\left(1,\\ \\e^{-\\Delta E/kT}\\right)",
+    "\\frac{kT_c}J=\\frac2{\\ln(1+\\sqrt2)}\\simeq2{,}269"
+   ],
+   "texte": "$s_i=\\pm1$, grille périodique. Un tour : les cases noires d’un damier, puis les blanches. Clarté : $0{,}5+0{,}46\\,m$, $m$ : moyenne récente de $s_i$, $m\\leftarrow m+0{,}52\\,(s_i-m)$ à chaque demi-tour. Palette du noir au blanc par le gris bleu."
+  }
+ },
+ {
+  "id": "electron-et-deux-fentes",
+  "theme": "Mathématiques",
+  "titre": "Un électron, deux fentes",
+  "texte": "Un seul électron est envoyé vers un mur percé de deux fentes. L’onde passe par les deux et interfère avec elle-même : à droite, les endroits où l’on peut le trouver s’ouvrent en éventail. À gauche, les rayures viennent de l’onde renvoyée par le mur.",
+  "conditions": "Pose longue : probabilités ajoutées au cours du temps. À droite du mur, multipliées par 4,8. D’un centre de fente à l’autre : 3,7 longueurs d’onde ; largeur de chacune : 1,1. Erwin Schrödinger, 1926 ; expérience de Claus Jönsson, 1961.",
+  "fiche": "quantique-young-particules",
+  "alt": "Une large tache claire et rayée, bordée de bleu, contre un mur mince ; de l’autre côté, sept rayons turquoise séparés par du noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\hbar\\,\\partial_t\\psi=-\\frac{\\hbar^2}{2m}\\lap\\psi+V\\psi"
+   ],
+   "texte": "$\\hbar=m=1$ ; grille 512 × 512, maille 1 ; parties réelle et imaginaire en alternance, 2350 demi-pas de $0{,}225$. Départ : paquet gaussien, écarts-types 34 et 70, vecteur d’onde $0{,}78$, $\\abs\\psi=1$ au centre. Mur de 6 mailles, où $\\psi=0$ ; fentes larges de 9, écartées de 30. Bords absorbants. $I=0{,}011\\sum\\abs\\psi^2$, un terme tous les deux demi-pas ; à droite du mur, $4{,}8$ fois plus. Clarté : $0{,}97\\,(1-\\e^{-I})^{0{,}6}$. Palette du noir au blanc par le bleu et le turquoise."
+  }
+ },
+ {
+  "id": "cristal-de-neige",
+  "theme": "Mathématiques",
+  "titre": "Cristal de neige",
+  "texte": "La vapeur ne gèle qu’au contact de la glace. Une pointe qui dépasse en reçoit davantage, donc pousse plus vite : les branches naissent de là. Il y en a six, parce que l’eau cristallise en hexagones.",
+  "conditions": "Automate cellulaire sur un réseau hexagonal, Clifford Reiter, 2005. Un douzième est calculé, le reste vient par symétrie. Relief éclairé de côté.",
+  "fiche": "diffusion-fick",
+  "alt": "Une étoile de neige à six branches longues et barbelées, bleu pâle, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}u&=\\begin{cases}0&\\text{glace, ou à son contact}\\\\ s&\\text{ailleurs}\\end{cases}\\\\ s&\\leftarrow u+\\tfrac\\alpha2\\left(\\langle u\\rangle-u\\right)+\\begin{cases}s+\\gamma&\\text{glace, ou à son contact}\\\\ 0&\\text{ailleurs}\\end{cases}\\end{aligned}"
+   ],
+   "texte": "Glace : $s\\geq1$ ; $\\langle u\\rangle$ : moyenne des six voisins ; $\\alpha=1{,}6$, $\\gamma=0{,}001$. Départ : $s=1$ au centre, $0{,}4$ ailleurs. Hexagone de 260 cases de rayon ; arrêt quand la glace atteint 241 cases. Clarté : $s$ et sa pente. Palette du noir au blanc par le bleu et le turquoise."
+  }
+ },
+ {
+  "id": "corail-du-hasard",
+  "theme": "Mathématiques",
+  "titre": "Corail du hasard",
+  "texte": "Un grain erre au hasard jusqu’à toucher les autres, et se colle. Les pointes captent presque tout, les creux presque rien : d’où ces branches. Le cuivre qui se dépose dans un bain pousse parfois ainsi. Dans un disque, le nombre de grains croît comme le rayon à la puissance 1,71.",
+  "conditions": "9 000 grains, lâchés un à un autour de l’amas. Couleur : ordre d’arrivée, en six vagues. Thomas Witten et Leonard Sander, 1981.",
+  "fiche": "diffusion-marche-au-hasard",
+  "alt": "Un amas ramifié comme un corail, brun, cuivre et crème, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv r\\leftarrow\\vv r+\\ell\\,(\\cos\\theta,\\ \\sin\\theta)",
+    "N(r)\\propto r^D,\\qquad D\\simeq1{,}71"
+   ],
+   "texte": "$\\theta$ uniforme ; $\\ell=0{,}8$ près de l’amas, plus long dans le vide. Départ sur un cercle, 6 au-delà du grain le plus lointain ; retour à ce cercle si le grain s’égare. À moins de 1 d’un grain collé : ramené à 1, et collé. Grain dessiné : disque de rayon $0{,}73$. Clarté : $0{,}75-0{,}25\\cos(12\\pi t)$, $t$ : rang d’arrivée sur 9000. Palette du noir au crème par le cuivre."
+  }
+ },
+ {
+  "id": "tas-de-sable",
+  "theme": "Mathématiques",
+  "titre": "Tas de sable",
+  "texte": "On verse 16 384 grains sur une seule case. Dès qu’une case en porte quatre, elle s’écroule : un grain à chacune de ses quatre voisines. On attend que tout se calme. De cette règle sort un tapis que personne n’attendait ; l’ordre des écroulements n’y change rien.",
+  "conditions": "Couleur : grains restés sur la case, de 0, noir, à 3, crème. Per Bak, Chao Tang et Kurt Wiesenfeld, 1987 ; Deepak Dhar, 1990.",
+  "fiche": "",
+  "alt": "Un disque de petits carrés noirs, bruns, cuivre et crème, en motifs symétriques comme un tapis, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_i\\geq4:\\quad z_i\\to z_i-4,\\quad z_j\\to z_j+1\\ \\text{ pour les quatre voisines}"
+   ],
+   "texte": "Départ : $2^{14}$ grains sur la case centrale, 0 ailleurs. File d’attente : chaque case qui porte $z\\geq4$ grains en donne $\\lfloor z/4\\rfloor$ à chaque voisine, jusqu’au calme. Clarté : $0{,}04$, $0{,}38$, $0{,}68$, $0{,}97$ pour 0, 1, 2, 3 grains. Palette du noir au crème par le brun et le cuivre."
+  }
+ },
+ {
+  "id": "automate-regle-30",
+  "theme": "Mathématiques",
+  "titre": "Une ligne, une règle",
+  "texte": "Une ligne de cases, une seule allumée. Chaque case regarde ses deux voisines et elle-même, puis décide : c’est la ligne suivante, écrite dessous. La règle est fixe, et pourtant le milieu a l’air tiré au sort : un logiciel de calcul s’en est servi pour produire du hasard.",
+  "conditions": "Règle 30 : la case s’allume si sa voisine de gauche diffère de « elle-même ou sa voisine de droite ». 120 lignes. Nuances : depuis quand la case n’a pas changé. Stephen Wolfram, 1983.",
+  "fiche": "logique-table-verite",
+  "alt": "Un triangle de cases claires et violettes, régulier au bord gauche, désordonné au milieu, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "s_i^{t+1}=s_{i-1}^t\\oplus\\left(s_i^t\\lor s_{i+1}^t\\right)"
+   ],
+   "texte": "$\\oplus$ : ou exclusif ; $\\lor$ : ou. 120 lignes, 148 cases montrées. $a$ : nombre de lignes depuis le dernier changement. Clarté : $1-0{,}3\\min\\left(1,\\frac a6\\right)$ si allumée ; $0{,}02+0{,}165\\,\\e^{-a/5}$ si éteinte, $0{,}02$ si jamais allumée. Palette du noir au crème par le violet et le rose."
+  }
+ },
+ {
+  "id": "bulle-de-savon",
+  "theme": "Optique",
+  "titre": "Bulle de savon",
+  "texte": "Les deux faces de la pellicule renvoient la lumière ; selon l’épaisseur, les deux reflets s’ajoutent ou s’annulent, couleur par couleur. L’eau descend : en haut, la pellicule devient trop mince pour renvoyer quoi que ce soit, et le noir gagne.",
+  "conditions": "Épaisseur : de 0 en haut à 900 nm en bas, brassée par 22 tourbillons. Indice 1,33. Lumière blanche, vraies couleurs, par la vision normalisée CIE 1931. Isaac Newton, 1704 ; Thomas Young, 1802.",
+  "fiche": "interference-lame-mince",
+  "alt": "Une bulle ronde, noire et grise en haut, puis des bandes de couleurs tordues, jaunes, bleues, vertes et roses, sur fond noir.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I(\\lambda)\\propto\\sin^2\\left(\\frac{2\\pi\\,n\\,h\\cos\\theta}\\lambda\\right)",
+    "(X,Y,Z)=\\int I(\\lambda)\\,(\\bar x,\\bar y,\\bar z)\\,\\dd\\lambda"
+   ],
+   "texte": "$n=1{,}33$ ; $\\sin\\theta=\\frac rn$, $r$ : distance au centre, 1 au bord. $h=900\\,\\left(\\frac{1-y}2\\right)^{1{,}4}$ nm, $y$ : hauteur, de $-1$ à 1, prise après brassage par 22 tourbillons au hasard. 32 longueurs d’onde, de 395 à 705 nm. Vers le bord, reflet renforcé d’après Fresnel, adouci (puissance $0{,}2$)."
+  }
+ },
+ {
+  "id": "carreaux-de-truchet",
+  "theme": "Mathématiques",
+  "titre": "Carreaux de Truchet",
+  "texte": "Un seul carreau : deux quarts de cercle, qui relient les milieux des côtés voisins. On le pose dans un sens ou dans l’autre, à pile ou face. Personne n’a prévu les chemins, et pourtant aucun ne s’arrête : ils se ferment en boucle ou sortent du cadre.",
+  "conditions": "Neuf carreaux en hauteur, sens tiré au sort. Idée de Sébastien Truchet, 1704 ; arcs de Cyril Stanley Smith, 1987.",
+  "fiche": "",
+  "alt": "Des rubans roses à trois filets clairs, qui serpentent et se ferment en cercles, sur fond noir et violet sombre.",
+  "source": {
+   "sorte": "calcul",
+   "credit": "Calcul de Mordicus",
+   "licence": "Apache 2.0",
+   "lien": "",
+   "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\abs{\\norme{\\vv r-\\vv c}-\\tfrac12}\\leq0{,}17"
+   ],
+   "texte": "Carreau de côté 1 ; $\\vv c$ : l’un ou l’autre de deux coins opposés, au plus près du point ; retourné une fois sur deux. Chemin large de $0{,}34$, trois filets clairs : milieu et bords. Entre les chemins, clarté $0{,}12$ au plus. Palette du noir au crème par le violet et le rose."
+  }
+ }
+]

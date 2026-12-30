@@ -40,10 +40,11 @@ SIGNED = {   # negative, positive: same lightness on both sides, black between t
 }
 # Pictures whose subject reaches a corner: only their darkest part has to be black. tests/check-pictures.cjs reads these two lists.
 FULL = """
-    anneaux-fabry-perot-sodium application-standard arbre-du-hasard arc-en-ciel chevrons-de-rabi choc-optique coupleur-de-guides cristal-photonique
+    anneaux-fabry-perot-sodium application-standard arbre-du-hasard arc-en-ciel automate-regle-30 carreaux-de-truchet cellules-de-voronoi chevrons-de-rabi
+    choc-optique coupleur-de-guides cristal-photonique deux-galaxies-se-croisent lignes-de-champ-electrique chambre-a-bulles
     diffraction-dans-le-temps diffraction-discrete diffraction-quasicristal double-prisme-tunnel eventail-de-landau-zener fente-de-fresnel-a-fraunhofer
     figure-conoscopique-aragonite figure-conoscopique-calcite foule-qui-se-synchronise fronce-de-pearcey laser-injecte-regimes
-    motifs-de-turing navire-en-feu papillon-de-hofstadter peigne-de-kerr pendule-double racines-de-polynomes sillage-de-kelvin
+    modele-d-ising motifs-de-turing navire-en-feu nuages-qui-s-enroulent toile-cosmique peigne-de-kerr pendule-double racines-de-polynomes sillage-de-kelvin
     solitons-de-korteweg spirales-de-ginzburg-landau turbulence-a-deux-dimensions zeta-de-riemann
 """.split()
 # Pictures that light covers from edge to edge, with the colours of the experiment itself: no ground at all.

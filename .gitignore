@@ -25,3 +25,4 @@ build/
 *.p12
 *.pyc
 __pycache__/
+sheets/Images/.lock

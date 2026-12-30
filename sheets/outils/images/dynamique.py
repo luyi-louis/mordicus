@@ -682,48 +682,6 @@ void harper_count(int cols, const double *alpha, int rows, const double *e, int 
 """)
 
 
-def gap_numbers(cols, rows, n=4000, most=9, phase=.3):
-    """For the pixels of the left half: the integer t of the gap, N = s + t alpha, or 99 in a band; N is counted, not deduced."""
-    alpha = (np.arange(cols // 2) + .5) / cols + 1.7e-5
-    e = np.linspace(4.15, -4.15, rows + 1)
-    k = np.zeros((cols // 2, rows + 1), np.int32)
-    call("harper_count", cols // 2, alpha, rows + 1, e, n, phase, k)
-    flat = (k[:, :-1] - k[:, 1:]) <= 1
-    frac = (k[:, :-1] + k[:, 1:]) / (2 * n)
-    label = np.full(frac.shape, 99)
-    for t in sorted(range(-most, most + 1), key=abs)[::-1]:
-        miss = frac - t * alpha[:, None]
-        label[flat & (np.abs(miss - np.round(miss)) < 2.2 / n)] = t
-    label[(k[:, :-1] <= 1) | (k[:, 1:] >= n - 1)] = 0
-    # the same integer above and below: what is between is a state of the ends of the chain, not a band
-    i, known = np.arange(rows), label != 99
-    before = np.maximum.accumulate(np.where(known, i, 0), 1)
-    after = np.minimum.accumulate(np.where(known, i, rows - 1)[:, ::-1], 1)[:, ::-1]
-    a, b = np.take_along_axis(label, before, 1), np.take_along_axis(label, after, 1)
-    return np.where(a == b, a, label).T
-
-
-def to_edge(label):
-    """Down each column, distance in pixels to the nearest edge of the gap."""
-    n = len(label)
-    i, new, last = np.arange(n)[:, None], np.ones(label.shape, bool), np.ones(label.shape, bool)
-    new[1:] = last[:-1] = label[1:] != label[:-1]
-    start = np.maximum.accumulate(np.where(new, i, 0), 0)
-    end = np.minimum.accumulate(np.where(last, i, n)[::-1], 0)[::-1]
-    return np.minimum(i - start, end - i) + .5
-
-
-@picture("papillon-de-hofstadter")
-def butterfly():
-    """The gaps, rose for a positive integer, lilac for a negative one: brightest at their edges, darker far from every level."""
-    rows = 2 * 800
-    t = gap_numbers(2 * W, rows)
-    t = np.concatenate([t, np.where(t[:, ::-1] == 99, 99, -t[:, ::-1])], 1)
-    size = np.abs(t)
-    light = (.94 - .05 * (size - 1.)) * (.24 + .76 * np.exp(-to_edge(t) * 8.3 / rows / .22))
-    return halve(style.signed(np.where((size == 99) | (size == 0), 0, np.sign(t) * light)))
-
-
 # ---------------------------------------------------------------- three bodies, and a star in a galaxy
 kernel(r"""
 static void pull(const double *s, double *d) {
@@ -1300,24 +1258,6 @@ def _():
         for u in U:
             psi = u @ psi; total += abs(psi[1]) ** 2
     yield "one point followed for 3000 periods", total / 1.2e6 - swept_levels(1, 1, (3.3, 3.3, 7.1, 7.1), steps=1024)[0, 0], 2e-3
-
-
-@check("papillon-de-hofstadter")
-def _():
-    a, b = gap_numbers(360, 264, n=4000), gap_numbers(360, 264, n=8000)
-    yield "chain twice as long: share of pixels whose gap number changes", np.mean((a != b) & (a != 99) & (b != 99)), 2e-3
-    q, p = 7, 2                                                                 # bands of flux 2/7, by diagonalisation over the zone
-    bands = np.array([np.linalg.eigvalsh(np.diag(2 * np.cos(2 * np.pi * p / q * np.arange(q) + s)) + np.diag(np.ones(q - 1), 1) + np.diag(np.ones(q - 1), -1)
-                      + np.eye(q, k=q - 1) * np.exp(1j * t) + np.eye(q, k=1 - q) * np.exp(-1j * t)) for s in np.linspace(0, 2 * np.pi, 41) for t in np.linspace(0, 2 * np.pi, 41)])
-    bad = 0
-    lab = gap_numbers(1400, 1328, n=8000)[:, 399:401]                           # columns next to 2/7
-    e = np.linspace(4.15, -4.15, 1329); e = (e[1:] + e[:-1]) / 2
-    for r in range(1, q):
-        lo, hi = bands[:, r - 1].max(), bands[:, r].min()
-        t = min((t for t in range(-6, 7) if (r - t * p) % q == 0), key=abs)
-        row = np.argmin(np.abs(e - (lo + hi) / 2))
-        bad += hi - lo > .05 and not (lab[row] == t).all()
-    yield "gaps of flux 2/7 with a wrong number", bad, 0
 
 
 @check("trois-corps-en-huit")

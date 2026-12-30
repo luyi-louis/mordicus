@@ -220,43 +220,6 @@ def laser_switched_on():
 
 
 # ---------------------------------------------------------------- two circles, six spheres, eighty-one flowers
-@picture("couple-de-tusi")
-def tusi():
-    """The ellipses drawn by the points of a diameter of the small circle, from one straight line to the other."""
-    c = sheet(1080, 1080, 2.1); t = np.arange(2400) * 2 * pi / 2400
-    for s in np.linspace(0, 1, 121):
-        c.threads(flat((s * np.cos(t), (1 - s) * np.sin(t))), glow(.32 + .64 * s, "cuivre") * .36, .8, True)
-    a = .95; z = .5 * np.exp(1j * a)
-    c.threads(flat(np.exp(1j * t)), glow(.62, "cuivre") * .8, 1.3, True); c.threads(flat(z + .5 * np.exp(1j * t)), glow(.92, "cuivre") * .8, 1.3, True)
-    ends = np.array([math.cos(a), 1j * math.sin(a)]); c.threads(flat(ends), glow(1, "cuivre"), 1.4); dots(c, np.append(ends, z), glow(1, "cuivre") * 1.6, 5)
-    return c.picture(1.4)
-
-
-def hexlet(p=(.17, .04, .09)):
-    """Centres and radii: six spheres in a ring, the two they surround, the one that holds them. Inversion, from the point p, of
-    seven equal spheres laid between two planes: six around one."""
-    p = np.array(p)
-    def ball(o, r):
-        o = o - p; k = 1 / (o @ o - r * r)
-        return p + k * o, abs(k * r)
-    ring = [ball(np.array([2 * math.cos(pi * k / 3), 2 * math.sin(pi * k / 3), 0]), 1) for k in range(6)]
-    return ring, [(p + [0, 0, .5 / h], abs(.5 / h)) for h in (1 - p[2], -1 - p[2])], ball(np.zeros(3), 1)
-
-
-@picture("collier-de-six-spheres")
-def six_spheres():
-    """Soap bubbles of light: a necklace of six spheres around two, in a ninth, each touching its neighbours."""
-    ring, core, shell = hexlet(); o, big = shell; tilt, turn = .30, -1.3
-    d = np.array([math.sin(tilt) * math.cos(turn), math.sin(tilt) * math.sin(turn), math.cos(tilt)])
-    cam = style.camera(o + d * big * 6.4, o, 18.6, 1080, 1080, up=(0, 1, 0)); c = style.Canvas(cam); k = c.k
-    x, y = np.meshgrid((np.arange(cam.w * k) + .5) / k - cam.w / 2, cam.h / 2 - (np.arange(cam.h * k) + .5) / k); v = cam.f + (x[..., None] * cam.r + y[..., None] * cam.u) / cam.s; v /= np.linalg.norm(v, axis=-1, keepdims=True)
-    size = np.array([r for _, r in ring]); t = (size - size.min()) / (size.max() - size.min())
-    for (q, r), tone, gain, power in [(b, .84 - .42 * s, .065, 1.9) for b, s in zip(ring, t)] + [(b, .66, .016, 2) for b in core] + [(shell, .55, .010, 2)]:
-        e = q - cam.eye; b2 = e @ e - (v @ e) ** 2; cosine = np.sqrt(np.maximum(0, 1 - b2 / r ** 2))     # of the angle between the ray and the normal
-        c.light += (gain * 2 * np.minimum(1 / np.maximum(cosine, 1e-6), 14) ** power * (b2 < r * r))[..., None].astype(np.float32) * style.f32(glow(tone, "lagon"))
-    return c.picture(1.5)
-
-
 CHOI = np.array([[[int(c) for c in cell] for cell in row.split()] for row in (
     "51 63 42 87 99 78 24 36 15", "43 52 61 79 88 97 16 25 34", "62 41 53 98 77 89 35 14 26", "27 39 18 54 66 45 81 93 72", "19 28 37 46 55 64 73 82 91",
     "38 17 29 65 44 56 92 71 83", "84 96 75 21 33 12 57 69 48", "76 85 94 13 22 31 49 58 67", "95 74 86 32 11 23 68 47 59")])     # J.-L. Kim et al., arXiv:1812.02202, page 3
@@ -445,22 +408,6 @@ def _():
     yield "after a long time, the state at rest", np.abs(q[4] - at_rest([14.], r)[0]).max() / q[4].max(), 1e-9
     yield "d<|E|^2>/dt against 2 <(a - |E|^2) |E|^2> + 4", e, 2e-3
     yield "the same on rings twice as wide: how many times farther, less 4", wide / e - 4, .1
-
-
-@check("couple-de-tusi")
-def _():
-    a = np.linspace(0, 6, 400); s = np.linspace(0, 1, 11)[:, None]; z = .5 * np.exp(1j * a) + (s - .5) * np.exp(-1j * a)
-    yield "a point of the diameter, against its ellipse", np.abs(z - (s * np.cos(a) + 1j * (1 - s) * np.sin(a))).max(), 1e-12
-    t = np.linspace(0, 1.5, 300); yield "the ellipses touch the astroid", np.abs((np.cos(t) ** 2 * np.cos(t)) ** (2 / 3) + (np.sin(t) ** 2 * np.sin(t)) ** (2 / 3) - 1).max(), 1e-12
-
-
-@check("collier-de-six-spheres")
-def _():
-    ring, core, (o, big) = hexlet(); gap = lambda a, b: abs(np.linalg.norm(a[0] - b[0]) - a[1] - b[1])
-    yield "distance left between neighbours", max([gap(ring[k], ring[k - 1]) for k in range(6)] + [gap(b, q) for b in ring for q in core] + [gap(*core)]), 1e-12
-    yield "distance left to the great sphere", max(abs(np.linalg.norm(q - o) + r - big) for q, r in ring + core), 1e-12
-    s = [1 / ring[k][1] + 1 / ring[k + 3][1] for k in range(3)]; yield "1/r of two opposite spheres: the same sum", max(s) - min(s), 1e-12
-    print("    radii on the great one:", [round(r / big, 3) for _, r in ring + core])
 
 
 @check("carres-latins")

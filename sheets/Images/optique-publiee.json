@@ -17,23 +17,6 @@
   }
  },
  {
-  "id": "resonateur-de-verre",
-  "theme": "Optique",
-  "titre": "Résonateur de verre",
-  "texte": "Un barreau de verre de 2,7 mm, éclairé par une fibre optique très amincie tendue contre lui. La lumière y entre par l’onde évanescente, puis court le long du bord par réflexion totale : plus de mille tours avant de perdre les deux tiers de son énergie.",
-  "conditions": "Photographie, laser rouge pour rendre le trajet visible. Mesures de l’article vers 1,55 µm, Q intrinsèque de 7·10⁷ ; nombre de tours calculé avec ces valeurs et n = 1,444.",
-  "fiche": "onde-em-reflexion-totale",
-  "alt": "Un cylindre de verre vu de biais, cerclé d’anneaux roses lumineux, touché par un fil de lumière rose qui traverse l’image.",
-  "source": {
-   "sorte": "publication",
-   "titre": "Symmetry Breaking of Counter-Propagating Light in a Nonlinear Resonator",
-   "credit": "Leonardo Del Bino et al., Scientific Reports, 2017, figure 1f",
-   "licence": "CC BY 4.0",
-   "lien": "https://doi.org/10.1038/srep43142",
-   "modification": "Panneau (f) seul, recadré et agrandi"
-  }
- },
- {
   "id": "anneau-laser-nd-yag",
   "theme": "Optique",
   "titre": "Anneau laser",

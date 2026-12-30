@@ -397,29 +397,6 @@
   }
  },
  {
-  "id": "paraboloide-hyperbolique",
-  "theme": "Mathématiques",
-  "titre": "Une selle faite de droites",
-  "texte": "Des fils tendus, tous droits, et pourtant une surface courbe : le paraboloïde hyperbolique $z=k\\,xy$. Deux droites passent par chaque point, une de chaque famille. Des toits minces en béton ont cette forme, car on les coffre avec des planches droites.",
-  "conditions": "$z=0{,}8\\,xy$ sur le carré $\\abs x\\leq1$, $\\abs y\\leq1$ ; 33 fils par famille. Courbure de Gauss négative partout. Couleur : hauteur.",
-  "fiche": "surface-reglee",
-  "alt": "Filet de fils droits en forme de selle, violet en bas, rose puis pêche aux deux pointes du haut, sur fond noir.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "z=h\\,x\\,y",
-    "\\begin{aligned}(u\\,;-1\\,;-hu)&\\to(u\\,;1\\,;hu)\\\\(-1\\,;u\\,;-hu)&\\to(1\\,;u\\,;hu)\\end{aligned}"
-   ],
-   "texte": "$h=0{,}8$. $u$ : 33 valeurs régulières de $-1$ à 1 ; pour chacune, deux traits droits, $x=u$ et $y=u$, plus larges sur les quatre bords. Voile de lumière : lumières additionnées, chacune en $1/\\abs{\\cos\\alpha}$, $\\alpha$ entre regard et normale, 6 au plus ; $121\\times121$ points. Œil en $(3{,}6\\,;-5{,}4\\,;1{,}7)$, visée $(-0{,}05\\,;-0{,}03\\,;-0{,}25)$, champ de 27°. Couleur : $z$, palette « aurore », du violet (bas) au pêche (haut)."
-  }
- },
- {
   "id": "conoide-de-plucker",
   "theme": "Mathématiques",
   "titre": "Conoïde de Plücker",

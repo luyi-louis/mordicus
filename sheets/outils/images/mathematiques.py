@@ -491,16 +491,6 @@ def seahorses():
     return style.srgb(style.bloom(shrink(rgb, 2), .06, 6))
 
 
-@picture("ensemble-de-julia")
-def julia():
-    """A Julia set as ice blue light: brighter near the set, and brighter still where the points take longer to escape."""
-    mu, de = escape(1, 2400, 1500, 0., 0., 3.24, 4000, -.7269 + .1889j)
-    rank = equalise(np.log(np.maximum(mu, 1)), mu >= 0)
-    near = 1 - np.clip(np.log1p(de) / np.log(500), 0, 1)
-    rgb = style.glow(np.where(mu >= 0, near ** 1.6 * np.minimum(.12 + .92 * rank ** 1.3, 1), 0), "glace")
-    return style.srgb(style.bloom(shrink(rgb, 2), .08, 8))
-
-
 BASINS = (("#000000 #1d0a20 #3c1240 #611c5f #8a2f7c #b35397 #d387b3 #ecbdd2 #fff3f7", 1.2),       # plum, ultramarine, green, and a power for the lightness:
           ("#000000 #060d2e #0f1f5c #1c3a92 #3560c0 #6390dc #9dbdee #d2e2f9 #f8fbff", .85),      # to a colour-blind eye a slate, a blue and a grey
           (style.PALETTES["lagon"], .9))                                                         # that never meet, whatever the lightness

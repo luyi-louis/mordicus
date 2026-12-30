@@ -4,9 +4,9 @@
   "theme": "Mathématiques",
   "titre": "Ruban de Möbius",
   "texte": "Un ruban refermé après un demi-tour de torsion : une seule face, un seul bord. Suivez du doigt le trait vif du bord : il fait deux tours avant de revenir au départ. Coupé le long de son milieu, le ruban ne donne pas deux rubans, mais un seul, deux fois plus long.",
-  "conditions": "Un segment tourne de π pendant que son milieu fait le tour d’un cercle. Largeur : 0,92 fois le rayon. Couleur : distance à l’axe, du violet près du centre au jaune au loin.",
+  "conditions": "Un segment tourne de π pendant que son milieu fait le tour d’un cercle. Largeur : 0,84 fois le rayon. Matière satinée, bord clair ; la teinte suit l’angle.",
   "fiche": "nappe-plan-tangent",
-  "alt": "Un large ruban tordu refermé en anneau, rayé de fines lignes, violet près du centre, rouge puis jaune au loin, sur fond noir.",
+  "alt": "Un large ruban tordu refermé en anneau, brun sombre à gauche, crème à droite, bordé d’un trait clair, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -16,9 +16,9 @@
   },
   "refaire": {
    "equations": [
-    "\\begin{aligned}x&=\\left(1+s\\,\\cos\\tfrac u2\\right)\\cos u\\\\ y&=\\left(1+s\\,\\cos\\tfrac u2\\right)\\sin u\\\\ z&=s\\,\\sin\\tfrac u2\\end{aligned}"
+    "\\begin{aligned}x&=\\left(1+v\\,\\cos\\tfrac u2\\right)\\cos u\\\\ y&=\\left(1+v\\,\\cos\\tfrac u2\\right)\\sin u\\\\ z&=v\\,\\sin\\tfrac u2\\end{aligned}"
    ],
-   "texte": "$u$ de $0$ à $2\\pi$, 1201 valeurs ; $s$ de $-0{,}46$ à $0{,}46$, 161 valeurs. Voile de lumière : clarté en $1/\\cos$ de l’angle de vue, 9 fois au plus. Par-dessus, 21 lignes à $s$ constant, celles du bord plus vives. Couleur : distance à l’axe $1+s\\cos\\frac u2$, palette du noir au jaune par le violet, le rouge et l’orangé. Vue depuis $(-2{,}4\\,;-3{,}8\\,;2{,}6)$ vers $(0{,}02\\,;0\\,;-0{,}09)$, cadrée sur le ruban."
+   "texte": "$u$ de $0$ à $2\\pi$, 360 pas ; $v$ de $-0{,}42$ à $0{,}42$, 24 pas. Bord : tube de rayon $0{,}014$ le long de $v=0{,}42$, $u$ de $0$ à $4\\pi$. Clarté propre : $0{,}56+0{,}28\\cos u+0{,}1\\,\\frac{\\abs v}{0{,}42}$, palette du noir au crème par le brun et le cuivre. Image en miroir : $y$ et $z$ échangés. Surface éclairée, avec ses ombres, par la bibliothèque three.js."
   }
  },
  {
@@ -283,9 +283,9 @@
   "theme": "Mathématiques",
   "titre": "Anneaux borroméens",
   "texte": "Trois anneaux inséparables, et pourtant deux quelconques ne sont jamais enlacés : retirez-en un, les autres se libèrent. Avec des cercles parfaits, c’est impossible ; des ellipses suffisent.",
-  "conditions": "Trois ellipses égales, demi-axes 1,62 et 1, dans trois plans perpendiculaires. Chaque anneau est un tube de 30 fils ; trois clartés d’un même dégradé.",
+  "conditions": "Trois ellipses égales, demi-axes 1,62 et 1, dans trois plans perpendiculaires. Chaque anneau est un tube mat, plus clair vers son contour ; une couleur par anneau : gris perle, rose, violet.",
   "fiche": "plan-ellipse",
-  "alt": "Trois anneaux ovales tissés de fils de lumière, l’un crème rosé, l’autre rose magenta, le dernier violet, passés les uns dans les autres, sur fond noir.",
+  "alt": "Trois anneaux ovales en tube mat, l’un gris perle, l’autre rose, le dernier violet, passés les uns dans les autres, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -295,9 +295,10 @@
   },
   "refaire": {
    "equations": [
-    "\\begin{aligned}E_1&:\\ (a\\cos t,\\ \\sin t,\\ 0)\\\\ E_2&:\\ (0,\\ a\\cos t,\\ \\sin t)\\\\ E_3&:\\ (\\sin t,\\ 0,\\ a\\cos t)\\end{aligned}"
+    "\\begin{aligned}E_1&:\\ (a\\cos t,\\ \\sin t,\\ 0)\\\\ E_2&:\\ (0,\\ a\\cos t,\\ \\sin t)\\\\ E_3&:\\ (\\sin t,\\ 0,\\ a\\cos t)\\end{aligned}",
+    "L\\propto 0{,}06+0{,}94\\,(1-|\\vec n\\cdot\\vec v|)^{1{,}8}"
    ],
-   "texte": "$a=1{,}62$ ; $t$ de $0$ à $2\\pi$, 400 points. Tube de rayon $0{,}2$ autour de chaque ellipse ; sur sa surface, 30 fils qui font six tours. Un fil caché par un tube garde 6 % de sa lumière. Palette du noir au crème par le violet et le rose : $E_1$ à $0{,}82$, $E_2$ à $0{,}56$, $E_3$ à $0{,}37$. Vue depuis $(3{,}8\\,;-5\\,;3{,}9)$ vers l’origine, cadrée sur les anneaux."
+   "texte": "$a=1{,}62$ ; $t$ de $0$ à $2\\pi$, 400 points. Tube de rayon $0{,}2$ autour de chaque ellipse, 96 côtés. Lumière $L$ : faible où la surface fait face à l’œil ($\\vec n$ : normale, $\\vec v$ : direction de vue), forte vers le contour ; elle baisse de $60\\,\\%$ de l’avant à l’arrière. $E_1$ gris perle, $E_2$ rose, $E_3$ violet, de clartés bien séparées. Vue depuis $(3{,}8\\,;-5\\,;3{,}9)$ vers l’origine, cadrée sur les anneaux."
   }
  },
  {
@@ -373,37 +374,13 @@
   }
  },
  {
-  "id": "hyperboloide-de-droites",
-  "theme": "Mathématiques",
-  "titre": "Une taille faite de droites",
-  "texte": "Rien que des traits droits, et pourtant un profil courbe : une hyperbole. L’hyperboloïde à une nappe contient deux familles de droites, penchées l’une à gauche, l’autre à droite : par chaque point en passe une de chaque. Bien des tours de refroidissement ont cette forme.",
-  "conditions": "Soixante droites par famille. Du cercle du bas à celui du haut, chacune tourne de 120° : la taille est deux fois plus étroite que les bouts. Couleur : hauteur, du jaune à la taille au violet aux bouts.",
-  "fiche": "espace-quadriques",
-  "alt": "Un treillis de traits de lumière droits, resserré au milieu comme un sablier, jaune à la taille et violet aux deux bouts, sur fond noir.",
-  "source": {
-   "sorte": "calcul",
-   "credit": "Calcul de Mordicus",
-   "licence": "Apache 2.0",
-   "lien": "",
-   "modification": ""
-  },
-  "refaire": {
-   "equations": [
-    "\\begin{aligned}M&=(1-u)\\,A_k+u\\,B_k\\\\ A_k&=(\\cos\\alpha_k,\\ \\sin\\alpha_k,\\ -h)\\\\ B_k&=(\\cos\\beta_k,\\ \\sin\\beta_k,\\ h)\\end{aligned}",
-    "\\begin{aligned}\\alpha_k&=\\tfrac{2k\\pi}{60}\\mp\\tfrac\\pi3\\\\ \\beta_k&=\\tfrac{2k\\pi}{60}\\pm\\tfrac\\pi3\\end{aligned}",
-    "x^2+y^2=\\frac14+\\frac34\\,\\frac{z^2}{h^2}"
-   ],
-   "texte": "$h=1{,}25$ ; $u$ de $0$ à $1$ ; $k=0$ à $59$. Signes du haut : une famille ; du bas : l’autre. Dernière équation : la surface qui porte les droites, non dessinée. Les traits s’ajoutent, et pâlissent au loin. Couleur : $0{,}84-0{,}54\\,\\abs{2u-1}$, palette du noir au jaune par le violet, le rouge et l’orangé. Vue depuis $(2{,}2\\,;-5{,}2\\,;2{,}2)$ vers $(0\\,;0\\,;-0{,}09)$, cadrée sur la figure."
-  }
- },
- {
   "id": "phyllotaxie",
   "theme": "Mathématiques",
   "titre": "L’angle d’or",
-  "texte": "Chaque bille est posée à 137,5° de la précédente, un peu plus loin du centre. Personne n’a tracé les spirales : elles apparaissent. Vers le bord, on en compte 34 dans un sens et 55 dans l’autre, deux nombres de Fibonacci, comme au cœur d’un tournesol.",
-  "conditions": "620 billes, modèle de Helmut Vogel (1979) : distance au centre proportionnelle à √n, ici sur un dôme. À plat, 89 spirales commenceraient à se voir au bord.",
+  "texte": "Chaque graine est posée à 137,5° de la précédente, un peu plus loin du centre. Personne n’a tracé les spirales : elles apparaissent. Vers le bord, on en compte 55 dans un sens et 89 dans l’autre, deux nombres de Fibonacci, comme au cœur d’un tournesol.",
+  "conditions": "900 graines, modèle de Helmut Vogel, 1979 : distance au centre proportionnelle à √n. Couleur : distance au centre, avec une nuance qui revient toutes les 21 graines.",
   "fiche": "suite-recurrence-lineaire-ordre-2",
-  "alt": "Un dôme de billes mates serrées, crème au centre, puis jaunes, orangées et rouge brique au bord, alignées en spirales, sur fond noir.",
+  "alt": "Un disque de petites graines rondes, brun doré au centre, crème au bord, alignées en spirales, sur fond noir.",
   "source": {
    "sorte": "calcul",
    "credit": "Calcul de Mordicus",
@@ -413,10 +390,10 @@
   },
   "refaire": {
    "equations": [
-    "\\begin{aligned}r_k&=\\sqrt{\\frac k{620}}\\\\ \\theta_k&=k\\,\\pi\\,(3-\\sqrt5)\\\\ z_k&=0{,}42\\,(1-r_k^2)\\end{aligned}",
-    "b_k=\\frac{0{,}9}{\\sqrt{620}}\\,(0{,}75+0{,}4\\,r_k)"
+    "\\begin{aligned}r_k&=\\sqrt{\\frac k{900}}\\\\ \\theta_k&=k\\,\\pi\\,(3-\\sqrt5)\\end{aligned}",
+    "b_k=\\frac{0{,}92}{30}\\,(0{,}675+0{,}375\\,r_k)"
    ],
-   "texte": "$k=1$ à $620$ ; bille $k$ centrée en $(r_k,\\theta_k,z_k)$, coordonnées cylindriques, de rayon $b_k$. $\\pi\\,(3-\\sqrt5)$ : 137,508°. Couleur : $0{,}98-0{,}72\\,r_k$, palette du noir au crème par le brun et l’orange. Lancer de rayons, billes mates, 24 rayons par pixel. Vue depuis $(0\\,;-1{,}9\\,;2{,}7)$ vers $(0\\,;-0{,}2\\,;0{,}04)$, champ horizontal 45°."
+   "texte": "$k=1$ à $900$ ; graine $k$ : disque de rayon $b_k$ centré en $(r_k,\\theta_k)$. $\\pi\\,(3-\\sqrt5)$ : 137,508°. Clarté : $0{,}28+0{,}5\\,r_k+0{,}2\\,\\frac{k\\bmod21}{21}$, palette du noir au crème par le brun doré."
   }
  },
  {
