@@ -96,7 +96,7 @@
 \newcommand{\Matiere}[1]{\clearpage\renewcommand{\livrematiere}{#1}\thispagestyle{empty}\phantomsection\addcontentsline{toc}{part}{#1}\startcontents[matiere]%
   \null\vspace{.6cm}{\noindent\hspace*{2.2cm}\color{encre}\rule[-4mm]{.5pt}{3.8cm}\hspace{8mm}\fontsize{38}{44}\selectfont #1\par}\vspace{.8cm}
   \noindent\hspace*{3.1cm}\begin{minipage}{11.6cm}\printcontents[matiere]{}{1}{\setcounter{tocdepth}{2}}\end{minipage}\clearpage}
-\newcommand{\Niveau}[2]{\renewcommand{\livreniveau}{#1}\clearpage\phantomsection\addcontentsline{toc}{section}{#1\enspace{\normalfont\color{fdiscret}#2}}}
+\newcommand{\Niveau}[2]{\clearpage\renewcommand{\livreniveau}{#1}\phantomsection\addcontentsline{toc}{section}{#1\enspace{\normalfont\color{fdiscret}#2}}}
 % un chapitre : sa section au-dessus du titre, puis la liste de ses rubriques, sur deux colonnes
 \titlecontents{csubsubsection}[0pt]{\small\color{lieninterne}}{}{}{\hspace{1.5mm}\titlerule*[2mm]{\textcolor{black!35}{.}}\makebox[8mm][r]{\color{encregris}\contentspage}}
 \RenewDocumentCommand{\Formulaire}{mmm}{\clearpage\Tete{#1 \livreniveau, #3}\phantomsection\addcontentsline{toc}{subsection}{#3}\startcontents[chapitre]\GrandTitre{#1, \livreniveau, #2}{#3}%

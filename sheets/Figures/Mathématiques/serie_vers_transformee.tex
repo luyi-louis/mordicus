@@ -6,7 +6,7 @@
     major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
     label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
     title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
-  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=4.3cm, height=1.6cm, xmin=-3, xmax=3, ymin=-0.4, ymax=1.25, title={$T=2\,\tau$}, xtick={-3,-2,...,3}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$c_nT/\tau$}, xticklabels={}, ]
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=4.3cm, height=2.66cm, xmin=-3, xmax=3, ymin=-0.4, ymax=1.25, title={$T=2\,\tau$}, xtick={-3,-2,...,3}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$c_nT/\tau$}, xticklabels={}, ]
     \addplot[thin, dzDeux, dash pattern=on 4pt off 2pt, domain=-3.003:3, samples=121] {sin(pi*x)/(pi*x)};
     \draw[thin, black!60] (axis cs:-3,0) -- (axis cs:3,0);
     \draw[dzUn, line width=1.4pt] (axis cs:-2.5,0) -- (axis cs:-2.5,0.1273);
@@ -17,7 +17,7 @@
     \draw[dzUn, line width=1.4pt] (axis cs:1.5,0) -- (axis cs:1.5,-0.2122);
     \draw[dzUn, line width=1.4pt] (axis cs:2.5,0) -- (axis cs:2.5,0.1273);
   \end{axis}
-  \begin{axis}[graphetechnique, at={(0cm,-2.3cm)}, width=4.3cm, height=1.6cm, xmin=-3, xmax=3, ymin=-0.4, ymax=1.25, title={$T=4\,\tau$}, xtick={-3,-2,...,3}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$c_nT/\tau$}, xticklabels={}, ]
+  \begin{axis}[graphetechnique, at={(0cm,-3.36cm)}, width=4.3cm, height=2.66cm, xmin=-3, xmax=3, ymin=-0.4, ymax=1.25, title={$T=4\,\tau$}, xtick={-3,-2,...,3}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$c_nT/\tau$}, xticklabels={}, ]
     \addplot[thin, dzDeux, dash pattern=on 4pt off 2pt, domain=-3.003:3, samples=121] {sin(pi*x)/(pi*x)};
     \draw[thin, black!60] (axis cs:-3,0) -- (axis cs:3,0);
     \draw[dzUn, line width=1.4pt] (axis cs:-2.75,0) -- (axis cs:-2.75,0.0818);
@@ -40,7 +40,7 @@
     \draw[dzUn, line width=1.4pt] (axis cs:2.5,0) -- (axis cs:2.5,0.1273);
     \draw[dzUn, line width=1.4pt] (axis cs:2.75,0) -- (axis cs:2.75,0.0818);
   \end{axis}
-  \begin{axis}[graphetechnique, at={(0cm,-4.6cm)}, width=4.3cm, height=1.6cm, xmin=-3, xmax=3, ymin=-0.4, ymax=1.25, title={$T=10\,\tau$}, xtick={-3,-2,...,3}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$c_nT/\tau$}, xlabel={Fréquence $\nu\tau$}, ]
+  \begin{axis}[graphetechnique, at={(0cm,-6.72cm)}, width=4.3cm, height=2.66cm, xmin=-3, xmax=3, ymin=-0.4, ymax=1.25, title={$T=10\,\tau$}, xtick={-3,-2,...,3}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$c_nT/\tau$}, xlabel={Fréquence $\nu\tau$}, ]
     \addplot[thin, dzDeux, dash pattern=on 4pt off 2pt, domain=-3.003:3, samples=121] {sin(pi*x)/(pi*x)};
     \draw[thin, black!60] (axis cs:-3,0) -- (axis cs:3,0);
     \draw[dzUn, line width=1pt] (axis cs:-2.9,0) -- (axis cs:-2.9,0.0339);
