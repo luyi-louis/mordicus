@@ -1,0 +1,50 @@
+% Une barrette au loin, 64 fils ; une pile de mémoire contre la puce, 1 024 fils (coupe, pas à l'échelle)
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-memory-architectures.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=dzMatiere] (0.000,2.750) rectangle (8.400,2.970);
+  \node[right, font=\scriptsize] at (0.080,2.860) {carte};
+  \draw[thick, fill=white] (1.000,2.970) rectangle (2.900,3.600);
+  \node[font=\footnotesize] at (1.950,3.285) {processeur};
+  \draw[thick, fill=dzUn!25] (7.000,2.970) rectangle (7.200,4.350);
+  \draw[thin, fill=dzUn!25] (7.200,3.200) rectangle (7.340,3.400);
+  \draw[thin, fill=dzUn!25] (7.200,3.480) rectangle (7.340,3.680);
+  \draw[thin, fill=dzUn!25] (7.200,3.760) rectangle (7.340,3.960);
+  \draw[thin, fill=dzUn!25] (7.200,4.040) rectangle (7.340,4.240);
+  \draw[thin, dzDeux] (2.600,2.970) -- (2.600,2.920) -- (7.100,2.920) -- (7.100,2.970);
+  \draw[thin, dzDeux] (2.600,2.970) -- (2.600,2.875) -- (7.100,2.875) -- (7.100,2.970);
+  \draw[thin, dzDeux] (2.600,2.970) -- (2.600,2.830) -- (7.100,2.830) -- (7.100,2.970);
+  \node[font=\footnotesize] at (4.950,3.220) {$64$ fils, quelques centimètres};
+  \node[left, font=\footnotesize] at (6.850,3.950) {barrette de DDR5};
+  \draw[thick, fill=dzMatiere] (0.000,0.000) rectangle (8.400,0.220);
+  \node[right, font=\scriptsize] at (0.080,0.110) {carte};
+  \draw[thick, fill=black!12] (0.700,0.220) rectangle (7.400,0.520);
+  \node[font=\scriptsize] at (6.750,0.370) {silicium};
+  \draw[thick, fill=white] (1.000,0.520) rectangle (2.900,1.150);
+  \node[font=\footnotesize] at (1.950,0.835) {processeur};
+  \draw[thick, fill=black!30] (3.500,0.520) rectangle (5.200,0.720);
+  \draw[thin, fill=dzUn!25] (3.500,0.720) rectangle (5.200,0.835);
+  \draw[thin, fill=dzUn!25] (3.500,0.835) rectangle (5.200,0.950);
+  \draw[thin, fill=dzUn!25] (3.500,0.950) rectangle (5.200,1.065);
+  \draw[thin, fill=dzUn!25] (3.500,1.065) rectangle (5.200,1.180);
+  \draw[thin, fill=dzUn!25] (3.500,1.180) rectangle (5.200,1.295);
+  \draw[thin, fill=dzUn!25] (3.500,1.295) rectangle (5.200,1.410);
+  \draw[thin, fill=dzUn!25] (3.500,1.410) rectangle (5.200,1.525);
+  \draw[thin, fill=dzUn!25] (3.500,1.525) rectangle (5.200,1.640);
+  \draw[very thin] (3.850,0.720) -- (3.850,1.640);
+  \draw[very thin] (4.050,0.720) -- (4.050,1.640);
+  \draw[very thin] (4.250,0.720) -- (4.250,1.640);
+  \draw[very thin] (4.450,0.720) -- (4.450,1.640);
+  \draw[very thin] (4.650,0.720) -- (4.650,1.640);
+  \draw[very thin] (4.850,0.720) -- (4.850,1.640);
+  \draw[thin, dzDeux] (2.800,0.520) -- (2.800,0.490) -- (3.600,0.490) -- (3.600,0.520);
+  \draw[thin, dzDeux] (2.700,0.520) -- (2.700,0.455) -- (3.700,0.455) -- (3.700,0.520);
+  \draw[thin, dzDeux] (2.600,0.520) -- (2.600,0.420) -- (3.800,0.420) -- (3.800,0.520);
+  \draw[thin, dzDeux] (2.500,0.520) -- (2.500,0.385) -- (3.900,0.385) -- (3.900,0.520);
+  \draw[thin, dzDeux] (2.400,0.520) -- (2.400,0.350) -- (4.000,0.350) -- (4.000,0.520);
+  \draw[thin, dzDeux] (2.300,0.520) -- (2.300,0.315) -- (4.100,0.315) -- (4.100,0.520);
+  \draw[thin, dzDeux] (2.200,0.520) -- (2.200,0.280) -- (4.200,0.280) -- (4.200,0.520);
+  \node[right, font=\footnotesize] at (5.300,1.200) {pile de HBM3E};
+  \node[font=\footnotesize] at (3.200,1.950) {$1\,024$ fils, quelques millimètres};
+  \draw[thin, ->] (3.200,1.750) -- (3.200,0.560);
+\end{tikzpicture}

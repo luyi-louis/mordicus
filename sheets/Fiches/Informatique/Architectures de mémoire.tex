@@ -1,0 +1,158 @@
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-30, sur la demande de Louis (« bien parler des architectures de mémoire, sur quoi ça joue », sans catalogue). Règles : docs/consignes-formulaires.md ; valeurs et sources : sandbox/2026-12-30_check-memory-architectures.py
+% SPDX-License-Identifier: Apache-2.0
+\Formulaire{Informatique}{Machine et langages}{Architectures de mémoire}
+
+\Rubrique{Débit, temps, énergie}
+
+\begin{fiche}{mem-debit}{Débit d'une mémoire}
+  \nature{formule}
+  \formule{B=\frac{\text{nombre de fils}\times\text{débit par fil}}{8}}
+  \colonnes{Mémoire}{Fils, puis débit par fil}{Au total}
+  \ligne{DDR5, une barrette}{}{64\qquad6{,}4\ \mathrm{Gbit/s}}{$51\ \mathrm{Go/s}$ ; loin, se remplace}
+  \ligne{LPDDR5X}{}{512\qquad9{,}6\ \mathrm{Gbit/s}}{$614\ \mathrm{Go/s}$ ; soudée près du processeur}
+  \ligne{GDDR7, une puce}{}{32\qquad32\ \mathrm{Gbit/s}}{$128\ \mathrm{Go/s}$ ; les cartes de jeu en alignent plusieurs}
+  \ligne{HBM3E, une pile}{}{1\,024\qquad9{,}2\ \mathrm{Gbit/s}}{$1{,}2\ \mathrm{To/s}$}
+  \ligne{HBM4, une pile}{}{2\,048\qquad11\ \mathrm{Gbit/s}}{$2{,}8\ \mathrm{To/s}$}
+  \texte{La HBM gagne par le nombre de fils, pas par leur vitesse. Tant de fils ne tiennent que sur quelques millimètres : elle s'empile contre le processeur, sur une même plaque de silicium.}
+  \texte{Partout la même cellule, de la DRAM : le débit change, l'attente du premier octet change peu.}
+  \avec{$B$ en octets par seconde. LPDDR5X : fils déduits des $614\ \mathrm{Go/s}$ annoncés pour l'Apple M5 Max.}
+  \dessin{Informatique/mem_debit}
+  \voir{mem-sram-dram, mem-lecture, sys-puissance}
+  \motscles{bande passante, HBM, DDR5, GDDR7, LPDDR, bus}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-lecture}{Temps pour lire toute sa mémoire}
+  \nature{formule}
+  \formule{t=\frac CB}
+  \colonnes{Mémoire}{Capacité, puis temps}{Elle joue sur}
+  \ligne{DDR, LPDDR}{}{64\ \text{à}\ 128\ \mathrm{Go}\qquad0{,}2\ \text{à}\ 0{,}6\ \mathrm s}{la capacité et le prix}
+  \ligne{HBM}{}{144\ \text{à}\ 288\ \mathrm{Go}\qquad15\ \text{à}\ 33\ \mathrm{ms}}{la largeur}
+  \ligne{SRAM sur la puce}{}{0{,}5\ \text{à}\ 44\ \mathrm{Go}\qquad2\ \text{à}\ 3\ \mu\mathrm s}{la distance}
+  \texte{Un calcul qui relit tout à chaque pas ne va jamais plus vite. C'est ce temps qu'il faut comparer d'une puce à l'autre, avant la puissance annoncée.}
+  \avec{$C$ capacité, $B$ débit ; valeurs annoncées par les fabricants, décembre 2026.}
+  \dessin{Informatique/mem_carte}
+  \voir{mem-debit, mem-puces, mem-jetons}
+  \motscles{capacité, débit, bande passante, temps de parcours, HBM, SRAM}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-energie}{Énergie d'un accès}
+  \nature{formule}
+  \colonnes{Geste}{Énergie}{Par rapport à la multiplication}
+  \ligne{Multiplier deux nombres de $32$ bits}{}{3{,}7\ \mathrm{pJ}}{$1$}
+  \ligne{Lire $64$ bits, SRAM de $8$ ko}{}{10\ \mathrm{pJ}}{$3$ fois plus}
+  \ligne{Lire $64$ bits, SRAM de $1$ Mo}{}{100\ \mathrm{pJ}}{$30$ fois plus}
+  \ligne{Lire $64$ bits, DRAM}{}{1\,300\ \text{à}\ 2\,600\ \mathrm{pJ}}{$350$ à $700$ fois plus}
+  \texte{Déplacer coûte plus que calculer : l'énergie part dans les fils, et croît avec leur longueur. À puissance électrique égale, la puce qui va chercher ses données le moins loin calcule le plus.}
+  \avec{gravure $45\ \mathrm{nm}$, $0{,}9\ \mathrm V$ (Horowitz, 2014). Tout a baissé depuis ; la DRAM reste de loin le poste le plus lourd.}
+  \voir{sys-memoire, mem-mur, mem-systolique}
+  \motscles{picojoule, consommation, accès mémoire, déplacement des données, Horowitz}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-jetons}{Vitesse d'un modèle de langage}
+  \nature{formule}
+  \niveau{M}
+  \formule{v\leq\frac BS}
+  \avec{$v$ jetons par seconde, pour une conversation ; $S$ octets relus à chaque jeton : les poids dont il se sert, plus la mémoire de la conversation (cache KV).}
+  \colonnes{Modèle de $70$ Go}{Au plus}{Remarque}
+  \ligne{Apple M5 Max}{}{9\ \text{jetons/s}}{tient dans ses $128$ Go}
+  \ligne{Nvidia Rubin}{}{270\ \text{jetons/s}}{tient dans ses $288$ Go}
+  \ligne{Puces à SRAM de $0{,}5$ Go}{}{\text{il en faut }140}{chacune ne relit que sa part, en $3\ \mu$s}
+  \texte{\textbf{Écrire la réponse} : un jeton à la fois, et les poids relus à chaque fois. La mémoire limite. \textbf{Lire la question} : tous les jetons ensemble, un poids lu sert à tous. Le calcul limite.}
+  \texte{D'où des machines à deux puces : l'une à HBM pour lire la question, l'autre à SRAM pour écrire la réponse. Servir plusieurs conversations ensemble partage aussi la lecture.}
+  \voir{nn-langage, nn-attention, mem-lecture, sys-puissance}
+  \motscles{LLM, inférence, jetons par seconde, prefill, decode, cache KV}
+  \ajout
+\end{fiche}
+
+\Rubrique{Où est la donnée, et qui la place}
+
+\begin{fiche}{mem-sram-dram}{SRAM et DRAM}
+  \nature{définition}
+  \niveau{L2}
+  \colonnes{Mémoire}{Un bit}{Conséquence}
+  \ligne{SRAM}{}{\text{six transistors}}{se maintient seul ; rapide, mais prend de la place : les caches}
+  \ligne{DRAM}{}{\text{un transistor, un condensateur}}{la charge fuit, et la lecture la détruit ; dense, plus lente : la mémoire vive}
+  \texte{Après les registres, la SRAM est la mémoire la plus proche des unités de calcul : gravée avec elles, sur la même puce. La DRAM se fabrique autrement, donc à part.}
+  \texte{Rafraîchir : la DRAM relit et réécrit chaque bit sans cesse, toutes les $32\ \mathrm{ms}$ en DDR5. Courant coupé, les deux oublient tout.}
+  \texte{Le prix de la SRAM est la place : une tranche de silicium entière, $462\ \mathrm{cm}^2$, en porte $44$ Go à côté de ses cœurs (Cerebras WSE-3).}
+  \dessin{Informatique/mem_sram_dram}
+  \voir{sys-memoire, mem-debit, mem-cache-programme}
+  \motscles{transistor, condensateur, cellule, rafraîchissement, mémoire statique, mémoire dynamique}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-mur}{Mur de la mémoire}
+  \nature{propriété}
+  \texte{Tous les deux ans, depuis vingt ans : calcul $\times3$, débit de la DRAM $\times1{,}6$, liaisons entre puces $\times1{,}4$. En dix ans, l'écart entre calcul et mémoire grandit de plus de vingt fois. Une architecture se lit donc à sa façon de contourner ce mur.}
+  \colonnes{Levier}{Ce qu'on fait}{Ce que cela coûte}
+  \ligne{Rapprocher}{}{\text{SRAM sur la puce}}{peu de capacité : des centaines de puces à relier}
+  \ligne{Élargir}{}{\text{HBM contre la puce}}{montage délicat, capacité fixée à la fabrication}
+  \ligne{Partager}{}{\text{une mémoire pour CPU et GPU}}{un seul débit pour tous, rien à ajouter après l'achat}
+  \ligne{Réutiliser}{}{\text{une lecture sert cent fois}}{calculs réguliers seulement : produits de matrices}
+  \ligne{Décider}{}{\text{le programme place les données}}{accès imprévus mal servis}
+  \ligne{Distribuer}{}{\text{chaque puce garde un morceau}}{les échanges limitent à leur tour}
+  \voir{mem-lecture, mem-energie, par-communication, sys-puissance}
+  \motscles{memory wall, bande passante, architecture, goulot, accélérateur}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-unifiee}{Mémoires séparées, cohérentes, unifiée}
+  \nature{définition}
+  \colonnes{Modèle}{Du CPU au GPU}{Ce que cela change}
+  \ligne{Séparées}{}{\text{PCIe 5.0 : }64\ \mathrm{Go/s}}{copier avant de calculer : ne paie que si l'on calcule longtemps sur place}
+  \ligne{Cohérentes}{}{\text{NVLink-C2C : }900\ \mathrm{Go/s}}{mêmes adresses des deux côtés, mais la mémoire de l'autre reste plus lente (Nvidia Vera et Rubin)}
+  \ligne{Unifiée}{}{\text{rien à passer}}{une seule DRAM, aucune copie : un grand tableau sert au GPU tel quel (Apple)}
+  \texte{Unifiée ne veut pas dire plus rapide : CPU et GPU se partagent un même débit, celui de la LPDDR.}
+  \texte{Piège : chez CUDA, « unified memory » veut dire une seule adresse, pas une seule mémoire. Sur une carte ordinaire, les pages voyagent encore, sans que le programme le demande.}
+  \texte{Débits donnés pour un sens.}
+  \dessin{Informatique/mem_liens}
+  \voir{par-gpu, par-memoires, mem-debit}
+  \motscles{Apple, unified memory, PCIe, NVLink, copie, CUDA}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-cache-programme}{Cache, ou mémoire gérée par le programme}
+  \nature{définition}
+  \colonnes{SRAM}{Qui y place les données}{Conséquence}
+  \ligne{Cache}{}{\text{le matériel, au vu des accès}}{rien à écrire ; temps variable ; bon si les accès se répètent (CPU, GPU)}
+  \ligne{Mémoire gérée (scratchpad)}{}{\text{le compilateur, d'avance}}{temps prévisible, aucun transfert inutile ; mauvais si les accès dépendent des données}
+  \texte{Amazon Trainium3 n'a aucun cache matériel entre ses calculs et la HBM : chaque transfert est écrit dans le programme, vers $272$ Mio de SRAM. Les TPU de Google font de même : $384$ Mo sur la TPU 8i.}
+  \texte{Cela convient aux réseaux de neurones, dont les accès sont connus avant de commencer.}
+  \voir{sys-localite, mem-sram-dram, mem-systolique}
+  \motscles{scratchpad, compilateur, Trainium, TPU, défaut de cache}
+  \ajout
+\end{fiche}
+
+\begin{fiche}{mem-systolique}{Réseau systolique}
+  \nature{définition}
+  \texte{Une grille de $n\times n$ multiplieurs. Les poids restent en place ; chaque entrée traverse sa rangée, de voisin en voisin ; les sommes descendent. Aucun accès à la mémoire pendant la multiplication.}
+  \formule{n\ \text{valeurs lues}\ \longrightarrow\ n^2\ \text{multiplications par cycle}}
+  \texte{Chaque lecture sert $n$ fois. La première TPU de Google (2015) : $n=256$, soit $65\,536$ multiplications par cycle.}
+  \texte{Avantage perdu si la matrice est creuse, ou plus petite que la grille : des cases tournent à vide.}
+  \dessin{Informatique/mem_systolique}
+  \voir{mem-energie, mem-mur, matrice-produit}
+  \motscles{TPU, Google, produit de matrices, systolic array, multiplieur, accumulateur}
+  \ajout
+\end{fiche}
+
+\Rubrique{Quelques puces, en décembre 2026}
+
+\begin{fiche}{mem-puces}{Quelques puces, lues par leur mémoire}
+  \nature{définition}
+  \colonnes{Puce}{Capacité, puis débit}{Ce qu'elle fait de particulier}
+  \ligne{Ordinateur, DDR5}{}{64\ \mathrm{Go}\qquad0{,}1\ \mathrm{To/s}}{grands caches ; la mémoire s'ajoute}
+  \ligne{Apple M5 Max}{}{128\ \mathrm{Go}\qquad0{,}6\ \mathrm{To/s}}{mémoire unifiée}
+  \ligne{Amazon Trainium3}{}{144\ \mathrm{Go}\qquad4{,}9\ \mathrm{To/s}}{HBM3E ; aucun cache matériel}
+  \ligne{Google TPU 8i}{}{288\ \mathrm{Go}\qquad8{,}6\ \mathrm{To/s}}{HBM, et $384$ Mo de SRAM pour garder la conversation sur la puce}
+  \ligne{Nvidia Rubin}{}{288\ \mathrm{Go}\qquad19\ \mathrm{To/s}}{HBM4 ; cohérente avec la mémoire de son CPU}
+  \ligne{Nvidia Groq 3 LPU}{}{0{,}5\ \mathrm{Go}\qquad150\ \mathrm{To/s}}{SRAM seule ; $256$ puces par armoire}
+  \ligne{Cerebras WSE-3}{}{44\ \mathrm{Go}\qquad21\,000\ \mathrm{To/s}}{SRAM seule ; une puce de la taille d'une tranche de silicium}
+  \texte{Aucune ne gagne partout : capacité, débit et prix ne s'améliorent pas ensemble.}
+  \avec{valeurs de pointe annoncées par les fabricants ; elles se périment en un an ou deux.}
+  \voir{mem-lecture, mem-mur, par-gpu}
+  \motscles{TPU, Trainium, Rubin, Cerebras, Groq, accélérateur}
+  \ajout
+\end{fiche}

@@ -1,0 +1,42 @@
+% Mémoires séparées, cohérentes, unifiée ; débits par sens
+% Copyright 2026 ℓouis ; écrit par sandbox/2026-12-30_draw-memory-architectures.py, avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \node[font=\small\bfseries] at (4.550,5.300) {Séparées : on copie};
+  \draw[thick, fill=dzMatiere] (0.000,4.200) rectangle (1.500,5.000);
+  \node[font=\footnotesize, align=center] at (0.750,4.600) {DRAM};
+  \draw[thick, fill=white] (2.000,4.200) rectangle (3.500,5.000);
+  \node[font=\footnotesize, align=center] at (2.750,4.600) {CPU};
+  \draw[thick, fill=white] (5.600,4.200) rectangle (7.100,5.000);
+  \node[font=\footnotesize, align=center] at (6.350,4.600) {GPU};
+  \draw[thick, fill=dzMatiere] (7.600,4.200) rectangle (9.100,5.000);
+  \node[font=\footnotesize, align=center] at (8.350,4.600) {HBM};
+  \draw[<->, thick] (1.500,4.600) -- (2.000,4.600);
+  \draw[<->, thick] (7.100,4.600) -- (7.600,4.600);
+  \draw[dzTrois, <->, thick, dashed] (3.500,4.600) -- (5.600,4.600);
+  \node[font=\footnotesize] at (4.550,4.820) {PCIe};
+  \node[font=\footnotesize] at (4.550,4.370) {$64$ Go/s};
+  \node[font=\small\bfseries] at (4.550,3.200) {Cohérentes : mêmes adresses, deux débits};
+  \draw[thick, fill=dzMatiere] (0.000,2.100) rectangle (1.500,2.900);
+  \node[font=\footnotesize, align=center] at (0.750,2.500) {DRAM};
+  \draw[thick, fill=white] (2.000,2.100) rectangle (3.500,2.900);
+  \node[font=\footnotesize, align=center] at (2.750,2.500) {CPU};
+  \draw[thick, fill=white] (5.600,2.100) rectangle (7.100,2.900);
+  \node[font=\footnotesize, align=center] at (6.350,2.500) {GPU};
+  \draw[thick, fill=dzMatiere] (7.600,2.100) rectangle (9.100,2.900);
+  \node[font=\footnotesize, align=center] at (8.350,2.500) {HBM};
+  \draw[<->, thick] (1.500,2.500) -- (2.000,2.500);
+  \draw[<->, thick] (7.100,2.500) -- (7.600,2.500);
+  \draw[dzUn, <->, very thick] (3.500,2.500) -- (5.600,2.500);
+  \node[font=\footnotesize] at (4.550,2.720) {NVLink-C2C};
+  \node[font=\footnotesize] at (4.550,2.270) {$900$ Go/s};
+  \node[font=\small\bfseries] at (4.550,1.100) {Unifiée : une seule mémoire, aucune copie};
+  \draw[thick, fill=white] (1.500,0.000) rectangle (3.000,0.800);
+  \node[font=\footnotesize, align=center] at (2.250,0.400) {CPU};
+  \draw[thick, fill=dzMatiere] (3.800,0.000) rectangle (5.300,0.800);
+  \node[font=\footnotesize, align=center] at (4.550,0.400) {DRAM};
+  \draw[thick, fill=white] (6.100,0.000) rectangle (7.600,0.800);
+  \node[font=\footnotesize, align=center] at (6.850,0.400) {GPU};
+  \draw[<->, thick] (3.000,0.400) -- (3.800,0.400);
+  \draw[<->, thick] (5.300,0.400) -- (6.100,0.400);
+\end{tikzpicture}
