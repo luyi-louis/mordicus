@@ -16,6 +16,27 @@ Une application Android et un livre, gratuits. Ni publicité, ni compte, ni conn
 - **Un guide, *Confessions d'un taupin*** : ce qu'est une classe préparatoire, les concours, les écoles, vus de l'intérieur. [Télécharger le PDF](https://github.com/luyi-louis/mordicus/releases/latest/download/Confessions-d-un-taupin.pdf), gratuit. Il n'est pas sous licence Apache : tous droits réservés, lecture et téléchargement libres.
 - **Tous les dessins en LaTeX** (TikZ), un fichier par dessin, dans [`sheets/Figures`](sheets/Figures). Ils peuvent être repris et modifiés, y compris dans un cadre commercial, à condition de joindre la licence. Ils sont aussi réunis, avec d'autres dessins d'optique et d'électronique, dans une banque à part : [tikz-drawing-bank](https://github.com/luyi-louis/tikz-drawing-bank).
 
+## Le livre en six pages
+
+La couverture et cinq pages de la version 0.25.0, sur 1 466. Toucher une page ouvre le livre.
+
+<p align="center">
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf"><img src="docs/images/books/mordicus-cover.png" width="32%" alt="Couverture de Mordicus"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf"><img src="docs/images/books/mordicus-p10.png" width="32%" alt="Ouverture du chapitre Nombres complexes"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf"><img src="docs/images/books/mordicus-p15.png" width="32%" alt="Mathématiques, L1 : exponentielle d'un complexe"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf"><img src="docs/images/books/mordicus-p1058.png" width="32%" alt="Physique, L3 : modes d'une fibre optique"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf"><img src="docs/images/books/mordicus-p1202.png" width="32%" alt="Chimie, L1 : orbitales moléculaires"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Mordicus.pdf"><img src="docs/images/books/mordicus-p1166.png" width="32%" alt="Physique, master : automodulation de phase et soliton"></a>
+</p>
+
+*Confessions d'un taupin* : la couverture et deux pages, sur 44 (tous droits réservés, comme le guide).
+
+<p align="center">
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Confessions-d-un-taupin.pdf"><img src="docs/images/books/confessions-cover.png" width="32%" alt="Couverture de Confessions d'un taupin"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Confessions-d-un-taupin.pdf"><img src="docs/images/books/confessions-p25.png" width="32%" alt="Les voies scientifiques après le baccalauréat"></a>
+  <a href="https://github.com/luyi-louis/mordicus/releases/latest/download/Confessions-d-un-taupin.pdf"><img src="docs/images/books/confessions-p31.png" width="32%" alt="Taux d'intégration à deux écoles, de 2018 à 2026"></a>
+</p>
+
 ## Pourquoi c'est gratuit
 
 Quand j'étais en classe préparatoire, j'aurais aimé que beaucoup plus d'outils soient gratuits. Je n'aurais alors eu aucune excuse pour ne pas comprendre, ni pour ne pas m'y mettre. C'est pour cette raison que Mordicus est gratuit : chacun peut le prendre, le copier, le corriger et le partager. Il ne reste plus qu'à s'y mettre.
