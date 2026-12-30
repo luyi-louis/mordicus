@@ -120,6 +120,27 @@ def mapped(values, palette="inferno", power=1.0, top=None, bottom=0.0):
     return (matplotlib.colormaps[palette](v)[..., :3] * 255 + .5).astype(np.uint8)
 
 
+def _oklab(l, a, b):
+    """Linear sRGB of an OKLab colour (Bjorn Ottosson, 2020)."""
+    p, q, r = (l + .3963377774 * a + .2158037573 * b) ** 3, (l - .1055613458 * a - .0638541728 * b) ** 3, (l - .0894841775 * a - 1.291485548 * b) ** 3
+    return np.stack([4.0767416621 * p - 3.3077115913 * q + .2309699292 * r, -1.2684380046 * p + 2.6097574011 * q - .3413193965 * r,
+                     -.0041960863 * p - .7034186147 * q + 1.707614701 * r], -1)
+
+
+def complex_colours(f, power=.8, top=None):
+    """A complex field: the hue is the phase, the lightness the modulus, as in the lecture notes of Manuel Joffre.
+    Orange 0, green pi/2, blue pi, pink 3 pi/2: opposite phases differ for a colour-blind eye too."""
+    m = np.abs(f)
+    s = np.clip(m / (m.max() if top is None else top), 0, 1) ** power
+    hue = np.angle(f) + np.radians(62)
+    return encode(np.clip(_oklab(.77 * s, .14 * s * np.cos(hue), .14 * s * np.sin(hue)), 0, 1))
+
+
+def signed(f, power=.8, top=None):
+    """A real field: orange where positive, blue where negative, black at zero; the lightness is the modulus. Same colours as phases 0 and pi above."""
+    return complex_colours(np.asarray(f, dtype=complex), power, top)
+
+
 def shrink(a, w, h):
     """Average a supersampled picture down to w x h."""
     return np.asarray(Image.fromarray(a).resize((w, h), Image.LANCZOS))
@@ -831,7 +852,7 @@ def ice_halo(rays, flat, tilt, ratio, seed, low, high, sun, hits=6):
 
 @picture("halo-solaire")
 def solar_halo(w=1080, h=720, rays=4_500_000):
-    """Halo of 22 degrees and its two sun dogs: rays through ice prisms, 75 % of the light on crystals of any orientation, 25 % on flat plates
+    """Halo of 22 degrees and its two sun dogs: rays through ice prisms, 95 % of the light on crystals of any orientation, 5 % on flat plates
     that fall level (tilt 1.2 degrees). Sun 18 degrees high, camera on it, field 68 x 48 degrees, black sky, solar disc at full scale."""
     half = np.tan(np.radians(34))
     sun = np.radians(18)
@@ -970,6 +991,64 @@ def laguerre_family(w=1080, h=714):
     return tiles(out, 4)
 
 
+@picture("modes-hermite-gauss--champ")
+def hermite_family_field(w=1080, h=714):
+    """The same twelve modes at the waist, the real field with its sign."""
+    pw, ph = (w - 18) // 4, (h - 12) // 3
+    x, y = grid(pw, ph, 5.6)
+    return tiles([signed(hermite_gauss(n, x) * hermite_gauss(m, y)) for m in (2, 1, 0) for n in range(4)], 4)
+
+
+@picture("modes-hermite-gauss--phase")
+def hermite_family_phase(w=1080, h=714):
+    """The same twelve modes three Rayleigh lengths after the waist, drawn at the scale of the beam there: the fronts are spheres, so the phase
+    k r^2 / 2R = (z / zR) r^2 / w^2 grows outwards; phase counted from the axis, Gouy phase left out."""
+    pw, ph = (w - 18) // 4, (h - 12) // 3
+    x, y = grid(pw, ph, 5.6)
+    front = np.exp(-1j * 3.0 * (x ** 2 + y ** 2))        # convention exp(j(wt - kz)); x and y in units of w(z)
+    return tiles([complex_colours(hermite_gauss(n, x) * hermite_gauss(m, y) * front) for m in (2, 1, 0) for n in range(4)], 4)
+
+
+def laguerre_gauss(p, m, r):
+    return (np.sqrt(2) * r) ** m * sp.eval_genlaguerre(p, m, 2 * r ** 2) * np.exp(-r ** 2)
+
+
+@picture("modes-laguerre-gauss--champ")
+def laguerre_family_field(w=1080, h=714):
+    """The same twelve modes, cosine family, the real field with its sign."""
+    pw, ph = (w - 18) // 4, (h - 12) // 3
+    x, y = grid(pw, ph, 7.7)
+    r, t = np.hypot(x, y), np.arctan2(y, x)
+    return tiles([signed(laguerre_gauss(p, m, r) * np.cos(m * t)) for p in (2, 1, 0) for m in (0, 1, 2, 4)], 4)
+
+
+@picture("modes-laguerre-gauss--phase")
+def laguerre_family_phase(w=1080, h=714):
+    """The same indices, family in exp(i l theta): the petals become rings, the phase turns l times around the axis."""
+    pw, ph = (w - 18) // 4, (h - 12) // 3
+    x, y = grid(pw, ph, 7.7)
+    r, t = np.hypot(x, y), np.arctan2(y, x)
+    return tiles([complex_colours(laguerre_gauss(p, m, r) * np.exp(1j * m * t)) for p in (2, 1, 0) for m in (0, 1, 2, 4)], 4)
+
+
+@check("modes-laguerre-gauss--phase")
+def _twist_check():
+    a = np.linspace(-np.pi, np.pi, 2001)
+    return [(f"turns of the phase around the axis, l = {m}", np.unwrap(np.angle(laguerre_gauss(0, m, 1.0) * np.exp(1j * m * a)))[[0, -1]] @ [-1, 1] / (2 * np.pi) - m, 1e-9) for m in (0, 1, 2, 4)]
+
+
+@picture("faisceau-gaussien-col--phase")
+def gaussian_waist_phase(w=1080, h=600):
+    """The beam of faisceau-gaussien-col, complex field: hue the phase, lightness the modulus, each column over its own maximum."""
+    x, z = grid(w, h, 45.0)
+    x, z = z[:, 0], x[0]
+    k, wt = gauss(-2 * np.pi, 2 * np.pi, 1600)
+    k = np.sin(k / 4)
+    a = np.exp(-(2 * np.pi * k * 1.2 / 2) ** 2)
+    f = (np.exp(2j * np.pi * np.outer(x, k)) * (a * wt)) @ np.exp(-2j * np.pi * np.outer(np.sqrt(1 - k ** 2), z))
+    return complex_colours(f / np.abs(f).max(0), 1.0)
+
+
 @picture("tourbillon-optique")
 def optical_vortex(w=1080, h=620):
     """Beam whose phase turns three times around its axis, added to a tilted plane wave (left) and to a spherical wave (right)."""
@@ -1021,6 +1100,32 @@ def fibre_modes(w=1080, h=900):
         a = mapped(f / f.max(), "inferno", 1.5)          # irradiance to the power 0.75
         out.append((a + (np.maximum(a, 120) - a.astype(float)) * ring * .8).astype(np.uint8))
     return tiles(out, 3)
+
+
+def _fibre_views(colours, w, h):
+    modes = lp_modes(7.5)
+    pw, ph = (w - 12) // 3, (h - 12) // 3
+    x, y = grid(pw, ph, 3.1)
+    r, t = np.hypot(x, y), np.arctan2(y, x)
+    ring = np.clip(1 - np.abs(r - 1) / (x[0, 1] - x[0, 0]) / .8, 0, 1)[..., None]
+    out = []
+    for l, m, u, q in modes:
+        sign = np.sign(sp.jv(l, u))                     # the lobe nearest to the axis, on the right, is positive
+        a = colours(l, sign * lp_field(l, u, q, r, t), sign * lp_field(l, u, q, r, 0 * t), t)
+        out.append((a + (np.maximum(a, 120) - a.astype(float)) * ring * .8).astype(np.uint8))
+    return tiles(out, 3)
+
+
+@picture("modes-lp-fibre--champ")
+def fibre_modes_field(w=1080, h=900):
+    """The same nine modes, the real field with its sign, cosine family."""
+    return _fibre_views(lambda l, f, radial, t: signed(f), w, h)
+
+
+@picture("modes-lp-fibre--phase")
+def fibre_modes_phase(w=1080, h=900):
+    """The same nine modes, family in exp(i l theta): what a fibre carries when two orientations of a mode travel in quadrature."""
+    return _fibre_views(lambda l, f, radial, t: complex_colours(radial * np.exp(1j * l * t)), w, h)
 
 
 @check("modes-lp-fibre")

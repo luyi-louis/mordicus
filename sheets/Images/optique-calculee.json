@@ -13,6 +13,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I_\\lambda&=\\frac{\\lambda_1^2}{\\lambda^2}\\left(\\frac{2J_1(u)}{u}\\right)^{\\!2}\\cos^2\\frac{\\pi ax}{\\lambda f'}\\\\ u&=\\frac{\\pi d}{\\lambda f'}\\sqrt{x^2+y^2}\\end{aligned}",
+    "(X,Y,Z)=\\frac{\\sum_\\lambda I_\\lambda S_\\lambda\\,(\\bar x,\\bar y,\\bar z)_\\lambda}{\\sum_\\lambda S_\\lambda\\,\\bar y_\\lambda}"
+   ],
+   "texte": "Trous de diamètre $d=0{,}1$ mm, distants de $a=0{,}4$ mm ; $f'=1$ m ; $\\lambda_1=550$ nm ; $J_1$ : fonction de Bessel. Fenêtre 14,5 × 9,7 mm, 1080 × 720 points. $S$ : lumière du jour D65 ; $\\bar x,\\bar y,\\bar z$ : CIE 1931 ; 390 à 720 nm, pas 4 nm. Luminance × 1,35, puis à la puissance 0,6, teinte gardée ; $XYZ$ converti en sRVB."
   }
  },
  {
@@ -29,6 +36,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I_\\lambda&=\\frac{(1+\\rho)^2\\,s}{(1-\\rho)^2+4\\rho\\,s}\\\\ s&=\\sin^2\\frac{2\\pi e}{\\lambda},\\quad e=\\frac{x^2+y^2}{2R}\\end{aligned}",
+    "(X,Y,Z)=\\frac{\\sum_\\lambda I_\\lambda S_\\lambda\\,(\\bar x,\\bar y,\\bar z)_\\lambda}{\\sum_\\lambda S_\\lambda\\,\\bar y_\\lambda}"
+   ],
+   "texte": "$e$ : épaisseur d'air ; $R=1$ m ; $\\rho=0{,}04$, part réfléchie par une face de verre ; $I_\\lambda$ vaut 1 au maximum. Fenêtre 3,9 × 2,6 mm, 1080 × 720 points. $S$ : lumière du jour D65 ; $\\bar x,\\bar y,\\bar z$ : CIE 1931 ; 390 à 720 nm, pas 3 nm. $XYZ$ converti en sRVB, échelle linéaire."
   }
  },
  {
@@ -45,6 +59,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\mathrm D\\omega}{\\mathrm Dt}&=\\nu\\,\\lap\\omega-\\beta\\,\\frac{\\dpar\\theta}{\\dpar x}\\\\ \\frac{\\mathrm D\\theta}{\\mathrm Dt}&=\\nu\\,\\lap\\theta+u_y\\\\ \\omega&=\\frac{\\dpar u_y}{\\dpar x}-\\frac{\\dpar u_x}{\\dpar y}\\end{aligned}",
+    "\\begin{aligned}e&=e_0+e_1\\,(\\eta-\\min\\eta)\\\\ \\eta&=1-y+\\theta\\end{aligned}",
+    "\\begin{aligned}I_\\lambda&=\\frac{(1+\\rho)^2\\,s}{(1-\\rho)^2+4\\rho\\,s}\\\\ s&=\\sin^2\\frac{2\\pi ne}{\\lambda},\\quad\\rho=\\left(\\frac{n-1}{n+1}\\right)^{\\!2}\\end{aligned}"
+   ],
+   "texte": "Boîte périodique 1,5 × 1, $y$ en hauteur. Vitesse $\\vv u$ de divergence nulle ; $\\mathrm D/\\mathrm Dt$ : en suivant $\\vv u$ ; $\\theta$ : écart d'épaisseur ; $\\nu=5\\cdot10^{-5}$, $\\beta=0{,}6$. $t=0$ : $\\theta=0$, $\\hat\\omega$ au hasard, en $q^2\\e^{-(q/3{,}2)^2}$, $q$ en cycles, vitesse efficace 0,16. Pseudo-spectral 384 × 256, Runge-Kutta 4, $t\\le9$. $e_0=30$ nm, $e_1=700$ nm, $n=1{,}33$. D65, CIE 1931, 390 à 720 nm."
   }
  },
  {
@@ -61,6 +83,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I_\\lambda=\\sin^2\\frac{\\pi\\,e\\,\\Delta n}{\\lambda}",
+    "(X,Y,Z)=\\frac{\\sum_\\lambda I_\\lambda S_\\lambda\\,(\\bar x,\\bar y,\\bar z)_\\lambda}{\\sum_\\lambda S_\\lambda\\,\\bar y_\\lambda}"
+   ],
+   "texte": "$e$ : épaisseur, 0 à 60 µm vers la droite ; $\\Delta n$ : biréfringence, 0 à 0,05 vers le haut, la même pour toutes les couleurs. 1080 × 720 points. $S$ : lumière du jour D65 ; $\\bar x,\\bar y,\\bar z$ : CIE 1931 ; 390 à 720 nm, pas 4 nm. $XYZ$ converti en sRVB, échelle linéaire."
   }
  },
  {
@@ -77,6 +106,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I_\\lambda&=\\sin^2(2\\varphi)\\,\\sin^2\\frac{\\pi\\delta}{\\lambda}\\\\ \\frac\\delta e&=\\sqrt{n_o^2-s^2}-n_o\\sqrt{1-\\frac{s^2}{n_e^2}}\\end{aligned}",
+    "(X,Y,Z)=\\frac{\\sum_\\lambda I_\\lambda S_\\lambda\\,(\\bar x,\\bar y,\\bar z)_\\lambda}{\\sum_\\lambda S_\\lambda\\,\\bar y_\\lambda}"
+   ],
+   "texte": "$s=\\sqrt{x^2+y^2}$ : sinus de l'angle dans l'air ; $\\varphi$ : azimut compté depuis un polariseur. $n_o=1{,}658$, $n_e=1{,}486$, les mêmes pour toutes les couleurs ; $e=0{,}3$ mm. Fenêtre 1,05 × 0,70, 1080 × 720 points. $S$ : lumière du jour D65 ; $\\bar x,\\bar y,\\bar z$ : CIE 1931 ; 390 à 720 nm, pas 3 nm. Luminance × 1,1, sRVB."
   }
  },
  {
@@ -93,6 +129,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}&\\det\\left(\\varepsilon+\\vv s\\,\\vv s^{\\,\\mathsf T}-s^2\\,\\mathrm I\\right)=0\\\\ &\\vv s=(x,y,k)\\end{aligned}",
+    "\\begin{aligned}I_\\lambda&=\\sin^2(2\\psi)\\,\\sin^2\\frac{\\pi\\delta}{\\lambda}\\\\ \\delta&=e\\,(k_1-k_2)\\end{aligned}"
+   ],
+   "texte": "$\\varepsilon$ diagonal : $1{,}686^2$, $1{,}681^2$, $1{,}530^2$ ; $e=0{,}35$ mm. $x,y$ : sinus dans l'air, fenêtre 1,12 × 0,75 ; $k_1>k_2>0$ : racines. Vibrations : axes de $\\varepsilon^{-1}$ projeté perpendiculairement au rayon moyen, $k=\\frac{k_1+k_2}2$, repérés de la direction radiale ; $\\psi$ : leur angle avec un polariseur, à 45° de $x$. Couleurs : D65 et CIE 1931, 390 à 720 nm, pas 3 nm, luminance × 1,1, sRVB."
   }
  },
  {
@@ -109,6 +152,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\sigma_x&=-q\\left(\\frac{a^3}{r_1^4}+\\frac{b^3}{r_2^4}-\\frac1{2R}\\right)\\\\ \\sigma_y&=-q\\left(\\frac{a\\,y^2}{r_1^4}+\\frac{b\\,y^2}{r_2^4}-\\frac1{2R}\\right)\\\\ \\tau&=q\\left(\\frac{a^2y}{r_1^4}-\\frac{b^2y}{r_2^4}\\right)\\end{aligned}",
+    "\\begin{aligned}\\delta&=C\\,e\\,\\sqrt{(\\sigma_x-\\sigma_y)^2+4\\tau^2}\\\\ I_\\lambda&=\\sin^2\\frac{\\pi\\delta}{\\lambda}\\end{aligned}"
+   ],
+   "texte": "$a=R-x$, $b=R+x$, $r_1^2=a^2+y^2$, $r_2^2=b^2+y^2$, $q=\\frac{2F}{\\pi e}$. $R=30$ mm, $e=6$ mm, $F=450$ N selon $x$, $C=55\\cdot10^{-12}\\ \\mathrm{Pa^{-1}}$ ; $\\delta$ : retard, 30 µm au plus, nul hors du disque. Fenêtre 86,4 × 64 mm, 2160 × 1600 points, moyennés par quatre. Couleurs : D65 et CIE 1931, 390 à 720 nm, pas 4 nm, sRVB, échelle linéaire."
   }
  },
  {
@@ -125,6 +175,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I&=\\left(\\frac{2J_1(u_+)}{u_+}\\right)^{\\!2}+\\left(\\frac{2J_1(u_-)}{u_-}\\right)^{\\!2}\\\\ u_\\pm&=j_1\\sqrt{x^2+\\left(y\\pm\\tfrac d2\\right)^2}\\end{aligned}"
+   ],
+   "texte": "Unité : la limite de Rayleigh, $1{,}22\\,\\frac{\\lambda_0}D$. $j_1=3{,}8317$ : premier zéro de la fonction de Bessel $J_1$. Écart $d=0{,}6$, puis 1, puis 2, compté verticalement. Trois vignettes de 356 × 640 points, 3,7 × 6,65 unités. Palette inferno, $I^{0{,}45}$, chaque vignette sur son maximum."
   }
  },
  {
@@ -141,6 +197,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I_\\lambda(\\vv\\alpha)=\\frac{\\lambda_1^2}{\\lambda^2}\\left|\\frac{\\iint P\\,\\e^{-\\frac{2\\ii\\pi}\\lambda\\vv\\alpha\\cdot\\vv r}\\,\\dd S}{\\iint P\\,\\dd S}\\right|^2",
+    "(X,Y,Z)=\\frac{\\sum_\\lambda I_\\lambda S_\\lambda\\,(\\bar x,\\bar y,\\bar z)_\\lambda}{\\sum_\\lambda S_\\lambda\\,\\bar y_\\lambda}",
+    "L=\\left(\\frac{1}{3{,}55}\\,\\log_{10}\\frac{Y}{4\\cdot10^{-5}}\\right)^{\\!1{,}9}"
+   ],
+   "texte": "$P=1$ sur 18 hexagones, deux côtés horizontaux, 1,32 m entre côtés, au pas de 1,328 m (deux couronnes, centre vide), 0 sous trois bras de 0,1 m à 90°, 240° et 300°. Pupille : 850 × 850 points sur 6,8 m. Champ 2,5 × 2,1 µrad, 1080 × 900 points, somme de Fourier directe. $\\lambda_1=550$ nm ; D65 et CIE 1931, 390 à 720 nm, pas 5 nm. $L$ : luminance affichée, teinte de $XYZ$ gardée ; noir sous $Y=4\\cdot10^{-5}$."
   }
  },
  {
@@ -157,6 +221,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E(r)&=1-\\frac{k}{\\ii z}\\,\\e^{\\frac{\\ii kr^2}{2z}}\\,F(r)\\\\ F(r)&=\\int_0^a\\e^{\\frac{\\ii k\\rho^2}{2z}}J_0\\!\\left(\\frac{kr\\rho}{z}\\right)\\rho\\,\\dd\\rho\\end{aligned}"
+   ],
+   "texte": "$a=1$ mm, rayon de la bille ; $z=0{,}6$ m ; $k=\\frac{2\\pi}\\lambda$, $\\lambda=633$ nm ; onde incidente plane, d'amplitude 1 ; $J_0$ : fonction de Bessel. Quadrature de Gauss-Legendre, 1500 nœuds ; 2600 valeurs de $r$, puis interpolation. Fenêtre 4,4 × 2,9 mm, 1080 × 720 points. Gris : $\\abs{E}^2$ à la puissance 0,75, blanc à $\\abs E^2=1{,}9$."
   }
  },
  {
@@ -173,6 +243,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I(x,y)=\\abs{f(x)}^2\\,\\abs{f(y)}^2",
+    "\\begin{aligned}f(x)&=\\frac{1}{1+\\ii}\\int_{w_-}^{w_+}\\e^{\\ii\\pi t^2/2}\\,\\dd t\\\\ w_\\pm&=\\left(x\\pm\\frac a2\\right)\\sqrt{\\frac{2}{\\lambda z}}\\end{aligned}"
+   ],
+   "texte": "Côté $a=2$ mm, écran à $z=0{,}1$ m, $\\lambda=633$ nm ; onde incidente plane, d'amplitude 1. $\\int_0^w=C(w)+\\ii\\,S(w)$, intégrales de Fresnel (scipy.special.fresnel rend $S$, puis $C$). Fenêtre 2,9 × 2,4 mm, 1080 × 900 points. Palette inferno, $I^{0{,}75}$, saturée à $I=2{,}3$."
   }
  },
  {
@@ -189,6 +266,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I(x,z)=\\abs{f(x,z)}^2",
+    "\\begin{aligned}f(x,z)&=\\frac{1}{1+\\ii}\\int_{w_-}^{w_+}\\e^{\\ii\\pi t^2/2}\\,\\dd t\\\\ w_\\pm&=\\left(x\\pm\\frac a2\\right)\\sqrt{\\frac{2}{\\lambda z}}\\end{aligned}"
+   ],
+   "texte": "Largeur $a=0{,}2$ mm, $\\lambda=633$ nm ; onde incidente plane, d'amplitude 1. $\\int_0^w=C(w)+\\ii\\,S(w)$, intégrales de Fresnel (scipy.special.fresnel rend $S$, puis $C$). $z$ de 0 à 60 mm vers la droite, $x$ sur 0,8 mm en hauteur, 1080 × 720 points. Palette inferno, $I^{0{,}6}$, saturée à $I=1{,}9$."
   }
  },
  {
@@ -205,6 +289,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(x,z)=\\sum_{n=-60}^{60}c_n\\,\\e^{2\\ii\\pi\\left(\\frac{nx}a-\\frac{n^2z}{z_T}\\right)}",
+    "\\begin{aligned}c_n&=\\frac{\\sin(0{,}1\\,\\pi n)}{\\pi n}\\,\\e^{-(n/38)^4}\\\\ z_T&=\\frac{2a^2}{\\lambda}\\end{aligned}"
+   ],
+   "texte": "Pas $a=0{,}1$ mm, $\\lambda=633$ nm, $z_T=31{,}6$ mm ; $c_0=0{,}1$, part ouverte du réseau. L'exponentielle en $n^4$ adoucit les bords des fentes sur 1 µm environ. $z$ de 0 à $z_T$ vers la droite, $x$ sur $2a$ en hauteur, 1080 × 720 points, somme directe. Palette magma, $\\abs E^2$ à la puissance 0,5, saturée à 0,8."
   }
  },
  {
@@ -221,6 +312,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I&=\\abs{\\mathcal F^{-1}\\big[M\\cdot\\mathcal F[o]\\big]}^2\\\\ o&=t(x)\\,t(y)\\,\\e^{-\\left(\\frac{r}{0{,}4N}\\right)^8}\\end{aligned}"
+   ],
+   "texte": "$N=1760$ points de côté ; $t=0$ sur 22 points, le fil, puis 1 sur 66 ; $r$ : distance au centre ; $\\mathcal F$ : transformée de Fourier, un ordre tous les 20 points. $M=1$ partout, puis sur $\\abs{k_y}<9$, puis sur $\\abs{k_x-k_y}<9\\sqrt2$. En haut : $\\log_{10}\\abs{\\mathcal F[o]}$, 3,2 décades, inferno, $\\pm88$ points. En bas : $I^{0{,}9}$ en gris, blanc au centile 99,5, 356 × 355 points au centre."
   }
  },
  {
@@ -237,6 +334,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I_\\lambda&=\\frac{\\abs{S_1}^2+\\abs{S_2}^2}{x^2},\\quad x=\\frac{2\\pi a}{\\lambda}\\\\ S_1&=\\sum_{n\\ge1}\\tfrac{2n+1}{n(n+1)}\\,(a_n\\pi_n+b_n\\tau_n)\\\\ S_2&=\\sum_{n\\ge1}\\tfrac{2n+1}{n(n+1)}\\,(a_n\\tau_n+b_n\\pi_n)\\end{aligned}",
+    "\\begin{aligned}g(p)&=\\frac{p\\,\\psi_n(x)-\\psi_{n-1}(x)}{p\\,\\xi_n(x)-\\xi_{n-1}(x)}\\\\ a_n&=g\\!\\left(\\frac{D_n}m+\\frac nx\\right)\\\\ b_n&=g\\!\\left(mD_n+\\frac nx\\right)\\end{aligned}",
+    "\\begin{aligned}\\psi_n&=x\\,j_n(x),\\quad\\xi_n=x\\,h_n^{(1)}(x)\\\\ D_n&=\\frac{\\psi_n'(mx)}{\\psi_n(mx)}\\\\ \\pi_n&=\\frac{P_n^1(\\cos\\theta)}{\\sin\\theta},\\quad\\tau_n=\\frac{\\dd P_n^1(\\cos\\theta)}{\\dd\\theta}\\end{aligned}"
+   ],
+   "texte": "Neuf rayons $a$ de 0,368 à 0,432 mm, moyennés ; $n\\le x+4x^{1/3}+3$. Eau : $m=1{,}344$ à 400 nm, 1,331 à 690. $j_n$, $h_n^{(1)}$ : Bessel et Hankel sphériques ; $P_n^1$ : Legendre ; $D_n$ par récurrence descendante. $180^\\circ-\\theta$ : angle à l'ombre de la tête, 24 à 66°, lissé sur le Soleil (0,27°). D65, CIE 1931, 400 à 690 nm, pas 10. Visée 43° au-dessus de l'ombre, champ 52°. Maximum à 0,78, puis puissance 1,15."
   }
  },
  {
@@ -253,6 +358,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E&=\\sum_{m\\ge0}\\epsilon_m\\,\\ii^m\\,R_m(r)\\cos m\\theta\\\\ R_m&=\\begin{cases}J_m(kr)+b_mH_m(kr)&r>a\\\\ c_m\\,J_m(nkr)&r\\le a\\end{cases}\\end{aligned}",
+    "\\begin{aligned}b_m&=\\frac{nJ_m'(y)J_m(x)-J_m(y)J_m'(x)}{J_m(y)H_m'(x)-nJ_m'(y)H_m(x)}\\\\ c_m&=\\frac{J_m(x)+b_mH_m(x)}{J_m(y)}\\end{aligned}"
+   ],
+   "texte": "Champ parallèle à la fibre, de rayon $a=5$ µm, $n=1{,}46$, $\\lambda=633$ nm, $k=\\frac{2\\pi}\\lambda$, $x=ka=49{,}6$, $y=nx$ ; $m$ de 0 à 70 ; $\\epsilon_0=1$, les autres 2 ; $H_m=H_m^{(1)}$, fonction de Hankel ; $\\theta=0$ : sens de l'onde. Fenêtre 27 × 18 µm, 1080 × 720 points, axe de la fibre 6 µm à gauche du centre. Palette inferno, $\\abs E^2$ à la puissance 0,5, saturée à 14."
   }
  },
  {
@@ -269,6 +381,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\vv r&=\\vv r_0+t\\,\\vv d\\\\ \\vv d\\,'&=\\vv d-2\\,(\\vv d\\cdot\\vv n)\\,\\vv n,\\quad\\vv n=\\frac{(x,y,0)}{R}\\end{aligned}",
+    "I=0{,}15+\\frac1{N_0}\\sum_{\\text{rayons}}0{,}8^{\\,j}"
+   ],
+   "texte": "$R=40$ mm, profondeur 20 mm. 36 millions de rayons, positions $\\vv r_0$ quasi aléatoires, uniformes sur l'ouverture ; $\\vv d=(1,0,-1)/\\sqrt2$, à 0,27° près au hasard, disque du Soleil. Réflexion sur la paroi $x^2+y^2=R^2$ jusqu'au fond ; $j$ : nombre de réflexions, 4 au plus. $N_0$ : rayons par point sans paroi. Fenêtre 97,7 × 84 mm, 1000 × 860 points. Palette afmhot, $I^{0{,}55}$, saturée à 6."
   }
  },
  {
@@ -285,6 +404,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\vv t&=\\frac{\\vv u}n-\\left(\\cos r-\\frac{\\cos i}n\\right)\\vv N\\\\ \\sin i&=n\\sin r\\end{aligned}",
+    "\\abs{\\hat\\eta(q)}\\propto q^{-3/2}\\,\\e^{-(q/34)^2-(7/q)^2}",
+    "I_\\lambda=\\frac{N}{N_0}\\,\\e^{-2\\alpha_\\lambda h}"
+   ],
+   "texte": "$\\vv u$ vertical ; $\\vv N$ normale à la surface $\\eta$, période 3 × 2 m, au hasard, $q<80$ rad/m, pente efficace 0,046. $h=3$ m. 3240 × 2160 rayons ; $N$ : rayons par point au fond, lissés sur un disque de rayon $h\\tan(0{,}27^\\circ)/n$, le Soleil ; $N_0=9$ : sans vagues. Eau : $n=1{,}34$ à 1,33 ; $\\alpha$ : Pope et Fry (1997), 0,0098 par mètre à 460 nm, 0,41 à 660. D65, CIE 1931, 400 à 700 nm ; luminance × 0,62."
   }
  },
  {
@@ -292,7 +419,7 @@
   "theme": "Optique",
   "titre": "Halo de 22 degrés",
   "texte": "Le Soleil, petit disque au centre, derrière un voile de cristaux de glace. Chaque cristal hexagonal agit comme un prisme de 60°. Aucun ne dévie de moins de 22° : la lumière s'accumule à cet angle, le rouge en dedans. Les cristaux posés à plat font les deux taches latérales.",
-  "conditions": "Prismes d'indice 1,31, trois quarts au hasard, un quart à plat à 1,2° près ; Soleil à 18° de haut, champ de 68°, ciel noir. Couleurs calculées du spectre ; clarté : éclairement à la puissance 1,3.",
+  "conditions": "Prismes d'indice 1,31, 95 % au hasard, 5 % à plat à 1,2° près ; Soleil à 18° de haut, champ de 68°, ciel noir. Couleurs calculées du spectre ; clarté : éclairement à la puissance 1,3.",
   "fiche": "prisme-deviation-minimale",
   "alt": "Grand anneau clair bordé d'orange autour d'un petit point blanc, avec une tache vive de chaque côté.",
   "source": {
@@ -301,6 +428,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\vv d\\,'&=\\mu\\,\\vv d+(\\mu\\cos i-\\cos r)\\,\\vv N\\\\ \\cos r&=\\sqrt{1-\\mu^2\\sin^2i},\\quad\\mu=\\frac{n_1}{n_2}\\end{aligned}",
+    "\\begin{aligned}\\rho&=\\frac{r_s^2+r_p^2}2\\\\ r_s&=\\frac{n_1\\cos i-n_2\\cos r}{n_1\\cos i+n_2\\cos r}\\\\ r_p&=\\frac{n_2\\cos i-n_1\\cos r}{n_2\\cos i+n_1\\cos r}\\end{aligned}"
+   ],
+   "texte": "De $n_1$ vers $n_2$ ; $\\vv N$ : normale, contre le rayon. Prismes hexagonaux de côté 1 : hauteur 1,6, au hasard, 95 % de la lumière ; 0,3, à plat à 1,2° près, 5 %. Soleil à 18° de haut. 4,5 millions de rayons par sorte, 6 faces au plus, poids $1-\\rho$ à la traversée, $\\rho$ au rebond. Glace : 1,319 à 400 nm, 1,307 à 700. Lissé sur le Soleil. Champ 68 × 48°. D65, CIE 1931 ; anneau à 0,8 au plus, puis puissance 1,3."
   }
  },
  {
@@ -317,6 +451,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "P(x,y)=\\int_{-\\infty}^{+\\infty}\\e^{\\ii\\,(t^4+x\\,t^2+y\\,t)}\\,\\dd t",
+    "\\begin{aligned}t&=u\\,\\e^{\\ii\\pi/8}\\\\ P&=\\e^{\\ii\\pi/8}\\int_{-5{,}2}^{5{,}2}\\e^{-u^4+\\ii\\,(x\\,t^2+y\\,t)}\\,\\dd u\\end{aligned}"
+   ],
+   "texte": "Chemin tourné de $\\frac\\pi8$ dans le plan complexe : $\\e^{\\ii t^4}$ devient $\\e^{-u^4}$, l'intégrale converge vite. 1601 valeurs de $u$, somme simple. $x$ de 3 à −11 vers la droite, $y$ de −9,3 à 9,3 vers le haut, 1080 × 720 points. Contrôle : $\\abs{P(0,0)}=\\frac12\\,\\Gamma(\\frac14)=1{,}813$. Palette inferno, $\\abs P^2$ à la puissance 0,55."
   }
  },
  {
@@ -333,6 +474,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "E(\\vv\\alpha)=\\iint_{\\rho\\le1}\\e^{2\\ii\\pi\\,\\sigma Z(\\rho,\\theta)}\\,\\e^{-\\ii\\pi\\,\\vv\\alpha\\cdot\\vv\\rho}\\,\\dd S",
+    "\\begin{aligned}Z_1&=\\sqrt3\\,(2\\rho^2-1)\\\\ Z_2&=\\sqrt6\\,\\rho^2\\cos2\\theta\\\\ Z_3&=\\sqrt8\\,(3\\rho^3-2\\rho)\\sin\\theta\\\\ Z_4&=\\sqrt8\\,\\rho^3\\sin3\\theta\\\\ Z_5&=\\sqrt5\\,(6\\rho^4-6\\rho^2+1)\\\\ Z_6&=\\sqrt{10}\\,\\rho^4\\cos4\\theta\\end{aligned}"
+   ],
+   "texte": "$\\sigma=0{,}25$ : écart-type de l'onde, en longueurs d'onde. $\\vv\\rho$ : point de la pupille, rapporté à son rayon ; $\\vv\\alpha$ : angle, en $\\frac{\\lambda_0}D$, de −5,6 à 5,6. $Z_1$ à $Z_3$ en haut, $Z_4$ à $Z_6$ en bas. Pupille de 256 × 256 points, somme de Fourier directe, vignettes de 356 × 355 points. Palette inferno, $\\abs E$, échelle linéaire, chaque vignette sur son maximum."
   }
  },
  {
@@ -349,6 +497,21 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "vue": "Carré du champ",
+  "vues": [
+   {
+    "nom": "Phase",
+    "fichier": "faisceau-gaussien-col--phase",
+    "conditions": "Même faisceau, champ complexe : un cycle de couleurs par longueur d'onde. Chaque colonne rapportée à son maximum."
+   }
+  ],
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E&=\\int_{-\\pi/2}^{\\pi/2}A(\\theta)\\,\\e^{2\\ii\\pi\\,(x\\sin\\theta+z\\cos\\theta)}\\,\\dd\\theta\\\\ A&=\\e^{-(\\pi w_0\\sin\\theta)^2}\\end{aligned}",
+    "I(x,z)=\\frac{(\\operatorname{Re}E)^2}{\\max_x\\abs E^2}"
+   ],
+   "texte": "Longueurs en longueurs d'onde ; $w_0=1{,}2$ ; col au centre. Somme d'ondes planes, sans l'approximation des petits angles : quadrature de Gauss-Legendre, 1600 nœuds. $z$ sur 45 vers la droite, $x$ sur 25 en hauteur, 1080 × 600 points. Palette inferno, $I^{0{,}7}$."
   }
  },
  {
@@ -365,6 +528,26 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "vue": "Module",
+  "vues": [
+   {
+    "nom": "Champ",
+    "fichier": "modes-hermite-gauss--champ",
+    "conditions": "Au col, le champ est réel. Deux lobes voisins sont de signes opposés, avec une ligne noire entre eux. Luminosité : module à la puissance 0,8."
+   },
+   {
+    "nom": "Phase",
+    "fichier": "modes-hermite-gauss--phase",
+    "conditions": "À trois distances de Rayleigh du col, à l'échelle du faisceau : $\\varphi=-\\frac{z}{z_R}\\frac{r^2}{w^2}$, comptée depuis l'axe. Les anneaux de couleur sont des fronts d'onde courbés ; d'un lobe à l'autre, la phase saute de $\\pi$."
+   }
+  ],
+  "refaire": {
+   "equations": [
+    "u_{nm}=H_n\\!\\left(\\frac{\\sqrt2\\,x}{w}\\right)H_m\\!\\left(\\frac{\\sqrt2\\,y}{w}\\right)\\e^{-(x^2+y^2)/w^2}",
+    "\\varphi=-\\frac{k\\,r^2}{2R(z)}=-\\frac{z}{z_R}\\,\\frac{r^2}{w(z)^2}"
+   ],
+   "texte": "$n=0$ à 3 vers la droite, $m=0$ à 2 vers le haut ; case large de $5{,}6\\,w$, 265 × 234 points. $H_n$ : polynômes d'Hermite. Module : $\\abs u$ sur son maximum, palette « inferno ». Champ : $u$ au col. Phase : $u\\,\\e^{\\ii\\varphi}$ en $z=3\\,z_R$, phase de Gouy laissée de côté. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
   }
  },
  {
@@ -381,6 +564,26 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "vue": "Module",
+  "vues": [
+   {
+    "nom": "Champ",
+    "fichier": "modes-laguerre-gauss--champ",
+    "conditions": "Même famille en $\\cos\\ell\\theta$, au col. Le signe change d'un pétale à l'autre et à chaque cercle noir. Luminosité : module à la puissance 0,8."
+   },
+   {
+    "nom": "Phase",
+    "fichier": "modes-laguerre-gauss--phase",
+    "conditions": "Famille en $\\e^{\\ii\\ell\\theta}$ : plus de pétales, des anneaux. La phase fait $\\ell$ tours autour de l'axe : 0, 1, 2 puis 4 fois le cycle des couleurs. Au centre, la phase n'existe pas et la lumière s'annule."
+   }
+  ],
+  "refaire": {
+   "equations": [
+    "u_{p\\ell}=\\left(\\frac{\\sqrt2\\,r}{w}\\right)^{\\!\\ell}L_p^{\\ell}\\!\\left(\\frac{2r^2}{w^2}\\right)\\e^{-r^2/w^2}\\,g(\\theta)",
+    "g=\\cos\\ell\\theta\\quad\\text{ou}\\quad g=\\e^{\\ii\\ell\\theta}"
+   ],
+   "texte": "$\\ell=0,1,2,4$ vers la droite, $p=0$ à 2 vers le haut ; case large de $7{,}7\\,w$, 265 × 234 points. $L_p^\\ell$ : polynômes de Laguerre généralisés. Module et champ : $g=\\cos\\ell\\theta$ ; phase : $g=\\e^{\\ii\\ell\\theta}$. Chaque case sur son maximum, palette « magma » pour le module. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
   }
  },
  {
@@ -397,6 +600,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E&=\\frac{r^3\\,\\e^{-r^2}\\,\\e^{3\\ii\\theta}}{\\max(r^3\\,\\e^{-r^2})}\\\\ g&=0{,}9\\;\\e^{-(r/2{,}4)^2}\\end{aligned}",
+    "\\begin{aligned}I_{\\text{gauche}}&=\\abs{E+g\\,\\e^{17\\,\\ii x}}^2\\\\ I_{\\text{droite}}&=\\abs{E+g\\,\\e^{4{,}2\\,\\ii r^2}}^2\\end{aligned}"
+   ],
+   "texte": "Longueurs rapportées au rayon $w$ du faisceau ; $r,\\theta$ : coordonnées polaires de $(x,y)$. Deux vignettes de 537 × 620 points, 4,4 × 5,1. Palette magma, $I^{0{,}8}$, saturée à $I=2{,}6$."
   }
  },
  {
@@ -413,6 +623,26 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "vue": "Éclairement",
+  "vues": [
+   {
+    "nom": "Champ",
+    "fichier": "modes-lp-fibre--champ",
+    "conditions": "Mêmes modes, famille en $\\cos\\ell\\theta$. Le lobe le plus proche de l'axe, à droite, est pris positif. Luminosité : module à la puissance 0,8."
+   },
+   {
+    "nom": "Phase",
+    "fichier": "modes-lp-fibre--phase",
+    "conditions": "Mêmes modes, famille en $\\e^{\\ii\\ell\\theta}$ : les deux orientations d'un mode en quadrature. Pour $\\ell=0$, la phase ne vaut que 0 ou $\\pi$."
+   }
+  ],
+  "refaire": {
+   "equations": [
+    "u=\\begin{cases}J_\\ell(Ur/a)\\,g(\\theta)&r<a\\\\[2pt] \\dfrac{J_\\ell(U)}{K_\\ell(W)}\\,K_\\ell(Wr/a)\\,g(\\theta)&r>a\\end{cases}",
+    "\\frac{U\\,J_{\\ell+1}(U)}{J_\\ell(U)}=\\frac{W\\,K_{\\ell+1}(W)}{K_\\ell(W)},\\quad U^2+W^2=V^2"
+   ],
+   "texte": "$V=7{,}5$ : neuf solutions $U$, rangées de la plus petite à la plus grande. $J$, $K$ : fonctions de Bessel. Case large de $3{,}1\\,a$, 356 × 296 points. Éclairement : $u^2$ à la puissance 0,75, palette « inferno ». Éclairement et champ : $g=\\cos\\ell\\theta$ ; phase : $g=\\e^{\\ii\\ell\\theta}$. Module à la puissance 0,8 pour la clarté ; teinte OKLab : 0 orangé, $\\pi/2$ vert, $\\pi$ bleu, $3\\pi/2$ rose."
   }
  },
  {
@@ -429,6 +659,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar E}{\\dpar z}=\\frac{\\ii}{2k_0n_0}\\,\\frac{\\dpar^2E}{\\dpar x^2}+\\ii k_0\\,\\Delta n\\,E",
+    "\\begin{aligned}\\Delta n&=\\delta\\left[g\\!\\left(x-\\tfrac d2\\right)+g\\!\\left(x+\\tfrac d2\\right)\\right]\\\\ g(u)&=\\tfrac12\\left[\\th\\frac{u+\\frac c2}{s}-\\th\\frac{u-\\frac c2}{s}\\right]\\end{aligned}",
+    "d=36-24{,}5\\left(t-\\frac{\\sin2\\pi t}{2\\pi}\\right)\\ \\mu\\mathrm m"
+   ],
+   "texte": "$\\lambda_0=1{,}55$ µm, $k_0=\\frac{2\\pi}{\\lambda_0}$, $n_0=1{,}444$, $\\delta=0{,}005$, $c=6$ µm, $s=0{,}5$ µm. $d$ : distance des axes ; $t$ : distance au bout le plus proche sur 6 mm, 1 au plus. Entrée : mode fondamental du guide du haut, par différences finies. Pas fractionnés de Fourier : 1024 points sur 130 µm, bords absorbants, 12 960 pas sur 30 mm. Palette inferno, $\\abs E^2$ à la puissance 0,6, 62 µm de haut."
   }
  },
  {
@@ -445,6 +683,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar E}{\\dpar z}=\\frac{\\ii}{2k_0n_0}\\,\\frac{\\dpar^2E}{\\dpar x^2}+\\ii k_0\\,\\Delta n\\,E",
+    "\\begin{aligned}\\Delta n&=\\delta\\sum_{n=-20}^{20}g(x-np)\\\\ g(u)&=\\tfrac12\\left[\\th\\frac{u+\\frac c2}{s}-\\th\\frac{u-\\frac c2}{s}\\right]\\end{aligned}"
+   ],
+   "texte": "$\\lambda_0=1$ µm, $k_0=\\frac{2\\pi}{\\lambda_0}$, $n_0=1{,}45$, $\\delta=0{,}0015$, $c=5$ µm, $s=0{,}5$ µm, $p=11$ µm. Entrée : mode fondamental du guide $n=0$, par différences finies. Pas fractionnés de Fourier : 2048 points sur 517 µm, bords absorbants, 6480 pas sur 15 mm. Palette inferno, $\\abs E^2$ à la puissance 0,5, saturée à 30 % du maximum, 407 µm de haut."
   }
  },
  {
@@ -461,6 +706,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar E}{\\dpar z}=\\frac{\\ii}{2k_0n_0}\\,\\frac{\\dpar^2E}{\\dpar x^2}+\\ii k_0\\,\\Delta n\\,E",
+    "\\begin{aligned}\\Delta n&=\\delta\\sum_{n=-20}^{20}g(x-np)+\\eta\\,\\frac xp\\\\ g(u)&=\\tfrac12\\left[\\th\\frac{u+\\frac c2}{s}-\\th\\frac{u-\\frac c2}{s}\\right]\\end{aligned}",
+    "E(x,0)=\\sum_n\\e^{-\\left(\\frac{n+6}3\\right)^2}\\,E_0(x-np)"
+   ],
+   "texte": "$\\lambda_0=1$ µm, $k_0=\\frac{2\\pi}{\\lambda_0}$, $n_0=1{,}45$, $\\delta=0{,}0015$, $\\eta=3{,}6\\cdot10^{-5}$, $c=5$ µm, $s=0{,}5$ µm, $p=11$ µm. $E_0$ : mode fondamental d'un guide seul, par différences finies. Pas fractionnés de Fourier : 1024 points sur 517 µm, bords absorbants, 34 560 pas sur 85 mm. Contrôle : période $\\frac{\\lambda_0}\\eta=27{,}8$ mm. Palette inferno, $\\abs E^2$ à la puissance 0,6, 363 µm de haut."
   }
  },
  {
@@ -477,6 +730,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E&=\\int a(k_x)\\,G(y)\\,\\e^{\\ii k_xx}\\,\\dd k_x\\\\ G&=\\begin{cases}\\e^{\\ii k_zy}+\\rho\\,\\e^{-\\ii k_zy}&y<0\\\\ g\\,(\\e^{\\ii k_gy}-rq^2\\e^{-\\ii k_gy})&0<y<e\\\\ \\tau\\,\\e^{\\ii k_z(y-e)}&y>e\\end{cases}\\end{aligned}",
+    "\\begin{aligned}\\rho&=\\frac{r\\,(1-q^2)}{1-r^2q^2},\\quad\\tau=\\frac{(1-r^2)\\,q}{1-r^2q^2}\\\\ g&=\\frac{1+r}{1-r^2q^2}\\\\ r&=\\frac{k_z-k_g}{k_z+k_g},\\quad q=\\e^{\\ii k_ge}\\end{aligned}",
+    "\\begin{aligned}k_z&=\\sqrt{n^2k_0^2-k_x^2},\\quad k_g=\\sqrt{k_0^2-k_x^2}\\\\ a&=\\e^{-\\frac{w^2(k_x-k_z)^2}8}\\left(1+\\frac{k_x}{k_z}\\right)\\end{aligned}"
+   ],
+   "texte": "Longueurs en $\\lambda_0$ : $k_0=2\\pi$, $e=0{,}32$, $w=3{,}2$ ; $n=1{,}5$. $k_g$ imaginaire : onde évanescente. Lame d'air : $0<y<e$. $k_x$ à $\\pm1{,}56$ de $nk_0\\sin45^\\circ$, Gauss-Legendre, 1200 nœuds. Fenêtre 36 × 24, 1080 × 720 points. Palette inferno, $(\\operatorname{Re}E)^2$ à la puissance 0,62, saturée à 62 % du maximum de $\\abs E^2$."
   }
  },
  {
@@ -493,6 +754,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar^2E}{\\dpar x^2}+\\frac{\\dpar^2E}{\\dpar y^2}+\\frac{4\\pi^2}{\\lambda_0^2}\\,n^2\\,E=s",
+    "n=\\begin{cases}2&\\abs{\\sqrt{x^2+y^2}-R}<\\frac c2\\\\ 2&\\abs{\\abs y-y_g}<\\frac c2\\\\ 1&\\text{ailleurs}\\end{cases}"
+   ],
+   "texte": "$E$ perpendiculaire à l'image ; $\\lambda_0=1{,}5265$ µm ; $R=4{,}2$ µm, $c=0{,}46$ µm, $y_g=4{,}86$ µm, soit un écart de 0,2 µm. $s$ : profil du mode du guide du bas, sur une colonne, près du bord gauche. Différences finies à 5 points, maille 0,036 µm, 517 × 356 points, 16 mailles absorbantes au bord, système creux résolu directement. Fenêtre 18,6 × 12,8 µm. Palette inferno, $\\abs E^2$ à la puissance 0,5."
   }
  },
  {
@@ -509,6 +777,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar^2E}{\\dpar x^2}+\\frac{\\dpar^2E}{\\dpar y^2}+\\frac{4\\pi^2}{\\lambda_0^2}\\,n^2\\,E=s",
+    "n=\\begin{cases}3{,}4&r<0{,}18\\,a\\\\ 1&\\text{ailleurs}\\end{cases}"
+   ],
+   "texte": "$a=0{,}38\\,\\lambda_0$ ; $E$ parallèle aux piliers. $r$ : distance à l'axe du pilier, un par maille, 23 × 15 mailles ; ôtés : rangée 12 depuis le haut, colonnes 1 à 16, et colonne 16, rangées 1 à 12. $s=\\cos\\frac{\\pi y}a$ à $1{,}5\\,a$ du bord gauche, $y$ compté du milieu du couloir. Différences finies, 22 points par $a$, bord absorbant d'une maille, rogné. Palette inferno, $(\\operatorname{Re}E)^2$ à la puissance 0,55."
   }
  },
  {
@@ -525,6 +800,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar^2E}{\\dpar x^2}+\\frac{\\dpar^2E}{\\dpar y^2}+\\frac{4\\pi^2}{\\lambda_0^2}\\,n^2\\,E=\\beta^2E",
+    "\\begin{aligned}x_{qr}&=p\\left(q+\\frac r2\\right)\\\\ y_{qr}&=\\frac{\\sqrt3}2\\,p\\,r\\end{aligned}"
+   ],
+   "texte": "$n=1{,}450$ dans la silice, 1 dans les trous, de diamètre 4,4 µm, centrés en $(x_{qr},y_{qr})$ : $p=9$ µm, $q$ et $r$ entiers, trois couronnes, 36 trous, aucun au centre. $\\lambda_0=1{,}03$ µm. Différences finies, 300 × 225 points au pas de 0,2 µm, $E=0$ au bord ; vecteur propre de $\\beta$ le plus grand (scipy, eigsh). Fenêtre 60 × 45 µm. Palette inferno, $\\log_{10}E^2$ sur 5,6 décades."
   }
  },
  {
@@ -541,6 +823,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}+\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
+    "A(0,\\tau)=\\frac{3}{\\ch\\tau}"
+   ],
+   "texte": "$\\xi=\\frac z{L_D}$, $\\tau=\\frac T{T_0}$ ; $L_D$ : longueur de dispersion, $T_0$ : durée à l'entrée. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 2048 instants sur 24, 14 400 pas de $\\xi=0$ à $\\frac\\pi2$. Contrôle : l'entrée est retrouvée au bout. $\\xi$ vers la droite, $\\tau$ de −2,6 à 2,6 en hauteur, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,42."
   }
  },
  {
@@ -557,6 +846,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}+\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
+    "A(0,\\tau)=\\sum_{j=1}^3\\frac{a_j\\,\\e^{\\ii v_j\\tau}}{\\ch\\left(a_j(\\tau-\\tau_j)\\right)}"
+   ],
+   "texte": "$(a_j,\\tau_j,v_j)$ : $(1{,}5\\,;-9\\,;1{,}5)$, $(1{,}1\\,;8\\,;-1{,}35)$, $(0{,}8\\,;0{,}2\\,;0{,}02)$. $\\xi=\\frac z{L_D}$, $\\tau=\\frac T{T_0}$ ; $L_D$ : longueur de dispersion. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 2048 instants sur 60, 6480 pas de $\\xi=0$ à 12. $\\xi$ vers la droite, $\\tau$ de −15 à 15 vers le haut, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,5."
   }
  },
  {
@@ -573,6 +869,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}-\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
+    "A(0,\\tau)=1+3\\,\\e^{-\\tau^2/9}"
+   ],
+   "texte": "Unités réduites, signe moins : dispersion normale. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 4096 instants sur 90, 6480 pas de $\\xi=0$ à 5. $\\xi$ vers la droite, $\\tau$ de −22 à 22 en hauteur, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,5."
   }
  },
  {
@@ -589,6 +892,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\,\\frac{\\dpar A}{\\dpar\\xi}+\\frac12\\,\\frac{\\dpar^2A}{\\dpar\\tau^2}+\\abs A^2A=0",
+    "A(0,\\tau)=1+b(\\tau),\\quad\\langle\\abs b^2\\rangle=10^{-5}"
+   ],
+   "texte": "$\\xi=\\frac z{L_{NL}}$, $L_{NL}$ : longueur non linéaire ; $b$ : bruit gaussien complexe, tiré sur les 199 premières fréquences de chaque signe, sauf zéro. Pas fractionnés de Fourier, ordre 4 (Yoshida) : 1024 instants sur 60, périodique, 8640 pas de $\\xi=0$ à 24. $\\xi$ vers la droite, $\\tau$ sur 60 en hauteur, 1080 × 720 points. Palette inferno, $\\abs A^2$ à la puissance 0,6."
   }
  },
  {
@@ -605,6 +915,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dpar\\tilde A}{\\dpar z}&=\\ii\\sum_{k=2}^{10}\\frac{\\beta_k\\,\\Omega^k}{k!}\\,\\tilde A\\\\ &\\quad+\\ii\\gamma\\left(1+\\frac\\Omega{\\omega_0}\\right)\\tilde N\\\\ N&=A\\left[(1-f)\\abs A^2+f\\,h*\\abs A^2\\right]\\\\ h&=\\frac{\\tau_1^2+\\tau_2^2}{\\tau_1\\,\\tau_2^2}\\,\\e^{-T/\\tau_2}\\,\\sin\\frac T{\\tau_1}\\end{aligned}",
+    "\\begin{aligned}\\beta_{2}&=-11{,}830\\\\ \\beta_{3}&=8{,}1038\\cdot10^{-2}\\\\ \\beta_{4}&=-9{,}5205\\cdot10^{-5}\\\\ \\beta_{5}&=2{,}0737\\cdot10^{-7}\\\\ \\beta_{6}&=-5{,}3943\\cdot10^{-10}\\\\ \\beta_{7}&=1{,}3486\\cdot10^{-12}\\\\ \\beta_{8}&=-2{,}5495\\cdot10^{-15}\\\\ \\beta_{9}&=3{,}0524\\cdot10^{-18}\\\\ \\beta_{10}&=-1{,}7140\\cdot10^{-21}\\end{aligned}"
+   ],
+   "texte": "$\\beta_k$ en ps$^k$/km, $\\gamma=0{,}11$ par W et par m, $f=0{,}18$, $\\tau_1=12{,}2$ fs, $\\tau_2=32$ fs ($h=0$ si $T<0$). $z=0$ : $A=\\sqrt{P_0}/\\ch\\frac T{T_0}$, $P_0=10$ kW, $T_0=28{,}4$ fs, 835 nm. $\\Omega=\\omega-\\omega_0$ ; $\\tilde A$ : transformée en $\\e^{\\ii\\Omega T}$. 8192 instants sur 12,5 ps, 5760 pas sur 15 cm, Runge-Kutta 4. $\\abs{\\tilde A}^2/\\lambda^2$, 440 à 1300 nm, $z$ vers le bas, inferno, 42 dB."
   }
  },
  {
@@ -621,6 +938,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dpar\\tilde A}{\\dpar z}&=\\ii\\sum_{k=2}^{10}\\frac{\\beta_k\\,\\Omega^k}{k!}\\,\\tilde A\\\\ &\\quad+\\ii\\gamma\\left(1+\\frac\\Omega{\\omega_0}\\right)\\tilde N\\\\ N&=A\\left[(1-f)\\abs A^2+f\\,h*\\abs A^2\\right]\\\\ h&=\\frac{\\tau_1^2+\\tau_2^2}{\\tau_1\\,\\tau_2^2}\\,\\e^{-T/\\tau_2}\\,\\sin\\frac T{\\tau_1}\\end{aligned}",
+    "\\begin{aligned}\\beta_{2}&=-11{,}830\\\\ \\beta_{3}&=8{,}1038\\cdot10^{-2}\\\\ \\beta_{4}&=-9{,}5205\\cdot10^{-5}\\\\ \\beta_{5}&=2{,}0737\\cdot10^{-7}\\\\ \\beta_{6}&=-5{,}3943\\cdot10^{-10}\\\\ \\beta_{7}&=1{,}3486\\cdot10^{-12}\\\\ \\beta_{8}&=-2{,}5495\\cdot10^{-15}\\\\ \\beta_{9}&=3{,}0524\\cdot10^{-18}\\\\ \\beta_{10}&=-1{,}7140\\cdot10^{-21}\\end{aligned}",
+    "\\Sigma=\\frac1{\\lambda^2}\\left|\\int A\\,\\e^{-2\\ln2\\left(\\frac{T-d}{\\Delta}\\right)^2}\\,\\e^{\\ii\\Omega T}\\,\\dd T\\right|^2"
+   ],
+   "texte": "$\\beta_k$ en ps$^k$/km, $\\gamma=0{,}11$ par W et par m, $f=0{,}18$, $\\tau_1=12{,}2$ fs, $\\tau_2=32$ fs ($h=0$ si $T<0$). $z=0$ : $A=\\sqrt{P_0}/\\ch\\frac T{T_0}$, $P_0=10$ kW, $T_0=28{,}4$ fs, 835 nm. $\\Omega=\\omega-\\omega_0$ ; $\\tilde A$ : même transformée que $\\Sigma$. 8192 instants sur 12,5 ps, 5760 pas sur 15 cm, Runge-Kutta 4. En sortie : $\\Delta=60$ fs, $d$ de −0,6 à 4,6 ps, 440 à 1300 nm, inferno, 45 dB."
   }
  },
  {
@@ -637,6 +962,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}I_\\lambda&=\\frac1{\\lambda^6\\lambda'}\\left(\\frac{\\sin u}u\\right)^{\\!2},\\quad u=\\frac{L\\,\\Delta k}2\\\\ \\Delta k&=k_p-k_z-k_z',\\quad\\frac1{\\lambda'}=\\frac1{\\lambda_p}-\\frac1\\lambda\\end{aligned}",
+    "\\begin{aligned}\\text{(o)}&\\quad k^2=n_o^2\\,\\frac{4\\pi^2}{\\lambda^2}\\\\ \\text{(e)}&\\quad\\frac{(\\vv k\\cdot\\vv c)^2}{n_o^2}+\\frac{k^2-(\\vv k\\cdot\\vv c)^2}{n_e^2}=\\frac{4\\pi^2}{\\lambda^2}\\end{aligned}",
+    "\\begin{aligned}n_o^2&=2{,}7359+\\tfrac{0{,}01878}{\\lambda^2-0{,}01822}-0{,}01354\\,\\lambda^2\\\\ n_e^2&=2{,}3753+\\tfrac{0{,}01224}{\\lambda^2-0{,}01667}-0{,}01516\\,\\lambda^2\\end{aligned}"
+   ],
+   "texte": "$\\lambda$ en µm. $\\lambda_p=0{,}351$, pompe (e) ; $L=1$ mm ; axe $\\vv c$ à 50° de la pompe, plan horizontal. $\\lambda'$, $k'$ : jumeau. Un photon (o), l'autre (e), les deux cas ajoutés ; $k_x,k_y$ opposés, fixés par la direction dans l'air. Fenêtre 34 × 22,7°, centre à 1,8° de la pompe, à l'opposé de $\\vv c$. 430 à 730 nm, pas 1 nm, CIE 1931 ; luminance divisée par son 99,5e centile, × 1,1, à la puissance 0,8."
   }
  },
  {
@@ -653,6 +986,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I=\\sum_{j=1}^2\\frac{a_j}{1+\\frac{4R}{(1-R)^2}\\,\\sin^2\\frac{2\\pi e\\cos\\theta}{\\lambda_j}}"
+   ],
+   "texte": "$a_1=1$ à 588,995 nm, $a_2=0{,}5$ à 589,592 nm ; $R=0{,}9$ ; $e=1{,}1025$ mm, air. $\\theta$ : angle à la normale, nul au centre de l'image. Fenêtre 4,4 × 2,9°, 1080 × 720 points. Couleur : celle de 589,2 nm, CIE 1931 vers sRVB ; $I$ × 0,95, à la puissance 0,75."
   }
  },
  {
@@ -669,6 +1008,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "v(t)=\\sum_{k=-7}^{7}a_k\\,p(t+\\epsilon-k)+b(t)",
+    "p(t)=\\frac{\\sin\\pi t}{\\pi t}\\cdot\\frac{\\cos\\pi\\beta t}{1-(2\\beta t)^2}"
+   ],
+   "texte": "$t$ en durées de symbole, de −1 à 1 ; $\\beta=0{,}35$. 5200 tracés : $a_k$ au hasard parmi 0, $\\frac13$, $\\frac23$, 1 ; $\\epsilon$ : gigue gaussienne, une par tracé, écart-type 0,015 ; $b$ : bruit gaussien, écart-type 0,022, limité aux fréquences sous 1 par symbole. Tracés comptés sur 1080 × 720 points, $v$ de −0,28 à 1,28. Palette inferno, nombre à la puissance 0,55, saturée au centile 99,7."
   }
  },
  {
@@ -685,6 +1031,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}r&=a\\,\\e^{\\ii\\varphi}+b\\\\ a&=m+\\ii\\,n,\\quad m,n\\in\\{\\pm1,\\pm3\\}\\end{aligned}",
+    "\\frac{\\langle\\abs a^2\\rangle}{\\langle\\abs b^2\\rangle}=10^{2{,}1}"
+   ],
+   "texte": "900 000 symboles équiprobables. $\\varphi$ : phase gaussienne, écart-type 3,2° ; $b$ : bruit gaussien complexe, écart-type 0,2 sur chaque axe. Comptés sur 1080 × 900 points, partie réelle de −5,2 à 5,2, imaginaire de −4,3 à 4,3, puis lissés par une gaussienne de 2 points. Palette inferno, $\\log_{10}(1+6N)$, $N$ symboles par point."
   }
  }
 ]

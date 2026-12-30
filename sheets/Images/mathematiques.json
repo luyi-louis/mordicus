@@ -13,6 +13,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_{n+1}=z_n^2+c,\\quad z_0=0",
+    "z'_{n+1}=2\\,z_n\\,z'_n+1,\\quad z'_0=0",
+    "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}"
+   ],
+   "texte": "Un $c$ par point, 2 400 × 1 600 points, réduits de moitié ; centre $-0{,}72$, largeur $3{,}5$. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 3 000 itérations. $z'_n$ : dérivée par rapport à $c$ ; elle donne $d$, distance estimée à l’ensemble, à exprimer en points. Clarté $t^{1{,}35}$, avec $t=1-\\frac{\\ln(1+d)}{\\ln6000}$ borné à $[0\\,;1]$ ; palette inferno."
   }
  },
  {
@@ -29,6 +37,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_{n+1}=z_n^2+c,\\quad z_0=0",
+    "z'_{n+1}=2\\,z_n\\,z'_n+1,\\quad z'_0=0",
+    "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}"
+   ],
+   "texte": "Un $c$ par point, 2 400 × 1 600 points, réduits de moitié ; centre $-0{,}7436438+0{,}1318259\\,\\ii$, largeur $1{,}2\\cdot10^{-4}$. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 20 000 itérations. $d$ : distance estimée à l’ensemble, à exprimer en points. Clarté $t^{1{,}2}$, avec $t=1-\\frac{\\ln(1+d)}{\\ln260}$ borné à $[0\\,;1]$ ; palette du noir au rouge, à l’orange, puis au crème."
   }
  },
  {
@@ -45,6 +61,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_{n+1}=z_n^2+c",
+    "z'_{n+1}=2\\,z_n\\,z'_n,\\quad z'_0=1",
+    "d=\\frac{2\\,\\abs{z_n}\\,\\ln\\abs{z_n}}{\\abs{z'_n}}"
+   ],
+   "texte": "$z_0$ : le point de l’image ; $c=-0{,}7269+0{,}1889\\,\\ii$. 2 400 × 1 500 points, largeur $3{,}24$, centre 0. Arrêt dès que $\\abs{z_n}>10^4$ ; noir si rien après 4 000 itérations. Clarté : $\\frac34\\,t^{1{,}2}+\\frac14\\,s$ ; $t=1-\\frac{\\ln(1+d)}{\\ln500}$ borné à $[0\\,;1]$, $d$ en points ; $s$ : rang du temps d’échappement parmi tous les points, de 0 à 1. Palette du noir au bleu, puis au blanc."
   }
  },
  {
@@ -52,7 +76,7 @@
   "theme": "Mathématiques",
   "titre": "Trois réponses, une frontière",
   "texte": "On résout $z^3=1$ par la méthode de Newton. Chaque point est un départ, sa couleur la solution atteinte. Au bord d’une couleur, on trouve toujours les deux autres : là, un écart infime sur le départ change la réponse.",
-  "conditions": "$z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}$, largeur 4,2. Nuance : nombre de pas, de 2 au voisinage des solutions à plus de 12 aux frontières.",
+  "conditions": "$z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}$, largeur 4,2. Nuance : nombre de pas, de 1 au voisinage des solutions à plus de 11 aux frontières.",
   "fiche": "derivation-newton",
   "alt": "Trois régions, bleue, orange et crème, séparées par des chapelets de gouttes où les trois couleurs alternent.",
   "source": {
@@ -61,6 +85,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_{n+1}=z_n-\\frac{z_n^3-1}{3\\,z_n^2}",
+    "z_n\\to\\e^{2\\ii\\pi k/3},\\quad k=0,\\ 1\\text{ ou }2"
+   ],
+   "texte": "Un départ $z_0$ par point : 2 400 × 1 600 points, largeur $4{,}2$, centre 0. Arrêt à moins de $10^{-3}$ d’une racine, 200 pas au plus. Couleur : $k$ ; 0 bleu foncé, 1 orange, 2 jaune pâle. Nuance : nombre de pas $n$, rendu continu en interpolant le logarithme de l’écart à la racine ; mélange de deux teintes en $\\left(\\frac{n-0{,}5}{11}\\right)^{0{,}7}$, fraction bornée à $[0\\,;1]$."
   }
  },
  {
@@ -77,6 +108,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x_{n+1}&=x_n^2-y_n^2+a\\\\ y_{n+1}&=2\\,\\abs{x_n\\,y_n}+b\\end{aligned}",
+    "\\mu=n-\\log_2\\frac{\\ln\\abs{z_n}}{\\ln10^4}"
+   ],
+   "texte": "$z=x+\\ii y$, $c=a+\\ii b$, $z_0=0$. Un $c$ par point : 2 400 × 1 840 points, centre $-1{,}7615-0{,}0385\\,\\ii$, largeur $0{,}118$, $b$ vers le bas. $n$ : premier indice où $\\abs{z_n}>10^4$ ; $\\mu$ le rend continu. Noir si rien après 10 000 itérations. Couleur : rang $t$ de $\\mu$ parmi les points échappés, de 0 à 1 ; clarté $0{,}04+0{,}96\\,t^{1{,}5}$, palette inferno."
   }
  },
  {
@@ -93,6 +131,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_{n+1}=z_n^2+c,\\quad z_0=0",
+    "H(P)=\\card\\{(c,n):z_n(c)\\in P\\}"
+   ],
+   "texte": "$c$ au hasard dans $[-2\\,;0{,}6]\\times[0\\,;1{,}3]$, complété par symétrie. Seules comptent les suites échappées, $\\abs{z_n}>4$. 20 millions de $c$ pour 20 à 200 pas, 40 millions pour 200 à 4 000. $P$ : une des 1 000 × 1 000 cases, largeur $2{,}75$, centre $-0{,}35$, $\\operatorname{Re}z$ vers le bas. Chaque $H$, divisé par son 99,8e centile, à la puissance $0{,}62$ ; moyenne des deux. Palette du bleu nuit au crème."
   }
  },
  {
@@ -109,6 +154,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "x_{n+1}=r\\,x_n\\,(1-x_n)",
+    "t=\\left(\\frac{\\ln(1+1125\\,f)}{\\ln271}\\right)^{0{,}8}"
+   ],
+   "texte": "$r$ de $3{,}4$ à 4 en 2 400 colonnes, $x$ de 0 à 1 en 1 600 cases, le tout réduit de moitié. Par colonne : 60 départs au hasard dans $[0\\,;1]$, 3 000 pas, les 1 000 premiers écartés. $f$ : part des passages de la colonne tombés dans le pixel, après réduction et léger flou. Clarté $t$, bornée à 1 ; palette inferno."
   }
  },
  {
@@ -125,6 +177,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\dot x&=\\sigma\\,(y-x)\\\\ \\dot y&=x\\,(r-z)-y\\\\ \\dot z&=x\\,y-b\\,z\\end{aligned}",
+    "X=x\\cos\\alpha+y\\sin\\alpha,\\quad Y=\\tfrac34\\,z"
+   ],
+   "texte": "$\\sigma=10$, $r=28$, $b=\\frac83$. 24 départs gaussiens autour de $(0\\,;0\\,;25)$, écart-type 1. Runge-Kutta d’ordre 4, pas $0{,}004$ ; 8 unités de temps écartées, 60 tracées. Image : $X$ en largeur, sur $60{,}5$, $Y$ en hauteur, $\\alpha=38^\\circ$. Chaque trait ajoute $\\frac1{12+v}$, $v$ vitesse du point ; clarté : racine carrée de la somme, rapportée à son 99,7e centile. Palette du noir au bleu, puis au blanc."
   }
  },
  {
@@ -132,7 +191,7 @@
   "theme": "Mathématiques",
   "titre": "Un pendule et trois aimants",
   "texte": "Une bille de fer pend au-dessus de trois aimants. On la lâche ; elle hésite, puis s’arrête près de l’un d’eux. Chaque point de l’image est un départ, sa couleur l’aimant final. Loin du centre, les couleurs se mêlent : en pratique, on ne peut plus prévoir.",
-  "conditions": "Rappel $\\omega_0^2=0{,}5$, frottement 0,2, aimants à distance 1 de l’axe, bille 0,25 plus haut. Modèle : chaque aimant attire en $1/d^2$. Largeur 7. Plus sombre : arrêt plus tardif.",
+  "conditions": "Rappel $\\omega_0^2=0{,}5$, frottement 0,2, aimants à distance 1 de l’axe, bille 0,25 plus haut. Modèle : chaque aimant attire en $1/d^2$. Largeur 7. Plus sombre : capture plus tardive.",
   "fiche": "equadiff-stabilite-lineaire",
   "alt": "Trois grandes taches, crème, bleue et orange, se touchent au centre, entourées de volutes emmêlées des mêmes couleurs.",
   "source": {
@@ -141,6 +200,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ddot x=-\\omega_0^2\\,x-\\gamma\\,\\dot x+\\sum_{m=1}^3\\frac{k\\,(x_m-x)}{d_m^3}",
+    "d_m^2=(x_m-x)^2+(y_m-y)^2+h^2",
+    "E=\\frac{\\dot x^2+\\dot y^2}2+\\frac{\\omega_0^2\\,(x^2+y^2)}2-\\sum_{m=1}^3\\frac k{d_m}"
+   ],
+   "texte": "Même équation pour $y$. $\\omega_0^2=0{,}5$, $\\gamma=0{,}2$, $k=1$, $h=0{,}25$ ; aimants $(x_m,y_m)$ en $(1\\,;0)$ et $\\left(-\\frac12\\,;\\pm\\frac{\\sqrt3}2\\right)$. Un départ sans vitesse par pixel, 1 400 × 1 000, largeur 7. Runge-Kutta d’ordre 4, pas $0{,}02$. Fin quand $E<-2{,}912$, col entre deux aimants : la bille ne change plus d’aimant. Couleur : l’aimant le plus proche, assombrie avec l’instant de fin, de 0 à 26."
   }
  },
  {
@@ -157,6 +224,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}(2-c^2)\\,\\ddot\\theta_1=\\ &c\\sin\\theta_2-2\\sin\\theta_1\\\\&-s\\,(c\\,\\dot\\theta_1^2+\\dot\\theta_2^2)\\end{aligned}",
+    "\\begin{aligned}(2-c^2)\\,\\ddot\\theta_2=\\ &2c\\sin\\theta_1-2\\sin\\theta_2\\\\&+s\\,(2\\,\\dot\\theta_1^2+c\\,\\dot\\theta_2^2)\\end{aligned}",
+    "c=\\cos(\\theta_1-\\theta_2),\\quad s=\\sin(\\theta_1-\\theta_2)"
+   ],
+   "texte": "Tiges et masses égales, angles depuis la verticale basse, temps en $\\sqrt{\\ell/g}$. Un départ sans vitesse par pixel, 1 000 × 1 000 : $\\theta_1$ en largeur, $\\theta_2$ vers le haut, de $-\\pi$ à $\\pi$. Runge-Kutta d’ordre 4, pas $0{,}02$, jusqu’à 120. $T$ : instant où $\\abs{\\theta_1}$ ou $\\abs{\\theta_2}$ dépasse $\\pi$ ; sinon, noir. Clarté $0{,}08+0{,}92\\,t^{1{,}1}$, $t=1-\\frac{\\ln(T/1{,}5)}{\\ln80}$ ; palette inferno."
   }
  },
  {
@@ -173,6 +248,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\dot\\theta=p,\\quad\\dot p=-\\sin\\theta",
+    "\\begin{aligned}p&\\leftarrow p-\\tfrac\\tau2\\sin\\theta\\\\ \\theta&\\leftarrow\\theta+\\tau\\,p\\\\ p&\\leftarrow p-\\tfrac\\tau2\\sin\\theta\\end{aligned}",
+    "E=\\frac{p^2}2-\\cos\\theta"
+   ],
+   "texte": "Départ : disque de rayon $0{,}52$, centre $\\theta=-2{,}3$, $p=0{,}92$. Son bord, 12 000 points, suit le mouvement ; on remplit l’intérieur. Schéma de Verlet, qui conserve les aires, pas $\\tau=0{,}005$ ; instants 0 ; 1,35 ; 2,5 ; 3,6 ; 4,8 ; 6. Fenêtre : $\\theta$ de $-3{,}55$ à $8{,}85$, $p$ entre $\\pm3{,}27$. Traits du fond : $E$ constante ; le plus épais, $E=1$, sépare balancement et rotation."
   }
  },
  {
@@ -189,6 +272,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\dot x&=v\\\\ \\dot v&=\\mu\\,(1-x^2)\\,v-x\\end{aligned}"
+   ],
+   "texte": "$\\mu=1{,}5$. Fenêtre : $x$ entre $\\pm4{,}6$, $v$ entre $\\pm3{,}93$, 1 200 × 760 pixels. Boucle : départ $(2\\,;0)$, Runge-Kutta d’ordre 4, pas $0{,}005$, 100 unités de temps écartées, 7,5 tracées. Fond : bruit aléatoire moyenné le long du champ $(\\dot x,\\dot v)$, sur $\\pm34$ pixels. Clarté du fond : $0{,}12+\\frac1{10}\\ln(1+V)$, $V=\\sqrt{\\dot x^2+\\dot v^2}$, plus ce bruit, d’écart-type $0{,}085$ ; du noir au bleu."
   }
  },
  {
@@ -205,6 +294,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}p_{n+1}&=p_n-\\frac K{2\\pi}\\,\\sin2\\pi x_n\\\\ x_{n+1}&=x_n+p_{n+1}\\end{aligned}",
+    "M=\\frac{\\sum g_n\\cos2\\pi x_n}{\\sum g_n}",
+    "g_n=\\e^{-\\frac1{t(1-t)}},\\quad t=\\frac{n+\\frac12}N"
+   ],
+   "texte": "$K=0{,}971635$. Un départ par pixel, 1 200 × 800 : $x$ de 0 à 1, modulo 1 ; $p$ de $0{,}5$ à $1{,}5$, vers le haut. $M$ : moyenne pondérée sur $N=1\\,200$ coups, puis sur les 1 200 suivants. Écart sous $0{,}001$ : départ régulier ; sinon, noir. Couleur : rang de la seconde moyenne parmi les départs réguliers, palette inferno. Taches noires de moins de 40 pixels effacées."
   }
  },
  {
@@ -221,6 +318,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar u}{\\dpar t}=D_u\\,\\lap u-u\\,v^2+F\\,(1-u)",
+    "\\frac{\\dpar v}{\\dpar t}=D_v\\,\\lap v+u\\,v^2-(F+k)\\,v",
+    "\\begin{aligned}u_0&=\\frac{1-\\sqrt{1-4\\,(F+k)^2/F}}2\\\\ v_0&=\\frac{F+k}{u_0}\\end{aligned}"
+   ],
+   "texte": "$F=0{,}055$, $k=0{,}062$, $D_u=0{,}32$, $D_v=0{,}16$, en mailles² par unité de temps. Départ : $u_0=0{,}467$, $v_0=0{,}251$ partout, plus un bruit gaussien de 1 %, indépendant d’une maille à l’autre. 600 × 400 mailles, bords périodiques, laplacien à neuf points, Euler explicite, pas 1, 14 000 pas. Couleur : $v$ de 0 à $0{,}36$, du noir à l’ambre, puis au crème ; relief : pente de $v$ éclairée de côté."
   }
  },
  {
@@ -237,6 +342,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar\\omega}{\\dpar t}+u\\,\\frac{\\dpar\\omega}{\\dpar x}+v\\,\\frac{\\dpar\\omega}{\\dpar y}=\\nu\\,\\lap\\omega",
+    "\\lap\\psi=-\\omega,\\quad u=\\frac{\\dpar\\psi}{\\dpar y},\\quad v=-\\frac{\\dpar\\psi}{\\dpar x}",
+    "\\hat\\omega_0\\propto\\frac{g\\,k^3}{1+(k/5)^6}\\,\\e^{-(k/14)^4}"
+   ],
+   "texte": "$\\omega$ tourbillon, $(u,v)$ vitesse, $\\psi$ fonction de courant, $k$ nombre d’onde ; $\\nu=5\\cdot10^{-4}$. Boîte $3\\pi\\times2\\pi$ périodique, 576 × 384 points, $y$ vers le bas. Départ : $\\hat\\omega_0$, $g$ gaussien complexe, vitesse efficace 1. Fourier, troncature aux deux tiers, Runge-Kutta d’ordre 4, pas $0{,}004$, jusqu’à $t=7$. Couleur : $\\th\\frac\\omega{1{,}7\\,\\sigma}$, $\\sigma$ écart-type ; palette cividis."
   }
  },
  {
@@ -253,6 +366,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}&f_i(\\vv x+\\vv e_i,t+1)\\\\&\\quad=f_i+\\frac{f_i^{\\mathrm{eq}}-f_i}{3\\nu+\\frac12}\\end{aligned}",
+    "\\begin{aligned}\\frac{f_i^{\\mathrm{eq}}}{w_i\\,\\rho}=1&+3\\,\\vv e_i\\cdot\\vv u\\\\&+\\tfrac92\\,(\\vv e_i\\cdot\\vv u)^2-\\tfrac32\\,u^2\\end{aligned}",
+    "\\begin{aligned}\\rho&=\\sum_if_i,\\quad\\rho\\,\\vv u=\\sum_if_i\\,\\vv e_i\\\\ w_i&=\\tfrac49,\\ \\tfrac19\\text{ ou }\\tfrac1{36}\\\\ \\zeta&=\\frac{\\dpar u_y}{\\dpar x}-\\frac{\\dpar u_x}{\\dpar y}\\end{aligned}"
+   ],
+   "texte": "Navier-Stokes par Boltzmann sur réseau (D2Q9) : neuf vitesses $\\vv e_i$, $f_i$ la densité à chacune. Diamètre $D=30$ mailles, $u_0=0{,}12$, $\\nu=u_0D/180$. Boîte $27{,}5\\,D\\times10{,}4\\,D$ ; disque à $8\\,D$ de l’entrée, paroi à rebond ; $u_0$ imposée à gauche, haut et bas périodiques ; petite poussée au départ. Instant $47\\,D/u_0$, vue $15{,}8\\,D\\times8{,}5\\,D$. Couleur : $\\th\\frac{\\zeta D}{1{,}5\\,u_0}$, noir à 0."
   }
  },
  {
@@ -269,6 +390,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar A}{\\dpar t}=A+\\lap A-(1+\\ii\\beta)\\,\\abs A^2A",
+    "\\hat A\\leftarrow\\e^{(1-k^2)\\,\\tau}\\,\\hat A",
+    "A\\leftarrow A\\,q^{-\\frac{1+\\ii\\beta}2},\\quad q=1+2\\,\\tau\\,\\abs A^2"
+   ],
+   "texte": "$\\beta=1{,}35$. Domaine périodique $330\\times220$, 480 × 320 points ; l’image en montre $275\\times183$. Départ : bruit gaussien complexe, filtré par $\\e^{-40k^2}$, valeur efficace $0{,}0044$. Pas fractionnés, $\\tau=0{,}025$ : demi-pas de réaction, pas linéaire en Fourier, demi-pas de réaction ; chacun est exact. 8 000 pas, soit $t=200$. Couleur : $\\operatorname{Re}A$ entre $\\pm1{,}02$, palette inferno."
   }
  },
  {
@@ -285,6 +414,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dpar u}{\\dpar t}+u\\,\\frac{\\dpar u}{\\dpar x}+\\delta^2\\,\\frac{\\dpar^3u}{\\dpar x^3}=0",
+    "\\frac{\\dd\\hat u}{\\dd t}=\\ii\\,\\delta^2k^3\\,\\hat u-\\frac{\\ii k}2\\,\\widehat{u^2}"
+   ],
+   "texte": "$\\delta=0{,}022$, $u(x,0)=\\cos\\pi x$, période 2. 384 points ; Fourier, dispersion exacte, troncature aux deux tiers, Runge-Kutta d’ordre 4, pas $10^{-4}$, jusqu’à $t=3{,}2$. 800 instants empilés du bas vers le haut ; $x$ de $-0{,}62$ à $1{,}38$. Couleur : $u$ de $-1{,}05$ à $2{,}55$, échelle linéaire, palette magma."
   }
  },
  {
@@ -301,6 +437,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\,\\frac{\\dpar\\psi}{\\dpar t}=-\\frac12\\,\\frac{\\dpar^2\\psi}{\\dpar x^2}+V(x)\\,\\psi",
+    "\\psi(x,0)\\propto\\e^{-\\frac{(x-x_0)^2}{4\\sigma^2}+\\ii k_0x}",
+    "\\begin{aligned}\\psi&\\leftarrow\\e^{-\\ii V\\tau/2}\\,\\psi\\\\ \\hat\\psi&\\leftarrow\\e^{-\\ii k^2\\tau/2}\\,\\hat\\psi\\\\ \\psi&\\leftarrow\\e^{-\\ii V\\tau/2}\\,\\psi\\end{aligned}"
+   ],
+   "texte": "$\\hbar=m=1$ ; $V=1$ si $\\abs x<1{,}1$, 0 ailleurs. $x_0=-48$, $\\sigma=9$, $k_0=1{,}35$. 4 096 points sur $[-130\\,;130]$, périodique ; pas fractionnés en Fourier, $\\tau=0{,}02$, jusqu’à $t=76$ ; 760 instants empilés du bas vers le haut. Montré : $\\abs x<62$. Clarté : $\\left(1{,}15\\,\\rho\\right)^{0{,}55}$, $\\rho$ densité $\\abs\\psi^2$ rapportée à son maximum ; palette inferno."
   }
  },
  {
@@ -317,6 +461,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "D\\,\\lap^2w=\\rho h\\,\\omega^2\\,w",
+    "w=\\sum_{i,j<26}c_{ij}\\,P_i(x)\\,P_j(y)",
+    "\\begin{aligned}U=\\iint&(\\lap w)^2-2\\,(1-\\nu)\\\\&\\times(w_{xx}\\,w_{yy}-w_{xy}^2)\\ \\dd x\\,\\dd y\\end{aligned}"
+   ],
+   "texte": "$\\rho$ masse volumique, $\\nu=0{,}225$ ; $x$, $y$ de $-1$ à 1 ; $P_i$ polynômes de Legendre. Ritz : $U$ stationnaire à $\\iint w^2$ fixée, soit $Kc=\\lambda Mc$, 676 inconnues ; bords libres d’office. $\\omega a^2\\sqrt{\\rho h/D}=4\\sqrt\\lambda$. Modes gardés : pairs en $x$ et en $y$, inchangés si on les échange. Sable où $\\abs w<0{,}16$ fois sa valeur efficace ; ailleurs, bleu plus clair quand $\\abs w$ croît."
   }
  },
  {
@@ -333,6 +485,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\psi\\propto\\e^{-\\frac s2}\\,s^\\ell\\,L_{n-\\ell-1}^{2\\ell+1}(s)\\,P_\\ell^m(\\cos\\theta)",
+    "s=\\frac{2\\,r}{n\\,a_0}"
+   ],
+   "texte": "$L$ : polynôme de Laguerre généralisé ; $P_\\ell^m$ : fonction de Legendre associée ; $a_0$ : rayon de Bohr, $52{,}9\\ \\mathrm{pm}$. Coupe par l’axe $z$ vertical ; $r$ depuis le noyau, $\\theta$ depuis cet axe. $(n,\\ell,m)$ et demi-largeur en $a_0$ : (2,1,0) 11 ; (3,2,0) 21 ; (3,1,0) 21 ; (4,2,1) 36 ; (4,3,0) 34 ; (4,1,0) 38. Clarté : $\\left(1{,}25\\,\\abs\\psi/\\abs\\psi_{\\max}\\right)^{0{,}8}$, bornée à 1 ; palette inferno."
   }
  },
  {
@@ -349,6 +508,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\lap u+k^2u=0,\\quad u=0\\text{ au bord}",
+    "\\begin{aligned}u=\\sum_{n=0}^{64}c_n&\\sin(kx\\cos\\alpha_n)\\\\\\times&\\sin(ky\\sin\\alpha_n)\\end{aligned}",
+    "\\frac{\\dd F}{\\dd k}\\,c=\\mu\\,F\\,c,\\quad k\\leftarrow k-\\frac2\\mu"
+   ],
+   "texte": "$R=1$, origine au centre, $\\alpha_n=\\frac{(n+1/2)\\,\\pi}{130}$. $F$ : matrice de $\\oint\\frac{u^2}{\\vv r\\cdot\\vv n}\\,\\dd\\ell$ sur le bord d’un quart de stade, $\\vv n$ normale, 174 points de Gauss ; valeurs propres sous $10^{-14}$ du maximum écartées. De $k=46{,}80$, le plus grand $\\abs\\mu$ mène à $46{,}808$ (Vergini et Saraceno). Largeur $4{,}16$. Couleur : $\\frac u{2{,}7}$, $u$ de valeur efficace 1 ; noir à zéro."
   }
  },
  {
@@ -365,6 +532,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "f(z)=\\frac{(z-a)\\,(z-b)^2}{(z-c)\\,(z-d)^3}",
+    "L=0{,}62+0{,}46\\,\\big\\{\\ln\\abs{f(z)}\\big\\}"
+   ],
+   "texte": "$a=1{,}55$, $b=-0{,}2+0{,}95\\,\\ii$, $c=-1{,}75+0{,}35\\,\\ii$, $d=0{,}25-1{,}05\\,\\ii$. 3 600 × 2 400 points, moyennés par blocs de 3 × 3 ; largeur $6{,}6$, centre 0. Teinte : $\\arg f$, palette cyclique twilight, un tour de palette par tour d’argument, multipliée par $L$. $\\{x\\}=x-\\lfloor x\\rfloor$, partie fractionnaire : une marche chaque fois que $\\abs f$ est multiplié par $\\e$."
   }
  },
  {
@@ -381,6 +555,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\zeta(s)\\approx&\\sum_{n=1}^{N-1}\\frac1{n^s}+\\frac{N^{1-s}}{s-1}+\\frac{N^{-s}}2\\\\&+\\sum_{m=1}^{12}\\frac{B_{2m}}{(2m)!}\\,\\frac{s\\cdots(s+2m-2)}{N^{s+2m-1}}\\end{aligned}",
+    "\\begin{aligned}\\zeta(s)=\\ &2^s\\,\\pi^{s-1}\\sin\\frac{\\pi s}2\\\\&\\times\\Gamma(1-s)\\,\\zeta(1-s)\\end{aligned}"
+   ],
+   "texte": "$N=64$ ; $B_{2m}$ : nombres de Bernoulli. Euler-Maclaurin si $\\operatorname{Re}s\\geq\\frac12$ ; la seconde formule y ramène le reste. 2 400 × 1 500 points : $\\operatorname{Im}s$ de 11 à 35 en largeur, $\\operatorname{Re}s$ de $-9{,}5$ à $5{,}5$ vers le haut. Teinte : $\\arg\\zeta$ plus un demi-tour, palette cyclique twilight, multipliée par $0{,}62+0{,}46\\,p$, $p$ partie fractionnaire de $\\ln\\abs\\zeta+\\frac12$."
   }
  },
  {
@@ -397,6 +578,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "u+\\ii\\,v=\\frac1z",
+    "c=\\big(\\lfloor2u\\rfloor+\\lfloor2v\\rfloor\\big)\\bmod2"
+   ],
+   "texte": "1 200 × 800 pixels, 16 points par pixel, largeur 3, centre 0. $c=0$ : bleu foncé ; $c=1$ : ambre clair. Une case a pour image une case de côté $\\frac{\\abs z^2}2$ environ ; sous $1{,}25$ pixel, soit $\\abs z<0{,}079$, prendre $c=\\frac12$. Le tout assombri vers le centre : facteur $0{,}71$ en 0, 1 à partir de $\\abs z=0{,}75$."
   }
  },
  {
@@ -413,6 +601,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}q&=\\frac{t^2+\\sqrt{t^4-8t^2}}2\\\\ z_0&=\\frac{(q-2)\\,t}{t\\,q-2t+2\\ii q}\\end{aligned}",
+    "g=\\frac12\\begin{pmatrix}q&\\frac{q-2}{z_0}\\\\ (q+2)\\,z_0&q\\end{pmatrix}",
+    "b=\\frac12\\begin{pmatrix}t-2\\ii&t\\\\ t&t+2\\ii\\end{pmatrix},\\quad a=g\\,b^{-1}"
+   ],
+   "texte": "$t=1{,}91+0{,}05\\,\\ii$, trace de $a$ et $b$. Action : $z\\mapsto\\frac{\\alpha z+\\beta}{\\gamma z+\\delta}$. Mots en $a$, $b$, $a^{-1}$, $b^{-1}$, en profondeur, appliqués aux points fixes du commutateur ; arrêt sous $0{,}0015$ entre images voisines, 80 lettres au plus. Quart de tour, largeur $4{,}42$. Clarté : $(1-\\frac{\\ln(1+d)}{\\ln260})^{1{,}25}$, $d\\leq259$ distance à la ligne, en 2 400e de largeur ; palette inferno."
   }
  },
  {
@@ -429,6 +625,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z^{18}+\\sum_{k=0}^{17}\\varepsilon_k\\,z^k=0,\\quad\\varepsilon_k=\\pm1",
+    "t=\\frac{\\ln(1+6\\,N)}{\\ln(1+6\\,N_{\\max})}"
+   ],
+   "texte": "$2^{18}=262\\,144$ choix de signes. Racines : valeurs propres de la matrice compagnon ; $\\varepsilon_{17}=1$ suffit, $z\\mapsto-z$ donne les autres. Comptées sur 2 400 × 1 500 cases, centre $0{,}78+0{,}62\\,\\ii$, largeur $1{,}5$ ; flou gaussien de 1,5 case, puis réduction de moitié. $N$ : racines par case ; $N_{\\max}$ : son 99,8e centile. Clarté $t^{1{,}1}$, bornée à 1 ; palette inferno."
   }
  },
  {
@@ -445,6 +648,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x=\\tfrac12\\operatorname{Re}\\Big[&-\\zeta(w)+\\pi u+\\tfrac{\\pi^2}{4e_1}\\\\&+\\tfrac\\pi{2e_1}\\big(\\zeta(w-\\tfrac12)-\\zeta(w-\\tfrac\\ii2)\\big)\\Big]\\end{aligned}",
+    "\\begin{aligned}y=\\tfrac12\\operatorname{Re}\\Big[&-\\ii\\,\\zeta(w)+\\pi v+\\tfrac{\\pi^2}{4e_1}\\\\&-\\tfrac{\\ii\\pi}{2e_1}\\big(\\zeta(w-\\tfrac12)-\\zeta(w-\\tfrac\\ii2)\\big)\\Big]\\end{aligned}",
+    "h=\\frac{\\sqrt{2\\pi}}4\\,\\ln\\abs{\\frac{\\wp(w)-e_1}{\\wp(w)+e_1}}"
+   ],
+   "texte": "$w=u+\\ii v$ dans le carré unité, 560 × 560 points, resserrés près de 0, $\\frac12$ et $\\frac\\ii2$, où la surface part à l’infini. $\\wp$, $\\zeta$ : fonctions de Weierstrass de périodes 1 et $\\ii$, par leurs séries en $\\e^{-2\\pi}$ ; $e_1=\\wp\\left(\\frac12\\right)=6{,}875186$. Coupée à $\\sqrt{x^2+y^2}=3{,}1$, vue depuis la direction $(0{,}62\\,;-0{,}70\\,;0{,}42)$. Soleil, ombre, ciel uniforme ; teinte selon $h$."
   }
  },
  {
@@ -461,6 +672,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "w=\\sqrt r\\,\\e^{\\ii a},\\quad z=w^2=r\\,\\e^{2\\ii a}",
+    "\\begin{pmatrix}X\\\\Y\\\\Z\\end{pmatrix}=\\begin{pmatrix}\\operatorname{Re}z\\\\ \\operatorname{Im}z\\\\0{,}95\\,\\operatorname{Re}w\\end{pmatrix}"
+   ],
+   "texte": "$a$ de 0 à $2\\pi$ : $w$ fait un tour, $z$ deux ; un seul maillage, 260 × 900, couvre les deux étages. Surface coupée à $r=1$. Traits : $\\arg z$ multiple de 30°, $\\abs z$ multiple de $0{,}2$. Vue parallèle depuis la direction $(-0{,}70\\,;-0{,}60\\,;0{,}48)$, largeur $2{,}95$. Un soleil, son ombre, un ciel uniforme ; teinte de l’ambre au crème quand $\\operatorname{Im}w$ croît."
   }
  },
  {
@@ -477,6 +695,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z=J_3(j\\,r)\\,\\cos3(\\theta-\\theta_0)",
+    "J_3(j)=0,\\quad j=9{,}761"
+   ],
+   "texte": "$j$ : deuxième zéro positif de $J_3$, donc $z=0$ au bord $r=1$. $\\theta_0=0{,}35\\ \\mathrm{rad}$ : simple orientation. Maillage : 420 rayons × 1 000 angles, hauteur tracée $0{,}62\\,z$. Vue parallèle depuis la direction $(0{,}35\\,;-0{,}80\\,;0{,}72)$, largeur $2{,}30$ ; un soleil, son ombre, un ciel uniforme. Teinte : $z$, du creux presque noir à la crête blanche, en passant par le bleu."
   }
  },
  {
@@ -493,6 +718,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}z&\\mapsto z\\,\\e^{-2\\ii\\pi k/7}\\\\ z&\\mapsto\\bar z\\\\ z&\\mapsto c+\\frac{r^2}{\\bar z-c}\\end{aligned}",
+    "c=\\frac{\\cos\\frac\\pi3}{\\sqrt{\\cos^2\\frac\\pi3-\\sin^2\\frac\\pi7}},\\quad r=\\sqrt{c^2-1}"
+   ],
+   "texte": "$c=2{,}012$, $r=1{,}746$. Chaque point du disque unité est replié dans le triangle au centre : tourner, $k$ entier, pour ramener $\\arg z$ entre $\\pm\\frac\\pi7$ ; conjuguer si $\\operatorname{Im}z<0$ ; inverser si $\\abs{z-c}<r$ ; recommencer tant qu’on inverse, 40 fois au plus. Couleur : claire si conjugaisons et inversions sont en nombre pair, sombre sinon. 1 080 × 1 080 pixels, 9 points par pixel."
   }
  },
  {
@@ -509,6 +741,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "b'=2\\,(b_1+b_2+b_3)-b_4",
+    "b'z'=2\\,(b_1z_1+b_2z_2+b_3z_3)-b_4z_4"
+   ],
+   "texte": "$b$ : inverse du rayon, $-1$ pour le grand cercle, qui contient les autres ; $z$ : centre. Départ : $b=-1$ en 0, $b=2$ en $\\pm\\frac12$, $b=3$ en $\\pm\\frac{2\\ii}3$. Dans quatre cercles tangents deux à deux, remplacer le quatrième par $b'$, l’autre cercle tangent aux trois premiers ; recommencer avec chacun, tant que $b'<1\\,451$ : 5 357 cercles. Teinte : $b$ modulo 24, qui vaut 2, 3, 6, 11, 14, 15, 18 ou 23."
   }
  },
  {
@@ -525,6 +764,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "ab\\neq0:\\ a^2+b^2\\text{ premier}",
+    "ab=0:\\ \\abs{a+b}\\text{ premier},\\ \\equiv3\\ [4]"
+   ],
+   "texte": "Règle pour que $a+\\ii\\,b$ soit premier. $\\abs a\\leq50$, $\\abs b\\leq33$ ; crible d’Ératosthène jusqu’à $50^2+33^2=3\\,589$. Un disque de rayon $0{,}47$ par nombre premier, 12 pixels par unité, soit 1 200 × 792. Clarté : $0{,}98-0{,}55\\,\\frac{\\abs{a+\\ii b}}{60}$, palette inferno ; fond bleu nuit."
   }
  },
  {
@@ -541,6 +787,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z_N=\\sum_{n=0}^{N-1}\\e^{\\ii\\pi\\sqrt2\\,n^2}",
+    "z_{N+1}=z_N+\\e^{\\ii\\pi\\sqrt2\\,N^2}"
+   ],
+   "texte": "$z_0=0$, $N$ jusqu’à 10 000 ; les points $z_N$ reliés dans l’ordre. $\\sqrt2\\,n^2$ est réduit modulo 2 avant l’exponentielle. Cadre ajusté au tracé entier, 1 200 × 800 pixels, traits larges d’un pixel environ. Clarté : épaisseur de trait cumulée par pixel, saturée à $2{,}1$, à la puissance $0{,}6$ ; plus un halo, le même tracé flouté sur 9 pixels. Palette inferno."
   }
  },
  {
@@ -557,6 +810,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x_{n+1}&=x_n+g_n\\\\ y_{n+1}&=y_n+g'_n\\end{aligned}",
+    "\\langle r_n^2\\rangle=2\\,n"
+   ],
+   "texte": "$g_n$, $g'_n$ : tirages gaussiens indépendants, moyenne 0, écart-type 1 ; $r_n$ : distance au départ, pris en 0 ; $n$ jusqu’à 3 millions. Points comptés sur 2 400 × 1 600 cases, cadre ajusté au trajet entier, puis réduction de moitié. Teinte : instant moyen des passages, palette inferno de $0{,}30$ au départ à 1 à la fin. Clarté : $\\ln(1+3N)$, saturée, $N$ passages par case. Graine numpy : 35."
   }
  },
  {
@@ -573,6 +833,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "W_j(x)=\\sum_{n=0}^8a_j^n\\,\\cos(3^n\\pi x)",
+    "a_j=0{,}20+0{,}50\\,\\frac j{14}"
+   ],
+   "texte": "Quinze courbes, $j$ de 0 en haut à 14 en bas ; $x$ de $-1$ à 1, 24 000 points, soit 3,7 par période du dernier terme. Hauteur tracée : $(1-a_j)\\left(0{,}6+0{,}4\\,\\frac j{15}\\right)W_j$. Courbes décalées vers le bas à intervalle régulier ; sous chacune, un aplat sombre cache les précédentes. Teinte du brun, en haut, au crème, en bas."
   }
  }
 ]

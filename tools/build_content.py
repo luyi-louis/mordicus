@@ -219,6 +219,7 @@ def webp_size(b):
 def pictures_of_the_day(source, known):
     """Images/ of the sheets project: catalogues in JSON beside the pictures. Rules: docs/consignes-images.md there. Returns the entries and the files to copy."""
     found, files, attribute = [], {}, lambda t: html.escape(t, quote=True)
+    programs = {n: f"{p.name}, fonction {d}" for p in sorted((source / "outils/images").glob("*.py")) for n, d in re.findall(r'^@picture\("([^"]+)"\)\ndef (\w+)', p.read_text(encoding="utf-8"), re.M)}  # which function drew which picture
     for catalogue in sorted((source / "Images").glob("*.json")):
         for x in json.loads(catalogue.read_text(encoding="utf-8")):
             w, f, s, wrong = f"picture {x['id']}", source / "Images" / f"{x['id']}.webp", x["source"], []
@@ -239,11 +240,26 @@ def pictures_of_the_day(source, known):
             else: look = {"w": wide, "h": tall}
             if written: wrong = []
             elif len(b) > 184320 or not 700 <= wide <= 1200 or not .95 <= wide / tall <= 1.95: wrong.append(f"{len(b) // 1024} kB, {wide} by {tall}")
+            for v in x.get("vues", []):  # the same subject seen otherwise: the field, the phase
+                g = source / "Images" / f"{v['fichier']}.webp"; again = g.read_bytes() if g.exists() else b""
+                if not again or webp_size(again) != (wide, tall) or len(again) > 184320: wrong.append(f"view {v['fichier']}: missing, too heavy or of another size")
+                files[v["fichier"]] = again
+            if x.get("vues"): look["v"] = [{"n": x["vue"]}, *({"n": v["nom"], "c": rich(v["conditions"], w), "i": v["fichier"]} for v in x["vues"])]
+            large = {n: g for n in [x["id"], *(v["fichier"] for v in x.get("vues", []))] if (g := source / "Images/grand" / f"{n}.webp").exists()}  # computed again on more points: what is enlarged and saved
+            if large:
+                look["q"] = 1; files.update({f"grand/{n}": g.read_bytes() for n, g in large.items()})
+                for n, g in large.items():
+                    big = webp_size(files[f"grand/{n}"])
+                    if big[0] < 1.5 * wide or abs(big[0] / big[1] - wide / tall) > .01 or g.stat().st_size > 430_000: wrong.append(f"large picture {n}: {big[0]} by {big[1]}, {g.stat().st_size // 1024} kB")
+                if len(large) != 1 + len(x.get("vues", [])): wrong.append("large picture: every view, or none")
+            again = x.get("refaire")
+            if s["sorte"] == "calcul" and not again: wrong.append("computed here: its equations are missing (refaire)")
+            if again: look["r"] = {"e": [html.escape(t.strip(), quote=False) for t in again["equations"]], "t": rich(again["texte"], w), "p": programs.get(x["id"], "")}
             faults.extend(f"{w}: {y}" for y in wrong); files[x["id"]] = b
-            found.append({"id": x["id"], "theme": x["theme"], "n": rich(x["titre"], w), "text": rich(x["texte"], w), "c": rich(x.get("conditions", ""), w), "f": x.get("fiche", ""), "alt": attribute(x["alt"]), **look,
+            found.append({"id": x["id"], "theme": x["theme"], "n": rich(x["titre"], w), "text": rich(x["texte"], w), "c": rich(x.get("conditions", ""), w), "f": x.get("fiche", ""), "alt": attribute(x["alt"]), "k": s["sorte"], **look,
                           "source": {"title": attribute(s.get("titre", "")), "by": attribute(s["credit"]).rstrip("."), "licence": attribute(s["licence"]), "at": attribute(s["lien"]), "changed": attribute(s.get("modification", "")).rstrip(".")}})
-    for f in (source / "Images").glob("*.webp"):
-        if f.stem not in files: faults.append(f"picture {f.stem}: in no catalogue")
+    for f in (source / "Images").rglob("*.webp"):
+        if (n := f.relative_to(source / "Images").with_suffix("").as_posix()) not in files: faults.append(f"picture {n}: in no catalogue")
     return sorted(found, key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest()), {k: b for k, b in files.items() if b}  # a fixed order that mixes the catalogues
 
 def main():
@@ -285,7 +301,8 @@ def main():
         folder = ROOT / "src/content"; folder.mkdir(parents=True, exist_ok=True); (folder / "content.js").write_text(text, encoding="utf-8")
         for old in folder.glob("drawings*.js"): old.unlink()  # written by this tool
         bank = folder / "pictures"; bank.mkdir(exist_ok=True)
-        for old in bank.glob("*.webp"): old.unlink()  # written by this tool
+        for old in bank.rglob("*.webp"): old.unlink()  # written by this tool
+        (bank / "grand").mkdir(exist_ok=True)
         for name, b in images.items(): (bank / f"{name}.webp").write_bytes(b)
         for i, x in enumerate(pictures): (folder / f"drawings-{i}.js").write_text(x, encoding="utf-8")
     print(f"{len(out)} sheets, {len(drawings)} drawings, content {len(text.encode())//1024} kB, drawings {sum(len(x.encode()) for x in pictures)//1024} kB in {len(pictures)} files, the largest {max((len(x.encode()) for x in pictures), default=0)//1024} kB, {len(days)} pictures and equations of the day {sum(map(len, images.values()))//1024} kB, {len(faults)} faults"); [print("  -", x) for x in faults[:40]]

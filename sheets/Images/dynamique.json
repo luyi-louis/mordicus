@@ -13,6 +13,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\psi=\\sum_{l,m}c_{lm}\\,R_{nl}(r)\\,Y_{lm}\\!\\left(\\tfrac\\pi2,\\varphi\\right)",
+    "\\left(\\sqrt{1-\\varepsilon^2}\\,L_z+\\varepsilon A_x\\right)c=(n-1)\\,c",
+    "\\begin{aligned}&\\langle l+1,m\\pm1\\,\\vert\\,A_x\\,\\vert\\,l,m\\rangle\\\\&\\quad=\\pm\\tfrac12\\sqrt{a_l\\,(l\\pm m+1)(l\\pm m+2)}\\\\&a_l=\\frac{n^2-(l+1)^2}{(2l+1)(2l+3)}\\end{aligned}"
+   ],
+   "texte": "$n=34$, excentricité $\\varepsilon=0{,}6$ ; états $l<n$, $l+m$ pair : 595. $c$ : vecteur propre ; $L_z$ : moment cinétique, $A_x$ : Runge-Lenz réduit. $R_{nl}$ : fonctions de l’hydrogène, positives près du noyau ; $Y_{lm}$ : phase de Condon et Shortley. Fenêtre large de $3{,}6\\,n^2a_0$, centrée à $\\varepsilon n^2a_0$ à droite du noyau. Teinte : $\\arg\\psi$ ; clarté : $\\abs\\psi^{0{,}7}$, saturée à 75 % du maximum."
   }
  },
  {
@@ -29,6 +37,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dd E}{\\dd t}&=K+\\tfrac12(1+\\ii\\alpha)\\,nE-\\ii\\omega E\\\\ \\frac{\\dd n}{\\dd t}&=-2\\Gamma n\\\\&\\quad-(1+2Bn)\\left(\\abs E^2-1\\right)\\end{aligned}"
+   ],
+   "texte": "$E$ : champ, $n$ : inversion ; $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$ ; temps : inverse de la pulsation de relaxation. En largeur, champ injecté $K$ de 0 à 1,32, 17 280 valeurs ; désaccord $\\omega=1{,}2$. Départ $E=1{,}01+0{,}02\\,\\ii$, $n=0{,}01$. Runge-Kutta 4, pas 0,05 ; 1 000 unités jetées, 5 000 gardées. En hauteur, $\\abs E$ de $-0{,}09$ à 3,05 : maxima (orange), minima (bleu) ; clarté : logarithme du nombre."
   }
  },
  {
@@ -45,6 +59,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{gathered}\\psi_{j+1}+\\psi_{j-1}+V_j\\,\\psi_j=E\\,\\psi_j\\\\ V_j=2\\cos(2\\pi\\alpha j+\\varphi)\\end{gathered}",
+    "q_0=V_0-E,\\quad q_j=V_j-E-\\frac1{q_{j-1}}",
+    "\\frac1N\\card\\{j\\,:\\,q_j<0\\}=s+t\\,\\alpha"
+   ],
+   "texte": "$\\alpha$ : flux par maille, en $h/e$ ; $E$ de $-4{,}15$ (bas) à 4,15 (haut), couplage 1. $N=4\\,000$ sites, $\\varphi=0{,}3$. $q_j<0$ : un niveau sous $E$ (Sturm). Nombre constant, à 1 près, d’un pixel au suivant : bande interdite ; $s$ et $t$ entiers, $\\abs t\\leq9$. Orange : $t>0$, bleu : $t<0$, clarté $0{,}84-0{,}07\\,(\\abs t-1)$. Calcul pour $\\alpha<\\frac12$, 1 080 × 1 600 points, puis $\\alpha\\to1-\\alpha$, $t\\to-t$."
   }
  },
  {
@@ -61,6 +83,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dd^2u}{\\dd\\varphi^2}&=3u^2-u,\\quad u=\\frac1r\\\\ u(0)&=0,\\quad u'(0)=\\frac1b\\end{aligned}",
+    "g=\\frac{\\nu_{\\text{reçue}}}{\\nu_{\\text{émise}}}=\\frac{\\sqrt{1-3/r}}{1+r^{-3/2}\\,x\\sin i}",
+    "\\begin{aligned}T^4&\\propto\\frac{s-\\sqrt6+\\frac{\\sqrt3}2\\ln Q}{(r-3)\\,r^{5/2}},\\quad s=\\sqrt r\\\\ Q&=\\frac{(s+\\sqrt3)(\\sqrt6-\\sqrt3)}{(s-\\sqrt3)(\\sqrt6+\\sqrt3)}\\end{aligned}"
+   ],
+   "texte": "Longueurs en $GM/c^2$. Pixel $(x\\,;y)$ : $b=\\sqrt{x^2+y^2}$ ; disque coupé en $\\varphi_0\\in\\,]0\\,;\\pi[$ et $\\varphi_0+\\pi$, $\\tan\\varphi_0=-\\frac b{y\\tan i}$, inclinaison $i=80^\\circ$ ; perdu si $u>\\frac12$. Runge-Kutta 4, 160 pas par demi-tour. Disque : $6\\leq r\\leq22$, opacité $\\left(\\frac{22-r}9\\right)^{3/2}$ dès $r=13$. Couleur : corps noir à $gT$, $T$ au plus 2 800 K ; luminance à la puissance 0,5. Largeur : 49."
   }
  },
  {
@@ -77,6 +107,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\psi=\\frac{R_{18,14}}{N_{14}}\\,\\e^{-14\\ii\\varphi}-\\frac{R_{18,7}}{N_7}\\,\\e^{7\\ii\\varphi}",
+    "\\begin{aligned}R_{nl}&\\propto\\rho^l\\,\\e^{-\\rho/2}\\,L_{n-l-1}^{2l+1}(\\rho)\\\\ \\rho&=\\frac{2r}{n\\,a_0}\\end{aligned}",
+    "N_l^2=\\int_0^\\infty R_{18,l}^2\\,r\\,\\dd r"
+   ],
+   "texte": "$a_0=0{,}0529$ nm ; $(r\\,;\\varphi)$ : polaires ; $L_k^a$ : polynômes de Laguerre généralisés ; $N_l$ donne le même poids aux deux états dans le plan de l’image. Noyau au centre, largeur $1\\,420\\,a_0$, 1 080 × 1 000 points. Teinte : $\\arg\\psi$, palette cyclique bleu, crème, orange, violet. Clarté : $\\left(\\abs\\psi\\sqrt r\\right)^{0{,}85}$, saturée à 60 % du maximum."
   }
  },
  {
@@ -93,6 +131,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E_{n+1}&=A+B\\,E_n\\,\\e^{\\ii\\varphi_n}\\\\ \\varphi_n&=\\kappa-\\frac p{1+\\abs{E_n}^2}\\end{aligned}"
+   ],
+   "texte": "$E_n$ : champ au tour $n$ ; $A=1$, $B=0{,}9$, $\\kappa=0{,}4$, $p=6$. 1 024 départs, partie réelle de 0,1 à 3,2 ; 293 000 tours chacun, 200 jetés. Fenêtre : partie réelle de $-0{,}55$ (bas) à 1,92 (haut), imaginaire de $-2{,}42$ (gauche) à 1,10 (droite) ; 2 160 × 1 516 cases, moyennées par 4. Clarté : $\\ln(1+N/3)$, $N$ passages par case, saturée au centile 99,7 ; palette du noir au rouge, à l’orange, au crème."
   }
  },
  {
@@ -109,6 +153,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dd^2\\vv r_i}{\\dd t^2}=\\sum_{j\\neq i}\\frac{\\vv r_j-\\vv r_i}{\\norme{\\vv r_j-\\vv r_i}^3}",
+    "\\begin{aligned}\\vv r_1&=(0{,}97000436\\,;-0{,}24308753)\\\\ \\vv r_2&=-\\vv r_1,\\quad\\vv r_3=\\vv 0\\\\ \\vv v_3&=(-0{,}93240737\\,;-0{,}86473146)\\\\ \\vv v_1&=\\vv v_2=-\\tfrac12\\,\\vv v_3\\end{aligned}"
+   ],
+   "texte": "$G=m=1$ ; période 6,32591398. Runge-Kutta 4. Orange : une période, 3 000 pas ; traînée longue de 0,28 période. Bleu : 0,002 ajouté aux deux composantes de $\\vv v_1$, 0,001 retiré à celles de $\\vv v_2$ et $\\vv v_3$ ; 60 périodes de 2 000 pas. Clarté du bleu : nombre de passages, puissance 0,8. Fenêtre large de 2,78, centrée à l’origine."
   }
  },
  {
@@ -125,6 +176,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "P=\\frac{\\Omega^2}{\\Omega_g^2}\\,\\sin^2\\frac{\\Omega_g\\,t}2",
+    "\\Omega_g=\\sqrt{\\Omega^2+\\Delta^2}"
+   ],
+   "texte": "$P$ : probabilité du niveau haut ; $\\Omega$ : pulsation de Rabi, 1 dans le calcul ; $\\Delta$ : désaccord du laser ; atome dans le niveau bas à $t=0$. En largeur, $\\Delta/\\Omega$ de $-4{,}2$ à 4,2 ; de haut en bas, $\\Omega t$ de 0 à $4{,}25\\times2\\pi$. Formule évaluée en 1 080 × 720 points, sans intégration. Couleur : $P^{0{,}55}$, palette magma, du noir (0) au crème (1)."
   }
  },
  {
@@ -141,6 +199,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dpar\\omega}{\\dpar t}+\\vv u\\cdot\\grad\\omega&=\\nu\\lap\\omega-\\frac{\\dpar\\rho}{\\dpar x}\\\\ \\frac{\\dpar\\rho}{\\dpar t}+\\vv u\\cdot\\grad\\rho&=\\kappa\\lap\\rho\\end{aligned}",
+    "\\lap f=-\\omega,\\quad\\vv u=\\left(\\frac{\\dpar f}{\\dpar y}\\,;-\\frac{\\dpar f}{\\dpar x}\\right)",
+    "\\rho(t{=}0)=\\tfrac12\\th\\frac{y-\\frac12-0{,}0035\\,b(x)}{0{,}006}"
+   ],
+   "texte": "$\\omega$ : tourbillon, $\\rho$ : densité réduite, $f$ : fonction de courant. Boîte $1{,}5\\times1$, périodique en $x$, parois glissantes ; $\\nu=\\kappa=2{,}5\\cdot10^{-5}$ ; $\\vv u=\\vv 0$ au départ. $b$ : 14 cosinus, de 3 à 16 périodes par largeur, au hasard, écart type 1. Grille 720 × 481 ; advection décentrée d’ordre 5, $f$ par Fourier, Adams-Bashforth 2. À $t=3{,}6$ : $\\rho$, du noir ($-\\frac12$) au crème ($\\frac12$)."
   }
  },
  {
@@ -157,6 +223,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dpar E}{\\dpar t}&=-(1+\\ii\\Delta)\\,E+\\ii\\abs E^2E\\\\&\\quad+\\ii\\,\\frac{\\dpar^2E}{\\dpar x^2}+\\sqrt X\\end{aligned}",
+    "\\Delta(t)=-3+16\\,\\frac t{500}"
+   ],
+   "texte": "$E$ : champ, $\\Delta$ : désaccord, $X=10$ : puissance. $t$ de 0 à 500 vers la droite ; $x$ périodique, de longueur 56, vers le bas, 512 points. Départ : $E=0{,}3$ plus un bruit gaussien de $10^{-3}$. Fourier à pas fractionné (Strang), pas $h=2\\cdot10^{-3}$ ; garder $h\\,k_{\\max}^2<\\pi$, sinon les solitons meurent trop tôt. Intensité lissée sur 0,4 en $t$ ; couleur : $\\left(\\abs E^2/24\\right)^{0{,}6}$, palette inferno."
   }
  },
  {
@@ -173,6 +246,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}H&=\\tfrac12\\left(p_x^2+p_y^2+x^2+y^2\\right)\\\\&\\quad+x^2y-\\tfrac13y^3=\\tfrac18\\end{aligned}",
+    "\\begin{aligned}\\dot x&=p_x,&\\dot p_x&=-x-2xy\\\\ \\dot y&=p_y,&\\dot p_y&=-y-x^2+y^2\\end{aligned}"
+   ],
+   "texte": "420 départs au hasard : $x=0$, $-0{,}5<y<0{,}72$, $\\abs{p_y}<0{,}5$, $p_x>0$ tiré de $H$. Schéma symplectique d’ordre 4, pas 0,05. Un point $(y\\,;p_y)$ à chaque passage par $x=0$ avec $p_x>0$, instant interpolé ; 6 000 par orbite, plus leurs images $p_y\\to-p_y$. Bleu, chaos : écart linéarisé à une voisine multiplié par plus de $\\e^{40}$, clarté selon la densité ; sinon orange. Largeur 1,30, centre $y=0{,}10$."
   }
  },
  {
@@ -189,6 +269,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "c_n=\\e^{-\\alpha^2/2}\\,\\frac{\\alpha^n}{\\sqrt{n!}}\\,\\e^{-2\\ii\\pi n^2/5}",
+    "\\begin{aligned}\\psi&=\\sum_{n=0}^{89}c_n\\,h_n,\\quad h_0=\\pi^{-1/4}\\,\\e^{-x^2/2}\\\\ h_n&=\\sqrt{\\tfrac2n}\\,x\\,h_{n-1}-\\sqrt{\\tfrac{n-1}n}\\,h_{n-2}\\end{aligned}",
+    "\\begin{aligned}W(x,p)&=\\frac1\\pi\\int\\psi^*(x+y)\\\\&\\quad\\times\\psi(x-y)\\,\\e^{2\\ii py}\\,\\dd y\\end{aligned}"
+   ],
+   "texte": "$c_n$ : composante à $n$ photons ; $\\alpha=3{,}6$ ; $x$, $p$ : quadratures, le vide donne $W=\\frac1\\pi\\e^{-x^2-p^2}$. Intégrale par trapèzes, $y$ de $-9$ à 9, 1 201 points. Fenêtre 15 × 13,6 centrée en $x=-0{,}35$, $p=0$ ; 1 080 × 980 points. Couleur : orange si $W>0$, bleu si $W<0$, noir à 0 ; clarté : $\\left(\\pi\\abs W/0{,}55\\right)^{0{,}6}$, écrêtée à 1."
   }
  },
  {
@@ -205,6 +293,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\psi=\\e^{-\\frac{\\xi+\\eta}{2n}}\\,L_{13}\\!\\left(\\frac\\xi n\\right)L_4\\!\\left(\\frac\\eta n\\right)",
+    "\\xi=r+x,\\quad\\eta=r-x"
+   ],
+   "texte": "$n=13+4+1=18$ ; $L_k$ : polynômes de Laguerre ; longueurs en rayons de Bohr, 0,0529 nm ; $x$ : axe du champ, noyau à l’origine. Fenêtre large de $4{,}8\\,n^2$, centrée à $0{,}8\\,n^2$ à droite du noyau ; 2 160 × 1 960 points, moyennés par 4. Tracé : $\\psi\\sqrt{\\abs y}$, écrêté à 3,6 fois sa valeur efficace, puissance 0,7. Orange : positif ; bleu : négatif ; noir : nul."
   }
  },
  {
@@ -221,6 +316,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dd E}{\\dd t}&=K+\\tfrac12(1+\\ii\\alpha)\\,nE-\\ii\\omega E\\\\ \\frac{\\dd n}{\\dd t}&=-2\\Gamma n\\\\&\\quad-(1+2Bn)\\left(\\abs E^2-1\\right)\\end{aligned}",
+    "\\lambda=\\lim_{t\\to\\infty}\\frac1t\\,\\ln\\frac{\\norme{\\delta(t)}}{\\norme{\\delta(0)}}"
+   ],
+   "texte": "$E$ : champ, $n$ : inversion ; $\\alpha=2$, $\\Gamma=0{,}035$, $B=0{,}015$ ; temps : inverse de la pulsation de relaxation. Champ injecté $K$ de 0,03 à 1,36, désaccord $\\omega$ de $-2{,}05$ (bas) à 2,35. Départ $E=1{,}01+0{,}02\\,\\ii$, $n=0{,}01$ ; Runge-Kutta 4, pas 0,1 ; 500 unités jetées, 700 gardées. $\\delta$ : écart linéarisé. Bleu : $\\abs E$ constant, $\\lambda<0$ ; brun : variable ; clair : $\\lambda>0{,}008$."
   }
  },
  {
@@ -237,6 +339,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\hat h=-\\frac{k\\,\\hat p}{k-\\left(k_x-\\frac{\\ii\\varepsilon}2(1+k)\\right)^2}",
+    "\\begin{aligned}\\hat p&=\\e^{-2\\pi^2\\left(a^2k_x^2+b^2k_y^2\\right)}\\\\ k&=\\sqrt{k_x^2+k_y^2}\\end{aligned}"
+   ],
+   "texte": "Longueurs en $2\\pi U^2/g$, $k$ en $g/U^2$, $U$ : vitesse. $h$ : hauteur d’eau ; $p$ : pression ; chapeau : Fourier. $a=0{,}12$, $b=0{,}05$, amortissement $\\varepsilon=0{,}002$. FFT inverse, 8 192 × 1 024 points, pas $\\frac1{48}$ ; $\\hat h=0$ en $k=0$. Fenêtre 13,5 × 9, bateau à 1 du bord gauche. Couleur : pente $s=-\\dpar_xh+0{,}3\\,\\dpar_yh$, $y$ vers le bas ; $\\th(0{,}9\\,s)$, $s$ divisée par son centile 97."
   }
  },
  {
@@ -253,6 +362,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv\\beta=\\vv\\theta-\\vv\\alpha,\\quad\\vv\\theta=(x\\,;y)",
+    "\\begin{aligned}\\alpha_x&=\\tfrac{\\sqrt q}e\\arctan\\tfrac{e\\,x}s,\\quad\\alpha_y=\\tfrac{\\sqrt q}e\\operatorname{artanh}\\tfrac{e\\,y}s\\\\ s&=\\sqrt{q^2x^2+y^2},\\quad e=\\sqrt{1-q^2}\\end{aligned}",
+    "\\begin{aligned}I&=\\e^{-\\rho/0{,}55}\\,(1+0{,}85\\,c)+1{,}6\\,\\e^{-(\\rho/0{,}13)^2}\\\\ c&=\\cos\\left(2\\varphi-5{,}2\\ln(\\rho+0{,}06)\\right)\\end{aligned}"
+   ],
+   "texte": "Unité : rayon d’Einstein ; rapport d’axes $q=0{,}82$. $\\vv\\theta$ : pixel ; $\\vv\\beta$ : point visé de la source, de brillance $I$. Source en $(0{,}06\\,;-0{,}05)$, axes 0,34 et 0,255, tournée de 0,6 rad ; $(\\rho\\,;\\varphi)$ : polaires, axes ramenés à 1 ; $c$ multiplié par $\\rho/0{,}35$ si $\\rho<0{,}35$. Lentille : loi de Vaucouleurs, rayon 0,62 ; fond : 90 galaxies. Largeur 6,6. Bleu : $1-\\e^{-1{,}9\\,I}$."
   }
  },
  {
@@ -269,6 +386,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "-\\frac{\\dpar\\psi}{\\dpar\\tau}=\\left(\\hat H+g\\abs\\psi^2\\right)\\psi",
+    "\\begin{aligned}\\hat H&=\\tfrac12(\\hat p_x+\\Omega y)^2+\\tfrac12(\\hat p_y-\\Omega x)^2\\\\&\\quad+\\tfrac12(1-\\Omega^2)\\,r^2\\end{aligned}"
+   ],
+   "texte": "Unités du piège : $\\sqrt{\\hbar/(m\\omega)}$, $\\hbar\\omega$. Rotation $\\Omega=0{,}95$, interaction $g=1\\,000$, $\\int\\abs\\psi^2=1$ rétabli à chaque pas. Temps imaginaire $\\tau$ : 6 000 pas de 0,036 puis 800 de 0,009 ; Fourier à pas fractionné. Grille 256 × 256 de côté 27. Départ : bruit complexe fois $\\e^{-r^2/60}$. Largeur vue : 22,6. Couleur : $\\abs\\psi^2$ sur son maximum, puissance 0,8, palette inferno."
   }
  },
  {
@@ -285,6 +409,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\ii\\hbar\\,\\frac{\\dd\\psi}{\\dd t}=-\\tfrac12\\left(\\varepsilon\\,\\sigma_z+\\Delta\\,\\sigma_x\\right)\\psi",
+    "\\varepsilon(t)=\\varepsilon_0+A\\cos\\omega t",
+    "\\bar P=\\tfrac12\\left(1-n_z\\,\\overline{s_z}\\right)"
+   ],
+   "texte": "Énergies en $\\hbar\\omega$ : écart $\\varepsilon$, couplage $\\Delta=0{,}8$, $\\abs{\\varepsilon_0}\\leq13{,}5$, $A$ de 0 (bas) à 17. $\\bar P$ : probabilité moyenne de l’autre niveau, départ en $\\sigma_z=1$ à $t=0$. $\\vv n$ : axe de la rotation du spin en une période, 256 pas ; $\\overline{s_z}$ : moyenne de $\\langle\\sigma_z\\rangle$ sur cette période, spin parti selon $\\vv n$. Couleur : $(2\\bar P)^{0{,}8}$, noir à blanc."
   }
  },
  {
@@ -301,6 +433,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\frac{\\dd\\theta_j}{\\dd t}=\\omega_j+K\\,r\\sin(\\psi-\\theta_j)",
+    "r\\,\\e^{\\ii\\psi}=\\sum_jg_j\\,\\e^{\\ii\\theta_j},\\quad g_j\\propto\\e^{-\\omega_j^2/2}"
+   ],
+   "texte": "$\\sum_jg_j=1$ ; 3 456 oscillateurs, fréquences $\\omega_j$ régulières, de 6 à $-6$ ; seuls les 1 440 de $\\abs{\\omega_j}\\leq2{,}5$ sont montrés. $\\theta_j=0$ au départ. Couplage $K=0$ jusqu’à $t=3{,}3$, puis 1,9. Runge-Kutta 4, 16 pas par colonne, soit 0,0027 ; $t$ de 0 à 46 en 1 080 colonnes. Couleur : $\\theta_j$ modulo $2\\pi$, palette cyclique bleu, crème, orange, violet."
   }
  },
  {
@@ -317,6 +456,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\pi W&=\\frac{G(x-x_0)+G(x+x_0)+F}{2\\left(1+\\e^{-2\\alpha^2}\\right)}\\\\ G(x)&=\\e^{-x^2-p^2}\\\\ F&=2\\,G(x)\\cos(2\\,p\\,x_0)\\end{aligned}"
+   ],
+   "texte": "$\\alpha=3{,}2$, $x_0=\\alpha\\sqrt2$ ; $x$, $p$ : quadratures, le vide donne $W=\\frac1\\pi\\e^{-x^2-p^2}$. $F$ : franges, de période $\\pi/x_0=0{,}69$ en $p$. Formule évaluée en 1 080 × 640 points ; $x$ de $-6{,}3$ à 6,3, $p$ de $-3{,}73$ à 3,73. Couleur : orange si $W>0$, bleu si $W<0$, noir à 0 ; clarté : $\\sqrt{\\pi\\abs W}$."
   }
  },
  {
@@ -333,6 +478,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dd E}{\\dd t}&=(1+\\ii\\alpha)\\,NE+\\kappa\\,E(t-\\tau)\\\\ T\\,\\frac{\\dd N}{\\dd t}&=P-N-(1+2N)\\abs E^2\\end{aligned}"
+   ],
+   "texte": "$E$ : champ, $N$ : inversion ; retour $\\kappa=0{,}006$, pompage $P=10^{-3}$, $\\alpha=5$. Temps en durées de vie du photon : $\\tau=T=1\\,000$. Départ : $N=0$, $E\\approx0{,}1$ sur tout le retard. Runge-Kutta 4, pas 0,5, retard interpolé ; $4\\cdot10^5$ unités jetées, $10^8$ gardées. Un point par pas : en largeur, $\\arg E(t)-\\arg E(t-\\tau)$, déroulé ; en hauteur, $N$. Couleur : nombre de points, puissance 0,42, inferno."
   }
  }
 ]

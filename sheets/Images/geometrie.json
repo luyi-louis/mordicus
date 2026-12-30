@@ -13,6 +13,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x&=\\left(1+s\\,\\cos\\tfrac u2\\right)\\cos u\\\\ y&=\\left(1+s\\,\\cos\\tfrac u2\\right)\\sin u\\\\ z&=s\\,\\sin\\tfrac u2\\end{aligned}"
+   ],
+   "texte": "$u$ de $0$ à $2\\pi$, 721 valeurs ; $s$ de $-0{,}46$ à $0{,}46$. Épaisseur $0{,}056$, bords arrondis. Couleur cyclique de période $4\\pi$, du crème (en $2{,}6\\,\\pi$) au rouge sombre (en $0{,}6\\,\\pi$) : $u$ sur la face du dessus en $u=0$, $u+2\\pi$ sur l’autre. Lancer de rayons. Vue depuis $(-2{,}4\\,;-3{,}8\\,;2{,}6)$ vers $(0{,}02\\,;0\\,;-0{,}09)$, champ horizontal 38°."
   }
  },
  {
@@ -29,6 +35,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}X&=b\\,\\sin t\\,(1-\\cos t)\\\\ Z&=a\\,(1-\\cos t)\\\\ r&=c-d\\,(t-\\pi)\\sqrt{t\\,(2\\pi-t)}\\end{aligned}",
+    "\\begin{aligned}x&=X+r\\,\\cos\\varphi\\;Z'/\\ell\\\\ y&=r\\,\\sin\\varphi\\\\ z&=Z-r\\,\\cos\\varphi\\;X'/\\ell\\\\ \\ell&=\\sqrt{X'^2+Z'^2}\\end{aligned}"
+   ],
+   "texte": "$a=20$, $b=11$, $c=5$, $d=0{,}5$, puis tout divisé par $20$. $X'$, $Z'$ : dérivées en $t$. $\\varphi$ : 180 valeurs sur un tour ; $t=\\pi\\,(1-\\cos s)$, 1199 valeurs de $s$ entre $0$ et $\\pi$, bouts exclus. Lancer de rayons, paroi mince bleutée, reflets de Fresnel : 4 % par interface en incidence normale. Vue depuis $(2\\,;-6\\,;2{,}4)$ vers $(0\\,;0\\,;0{,}98)$, champ horizontal 28°."
   }
  },
  {
@@ -45,6 +58,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}z_1&=\\e^{2\\ii\\pi k_1/5}\\,(\\ch q)^{2/5}\\\\ z_2&=\\e^{2\\ii\\pi k_2/5}\\,(-\\ii\\,\\sh q)^{2/5}\\end{aligned}",
+    "\\begin{aligned}x&=\\operatorname{Re}z_1\\\\ y&=\\operatorname{Re}z_2\\\\ z&=\\tfrac1{\\sqrt2}\\left(\\Img z_1+\\Img z_2\\right)\\end{aligned}"
+   ],
+   "texte": "$q=\\xi+\\ii\\theta$, $\\xi=\\pm\\abs s^{5/2}$, $s$ de $-1$ à $1$, $\\pm$ son signe, $\\theta$ de $0$ à $\\frac\\pi2$ ; puissances : détermination principale ; $k_1$, $k_2$ de $0$ à $4$. $61\\times61$ points par morceau, resserrés où $z_1$ ou $z_2$ s’annule. Palette magma à $0{,}17+0{,}1875\\,k$, $k=k_1+k_2$ modulo 5. Bords : tubes de rayon $0{,}008$. Vue depuis $(2{,}6\\,;-5{,}2\\,;2{,}6)$ vers l’origine, champ horizontal 36°."
   }
  },
  {
@@ -61,6 +81,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "D=w^6+\\sqrt5\\,w^3-1",
+    "\\begin{aligned}g_1&=-\\tfrac32\\,\\Img\\frac{w\\,(1-w^4)}D\\\\ g_2&=-\\tfrac32\\,\\operatorname{Re}\\frac{w\\,(1+w^4)}D\\\\ g_3&=\\Img\\frac{1+w^6}D-\\tfrac12\\end{aligned}",
+    "(x,y,z)=\\frac{(g_1,\\,g_2,\\,g_3)}{g_1^2+g_2^2+g_3^2}"
+   ],
+   "texte": "$w=\\rho\\,\\e^{\\ii\\theta}$, 1200 valeurs de $\\theta$, 48 de $\\rho$ par anneau. Dix anneaux : $\\rho$ à moins de $\\frac{0{,}614}{19}$ de $\\frac k{19}$, $k=1,3,\\ldots,19$, sans dépasser $1$. Clarté $1-0{,}75\\,\\rho$ dans une palette du noir au crème par le brun et l’orange. Surface retournée en $(x,-y,-z-0{,}8)$. Lancer de rayons. Vue depuis $(3{,}7\\,;-2{,}1\\,;3)$ vers $(0\\,;0\\,;-0{,}13)$, champ horizontal 39°."
   }
  },
  {
@@ -77,6 +105,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}f={}&\\sin x\\,\\cos y+\\sin y\\,\\cos z\\\\ &+\\sin z\\,\\cos x=0\\end{aligned}",
+    "\\Delta s=\\max\\left(\\frac L{130},\\,\\frac{\\abs f}{\\sqrt3}\\right)"
+   ],
+   "texte": "$x$, $y$, $z$ de $-2\\pi$ à $2\\pi$ : deux mailles par côté. Lancer de rayons : pas $\\Delta s$ sur le rayon, $L$ sa longueur dans le cube ; au changement de signe de $f$, fausse position et dichotomie. Crème vu du côté $f>0$, bleu du côté $f<0$, plus clairs loin du centre. Vue depuis $(12\\,;-17\\,;12)$ vers l’origine, champ horizontal 34°."
   }
  },
  {
@@ -93,6 +128,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}&4\\,(\\varphi^2x^2-y^2)(\\varphi^2y^2-z^2)\\\\ &\\quad\\times(\\varphi^2z^2-x^2)\\\\ &=(1+2\\varphi)(x^2+y^2+z^2-1)^2\\end{aligned}",
+    "\\varphi=\\frac{1+\\sqrt5}2"
+   ],
+   "texte": "Boule de rayon $\\sqrt3$. Le long d’un rayon lumineux, l’équation est un polynôme de degré 6 : coefficients tirés de 7 valeurs (nœuds de Tchebychev), changement de signe cherché sur 300 pas, racine affinée à $10^{-7}$ près. Couleur : distance au centre, du brun-rouge en $0$ au jaune pâle en $\\sqrt3$, par l’orange. Vue depuis $(4{,}4\\,;-4{,}8\\,;3{,}2)$ vers l’origine, champ horizontal 33°."
   }
  },
  {
@@ -109,6 +151,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x_k&=X\\cos\\tfrac{2k\\pi}3+Y\\sin\\tfrac{2k\\pi}3\\\\ &\\quad-\\tfrac13\\,(1+0{,}4\\,Z),\\quad k\\leq2\\\\ x_3&=Z,\\qquad x_4=1-0{,}6\\,Z\\end{aligned}",
+    "\\sum_{k=0}^4x_k^3=0",
+    "\\begin{aligned}\\text{15 droites : }&x_i+x_j=x_k+x_l=0\\\\ \\text{12 droites : }&x_k=\\lambda\\cos\\alpha_k+\\mu\\sin\\alpha_k\\end{aligned}"
+   ],
+   "texte": "$X^2+Y^2+Z^2\\leq2{,}9^2$. Lancer de rayons, racines d’un polynôme sur 200 pas. Droites : $i$, $j$, $k$, $l$ distincts ; $\\alpha_k=\\frac{2\\pi}5\\,\\sigma(k)$, $\\sigma$ permutation de $0$ à $4$, $\\lambda$ et $\\mu$ réels. Tiges de rayon $0{,}028$. Couleur : jaune ou orange selon la face, plus sombre loin du centre. Vue depuis $(-7{,}8\\,;-6{,}7\\,;3{,}4)$ vers $(0\\,;0\\,;-0{,}12)$, champ horizontal 36,5°."
   }
  },
  {
@@ -125,6 +175,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "v_{n+1}=r_n^8\\begin{pmatrix}\\sin8\\theta\\,\\cos8\\varphi\\\\ \\sin8\\theta\\,\\sin8\\varphi\\\\ \\cos8\\theta\\end{pmatrix}+c",
+    "r'_{n+1}=8\\,r_n^7\\,r'_n+1",
+    "d=0{,}45\\;\\frac{r\\,\\ln r}{r'}"
+   ],
+   "texte": "$v_0=c$, $r'_0=1$ ; $(r_n,\\theta,\\varphi)$ : coordonnées sphériques de $v_n$, $\\theta$ depuis l’axe $z$. Huit étapes ; si $r_n>2$, arrêt et $d$ tiré de $r_n$, $r'_n$ ; sinon, de $r_7$, $r'_8$. Lancer de rayons : avancer de $d$, surface atteinte si $d<5\\cdot10^{-4}$. Couleur, brun à ivoire : $1{,}15\\,m-0{,}32$, $m$ minimum des $r_n$, $n\\geq1$. Vue depuis $(1{,}6\\,;-3\\,;1{,}3)$ vers l’origine, champ horizontal 45°."
   }
  },
  {
@@ -141,6 +199,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}q_{n+1}&=q_n^2+c\\\\ (a+\\vv v)^2&=a^2-\\norme{\\vv v}^2+2a\\,\\vv v\\end{aligned}",
+    "\\abs{q'_{n+1}}=2\\,\\abs{q_n}\\,\\abs{q'_n}",
+    "d=\\frac{\\abs q\\,\\ln\\abs q}{2\\,\\abs{q'}}"
+   ],
+   "texte": "$a$ : partie réelle, $\\vv v$ : le reste. $q_0=x+y\\,i+z\\,j$, $\\abs{q'_0}=1$, $c=-0{,}2+0{,}6\\,i+0{,}2\\,j+0{,}2\\,k$. Arrêt à $\\abs q>1000$, 300 étapes au plus. Lancer de rayons : avancer de $d$, surface atteinte si $d<2{,}5\\cdot10^{-4}$. Couleur, bleu nuit à bleu pâle : $2{,}2\\,m-0{,}55$, $m$ minimum des $\\abs{q_n}$, $n\\geq1$. Vue depuis $(0{,}6\\,;-4{,}3\\,;1{,}4)$ vers $(0{,}03\\,;0\\,;-0{,}03)$, champ horizontal 37°."
   }
  },
  {
@@ -157,6 +223,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "u_k=\\abs{3\\,\\abs{(3^{k-1}x\\bmod2)-1}-1}",
+    "\\begin{aligned}m_k=\\min\\bigl(&\\max(u_k,v_k),\\\\ &\\max(v_k,w_k),\\\\ &\\max(w_k,u_k)\\bigr)\\end{aligned}",
+    "d=\\max\\left(d_0,\\,\\frac{m_k-1}{3^k},\\,\\frac{x+y+z}{\\sqrt3}\\right)"
+   ],
+   "texte": "Éponge coupée : $d\\leq0$. $d_0$ : distance signée au cube $[-1\\,;1]^3$ ; $k=1$ à $4$ ; $v_k$, $w_k$ : même formule en $y$, $z$. Lancer de rayons : avancer de $d$, surface atteinte si $d<4\\cdot10^{-4}$. Crème : la coupe ; bleu : les parois, plus claires quand $k$ augmente. Vue depuis $(2{,}6\\,;3{,}4\\,;3)$ vers $(-0{,}05\\,;-0{,}05\\,;-0{,}02)$, champ horizontal 37,5°."
   }
  },
  {
@@ -173,6 +247,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}z&=\\cos\\eta\\;\\e^{\\ii(t+\\xi)}\\\\ w&=\\sin\\eta\\;\\e^{\\ii t}\\end{aligned}",
+    "(X,Y,Z)=\\frac{(\\operatorname{Re}w,\\,\\Img w,\\,\\Img z)}{1-\\operatorname{Re}z}",
+    "\\rho=0{,}0065\\,(1+X^2+Y^2+Z^2)"
+   ],
+   "texte": "Un cercle : $\\eta$, $\\xi$ fixés, $t$ de $0$ à $2\\pi$, 300 points ; $\\rho$ : rayon du tube. $\\eta=0{,}62$ : 30 cercles crème, $\\xi$ sur $0{,}62$ tour ; $\\eta=0{,}92$ : 40 dorés, sur $0{,}80$ tour ; $\\eta=1{,}22$ : 44 brun-rouge, sur un tour ; $\\xi$ à pas constant. Lancer de rayons. Vue depuis $(4{,}5\\,;-7\\,;5{,}5)$ vers $(-0{,}05\\,;0\\,;-0{,}32)$, champ horizontal 45°."
   }
  },
  {
@@ -189,6 +271,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x&=(2+0{,}8\\,\\cos8t)\\,\\cos3t\\\\ y&=(2+0{,}8\\,\\cos8t)\\,\\sin3t\\\\ z&=0{,}8\\,\\sin8t\\end{aligned}"
+   ],
+   "texte": "$t$ de $0$ à $2\\pi$, 3000 points. Tube de rayon $0{,}235$ autour de cette courbe, section à 40 côtés, repère transporté sans vrille. Couleur cyclique en $t$ : bleu nuit, bleu, crème, orange, brun-rouge, bleu nuit. Lancer de rayons. Vue depuis $(2{,}4\\,;-6{,}6\\,;6{,}6)$ vers $(0{,}1\\,;-0{,}12\\,;0)$, champ horizontal 47°."
   }
  },
  {
@@ -205,6 +293,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}E_1&:\\ (a\\cos t,\\ \\sin t,\\ 0)\\\\ E_2&:\\ (0,\\ a\\cos t,\\ \\sin t)\\\\ E_3&:\\ (\\sin t,\\ 0,\\ a\\cos t)\\end{aligned}"
+   ],
+   "texte": "$a=1{,}62$ ; $t$ de $0$ à $2\\pi$, 400 points. Tube de rayon $0{,}18$ autour de chaque ellipse, section à 48 côtés : $E_1$ blanc, $E_2$ orange, $E_3$ bleu. Lancer de rayons. Vue depuis $(3{,}8\\,;-5\\,;3{,}9)$ vers l’origine, champ horizontal 34°."
   }
  },
  {
@@ -221,6 +315,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}w&=\\frac{2\\,(X+\\ii Y)}{1+R^2}\\\\ z&=\\frac{2Z+\\ii\\,(R^2-1)}{1+R^2}\\end{aligned}",
+    "\\begin{aligned}\\Img(z^2+w^3)&=0\\\\ \\operatorname{Re}(z^2+w^3)&>0\\end{aligned}",
+    "\\begin{aligned}w&=m\\,\\e^{2\\ii t},\\quad z=\\ii\\,m^{3/2}\\,\\e^{3\\ii t}\\\\ 1&=m^2+m^3\\end{aligned}"
+   ],
+   "texte": "$R^2=X^2+Y^2+Z^2\\leq25$. Lancer de rayons, racines d’un polynôme de degré 6 (équation fois $(1+R^2)^3$) sur 260 pas. Bord, dernière équation : $t$ de $0$ à $2\\pi$, $m\\approx0{,}755$, ramené dans l’espace par $\\frac{(\\operatorname{Re}w,\\,\\Img w,\\,\\operatorname{Re}z)}{1-\\Img z}$, tube de rayon $0{,}07$. Jaune, bleu : les deux faces. Vue depuis $(3\\,;-7\\,;3{,}9)$ vers $(0\\,;0\\,;-0{,}05)$, champ horizontal 34,5°."
   }
  },
  {
@@ -237,6 +339,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x&=g\\,(1{,}15+\\kappa\\,\\cos s)\\,\\cos\\varphi\\\\ y&=g\\,(1{,}15+\\kappa\\,\\cos s)\\,\\sin\\varphi\\\\ z&=g\\,(-2{,}2+1{,}1\\,\\kappa\\,\\sin s)\\end{aligned}",
+    "\\begin{aligned}g&=3^{\\varphi/(2\\pi)}\\\\ \\kappa&=1+0{,}02\\,\\cos28\\varphi\\end{aligned}"
+   ],
+   "texte": "$\\varphi$ de $-14\\pi$ à $0$, 1800 valeurs ; $s$ de $0$ à $2\\pi$, 140 valeurs. $\\kappa$ : 28 côtes par tour. Clarté $0{,}55+0{,}4\\,\\cos9s$ dans une palette du noir au crème par le brun et l’orange : neuf bandes. Intérieur crème. Lancer de rayons. Vue depuis $(3{,}4\\,;7{,}6\\,;1{,}6)$ vers $(0{,}15\\,;0\\,;-1{,}66)$, champ horizontal 32,5°."
   }
  },
  {
@@ -253,6 +362,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x&=\\frac{\\cos\\lambda}{\\ch\\psi},\\quad y=\\frac{\\sin\\lambda}{\\ch\\psi}\\\\ z&=1+\\th\\psi\\end{aligned}",
+    "\\lambda=\\frac{k\\pi}6+1{,}1\\,\\psi",
+    "\\rho=2\\,\\e^\\psi"
+   ],
+   "texte": "$k=0$ à $11$ ; $\\psi$ de $-3{,}6$ à $2{,}2$, 260 valeurs ; $\\lambda$ : longitude au milieu d’une bande, demi-largeur $0{,}13$ rad. Table en $z=0$, lampe de rayon $0{,}012$ en $(0\\,;0\\,;2)$. Lancer de rayons : l’ombre en sort, sans être dessinée. $\\rho$ : distance de l’ombre au point de contact, pour vérifier. Vue depuis $(2{,}4\\,;-6{,}4\\,;4{,}4)$ vers $(0\\,;0\\,;0{,}75)$, champ horizontal 42°."
   }
  },
  {
@@ -269,6 +386,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}M&=(1-u)\\,A_k+u\\,B_k\\\\ A_k&=(\\cos\\alpha_k,\\ \\sin\\alpha_k,\\ -h)\\\\ B_k&=(\\cos\\beta_k,\\ \\sin\\beta_k,\\ h)\\end{aligned}",
+    "\\begin{aligned}\\alpha_k&=\\tfrac{2k\\pi}{40}\\mp\\tfrac\\pi3\\\\ \\beta_k&=\\tfrac{2k\\pi}{40}\\pm\\tfrac\\pi3\\end{aligned}",
+    "x^2+y^2=\\frac14+\\frac34\\,\\frac{z^2}{h^2}"
+   ],
+   "texte": "$h=1{,}25$ ; $u$ de $0$ à $1$ ; $k=0$ à $39$. Signes du haut : tiges blanches ; du bas : tiges orange ; rayon $0{,}013$. Anneaux : cercles de rayon 1 en $z=\\pm h$, tube de rayon $0{,}035$. Dernière équation : la surface qui porte les tiges, non dessinée. Lancer de rayons. Vue depuis $(2{,}2\\,;-5{,}2\\,;2{,}2)$ vers $(0\\,;0\\,;-0{,}11)$, champ horizontal 37°."
   }
  },
  {
@@ -285,6 +410,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}r_k&=\\sqrt{\\frac k{620}}\\\\ \\theta_k&=k\\,\\pi\\,(3-\\sqrt5)\\\\ z_k&=0{,}42\\,(1-r_k^2)\\end{aligned}",
+    "b_k=\\frac{0{,}9}{\\sqrt{620}}\\,(0{,}75+0{,}4\\,r_k)"
+   ],
+   "texte": "$k=1$ à $620$ ; bille $k$ centrée en $(r_k,\\theta_k,z_k)$, coordonnées cylindriques, de rayon $b_k$. $\\pi\\,(3-\\sqrt5)$ : 137,508°. Clarté $0{,}98-0{,}72\\,r_k$ dans une palette du noir au crème par le brun et l’orange. Lancer de rayons. Vue depuis $(0\\,;-1{,}9\\,;2{,}7)$ vers $(0\\,;-0{,}16\\,;0{,}1)$, champ horizontal 47,5°."
   }
  },
  {
@@ -301,6 +433,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}h&=\\sum_{b=0}^8h_b\\,2^{8-b}\\\\ X_i&=\\sum_{j=0}^2h_{3j+i}\\,2^{2-j}\\end{aligned}",
+    "\\begin{aligned}X_0&\\leftarrow X_0\\oplus\\lfloor X_2/2\\rfloor\\\\ X_1&\\leftarrow X_1\\oplus X_0\\\\ X_2&\\leftarrow X_2\\oplus X_1\\end{aligned}",
+    "\\begin{cases}X_0\\leftarrow X_0\\oplus(q-1)&\\text{si }X_i\\wedge q\\neq0\\\\ X_0\\leftrightarrow X_i\\ \\text{(bits}<q)&\\text{sinon}\\end{cases}"
+   ],
+   "texte": "Algorithme de Skilling : du rang $h$, $0$ à $511$, à la case $(X_0,X_1,X_2)$. $\\oplus$, $\\wedge$ : ou exclusif, et, bit à bit. Deuxième bloc : trois affectations simultanées. Troisième : pour $q=2$, puis $4$, et chaque fois $i=2,1,0$. Cube centré ; coins de rayon $0{,}36$ ; tube de rayon $0{,}27$, coloré selon la longueur. Vue depuis $(11\\,;-15\\,;10{,}5)$ vers $(0\\,;0\\,;-0{,}75)$, champ horizontal 37°."
   }
  },
  {
@@ -317,6 +457,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "x=\\sin(3t+\\varphi),\\quad y=\\sin4t",
+    "C=1-\\e^{-1{,}1\\,S}"
+   ],
+   "texte": "$t$ de $0$ à $2\\pi$, 4001 points ; 34 valeurs de $\\varphi$ à pas constant, de $0{,}12$ à $0{,}62$ rad. Image de $2160\\times1440$ pixels, puis réduite ; amplitude : $0{,}47$ fois chaque côté, $y$ vers le bas. $S$ : somme des traits, larges de 2 pixels, $0{,}85$ chacun. $C$ : couleur, du noir au crème par le rouge et l’orange."
   }
  },
  {
@@ -333,6 +480,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x=\\e^{-\\alpha t}\\bigl[&0{,}658\\,\\sin(2t+5{,}474)\\\\ &+0{,}873\\,\\sin(2{,}005\\,t+3{,}416)\\bigr]\\end{aligned}",
+    "\\begin{aligned}y=\\e^{-\\alpha t}\\bigl[&0{,}990\\,\\sin(3t+5{,}666)\\\\ &+0{,}622\\,\\sin(3{,}002\\,t+2{,}997)\\bigr]\\end{aligned}",
+    "C=1-\\e^{-1{,}2\\,S}"
+   ],
+   "texte": "$\\alpha=0{,}008$ ; $t$ de $0$ à $330$, 90001 points ; phases en radians. Image de $2160\\times1440$ pixels, puis réduite ; chaque axe recentré et étiré sur 95 % du côté, $y$ vers le bas. $S$ : somme des traits, larges de 1,9 pixel, de $0{,}80$ au début à $0{,}45$ à la fin. $C$ : couleur, du bleu nuit au blanc."
   }
  },
  {
@@ -349,6 +504,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "P_n=\\left(\\sin\\tfrac{2n\\pi}{1000},\\ \\cos\\tfrac{2n\\pi}{1000}\\right)",
+    "P_n\\longrightarrow P_{7n}\\qquad(0\\leq n\\leq999)",
+    "C=1-\\e^{-S}"
+   ],
+   "texte": "Image de $2160\\times1800$ pixels, puis réduite ; rayon du cercle : $0{,}485$ fois la hauteur. $S$ : somme des 1000 cordes, larges de 1,6 pixel, $0{,}42$ chacune. $C$ : couleur, du noir au crème par le rouge et l’orange. Enveloppe des cordes, non tracée : $\\frac18\\left(7\\,\\e^{\\ii a}+\\e^{7\\ii a}\\right)$, $a=\\frac{2n\\pi}{1000}$, axe réel vers le haut, axe imaginaire vers la droite."
   }
  }
 ]

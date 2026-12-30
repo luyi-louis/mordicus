@@ -13,6 +13,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}TSH&\\to SHQ,\\;SPQ,\\;TQP^*\\\\ DWN^*&\\to DRN,\\;WNR^*\\end{aligned}",
+    "\\begin{aligned}P&=T+\\tfrac{S-T}{\\varphi^2},\\quad Q=T+\\tfrac{H-T}\\varphi\\\\ R&=D+\\tfrac{W-D}\\varphi\\end{aligned}",
+    "\\begin{pmatrix}c'\\\\f'\\end{pmatrix}=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\begin{pmatrix}c\\\\f\\end{pmatrix}"
+   ],
+   "texte": "$\\varphi$ : nombre d’or. $TSH$ : demi-cerf-volant (queue, côté, tête), $TS=TH=\\varphi$, $SH=1$. $DWN^*$ : demi-fléchette (pointe, aile, creux), $DW=\\varphi$, $WN=DN=1$. Départ : 10 demi-cerfs-volants, $T$ au centre. Sept fois : découper, agrandir de $\\varphi$ ; $c$, $f$ : nombres de demi-tuiles. Bleu : cerfs-volants ; doré : fléchettes ; nuance : orientation. Vue inclinée, large d’environ 21 ; lancer de chemins."
   }
  },
  {
@@ -29,6 +37,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}ABC&\\to CPB,\\;PCA^*\\\\ ABC^*&\\to VUA,\\;VCA^*,\\;UVB^*\\end{aligned}",
+    "\\begin{aligned}P&=A+\\tfrac{B-A}\\varphi\\\\ U&=B+\\tfrac{A-B}\\varphi,\\quad V=B+\\tfrac{C-B}\\varphi\\end{aligned}",
+    "\\begin{aligned}z&=u\\sum_{j=0}^4n_j\\,\\e^{2\\ii\\pi j/5}\\\\ h&=\\tfrac12\\sum_{j=0}^4n_j\\end{aligned}"
+   ],
+   "texte": "$\\varphi$ : nombre d’or. $ABC$ : demi-losange étroit, 36° en $A$ ; $ABC^*$ : large, 108° en $A$ ; $BC$ : diagonale commune. Départ : 10 triangles $ABC$, $A$ au centre, un sur deux en miroir ; 8 étapes ; côté ramené à 1. $z$ : sommet vu d’en haut, en complexe ; $u$ : direction d’un côté ; $n_j$ entiers, comptés de côté en côté ; $h$ : hauteur. Orange : étroits ; bleu : larges, clairs en haut. Lancer de chemins."
   }
  },
  {
@@ -45,6 +61,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}TSH&\\to SHQ,\\;SPQ,\\;TQP^*\\\\ DWN^*&\\to DRN,\\;WNR^*\\end{aligned}",
+    "\\begin{aligned}P&=T+\\tfrac{S-T}{\\varphi^2},\\quad Q=T+\\tfrac{H-T}\\varphi\\\\ R&=D+\\tfrac{W-D}\\varphi\\end{aligned}",
+    "r_T=1,\\;r_D=\\frac1\\varphi,\\;r_H=\\frac1{\\varphi^2},\\;r_N=\\frac1\\varphi"
+   ],
+   "texte": "$\\varphi$ : nombre d’or. $TSH$ : demi-cerf-volant, $TS=TH=\\varphi$, $SH=1$ ; $DWN^*$ : demi-fléchette, $DW=\\varphi$, $WN=DN=1$. Départ : 10 demi-cerfs-volants, $T$ au centre. Sept fois : découper, agrandir de $\\varphi$. Arcs dorés de centres $T$ et $D$, bleus de centres $H$ et $N$, de rayons $r$ ; ouverts, sur la tuile entière, de 72°, 72°, 144°, 216°. Côté : 22,4. Clarté : distance à l’arc le plus proche, avec halo."
   }
  },
  {
@@ -61,6 +85,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "I=\\abs{\\frac{\\sum_jg_j\\,\\e^{-\\ii\\vv k\\cdot\\vv r_j}}{\\sum_jg_j}}^2,\\;g_j=\\e^{-\\frac{r_j^2}{2w^2}}",
+    "\\begin{aligned}ABC&\\to CPB,\\;PCA^*\\\\ ABC^*&\\to VUA,\\;VCA^*,\\;UVB^*\\end{aligned}",
+    "\\begin{aligned}P&=A+\\tfrac{B-A}\\varphi\\\\ U&=B+\\tfrac{A-B}\\varphi,\\quad V=B+\\tfrac{C-B}\\varphi\\end{aligned}"
+   ],
+   "texte": "$\\vv r_j$ : sommets de losanges de côté 1, à moins de 200 du centre ; $w=50$ ; $\\varphi$ : nombre d’or. Pavage : 10 triangles $ABC$ (36° en $A$), $A$ au centre, un sur deux en miroir ; 12 découpages ; $^*$ : 108° en $A$. FFT de 4 096 × 4 096 points, pas $\\frac18$ ; sommets étalés en gaussiennes, corrigés ensuite. Fenêtre : $\\pm13{,}25$ rad par côté. Clarté : $I^{0{,}3}$, nulle sous $4\\cdot10^{-5}$, plus un halo."
   }
  },
  {
@@ -77,6 +109,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "v_2\\binom nk=s(k)+s(n-k)-s(n)",
+    "s\\Big(\\sum_ib_i\\,2^i\\Big)=\\sum_ib_i,\\quad b_i\\in\\{0,1\\}"
+   ],
+   "texte": "$v_2$ : exposant de 2 ; $s$ : somme des chiffres en base deux, en Python bin(n).count('1'). Case $(n\\,;k)$, $0\\leq k\\leq n\\leq127$ : disque de rayon 0,46 centré à $k-\\frac n2$ en largeur, $\\frac{\\sqrt3}2\\,n$ vers le bas. Image calculée trois fois plus fine, puis moyennée. Couleur : $v_2$, crème pour 0 (impair), puis bleus de plus en plus foncés jusqu’à 6."
   }
  },
  {
@@ -93,6 +132,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "T_{k+1}=\\bigcup_{i=1}^4\\tfrac12\\left(\\vv v_i+T_k\\right)",
+    "\\begin{aligned}\\vv v_1&=(0\\,;0\\,;0),\\quad\\vv v_2=(1\\,;0\\,;0)\\\\ \\vv v_3&=\\left(\\tfrac12\\,;\\tfrac{\\sqrt3}2\\,;0\\right)\\\\ \\vv v_4&=\\left(\\tfrac12\\,;\\tfrac{\\sqrt3}6\\,;\\sqrt{\\tfrac23}\\right)\\end{aligned}"
+   ],
+   "texte": "$T_0$ : tétraèdre régulier de sommets $\\vv v_i$, d’arête 1. Six étapes : $4^6$ tétraèdres d’arête $\\frac1{64}$, quatre triangles chacun. Axe vertical ramené en $x=y=0$, objet tourné de $-14^\\circ$. Œil en $(0\\,;-3{,}3\\,;1{,}35)$, visée $(0\\,;0\\,;0{,}335)$, largeur vue : 0,378 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur : hauteur, du rouge brique à l’ivoire."
   }
  },
  {
@@ -109,6 +155,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "r=k\\,(1-\\cos\\theta)",
+    "\\begin{aligned}x&=r\\sin\\theta\\cos\\phi\\\\ y&=r\\sin\\theta\\sin\\phi\\\\ z&=r\\cos\\theta\\end{aligned}"
+   ],
+   "texte": "$k=0{,}2$ ; $0{,}4$ ; $0{,}6$ ; $0{,}8$ ; 1. $\\theta$ de 0 à $\\pi$, 121 valeurs ; $\\phi$ de $-28^\\circ$ à $208^\\circ$, 181 valeurs : le secteur ôté, de 124°, fait face à l’œil. Œil en $(0\\,;-9{,}4\\,;4{,}2)$, visée $(0\\,;0\\,;-0{,}94)$, largeur vue : 0,325 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol en $z=-2{,}02$. Couleur : une par coque, du jaune pâle (petite) au rouge (grande)."
   }
  },
  {
@@ -125,6 +178,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "r=b+\\cos\\theta",
+    "\\begin{aligned}x&=r\\cos\\theta,\\quad y=r\\sin\\theta\\\\ z&=1{,}35\\,(2{,}4-b)\\end{aligned}"
+   ],
+   "texte": "$b=0$ ; 0,1 ; … ; 2,4. $\\theta$ de 0 à $2\\pi$, 361 points ; $r$ négatif permis : c’est la boucle. Fils ronds de rayon 0,024, ou 0,055 pour $b=1$. Œil en $(-6{,}5\\,;-11{,}5\\,;11)$, visée $(0{,}35\\,;0\\,;0{,}95)$, largeur vue : 0,385 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur : $b$, du blanc en haut au bleu en bas ; jaune pour $b=1$."
   }
  },
  {
@@ -141,6 +201,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}",
+    "(x\\,;y\\,;z)\\equiv(x+t\\,;y+t\\,;z+t)",
+    "\\begin{aligned}&[0\\,;6]\\times[0\\,;1]\\times[0\\,;1]\\\\&[5\\,;6]\\times[1\\,;6]\\times[0\\,;1]\\\\&[5\\,;6]\\times[5\\,;6]\\times[1\\,;6]\\end{aligned}"
+   ],
+   "texte": "Trois poutres de section 1. Points vus au même endroit : $\\equiv$ ; le cube final $[5\\,;6]^3$ se superpose au premier, $[0\\,;1]^3$. À ôter, car devant la première poutre : dans ce cube, les points où $x$ est la plus grande coordonnée ; pour $1\\leq z\\leq5$, ceux où $x>y$ et $z>y-1$. Miroir : plan contenant la verticale de l’image, normale à 58° de l’axe de visée. Lancer de chemins, 48 par pixel."
   }
  },
  {
@@ -157,6 +225,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv p_{k+1}=\\vv p_k+\\vv d_k,\\;z_k=k\\,h,\\;h=\\frac{5-3}{14}",
+    "\\left(\\vv p_{14}\\,;z_{14}\\right)=(2\\,;2\\,;2)\\parallel(1\\,;1\\,;1)",
+    "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}"
+   ],
+   "texte": "$\\vv p_0=\\vv 0$ ; $\\vv d_k$ : 5 fois $+x$, 4 fois $+y$, 3 fois $-x$, 2 fois $-y$. Marche $k$, de 0 à 13 : pavé posé sur le carré unité de coin $\\vv p_k$, de $z=-3{,}4$ à $z_k$. Une quinzième se verrait sur la première, décalée le long de l’axe de visée ; elle n’est pas construite. Image $(X\\,;Y)$, largeur 8,3. Pions sur les marches $k=0$, 2, 5, 7, 9, 11. Lancer de chemins, 48 par pixel, deux lampes."
   }
  },
  {
@@ -173,6 +249,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{gathered}\\abs x,\\ \\abs y,\\ \\abs z\\leq\\tfrac12\\\\ \\text{au moins deux}\\geq0{,}35\\end{gathered}",
+    "\\vv d=(1\\,;0{,}47\\,;0{,}40)",
+    "c_1<\\vv n\\cdot\\vv p<c_2,\\quad\\vv n=\\frac{\\vv d\\wedge\\vv e_z}{\\norme{\\vv d\\wedge\\vv e_z}}"
+   ],
+   "texte": "Premières lignes : douze barres d’épaisseur 0,15 et huit coins. $\\vv d$ : de l’objet vers l’œil, projection parallèle. Fente : points $\\vv p$ ôtés à la barre avant du haut ($x$ et $z$ de 0,35 à 0,5) ; $c_1=0{,}104$ et $c_2=0{,}304$, bords du montant arrière gauche ($x$ et $y$ de $-0{,}5$ à $-0{,}35$). Largeur vue : 1,95. Couleur : crème devant, orange derrière et sur les côtés. Lancer de chemins, 48 par pixel."
   }
  },
  {
@@ -189,6 +273,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dd\\phi}{\\dd s}&=-\\frac{0{,}3\\,q\\,B}{p_T},\\quad\\frac{\\dd p_T}{\\dd s}=-0{,}03\\\\ \\frac{\\dd x}{\\dd s}&=\\cos\\phi,\\quad\\frac{\\dd y}{\\dd s}=\\sin\\phi\\\\ \\frac{\\dd z}{\\dd s}&=\\sh\\eta=\\frac{p_z}{p_T}\\end{aligned}",
+    "f(p_T)\\propto\\frac{p_T}{(1+p_T/p_0)^7}"
+   ],
+   "texte": "Mètres, GeV, GeV/c ; $z$ : faisceau, $s$ : chemin vu de face ; $B=4$ T, $q=\\pm1$. Départ au centre, pas de 6 mm ; arrêt à 1,2 m, à $\\abs z=2{,}8$ ou à $p_T=0{,}04$ (muons : 4 m). $f$ : hadrons mous, $p_0=1{,}1$ ; $\\phi$ et $\\abs\\eta<2{,}5$ uniformes. Jets : 182 et 96, à 208° et 318°, parts $w$ selon $(1-w)^3/w$. Largeur : 4,8. Couleur : $\\ln p_T$, violet à 0,25, jaune dès 6. Barres : 72 secteurs, $\\ln(1+E/1{,}5)$."
   }
  },
  {
@@ -196,7 +287,7 @@
   "theme": "Mathématiques",
   "titre": "La même collision, de biais",
   "texte": "Simulation simplifiée, pas une mesure du CERN. Le champ magnétique, parallèle au faisceau, ne change pas la vitesse le long de l'axe : une particule chargée peu énergique s'enroule en hélice et sort par un bout du cylindre. Les blocs marquent les cellules des calorimètres qui ont reçu de l'énergie.",
-  "conditions": "Même tirage que la vue de face : $B=4$ T parallèle au faisceau, cylindre de 1,2 m de rayon et 5,6 m de long. Blocs bleus : premier calorimètre, qui arrête les photons ; orange : second, qui arrête les hadrons ; longueur logarithmique, cellules de plus de 2,5 GeV, à plus de 28° du faisceau.",
+  "conditions": "Même tirage que la vue de face : $B=4$ T parallèle au faisceau, $-1{,}9$ T au-delà de 3 m de l'axe, cylindre de 1,2 m de rayon et 5,6 m de long. Blocs bleus : premier calorimètre, qui arrête les photons ; orange : second, qui arrête les hadrons ; longueur logarithmique, cellules de plus de 2,5 GeV, à plus de 28° du faisceau.",
   "fiche": "particule-chargee-cyclotron",
   "alt": "Cylindre en fil de fer rempli de spirales violettes et de traits jaunes, entouré de blocs bleus et orange.",
   "source": {
@@ -205,6 +296,14 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\frac{\\dd\\phi}{\\dd s}&=-\\frac{0{,}3\\,q\\,B}{p_T},\\quad\\frac{\\dd z}{\\dd s}=\\sh\\eta=\\frac{p_z}{p_T}\\\\ \\frac{\\dd x}{\\dd s}&=\\cos\\phi,\\quad\\frac{\\dd y}{\\dd s}=\\sin\\phi\\end{aligned}",
+    "X=\\frac{\\vv m\\cdot\\vv e_X}{0{,}92\\,\\vv m\\cdot\\vv n},\\quad\\vv m=\\vv p-\\vv o",
+    "L=L_0\\,\\frac{\\ln(1+E/1{,}5)}{\\ln101}"
+   ],
+   "texte": "Mètres, GeV/c ; $z$ : faisceau, $s$ : chemin vu de face ; $B=4$ T ($-1{,}9$ au-delà de 3 m), $q=\\pm1$ ; $p_T$ : $-0{,}03$ par mètre. Arrêt à 1,2 m de l’axe ou à $\\abs z=2{,}8$ (muons : 7 m). Œil $\\vv o=(3{,}6\\,;2{,}5\\,;5)$, visée $\\vv n$ vers $(0{,}12\\,;-0{,}12\\,;0{,}1)$ ; $\\vv e_X$ : horizontale, largeur 1. Blocs : $E$ en GeV, 5° en $\\phi$, 0,087 en $\\eta$ ; $L_0=0{,}45$ (bleu), 1,05 (orange). Traces : $\\ln p_T$."
   }
  },
  {
@@ -221,6 +320,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\dot x&=\\sin y-b\\,x\\\\ \\dot y&=\\sin z-b\\,y\\\\ \\dot z&=\\sin x-b\\,z\\end{aligned}",
+    "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}"
+   ],
+   "texte": "$b=0{,}185$. Départ $(0{,}1\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,05 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue le long de $(1\\,;1\\,;1)$, cadre ajusté, 2 160 × 2 160 cases moyennées par 4. Clarté : $\\ln(1+160\\,a)$, $a$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse $\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}$, orange si lente, bleue si rapide."
   }
  },
  {
@@ -237,6 +343,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\dot x&=-a\\,x-4y-4z-y^2\\\\ \\dot y&=-a\\,y-4z-4x-z^2\\\\ \\dot z&=-a\\,z-4x-4y-x^2\\end{aligned}",
+    "X=\\frac{y-x}{\\sqrt2},\\quad Y=\\frac{2z-x-y}{\\sqrt6}"
+   ],
+   "texte": "$a=1{,}4$. Départ $(-5\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,004 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue le long de $(1\\,;1\\,;1)$, cadre ajusté, 2 160 × 2 000 cases moyennées par 4. Clarté : $\\ln(1+60\\,\\tau)$, $\\tau$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse $\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}$, bleue si lente, rouge puis orange si rapide."
   }
  },
  {
@@ -253,6 +366,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}\\dot x&=(z-b)\\,x-d\\,y\\\\ \\dot y&=d\\,x+(z-b)\\,y\\\\ \\dot z&=c+a\\,z-\\tfrac13z^3+f\\,z\\,x^3\\\\&\\quad-(x^2+y^2)(1+e\\,z)\\end{aligned}",
+    "\\begin{aligned}X&=0{,}866\\,x+0{,}5\\,y\\\\ Y&=-0{,}155\\,x+0{,}268\\,y+0{,}951\\,z\\end{aligned}"
+   ],
+   "texte": "$a=0{,}95$, $b=0{,}7$, $c=0{,}6$, $d=3{,}5$, $e=0{,}25$, $f=0{,}1$. Départ $(0{,}1\\,;0\\,;0)$ ; Runge-Kutta 4, pas 0,008 ; début jeté, 60 millions de pas gardés. $(X\\,;Y)$ : vue de 18° au-dessus de l’horizon ; 2 160 × 2 000 cases moyennées par 4. Clarté : $\\ln(1+60\\,\\tau)$, $\\tau$ : temps passé dans la case, 1 au centile 99,7. Couleur : vitesse, bleue si lente, rouge puis orange si rapide."
   }
  },
  {
@@ -269,6 +389,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x_{n+1}&=\\sin(a\\,y_n)-\\cos(b\\,x_n)\\\\ y_{n+1}&=\\sin(c\\,x_n)-\\cos(d\\,y_n)\\end{aligned}"
+   ],
+   "texte": "$a=1{,}4$, $b=-2{,}3$, $c=2{,}4$, $d=-2{,}1$. Départ $(0{,}1\\,;0{,}1)$, 200 sauts jetés, 250 millions gardés. Fenêtre : $x$ et $y$ de $-2{,}06$ à 2,06 ; 2 160 × 2 160 cases, moyennées par 4. Clarté : $\\ln(1+30\\,v)$, $v$ : visites de la case, 1 au centile 99,6. Couleur : longueur moyenne du saut qui y arrive, bleu à 0,6, orange à 3."
   }
  },
  {
@@ -285,6 +411,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "z=h\\,x\\,y",
+    "\\begin{aligned}(u\\,;-1\\,;-hu)&\\to(u\\,;1\\,;hu)\\\\(-1\\,;u\\,;-hu)&\\to(1\\,;u\\,;hu)\\end{aligned}"
+   ],
+   "texte": "$h=0{,}95$. $u$ : 31 valeurs régulières de $-1$ à 1 ; pour chacune, deux fils droits, un doré ($x=u$), un bleu ($y=u$), de rayon 0,0085. Cadre : quatre barres droites entre les coins $x=\\pm1$, $y=\\pm1$. Œil en $(0{,}9\\,;-6{,}6\\,;3{,}3)$, visée $(-0{,}05\\,;0\\,;-0{,}1)$, largeur vue : 0,55 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol."
   }
  },
  {
@@ -301,6 +434,12 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\begin{aligned}x&=s\\cos\\theta,\\quad y=s\\sin\\theta\\\\ z&=h\\sin2\\theta\\end{aligned}"
+   ],
+   "texte": "$h=0{,}62$. $\\theta=\\frac{k\\pi}{120}$, $k=0$ à 119 ; pour chaque $\\theta$, un fil droit, $s$ de $-1$ à 1, de rayon 0,0085. Bord : $s=1$, $\\theta$ de 0 à $2\\pi$ ; axe : tige verticale. Œil en $(-1{,}2\\,;-6{,}4\\,;3{,}4)$, visée $(0\\,;0\\,;0{,}02)$, largeur vue : 0,385 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur : hauteur, du bleu (bas) au doré, au crème (haut)."
   }
  },
  {
@@ -317,6 +456,13 @@
    "licence": "Apache 2.0",
    "lien": "",
    "modification": ""
+  },
+  "refaire": {
+   "equations": [
+    "\\vv a(t)=(R\\cos t\\,;R\\sin t\\,;p\\,t)",
+    "\\vv m(t,s)=\\vv a(t)+s\\,\\frac{\\vv a\\,'(t)}{\\norme{\\vv a\\,'(t)}}"
+   ],
+   "texte": "$R=0{,}55$, $p=0{,}165$ (pas $2\\pi p$). $t$ de $-2{,}1\\,\\pi$ à $2{,}1\\,\\pi$, 200 valeurs ; pour chacune, un fil droit, $s$ de 0 à 1,75, de rayon 0,0085. Hélice ($s=0$) et bord ($s=1{,}75$) plus épais. Œil en $(0\\,;-8{,}2\\,;5{,}2)$, visée $(0\\,;0\\,;0{,}3)$, largeur vue : 0,50 fois la distance. Lancer de chemins, 48 par pixel, deux lampes, sol. Couleur au bout du fil : $t$, du bleu (bas) à l’orange (haut)."
   }
  }
 ]
