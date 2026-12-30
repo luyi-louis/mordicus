@@ -35,9 +35,11 @@ async function flush() {
   while (waiting.size) {
     const batch = [...waiting].slice(0, 6); batch.forEach(n => waiting.delete(n));
     await Promise.all(batch.flatMap(n => [...n.querySelectorAll("[data-drawing]:empty")].map(picture)));
-    try { await MathJax.typesetPromise(batch); } catch (error) { console.error(error); }
-    MathJax.typesetClear(batch); // otherwise MathJax holds on to every formula ever drawn, closed screens included, and goes through them all again each time
-    batch.forEach(n => { n.dataset.drawn = "1"; n.querySelectorAll("mjx-container>svg").forEach(inEm); n.querySelectorAll(FITTED).forEach(fit); });
+    const live = batch.filter(n => { if (n.isConnected) return true; const v = n.closest(".view"); if (v) observer(v).observe(n); return false; }); // a formula taken off the page meanwhile has no size
+    if (!live.length) continue;
+    try { await MathJax.typesetPromise(live); } catch (error) { console.error(error); }
+    MathJax.typesetClear(live); // otherwise MathJax holds on to every formula ever drawn, closed screens included, and goes through them all again each time
+    live.forEach(n => { n.dataset.drawn = "1"; n.querySelectorAll("mjx-container>svg").forEach(inEm); n.querySelectorAll(FITTED).forEach(fit); });
     await new Promise(requestAnimationFrame);
   }
   busy = false;
