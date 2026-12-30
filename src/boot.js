@@ -28,9 +28,9 @@ const opening = {
     const p = store.get("opening", true) && !opening.cover && opening.picture; if (!p) return;
     const cover = opening.cover = document.createElement("div"), i = new Image(); cover.id = "opening"; cover.setAttribute("aria-hidden", "true"); if (p[1]) cover.classList.add("broad"); if (p[2]) { cover.classList.add("whole"); cover.style.setProperty("--grown", p[2] / 100); } document.documentElement.append(cover);
     /* the picture melts into the colour of the page, then the bars come back, of that same colour, and the page is shown once it has its final size: no frame around the picture, no jump */
-    const gone = () => { removeEventListener("resize", gone); cover.remove(); }, bars = () => { opening.cover = null; sayTitle(); addEventListener("resize", gone); setTimeout(gone, 150); };
-    const leave = () => { if (opening.cover !== cover || cover.classList.contains("leaving")) return; cover.classList.add("leaving"); setTimeout(bars, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 260); };
-    i.src = `content/pictures/${p[0]}.webp`; i.decode().then(() => { cover.append(i); requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(leave, opening.time))); }, leave); setTimeout(leave, opening.longest);
+    const gone = () => { removeEventListener("resize", gone); cover.remove(); }, bars = () => { if (opening.cover !== cover) return; opening.cover = null; sayTitle(); addEventListener("resize", gone); setTimeout(gone, 150); }, painted = then => requestAnimationFrame(() => requestAnimationFrame(then));
+    const leave = () => { if (opening.cover !== cover || cover.classList.contains("leaving")) return; cover.classList.add("leaving"); if (matchMedia("(prefers-reduced-motion:reduce)").matches) painted(bars); else cover.addEventListener("transitionend", e => { if (e.target === cover) painted(bars); }); setTimeout(bars, 1200); /* the end seen on the screen, not a delay: a slow phone is late */ };
+    i.src = `content/pictures/${p[0]}.webp`; i.decode().then(() => { cover.append(i); painted(() => setTimeout(leave, opening.time)); }, leave); setTimeout(leave, opening.longest);
   },
 };
 /* The Android shell reads the title: the theme colours the system bars; "wide", "tall" or "full" before it, a picture alone on the screen, hides them, turns the phone for a wide one, and goes around the camera when full. */
